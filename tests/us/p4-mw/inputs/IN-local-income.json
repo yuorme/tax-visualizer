@@ -1,0 +1,2896 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-IN",
+  "sources": {
+    "p414-in-ct40": {
+      "label": "2026 Indiana CT-40 county tax schedule",
+      "publisher": "Indiana Department of Revenue",
+      "url": "https://forms.in.gov/Download.aspx?id=17279",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-04",
+      "publicationStatus": "final"
+    },
+    "p4-mw-county-2025": {
+      "label": "county-2025",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p414-in-ct40",
+      "path": "../../../../docs/verification/2026/sources/p414-in-ct40.txt",
+      "sha256": "ca33a931d2a30034df43532e1d2435f79460d98df63785ada890ad21482ba306"
+    },
+    {
+      "source": "p4-mw-county-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-county-2025.txt",
+      "sha256": "c89fbc7c4f9de88df643a8bb885ef29a0641374a03e255cf587f8e74080d914f"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p414-in-ct40"
+  },
+  "populationSource": "p4-mw-county-2025",
+  "statePopulation": 6973333,
+  "counties": [
+    {
+      "id": "in-county-001",
+      "residents": 36650,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-001",
+          "levyKeys": ["in-county-001"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-003",
+      "residents": 402329,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-003",
+          "levyKeys": ["in-county-003"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-005",
+      "residents": 85729,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-005",
+          "levyKeys": ["in-county-005"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-007",
+      "residents": 8883,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-007",
+          "levyKeys": ["in-county-007"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-009",
+      "residents": 11730,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-009",
+          "levyKeys": ["in-county-009"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-011",
+      "residents": 80689,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-011",
+          "levyKeys": ["in-county-011"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-013",
+      "residents": 15777,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-013",
+          "levyKeys": ["in-county-013"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-015",
+      "residents": 20655,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-015",
+          "levyKeys": ["in-county-015"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-017",
+      "residents": 37836,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-017",
+          "levyKeys": ["in-county-017"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-019",
+      "residents": 130451,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-019",
+          "levyKeys": ["in-county-019"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-021",
+      "residents": 26410,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-021",
+          "levyKeys": ["in-county-021"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-023",
+      "residents": 33322,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-023",
+          "levyKeys": ["in-county-023"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-025",
+      "residents": 10509,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-025",
+          "levyKeys": ["in-county-025"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-027",
+      "residents": 34209,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-027",
+          "levyKeys": ["in-county-027"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-029",
+      "residents": 51609,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-029",
+          "levyKeys": ["in-county-029"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-031",
+      "residents": 26576,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-031",
+          "levyKeys": ["in-county-031"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-033",
+      "residents": 44535,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-033",
+          "levyKeys": ["in-county-033"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-035",
+      "residents": 113106,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-035",
+          "levyKeys": ["in-county-035"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-037",
+      "residents": 44016,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-037",
+          "levyKeys": ["in-county-037"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-039",
+      "residents": 208774,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-039",
+          "levyKeys": ["in-county-039"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-041",
+      "residents": 23533,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-041",
+          "levyKeys": ["in-county-041"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-043",
+      "residents": 82153,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-043",
+          "levyKeys": ["in-county-043"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-045",
+      "residents": 17013,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-045",
+          "levyKeys": ["in-county-045"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-047",
+      "residents": 23286,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-047",
+          "levyKeys": ["in-county-047"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-049",
+      "residents": 20091,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-049",
+          "levyKeys": ["in-county-049"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-051",
+      "residents": 33091,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-051",
+          "levyKeys": ["in-county-051"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-053",
+      "residents": 66524,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-053",
+          "levyKeys": ["in-county-053"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-055",
+      "residents": 31165,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-055",
+          "levyKeys": ["in-county-055"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-057",
+      "residents": 387036,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-057",
+          "levyKeys": ["in-county-057"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-059",
+      "residents": 90969,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-059",
+          "levyKeys": ["in-county-059"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-061",
+      "residents": 40437,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-061",
+          "levyKeys": ["in-county-061"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-063",
+      "residents": 193510,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-063",
+          "levyKeys": ["in-county-063"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-065",
+      "residents": 49137,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-065",
+          "levyKeys": ["in-county-065"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-067",
+      "residents": 83904,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-067",
+          "levyKeys": ["in-county-067"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-069",
+      "residents": 37224,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-069",
+          "levyKeys": ["in-county-069"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-071",
+      "residents": 47370,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-071",
+          "levyKeys": ["in-county-071"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-073",
+      "residents": 33894,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-073",
+          "levyKeys": ["in-county-073"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-075",
+      "residents": 20118,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-075",
+          "levyKeys": ["in-county-075"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-077",
+      "residents": 33279,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-077",
+          "levyKeys": ["in-county-077"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-079",
+      "residents": 27622,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-079",
+          "levyKeys": ["in-county-079"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-081",
+      "residents": 174262,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-081",
+          "levyKeys": ["in-county-081"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-083",
+      "residents": 35652,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-083",
+          "levyKeys": ["in-county-083"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-085",
+      "residents": 80892,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-085",
+          "levyKeys": ["in-county-085"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-087",
+      "residents": 41305,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-087",
+          "levyKeys": ["in-county-087"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-089",
+      "residents": 504612,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-089",
+          "levyKeys": ["in-county-089"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-091",
+      "residents": 111294,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-091",
+          "levyKeys": ["in-county-091"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-093",
+      "residents": 45568,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-093",
+          "levyKeys": ["in-county-093"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-095",
+      "residents": 135088,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-095",
+          "levyKeys": ["in-county-095"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-097",
+      "residents": 992196,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-097",
+          "levyKeys": ["in-county-097"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-099",
+      "residents": 46599,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-099",
+          "levyKeys": ["in-county-099"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-101",
+      "residents": 9856,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-101",
+          "levyKeys": ["in-county-101"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-103",
+      "residents": 34487,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-103",
+          "levyKeys": ["in-county-103"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-105",
+      "residents": 143345,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-105",
+          "levyKeys": ["in-county-105"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-107",
+      "residents": 38954,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-107",
+          "levyKeys": ["in-county-107"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-109",
+      "residents": 74967,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-109",
+          "levyKeys": ["in-county-109"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-111",
+      "residents": 14188,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-111",
+          "levyKeys": ["in-county-111"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-113",
+      "residents": 47937,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-113",
+          "levyKeys": ["in-county-113"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-115",
+      "residents": 5994,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-115",
+          "levyKeys": ["in-county-115"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-117",
+      "residents": 19834,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-117",
+          "levyKeys": ["in-county-117"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-119",
+      "residents": 21886,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-119",
+          "levyKeys": ["in-county-119"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-121",
+      "residents": 16642,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-121",
+          "levyKeys": ["in-county-121"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-123",
+      "residents": 19389,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-123",
+          "levyKeys": ["in-county-123"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-125",
+      "residents": 12003,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-125",
+          "levyKeys": ["in-county-125"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-127",
+      "residents": 176049,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-127",
+          "levyKeys": ["in-county-127"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-129",
+      "residents": 24988,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-129",
+          "levyKeys": ["in-county-129"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-131",
+      "residents": 12463,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-131",
+          "levyKeys": ["in-county-131"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-133",
+      "residents": 37876,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-133",
+          "levyKeys": ["in-county-133"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-135",
+      "residents": 24438,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-135",
+          "levyKeys": ["in-county-135"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-137",
+      "residents": 29434,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-137",
+          "levyKeys": ["in-county-137"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-139",
+      "residents": 16767,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-139",
+          "levyKeys": ["in-county-139"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-141",
+      "residents": 272861,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-141",
+          "levyKeys": ["in-county-141"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-143",
+      "residents": 25053,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-143",
+          "levyKeys": ["in-county-143"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-145",
+      "residents": 45882,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-145",
+          "levyKeys": ["in-county-145"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-147",
+      "residents": 20061,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-147",
+          "levyKeys": ["in-county-147"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-149",
+      "residents": 23425,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-149",
+          "levyKeys": ["in-county-149"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-151",
+      "residents": 34799,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-151",
+          "levyKeys": ["in-county-151"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-153",
+      "residents": 20831,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-153",
+          "levyKeys": ["in-county-153"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-155",
+      "residents": 10037,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-155",
+          "levyKeys": ["in-county-155"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-157",
+      "residents": 190456,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-157",
+          "levyKeys": ["in-county-157"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-159",
+      "residents": 15319,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-159",
+          "levyKeys": ["in-county-159"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-161",
+      "residents": 6863,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-161",
+          "levyKeys": ["in-county-161"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-163",
+      "residents": 181995,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-163",
+          "levyKeys": ["in-county-163"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-165",
+      "residents": 15488,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-165",
+          "levyKeys": ["in-county-165"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-167",
+      "residents": 106512,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-167",
+          "levyKeys": ["in-county-167"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-169",
+      "residents": 30713,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-169",
+          "levyKeys": ["in-county-169"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-171",
+      "residents": 8474,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-171",
+          "levyKeys": ["in-county-171"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-173",
+      "residents": 66803,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-173",
+          "levyKeys": ["in-county-173"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-175",
+      "residents": 28383,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-175",
+          "levyKeys": ["in-county-175"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-177",
+      "residents": 66169,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-177",
+          "levyKeys": ["in-county-177"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-179",
+      "residents": 28883,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-179",
+          "levyKeys": ["in-county-179"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-181",
+      "residents": 25164,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-181",
+          "levyKeys": ["in-county-181"]
+        }
+      ]
+    },
+    {
+      "id": "in-county-183",
+      "residents": 35046,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-183",
+          "levyKeys": ["in-county-183"]
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "in-county-001",
+      "id": "in-county-001",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1184,
+        "derivation": "CT-40 rate .016 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1184."
+      }
+    },
+    {
+      "key": "in-county-003",
+      "id": "in-county-003",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1177,
+        "derivation": "CT-40 rate .0159 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1177."
+      }
+    },
+    {
+      "key": "in-county-005",
+      "id": "in-county-005",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1295,
+        "derivation": "CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295."
+      }
+    },
+    {
+      "key": "in-county-007",
+      "id": "in-county-007",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1325,
+        "derivation": "CT-40 rate .0179 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1325."
+      }
+    },
+    {
+      "key": "in-county-009",
+      "id": "in-county-009",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1850,
+        "derivation": "CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850."
+      }
+    },
+    {
+      "key": "in-county-011",
+      "id": "in-county-011",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1260,
+        "derivation": "CT-40 rate .017025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1260."
+      }
+    },
+    {
+      "key": "in-county-013",
+      "id": "in-county-013",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1867,
+        "derivation": "CT-40 rate .025234 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1867."
+      }
+    },
+    {
+      "key": "in-county-015",
+      "id": "in-county-015",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1830,
+        "derivation": "CT-40 rate .024733 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1830."
+      }
+    },
+    {
+      "key": "in-county-017",
+      "id": "in-county-017",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2183,
+        "derivation": "CT-40 rate .0295 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2183."
+      }
+    },
+    {
+      "key": "in-county-019",
+      "id": "in-county-019",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1480,
+        "derivation": "CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480."
+      }
+    },
+    {
+      "key": "in-county-021",
+      "id": "in-county-021",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1739,
+        "derivation": "CT-40 rate .0235 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1739."
+      }
+    },
+    {
+      "key": "in-county-023",
+      "id": "in-county-023",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1961,
+        "derivation": "CT-40 rate .0265 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1961."
+      }
+    },
+    {
+      "key": "in-county-025",
+      "id": "in-county-025",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1221,
+        "derivation": "CT-40 rate .0165 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1221."
+      }
+    },
+    {
+      "key": "in-county-027",
+      "id": "in-county-027",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1110,
+        "derivation": "CT-40 rate .015 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1110."
+      }
+    },
+    {
+      "key": "in-county-029",
+      "id": "in-county-029",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1036,
+        "derivation": "CT-40 rate .014 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1036."
+      }
+    },
+    {
+      "key": "in-county-031",
+      "id": "in-county-031",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1813,
+        "derivation": "CT-40 rate .0245 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1813."
+      }
+    },
+    {
+      "key": "in-county-033",
+      "id": "in-county-033",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1576,
+        "derivation": "CT-40 rate .0213 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1576."
+      }
+    },
+    {
+      "key": "in-county-035",
+      "id": "in-county-035",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1110,
+        "derivation": "CT-40 rate .015 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1110."
+      }
+    },
+    {
+      "key": "in-county-037",
+      "id": "in-county-037",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 888,
+        "derivation": "CT-40 rate .012 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $888."
+      }
+    },
+    {
+      "key": "in-county-039",
+      "id": "in-county-039",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1480,
+        "derivation": "CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480."
+      }
+    },
+    {
+      "key": "in-county-041",
+      "id": "in-county-041",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2087,
+        "derivation": "CT-40 rate .0282 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2087."
+      }
+    },
+    {
+      "key": "in-county-043",
+      "id": "in-county-043",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1399,
+        "derivation": "CT-40 rate .0189 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1399."
+      }
+    },
+    {
+      "key": "in-county-045",
+      "id": "in-county-045",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1554,
+        "derivation": "CT-40 rate .021 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1554."
+      }
+    },
+    {
+      "key": "in-county-047",
+      "id": "in-county-047",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1258,
+        "derivation": "CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258."
+      }
+    },
+    {
+      "key": "in-county-049",
+      "id": "in-county-049",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2131,
+        "derivation": "CT-40 rate .0288 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2131."
+      }
+    },
+    {
+      "key": "in-county-051",
+      "id": "in-county-051",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 962,
+        "derivation": "CT-40 rate .013 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $962."
+      }
+    },
+    {
+      "key": "in-county-053",
+      "id": "in-county-053",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2035,
+        "derivation": "CT-40 rate .0275 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2035."
+      }
+    },
+    {
+      "key": "in-county-055",
+      "id": "in-county-055",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1739,
+        "derivation": "CT-40 rate .0235 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1739."
+      }
+    },
+    {
+      "key": "in-county-057",
+      "id": "in-county-057",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 814,
+        "derivation": "CT-40 rate .011 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $814."
+      }
+    },
+    {
+      "key": "in-county-059",
+      "id": "in-county-059",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1436,
+        "derivation": "CT-40 rate .0194 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1436."
+      }
+    },
+    {
+      "key": "in-county-061",
+      "id": "in-county-061",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 740,
+        "derivation": "CT-40 rate .01 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $740."
+      }
+    },
+    {
+      "key": "in-county-063",
+      "id": "in-county-063",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1258,
+        "derivation": "CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258."
+      }
+    },
+    {
+      "key": "in-county-065",
+      "id": "in-county-065",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1495,
+        "derivation": "CT-40 rate .0202 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1495."
+      }
+    },
+    {
+      "key": "in-county-067",
+      "id": "in-county-067",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1739,
+        "derivation": "CT-40 rate .0235 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1739."
+      }
+    },
+    {
+      "key": "in-county-069",
+      "id": "in-county-069",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1443,
+        "derivation": "CT-40 rate .0195 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1443."
+      }
+    },
+    {
+      "key": "in-county-071",
+      "id": "in-county-071",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1554,
+        "derivation": "CT-40 rate .021 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1554."
+      }
+    },
+    {
+      "key": "in-county-073",
+      "id": "in-county-073",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2119,
+        "derivation": "CT-40 rate .02864 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2119."
+      }
+    },
+    {
+      "key": "in-county-075",
+      "id": "in-county-075",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1850,
+        "derivation": "CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850."
+      }
+    },
+    {
+      "key": "in-county-077",
+      "id": "in-county-077",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 762,
+        "derivation": "CT-40 rate .0103 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $762."
+      }
+    },
+    {
+      "key": "in-county-079",
+      "id": "in-county-079",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1850,
+        "derivation": "CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850."
+      }
+    },
+    {
+      "key": "in-county-081",
+      "id": "in-county-081",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1036,
+        "derivation": "CT-40 rate .014 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1036."
+      }
+    },
+    {
+      "key": "in-county-083",
+      "id": "in-county-083",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1258,
+        "derivation": "CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258."
+      }
+    },
+    {
+      "key": "in-county-085",
+      "id": "in-county-085",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 740,
+        "derivation": "CT-40 rate .01 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $740."
+      }
+    },
+    {
+      "key": "in-county-087",
+      "id": "in-county-087",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1221,
+        "derivation": "CT-40 rate .0165 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1221."
+      }
+    },
+    {
+      "key": "in-county-089",
+      "id": "in-county-089",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1110,
+        "derivation": "CT-40 rate .015 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1110."
+      }
+    },
+    {
+      "key": "in-county-091",
+      "id": "in-county-091",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1073,
+        "derivation": "CT-40 rate .0145 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1073."
+      }
+    },
+    {
+      "key": "in-county-093",
+      "id": "in-county-093",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1295,
+        "derivation": "CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295."
+      }
+    },
+    {
+      "key": "in-county-095",
+      "id": "in-county-095",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1665,
+        "derivation": "CT-40 rate .0225 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1665."
+      }
+    },
+    {
+      "key": "in-county-097",
+      "id": "in-county-097",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1495,
+        "derivation": "CT-40 rate .0202 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1495."
+      }
+    },
+    {
+      "key": "in-county-099",
+      "id": "in-county-099",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 925,
+        "derivation": "CT-40 rate .0125 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $925."
+      }
+    },
+    {
+      "key": "in-county-101",
+      "id": "in-county-101",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1850,
+        "derivation": "CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850."
+      }
+    },
+    {
+      "key": "in-county-103",
+      "id": "in-county-103",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1880,
+        "derivation": "CT-40 rate .0254 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1880."
+      }
+    },
+    {
+      "key": "in-county-105",
+      "id": "in-county-105",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1584,
+        "derivation": "CT-40 rate .0214 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1584."
+      }
+    },
+    {
+      "key": "in-county-107",
+      "id": "in-county-107",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1961,
+        "derivation": "CT-40 rate .0265 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1961."
+      }
+    },
+    {
+      "key": "in-county-109",
+      "id": "in-county-109",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2013,
+        "derivation": "CT-40 rate .0272 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2013."
+      }
+    },
+    {
+      "key": "in-county-111",
+      "id": "in-county-111",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 740,
+        "derivation": "CT-40 rate .01 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $740."
+      }
+    },
+    {
+      "key": "in-county-113",
+      "id": "in-county-113",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1295,
+        "derivation": "CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295."
+      }
+    },
+    {
+      "key": "in-county-115",
+      "id": "in-county-115",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1480,
+        "derivation": "CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480."
+      }
+    },
+    {
+      "key": "in-county-117",
+      "id": "in-county-117",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1295,
+        "derivation": "CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295."
+      }
+    },
+    {
+      "key": "in-county-119",
+      "id": "in-county-119",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1850,
+        "derivation": "CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850."
+      }
+    },
+    {
+      "key": "in-county-121",
+      "id": "in-county-121",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1961,
+        "derivation": "CT-40 rate .0265 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1961."
+      }
+    },
+    {
+      "key": "in-county-123",
+      "id": "in-county-123",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1036,
+        "derivation": "CT-40 rate .014 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1036."
+      }
+    },
+    {
+      "key": "in-county-125",
+      "id": "in-county-125",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 888,
+        "derivation": "CT-40 rate .012 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $888."
+      }
+    },
+    {
+      "key": "in-county-127",
+      "id": "in-county-127",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 370,
+        "derivation": "CT-40 rate .005 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $370."
+      }
+    },
+    {
+      "key": "in-county-129",
+      "id": "in-county-129",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1073,
+        "derivation": "CT-40 rate .0145 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1073."
+      }
+    },
+    {
+      "key": "in-county-131",
+      "id": "in-county-131",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2109,
+        "derivation": "CT-40 rate .0285 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2109."
+      }
+    },
+    {
+      "key": "in-county-133",
+      "id": "in-county-133",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1702,
+        "derivation": "CT-40 rate .023 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1702."
+      }
+    },
+    {
+      "key": "in-county-135",
+      "id": "in-county-135",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2220,
+        "derivation": "CT-40 rate .03 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2220."
+      }
+    },
+    {
+      "key": "in-county-137",
+      "id": "in-county-137",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1761,
+        "derivation": "CT-40 rate .0238 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1761."
+      }
+    },
+    {
+      "key": "in-county-139",
+      "id": "in-county-139",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1591,
+        "derivation": "CT-40 rate .0215 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1591."
+      }
+    },
+    {
+      "key": "in-county-141",
+      "id": "in-county-141",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1295,
+        "derivation": "CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295."
+      }
+    },
+    {
+      "key": "in-county-143",
+      "id": "in-county-143",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1598,
+        "derivation": "CT-40 rate .0216 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1598."
+      }
+    },
+    {
+      "key": "in-county-145",
+      "id": "in-county-145",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1258,
+        "derivation": "CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258."
+      }
+    },
+    {
+      "key": "in-county-147",
+      "id": "in-county-147",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 592,
+        "derivation": "CT-40 rate .008 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $592."
+      }
+    },
+    {
+      "key": "in-county-149",
+      "id": "in-county-149",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1265,
+        "derivation": "CT-40 rate .0171 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1265."
+      }
+    },
+    {
+      "key": "in-county-151",
+      "id": "in-county-151",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1473,
+        "derivation": "CT-40 rate .0199 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1473."
+      }
+    },
+    {
+      "key": "in-county-153",
+      "id": "in-county-153",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1258,
+        "derivation": "CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258."
+      }
+    },
+    {
+      "key": "in-county-155",
+      "id": "in-county-155",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1073,
+        "derivation": "CT-40 rate .0145 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1073."
+      }
+    },
+    {
+      "key": "in-county-157",
+      "id": "in-county-157",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 947,
+        "derivation": "CT-40 rate .0128 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $947."
+      }
+    },
+    {
+      "key": "in-county-159",
+      "id": "in-county-159",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1924,
+        "derivation": "CT-40 rate .026 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1924."
+      }
+    },
+    {
+      "key": "in-county-161",
+      "id": "in-county-161",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2035,
+        "derivation": "CT-40 rate .0275 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2035."
+      }
+    },
+    {
+      "key": "in-county-163",
+      "id": "in-county-163",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 925,
+        "derivation": "CT-40 rate .0125 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $925."
+      }
+    },
+    {
+      "key": "in-county-165",
+      "id": "in-county-165",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1110,
+        "derivation": "CT-40 rate .015 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1110."
+      }
+    },
+    {
+      "key": "in-county-167",
+      "id": "in-county-167",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1480,
+        "derivation": "CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480."
+      }
+    },
+    {
+      "key": "in-county-169",
+      "id": "in-county-169",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2146,
+        "derivation": "CT-40 rate .029 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2146."
+      }
+    },
+    {
+      "key": "in-county-171",
+      "id": "in-county-171",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1569,
+        "derivation": "CT-40 rate .0212 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1569."
+      }
+    },
+    {
+      "key": "in-county-173",
+      "id": "in-county-173",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 740,
+        "derivation": "CT-40 rate .01 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $740."
+      }
+    },
+    {
+      "key": "in-county-175",
+      "id": "in-county-175",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1480,
+        "derivation": "CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480."
+      }
+    },
+    {
+      "key": "in-county-177",
+      "id": "in-county-177",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 925,
+        "derivation": "CT-40 rate .0125 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $925."
+      }
+    },
+    {
+      "key": "in-county-179",
+      "id": "in-county-179",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1554,
+        "derivation": "CT-40 rate .021 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1554."
+      }
+    },
+    {
+      "key": "in-county-181",
+      "id": "in-county-181",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1717,
+        "derivation": "CT-40 rate .0232 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1717."
+      }
+    },
+    {
+      "key": "in-county-183",
+      "id": "in-county-183",
+      "component": "county",
+      "source": "p414-in-ct40",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1245,
+        "derivation": "CT-40 rate .016829 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1245."
+      }
+    }
+  ]
+}

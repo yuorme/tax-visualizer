@@ -1,0 +1,99 @@
+Title: Income Eligibility Limits
+URL: https://tax.vermont.gov/individuals/renter-credit/income-eligibility-limits
+Fetched: 2026-12-02
+SHA-256 of the original: 15b7445fcc916be9f67025707ea3204e940a06006f3cfc90135f87a41d5652e4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Individuals
+
+- Forms and Instructions
+- Refund Status
+- Who Should File
+- How to File
+- Filing Season FAQs
+- Free Tax Preparation Assistance
+- File an Extension
+- Paying Tax Owed
+- Amend a Return
+- Property Tax Credit
+- Personal Income Tax
+- Renter Credit
+
+- SPAN Finder
+- Calculator and Credit Amounts
+- Income Eligibility Limits
+
+- Information for Landlords
+- Estimated Income Tax
+- Income Tax Withholding
+- Use Tax
+- Estate Tax
+- Fiduciary Tax
+- Determine Household Income
+- Homestead Declaration
+- Free File
+
+- Businesses
+- Property
+- Tax Professionals
+- Municipal Officials
+- Forms and Publications
+- Tax Law and Guidance
+- Data and Statistics
+- Help
+
+myVTax Upgrade December 2026
+
+myVTax will be unavailable Dec. 9, 2026, at 3 p.m. through Dec. 14, 2026, at 7:45 a.m. for a Scheduled Upgrade
+
+The Vermont Department of Taxes is upgrading myVTax, Vermont’s secure, online taxpayer portal. The upgrade includes security enhancements and a more streamlined user experience for taxpayers. Learn more: myVTax Upgrade December 2026.
+
+# Income Eligibility Limits
+
+## Determining Your Eligibility
+
+Use the tables below to look up the income limit for your family size and the county you live in.
+
+- If your income is below the income listed in Table 2, you will receive the full credit amount.
+- If your income is between the values in Table 2 and Table 3, the credit amount will be scaled.
+- If your income is above the amount in Table 3, you are not eligible for the Vermont Renter Credit this year.
+
+Use the 2025 Calculator to Estimate your Renter Credit for claims filed in 2026 (xlsx)
+
+## Table 2: 2025 Full Credit Income Limits by County
+
+County | Family Size: 1 | Family Size: 2 | Family Size: 3 | Family Size: 4 | Family Size: 5 | Family Size: 6 | Family Size: 7 | Family Size: 8
+Addison | $24,400 | $27,900 | $31,400 | $34,850 | $37,650 | $43,150 | $48,650 | $54,150
+Bennington | $22,900 | $26,150 | $29,400 | $32,650 | $37,650 | $43,150 | $48,650 | $54,150
+Caledonia | $21,800 | $24,900 | $28,000 | $32,150 | $37,650 | $43,150 | $48,650 | $54,150
+Chittenden | $27,300 | $31,200 | $35,100 | $38,950 | $42,100 | $45,200 | $48,650 | $54,150
+Essex | $21,800 | $24,900 | $28,000 | $32,150 | $37,650 | $43,150 | $48,650 | $54,150
+Franklin | $22,790 | $26,030 | $29,280 | $33,130 | $38,020 | $43,320 | $48,650 | $54,150
+Grand Isle | $22,790 | $26,030 | $29,280 | $33,130 | $38,020 | $43,320 | $48,650 | $54,150
+Lamoille | $21,800 | $24,900 | $28,000 | $32,150 | $37,650 | $43,150 | $48,650 | $54,150
+Orange | $21,800 | $24,900 | $28,000 | $32,150 | $37,650 | $43,150 | $48,650 | $54,150
+Orleans | $21,800 | $24,900 | $28,000 | $32,150 | $37,650 | $43,150 | $48,650 | $54,150
+Rutland | $21,800 | $24,900 | $28,000 | $32,150 | $37,650 | $43,150 | $48,650 | $54,150
+Washington | $23,200 | $26,500 | $29,800 | $33,100 | $37,650 | $43,150 | $48,650 | $54,150
+Windham | $21,800 | $24,900 | $28,000 | $32,150 | $37,650 | $43,150 | $48,650 | $54,150
+Windsor | $23,050 | $26,350 | $29,650 | $32,900 | $37,650 | $43,150 | $48,650 | $54,150
+
+## Table 3: 2025 Partial Credit Income Limits by County
+
+County | Family Size: 1 | Family Size: 2 | Family Size: 3 | Family Size: 4 | Family Size: 5 | Family Size: 6 | Family Size: 7 | Family Size: 8
+Addison | $52,850 | $60,390 | $67,930 | $75,470 | $81,510 | $87,560 | $93,600 | $99,650
+Bennington | $49,530 | $56,620 | $63,700 | $70,790 | $76,440 | $82,100 | $87,820 | $93,470
+Caledonia | $47,190 | $53,950 | $60,650 | $67,410 | $72,800 | $78,200 | $83,590 | $88,990
+Chittenden | $59,090 | $67,540 | $75,990 | $84,370 | $91,130 | $97,890 | $104,650 | $111,410
+Essex | $47,190 | $53,950 | $60,650 | $67,410 | $72,800 | $78,200 | $83,590 | $88,990
+Franklin | $49,340 | $56,390 | $63,410 | $70,460 | $76,100 | $81,740 | $87,390 | $93,030
+Grand Isle | $49,340 | $56,390 | $63,410 | $70,460 | $76,100 | $81,740 | $87,390 | $93,030
+Lamoille | $47,190 | $53,950 | $60,650 | $67,410 | $72,800 | $78,200 | $83,590 | $88,990
+Orange | $47,190 | $53,950 | $60,650 | $67,410 | $72,800 | $78,200 | $83,590 | $88,990
+Orleans | $47,190 | $53,950 | $60,650 | $67,410 | $72,800 | $78,200 | $83,590 | $88,990
+Rutland | $47,190 | $53,950 | $60,650 | $67,410 | $72,800 | $78,200 | $83,590 | $88,990
+Washington | $50,250 | $57,460 | $64,610 | $71,760 | $77,550 | $83,270 | $88,990 | $94,770
+Windham | $47,190 | $53,950 | $60,650 | $67,410 | $72,800 | $78,200 | $83,590 | $88,990
+Windsor | $49,920 | $57,070 | $64,220 | $71,310 | $77,030 | $82,750 | $88,470 | $94,190

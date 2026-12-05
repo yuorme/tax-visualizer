@@ -1,0 +1,121 @@
+Title: Tax Credits and Adjustments for Individuals
+URL: https://tax.vermont.gov/individuals/personal-income-tax/tax-credits
+Fetched: 2026-12-02
+SHA-256 of the original: a131fe45f50d4ba9f31d2c5dc95146434dd1ee784efbefb0bacd5162b39c8b94
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Individuals
+
+- Forms and Instructions
+- Refund Status
+- Who Should File
+- How to File
+- Filing Season FAQs
+- Free Tax Preparation Assistance
+- File an Extension
+- Paying Tax Owed
+- Amend a Return
+- Property Tax Credit
+- Personal Income Tax
+
+- Tax Rate Schedules and Tables
+- Filing Status
+- Form 1099-G
+- Tax Credits and Adjustments
+
+- Medical Deduction
+- Social Security Exemption
+- Claiming Credits with No SSN or ITIN
+
+- Benefit Programs
+- Voluntary Charitable Contributions
+- Injured Spouse Claims
+- What is Taxable and Exempt
+
+- Renter Credit
+- Information for Landlords
+- Estimated Income Tax
+- Income Tax Withholding
+- Use Tax
+- Estate Tax
+- Fiduciary Tax
+- Determine Household Income
+- Homestead Declaration
+- Free File
+
+- Businesses
+- Property
+- Tax Professionals
+- Municipal Officials
+- Forms and Publications
+- Tax Law and Guidance
+- Data and Statistics
+- Help
+
+myVTax Upgrade December 2026
+
+myVTax will be unavailable Dec. 9, 2026, at 3 p.m. through Dec. 14, 2026, at 7:45 a.m. for a Scheduled Upgrade
+
+The Vermont Department of Taxes is upgrading myVTax, Vermont’s secure, online taxpayer portal. The upgrade includes security enhancements and a more streamlined user experience for taxpayers. Learn more: myVTax Upgrade December 2026.
+
+# Tax Credits and Adjustments for Individuals
+
+## Credits Available to Individuals
+
+Tax credits are available to certain taxpayers at both the state and federal levels. A tax credit is a tax incentive which allows qualified taxpayers to reduce their tax liability to the state. The following tax credits are available for individuals and businesses and provide incentives to support business growth and activities in Vermont.
+
+Vermont Charitable Contribution Tax Credit
+
+Charitable Housing Investment Tax Credit (HITC)
+
+Vermont Child Tax Credit
+
+Vermont Child and Dependent Care Credit
+
+Vermont Earned Income Tax Credit (EITC)
+
+Elderly or Permanently Disabled Tax Credit
+
+Vermont Farm Income Averaging Credit
+
+Vermont Higher Education Investment Plan (VHEIP) also known as the Vermont 529 Plan (VT529)
+
+Credit for Income Tax Paid to Another State or Canadian Province
+
+Qualified Sale of Mobile Home Park Credit
+
+Vermont Research and Development Tax Credit
+
+Vermont Veteran Tax Credit
+
+To learn more about deductions, exclusions, and other adjustments, please see Vermont taxable income.
+
+## Adjustments
+
+Interest and dividend income from non-Vermont state and local obligations are taxable in Vermont. A Vermont obligation is one from the state of Vermont or a Vermont municipality.
+
+This may have been paid directly to you or through a mutual fund or other legal entity that invests in Vermont state and local obligations. If you receive this income from a mutual fund that has only a portion of its assets invested in Vermont state and local obligations, use only the amount for the Vermont obligation(s).
+
+### Additions to VT Tax:
+
+Tax on Qualified Plans including Individual Retirement Accounts (IRA), Health Savings Accounts (HSA), and Medical Savings Accounts (MSA)
+
+Recapture of Federal Investment Tax Credit
+
+Lump Sum Distributions (federal return)
+
+Recapture of Vermont Tax Credits
+
+Recapture occurs when a previously claimed credit is changed
+
+### Subtractions from VT Tax:
+
+Credit for the Elderly or the Disabled
+
+Investment Tax Credit
+
+Social Security Exemption
+
+Vermont Farm Income Averaging Credit

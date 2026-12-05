@@ -1,0 +1,2918 @@
+[
+  {
+    "district": "0009",
+    "name": "AGWSR",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 17,
+    "total": 17,
+    "previousPercent": 17
+  },
+  {
+    "district": "0441",
+    "name": "AHSTW",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "0018",
+    "name": "Adair-Casey",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 4,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "0027",
+    "name": "Adel-Desoto-Minburn",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "0063",
+    "name": "Akron-Westfield",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 10,
+    "previousPercent": 12
+  },
+  {
+    "district": "0072",
+    "name": "Albert City-Truesdale",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "0081",
+    "name": "Albia",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "0099",
+    "name": "Alburnett",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 1,
+    "previousPercent": 5
+  },
+  {
+    "district": "0108",
+    "name": "Alden",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "0126",
+    "name": "Algona",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 6
+  },
+  {
+    "district": "0135",
+    "name": "Allamakee",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 10,
+    "total": 10,
+    "previousPercent": 11
+  },
+  {
+    "district": "0171",
+    "name": "Alta-Aurelia",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 5,
+    "previousPercent": 9
+  },
+  {
+    "district": "0225",
+    "name": "Ames",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 3,
+    "previousPercent": 3
+  },
+  {
+    "district": "0234",
+    "name": "Anamosa",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 8
+  },
+  {
+    "district": "0243",
+    "name": "Andrew",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 5
+  },
+  {
+    "district": "0261",
+    "name": "Ankeny",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "0279",
+    "name": "Aplington-Parkersburg",
+    "instructional": 9,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 9,
+    "previousPercent": 7
+  },
+  {
+    "district": "0355",
+    "name": "Ar-We-Va",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "0387",
+    "name": "Atlantic",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 4,
+    "total": 10,
+    "previousPercent": 8
+  },
+  {
+    "district": "0414",
+    "name": "Audubon",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 6
+  },
+  {
+    "district": "0540",
+    "name": "BCLUW",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "0472",
+    "name": "Ballard",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "0513",
+    "name": "Baxter",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 9,
+    "previousPercent": 9
+  },
+  {
+    "district": "0549",
+    "name": "Bedford",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "0576",
+    "name": "Belle Plaine",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "0585",
+    "name": "Bellevue",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 7,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "0594",
+    "name": "Belmond-Klemme",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "0603",
+    "name": "Bennett",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "0609",
+    "name": "Benton",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 4,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "0621",
+    "name": "Bettendorf",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "0720",
+    "name": "Bondurant-Farrar",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "0729",
+    "name": "Boone",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "0747",
+    "name": "Boyden-Hull",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 3
+  },
+  {
+    "district": "1917",
+    "name": "Boyer Valley",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 4,
+    "total": 8,
+    "previousPercent": 2
+  },
+  {
+    "district": "0846",
+    "name": "Brooklyn-Guernsey-Malcom",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "0882",
+    "name": "Burlington",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "0916",
+    "name": "CAL",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 11,
+    "previousPercent": 11
+  },
+  {
+    "district": "0914",
+    "name": "CAM",
+    "instructional": 11,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 11,
+    "previousPercent": 10
+  },
+  {
+    "district": "0918",
+    "name": "Calamus-Wheatland",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 10,
+    "previousPercent": 6
+  },
+  {
+    "district": "0936",
+    "name": "Camanche",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 1,
+    "previousPercent": 0
+  },
+  {
+    "district": "0977",
+    "name": "Cardinal",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "0981",
+    "name": "Carlisle",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "0999",
+    "name": "Carroll",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "1044",
+    "name": "Cedar Falls",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "1053",
+    "name": "Cedar Rapids",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "1062",
+    "name": "Center Point-Urbana",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "1071",
+    "name": "Centerville",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "1089",
+    "name": "Central City",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "1080",
+    "name": "Central Clayton",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "1082",
+    "name": "Central De Witt",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "1093",
+    "name": "Central Decatur",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 7
+  },
+  {
+    "district": "1079",
+    "name": "Central Lee",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 6
+  },
+  {
+    "district": "1095",
+    "name": "Central Lyon",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 6
+  },
+  {
+    "district": "4772",
+    "name": "Central Springs",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 6,
+    "total": 12,
+    "previousPercent": 16
+  },
+  {
+    "district": "1107",
+    "name": "Chariton",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "1116",
+    "name": "Charles City",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 8
+  },
+  {
+    "district": "1134",
+    "name": "Charter Oak-Ute",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "1152",
+    "name": "Cherokee",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "1197",
+    "name": "Clarinda",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "1206",
+    "name": "Clarion-Goldfield-Dows",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "1211",
+    "name": "Clarke",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 4,
+    "previousPercent": 10
+  },
+  {
+    "district": "1215",
+    "name": "Clarksville",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "1218",
+    "name": "Clay Central-Everly",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "2763",
+    "name": "Clayton Ridge",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "1221",
+    "name": "Clear Creek-Amana",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 5
+  },
+  {
+    "district": "1233",
+    "name": "Clear Lake",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "1278",
+    "name": "Clinton",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 4
+  },
+  {
+    "district": "1332",
+    "name": "Colfax-Mingo",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 5,
+    "total": 5,
+    "previousPercent": 3
+  },
+  {
+    "district": "1337",
+    "name": "College Community",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "1350",
+    "name": "Collins-Maxwell",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 4
+  },
+  {
+    "district": "1359",
+    "name": "Colo-Nesco",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "1368",
+    "name": "Columbus",
+    "instructional": 13,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 13,
+    "previousPercent": 10
+  },
+  {
+    "district": "1413",
+    "name": "Coon Rapids-Bayard",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 6
+  },
+  {
+    "district": "1431",
+    "name": "Corning",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 3
+  },
+  {
+    "district": "1476",
+    "name": "Council Bluffs",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "1503",
+    "name": "Creston",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "1576",
+    "name": "Dallas Center-Grimes",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "1602",
+    "name": "Danville",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "1611",
+    "name": "Davenport",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "1619",
+    "name": "Davis County",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "1638",
+    "name": "Decorah",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 7
+  },
+  {
+    "district": "1675",
+    "name": "Delwood",
+    "instructional": 7,
+    "improvement": 2,
+    "vppel": 0,
+    "total": 9,
+    "previousPercent": 9
+  },
+  {
+    "district": "1701",
+    "name": "Denison",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "1719",
+    "name": "Denver",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "1737",
+    "name": "Des Moines",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "1782",
+    "name": "Diagonal",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "1791",
+    "name": "Dike-New Hartford",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "1863",
+    "name": "Dubuque",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "1908",
+    "name": "Dunkerton",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "1926",
+    "name": "Durant",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 11,
+    "total": 19,
+    "previousPercent": 18
+  },
+  {
+    "district": "1944",
+    "name": "Eagle Grove",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "1953",
+    "name": "Earlham",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 0
+  },
+  {
+    "district": "1963",
+    "name": "East Buchanan",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "3582",
+    "name": "East Marshall",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "3978",
+    "name": "East Mills",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 10,
+    "total": 20,
+    "previousPercent": 20
+  },
+  {
+    "district": "6741",
+    "name": "East Sac County",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "1970",
+    "name": "East Union",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 5
+  },
+  {
+    "district": "1972",
+    "name": "Eastern Allamakee",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 6
+  },
+  {
+    "district": "1965",
+    "name": "Easton Valley",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "0657",
+    "name": "Eddyville-Blakesburg-Fremont",
+    "instructional": 12,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 12,
+    "previousPercent": 10
+  },
+  {
+    "district": "1989",
+    "name": "Edgewood-Colesburg",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 6,
+    "previousPercent": 5
+  },
+  {
+    "district": "2007",
+    "name": "Eldora-New Providence",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "2088",
+    "name": "Emmetsburg",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 13
+  },
+  {
+    "district": "2097",
+    "name": "English Valleys",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 4,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "2113",
+    "name": "Essex",
+    "instructional": 9,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 9,
+    "previousPercent": 7
+  },
+  {
+    "district": "2124",
+    "name": "Estherville-Lincoln Central",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "2151",
+    "name": "Exira-Elk Horn-Kimballton",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 3
+  },
+  {
+    "district": "2169",
+    "name": "Fairfield",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "2295",
+    "name": "Forest City",
+    "instructional": 9,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 12,
+    "previousPercent": 12
+  },
+  {
+    "district": "2313",
+    "name": "Fort Dodge",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "2322",
+    "name": "Fort Madison",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 5
+  },
+  {
+    "district": "2369",
+    "name": "Fremont-Mills",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 10,
+    "total": 20,
+    "previousPercent": 20
+  },
+  {
+    "district": "2682",
+    "name": "GMG",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "2376",
+    "name": "Galva-Holstein",
+    "instructional": 9,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "2403",
+    "name": "Garner-Hayfield-Ventura",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 7,
+    "total": 11,
+    "previousPercent": 8
+  },
+  {
+    "district": "2457",
+    "name": "George-Little Rock",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 4,
+    "total": 10,
+    "previousPercent": 16
+  },
+  {
+    "district": "2466",
+    "name": "Gilbert",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "2493",
+    "name": "Gilmore City-Bradgate",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 10
+  },
+  {
+    "district": "2502",
+    "name": "Gladbrook-Reinbeck",
+    "instructional": 9,
+    "improvement": 0,
+    "vppel": 10,
+    "total": 19,
+    "previousPercent": 2
+  },
+  {
+    "district": "2511",
+    "name": "Glenwood",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "2520",
+    "name": "Glidden-Ralston",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "2556",
+    "name": "Graettinger-Terril",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 9,
+    "previousPercent": 5
+  },
+  {
+    "district": "3195",
+    "name": "Greene County",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "2709",
+    "name": "Grinnell-Newburg",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "2718",
+    "name": "Griswold",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "2727",
+    "name": "Grundy Center",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 6
+  },
+  {
+    "district": "2754",
+    "name": "Guthrie Center",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 10
+  },
+  {
+    "district": "2766",
+    "name": "HLV",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 5,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "2772",
+    "name": "Hamburg",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 10,
+    "total": 15,
+    "previousPercent": 2
+  },
+  {
+    "district": "2781",
+    "name": "Hampton-Dumont",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 3,
+    "previousPercent": 3
+  },
+  {
+    "district": "2826",
+    "name": "Harlan",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "2846",
+    "name": "Harris-Lake Park",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "2862",
+    "name": "Hartley-Melvin-Sanborn",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "2977",
+    "name": "Highland",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 4
+  },
+  {
+    "district": "2988",
+    "name": "Hinton",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "3029",
+    "name": "Howard-Winneshiek",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 6,
+    "previousPercent": 6
+  },
+  {
+    "district": "3033",
+    "name": "Hubbard-Radcliffe",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "3042",
+    "name": "Hudson",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 7
+  },
+  {
+    "district": "3060",
+    "name": "Humboldt",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "3168",
+    "name": "IKM-Manning",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "3105",
+    "name": "Independence",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 5
+  },
+  {
+    "district": "3114",
+    "name": "Indianola",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "3119",
+    "name": "Interstate 35",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "3141",
+    "name": "Iowa City",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "3150",
+    "name": "Iowa Falls",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "3154",
+    "name": "Iowa Valley",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 6,
+    "total": 12,
+    "previousPercent": 12
+  },
+  {
+    "district": "3186",
+    "name": "Janesville",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 6
+  },
+  {
+    "district": "3204",
+    "name": "Jesup",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "3231",
+    "name": "Johnston",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "3312",
+    "name": "Keokuk",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "3330",
+    "name": "Keota",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 3
+  },
+  {
+    "district": "3348",
+    "name": "Kingsley-Pierson",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "3375",
+    "name": "Knoxville",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 9
+  },
+  {
+    "district": "3420",
+    "name": "Lake Mills",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 7
+  },
+  {
+    "district": "3465",
+    "name": "Lamoni",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "3537",
+    "name": "Laurens-Marathon",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 5,
+    "total": 9,
+    "previousPercent": 9
+  },
+  {
+    "district": "3555",
+    "name": "Lawton-Bronson",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "3600",
+    "name": "Le Mars",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "3609",
+    "name": "Lenox",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "3645",
+    "name": "Lewis Central",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "3715",
+    "name": "Linn-Mar",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "3744",
+    "name": "Lisbon",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "3798",
+    "name": "Logan-Magnolia",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "3816",
+    "name": "Lone Tree",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 3,
+    "previousPercent": 2
+  },
+  {
+    "district": "3841",
+    "name": "Louisa-Muscatine",
+    "instructional": 9,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "3906",
+    "name": "Lynnville-Sully",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 4,
+    "previousPercent": 6
+  },
+  {
+    "district": "4419",
+    "name": "MFL Mar Mac",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 4,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "3942",
+    "name": "Madrid",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 7
+  },
+  {
+    "district": "4023",
+    "name": "Manson-Northwest Webster",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "4033",
+    "name": "Maple Valley-Anthon Oto",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 5
+  },
+  {
+    "district": "4041",
+    "name": "Maquoketa",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "4043",
+    "name": "Maquoketa Valley",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "4068",
+    "name": "Marcus-Meriden Cleghorn",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "4086",
+    "name": "Marion",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "4104",
+    "name": "Marshalltown",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 4
+  },
+  {
+    "district": "4122",
+    "name": "Martensdale-St Marys",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "4131",
+    "name": "Mason City",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 1
+  },
+  {
+    "district": "4203",
+    "name": "Mediapolis",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 7,
+    "previousPercent": 10
+  },
+  {
+    "district": "4212",
+    "name": "Melcher-Dallas",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "4271",
+    "name": "Mid-Prairie",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 6,
+    "previousPercent": 8
+  },
+  {
+    "district": "4269",
+    "name": "Midland",
+    "instructional": 12,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 12,
+    "previousPercent": 10
+  },
+  {
+    "district": "4356",
+    "name": "Missouri Valley",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "4149",
+    "name": "Moc-Floyd Valley",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "4437",
+    "name": "Montezuma",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 1
+  },
+  {
+    "district": "4446",
+    "name": "Monticello",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "4491",
+    "name": "Moravia",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 3
+  },
+  {
+    "district": "4505",
+    "name": "Mormon Trail",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "4509",
+    "name": "Morning Sun",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "4518",
+    "name": "Moulton-Udell",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "4527",
+    "name": "Mount Ayr",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "4536",
+    "name": "Mount Pleasant",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 5
+  },
+  {
+    "district": "4554",
+    "name": "Mount Vernon",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "4572",
+    "name": "Murray",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "4581",
+    "name": "Muscatine",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "4599",
+    "name": "Nashua-Plainfield",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 5,
+    "total": 11,
+    "previousPercent": 11
+  },
+  {
+    "district": "4617",
+    "name": "Nevada",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "4662",
+    "name": "New Hampton",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "4689",
+    "name": "New London",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 11,
+    "previousPercent": 11
+  },
+  {
+    "district": "4644",
+    "name": "Newell-Fonda",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 14
+  },
+  {
+    "district": "4725",
+    "name": "Newton",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "2673",
+    "name": "Nodaway Valley",
+    "instructional": 11,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 11,
+    "previousPercent": 9
+  },
+  {
+    "district": "0153",
+    "name": "North Butler",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "3691",
+    "name": "North Cedar",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 5,
+    "total": 12,
+    "previousPercent": 10
+  },
+  {
+    "district": "4774",
+    "name": "North Fayette Valley",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 3,
+    "previousPercent": 9
+  },
+  {
+    "district": "0873",
+    "name": "North Iowa",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 4,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "4778",
+    "name": "North Kossuth",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "4777",
+    "name": "North Linn",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "4776",
+    "name": "North Mahaska",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 3,
+    "previousPercent": 3
+  },
+  {
+    "district": "4779",
+    "name": "North Polk",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "4784",
+    "name": "North Scott",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "4785",
+    "name": "North Tama",
+    "instructional": 9,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 9,
+    "previousPercent": 8
+  },
+  {
+    "district": "0333",
+    "name": "North Union",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "4773",
+    "name": "Northeast",
+    "instructional": 9,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 9,
+    "previousPercent": 11
+  },
+  {
+    "district": "4788",
+    "name": "Northwood-Kensett",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 1
+  },
+  {
+    "district": "4797",
+    "name": "Norwalk",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "4860",
+    "name": "Odebolt Arthur Battle Creek Ida Grove",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "4869",
+    "name": "Oelwein",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 3,
+    "previousPercent": 6
+  },
+  {
+    "district": "4878",
+    "name": "Ogden",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 5
+  },
+  {
+    "district": "4890",
+    "name": "Okoboji",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "4905",
+    "name": "Olin",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "4995",
+    "name": "Osage",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 7,
+    "previousPercent": 6
+  },
+  {
+    "district": "5013",
+    "name": "Oskaloosa",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "5049",
+    "name": "Ottumwa",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 6
+  },
+  {
+    "district": "5319",
+    "name": "PCM",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 5
+  },
+  {
+    "district": "5121",
+    "name": "Panorama",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "5139",
+    "name": "Paton-Churdan",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "5163",
+    "name": "Pekin",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 6,
+    "total": 14,
+    "previousPercent": 13
+  },
+  {
+    "district": "5166",
+    "name": "Pella",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "5184",
+    "name": "Perry",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 3,
+    "previousPercent": 3
+  },
+  {
+    "district": "5250",
+    "name": "Pleasant Valley",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "5256",
+    "name": "Pleasantville",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "5283",
+    "name": "Pocahontas Area",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 10,
+    "previousPercent": 8
+  },
+  {
+    "district": "5310",
+    "name": "Postville",
+    "instructional": 17,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 20,
+    "previousPercent": 20
+  },
+  {
+    "district": "5463",
+    "name": "Red Oak",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 9,
+    "previousPercent": 6
+  },
+  {
+    "district": "5486",
+    "name": "Remsen-Union",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "5508",
+    "name": "Riceville",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 5,
+    "total": 15,
+    "previousPercent": 4
+  },
+  {
+    "district": "1975",
+    "name": "River Valley",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 14,
+    "total": 15,
+    "previousPercent": 11
+  },
+  {
+    "district": "4824",
+    "name": "Riverside",
+    "instructional": 9,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 9,
+    "previousPercent": 9
+  },
+  {
+    "district": "5607",
+    "name": "Rock Valley",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "5643",
+    "name": "Roland-Story",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 9,
+    "previousPercent": 9
+  },
+  {
+    "district": "5697",
+    "name": "Rudd-Rockford-Marble Rock",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 9
+  },
+  {
+    "district": "5724",
+    "name": "Ruthven-Ayrshire",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "5805",
+    "name": "Saydel",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "5823",
+    "name": "Schaller-Crestland",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "5832",
+    "name": "Schleswig",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "5877",
+    "name": "Sergeant Bluff-Luton",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "5895",
+    "name": "Seymour",
+    "instructional": 9,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 9,
+    "previousPercent": 9
+  },
+  {
+    "district": "5949",
+    "name": "Sheldon",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "5976",
+    "name": "Shenandoah",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 5,
+    "total": 10,
+    "previousPercent": 16
+  },
+  {
+    "district": "5994",
+    "name": "Sibley-Ocheyedan",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "6003",
+    "name": "Sidney",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 10,
+    "total": 20,
+    "previousPercent": 19
+  },
+  {
+    "district": "6012",
+    "name": "Sigourney",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 4
+  },
+  {
+    "district": "6030",
+    "name": "Sioux Center",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "6048",
+    "name": "Sioux Central",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 6
+  },
+  {
+    "district": "6039",
+    "name": "Sioux City",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "6093",
+    "name": "Solon",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "6091",
+    "name": "South Central Calhoun",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "6095",
+    "name": "South Hamilton",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 6
+  },
+  {
+    "district": "5157",
+    "name": "South O'Brien",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 3,
+    "previousPercent": 9
+  },
+  {
+    "district": "6097",
+    "name": "South Page",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 12
+  },
+  {
+    "district": "6098",
+    "name": "South Tama",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "6100",
+    "name": "South Winneshiek",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 8,
+    "previousPercent": 6
+  },
+  {
+    "district": "6101",
+    "name": "Southeast Polk",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "6096",
+    "name": "Southeast Valley",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 4,
+    "total": 11,
+    "previousPercent": 12
+  },
+  {
+    "district": "6094",
+    "name": "Southeast Warren",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 5
+  },
+  {
+    "district": "6102",
+    "name": "Spencer",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "6120",
+    "name": "Spirit Lake",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "6138",
+    "name": "Springville",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "5751",
+    "name": "St Ansgar",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "6165",
+    "name": "Stanton",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "6175",
+    "name": "Starmont",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "6219",
+    "name": "Storm Lake",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "6246",
+    "name": "Stratford",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "6273",
+    "name": "Sumner-Fredericksburg",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 3,
+    "total": 8,
+    "previousPercent": 10
+  },
+  {
+    "district": "6408",
+    "name": "Tipton",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 5,
+    "total": 10,
+    "previousPercent": 16
+  },
+  {
+    "district": "6453",
+    "name": "Treynor",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "6460",
+    "name": "Tri-Center",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "6462",
+    "name": "Tri-County",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "6471",
+    "name": "Tripoli",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "6509",
+    "name": "Turkey Valley",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "6512",
+    "name": "Twin Cedars",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "6516",
+    "name": "Twin Rivers",
+    "instructional": 4,
+    "improvement": 5,
+    "vppel": 0,
+    "total": 9,
+    "previousPercent": 8
+  },
+  {
+    "district": "6534",
+    "name": "Underwood",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "1935",
+    "name": "Union",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 4,
+    "previousPercent": 7
+  },
+  {
+    "district": "6561",
+    "name": "United",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 1,
+    "previousPercent": 1
+  },
+  {
+    "district": "6579",
+    "name": "Urbandale",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "6592",
+    "name": "Van Buren County",
+    "instructional": 9,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 9,
+    "previousPercent": 9
+  },
+  {
+    "district": "6615",
+    "name": "Van Meter",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 3,
+    "previousPercent": 3
+  },
+  {
+    "district": "6651",
+    "name": "Villisca",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 5,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "6660",
+    "name": "Vinton-Shellsburg",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 3,
+    "previousPercent": 4
+  },
+  {
+    "district": "6700",
+    "name": "Waco",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "6759",
+    "name": "Wapello",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 10
+  },
+  {
+    "district": "6762",
+    "name": "Wapsie Valley",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 10,
+    "previousPercent": 18
+  },
+  {
+    "district": "6768",
+    "name": "Washington",
+    "instructional": 8,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 8,
+    "previousPercent": 8
+  },
+  {
+    "district": "6795",
+    "name": "Waterloo",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "6822",
+    "name": "Waukee",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "6840",
+    "name": "Waverly-Shell Rock",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 7
+  },
+  {
+    "district": "6854",
+    "name": "Wayne",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 3,
+    "previousPercent": 4
+  },
+  {
+    "district": "6867",
+    "name": "Webster City",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 5
+  },
+  {
+    "district": "6921",
+    "name": "West Bend-Mallard",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "6930",
+    "name": "West Branch",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "6937",
+    "name": "West Burlington",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "6943",
+    "name": "West Central",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "6264",
+    "name": "West Central Valley",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "6950",
+    "name": "West Delaware Co",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "6957",
+    "name": "West Des Moines",
+    "instructional": 0,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 0,
+    "previousPercent": 0
+  },
+  {
+    "district": "5922",
+    "name": "West Fork",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 1
+  },
+  {
+    "district": "0819",
+    "name": "West Hancock",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 5,
+    "total": 10,
+    "previousPercent": 10
+  },
+  {
+    "district": "6969",
+    "name": "West Harrison",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "6975",
+    "name": "West Liberty",
+    "instructional": 1,
+    "improvement": 0,
+    "vppel": 1,
+    "total": 2,
+    "previousPercent": 2
+  },
+  {
+    "district": "6983",
+    "name": "West Lyon",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "6985",
+    "name": "West Marshall",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 7
+  },
+  {
+    "district": "6987",
+    "name": "West Monona",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "6990",
+    "name": "West Sioux",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 5
+  },
+  {
+    "district": "6961",
+    "name": "Western Dubuque Co",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "6992",
+    "name": "Westwood",
+    "instructional": 3,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 3,
+    "previousPercent": 5
+  },
+  {
+    "district": "7002",
+    "name": "Whiting",
+    "instructional": 5,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 5,
+    "previousPercent": 5
+  },
+  {
+    "district": "7029",
+    "name": "Williamsburg",
+    "instructional": 6,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 6,
+    "previousPercent": 7
+  },
+  {
+    "district": "7038",
+    "name": "Wilton",
+    "instructional": 7,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 7,
+    "previousPercent": 5
+  },
+  {
+    "district": "7047",
+    "name": "Winfield-Mt Union",
+    "instructional": 10,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 10,
+    "previousPercent": 12
+  },
+  {
+    "district": "7056",
+    "name": "Winterset",
+    "instructional": 4,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "7092",
+    "name": "Woodbine",
+    "instructional": 12,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 14,
+    "previousPercent": 14
+  },
+  {
+    "district": "7098",
+    "name": "Woodbury Central",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 2,
+    "total": 4,
+    "previousPercent": 4
+  },
+  {
+    "district": "7110",
+    "name": "Woodward-Granger",
+    "instructional": 2,
+    "improvement": 0,
+    "vppel": 0,
+    "total": 2,
+    "previousPercent": 1
+  }
+]

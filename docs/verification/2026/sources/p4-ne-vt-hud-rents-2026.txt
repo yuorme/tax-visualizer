@@ -1,0 +1,108 @@
+Title: HUD FY 2026 fair market rents, Vermont
+URL: https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY2026_FMR_Schedule.pdf
+Fetched: 2026-12-03
+SHA-256 of the original: a836c96fc215dc7ab79e7ca984c4cce8d50337e8064f83176d93cfb532bb19a5
+PDF pages: 49-50 of 56
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 49 of 56 ---
+
+FY 2026 Schedule of METROPOLITAN & NON-METROPOLITAN FAIR MARKET RENTS PAGE 49
+UTAH continued
+NONMETROPOLITAN COUNTIES 0 BR 1 BR 2 BR 3 BR 4 BR NONMETROPOLITAN COUNTIES 0 BR 1 BR 2 BR 3 BR 4 BR
+Iron............................ 819 888 1120 1558 1879 Kane............................ 1213 1265 1660 1990 2785
+Millard......................... 821 857 1124 1550 1555 Piute........................... 843 960 1153 1569 1934
+Rich............................ 711 810 973 1299 1632 San Juan........................ 836 872 1144 1372 1626
+Sanpete......................... 863 900 1181 1441 1564 Sevier.......................... 748 945 1085 1440 1547
+Summit.......................... 1771 1887 2185 2958 3492 Uintah.......................... 754 846 1032 1406 1731
+Wasatch......................... 1277 1594 1747 2430 2931 Wayne........................... 711 810 973 1228 1632
+VERMONT
+METROPOLITAN FMR AREAS 0 BR 1 BR 2 BR 3 BR 4 BR Components of FMR AREA within STATE
+Burlington-South Burlington, VT MSA............... 1497 1651 2140 2745 2833 Chittenden County towns of Bolton town, Buels gore,
+Burlington city, Charlotte town, Colchester town, Essex town,
+Essex Junction city, Hinesburg town, Huntington town,
+Jericho town, Milton town, Richmond town, St. George town,
+Shelburne town, South Burlington city, Underhill town,
+Westford town, Williston town, Winooski city
+Franklin County towns of Bakersfield town, Berkshire town,
+Enosburgh town, Fairfax town, Fairfield town, Fletcher town,
+Franklin town, Georgia town, Highgate town, Montgomery town,
+Richford town, St. Albans city, St. Albans town,
+Sheldon town, Swanton town
+Grand Isle County towns of Alburgh town, Grand Isle town,
+Isle La Motte town, North Hero town, South Hero town
+NONMETROPOLITAN COUNTIES 0 BR 1 BR 2 BR 3 BR 4 BR Towns within nonmetropolitan counties
+Addison County, VT................................ 1117 1124 1438 1761 2117 Addison town, Bridport town, Bristol town, Cornwall town,
+Ferrisburgh town, Goshen town, Granville town, Hancock town,
+Leicester town, Lincoln town, Middlebury town, Monkton town,
+New Haven town, Orwell town, Panton town, Ripton town,
+Salisbury town, Shoreham town, Starksboro town,
+Vergennes city, Waltham town, Weybridge town, Whiting town
+Bennington County, VT............................. 1020 1142 1297 1804 2159 Arlington town, Bennington town, Dorset town,
+Glastenbury town, Landgrove town, Manchester town, Peru town,
+Pownal town, Readsboro town, Rupert town, Sandgate town,
+Searsburg town, Shaftsbury town, Stamford town,
+Sunderland town, Winhall town, Woodford town
+Caledonia County, VT.............................. 986 992 1159 1610 1732 Barnet town, Burke town, Danville town, Groton town,
+Hardwick town, Kirby town, Lyndon town, Newark town,
+Peacham town, Ryegate town, St. Johnsbury town,
+Sheffield town, Stannard town, Sutton town, Walden town,
+Waterford town, Wheelock town
+Essex County, VT.................................. 780 919 1007 1400 1640 Averill town, Avery's gore, Bloomfield town, Brighton town,
+Brunswick town, Canaan town, Concord town, East Haven town,
+Ferdinand town, Granby town, Guildhall town, Lemington town,
+Lewis town, Lunenburg town, Maidstone town, Norton town,
+Victory town, Warner's grant, Warren's gore
+
+--- PDF page 50 of 56 ---
+
+FY 2026 Schedule of METROPOLITAN & NON-METROPOLITAN FAIR MARKET RENTS PAGE 50
+VERMONT continued
+NONMETROPOLITAN COUNTIES 0 BR 1 BR 2 BR 3 BR 4 BR Towns within nonmetropolitan counties
+Lamoille County, VT............................... 986 1066 1345 1861 1868 Belvidere town, Cambridge town, Eden town, Elmore town,
+Hyde Park town, Johnson town, Morristown town, Stowe town,
+Waterville town, Wolcott town
+Orange County, VT................................. 1040 1167 1362 1757 1878 Bradford town, Braintree town, Brookfield town, Chelsea town,
+Corinth town, Fairlee town, Newbury town, Orange town,
+Randolph town, Strafford town, Thetford town, Topsham town,
+Tunbridge town, Vershire town, Washington town,
+West Fairlee town, Williamstown town
+Orleans County, VT................................ 940 993 1184 1528 1986 Albany town, Barton town, Brownington town, Charleston town,
+Coventry town, Craftsbury town, Derby town, Glover town,
+Greensboro town, Holland town, Irasburg town, Jay town,
+Lowell town, Morgan town, Newport city, Newport town,
+Troy town, Westfield town, Westmore town
+Rutland County, VT................................ 1019 1026 1345 1638 1987 Benson town, Brandon town, Castleton town, Chittenden town,
+Clarendon town, Danby town, Fair Haven town, Hubbardton town,
+Ira town, Killington town, Mendon town,
+Middletown Springs town, Mount Holly town, Mount Tabor town,
+Pawlet town, Pittsfield town, Pittsford town, Poultney town,
+Proctor town, Rutland city, Rutland town, Shrewsbury town,
+Sudbury town, Tinmouth town, Wallingford town, Wells town,
+West Haven town, West Rutland town
+Washington County, VT............................. 1122 1129 1482 1824 1962 Barre city, Barre town, Berlin town, Cabot town, Calais town,
+Duxbury town, East Montpelier town, Fayston town,
+Marshfield town, Middlesex town, Montpelier city,
+Moretown town, Northfield town, Plainfield town,
+Roxbury town, Waitsfield town, Warren town, Waterbury town,
+Woodbury town, Worcester town
+Windham County, VT................................ 1080 1161 1423 1710 1884 Athens town, Brattleboro town, Brookline town, Dover town,
+Dummerston town, Grafton town, Guilford town, Halifax town,
+Jamaica town, Londonderry town, Marlboro town, Newfane town,
+Putney town, Rockingham town, Somerset town, Stratton town,
+Townshend town, Vernon town, Wardsboro town,
+Westminster town, Whitingham town, Wilmington town,
+Windham town
+Windsor County, VT................................ 1161 1168 1362 1786 1844 Andover town, Baltimore town, Barnard town, Bethel town,
+Bridgewater town, Cavendish town, Chester town,
+Hartford town, Hartland town, Ludlow town, Norwich town,
+Plymouth town, Pomfret town, Reading town, Rochester town,
+Royalton town, Sharon town, Springfield town,
+Stockbridge town, Weathersfield town, Weston town,
+West Windsor town, Windsor town, Woodstock town
+VIRGINIA
+METROPOLITAN FMR AREAS 0 BR 1 BR 2 BR 3 BR 4 BR Counties of FMR AREA within STATE
+Blacksburg-Christiansburg-Radford, VA HMFA........ 910 993 1271 1706 2132 Montgomery, Radford city
+Charlottesville, VA MSA........................... 1421 1602 1824 2218 2731 Albemarle, Fluvanna, Greene, Nelson, Charlottesville city
+Culpeper County, VA HMFA.......................... 1149 1170 1423 1978 2007 Culpeper

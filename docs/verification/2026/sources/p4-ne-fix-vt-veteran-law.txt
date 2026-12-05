@@ -1,0 +1,56 @@
+Title: 32 V.S.A. § 5830g. Vermont veteran tax credit
+URL: https://legislature.vermont.gov/statutes/section/32/151/05830g
+Fetched: 2026-12-02
+SHA-256 of the original: 09d35d94f8182675624393df0daa36ea2ee14868960a0ea7b6c0712fd58603ad
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Print
+
+## The Vermont Statutes Online
+
+The Statutes below now include the actions of the 2026 session of the General Assembly.
+NOTE: The Vermont Statutes Online is an unofficial copy of the Vermont Statutes Annotated that is provided as a convenience.
+
+Statutes› Title 32› Chapter 151› § 5830g
+
+## Title 32 : Taxation and Finance
+
+### Chapter 151 : Income Taxes
+
+#### Subchapter 002 : Taxation of Individuals, Trusts, and Estates
+
+(Cite as: 32 V.S.A. § 5830g)
+
+§ 5830g. Vermont veteran tax credit
+
+(a) A resident individual or part-year resident individual who served in the uniformed services shall be entitled to a refundable credit against the tax imposed by section 5822 of this title for the taxable year.
+
+(b) A taxpayer shall be eligible for the credit under this section provided the taxpayer has a discharge record, or other record of separation from active duty, verifying service in the uniformed services.
+
+(c)(1) If the federal adjusted gross income of the taxpayer is less than or equal to $25,000.00, the amount of tax credit provided under this section shall be $250.00.
+
+(2) If the federal adjusted gross income of the taxpayer is greater than $25,000.00 but less than $30,000.00, the amount of credit shall be $250.00 less $5.00 per $100.00 of federal adjusted gross income exceeding $25,000.00 of federal adjusted gross income.
+
+(3) If the federal adjusted gross income of the taxpayer is $30,000.00 or greater, no amount of credit shall be provided under this section. (Added 2025, No. 71, § 5, eff. Jan. 1, 2025.)
+
+##### Statutes
+
+- Vermont Statutes Online
+- Statutes Search
+- Vermont Statutes at Lexis/Nexis
+
+##### Constitution
+
+- Constitution of the State of Vermont
+
+##### Acts
+
+- Acts & Resolves
+- Acts Affecting VSA Sections
+
+##### Rules
+
+- State Agency Rules at Lexis/Nexis
+- Court Rules at Lexis/Nexis
+- Legislative Committee on Administrative Rules (LCAR)

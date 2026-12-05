@@ -207,3 +207,261 @@ FHWA driving and population-weighted sales are estimates in each state. [Collect
 [sd-property]: ../sources/p414-sd-property-2027.txt
 [sd-codified]: ../sources/p596-sdcl-10-45a.txt
 [sd-act]: ../sources/p596-sd-sb21.txt
+
+## Batch 2 · Iowa, Indiana and North Dakota
+
+The [collector import manifest][imports-batch2] pins 74 SHA-256 digests for three columns, eleven input
+packets, the certified Iowa rate transcription and 59 extracts. The three columns and the Indiana local-income
+packet have separate production hashes for the [PR #600 review][batch2-review]. The other 70 retain the collector
+bytes. The Midwest registry reuses shared IDs, and twelve supplemental extracts support the production
+rules. The frozen P6 inputs resolve their own source records.
+
+### Moved P8b households
+
+The owner and renting family keep the inputs described in batch 1. Gross wages are $101,000 and $104,000,
+respectively. The owner itemizes for all three states' federal comparisons and buys 340.114966 gallons.
+The renter takes the $32,200 federal standard deduction and pays $4,843 federal income tax after CTC.
+FICA adds $7,650 per household. The owner adds $62.581154 in federal fuel tax, and both households have
+zero other employee payroll. The three owner bills use the published aggregate property taxes divided by
+aggregate property values, multiplied by $400,000. [P8b inputs and federal calculation][p8b] · [ACS inputs][acs]
+
+**Iowa owner.** Property costs $400,000 × $3,352,387,000 ÷ $273,154,403,800 = $4,909.145821.
+The $101,000 gross-wage benchmark gives $0.578824 county EMS and $97.367100 school tax using the collector
+rates of 0.000573092807% and 0.096403068862%. The preliminary deduction of $18,000 interest plus property
+rounds to $22,909 for Iowa. Gross state tax on $77,091 at 3.8% rounds from $2,929.458 to $2,929. Deduct the
+$40 credit and add $97.945923 local tax to get $2,986.945923 of preliminary payment. That amount exceeds $1,388
+sales. Subtract it, the mortgage interest and property bill from federal AGI to get $74,103.908255 taxable.
+The federal table uses $74,125, giving $5,800 + 22% × $23,725, rounded to $11,020. Iowa's final taxable income
+of $74,104 gives $2,816 rounded, less $40, or $2,776. Iowa fuel adds $102.034490 at 30¢. The yearly total is
+**$28,005.71**.
+[Iowa rate][ia-rate] · [Iowa exemption credits][ia-exemptions] · [Iowa surtax instructions][ia-surtax]
+
+**Iowa renting family.** Iowa follows federal taxable income of $62,800. The $2,386.40 gross tax rounds to
+$2,386 and is below the alternate tax of ($95,000 − $13,500) × 4.3%. The $80 joint credit and $40 dependent
+credit leave $2,266. There is no EITC at this income. Local tax on $104,000 gross is $0.596017 EMS and
+$100.259192 school tax. Sales at 6.94% add $832.80. The yearly total is **$15,692.66**.
+[Iowa credits and alternate tax][ia-return]
+
+**Indiana owner.** The owner bill is $400,000 × $4,574,359,600 ÷ $596,712,828,900 = $3,066.372552.
+The $2,500 property deduction and $1,000 personal exemption leave $96,500. The 2.95% state tax of $2,846.75
+rounds to $2,847. County tax is $101,000 × 1.730335048486% = $1,747.638399, with zero city tax. The
+$4,594.638399 state and county payment exceeds $1,400 sales. Federal taxable income after payment, property
+and interest is $74,338.989049. The midpoint $74,325 gives $5,800 + 22% × $23,925, rounded to $11,064.
+The weighted fuel rate is (125 × $0.37 + 213 × $0.01 + 27 × $0.38) ÷ 365, giving $54.642032.
+The yearly total is **$27,892.23**. [Indiana return][in-return] · [Indiana county form][in-ct40]
+· [Fuel notice][in-fuel]
+
+**Indiana renting family.** Federal AGI is $95,000. Deduct $3,000 rent and $4,500 exemptions for two adults
+and the qualifying child, leaving $87,500 × 2.95% = $2,581.25, rounded to $2,581. County tax on $104,000 gross
+is $1,799.548450. Sales cost $840 at 7%. The yearly total is **$17,713.55**. [Indiana return][in-return]
+
+**North Dakota owner.** The proxy bill is $400,000 × $611,825,400 ÷ $69,589,272,800 = $3,516.779960.
+Take $1,418 sales for federal SALT because it exceeds $536 of state tax and North Dakota has zero local
+income tax. Federal taxable income is $100,000 − $18,000 − $3,516.779960 − $1,418 = $77,065.220040.
+The $77,075 midpoint gives $5,800 + 22% × $26,675, rounded to $11,669. The projected North Dakota
+resident row uses the same midpoint. Tax is ($77,075 − $49,575) × 1.95% = $536.25, rounded to $536.
+The 23.025¢ fuel rate adds $78.311471. The yearly total is **$24,930.67** including the full proxy bill.
+[2026 ND-1ES][nd-estimated] · [Resident table layout][nd-table]
+· [North Dakota property credit][nd-prc]
+
+**North Dakota renting family.** Federal taxable income of $62,800 falls inside the $82,800 joint zero band.
+The marriage worksheet does not apply. Local tax and direct property tax are both zero. Sales at 7.09% are
+$850.80, giving yearly tax of **$13,343.80**. [2026 ND-1ES][nd-estimated] · [North Dakota sales][nd-sales]
+
+| 2026 yearly tax | IA | IN | ND |
+| --- | ---: | ---: | ---: |
+| NY owner | $28,005.71 | $27,892.23 | $24,930.67 |
+| TX renting family | $15,692.66 | $17,713.55 | $13,343.80 |
+
+The [household goldens][goldens-batch2] pin both elections, preliminary payment, taxable incomes, income score
+including local tax, each ledger line, yearly totals, ranking eligibility and separate health cost.
+
+### Iowa probes and supplements
+
+- A single filer at $16,099/$16,100/$16,101 has taxable income $0/$0/$1. The first whole dollar of tax appears
+  at $16,114 of wages, after $16,113 rounds to zero. The $40 credit keeps net tax at zero until $17,166,
+  when gross tax rounds from $40.508 to $41. A nonsingle filer with one qualifying child receives $80 + $40.
+  At $20,000 single with one child, $4,427 federal EITC × 15% rounds to $664, giving a $596 refund after $68
+  of remaining tax.
+  The $9,000 single reduction and $13,500 alternate exclusion are tested at and one dollar either side.
+  The federal standard deduction already leaves zero taxable income at those cutoffs. Married separate filers
+  who are unclaimed as dependents on other returns must meet both the $9,000 individual and $13,500 combined
+  inclusive limits. [Iowa line 4][ia-line4] The Iowa withholding
+  example calculates ($2,100 − $500) × 26 × 3.8% − $40, divided by 26, or $59.26. [Iowa return][ia-return]
+  · [Withholding example][ia-withholding]
+- The credit supplement supplies the nonrefundable status used by P6c. Removing it triggers the Iowa
+  single-filer coverage gap. The schedule supplement preserves the age-55 test and full qualifying
+  distribution exclusion. With $50,000 wages and $10,000 of federally taxable qualified pension income,
+  age 54 leaves $43,900 taxable and $1,628 after rounding and the ordinary $40 credit. Ages 55 and 56 exclude
+  the pension and owe $1,248 on $33,900. The household contract rejects pension income. The wage-only control
+  at age 55 owes $1,248. Disability and survivor eligibility also remain deferred.
+  [Iowa retirement guidance][ia-retirement]
+- The 99-county packet replays the 324 certified school rates and six EMS levies. The 185 mapped dissolution
+  blocks contain 1,171 people assigned to Nodaway Valley and 82 to Winterset. The engine charges $8.73 in
+  combined modeled local tax at $9,000 gross despite a zero Iowa line-18 base. Iowa computes both surtaxes
+  from line 18, after applicable nonrefundable credits and before EITC. The Basic estimate uses the benchmark
+  effective rates on gross wages and has no school-district or county selector. [Iowa surtax instructions][ia-surtax]
+  · [Iowa certified rates][ia-certified] · [Dissolution crosswalk][ia-crosswalk]
+
+### Indiana probes and supplements
+
+- With zero rent, $999/$1,000/$1,001 of wages leave $0/$0/$1 taxable, all with zero rounded tax.
+  At $1,016 and $1,017, tax rounds to $0 and $1. Eligible rent of $2,999/$3,000/$3,001
+  deducts $2,999/$3,000/$3,000. Owner bills at $2,499/$2,500/$2,501 deduct $2,499/$2,500/$2,500. For a joint
+  couple the ordinary child yields $4,500 exemptions. The newborn yields $6,000. Ages 19 through 23 need
+  student status for the additional amount. Federal EITC of $4,427 gives Indiana $443. The supplement records
+  the final IT-40 income limit of $70,244, which federal 2026 eligibility already enforces. [Indiana return][in-return]
+- Round each of the 92 county liabilities on $74,000 taxable, then weight by population. The statewide
+  benchmark is $1,297.751286 on $75,000 gross, or 1.730335048486%. Boone's annual CT-40 rate of 1.7025%
+  produces $28 on $1,674 taxable. The 1.70% and 1.71% withholding rates prorated for 273 and 92 days
+  would give $29. Hamilton (1.1%), Boone (1.7025%) and Pulaski (2.85%) charge $726, $1,124 and $1,881 on
+  $66,000 taxable. The statewide default gives $1,211.23 on $70,000 gross. Entering Hamilton's nominal
+  rate as a gross override gives $770, $44 above CT-40 after the $1,000 exemption and $3,000 rent deduction.
+  A per-county statutory path
+  would select the January 1 county and apply the CT-40 rate to line 7. [County form][in-ct40]
+  · [Withholding notice][in-withholding] · [Indiana return][in-return]
+- At age 65, IT-40 Schedule 5 pays $100/$50/$40 with one eligible senior or $140/$90/$80 with both eligible
+  through its exclusive $1,000/$3,000/$10,000 boundaries. At 64, or at $10,000 and above, it pays zero.
+  SC-40's separate filing limits are $2,500/$3,500/$5,000, with no other credits. The supplement captures
+  those limits, six months' residence and the 180-day incarceration exclusion. Age 65 is outside the
+  wage contract and the credit stays deferred. Otherwise eligible dependents can claim it, so a 65-year-old
+  single dependent with $900 of income qualifies for $100. [Indiana return][in-return] · [SC-40][in-sc40]
+- Lake County's deferred Worksheets A–D allow up to $300 of paid property tax ($150 separate) below
+  $18,000 modified Indiana AGI ($9,000 separate). Starting at those thresholds the award is the smaller
+  of paid tax and half the remaining headroom to the exclusive $18,600/$9,300 ceiling, rounded to dollars.
+  At $18,300 and a $300 bill that gives $150. A $100 bill limits it to $100. The return cannot also claim the
+  homeowner deduction. The production engine still gives zero for this deferred credit. [Indiana return][in-return]
+- Fuel retains the collector's three rates and the 1¢ inspection fee during the excise suspension. DOR confirmed
+  collection resumed December 5, so the 38¢ rate is sourced to the resumption and the posted fee and excise amounts.
+  [Suspension notice][in-fuel] · [Resumption notice][in-resumption]
+
+### North Dakota probes and supplements
+
+- The published estimated brackets have 0%, 1.95% and 2.5% rates. Single thresholds are $49,575 and $250,400.
+  Head-of-household thresholds are $66,400 and $277,600. Joint thresholds are $82,800 and $304,850.
+  Each supported status is tested below, at and above both transitions. Married separate is present in data
+  at $41,400 and $152,425. The final 2025 resident table uses $50 bands below $100,000. Midpoint calculations
+  reproduce the four printed columns. The engine projects these bands with the 2026 rates. At $49,599/$49,600
+  the projected table gives $0/$1. At $99,999/$100,000/$100,001 it gives $983, using actual taxable income
+  from $100,000 and the published cent-denominated top-bracket base amounts where applicable. Return amounts
+  round to dollars. The final 2026 resident table is pending. [2026 ND-1ES][nd-estimated] · [2025 table][nd-table]
+  · [ND-1 line 20 format][nd-rounding]
+- The joint marriage credit is tested around $82,875 and at the projected $319 cap. At $70,000 per spouse,
+  the single hypothetical bases are $53,900 each. Their individual rounded taxes total $168. The joint
+  $487.50 rounds to $488 and the $320 difference is capped at $319. The projected spouse cutoff is
+  $48,629, and the separate standard-deduction offset is $16,100. Replace the projected threshold,
+  spouse cutoff and cap together once the final worksheet is available. [2025 ND-1 booklet][nd-return]
+- The housing supplement records the primary-residence credit of up to $1,600, the senior/disability
+  assessment credit and renter refund. An approved primary-residence credit takes a pre-relief bill of
+  $1,599/$1,600/$1,601 to $0/$0/$1. The ledger currently retains the full user-entered pre-relief bill.
+  An entered $1 bill with relief already included stays $1. The homestead assessment credit is capped at
+  $9,000 of taxable value through $40,000 of prior-year income, and at $4,500 of taxable value at the
+  50% tier through $70,000. For an eligible renter, 20% × $9,600 rent less 4% × $35,000 income gives the
+  publisher's $520 example. Tests check the age-65 boundary, $70,000 inclusive limit, and $5 minimum and
+  $600 cap. These property benefits are separate from the ND-1 return. [Primary residence credit][nd-prc]
+  · [Homestead and renter guideline][nd-homestead]
+
+### Isolated mutations
+
+The probes run their baseline assertion before changing one input in a copy. Iowa covers the flat rate,
+personal and dependent credits, EITC share, retirement age, and removal of the P6c refundability key.
+Indiana covers the flat rate, personal and first-year exemptions, rent cap, elderly award cutoff, and Boone's
+annual county return liability. North Dakota covers the zero-band start, each positive rate, marriage-credit maximum,
+primary-residence cap and renter-refund maximum. [Batch 2 probes][batch2-tests]
+
+### Review round · state payments on federal Schedule A
+
+The four single-owner whole-dollar probes use zero premiums, spending and miles. They pin both the preliminary
+state/local payment and its federal tax-table effect. Each earlier result fell just below a $50 federal table
+boundary, reducing federal tax by $11.
+
+| State | Wages / interest / property bill | Preliminary price, before local | Federal taxable | Federal tax, old → new |
+| --- | --- | --- | ---: | ---: |
+| IA | $105,000 / $20,921 / $2,000 | $82,079 × 3.8%, rounded, less $40 = $3,079 | $79,000 | $12,087 → $12,098 |
+| IN | $100,000 / $18,674 / $1,500 | $97,500 × 2.95% = $2,876.25 → $2,876 | $75,000 | $11,207 → $11,218 |
+| ND | $100,000 / $23,362 / $2,000 | Midpoint $74,625 minus $49,575, at 1.95% = $488.475 → $488 | $74,150 | $11,020 → $11,031 |
+| ND | $150,000 / $45,553 / $4,000 | Actual $100,447 minus $49,575, at 1.95% = $992.004 → $992 | $97,850 | $16,234 → $16,245 |
+
+The Indiana owner's 1.95% gross override represents Clark's $1,950 on $97,500 taxable. The above-table North
+Dakota sensitivity uses a $1,605 local override to land at the federal boundary. Both other probes set local
+tax to zero. Iowa uses its permitted whole-dollar election, Indiana follows mandatory return rounding, and North
+Dakota follows the resident table and whole-dollar ND-1 return format. [Iowa return][ia-return]
+· [Indiana rounding][in-rounding] · [North Dakota table][nd-table] · [PR #600 review][batch2-review]
+
+| Yearly golden | IA | IN | ND |
+| --- | ---: | ---: | ---: |
+| NY owner | $28,005.62 → $28,005.71 | $27,891.90 → $27,892.23 | $24,930.73 → $24,930.67 |
+| TX renting family | $15,693.06 → $15,692.66 | $17,713.71 → $17,713.55 | $13,343.80 |
+
+Iowa's final tax changes by +$0.086 and −$0.40. Indiana's state tax changes by +$0.25 and −$0.25, and CT-40
+reweighting adds about $0.086 and $0.089 in county tax. The North Dakota owner's resident table removes
+$0.055 of state tax and the renter stays in the zero band. The federal tax amounts and election pairs in
+the six moved households stay the same.
+
+### Review round 2 · deferred college credits
+
+- Indiana Schedule CC-40 gives a single filer with a $200 qualifying gift and $80 of IT-40 line 8 tax
+  `min($200 × 50%, $100, $80) = $80`. The previous data applied 50% to the tax as well and gave $40.
+  If $30 of credits specified in Bulletin 14 apply first, $50 remains and the college credit is $50.
+  The $100 single/separate and $200 joint caps apply to the gift match. Final Schedule IN-ABLE confirms the
+  separate ABLE credit's 20% rate and $500 cap. [CC-40][in-cc40] · [Bulletin 14][in-bulletin14] · [IN-ABLE][in-able]
+- North Dakota's credit is the least of 50% of the gift, 50% of income tax before credits and the $2,500
+  individual cap. A $5,000 qualified gift and $5,000 of pre-credit tax give `min($2,500, $2,500, $2,500) = $2,500`,
+  up from the recorded $2,000. At $6,000 for both inputs, the same cap constrains both $3,000 half amounts.
+  [NDCC §57-38-01.7(1)][nd-credit-law] · [North Dakota credit guidance][nd-school-contribution]
+- Indiana's final booklet p. 26 confirms the under-19 and full-time student under-24 age tests and the full-year
+  foster-child residence requirement. At 11 months the joint household probe gets two $1,000 personal exemptions
+  and the $1,000 dependent exemption. At 12 months it also gets the $1,500 additional exemption, for $4,500 total.
+  Legal guardianship qualifies in law but is absent from the household inputs. At $70,000 of wages with no housing
+  deduction, a single filer with one otherwise eligible dependent pays `round($68,000 × 2.95%) = $2,006` in the
+  engine. A legal guardian who qualifies for the extra $1,500 would pay `round($66,500 × 2.95%) = $1,962`.
+  [2026 IT-40 p. 26][in-exemptions-credits]
+
+The donation credits remain deferred. The six household goldens and federal rounding probes keep their round-one
+values. [Round-two review][batch2-review-r2]
+
+### Scope and estimates
+
+The wage households have complete ledgers. Iowa's district and EMS gross-wage proxies, Indiana's county proxy
+and North Dakota's pre-relief property bills can differ materially from filed returns. Iowa retirement
+income and Indiana's unified elderly credit remain outside the household engine. Iowa's 2025 low-income
+rules and EITC, and North Dakota's indexed marriage worksheet inputs, retain their carry-forward or derived
+evidence. The states' dependent-care and other narrow-population entries remain available for later modeling.
+The IRS spending, ACS housing, FHWA driving and population-weighted local defaults retain their collector
+estimates. [Collector evidence][collector-note]
+
+[imports-batch2]: ../../../../tests/us/p414-midwest/imports-batch2.json
+[goldens-batch2]: ../../../../tests/us/p414-midwest/golden-batch2.json
+[batch2-tests]: ../../../../tests/us/p414-midwest/batch2.test.ts
+[ia-rate]: ../sources/p4-mw-ia-rate.txt
+[ia-exemptions]: ../sources/p4-mw-ia-credit-law.txt
+[ia-return]: ../sources/p4-mw-ia-book.txt
+[ia-withholding]: ../sources/p4-mw-ia-withholding.txt
+[ia-surtax]: ../sources/p4-mw-ia-local-instructions.txt
+[ia-retirement]: ../sources/p414-ia-retirement.txt
+[ia-certified]: ../sources/p4-mw-r1-ia-certified-schools.txt
+[ia-crosswalk]: ../sources/p4-mw-r1-ia-boundary-crosswalk.txt
+[in-return]: ../sources/p414-in-2026-return.txt
+[in-ct40]: ../sources/p414-in-ct40.txt
+[in-sc40]: ../sources/p414-in-sc40.txt
+[in-withholding]: ../sources/p4-mw-in-withholding.txt
+[in-fuel]: ../sources/p4-mw-in-gas-notice.txt
+[nd-estimated]: ../sources/p4-mw-nd-estimated.txt
+[nd-return]: ../sources/p4-mw-nd-book.txt
+[nd-sales]: ../sources/p4-mw-nd-sales.txt
+[nd-prc]: ../sources/p414-nd-primary-residence.txt
+[nd-homestead]: ../sources/p414-nd-homestead.txt
+
+[batch2-review]: https://github.com/yuorme/tax-visualizer/pull/600#issuecomment-7432804472
+[ia-line4]: ../sources/p600-ia-taxable-income.txt
+[in-resumption]: ../sources/p600-in-gas-resumption.txt
+[in-rounding]: ../sources/p600-in-return-rounding.txt
+[nd-table]: ../sources/p600-nd-resident-table.txt
+[nd-rounding]: ../sources/p600-nd-return-rounding.txt
+[batch2-review-r2]: https://github.com/yuorme/tax-visualizer/pull/600#issuecomment-7434270480
+[in-cc40]: ../sources/p600-r2-in-cc40.txt
+[in-bulletin14]: ../sources/p600-r2-in-college-credit-bulletin.txt
+[in-able]: ../sources/p600-r2-in-able.txt
+[in-exemptions-credits]: ../sources/p600-r2-in-resident-exemptions-credits.txt
+[nd-credit-law]: ../sources/p4-mw-r1-nd-personal-law.txt
+[nd-school-contribution]: ../sources/p600-r2-nd-school-contribution.txt

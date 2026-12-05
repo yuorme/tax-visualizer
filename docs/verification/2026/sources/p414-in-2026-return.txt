@@ -1,0 +1,1887 @@
+Title: 2026 Indiana IT-40 resident instructions
+URL: https://forms.in.gov/Download.aspx?id=17336
+Fetched: 2026-12-04
+SHA-256 of the original: dc24c64d7f104f616dcb6db72ca04f9c14a45da4b8fd2867810bad52e2a91a12
+Publication date modified: 2026-10-26
+PDF pages: 16-24,28-32,51-55 of 56
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 16 of 56 ---
+
+IT-40 Booklet 2026Page 16
+Even though certain modifications may not apply to activities during
+the current taxable year, you may be required to report a modification
+when you have income against which to realize the modification. Use
+the modification code for the year in which the modification was
+actually accrued.
+Schedule 2: Deductions
+Line 1 – Renter’s Deduction
+You may be able to take the renter’s deduction if:
+• You paid rent on your principal place of residence, and
+• You rented a place that was subject to Indiana property tax.
+Your “principal place of residence” is the place where you have your
+true, fixed, permanent home and where you intend to return after
+being absent.
+If you rented a manufactured home or paid rent for your
+manufactured home lot, you may claim the renter’s deduction if the
+above requirements are met. Rent paid for summer homes or vacation
+homes is not deductible.
+You cannot claim the renter’s deduction if the rental property was not
+subject to Indiana property tax. Examples of this type of property are:
+• Government owned housing,
+• Property owned by a nonprofit organization,
+• Student housing,
+• Property owned by a cooperative association, and
+• Property located outside of Indiana.
+How do I report my deduction? First, complete the information area
+by entering:
+• The address where rented if it’s different from the address on the
+front of the return (leave blank if it is not different),
+• The landlord’s name and address,
+• The total amount of rent paid, and
+• The number of months you lived there.
+If you moved during the year or had more than one landlord, you
+must list the same information for each place that you rented. Include
+additional pages if necessary.
+How much rent can I deduct? You can deduct up to $3,000 ($1,500 if
+married filing separately) or the amount of rent paid, whichever is less.
+Example. Emily paid $4,800 in rent on her principal place of
+residence. She will claim a $3,000 renter’s deduction.
+Example. Bill paid $400 rent for his first apartment. He moved to
+another location during the year and paid $2,800 rent for the rest of
+the year. His deduction will be limited to $3,000, even though he paid
+$3,200 altogether.
+Important. Keep copies of your rental receipts, landlord identifying
+information, and lease agreements as DOR can require you to provide
+this information.
+For more information about this deduction, see Income Tax
+Information Bulletin #38 at www.in.gov/dor/files/reference/ib38.pdf.
+Line 2 – Homeowner’s Residential Property Tax
+Deduction
+You may be able to take a deduction of up to $2,500 ($1,250 if married
+filing separately) of the Indiana property taxes (residential real estate
+taxes) paid on your principal place of residence. Your “principal place
+of residence” is the place where you have your true, fixed home and
+where you intend to return after being absent.
+Note. Property tax paid for summer homes or vacation homes is not
+deductible.
+Important. You cannot claim this deduction for property tax paid in
+2026 if you are claiming the Lake County residential income tax credit
+on Schedule 5, line 7.
+How do I claim my deduction? Complete the information area on
+Schedule 2, line 2. Enter the address of your principal residence
+where the Indiana property tax was paid if it is different from
+the address on the front of the return. If you had more than one
+principal residence during the year, and you paid Indiana property
+tax on both residences, list the additional residence on a separate
+piece of paper.
+Example. Jamie and Ella each owned their own home; they married
+in 2026. They sold both of their homes during the year and began
+renting. They are eligible to claim a property tax deduction on the
+combined property taxes paid on both homes if they are filing a joint
+return (limited to $2,500 altogether).
+• Enter the number of months you lived there. If you claim more
+than one residence, enter the number of months lived at the other
+residence(s) on a separate sheet of paper.
+• Enter the amount of Indiana property tax paid. If you lived in
+more than one residence during the year, enter the combined
+amount of Indiana property tax paid on all principal residences.
+• Enter the smaller of $2,500 ($1,250 if married filing separately) or
+the amount of Indiana property tax paid.
+No double benefit allowed. If any portion of property taxes paid
+on your principal residence was deducted as an expense on federal
+Schedule C, E, or F, then do not deduct that amount on this line.
+Example. Jean paid $1,200 in Indiana property tax on her home.
+She used one room of her home for her business, and deducted $200
+Indiana property tax as an expense on her federal Schedule C. Jean
+is allowed a deduction of $1,000 ($1,200 minus the $200 deduction
+already taken on federal Schedule C).
+How do I find out how much I paid in Indiana property tax
+on my principal residence? Indiana counties send statements to
+homeowners showing how much property tax is due on their property.
+Add together the 2026 spring and fall installments, if you paid both of
+them. If you received just one installment statement this year for your
+2026 property taxes, use the amount paid for that installment.
+Sometimes mortgage companies pay the Indiana property tax from an
+escrow account. If your mortgage company pays it, they should send
+Schedule 2: Deductions
+
+--- PDF page 17 of 56 ---
+
+IT-40 Booklet 2026Page 17
+you a Form 1098 (or its equivalent) showing the amount of property
+tax paid. If you cannot locate the information, contact your local
+county treasurer’s office or your mortgage company.
+Important. You must keep copies of proof that you paid your Indiana
+property tax as DOR can require you to provide this information. This
+could include the Form 1098, the property tax statement from your
+local assessor’s office, cancelled checks, etc.
+Line 3 – State Tax Refund Reported on Federal Return
+If you entered a state tax refund amount on federal Schedule 1, line 1,
+then enter that amount here.
+Line 4 – Interest on U.S. Government Obligations
+Deduction
+If the amount on line 1 of Form IT-40 includes interest income, you
+may be able to take a deduction. If any part of your interest income
+included on line 1 is from a direct obligation of the U.S. government,
+you can deduct this amount.
+Examples of U.S. government obligations include U.S. savings bonds,
+U.S. Treasury bills and U.S. government certificates. This interest is
+usually reported on federal Schedule B.
+Interest income reported from a trust, estate, partnership, or S
+corporation that is from U.S. government obligations should also be
+deducted on this line.
+Note. When certain U.S. savings bonds are redeemed to pay expenses
+for higher education, the interest may be excluded from federal AGI.
+Therefore, do not enter any interest from U.S. savings bonds that is
+shown on your federal Schedule B, line 3 (because it has already been
+excluded from income).
+For more information about this deduction see Income Tax
+Information Bulletin #19 at www.in.gov/dor/files/reference/ib19.pdf.
+Lines 5 and 6 – Taxable Social Security and/or
+Railroad Retirement Benefits Deduction
+Indiana does not tax Social Security income or the railroad retirement
+benefits that are issued by the U.S. Railroad Retirement Board.
+To figure your deduction:
+• Enter the amount from federal Form 1040/1040-SR, line 6b, on
+Indiana’s Schedule 2, line 5.
+• If you have included railroad retirement benefits that are issued
+by the U.S. Railroad Retirement Board on line 5b of your federal
+Form 1040/1040-SR, then enter that amount on Indiana’s
+Schedule 2, line 6.
+Important. Do not enter any other types of pension or retirement
+income on these lines.
+Note. See the Railroad Unemployment and Sickness Benefits deduction
+instructions on page 22 if you have received unemployment and/or
+sickness benefits from the Railroad Retirement Board.
+A Word About the Three Military Income Deductions
+Military income recipients may be eligible to claim one or more of the
+three deductions based on the type of income/benefits they get.
+1. Military Service Deduction (including the National Guard
+and reserve component of the armed forces)
+Individuals with military pay from active duty in the armed forces
+may be eligible to deduct that income. See the Military Service
+Deduction below to find out if you qualify for this deduction.
+2. Military Retirement Income and/or Survivor’s Benefits
+Deduction
+Individuals with military retirement income and/or survivor’s
+benefits may be eligible to deduct those benefits. See the
+Military Retirement Income and/or Survivor’s Benefits Deduction
+information on page 21 to see if you qualify.
+3. National Guard and Reserve Component Members
+Deduction
+This deduction is available for qualified military income received as
+a member of the Indiana National Guard or an armed forces reserve
+component. See the National Guard and Reserve Component Members
+Deduction on page 22 to see if you qualify for this deduction.
+Line 7 – Military Service Deduction (active duty armed
+forces members only)
+Note. National Guard and armed forces reserves members will not
+report the deduction for their income on this line. See the instructions
+for Line 11, National Guard and Reserve Component Members
+Deduction on page 22.
+Important. The military service deduction and the military retirement
+income and/or survivor’s benefits deduction are reported in two
+different places.
+• You (and/or your spouse, if married filing jointly and both qualify)
+will report your active military service income deduction here.
+• You (and/or your spouse, if married filing jointly and both
+qualify) will report your military retirement income and/or
+survivor’s benefits deduction on Schedule 2 under line 11, Other
+Deductions. See the instructions for Military Retirement Income
+and Survivor’s Benefits Deduction on page 21.
+The income on line 1 of Form IT-40 may include military pay from
+active duty in the armed forces (reserve). If it does, you may be eligible
+to take this deduction.
+Beginning in 2024, this deduction is for the full amount of military
+pay included in your federal AGI.
+Beginning in 2025, members of the U.S. Space Force, the U.S. Public
+Health Service Commissioned Corps, and the National Oceanic and
+Atmospheric Administration Commissioned Officer Corps are eligible
+for the Military Service Deduction.
+Example 1. Louis earned $25,000 from active service in the Army.
+Brooklynn, his wife, earned $2,640 from the Indiana National Guard.
+Louis is eligible for a $25,000 deduction; Brooklynn is not eligible to
+claim the deduction on this line. However, Brooklynn can claim a
+$2,640 deduction using Code 621 on Line 11.
+Schedule 2: Deductions Continued
+
+--- PDF page 18 of 56 ---
+
+IT-40 Booklet 2026Page 18
+Military income earned while in a combat zone is not taxable on your
+federal or state income tax returns. Since Indiana is not taxing this
+income, your combat zone income is not eligible for a deduction.
+Example 2. Jim was on active duty the first month of the year. He was
+stationed in a combat zone the rest of the year. His military W-2 form
+shows the first month’s regular military wage income of $1,250 in Box
+1. Only $1,250 of his income is taxed on his federal (and Indiana) tax
+returns. Jim should claim a $1,250 military deduction.
+Important. You must include your military W-2 form(s) if you are
+claiming this deduction.
+For more information about this deduction see Income Tax
+Information Bulletin #27 at www.in.gov/dor/files/reference/ib27.pdf.
+Line 8 – Private School/Homeschool Deduction
+You may be eligible for a deduction based on education expenditures
+paid for each dependent child who is enrolled in a private school or is
+homeschooled.
+Dependent Child Qualifications
+• Your dependent child must be eligible to receive a free elementary
+or high school education (K through 12 range) in an Indiana
+school corporation;
+• You must be eligible to claim the child as a dependent on your
+federal tax return; and
+• The child must be your natural or adopted child or, if not, you
+must have been awarded custody of the child in a court proceeding
+making you the court appointed guardian or custodian of the child.
+Education expenditure. This refers to any expenditures made in
+connection with enrollment, attendance, or participation of your
+dependent child in a private elementary or high school education
+program. The term includes tuition, fees, computer software,
+textbooks, workbooks, curricula, school supplies (other than personal
+computers), and other written materials used primarily for academic
+instruction or for academic tutoring, or both. The term does not
+include the delivery of instructional service in a home setting to your
+dependent child who is enrolled in a school corporation or a charter
+school. This term also does not include educational expenditures that
+are reimbursed, such as by a scholarship or grant.
+A “private elementary or high school education program” means
+attendance at a nonpublic school (including a private school, a
+parochial school, or a homeschool) in Indiana that satisfies a child’s
+obligation for compulsory attendance at a school.
+The obligation for “compulsory attendance” means a child must be in
+attendance in a school (public and/or private) for a minimum of 180
+days in a calendar year.
+Note. No deduction will be available based on a child who is enrolled
+in school for a period of less than 180 days in a calendar year.
+Figure your deduction. If you made an unreimbursed education
+expenditure during the year your deduction is:
+• $1,000; multiplied by
+• The number of qualified dependent children for whom you made
+education expenditures.
+Example. Greg and Constance have three children ages 7, 9 and 11.
+The two oldest children attend a private school. The youngest child
+attends the neighborhood public school. The parents purchased
+schoolbooks for all three children. They will be eligible for a $2,000
+deduction (the youngest does not qualify as he attends a public
+school).
+Note. A qualifying child may be claimed for this deduction only
+once per year. For example, if a husband and wife are married and
+filing separately, whichever parent is eligible to claim the child as a
+dependent for exemption purposes is eligible to claim this deduction.
+For more information about this deduction, see Income Tax
+Information Bulletin #107 at www.in.gov/dor/files/reference/ib107.pdf.
+Line 9 – Indiana Net Operating Loss Deduction
+You may take a deduction for any Indiana net operating losses
+allowable. (This will be a net operating loss deduction from an earlier
+year(s) carried forward to 2026).
+Complete Schedule IT-40NOL to determine the amount available to
+be deducted this year. Remember to enter the amount you are eligible
+to deduct as a positive figure.
+Note. It is possible to have an Indiana NOL without also having a federal
+NOL. See the instructions for IT-40NOL beginning on page 48. For
+years prior to 2026, the modifications required to compute an Indiana
+NOL may have changed after publication of the IT-40NOL for the prior
+year. See the instructions for a list of modifications required for each year
+and, if necessary, revise the IT-40NOL for changes in modifications.
+In most cases, you will need to complete federal Form 172 (2024 and
+later) or Form 1045 (2023 and earlier) in order to determine your federal
+net operating loss. You may be asked to provide a copy of the applicable
+federal form or such other calculations necessary to determine your
+federal and Indiana net operating loss. If you have federal standard
+deductions or itemized deductions that increase your net operating loss,
+complete a pro forma copy of the form that excluded those deductions.
+Include a completed Indiana Schedule IT-40NOL when claiming this
+deduction. Failure to include Schedule IT-40NOLs from the years from
+which you are carrying forward a net operating loss will result in an
+initial disallowance of all or part of your net operating loss deduction.
+Keep a copy of the federal Form 1040/1040-SR from the loss year with
+your records as DOR can require you to provide this information at a
+later date.
+Line 10 – Nontaxable Portion of Unemployment
+Compensation
+You may be eligible for a deduction if you reported unemployment
+compensation on your federal income tax return. Complete the
+worksheet on page 19 to see if you are eligible. Remember to include
+your 1099G(s) if you claim the deduction.
+Schedule 2: Deductions Continued
+
+--- PDF page 19 of 56 ---
+
+IT-40 Booklet 2026Page 19
+Important. Do not include any unemployment compensation issued
+by the U.S. Railroad Retirement Board on line 1 of the worksheet.
+Instead, see the instructions for the Railroad Unemployment and
+Sickness Benefits Deduction on page 22 for more information.
+Line 11 – Other Deductions
+Each of the following deductions has been assigned a 3-digit code
+number. When claiming the deduction on Schedule 2 under line 11,
+enter the name of the deduction, the 3-digit code number, and the
+amount claimed.
+Auto Loan Interest Deduction 648
+If you claimed a deduction for qualified passenger vehicle loan interest
+for federal purposes, you can claim a deduction in the amount that was
+claimed as a deduction for federal purposes. This deduction applies
+regardless of whether the vehicle is registered or located in Indiana. The
+deduction is the amount on Form 1040 Schedule 1-A, line 36. If you
+are not required to file a federal tax return, complete a pro forma Form
+1040 and Schedule 1-A to determine the amount of the deduction.
+For additional information, see Income Tax Information Bulletin #128
+at www.in.gov/dor/files/reference/ib128.pdf.
+Career Scholarship Account Deduction 642
+If you received a distribution from a career scholarship account and
+that distribution is included in your federal AGI, you are entitled to a
+deduction for the portion of the distribution included in your federal
+AGI.
+Note. Do not claim this deduction if the distribution was not included
+in your federal AGI.
+Civil Service Annuity Deduction 601
+The income on line 1 of Form IT-40 may include federal civil service
+annuity income. If it does, you may be eligible to take a deduction if
+you were at least 62 years of age by the end of the tax year and/or a
+surviving spouse of a civil service annuitant.
+For each civil service annuitant, the deduction is limited to:
+• The lesser of the amount of taxable civil service annuity income
+included in federal AGI or $16,000,
+• Less all amounts of Social Security income and tier 1 and tier 2
+Railroad Retirement income (issued by the Railroad Retirement
+Board) received by the civil service annuitant.
+Example. The taxable amount of your civil service annuity is $6,000.
+You received $1,200 in Social Security income. You are age 67.
+Here is how to figure your deduction.
+Lesser of the taxable amount of the annuity or $16,000.............. $6,000
+Total of Social Security/tier 1 & tier 2 Railroad
+Retirement income ..........................................................................- $1,200
+Allowable deduction ....................................................................... $4,800
+If you receive a civil service annuity both for yourself and as a
+surviving spouse, the combined deduction cannot exceed $16,000.
+Example. Matthew and Claire, both age 68, file a joint federal and
+state income tax return. They each receive a civil service annuity and
+Social Security income.
+Matthew’s taxable civil service annuity is $13,700; he also received
+$17,500 in Social Security income. Since the Social Security income
+he received is greater than the taxable amount of his annuity, he is not
+eligible for a deduction.
+Claire’s taxable civil service annuity is $21,900; she also received
+$6,300 in Social Security income.
+Here is how to figure Claire’s deduction.
+Lesser of the taxable amount of the annuity or $16,000............. $16,000
+Claire’s Social Security income ......................................................- $6,300
+Allowable deduction ....................................................................... $9,700
+Surviving Spouse
+A surviving spouse may be eligible to claim this deduction. There is no
+age requirement for the surviving spouse.
+To figure the deduction, begin with the taxable amount of civil service
+annuity income or $16,000, whichever is less. Subtract from that
+Schedule 2: Deductions Continued
+Unemployment Compensation Worksheet
+Note: If you were married but filing separately, and you lived with your spouse at any time during the year, enter zero on line 3 of the worksheet.
+However, if you were married but filing separately, and lived apart from your spouse the entire year, enter $12,000 on line 3.
+1. Unemployment compensation included on IT-40, line 1 (do not include any unemployment
+compensation issued by the Railroad Retirement Board - see instructions) ............................................... 1
+2. Federal adjusted gross income from federal Form 1040, line 11 ................................................................ 2
+3. Enter $12,000 if single, or $18,000 if married filing a joint return ................................................................ 3
+4. Subtract line 3 from line 2. If zero or less, enter zero .................................................................................. 4
+5. Enter one-half of the amount on line 4 (divide line 4 by the number 2) ....................................................... 5
+6. Taxable unemployment compensation for Indiana purposes: enter the amount from either line 1
+or line 5, whichever is smaller ..................................................................................................................... 6
+7. Subtract line 6 from line 1. Carry this amount to Schedule 2, line 10.......................................................... 7
+
+--- PDF page 20 of 56 ---
+
+IT-40 Booklet 2026Page 20
+amount any Social Security income and tier 1 and tier 2 Railroad
+Retirement income (issued by the Railroad Retirement Board) the
+surviving spouse received.
+Example. Marie is a surviving spouse. The taxable amount of her civil
+service annuity is $14,500, and she received $1,200 in Social Security
+income.
+Here is how to figure Marie’s deduction.
+Lesser of the taxable amount of the annuity or $16,000............. $14,500
+Marie’s Social Security income ......................................................- $1,200
+Allowable deduction ...................................................................... $13,300
+You must keep Form CSA 1099-R with your records as DOR can
+require you to provide it at a later date.
+For more information about this deduction see Income Tax
+Information Bulletin #6 at www.in.gov/dor/files/reference/ib06.pdf.
+Enter code 601 on Schedule 2 under line 11 if claiming this deduction.
+COVID-related Employee Retention Credit Disallowed
+Expenses Deduction 634
+If you had a deduction that was disallowed for federal purposes
+because an employer claimed a federal COVID-related employee
+retention credit, deduct the amount that was:
+• Disallowed for federal purposes, and
+• That otherwise would have been allowable in determining Indiana
+AGI.
+Do not deduct any amounts for amounts disallowed for non-COVID
+related employee retention credits such as disaster-related employee
+retention credits. Report this deduction only if your federal deduction
+was disallowed and/or required to be added to your federal AGI in
+2025 or later. If you have amounts that can be deducted from your
+Indiana AGI for 2020, 2023 or 2024, or have amounts that are reflected
+on a Schedule IN K-1 reporting Code 147, use Code 147 instead of
+Code 634.
+Disability Retirement Deduction 602
+To take this deduction you must have been:
+• Permanently and totally disabled at the time of retirement,
+• Retired on disability before the end of the tax year, and
+• Received disability retirement income during the tax year.
+If you meet these qualifications, you must complete Schedule IT-2440
+and have it signed by your doctor to claim this deduction. You must
+keep the completed Schedule IT-2440 with your records as DOR can
+require you to provide it at a later date.
+For more information about this deduction see Income Tax
+Information Bulletin #70 at www.in.gov/dor/files/reference/ib70.pdf
+and Schedule IT-2440 at www.in.gov/dor/tax-forms/individual/current.
+This deduction is limited to a maximum of $5,200 per qualifying
+individual.
+Note. Social Security disability income does not qualify for this
+deduction because Indiana does not tax this income.
+Enter code 602 on Schedule 2 under line 11 if claiming this deduction.
+Employer Student Loan Payment Interest
+Deduction 637
+If you are required to add back employer-paid student loan payment
+using Code 148, you are permitted to deduct the amount of student
+loan interest that:
+• Was paid by your employer, and
+• You would have been permitted to deduct if federal law did not
+disallow that deduction.
+Complete Worksheet 4-1 provided in IRS Publication 970 to
+determine the amount (if any) of additional interest allowable for
+Indiana purposes, but not in excess of $2,500 total. When completing
+Worksheet 4-1, do not add back amounts required to be added to
+Indiana AGI using Code 148. This deduction cannot exceed the
+amount you are required to add back using Code 148.
+Enterprise Zone Employee Deduction 603
+Certain areas within Indiana have been designated as enterprise zones.
+Enterprise zones are established to encourage investment and job
+growth in distressed urban areas.
+Enterprise zones have been established in areas of certain cities/
+locations. Visit www.aiez.org to look up contact information for a
+particular enterprise zone.
+Your employer will provide Form IT-40QEC to you if you are eligible
+to claim this deduction. The amount of the deduction is one-half of
+the earned income shown on Form IT-40QEC or $7,500, whichever is
+less. If you and your spouse both have received Form IT-40QEC, you
+may each take this deduction for a combined maximum of $15,000
+(no more than $7,500 per qualifying person).
+Enter code 603 on Schedule 2 under line 11 if claiming this deduction.
+Government or Civic Group Capital Contribution
+Deduction 633
+A deduction is available for certain capital contributions made by a
+government or civic group. Deduct any eligible contributions as listed
+on a Schedule K-1 you received from an S corporation, or from an
+estate or trust that owns a portion of an S corporation AND through
+which you are receiving a distribution. You must keep a copy of the
+Schedule K-1(s) with your records as DOR can require you to provide
+it at a later date.
+Enter code 633 on Schedule 2 under line 11 if claiming this deduction.
+Health Care Sharing Ministry Deduction 643
+If you paid an amount for membership in a health sharing ministry, as
+defined by Indiana Code (IC) 27-1-2.1-1, you may claim a deduction
+for the amount paid for membership in a health sharing ministry.
+Deduct only the amounts paid for membership. Do not use this code
+to deduct amounts for unreimbursed health care expenses.
+Schedule 2: Deductions Continued
+
+--- PDF page 21 of 56 ---
+
+IT-40 Booklet 2026Page 21
+Human Services Deduction 605
+The human services deduction is intended to eliminate any Individual
+Income Tax imposed on Medicaid recipients who are living in a:
+• Hospital,
+• Skilled nursing facility,
+• Intermediate care facility,
+• Licensed county home,
+• Licensed boarding or residential home, or
+• Certified Christian Science facility.*
+The goal of the human services tax deduction is to reduce the affected
+individual’s AGIT liability to zero (0).
+*An eligible Christian Science facility must be listed with and certified
+by the Commission for Accreditation of Christian Science Nursing
+Organizations/Facilities, Inc.
+Generally, the deduction should not be used in conjunction with most
+tax credits in order to create a refund. If you are a Medicaid recipient
+and live in one of the facilities listed above, to determine whether you
+are eligible for the deduction you must first prepare your tax return
+without claiming a human services deduction. Generally, if a refund
+is due, you are not eligible for a deduction. File your return without
+claiming the deduction and a refund will be issued. However, if an
+amount is due, you are eligible to use a deduction.
+Enter code 605 on Schedule 2 under line 11 if claiming this deduction.
+Indiana Education Scholarship Account Deduction 635
+A deduction is available if you received an annual grant amount
+distributed to your Indiana education scholarship account that is used
+to pay for qualified expenses. See IC 20-51.4-2-9 for a list of qualified
+expenses. Do not deduct any grants that are not included in your
+federal gross income. Also, if the grant is used to pay for items other
+than qualified expenses, do not deduct the amount of those payments.
+Indiana Enrichment Scholarship Account Deduction 638
+This deduction has been repealed.
+Indiana Lottery Winnings Annuity Deduction 629
+You may be eligible to deduct annuity payments received from a
+winning Hoosier Lottery ticket for a lottery held prior to July 1, 2002.
+This deduction applies only to prizes won from the Hoosier Lottery
+Commission; proceeds from other state lotteries or from other
+gambling sources, such as casinos, are not deductible. In addition,
+proceeds from winning Hoosier Lottery tickets for lotteries held after
+June 30, 2002, are not deductible.
+Example. Jennifer won $2 million playing the Hoosier Lottery with
+a ticket purchased in June of 2002. She elected to receive annual
+installment payments of $100,000. Since Jennifer reported her
+$100,000 annuity payment on her federal tax return this year, she is
+eligible to claim a $100,000 deduction.
+Note. Individuals or entities that have purchased Hoosier Lottery
+prizes from a winning ticket holder for valuable consideration are not
+eligible for this deduction.
+Enter code 629 on Schedule 2 under line 11 if claiming this deduction.
+Indiana-only Tax-exempt Bonds Deduction 636
+If you had interest from a bond issued by or in the name of certain Indiana
+government subdivisions or entities or amounts received upon redemption
+or maturity of the bond, deduct any interest or other income included in
+federal gross income. Do not deduct any bond interest that is excluded
+from federal gross income. In addition, if you sell the bond, do not deduct
+any amounts for which the bond is sold in excess of your purchase price.
+See IC 6-8-5-1 for further information regarding the deduction.
+Indiana Partnership Long-Term Care Policy Premiums
+Deduction 608
+You may take a deduction for the amount of premiums paid for
+Indiana partnership long-term care insurance. If you are a married
+individual filing separately, you may not claim a deduction for
+amounts paid by or on behalf of your spouse.
+Important. The Indiana partnership policy will have the following box
+of information on the outline of coverage, the application, or on the
+front page of the policy.
+This policy qualifies under the Indiana Long-Term Care program for
+Medicaid Asset Protection. This policy may provide benefits in excess of
+the asset protection provided in the Indiana Long-Term Care program.
+If the information shown in the box above is not located in a box on
+your policy, you do not have a qualifying policy, and are not eligible
+to take this deduction. The deduction is the amount of premiums paid
+during the year on the policy for the taxpayer and/or spouse.
+No double benefit allowed. Certain self-employed individuals will
+claim these premiums as a deduction on federal Form 1040/1040-SR.
+The Indiana deduction will be the actual amount of these premiums
+paid, minus any amount of these already reported on federal Form
+1040/1040-SR.
+More information about this program is available at www.in.gov/iltcp.
+Important. Keep a copy of the premium statements as DOR can
+require you to provide this information. Enter code 608 on Schedule 2
+under line 11 if claiming this deduction.
+Infrastructure Fund Gift Deduction 631
+A deduction is available for certain contributions made to a regional
+development infrastructure fund. You should keep detailed records of
+the contribution as DOR can require you to provide this information
+at a later date.
+Enter code 631 on Schedule 2 under line 11 if claiming this deduction.
+Military Retirement Income and/or Survivor’s Benefits
+Deduction 632
+The income on line 1 of Form IT-40 may include military retirement
+income and/or survivor’s benefits. If it does, you (and/or your spouse,
+if married filing jointly and both qualify) may be eligible to take this
+deduction. For 2022 and later, the deduction is equal to the entire
+amount of military retirement income and/or survivor’s benefits.
+Schedule 2: Deductions Continued
+
+--- PDF page 22 of 56 ---
+
+IT-40 Booklet 2026Page 22
+Important. You must include your military retirement income
+statement(s) and/or survivor’s benefit statement(s) with the tax return
+if you are claiming this deduction.
+For more information about this deduction see Income Tax
+Information Bulletin #6 at www.in.gov/dor/files/reference/ib06.pdf.
+National Guard and Reserve Component Members
+Deduction 621
+Beginning in 2023, regular military income for National Guard
+members and armed force reserve members is eligible for a full
+deduction for their military income under this code. Do not deduct
+this income using any other line or 3-digit code. Unlike the Military
+Service Deduction on line 7, this deduction does not have a dollar
+limit.
+Who is Eligible?
+You must be a member of the reserve components of the:
+• Army;
+• Navy;
+• Air Force;
+• Coast Guard;
+• Marine Corps;
+• Merchant Marine; or
+• Space Force.
+Or, a member of the:
+• Indiana Army National Guard; or
+• Indiana Air National Guard.
+What is Eligible to be Deducted?
+If you are eligible, your deduction is your military income received for
+service in the reserve component of the armed forces or in the Indiana
+National Guard. For 2023 and later, deployment, mobilization, or
+federalization is no longer required to be eligible for this deduction.
+Do not deduct income received:
+• As a civilian member of the armed forces or National Guard.
+• As a member of an active duty component of the armed forces.
+• From employment or any other source outside the National
+Guard or reserve components of the armed forces.
+Note. Military income received due to service in a combat zone is not
+taxable on your federal or state income tax returns. Since Indiana is
+not taxing this income, your combat zone income is not eligible for
+this deduction.
+Note. You cannot claim both this deduction and the Military Service
+Deduction (see page 17) based on the same income.
+For more information concerning this deduction, see Income Tax
+Information Bulletin #27 at www.in.gov/dor/files/reference/ib27.pdf.
+Enter code 621 on Schedule 2 under line 11 if claiming this deduction.
+Olympic/Paralympic Medal Winners Deduction 627
+You are eligible for a deduction if you won a gold, silver, and/or
+bronze medal from participating in the Olympic/Paralympic games.
+The deduction equals the value of the medal(s) won plus the amount
+of income received during the taxable year from the U.S. Olympic
+Committee as prize money for winning the Olympic medal(s). If these
+amounts were previously deducted or excluded in determining your
+federal AGI, you are not permitted this deduction for the amounts
+that were excluded or deducted in determining your federal AGI. This
+deduction may be claimed only in the tax year in which the medal was
+won.
+Enter code 627 on Schedule 2 under line 11 if claiming this deduction.
+Overtime Deduction 647
+If you claimed a deduction for qualified overtime compensation
+for federal income tax purposes, you can claim a deduction in
+determining your Indiana income subject to tax. Your deduction is
+equal to the amount reported on IRS Schedule 1-A, Line 27. If you are
+not required to file a federal tax return, complete a pro forma Form
+1040 and Schedule 1-A to determine the amount of the deduction.
+Note. If you are a Perry County resident and are claiming the
+deduction for income earned in Breckinridge, Hancock, or Meade
+Counties in Kentucky on Form CT-40, that deduction must be
+reduced by any overtime compensation included in the income
+and deducted as qualified overtime compensation. For instance, if
+you earned $60,000 that was subject to a local income tax in one
+of the counties and $3,000 of that income was qualified overtime
+compensation claimed as a deduction using Code 647, your income
+deducted in determining Perry County LIT is $57,000.
+For additional information, see Income Tax Information Bulletin #128
+at www.in.gov/dor/files/reference/ib128.pdf.
+Qualified Patents Income Exemption Deduction 622
+Some of the income from qualified patents included in federal taxable
+income may be exempt from Indiana AGIT. A qualified patent is
+a utility patent or a plant patent issued after Dec. 31, 2007, for an
+invention resulting from a development process conducted in Indiana.
+The term does not include a design patent.
+You must keep the completed Schedule IN-PAT with your records as
+DOR can require you to provide it at a later date. See Schedule IN-PAT
+at www.in.gov/dor/tax-forms/individual/current.
+For more information about this deduction see Income Tax
+Information Bulletin #104 at www.in.gov/dor/files/reference/ib104.pdf.
+Enter code 622 on Schedule 2 under line 11 if claiming this deduction.
+Railroad Unemployment and Sickness Benefits
+Deduction 624
+Benefits issued by the U.S. Railroad Retirement Board are not taxable
+by Indiana.
+Deduct unemployment and/or sick pay benefits issued by the U.S.
+Railroad Retirement Board on this line if:
+Schedule 2: Deductions Continued
+
+--- PDF page 23 of 56 ---
+
+IT-40 Booklet 2026Page 23
+• You included these benefits as taxable income on your federal tax
+return, and
+• You did not already deduct these benefits on Schedule 2, lines 5
+and/or 6.
+Do not include any supplemental sick pay benefits on this line.
+Remember to keep the statements (such as Form 1099G) issued by the
+U.S. Railroad Retirement Board as DOR may request them at a later date.
+Enter code 624 on Schedule 2 under line 11 if claiming this deduction.
+Recovery of Deductions 616
+You are not eligible for this deduction if you did not complete the
+“other income” line on Schedule 1 of your federal Form 1040/1040-SR.
+Generally, Indiana does not allow you to claim itemized deductions
+from IRS Form 172, Part 1, or the equivalent worksheet from IRS
+Publication 536. However, if you reported recovered itemized
+deductions as “other income” on line 8 of your federal Schedule 1,
+enter that amount on this line. A recovery is a return of an amount
+you deducted in an earlier year. The most common recoveries are
+refunds (see Indiana’s Schedule 2, line 3), reimbursements and rebates
+of deductions previously itemized on IRS Form 172, Part 1, or the
+equivalent worksheet from IRS Publication 536.
+Enter code 616 on Schedule 2 under line 11 if claiming this deduction.
+Repayment of Previously Taxed Income Deduction 630
+You may be eligible to claim a deduction for the repayment of
+previously taxed income, also known as “claim of right,” if:
+• You reported the income to Indiana in a previous year,
+• You repaid some or all of it this year, and
+• For federal tax purposes, you are eligible to:
+ο claim the repayment as an itemized deduction, or
+ο claim a credit based on the repayment amount.
+Example 1. Ryan was a full-year Indiana resident in 2025, and
+received $1,700 unemployment compensation that year. He reported
+the full amount on his 2025 federal and Indiana Income Tax
+returns. In March of 2026 Ryan found out he had to repay $345 of
+that compensation; he repaid it that summer. For 2026 federal tax
+purposes he is eligible to claim an itemized deduction* based on the
+$345 amount repaid. Ryan is eligible to claim the $345 amount as a
+repayment of previously taxed income as a deduction on his 2026 state
+tax return.
+*In this example, Ryan is not required to claim itemized deductions
+when figuring his federal taxable income for 2026; he cannot claim
+miscellaneous itemized deductions for federal purposes. Regardless,
+he is still eligible to claim the deduction on his state tax return.
+Note. An adjustment will need to be made if an unemployment
+compensation deduction was claimed on the return in the year the income
+was reported. To do this, reduce the amount previously reported by the
+amount repaid; refigure the deduction based on the reduced amount.
+Subtract the difference from the repayment amount to be deducted.
+Example 1, continued. Ryan claimed a $73 unemployment
+compensation deduction on his 2025 state tax return. He refigured the
+deduction based on the reduced $1,355 compensation ($1,700 minus
+$345), which reduced the deduction by $15. Ryan will report the $330
+net difference ($345 repayment minus the $15 reduced deduction
+amount) as the repayment of previously taxed income deduction.
+Important. While no corresponding state credit for the repayment of
+previously taxed income is available, a deduction based on the amount
+repaid is.
+Example 2. In 2026 Cynthia repaid $3,400 of income originally reported
+on her 2025 federal and Indiana state tax returns. She claimed a credit
+on her 2026 federal tax return based on the $3,400 amount repaid.
+Cynthia is eligible to claim the $3,400 amount as a deduction.
+Important. Indiana does not tax Social Security income. Therefore,
+any amount of Social Security income repaid in a subsequent year is
+not eligible for a deduction (since Indiana has not previously taxed
+this income).
+Note. Keep a copy of your records detailing the required repayment as
+DOR can require you to provide this information at a later date.
+Enter code 630 on Schedule 2 under line 11 if claiming this deduction.
+Small Employer Health Insurance Premium
+Deduction 639
+If you:
+• Claimed a federal tax credit for small employer health insurance
+premiums under IRC section 45R; and
+• Would have been permitted a deduction for those premiums
+except for the disallowance under IRC section 280C(h),
+you are permitted a deduction for the portion of the premiums
+disallowed for federal purposes. Use Code 639 to enter the amount of
+premiums for which a deduction was disallowed for federal purposes
+because you claimed a federal tax credit for small employer health
+insurance premiums.
+Specified Research and Experimental Expenses
+Deduction 641
+If you claimed a federal income tax deduction for specified research
+and experimental expenses that are required to be amortized for
+federal purposes pursuant to IRC section 174, deduct the amount
+of expenses paid or incurred in the current taxable year for federal
+income tax purposes. See the instructions for Code 154 for further
+information on the amount of expenses required to be added back.
+Do not claim this deduction for any research expenses for which a
+deduction is disallowed under IRC Section 280C(c).
+Note. If you are claiming a full federal deduction for domestic research
+expenses for 2025 and later, do not enter a deduction using Code 641 for
+those expenses. If you are electing to claim a full federal deduction for
+domestic research expenses for 2022 through 2024 and amend your 2022
+through 2024 federal income tax return, amend your Indiana Income
+Tax return to reverse any Code 641 deduction based on those expenses
+and do not claim any further modifications after 2024. See Income Tax
+Information Bulletin #127 at www.in.gov/dor/files/reference/ib127.pdf
+for further information.
+Schedule 2: Deductions Continued
+
+--- PDF page 24 of 56 ---
+
+IT-40 Booklet 2026Page 24
+Example. Robin incurred $100,000 of specified research expenses in
+2026. Robin reported $10,000 of amortized expenses in 2026. Robin
+will use Code 641 to report $100,000 allowable for Indiana purposes
+and use Code 154 to add back the $10,000 claimed for federal
+purposes. For 2027 through 2041, Robin will continue to use Code 154
+to report timing differences.
+Tips Deduction 649
+If you claimed a deduction for qualified tip income for federal income
+tax purposes, you can claim a deduction in determining your Indiana
+income subject to tax. Your deduction is equal to the amount reported
+on IRS Schedule 1-A, Line 15. If you are not required to file a federal
+tax return, complete a pro forma Form 1040 and Schedule 1-A to
+determine the amount of the deduction.
+Note. If you are a Perry County resident and are claiming the
+deduction for income earned in Breckinridge, Hancock, or Meade
+Counties in Kentucky on Form CT-40, that deduction must be
+reduced by any tip income included in the income and deducted using
+Code 649. For instance, if you earned $60,000 that was subject to a
+local income tax in one of the counties and $3,000 of that income was
+qualified tip income claimed as a deduction using Code 649, your
+income deducted in determining Perry County LIT is $57,000.
+For additional information, see Income Tax Information Bulletin #128
+at www.in.gov/dor/files/reference/ib128.pdf.
+Exemptions
+Exemptions may be claimed on the Indiana return. Categories include
+exemptions for:
+1. You, and your spouse, if married filing jointly
+2. Certain dependents
+3. Certain dependent children (additional)
+4. Certain adopted children
+5. Age 65 or older and/or blind
+6. Additional age 65 or older (based on income)
+While you will need to complete Schedule 3 to list all of your
+exemptions, you will also need to complete Schedule IN-DEP if
+claiming any dependents. If you are claiming any adopted dependents,
+you will also need to complete Schedule IN-DEP-A.
+Schedule 3: Exemptions
+Line-by-line instructions.
+Line 1 – Exemptions for Taxpayer, Spouse (If Married
+Filing Jointly)
+If you are married filing jointly, enter $2,000 on this line. All other
+filers* should enter $1,000 on this line.
+*Important. Enter $1,000 on this line even if you are claimed on
+someone else’s tax return, such as a parent or guardian.
+Lines 2 and 3 – Exemptions for Dependents; Additional
+Exemptions for Certain Dependent Children
+Read the following information to see if you are eligible to claim any
+dependents. If you are, complete Schedule IN-DEP after reviewing
+these steps:
+• Step 1 Do You Have a Qualifying Child?
+• Step 2 Is Your Qualifying Child Your Dependent?
+• Step 3 Is Your Qualifying Relative Your Dependent?
+Step 1 Do You Have a Qualifying Child?
+A qualifying child is a child who is your…
+Son, daughter, stepchild, foster child, brother, sister, stepbrother,
+stepsister, half brother, half sister, or a descendant of any of them (for
+example, your grandchild, niece, or nephew)
+AND, was…
+• Under age 19 at the end of the year and younger than you (or your
+spouse, if filing jointly), or
+• Under age 24 at the end of the year, a student (defined later), and
+younger than you (or your spouse, if filing jointly), or
+• Any age and permanently and totally disabled (defined later)
+AND, who…
+• Didn’t provide over half of his or her own support for the year
+(see Income Tax Information Bulletin #117),
+• Is not filing a joint return for the year, or is filing a joint return
+for the year only as a claim for refund of withheld income tax or
+estimated tax paid (see Income Tax Information Bulletin #117 for
+details and examples),
+• Lived with you for more than half the year. If the child didn’t live with
+you for the required time, see Exception to time lived with you, later.
+Caution. If the child meets the conditions to be a qualifying child of
+any other person (other than your spouse if filing a joint return) for
+the year, or the child was married, see Qualifying child of more than
+one person, later.
+Do you have a child who meets the conditions to be your qualifying child?
+Yes. Go to Step 2.
+No. Go to Step 3.
+Step 2 Is Your Qualifying Child Your Dependent?
+1. Was the child a U.S. citizen, U.S. national, U.S. resident alien, or
+a resident of Canada or Mexico? (See Income Tax Information
+Bulletin #117 for the definition of a U.S. national or U.S. resident
+alien. If the child was adopted, see Exception to citizen test, later.)
+Yes. Continue.
+No. STOP. You cannot claim this child as a dependent.
+2. Was the child married?
+Yes. See Married Person, later.
+No. Continue.
+Schedule 3: Exemptions
+
+--- PDF page 28 of 56 ---
+
+IT-40 Booklet 2026Page 28
+Exception to citizen test. If you are a U.S. citizen or U.S. national
+and your adopted child lived with you all year as a member of your
+household, that child meets the requirement to be a U.S. citizen in Step
+2, question 1.
+Exception to gross income test. If your relative (including a person
+who lived with you all year as a member of your household) is
+permanently and totally disabled (defined later), certain income for
+services performed at a sheltered workshop may be excluded for this
+test. For details, see Income Tax Information Bulletin #117.
+Exception to time lived with you. Temporary absences by you or
+the other person for special circumstances, such as school, vacation,
+business, medical care, military service, or detention in a juvenile
+facility, count as time the person lived with you. Also see Children of
+divorced or separated parents, earlier, or Kidnapped child, later.
+If the person meets all other requirements to be your qualifying child
+but was born or died during the year, the person is considered to have
+lived with you for more than half of the year if your home was this
+person’s home for more than half the time he or she was alive during the
+year. Any other person is considered to have lived with you for all of the
+year if the person was born or died during the year and your home was
+this person’s home for the entire time he or she was alive during the year.
+Foster child. A foster child is any child placed with you by an
+authorized placement agency or by judgment, decree, or other order of
+any court of competent jurisdiction.
+Kidnapped child. If your child is presumed by law enforcement
+authorities to have been kidnapped by someone who is not a
+family member, you may be able to take the child into account in
+determining the dependency exemption. For details, see Income Tax
+Information Bulletin #117.
+Married person. If the person is married and files a joint return, you
+cannot claim that person as your dependent. However, if the person is
+married but does not file a joint return or files a joint return only to claim
+a refund of withheld income tax or estimated tax paid, you may be able to
+claim him or her as a dependent. (See Income Tax Information Bulletin
+#117 for details and examples.) In that case, go to Step 2, question 3 (for a
+qualifying child) or Step 3, question 4 (for a qualifying relative).
+Multiple support agreements. If no one person contributed over
+half of the support of your relative (or a person who lived with you all
+year as a member of your household) but you and another person(s)
+provided more than half of your relative’s support, special rules may
+apply that would treat you as having provided over half of the support.
+For details, see Income Tax Information Bulletin #117.
+Permanently and totally disabled. A person is permanently and
+totally disabled if, at any time during the year, the person cannot
+engage in any substantial gainful activity because of a physical or
+mental condition and a doctor has determined that this condition has
+lasted or can be expected to last continuously for at least a year or can
+be expected to lead to death.
+Public assistance payments. If you received payments under the
+Temporary Assistance for Needy Families (TANF) program or other
+public assistance program and you used the money to support another
+person, see Income Tax Information Bulletin #117.
+Qualifying child of more than one person. Even if a child meets the
+conditions to be the qualifying child of more than one person, only
+one person can claim the child as a dependent. If you and any other
+person can claim the child as a dependent, the following rules apply:
+• If only one of the persons is the child’s parent, the child is treated
+as the qualifying child of the parent;
+• If the parents file a joint return together and can claim the child as
+a qualifying child, the child is treated as the qualifying child of the
+parents;
+• If the parents do not file a joint return together but both parents
+claim the child as a qualifying child, DOR will treat the child as
+the qualifying child of the parent with whom the child lived for
+the longer period of time during the year. If the child lived with
+each parent for the same amount of time, DOR will treat the child
+as the qualifying child of the parent who had the higher federal
+AGI for the year;
+• If no parent can claim the child as a qualifying child, the child is
+treated as the qualifying child of the person who had the highest
+federal AGI for the year;
+• If a parent can claim the child as a qualifying child but chooses
+not to, the child is treated as the qualifying child of the person
+who had the highest federal AGI for the year, but only if that
+person’s federal AGI is higher than the highest federal AGI of any
+parent of the child who can claim the child.
+Example. You, your daughter and your mother live together. Your
+daughter meets the conditions to be a qualifying child for both you
+and your mother. Your daughter doesn’t meet the conditions to be a
+qualifying child of any other person, including her other parent. Under
+the rules just described, you can claim your daughter as a dependent.
+Your mother cannot claim your daughter. However, if your mother’s
+federal AGI is higher than yours and you do not claim your daughter as
+a dependent, your daughter is the qualifying child of your mother.
+For more details and examples, see Income Tax Information Bulletin #117.
+Social Security Number. You must enter each dependent’s 9-digit SSN
+on Schedule IN-DEP, Box C. Be sure the name and SSN entered agree
+with the dependent’s Social Security card. Otherwise, we may disallow
+the exemption claimed for the dependent. If the name or SSN on the
+dependent’s Social Security card is not correct or you need to get an
+SSN for your dependent, contact the Social Security Administration.
+If your dependent child was born and died during the year and you do
+not have an SSN for the child, enter “Died” in Box C and keep a copy
+of the child’s birth certificate, death certificate, or hospital records as
+DOR can require you to provide these at a later date. The document
+must show the child was born alive.
+Example. Died
+If you apply for an ATIN or an ITIN on or before the due date of your
+2026 return (including extensions) and the IRS issues you an ATIN or
+Definitions and Special Rules for Dependents Continued
+
+--- PDF page 29 of 56 ---
+
+IT-40 Booklet 2026Page 29
+an ITIN as a result of the application, the IRS will consider your ATIN
+or ITIN as issued on or before the due date of your return.
+Student. A student is a child who during any part of 5 calendar
+months of the tax year was enrolled as a full-time student at a school,
+or took a full-time, on-farm training course given by a school or
+a state, county, or local government agency. A school includes a
+technical, trade, or mechanical school. It does not include an on-the-
+job training course, correspondence school, or school offering courses
+only through the Internet.
+Schedule 4: Other Taxes
+Line 1 – Use Tax on Internet, Mail Order, and/or Out-
+Of-State Purchases
+If you have purchased items while you were outside Indiana, through
+the mail (for instance, by catalog or offer through the mail), through
+radio or television advertising and/or over the Internet, these
+purchases may be subject to Indiana Sales and Use Tax, if Sales Tax
+was not paid at the time of purchase. This tax, called Use Tax, is
+figured at 7% (.07). Effective July 1, 2025, Use Tax also applies to the
+purchase price of services and items other than tangible personal
+property that are subject to Indiana Sales Tax but on which Sales Tax
+was not paid in whole or in part.
+When you make purchases from a company in Indiana, that company
+is responsible for collecting the Indiana Sales Tax from you. When you
+make purchases from an out-of-state company, you are responsible
+for making sure the Use Tax is paid. Either the out-of-state company
+collects the tax from you, or you must pay the tax directly to the State
+of Indiana.
+To calculate the amount of purchases subject to the Use Tax, multiply
+the total purchase price of all taxable purchases by 7% and enter the
+amount. If you paid Sales Tax to the state where the item was originally
+purchased, you are allowed a credit against your Indiana Use Tax for
+an amount paid up to 7%. To report any other unpaid taxes such as
+County Innkeeper’s Tax or Food and Beverage Tax, use Form ST-115.
+Line 2 – Household Employment Taxes
+If you paid cash wages during 2026 to an individual who is not:
+• Your spouse,
+• Your child under age 21,
+• Your parent,
+• An employee under age 18; and
+the individual worked in and around your home as a baby-sitter,
+nanny, health aide, private nurse, maid, caretaker, yard worker, or
+someone who does similar domestic duties, then that individual may
+be defined as your employee.
+See Federal Publication 926, Household Employer’s Tax Guide, for more
+information on how to define an employee. Visit www.irs.gov or call
+the IRS at 1-800-829-1040.
+If you paid cash wages of $2,200 or more to a household worker
+who is your employee, or total cash wages of $1,000 or more in any
+calendar quarter of 2025 or 2026 to all household employees, you may
+have withheld state and county income taxes. To pay these taxes on
+your Indiana Income Tax return, contact DOR for Schedule IN-H, or
+download one from www.in.gov/dor/tax-forms/individual/current.
+Line 3 – Recapture of Certain Indiana Offset Credits
+Indiana requires the recapture of certain offset credits if certain
+conditions are met. Currently, these credits include the ABLE 529A
+Account Credit, Employer Child Care Expenditure Credit, Indiana529
+Education Savings Plan Credit, Physician Practice Ownership Tax
+Credit, and the Residential Historic Rehabilitation Credit.
+• If contributions were made to an Indiana ABLE 529A account in
+which you are the account owner and a non-qualified withdrawal(s)
+from this plan was made during the tax year, you will probably have
+to repay some or all of any credits previously claimed.
+• If contributions were made to an Indiana529 Education Savings
+Plan in which you are the account owner and a non-qualified
+withdrawal(s) from this plan was made during the tax year, you will
+probably have to repay some or all of any credits previously claimed.
+• You may need to recapture some or all of the credits previously
+claimed for the Physician Practice Ownership Tax Credit if you
+did not meet certain continuation of ownership and practice
+requirements.
+• You may need to recapture some or all of the credits previously
+claimed for the Residential Historic Rehabilitation Credit if you
+did not meet certain requirements.
+Complete and include Schedule IN-CR if you have an amount to be
+recaptured. Enter the total amount to be recaptured on line 3. Download
+Schedule IN-CR by visiting www.in.gov/dor/tax-forms/individual/current.
+Schedule 5: Credits
+Lines 1 and 2 – Indiana State and County Tax Withheld
+If you are reporting any tax withheld on your behalf, report the
+Indiana state and local taxes on these lines. Report the state and county
+withholdings separately. Do not claim credit for taxes withheld for
+states other than Indiana or for localities outside Indiana.
+The amount of Indiana state tax withheld is usually shown in box 17
+and the amount of Indiana county tax withheld is usually shown in
+box 19 of your W-2s. Indiana state and county withholding amounts
+may also be present on other forms, including W-2Gs, various 1099s,
+Form IN-MSID-A, and Schedule IN K-1.
+You must include your withholding statements, including W-2s,
+W-2Gs, 1099s, Form IN-MSID-A, and Schedule IN K-1s, with your
+tax return to verify Indiana state and county taxes claimed as being
+withheld. Failure to include these withholding statements will result
+in a reduced refund or increase in the amount you owe. In addition to
+the withholding statements, you must also include Schedule IN-W.
+If you are filing a joint return, be sure to include your spouse’s
+withholding statements if they show Indiana state and/or county tax
+withholding amounts.
+Important. The use of substitute W-2s will delay the processing of
+your return and may impact the issuance of any refund.
+Schedule 4: Other Taxes
+
+--- PDF page 30 of 56 ---
+
+IT-40 Booklet 2026Page 30
+A note about your withholding statements. It is important that any
+statement reporting withholding is readable. The state and county tax
+amounts withheld are verified on every withholding statement that
+comes in with your tax return. These amounts also should be reflected
+on Schedule IN-W. If you are not filing electronically, we encourage
+you to include the best copy available when you file.
+In some cases, verification of withholding may be delayed if the business
+withholding the tax is late filing copies of withholding statements.
+Line 3 – Pass Through Entity Tax Credit
+If you are claiming a credit for Indiana PTET, report the PTET
+credited to you from Schedule IN K-1 or IT-41 Schedule IN K-1. You
+must include all Schedule IN K-1s reporting credit for PTET to verify
+the credit claim. Do not report PTET as withholding or estimated tax
+payments. Also, do not report PTET paid to another state or locality
+on this line.
+Line 4 – 2026 Estimated Tax Paid
+If you made estimated tax payments, enter the total paid for 2026 on
+this line. Also, include any extension payment made with Form IT-9
+Extension of Time to File for tax year 2026.
+Note. Do not include on this line any estimated tax paid for tax year 2027.
+Line 5 – Unified Tax Credit for the Elderly
+This credit may be claimed during the same time period as any other
+refundable credit. The tax return must be filed and credit claimed
+within three years of the filing due date (including extensions) to be
+eligible for a refund.
+This credit is available for certain low-income individuals who are age
+65 or older. You may be able to claim this credit if you and/or your
+spouse meet all the following requirements:
+• You and/or your spouse must have been age 65 or older by
+Dec. 31, 2026,
+• If married and living together at any time during the year, you
+must file a joint return,
+• The amount on line 1 of Form IT-40 must be less than $10,000,
+• You must have been a resident of Indiana for at least six months
+during 2026, and
+• You must not have been in prison for 180 days or more in 2026.
+Note. Disabled persons under age 65 do not qualify for this credit.
+How should you file to claim the credit?
+You may claim the credit by filing the simplified Form SC-40* if your
+taxable income is low enough that you are not required to file Form
+IT-40. You will qualify if:
+• You are single or widowed and your income on line 1 of Form IT-
+40 is less than $2,500; or
+• You are married with only one person age 65 or older and your
+income on line 1 of Form IT-40 is less than $3,500; or
+• You are married with both persons age 65 or older and your
+income on line 1 of Form IT-40 is less than $5,000;
+• You have no other credits, such as withholding or estimated tax
+credits.
+*You may file Form SC-40 electronically using INTIME at
+intime.dor.in.gov. You may also get Form SC-40 at
+www.in.gov/dor/tax-forms/individual/current.
+No double benefit allowed. If you qualify to file Form SC-40 and do
+so, then do not also file Form IT-40 and claim the credit a second time.
+If you are required to file Form IT-40 you may claim the credit on
+Schedule 5, line 5. You can claim the credit on either Form IT-40 or
+Form SC-40, but file only one of these forms, and only file once.
+Important.
+• If your spouse died after Jan. 1, 2026, you can claim this credit by
+filing a joint return.
+• If a person dies and does not have a surviving spouse, then no one
+can claim the credit on behalf of the deceased person.
+To Figure Your Unified Tax Credit for the Elderly:
+Use Table A if:
+You meet all the requirements listed above, and:
+• You are filing a joint return, lived with your spouse during the tax
+year, both were Indiana residents for at least six months and both
+were age 65 or older by Dec. 31, 2026, or
+• Both you and your spouse met all the above-requirements and
+your spouse died after Jan. 1, 2026.
+Table A
+Joint Filers Both Age 65 or Older
+If the income on Line 1 of
+Form IT-40 is: Your Allowable
+Credit* is:
+less than $1,000 ......................................... ......................................... $140
+between $1,000 and $2,999 ..................... ........................................... $90
+between $3,000 and $9,999 ..................... ........................................... $80
+Use Table B if:
+You meet all the requirements listed above, and:
+• You are age 65 or older and are single or widowed,
+• You are filing a joint return and only one is age 65 or older, or
+• You are filing a joint return and only one was an Indiana resident
+for at least six months, or you are married but did not live with
+your spouse during the tax year, are age 65 or older and are
+married filing separately.
+Table B
+Only One Person Age 65 or Older
+If the income on Line 1 of
+Form IT-40 is: Your Allowable
+Credit* is:
+less than $1,000 ......................................... ......................................... $100
+between $1,000 and $2,999 ..................... ........................................... $50
+between $3,000 and $9,999 ..................... ........................................... $40
+*Once you have located your credit on Table A or Table B, enter that
+amount on line 5.
+Remember to file either Form SC-40 or Form IT-40, but not both.
+Schedule 5: Credits Continued
+
+--- PDF page 31 of 56 ---
+
+IT-40 Booklet 2026Page 31
+Line 6 – Indiana’s Earned Income Credit (EIC)
+If you are eligible for an earned income credit on your federal tax
+return, you may be eligible for Indiana’s earned income credit, too.
+Here are some important things to know:
+• You must be eligible for and have claimed an EIC on your federal
+tax return. If not, STOP. You are not eligible to claim Indiana’s
+EIC.
+• Your income on Form IT-40, line 1 (or Indiana’s Schedule A, line
+36A), must be less than $70,244. If it is the same amount or more,
+STOP. You are not eligible to claim Indiana’s EIC.
+• Schedule IN-EIC must be completed and included by all filers
+claiming the EIC.
+Your 2026 EIC will be your federal EIC multiplied by 10%. For the
+2026 tax year, Indiana follows all requirements and allowances for the
+federal EIC.
+Line 7 – Lake County (Indiana) Residential Income
+Tax Credit
+You may be eligible to claim a Lake County (Indiana) Residential
+Income Tax credit if you meet all three of the following requirements.
+1. You paid property tax to Lake County (Indiana) on your
+residence. Your “residence” is your principal dwelling. You must
+either own or be buying the residence under contract, and must
+pay property tax to Lake County (Indiana) on that residence.
+2. Your Modified Indiana AGI is less than $18,600.
+3. You are not claiming the Homeowner’s Residential Property Tax
+Deduction on Indiana Schedule 2, line 2. If you are claiming this
+credit, remember to see the Final Step after Worksheet B in the
+next column.
+Complete the following steps to see if you are eligible to claim this
+credit.
+Step 1
+• Did you pay property tax to Lake County (Indiana) on your
+residence during the year? ☐ Yes ☐ No
+• If you answered “no,” STOP. You do not qualify for this credit.
+• If you answered “yes,” continue to Step 2.
+Step 2
+1. First, prepare your state tax return
+(Form IT-40) through line 7.
+Enter amount from line 7 here .............................. 1 __________
+2. Enter any Homeowner’s Residential Property
+Tax Deduction reported on Schedule 2, line 2 .... 2 __________
+3. Modified Indiana AGI. Add lines 1 and 2,
+enter result here and continue to Step 3 ............... 3 __________
+Step 3
+If you are filing as a single individual or as married filing jointly:
+• If the amount from Step 2, line 3 is greater than $18,599, STOP.
+You do not qualify for this credit.
+• If the amount from Step 2, line 3 is less than $18,000, go to
+Worksheet A to figure your credit.
+• If the amount from Step 2, line 3 is between $18,000 and $18,599,
+go to Worksheet B to figure your credit.
+If you are filing as a married individual filing separately:
+• If the amount from Step 2, line 3 is greater than $9,299, STOP.
+You do not qualify for this credit.
+• If the amount from Step 2, line 3 is less than $9,000, go to
+Worksheet C to figure your credit.
+• If the amount from Step 2, line 3 is between $9,000 and $9,299, go
+to Worksheet D to figure your credit.
+Worksheet A:
+Complete if the answer from Step 2, line 3 is less than $18,000 and
+you are filing as single or married filing jointly.
+A1 Enter the amount of Indiana
+property tax you paid on your
+Lake County residence................................. A1 $ ____________
+A2 Maximum credit ........................................... A2 $ 300
+A3 Enter the smaller of A1 or A2. This is
+your credit. Enter here and on Schedule 5,
+line 7, and skip to the Final Step below .... A3 $ ____________
+Worksheet B: Indiana AGI Phaseout
+Complete if the answer from Step 2, line 3 is between $18,000 and
+$18,600 and you are filing as single or married filing jointly.
+B1 Allowable maximum Indiana AGI ............. B1 $ 18,600
+B2 Enter the amount from Step 2, line 3... ...... B2 $ ____________
+B3 Subtract B2 from B1 (if answer is zero
+or a negative amount, STOP.
+You do not qualify for this credit) .............. B3 $ ____________
+B4 Multiply the amount on B3 by 0.5.
+Round answer; see page 5 for
+rounding instructions .................................. B4 $ ____________
+B5 Enter the amount of Indiana property tax
+you paid on your Lake County residence .... B5 $ _____________
+B6 Enter the smaller of B4 or B5. This is your
+credit. Enter here and on Schedule 5, line 7,
+and continue to the Final Step below .......... B6 $ ____________
+Worksheet C:
+Complete if the answer from Step 2, line 3 is less than $9,000 and
+you are a married individual filing separately.
+C1 Enter the amount of Indiana
+property tax you paid on your
+Lake County residence................................. C1 $ ____________
+C2 Maximum credit ........................................... C2 $ 150
+C3 Enter the smaller of C1 or C2. This is
+your credit. Enter here and on Schedule 5,
+line 7, and skip to the Final Step below .... C3 $ ____________
+Schedule 5: Credits Continued
+
+--- PDF page 32 of 56 ---
+
+IT-40 Booklet 2026Page 32
+Worksheet D: Indiana AGI Phaseout
+Complete if the answer from Step 2, line 3 is between $9,000 and
+$9,300 and you are a married individual filing separately.
+D1 Allowable maximum Indiana AGI .............D1 $ 9,300
+D2 Enter the amount from Step 2, line 3... ......D2 $ ____________
+D3 Subtract D2 from D1 (if answer is zero
+or a negative amount, STOP.
+You do not qualify for this credit) ..............D3 $ ____________
+D4 Multiply the amount on D3 by 0.5.
+Round answer; see page 5 for
+rounding instructions ..................................D4 $ ____________
+D5 Enter the amount of Indiana property tax
+you paid on your Lake County residence ....D5 $ _____________
+D6 Enter the smaller of D4 or D5. This is your
+credit. Enter here and on Schedule 5, line 7,
+and continue to the Final Step below .........D6 $ ____________
+Final Step
+Remember, you are not eligible to claim both the Homeowner’s Property
+Tax Deduction and the Lake County Residential Income Tax Credit in the
+same year. Therefore, if you are claiming this credit, remember to remove
+any Homeowner’s Property Tax Deduction reported on Schedule 2, line 2.
+Lines 8 and 9: Economic Development for a Growing
+Economy Credit (EDGE); Economic Development for
+a Growing Economy Retention Credit (EDGE-R)
+If you have business income (including partnership or S corporation
+income) you may be eligible for one or both of these credits. These
+credits are available to businesses who conduct certain activities that
+are designed to foster job creation and/or job retention in Indiana.
+This credit is available to owners of pass-through entities such as S
+corporations, partnerships, limited liability companies, etc. However, if all
+or part of your share of the credit is claimed by the pass-through entity,
+you may not claim the previously-claimed credit on your own behalf.
+Contact the Indiana Economic Development Corporation (IEDC),
+One North Capitol, Suite 700, Indianapolis, IN 46204, for eligibility
+requirements, or visit www.iedc.in.gov for additional information.
+To claim these credits you must complete and include Schedule
+IN-EDGE or Schedule IN-EDGE-R, which are located online at
+www.in.gov/dor/tax-forms/individual/current.
+The information to be reported on Schedule IN-EDGE or Schedule
+IN-EDGE-R is located on the Indiana Schedule IN K-1 or on the
+approved credit agreement letter from the IEDC. You must include the
+completed Indiana Schedule IN K-1 with your submission.
+Line 10 – Headquarters Relocation Credit
+(refundable portion)
+A business with annual worldwide revenue of $50 million, at least 75
+employees (for credits awarded before July 1, 2022), and which relocates its
+corporate headquarters to Indiana may be eligible for a credit. The credit
+may be as much as 50% of the cost incurred in relocating the headquarters.
+This credit must be reported on Schedule IN-OCC, at
+www.in.gov/dor/tax-forms/individual/current. Remember to include
+this schedule with your tax filing.
+Some or all of this credit may be refundable. If the IEDC has ruled some
+or all of this credit to be refundable, enter on this line the refundable
+amount of the credit less the portion of the credit used to offset your
+tax liability. You must keep the documentation provided to you that
+supports the refundable portion of this credit as DOR may request it.
+Caution. The combination of the headquarters relocation credit
+claimed here (offset amount) and on lines 29 through 31 (refundable
+amount) may not exceed the total of the credit that is available. See the
+instructions for the Headquarters Relocation Credit on page 41.
+For more information (including limitations on the credit and the
+application process), see Income Tax Information Bulletin #97, at
+www.in.gov/dor/files/reference/ib97.pdf. This credit is administered by
+the IEDC. Contact them at One North Capitol, Suite 700, Indianapolis,
+I N 46204, visit www.iedc.in.gov, or call 317-232-8800.
+Line 11 – Adoption Credit
+You are eligible to claim an adoption credit on your state tax return if
+you claimed an adoption credit on your federal tax return. The amount
+of the credit is 20% of the federal credit allowed per child, or $2,500
+per child, whichever is less. If you are claiming a credit because of a
+federal carryover of the adoption credit, the total credit allowable for
+the child is limited to $2,500.
+Federal adoption carryforward credit
+A carryforward credit claimed on federal Form 8839 may be allowed if it
+is from the preceding five tax years (2021, 2022, 2023, 2024 and/or 2025).
+To figure the credit, use the Adoption Credit Worksheet on page 33.
+Use lines 6 through 30 if you are carrying forward a credit from a previous
+year. Complete only the lines applicable to the year(s) from which you are
+carrying forward a credit. If you are not claiming a credit based on any
+federal adoption credit carryforward, skip lines 6 through 30. See Income
+Tax Information Bulletin #111 at www.in.gov/dor/files/reference/ib111.pdf
+for more information about this credit.
+Note. Indiana has incorporated the federal refundable credit limitation
+under IRC section 23(a)(4) into its allowance of the federal credit.
+Any portion of the federal credit in excess of your federal tax liability
+(after application of credits required to be applied before the adoption
+credit) is allowed for purposes of determining the Indiana credit.
+Retroactive to 2022, nonresidents are required to compute the federal
+credit based on a fraction of their days as an Indiana resident compared
+to a resident everywhere. See Income Tax Information Bulletin #111
+at www.in.gov/dor/files/reference/ib111.pdf for further information
+relating to this calculation and special rules relating to prior-year credits.
+Keep a copy of the federal Form 8839, federal Adoption Credit
+Carryforward Worksheets (if applicable), and federal Form 1040 with
+your records as DOR can require you to provide this information at a
+later date.
+Line 12 – Reserved for Future Use
+Schedule 5: Credits Continued
+
+--- PDF page 51 of 56 ---
+
+IT-40 Booklet 2026Page 51
+first against the current year net operating loss, then against loss
+carryforwards in the order in which they were incurred, from oldest to
+newest. In the case of discharges from partnerships or S corporations,
+the insolvency rules are consistent with federal law.
+Columns A through E. Enter in Column A information from the first
+year following the loss year. Enter in Column B information from the
+second year following the loss year. Complete the remaining columns
+accordingly.
+Example. The loss year is 2009. Column A should reflect information
+from tax year 2010; Column B should reflect information from tax
+year 2011, and so on.
+Intervening year. Year to which a loss is being carried.
+Complete lines 1 through 5 of the Carryover Worksheet to figure
+the intervening year’s Indiana AGI.
+Line 1. Enter the amount from line 1 of the intervening year’s IT-40 or
+IT-40PNR.
+Note. If reporting from the IT-40PNR for tax year 2008 or before, skip
+line 2 and enter this amount on line 3.
+Line 2. Net the following Indiana add-backs as reported on the
+intervening year’s return.
+Add the 100-series modifications applicable for the taxable year. See
+the instructions for Line 2 of the IT-40NOL for a list of modifications.
+Also report any discharges required to be applied to net operating loss
+carryforwards. For 2024 and later, also see the instructions for Code
+155 on page 13.
+If you reported any of the above on your 2012 tax return, and you
+utilized Option 2 to report them as a negative add-back on your 2013
+return (using a 300-series 3-digit code number in lieu of filing an
+amendment for 2012), do not include these amounts on line 2 when
+2013 is the intervening year.
+Line 3. Add lines 1 and 2 and enter the result here.
+Line 4. Enter the net of certain deductions as claimed on the
+intervening year’s return. These are the 600-code deductions listed in
+Part 1, line 2, along with the total exemptions claimed.
+Line 5 – Intervening year’s Indiana AGI. Subtract line 4 from line 3
+(if less than zero, enter zero).
+Line 6. NOL available for carryforward. Enter here the amount from
+Schedule IT-40NOL, Part 1, line 8 (enter as a positive amount).
+• If this is the first time the NOL from Schedule IT-40NOL, Part 1,
+line 8, is being used, then enter the full amount here.
+• If you have already used the NOL from Schedule IT-40NOL, Part
+1, line 8, to offset income, then enter the remaining available loss
+here (from line 8 of the Carryforward Worksheet). See line 8
+instructions.
+Complete line 7 OR line 8 based on the following:
+• If line 5 is greater than line 6, complete line 7.
+• If line 6 is greater than line 5, complete line 8.
+Line 7. If the line 5 intervening year’s Indiana AGI is greater than or
+equal to the line 6 NOL available for carryforward, then you will use
+all of the available NOL as a deduction. Subtract line 6 from line 5 and
+enter the difference here. Skip line 8 and complete line 9.
+Line 8. If the line 6 NOL available for carryforward is greater than the
+line 5 intervening year’s Indiana AGI, then you will be able to offset
+the entire intervening year’s Indiana AGI and have a reduced NOL
+available to carry to other years. Subtract line 5 from line 6 and enter
+the difference here and on line 6 in the next column.
+Line 9. Enter the smaller of the amount on line 5 or line 6. This is your
+Indiana N O L deduction. Enter on IT-40 Schedule 1 (Schedule 2 for
+the 2009 tax year and beyond), under line 11, or IT-40PNR Schedule B
+(Schedule C for the 2009 tax year and beyond), under line 11. For tax
+years beginning before 2020, if carrying the loss forward to a tax year
+which has already been filed, enter the amount on Form IT-40X, line
+4, Column B.
+County Tax Instructions
+If you live or work in an Indiana county as of Jan. 1 of the tax year, you
+will probably owe county tax. Complete the county tax Schedule CT-
+40 to figure if you do owe, and how much it will be.
+County Where You Lived Defined
+The county where you lived is the county where you maintained your
+home on Jan. 1, 2026. If you had more than one home in Indiana on
+this date, then your county of residence as of Jan. 1, 2026, was:
+• Where you were registered to vote. If this did not apply, then your
+county of residence was
+• Where your personal automobile was registered. If this did not
+apply, then your county of residence was
+• Where you spent the majority of your time in Indiana during 2026.
+Enter the county 2-digit code for the county where you lived on
+Jan. 1, 2026, in the area beneath the name and address area on Form
+IT-40. Find your county 2-digit code number on the back of Schedule
+CT-40.
+Did You Move During the Year?
+If you moved your residence to a different Indiana county during the
+year, but after Jan. 1, 2026, the county where you lived for tax purposes
+will not change until next year.
+Example. William was a lifelong Scott County resident until he moved
+to Martin County on March 15, 2026. He will figure Scott County tax
+when filing his 2026 state tax return (he lived there on Jan. 1, 2026).
+If he still lived in Martin County on Jan. 1, 2027, he will figure Martin
+County tax when filing his 2027 state taxes.
+County Where You Worked Defined
+The county where you worked (county of principal employment) is
+the county where your main place of business was located or where
+your main work activity was performed on Jan. 1, 2026. If you began
+Schedule IT-40NOL Instructions Continued
+
+--- PDF page 52 of 56 ---
+
+IT-40 Booklet 2026Page 52
+working in another county after Jan. 1, 2026, the county where you
+worked for reporting purposes will not change until next year. Enter
+the 2-digit code number for the county where you worked in the area
+beneath the name and address area on Form IT-40.
+Example. Jessie worked in Marion County on Jan. 1, 2026. She quit
+that job and began a new one in Johnson County on Feb. 10, 2026. She
+will enter the Marion County 2-digit code “49” as the county where
+she worked even though she changed jobs during the year.
+If you had more than one job on Jan. 1, 2026, your principal place
+of employment is the county where you worked the most hours and
+earned the most income.
+If, on Jan. 1, 2026, your county of principal employment was not in
+Indiana, enter county code “00” (out-of-state) in the County where
+you worked box on the front of the IT-40.
+Exception. If you worked in any of the following states on Jan. 1, 2026,
+enter their 2-digit code number (instead of 00):
+State Use Code # State Use Code #
+Illinois 94 Ohio 97
+Kentucky 95 Pennsylvania 98
+Michigan 96 Wisconsin 99
+Military Personnel
+If you were stationed in Indiana, your county of residence is the
+county where you lived on Jan. 1 of the year you entered the military
+service. If, on Jan. 1, 2026, you were single and stationed outside
+Indiana, or you were stationed outside Indiana and your family was
+with you, enter county code “00” (out-of-state) in all the county boxes
+on Form IT-40 (you won’t owe a county tax).
+If, however, you maintained your home in an Indiana county and/or
+your spouse and family were still living in an Indiana county on
+Jan. 1, 2026, you are considered to be a resident of that county and will
+be subject to county tax.
+Retired Persons, Homemakers or Unemployed
+If you were retired, a homemaker, or were unemployed on Jan. 1, 2026,
+put your county of residence 2-digit code number in both the Indiana
+County where you lived and Indiana County where you worked boxes
+on Form IT-40. Do not add the word “Retired,” “Homemaker,” or
+“Unemployed” over the boxes.
+Special Note to Married Taxpayers Filing a Joint Return
+If you lived in different counties on Jan. 1, 2026, both of you need
+to figure your county tax separately. See Schedule CT-40 Line 1
+Instructions below for details on how to do this.
+County Tax Instructions Continued
+Schedule CT-40: Line-by-Line Instructions
+Principal Place of Residence Address
+Enter the street address where you lived on Jan. 1, 2026. See instructions
+for “County Where You Lived Defined” for additional information and
+special rules. You must complete this section even if the address is the
+same as your mailing address on page 1 of the return.
+If you are married and filing a joint return, you must also complete
+this information for your spouse. If you or your spouse are listing
+an address located in a foreign country, enter the 2-character foreign
+country code, which may be found online at
+www.in.gov/dor/resources/tax-library/foreign-country-code-listing.
+Do not enter:
+• A post office box
+• A non-residential address
+• A rural route address
+• “Same,” “See page 1,” “Same as above,” or similar language.
+Line 1
+If you:
+• Are filing a single return, enter on line 1A the amount from Form
+IT-40, line 7.
+• Are filing a joint return and you both lived in the same county on
+Jan. 1, 2026, enter on line 1A the amount from Form IT-40, line 7.
+Leave Column B blank.
+• Are filing a joint return and you lived in different counties on Jan.
+1, 2026, enter each person’s share of the amount reported on line 7
+of Form IT-40. See how to do this in the following example.
+Following are two examples for when a taxpayer and spouse file married
+filing jointly but live in different counties on Jan. 1 of the tax year.
+Example. Jacob and Becca married in 2026 and are filing a joint
+return. On Jan. 1, 2026, Jacob lived in Greene County and Becca
+lived in Clay County. Their individual share of the $39,080* amount
+reported on line 7 of their IT-40 is to be reported on Schedule CT-40
+between Column A and Column B in the following way:
+Breakdown
+Column A
+Jacob
+Column B
+Becca
+IT-40
+Line 7
+Wages 23,000 21,000 44,000
+Interest (joint account) + 40 + 40 + 80
+Renter’s deduction - 1,500 -1,500 -3,000
+Subtotal 21,540 19,540 41,080
+Exemption -1,000 -1,000 -2,000
+Totals 20,540 18,540 39,080*
+Jacob will enter $20,540 on line 1A and Becca will enter $18,540 on line 1B.
+
+--- PDF page 53 of 56 ---
+
+IT-40 Booklet 2026Page 53
+County Tax Instructions Continued
+Use of exemptions when separating income.
+Each spouse must use their own:
+• Personal $1,000 exemption (included on Schedule 3, line 1),
+• Age 65 or older exemption (included on Schedule 3, line 4),
+• Additional age 65 exemption (included on Schedule 3, line 5),
+when figuring their share of net income subject to county tax.
+Additional exemptions for dependents should be divvied up in whole*
+in a way that provides the most benefit to the individuals. This usually
+results with the individual with the higher county tax rate using all of
+the dependent exemptions when figuring county tax.
+Exception. If you or your spouse have negative income after exemptions,
+the negative income amount may be used to reduce the positive income of
+the other spouse. In this situation only can the exemptions of one spouse
+be used to reduce the income of the other spouse.
+*Exemptions must be used in whole. For example, a $1,000 exemption
+may not be separated into $700 to be used by one spouse, with the
+remaining $300 to be used by the other spouse. The full $1,000 must
+be used by one spouse only.
+Note. The total amount of exemptions used to reduce income may not be
+greater than the total amount of exemptions reported on Schedule 3, line 6.
+Example. Sam and Molly married in 2026 and are filing a joint
+return. On Jan. 1, 2026, Sam lived in County A, which has a resident
+county tax rate of .01. Molly lived in County B, which has a resident
+county tax rate of .025. They claim their 3-year old son Sebastian as a
+dependent. Their total exemptions are $4,500 ($1,000 each for Sam,
+Molly and Sebastian, plus the $1,500 additional dependent exemption
+for Sebastian). Sam’s wage income is $49,000; Molly’s is $45,000. They
+claimed a $2,500 homeowner’s property tax deduction.
+Molly will use all of the exemptions except for Sam’s $1,000 personal
+exemption when figuring her share of income subject to county tax
+since she has the higher county tax rate.
+Their individual share of the $87,000* state taxable income reported
+on line 7 of their Form IT-40 is to be reported on Schedule CT-40
+between Column A and Column B in the following way:
+Breakdown
+Column A
+Sam
+Column B
+Molly
+IT-40
+Line 7
+Wages $49,000 $45,000 $94,000
+Property tax deduction -1,250 -1,250 -2,500
+Subtotal $47,750 $43,750 $91,500
+Exemptions -1,000 -3,500 -4,500
+Totals $46,750 $40,250 $87,000*
+Sam will enter $46,750 on line 1A and Molly will enter $40,250 on line 1B.
+Line 2
+Find the county where you lived on Jan. 1, 2026, on the 2026 Indiana
+County Income Tax Rates and County Codes chart located on the
+back of Schedule CT-40. Find the County Tax Rate on that county row
+and enter it here.
+If you are filing a single return or a joint return where you both lived
+in the same county on Jan. 1, 2026, enter on line 2A the county tax
+rate. Leave line 2B blank.
+If you are filing a joint return and you lived in different counties on
+Jan. 1, 2026:
+• Enter on line 2A your county tax rate from the county tax rate chart.
+• Enter on line 2B your spouse’s county tax rate from the county tax
+rate chart.
+Line 4
+Add the amounts from line 3, Columns A and B and enter the result
+here. If you were a Perry County resident on Jan. 1, 2026, and worked
+in the Kentucky counties of Breckinridge, Hancock, and/or Meade,
+review Lines 5 and 6 instructions. Otherwise, skip to line 7.
+Lines 5 and 6
+If you:
+• Were a Jan. 1, 2026, Perry County resident,
+• Worked in the Kentucky counties of Breckinridge, Hancock, and/
+or Meade; and
+• The income from those counties was subject to either a Kentucky
+county income tax or a local income tax for a locality in those counties,
+review the following instructions. Otherwise, skip these lines and go
+to line 7.
+Line 5 – If the Kentucky counties of Breckinridge, Hancock, and/or
+Meade, or a locality located within these counties figured a locality tax
+on your income, enter the amount of that income here.
+If you are claiming a deduction for overtime (Code 647) or tips (Code
+649) for income included on this line, reduce your income to reflect
+the portion of tips and overtime on that income. See the instructions
+for these deductions on page 22 and page 24 of this booklet.
+Line 6 – Multiply the amount on line 5 by .0140 and enter the result
+here. Continue to line 7.
+Line 7
+Subtract any entry on line 6 from the amount on line 4. Enter the
+result here and on line 9 of Form IT-40.
+
+--- PDF page 54 of 56 ---
+
+IT-40 Booklet 2026Page 54
+Index to Instructions
+2026 Changes ........................................................................................... 3
+A
+Add-Backs
+Bonus Depreciation Add-Back ......................................................... 13
+Conformity Add-Back
+Conformity Add-Back – Negative Entry...................................... 13
+Conformity Add-Back – Positive Entry ....................................... 13
+Discharge of Debt Reduction of Net Operating Losses................. 13
+Discontinued Add-Backs: How and When to
+Report a Final Catch-Up Modification .................................. 15
+Employer Student Loan Payment Add-Back .................................. 13
+Excess Federal Interest Deduction Modification ........................... 14
+Federal Repatriated Dividend Deduction Add-Back .................... 14
+Modifications for Excess Business Losses ....................................... 14
+Modifications from Excess Inclusion Income ................................ 14
+Net Operating Loss Add-Back .......................................................... 12
+OOS Municipal Obligation Interest Add-Back .............................. 12
+Qualified Preferred Stock .................................................................. 14
+Qualified Production Property ......................................................... 15
+Section 179 Expense Add-Back ........................................................ 13
+Specified Research and Experimental Expenses Add-Back.......... 15
+Treatment of Previously Discontinued Add-Back ......................... 12
+Adoption Credit..................................................................................... 32
+Adoption Credit Carryforward Worksheets ................................ 33–34
+Amended (Corrected) Tax Return ........................................................ 4
+Amount Due .......................................................................................... 11
+Annual Public Hearing ........................................................................... 3
+C
+Combined Limitation ..................................................................... 37, 47
+County Where You Lived Defined ...................................................... 51
+County Where You Worked Defined .................................................. 51
+Credits
+Economic Development for a Growing Economy Credit (EDGE)... 32
+Economic Development for a Growing Economy Retention
+Credit (EDGE-R) ...................................................................... 32
+Estimated Tax Paid ............................................................................. 30
+Headquarters Relocation Credit....................................................... 32
+Indiana’s Earned Income Credit (EIC) ............................................ 31
+Indiana State and County Tax Withheld ......................................... 29
+Lake County (Indiana) Residential Income Tax Credit ................ 31
+Unified Tax Credit for the Elderly .................................................... 30
+D
+Deceased Taxpayer
+Date of Death ...................................................................................... 48
+Refund Check for a Deceased Individual.......................................... 7
+Signing the Deceased Individual’s Tax Return ................................. 6
+Deductions
+Auto Loan Interest Deduction .......................................................... 19
+Career Scholarship Account Deduction .......................................... 19
+Civil Service Annuity Deduction ..................................................... 19
+COVID-related Employee Retention Credit Disallowed
+Expenses Deduction ................................................................. 20
+Disability Retirement Deduction ..................................................... 20
+Enterprise Zone Employee Deduction ............................................ 20
+Government or Civic Group Capital Contribution Deduction ... 20
+Health Care Sharing Ministry Deduction ....................................... 20
+Human Services Deduction .............................................................. 21
+Indiana Lottery Winnings Annuity Deduction.............................. 21
+Indiana Net Operating Loss Deduction .......................................... 18
+Indiana-only Tax-exempt Bonds Deduction .................................. 21
+Indiana Partnership Long-Term Care Policy
+Premiums Deduction ............................................................... 21
+Infrastructure Fund Gift Deduction ................................................ 21
+Interest on U.S. Government Obligations Deduction ................... 17
+Nontaxable Portion of Unemployment Compensation ................ 18
+Olympic/Paralympic Medal Winners Deduction .......................... 22
+Overtime Deduction .......................................................................... 22
+Private School/Homeschool Deduction .......................................... 18
+Qualified Patents Income Exemption Deduction .......................... 22
+Railroad Unemployment and Sickness Benefits Deduction ......... 22
+Recovery of Deductions .................................................................... 23
+Repayment of Previously Taxed Income Deduction ..................... 23
+Small Employer Health Insurance Premium Deduction .............. 23
+Specified Research and Experimental Expenses Deduction......... 23
+State Tax Refund Reported on Federal Return ............................... 17
+Taxable Social Security and/or Railroad Retirement
+Benefits Deduction.................................................................... 17
+Tips Deduction ................................................................................... 24
+Dependents, Claiming more than four............................................... 26
+Dependents, Definitions and Special Rules for ........................... 27–29
+District Office, Visit................................................................................. 4
+E
+Employer Student Loan Payment Interest Deduction ...................... 20
+Exemptions
+Additional Exemption for Age 65 or Older .................................... 25
+Additional Exemptions for Adopted Child..................................... 25
+Age 65 or Older or Blind ................................................................... 25
+Dependent Exemptions, Additional ................................................ 26
+Extension
+Extension Filing Deadline ................................................................... 7
+Extension of Time to File .................................................................... 7
+Extension of Time to File Information ............................................ 47
+Form IT-9 .............................................................................................. 8
+Penalty and/or Interest ........................................................................ 7
+Where to Report Your Extension Payment ....................................... 8
+F
+Farmers and Fishermen ........................................................................ 48
+File Your Return
+Electronic Filing Program ................................................................... 4
+INfreefile ................................................................................................ 4
+Foreign Country Code............................................................................ 5
+G
+General Information ............................................................................... 3
+H
+Help With Your Return
+Information Line .................................................................................. 4
+
+--- PDF page 55 of 56 ---
+
+IT-40 Booklet 2026Page 55
+Internet Address ................................................................................... 4
+Local Help ............................................................................................. 4
+Homeowner’s Residential Property Tax Deduction.......................... 16
+I
+Important Information About Possible Year-End
+Federal Legislation .................................................................... 12
+Indiana Education Scholarship Account Deduction ........................ 21
+Indiana Enrichment Scholarship Account Deduction ..................... 21
+Indiana Nongame Wildlife Fund......................................................... 35
+Individual Taxpayer Identification Number (ITIN) ........................... 5
+Information Bulletins, Obtaining .......................................................... 4
+Interest .................................................................................................... 11
+L
+Losses ....................................................................................................... 5
+M
+Married Filing Requirements
+Married Filing Jointly .......................................................................... 5
+Married Filing Separately .................................................................... 5
+Married Persons Who Live Apart Filing Status................................ 5
+Military Family Relief Fund ................................................................. 35
+Military Personnel
+Military Address ................................................................................... 5
+Military Personnel, County............................................................... 52
+Military Retirement Income and/or Survivor’s
+Benefits Deduction.............................................................. 17, 21
+Military Service Deduction ............................................................... 17
+National Guard and Reserve Component
+Members Deduction ........................................................... 17, 22
+Residency............................................................................................... 7
+Move During the Year ........................................................................... 51
+Moving? .................................................................................................... 3
+N
+Negative Entries ....................................................................................... 5
+Non- or Partially- Responsible Spouse ............................................... 48
+O
+Offset Credits
+College Credit ..................................................................................... 37
+Community Revitalization Enhancement District Credit ............ 36
+Credit for Local Taxes Paid Outside of Indiana ............................. 36
+Credit for Taxes Paid to Other States ............................................... 37
+Other Credits ................................................................................ 39–47
+Other Local Credits............................................................................ 36
+Opt-Out Designation ............................................................................ 48
+Order of Application ............................................................................. 37
+Out-Of-State Income Information ...................................................... 47
+P
+Paid Preparer Information ................................................................... 48
+Pass Through Entity Tax Credit ........................................................... 30
+Payment Options ................................................................................... 11
+Penalty..................................................................................................... 11
+Personal Representative Information ................................................. 48
+Prior-Year Modifications, Reporting .................................................. 15
+Public K – 12 Education Fund ............................................................. 35
+R
+Refund
+Direct Deposit..................................................................................... 11
+Refund Offsets .................................................................................... 10
+Statute of Limitations for Refund Claims........................................ 10
+When to Expect Your Refund ........................................................... 10
+Where’s Your Refund? ........................................................................ 10
+Renter’s Deduction ................................................................................ 16
+Restriction for Certain Tax Credits ............................................... 36, 47
+Retired Persons, Homemakers or Unemployed ................................ 52
+Returned Checks and Payments .......................................................... 12
+Rounding Required ................................................................................. 5
+S
+Schedule 1: Add-Backs ................................................................... 12–16
+Schedule 2: Deductions .................................................................. 16–24
+Schedule 3: Exemptions .................................................................. 24–25
+Schedule 4: Other Taxes ....................................................................... 29
+Schedule 5: Credits .......................................................................... 29–32
+Schedule 6: Offset Credits .............................................................. 36–47
+Schedule 7: Additional Required Information ............................ 47–48
+Schedule IN-DEP ............................................................................ 25–26
+Schedule IN-DEP-A .............................................................................. 26
+Schedule IN-DONATE ......................................................................... 35
+Schedule IN-W: Indiana Withholding Statements ........................... 35
+Schedule IT-40NOL ........................................................................ 48–51
+Carryforward Worksheet .................................................................. 50
+Computation of .................................................................................. 49
+Record of Indiana NOL Application................................................ 50
+When to use ........................................................................................ 49
+Schedules, Enclosing ............................................................................... 6
+Social Security Number .................................................................... 5, 28
+T
+Tax Forms, Obtaining ............................................................................. 4
+Taxpayer Advocate ................................................................................ 12
+U
+Unemployment Compensation Worksheet ....................................... 19
+W
+W-2s, Enclosing ....................................................................................... 6
+Wagering Taxes ...................................................................................... 12
+Website ...................................................................................................... 3
+What if You Can’t File on Time?............................................................ 7
+When Should You File?........................................................................... 7
+Where to Mail Your Tax Return .......................................................... 12
+Which Indiana Tax Form Should You File? ......................................... 3
+Who Should File? .................................................................................... 6
+Z
+ZIP/Postal Code ...................................................................................... 5

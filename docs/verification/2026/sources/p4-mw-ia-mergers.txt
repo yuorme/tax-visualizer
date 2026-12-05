@@ -1,0 +1,50 @@
+Title: IowaSchoolDistricts2023_2024 (FeatureServer)
+URL: https://services.arcgis.com/vPD5PVLI6sfkZ5E4/ArcGIS/rest/services/IowaSchoolDistricts2023_2024/FeatureServer
+Fetched: 2026-12-02
+SHA-256 of the original: 20d4e4e714e6851c68d55944fb4d85c2f2d8cdba89c9ebacf6d50944d40e8a04
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+ArcGIS REST Services Directory
+
+Home > services > IowaSchoolDistricts2023_2024 (FeatureServer) | | API Reference
+
+JSON
+
+## IowaSchoolDistricts2023_2024 (FeatureServer)
+
+View In: Map Viewer
+Service Description: Iowa School Districts as prepared by the Iowa Department of Education
+Service ItemId: 256526dded7a4be4b177d29daba41b26
+Has Versioned Data: false
+Max Record Count: 1000
+Supported query Formats: JSON
+Supports applyEdits with GlobalIds: False
+Supports Shared Templates: True
+All Layers and Tables
+Layers:
+
+- IdoeSD (0)
+
+Description: Iowa School Districts as prepared by the Iowa Department of Education for the 2023-2024 school year - updated 4/21/2023 Includes the following reorganizations effective July 1, 2023: Algona CSD merged with LuVerne CSD to form Algona CSD Prairie Valley CSD merged with Southeast Webster Grand CSD to form Southeast Valley CSD
+Copyright Text: Iowa Department of Education, Iowa School Districts, County Auditors
+Spatial Reference: 4269 (4269)
+Initial Extent:
+
+XMin: -97.630372457354
+YMin: 41.2563318737793
+XMax: -89.149158769937
+YMax: 44.2396733718657
+Spatial Reference: 4269 (4269)
+
+Full Extent:
+
+XMin: -96.6394768883467
+YMin: 40.3754325455092
+XMax: -90.1400543389442
+YMax: 43.5010444583175
+Spatial Reference: 4269 (4269)
+
+Units: esriDecimalDegrees
+Child Resources: Info SharedTemplates Relationships
+Supported Operations: Query ConvertFormat Get Estimates

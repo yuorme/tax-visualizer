@@ -1,0 +1,168 @@
+Title: 2026 Indiana SC-40 refundable elderly credit
+URL: https://forms.in.gov/Download.aspx?id=17308
+Fetched: 2026-12-04
+SHA-256 of the original: 61c69ca9c5efb4d7b1eacd786a25a2c15b2c64ce88a97621b42e0f8c7503ebda
+Publication date modified: 2026-06-05
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+Paid Preparer: Firm’s Name (or yours if self-employed)
+PTIN
+Address
+City
+State ZIP Code
+I authorize the department to discuss my return with my
+personal representative. Yes No
+If yes, complete the information below.
+Personal Representative’s Name (please print)
+Telephone
+number
+Address
+City
+State ZIP Code
+20262026
+Your Signature Date Spouse's Signature Date
+Under penalty of perjury, I (we) have examined this return and to the best of my (our) knowledge and belief, it is true, complete, and
+correct and that I am (we are) not required to file an Individual Income Tax Return (IT-40 or IT-40PNR).
+1. Total Income (From Line E of the Worksheet in the instructions) ________________________ 1 .00
+2. Your Elderly Credit (Refer to Sections 1 through 3 of the instructions to figure your credit.) ___ 2 .00
+3. Direct Deposit (Refer to instructions)
+a. Routing Number
+b. Account Number
+c. Type: Checking Savings
+d. Place an “X” in the box if refund will go to an account outside the United States.
+City or Town State ZIP/Postal code
+Present address (number and street or rural route)
+Spouse’s Date
+of Death
+Taxpayer's Date
+of Death
+Place “X” in box if you
+were age 65 or older by
+Dec. 31, 2026.
+Place “X” in box if your
+spouse was age 65 or
+older by Dec. 31, 2026.
+Place “X” in box if you were a resident of
+Indiana for six months or more during 2026.
+Place “X” in box if your spouse was a resident
+of Indiana for six months or more during 2026.
+Indiana Department of Revenue
+Unified Tax Credit for the Elderly
+Married Claimants Must File Jointly.
+Form
+SC-40
+State Form 44404
+(R25 / 9-26)
+2026
+Due April 15, 2027
+Your first name Initial Last name
+Spouse’s first name Initial Last name
+Your Social
+Security Number
+Spouse’s Social
+Security Number
+*16226111694*16226111694
+
+--- PDF page 2 of 3 ---
+
+Before you begin this form:
+• The filing due date is April 15, 2027.
+• You must file no later than three years after the filing due date to be eligible to claim a credit.
+• If a spouse dies before this return is filed, the surviving spouse can claim this credit by filing a joint return.
+ο Attach a copy of the death certificate to the tax return to verify the date of death.
+• If a taxpayer dies and does not have a surviving spouse, the estate cannot claim the credit on behalf of the deceased
+taxpayer.
+Who may use this form to claim the Unified Tax Credit for the Elderly?
+You may be able to claim the credit using this form if you and/or your spouse meet the following requirements:
+• Age 65 or older before Jan. 1, 2027
+• Indiana resident for at least six months during 2026
+• Did not spend 180 days or more in prison during 2026
+• File a joint return, if married
+• Income listed on Line E in the worksheet below is less than the amount specified in Section 1, 2, or 3, as appropriate
+ο If your income is higher, you must file Form IT-40 or Form IT-40PNR to claim the credit. Do not file Form SC-40 if
+you are required to file Form IT-40 or Form IT-40PNR.
+Financial information for lines in worksheet
+You may file this form if you meet all the above requirements, and one of the requirements below:
+• You are single or widowed and your income on Line E is under $2,500*
+• You are married, and only one person is age 65 or older, and your income on Line E is less than $3,500*
+• You are married, both of you are age 65 or older, and your income on Line E is less than $5,000
+Income Worksheet
+Complete the worksheet below to figure your credit amount. Do not enter Social Security, veteran’s disability pensions, or
+life insurance proceeds. Enter all other income received by you and your spouse during the tax year. Complete all lines.
+If you had no income from any of the sources listed below, place a zero in the space provided. Round all entries.
+Instructions for Unified Tax Credit for the Elderly
+Calculating your credit
+After totaling your total income on Line 1 of the form, use this section to determine your elderly credit amount for Line 2.
+Section 1: Single or Widowed and 65 or older
+Are you at least 65?
+• If no, and you are not married to someone at least 65, stop here. You cannot claim this credit.
+• If yes, are you single or widowed?
+ο If no, stop here and go to Section 2.
+ο If yes, use the amount in box E in the worksheet on this page to determine your Elderly Credit amount. If Line E is:
+♦ Between $0 and $999.99, your credit will be $100
+♦ Between $1,000 to $2,499.99, your credit will be $50
+♦ $2,500 or over, file Form IT-40 or IT-40PNR
+ο Enter your credit amount on line 2 of the form.
+Worksheet – Determine Your Income
+A. Wages, salaries, tips and commissions, unemployment compensation, etc ............ A 00
+B. Dividend and interest income .................................................................................... B 00
+C. Net gain or loss from rental income, business income, etc....................................... C 00
+D. Pensions or annuities (Do not enter Social Security benefits) ............................. D 00
+E. Total Income (Add Lines A through D. Enter the Total Income on Line 1.)............. E 00
+*24100000000*24100000000
+
+--- PDF page 3 of 3 ---
+
+Section 2: Married with only one person 65 or older
+Did you turn 65 or older before Jan. 1, 2027?
+• If no, and you are not married to someone who was at least 65 in 2026, stop here. You cannot claim this credit.
+• If yes, were you married during any portion of 2026?
+ο If no, stop here and complete Section 1 instead.
+ο If yes, was your spouse at least 65 in 2026?
+♦ If yes, stop here and complete Section 3.
+♦ If no, use the amount in box E in the worksheet above to determine your Elderly Credit amount. If Line E is:
+◊ Between $0 and $999.99, your credit will be $100
+◊ Between $1,000 and $2,999, your credit will be $50
+◊ Between $3,000 and $3,499.99, your credit will be $40
+◊ $3,500 or over, file Form IT-40 or IT-40PNR
+♦ Enter your credit amount on line 2.
+Section 3: Married with both people 65 or older
+Did you turn age 65 or older before Jan. 1, 2027?
+• If no, and you are not married to someone who was at least 65 in 2026, stop here. You cannot claim this credit.
+• If yes, were you married during any portion of 2026?
+ο If no, stop here and complete Section 1 instead.
+ο If yes, was your spouse living during any part of 2026?
+♦ If no, stop here and complete Section 1 instead.
+♦ If yes, was your spouse at least 65 in 2026?
+◊ If no, stop here and complete Section 1 instead.
+◊ If yes, use the amount in box E in the worksheet above to determine your Elderly Credit amount. If Line E is:
+• Between $0 and $999.99, your credit will be $140
+• Between $1,000 and $2,999, your credit will be $90
+• Between $3,000 and $4,999.99, your credit will be $80
+• $5,000 or over, file Form IT-40 or IT-40PNR
+◊ Enter your credit amount on line 2.
+Direct Deposit
+Your refund may be directly deposited in your checking or savings account.
+The routing number is nine digits, with the first two digits of the number beginning with 01 through 12 or 21 through
+32. Do not use a deposit slip to verify this number. The account number can be up to 17 digits. Omit any hyphens,
+accents, or special symbols. Enter the number from left to right and leave any unused boxes blank.
+Check the appropriate box for the type of account in which you are making your deposit, and if the refund will go to an
+account outside the U.S.
+Personal Representative Information
+If you complete this area, you are authorizing DOR to contact someone other than you (e.g., paid preparer, relative or
+friend, etc.) concerning information about this tax return. After your return is filed, DOR will communicate primarily with
+your designated personal representative.
+Note. Your refund will be paid to you (and your spouse, if filing jointly) even if you designate a personal representative.
+If you have not received your refund within 12 weeks of filing, check the status of your refund at
+www.in.gov/dor/i-am-a/individual/check-refund, or call our automated information line at 317-232-2240.
+Mail your claim for refund to:
+Elderly Credit
+Indiana Department of Revenue
+P.O. Box 6103
+Indianapolis, IN 46206-6103
+Mail or file using INTIME at intime.dor.in.gov by April 15, 2027
+*24100000000*24100000000
