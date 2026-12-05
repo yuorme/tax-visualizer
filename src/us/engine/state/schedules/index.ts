@@ -128,6 +128,13 @@ function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number
     case "or-schedule-head-of-household":
     case "or-schedule-married-filing-jointly":
       return round(bracketTax(params.brackets, income));
+    case "nj-resident-schedule-v1": {
+      if (income >= number(params["table-below"])) return bracketTax(params.brackets, income);
+      const taxable = midpoint(income, number(params["table-band-width"]));
+      // The resident table accumulates marginal rates across bands, including Schedule B's $70,000 boundary.
+      return round(bracketTax(params.brackets, taxable, "marginal-rates"));
+    }
+    // Pinned NJ test inputs still select the original estimated-payment schedules.
     case "nj-schedule-a":
     case "nj-schedule-b":
     case "ri-uniform-schedule":

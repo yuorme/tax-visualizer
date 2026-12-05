@@ -1147,3 +1147,31 @@ p414-pa-ptrr-law:
   url: "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2023/0/0007..HTM"
   retrievedOn: "2026-12-05"
   publicationStatus: "final"
+p601-nj-tax-table:
+  label: New Jersey Tax Table
+  publisher: New Jersey Division of Taxation
+  vintage: 2018 and later
+  url: https://www.nj.gov/treasury/taxation/pdf/current/taxtable.pdf
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p601-nj-table-years:
+  label: NJ Income Tax Rates and years covered by the resident tax tables
+  publisher: New Jersey Division of Taxation
+  vintage: September 2026
+  url: https://www.nj.gov/treasury/taxation/taxtables.shtml
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p601-nj-anchor-recovery:
+  label: Federal treatment of New Jersey property tax benefit payments
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/treatment03.shtml
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p601-irs-recovery-worksheets:
+  label: IRS Publication 525, Worksheets 2a and 2 for itemized deduction recoveries
+  publisher: Internal Revenue Service
+  vintage: "2025"
+  url: https://www.irs.gov/pub/irs-pdf/p525.pdf
+  retrievedOn: 2026-12-05
+  publicationStatus: final
