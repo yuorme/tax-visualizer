@@ -6,7 +6,8 @@ Before you start:
 - Restate the task and the files you are allowed to change. If the orchestrator didn't list them, list the files
   you expect to touch and stay inside that set. Tests and helpers that encode the behaviour you're changing are in
   scope: edit them and list them in the pull request. For anything else outside it, report back.
-- In the first round, follow AGENTS.md's Validation section and run `check:auto` against the PR base.
+- In the first round, follow AGENTS.md's Validation section and run `check:auto` against the PR base once before
+  pushing; reviewers rely on CI for the same head rather than rerunning it.
 - For US engine changes, follow the [US engine checklist](us-engine.md) before opening the pull request.
 
 While working:
