@@ -1,0 +1,46 @@
+Title: Indiana DOR Information Bulletin 14, Income Tax Credit for Donations to Colleges
+URL: https://www.in.gov/dor/files/reference/ib14.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 7227b2bab2f0d00ce26168d77436e438d04599a53f930fa15d0500032ff40695
+Publication date modified: 2022-12-13
+PDF pages: 2 of 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 3 ---
+
+Indiana Department of Revenue • Income Tax Information Bulletin #14
+2
+Definition of “Institution of Higher Education”
+The term “institution of higher education” means any educational institution located within
+Indiana that:
+(1) Normally maintains a regular faculty and curriculum and normally has a regularly
+organized body of students in attendance at the place where its educational activities are
+carried on;
+(2) Regularly offers education at a level above the 12th grade;
+(3) Regularly awards associate, bachelor’s, master’s, or doctoral degrees, or any
+combination thereof; and
+(4) Is duly accredited by the North Central Association of Colleges and Schools, the
+Indiana State Board of Education, or the American Association of Theological Schools.
+Tax Credit for Contributions by Individuals
+Individuals are allowed a tax credit against their Indiana adjusted gross income tax liability for
+contributions made to institutions of higher education. The amount of the individual’s credit is
+50% of the total amount given during the tax year. The credit may not exceed the lesser of:
+• $100 for a single return or $200 for a joint return; or
+• The adjusted gross income tax liability on any return less the credit for taxes paid to other
+states, the Twenty-first Century Scholars Program, the unified tax credit for the elderly, and
+the enterprise zone credit.
+A taxpayer who purchases a university license plate through the Bureau of Motor Vehicles and
+pays the additional fee of $25 that is donated to the institution is eligible to claim 50% of the fee
+as a tax credit.
+A donation that is required to qualify to purchase season tickets or special seating for athletic
+events is a qualified donation and is eligible for the credit. The price of the ticket is not a qualified
+donation.
+The above qualifying donations are part of the maximum credit cap and not additional amounts
+that can be claimed.
+Tax Credit for Contributions by Corporations
+Corporations are allowed a tax credit against their Indiana adjusted gross income tax liability for
+contributions made to institutions of higher education.
+The amount of a corporation’s credit is equal to 50% of the total amount given during the tax
+year. However, the credit may not exceed the lesser of (1) 10% of the corporation’s adjusted gross
+income tax liability; or (2) $1,000.

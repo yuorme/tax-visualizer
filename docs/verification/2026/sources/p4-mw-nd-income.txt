@@ -1,0 +1,24 @@
+Title: Income Tax
+URL: https://www.tax.nd.gov/income-tax
+Fetched: 2026-12-02
+SHA-256 of the original: e57099946a9d8dd8390ea350dbd6a45ebe910379bb15c238438620e0ad7e207c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Income Tax
+
+North Dakota's income tax law aligns with federal tax law, using federal taxable income as the starting point, with state-specific adjustments. Residents, part-year residents, and nonresidents with North Dakota sourced income who are required to file a federal return must file a North Dakota return.
+
+Residents are taxed on all income, regardless of where it was earned, while nonresidents are only taxed on income sourced to North Dakota. The state has wage income tax reciprocity agreements with Minnesota and Montana.
+
+North Dakota Income Tax Types:
+
+- Corporate Income Tax
+- Fiduciary Tax
+- Individual Income Tax
+- S Corp and Partnership Tax
+
+North Dakota Withholding Requirements:
+
+- Individual Wage Withholding
+- Royalty Withholding

@@ -342,3 +342,423 @@ p596-sdcl-10-45a:
   vintage: "2026"
   retrievedOn: 2026-12-04
   publicationStatus: final
+
+p4-mw-county-2025:
+  label: county-2025
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-alternate:
+  label: Iowa Alternate Tax Worksheet (41145)
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4386/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-block-sums:
+  label: ia-block-sums
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Iowa/ia2020.pl.zip
+  vintage: "2020"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-book:
+  label: 2025 Expanded Instructions
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4435/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-ccd:
+  label: ia-ccd
+  publisher: National Center for Education Statistics
+  url: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2425_w_1a_073025.zip
+  vintage: 2024-25
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-census-layout:
+  label: 2020 Census State Redistricting Data (Public Law 94-171) Summary File
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/complete-tech-docs/summary-file/2020Census_PL94_171Redistricting_StatesTechDoc_English.pdf
+  vintage: "2021"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-credit-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-local:
+  label: Iowa Surtax Rates, 41-027
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4382/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-local-columns:
+  label: ia-local-columns
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4382/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-local-instructions:
+  label: "Line 19: School District Surtax / Emergency Medical Services Tax"
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/school-district-surtaxemergency
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-mergers:
+  label: IowaSchoolDistricts2023_2024 (FeatureServer)
+  publisher: Iowa Department of Education
+  url: https://services.arcgis.com/vPD5PVLI6sfkZ5E4/ArcGIS/rest/services/IowaSchoolDistricts2023_2024/FeatureServer
+  vintage: 2023-24
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-rate:
+  label: IDR Announces 2026 Individual Income Tax and Interest Rates
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-reduction:
+  label: Iowa Income Tax Reduction Worksheet, 41146
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4387/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-sales:
+  label: Sales & Use Tax Guide
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/sales-use-tax-guide
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-withholding:
+  label: "1"
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/53/download?inline=
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-irs-2026-deductions:
+  label: Instructions for Form 1040-C (01/2026)
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040c
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-place-2025:
+  label: place-2025
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-adoption-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12A
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12A.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-boundary-crosswalk:
+  label: Iowa DOE 2026-2027 Orient-Macksburg successor crosswalk
+  publisher: Iowa Department of Education; U.S. Census Bureau
+  url: https://services.arcgis.com/vPD5PVLI6sfkZ5E4/ArcGIS/rest/services/IowaSchoolDistricts2026_2027/FeatureServer/0/query?f=json&where=1%3D1&geometry=-94.7%2C40.95%2C-94.1%2C41.5&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SchoolDistName%2CDOM_ID%2CUNIFIED&outSR=4326&returnGeometry=true&geometryPrecision=7
+  vintage: 2026-27; 2020
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-care-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12C
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12C.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-certified-schools:
+  label: FY 2027 certified Aid and Levy, Tax Certification, and Program Summary
+  publisher: Iowa Department of Management
+  url: https://drive.google.com/uc?id=1aFioW964sv0Cqub75nFYFCpCprpO4XDZ&export=download
+  vintage: 2026; FY2027
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-deferred-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-health-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.7
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.7.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-school-law:
+  label: 1 FINANCING SCHOOL PROGRAMS, §257.21
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/257.21.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+
+p4-mw-in-book:
+  label: IT-40 Full Year Resident Individual Income Tax Booklet
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=16915
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-county-january:
+  label: State Budget Agency - 2026 Certified Local Income Tax Report
+  publisher: Indiana State Budget Agency
+  url: https://www.in.gov/dlgf/files/2026-reports/251125-STATE-BUDGET-AGENCY-2026-Certified-Local-Income-Tax-Report.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-deductions:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/i-am-a/individual/deductions/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-gas:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-gas-license:
+  label: Rates for the Gasoline License Tax and Special Fuel License Tax
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/dn43.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-gas-notice:
+  label: Suspension of the Gasoline Use Tax Effective from April 8, 2026, through December 4, 2026, and
+    Suspension of the Gasoline Excise Tax from May 6, 2026, through December 4, 2026
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/reference/dn45.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-sales:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/i-am-a/business-corp/sales-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-withholding:
+  label: How to Compute Withholding for State and County Income Tax
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/dn01.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-in-529:
+  label: Indiana 529 Savings Plan Credit
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/reference/ib98.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-in-adoption:
+  label: Income Tax Credit for Eligible Adoptions
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/ib111.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-in-credits:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/i-am-a/individual/tax-credits/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+
+p4-mw-nd-book:
+  label: Individual Income Tax Return and Booklet 2025
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-estimated:
+  label: Form ND-1ES 20265
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/software-developer/individual-income-forms/28709-form-nd-1es-2026%20final.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-income:
+  label: Income Tax
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/income-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-local:
+  label: Local Taxes by Location Guideline
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/local-taxes-by-location.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-sales:
+  label: Sales and Use Tax
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sales-and-use-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-nd-credit-law:
+  label: North Dakota Century Code t57c38
+  publisher: North Dakota Legislature
+  url: https://ndlegis.gov/cencode/t57c38.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-nd-personal-law:
+  label: North Dakota Century Code t57c38
+  publisher: North Dakota Legislature
+  url: https://ndlegis.gov/cencode/t57c38.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+
+p414-ia-retirement:
+  label: Retirement Income Tax Guidance
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/retirement-income-tax-guidance
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-ia-schedule1:
+  label: IA 1040 Schedule 1
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/ia-1040-schedule-1
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-in-2026-return:
+  label: 2026 Indiana IT-40 resident instructions
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17336
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-in-ct40:
+  label: 2026 Indiana CT-40 county tax schedule
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17279
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-in-sc40:
+  label: 2026 Indiana SC-40 refundable elderly credit
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17308
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-nd-homestead:
+  label: Property Tax Credits for North Dakota Homeowners and Renters
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/guidelines/homestead-veterans-renters/credits-for-nd-homeowners-renters-guideline.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-nd-primary-residence:
+  label: Primary Residence Credit
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/prc
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+
+p600-ia-taxable-income:
+  label: Iowa IA 1040 line 4 taxable income
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/iowa-taxable-income
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-in-gas-resumption:
+  label: Indiana DOR gasoline tax resumption December 5, 2026
+  publisher: Indiana Department of Revenue
+  url: https://secure.in.gov/dor/i-am-a/business-corp/gasoline-use-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-in-return-rounding:
+  label: 2026 Indiana IT-40 return rounding
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17336
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-nd-resident-table:
+  label: 2025 North Dakota ND-1 resident table and tax rate schedules
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-nd-return-rounding:
+  label: North Dakota ND-1 tax return specifications
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/software-developer/2025-2d-barcode-specifications.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+
+p600-r2-in-able:
+  label: 2026 Indiana Schedule IN-ABLE, ABLE 529A Savings Plan Credit
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17325
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-in-cc40:
+  label: 2026 Indiana Schedule CC-40, College Credit
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17277
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-in-college-credit-bulletin:
+  label: Indiana DOR Information Bulletin 14, Income Tax Credit for Donations to Colleges
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/reference/ib14.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-in-resident-exemptions-credits:
+  label: 2026 Indiana IT-40 resident instructions, exemptions and credits
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17336
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-nd-school-contribution:
+  label: North Dakota Nonprofit Private School Contribution Credit
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/nonprofit-private-school-contribution-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final

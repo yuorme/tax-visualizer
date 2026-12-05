@@ -55,14 +55,17 @@ test("Northeast batch 1 pins every collector import and the exact reviewed-chang
       .update(readFileSync(new URL(file.path, root)))
       .digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
-    if (actual !== file.sha256) changed.push(file.path);
+    if (actual !== file.sha256) {
+      assert.equal(file.change, "#598", file.path);
+      changed.push(file.path);
+    }
     if (file.collectorPath) {
       assert.equal(file.path, file.collectorPath.replace("tests/us/p4-ne/", `tests/us/${imports.commit}/`));
     }
     paths.push(file.path);
   }
   assert.equal(new Set(paths).size, imports.files.length);
-  assert.deepEqual(changed, []);
+  assert.deepEqual(changed, ["data/us/2026/northeast/CT.yaml"]);
   for (const code of states) {
     assert.ok(paths.includes(`data/us/2026/northeast/${code}.yaml`));
     for (const kind of ["driving", "housing", "irs-spending", "local-income"])
