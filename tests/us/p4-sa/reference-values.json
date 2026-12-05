@@ -142,6 +142,7 @@
   "MD": {
     "sources": [
       "p4-sa-md-return",
+      "p4-sa-fix-md-complete-tables",
       "p4-sa-md-allowances",
       "p4-sa-md-deduction-law",
       "p4-sa-md-phaseout",
@@ -181,6 +182,7 @@
     ],
     "scheduleBaseAt500000": 27135,
     "tableBelow": 100000,
+    "anneArundelSingleRows": [[49999, 2321, 1349], [50000, 2324, 1351]],
     "standardDeductionSingle": 3400,
     "exemptionBands": {
       "single-and-separate": [[0, 3200], [100000, 1600], [125000, 800], [150000, 0]],
@@ -293,7 +295,13 @@
       "jointThreshold": 34000,
       "example": { "jointTaxable": 47000, "smaller": 12000, "tax": 2445, "adjustment": 220 }
     },
-    "lowIncomeCredit": { "perPerson": 300, "eitcPercent": 20 },
+    "lowIncomeCredit": {
+      "perPerson": 300,
+      "eitcPercent": 20,
+      "firstPersonPoverty": 15960,
+      "additionalPersonPoverty": 5680
+    },
+    "ageDeduction": { "minimumAge": 65, "maximum": 12000, "singlePhaseoutStart": 50000 },
     "itemizedLimitation": {
       "ratePercent": 3,
       "maximumPercent": 80,

@@ -222,9 +222,9 @@ the same values, re-sourced from newly cached publications:
   persons rising $5,500 per person through nine; the $15,650 one-person intercept and $5,500 increment are marked
   derived estimates. §9-102(h) sets the income contribution at 0% of the first $4,000, 2.5% of the next $4,000 and 5.5%
   above $8,000; §9-102(i)(4) grants no credit below $1. [RTC-1][md-rtc1] · [§9-102][md-renter]
-- **West Virginia.** The family tax credit's married-separate table is 50% of the joint table's income bands (FTC-1
-  Table 2), and §11-21-23(b) does not refund an excess homestead credit below $10. [IT-140][wv-instructions] ·
-  [§11-21-23][wv-heptc]
+- **West Virginia.** §11-21-22a sets the married-separate family credit threshold at 50% of the poverty guideline
+  plus $1,350, as illustrated by FTC-1 Table 2. §11-21-23(b) does not refund excess homestead credit below $10.
+  [§11-21-22a][wv-family-definitions] · [IT-140][wv-instructions] · [§11-21-23][wv-heptc]
 
 ### Batch 2 rules checked against the publications
 
@@ -323,7 +323,13 @@ the named credits and state tax, local lines as the default shares of gross, and
   At $16,000 the child credit is $450, **−$3,361**; with a six-year-old none, **−$2,911**. Single $12,000 owes $205 and
   takes 100% of the $575 federal EITC: **−$370**. A $250,000 owner with $30,000 interest and a $10,000 bill removes
   $17,839 of income taxes and loses $3,750: $213,750, **$10,766**.
-- **South Carolina.** Joint $60,000 is $30,000 taxable, the $30,000–$30,100 row: **$600**. Single $40,036 reduces SCIAD
+  At taxable income of $500,000, $500,007 and $500,008, the schedule gives $27,135, $27,135.4375 and $27,135.50,
+  rounding to **$27,135**, **$27,135** and **$27,136**. At $49,999 and $50,000 taxable, the state rows give $2,321 and
+  $2,324 and the published Anne Arundel single-filer rows show **$1,349** and **$1,351**. The probe checks the default
+  local charge against gross, then enters each published county bill as an effective-gross override and checks its
+  inclusion in federal SALT. [Maryland tax tables][md-tables]
+- **South Carolina.** Joint $59,999 and $60,000 leave $29,999 and $30,000 taxable, in rows **$596** and **$600**.
+  Single $40,036 reduces SCIAD
   by $9.82, floored to $0: $25,036; $40,037 by $10.09, floored to $10: $25,047, both **$498**. $94,999 keeps $10 of
   SCIAD, **$3,981**; $95,000 none, **$3,986**; $99,999 uses the last row, **$4,241**. Joint $60,000/$20,000 with a
   five-year-old deducts $10,080, $1,115 less $140, **$975**; with a six-year-old $5,040, **$1,236**. Joint
@@ -336,6 +342,10 @@ the named credits and state tax, local lines as the default shares of gross, and
   owner with $20,000 interest and a $30,000 bill: the federal cap falls to $11,900; Virginia's limited items are
   $61,900, the limitation is 3% × $259,250 = $7,778 (ratio 0.126), and the income-tax modification is $10,401:
   $555,349, **$31,675**.
+  A single 24-year-old without children qualifies for the low-income credit at $15,960, clearing **$184**, and
+  owes the full **$184** at $15,961. At age 64, $50,000 of wages leaves $40,320 taxable and **$2,061** of tax.
+  The input contract rejects age 65. The Form 760 age worksheet for a single eligible filer gives $12,000 at
+  $50,000 AFAGI, $11,999 at $50,001, $1 at $61,999 and zero at $62,000. [Form 760 instructions][va-resident]
 - **West Virginia.** $10,000 single excludes all earned income: **$0**; $10,001 is $8,001 taxable, $170, cleared by the
   family tax credit. $101,999 uses the last row, **$3,781**; $102,000 the schedule, $3,782.50, **$3,783**. A $40,000
   owner owes $1,043; a $2,500 bill gives $900 of homestead credit, **$143**, and $3,000 the $1,000 cap, **$43**. At
@@ -343,10 +353,36 @@ the named credits and state tax, local lines as the default shares of gross, and
   cleared by the family credit, so a $1,500 bill refunds $1,000 (**−$1,000**), $489 leaves $9 unrefunded (**$0**) and
   $490 refunds **$10**. A joint family of three at $27,620 gets 90%, $538 − $484 = **$54**; at $30,020, 10%, **$545**;
   at $30,021 nothing, **$606**.
+  The bins on either side of the $10,000, $25,000, $40,000 and $60,000 bracket boundaries give $210/$212,
+  $631/$633, $1,106/$1,108 and $1,949/$1,952 using the projected 2026 table. The $24,900–$25,000 row uses its actual
+  $24,950 midpoint, which gives $211 + 2.81% × $14,950 = $631.095.
+
+### Batch 2 federal SALT row checks
+
+Each homeowner earns $80,000, pays $18,000 of mortgage interest and itemizes income tax. At each listed property bill
+the state calculation puts federal taxable income exactly at $55,000. One more dollar of property tax leaves
+$54,999. The two federal rows use midpoints of $55,025 and $54,975. The single-filer schedule is $1,240 + $4,560
+plus 22% over $50,400 and gives federal tax of **$6,818** and **$6,807** after rounding. [2026 federal rates][irs-2026]
+
+| State | Property bill | State taxable | Published method and payment into federal SALT |
+| --- | ---: | ---: | --- |
+| MD | $1,953 | $56,847 | $56,800 row gives $2,647. The 3% county override adds $2,400, for $5,047. |
+| SC | $4,009 | $75,900 | $75,900 row gives $2,991. The rate formula at $75,900 would give $2,988.39. |
+| VA | $3,975 | $57,095 | $720 + 5.75% × $40,095 = $3,025.4625, rounded to $3,025. |
+| WV | $4,224 | $78,000 | Projected $78,000 row gives $2,776. The municipal service fee stays out of SALT. |
+
+For Maryland and Virginia the extra dollar also lowers state taxable income by $1. Maryland stays in its table row
+and Virginia stays at the same rounded tax. The federal checks use the actual preliminary payment, taxable income,
+and regular tax. [Maryland tables][md-tables] · [SC1040TT][sc-table] · [Form 760][va-resident] ·
+[IT-140][wv-instructions]
 
 ### Batch 2 mutation checks
 
-MUTATION_SUMMARY
+Eight tests change one loaded parameter at a time and verify that the named assertion rejects the result.
+The rounded federal SALT payment assertion rejects $1 increases in the Maryland $56,800, South Carolina $75,900 and
+West Virginia $78,000 rows and 5.76% in Virginia's top bracket. Four other assertions reject a Maryland county gross
+rate of 2.5%, a South Carolina $20 SCIAD rounding increment, a Virginia one-person poverty threshold of $15,959 and
+a West Virginia $11 HEPTC refund floor. The mutations run on copies of the production columns.
 
 ### Batch 2 known engine gap
 
@@ -363,9 +399,9 @@ calculation. [Form 760 instructions, STA][va-resident]
 
 - Maryland's $6,850 joint and head-of-household standard deduction is an indexed estimate; the 2026 MW507 prints only
   $3,400.
-- Local income tax everywhere is an effective share of gross at the $75,000 benchmark. For Maryland that overstates
-  county tax for low earners (the $15,000 head of household pays $384.55, against about $52 on $1,750 of Maryland
-  taxable income), and local EITC and poverty credits are not modelled.
+- Maryland uses an effective share of gross calibrated at $75,000. It does not compute a county's tax on Maryland
+  taxable income or local EITC and poverty credits. The $15,000 head of household pays $384.55 of default county tax,
+  against about $52 on $1,750 of Maryland taxable income. [Local tax worksheet][md-return] · [County tables][md-tables]
 - Maryland's renters' credit uses the ACS gross rent default and assumes unsubsidized housing, as P6c-sa decided.
 - West Virginia's 2026 table and its municipal fees (52 weeks per worker) are collector estimates; Virginia's 2026
   Schedule A and Form 760 instructions are draft early releases.
@@ -400,6 +436,7 @@ calculation. [Form 760 instructions, STA][va-resident]
 [sales-defaults]: ../sources/p4-sa-sales-defaults.txt
 [goldens-2]: ../../../../tests/us/p414-south-atlantic/golden-batch2.json
 [md-return]: ../sources/p4-sa-md-return.txt
+[md-tables]: ../sources/p4-sa-fix-md-complete-tables.txt
 [md-allowances]: ../sources/p4-sa-md-allowances.txt
 [md-child]: ../sources/p4-sa-fix-md-child-law.txt
 [md-renter-page]: ../sources/p4-sa-md-renter-credit.txt
@@ -413,5 +450,7 @@ calculation. [Form 760 instructions, STA][va-resident]
 [va-schedule-a]: ../sources/p4-sa-fix-va-schedule-a.txt
 [va-a-form]: ../sources/p4-sa-fix-va-a-form.txt
 [wv-law]: ../sources/p4-sa-wv-law.txt
+[wv-family-definitions]: ../sources/p4-sa-wv-family-definitions.txt
 [wv-instructions]: ../sources/p4-sa-fix-wv-instructions.txt
 [wv-heptc]: ../sources/p414-wv-heptc-law.txt
+[irs-2026]: https://www.irs.gov/irb/2025-45_IRB#REV-PROC-2025-32

@@ -6,43 +6,36 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import { deriveDriving } from "../../../scripts/us/derive/driving.ts";
+import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
+import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
+import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
+import { readPinned } from "../../../scripts/us/derive/shared.ts";
+import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import type { JurisdictionData } from "../../../src/us/data/schema.ts";
 import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-sa/reference-values.json" with { type: "json" };
-import {
-  child,
-  complete,
-  household,
-  incomplete,
-  moved,
-  near,
-  type PacketKind,
-  registerHouseholdTests,
-  year,
-} from "../p414-south-central/production.ts";
+import households from "../p8b/households.json" with { type: "json" };
+import { child, complete, household, incomplete, moved, near, year } from "../p414-south-central/production.ts";
 import golden from "./golden-batch2.json" with { type: "json" };
 import imports from "./imports-batch2.json" with { type: "json" };
 
 const root = path.resolve(import.meta.dirname, "../../..");
 const label = "South Atlantic batch 2";
+const codes = ["MD", "SC", "VA", "WV"] as const;
 type Status = UsScenario["filingUnit"]["filingStatus"];
-type Code = "MD" | "SC" | "VA" | "WV";
+type Code = (typeof codes)[number];
 type Field = Parameters<typeof pilotFields>[0];
 
-const packetNames: Record<PacketKind, string> = {
-  housing: "housing",
-  driving: "driving",
-  spending: "irs-spending",
-  local: "local-income",
-};
-function packetFile(code: string, kind: PacketKind) {
-  const file = fileURLToPath(new URL(`../p4-sa/inputs/derive/${code}-${packetNames[kind]}.json`, import.meta.url));
+function packetFile(code: Code, kind: string) {
+  const file = fileURLToPath(new URL(`../p4-sa/inputs/derive/${code}-${kind}.json`, import.meta.url));
   return fs.existsSync(file) ? file : undefined;
 }
 
 test(`${label} files match collector commit e5c15f6 byte for byte, except reviewed changes`, () => {
   assert.equal(imports.commit, "e5c15f62c23d13b2a32b29edd7386f59c5392011");
   assert.equal(imports.files.length, 88);
+  assert.deepEqual(imports.jurisdictions, codes);
   const changed: string[] = [];
   for (const file of imports.files) {
     const bytes = fs.readFileSync(path.join(root, file.path));
@@ -52,26 +45,59 @@ test(`${label} files match collector commit e5c15f6 byte for byte, except review
   }
   assert.deepEqual(
     changed,
-    imports.jurisdictions.map(code => `data/us/2026/south-atlantic/${code}.yaml`),
+    codes.map(code => `data/us/2026/south-atlantic/${code}.yaml`),
   );
-  for (const code of imports.jurisdictions) assert.ok(year.jurisdictions.some(j => j.jurisdiction === `US-${code}`));
 });
 
-for (const code of ["MD", "SC", "VA", "WV"] as const)
-  registerHouseholdTests(`US-${code}`, golden[code], label, packetFile);
-
-test(`${label} MD and WV local-income packets reproduce their defaults`, () => {
-  for (const code of ["MD", "WV"]) assert.ok(packetFile(code, "local"), code);
-  for (const code of ["SC", "VA"]) assert.equal(packetFile(code, "local"), undefined, code);
-  for (const code of ["MD", "WV"] as const) {
-    const local = pilotColumn(code).localIncome;
-    assert.equal(local.status, "available");
-    if (local.status !== "available") continue;
-    const reference = references[code].localEffectivePercentOfGross;
-    assert.equal(pilotAmount(local.countyEffectivePercentOfGross), reference.county, code);
-    assert.equal(pilotAmount(local.cityEffectivePercentOfGross), reference.city, code);
+for (const code of codes) {
+  for (const [id, expected] of Object.entries(golden[code])) {
+    test(`${label} ${code} production household ${id}`, () => {
+      const { bar, income } = complete(moved(id, `US-${code}`));
+      assert.deepEqual(bar.selectedElections, { status: "complete", value: expected.elections });
+      near(income.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "preliminary payment");
+      near(income.federal.taxableIncome, expected.federalTaxable, "federal taxable income");
+      assert.deepEqual(
+        income.stateReturn.bases.map(base => base.taxableIncome),
+        expected.stateTaxable,
+      );
+      assert.deepEqual(
+        income.stateReturn.bases.map(base => base.federalTaxSubtraction),
+        [0],
+      );
+      near(income.score, expected.score, "combined income tax");
+      const lines: Record<string, number> = expected.lines;
+      assert.deepEqual(bar.tax.lines.map(line => line.id).sort(), Object.keys(lines).sort());
+      for (const line of bar.tax.lines) near(line.amount, lines[line.id], line.id);
+      near(bar.tax.netYearlyTax, expected.netYearlyTax, "yearly tax");
+      near(bar.tax.knownTaxSubtotal, expected.netYearlyTax, "known subtotal");
+      assert.equal(bar.healthCost.status, "complete");
+      assert.equal(bar.healthCost.value.annualEmployeePremium, households.find(h => h.id === id)?.annualHealthPremium);
+    });
   }
-});
+
+  test(`${label} ${code} publisher packets reproduce production defaults`, () => {
+    const column = pilotColumn(code);
+    const packet = (kind: string) => {
+      const file = packetFile(code, kind);
+      assert.ok(file, `${code} ${kind} packet`);
+      return readPinned(file);
+    };
+    const { gasoline: _gasoline, ...driving } = column.driving;
+    assert.deepEqual(deriveHousing(packet("housing")).housing, column.housing);
+    assert.deepEqual(deriveDriving(packet("driving")).driving, driving);
+    assert.deepEqual(deriveIrsSpending(packet("irs-spending")).sales.spending, column.sales.spending);
+    if (code === "MD" || code === "WV") {
+      const { localIncome } = column;
+      assert.deepEqual(deriveLocalIncome(packet("local-income")).localIncome, localIncome);
+      assert.ok(localIncome.status === "available");
+      const reference = references[code].localEffectivePercentOfGross;
+      assert.equal(pilotAmount(localIncome.countyEffectivePercentOfGross), reference.county);
+      assert.equal(pilotAmount(localIncome.cityEffectivePercentOfGross), reference.city);
+    } else {
+      assert.equal(packetFile(code, "local-income"), undefined);
+    }
+  });
+}
 
 // Known engine gap, kept visible: Virginia's separate-return candidate (two Forms 760, status 3) cannot allocate a
 // dependent, so the whole household is incomplete even though the joint return with the spouse tax adjustment is
@@ -145,6 +171,12 @@ const payrollLine: Record<Code, string> = {
 const localPercent = (code: Code) =>
   code === "MD" || code === "WV" ? references[code].localEffectivePercentOfGross : { county: 0, city: 0 };
 
+function scheduleAmounts(result: ReturnType<typeof complete>, code: Code) {
+  return result.income.stateTaxes.map(tax =>
+    scheduleLines[code].reduce((sum, id) => sum + (tax.returnLines[id] ?? 0), 0),
+  );
+}
+
 for (const expected of golden.probes as Probe[]) {
   test(`${label} ${expected.home} probe: ${expected.name}`, () => {
     const result = complete(scenario(expected));
@@ -154,12 +186,7 @@ for (const expected of golden.probes as Probe[]) {
       expected.taxable,
     );
     for (const base of bases) assert.equal(base.federalTaxSubtraction, 0);
-    assert.deepEqual(
-      result.income.stateTaxes.map(tax =>
-        scheduleLines[expected.home].reduce((sum, id) => sum + (tax.returnLines[id] ?? 0), 0),
-      ),
-      expected.schedule,
-    );
+    assert.deepEqual(scheduleAmounts(result, expected.home), expected.schedule);
     for (const [id, amount] of Object.entries(expected.credits ?? {})) near(result.credit(id), amount, id);
     if (expected.federalEitc !== undefined)
       near(result.income.federal.earnedIncomeCredit, expected.federalEitc, "federal EITC");
@@ -182,6 +209,155 @@ for (const expected of golden.probes as Probe[]) {
         (expected.owner?.annualPropertyBill ?? 0),
       "yearly tax",
     );
+  });
+}
+
+test(`${label} MD state and Anne Arundel tables at $50,000 taxable`, () => {
+  for (const [taxable, state, county] of references.MD.anneArundelSingleRows) {
+    const wages = taxable + 3400 + 3200;
+    const input = household("US-MD", { wages: [wages] });
+    const result = complete(input);
+    assert.equal(result.income.stateReturn.bases[0].taxableIncome, taxable);
+    assert.deepEqual(scheduleAmounts(result, "MD"), [state]);
+    near(
+      result.tax("county-income"),
+      (references.MD.localEffectivePercentOfGross.county * wages) / 100,
+      "county default",
+    );
+    // The return takes a taxable-income table. An effective-gross override can represent its bill for this household.
+    const localBill = complete(
+      household("US-MD", {
+        wages: [wages],
+        overrides: { countyEffectivePercentOfGross: (100 * county) / wages, cityEffectivePercentOfGross: 0 },
+      }),
+    );
+    near(localBill.tax("county-income"), county, "Anne Arundel bill");
+    near(localBill.income.estimatedStateLocalIncomeTaxPaid.value, state + county, "county and state SALT payment");
+  }
+});
+
+test(`${label} MD 6.25% bracket reaches the half-dollar rounding boundary`, () => {
+  for (const [taxable, tax] of [
+    [500000, 27135],
+    [500007, 27135],
+    [500008, 27136],
+  ]) {
+    const result = complete(household("US-MD", { wages: [taxable + 3400] }));
+    assert.equal(result.income.stateReturn.bases[0].taxableIncome, taxable);
+    assert.deepEqual(scheduleAmounts(result, "MD"), [tax]);
+  }
+});
+
+test(`${label} SC last lower-rate table row before $30,000`, () => {
+  const result = complete(household("US-SC", { status: "married-filing-jointly", wages: [59999, 0] }));
+  assert.equal(result.income.stateReturn.bases[0].taxableIncome, 29999);
+  assert.deepEqual(scheduleAmounts(result, "SC"), [596]);
+});
+
+function assertVirginiaPovertyEdge(data: typeof year, wages: number, credit: number) {
+  const input = household("US-VA", { wages: [wages] });
+  // A single 24-year-old without children has no federal EITC, isolating the Virginia low-income credit.
+  const result = complete(
+    parseScenario({
+      ...input,
+      filingUnit: { ...input.filingUnit, adults: [{ ...input.filingUnit.adults[0], age: 24 }] },
+    }),
+    data,
+  );
+  assert.deepEqual(scheduleAmounts(result, "VA"), [184]);
+  assert.equal(result.income.federal.earnedIncomeCredit, 0);
+  near(result.credit("va-low-income-credit-election:nonrefundable"), credit, "Virginia low-income credit");
+  near(result.tax("state-income"), 184 - credit, "Virginia state tax after low-income credit");
+}
+
+test(`${label} VA single low-income credit ends one dollar above the poverty guideline`, () => {
+  assertVirginiaPovertyEdge(year, 15960, 184);
+  assertVirginiaPovertyEdge(year, 15961, 0);
+});
+
+test(`${label} VA age deduction worksheet and supported age boundary`, () => {
+  const { minimumAge, maximum, singlePhaseoutStart } = references.VA.ageDeduction;
+  for (const [afagi, expected] of [
+    [50000, 12000],
+    [50001, 11999],
+    [61999, 1],
+    [62000, 0],
+  ]) {
+    assert.equal(Math.max(0, maximum - Math.max(0, afagi - singlePhaseoutStart)), expected);
+  }
+  const input = household("US-VA", { wages: [50000] });
+  const atAge = (age: number) => ({
+    ...input,
+    filingUnit: { ...input.filingUnit, adults: [{ ...input.filingUnit.adults[0], age }] },
+  });
+  const result = complete(parseScenario(atAge(minimumAge - 1)));
+  assert.equal(result.income.stateReturn.bases[0].taxableIncome, 40320);
+  assert.deepEqual(scheduleAmounts(result, "VA"), [2061]);
+  assert.throws(() => parseScenario(atAge(minimumAge)), /age/);
+});
+
+test(`${label} WV full table on both sides of each bracket threshold`, () => {
+  for (const [threshold, lower, upper] of [
+    [10000, 210, 212],
+    [25000, 631, 633],
+    [40000, 1106, 1108],
+    [60000, 1949, 1952],
+  ]) {
+    for (const [taxable, tax] of [
+      [threshold - 1, lower],
+      [threshold, upper],
+    ]) {
+      const result = complete(household("US-WV", { wages: [taxable + 2000] }));
+      assert.equal(result.income.stateReturn.bases[0].taxableIncome, taxable);
+      assert.deepEqual(scheduleAmounts(result, "WV"), [tax], `WV taxable income ${taxable}`);
+    }
+  }
+});
+
+// $80,000 wages and $18,000 mortgage interest. Federal single rows at $54,950 and $55,000 yield $6,807 and $6,818.
+const saltEdges = {
+  MD: { bill: 1953, stateTaxable: 56847, state: 2647, local: 2400, countyPercent: 3 },
+  SC: { bill: 4009, stateTaxable: 75900, state: 2991, local: 0 },
+  VA: { bill: 3975, stateTaxable: 57095, state: 3025, local: 0 },
+  WV: { bill: 4224, stateTaxable: 78000, state: 2776, local: 0 },
+} satisfies Record<Code, { bill: number; stateTaxable: number; state: number; local: number; countyPercent?: number }>;
+
+function assertSaltEdge(code: Code, extraPropertyTax: number, data = year) {
+  const expected = saltEdges[code];
+  const input = household(`US-${code}`, {
+    wages: [80000],
+    tenure: "owner",
+    entries: { annualMortgageInterest: 18000 },
+    overrides: {
+      annualPropertyBill: expected.bill + extraPropertyTax,
+      ...(code === "MD"
+        ? { countyEffectivePercentOfGross: saltEdges.MD.countyPercent, cityEffectivePercentOfGross: 0 }
+        : {}),
+    },
+  });
+  const { bar, income, tax } = complete(input, data);
+  assert.equal(
+    bar.selectedElections.status === "complete" && bar.selectedElections.value.federal,
+    "itemized-income-tax",
+  );
+  near(
+    income.estimatedStateLocalIncomeTaxPaid.value,
+    expected.state + expected.local,
+    "rounded SALT income-tax payment",
+  );
+  assert.equal(income.federal.taxableIncome, 55000 - extraPropertyTax);
+  assert.equal(income.federal.regularIncomeTax, extraPropertyTax ? 6807 : 6818);
+  assert.equal(
+    income.stateReturn.bases[0].taxableIncome,
+    expected.stateTaxable - (code === "MD" || code === "VA" ? extraPropertyTax : 0),
+  );
+  near(tax("state-income"), expected.state, "state income tax");
+}
+
+for (const code of codes) {
+  test(`${label} ${code} rounded SALT payment preserves the federal $55,000 row edge`, () => {
+    assertSaltEdge(code, 0);
+    assertSaltEdge(code, 1);
   });
 }
 
@@ -338,6 +514,8 @@ test("US 2026: Virginia deductions, spouse tax adjustment example and itemized l
   const low = program("VA", "credits", "va-low-income-credit-election");
   assert.equal(pilotAmount(low["low-income-per-person"]), reference.lowIncomeCredit.perPerson);
   assert.equal(pilotAmount(low["federal-eitc-percent"]), reference.lowIncomeCredit.eitcPercent);
+  assert.equal(pilotAmount(low["poverty-first-person"]), reference.lowIncomeCredit.firstPersonPoverty);
+  assert.equal(pilotAmount(low["poverty-additional-person"]), reference.lowIncomeCredit.additionalPersonPoverty);
 });
 
 test("US 2026: West Virginia exemption, low-income exclusion, family tax credit and HEPTC", () => {
@@ -382,4 +560,98 @@ test("US 2026: South Atlantic batch 2 default-input references match the columns
       code,
     );
   }
+});
+
+function withColumnMutation(code: Code, mutate: (column: JurisdictionData) => void) {
+  const original = pilotColumn(code);
+  const changed = structuredClone(original);
+  mutate(changed);
+  return {
+    ...year,
+    jurisdictions: year.jurisdictions.map(column => (column.jurisdiction === original.jurisdiction ? changed : column)),
+  };
+}
+
+function setAmount(parameter: Field, value: number) {
+  assert.ok(parameter && typeof parameter === "object" && "status" in parameter && parameter.status === "available");
+  parameter.value = value;
+}
+
+function changeTableAmount(column: JurisdictionData, from: number, tax: number) {
+  const [schedule] = pilotPrograms(column.incomeTax.schedule);
+  const rows = (schedule.params["tax-table-rows"] as Field[]).map(pilotFields);
+  const row = rows.find(fields => pilotAmount(fields.from) === from);
+  assert.ok(row, `table row starts at ${from}`);
+  setAmount(row.tax, tax);
+}
+
+const scheduleMutations: Record<Code, (column: JurisdictionData) => void> = {
+  MD: column => changeTableAmount(column, 56800, 2648),
+  SC: column => changeTableAmount(column, 75900, 2992),
+  VA: column => {
+    const [schedule] = pilotPrograms(column.incomeTax.schedule);
+    const top = (schedule.params.brackets as Field[]).map(pilotFields).at(-1);
+    assert.ok(top);
+    setAmount(top.rate, 5.76);
+  },
+  WV: column => changeTableAmount(column, 78000, 2777),
+};
+
+for (const code of codes) {
+  test(`${label} ${code} schedule mutation fails the rounded SALT payment check`, () => {
+    const data = withColumnMutation(code, scheduleMutations[code]);
+    assert.throws(() => assertSaltEdge(code, 0, data), /rounded SALT income-tax payment/);
+  });
+}
+
+test(`${label} MD county default mutation fails the county-income check`, () => {
+  const wages = 56600;
+  const data = withColumnMutation("MD", column => {
+    assert.ok(column.localIncome.status === "available");
+    setAmount(column.localIncome.countyEffectivePercentOfGross, 2.5);
+  });
+  const result = complete(household("US-MD", { wages: [wages] }), data);
+  assert.throws(
+    () =>
+      near(
+        result.tax("county-income"),
+        (references.MD.localEffectivePercentOfGross.county * wages) / 100,
+        "county default",
+      ),
+    /county default/,
+  );
+});
+
+test(`${label} SC SCIAD mutation fails the whole-dollar phaseout check`, () => {
+  const data = withColumnMutation("SC", column => {
+    const [base] = pilotPrograms(column.incomeTax.base);
+    setAmount(base.params["sciad-rounding-increment"], 20);
+  });
+  const result = complete(household("US-SC", { wages: [40037] }), data);
+  assert.throws(
+    () => near(result.income.stateReturn.bases[0].taxableIncome, 25047, "SC taxable income"),
+    /SC taxable income/,
+  );
+});
+
+test(`${label} VA poverty mutation fails the low-income credit check`, () => {
+  const data = withColumnMutation("VA", column => {
+    const credit = pilotPrograms(column.incomeTax.credits).find(item => item.id === "va-low-income-credit-election");
+    assert.ok(credit);
+    setAmount(credit.params["poverty-first-person"], 15959);
+  });
+  assert.throws(() => assertVirginiaPovertyEdge(data, 15960, 184), /Virginia low-income credit/);
+});
+
+test(`${label} WV HEPTC-1 floor mutation fails the minimum refund check`, () => {
+  const data = withColumnMutation("WV", column => {
+    const credit = pilotPrograms(column.housingCredits).find(
+      item => item.id === "wv-homestead-excess-property-tax-credit",
+    );
+    assert.ok(credit);
+    setAmount(credit.params["minimum-refund"], 11);
+  });
+  const input = household("US-WV", { wages: [12000], tenure: "owner", overrides: { annualPropertyBill: 490 } });
+  const result = complete(input, data);
+  assert.throws(() => near(result.tax("state-income"), -10, "WV HEPTC refund"), /WV HEPTC refund/);
 });

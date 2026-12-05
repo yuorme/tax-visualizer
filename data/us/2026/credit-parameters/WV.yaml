@@ -1,13 +1,14 @@
 # West Virginia credit parameters the engine reads that the hash-pinned regional column lacks. The values match the
 # P6c-sa fixture (tests/us/p6c-sa/inputs/imports.json supplements), re-sourced from cached publications.
 wv-family-tax-credit:
-  # 2025 IT-140 Schedule FTC-1: married filing separately uses Table 2, whose bands are 50% of the joint table's.
+  # W. Va. Code §11-21-22a(e)(3)(B) uses 50% of the poverty guideline for married-separate filers.
+  # The 2025 IT-140 Schedule FTC-1 Table 2 illustrates this rule.
   separate-threshold-percent:
     status: available
     value: 50
     unit: percent
     evidence:
-      sources: [p4-sa-fix-wv-instructions]
+      sources: [p4-sa-wv-family-definitions, p4-sa-fix-wv-instructions]
       vintage: "2026"
       basis: published
       estimated: false
