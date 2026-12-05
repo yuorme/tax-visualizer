@@ -6,19 +6,16 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { deriveDriving } from "../../../scripts/us/derive/driving.ts";
+import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
+import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
+import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
+import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-sa/reference-values.json" with { type: "json" };
-import {
-  child,
-  complete,
-  household,
-  moved,
-  near,
-  type PacketKind,
-  registerHouseholdTests,
-  year,
-} from "../p414-south-central/production.ts";
+import households from "../p8b/households.json" with { type: "json" };
+import { child, complete, household, moved, near, year } from "../p414-south-central/production.ts";
 import golden from "./golden-batch1.json" with { type: "json" };
 import imports from "./imports-batch1.json" with { type: "json" };
 
@@ -28,13 +25,26 @@ const codes = ["DE", "FL", "GA", "NC"] as const;
 type Status = UsScenario["filingUnit"]["filingStatus"];
 type Code = (typeof codes)[number];
 
+interface ExpectedHousehold {
+  elections: { federal: string; state: string };
+  payment: number;
+  federalTaxable: number;
+  stateTaxable: number[];
+  federalTaxSubtraction?: number[];
+  score: number;
+  netYearlyTax: number;
+  lines: Record<string, number>;
+}
+
 // The South Atlantic collector keeps its publisher packets in p4-sa/inputs/derive, named by derive script.
-const packetNames: Record<PacketKind, string> = {
+const packetNames = {
   housing: "housing",
   driving: "driving",
   spending: "irs-spending",
   local: "local-income",
 };
+type PacketKind = keyof typeof packetNames;
+
 function packetFile(code: string, kind: PacketKind) {
   const file = fileURLToPath(new URL(`../p4-sa/inputs/derive/${code}-${packetNames[kind]}.json`, import.meta.url));
   return fs.existsSync(file) ? file : undefined;
@@ -61,7 +71,51 @@ test(`${label} files match collector commit e5c15f6 byte for byte, except review
   for (const code of codes) assert.ok(year.jurisdictions.some(j => j.jurisdiction === `US-${code}`));
 });
 
-for (const code of codes) registerHouseholdTests(`US-${code}`, golden[code], label, packetFile);
+function registerHouseholdTests(code: Code, golden: Record<string, ExpectedHousehold>) {
+  const home = `US-${code}` as const;
+  for (const [id, expected] of Object.entries(golden)) {
+    test(`${label} ${code} production household ${id}`, () => {
+      const { bar, income } = complete(moved(id, home));
+      assert.deepEqual(bar.selectedElections, { status: "complete", value: expected.elections });
+      near(income.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "preliminary payment");
+      near(income.federal.taxableIncome, expected.federalTaxable, "federal taxable income");
+      assert.deepEqual(
+        income.stateReturn.bases.map(base => base.taxableIncome),
+        expected.stateTaxable,
+      );
+      assert.deepEqual(
+        income.stateReturn.bases.map(base => base.federalTaxSubtraction),
+        expected.federalTaxSubtraction ?? income.stateReturn.bases.map(() => 0),
+      );
+      near(income.score, expected.score, "combined income tax");
+
+      const { lines } = expected;
+      assert.deepEqual(bar.tax.lines.map(line => line.id).sort(), Object.keys(lines).sort());
+      for (const line of bar.tax.lines) near(line.amount, lines[line.id], line.id);
+      near(bar.tax.netYearlyTax, expected.netYearlyTax, "yearly tax");
+      near(bar.tax.knownTaxSubtotal, expected.netYearlyTax, "known subtotal");
+      assert.equal(bar.healthCost.status, "complete");
+      assert.equal(bar.healthCost.value.annualEmployeePremium, households.find(h => h.id === id)?.annualHealthPremium);
+    });
+  }
+
+  test(`${label} ${code} publisher packets reproduce production defaults`, () => {
+    const column = year.jurisdictions.find(j => j.jurisdiction === home);
+    assert.ok(column, home);
+    const packet = (kind: PacketKind) => {
+      const found = packetFile(code, kind);
+      assert.ok(found, `${code} ${kind} packet`);
+      return readPinned(found);
+    };
+    const { gasoline: _gasoline, ...driving } = column.driving;
+    assert.deepEqual(deriveHousing(packet("housing")).housing, column.housing);
+    assert.deepEqual(deriveDriving(packet("driving")).driving, driving);
+    assert.deepEqual(deriveIrsSpending(packet("spending")).sales.spending, column.sales.spending);
+    if (packetFile(code, "local")) assert.deepEqual(deriveLocalIncome(packet("local")).localIncome, column.localIncome);
+  });
+}
+
+for (const code of codes) registerHouseholdTests(code, golden[code]);
 
 test(`${label} DE local-income packet reproduces the Wilmington default`, () => {
   assert.ok(packetFile("DE", "local"));
