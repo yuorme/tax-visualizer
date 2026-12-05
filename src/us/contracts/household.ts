@@ -21,18 +21,28 @@ export const filingUnitSchema = z
     defaultPremiumPayerId: z.string().min(1).optional(),
     adults: z.array(workerSchema).min(1).max(2),
     dependents: z.array(
-      z.strictObject({
-        id: z.string().min(1),
-        age: nonnegativeSchema.int(),
-        eligibleSsn: z.boolean(),
-        monthsInHome: nonnegativeSchema.int().max(12),
-        relationship: z.enum(["child", "stepchild", "foster-child", "sibling", "descendant", "other"]),
-        fullTimeStudent: z.boolean(),
-        permanentlyDisabled: z.boolean(),
-        eitcQualifyingChild: z.boolean(),
-        childTaxCreditQualifyingChild: z.boolean(),
-        otherDependentCreditEligible: z.boolean(),
-      }),
+      z
+        .strictObject({
+          id: z.string().min(1),
+          age: nonnegativeSchema.int(),
+          eligibleSsn: z.boolean(),
+          monthsInHome: nonnegativeSchema.int().max(12),
+          relationship: z.enum(["child", "stepchild", "foster-child", "sibling", "descendant", "other"]),
+          fullTimeStudent: z.boolean(),
+          permanentlyDisabled: z.boolean(),
+          // IRC §152(c)(1)(D). Omission assumes the child provided at most half, including exactly half.
+          providedOverHalfOwnSupport: z.boolean().optional(),
+          eitcQualifyingChild: z.boolean(),
+          childTaxCreditQualifyingChild: z.boolean(),
+          otherDependentCreditEligible: z.boolean(),
+        })
+        .refine(
+          d => !d.providedOverHalfOwnSupport || !(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible),
+          {
+            path: ["providedOverHalfOwnSupport"],
+            message: "A child who provided over half their own support cannot qualify for CTC or ODC",
+          },
+        ),
     ),
   })
   .superRefine((u, ctx) => {
@@ -111,6 +121,13 @@ export const scenarioSchema = z
         code: "custom",
         path: ["homeOverrides", "annualPropertyBill"],
         message: "renter has no direct owner bill",
+      });
+    }
+    if (s.tenure === "renter" && s.household.annualMortgageInterest !== undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["household", "annualMortgageInterest"],
+        message: "mortgage interest requires owner tenure",
       });
     }
   });
