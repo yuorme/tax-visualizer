@@ -1,0 +1,234 @@
+Title: Census2025 Northeast state/county population selected columns
+URL: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Fetched: 2026-12-02
+SHA-256 of the original: 4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5
+Selection: fetch-source whole CSV exceeds250KB; selected Northeast STATE rows and five named columns verbatim. Pipe separator added.
+================================================================================
+SUMLEV|STATE|COUNTY|CTYNAME|POPESTIMATE2025
+040|09|000|Connecticut|3688496
+050|09|110|Capitol Planning Region|994115
+050|09|120|Greater Bridgeport Planning Region|337697
+050|09|130|Lower Connecticut River Valley Planning Region|177311
+050|09|140|Naugatuck Valley Planning Region|463349
+050|09|150|Northeastern Connecticut Planning Region|98096
+050|09|160|Northwest Hills Planning Region|114690
+050|09|170|South Central Connecticut Planning Region|578741
+050|09|180|Southeastern Connecticut Planning Region|284015
+050|09|190|Western Connecticut Planning Region|640482
+040|23|000|Maine|1414874
+050|23|001|Androscoggin County|116487
+050|23|003|Aroostook County|66609
+050|23|005|Cumberland County|317222
+050|23|007|Franklin County|30824
+050|23|009|Hancock County|57171
+050|23|011|Kennebec County|129067
+050|23|013|Knox County|41117
+050|23|015|Lincoln County|36595
+050|23|017|Oxford County|60346
+050|23|019|Penobscot County|157967
+050|23|021|Piscataquis County|17409
+050|23|023|Sagadahoc County|37979
+050|23|025|Somerset County|51620
+050|23|027|Waldo County|40693
+050|23|029|Washington County|31334
+050|23|031|York County|222434
+040|25|000|Massachusetts|7154084
+050|25|001|Barnstable County|233539
+050|25|003|Berkshire County|128224
+050|25|005|Bristol County|593640
+050|25|007|Dukes County|21219
+050|25|009|Essex County|826653
+050|25|011|Franklin County|70698
+050|25|013|Hampden County|464338
+050|25|015|Hampshire County|164065
+050|25|017|Middlesex County|1669979
+050|25|019|Nantucket County|14758
+050|25|021|Norfolk County|739749
+050|25|023|Plymouth County|546829
+050|25|025|Suffolk County|791891
+050|25|027|Worcester County|888502
+040|33|000|New Hampshire|1415342
+050|33|001|Belknap County|65147
+050|33|003|Carroll County|52784
+050|33|005|Cheshire County|78269
+050|33|007|Coos County|31343
+050|33|009|Grafton County|93225
+050|33|011|Hillsborough County|433415
+050|33|013|Merrimack County|158078
+050|33|015|Rockingham County|324077
+050|33|017|Strafford County|135043
+050|33|019|Sullivan County|43961
+040|34|000|New Jersey|9548215
+050|34|001|Atlantic County|278657
+050|34|003|Bergen County|977026
+050|34|005|Burlington County|481439
+050|34|007|Camden County|535799
+050|34|009|Cape May County|93390
+050|34|011|Cumberland County|157148
+050|34|013|Essex County|896379
+050|34|015|Gloucester County|312638
+050|34|017|Hudson County|735033
+050|34|019|Hunterdon County|131781
+050|34|021|Mercer County|399289
+050|34|023|Middlesex County|883335
+050|34|025|Monmouth County|651035
+050|34|027|Morris County|524251
+050|34|029|Ocean County|673746
+050|34|031|Passaic County|531624
+050|34|033|Salem County|66280
+050|34|035|Somerset County|356486
+050|34|037|Sussex County|148063
+050|34|039|Union County|601863
+050|34|041|Warren County|112953
+040|36|000|New York|20002427
+050|36|001|Albany County|321225
+050|36|003|Allegany County|46800
+050|36|005|Bronx County|1406332
+050|36|007|Broome County|195736
+050|36|009|Cattaraugus County|75390
+050|36|011|Cayuga County|74365
+050|36|013|Chautauqua County|124126
+050|36|015|Chemung County|80415
+050|36|017|Chenango County|45715
+050|36|019|Clinton County|78138
+050|36|021|Columbia County|60168
+050|36|023|Cortland County|45850
+050|36|025|Delaware County|44305
+050|36|027|Dutchess County|300708
+050|36|029|Erie County|946741
+050|36|031|Essex County|36438
+050|36|033|Franklin County|46500
+050|36|035|Fulton County|52216
+050|36|037|Genesee County|58416
+050|36|039|Greene County|47238
+050|36|041|Hamilton County|5006
+050|36|043|Herkimer County|59219
+050|36|045|Jefferson County|111540
+050|36|047|Kings County|2653963
+050|36|049|Lewis County|26479
+050|36|051|Livingston County|61438
+050|36|053|Madison County|67120
+050|36|055|Monroe County|750506
+050|36|057|Montgomery County|50046
+050|36|059|Nassau County|1398939
+050|36|061|New York County|1664862
+050|36|063|Niagara County|208912
+050|36|065|Oneida County|226392
+050|36|067|Onondaga County|466584
+050|36|069|Ontario County|113130
+050|36|071|Orange County|417669
+050|36|073|Orleans County|39825
+050|36|075|Oswego County|118569
+050|36|077|Otsego County|60589
+050|36|079|Putnam County|99028
+050|36|081|Queens County|2358182
+050|36|083|Rensselaer County|160510
+050|36|085|Richmond County|501290
+050|36|087|Rockland County|357397
+050|36|089|St. Lawrence County|105488
+050|36|091|Saratoga County|241343
+050|36|093|Schenectady County|162581
+050|36|095|Schoharie County|30176
+050|36|097|Schuyler County|16924
+050|36|099|Seneca County|32883
+050|36|101|Steuben County|91855
+050|36|103|Suffolk County|1546090
+050|36|105|Sullivan County|80586
+050|36|107|Tioga County|47453
+050|36|109|Tompkins County|104047
+050|36|111|Ulster County|183330
+050|36|113|Warren County|65020
+050|36|115|Washington County|59353
+050|36|117|Wayne County|91250
+050|36|119|Westchester County|1015743
+050|36|121|Wyoming County|39741
+050|36|123|Yates County|24547
+040|42|000|Pennsylvania|13059432
+050|42|001|Adams County|107594
+050|42|003|Allegheny County|1225035
+050|42|005|Armstrong County|63698
+050|42|007|Beaver County|166032
+050|42|009|Bedford County|47480
+050|42|011|Berks County|440072
+050|42|013|Blair County|119541
+050|42|015|Bradford County|59600
+050|42|017|Bucks County|647828
+050|42|019|Butler County|200169
+050|42|021|Cambria County|128968
+050|42|023|Cameron County|4211
+050|42|025|Carbon County|65868
+050|42|027|Centre County|157393
+050|42|029|Chester County|557116
+050|42|031|Clarion County|36680
+050|42|033|Clearfield County|78100
+050|42|035|Clinton County|37870
+050|42|037|Columbia County|66193
+050|42|039|Crawford County|81792
+050|42|041|Cumberland County|277270
+050|42|043|Dauphin County|293351
+050|42|045|Delaware County|580937
+050|42|047|Elk County|29926
+050|42|049|Erie County|265832
+050|42|051|Fayette County|123021
+050|42|053|Forest County|6614
+050|42|055|Franklin County|160652
+050|42|057|Fulton County|14483
+050|42|059|Greene County|33885
+050|42|061|Huntingdon County|43001
+050|42|063|Indiana County|82878
+050|42|065|Jefferson County|43255
+050|42|067|Juniata County|23403
+050|42|069|Lackawanna County|216502
+050|42|071|Lancaster County|563159
+050|42|073|Lawrence County|83911
+050|42|075|Lebanon County|146380
+050|42|077|Lehigh County|384383
+050|42|079|Luzerne County|332126
+050|42|081|Lycoming County|112587
+050|42|083|McKean County|38984
+050|42|085|Mercer County|107860
+050|42|087|Mifflin County|46127
+050|42|089|Monroe County|167179
+050|42|091|Montgomery County|877643
+050|42|093|Montour County|17868
+050|42|095|Northampton County|324411
+050|42|097|Northumberland County|89920
+050|42|099|Perry County|46806
+050|42|101|Philadelphia County|1574281
+050|42|103|Pike County|62808
+050|42|105|Potter County|15897
+050|42|107|Schuylkill County|145085
+050|42|109|Snyder County|39655
+050|42|111|Somerset County|72004
+050|42|113|Sullivan County|5856
+050|42|115|Susquehanna County|38237
+050|42|117|Tioga County|40502
+050|42|119|Union County|42313
+050|42|121|Venango County|49346
+050|42|123|Warren County|37038
+050|42|125|Washington County|210802
+050|42|127|Wayne County|51703
+050|42|129|Westmoreland County|349324
+050|42|131|Wyoming County|25790
+050|42|133|York County|473197
+040|44|000|Rhode Island|1114521
+050|44|001|Bristol County|50001
+050|44|003|Kent County|173495
+050|44|005|Newport County|83051
+050|44|007|Providence County|678179
+050|44|009|Washington County|129795
+040|50|000|Vermont|644663
+050|50|001|Addison County|38048
+050|50|003|Bennington County|36630
+050|50|005|Caledonia County|30414
+050|50|007|Chittenden County|169115
+050|50|009|Essex County|6051
+050|50|011|Franklin County|51177
+050|50|013|Grand Isle County|7511
+050|50|015|Lamoille County|26294
+050|50|017|Orange County|30002
+050|50|019|Orleans County|27600
+050|50|021|Rutland County|59653
+050|50|023|Washington County|59652
+050|50|025|Windham County|45204
+050|50|027|Windsor County|57312

@@ -1,0 +1,124 @@
+{
+  "commit": "d6f9e0bbd0a8decc6c670a737664cc1d5de655f5",
+  "jurisdictions": [
+    "CT"
+  ],
+  "files": [
+    {
+      "path": "data/us/2026/northeast/CT.yaml",
+      "sha256": "0e754cdc976137978f098ab8c711296f4c3c697b407df7a12174d648a25f77a3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",
+      "sha256": "b8704a67450667eaf24e06103abd16a92e1091305080ec0677702c745596a7f9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-fhwa-vm2-2024.txt",
+      "sha256": "570452f5b13794de398132b2d1f2bdebaeee002a50950b9942f27126f7a1cba1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-fhwa-vm4-2024.txt",
+      "sha256": "1c9453734940bc139cba35d650da0b10a8e5cf25814a0e8052abd5ff9b2d6b76"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-irs-2025.txt",
+      "sha256": "0d39e0f690dd309271165b95ec55f4de732105a83bd76e2d6e1aa9b11d3e3926"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-acs-2025.txt",
+      "sha256": "1ad13ff039f0b3a65fc81186be65bc5726952f5c2bb2de1df18cb81d28aa8bd9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-amt-2025.txt",
+      "sha256": "09220357d80146b127935f455d614c05e52366bad551c62156d30c131ead0962"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-estimated-2026.txt",
+      "sha256": "11dc3cc599bead4ef9c097a684aee4e8c031072602afcb4ea285d6418b086ef9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-local-zero.txt",
+      "sha256": "4f352155d65439cbae89ac57cc37a7b33d8255b0c8422044d237cf133d74a681"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-petroleum-2026.txt",
+      "sha256": "8e5d5d08c1b19dbc5d265fa9fab98bf3fbe7c6164e995e05f7b4ca0294f404ed"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-petroleum-cap-2026.txt",
+      "sha256": "15fb192dc71f5b5e222272d1addbf8f9bacd5ae2c0be31e6cdf6b67d7a78a86e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-pfml-2026.txt",
+      "sha256": "9c009f89469f2efeee01fb05a2a3bba866cbda2ea93e062fd8f073eac6856865"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-resident-2025.txt",
+      "sha256": "f94a1cd074d236b7b59d777fa6c10038dd43d87dd949e2b3872a73db6b651e6f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-sales-rate-2026.txt",
+      "sha256": "0181bac39b6daad688affed7ae2de6dce49da6590f941ed65c7c93b7217fd0b6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-stillbirth-law.txt",
+      "sha256": "aea70719b5a7abf997e2b1491fe050194d8ba8ca442a5c3d991b3be447c4ffb0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-eia-fuel-2026.txt",
+      "sha256": "b7dd883d05bbbaf107a6bb5e5de7cbfdc852741aa22cc130308626fc2f2036ec"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-county-pop2025.txt",
+      "sha256": "11b93d31ec4eb53d3b8e30831453a6678cc0404ba1355b51dc194602144a4baa"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ct-circuit-breaker-law.txt",
+      "sha256": "a591b95eb5bdea48e386feef756dff45861568acb6f3158742b0b2e23f0343a5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ct-credit-inventory.txt",
+      "sha256": "ec9a05c47e4cad47a87a2a41b2e6a199722999899b7e3e2527cfd5f3b00e302d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ct-developments.txt",
+      "sha256": "a4670d0855b08315cda8a91c2f8da548c27ba8c745c5597265eb418ab04b9a84"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ct-law-supp2026.txt",
+      "sha256": "281eadab8315e3551f618dccbc2f27ba94c91eb6ecead13ee99325a40c660b6c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ct-relief-opm-letter.txt",
+      "sha256": "de6ecf8b93fbe7a022eb5d5dd5de53a9282a32f78e60d49442828a513e624a50"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-pfml-examples-2026.txt",
+      "sha256": "9bba2d0dcbb2bbbeb17d72f31480ee735543b5da83fc062ce498beff2b2d9f18"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-sales-2026.txt",
+      "sha256": "0919c47517dcd74f5237fa386d478edb41338a402855968f094a6b8a2f2b52f9"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/CT-driving.json",
+      "sha256": "1005cf3290a098d4e251762463a21b7ca0676698373de0c8048ed09ffca6deec",
+      "collectorPath": "tests/us/p4-ne/packets/CT-driving.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/CT-housing.json",
+      "sha256": "3c5aeb47ce24e3e2d1c601a4c32d4b3f0fe84cdd4897e27fb952197f19f77246",
+      "collectorPath": "tests/us/p4-ne/packets/CT-housing.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/CT-irs-spending.json",
+      "sha256": "884e46929cf51a7fd32356f63ae188a259b627af6d145a5cbea284b46c7526e2",
+      "collectorPath": "tests/us/p4-ne/packets/CT-irs-spending.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/CT-local-income.json",
+      "sha256": "db68a89d8cff9e528bb11d1a9a1ff9b5ce65f86d77f78317f4e485d9d31ff49b",
+      "collectorPath": "tests/us/p4-ne/packets/CT-local-income.json"
+    }
+  ]
+}
