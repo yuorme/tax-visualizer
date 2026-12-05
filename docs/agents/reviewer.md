@@ -60,8 +60,19 @@ as blocking / should fix / minor, each with file, line and a suggested fix. Post
 the pull request (`gh pr comment <N> --body-file <file>`), headed
 "Reviewer verdict (<your actual model>, <effort>)", and return it.
 
-**Pre-launch US (until #640).** For US pull requests, request changes only for blocking findings. These are a
-wrong dollar amount on a supported household (apply step 7's rounding rule), a wrong rule, rate, threshold or
-data value, a new rule with no test, or a script that misreports state used for decisions. A mutation survivor
-in an otherwise tested rule is a should-fix. If there are no blocking findings, approve and list should-fix
-and minor findings for the follow-up issue.
+## Pre-launch US (until #640)
+
+A US pull request changes only `data/us/`, `src/us/`, `tests/us/` or US verification notes under
+`docs/verification/<year>/us/`. Use the standard rules for any pull request touching shared or Canadian paths.
+
+For US pull requests, request changes only for blocking findings:
+
+- A wrong dollar amount on a supported household (apply step 7's rounding rule).
+- A wrong rule, rate, threshold or data value.
+- New engine behaviour missing the golden cases or targeted tests AGENTS.md requires, including coverage of
+  changed rule paths and material boundaries under step 3.
+- A pin without evidence that correct data can't fix the gap or without a linked issue (step 3).
+- A script that misreports state used for decisions.
+
+A mutation survivor in a rule with the required coverage is a should-fix. If there are no blocking findings,
+approve and list should-fix and minor findings for the follow-up issue.
