@@ -1,0 +1,57 @@
+Title: 2024 Georgia Individual Income Tax Forms and Instructions
+URL: https://dor.georgia.gov/document/document/2024-it-511-individual-income-tax-booklet/download
+Fetched: 2026-12-02
+SHA-256 of the original: 5907211db514b3a5c485bf372aac2b8be6f61aa61e6995b2d541005d63e8b481
+Publication date modified: 2026-01-28
+PDF pages: 35 of 73
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 35 of 73 ---
+
+LOW INCOME CREDIT WORKSHEET
+All claims for the low income credit, including claims on amended returns, must be filed on or before the end of the 12th month following
+the close of the tax year for which the credit may be claimed.
+1. Enter the amount from Form 500, Line 8 or Form 500EZ, Line 1....................................................................... $ __________
+2. Enter the number of exemptions. Exemptions are self, spouse and natural or legally adopted children..........
+Note: For purposes of the low income credit, dependents do not include those unborn with a detectable heartbeat
+3. Enter 1 if you or your spouse is 65 or older; enter 2 if you and your spouse are 65 or older..............................
+Note: The taxpayer and/or spouse's Date of Birth must be entered on Line 6 of Form 500
+4. Add Lines 2 and 3; enter on Line 17a of Form 500, or if filing the Form 500EZ, Line 5a.....................................
+5. Find the credit that corresponds to your income in the table below and enter on Line 17b of Form 500,
+or if filing the Form 500EZ, Line 5b..................................................................................................................... $ _________
+6. Multiply Line 4 by Line 5; enter the total on Line 17c of Form 500; or if filing the Form 500EZ, Line 5c............. ...,__________
+Credit Table: Federal Adjusted Gross Income Credit
+Under $6,000 $26
+$6,000 but not more than $7,999 $20
+$8,000 but not more than $9,999 $14
+$10,000 but not more than $14,999 $ 8
+$15,000 but not more than $19,999 $ 5
+SCHEDULE FOR ESTIMATING GEORGIA INCOME TAXES
+(Amounts must be rounded.)
+Please see the Form 500ES which includes important information regarding how to file and pay estimated tax.
+1. Federal adjusted gross income expected during the current year
+2. Additions to income
+(See instructions on page 20)
+3. Balance
+4. Social Security $
+(See subtraction instructions on page 21)
+5. Railroad Retirement $
+(See subtraction instructions on page 21)
+6. Applicable Retirement Exclusion
+7. Other deductions
+(See instructions on pages 21-24)
+8. Balance (Subtract Lines 4 - 7 from Line 3)
+9. Exemption for Dependents
+10. Standard or Itemized deductions
+11. Taxable income (Subtract Lines 9 and 10 from Line 8)
+12. Tax on amount on Line 11 (Use applicable tax rate)
+13. Withholding Tax and other credits
+14. Amount from prior year's return to
+be credited to this year's estimate
+15. Estimated Tax due this year
+(Subtract Lines 13 and 14 from Line 12) (See 500ES)
+$
+$
+$
+35 2024 IT-511 Instructions Booklet
