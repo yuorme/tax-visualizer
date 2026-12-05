@@ -20,6 +20,17 @@ export const filingUnitSchema = z
     eligibleForFilingStatus: z.literal(true),
     defaultPremiumPayerId: z.string().min(1).optional(),
     adults: z.array(workerSchema).min(1).max(2),
+    // Schedule N lists children living apart. They do not become federal dependents.
+    dcScheduleN: z
+      .strictObject({
+        claimantId: z.string().min(1),
+        minorChildrenLivingApartUnderOrder: nonnegativeSchema.int(),
+        courtOrderDays: nonnegativeSchema.int().max(366),
+        governmentCollection: z.boolean(),
+        currentSupportDue: nonnegativeSchema,
+        supportPaidByYearEnd: nonnegativeSchema,
+      })
+      .optional(),
     dependents: z.array(
       z
         .strictObject({
@@ -35,6 +46,21 @@ export const filingUnitSchema = z
           eitcQualifyingChild: z.boolean(),
           childTaxCreditQualifyingChild: z.boolean(),
           otherDependentCreditEligible: z.boolean(),
+          // ELC tests age and service dates at month end. Payments can be grouped by service month and facility.
+          dcChildCare: z
+            .strictObject({
+              birthMonth: z.number().int().min(1).max(12),
+              receivedDistrictSubsidy: z.boolean(),
+              claimedByAnotherTaxpayer: z.boolean(),
+              payments: z.array(
+                z.strictObject({
+                  qualifiedDcFacility: z.boolean(),
+                  serviceMonth: z.number().int().min(1).max(12),
+                  amountPaid: nonnegativeSchema,
+                }),
+              ),
+            })
+            .optional(),
         })
         .refine(
           d => !d.providedOverHalfOwnSupport || !(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible),
@@ -50,6 +76,8 @@ export const filingUnitSchema = z
     if (u.adults.length !== requiredAdults)
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
     const ids = [...u.adults, ...u.dependents].map(p => p.id);
+    if (u.dcScheduleN && !u.adults.some(a => a.id === u.dcScheduleN?.claimantId))
+      ctx.addIssue({ code: "custom", path: ["dcScheduleN", "claimantId"], message: "Claimant must be a filing adult" });
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "person IDs must be unique" });
     if (u.defaultPremiumPayerId !== undefined && !u.adults.some(a => a.id === u.defaultPremiumPayerId)) {
       ctx.addIssue({
@@ -78,6 +106,14 @@ export const homeOverridesSchema = z
     home: jurisdictionSchema,
     year: taxYearSchema,
     annualPropertyBill: nonnegativeSchema.optional(),
+    dcScheduleH: z
+      .strictObject({
+        claimantAge: nonnegativeSchema.int().optional(),
+        priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
+        taxablePrivateRental: z.boolean().optional(),
+        annualRentalSupplement: nonnegativeSchema.optional(),
+      })
+      .optional(),
     propertyReliefAlreadyIncluded: z.boolean().optional(),
     // One entry per eligible vehicle, combining qualifying payments on that vehicle for the year.
     ctVehiclePropertyTaxPaid: z.array(nonnegativeSchema).optional(),
@@ -95,6 +131,8 @@ export const homeOverridesSchema = z
     cityEffectivePercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if (o.dcScheduleH && o.home !== "US-DC")
+      ctx.addIssue({ code: "custom", path: ["dcScheduleH"], message: "Requires a District of Columbia home" });
     if (o.ctVehiclePropertyTaxPaid !== undefined && o.home !== "US-CT")
       ctx.addIssue({ code: "custom", path: ["ctVehiclePropertyTaxPaid"], message: "Requires a Connecticut home" });
     if (o.nhHomesteadRelief !== undefined && o.home !== "US-NH")
@@ -124,6 +162,31 @@ export const scenarioSchema = z
     homeOverrides: homeOverridesSchema.optional(),
   })
   .superRefine((s, ctx) => {
+    const housing = s.homeOverrides?.dcScheduleH;
+    if (housing) {
+      const rentalFacts =
+        housing.priorDcRentalMonths !== undefined ||
+        housing.taxablePrivateRental !== undefined ||
+        housing.annualRentalSupplement !== undefined;
+      if (rentalFacts && s.tenure !== "renter")
+        ctx.addIssue({
+          code: "custom",
+          path: ["homeOverrides", "dcScheduleH"],
+          message: "Rental facts require renter tenure",
+        });
+      if ((housing.priorDcRentalMonths ?? 0) + (s.household.qualifyingRentMonths ?? 0) > 12)
+        ctx.addIssue({
+          code: "custom",
+          path: ["homeOverrides", "dcScheduleH"],
+          message: "DC rental months exceed the year",
+        });
+      if (housing.annualRentalSupplement && s.housingSubsidyStatus === "unsubsidized")
+        ctx.addIssue({
+          code: "custom",
+          path: ["homeOverrides", "dcScheduleH"],
+          message: "Unsubsidized rent cannot have a positive supplement",
+        });
+    }
     if (s.homeOverrides && (s.homeOverrides.home !== s.home || s.homeOverrides.year !== s.year)) {
       ctx.addIssue({
         code: "custom",
