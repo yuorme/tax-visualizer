@@ -136,11 +136,9 @@ test("Delaware split wages follow adult identity and apply fixed deductions", ()
   for (const deductionAllocation of [[3250], [3250, 3249], [-1, 6501], [3000, 3500]]) {
     assert.equal(calculateStateBase(input, { ...selected, deductionAllocation }).status, "incomplete");
   }
-  for (const c of [
-    { wages: [70000] },
-    { wages: [70000, 30000], dependents: 1 },
-    { wages: [70000, 30000], stateElection: "itemized" as const },
-  ]) {
+  const family = inputFor({ jurisdiction: "US-DE", wages: [70000, 30000], dependents: 1 });
+  assertExpected(complete(calculateStateBase(family, selected)), [{ taxableIncome: 66750 }, { taxableIncome: 26750 }]);
+  for (const c of [{ wages: [70000] }, { wages: [70000, 30000], stateElection: "itemized" as const }]) {
     assert.equal(calculateStateBase(inputFor({ jurisdiction: "US-DE", ...c }), selected).status, "incomplete");
   }
 });

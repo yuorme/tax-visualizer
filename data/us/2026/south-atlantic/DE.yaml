@@ -247,8 +247,8 @@ incomeTax:
               estimated: true
               derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
                 located. Unindexed statutory dollars are not inflated.
-          election: Choose one for greatest benefit; separate spouses allocate the entire joint federal EITC to the
-            higher Delaware liability, once.
+          election: Choose one for greatest benefit; separate spouses allocate the entire joint federal EITC, once, to
+            the spouse with the higher PIT-RES line 23 taxable income (PIT-RES line 34).
       - id: de-dependent-care
         program: de-dependent-care-v1
         stage: state-credit

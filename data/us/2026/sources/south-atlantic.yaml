@@ -145,3 +145,17 @@ p414-dc-schedule-n:
   vintage: "2025"
   retrievedOn: "2026-12-05"
   publicationStatus: "final"
+p587-de-pit-res:
+  label: "Delaware 2025 PIT-RES resident return"
+  publisher: "Delaware Division of Revenue"
+  url: "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/PIT-RES_2025-01_PaperInteractiveIPM.pdf"
+  vintage: "2025"
+  retrievedOn: "2026-12-05"
+  publicationStatus: "final"
+p587-de-pit-res-instructions:
+  label: "Delaware 2025 PIT-RES resident instructions"
+  publisher: "Delaware Division of Revenue"
+  url: "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf"
+  vintage: "2025"
+  retrievedOn: "2026-12-05"
+  publicationStatus: "final"
