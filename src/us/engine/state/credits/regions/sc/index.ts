@@ -1,7 +1,8 @@
 import { federalEitc } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { additionalLowIncome, personal } from "./arkansas.ts";
-import { childCredit, familySize, frozenEitc, salesRelief } from "./rules.ts";
+import { worksheetEic } from "./oklahoma.ts";
+import { childCredit, continuousEic, familySize, oklahomaEitc, salesRelief } from "./rules.ts";
 
 export const credits: CreditRegistry = {
   "ar-personal-tax-credit": personal,
@@ -16,8 +17,10 @@ export const credits: CreditRegistry = {
     }),
   },
   "ok-federal-child-credit": childCredit,
-  "ok-frozen-federal-eitc": frozenEitc,
-  "ok-sales-tax-relief": salesRelief,
+  "ok-frozen-federal-eitc": oklahomaEitc(continuousEic),
+  "ok-sales-tax-relief": salesRelief("ok-frozen-federal-eitc"),
+  "ok-form-511-eic": oklahomaEitc(worksheetEic),
+  "ok-sales-tax-relief-511-eic": salesRelief("ok-form-511-eic"),
 };
 
 export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
