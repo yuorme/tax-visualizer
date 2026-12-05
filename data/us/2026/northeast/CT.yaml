@@ -11457,9 +11457,9 @@ housingCredits:
             estimated: true
             derivation: Carry final 2025 CT-1040 credit parameters to 2026 pending final resident instructions.
         refundable: false
-        calculation: Credit min(qualifying home taxes paid, maximum, precredit income tax); reduce in 15% increments
-          for each step or fraction above AGI limit, floor zero. Only owner primary-residence taxes in this
-          model; motor vehicle credit excluded. Do not repeat relief included on actual bill.
+        calculation: Add qualifying primary residence taxes paid and the highest qualifying motor vehicle tax payment
+          (two highest on a joint return), rounding each payment to whole dollars. Cap the total at the credit maximum,
+          reduce it by 15% for each step or fraction above the AGI threshold, then limit the credit to remaining income tax.
     - id: ct-senior-disabled-homeowner
       program: ct-senior-disabled-homeowner
       stage: housing-credit

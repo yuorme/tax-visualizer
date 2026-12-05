@@ -216,8 +216,12 @@ export function createStateCreditCalculator(
         if (refundable) {
           refundableCredits.push(credit);
           usedRefundable += amount;
-          // ANCHOR reimburses a prior year's housing. Neither it nor relief on this bill pays state income tax.
-          if (!component.propertyBillRelief && program.program !== "nj-anchor-prior-year-proxy")
+          // DP-8 and ANCHOR pay separately from the income return. DP-8 is claimed after the final bill year.
+          if (
+            !component.propertyBillRelief &&
+            program.program !== "nj-anchor-prior-year-proxy" &&
+            program.program !== "nh-low-moderate-property-relief"
+          )
             refundableIncomeTaxCredits += amount;
         } else {
           nonrefundableCredits.push(credit);

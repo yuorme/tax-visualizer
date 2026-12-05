@@ -20,9 +20,10 @@ import {
 } from "../../../src/us/engine/state/credits/regions/ne/index.ts";
 import { calculate, complete, data, entry, type Fixture, input, near } from "./helpers.ts";
 
-const golden: { cases: Fixture[] } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"));
 type GapFixture = Omit<Fixture, "expected" | "net"> & { gap: string };
-const gaps: GapFixture[] = [];
+const golden: { cases: Fixture[]; gaps: GapFixture[] } = JSON.parse(
+  fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"),
+);
 for (const file of [
   "round1-golden.json",
   "round2-golden.json",
@@ -34,7 +35,7 @@ for (const file of [
     fs.readFileSync(path.join(import.meta.dirname, file), "utf8"),
   );
   golden.cases.push(...round.cases);
-  gaps.push(...round.gaps);
+  golden.gaps.push(...round.gaps);
 }
 for (const fixture of golden.cases) {
   test(`independent Northeast credit golden: ${fixture.id}`, () => {
@@ -193,7 +194,7 @@ test("Maine default gross rent deducts unknown utilities; qualifying entered ren
   assert.ok(credit.evidence.sources.includes("p4-ne-me-fairness-2025"));
 });
 
-for (const f of gaps)
+for (const f of golden.gaps)
   test(`independent Northeast coverage golden: ${f.id}`, () => {
     const result = calculate(input({ ...f, expected: {}, net: 0 }));
     assert.equal(result.status, "incomplete");
@@ -308,7 +309,16 @@ test("bound hypothetical EITC retains consumed national parameter evidence", () 
 test("ordinary complete returns reconcile with disabled inventory present", () => {
   for (const { jurisdiction: state } of data.jurisdictions) {
     const value = input({ ...fixture(state), propertyElection: 1, ownerTax: 2000 });
-    complete(calculate(value));
+    if (state === "US-NH") {
+      value.jurisdictionInputs.nhHomesteadRelief = {
+        assessedValueAfterExemptions: 100000,
+        qualifyingHomesteadPercent: 100,
+        equalizationRatio: 1,
+        stateEducationTaxPerThousand: 1,
+      };
+    }
+    const result = complete(calculate(value));
+    if (state === "US-NH") assert.equal(result.returnLines["credit:nh-low-moderate-property-relief:applied"], 100);
   }
 });
 
