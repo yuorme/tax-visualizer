@@ -260,11 +260,23 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     ...(overrides?.miHomeHeating && { miHomeHeating: overrides.miHomeHeating }),
     ...(overrides?.ctVehiclePropertyTaxPaid && { ctVehiclePropertyTaxPaid: overrides.ctVehiclePropertyTaxPaid }),
     ...(overrides?.ndPropertyRelief && { ndPropertyRelief: overrides.ndPropertyRelief }),
+    ...(overrides?.dcScheduleH && { dcScheduleH: overrides.dcScheduleH }),
     ...(overrides?.marylandLocality && { marylandLocality: overrides.marylandLocality }),
+    ...(overrides?.mnPaidLeaveWithheld !== undefined && { mnPaidLeaveWithheld: overrides.mnPaidLeaveWithheld }),
+    ...(overrides?.mnPaidLeaveEmployerPickup !== undefined && {
+      mnPaidLeaveEmployerPickup: overrides.mnPaidLeaveEmployerPickup,
+    }),
+    ...(overrides?.mnPriorYearPropertyTaxRefund && {
+      mnPriorYearPropertyTaxRefund: overrides.mnPriorYearPropertyTaxRefund,
+    }),
+    ...(overrides?.mnHomesteadRefundReceived && { mnHomesteadRefundReceived: overrides.mnHomesteadRefundReceived }),
     ...(overrides?.nhHomesteadRelief && { nhHomesteadRelief: overrides.nhHomesteadRelief }),
     combinedSalesPercent: resolveInput(data.sales.combinedRate, overrides?.combinedSalesPercent),
     countyEffectivePercentOfGross: component("countyEffectivePercentOfGross"),
     cityEffectivePercentOfGross: component("cityEffectivePercentOfGross"),
+    ...(overrides?.paCityIncomeTaxPercentOfGross !== undefined && {
+      paCityIncomeTaxPercentOfGross: overrides.paCityIncomeTaxPercentOfGross,
+    }),
     annualOwnerTax:
       quantities.tenure === "renter"
         ? assumptionInput(

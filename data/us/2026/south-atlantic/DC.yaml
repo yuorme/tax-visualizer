@@ -48430,6 +48430,8 @@ incomeTax:
           sources:
             - p4-sa-dc-notice
             - p4-sa-fix-dc-care-dates
+            - p622-dc-schedule-elc
+            - p622-dc-filing-faq
           vintage: "2026"
           basis: published
           estimated: false
@@ -48478,10 +48480,6 @@ incomeTax:
           refundable: true
           rule: Refundable qualifying child-care payments, child under4 on September30, licensed eligible DC provider; max1225 per
             child in2026; income ceiling184300 except92100MFS; special expense and subsidy coordination rules.
-          modelled-at-launch: false
-          not-modelled-reason: Qualifying paid childcare/provider/subsidy facts absent at launch.
-          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
-            zero statutory benefit."
       - id: dc-alternative-fuel-infrastructure-credit
         program: dc-alternative-fuel-infrastructure-credit-v1
         stage: state-credit
@@ -48530,7 +48528,7 @@ incomeTax:
           from: 2026-01-01
           through: 2026-12-31
         evidence: &dcNoncustodial
-          sources: [p4-sa-dc-credit-law]
+          sources: [p4-sa-dc-credit-law, p414-dc-schedule-n]
           vintage: "2026"
           basis: published
           estimated: false
@@ -48551,10 +48549,6 @@ incomeTax:
           rule: Resident noncustodial parent with minor child, court order in force at least half year and full current
             child support paid through a government collection unit; otherwise ineligible for the ordinary DC childless
             EITC and the federal EITC under IRC §32(b).
-          modelled-at-launch: false
-          not-modelled-reason: Custody, court order and payment-compliance facts absent at launch.
-          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
-            zero statutory benefit."
       - id: dc-superseded-temporary-child-credit
         program: dc-superseded-temporary-child-credit-v1
         stage: state-credit
@@ -48658,6 +48652,7 @@ housingCredits:
       evidence: &a2016
         sources:
           - p4-sa-dc-housing-law
+          - p414-dc-schedule-h
           - p4-sa-dc-notice
         vintage: "2026"
         basis: published

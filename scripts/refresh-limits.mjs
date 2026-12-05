@@ -2,6 +2,7 @@ import { execFile, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import {
   linkSync,
+  lstatSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -39,10 +40,18 @@ export function readClaudeProbeReadings() {
   try {
     return readdirSync(readingsDir)
       .filter(name => readingName.test(name))
-      .map(name => readJson(join(readingsDir, name)))
-      .filter(Boolean);
-  } catch {
-    return [];
+      .flatMap(name => {
+        const path = join(readingsDir, name);
+        try {
+          return [JSON.parse(readFileSync(path, "utf8"))];
+        } catch (error) {
+          // Cleanup can remove an observation after the directory was listed.
+          if (error.code === "ENOENT" && !lstatSync(path, { throwIfNoEntry: false })) return [];
+          return [null];
+        }
+      });
+  } catch (error) {
+    return error.code === "ENOENT" ? [] : [null];
   }
 }
 
@@ -141,9 +150,18 @@ function storeWindows(windows) {
   const path = join(readingsDir, `${now}-${randomUUID()}.json`);
   // Each probe commits its own observation. Readers can merge without a shared writer lock.
   writeJsonAtomically(path, { ...windows, updated: now / 1000, source_at });
+  const oldest = now - maxClaudeAgeMs;
   for (const name of readdirSync(readingsDir)) {
     const stamp = readingName.exec(name)?.[1];
-    if (stamp && now - Number(stamp) > maxClaudeAgeMs) rmSync(join(readingsDir, name), { force: true });
+    if (!stamp || Number(stamp) >= oldest) continue;
+    const readingPath = join(readingsDir, name);
+    const reading = readJson(readingPath);
+    // A later refresh can retry an unreadable observation.
+    if (reading === null) continue;
+    // A clock step between observation and save can make the filename older than the reading.
+    const timestamps = [reading.updated, reading.source_at, ...claudeWindowKeys.map(key => reading[key]?.source_at)];
+    if (timestamps.some(timestamp => Number.isFinite(timestamp) && Math.round(timestamp * 1000) >= oldest)) continue;
+    rmSync(readingPath, { force: true });
   }
 }
 

@@ -138,7 +138,13 @@ function calculateBar(
   } else {
     lines.push(
       ...calculateFederalPayroll({ filingUnit, workers: workers.value, data: federalData }),
-      ...calculateEmployeePayroll({ filingUnit, workers: workers.value, federal: federalData, jurisdiction: data }),
+      ...calculateEmployeePayroll({
+        filingUnit,
+        workers: workers.value,
+        federal: federalData,
+        jurisdiction: data,
+        mnPaidLeaveWithheld: resolved.mnPaidLeaveWithheld,
+      }),
     );
     incomeTax = localGaps.length
       ? { status: "incomplete", gaps: localGaps }

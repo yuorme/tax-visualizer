@@ -35,6 +35,17 @@ export const filingUnitSchema = z
     nonrefundableEducationCredit: nonnegativeSchema.int().optional(),
     defaultPremiumPayerId: z.string().min(1).optional(),
     adults: z.array(workerSchema).min(1).max(2),
+    // Schedule N lists children living apart. They do not become federal dependents.
+    dcScheduleN: z
+      .strictObject({
+        claimantId: z.string().min(1),
+        minorChildrenLivingApartUnderOrder: nonnegativeSchema.int(),
+        courtOrderDays: nonnegativeSchema.int().max(366),
+        governmentCollection: z.boolean(),
+        currentSupportDue: nonnegativeSchema,
+        supportPaidByYearEnd: nonnegativeSchema,
+      })
+      .optional(),
     dependents: z.array(
       z
         .strictObject({
@@ -53,6 +64,21 @@ export const filingUnitSchema = z
           eitcQualifyingChild: z.boolean(),
           childTaxCreditQualifyingChild: z.boolean(),
           otherDependentCreditEligible: z.boolean(),
+          // ELC tests age and service dates at month end. Payments can be grouped by service month and facility.
+          dcChildCare: z
+            .strictObject({
+              birthMonth: z.number().int().min(1).max(12),
+              receivedDistrictSubsidy: z.boolean(),
+              claimedByAnotherTaxpayer: z.boolean(),
+              payments: z.array(
+                z.strictObject({
+                  qualifiedDcFacility: z.boolean(),
+                  serviceMonth: z.number().int().min(1).max(12),
+                  amountPaid: nonnegativeSchema,
+                }),
+              ),
+            })
+            .optional(),
         })
         .refine(
           d => !d.providedOverHalfOwnSupport || !(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible),
@@ -68,6 +94,8 @@ export const filingUnitSchema = z
     if (u.adults.length !== requiredAdults)
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
     const ids = [...u.adults, ...u.dependents].map(p => p.id);
+    if (u.dcScheduleN && !u.adults.some(a => a.id === u.dcScheduleN?.claimantId))
+      ctx.addIssue({ code: "custom", path: ["dcScheduleN", "claimantId"], message: "Claimant must be a filing adult" });
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "person IDs must be unique" });
     if (u.defaultPremiumPayerId !== undefined && !u.adults.some(a => a.id === u.defaultPremiumPayerId)) {
       ctx.addIssue({
@@ -105,12 +133,26 @@ const ndRelief = z.discriminatedUnion("tenure", [
   }),
   ndClaim.extend({ tenure: z.literal("renter"), annualEligibleRent: nonnegativeSchema }),
 ]);
+// M1PR-SR line 7 is net of the previous special refund. Line 2 uses Worksheet 3's whole percent.
+const mnSpecialRefund = z.strictObject({
+  adjustedPriorPropertyTax: nonnegativeSchema.int(),
+  improvementsAndExclusionsPercent: percentSchema.int().optional(),
+});
+const moneyInCents = nonnegativeSchema.multipleOf(0.01);
 
 export const homeOverridesSchema = z
   .strictObject({
     home: jurisdictionSchema,
     year: taxYearSchema,
     annualPropertyBill: nonnegativeSchema.optional(),
+    dcScheduleH: z
+      .strictObject({
+        claimantAge: nonnegativeSchema.int().optional(),
+        priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
+        taxablePrivateRental: z.boolean().optional(),
+        annualRentalSupplement: nonnegativeSchema.optional(),
+      })
+      .optional(),
     propertyReliefAlreadyIncluded: z.boolean().optional(),
     // MI-1040CR-5 lines 4 and 6 after parcel/agreement allocation.
     miFarmland: z.strictObject({ agreementTax: nonnegativeSchema, otherEligibleTax: nonnegativeSchema }).optional(),
@@ -130,6 +172,32 @@ export const homeOverridesSchema = z
     // One entry per eligible vehicle, combining qualifying payments on that vehicle for the year.
     ctVehiclePropertyTaxPaid: z.array(nonnegativeSchema).optional(),
     ndPropertyRelief: ndRelief.optional(),
+    // Presence attests to a qualifying Minnesota homestead and receipt of this bill's M1PR refund this year.
+    mnHomesteadRefundReceived: z
+      .union([
+        z.strictObject({
+          specialOnly: z.literal(false).optional(),
+          priorYearHouseholdIncome: z.number(), // M1PR line 13 after all additions and subtractions.
+          specialRefund: mnSpecialRefund.optional(),
+          qualifyingLotRent: moneyInCents.optional(), // Mobile-home owner's prior-year CRP line 3.
+        }),
+        z.strictObject({
+          specialOnly: z.literal(true),
+          priorYearHouseholdIncome: z.number().optional(), // Special-only filers may leave lines 1–13 blank.
+          specialRefund: mnSpecialRefund,
+        }),
+      ])
+      .optional(),
+    // For taxes paid in an earlier year, enter the federal tax-benefit recovery from that year's filing.
+    mnPriorYearPropertyTaxRefund: z
+      .strictObject({
+        amountReceived: moneyInCents,
+        federallyTaxableAmount: moneyInCents,
+      })
+      .refine(r => r.federallyTaxableAmount <= r.amountReceived, "Taxable recovery cannot exceed the refund")
+      .optional(),
+    mnPaidLeaveWithheld: moneyInCents.optional(),
+    mnPaidLeaveEmployerPickup: moneyInCents.optional(), // Employee share already included in entered W-2 wages.
     nhHomesteadRelief: z
       .strictObject({
         assessedValueAfterExemptions: nonnegativeSchema,
@@ -170,8 +238,11 @@ export const homeOverridesSchema = z
     combinedSalesPercent: percentSchema.optional(),
     countyEffectivePercentOfGross: percentSchema.optional(),
     cityEffectivePercentOfGross: percentSchema.optional(),
+    paCityIncomeTaxPercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if (o.dcScheduleH && o.home !== "US-DC")
+      ctx.addIssue({ code: "custom", path: ["dcScheduleH"], message: "Requires a District of Columbia home" });
     if (
       o.marylandLocality &&
       (o.home !== "US-MD" ||
@@ -198,6 +269,20 @@ export const homeOverridesSchema = z
         path: ["annualPropertyBill"],
         message: "ND owner relief requires an actual bill",
       });
+    if (
+      o.home !== "US-MN" &&
+      (o.mnHomesteadRefundReceived ||
+        o.mnPriorYearPropertyTaxRefund ||
+        o.mnPaidLeaveWithheld !== undefined ||
+        o.mnPaidLeaveEmployerPickup !== undefined)
+    )
+      ctx.addIssue({ code: "custom", message: "Minnesota refund and withholding entries require a Minnesota home" });
+    if (o.mnPaidLeaveEmployerPickup && o.mnPaidLeaveWithheld === undefined)
+      ctx.addIssue({
+        code: "custom",
+        path: ["mnPaidLeaveWithheld"],
+        message: "Enter actual withholding, including zero, with an employer pickup",
+      });
     if (o.nhHomesteadRelief !== undefined && o.home !== "US-NH")
       ctx.addIssue({ code: "custom", path: ["nhHomesteadRelief"], message: "Requires a New Hampshire home" });
     if (
@@ -208,6 +293,18 @@ export const homeOverridesSchema = z
     }
     if (o.propertyReliefAlreadyIncluded !== undefined && o.annualPropertyBill === undefined) {
       ctx.addIssue({ code: "custom", message: "property relief flag requires an actual bill" });
+    }
+    if (
+      o.paCityIncomeTaxPercentOfGross !== undefined &&
+      (o.home !== "US-PA" ||
+        o.cityEffectivePercentOfGross === undefined ||
+        o.paCityIncomeTaxPercentOfGross > o.cityEffectivePercentOfGross)
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["paCityIncomeTaxPercentOfGross"],
+        message: "The PA city income-tax portion requires a PA city override and must be at most the total rate",
+      });
     }
   });
 
@@ -225,6 +322,31 @@ export const scenarioSchema = z
     homeOverrides: homeOverridesSchema.optional(),
   })
   .superRefine((s, ctx) => {
+    const housing = s.homeOverrides?.dcScheduleH;
+    if (housing) {
+      const rentalFacts =
+        housing.priorDcRentalMonths !== undefined ||
+        housing.taxablePrivateRental !== undefined ||
+        housing.annualRentalSupplement !== undefined;
+      if (rentalFacts && s.tenure !== "renter")
+        ctx.addIssue({
+          code: "custom",
+          path: ["homeOverrides", "dcScheduleH"],
+          message: "Rental facts require renter tenure",
+        });
+      if ((housing.priorDcRentalMonths ?? 0) + (s.household.qualifyingRentMonths ?? 0) > 12)
+        ctx.addIssue({
+          code: "custom",
+          path: ["homeOverrides", "dcScheduleH"],
+          message: "DC rental months exceed the year",
+        });
+      if (housing.annualRentalSupplement && s.housingSubsidyStatus === "unsubsidized")
+        ctx.addIssue({
+          code: "custom",
+          path: ["homeOverrides", "dcScheduleH"],
+          message: "Unsubsidized rent cannot have a positive supplement",
+        });
+    }
     if (s.tenure === "renter" && s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland !== undefined)
       ctx.addIssue({ code: "custom", message: "A Michigan homestead assessment requires owner tenure" });
     if (s.tenure === "owner" && s.homeOverrides?.miHomeHeating?.billing === "included-in-rent")
@@ -245,6 +367,8 @@ export const scenarioSchema = z
         message: "renter has no direct owner bill",
       });
     }
+    if (s.tenure === "renter" && s.homeOverrides?.mnHomesteadRefundReceived)
+      ctx.addIssue({ code: "custom", message: "Minnesota homeowner refund requires owner tenure" });
     if (s.tenure === "renter" && s.household.annualMortgageInterest !== undefined) {
       ctx.addIssue({
         code: "custom",

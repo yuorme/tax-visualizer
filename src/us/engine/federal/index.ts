@@ -55,12 +55,14 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     }
     validateWorkerIds(filingUnit, workers);
     const wages = totalIncomeWages(workers);
-    const agi = decimalSum(wages, ...filingUnit.adults.map(a => a.annualQualifyingPension ?? 0));
+    const wagesAndPensions = decimalSum(wages, ...filingUnit.adults.map(a => a.annualQualifyingPension ?? 0));
+    const agi = decimalSum(wagesAndPensions, candidate.taxablePropertyTaxRecovery ?? 0);
     const deduction = deductions(scenario, candidate, agi, data, filingUnit.filingStatus, workers);
     const taxableIncome = Math.max(0, agi - deduction.deduction);
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
     const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
-    const amti = agi - deduction.amtDeduction;
+    // Form 6251 line 2b removes the taxable property-tax recovery included in regular AGI, leaving wages and pension income.
+    const amti = wagesAndPensions - deduction.amtDeduction;
     const amtExemption = Math.max(
       0,
       byStatus(amt, "exemption", filingUnit.filingStatus) -
@@ -96,6 +98,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       earned,
       employeeFica,
       data,
+      wages,
     );
     const nonrefundableCredits = educationCredit + credits.saversCredit + credits.childTaxCredit;
     const refundableAmericanOpportunityCredit = filingUnit.refundableAmericanOpportunityCredit ?? 0;
