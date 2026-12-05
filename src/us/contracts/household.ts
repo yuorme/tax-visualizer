@@ -13,6 +13,10 @@ const workerSchema = z.strictObject({
   healthPremiumTreatment: z.enum(["section125", "after-tax"]).optional(),
   traditional401kAnnual: nonnegativeSchema.optional(),
   roth401kAnnual: nonnegativeSchema.optional(),
+  // Level on this worker's approved Nebraska School Readiness staff certificate.
+  neApprovedStaffLevel: z.int().min(1).max(5).optional(),
+  // Form 1040N line 49 takes the dollar amount certified by Nebraska after any proration.
+  neCertifiedStaffCredit: nonnegativeSchema.int().optional(),
 });
 
 export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean }) =>
@@ -23,6 +27,10 @@ export const filingUnitSchema = z
     filingStatus: filingStatusSchema,
     // Eligibility is entered explicitly; a Canadian marital status cannot select US joint filing.
     eligibleForFilingStatus: z.literal(true),
+    // Filed federal Form 1040 line 29, after Form 8863 eligibility and limits.
+    refundableAmericanOpportunityCredit: nonnegativeSchema.int().optional(),
+    // Filed Form 8863 line 19, carried to Schedule 3 line 3.
+    nonrefundableEducationCredit: nonnegativeSchema.int().optional(),
     defaultPremiumPayerId: z.string().min(1).optional(),
     adults: z.array(workerSchema).min(1).max(2),
     dependents: z.array(
@@ -36,6 +44,8 @@ export const filingUnitSchema = z
           relationship: z.enum(["child", "stepchild", "foster-child", "sibling", "descendant", "other"]),
           fullTimeStudent: z.boolean(),
           permanentlyDisabled: z.boolean(),
+          // MI-1040 line 9b claimed here, including the age-cutoff and separate dependent-return checks.
+          miDisabilityExemptionClaimed: z.boolean().optional(),
           // IRC §152(c)(1)(D). Omission assumes the child provided at most half, including exactly half.
           providedOverHalfOwnSupport: z.boolean().optional(),
           eitcQualifyingChild: z.boolean(),
@@ -85,6 +95,21 @@ export const homeOverridesSchema = z
     year: taxYearSchema,
     annualPropertyBill: nonnegativeSchema.optional(),
     propertyReliefAlreadyIncluded: z.boolean().optional(),
+    // MI-1040CR-5 lines 4 and 6 after parcel/agreement allocation.
+    miFarmland: z.strictObject({ agreementTax: nonnegativeSchema, otherEligibleTax: nonnegativeSchema }).optional(),
+    // Actual taxable value for the MI-1040CR line 9 limit, excluding eligible unoccupied agricultural land.
+    miHomesteadTaxableValueExcludingFarmland: nonnegativeSchema.int().optional(),
+    // Eligible full-year MI-1040CR-7 claim. Exemptions are line 15h and billed costs end in October.
+    miHomeHeating: z
+      .discriminatedUnion("billing", [
+        z.strictObject({
+          billing: z.literal("separate"),
+          exemptions: nonnegativeSchema.int(),
+          billedCosts: nonnegativeSchema,
+        }),
+        z.strictObject({ billing: z.literal("included-in-rent"), exemptions: nonnegativeSchema.int() }),
+      ])
+      .optional(),
     // One entry per eligible vehicle, combining qualifying payments on that vehicle for the year.
     ctVehiclePropertyTaxPaid: z.array(nonnegativeSchema).optional(),
     nhHomesteadRelief: z
@@ -140,6 +165,11 @@ export const homeOverridesSchema = z
         path: ["marylandLocality"],
         message: "Choose a Maryland locality or enter effective local rates for the home",
       });
+    if (
+      (o.miHomeHeating || o.miFarmland || o.miHomesteadTaxableValueExcludingFarmland !== undefined) &&
+      o.home !== "US-MI"
+    )
+      ctx.addIssue({ code: "custom", message: "Michigan credit inputs require a Michigan home" });
     if (o.ctVehiclePropertyTaxPaid !== undefined && o.home !== "US-CT")
       ctx.addIssue({ code: "custom", path: ["ctVehiclePropertyTaxPaid"], message: "Requires a Connecticut home" });
     if (o.nhHomesteadRelief !== undefined && o.home !== "US-NH")
@@ -169,6 +199,10 @@ export const scenarioSchema = z
     homeOverrides: homeOverridesSchema.optional(),
   })
   .superRefine((s, ctx) => {
+    if (s.tenure === "renter" && s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland !== undefined)
+      ctx.addIssue({ code: "custom", message: "A Michigan homestead assessment requires owner tenure" });
+    if (s.tenure === "owner" && s.homeOverrides?.miHomeHeating?.billing === "included-in-rent")
+      ctx.addIssue({ code: "custom", message: "Heat included in rent requires renter tenure" });
     if (s.homeOverrides && (s.homeOverrides.home !== s.home || s.homeOverrides.year !== s.year)) {
       ctx.addIssue({
         code: "custom",

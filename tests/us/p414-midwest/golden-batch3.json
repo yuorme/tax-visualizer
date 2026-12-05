@@ -160,5 +160,21 @@
         "ne-other-worker-payroll": 0
       }
     }
+  },
+  "ruleProbes": {
+    "disabledDependent": { "taxable": 59700, "tax": 2537, "unclaimedTaxable": 63200, "unclaimedTax": 2686 },
+    "farmland": [
+      { "agreement": 3000, "other": 0, "credit": 1392 },
+      { "agreement": 2400, "other": 600, "credit": 1392 },
+      { "agreement": 1600, "other": 1400, "credit": 1250 },
+      { "agreement": 350, "other": 2650, "credit": 0 }
+    ],
+    "heating": { "standard": 159, "alternative": 1220, "includedInRent": 80 },
+    "farmAssessment": { "homestead": 1608, "farmland": 1392, "combined": 3000 },
+    "farmlandHalfDollar": 1246,
+    "workingFamily": { "taxBefore": [439, 6], "entitlement": 795, "credit": 445, "net": 0 },
+    "federalDeduction": { "withoutLine29": 1200, "withLine29": 1050 },
+    "educationReturn": { "line22": 6176, "netFederal": 5176, "deduction": 776, "stateTax": 2551 },
+    "approvedStaff": { "byLevel": [2436, 2754, 3072, 3389, 3707], "twoStaff": 6143, "prorated": 2600 }
   }
 }

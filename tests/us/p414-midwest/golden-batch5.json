@@ -1,0 +1,48 @@
+{
+  "OH": {
+    "ny-owner": {
+      "elections": { "federal": "itemized-income-tax", "state": "no-deduction" },
+      "payment": 2313,
+      "federalTaxable": 74703.07651352645,
+      "stateTaxable": [98100],
+      "score": 13465,
+      "netYearlyTax": 27718.528320493395,
+      "lines": {
+        "federal-income": 11152,
+        "state-income": 2313,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 99.02368028610813,
+        "sales": 1458,
+        "property": 4983.92348647355,
+        "county-income": 0,
+        "city-income": 0,
+        "oh-other-worker-payroll": 0
+      }
+    },
+    "tx-renting-family": {
+      "elections": { "federal": "standard", "state": "no-deduction" },
+      "payment": 1967,
+      "federalTaxable": 62800,
+      "stateTaxable": [89300],
+      "score": 6810,
+      "netYearlyTax": 15334.8,
+      "lines": {
+        "federal-income": 4843,
+        "state-income": 1967,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "sales": 874.8,
+        "property": 0,
+        "county-income": 0,
+        "city-income": 0,
+        "oh-other-worker-payroll": 0
+      }
+    }
+  }
+}
