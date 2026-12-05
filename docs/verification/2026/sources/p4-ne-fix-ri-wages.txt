@@ -1,0 +1,10 @@
+Title: DLT employer tax FAQ, employee benefit contributions
+URL: https://dlt.ri.gov/employers/employer-tax-unit/frequently-asked-employer-tax-questions
+Fetched: 2026-12-02
+Retrieval: fetch-source returned HTTP403; direct primary-page open through web tool succeeded.
+Extraction: Verbatim primary-page lines303-305, not a search snippet. No original HTTP body hash asserted.
+================================================================================
+
+Are employee contributions to benefit plans subject to Rhode Island employment taxes?
+
+No. Employee contributions to retirement plans, such as 401K plans, medical insurance or disability insurance plans and Section 125 cafeteria plans are excluded from the definition of wages under the RI Employment Security and Temporary Disability Insurance Acts and should not be included as either total or taxable wages.

@@ -1,0 +1,168 @@
+{
+  "MA": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "no-deduction"
+      },
+      "payment": 5144.6,
+      "federalTaxable": 73089.63747438866,
+      "stateTaxable": [93600],
+      "score": 15469,
+      "netYearlyTax": 28755.67698315453,
+      "lines": {
+        "county-income": 0,
+        "city-income": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "sales": 1250,
+        "property": 3765.762525611332,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 93.73330380946477,
+        "ma-pfml-family": 181.8,
+        "ma-pfml-medical": 282.8,
+        "federal-income": 10789,
+        "state-income": 4680
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 3420,
+      "federalTaxable": 62800,
+      "stateTaxable": [77200],
+      "score": 8263,
+      "netYearlyTax": 17141.4,
+      "lines": {
+        "county-income": 0,
+        "city-income": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "sales": 750,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "ma-pfml-family": 187.2,
+        "ma-pfml-medical": 291.2,
+        "federal-income": 4843,
+        "state-income": 3420
+      }
+    }
+  },
+  "NJ": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "no-deduction"
+      },
+      "payment": 4430.993,
+      "federalTaxable": 71158.71094926099,
+      "stateTaxable": [93590],
+      "score": 12706.433,
+      "netYearlyTax": 28936.07671023432,
+      "lines": {
+        "county-income": 0,
+        "city-income": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "sales": 1325,
+        "property": 6410.296050739002,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 167.16650576158298,
+        "nj-temporary-disability": 191.9,
+        "nj-family-leave": 232.3,
+        "nj-unemployment": 171.36,
+        "nj-workforce": 19.04,
+        "federal-income": 10371,
+        "state-income": 2335.433000000001
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 2210.76,
+      "federalTaxable": 62800,
+      "stateTaxable": [90240],
+      "score": 6603.76,
+      "netYearlyTax": 15845.960000000003,
+      "lines": {
+        "county-income": 0,
+        "city-income": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "sales": 795,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "nj-temporary-disability": 197.6,
+        "nj-family-leave": 239.2,
+        "nj-unemployment": 324.36,
+        "nj-workforce": 36.04,
+        "federal-income": 4843,
+        "state-income": 1760.7600000000002
+      }
+    }
+  },
+  "RI": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "standard"
+      },
+      "payment": 4248.13,
+      "federalTaxable": 74072.52360580848,
+      "stateTaxable": [83550],
+      "score": 14157.130000000001,
+      "netYearlyTax": 28188.9128219215,
+      "lines": {
+        "county-income": 0,
+        "city-income": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "sales": 1400,
+        "property": 3679.3463941915043,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 139.8552739962623,
+        "ri-tdi-tci": 1100,
+        "ri-ui-worker-zero": 0,
+        "federal-income": 11009,
+        "state-income": 3148.13
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2131.875,
+      "federalTaxable": 62800,
+      "stateTaxable": [56850],
+      "score": 6974.875,
+      "netYearlyTax": 16509.875,
+      "lines": {
+        "county-income": 0,
+        "city-income": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "sales": 840,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "ri-tdi-tci": 1045,
+        "ri-ui-worker-zero": 0,
+        "federal-income": 4843,
+        "state-income": 2131.875
+      }
+    }
+  }
+}

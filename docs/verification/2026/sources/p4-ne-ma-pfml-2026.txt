@@ -1,0 +1,176 @@
+Title: Paid Family and Medical Leave employer contribution rates and calculator
+URL: https://www.mass.gov/info-details/paid-family-and-medical-leave-employer-contribution-rates-and-calculator
+Fetched: 2026-12-02
+SHA-256 of the original: 8988205a851a651f19a9ab9719259a12be77a682370ba1b24fff56fd65d49d7d
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- This page, Paid Family and Medical Leave employer contribution rates and calculator , is offered by
+- Department of Family and Medical Leave
+
+# Paid Family and Medical Leave employer contribution rates and calculator
+
+Most Massachusetts employers must make payroll withholdings on behalf of their workforce to comply with the Paid Family and Medical Leave (PFML) law. Learn about contribution rates and use the calculator to estimate your contribution.
+
+- Create a paid leave account or log in
+
+Skip table of contents
+You skipped the table of contents section.
+
+## IMPORTANT UPDATE
+
+New Massachusetts legislation (Chapter 101 of the Acts of 2026) shifts employer contributions from medical leave to family leave, effective January 1, 2027. This change in contribution structure will mitigate the impact of recent IRS guidance on the tax treatment of Massachusetts PFML benefits. See the 2027 section below for more information.
+
+## Overview
+
+Employers are responsible for sending family and medical leave contributions to the Department of Family and Medical Leave (DFML) on behalf of their covered individuals. To do this, employers must withhold PFML contributions from employees’ paychecks. Employers are only required to send an employer contribution if they have 25 or more covered individuals in their workforce.
+
+Individual contributions are capped by the Social Security taxable maximum.
+
+Employers must contribute at least the minimum share of the contribution described below; however, they may choose to cover a larger share of the contribution for some or all of their employees. For example:
+
+- An employer with employees covered by multiple collective bargaining agreements can vary the amounts it withholds from employees in each of those bargaining units
+- An employer can withhold varying amounts among full-time and part-time staff
+
+Employers should consult with their legal counsel about implementing different percentages within their own organization.
+
+Contribution rates are set annually for January 1-December 31. The new contribution rate applies to wages earned on or after January 1 of each year.
+
+If you have a private or self-insured plan that is paying benefits to your employees that is the same or equal to PFML and are approved for an exemption, you do not have to make PFML contributions on those benefits.
+
+Taxes on the private or self-insured plan benefits are a separate topic; we suggest consulting a tax professional.
+
+### Additional Resources
+
+- Who in your workforce does the PFML law cover?
+
+## Employer contributions calculator
+
+The charts below show the employer contribution rates while our contribution calculator helps you to estimate how this will look for you and your Massachusetts workforce.
+
+By using this calculator, I understand that the Department of Family and Medical Leave is not bound by estimates given.
+
+I agree. Take me to the calculator.
+
+### Disclaimer
+
+The information and calculations displayed on this site do not necessarily reflect the actual amount of your required contribution. The calculator results are approximations and should not be considered as the final determination of your required contribution.
+
+## 2026
+
+### Contribution rate split for employers with 25 or more covered individuals
+
+Employers with 25 or more covered individuals must send to DFML a contribution of 0.88% of eligible wages. This contribution can be split between covered individuals’ payroll or wage withholdings and an employer contribution.
+
+[image: 2024 contribution rate greater than 25]
+
+#### Family leave
+
+Up to 100% of the family leave contribution can be withheld from a covered individual's wages (0.18% of eligible wages).
+
+#### Medical leave
+
+Up to 40% of the medical leave contribution can be withheld from a covered individual's wages (0.28% of eligible wages). Employers are responsible for contributing the remaining 60% (0.42% of eligible wages).
+
+### Contribution rate split for employers with fewer than 25 covered individuals
+
+Employers with fewer than 25 covered individuals must send an effective contribution rate of 0.46% of eligible wages. This contribution rate is less because small employers are not required to pay the employer share of the medical leave contribution.
+
+Small employers are responsible for sending the funds withheld from covered individuals' wages but are under no obligation to contribute themselves. However, they may elect to cover some or all of the covered individuals' share.
+
+[image: 2024 contribution rate less than 25]
+
+#### Family leave
+
+Up to 100% of the family leave contribution can be withheld from a covered individual's wages (0.18% of eligible wages).
+
+#### Medical leave
+
+Up to 100% of the medical leave contribution can be withheld from a covered individual's wages (0.28% of eligible wages). There is no employer share for employers with fewer than 25 covered individuals.
+
+## 2027
+
+### Contribution rate split for employers with 25 or more covered individuals
+
+#### Family leave
+
+Up to 40% of the family leave contribution can be withheld from a covered individual's wages (0.28% of eligible wages). Employers with 25 or more covered individuals are responsible for contributing the remaining 60% (0.42% of eligible wages).
+
+#### Medical leave
+
+Up to 100% of the medical leave contribution can be withheld from a covered individual's wages (0.18% of eligible wages).
+
+[image: 2027 contribution rate breakdown for employers with 25 or more covered individuals]
+
+### Contribution rate split for employers with fewer than 25 covered individuals
+
+Employers with fewer than 25 covered individuals must send an effective contribution rate of 0.46% of eligible wages. This contribution rate is less because small employers are not required to pay the employer share of the family leave contribution.
+
+[image: 2027 contribution rate breakdown for employers with less than 25 covered individuals]
+
+## Contact
+
+#### Online
+
+Create an account or log in
+Join our mailing list
+Report Employer PFML Notification Failure
+
+#### Phone
+
+Get answers to your questions in English, Español, and Português. Interpretation services for up to 240+ languages are also available. Call Department of Family and Medical Leave, Get answers to your questions in English, Español, and Português. Interpretation services for up to 240+ languages are also available. at (833) 344-7365
+
+Department of Family and Medical Leave - Hours of operation: Monday-Friday, 8 a.m. - 4:30 p.m.
+
+Fraud Reporting Hotline: Call Department of Family and Medical Leave, Fraud Reporting Hotline: at (857) 366-7201
+
+Department of Family and Medical Leave - Hours of operation: Monday-Friday, 8 a.m. - 4:30 p.m.
+
+For questions about contributions: Call Department of Family and Medical Leave, For questions about contributions: at (617) 466-3950
+
+Department of Revenue - Hours of operation: Monday-Friday, 9 a.m. - 4 p.m.
+
+Date published: | January 23, 2019
+Last updated: | October 1, 2026
+
+## Related
+
+- A preparation guide for Paid Family and Medical Leave
+- Wage contributions & reporting for Paid Family and Medical Leave
+- Informing your workforce about Paid Family and Medical Leave
+
+## Contact
+
+### Department of Family and Medical Leave
+
+#### Online
+
+Create an account or log in
+Join our mailing list
+Report Employer PFML Notification Failure
+
+#### Phone
+
+Get answers to your questions in English, Español, and Português. Interpretation services for up to 240+ languages are also available. Call Department of Family and Medical Leave, Get answers to your questions in English, Español, and Português. Interpretation services for up to 240+ languages are also available. at (833) 344-7365
+
+Department of Family and Medical Leave - Hours of operation: Monday-Friday, 8 a.m. - 4:30 p.m.
+
+Fraud Reporting Hotline: Call Department of Family and Medical Leave, Fraud Reporting Hotline: at (857) 366-7201
+
+Department of Family and Medical Leave - Hours of operation: Monday-Friday, 8 a.m. - 4:30 p.m.
+
+For questions about contributions: Call Department of Family and Medical Leave, For questions about contributions: at (617) 466-3950
+
+Department of Revenue - Hours of operation: Monday-Friday, 9 a.m. - 4 p.m.
+
+## Related
+
+- A preparation guide for Paid Family and Medical Leave
+- Wage contributions & reporting for Paid Family and Medical Leave
+- Informing your workforce about Paid Family and Medical Leave
+
+## Help Us Improve Mass.gov with your feedback
+
+Thank you for your website feedback! We will use this information to improve this page.
+
+If you would like to continue helping us improve Mass.gov, join our user panel to test new features for the site.

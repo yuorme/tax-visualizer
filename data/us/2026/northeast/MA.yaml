@@ -1,0 +1,2644 @@
+# Tax year 2026 only. 2026 collection; unmodelled credit programs retain official parameters and launch exclusions.
+jurisdiction: US-MA
+name: Massachusetts
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ma-wage-base
+        program: ma-wage-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-charity-reg
+            - p4-ne-ma-code-date
+            - p4-ne-ma-charity-irc2024
+            - p4-ne-ma-conformity-2026
+          vintage: current regulation; current statute; 2024 Code edition; 2026
+          basis: derived
+          estimated: true
+          derivation: Conservative interpretation of MA static January1-2024 IRC170:60% cash-public-charity exception
+            expires before2026 in adopted Code; use baseline50% contribution-base limit. MA does not adopt2025
+            federal permanent60% extension or0.5% floor (TIR26-4). Interpretive estimate pending explicit
+            final2026 MA guidance; ordinary cash gifts to public charities only.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-point: MA gross wage income; ordinary private-sector Section125 and traditional401k wage exclusions
+            follow federal treatment. No general standard or itemized deduction.
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-base
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-single-separate:
+            status: available
+            value: 4400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-exemptions
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-head:
+            status: available
+            value: 6800
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-exemptions
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-joint:
+            status: available
+            value: 8800
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-exemptions
+              vintage: "2026"
+              basis: published
+              estimated: false
+          dependent-exemption:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-exemptions
+              vintage: "2026"
+              basis: published
+              estimated: false
+          fica-medicare-deduction-per-worker-cap:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-base
+              vintage: "2026"
+              basis: published
+              estimated: false
+          fica-deduction: Own Social Security and Medicare payments per spouse, no spouse cap transfer. Employer
+            contributions excluded.
+          medical-exemption-floor:
+            status: available
+            value: 7.5
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-exemptions
+              vintage: "2026"
+              basis: published
+              estimated: false
+          medical-exemption: Requires federal itemization; eligible uninsured medical/dental excess over federal AGI
+            floor, equal to Schedule A line4. No pre-tax premiums twice.
+          rent-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-rent
+              vintage: "2026"
+              basis: published
+              estimated: false
+          rent-deduction-cap:
+            status: available
+            value: 4000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-rent
+              vintage: "2026"
+              basis: published
+              estimated: false
+          rent-separate-cap:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-rent
+              vintage: "2026"
+              basis: published
+              estimated: false
+          charitable-deduction: MA permits qualifying gifts independently of federal itemization; apply MA conformity
+            and IRC170 limits. No mortgage-interest deduction in general MA wage base.
+          charitable-2026-limit:
+            status: available
+            value: 50
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-charity-reg
+                - p4-ne-ma-code-date
+                - p4-ne-ma-charity-irc2024
+                - p4-ne-ma-conformity-2026
+              vintage: current regulation; current statute; 2024 Code edition; 2026
+              basis: derived
+              estimated: true
+              derivation: Conservative interpretation of MA static January1-2024 IRC170:60% cash-public-charity exception
+                expires before2026 in adopted Code; use baseline50% contribution-base limit. MA does not
+                adopt2025 federal permanent60% extension or0.5% floor (TIR26-4). Interpretive estimate pending
+                explicit final2026 MA guidance; ordinary cash gifts to public charities only.
+          charitable-conformity: TIR26-4 rejects2025 federal changes; use estimated50% contribution-base cap for
+            ordinary cash gifts to public charities, no0.5% floor, no federal-itemization requirement. Exclude
+            household goods/used clothing; noncash gifts and special donees require separate lower limits.
+  schedule:
+    status: available
+    programs:
+      - id: ma-wage-schedule
+        program: ma-wage-schedule
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-rates-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          wage-rate:
+            status: available
+            value: 5
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          surtax-over-taxable:
+            status: available
+            value: 1107750
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          surtax-rate:
+            status: available
+            value: 4
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          top-wage-rate:
+            status: available
+            value: 9
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-rates-2026
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Published 5 percent wage rate plus enacted 4 percent surtax = 9 percent.
+          surtax-filing-unit: Follow federal joint-return election when federal joint; cannot avoid surtax by separate
+            MA returns.
+  credits:
+    status: available
+    programs:
+      - id: ma-low-income
+        program: ma-low-income
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-no-tax
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        params:
+          nts-single:
+            status: available
+            value: 8000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          nts-head:
+            status: available
+            value: 14400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          nts-joint:
+            status: available
+            value: 16400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          nts-per-dependent-head-joint:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          lic-single:
+            status: available
+            value: 14000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          lic-head:
+            status: available
+            value: 25200
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          lic-joint:
+            status: available
+            value: 28700
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          lic-per-dependent-head-joint:
+            status: available
+            value: 1750
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          lic-tax-on-excess:
+            status: available
+            value: 10
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          calculation: NTS eliminates regular income tax if MA AGI is at/below threshold. Otherwise LIC is positive
+            difference between regular tax and 10 percent of MA AGI excess over NTS threshold, within LIC
+            income ceiling. Separate filers ineligible; use MA AGI definition.
+      - id: ma-earned-income
+        program: ma-earned-income
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-eitc
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent:
+            status: available
+            value: 40
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-eitc
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Qualify for federal EITC; full-year MA resident. Follow current MA instructions for any federal
+            qualifying-child election differences.
+      - id: ma-child-family
+        program: ma-child-family
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-child
+          vintage: 2024 statute in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        params:
+          per-qualifying-person:
+            status: available
+            value: 440
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-child
+              vintage: 2024 statute in force
+              basis: published
+              estimated: false
+          child-age-under:
+            status: available
+            value: 13
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-ma-child
+              vintage: 2024 statute in force
+              basis: published
+              estimated: false
+          income-phaseout: false
+          refundable: true
+          eligibility: Qualifying household dependent under13, dependent age65+ or disabled, or spouse/dependent
+            incapable of self-care; no limit on qualifying persons. Separate filers ineligible.
+      - id: ma-dependent-care-replaced
+        program: ma-dependent-care-replaced
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-child
+          vintage: 2024 statute in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          separate-care-credit:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-child
+              vintage: 2024 statute in force
+              basis: published
+              estimated: false
+          replacement: From2023 separate dependent-care and household-dependent credits replaced by child/family credit.
+            Do not add a second credit for care expenses. See ma-child-family for440 per qualifying
+            individual.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: ma-child-family-adult-extension
+        program: ma-child-family-adult-extension
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-child
+          vintage: 2024 statute in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        params:
+          per-qualifying-person:
+            status: available
+            value: 440
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-child
+              vintage: 2024 statute in force
+              basis: published
+              estimated: false
+          dependent-minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-ma-child
+              vintage: 2024 statute in force
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Qualifying dependent age65+, dependent disabled regardless of age, or spouse incapable of
+            self-care. Same child/family credit, not a second440 for persons counted under ma-child-family.
+            MFS ineligible.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: ma-conservation-land-donation
+        program: ma-conservation-land-donation
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ma-credit-law
+          vintage: Current Chapter62 Section6
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          qualified-donation-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ma-credit-law
+              vintage: Current Chapter62 Section6
+              basis: published
+              estimated: false
+          credit-cap-per-donation:
+            status: available
+            value: 75000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ma-credit-law
+              vintage: Current Chapter62 Section6
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: MGL62sec6(p) current statute75000 overrides older regulation50000. Certified perpetual
+            land/conservation-interest donation to qualified conservation agency; qualified appraisal and
+            state allocation required. Multiple donors share cap. Joint return required if both spouses must
+            file; no ordinary homeowner award.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
+      - id: ma-community-investment
+        program: ma-community-investment
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ma-community-statute
+            - p4-ne-fix-ma-community-credit
+          vintage: Current law, permanent program and2025 onward allocation; Current regulation; statutory extension
+            supersedes printed2025 expiration
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          qualified-cash-investment-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ma-community-statute
+                - p4-ne-fix-ma-community-credit
+              vintage: Current law, permanent program and2025 onward allocation; Current regulation; statutory extension
+                supersedes printed2025 expiration
+              basis: published
+              estimated: false
+          minimum-qualified-investment:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ma-community-statute
+                - p4-ne-fix-ma-community-credit
+              vintage: Current law, permanent program and2025 onward allocation; Current regulation; statutory extension
+                supersedes printed2025 expiration
+              basis: published
+              estimated: false
+          statewide-annual-allocation:
+            status: available
+            value: 15000000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ma-community-statute
+                - p4-ne-fix-ma-community-credit
+              vintage: Current law, permanent program and2025 onward allocation; Current regulation; statutory extension
+                supersedes printed2025 expiration
+              basis: published
+              estimated: false
+          optional-carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-fix-ma-community-statute
+                - p4-ne-fix-ma-community-credit
+              vintage: Current law, permanent program and2025 onward allocation; Current regulation; statutory extension
+                supersedes printed2025 expiration
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Qualified cash gift to approved community partner/partnership fund; state certificate and
+            allocation required. Joint-return condition where both spouses must file. Current statute
+            removes2025 sunset and sets15m allocation from2025; older regulation dates/allocation superseded.
+            Refund or elective five-year carryforward, not both. Gifts to own employer community partner
+            ineligible.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: ma-no-federal-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-base
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          rate:
+            status: available
+            value: 0
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-base
+              vintage: "2026"
+              basis: published
+              estimated: false
+          reason: Federal income tax is not a MA wage deduction.
+employeePayroll:
+  status: available
+  programs:
+    - id: ma-pfml-family
+      program: ma-pfml-family
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ma-pfml-2026
+          - p4-ne-fix-ma-pfml-wages
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 0.18
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ma-pfml-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        annual-wage-cap:
+          status: available
+          value: 184500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ma-pfml-2026
+              - p4-ne-fix-ma-pfml-wages
+              - p4-ne-me-pfml-examples-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: State program caps wages at federal SocialSecurity base. Official2026 Maine premium example gives
+              capped922.50 at0.5%, implying same shared184500 base. Numeric representation derived for cap
+              regression, not an employer cap.
+        wage-base: MGL151A wages include employee-funded Section125 salary-reduction premiums and employee401k
+          deferrals; exclude qualifying employer-funded cafeteria benefits. Per worker cap at shared federal
+          Social Security taxable maximum.
+        employer-contribution-excluded: true
+        exclude-section-125: false
+        exclude-traditional-401k: false
+    - id: ma-pfml-medical
+      program: ma-pfml-medical
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ma-pfml-2026
+          - p4-ne-fix-ma-pfml-wages
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 0.28
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ma-pfml-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        annual-wage-cap:
+          status: available
+          value: 184500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ma-pfml-2026
+              - p4-ne-fix-ma-pfml-wages
+              - p4-ne-me-pfml-examples-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: State program caps wages at federal SocialSecurity base. Official2026 Maine premium example gives
+              capped922.50 at0.5%, implying same shared184500 base. Numeric representation derived for cap
+              regression, not an employer cap.
+        wage-base: MGL151A wages include employee-funded Section125 salary-reduction premiums and employee401k
+          deferrals; exclude qualifying employer-funded cafeteria benefits. Per worker cap at shared federal
+          Social Security taxable maximum.
+        employer-contribution-excluded: true
+        exclude-section-125: false
+        exclude-traditional-401k: false
+housingCredits:
+  status: available
+  programs:
+    - id: ma-senior-circuit-breaker
+      program: ma-senior-circuit-breaker
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-ma-senior-2026
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      params:
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        credit-cap:
+          status: available
+          value: 2890
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        income-single:
+          status: available
+          value: 77000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        income-head:
+          status: available
+          value: 96000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        income-joint:
+          status: available
+          value: 115000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        home-value-cap:
+          status: available
+          value: 1371000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        income-share:
+          status: available
+          value: 10
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        rent-tax-equivalent:
+          status: available
+          value: 25
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        water-sewer-included-percent:
+          status: available
+          value: 50
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        refundable: true
+        eligibility: MA resident or part-year resident,principal MA home;at least one65+ on joint return. Not
+          MFS,claimed dependent,subsidized renter or tax-exempt dwelling. Credit excess of net qualifying
+          property tax plus half water/sewer (or25% qualifying rent) over10% MA total income,capped2890.
+          Part-year resident status is eligible under the official2026 guidance; claim only qualifying MA
+          residence expenses under ScheduleCB.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+        eligible-residencies:
+          - full-year
+          - part-year
+    - id: ma-residential-improvement-credits
+      program: ma-residential-improvement-credits
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-ma-residential-credits
+          - p4-ne-fix-ma-credit-law
+        vintage: 2026 law/guidance in force; Current Chapter62 Section6
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        lead-full-compliance-per-unit-cap:
+          status: available
+          value: 3000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        lead-interim-control-per-unit-cap:
+          status: available
+          value: 1000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        lead-carryforward-years:
+          status: available
+          value: 7
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        septic-credit-rate:
+          status: available
+          value: 60
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        septic-eligible-cost-cap:
+          status: available
+          value: 30000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        septic-total-credit-cap:
+          status: available
+          value: 18000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        septic-annual-cap:
+          status: available
+          value: 4000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-credit-law
+            vintage: Current Chapter62 Section6
+            basis: published
+            estimated: false
+        septic-carryforward-years:
+          status: available
+          value: 5
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        renewable-energy-rate:
+          status: available
+          value: 15
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        renewable-energy-cap:
+          status: available
+          value: 1000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        renewable-carryforward-years:
+          status: available
+          value: 3
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        refundable: false
+        eligibility: Owner pays certified qualifying improvement. Credits limited to personal income tax, with
+          program-specific carryforwards; subtract subsidies/adjust basis as required. Lead interim/full caps
+          coordinate, not added twice; TitleV mandated repair/replacement/upgrade/connection only. Renewable
+          credit for principal residence, not ordinary utility payments.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+localIncome:
+  basicEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 7154084. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-ne-fix-county-pop2025
+        - p4-ne-fix-ma-local-report
+      vintage: 2025; FY2027 budget published2026
+    status: available
+    unit: percent
+    value: 0
+  benchmark:
+    dependents: 0
+    filingStatus: single
+    grossAnnualWages:
+      evidence:
+        basis: derived
+        derivation: Selected single-worker benchmark; no dependents; same residence and workplace.
+        estimated: true
+        sources:
+          - p4-ne-fix-ma-local-report
+        vintage: FY2027 budget published2026
+      status: available
+      unit: USD/year
+      value: 75000
+    residenceAndWork: same-locality
+  cityEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 7154084. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-ne-fix-county-pop2025
+        - p4-ne-fix-ma-local-report
+      vintage: 2025; FY2027 budget published2026
+    status: available
+    unit: percent
+    value: 0
+  countyEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 7154084. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-ne-fix-county-pop2025
+        - p4-ne-fix-ma-local-report
+      vintage: 2025; FY2027 budget published2026
+    status: available
+    unit: percent
+    value: 0
+  population:
+    areas:
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-001
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 233539
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-003
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 128224
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-005
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 593640
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-007
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 21219
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-009
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 826653
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-011
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 70698
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-013
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 464338
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-015
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 164065
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-017
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 1669979
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-019
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 14758
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-021
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 739749
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-023
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 546829
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-025
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 791891
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: ma-untaxed-027
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7154084. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ma-local-report
+            vintage: 2025; FY2027 budget published2026
+          status: available
+          unit: count
+          value: 888502
+    stateTotal:
+      evidence:
+        basis: survey-proxy
+        derivation: Census county/state resident estimates retained as the 2026 allocation denominators.
+        estimated: true
+        sources:
+          - p4-ne-fix-county-pop2025
+        vintage: "2025"
+      status: available
+      unit: count
+      value: 7154084
+  status: available
+sales:
+  stateRate:
+    status: available
+    value: 6.25
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-ma-sales
+      vintage: current statutory general rate
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 0
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-sales-2026
+      vintage: 2026-01-01
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 2026 population-weighted local component and combined state average.
+  combinedRate:
+    status: available
+    value: 6.25
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-sales-2026
+      vintage: 2026-01-01
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 2026 population-weighted local component and combined state average.
+  spending:
+    evidence:
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.0625. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-ne-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence:
+        basis: carry-forward
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.0625. No current combined-rate substitution.
+        estimated: true
+        sources:
+          - p4-ne-irs-2025
+        vintage: "2025"
+      status: available
+      unit: fraction
+      value: 0.0625
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 318
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 362
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 390
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 412
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 431
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 457
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 432
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 491
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 529
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 560
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 585
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 619
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 486
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 552
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 597
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 631
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 659
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 699
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 532
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 605
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 653
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 691
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 721
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 765
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 572
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 650
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 702
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 742
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 775
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 822
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 607
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 690
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 744
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 787
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 823
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 871
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 639
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 726
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 784
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 829
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 865
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 917
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 668
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 759
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 820
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 866
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 905
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 959
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 695
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 789
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 852
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 901
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 941
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 997
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 730
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 829
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 896
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 947
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 988
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1047
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 775
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 879
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 951
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1004
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1049
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1112
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 816
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 926
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1000
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1057
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1105
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1170
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 853
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 969
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1046
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1106
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1155
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1224
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 888
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1007
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1089
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1151
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1201
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1273
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 923
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1048
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1131
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1196
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1249
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1324
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 961
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1091
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1178
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1245
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1300
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1377
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 995
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1130
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1221
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1290
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1348
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1428
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1028
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1168
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1260
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1332
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1391
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1475
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1216
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1380
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1491
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1575
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1645
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1743
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-ma-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 12879992300
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-ma-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 1368115191800
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-ma-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 626900
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-ma-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1962
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 12879992300 / 1368115191800; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-ne-ma-acs-2025
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.00941440631402833
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 4964434
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 57690925400 miles/year."
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+        - p4-ne-fhwa-vm2-2024
+        - p4-ne-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 57690925400
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 57690925400 miles/year. Divide 57690925400 by 4964434
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+        - p4-ne-fhwa-vm2-2024
+        - p4-ne-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 11620.846485218657
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-06-30
+        rate:
+          status: available
+          value: 0.275593
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-ne-eia-fuel-2026
+            vintage: 2026 January and July
+            basis: derived
+            estimated: true
+            derivation: Includes .24 excise + .034393 delivery fee + .0012 oil response fee. Annual per-tank fee is not a
+              per-gallon worker tax. Carry January and July 2026 snapshots to their respective half-years,
+              pending complete dated state reconciliation. General sales taxes excluded; uniform annual
+              driving. This is a stated snapshot-timing estimate.
+      - effective:
+          from: 2026-07-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.275593
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-ne-eia-fuel-2026
+            vintage: 2026 January and July
+            basis: derived
+            estimated: true
+            derivation: Includes .24 excise + .034393 delivery fee + .0012 oil response fee. Annual per-tank fee is not a
+              per-gallon worker tax. Carry January and July 2026 snapshots to their respective half-years,
+              pending complete dated state reconciliation. General sales taxes excluded; uniform annual
+              driving. This is a stated snapshot-timing estimate.
