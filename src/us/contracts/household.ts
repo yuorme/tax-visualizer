@@ -172,6 +172,20 @@ export const homeOverridesSchema = z
     // One entry per eligible vehicle, combining qualifying payments on that vehicle for the year.
     ctVehiclePropertyTaxPaid: z.array(nonnegativeSchema).optional(),
     ndPropertyRelief: ndRelief.optional(),
+    vtHomestead: z
+      .strictObject({
+        // Claimant's housesite on the grand list. Both local bill rates are per $100 of listed value.
+        listedHousesiteValue: nonnegativeSchema,
+        educationRatePercent: percentSchema,
+        municipalRatePercent: percentSchema,
+        commonLevelOfAppraisal: z.number().positive(), // Listed / equalized value, expressed as a ratio.
+        incomeSpendingAdjustment: z.number().min(1), // §5401(13)(B): the greater of unity and the town ratio.
+        householdIncomeLineZ: nonnegativeSchema.int(), // Confirmed HI-144 total including other household members.
+      })
+      .partial()
+      .optional(),
+    // LRC-140 total net rent for the apartment, including all subsidized tenants' payments.
+    vtAnnualUnitNetRent: nonnegativeSchema.optional(),
     // Presence attests to a qualifying Minnesota homestead and receipt of this bill's M1PR refund this year.
     mnHomesteadRefundReceived: z
       .union([
@@ -241,6 +255,8 @@ export const homeOverridesSchema = z
     paCityIncomeTaxPercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if (o.home !== "US-VT" && (o.vtHomestead !== undefined || o.vtAnnualUnitNetRent !== undefined))
+      ctx.addIssue({ code: "custom", message: "Vermont housing credit inputs require a Vermont home" });
     if (o.dcScheduleH && o.home !== "US-DC")
       ctx.addIssue({ code: "custom", path: ["dcScheduleH"], message: "Requires a District of Columbia home" });
     if (

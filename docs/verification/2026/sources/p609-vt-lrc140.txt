@@ -1,0 +1,84 @@
+Title: Form LRC-140 Instructions
+URL: https://tax.vermont.gov/instructions/form-LRC-140
+Fetched: 2026-12-05
+SHA-256 of the original: 8c3a05a742f2ffb348361e2b452970c22660082fd6946beabd9ed8d9926d7efd
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Individuals
+- Businesses
+- Property
+- Tax Professionals
+- Municipal Officials
+- Forms and Publications
+- Tax Law and Guidance
+- Data and Statistics
+- Help
+
+myVTax Upgrade December 2026
+
+myVTax will be unavailable Dec. 9, 2026, at 3 p.m. through Dec. 14, 2026, at 7:45 a.m. for a Scheduled Upgrade
+
+The Vermont Department of Taxes is upgrading myVTax, Vermont’s secure, online taxpayer portal. The upgrade includes security enhancements and a more streamlined user experience for taxpayers. Learn more: myVTax Upgrade December 2026.
+
+# Form LRC-140 Instructions
+
+## Vermont Landlord Certificate
+
+Printer-friendly PDF
+
+## General Information
+
+Please print in BLUE or BLACK ink only.
+
+For mobile home lot rent, do not use Form LRC-140. Instead, use Form LRC-147, Statement of Rent for Mobile Home Park Lot Rent, Co-ops, and Land Trusts.
+
+You are required to file this form electronically if you have five or more tenants. You can file using myVTax.vermont.gov.
+
+Complete one Form LRC-140 for each property you own that has its own SPAN and where one or more units are rented. Only report net rent paid if the tenant’s rent is subsidized.
+
+Leave “Total Rent Paid” field blank if the tenant’s rent is not subsidized and the tenant is required to pay the entire amount of rent.
+
+### Section A: Owner or Landlord and Rental Unit Information
+
+#### (Please complete all fields.)
+
+Fill in the owner or landlord’s name and mailing address. Provide the physical address of the rental unit and the SPAN for the property. The SPAN can be located on the property tax bill for this rental property.
+
+#### Room in My Primary Residence
+
+The SPAN can be located on your property tax bill for this rental property. If the unit you are renting is a room in your primary residence, make sure you are including a rental percentage on your Form HS-122, Homestead Declaration, Line A3, and including the rental income from your federal Form 1040, Schedule E, Supplemental Income and Loss.
+
+### Section B: Renter Information
+
+List all adults that resided at the property listed above during 2025. Include their name, unit number, and number of months the tenant occupied and rent was paid.
+
+#### Is Rent Subsidized?
+
+Enter “Y” if the tenant’s rent was subsidized by a state or federal program.
+
+Enter “N” if it was not subsidized. Indicate if the rent was 100% subsidized, meaning federal and/or state programs covered the full rent amount.
+
+Enter “Y” if it was fully subsidized. Enter “N” if it was not fully subsidized.
+
+#### Total Rent Paid
+
+Only complete this field if the renter’s rent was subsidized. Total rent paid is the rent paid by the tenant solely for the right of occupancy, after any subsidies, utilities, etc., are subtracted from total rent. Do not include room charges for any month when paid by Medicaid on behalf of the tenant. If the unit was subsidized and was shared by two or more adults, enter the total net rent for the apartment next to each adult’s name who was subsidized. If rent was 100% subsidized, enter $0.
+
+## Due Date
+
+Sign, date, and send this form to the Vermont Department of Taxes by January 31, 2026.
+
+## Contacting the Department
+
+Mailing Address
+Vermont Department of Taxes
+133 State Street
+Montpelier, VT 05633-1401
+
+Telephone: 802-828-2865
+
+Email Address: tax.individualincome@vermont.gov
+
+Revised October 2025

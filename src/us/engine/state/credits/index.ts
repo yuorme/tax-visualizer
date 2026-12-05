@@ -188,9 +188,16 @@ export function createStateCreditCalculator(
         const claimant =
           component.scope === "state-unit" || input.base.adultIds.includes(input.filingUnit.adults[0].id);
         const result = claimant ? component.calculate(environment, trackedProgram) : { amount: 0 };
+        const bill = result.deferredPropertyBill;
+        const entitlement = bill
+          ? bill.entitlement.status === "complete"
+            ? bill.entitlement.value
+            : undefined
+          : result.amount;
         if (
           !Number.isFinite(result.amount) ||
           result.amount < 0 ||
+          (entitlement !== undefined && (!Number.isFinite(entitlement) || entitlement < 0)) ||
           (result.liabilityLimit !== undefined &&
             (!Number.isFinite(result.liabilityLimit) || result.liabilityLimit < 0))
         )
@@ -202,14 +209,25 @@ export function createStateCreditCalculator(
           for (const prior of offsetEvidence) used.add(prior);
         const key = id ? `${program.program}:${id}` : program.program;
         const programId = id ? `${program.id}:${id}` : program.id;
+        if (bill) returnLines[`credit:${programId}:propertyBillFiscalYear`] = bill.fiscalYear;
         const evidence = combineEvidence([...used, ...(result.evidence ?? [])]);
-        entitlements.set(key, result.amount);
+        if (entitlement !== undefined) {
+          entitlements.set(key, entitlement);
+          returnLines[`credit:${programId}:entitlement`] = entitlement;
+        }
         applied.set(key, amount);
         creditEvidence.set(key, evidence);
         if (id) {
-          entitlements.set(program.program, (entitlements.get(program.program) ?? 0) + result.amount);
-          applied.set(program.program, (applied.get(program.program) ?? 0) + amount);
           const previous = creditEvidence.get(program.program);
+          const priorEntitlement = previous ? entitlements.get(program.program) : 0;
+          if (entitlement !== undefined && priorEntitlement !== undefined) {
+            entitlements.set(program.program, priorEntitlement + entitlement);
+            returnLines[`credit:${program.id}:entitlement`] = priorEntitlement + entitlement;
+          } else {
+            entitlements.delete(program.program);
+            delete returnLines[`credit:${program.id}:entitlement`];
+          }
+          applied.set(program.program, (applied.get(program.program) ?? 0) + amount);
           creditEvidence.set(program.program, previous ? combineEvidence([previous, evidence]) : evidence);
         }
         const credit = {
@@ -217,6 +235,7 @@ export function createStateCreditCalculator(
           refundable,
           amount,
           evidence,
+          ...(bill && { deferredPropertyBill: bill }),
         };
         if (refundable) {
           refundableCredits.push(credit);
@@ -234,12 +253,8 @@ export function createStateCreditCalculator(
           usedNonrefundable += amount;
           if (amount > 0) offsetEvidence.push(evidence);
         }
-        returnLines[`credit:${programId}:entitlement`] = result.amount;
         returnLines[`credit:${programId}:applied`] = amount;
-        if (id) {
-          returnLines[`credit:${program.id}:entitlement`] = entitlements.get(program.program) ?? 0;
-          returnLines[`credit:${program.id}:applied`] = applied.get(program.program) ?? 0;
-        }
+        if (id) returnLines[`credit:${program.id}:applied`] = applied.get(program.program) ?? 0;
       }
       returnLines.incomeTaxAfterCredits =
         input.schedule.taxBeforeCredits - usedNonrefundable - refundableIncomeTaxCredits;

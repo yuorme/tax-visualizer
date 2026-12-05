@@ -275,6 +275,7 @@
   "vt-owner-property-credit": [
     {
       "id": "owner-net-bill",
+      "deferredGap": "vt-owner-property-credit",
       "income": 20000,
       "ownerTax": 2000,
       "credit": 0
@@ -284,7 +285,8 @@
       "income": 109101,
       "ownerTax": 2000,
       "reliefIncluded": false,
-      "gap": "vt-owner-property-credit"
+      "credit": 0,
+      "deferredGap": "vt-owner-property-credit"
     },
     {
       "id": "owner-renter",
@@ -304,7 +306,8 @@
       "income": 118138,
       "ownerTax": 2000,
       "reliefIncluded": false,
-      "gap": "vt-owner-property-credit"
+      "credit": 0,
+      "deferredGap": "vt-owner-property-credit"
     },
     {
       "id": "owner-above-limit",
@@ -329,7 +332,8 @@
       "reliefIncluded": false,
       "wages": [55000, 63138],
       "status": "married-filing-jointly",
-      "gap": "vt-owner-property-credit"
+      "credit": 0,
+      "deferredGap": "vt-owner-property-credit"
     },
     {
       "id": "owner-deferred-payroll",
@@ -347,7 +351,8 @@
       "reliefIncluded": false,
       "wages": [123138],
       "premium": 5000,
-      "gap": "vt-owner-property-credit"
+      "credit": 0,
+      "deferredGap": "vt-owner-property-credit"
     }
   ],
   "vt-renter-credit": [
@@ -413,7 +418,7 @@
       "months": 6,
       "childAges": [21],
       "childrenQualify": false,
-      "credit": 375
+      "gap": "jurisdictionInputs.vtAnnualUnitNetRent"
     },
     {
       "id": "renter-with-other-dependent-exemption",
