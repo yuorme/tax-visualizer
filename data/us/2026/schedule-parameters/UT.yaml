@@ -1,0 +1,11 @@
+ut-flat-income-tax:
+  tax-decimal-places:
+    status: available
+    value: 0
+    unit: count
+    evidence:
+      sources: [p4-w-ut-2026-instructions]
+      vintage: "2026"
+      basis: published
+      estimated: true
+      derivation: Use the draft TC-40 whole-dollar entry rule pending final instructions.

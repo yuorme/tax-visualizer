@@ -1,0 +1,181 @@
+import assert from "node:assert/strict";
+import type { StateTaxBase } from "../../src/us/contracts/stages.ts";
+import type { JurisdictionData, Parameter } from "../../src/us/data/schema.ts";
+
+type Params = Record<string, Parameter>;
+
+export function fields(parameter: Parameter | undefined): Params {
+  assert.ok(parameter && typeof parameter === "object" && "fields" in parameter);
+  return parameter.fields;
+}
+
+export function rows(parameter: Parameter | undefined) {
+  assert.ok(Array.isArray(parameter));
+  return parameter.map(fields);
+}
+
+export function amount(parameter: Parameter | undefined): number {
+  assert.ok(parameter && typeof parameter === "object" && "status" in parameter && parameter.status === "available");
+  return parameter.value;
+}
+
+function rate(parameter: Parameter | undefined): number {
+  assert.ok(parameter && typeof parameter === "object" && "unit" in parameter);
+  return amount(parameter) / (parameter.unit === "percent" ? 100 : 1);
+}
+
+function brackets(parameter: Parameter | undefined, income: number, centsOnExcess = false, centsOnBase = false) {
+  const entries = rows(parameter);
+  let accumulated = 0;
+  for (const [i, row] of entries.entries()) {
+    const from = amount(row.from);
+    const next = entries[i + 1];
+    if (!next || income < amount(next.from)) {
+      const publishedBase = row["base-tax"] ?? row["tax-at-floor"];
+      const base = publishedBase === undefined ? accumulated : amount(publishedBase);
+      const excess = (income - from) * rate(row.rate);
+      return (centsOnBase ? cents(base) : base) + (centsOnExcess ? cents(excess) : excess);
+    }
+    accumulated += (amount(next.from) - from) * rate(row.rate);
+  }
+  assert.fail("Empty bracket schedule");
+}
+
+const cents = (value: number) => Math.round(value * 100) / 100;
+const midpoint = (income: number, width: Parameter | undefined) =>
+  (Math.floor(income / amount(width)) + 0.5) * amount(width);
+
+function returnPrecision(value: number, parameter: Parameter | undefined) {
+  const scale = 10 ** amount(parameter);
+  return Math.round(value * scale) / scale;
+}
+
+function printedTable(parameter: Parameter | undefined, income: number, column: string) {
+  const row = rows(parameter).find(row => {
+    const exclusive = row.below ?? row["through-exclusive"];
+    return amount(row.from) <= income && (exclusive ? income < amount(exclusive) : income <= amount(row.through));
+  });
+  assert.ok(row, `No published table row for ${income}`);
+  return amount(row[column]);
+}
+
+/**
+ * Price the primary resident tax schedule independently of the engine. The test supplies the state tax
+ * base and applies credits separately. These branches describe the methods for the single wage-earner
+ * probes. A new primary program needs a published-method calculation before the probe can pass.
+ */
+export function residentScheduleTax(data: JurisdictionData, base: StateTaxBase): number {
+  const set = data.incomeTax.schedule;
+  assert.equal(set.status, "available");
+  const income = base.taxableIncome;
+  const status = base.filingStatus;
+  const schedules = set.programs.filter(program => program.filingStatuses.includes(status));
+  const taxes = schedules.flatMap(({ program, params: p }) => {
+    const ordinary = () => brackets(p.brackets, income);
+    switch (program) {
+      case "ca-alternative-minimum-tax":
+      case "ca-behavioral-health-tax":
+      case "co-alternative-minimum-tax":
+      case "ct-alternative-minimum":
+      case "id-permanent-building-fund":
+      case "mn-alternative-minimum-tax":
+      case "alternate-net-income-tax":
+        return [];
+      case "verified-zero":
+        return [amount(p.amount ?? p.rate)];
+      case "az-flat-income-tax":
+      case "co-flat-income-tax":
+      case "pa-flat-wages":
+        return [Math.round(income * rate(p.rate))];
+      case "ut-flat-income-tax":
+        return [returnPrecision(income * rate(p.rate), p["tax-decimal-places"])];
+      case "id-flat-income-tax":
+        return [Math.round(Math.max(0, income - amount(fields(p["zero-tax-band"])[status])) * rate(p.rate))];
+      case "ar-two-schedules-and-low-income-table": {
+        assert.ok(income < amount(p["high-income-table-from"]), "probe must exercise the regular Arkansas table");
+        const whole = Math.round(income);
+        const tableIncome = whole - Number(whole >= amount(p["annual-table-upper-inclusive-from"]));
+        return [Math.round(brackets(p["regular-brackets"], midpoint(tableIncome, p["annual-table-band-width"])))];
+      }
+      case "us-marginal-brackets": {
+        const ceiling = p["high-income-threshold"] ?? p["tax-table-ceiling"];
+        const width = p["annual-table-band-width"] ?? p["table-band-width"];
+        const taxable = ceiling && income < amount(ceiling) ? midpoint(income, width) : income;
+        return [Math.round(brackets(p.brackets, taxable))];
+      }
+      case "marginal-brackets":
+      case "ks-resident-schedule-v1":
+        if (p["table-below"] && income < amount(p["table-below"])) {
+          return [printedTable(p["tax-table-rows"], income, status)];
+        }
+        if (p["worksheet-subtraction"]) {
+          const top = rows(p.brackets).at(-1);
+          return [
+            returnPrecision(income * rate(top?.rate) - amount(p["worksheet-subtraction"]), p["tax-decimal-places"]),
+          ];
+        }
+        return [Math.round(brackets(p.brackets, income, false, true))];
+      case "ca-schedule-single":
+        return income > amount(p["use-only-above"]) ? [Math.round(brackets(p.brackets, income, true))] : [];
+      case "ca-published-tax-table": {
+        const last = rows(p.rows).at(-1);
+        return income <= amount(last?.through) ? [printedTable(p.rows, income, status)] : [];
+      }
+      case "hi-schedule-single":
+        return income >= amount(p["table-below"]) ? [Math.round(ordinary())] : [];
+      case "hi-published-tax-table":
+        return income < amount(p["table-below"]) ? [printedTable(p.rows, income, status)] : [];
+      case "dc-resident-schedule-v1":
+        return [
+          income <= amount(p["table-through"])
+            ? printedTable(p["tax-table-rows"], income, "tax")
+            : Math.round(ordinary()),
+        ];
+      case "md-single-schedule-v1":
+      case "sc-two-bracket-wage-tax-v1":
+      case "wv-full-schedule-v1":
+        return [
+          income < amount(p["table-below"]) ? printedTable(p["tax-table-rows"], income, "tax") : Math.round(ordinary()),
+        ];
+      case "de-resident-schedule-v1": {
+        const taxable = income < amount(p["table-below"]) ? midpoint(income, p["table-bin"]) : income;
+        return [Math.round(brackets(p.brackets, taxable, true))];
+      }
+      case "vt-resident-schedule-v1": {
+        const agi = base.returnLines.federalAdjustedGrossIncome;
+        const usesMinimum = agi > amount(p["minimum-tax-agi-over"]);
+        const taxable = !usesMinimum && income < amount(p["table-below"]) ? midpoint(income, p["table-bin"]) : income;
+        return [Math.round(brackets(p.brackets, taxable))];
+      }
+      case "ma-wage-schedule":
+        return [Math.round(income * rate(p["wage-rate"]))];
+      case "ri-uniform-schedule": {
+        const taxable = income < amount(p["table-below"]) ? midpoint(income, p["table-band-width"]) : income;
+        return [Math.round(brackets(p.brackets, taxable))];
+      }
+      case "nj-schedule-a":
+        return [
+          income < amount(p["table-below"])
+            ? Math.round(brackets(p.brackets, midpoint(income, p["table-band-width"])))
+            : ordinary(),
+        ];
+      case "mt-schedule-single":
+      case "nm-schedule-single":
+        return [returnPrecision(ordinary(), p["tax-decimal-places"])];
+      case "or-schedule-single":
+      case "brackets-with-published-base-tax":
+      case "ct-schedule-addback-recapture":
+      case "ny-schedule-recapture":
+      case "me-brackets-surcharge":
+      case "va-resident-schedule-v1":
+      case "ga-flat-wage-tax-v1":
+      case "nc-flat-wage-tax-v1":
+      case "fl-verified-zero-wage-tax-v1":
+        return [Math.round(ordinary())];
+      default:
+        return assert.fail(`Add the published resident method for schedule program ${program}`);
+    }
+  });
+  assert.equal(taxes.length, 1, `${data.jurisdiction}: expected one primary resident schedule`);
+  return taxes[0];
+}
