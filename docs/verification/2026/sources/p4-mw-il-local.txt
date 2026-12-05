@@ -1,0 +1,7 @@
+Title: Illinois Tax Handbook for Legislators, 2026; personal income tax local authority
+URL: https://cgfa.ilga.gov/commission/lru/TaxHandbook2026.pdf
+Fetched: 2026-12-02
+Extraction: publisher PDF retrieved through web search; direct fetch-source and curl were blocked.
+Selected excerpt from the personal income tax chapter. No original hash is claimed.
+
+Local: No local tax is authorized by statute.

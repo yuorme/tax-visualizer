@@ -1,0 +1,10 @@
+Title: BLS Consumer Expenditures 2025, CPI technical note
+URL: https://www.bls.gov/news.release/archives/cesan_10292026.htm
+Fetched: 2026-12-02
+Published: 2026-10-29
+Extraction: Direct fetch-source attempt was blocked. Numeric facts verified through the publisher's web retrieval;
+no original-download hash asserted. Annual 2025 average uses eleven months because October was unavailable.
+
+2024 annual average CPI-U, all items: 313.689
+2025 annual average CPI-U, all items: 321.943
+Published year-over-year increase rounded to one decimal percent: 2.6%

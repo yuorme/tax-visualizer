@@ -1,0 +1,126 @@
+Title: Sales and Use Taxes
+URL: https://tax.illinois.gov/research/taxinformation/sales.html
+Fetched: 2026-12-02
+SHA-256 of the original: 5ce868cfbefdeb1a6945a78d05fd666bccbf47ccc2d4c3b34bacd55a79f54731
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Illinois.gov]
+
+- Agencies
+- Services
+
+[image: Revenue]
+Employment Sign Up for Updates
+
+# Sales and Use Taxes
+
+Aircraft Use Tax
+The Aircraft Use Tax is imposed on aircraft, as defined in Section 3 of the Illinois Aeronautics Act, acquired by gift, donation, transfer, or non-retail purchase from an individual or business that is not in the business of selling aircraft at retail. Sales of aircraft from registered Illinois dealers are taxed under the Retailers’ Occupation Tax Act.
+
+Automobile Renting Occupation & Use Taxes
+The occupation tax is imposed on automobile rental businesses based on their charges for automobile rentals in Illinois for periods of one year or less.
+
+Aviation Fuel Sales and Use Tax
+The Aviation Fuel Sales and Use Tax is imposed on all aviation fuel sold, used, or distributed.
+
+Business District Retailers' Occupation Tax
+Municipalities that have approved a business district development or redevelopment plan and have elected to impose a tax by ordinance may impose a Business District Retailers’ Occupation and Service Occupation Tax...
+
+Chicago Home Rule Municipal Soft Drink Retailers' Occupation Tax
+The Chicago Home Rule Municipal Soft Drink Occupation Tax is imposed on persons who sell canned or bottled soft drinks at retail in Chicago.
+
+County Motor Fuel Tax
+DuPage, Kane, McHenry, and Will Counties have imposed a tax on the retail sale of motor fuel in those counties.
+
+Home Rule and Non-home Rule Sales Taxes
+Home rule units of local government are authorized to impose a Home Rule sales tax and certain non-home rule units of local government are authorized to impose a Non-home Rule sales tax to be collected by the Department.
+
+Illinois Telecommunications Access Corporation (ITAC) Assessment
+The Illinois Telecommunications Access Corporation (ITAC) Assessment is a charge imposed on the consumer, to be collected by sellers, when a retail transaction takes place which includes prepaid wireless telecommunications service.
+
+Live Adult Entertainment Facility Surcharge
+The Live Adult Entertainment Facility Surcharge is an annual surcharge imposed on each operator of a live adult entertainment facility in Illinois.
+
+Local Automobile Renting Occupation & Use Taxes
+Local Automobile Renting Occupation & Use Taxes
+
+Manufacturer's Purchase Credit (MPC)
+Beginning September 1, 2004, and sunsetting August 30, 2014, qualifying manufacturers could earn a Manufacturer's Purchase Credit (MPC).
+
+Mass Transit District [Metro-East Mass Transit (MED) Taxes and Regional Transportation Authority (RTA) Taxes]
+The Metro-East Mass Transit District (MED) imposes a sales tax in parts of Madison and St. Clair counties. The Regional Transportation Authority (RTA) is authorized to impose a sales tax in Cook, DuPage, Kane, Lake, McHenry, and Will counties.
+
+Metro-East Park and Recreation District Tax
+The Metro-East Park and Recreation District tax of 0.10% is imposed on sales of general merchandise within the district’s boundaries.
+
+Metropolitan Pier and Exposition Authority (MPEA) Food and Beverage Tax
+A retailers’ occupation tax on the gross receipts from food prepared for immediate consumption, alcoholic beverages, and soft drinks is imposed on sales within Chicago’s Metropolitan Pier and Exposition Authority (MPEA) boundaries.
+
+Municipal Motor Fuel Tax - Certain municipalities in Cook County may impose a tax on sales of motor fuel at retail within the municipality.
+
+Prepaid Wireless E911 Surcharge
+The Prepaid Wireless E911 Surcharge is a charge imposed on the consumer, to be collected by sellers, when a retail transaction takes place which includes prepaid wireless telecommunications service.
+
+Private Party Vehicle Use Tax
+Private Party Vehicle Use Tax is imposed on motor vehicles acquired by purchase, gift, or transfer from a private party either within or outside Illinois as well as on motor vehicles being moved into and titled in Illinois when the motor vehicle was originally acquired by purchase, gift, or transfer from a private party. Sales of motor vehicles from registered Illinois dealers are taxed under the Retailers’ Occupation Tax Act.
+
+Rental Purchase Agreement Occupation Tax
+Rental Purchase Agreement Occupation Tax is imposed on the gross receipts received on or after January 1, 2018, from the renting of tangible personal property under a rental purchase agreement, an arrangement typically known as a “rent-to-own” transaction
+
+Sales & Use Taxes
+The term “sales tax” actually refers to several tax acts. Sales tax is a combination of “occupation” taxes that are imposed on sellers’ receipts and “use” taxes that are imposed on amounts paid by purchasers.
+
+Sales of Aircraft & Watercraft by Lessors
+You are considered a retailer under the Retailers’ Occupation Tax Act if you are engaged in the business of leasing or renting aircraft or watercraft and you sell a used aircraft or watercraft in connection with your business to a purchaser who will use the aircraft or watercraft for his or her own use.
+
+Special County Retailers' Occupation Tax for Public Safety, Public Facilities, Mental Health, Substance Abuse, or Transportation
+County governments are authorized to impose, with voter approval, a countywide tax (in 0.25% increments) to be collected by the department.
+
+Tire User Fee
+Any person who sells or delivers tires at retail in Illinois must collect the fee.
+
+Watercraft Use Tax
+The Watercraft Use Tax is imposed on watercraft acquired by gift, donation, transfer, or non-retail purchase from an individual or business that is not in the business of selling watercraft at retail. Sales of watercraft from registered Illinois dealers are taxed under the Retailers’ Occupation Tax Act.
+
+## Footer
+
+### About IDOR
+
+- Contact Us
+- Employment
+- Press Releases
+- Legal Notices
+- Procurements
+- What We Do
+- Webmaster
+
+### Quick Links
+
+- Taxpayer Answer Center
+- Make a Payment
+- MyTax Illinois
+- MyDec
+- Business Incentives Reporting
+- Lien Registry
+- Tax Rate Database
+
+### Related Sites
+
+- IDOR Tax Archive Library
+- State of Illinois
+- Illinois Business Portal
+- Illinois Liquor Control Commission
+- Illinois Independent Tax Tribunal
+- Federation of Tax Administrators
+- Internal Revenue Service (IRS)
+- Additional Related Sites
+
+- Web Accessibility
+- Missing & Exploited Children
+- Amber Alerts
+- Illinois Privacy Info
+
+- Governor JB Pritzker
+- © 2026
+- State of Illinois

@@ -1,0 +1,18 @@
+Title: Illinois Child Tax Credit
+URL: https://tax.illinois.gov/individuals/credits/childtaxcredit.html
+Fetched: 2026-12-04
+SHA-256 of the original: 559bb234de39204eea3f709d7b369bad6fae4d51302f1e64c639390ac245d36c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Illinois Child Tax Credit
+
+In accordance with Public Act 103-0592, the Illinois Child Tax Credit was created for tax years 2024 and 2025.
+
+If you qualified for the Illinois Earned Income Tax Credit (EITC) and have at least one child that is your dependent and under the age of 12 years old as of the last day of 2025, you qualify for the Illinois Child Tax Credit.
+
+For tax year 2025, the Child Tax Credit is calculated as 40 percent of your Illinois EITC. Complete Schedule IL-E/EITC, Step 5, to determine the amount of your credit.
+
+Note: You may claim a child that is not your dependent but is a qualifying child.
+
+For more information, see the Schedule IL-E/EITC Instructions.
