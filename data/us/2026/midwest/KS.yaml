@@ -147,14 +147,20 @@ incomeTax:
     status: available
     programs:
       - id: ks-schedule-single
-        program: marginal-brackets
+        program: ks-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - single
-        evidence: *a1
+        evidence: &ks-schedule-evidence
+          sources: [p4-mw-ks-instructions, p4-mw-ks-estimated]
+          vintage: 2025 K-40 and 2026 K-40ES
+          basis: carry-forward
+          estimated: true
+          derivation: The 2026 estimated schedule retains the rates. Use the 2025 K-40 table and whole-dollar
+            worksheet pending the final 2026 resident booklet.
         params:
           brackets:
             - fields:
@@ -183,18 +189,18 @@ incomeTax:
             status: available
             value: 100000
             unit: USD/year
-            evidence: *a3
+            evidence: *ks-schedule-evidence
           tax-table-rule: Final 2025 table uses 50-dollar bands, income above lower bound through upper bound; use the
             published table below the schedule cutoff. Fixed brackets are unchanged for 2026.
       - id: ks-schedule-head-of-household
-        program: marginal-brackets
+        program: ks-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - head-of-household
-        evidence: *a1
+        evidence: *ks-schedule-evidence
         params:
           brackets:
             - fields:
@@ -223,18 +229,18 @@ incomeTax:
             status: available
             value: 100000
             unit: USD/year
-            evidence: *a3
+            evidence: *ks-schedule-evidence
           tax-table-rule: Final 2025 table uses 50-dollar bands, income above lower bound through upper bound; use the
             published table below the schedule cutoff. Fixed brackets are unchanged for 2026.
       - id: ks-schedule-married-filing-jointly
-        program: marginal-brackets
+        program: ks-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - married-filing-jointly
-        evidence: *a1
+        evidence: *ks-schedule-evidence
         params:
           brackets:
             - fields:
@@ -263,18 +269,18 @@ incomeTax:
             status: available
             value: 100000
             unit: USD/year
-            evidence: *a3
+            evidence: *ks-schedule-evidence
           tax-table-rule: Final 2025 table uses 50-dollar bands, income above lower bound through upper bound; use the
             published table below the schedule cutoff. Fixed brackets are unchanged for 2026.
       - id: ks-schedule-married-filing-separately
-        program: marginal-brackets
+        program: ks-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - married-filing-separately
-        evidence: *a1
+        evidence: *ks-schedule-evidence
         params:
           brackets:
             - fields:
@@ -303,7 +309,7 @@ incomeTax:
             status: available
             value: 100000
             unit: USD/year
-            evidence: *a3
+            evidence: *ks-schedule-evidence
           tax-table-rule: Final 2025 table uses 50-dollar bands, income above lower bound through upper bound; use the
             published table below the schedule cutoff. Fixed brackets are unchanged for 2026.
   credits:
