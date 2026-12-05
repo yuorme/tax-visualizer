@@ -1,0 +1,46 @@
+{
+  "marylandLocal": [
+    { "locality": "baltimore-city", "wages": 18000, "taxable": 11400, "county": 0, "city": 328 },
+    { "locality": "allegany", "wages": 18000, "taxable": 11400, "county": 328, "city": 0 },
+    { "locality": "frederick", "wages": 36800, "taxable": 30200, "county": 831, "city": 0 },
+    { "locality": "frederick", "wages": 56600, "taxable": 50000, "county": 1375, "city": 0 },
+    { "locality": "frederick", "wages": 56601, "taxable": 50001, "county": 1480, "city": 0 },
+    { "locality": "anne-arundel", "wages": 56599, "taxable": 49999, "county": 1349, "city": 0 },
+    { "locality": "anne-arundel", "wages": 56600, "taxable": 50000, "county": 1351, "city": 0 },
+    { "locality": "anne-arundel", "wages": 105000, "taxable": 100000, "county": 2820, "city": 0 }
+  ],
+  "alleganyAfterStateEitc": { "wages": 42100, "taxable": 16050, "stateSchedule": 711, "county": 30 },
+  "montgomeryRefund": { "wages": 15000, "stateEitc": 1992, "stateTax": -3492, "supplement": 1116 },
+  "marylandJointAndHead": [
+    { "locality": "frederick", "wages": 63251, "taxable": 50001, "county": 1375 },
+    { "locality": "anne-arundel", "wages": 88251, "taxable": 75001, "county": 2026 }
+  ],
+  "virginiaDependentAllocation": {
+    "higher": 14100,
+    "lower": 11900,
+    "schedule": 75,
+    "refunds": [480, 405],
+    "stateTax": -810
+  },
+  "virginiaAgeAdjustment": { "wages": [60000, 21000], "taxable": 42040, "adjustment": 207, "stateTax": 1953 },
+  "virginiaSharedDependents": {
+    "wages": [12782, 12730],
+    "dependentAges": [5, 20],
+    "exemptions": [1860, 1860],
+    "schedule": [43, 42],
+    "refundableEitc": [444, 442],
+    "stateTax": -801
+  },
+  "marylandSeniorDependent": [
+    { "wages": 150000, "exemptions": 9600 },
+    { "wages": 150001, "exemptions": 4800 },
+    { "wages": 175001, "exemptions": 2400 },
+    { "wages": 200001, "exemptions": 0 }
+  ],
+  "virginiaAge": [
+    { "wages": [50001], "deduction": 11999, "taxable": 27522 },
+    { "wages": [61999], "deduction": 1, "taxable": 51518 },
+    { "wages": [62000], "deduction": 0, "taxable": 51520 },
+    { "wages": [50000, 30000], "deduction": 19000, "taxable": 40040 }
+  ]
+}
