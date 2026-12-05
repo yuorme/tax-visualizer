@@ -1,0 +1,89 @@
+Title: 2026 Virginia Schedule A Instructions
+URL: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-sch-a-instructions-early-release.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 7fb390751e86d1d1b0eb0174471c66018ac14be6c1c7a319ec596a3bf92358a9
+Publication date modified: 2026-11-10
+PDF pages: 3 of 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 3 ---
+
+Important Note: Virginia does not allow early childhood
+educator expenses to qualify for any educator expense
+deduction (whether included on federal schedule 1, federal
+schedule A, Virginia schedule A, or Virginia deduction code
+118). This change was made by 2026 H.R. 5334 (to which
+Virginia does not currently conform). If early childhood
+educator expenses are included as a deduction on the
+federal return, a Virginia conformity modification is required.
+Line 17. Total Itemized Deductions Limitation. For
+Virginia purposes, your total itemized deductions may be
+subject to an overall limitation (Pease limitation) that has
+been suspended for federal purposes.
+Using your federal filing status, if the amount on Line 1 of
+Forms 760, 760PY, or 763 exceeds $408,900 if married
+filing jointly or qualifying surviving spouse; $374,800 if
+head of household; $340,750 if single; or $204,450 if
+married filing a separate return, use the Limited Itemized
+Deduction Worksheet to compute your itemized deduction
+limitation amount to report on Line 17 of the Virginia
+Schedule A and the proportional state and local income tax
+modification to report on Line 18 of the Virginia Schedule A.
+If your filing status is different for federal and Virginia
+purposes, use the following rules when completing the
+Limited Itemized Deduction Worksheet. Complete Lines
+1-11 of the worksheet based upon your federal filing status
+as though you were a Virginia resident for the entire taxable
+year and skip 12(a). Complete Line 12(b) instead. Enter on
+Line 12(b) those itemized deductions that you may claim
+on your Virginia Schedule A. Note that taxpayers filing
+Form 760PY (part-year residents) must enter only amounts
+paid while a Virginia resident when completing lines 12-
+13 on the worksheet. Next, complete Lines 14-15 of the
+Limited Itemized Deduction Worksheet as instructed on the
+worksheet.
+Important: On the Limited Itemized Deduction Worksheet,
+amounts entered for Line 5a from the Virginia Schedule A are
+subject to the SALT cap and may not exceed the applicable
+SALT cap amount. This affects the computations for amounts
+to enter on Line 17 and Line 18 of Virginia Schedule A.
+Line 18. Reduction for State and Local Income Taxes.
+For the Virginia itemized deduction computation, federal
+itemized deductions must be reduced by the amount of
+Virginia or any other taxing jurisdiction income tax payments
+that are reported as an itemized deduction. Use the following
+rules to complete Line 18:
+• For most taxpayers, the reduction amount entered
+on Line 18 should equal Line 5a; however, there are
+exceptions explained below.
+• If Line 17 is limited based on completion of Part A of
+the Limited Itemized Deduction Worksheet, then Line
+18 should equal the amount computed in Part B of the
+Limited Itemized Deduction Worksheet.
+• If general sales tax is claimed on Line 5a instead of
+state and local income tax, mark the oval on Line 5a
+and enter zero on Line 18.
+• If a deduction for foreign income tax is claimed on Line
+6, mark the oval on Line 6, and include the foreign
+income tax deduction in the reduction amount on Line
+18 as follows:
+• For taxpayers completing the Limited Itemized
+Deduction Worksheet, this computation is made
+in Part B of the worksheet.
+• For other taxpayers claiming a deduction for
+state and local income taxes paid, enter the
+sum of Line 6 and Line 5a on Line 18.
+• Include the foreign income tax deduction on
+Line 18 even if no state and local income tax
+deduction is claimed.
+TIPS: There are only two scenarios in which the SALT deduction cap amount affects the total Virginia itemized deduction
+calculation:
+1. If a taxpayer claims the deduction for sales tax on Line 5a of Virginia Schedule A instead of state and local income tax
+paid, the deduction on Virginia Schedule A may not exceed the SALT cap amount.
+2. If a taxpayer meets the income threshold for the Virginia limited itemized deduction computation and claims a deduction
+for state and local income tax on Line 5a of Virginia Schedule A, the limited itemized deduction worksheet Lines 1, 12(b),
+and 13 must be completed by entering the lesser of the amount from Line 5a of Virginia Schedule A or the SALT cap
+amount. These computations determine the amounts to be entered on Lines 17 and 18 of Virginia Schedule A.
+Most taxpayers are not included in the above scenarios and can compute the Virginia itemized deduction amount on
+Schedule A using the amounts reported on the federal Schedule A without adjustments related to the SALT cap amount.DRAFT

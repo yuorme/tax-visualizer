@@ -172,5 +172,47 @@
     "eitcShare": 0.1,
     "paperTable": { "top": 79860, "width": 100, "topRowSingleTax": 3330, "singleOverflowBaseTax": 3333 },
     "propertyCredit": { "rate": 1, "exampleEligibleTax": [259, 275, 119, 247], "exampleRefund": 900 }
+  },
+  "MN": {
+    "source": "p4-mw-mn-schedule",
+    "topWageRatePercent": 9.85,
+    "rates": [0.0535, 0.068, 0.0785, 0.0985],
+    "floors": {
+      "single": [0, 33310, 109430, 203150],
+      "head-of-household": [0, 41010, 164800, 270060],
+      "married-filing-jointly": [0, 48700, 193480, 337930],
+      "married-filing-separately": [0, 24350, 96740, 168965]
+    },
+    "standardDeduction": {
+      "single": 15300,
+      "head-of-household": 23000,
+      "married-filing-jointly": 30600,
+      "married-filing-separately": 15300
+    },
+    "dependentExemption": 5300,
+    "tableSource": "p4-mw-mn-book",
+    "tableBelow": 90000,
+    "scheduleCalculation": { "taxable": 300000, "tax": 23855 },
+    "publishedMarriageCredit": {
+      "source": "p4-mw-mn-marriage-algorithm",
+      "lesserWages": 47500,
+      "jointTaxable": 164000,
+      "credit": 9
+    }
+  },
+  "WI": {
+    "source": "p4-mw-wi-instructions",
+    "topWageRatePercent": 7.65,
+    "rates": [0.035, 0.044, 0.053, 0.0765],
+    "floors": {
+      "single": [0, 15110, 51950, 332720],
+      "head-of-household": [0, 15110, 51950, 332720],
+      "married-filing-jointly": [0, 20150, 69260, 443630],
+      "married-filing-separately": [0, 10080, 34630, 221820]
+    },
+    "tableSource": "p4-mw-wi-instructions",
+    "tableBelow": 100000,
+    "scheduleCalculation": { "taxable": 500000, "tax": 29828 },
+    "publishedSmithExample": { "taxable": 28653, "tax": 1079 }
   }
 }

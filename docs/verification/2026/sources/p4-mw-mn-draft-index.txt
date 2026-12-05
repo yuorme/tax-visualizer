@@ -1,0 +1,51 @@
+Title: Draft Forms and Instructions
+URL: https://www.revenue.state.mn.us/mndor-pp/10376?type=html
+Fetched: 2026-12-02
+SHA-256 of the original: 1019b8327504b2d2d7dcca4c5669d457322dc84c6f2b1bbbf6e9276d92a2e2c6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: MNDOR logo]
+
+Published on Minnesota Department of Revenue (https://www.revenue.state.mn.us)
+
+# Draft Forms and Instructions
+
+bridget.anderson Tue, 07/23/2019 - 15:26
+field_block:node:landing_page:title
+
+# Draft Forms and Instructions
+
+field_block:node:landing_page:body
+
+The following draft forms and instructions are for software vendor use only, to recreate substitute electronic forms.
+
+field_block:node:landing_page:field_paragraph
+Open All [+] Close All [-]
+Corporate Franchise Tax [+]
+Estate and Fiduciary Tax [+]
+Individual Income Tax [+]
+Insurance [+]
+Partnership Tax [+]
+Property Tax Refund [+]
+S Corporation Tax [+]
+Unrelated Business Income Tax [+]
+Shared Forms [+]
+
+## Contact Information
+
+Email
+Go to Contact Form
+Phone
+
+651-556-4818
+
+Hours [+]
+Address [+]
+How Are We Doing?
+
+Rate Our Website
+
+field_block:node:landing_page:field_last_updated
+Last Updated
+November 20, 2026

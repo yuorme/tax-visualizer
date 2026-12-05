@@ -1,0 +1,47 @@
+Title: Office of the Revisor of Statutes
+URL: https://www.revisor.mn.gov/statutes/cite/477A.016
+Fetched: 2026-12-02
+SHA-256 of the original: 60c0dd1681e70b0a7c091355996cf84ec4588fddb6c55e4cca8495e5a2fee004
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- 2026 Minnesota Statutes
+- PUBLIC DEBT; LOCAL GOVERNMENT AID
+- Chapter 477A
+- Section 477A.016
+
+477A.015 477A.017
+
+# 2026 Minnesota Statutes
+
+- Authenticate
+- PDF
+
+### Resources
+
+- Search Minnesota Statutes
+- About Minnesota Statutes
+- 2026 Statutes New, Amended or Repealed
+- 2026 Table of Chapters
+- 2026 Statutes Topics (Index)
+
+## Chapter 477A
+
+- Table of Sections
+- Full Chapter Text
+- Version List
+
+## Section 477A.016
+
+- Version List
+
+# 477A.016 NEW TAXES PROHIBITED.
+
+No county, city, town or other taxing authority shall increase a present tax or impose a new tax on sales or income.
+
+## History:
+
+1Sp1981 c 1 art 6 s 5
+
+Official Publication of the State of Minnesota
+Revisor of Statutes

@@ -1,0 +1,380 @@
+# Parameters from the reviewed P6c worksheets that are absent from the collector column.
+wi-itemized-credit:
+  charity-ceiling-rate:
+    status: available
+    value: 0.5
+    unit: fraction
+    evidence:
+      sources:
+        - p6c-mw-wi-irc2026
+      vintage: "2026"
+      basis: published
+      estimated: false
+  medical-ratio-decimals:
+    status: available
+    value: 4
+    unit: count
+    evidence:
+      sources:
+        - p4-mw-wi-instructions
+      vintage: "2026"
+      basis: published
+      estimated: false
+  pease-agi-threshold:
+    fields:
+      single:
+        status: available
+        value: 340750
+        unit: USD/year
+        evidence:
+          sources:
+            - p6c-mw-wi-irc2026
+            - wi-pease-index
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Apply the 2026 indexed pre-TCJA IRC section 68 thresholds published on Virginia's draft worksheet
+            pending Wisconsin's supplemental instructions.
+      head-of-household:
+        status: available
+        value: 374800
+        unit: USD/year
+        evidence:
+          sources:
+            - p6c-mw-wi-irc2026
+            - wi-pease-index
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Apply the 2026 indexed pre-TCJA IRC section 68 thresholds published on Virginia's draft worksheet
+            pending Wisconsin's supplemental instructions.
+      married-filing-jointly:
+        status: available
+        value: 408900
+        unit: USD/year
+        evidence:
+          sources:
+            - p6c-mw-wi-irc2026
+            - wi-pease-index
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Apply the 2026 indexed pre-TCJA IRC section 68 thresholds published on Virginia's draft worksheet
+            pending Wisconsin's supplemental instructions.
+      married-filing-separately:
+        status: available
+        value: 204450
+        unit: USD/year
+        evidence:
+          sources:
+            - p6c-mw-wi-irc2026
+            - wi-pease-index
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Apply the 2026 indexed pre-TCJA IRC section 68 thresholds published on Virginia's draft worksheet
+            pending Wisconsin's supplemental instructions.
+  pease-maximum-rate:
+    status: available
+    value: 0.8
+    unit: fraction
+    evidence:
+      sources:
+        - p6c-mw-wi-irc2026
+      vintage: "2026"
+      basis: published
+      estimated: false
+  pease-excess-rate:
+    status: available
+    value: 0.03
+    unit: fraction
+    evidence:
+      sources:
+        - p6c-mw-wi-irc2026
+      vintage: "2026"
+      basis: published
+      estimated: false
+  pease-ratio-decimals:
+    status: available
+    value: 4
+    unit: count
+    evidence:
+      sources:
+        - p6c-mw-wi-irc2026
+        - wi-limited-workbook
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Carry forward Wisconsin's four-place retention ratio and separate interest and gifts entries
+        pending the 2026 supplemental worksheet.
+wi-school-property-credit:
+  owner-table:
+    - fields: { from: { status: available, unit: USD/year, value: 1, evidence: &owner0 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 25, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 2, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 25, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 50, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 5, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 50, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 75, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 8, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 75, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 100, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 11, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 100, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 125, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 14, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 125, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 150, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 17, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 150, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 175, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 20, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 175, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 200, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 23, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 200, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 225, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 26, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 225, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 250, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 29, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 250, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 275, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 32, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 275, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 300, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 35, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 300, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 325, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 38, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 325, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 350, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 41, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 350, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 375, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 44, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 375, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 400, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 47, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 400, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 425, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 50, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 425, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 450, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 53, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 450, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 475, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 56, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 475, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 500, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 59, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 500, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 525, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 62, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 525, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 550, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 65, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 550, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 575, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 68, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 575, evidence: *owner0 }, through-exclusive: { status: available, unit: USD/year, value: 600, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 71, evidence: *owner0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 600, evidence: &owner1 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 625, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 74, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 625, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 650, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 77, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 650, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 675, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 80, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 675, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 700, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 83, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 700, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 725, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 86, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 725, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 750, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 89, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 750, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 775, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 92, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 775, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 800, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 95, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 800, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 825, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 98, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 825, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 850, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 101, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 850, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 875, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 104, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 875, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 900, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 107, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 900, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 925, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 110, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 925, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 950, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 113, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 950, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 975, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 116, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 975, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 1000, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 119, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1000, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 1025, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 122, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1025, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 1050, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 125, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1050, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 1075, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 128, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1075, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 1100, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 131, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1100, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 1125, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 134, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1125, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 1150, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 137, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1150, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 1175, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 140, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1175, evidence: *owner1 }, through-exclusive: { status: available, unit: USD/year, value: 1200, evidence: *owner1 }, amount: { status: available, unit: USD/year, value: 143, evidence: *owner1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1200, evidence: &owner2 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 1225, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 146, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1225, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1250, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 149, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1250, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1275, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 152, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1275, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1300, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 155, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1300, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1325, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 158, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1325, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1350, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 161, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1350, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1375, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 164, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1375, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1400, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 167, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1400, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1425, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 170, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1425, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1450, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 173, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1450, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1475, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 176, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1475, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1500, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 179, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1500, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1525, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 182, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1525, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1550, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 185, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1550, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1575, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 188, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1575, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1600, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 191, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1600, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1625, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 194, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1625, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1650, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 197, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1650, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1675, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 200, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1675, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1700, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 203, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1700, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1725, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 206, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1725, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1750, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 209, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1750, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1775, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 212, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1775, evidence: *owner2 }, through-exclusive: { status: available, unit: USD/year, value: 1800, evidence: *owner2 }, amount: { status: available, unit: USD/year, value: 215, evidence: *owner2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1800, evidence: &owner3 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 1825, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 218, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1825, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 1850, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 221, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1850, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 1875, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 224, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1875, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 1900, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 227, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1900, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 1925, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 230, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1925, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 1950, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 233, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1950, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 1975, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 236, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1975, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2000, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 239, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2000, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2025, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 242, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2025, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2050, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 245, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2050, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2075, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 248, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2075, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2100, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 251, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2100, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2125, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 254, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2125, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2150, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 257, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2150, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2175, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 260, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2175, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2200, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 263, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2200, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2225, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 266, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2225, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2250, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 269, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2250, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2275, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 272, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2275, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2300, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 275, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2300, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2325, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 278, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2325, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2350, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 281, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2350, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2375, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 284, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2375, evidence: *owner3 }, through-exclusive: { status: available, unit: USD/year, value: 2400, evidence: *owner3 }, amount: { status: available, unit: USD/year, value: 287, evidence: *owner3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2400, evidence: &owner4 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 2425, evidence: *owner4 }, amount: { status: available, unit: USD/year, value: 290, evidence: *owner4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2425, evidence: *owner4 }, through-exclusive: { status: available, unit: USD/year, value: 2450, evidence: *owner4 }, amount: { status: available, unit: USD/year, value: 293, evidence: *owner4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2450, evidence: *owner4 }, through-exclusive: { status: available, unit: USD/year, value: 2475, evidence: *owner4 }, amount: { status: available, unit: USD/year, value: 296, evidence: *owner4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2475, evidence: *owner4 }, through-exclusive: { status: available, unit: USD/year, value: 2500, evidence: *owner4 }, amount: { status: available, unit: USD/year, value: 299, evidence: *owner4 } }
+  renter-table:
+    - fields: { from: { status: available, unit: USD/year, value: 1, evidence: &renter0 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 100, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 1, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 100, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 200, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 4, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 200, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 300, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 6, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 300, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 400, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 8, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 400, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 500, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 11, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 500, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 600, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 13, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 600, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 700, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 16, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 700, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 800, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 18, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 800, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 900, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 20, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 900, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 1000, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 23, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1000, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 1100, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 25, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1100, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 1200, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 28, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1200, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 1300, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 30, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1300, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 1400, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 32, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1400, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 1500, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 35, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1500, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 1600, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 37, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1600, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 1700, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 40, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1700, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 1800, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 42, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1800, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 1900, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 44, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 1900, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 2000, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 47, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2000, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 2100, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 49, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2100, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 2200, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 52, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2200, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 2300, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 54, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2300, evidence: *renter0 }, through-exclusive: { status: available, unit: USD/year, value: 2400, evidence: *renter0 }, amount: { status: available, unit: USD/year, value: 56, evidence: *renter0 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2400, evidence: &renter1 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 2500, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 59, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2500, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 2600, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 61, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2600, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 2700, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 64, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2700, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 2800, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 66, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2800, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 2900, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 68, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 2900, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 3000, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 71, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 3000, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 3100, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 73, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 3100, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 3200, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 76, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 3200, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 3300, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 78, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 3300, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 3400, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 80, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 3400, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 3500, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 83, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 3500, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 3600, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 85, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 3600, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 3700, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 88, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 3700, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 3800, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 90, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 3800, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 3900, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 92, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 3900, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 4000, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 95, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 4000, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 4100, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 97, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 4100, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 4200, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 100, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 4200, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 4300, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 102, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 4300, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 4400, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 104, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 4400, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 4500, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 107, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 4500, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 4600, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 109, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 4600, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 4700, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 112, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 4700, evidence: *renter1 }, through-exclusive: { status: available, unit: USD/year, value: 4800, evidence: *renter1 }, amount: { status: available, unit: USD/year, value: 114, evidence: *renter1 } }
+    - fields: { from: { status: available, unit: USD/year, value: 4800, evidence: &renter2 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 4900, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 116, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 4900, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 5000, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 119, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 5000, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 5100, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 121, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 5100, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 5200, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 124, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 5200, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 5300, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 126, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 5300, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 5400, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 128, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 5400, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 5500, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 131, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 5500, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 5600, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 133, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 5600, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 5700, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 136, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 5700, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 5800, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 138, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 5800, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 5900, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 140, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 5900, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 6000, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 143, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 6000, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 6100, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 145, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 6100, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 6200, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 148, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 6200, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 6300, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 150, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 6300, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 6400, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 152, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 6400, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 6500, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 155, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 6500, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 6600, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 157, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 6600, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 6700, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 160, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 6700, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 6800, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 162, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 6800, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 6900, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 164, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 6900, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 7000, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 167, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 7000, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 7100, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 169, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 7100, evidence: *renter2 }, through-exclusive: { status: available, unit: USD/year, value: 7200, evidence: *renter2 }, amount: { status: available, unit: USD/year, value: 172, evidence: *renter2 } }
+    - fields: { from: { status: available, unit: USD/year, value: 7200, evidence: &renter3 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 7300, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 174, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 7300, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 7400, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 176, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 7400, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 7500, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 179, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 7500, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 7600, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 181, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 7600, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 7700, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 184, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 7700, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 7800, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 186, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 7800, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 7900, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 188, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 7900, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 8000, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 191, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 8000, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 8100, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 193, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 8100, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 8200, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 196, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 8200, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 8300, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 198, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 8300, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 8400, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 200, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 8400, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 8500, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 203, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 8500, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 8600, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 205, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 8600, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 8700, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 208, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 8700, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 8800, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 210, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 8800, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 8900, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 212, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 8900, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 9000, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 215, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 9000, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 9100, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 217, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 9100, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 9200, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 220, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 9200, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 9300, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 222, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 9300, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 9400, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 224, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 9400, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 9500, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 227, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 9500, evidence: *renter3 }, through-exclusive: { status: available, unit: USD/year, value: 9600, evidence: *renter3 }, amount: { status: available, unit: USD/year, value: 229, evidence: *renter3 } }
+    - fields: { from: { status: available, unit: USD/year, value: 9600, evidence: &renter4 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 9700, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 232, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 9700, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 9800, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 234, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 9800, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 9900, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 236, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 9900, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 10000, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 239, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 10000, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 10100, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 241, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 10100, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 10200, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 244, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 10200, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 10300, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 246, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 10300, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 10400, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 248, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 10400, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 10500, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 251, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 10500, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 10600, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 253, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 10600, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 10700, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 256, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 10700, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 10800, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 258, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 10800, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 10900, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 260, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 10900, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 11000, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 263, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 11000, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 11100, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 265, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 11100, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 11200, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 268, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 11200, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 11300, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 270, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 11300, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 11400, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 272, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 11400, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 11500, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 275, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 11500, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 11600, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 277, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 11600, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 11700, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 280, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 11700, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 11800, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 282, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 11800, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 11900, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 284, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 11900, evidence: *renter4 }, through-exclusive: { status: available, unit: USD/year, value: 12000, evidence: *renter4 }, amount: { status: available, unit: USD/year, value: 287, evidence: *renter4 } }
+    - fields: { from: { status: available, unit: USD/year, value: 12000, evidence: &renter5 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 12100, evidence: *renter5 }, amount: { status: available, unit: USD/year, value: 289, evidence: *renter5 } }
+    - fields: { from: { status: available, unit: USD/year, value: 12100, evidence: *renter5 }, through-exclusive: { status: available, unit: USD/year, value: 12200, evidence: *renter5 }, amount: { status: available, unit: USD/year, value: 292, evidence: *renter5 } }
+    - fields: { from: { status: available, unit: USD/year, value: 12200, evidence: *renter5 }, through-exclusive: { status: available, unit: USD/year, value: 12300, evidence: *renter5 }, amount: { status: available, unit: USD/year, value: 294, evidence: *renter5 } }
+    - fields: { from: { status: available, unit: USD/year, value: 12300, evidence: *renter5 }, through-exclusive: { status: available, unit: USD/year, value: 12400, evidence: *renter5 }, amount: { status: available, unit: USD/year, value: 296, evidence: *renter5 } }
+    - fields: { from: { status: available, unit: USD/year, value: 12400, evidence: *renter5 }, through-exclusive: { status: available, unit: USD/year, value: 12500, evidence: *renter5 }, amount: { status: available, unit: USD/year, value: 299, evidence: *renter5 } }
+wi-homestead:
+  minimum-age:
+    status: available
+    value: 18
+    unit: years
+    evidence:
+      sources:
+        - p4-mw-wi-homestead-instructions
+      vintage: "2026"
+      basis: published
+      estimated: false
+  unearned-eligibility-age:
+    status: available
+    value: 62
+    unit: years
+    evidence:
+      sources:
+        - p4-mw-wi-homestead-instructions
+      vintage: "2026"
+      basis: published
+      estimated: false
+  child-residence-months-over:
+    status: available
+    value: 6
+    unit: months
+    evidence:
+      sources:
+        - p4-mw-wi-homestead-instructions
+      vintage: "2026"
+      basis: published
+      estimated: false
+  newborn-age:
+    status: available
+    value: 0
+    unit: years
+    evidence:
+      sources:
+        - p4-mw-wi-homestead-instructions
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Age at year end identifies birth during the tax year. Assume residence with the claimant
+        throughout life.

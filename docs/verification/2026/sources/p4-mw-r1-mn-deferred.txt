@@ -1,0 +1,608 @@
+Title: State of Minnesota Tax Expenditure Budget
+URL: https://www.revenue.state.mn.us/sites/default/files/2026-11/2026-tax-expenditure-budget.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 4b90d1823037da1000b32f5521924ee044f522dc6ddd0aa95c64eb4bb2d8d462
+Publication date modified: 2026-11-02
+PDF pages: 103-117 of 299
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 103 of 299 ---
+
+*Fewer than 10 returns 92
+Individual Income Tax
+Credits
+Credits
+1.6.01 Marriage Credit
+Minnesota Statutes, Section 290.0675
+A nonrefundable credit is allowed against the individual income tax for a married couple filing a
+joint return if both spouses have earned income or taxable pension or taxable social security income
+and their income situation results in a “marriage penalty” due to the size of the state income tax
+brackets. The credit compensates for the extent to which the income tax is higher due to the tax
+brackets for a joint return compared to the two spouses filing as single persons.
+The credit is based on two variables: the joint taxable income of the couple and the earned income
+(including taxable pension and social security income) of the lesser-earning spouse. For tax year
+2025, the credit does not apply unless taxable income is at least $48,000 and the earned income of
+the lesser-earning spouse is at least $31,000. The maximum credit for 2025 is $1,851.
+This credit was enacted in 1999 and was last modified in 2013.
+An estimated 432,400 returns will claim this credit in tax year 2025.
+Objective Statement: The objective of the Marriage Credit is to reduce marriage penalties
+resulting from Minnesota income tax rate brackets for qualified two-earner married couples who
+file a joint return.
+Revenue Neutral Rate: If the tax expenditure were repealed, each income tax rate could be
+reduced by 0.043 percentage points, to 5.307%, 6.757%, 7.807%, and 9.807%.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $108,400,000 $112,600,000 $117,400,000 $122,300,000
+Incidence: The following table shows the incidence of the tax expenditure, based on the 2028
+incidence database.
+Resident by
+Population Decile
+Total Individual
+Income Tax Tax Change Share of
+Tax Change Count
+$16,407 & Under -$200,101,400 $24,559 0.0% 64
+16,408 - 29,614 -347,369,455 0 0.0% 0
+29,615 - 43,507 -225,433,683 0 0.0% 0
+43,508 - 57,720 98,188,779 0 0.0% 0
+57,721 - 73,675 438,242,281 * * *
+73,676 - 93,989 756,348,042 107,557 0.1% 1,921
+93,990 - 121,384 1,164,309,433 4,251,076 3.5% 29,957
+121,385 - 163,533 1,791,508,050 22,465,958 18.4% 104,462
+164,534 - 239,949 2,997,969,657 39,213,876 32.1% 161,622
+239,950 & Over 11,175,995,663 52,249,811 42.7% 113,947
+Nonresidents $1,186,115,633 $4,029,162 3.3% 27,926
+All $18,835,773,000 $122,300,000 100% 439,900
+
+--- PDF page 104 of 299 ---
+
+*Fewer than 10 returns 93
+Individual Income Tax
+Credits
+1.6.02 Credit for Long-Term Care Insurance Premiums
+Minnesota Statutes, Section 290.0672
+A nonrefundable credit is allowed against the individual income tax for premiums paid for long-
+term care insurance. A taxpayer may claim a credit for each beneficiary (taxpayer or spouse) equal
+to 25% of premiums paid to the extent not taken as a federal itemized deduction. The maximum
+credit is $100 per beneficiary, $200 for married couples filing joint returns if both spouses are
+beneficiaries. The long-term care insurance policy must meet the requirements under specified
+sections of the Internal Revenue Code and have a lifetime benefit of at least $100,000.
+This credit was enacted in 1997, effective with tax year 1999, and was last modified in 2000.
+An estimated 64,300 returns will claim the credit in tax year 2025.
+Revenue Neutral Rate: If the tax expenditure were repealed, each income tax rate could be
+reduced by 0.004 percentage points, to 5.346%, 6.796%, 7.846%, and 9.846%.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $9,200,000 $9,400,000 $9,600,000 $9,800,000
+Incidence: The following table shows the incidence of the tax expenditure, based on the 2028
+incidence database.
+Resident by
+Population Decile
+Total Individual
+Income Tax Tax Change Share of
+Tax Change Count
+$16,407 & Under -$200,101,400 $18,783 0.2% 171
+16,408 - 29,614 -347,369,455 41,048 0.4% 498
+29,615 - 43,507 -225,433,683 97,304 1.0% 877
+43,508 - 57,720 98,188,779 232,263 2.4% 2,109
+57,721 - 73,675 438,242,281 353,686 3.6% 2,878
+73,676 - 93,989 756,348,042 809,668 8.3% 6,141
+93,990 - 121,384 1,164,309,433 1,516,154 15.5% 10,491
+121,385 - 163,533 1,791,508,050 1,946,284 19.9% 12,090
+164,534 - 239,949 2,997,969,657 2,280,957 23.3% 14,025
+239,950 & Over 11,175,995,663 2,449,051 25.0% 15,229
+Nonresidents $1,186,115,633 54,803 0.6% 4,190
+All $18,835,773,000 9,800,000 100% 68,700
+
+--- PDF page 105 of 299 ---
+
+94
+Individual Income Tax
+Credits
+1.6.03 Research and Development Credit
+Minnesota Statutes, Section 290.068
+A nonrefundable credit is allowed to a partner in a partnership or shareholder in an S corporation
+based on qualified expenditures for research and development performed solely within Minnesota.
+The credit is calculated by the entity and then allocated to the partners or shareholders. Expenditures
+include wages, cost of supplies, computer costs, 65% of the contract costs paid to others for doing
+research, and certain contributions to nonprofit organizations engaged in research and development
+within Minnesota.
+The credit is based on the excess of current-year research expenditures over a calculated base
+amount, but in most cases 50% of current-year research expenditures are eligible for the credit. The
+credit is 10% of the first $2 million of eligible expenditures and 4% of the excess over $2 million.
+Any credit that exceeds tax liability can be carried forward up to fifteen 15 years.
+This credit was enacted in 2010 as a refundable credit. In 2013, it was changed to a nonrefundable
+credit. In 2017, the 2nd tier rate was increased from 2.5% to 4%. The credit became partially
+refundable starting in tax year 2025. In tax year 2025, a taxpayer may claim a refund of 19.2% of
+the excess credit amount. In tax years 2026 and 2027, the refundable percentage is 25% of the
+excess credit amount. In tax years 2028 and later, the refundable percentage may be reduced if
+necessary so that credit refunds do not exceed $25 million.
+Objective Statement: The objective of the Research and Development Credit is to create or retain
+jobs, increase research activity, and attract or retain business in Minnesota.
+Revenue Neutral Rate: If the tax expenditure were repealed, each income tax rate could be
+reduced by 0.009 percentage points, to 5.341%, 6.791%, 7.841%, and 9.841%.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $23,300,000 $24,400,000 $24,900,000 $25,700,000
+
+--- PDF page 106 of 299 ---
+
+95
+Individual Income Tax
+Credits
+1.6.04 Employer Transit Pass Credit
+Minnesota Statutes, Section 290.06, Subd. 28
+A nonrefundable credit is allowed against the individual income tax equal to 30% of the expense
+incurred by the taxpayer to provide transit passes to the taxpayer’s employees. The transit pass
+must be for use in Minnesota. If the employer purchases the transit passes from the transit system
+and resells them to the employees, the expenses used for the credit are the difference between the
+amount the employer paid for passes and the amount charged to employees.
+This credit was enacted in 2000.
+Approximately 37 returns claimed this credit in tax year 2024.
+Objective Statement: The objective of the Employer Transit Pass Credit is to incentivize
+Minnesota employers to subsidize transit passes for their employees to encourage the use of public
+transit.
+Revenue Neutral Rate: If the tax expenditure were repealed, the change in the income tax rate
+would be negligible.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $100,000 $100,000 $100,000 $100,000
+1.6.05 Credit for Past Military Service
+Minnesota Statutes, Section 290.0677, Subd. 1a
+A nonrefundable credit is allowed against the individual income tax for an individual who is
+separated from military service and had served in the military for at least 20 years, has a service-
+related disability rated as 100% total and permanent disability, or is eligible for a military pension.
+The credit is equal to $750. The $750 is reduced by 10% of adjusted gross income over $30,000,
+so that no credit is available if adjusted gross income exceeds $37,500.
+This credit was enacted in 2008, effective beginning with 2009, and was modified in 2013.
+Approximately 1,100 returns claimed this credit in tax year 2024.
+Objective Statement: The objective of the Credit for Past Military Service is to attract military
+retirees to Minnesota and retain those already present.
+Revenue Neutral Rate: If the tax expenditure were repealed, the change in the income tax rate
+would be negligible.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $100,000 $100,000 $100,000 $100,000
+
+--- PDF page 107 of 299 ---
+
+96
+Individual Income Tax
+Credits
+1.6.06 Child and Dependent Care Credit
+Internal Revenue Code, Section 21
+Minnesota Statutes, Section 290.067
+The Minnesota child and dependent care credit is a refundable credit equal to a percentage of
+unreimbursed employment related expenses. The maximum expenses that can be used to claim the
+credit is $3,000 for one dependent and $6,000 for two or more dependents. For families with
+incomes of $15,000 or less, the credit is equal to 35% of eligible expenses. The credit rate phases
+down to 20% for families with incomes over $43,000. The maximum credit is $1,050 for one
+dependent and $2,100 for two or more dependents.
+The credit is phased out by 5% of adjusted gross income over a certain threshold ($65,610 for tax
+year 2026). The credit was enacted in 1977 and was last revised in 2026 to remove references to
+the federal credit. However, the enacted language inadvertently restricted eligibility to claim
+deemed expenses for newborns and affected the phase-out calculation beginning with tax year
+2026.
+An estimated 44,400 returns will claim this credit in tax year 2025.
+Revenue Neutral Rate: If the tax expenditure were repealed, each income tax rate could be
+reduced by 0.012 percentage points, to 5.338%, 6.788%, 7.838%, and 9.838%.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $28,800,000 $20,900,000 $21,700,000 $22,500,000
+Incidence: The following table shows the incidence of the tax expenditure, based on the 2028
+incidence database.
+Resident by
+Population Decile
+Total Individual
+Income Tax Tax Change
+Share of
+Tax Change Count
+$16,407 & Under -$200,101,400 $850,397 3.8% 1,367
+16,408 - 29,614 -347,369,455 3,946,317 17.5% 5,116
+29,615 - 43,507 -225,433,683 5,304,209 23.6% 8,464
+43,508 - 57,720 98,188,779 4,979,653 22.1% 8,958
+57,721 - 73,675 438,242,281 4,158,747 18.5% 8,076
+73,676 - 93,989 756,348,042 2,440,002 10.8% 5,534
+93,990 - 121,384 1,164,309,433 212,581 0.9% 1,104
+121,385 - 163,533 1,791,508,050 165,462 0.7% 330
+164,534 - 239,949 2,997,969,657 0 0.0% 0
+239,950 & Over 11,175,995,663 0 0.0% 0
+Nonresidents $1,186,115,633 $442,633 2.0% 1,935
+All $18,835,773,000 $22,500,000 100% 40,884
+
+--- PDF page 108 of 299 ---
+
+97
+Individual Income Tax
+Credits
+1.6.07 Child and Working Family Credits
+Internal Revenue Code, Section 32
+Minnesota Statutes, Section 290.0661 & 290.0671
+The Minnesota child tax credit is a refundable credit equal to $1,800 for each qualifying child. (All
+amounts are for tax year 2026.)
+The working family credit is equal to 4% of the first $9,690 of earned income. Taxpayers with
+qualifying older children are eligible for an additional amount as follows:
+• $1,020 for one qualifying older child;
+• $2,330 for two qualifying older children;
+• $2,770 for three or more qualifying older children.
+The two credits are phased out jointly. The combined credits are reduced by 12% of earned income
+or adjusted gross income, whichever is greater, in excess of $38,770 for married joint filers or
+$32,680 for all other filers. For taxpayers with qualifying older children who do not qualify for the
+child credit, the phase-out rate is 9%. The maximum earned income, credit amounts, and phase-out
+thresholds are adjusted annually for inflation.
+The working family credit was enacted in 1991 and was equal to 10% of the federal earned income
+credit. The credit was increased several times, and federal changes were adopted. In 1998, the credit
+was changed from a percentage of the federal credit to a separate calculation. The 2001 federal
+changes were adopted, including a higher phase-out range for married–joint returns, which expired
+after 2010. Minnesota did not adopt the 2009 federal changes which increased the phase-out range
+for married–joint returns and the amount of the credit for three or more children for 2009 and 2010.
+In 2011, Minnesota adopted the increased phase-out range for married–joint returns for tax year
+2011 only. Minnesota adopted the 2013 federal changes which permanently increase the phase-out
+range for married–joint returns. In 2014, the Minnesota formulas were changed to increase the
+credit for nearly all claims. Beginning with the tax year 2017, income earned by tribal members on
+an American Indian reservation is eligible for the working family credit. Beginning with tax year
+2019, taxpayers with no children may qualify for the credit at age 21 rather than 25. In 2019, the
+credit was increased, primarily benefitting taxpayers with no children and with three or more
+children. Beginning with 2021, taxpayers with no children qualified for the credit at age 19 rather
+than 21. In 2023 the credit was replaced by the combined child and working family credits.
+About 549,800 returns claimed the credit in tax year 2024.
+
+--- PDF page 109 of 299 ---
+
+98
+Individual Income Tax
+Credits
+1.6.07 Child and Working Family Credits (cont.)
+Objective Statement: The objective of the Working Family Credit is to encourage work and help
+families raise their income above the poverty level guidelines.
+Revenue Neutral Rate: If the tax expenditure were repealed, each income tax rate could be
+reduced by 0.305 percentage points, to 5.045%, 6.495%, 7.545%, and 9.545%.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $763,700,000 $790,400,000 $818,100,000 $846,700,000
+Incidence: The following table shows the incidence of the tax expenditure, based on the 2028
+incidence data base.
+Resident by
+Population Decile
+Total Individual
+Income Tax Tax Change Share of
+Tax Change Count
+$16,407 & Under -$200,101,400 $125,194,765 14.8% 102,848
+16,408 - 29,614 -347,369,455 227,804,188 26.9% 151,906
+29,615 - 43,507 -225,433,683 234,299,006 27.7% 137,681
+43,508 - 57,720 98,188,779 148,120,552 17.5% 59,003
+57,721 - 73,675 438,242,281 65,643,181 7.8% 27,480
+73,676 - 93,989 756,348,042 25,100,824 3.0% 12,980
+93,990 - 121,384 1,164,309,433 11,157,098 1.3% 5,331
+121,385 - 163,533 1,791,508,050 3,298,352 0.4% 1,484
+164,534 - 239,949 2,997,969,657 801,419 0.1% 443
+239,950 & Over 11,175,995,663 15,681 0.0% 182
+Nonresidents $1,186,115,633 $5,264,933 0.6% 7,272
+All $18,835,773,000 $846,700,000 100% 506,600
+
+--- PDF page 110 of 299 ---
+
+99
+Individual Income Tax
+Credits
+1.6.08 Credit for K–12 Education Expenses
+Minnesota Statutes, Section 290.0674
+A refundable credit is allowed equal to 75% of eligible education expenses for a qualifying child
+in kindergarten through grade 12. The maximum credit of $1,500 times the number of children in
+kindergarten through grade 12 is allowed to taxpayers with federal adjusted gross income of
+$73,760 or less. For taxpayers with one or two children, the maximum credit is phased out for
+household incomes higher than that. For taxpayers with more than two children, the phase-out range
+for the maximum credit is increased by $2,000 for each additional child.
+Eligible expenses include fees or tuition for instruction outside the regular school day or school
+year, such as tutoring and educational summer camps. Also eligible are costs required for the
+regular school day for textbooks, instructional materials, and transportation costs paid to others.
+Private school tuition does not qualify for the credit, although it does qualify for the subtraction
+(Item 1.4.01). Eligible expenses also include personal computer hardware and educational software,
+limited to a maximum of $200 per family.
+This credit was enacted in 1997, effective beginning with tax year 1998, at a rate of 100% and was
+allowed for taxpayers with income of $33,500 or less. The phase-out of the maximum credit for
+income from $33,500 to $37,500 was enacted in 1999. In 2001, the credit was reduced from 100%
+to 75% of expenses. In 2005, the maximum credit and phase-out range were increased for taxpayers
+with more than two children. Beginning with tax year 2023, federal adjusted gross income replaced
+household income in calculating phase-out amounts. The income threshold was also raised to
+$70,000, indexed for inflation starting with tax year 2024. The maximum credit was increased from
+$1,000 to $1,500 starting in tax year 2023. The option to assign the credit to another person was
+repealed beginning with tax year 2025.
+Approximately 46,300 returns claimed this credit in tax year 2024.
+Objective Statement: The objective of the Minnesota Education Credit is to offset out-of-pocket
+educational expenses for low-and middle-income tax filers.
+Revenue Neutral Rate: If the tax expenditure were repealed, each income tax rate could be
+reduced by 0.007 percentage points, to 5.343%, 6.793%, 7.843%, and 9.843%.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $17,700,000 $18,300,000 $19,000,000 $19,600,000
+
+--- PDF page 111 of 299 ---
+
+100
+Individual Income Tax
+Credits
+1.6.08 Credit for K–12 Education Expenses (cont.)
+Incidence: The following table shows the incidence of the tax expenditure, based on the 2028
+incidence database.
+Resident by
+Population Decile
+Total Individual
+Income Tax Tax Change Share of
+Tax Change Count
+$16,407 & Under -$200,101,400 $1,385,109 7.1% 3,288
+16,408 - 29,614 -347,369,455 1,940,513 9.9% 4,409
+29,615 - 43,507 -225,433,683 2,973,757 15.2% 6,220
+43,508 - 57,720 98,188,779 4,107,750 21.0% 9,959
+57,721 - 73,675 438,242,281 4,892,323 25.0% 10,696
+73,676 - 93,989 756,348,042 3,340,137 17.0% 7,940
+93,990 - 121,384 1,164,309,433 711,055 3.6% 1,283
+121,385 - 163,533 1,791,508,050 189,373 1.0% 352
+164,534 - 239,949 2,997,969,657 59,910 0.3% 217
+239,950 & Over 11,175,995,663 0 0.0% 0
+Nonresidents $1,186,115,633 $72 0.0% 517
+All $ 18,835,773,000 $19,600,000 100% 44,900
+1.6.09 Credit for Military Service in a Combat Zone
+Minnesota Statutes, Section 290.0677
+A refundable income tax credit is allowed to a Minnesota resident equal to $120 for each month or
+portion thereof for military service in a designated combat zone or other designated hazardous duty
+area.
+This credit was enacted in 2006 at $59 per month, retroactive to September 12, 2001. In 2008, the
+credit was increased to $120 per month, beginning with tax year 2009. In 2023, the credit was
+revised to be claimed at any time during the year rather than with the income tax return.
+Approximately 480 returns claimed this credit in tax year 2024.
+Revenue Neutral Rate: If the tax expenditure were repealed, the change in the income tax rate
+would be negligible.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $700,000 $700,000 $700,000 $700,000
+
+--- PDF page 112 of 299 ---
+
+* Less Than $50,000 101
+Individual Income Tax
+Credits
+1.6.10 Enterprise Zone Employer Tax Credits
+Minnesota Statutes, Section 469.171, Subd. 1(2), 1(3) and 6(1)
+Three refundable credits against the income tax are available to employers in designated border
+city enterprise zones: up to $3,000 annually for each additional worker employed in the zone,
+excluding construction workers; up to $1,500 annually for each worker employed in the zone who
+does not qualify for the $3,000 credit; and a credit equal to a percentage of the cost of debt financing
+to construct new or expanded facilities.
+This provision was enacted in 1983. Zones other than border city zones expired in 1996. In 2017,
+the number of eligible cities was increased to six.
+Revenue Neutral Rate: If the tax expenditure were repealed, the change in the income tax rate
+would be negligible.
+Fiscal Year 2026 2027 2028 2029
+State General Fund * * * *
+1.6.11 Angel Investment Credit – Removed because there are no taxpayer impacts
+projected.
+1.6.12 Historic Structure Rehabilitation Credit
+Minnesota Statutes, Section 290.0681
+A credit is allowed equal to the federal credit for qualifying expenditures to rehabilitate a certified
+historic structure. The federal credit is a nonrefundable income tax credit equal to 20% of the
+qualifying expenditures. The state credit is a refundable credit equal to 20% of the qualifying
+expenditures and may be taken against the corporate franchise tax, individual income tax, or
+insurance premiums tax. The state credit may be assigned to another taxpayer.
+Qualifications for the credit are determined under the provisions of Section 47 of the Internal
+Revenue Code as follows:
+• A historic structure must be either individually registered in the National Register of
+Historic Places or certified by the Secretary of the Interior as having historic significance
+and located in a registered historic district.
+• The structure must be used in a trade or business or be income-producing property.
+• Rehabilitation expenditures must exceed the greater of $5,000 or the adjusted basis of the
+building. Costs to acquire a building or to enlarge a building do not qualify.
+• The developer of the project must apply for the credit to the State Historic Preservation
+Office of the Department of Administration before rehabilitation begins. The credit is
+allowed after the application is approved and the project is completed.
+
+--- PDF page 113 of 299 ---
+
+* Less Than $50,000 102
+Individual Income Tax
+Credits
+1.6.12 Historic Structure Rehabilitation Credit (cont.)
+A grant equal to 90% of the credit may be issued in lieu of the credit. Grants are not included in the
+estimates because they are included in the state budget as direct expenditures.
+This credit was enacted in 2010 and was scheduled to expire after fiscal year 2017. In 2013, the
+credit was extended through fiscal year 2021. In 2019, the credit was modified so that it is payable
+over five years rather than in one lump sum. In 2021, the credit was extended through fiscal year
+2022. After expiring, the credit was revived through fiscal year 2030 and applied retroactively to
+applications submitted after June 30, 2022.
+Objective Statement: The objective of the Historic Structure Rehabilitation Credit is to encourage
+the preservation of historic structures in Minnesota and to create and retain jobs related to the
+rehabilitation of historic structures in the state. The standard against which the effectiveness of the
+extension of the credit and modification of the effective date is to be measured is the number of
+jobs created through the rehabilitation of historic structures and the number of historic structures
+rehabilitated and placed in service. See Minnesota Session Law – 2013, Regular Session, Ch. 143
+– H.F. No. 677, Art. 13, Sec. 22, Subd. 5.
+Revenue Neutral Rate: Located in Item 2.6.04.
+Fiscal Year 2026 2027 2028 2029
+State General Fund Estimate in
+Item 2.6.04
+Estimate in
+Item 2.6.04
+Estimate in
+Item 2.6.04
+Estimate in
+Item 2.6.04
+
+--- PDF page 114 of 299 ---
+
+* Less Than $50,000 103
+Individual Income Tax
+Credits
+1.6.13 Film Production Credit
+Minnesota Statutes, Sections 290.06, Subd. 39 and 116U.27
+A film production credit is allowed up to 25% of eligible production costs paid in any consecutive
+12-month period.
+An eligible project is a film that includes the promotion of Minnesota, for which the taxpayer
+expends at least $1,000,000 in any consecutive 12-month period for eligible production costs and
+employs Minnesota residents to the extent practicable. Films include feature films, television or
+Internet pilots, programs, series, documentaries, music videos, and television commercials.
+Television commercials are not required to include the promotion of Minnesota.
+The credit is nonrefundable but may be carried forward for up to five years. The credit is assignable
+to another taxpayer. Total credits are limited to $24.95 million in each tax year. The credit was
+enacted in 2021. In 2023 the prior limit of $4.95 million was increased to $24.95 million each tax
+year, and the sunset was extended through tax year 2030.
+Fewer than 10 projects are expected to qualify for the credit in tax year 2026.
+Revenue Neutral Rate: Located in Item 2.6.05.
+Fiscal Year 2026 2027 2028 2029
+State General Fund Estimate in
+Item 2.6.05
+Estimate in
+Item 2.6.05
+Estimate in
+Item 2.6.05
+Estimate in
+Item 2.6.05
+1.6.14 Housing Contribution Credit
+Minnesota Statutes, Sections 290.0683 and 462A.40
+A nonrefundable credit is allowed for contributions to a designated account in the Housing
+Development Fund, administered by the Housing Finance Agency (HFA). The account is to be
+used for grants and loans for low- and moderate-income housing developments.
+The credit is equal to 85% of contributions of at least $1,000 but not more than $2 million. Any
+unused credit may be carried over for up to 10 years.
+Total credits are limited to $9.9 million in each year. The credit was enacted in 2021 and is effective
+for tax years 2023 through 2028.
+Objective Statement: The objective of the Minnesota Housing Tax Credit is to increase the
+development and availability of affordable housing to persons and families of low and moderate
+incomes in Minnesota.
+Revenue Neutral Rate: Located in Item 2.6.06.
+Fiscal Year 2026 2027 2028 2029
+State General Fund Estimate in
+Item 2.6.06
+Estimate in
+Item 2.6.06
+Estimate in
+Item 2.6.06
+Estimate in
+Item 2.6.06
+
+--- PDF page 115 of 299 ---
+
+* Less Than $50,000 104
+Individual Income Tax
+Credits
+1.6.15 Manufactured Home Park Credit
+Minnesota Statutes, Section 290.0694
+A credit against the individual income tax and corporate franchise tax for sales of manufactured
+home parks to cooperatives was created in 2023. The credit is equal to 5% of the amount of the
+sale. The credit is nonrefundable but can be carried forward for up to five years.
+To qualify, a taxpayer must sell qualified property to a manufactured home cooperative, a nonprofit
+organization intending to convert the park to a cooperative, or a representative of residents who
+intend to convert the park to a cooperative.
+Qualified property includes a manufactured home park classified as 4c(5)(i) or 4c(5)(iii) property
+that qualifies as an Internal Revenue Code section 1250 property (in general, real property that is
+subject to depreciation, including residential and nonresidential real property).
+For nonresidents and part-year residents, the credit is apportioned based on the percentage of
+income that is attributable to Minnesota.
+This provision was enacted in 2023, effective beginning in tax year 2023.
+Revenue Neutral Rate: Located in Item 2.6.07.
+Fiscal Year 2026 2027 2028 2029
+State General Fund Estimate in
+Item 2.6.07
+Estimate in
+Item 2.6.07
+Estimate in
+Item 2.6.07
+Estimate in
+Item 2.6.07
+1.6.16 Short Line Railroad Credit
+Minnesota Statutes, Section 290.0695
+A federal credit for railroad maintenance was created in 2004. Minnesota created a credit against
+the individual income tax, corporate franchise tax, and insurance gross premiums tax equal to 50%
+of qualified costs for maintenance, reconstruction, or replacement of railroad infrastructure in 2023.
+Class II (regional and short line railroads with an annual gross operating revenue between $42.4
+million and $943.9 million) and Class III (local and switching railroads with an annual gross
+operating revenue of less than $42.4 million) railroads are eligible for the credit. In the case of a
+partnership or S corporation, the credit is passed through to each partner or shareholder. The credit
+cannot exceed $3,000 times the miles of track owned or leased by the railroad in Minnesota.
+The credit is nonrefundable but may be carried forward for up to five years. The credit may be
+transferred under written agreement during the 5-year period.
+This provision was enacted in 2023, effective beginning in tax year 2023.
+Revenue Neutral Rate: Located in Item 2.6.08.
+Fiscal Year 2026 2027 2028 2029
+State General Fund Estimate in
+Item 2.6.08
+Estimate in
+Item 2.6.08
+Estimate in
+Item 2.6.08
+Estimate in
+Item 2.6.08
+
+--- PDF page 116 of 299 ---
+
+105
+Individual Income Tax
+Credits
+1.6.17 Credit for Parents of Stillborn Children
+Minnesota Statutes, Section 290.0685
+A refundable credit of $2,000 is allowed to a parent of a stillborn child if a certificate of birth
+resulting in stillbirth has been issued by the Minnesota Department of Health and if the child would
+have been a dependent of the taxpayer.
+The credit was enacted in 2016.
+Approximately 156 returns claimed this credit in tax year 2024.
+Revenue Neutral Rate: If the tax expenditure were repealed, the change in the income tax rate
+would be negligible.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $300,000 $300,000 $300,000 $300,000
+1.6.18 Refundable Credit for Taxes Paid to Wisconsin
+Minnesota Statutes, Section 290.06 Subd. 22(l)
+A refundable credit is allowed for Minnesota residents who have personal or professional income
+taxed by Wisconsin. In general, the credit for taxes paid to another state cannot exceed the
+Minnesota tax on that income. However, the credit for taxes paid to a “qualifying state” i.e.,
+Wisconsin, equals the Wisconsin tax even in cases where it exceeds the Minnesota tax on the same
+income.
+The refundable portion of the credit applies only to personal service income, such as wages. For
+taxpayers with other types of income sourced to Wisconsin (such as rental income or capital gains
+income), the refundable portion of the credit is limited based on the ratio of Wisconsin wages and
+other personal service income to total Wisconsin-sourced income.
+The credit applies only in years when no income tax reciprocity agreement with Wisconsin is in
+effect.
+The credit was enacted in 2017.
+Revenue Neutral Rate: If the tax expenditure were repealed, the change in the income tax rate
+would be negligible.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $1,300,000 $1,300,000 $1,400,000 $1,500,000
+
+--- PDF page 117 of 299 ---
+
+106
+Individual Income Tax
+Credits
+1.6.19 Student Loan Credit
+Minnesota Statutes, Section 290.0682
+A nonrefundable credit is allowed for individuals with qualified education loans related to an
+undergraduate or graduate degree at a public or nonprofit institution. The credit is equal to the least
+of:
+• Eligible education loan payments of principal and interest made during the tax year minus
+10% of adjusted gross income over $10,000;
+• The earned income of the taxpayer;
+• The interest portion of eligible loan payments made during the tax year plus 10% of the
+original loan amount of all qualified education loans; or
+• $500.
+A qualified loan is any loan used to pay for higher education expenses including tuition, fees, room
+and board, and other related expenses for the taxpayer. For married joint filers, each spouse is
+eligible for the credit, and the credit is phased out base on each spouse’s share of the couple’s
+earned income multiplied by adjusted gross income. The credit is allocated to part-year residents
+based on the percentage of their income that is attributable to Minnesota. Full-year nonresidents
+are not eligible for the credit.
+The credit was enacted in 2017 and was last amended in 2021.
+Approximately 31,800 returns claimed this credit in tax year 2024.
+Revenue Neutral Rate: If the tax expenditure were repealed, each income tax rate could be
+reduced by 0.006 percentage points, to 5.344%, 6.794%, 7.844%, and 9.844%.
+Fiscal Year 2026 2027 2028 2029
+State General Fund $14,100,000 $15,600,000 $17,100,000 $18,800,000
+Incidence: The following table shows the incidence of the tax expenditure, based on the 2028
+incidence database.
+Resident by
+Population Decile
+Total Individual
+Income Tax Tax Change Share of
+Tax Change Count
+$16,407 & Under -$200,101,400 * 0.0% *
+16,408 - 29,614 -347,369,455 654,025 3.5% 3,742
+29,615 - 43,507 -225,433,683 1,493,516 7.9% 3,189
+43,508 - 57,720 98,188,779 2,072,327 11.0% 4,776
+57,721 - 73,675 438,242,281 1,926,728 10.2% 3,769
+73,676 - 93,989 756,348,042 4,508,840 24.0% 8,957
+93,990 - 121,384 1,164,309,433 2,094,758 11.1% 4,034
+121,385 - 163,533 1,791,508,050 1,762,374 9.4% 3,284
+164,534 - 239,949 2,997,969,657 1,604,363 8.5% 3,113
+239,950 & Over 11,175,995,663 1,976,544 10.5% 3,989
+Nonresidents $1,186,115,633 $706,525 3.8% 1,947
+All $18,835,773,000 $18,800,000 100% 40,800
+*Fewer than 10 returns. Amounts were combined with an adjacent cell.
