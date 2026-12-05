@@ -748,12 +748,10 @@ incomeTax:
             unit: years
             evidence:
               sources:
-                - p4-ne-nj-child
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                publication separately.
+                - p4-ne-fix-nj-child-law-2026
+              vintage: 2026 enacted June30
+              basis: published
+              estimated: false
           refundable: true
           taxable-income-cap:
             status: available
@@ -761,12 +759,10 @@ incomeTax:
             unit: USD/year
             evidence:
               sources:
-                - p4-ne-nj-child
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                publication separately.
+                - p4-ne-fix-nj-child-law-2026
+              vintage: 2026 enacted June30
+              basis: published
+              estimated: false
           credit-bands-through:
             - fields:
                 through:
@@ -775,12 +771,10 @@ incomeTax:
                   unit: USD/year
                   evidence:
                     sources:
-                      - p4-ne-nj-child
-                    vintage: "2025"
-                    basis: carry-forward
-                    estimated: true
-                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                      publication separately.
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
                 credit:
                   status: available
                   value: 1250
@@ -798,12 +792,10 @@ incomeTax:
                   unit: USD/year
                   evidence:
                     sources:
-                      - p4-ne-nj-child
-                    vintage: "2025"
-                    basis: carry-forward
-                    estimated: true
-                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                      publication separately.
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
                 credit:
                   status: available
                   value: 1000
@@ -821,12 +813,10 @@ incomeTax:
                   unit: USD/year
                   evidence:
                     sources:
-                      - p4-ne-nj-child
-                    vintage: "2025"
-                    basis: carry-forward
-                    estimated: true
-                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                      publication separately.
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
                 credit:
                   status: available
                   value: 750
@@ -844,12 +834,10 @@ incomeTax:
                   unit: USD/year
                   evidence:
                     sources:
-                      - p4-ne-nj-child
-                    vintage: "2025"
-                    basis: carry-forward
-                    estimated: true
-                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                      publication separately.
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
                 credit:
                   status: available
                   value: 500
@@ -867,12 +855,10 @@ incomeTax:
                   unit: USD/year
                   evidence:
                     sources:
-                      - p4-ne-nj-child
-                    vintage: "2025"
-                    basis: carry-forward
-                    estimated: true
-                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                      publication separately.
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
                 credit:
                   status: available
                   value: 250

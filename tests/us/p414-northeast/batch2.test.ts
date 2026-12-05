@@ -59,10 +59,13 @@ test("Northeast batch 2 pins every collector import and the exact reviewed-chang
       .update(readFileSync(new URL(file.path, root)))
       .digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
-    if (actual !== file.sha256) changed.push(file.path);
+    if (actual !== file.sha256) {
+      assert.equal(file.change, "#599 review", file.path);
+      changed.push(file.path);
+    }
     paths.add(file.path);
   }
-  assert.deepEqual(changed, []);
+  assert.deepEqual(changed, ["data/us/2026/northeast/NJ.yaml"]);
   for (const code of codes) {
     assert.ok(paths.has(`data/us/2026/northeast/${code}.yaml`));
     for (const kind of packetKinds) assert.ok(paths.has(`tests/us/p4-ne/packets/${code}-${kind}.json`));
@@ -401,7 +404,7 @@ test("NJ Child Tax Credit uses each enacted taxable-income band and the age-five
   }
 });
 
-test("NJ Worksheet H comparison before credits differs from the engine when a deduction crosses a child-credit band", () => {
+test("NJ's lawful property deduction beats the Worksheet H credit when it crosses a child-credit band", () => {
   checkSources("p4-ne-nj-resident-2025");
   assert.equal(amount(scheduleParams("US-NJ", "nj-schedule-b")["table-below"]), 100000);
   const parent = household("US-NJ", {
@@ -414,7 +417,7 @@ test("NJ Worksheet H comparison before credits differs from the engine when a de
   assert.equal(result.income.stateReturn.bases[0].taxableIncome, 30000);
   assert.equal(result.credit("nj-child-credit"), 1250);
   assert.equal(result.credit("nj-property-tax-election"), 0);
-  // The published resident table gives $464 on $30,500 and $455 on $30,000. Worksheet H line 8 elects the credit.
+  // The resident table gives $464 on $30,500 and $455 on $30,000. The pre-credit worksheet points to the credit.
   const worksheetNet = 464 - 50 - 1000;
   const currentNet = result.line("nj-schedule-b") - result.credit("nj-child-credit");
   assert.equal(464 - 455, 9);

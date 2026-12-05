@@ -309,6 +309,7 @@ announcement returned HTTP 403 to direct requests. It is explicitly a short veri
 | [p4-ne-nj-eitc](p4-ne-nj-eitc.txt) | Official Site of The State of New Jersey | https://www.nj.gov/treasury/taxation/eitc/eitcinfo.shtml | 2026-12-02 | `b8e7066fccd3c9c4197b60d59ddd0c8a1edf29b43113c1b295d85a710457ca1e` |
 | [p4-ne-nj-exemptions](p4-ne-nj-exemptions.txt) | Official Site of The State of New Jersey | https://www.nj.gov/treasury/taxation/njit2.shtml | 2026-12-02 | `36363f7f95f7e93ee995d548458a794f76414af1da043d2dd4ff82bc6a2a546a` |
 | [p4-ne-nj-resident-2025](p4-ne-nj-resident-2025.txt) | 2025 NJ-1040 Instructions | https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf | 2026-12-02 | `fe7977419b70d0c3dcc392c328adc5f58f3b99937e0d2f79aecf6ac368872c31` |
+| [p414-nj-property-election-law](p414-nj-property-election-law.txt) | N.J.S.A. 54A:3A-20 — Property-tax credit election (P.L. 1996, c. 60, § 6) | https://pub.njleg.state.nj.us/Bills/9697/PL96/60_.PDF | 2026-12-04 | `2d48b7d549116ca2f74eea79149888ff25d94e62469a5b58535bd85b218e952e` |
 
 ## Northeast batch 2 — RI
 

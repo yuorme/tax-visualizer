@@ -163,8 +163,10 @@ repealed I&D rate, property relief cap and ACS owner rate.
 
 Massachusetts, New Jersey and Rhode Island use the same collector commit
 `d6f9e0bbd0a8decc6c670a737664cc1d5de655f5`. The [batch 2 manifest][pins-2] pins all 80 imports, including
-three columns, twelve derivation packets and 65 state and shared extracts. The exact reviewed-change list
-is empty. The [reference blocks][references-2] retain the collector's reference rows and add transcribed
+three columns, twelve derivation packets and 65 state and shared extracts. The #599 review changed the
+New Jersey column's child-credit evidence. P.L. 2026, c. 26 publishes the age limit, $80,000 cap and
+all five band ceilings. The manifest records the collector and production hashes for that column.
+The [reference blocks][references-2] retain the collector's reference rows and add transcribed
 publisher brackets, credit bands and worked table entries. All four packets per state replay against
 production. The region registry reuses existing source IDs and the frozen P6 fixture source registries
 already cover their inputs.
@@ -299,15 +301,18 @@ household column, and the TDI/TCI wage cap.
   income, subsidy, assessment and water/sewer facts. Its $1,000 worked calculation is outside production.
   Draft/form carry-forwards and the estimated cash-charity interpretation remain open.
   [MA Form 1 table][ma-table] · [IRS residence definition][ma-residence] · [MA Schedule CB][ma-senior]
-- **NJ Worksheet H.** The 2025 worksheet comparison uses income tax before other credits. For a
-  $33,000 head of household with one newborn, $2,500 exemptions and $2,780 qualifying rent, the $500 rent
-  equivalent lowers taxable income from $30,500 to $30,000. The resident table gives $464 and $455,
-  so the $9 savings selects the $50 credit. Applying the 2026 $1,000 child credit leaves −$586
-  before shared EITC and ANCHOR. The engine minimizes the return after credits and picks the deduction
-  with a $1,250 child credit and $455 schedule tax, leaving −$795 on the same basis. The $209 difference
-  is pinned. Confirm line 8 in the final 2026 instructions. Production also approximates the below-$100,000
-  resident tax table with estimated brackets. The supplement retains the 2025 table cutoff and the
-  property-credit filing gates. [NJ resident Worksheet H and table][nj-worksheet] · [NJ child credit law][nj-child]
+- **NJ property-tax election.** N.J.S.A. 54A:3A-20(a) permits eligible residents to elect the credit in place
+  of the deduction. For a $33,000 head of household with a newborn, $2,500 of exemptions and $2,780 of
+  qualifying rent, the $500 rent equivalent reduces taxable income from $30,500 to $30,000. The 2025
+  Worksheet H compares $464 of table tax with $455 before other credits and points to the $50 credit.
+  That election produces −$586 after the $1,000 child credit. The 2026 child credit depends on NJ taxable
+  income, so the legal deduction raises it to $1,250 and produces −$795 on the same basis, before shared
+  EITC and ANCHOR. The engine correctly selects the deduction, which is $209 better. The test pins both
+  results. [N.J.S.A. 54A:3A-20(a)][nj-property-election] · [NJ resident Worksheet H][nj-worksheet] ·
+  [NJ child credit law][nj-child]
+- **NJ resident tax table.** Production uses estimated brackets below the $100,000 resident-table cutoff.
+  The supplement retains the 2025 table cutoff and the property-credit filing gates.
+  [NJ resident tax table][nj-worksheet]
 - **NJ program timing and eligibility.** ANCHOR uses current household facts as an estimated stand-in for
   the prior claim year, including tenure and income. For example, a wage-only owner with current $150,000
   income and prior $250,001 income receives $1,500 in production and zero under the prior-year rules.
@@ -338,6 +343,7 @@ household column, and the TDI/TCI wage cap.
 [ma-residence]: ../sources/p6c-ne-r1-irs-residence.txt
 [nj-schedules]: ../sources/p4-ne-nj-estimated-2026.txt
 [nj-worksheet]: ../sources/p4-ne-nj-resident-2025.txt
+[nj-property-election]: ../sources/p414-nj-property-election-law.txt
 [nj-wages]: ../sources/p4-ne-nj-cafeteria.txt
 [nj-payroll]: ../sources/p4-ne-nj-ui-2026.txt
 [nj-anchor]: ../sources/p4-ne-fix-nj-anchor.txt
