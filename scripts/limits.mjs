@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { canProbeClaude, claudeLimitsPath, claudeWindowKeys, refreshClaudeLimits } from "./refresh-limits.mjs";
 
 const home = process.env.TAX_LIMITS_HOME ?? homedir();
 const minuteMs = 60_000;
@@ -29,7 +30,7 @@ function timestampAge(timestamp, now) {
 }
 
 export function claudeLimits() {
-  const data = readJson(join(home, ".claude/rate-limits.json"));
+  const data = readJson(claudeLimitsPath);
   const now = Date.now();
   const updatedAge = timestampAge(data?.updated, now);
   // The status line can rewrite an old reading without a new API response.
@@ -47,7 +48,7 @@ export function claudeLimits() {
     updated_age_minutes: updatedAge === null ? null : Math.floor(updatedAge / minuteMs),
     unknown_reasons: {},
   };
-  for (const key of ["five_hour", "seven_day"]) {
+  for (const key of claudeWindowKeys) {
     const window = data?.[key];
     const age = timestampAge(window?.source_at, now);
     const usage = windowUsage(window?.used_percentage, window?.resets_at);
@@ -116,8 +117,7 @@ export function displayWindow(w, reason) {
   return `${w.used_percentage}% (resets ${new Date(w.resets_at * 1000).toISOString()})`;
 }
 
-export async function printLimits(json = false) {
-  const claude = claudeLimits();
+export async function printLimits(json = false, claude = claudeLimits()) {
   const weekly = await codexWeekly();
   const models = newestModels();
   if (json) {
@@ -129,9 +129,24 @@ export async function printLimits(json = false) {
       `Claude seven-day: ${displayWindow(claude.seven_day, claude.unknown_reasons.seven_day)}`,
   );
   if (claude.updated_age_minutes !== null) console.log(`Claude status: updated ${claude.updated_age_minutes} min ago`);
+  if (claude.refresh_error) console.log(`Claude refresh: ${claude.refresh_error}`);
   console.log(
     `Codex weekly: ${displayWindow(weekly)}\nCodex models: Sol ${models.sol ?? "unknown"}, Astra ${models.astra ?? "unknown"}`,
   );
 }
 
-if (import.meta.main) await printLimits(process.argv.includes("--json"));
+if (import.meta.main) {
+  let claude = claudeLimits();
+  if (canProbeClaude() && (process.argv.includes("--refresh") || claudeWindowKeys.some(key => !claude[key]))) {
+    const reason = await refreshClaudeLimits();
+    claude = claudeLimits();
+    if (reason) {
+      const unknown = Object.keys(claude.unknown_reasons);
+      if (!unknown.length) claude.refresh_error = reason;
+      for (const key of unknown) {
+        claude.unknown_reasons[key] += `. ${reason}`;
+      }
+    }
+  }
+  await printLimits(process.argv.includes("--json"), claude);
+}
