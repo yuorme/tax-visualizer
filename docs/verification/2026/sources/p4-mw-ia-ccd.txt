@@ -1,0 +1,355 @@
+Title: ia-ccd
+URL: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2425_w_1a_073025.zip
+Fetched: 2026-12-02
+SHA-256 of the original: 2745169e4bc7cd53adff179830c3d4b9bb035ac79580ecea01ef389a161936a9
+Extraction: Official 2024-25 CCD LEA directory, all Iowa identifying rows, unmodified fields. State code contains county ordinal and four-digit district code.
+
+LEAID,ST_LEAID,LEA_NAME,SY_STATUS_TEXT,UPDATED_STATUS_TEXT
+1900006,IA-334774 000,North Fayette Valley Comm School District,Open,Open
+1900009,IA-501332 000,Colfax-Mingo Comm School District,Open,Open
+1900015,IA-725994 000,Sibley-Ocheyedan Comm School District,Open,Open
+1900021,IA-304890 000,Okoboji Comm School District,Open,Open
+1900022,IA-076536 000,Union Comm School District,Open,Open
+1900023,IA-116035 000,Sioux Central Comm School District,Open,Open
+1900024,IA-136091 000,South Central Calhoun Comm School District,Open,Open
+1900025,IA-395121 000,Panorama Comm School District,Open,Open
+1900026,IA-716099 000,South O'Brien  Comm School District,Open,Open
+1900027,IA-785510 000,Riverside Comm School District,Open,Open
+1900031,IA-110072 000,Albert City-Truesdale Comm School District,Open,Open
+1900032,IA-420108 000,Alden Comm School District,Open,Open
+1900040,IA-641968 000,East Marshall Comm School District,Open,Open
+1900060,IA-862682 000,GMG Comm School District,Open,Open
+1900488,IA-428100 000,Choice Charter Schools,Open,Open
+1903060,IA-420009 000,AGWSR Comm School District,Open,Open
+1903090,IA-390018 000,Adair-Casey Comm School District,Open,Open
+1903150,IA-250027 000,Adel DeSoto Minburn Comm School District,Open,Open
+1903220,IA-750063 000,Akron Westfield Comm School District,Open,Open
+1903270,IA-680081 000,Albia Comm School District,Open,Open
+1903300,IA-570099 000,Alburnett Comm School District,Open,Open
+1903360,IA-550126 000,Algona Comm School District,Open,Open
+1903390,IA-030135 000,Allamakee Comm School District,Open,Open
+1903450,IA-120153 000,North Butler Comm School District,Open,Open
+1903480,IA-110171 000,Alta-Aurelia Comm School District,Open,Open
+1903540,IA-850225 000,Ames Comm School District,Open,Open
+1903570,IA-530234 000,Anamosa Comm School District,Open,Open
+1903630,IA-490243 000,Andrew Comm School District,Open,Open
+1903690,IA-770261 000,Ankeny Comm School District,Open,Open
+1903750,IA-120279 000,Aplington-Parkersburg Comm School District,Open,Open
+1903780,IA-240355 000,Ar-We-Va Comm School District,Open,Open
+1903850,IA-320333 000,North Union Comm School District,Open,Open
+1903930,IA-150387 000,Atlantic Comm School District,Open,Open
+1903960,IA-050414 000,Audubon Comm School District,Open,Open
+1904080,IA-780441 000,AHSTW Comm School District,Open,Open
+1904200,IA-850472 000,Ballard Comm School District,Open,Open
+1904380,IA-500513 000,Baxter Comm School District,Open,Open
+1904440,IA-380540 000,BCLUW Comm School District,Open,Open
+1904560,IA-870549 000,Bedford Comm School District,Open,Open
+1904620,IA-060576 000,Belle Plaine Comm School District,Open,Open
+1904650,IA-490585 000,Bellevue Comm School District,Open,Open
+1904680,IA-990594 000,Belmond-Klemme Comm School District,Open,Open
+1904740,IA-160603 000,Bennett Comm School District,Open,Open
+1904830,IA-060609 000,Benton Comm School District,Open,Open
+1904860,IA-820621 000,Bettendorf Comm School District,Open,Open
+1904950,IA-900657 000,Eddyville-Blakesburg- Fremont CSD,Open,Open
+1905070,IA-770720 000,Bondurant-Farrar Comm School District,Open,Open
+1905130,IA-080729 000,Boone Comm School District,Open,Open
+1905190,IA-840747 000,Boyden-Hull Comm School District,Open,Open
+1905430,IA-410819 000,West Hancock Comm School District,Open,Open
+1905490,IA-790846 000,Brooklyn-Guernsey-Malcom Comm School District,Open,Open
+1905750,IA-950873 000,North Iowa Comm School District,Open,Open
+1905790,IA-290882 000,Burlington Comm School District,Open,Open
+1905940,IA-150914 000,CAM Comm School District,Open,Open
+1905970,IA-350916 000,CAL Comm School District,Open,Open
+1906000,IA-230918 000,Calamus-Wheatland Comm School District,Open,Open
+1906060,IA-230936 000,Camanche Comm School District,Open,Open
+1906240,IA-900977 000,Cardinal Comm School District,Open,Open
+1906270,IA-910981 000,Carlisle Comm School District,Open,Open
+1906330,IA-140999 000,Carroll Comm School District,Open,Open
+1906510,IA-071044 000,Cedar Falls Comm School District,Open,Open
+1906540,IA-571053 000,Cedar Rapids Comm School District,Open,Open
+1906660,IA-571062 000,Center Point-Urbana Comm School District,Open,Open
+1906750,IA-041071 000,Centerville Comm School District,Open,Open
+1906780,IA-571089 000,Central City Comm School District,Open,Open
+1906810,IA-231082 000,Central DeWitt School District,Open,Open
+1906840,IA-221080 000,Central Comm School District,Open,Open
+1906900,IA-271093 000,Central Decatur Comm School District,Open,Open
+1906930,IA-561079 000,Central Lee Comm School District,Open,Open
+1906960,IA-601095 000,Central Lyon Comm School District,Open,Open
+1907050,IA-591107 000,Chariton Comm School District,Open,Open
+1907080,IA-341116 000,Charles City Comm School District,Open,Open
+1907110,IA-241134 000,Charter Oak-Ute Comm School District,Open,Open
+1907170,IA-181152 000,Cherokee Comm School District,Open,Open
+1907350,IA-731197 000,Clarinda Comm School District,Open,Open
+1907380,IA-991206 000,Clarion-Goldfield-Dows Comm School District,Open,Open
+1907410,IA-201211 000,Clarke Comm School District,Open,Open
+1907440,IA-121215 000,Clarksville Comm School District,Open,Open
+1907470,IA-211218 000,Clay Central-Everly Comm School District,Open,Open
+1907590,IA-521221 000,Clear Creek Amana Comm School District,Open,Open
+1907620,IA-171233 000,Clear Lake Comm School District,Open,Open
+1907710,IA-231278 000,Clinton Comm School District,Open,Open
+1907860,IA-571337 000,College Comm School District,Open,Open
+1907900,IA-851350 000,Collins-Maxwell Comm School District,Open,Open
+1907920,IA-851359 000,Colo-NESCO  Comm School District,Open,Open
+1907980,IA-581368 000,Columbus Comm School District,Open,Open
+1908070,IA-141413 000,Coon Rapids-Bayard Comm School District,Open,Open
+1908130,IA-021431 000,Corning Comm School District,Open,Open
+1908220,IA-781476 000,Council Bluffs Comm School District,Open,Open
+1908310,IA-881503 000,Creston Comm School District,Open,Open
+1908520,IA-251576 000,Dallas Center-Grimes Comm School District,Open,Open
+1908550,IA-291602 000,Danville  Comm School District,Open,Open
+1908580,IA-821611 000,Davenport Comm School District,Open,Open
+1908610,IA-261619 000,Davis County Comm School District,Open,Open
+1908730,IA-961638 000,Decorah Community School District,Open,Open
+1908880,IA-231675 000,Delwood Comm School District,Open,Open
+1908910,IA-241701 000,Denison Comm School District,Open,Open
+1908940,IA-091719 000,Denver Comm School District,Open,Open
+1908970,IA-771737 000,Des Moines Independent Comm School District,Open,Open
+1909060,IA-801782 000,Diagonal Comm School District,Open,Open
+1909120,IA-381791 000,Dike-New Hartford Comm School District,Open,Open
+1909480,IA-311863 000,Dubuque Comm School District,Open,Open
+1909540,IA-071908 000,Dunkerton Comm School District,Open,Open
+1909570,IA-431917 000,Boyer Valley Comm School District,Open,Open
+1909600,IA-161926 000,Durant Comm School District,Open,Open
+1909990,IA-991944 000,Eagle Grove Comm School District,Open,Open
+1910050,IA-611953 000,Earlham Comm School District,Open,Open
+1910110,IA-101963 000,East Buchanan Comm School District,Open,Open
+1910130,IA-491965 000,Easton Valley Comm School District,Open,Open
+1910340,IA-971975 000,River Valley Comm School District,Open,Open
+1910350,IA-881970 000,East Union Comm School District,Open,Open
+1910410,IA-031972 000,Eastern Allamakee Comm School District,Open,Open
+1910500,IA-221989 000,Edgewood-Colesburg Comm School District,Open,Open
+1910690,IA-422007 000,Eldora-New Providence Comm School District,Open,Open
+1910950,IA-742088 000,Emmetsburg Comm School District,Open,Open
+1910980,IA-482097 000,English Valleys Comm School District,Open,Open
+1911040,IA-732113 000,Essex Comm School District,Open,Open
+1911070,IA-322124 000,Estherville Lincoln Central Comm School District,Open,Open
+1911250,IA-832151 000,Exira-Elk Horn-Kimballton Comm School District,Open,Open
+1911340,IA-512169 000,Fairfield Comm School District,Open,Open
+1911790,IA-952295 000,Forest City Comm School District,Open,Open
+1911820,IA-942313 000,Fort Dodge Comm School District,Open,Open
+1911850,IA-562322 000,Fort Madison Comm School District,Open,Open
+1912120,IA-362369 000,Fremont-Mills Comm School District,Open,Open
+1912230,IA-472376 000,Galva-Holstein Comm School District,Open,Open
+1912330,IA-412403 000,Garner-Hayfield-Ventura Comm School District,Open,Open
+1912480,IA-602457 000,George-Little Rock Comm School District,Open,Open
+1912510,IA-852466 000,Gilbert Comm School District,Open,Open
+1912600,IA-462493 000,Gilmore City-Bradgate Comm School District,Open,Open
+1912660,IA-382502 000,Gladbrook-Reinbeck Comm School District,Open,Open
+1912690,IA-652511 000,Glenwood Comm School District,Open,Open
+1912750,IA-142520 000,Glidden-Ralston Comm School District,Open,Open
+1912810,IA-742556 000,Graettinger-Terril Comm School District,Open,Open
+1913110,IA-012673 000,Nodaway Valley Comm School District,Open,Open
+1913200,IA-792709 000,Grinnell-Newburg Comm School District,Open,Open
+1913230,IA-152718 000,Griswold Comm School District,Open,Open
+1913290,IA-382727 000,Grundy Center Comm School District,Open,Open
+1913320,IA-392754 000,Guthrie Center Comm School District,Open,Open
+1913350,IA-222763 000,Clayton Ridge Comm School District,Open,Open
+1913380,IA-482766 000,H-L-V Comm School District,Open,Open
+1913440,IA-362772 000,Hamburg Comm School District,Open,Open
+1913470,IA-352781 000,Hampton-Dumont Comm School District,Open,Open
+1913500,IA-832826 000,Harlan Comm School District,Open,Open
+1913660,IA-712862 000,Hartley-Melvin-Sanborn Comm School District,Open,Open
+1914010,IA-922977 000,Highland  Comm School District,Open,Open
+1914160,IA-752988 000,Hinton Comm School District,Open,Open
+1914280,IA-453029 000,Howard-Winneshiek Comm School District,Open,Open
+1914310,IA-423033 000,Hubbard-Radcliffe Comm School District,Open,Open
+1914340,IA-073042 000,Hudson Comm School District,Open,Open
+1914370,IA-463060 000,Humboldt Comm School District,Open,Open
+1914580,IA-103105 000,Independence Comm School District,Open,Open
+1914640,IA-913114 000,Indianola Comm School District,Open,Open
+1914670,IA-613119 000,Interstate 35 Comm School District,Open,Open
+1914700,IA-523141 000,Iowa City Comm School District,Open,Open
+1914730,IA-423150 000,Iowa Falls Comm School District,Open,Open
+1914850,IA-483154 000,Iowa Valley Comm School District,Open,Open
+1914880,IA-143168 000,IKM-Manning Comm School District,Open,Open
+1915180,IA-093186 000,Janesville Consolidated School District,Open,Open
+1915210,IA-373195 000,Greene County Comm School District,Open,Open
+1915330,IA-103204 000,Jesup Comm School District,Open,Open
+1915450,IA-773231 000,Johnston Comm School District,Open,Open
+1915630,IA-563312 000,Keokuk Comm School District,Open,Open
+1915660,IA-543330 000,Keota Comm School District,Open,Open
+1915750,IA-753348 000,Kingsley-Pierson Comm School District,Open,Open
+1915840,IA-633375 000,Knoxville Comm School District,Open,Open
+1916110,IA-953420 000,Lake Mills Comm School District,Open,Open
+1916140,IA-302846 000,Harris-Lake Park Comm School District,Open,Open
+1916320,IA-273465 000,Lamoni Comm School District,Open,Open
+1916420,IA-763537 000,Laurens-Marathon Comm School District,Open,Open
+1916440,IA-973555 000,Lawton-Bronson Comm School District,Open,Open
+1916530,IA-753600 000,Le Mars Comm School District,Open,Open
+1916620,IA-873609 000,Lenox Comm School District,Open,Open
+1916680,IA-783645 000,Lewis Central Comm School District,Open,Open
+1917100,IA-163691 000,North Cedar Comm School District,Open,Open
+1917220,IA-573715 000,Linn-Mar Comm School District,Open,Open
+1917250,IA-573744 000,Lisbon Comm School District,Open,Open
+1917460,IA-433798 000,Logan-Magnolia Comm School District,Open,Open
+1917550,IA-523816 000,Lone Tree Comm School District,Open,Open
+1917820,IA-583841 000,Louisa-Muscatine Comm School District,Open,Open
+1918030,IA-503906 000,Lynnville-Sully Comm School District,Open,Open
+1918120,IA-224419 000,MFL MarMac Comm School District,Open,Open
+1918180,IA-083942 000,Madrid Comm School District,Open,Open
+1918240,IA-653978 000,East Mills Comm School District,Open,Open
+1918330,IA-134023 000,Manson Northwest Webster Comm School District,Open,Open
+1918480,IA-674033 000,Maple Valley-Anthon Oto Comm School District,Open,Open
+1918510,IA-494041 000,Maquoketa Comm School District,Open,Open
+1918540,IA-284043 000,Maquoketa Valley Comm School District,Open,Open
+1918630,IA-184068 000,Marcus-Meriden-Cleghorn Comm School District,Open,Open
+1918690,IA-574086 000,Marion Independent School District,Open,Open
+1918720,IA-644104 000,Marshalltown Comm School District,Open,Open
+1918750,IA-914122 000,Martensdale-St Marys Comm School District,Open,Open
+1918780,IA-174131 000,Mason City Comm School District,Open,Open
+1918840,IA-844149 000,MOC-Floyd Valley Comm School District,Open,Open
+1918930,IA-294203 000,Mediapolis Comm School District,Open,Open
+1918960,IA-634212 000,Melcher-Dallas Comm School District,Open,Open
+1919140,IA-924271 000,Mid-Prairie Comm School District,Open,Open
+1919200,IA-534269 000,Midland Comm School District,Open,Open
+1919440,IA-434356 000,Missouri Valley Comm School District,Open,Open
+1919590,IA-794437 000,Montezuma Comm School District,Open,Open
+1919650,IA-534446 000,Monticello Comm School District,Open,Open
+1919710,IA-044491 000,Moravia Comm School District,Open,Open
+1919740,IA-934505 000,Mormon Trail Comm School District,Open,Open
+1919770,IA-584509 000,Morning Sun Comm School District,Open,Open
+1919800,IA-044518 000,Moulton-Udell Comm School District,Open,Open
+1919860,IA-804527 000,Mount Ayr Comm School District,Open,Open
+1919890,IA-444536 000,Mount Pleasant Comm School District,Open,Open
+1920040,IA-574554 000,Mount Vernon Comm School District,Open,Open
+1920100,IA-204572 000,Murray Comm School District,Open,Open
+1920130,IA-704581 000,Muscatine Comm School District,Open,Open
+1920190,IA-194599 000,Nashua-Plainfield Comm School District,Open,Open
+1920250,IA-854617 000,Nevada Comm School District,Open,Open
+1920340,IA-194662 000,New Hampton Comm School District,Open,Open
+1920460,IA-444689 000,New London Comm School District,Open,Open
+1920580,IA-114644 000,Newell-Fonda Comm School District,Open,Open
+1920610,IA-504725 000,Newton Comm School District,Open,Open
+1920760,IA-984772 000,Central Springs Comm School District,Open,Open
+1920820,IA-574777 000,North Linn Comm School District,Open,Open
+1920830,IA-554778 000,North Kossuth Comm School District,Open,Open
+1920850,IA-624776 000,North Mahaska Comm School District,Open,Open
+1920910,IA-774779 000,North Polk Comm School District,Open,Open
+1920940,IA-824784 000,North Scott Comm School District,Open,Open
+1921000,IA-864785 000,North Tama County Comm School District,Open,Open
+1921090,IA-234773 000,Northeast Comm School District,Open,Open
+1921210,IA-984788 000,Northwood-Kensett Comm School District,Open,Open
+1921240,IA-914797 000,Norwalk Comm School District,Open,Open
+1921600,IA-474860 000,Odebolt Arthur Battle Creek Ida Grove Comm School District,Open,Open
+1921630,IA-334869 000,Oelwein Comm School District,Open,Open
+1921660,IA-084878 000,Ogden Comm School District,Open,Open
+1921720,IA-534905 000,Olin Consolidated School District,Open,Open
+1921810,IA-014978 000,Orient-Macksburg Comm School District,Open,Open
+1921840,IA-664995 000,Osage Comm School District,Open,Open
+1921870,IA-625013 000,Oskaloosa Comm School District,Open,Open
+1922110,IA-905049 000,Ottumwa Comm School District,Open,Open
+1922380,IA-375139 000,Paton-Churdan Comm School District,Open,Open
+1922440,IA-515163 000,Pekin Comm School District,Open,Open
+1922470,IA-635166 000,Pella Comm School District,Open,Open
+1922530,IA-255184 000,Perry Comm School District,Open,Open
+1923110,IA-825250 000,Pleasant Valley Comm School District,Open,Open
+1923160,IA-635256 000,Pleasantville Comm School District,Open,Open
+1923190,IA-765283 000,Pocahontas Area Comm School District,Open,Open
+1923340,IA-035310 000,Postville Comm School District,Open,Open
+1924000,IA-695463 000,Red Oak Comm School District,Open,Open
+1924120,IA-755486 000,Remsen-Union Comm School District,Open,Open
+1924150,IA-455508 000,Riceville Comm School District,Open,Open
+1924660,IA-845607 000,Rock Valley Comm School District,Open,Open
+1924870,IA-855643 000,Roland-Story Comm School District,Open,Open
+1924960,IA-345697 000,Rudd-Rockford-Marble Rk Comm School District,Open,Open
+1925050,IA-745724 000,Ruthven-Ayrshire Comm School District,Open,Open
+1925200,IA-665751 000,St Ansgar Comm School District,Open,Open
+1925320,IA-775805 000,Saydel Comm School District,Open,Open
+1925380,IA-815823 000,Schaller-Crestland Comm School District,Open,Open
+1925410,IA-245832 000,Schleswig Comm School District,Open,Open
+1925590,IA-975877 000,Sergeant Bluff-Luton Comm School District,Open,Open
+1925620,IA-935895 000,Seymour Comm School District,Open,Open
+1925920,IA-175922 000,West Fork Comm School District,Open,Open
+1925980,IA-715949 000,Sheldon Comm School District,Open,Open
+1926070,IA-735976 000,Shenandoah Comm School District,Open,Open
+1926250,IA-366003 000,Sidney Comm School District,Open,Open
+1926280,IA-546012 000,Sigourney Comm School District,Open,Open
+1926370,IA-846030 000,Sioux Center Comm School District,Open,Open
+1926400,IA-976039 000,Sioux City Comm School District,Open,Open
+1926580,IA-526093 000,Solon Comm School District,Open,Open
+1926640,IA-406095 000,South Hamilton Comm School District,Open,Open
+1926670,IA-736097 000,South Page Comm School District,Open,Open
+1926730,IA-866098 000,South Tama County,Open,Open
+1926790,IA-966100 000,South Winneshiek Comm School District,Open,Open
+1926820,IA-776101 000,Southeast Polk Comm School District,Open,Open
+1926850,IA-916094 000,Southeast Warren Comm School District,Open,Open
+1926910,IA-216102 000,Spencer Comm School District,Open,Open
+1927000,IA-306120 000,Spirit Lake Comm School District,Open,Open
+1927060,IA-576138 000,Springville Comm School District,Open,Open
+1927240,IA-696165 000,Stanton Comm School District,Open,Open
+1927270,IA-336175 000,Starmont Comm School District,Open,Open
+1927390,IA-116219 000,Storm Lake Comm School District,Open,Open
+1927480,IA-406246 000,Stratford Comm School District,Open,Open
+1927500,IA-396264 000,West Central Valley Comm School District,Open,Open
+1927600,IA-096273 000,Sumner-Fredericksburg Comm School District,Open,Open
+1927870,IA-166408 000,Tipton Comm School District,Open,Open
+1927960,IA-786453 000,Treynor Comm School District,Open,Open
+1927990,IA-786460 000,Tri-Center Comm School District,Open,Open
+1928020,IA-546462 000,Tri-County Comm School District,Open,Open
+1928050,IA-096471 000,Tripoli Comm School District,Open,Open
+1928110,IA-966509 000,Turkey Valley Comm School District,Open,Open
+1928170,IA-636512 000,Twin Cedars Comm School District,Open,Open
+1928200,IA-466516 000,Twin Rivers Comm School District,Open,Open
+1928230,IA-786534 000,Underwood Comm School District,Open,Open
+1928560,IA-086561 000,United Comm School District,Open,Open
+1928680,IA-776579 000,Urbandale Comm School District,Open,Open
+1928980,IA-896592 000,Van Buren County Comm School District,Open,Open
+1929010,IA-256615 000,Van Meter Comm School District,Open,Open
+1929280,IA-696651 000,Villisca Comm School District,Open,Open
+1929310,IA-066660 000,Vinton-Shellsburg Comm School District,Open,Open
+1929490,IA-446700 000,WACO Comm School District,Open,Open
+1929580,IA-816741 000,East Sac County Comm School District,Open,Open
+1929730,IA-586759 000,Wapello Comm School District,Open,Open
+1929760,IA-096762 000,Wapsie Valley Comm School District,Open,Open
+1930240,IA-926768 000,Washington Comm School District,Open,Open
+1930480,IA-076795 000,Waterloo Comm School District,Open,Open
+1930510,IA-256822 000,Waukee Comm School District,Open,Open
+1930540,IA-096840 000,Waverly-Shell Rock Comm School District,Open,Open
+1930560,IA-936854 000,Wayne Comm School District,Open,Open
+1930630,IA-406867 000,Webster City Comm School District,Open,Open
+1930720,IA-746921 000,West Bend-Mallard Comm School District,Open,Open
+1930750,IA-166930 000,West Branch Comm School District,Open,Open
+1930780,IA-296937 000,West Burlington Ind School District,Open,Open
+1930870,IA-336943 000,West Central Comm School District,Open,Open
+1930900,IA-286950 000,West Delaware County Comm School District,Open,Open
+1930930,IA-776957 000,West Des Moines Comm School District,Open,Open
+1930960,IA-436969 000,West Harrison Comm School District,Open,Open
+1930990,IA-706975 000,West Liberty Comm School District,Open,Open
+1931020,IA-606983 000,West Lyon Comm School District,Open,Open
+1931080,IA-646985 000,West Marshall Comm School District,Open,Open
+1931110,IA-676987 000,West Monona Comm School District,Open,Open
+1931290,IA-846990 000,West Sioux Comm School District,Open,Open
+1931350,IA-316961 000,Western Dubuque Comm School District,Open,Open
+1931470,IA-976992 000,Westwood Comm School District,Open,Open
+1931620,IA-677002 000,Whiting Comm School District,Open,Open
+1931680,IA-487029 000,Williamsburg Comm School District,Open,Open
+1931800,IA-707038 000,Wilton Comm School District,Open,Open
+1931830,IA-447047 000,Winfield-Mt Union Comm School District,Open,Open
+1931860,IA-617056 000,Winterset Comm School District,Open,Open
+1931920,IA-437092 000,Woodbine Comm School District,Open,Open
+1931950,IA-977098 000,Woodbury Central Comm School District,Open,Open
+1932010,IA-257110 000,Woodward-Granger Comm School District,Open,Open
+1999001,IA-229201 000,Keystone AEA,Open,Open
+1999005,IA-769205 000,Prairie Lakes AEA,Open,Open
+1999007,IA-079207 000,Central Rivers AEA,Open,Open
+1999009,IA-829209 000,Mississippi Bend AEA,Open,Open
+1999010,IA-579210 000,Grant Wood AEA,Open,Open
+1999011,IA-779211 000,Heartland Area Education Agency,Open,Open
+1999012,IA-979212 000,Northwest AEA,Open,Open
+1999013,IA-789213 000,AEA 13 Green Hills AEA,Open,Open
+1999015,IA-909215 000,Great Prairie AEA,Open,Open
+1999017,IA-505160 000,PCM Comm School District,Open,Open
+1999019,IA-946096 000,Southeast Valley Community School District,Open,Open
+1999020,IA-778200 000,Charter Organization: Concept Schools,Open,Open
+1999021,IA-578300 000,Charter Organization: Empowering Youths of Iowa,New,New
+1999022,IA-778400 000,Charter Organization: Oakmont Education,New,New
+1999026,IA-778600 000,Opportunity Ed_Cedar Rapids,Future,Future
+1999027,IA-181152 611,Cherokee Mental Health Institute,Open,Open
+1999028,IA-771737 601,Department of Corrections,Open,Open
+1999029,IA-422007 601,State Training School,Open,Open
+1999030,IA-103105 611,Independence Mental Health Institute,Open,Open
+1999031,IA-523141 603,Educational Services Department of Rehabilitation,Open,Open
+1999032,IA-783645 610,Iowa School for the Deaf,Open,Open
+1999033,IA-828225 000,Horizon Science Academy Davenport,Future,Future
+1999035,IA-778625 000,Opportunity Ed_Des Moines,Future,Future
+

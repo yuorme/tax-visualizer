@@ -1,0 +1,172 @@
+{
+  "commit": "efff0289f6e0ef995427ae7349f2783f4ba0cbca",
+  "jurisdictions": [
+    "IA"
+  ],
+  "files": [
+    {
+      "path": "data/us/2026/midwest/IA.yaml",
+      "sha256": "55765e37f31dabbf84253e3b4e7e7f6c2b85423e5bece9a9aacc69d3f8fed91b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",
+      "sha256": "6c7b2480d62a50c6c08ec2235ee2265e7ac53d0a9a53eee16e691c2cb3efdb43"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-county-2025.txt",
+      "sha256": "c89fbc7c4f9de88df643a8bb885ef29a0641374a03e255cf587f8e74080d914f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-eia-2026-1.txt",
+      "sha256": "d232ecbe60e35392196850da0075bd9f7031a6d25eba1eb9c44bea6a56c20851"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-eia-2026-2.txt",
+      "sha256": "67d569c3d4bc03d9f09b651c0375a54f462eda01efad055f377509b39171b655"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-drivers-2024.txt",
+      "sha256": "0d838308bebe5ed2ac2560a22152e13c651aeaef6cf3651f3a3396d264372150"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-vm2-2024.txt",
+      "sha256": "f7f4aa5f63bf3c271c6831176d1d54d61304598c1e778bb4478c2a001d4587bc"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-vm4-2024.txt",
+      "sha256": "067713113859bb3b7d7f93d1ac0d6b93c4bd707fbbedebdb048eb4a979d0608c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-alternate.txt",
+      "sha256": "2ce57ea1c8d8a686a5a145791838e62c9fcbe7b097b359921edb11ccdc8590f0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-block-sums.txt",
+      "sha256": "b0c90b92f623c9c8a9af67ab675577747faa45890ae97b121c04ef58707fa829"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-book.txt",
+      "sha256": "a80f774f51a3697c60b861917d97d695199829612e0a6b07436b0ee185e39c65"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-ccd.txt",
+      "sha256": "584c48d015d43d14928ee0f93af6a2fc5c13fc6355edf12a50f0b68eb80d40df"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-census-layout.txt",
+      "sha256": "74cbdae30397a5ee3278bffbb87a2c85d3901fd7da35f01727d1ae7ea4f92321"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-credit-law.txt",
+      "sha256": "54f0b085d8899f7849957d267d484811d78daaf1c8884d444f834fe2e614ce35"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-local-columns.txt",
+      "sha256": "8955c1620400328f0fb3030fe4b24feb980c61cde2bab6a1ff16a31b4759647a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-local-instructions.txt",
+      "sha256": "085ac7fb57ef94c503251a7ea5557868e3e7cff67bbaa14966f89cb8c205a2c7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-local.txt",
+      "sha256": "49e6bb93fbb186ea8974611a14fc0fa4c096d9cc00057b9e0665a2669bc9e80a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-mergers.txt",
+      "sha256": "aa015a22d85859a2bc3dbbd520d8297089b8255e10436174472ee63f968a634e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-rate.txt",
+      "sha256": "a80b49eee7d1bc31e973df0e835be1c4166d62df02a0c24bc56eeb73ec5626b0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-reduction.txt",
+      "sha256": "e3a807d9a25d1e91dc7205af4cf46db56d58e353b0c5b1cdcd4b980ce319f23d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-sales.txt",
+      "sha256": "93ddc99b9289a94f2c4236dd3b843ab50099bbf7f73a831a99f7ed60eeb3141c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ia-withholding.txt",
+      "sha256": "7bd5ed581f5b3ef531bab3c78242dafa7fe157f271af41811606c7f77b094f0f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-irs-2025.txt",
+      "sha256": "183dbdf74d6a45064e2bc3c761fc997903877d2b2ac92dc36e228c586bca3bd7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-irs-2026-deductions.txt",
+      "sha256": "c98666d491bc04509ddfeb40c0b87618d00c9ec94105ab3202f0735d32c058b1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-leave-inventory.txt",
+      "sha256": "fecbcbc280c855b944b29e40ce0d14b4cfb455284930cf888cd845534e20c26d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-place-2025.txt",
+      "sha256": "fdbe7a3576ed38949206df02cfbf0e3865dfa2ceaf0259f600d6593e6b2479e0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ia-adoption-law.txt",
+      "sha256": "0f252a0492520a4f8c7a07fd9c1ee931020732e6ec73b3f869e048b345fb6469"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ia-boundary-crosswalk.txt",
+      "sha256": "8ed2879911dd0863ff1bf5336b5fe5fe9c07e8e689fc292f91d506db45067812"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ia-care-law.txt",
+      "sha256": "fc74d90996edf4b780377e8f67af846b6a58fa7021aba533b0a232f63ea92930"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ia-certified-schools.txt",
+      "sha256": "60ada9a4e8065343fedffc9f11efb05a2ecd5f70efa774a2a8008252faddb144"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ia-deferred-law.txt",
+      "sha256": "54f0b085d8899f7849957d267d484811d78daaf1c8884d444f834fe2e614ce35"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ia-health-law.txt",
+      "sha256": "ac8303452446fb8a28275cb1eeb21f0b6f274e8945687b4975b1b1731f5dbc28"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ia-school-law.txt",
+      "sha256": "f905055c6e79d5c6603d2cfd6afb16255f44682517020a742660a88419422f0c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-sales-2026.txt",
+      "sha256": "5565b8033abebd8cd56fd79ac53e33d0f82d984bee0096d669b18ba1586363d4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ui-2026.txt",
+      "sha256": "cfafad4d9162967f5c00e6b1e1301f5ff8ee409854424106778c8f56f18e9af8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ui-financing.txt",
+      "sha256": "e6855a15d1b4c131255dc7c4f2212e65841b6af24206afeb62c7d50a043ebebd"
+    },
+    {
+      "path": "tests/us/p4-mw/ia-certified-rates.json",
+      "sha256": "e82c262188e368483ae0a34450d24cbae1677ed6d97bef3c901dcd02584ccebd"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/IA-driving.json",
+      "sha256": "920f1b5547c2ed6fe5e73d31d83af70ee063520c068406f0b085ce3c5c0a5343"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/IA-housing.json",
+      "sha256": "6f42c779a09f44913f564e8e50f408bb5e999bdc6b43c3bfb7b30de202f7d197"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/IA-irs-spending.json",
+      "sha256": "7d2507c74f64d1aa23533cdbf1f04a65ea40be700a89b4f4b58c2f1c14f3153b"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/IA-local-income.json.fixture",
+      "sha256": "a56a20bb03b1c9523fcd533ed05434e13c3898c2d7bca03b984c85cc81296a35"
+    }
+  ]
+}

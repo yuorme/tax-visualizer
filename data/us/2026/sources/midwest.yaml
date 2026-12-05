@@ -314,3 +314,172 @@ p414-sd-property-2027:
   vintage: "2026"
   retrievedOn: 2026-12-04
   publicationStatus: final
+
+p4-mw-county-2025:
+  label: county-2025
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-alternate:
+  label: Iowa Alternate Tax Worksheet (41145)
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4386/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-block-sums:
+  label: ia-block-sums
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Iowa/ia2020.pl.zip
+  vintage: "2020"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-book:
+  label: 2025 Expanded Instructions
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4435/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-ccd:
+  label: ia-ccd
+  publisher: National Center for Education Statistics
+  url: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2425_w_1a_073025.zip
+  vintage: 2024-25
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-census-layout:
+  label: 2020 Census State Redistricting Data (Public Law 94-171) Summary File
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/complete-tech-docs/summary-file/2020Census_PL94_171Redistricting_StatesTechDoc_English.pdf
+  vintage: "2021"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-credit-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-local:
+  label: Iowa Surtax Rates, 41-027
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4382/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-local-columns:
+  label: ia-local-columns
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4382/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-local-instructions:
+  label: "Line 19: School District Surtax / Emergency Medical Services Tax"
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/school-district-surtaxemergency
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-mergers:
+  label: IowaSchoolDistricts2023_2024 (FeatureServer)
+  publisher: Iowa Department of Education
+  url: https://services.arcgis.com/vPD5PVLI6sfkZ5E4/ArcGIS/rest/services/IowaSchoolDistricts2023_2024/FeatureServer
+  vintage: 2023-24
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-rate:
+  label: IDR Announces 2026 Individual Income Tax and Interest Rates
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-reduction:
+  label: Iowa Income Tax Reduction Worksheet, 41146
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4387/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-sales:
+  label: Sales & Use Tax Guide
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/sales-use-tax-guide
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-withholding:
+  label: "1"
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/53/download?inline=
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-irs-2026-deductions:
+  label: Instructions for Form 1040-C (01/2026)
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040c
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-place-2025:
+  label: place-2025
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-adoption-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12A
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12A.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-boundary-crosswalk:
+  label: Iowa DOE 2026-2027 Orient-Macksburg successor crosswalk
+  publisher: Iowa Department of Education; U.S. Census Bureau
+  url: https://services.arcgis.com/vPD5PVLI6sfkZ5E4/ArcGIS/rest/services/IowaSchoolDistricts2026_2027/FeatureServer/0/query?f=json&where=1%3D1&geometry=-94.7%2C40.95%2C-94.1%2C41.5&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SchoolDistName%2CDOM_ID%2CUNIFIED&outSR=4326&returnGeometry=true&geometryPrecision=7
+  vintage: 2026-27; 2020
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-care-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12C
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12C.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-certified-schools:
+  label: FY 2027 certified Aid and Levy, Tax Certification, and Program Summary
+  publisher: Iowa Department of Management
+  url: https://drive.google.com/uc?id=1aFioW964sv0Cqub75nFYFCpCprpO4XDZ&export=download
+  vintage: 2026; FY2027
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-deferred-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-health-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.7
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.7.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-school-law:
+  label: 1 FINANCING SCHOOL PROGRAMS, §257.21
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/257.21.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
