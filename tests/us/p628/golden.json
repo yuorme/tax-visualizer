@@ -25,6 +25,14 @@
     { "agi": 50000, "expenses": [4000], "spouseWages": 1000, "award": 200 },
     { "agi": 50000, "expenses": [4000], "spouseWages": 0, "deemedLimit": 1500, "award": 300 }
   ],
+  "careChart": [
+    { "wages": [43000], "deferral": 0, "ages": [2, 14], "expenses": [4000], "award": 630 },
+    { "wages": [42999], "deferral": 2999, "ages": [2], "expenses": [3000], "award": 660 },
+    { "wages": [43000.49], "deferral": 1000.49, "ages": [2, 3], "expenses": [3000, 3000], "award": 1260 },
+    { "wages": [43000.5], "deferral": 1000.5, "ages": [2, 3], "expenses": [3000, 3000], "award": 1200 },
+    { "wages": [45000], "deferral": 5000, "ages": [2, 14], "expenses": [3000], "award": 600 },
+    { "wages": [24000, 24000], "deferral": 6000, "ages": [2, 3], "expenses": [3000, 3000], "award": 1200 }
+  ],
   "descendant": {
     "grandchild": { "forgiveness": 491, "working": 443, "net": -443 },
     "other-descendant": { "forgiveness": 0, "working": 443, "net": 48 }

@@ -60,7 +60,7 @@ test("Northeast batch 4 pins every PA collector import and the exact reviewed-ch
   assert.deepEqual(changed, [
     [
       "data/us/2026/northeast/PA.yaml",
-      "2026 PTRR schedule and eligibility, Schedule SP qualifying relationships and Schedule DC eligibility and activation",
+      "2026 PTRR schedule and eligibility, Schedule SP qualifying relationships and Schedule DC eligibility and chart cap",
     ],
   ]);
   for (const kind of packetKinds) assert.ok(paths.has(`tests/us/p4-ne/packets/PA-${kind}.json`));
@@ -355,13 +355,22 @@ test("PA-1000 publishes four income bands and the supplement cap", () => {
   checkRebateBands();
 });
 
-test("PA Schedule DC retains the frozen 2022 percentages", () => {
+test("PA Schedule DC retains the frozen 2022 percentages and carries forward the 2025 credit chart", () => {
   checkSources("p4-ne-fix-pa-care", "p4-ne-r2-pa-care-conformity", "p4-ne-r2-irs-care-percentages-2022");
   const parameters = params(column(home, data).incomeTax.credits, "pa-child-dependent-care");
   assert.equal(parameters["use-current-year-federal-credit"], false);
   assert.equal(amount(parameters["federal-percentage-reference-year"]), 2022);
   assert.equal(amount(parameters["federal-maximum-applicable-percent"]), 35);
   assert.equal(amount(parameters["federal-minimum-applicable-percent"]), 20);
+  assert.equal(amount(parameters["chart-income-through"]), 43000);
+  assert.deepEqual(
+    ["one", "two-plus"].map(n => amount(parameters[`chart-cap-through-${n}`])),
+    [1050, 2100],
+  );
+  assert.deepEqual(
+    ["one", "two-plus"].map(n => amount(parameters[`chart-cap-over-${n}`])),
+    [600, 1200],
+  );
 });
 
 test("PA applies the estimated 6.34% combined sales rate and the full $0.587 gasoline charge", () => {

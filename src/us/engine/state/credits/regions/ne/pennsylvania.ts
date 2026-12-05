@@ -72,7 +72,7 @@ export const pennsylvaniaCredits: CreditRegistry = {
       return { amount: Math.min(payment, decimalSum(base, supplement)) };
     },
   },
-  "pa-child-dependent-care": {
+  "pa-schedule-dc": {
     order: 100,
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
@@ -80,11 +80,8 @@ export const pennsylvaniaCredits: CreditRegistry = {
       const federal = federalLines(input);
       if (!care?.receivedFederalCredit || Math.round(federal.taxBeforeCredits) === 0) return { amount: 0 };
       const expenses = decimalSum(...care.qualifyingExpenses);
-      const cap = number(
-        params,
-        care.qualifyingExpenses.length === 1 ? "expense-cap-one" : "expense-cap-two-plus",
-        "USD/year",
-      );
+      const persons = care.qualifyingExpenses.length === 1 ? "one" : "two-plus";
+      const cap = number(params, `expense-cap-${persons}`, "USD/year");
       const earnings = care.earnedIncomeLimit ?? Math.min(...input.workers.map(w => Math.round(w.federalIncomeWages)));
       const basis = Math.min(
         Math.round(expenses),
@@ -102,7 +99,10 @@ export const pennsylvaniaCredits: CreditRegistry = {
           steps * number(params, "federal-rate-reduction-points", "percent"),
       );
       const line9a = roundedPercentOf(basis, rate);
-      return { amount: roundedPercentOf(line9a, number(params, "federal-credit-percent", "percent")) };
+      const statutoryCredit = roundedPercentOf(line9a, number(params, "federal-credit-percent", "percent"));
+      const lowerBand = Math.round(input.base.taxableIncome) <= number(params, "chart-income-through", "USD/year");
+      const chartCap = number(params, `chart-cap-${lowerBand ? "through" : "over"}-${persons}`, "USD/year");
+      return { amount: Math.min(statutoryCredit, chartCap) };
     },
   },
 };

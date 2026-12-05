@@ -154,7 +154,7 @@ test("PA Schedule DC recomputes the frozen percentage on qualifying expenses and
 test("PA Schedule DC uses each inclusive line 8 AGI ceiling, including fractional-dollar return rounding", () => {
   // Hold the other Form 2441 lines fixed to isolate the PA rate at low AGI.
   const stage = input(
-    { id: dc, jurisdiction: home, income: 45000, programs: [dc], tax: 0, expected: {}, net: 0 },
+    { id: dc, jurisdiction: home, income: 45000, programs: ["pa-schedule-dc"], tax: 0, expected: {}, net: 0 },
     data,
   );
   assert.equal(stage.federal.pass, "final");
@@ -179,6 +179,20 @@ test("PA Schedule DC uses each inclusive line 8 AGI ceiling, including fractiona
   assert.equal(complete(calculateStateCredits(stage)).refundableCredits.length, 0);
   assert.equal(award(careHousehold(35000.49, [100]), dc), 25);
   assert.equal(award(careHousehold(35000.5, [100]), dc), 24);
+});
+
+test("PA Schedule DC caps the statutory credit by PA taxable income and the number of qualifying persons", () => {
+  for (const { wages, deferral, ages, expenses, award: expected } of golden.careChart) {
+    const scenario = household(home, {
+      status: wages.length === 2 ? "married-filing-jointly" : "head-of-household",
+      wages,
+      traditional401k: deferral,
+      dependents: ages.map(age => child(age)),
+      overrides: locals,
+    });
+    scenario.filingUnit.paScheduleDC = { qualifyingExpenses: expenses, receivedFederalCredit: true };
+    assert.equal(award(scenario, dc), expected, JSON.stringify({ wages, ages, expenses }));
+  }
 });
 
 test("Schedule SP reads the qualifying relationship from data and asks only when an older save is ambiguous", () => {

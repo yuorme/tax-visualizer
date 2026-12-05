@@ -30,7 +30,7 @@ export const filingUnitSchema = z
     // Schedule SP Part B relationship for a claimed descendant, keyed by the shared dependent ID.
     paDescendantRelationships: z.record(z.string().min(1), z.enum(["grandchild", "other-descendant"])).optional(),
     // Filed Form 2441 facts for PA Schedule DC. One net expense per qualifying person,
-    // including zero when a second qualifying person had no payments.
+    // including zero when a second qualifying person had no payments. Federal Form 1040 care credit is tracked in #661.
     paScheduleDC: z
       .strictObject({
         qualifyingExpenses: z.array(nonnegativeSchema).min(1),
