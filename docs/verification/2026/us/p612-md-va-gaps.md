@@ -49,6 +49,25 @@ For a $25,000 head of household with two claimed adult dependents, the city bill
 = $274. Earnings are below $15,960 + 2 × $5,680, so the local poverty credit of $800 clears the bill.
 [2026 rates][rates] · [Tables][tables] · [Federal parameters][inflation] · [Form 502][md-502]
 
+Worksheet 19C requires the state poverty credit on Form 502 line 23. An Allegany head on $42,100 with
+one qualifying child and four adult dependents has $42,100 − $6,850 − 6 × $3,200 = $16,050 taxable.
+The state table gives $711. The $1,513 federal EITC gives a $757 state nonrefundable credit capped at $711,
+leaving line 23 zero. County tax is round($16,050 × 3.2%) = $514. Worksheet 19B gives
+round($1,513 × 0.32) = $484. The filer owes the county $30, previously $0, which also enters preliminary
+SALT. [Maryland §10-709(a)(3) and (d)][poverty-law] · [Form 502 lines 22–23 and 30–31][md-502]
+
+For joint and head filers, $63,251 or $88,251 of wages less $6,850 and two $3,200 exemptions gives
+$50,001 or $75,001 taxable. The joint cases have one earner, and the heads claim one adult dependent.
+Frederick's joint/head rate at $50,001 is 2.75%, giving $1,375. Anne Arundel's $75,025 table midpoint
+gives $75,000 × 2.7% + $25 × 2.94% = $2,025.735, filed as $2,026. [Rate chart][rates] · [Tables][tables]
+
+Montgomery County's FY27 budget matches 56% of the refundable Maryland EITC. The state administers the
+county payment. For the $15,000 parent the benefit is round($1,992 × 56%) = $1,116, previously omitted.
+The state refund stays $3,492 and the Form 502 local liability and SALT payment are both zero. The county
+payment reduces the household's election score and yearly tax by $1,116. At $42,100 the household above
+has a nonrefundable EITC and zero refundable EITC, giving a zero county match.
+[Approved budget][county-budget] · [Council staff report p. 8][county-match]
+
 ## Virginia
 
 The November draft Schedule A caps income tax on line 5a. With $548,001 wages, the federal cap is
@@ -64,7 +83,11 @@ Later birthdays give $40,320 and $2,061. The age deduction falls dollar for doll
 or $75,000 married. At $50,001, $61,999 and $62,000 the unmarried awards are $11,999, $1 and zero.
 Two eligible spouses on $50,000/$30,000 get $24,000 − $5,000 = $19,000 together. After the $17,500
 joint deduction and two $1,730 exemptions, $40,040 is taxable. Each spouse's share of the age deduction
-and exemption enters the spouse adjustment. [Form 760, lines 4, 12 and 17][va-760]
+and exemption enters the spouse adjustment. On $60,000/$21,000, two January 1 seniors get
+($24,000 − $6,000) ÷ 2 = $9,000 each. The joint base is $81,000 − $18,000 − $17,500 − 2 × $1,730
+= $42,040, giving $2,160 tax. The lower spouse's $21,000 − $9,000 − $1,730 = $10,270 leaves $31,770
+for the other worksheet share. Their taxes round to $384 and $1,569. The adjustment is
+$2,160 − $384 − $1,569 = $207, giving $1,953 due. [Form 760, lines 4, 12 and 17][va-760]
 
 Schedule ADJ excludes the Virginia low-income/EITC election if either spouse claims age benefits. Compare
 the two complete returns. At $12,000 the January 1 filer remains eligible for federal childless EITC.
@@ -79,10 +102,22 @@ The $4,038 schedule less the $259 spouse adjustment gives $3,779. Adding $4,843 
 $7,650 FICA and $692.40 sales gives $16,964.40. Separate arithmetic gives $3,780 or $3,781, depending
 on who claims the whole exemption. The childless owners' $100,000 less $43,000 of items and $1,860
 of exemptions is $55,140. Their $2,913 schedule less $259 gives $2,654. Both households rank on their joint
-returns. The candidate search keeps a computable joint return when claimant or expense ownership is unknown.
-It still compares separately computable returns, and an explicit request for an unsupported separate allocation
-reports the missing fact. [Form 760, filing statuses and spouse adjustment][va-760]
+returns. Each whole dependent exemption can be assigned by agreement. A taxpayer's own exemptions stay
+with that spouse. The election compares all distinct dependent counts across computable separate returns.
+An itemized return with unresolved expense ownership still has the computable joint candidate.
+[§58.1-324(B)–(D)][va-separate] · [Form 760 filing statuses, lines 10–12 and spouse adjustment][va-760]
 
+On $14,100/$11,900 with one child, filing jointly previously gave a $771 refund. Filing separately, the higher
+earner claims the child and has $14,100 − $8,750 − 2 × $930 = $3,490 taxable. Tax rounds to
+$3,000 × 2% + $490 × 3% = $75. The other spouse is below the $11,950 filing threshold and owes zero.
+The $4,427 federal EITC at 20% gives $885.40 before allocation. Multiply by each spouse's share of $26,000
+in wages and round each result to get $480 and $405. The two returns refund $480 + $405 − $75 = $810
+with either spouse listed first. [Form 760 lines 9–12 and Schedule ADJ][va-760]
+
+[poverty-law]: ../sources/p612-md-poverty-credit.txt
+[county-budget]: ../sources/p612-montgomery-budget.txt
+[county-match]: ../sources/p612-montgomery-supplement.txt
+[va-separate]: ../sources/p612-va-separate.txt
 [filing-law]: ../sources/p606-md-filing-requirement.txt
 [refund-law]: ../sources/p606-md-no-liability.txt
 [filing]: ../sources/p612-md-filing.txt

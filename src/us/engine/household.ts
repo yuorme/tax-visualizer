@@ -151,6 +151,17 @@ function calculateBar(
   }
   if (incomeTax.status === "complete") {
     const best = incomeTax.value;
+    const supplement = best.stateTaxes[0].localSupplement;
+    if (supplement)
+      lines.push({
+        kind: "tax",
+        category: "refundable-credit",
+        id: supplement.programId,
+        jurisdiction,
+        status: supplement.evidence.estimated ? "estimated" : "calculated",
+        amount: -supplement.amount || 0,
+        evidence: [supplement.evidence],
+      });
     const localReturn = best.stateTaxes[0].returnLines;
     if (localReturn.countyIncomeTax !== undefined) {
       for (const [id, amount] of [

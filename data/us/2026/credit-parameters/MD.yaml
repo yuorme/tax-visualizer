@@ -1,6 +1,15 @@
 # Maryland property-tax credit parameters the engine reads that the hash-pinned regional column lacks. The values
 # match the P6c-sa fixture (tests/us/p6c-sa/inputs/imports.json supplements), re-sourced from cached publications.
 md-eitc-reconciliation:
+  montgomery-supplement-percent:
+    status: available
+    value: 56
+    unit: percent
+    evidence:
+      sources: [p612-montgomery-budget, p612-montgomery-supplement]
+      vintage: "FY2027"
+      basis: published
+      estimated: false
   local-credit-rate-multiplier:
     status: available
     value: 10

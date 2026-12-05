@@ -18,7 +18,7 @@
     {
       "path": "data/us/2026/south-atlantic/VA.yaml",
       "sha256": "a3c757a60ffaecd2218b4837f10acc348b1da98e6fd0fa9143eef7aec439b990",
-      "productionSha256": "43772a8645195ac05a09e694a6d93fb0c35fd167d032471c602080388b294d01",
+      "productionSha256": "4d75a96c50d22065f6c21465a5d6c48594e5eec634d59c145d113eeece314421",
       "change": "#606 review and #612 return rules"
     },
     {

@@ -1,6 +1,6 @@
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { totalIncomeWages } from "../../../../wage-arithmetic.ts";
-import { amount, byStatus, CoverageError, makeBase, number } from "../../shared.ts";
+import { amount, byStatus, CoverageError, dependentExemptions, makeBase, number } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
 import { taxPayment } from "./itemized.ts";
 import { virginia } from "./rules.ts";
@@ -28,13 +28,14 @@ function itemizedShares(context: BaseRuleContext, joint: StateTaxBase): number[]
   );
 }
 
-function independent(context: BaseRuleContext, joint: StateTaxBase): readonly StateTaxBase[] {
+function independent(context: BaseRuleContext, joint: StateTaxBase, firstDependents?: number): readonly StateTaxBase[] {
   const { input, program } = context;
   if (input.filingUnit.filingStatus !== "married-filing-jointly")
     throw new CoverageError("filing", "Independent Virginia returns require a federal joint return");
   if (input.federalTaxSubtraction !== 0)
     throw new CoverageError("federalTaxSubtraction", "Virginia has no federal income tax subtraction");
-  if (input.filingUnit.dependents.some(d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible))
+  const dependentCount = dependentExemptions(input, 1);
+  if (dependentCount && firstDependents === undefined)
     throw new CoverageError(
       "virginia.dependentAllocation",
       "The joint claim does not identify which spouse claims each whole dependent exemption on separate Virginia returns",
@@ -57,6 +58,7 @@ function independent(context: BaseRuleContext, joint: StateTaxBase): readonly St
     const federalIncome = index === 0 ? firstIncome : federalAgi - firstIncome;
     const ageDeduction = joint.returnLines[`ageDeduction:${adult.id}`] ?? 0;
     const income = federalIncome - ageDeduction;
+    const dependents = index === 0 ? (firstDependents ?? 0) : dependentCount - (firstDependents ?? 0);
     return {
       ...makeBase(
         input,
@@ -65,7 +67,7 @@ function independent(context: BaseRuleContext, joint: StateTaxBase): readonly St
           additions: 0,
           subtractions: ageDeduction,
           deduction: deductions[index],
-          exemptions: personal + (joint.returnLines[`ageExemption:${adult.id}`] ?? 0),
+          exemptions: personal * (1 + dependents) + (joint.returnLines[`ageExemption:${adult.id}`] ?? 0),
         },
         {
           independentReturn: 1,
@@ -75,7 +77,7 @@ function independent(context: BaseRuleContext, joint: StateTaxBase): readonly St
           belowFilingThreshold: income < threshold ? 1 : 0,
         },
       ),
-      unitId: `state-unit:${adult.id}${joint.returnLines.claimsAge ? ":age" : ""}`,
+      unitId: `state-unit:${adult.id}${joint.returnLines.claimsAge ? ":age" : ""}${dependentCount ? `:dependents-${dependents}` : ""}`,
       adultIds: [adult.id],
       filingStatus,
     };
@@ -98,7 +100,18 @@ export const virginiaRule: StateBaseRuleWithCandidates = {
       const joint = { filing: "federal-unit" as const, bases };
       if (context.input.filingUnit.filingStatus !== "married-filing-jointly") return [joint];
       try {
-        return [joint, { filing: "independent-returns" as const, bases: independent(context, bases[0]) }];
+        // Section 58.1-324(C)(5) allows spouses to agree on whole dependent exemptions.
+        // Own and age exemptions stay with their taxpayer. Unit IDs replay the same split in the final pass.
+        const allocations = context.program.params["allocate-whole-dependent-exemptions"]
+          ? Array.from({ length: dependentExemptions(context.input, 1) + 1 }, (_, count) => count)
+          : [undefined];
+        return [
+          joint,
+          ...allocations.map(first => ({
+            filing: "independent-returns" as const,
+            bases: independent(context, bases[0], first),
+          })),
+        ];
       } catch (error) {
         if (
           context.program.params["joint-when-allocation-unknown"] &&

@@ -158,6 +158,8 @@ export interface StateIncomeTax {
   taxBeforeCredits: number;
   nonrefundableCredits: readonly AppliedCredit[];
   refundableCredits: readonly AppliedCredit[];
+  /** Separately funded local payment, excluded from state liability and deductible local tax. */
+  localSupplement?: AppliedCredit;
   netIncomeTax: number; // signed annual USD, with credits already reconciled
   returnLines: Readonly<Record<string, number>>;
 }

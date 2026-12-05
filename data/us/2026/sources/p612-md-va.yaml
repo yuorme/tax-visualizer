@@ -5,3 +5,31 @@ p612-md-filing:
   vintage: "2025"
   retrievedOn: 2026-12-05
   publicationStatus: final
+p612-md-poverty-credit:
+  label: Eligibility for the state and county poverty credits
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-709.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p612-montgomery-budget:
+  label: Approved FY27 budget including the Working Families Income Supplement
+  publisher: Montgomery County Council
+  url: https://content.govdelivery.com/accounts/MDMONTGOMERY/bulletins/4185dc3
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p612-montgomery-supplement:
+  label: FY27 Working Families Income Supplement funding and payment base
+  publisher: Montgomery County Council
+  url: https://montgomerycountymd.granicus.com/MetaViewer.php?event_id=16845&meta_id=219066&view_id=169
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p612-va-separate:
+  label: Code of Virginia §58.1-324 spouse allocations
+  publisher: Virginia General Assembly
+  url: https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-324/
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final

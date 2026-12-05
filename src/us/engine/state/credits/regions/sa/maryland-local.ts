@@ -1,13 +1,18 @@
+import type { StateIncomeTax } from "../../../../../contracts/stages.ts";
 import type { FederalData } from "../../../../../data/schema.ts";
 import { group, number, rows } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
-import { CoverageError, earnedIncome, federalLines, itemizationCredit } from "../../shared.ts";
+import { combineEvidence } from "../../evidence.ts";
+import { CoverageError, earnedIncome, itemizationCredit } from "../../shared.ts";
 import type { CreditInput } from "../../types.ts";
-import { familySize, poverty } from "./common.ts";
 import { federalReference } from "./maryland.ts";
 
 /** Form 502 lines 28–33. Without a selected locality the benchmark applies above the filing threshold. */
-export function marylandLocalLines(input: CreditInput, federalData: FederalData): Record<string, number> {
+function marylandLocalLines(
+  input: CreditInput,
+  federalData: FederalData,
+  state: StateIncomeTax,
+): Record<string, number> {
   const zero = { countyIncomeTax: 0, cityIncomeTax: 0 };
   if (input.base.returnLines.belowFilingThreshold) return zero;
   const locality = input.jurisdictionInputs.marylandLocality;
@@ -15,9 +20,7 @@ export function marylandLocalLines(input: CreditInput, federalData: FederalData)
   const programs = input.data.incomeTax.credits;
   const status = input.base.filingStatus;
   const eitc = itemizationCredit(programs, "md-eitc-reconciliation-v1", status);
-  const lowIncome = itemizationCredit(programs, "md-poverty-credit-v1", status);
-  if (!eitc || !lowIncome)
-    throw new CoverageError("localIncome", "Maryland local credit worksheets require state credit parameters");
+  if (!eitc) throw new CoverageError("localIncome", "Maryland local credit worksheets require state credit parameters");
   const p = eitc.params;
   const taxable = input.base.taxableIncome;
   let rate: number;
@@ -57,9 +60,40 @@ export function marylandLocalLines(input: CreditInput, federalData: FederalData)
     decimalProduct(federal, rate, number(p, "local-credit-rate-multiplier", "multiplier")) / 100,
   );
   const wages = Math.round(earnedIncome(input));
-  const eligible =
-    Math.max(wages, Math.round(federalLines(input).adjustedGrossIncome + input.base.additions)) <
-    poverty(lowIncome.params, familySize(input));
+  const statePoverty = state.nonrefundableCredits.find(c => c.programId === "md-poverty-credit");
+  if (!statePoverty) throw new CoverageError("localIncome", "Worksheet 19C requires the state poverty credit");
+  const eligible = statePoverty.amount > 0;
   const net = Math.max(0, tax - credit - (eligible ? Math.round(decimalProduct(wages, rate) / 100) : 0));
   return locality === "baltimore-city" ? { ...zero, cityIncomeTax: net } : { ...zero, countyIncomeTax: net };
+}
+
+export function marylandLocalTaxes(
+  input: CreditInput,
+  federalData: FederalData,
+  state: StateIncomeTax,
+): StateIncomeTax {
+  const returnLines = { ...state.returnLines, ...marylandLocalLines(input, federalData, state) };
+  if (input.jurisdictionInputs.marylandLocality !== "montgomery") return { ...state, returnLines };
+  const eitc = itemizationCredit(input.data.incomeTax.credits, "md-eitc-reconciliation-v1", input.base.filingStatus);
+  const match = eitc?.params["montgomery-supplement-percent"];
+  if (
+    !match ||
+    typeof match !== "object" ||
+    !("status" in match) ||
+    match.status !== "available" ||
+    match.unit !== "percent"
+  )
+    throw new CoverageError("montgomery-supplement-percent", "Montgomery County requires a refundable EITC match rate");
+  const refund = state.refundableCredits.find(c => c.programId === "md-eitc-reconciliation:refundable");
+  if (!refund) throw new CoverageError("localIncome", "The county supplement requires the refundable Maryland EITC");
+  return {
+    ...state,
+    returnLines,
+    localSupplement: {
+      programId: "montgomery-working-families-income-supplement",
+      refundable: true,
+      amount: Math.round(decimalProduct(refund.amount, match.value) / 100),
+      evidence: combineEvidence([refund.evidence, match.evidence]),
+    },
+  };
 }

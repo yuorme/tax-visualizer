@@ -24,7 +24,7 @@ import {
 } from "../state/base/index.ts";
 import { coloradoDeductibleLocalTax as apportionLocalIncomeTax } from "../state/base/regions/w/taxable.ts";
 import { createStateCreditCalculator, propertyTaxForDeductions } from "../state/credits/index.ts";
-import { marylandLocalLines } from "../state/credits/regions/sa/maryland-local.ts";
+import { marylandLocalTaxes } from "../state/credits/regions/sa/maryland-local.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
@@ -79,9 +79,9 @@ function stateTaxes(
     const tax = credits({ ...input, ...unit });
     if (tax.status === "incomplete") return tax;
     if (input.data.jurisdiction === "US-MD") {
-      const local = covered(() => marylandLocalLines({ ...input, ...unit }, federalData));
+      const local = covered(() => marylandLocalTaxes({ ...input, ...unit }, federalData, tax.value));
       if (local.status === "incomplete") return local;
-      taxes.push({ ...tax.value, returnLines: { ...tax.value.returnLines, ...local.value } });
+      taxes.push(local.value);
     } else taxes.push(tax.value);
   }
   return { status: "complete", value: taxes };
@@ -424,7 +424,11 @@ function* finishRoute(
         stateTaxes: taxes.value,
         federal,
         estimatedStateLocalIncomeTaxPaid: payment.value,
-        score: federal.netIncomeTax + stateNet + localTotal(taxes.value, localIncomeTax),
+        score:
+          federal.netIncomeTax +
+          stateNet +
+          localTotal(taxes.value, localIncomeTax) -
+          (taxes.value[0].localSupplement?.amount ?? 0),
       },
     };
   }

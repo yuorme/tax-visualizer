@@ -157,3 +157,116 @@ test("Virginia compares an age claim with the refundable EITC on a low-wage retu
   assert.equal(result.income.stateTaxes[0].taxBeforeCredits, 46);
   assert.equal(result.tax("state-income"), -69);
 });
+
+test("Allegany keeps the county balance when the state EITC absorbs state tax", () => {
+  const row = golden.alleganyAfterStateEitc;
+  const result = complete(
+    household("US-MD", {
+      wages: [row.wages],
+      status: "head-of-household",
+      dependents: [5, 20, 21, 22, 23].map(age => child(age)),
+      overrides: { marylandLocality: "allegany" },
+    }),
+    data,
+  );
+  assert.equal(result.income.stateReturn.bases[0].taxableIncome, row.taxable);
+  assert.equal(result.income.stateTaxes[0].taxBeforeCredits, row.stateSchedule);
+  assert.equal(result.credit("md-eitc-reconciliation:nonrefundable"), row.stateSchedule);
+  assert.equal(result.credit("md-poverty-credit"), 0);
+  assert.equal(result.tax("county-income"), row.county);
+  assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, row.county);
+});
+
+test("Montgomery pays its match on the refundable state EITC once, including refund-only returns", () => {
+  const row = golden.montgomeryRefund;
+  function parent(marylandLocality: Locality) {
+    return complete(
+      household("US-MD", {
+        wages: [row.wages],
+        status: "head-of-household",
+        dependents: [child(5)],
+        overrides: { marylandLocality },
+      }),
+      data,
+    );
+  }
+  const county = parent("montgomery");
+  const control = parent("allegany");
+  const id = "montgomery-working-families-income-supplement";
+  assert.equal(county.credit("md-eitc-reconciliation:refundable"), row.stateEitc);
+  assert.equal(county.tax("state-income"), row.stateTax);
+  assert.equal(county.tax("county-income"), 0);
+  assert.equal(county.income.estimatedStateLocalIncomeTaxPaid.value, 0);
+  assert.equal(county.tax(id), -row.supplement);
+  const supplement = county.bar.tax.lines.find(line => line.id === id);
+  assert.ok(supplement && supplement.status !== "missing" && supplement.category === "refundable-credit");
+  assert.ok(supplement.evidence.some(e => e.sources.includes("p612-montgomery-budget")));
+  assert.equal(control.tax(id), undefined);
+  assert.equal(county.income.score, control.income.score - row.supplement);
+  assert.equal(county.bar.tax.netYearlyTax, control.bar.tax.knownTaxSubtotal - row.supplement);
+
+  const taxable = complete(
+    household("US-MD", {
+      wages: [golden.alleganyAfterStateEitc.wages],
+      status: "head-of-household",
+      dependents: [5, 20, 21, 22, 23].map(age => child(age)),
+      overrides: { marylandLocality: "montgomery" },
+    }),
+    data,
+  );
+  assert.ok(taxable.credit("md-eitc-reconciliation:nonrefundable") > 0);
+  assert.equal(taxable.credit("md-eitc-reconciliation:refundable"), 0);
+  assert.equal(taxable.tax(id), 0);
+});
+
+for (const row of golden.marylandJointAndHead) {
+  for (const status of ["married-filing-jointly", "head-of-household"] as const) {
+    test(`${row.locality} applies joint and head bands to ${status} at ${row.taxable}`, () => {
+      const joint = status === "married-filing-jointly";
+      const result = complete(
+        household("US-MD", {
+          status,
+          wages: joint ? [row.wages, 0] : [row.wages],
+          dependents: joint ? [] : [child(20)],
+          overrides: { marylandLocality: row.locality as Locality },
+        }),
+        data,
+      );
+      assert.equal(result.income.stateReturn.bases[0].taxableIncome, row.taxable);
+      assert.equal(result.tax("county-income"), row.county);
+    });
+  }
+}
+
+test("Virginia prices whole dependent allocations with either spouse earning more", () => {
+  const row = golden.virginiaDependentAllocation;
+  for (const wages of [
+    [row.higher, row.lower],
+    [row.lower, row.higher],
+  ]) {
+    const result = complete(
+      household("US-VA", { wages, status: "married-filing-jointly", dependents: [child(5)] }),
+      data,
+    );
+    assert.equal(result.tax("state-income"), row.stateTax);
+    assert.equal(result.income.stateReturn.filing, "independent-returns");
+    for (const [i, unit] of result.income.stateTaxes.entries()) {
+      const higher = wages[i] === row.higher;
+      assert.equal(unit.taxBeforeCredits, higher ? row.schedule : 0);
+      assert.equal(
+        unit.returnLines["credit:va-low-income-credit-election:refundable:applied"],
+        row.refunds[higher ? 0 : 1],
+      );
+    }
+  }
+});
+
+test("Virginia spouse adjustment uses each spouse's own age deduction and age exemption", () => {
+  const row = golden.virginiaAgeAdjustment;
+  const input = household("US-VA", { wages: row.wages, status: "married-filing-jointly" });
+  for (const adult of input.filingUnit.adults) Object.assign(adult, { age: 64, januaryFirstBirthday: true });
+  const result = complete(input, data);
+  assert.equal(result.income.stateReturn.bases[0].taxableIncome, row.taxable);
+  assert.equal(result.credit("va-spouse-tax-adjustment"), row.adjustment);
+  assert.equal(result.tax("state-income"), row.stateTax);
+});

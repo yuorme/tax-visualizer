@@ -170,6 +170,7 @@ incomeTax:
                 unit: USD/year
                 evidence: *a3
           whole-dollar-line-5a: true # Schedule A worksheet lines 1 and 13, p4-sa-fix-va-a-form.
+          allocate-whole-dependent-exemptions: true # §58.1-324(C)(5), p612-va-separate.
           joint-when-allocation-unknown: true # Form 760 filing statuses 2 and 3, p4-sa-fix-va-resident.
           age-deduction:
             fields:
