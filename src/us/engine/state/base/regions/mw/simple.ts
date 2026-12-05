@@ -28,19 +28,24 @@ export const personalExemptions: StateBaseFormula = context => {
     !p["exemption-disallow-above"] ||
     Math.round(federalLines(input).adjustedGrossIncome) <=
       byStatus(p, "exemption-disallow-above", input.filingUnit.filingStatus);
-  return [
-    base(
-      context,
-      number(p, "standard-deduction", "USD/year"),
-      eligible
-        ? dependentExemptions(
-            input,
-            number(p, "dependent-exemption", "USD/year"),
-            number(p, "personal-exemption", "USD/year"),
-          )
-        : 0,
-    ),
-  ];
+  const standard = number(p, "standard-deduction", "USD/year");
+  if (!eligible) return [base(context, standard, 0)];
+  let exemptions = dependentExemptions(
+    input,
+    number(p, "dependent-exemption", "USD/year"),
+    number(p, "personal-exemption", "USD/year"),
+  );
+  if (p["disability-cutoff-age"]) {
+    const cutoff = number(p, "disability-cutoff-age", "years");
+    for (const dependent of eligibleDependents(input)) {
+      if (!dependent.permanentlyDisabled || dependent.age > cutoff || dependent.miDisabilityExemptionClaimed === false)
+        continue;
+      if (dependent.age === cutoff && dependent.miDisabilityExemptionClaimed === undefined)
+        throw new CoverageError("miDisabilityExemptionClaimed", "Confirm eligibility on the Michigan age cutoff date");
+      exemptions += number(p, "special-personal-exemption", "USD/year");
+    }
+  }
+  return [base(context, standard, exemptions)];
 };
 
 export const indiana: StateBaseFormula = context => {

@@ -25,6 +25,34 @@ export const matchedEitc: CreditComponentDefinition = {
 };
 
 export const incomeCredits: CreditRegistry = {
+  "mo-combined-working-family-credit": {
+    order: 100,
+    scope: "state-unit",
+    calculate: ({ input, selectedUnits }, { params, id }) => {
+      const award = Math.round(federalLines(input).earnedIncomeCredit * number(params, "rate", "fraction"));
+      if (!award || input.base.adultIds.length === input.filingUnit.adults.length) return { amount: award };
+      const firstAdult = input.filingUnit.adults[0].id;
+      const firstColumn = selectedUnits?.find(unit => unit.base.adultIds.includes(firstAdult));
+      if (!firstColumn) throw new CoverageError(id, "Both spouse columns are required to settle the combined credit");
+      // MO-WFTC has one entitlement. Fill the first column up to its tax and carry the balance to the second.
+      const firstShare = Math.min(award, firstColumn.schedule.taxBeforeCredits);
+      return { amount: input.base.unitId === firstColumn.base.unitId ? firstShare : award - firstShare };
+    },
+  },
+  "ne-approved-staff-credit": {
+    order: 100,
+    scope: "filing-unit",
+    calculate: ({ input }, { params }) => {
+      const levels = params["per-classification"];
+      if (!Array.isArray(levels))
+        throw new CoverageError("per-classification", "Expected staff classification amounts");
+      let award = 0;
+      for (const { neApprovedStaffLevel: level } of input.filingUnit.adults) {
+        if (level !== undefined) award += number({ level: levels[level - 1] }, "level", "USD/year");
+      }
+      return { amount: award };
+    },
+  },
   "federal-eitc-match": matchedEitc,
   "nonrefundable-personal-dependent-credit": {
     order: 10,

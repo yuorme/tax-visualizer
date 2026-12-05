@@ -46,7 +46,6 @@ export const midwestCreditCoverage = {
     "Dependent-care and explicitly deferred narrow-population entries remain inventory only under #425.",
     "Wisconsin Schedule I uses projected indexed Pease thresholds and the prior Wisconsin allocation worksheet pending publication of the 2026 supplemental instructions.",
     "Minnesota homeowners file the Homestead Credit Refund separately on Form M1PR. The estimate excludes that refund.",
-    "Missouri joint returns with positive federal EITC report a WFTC coverage gap pending combined-liability settlement in #485.",
     "Federal married-separate filing and spouse separation/household histories are outside the launch household contract.",
   ],
 } as const;

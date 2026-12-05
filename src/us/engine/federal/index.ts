@@ -87,7 +87,8 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     };
     const credits = federalCredits(filingUnit, workers, agi, taxBeforeCredits, earned, employeeFica, data);
     const nonrefundableCredits = credits.saversCredit + credits.childTaxCredit;
-    const refundableCredits = earned + credits.additionalChildTaxCredit;
+    const refundableAmericanOpportunityCredit = filingUnit.refundableAmericanOpportunityCredit ?? 0;
+    const refundableCredits = earned + credits.additionalChildTaxCredit + refundableAmericanOpportunityCredit;
     return {
       adjustedGrossIncome: agi,
       modifiedAdjustedGrossIncome: agi,
@@ -101,9 +102,10 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       earnedIncomeCredit: earned,
       childTaxCredit: credits.childTaxCredit,
       additionalChildTaxCredit: credits.additionalChildTaxCredit,
-      otherRefundableCredits: 0,
+      otherRefundableCredits: refundableAmericanOpportunityCredit,
       netIncomeTax: taxBeforeCredits - nonrefundableCredits - refundableCredits,
       additionalLines: {
+        ...(refundableAmericanOpportunityCredit && { refundableAmericanOpportunityCredit }),
         federalIncomeWages: agi,
         earnedIncome: agi,
         saltCap: deduction.saltCap,
