@@ -23,9 +23,8 @@ export const sourceSchema = z.strictObject({
   retrievedOn: z.iso.date(),
   publicationStatus: z.enum(["final", "draft"]),
 });
-export const sourcesSchema = z
-  .record(identifierSchema, sourceSchema)
-  .refine(s => Object.keys(s).length > 0, "sources required");
+export const sourceFileSchema = z.record(identifierSchema, sourceSchema);
+export const sourcesSchema = sourceFileSchema.refine(s => Object.keys(s).length > 0, "sources required");
 
 // Open program IDs let later rule PRs add formulas without a year branch. Every numeric leaf remains validated.
 // Grouping uses { fields: ... } so a malformed numeric datum cannot pass as an arbitrary object.
