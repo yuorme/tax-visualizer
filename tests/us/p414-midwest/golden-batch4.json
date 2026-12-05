@@ -104,5 +104,58 @@
         "wi-other-worker-payroll": 0
       }
     }
+  },
+  "probes": {
+    "MN": {
+      "priorBill": { "refund": 720, "stateTaxable": 78720, "federalTax": 10701, "yearly": 26943 },
+      "partialRecovery": { "agi": 5300, "earned": 5000, "refundableChildCredit": 375 },
+      "recoveryAmt": {
+        "regularTaxable": 200320,
+        "regularTax": 38863.8,
+        "amti": 240000,
+        "amt": 110.2,
+        "federalTax": 38974
+      },
+      "filedSpecialOnly": { "refund": 720 },
+      "employerPickup": { "allowedSalt": 5966, "federalTax": 6818 },
+      "mobileHome": { "refund": 1331 },
+      "specialRounding": { "refund": 91, "taxable": 75599, "federalTax": 11339 },
+      "paidLeaveCents": { "payment": 3966.01, "taxable": 54999.99, "federalTax": 6807 },
+      "sameYearReceipt": {
+        "refund": 1303,
+        "grossProperty": 4000,
+        "stateTaxable": 79303,
+        "stateBeforeRefund": 4913,
+        "payment": 5353,
+        "allowedSalt": 8050,
+        "federalTaxable": 73950,
+        "federalTax": 10987,
+        "yearly": 26687
+      },
+      "regular": [
+        [100000, 3499, 933],
+        [100000, 3500, 941],
+        [101050, 3499, 897],
+        [100750, 4019, 1304],
+        [100000, 4050, 1340],
+        [100000, 10000, 2102],
+        [142489, 10000, 781],
+        [142490, 10000, 0],
+        [-100, 0, 0],
+        [-100, 25, 26]
+      ],
+      "specialOnly": [[500, 599, 0], [500, 600, 0], [500, 700, 60], [1000, 1200, 48], [500, 5000, 1000]],
+      "combined": 1508,
+      "paidLeave": { "withheld": 440, "payment": 3966, "taxable": 55000, "federalTax": 6818 }
+    },
+    "WI": {
+      "worksheetTies": {
+        "single": [[100680, 4733], [334640, 17178]],
+        "head-of-household": [[100680, 4733], [334640, 17178]],
+        "married-filing-jointly": [[100230, 4508], [445000, 22813]],
+        "married-filing-separately": [[100130, 4905], [222440, 11402]]
+      },
+      "rowEdge": { "stateTax": 4697, "payment": 3442, "taxable": 75000, "federalTax": 11218, "yearly": 24655.3975 }
+    }
   }
 }

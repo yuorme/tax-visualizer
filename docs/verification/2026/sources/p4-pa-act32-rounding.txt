@@ -1,0 +1,73 @@
+Title: Pennsylvania Local Tax Enabling Act §502(c)(1)
+URL: https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/1965/0/0511..PDF
+Fetched: 2026-12-05
+SHA-256 of the original: 69ea7f19b9ce9418f2387b8fc95ea2b52a42b723ffabd29dee4e458c2252a897
+Publication date modified: 2026-10-14
+PDF pages: 32 of 69
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 32 of 69 ---
+
+tax shall continue in force on a calendar year or taxpayer
+fiscal year basis, without annual reenactment, unless the
+rate of the tax is subsequently changed.
+(2) For a taxpayer whose fiscal year is not a calendar
+year, the tax officer shall establish deadlines for filing,
+reporting and payment of taxes which provide time periods
+equivalent to those provided for a calendar year taxpayer.
+(b) Partial domicile.--The taxable income subject to tax
+of a taxpayer who is domiciled in a political subdivision for
+only a portion of the tax year shall be an amount equal to the
+taxpayer's taxable income multiplied by a fraction, the
+numerator of which is the number of calendar months during the
+tax year that the individual is domiciled in the political
+subdivision, and the denominator of which is 12. A taxpayer
+shall include in the numerator any calendar month during which
+the taxpayer is domiciled for more than half the calendar month.
+A day that a taxpayer's domicile changes shall be included as
+a day the individual is in the new domicile and not the old
+domicile. If the number of days in the calendar month in which
+the individual lived in the old and new domiciles are equal,
+the calendar month shall be included in calculating the number
+of months in the new domicile.
+(c) Declaration and payment.--Except as provided in
+subsections (a)(2) and (d), taxpayers shall declare and pay
+income taxes as follows:
+(1) Every taxpayer shall make and file with the resident
+tax officer, a final return showing the amount of taxable
+income received during the period beginning January 1 of the
+current year and ending December 31 of the current year, the
+total amount of tax due on the taxable income, the amount
+of tax paid, the amount of tax that has been withheld under
+section 512 and the balance of tax due. All amounts reported
+shall be rounded to the nearest whole dollar. At the time
+of filing the final return, the taxpayer shall pay the
+resident tax officer the balance of the tax due or shall
+make demand for refund or credit in the case of overpayment.
+Taxpayers may use the Annual Local Earned Income Tax Return
+form available from the department's publicly accessible
+Internet website to file the final return. ((1) amended Apr.
+19, 2022, P.L.59, No.17)
+(2) (i) Every taxpayer making net profits shall, by
+April 15 of the current year, make and file with the
+resident tax officer a declaration of the taxpayer's
+estimated net profits during the period beginning January
+1 and ending December 31 of the current year, and shall
+pay to the resident tax officer in four equal quarterly
+installments the tax due on the estimated net profits.
+The first installment shall be paid at the time of filing
+the declaration, and the other installments shall be
+paid on or before July 15 of the current year, October
+15 of the current year and January 15 of the succeeding
+year, respectively.
+(ii) Any taxpayer who first anticipates any net
+profit after April 15 of the current year shall make and
+file the declaration required on or before July 15 of
+the current year, October 15 of the current year or
+January 15 of the succeeding year, whichever date next
+follows the date on which the taxpayer first anticipates
+such net profit, and shall pay to the resident tax
+officer in equal installments the tax due on or before
+the quarterly payment dates that remain after the filing
+of the declaration.

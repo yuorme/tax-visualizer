@@ -2,6 +2,7 @@ import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { familyCredits } from "./family.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
+import { minnesotaHomesteadRefund } from "./minnesota-homestead.ts";
 import { wisconsinCredits } from "./wisconsin.ts";
 import { worksheetCredits } from "./worksheets.ts";
 
@@ -9,6 +10,7 @@ export const credits: CreditRegistry = {
   ...incomeCredits,
   ...familyCredits,
   ...housingCredits,
+  "mn-homestead-refund-v1": minnesotaHomesteadRefund,
   ...worksheetCredits,
   ...wisconsinCredits,
 };
@@ -45,7 +47,7 @@ export const midwestCreditCoverage = {
   limits: [
     "Dependent-care and explicitly deferred narrow-population entries remain inventory only under #425.",
     "Wisconsin Schedule I uses projected indexed Pease thresholds and the prior Wisconsin allocation worksheet pending publication of the 2026 supplemental instructions.",
-    "Minnesota homeowners file the Homestead Credit Refund separately on Form M1PR. The estimate excludes that refund.",
+    "Minnesota M1PR uses the filed claim on the current bill and actual receipts on earlier bills. Regular claims require prior-year line 13 household income. Special claims require same-home tax history. Set propertyReliefAlreadyIncluded to false when entering a gross bill.",
     "Federal married-separate filing and spouse separation/household histories are outside the launch household contract.",
   ],
 } as const;

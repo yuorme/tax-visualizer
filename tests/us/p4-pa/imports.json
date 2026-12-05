@@ -1,0 +1,83 @@
+{
+  "commit": "3f72e1eb2631f6a670c5b023e9d92e8e2d113460",
+  "collectorLocalInputSha256": "f9bbdc1ff53adeb3a6ffb4a5244b743ba362d6676029df4616f4b72477c8c751",
+  "collectorIndependentCalculationsSha256": "5e062afdd47d58e6005e4ab2569b90bbd2d1d54c4eb34251bc568dd1fb1a37b6",
+  "populationWeightsSha256": "8077b35326b63fa09970cb3ddfc0c4727f715326d9a8d127b278354086b4de2d",
+  "sources": [
+    {
+      "id": "p4-pa-act32-faq",
+      "originalSha256": "d58ec07e49148b4f6eac8ce7cc821b9f78f9c233a9e030c0326398de73249f10",
+      "extractSha256": "535763fecde8837f8ff5caae59d99b451ba058eeff12fea1f527ff1c33ccc135"
+    },
+    {
+      "id": "p4-pa-act32-rounding",
+      "originalSha256": "69ea7f19b9ce9418f2387b8fc95ea2b52a42b723ffabd29dee4e458c2252a897",
+      "extractSha256": "94d3fbaf5915686f7aea2cf0e637819104b4a0bbfaaf05fe544add53d65f6cd9"
+    },
+    {
+      "id": "p4-pa-benchmark",
+      "originalSha256": null,
+      "extractSha256": "2fe6f439ca6af4586545ad4d80dec55b9b210c2673d5945f8aa6cff6b886eff4"
+    },
+    {
+      "id": "p4-pa-census-population",
+      "originalSha256": "fa8c769b8d892d73685f056dda066b15a067745081d1a355d99ee51032c75c1a",
+      "extractSha256": "91033e0b6b0d73b4e275943dcbd8aae3b237a0aa93366cf8ece3d9efa156abe6"
+    },
+    {
+      "id": "p4-pa-dubois-sandy-guidance",
+      "originalSha256": null,
+      "extractSha256": "679754ccc3c0c54fd82e5aeb022b2d838081376fbbda544b74e00359233cd51a"
+    },
+    {
+      "id": "p4-pa-lancaster-lst",
+      "originalSha256": "100315e1eae831e1a711b9a0d4c6fd96cfec487eb980d22bc031dae4c34b1760",
+      "extractSha256": "0acc4dda6efca779c418d16c66e2d0aac832013d03dbc11e7103b129948d76b6"
+    },
+    {
+      "id": "p4-pa-lst",
+      "originalSha256": "4397ff4613d40b261a9be66cc3d1eb1318d468f94e2d04f12965325eebbbd3ce",
+      "extractSha256": "7f163f69141c1da1d84fd9ece31b0d091511d14ae290effcef040a75f5a9d606"
+    },
+    {
+      "id": "p4-pa-pennsbury-newsletter",
+      "originalSha256": "7215340a853ec64c43bd3b26bd98bfd94205de1e3a9717a248ac6475fd80ae7f",
+      "extractSha256": "2c56dcd6db321fe9117f47b171970b0e39c44eea313e9b48b331197a46c32837"
+    },
+    {
+      "id": "p4-pa-pennsbury-resident-code",
+      "originalSha256": null,
+      "extractSha256": "51aa8114cff49a478087f2b6440ce8ccbc368ee21ef01db74e3aee886f5b6969"
+    },
+    {
+      "id": "p4-pa-philadelphia-rate-history",
+      "originalSha256": "2cb3028c68faecdcadb91df024b2c7bbe2a5b8db28898ddaf04205dbad7e826b",
+      "extractSha256": "2e11d594dde6bdf170c632efcbda00154f136384058fa32123e0232bdcf51652"
+    },
+    {
+      "id": "p4-pa-register-2025-prior",
+      "originalSha256": "b718ac7e591be3b7804541f91aea4c7467bb4c2f3c524dd778f2cfca283af564",
+      "extractSha256": "2e507269e1e9e787357da00b4930a4e7346f714e4228fb8256e5fe637a705eb7"
+    },
+    {
+      "id": "p4-pa-register-2026-1",
+      "originalSha256": "cbdeec52fdd9c7c35ae1ac85be792007609619d07a3005a4fb8efe56a5390e10",
+      "extractSha256": "d90ed11af483328f1d5ab16cd484ac697c3c460b97a138e7eb0d32a87678860c"
+    },
+    {
+      "id": "p4-pa-register-2026-2",
+      "originalSha256": "cbdeec52fdd9c7c35ae1ac85be792007609619d07a3005a4fb8efe56a5390e10",
+      "extractSha256": "a279e0c18bf129841cbe13b2cf520ddc6d89ac79789f40b705f19523673a038c"
+    },
+    {
+      "id": "p4-pa-register-2026-3",
+      "originalSha256": "cbdeec52fdd9c7c35ae1ac85be792007609619d07a3005a4fb8efe56a5390e10",
+      "extractSha256": "46a660237b66f7a8ab13bd1580d68d05b26a43181343c1dfdd0dc04c4d120416"
+    },
+    {
+      "id": "p4-pa-register-realtime",
+      "originalSha256": "7b3aba0be05ad2d35ee0139de23cdb4bfbd44d684ec7284eac55093b9fd06354",
+      "extractSha256": "f346abad095ca63582e8a5732f428cf1340c4c6307bcbf54b7a0d6c61af86c80"
+    }
+  ]
+}

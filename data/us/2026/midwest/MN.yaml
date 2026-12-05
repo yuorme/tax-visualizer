@@ -1119,7 +1119,7 @@ incomeTax:
           refundable: false
           eligibility: Qualified section 529 contributions less distributions; exclude same amounts claimed as
             subtraction; final-draft worksheet phaseout, filing status and recapture rules apply.
-      - id: mn-homeowner-refund-deferred
+      - id: mn-homeowner-refund-following-year
         program: deferred-credit-parameters
         stage: state-credit
         effective:
@@ -1132,45 +1132,15 @@ incomeTax:
           - married-filing-separately
         evidence:
           sources:
-            - p414-mn-m1pr-payable-2026
             - p414-mn-m1pr-instructions
-            - p414-mn-m1pr-special
           vintage: 2025; 2026
           basis: derived
           estimated: true
-          derivation: The 2025 return is final. The 2026 M1PR worksheet is transcribed from the November 2 final draft.
+          derivation: The 2026 M1PR worksheet is transcribed from the November 2 final draft.
         params:
           not-yet-modelled: true
           refundable: true
           tenure: owner
-          property-tax-payable-2026:
-            fields:
-              income-maximum-exclusive: {"status":"available","value":142490,"unit":"USD/year", "evidence": &m1pr2025 {"sources":["p414-mn-m1pr-payable-2026"],"vintage":"2025","basis":"published","estimated":false} }
-              worksheet-property-tax-from: {"status":"available","value":3500,"unit":"USD/year", "evidence": *m1pr2025 }
-              one-time-regular-increase: {"status":"available","value":0.1488,"unit":"fraction", "evidence": *m1pr2025 }
-              worksheet-rows:
-                - fields: { from: {"status":"available","value":0,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":2190,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.01,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":2190,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":4360,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.011,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":4360,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":6600,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.012,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":6600,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":8810,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.013,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":8810,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":10990,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.014,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":10990,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":15380,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.015,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":15380,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":17560,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.016,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":17560,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":19780,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.017,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":19780,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":21970,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.018,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":21970,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":24150,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.019,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.78,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":24150,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":30770,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.78,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":30770,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":37370,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.73,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
-                - fields: { from: {"status":"available","value":37370,"unit":"USD/year", "evidence": &m1pr2025b {"sources":["p414-mn-m1pr-payable-2026"],"vintage":"2025","basis":"published","estimated":false} }, through-exclusive: {"status":"available","value":52720,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.68,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025b } }
-                - fields: { from: {"status":"available","value":52720,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":76880,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.68,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":2820,"unit":"USD/year", "evidence": *m1pr2025b } }
-                - fields: { from: {"status":"available","value":76880,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":87860,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":2470,"unit":"USD/year", "evidence": *m1pr2025b } }
-                - fields: { from: {"status":"available","value":87860,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":98850,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.021,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":2040,"unit":"USD/year", "evidence": *m1pr2025b } }
-                - fields: { from: {"status":"available","value":98850,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":109840,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.022,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1830,"unit":"USD/year", "evidence": *m1pr2025b } }
-                - fields: { from: {"status":"available","value":109840,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":120820,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.023,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1600,"unit":"USD/year", "evidence": *m1pr2025b } }
-                - fields: { from: {"status":"available","value":120820,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":127420,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.024,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.58,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1350,"unit":"USD/year", "evidence": *m1pr2025b } }
-                - fields: { from: {"status":"available","value":127420,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":131840,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.58,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1130,"unit":"USD/year", "evidence": *m1pr2025b } }
-                - fields: { from: {"status":"available","value":131840,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":137160,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":920,"unit":"USD/year", "evidence": *m1pr2025b } }
-                - fields: { from: {"status":"available","value":137160,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":142490,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":680,"unit":"USD/year", "evidence": *m1pr2025b } }
           property-tax-payable-2027:
             fields:
               income-maximum-exclusive: {"status":"available","value":147110,"unit":"USD/year", "evidence": &m1pr2026 {"sources":["p414-mn-m1pr-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"November 2 final-draft M1PR worksheet; confirm against the final publication."} }
@@ -1198,19 +1168,6 @@ incomeTax:
                 - fields: { from: {"status":"available","value":131550,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":136110,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.58,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":1160,"unit":"USD/year", "evidence": *m1pr2026b } }
                 - fields: { from: {"status":"available","value":136110,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":141610,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":950,"unit":"USD/year", "evidence": *m1pr2026b } }
                 - fields: { from: {"status":"available","value":141610,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":147110,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":710,"unit":"USD/year", "evidence": *m1pr2026b } }
-          special-increase-rate-exclusive: {"status":"available","value":0.12,"unit":"fraction", "evidence": *m1pr2025 }
-          special-increase-minimum: {"status":"available","value":100,"unit":"USD/year", "evidence": &m1prSpecial {"sources":["p414-mn-m1pr-special"],"vintage":"2025","basis":"published","estimated":false} }
-          special-refund-share:
-            status: available
-            value: 0.6
-            unit: fraction
-            evidence: *m1prSpecial
-          special-maximum: {"status":"available","value":1000,"unit":"USD/year", "evidence": *m1pr2025 }
-          calculation: Form M1PR uses the prior year's household income for the current year's bill.
-            Use the published table below $3,500 and the income-band worksheet at and above $3,500.
-            Calculate the same-home tax increase separately on Schedule M1PR-SR. Subtract the greater
-            of $100 or 12% of the adjusted prior bill before applying the special refund share.
-            The 14.88% increase applies only to the regular refund for bills payable in 2026.
   federalSubtraction:
     status: available
     programs:
@@ -1252,6 +1209,7 @@ employeePayroll:
           - p4-mw-mn-leave-law
           - p4-mw-mn-payroll-wages
           - p414-mn-paid-leave-federal
+          - p627-mn-employer-pickup
         vintage: "2026"
         basis: derived
         estimated: true
@@ -1335,6 +1293,71 @@ employeePayroll:
 housingCredits:
   status: available
   programs:
+    - id: mn-homeowner-refund
+      program: mn-homestead-refund-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence:
+        sources:
+          - p414-mn-m1pr-payable-2026
+          - p627-mn-m1pr
+          - p627-mn-prior-m1pr
+          - p4-mw-mn-itemized
+          - p414-mi-federal-salt
+          - p414-mn-m1pr-special
+        vintage: "2025; 2026"
+        basis: derived
+        estimated: true
+        derivation: Current-bill M1PR and prior-bill receipts under IRS Schedule A and draft 2026 M1SA.
+      params:
+        refundable: true
+        tenure: owner
+        income-maximum-exclusive: {"status":"available","value":142490,"unit":"USD/year", "evidence": &m1pr2025 {"sources":["p414-mn-m1pr-payable-2026"],"vintage":"2025","basis":"published","estimated":false} }
+        worksheet-property-tax-from: {"status":"available","value":3500,"unit":"USD/year", "evidence": *m1pr2025 }
+        one-time-regular-increase: {"status":"available","value":0.1488,"unit":"fraction", "evidence": *m1pr2025 }
+        worksheet-rows:
+          - fields: { from: {"status":"available","value":0,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":2190,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.01,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":2190,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":4360,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.011,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":4360,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":6600,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.012,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":6600,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":8810,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.013,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":8810,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":10990,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.014,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":10990,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":15380,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.015,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":15380,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":17560,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.016,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":17560,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":19780,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.017,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":19780,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":21970,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.018,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":21970,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":24150,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.019,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.78,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":24150,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":30770,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.78,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":30770,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":37370,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.73,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+          - fields: { from: {"status":"available","value":37370,"unit":"USD/year", "evidence": &m1pr2025b {"sources":["p414-mn-m1pr-payable-2026"],"vintage":"2025","basis":"published","estimated":false} }, through-exclusive: {"status":"available","value":52720,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.68,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025b } }
+          - fields: { from: {"status":"available","value":52720,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":76880,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.68,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":2820,"unit":"USD/year", "evidence": *m1pr2025b } }
+          - fields: { from: {"status":"available","value":76880,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":87860,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":2470,"unit":"USD/year", "evidence": *m1pr2025b } }
+          - fields: { from: {"status":"available","value":87860,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":98850,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.021,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":2040,"unit":"USD/year", "evidence": *m1pr2025b } }
+          - fields: { from: {"status":"available","value":98850,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":109840,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.022,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1830,"unit":"USD/year", "evidence": *m1pr2025b } }
+          - fields: { from: {"status":"available","value":109840,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":120820,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.023,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1600,"unit":"USD/year", "evidence": *m1pr2025b } }
+          - fields: { from: {"status":"available","value":120820,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":127420,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.024,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.58,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1350,"unit":"USD/year", "evidence": *m1pr2025b } }
+          - fields: { from: {"status":"available","value":127420,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":131840,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.58,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1130,"unit":"USD/year", "evidence": *m1pr2025b } }
+          - fields: { from: {"status":"available","value":131840,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":137160,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":920,"unit":"USD/year", "evidence": *m1pr2025b } }
+          - fields: { from: {"status":"available","value":137160,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":142490,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":680,"unit":"USD/year", "evidence": *m1pr2025b } }
+        special-increase-rate-exclusive: {"status":"available","value":0.12,"unit":"fraction", "evidence": *m1pr2025 }
+        special-increase-minimum: {"status":"available","value":100,"unit":"USD/year", "evidence": &m1prSpecial {"sources":["p414-mn-m1pr-special"],"vintage":"2025","basis":"published","estimated":false} }
+        special-refund-share:
+          status: available
+          value: 0.6
+          unit: fraction
+          evidence: *m1prSpecial
+        special-maximum: {"status":"available","value":1000,"unit":"USD/year", "evidence": *m1pr2025 }
+        calculation: Form M1PR uses the prior year's household income for the current year's bill.
+          Use the published table below $3,500 and the income-band worksheet at and above $3,500.
+          Calculate the same-home tax increase separately on Schedule M1PR-SR. Subtract the greater
+          of $100 or 12% of the adjusted prior bill before applying the special refund share.
+          The 14.88% increase applies only to the regular refund for bills payable in 2026.
     - id: mn-renter-credit
       program: mn-renter-income-copay-schedule
       stage: housing-credit
