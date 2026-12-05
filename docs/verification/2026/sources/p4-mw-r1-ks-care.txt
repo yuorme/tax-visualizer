@@ -1,0 +1,44 @@
+Title: Notice 24-09 Child and Dependent Care Expense Credit
+URL: https://www.ksrevenue.gov/taxnotices/notice24-09.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: d0034ce0be6f5c43fbb9a9af00acafddba818dcbb0055b1a97ee74f2dd3c88e7
+Publication date modified: 2025-07-24
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Policy and Research
+109 SW 9th Street
+PO Box 3506
+Topeka KS 66601-3506
+Phone: 785-368-8222
+Fax: 785-296-1279
+www.ksrevenue.gov
+Mark A. Burghart, Secretary Laura Kelly, Governor
+NOTICE 24-09
+CHILD AND DEPENDENT CARE EXPENSES CREDIT
+(JULY 1, 2024)
+During the 2024 Special Legislative Session, Senate Bill 1 was passed and signed into law.
+Section 17 of the Bill amends K.S.A. 79-32,111c to increase the amount of the Kansas child and
+dependent care credit that may be claimed for Kansas individual income tax purposes.
+Prior to amendment, K.S.A. 79-32,111c allowed an income tax credit equal to 25% of the
+amount of the credit allowed against an individual taxpayer’s federal income tax liability pursuant
+to 26 U.S.C. § 21 for the taxable year in which such credit was claimed against the taxpayer’s
+federal income tax liability. As amended, for tax year 2024, and all tax years thereafter, the amount
+of the credit is increased to 50% of the amount of the federal credit allowed against the taxpayer’s
+federal income tax liability.
+No special credit form is needed to claim the credit. Instead, the credit is claimed on line 14
+of the K-40 Kansas individual income tax return.
+TAXPAYER ASSISTANCE
+Additional copies of this notice, forms or publications are available from our website,
+www.ksrevenue.gov. If you have questions about this Notice, please contact:
+Taxpayer Assistance Center
+Kansas Department of Revenue
+Scott Office Building, 1st Floor
+120 SE 10th Ave
+P. O. Box 3506
+Topeka, KS 66601-3506
+Phone: 785-368-8222
+Fax: 785-291-3614

@@ -1,0 +1,155 @@
+Title: South Dakota DOR 2026 property tax reduction programs
+URL: https://dor.sd.gov/media/pzopolsk/2026-pt-tax-reduction-programs.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: 35a80fbacce87080bdc2560f5278f22ebfe78b17af2cfecc221afc52fd16d0e8
+Publication date modified: 2026-08-07
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Property Tax Relief Programs
+Homestead Exemption
+Delays the payment of property
+taxes until the property is sold.
+Taxes become a lien on the
+property, interest and penalties will
+apply.
+Individual must be 70 years of age
+to qualify (SDCL 43-31-1).
+Qualified applicants can apply for a
+lower interest rate (SDCL 10-6C).
+Contact your County Treasurer for
+more information.
+Deadline: April 1
+Municipal Property Tax
+Reduction for the Elderly and
+Disabled
+Only available to Rapid City
+residents. Income limits apply.
+Reduces your city property taxes the
+year following your application.
+Contact the Pennington County
+Treasurer if you live in Rapid City and
+need more information.
+Property must be owned and
+occupied by a paraplegic veteran.
+Un-remarried widows/widowers are
+also eligible.
+Once approved, the exemption
+remains until the property is
+transferred or sold.
+Exempts a paraplegic veteran’s
+property from all property taxes.
+Deadline: November 1
+Contact your County Director of
+Equalization for more information.
+Property Tax Reduction
+Program for Paraplegics
+Property must be owned and
+occupied by a paraplegic or
+individual with the loss of use of
+both lower extremities. Un-remarried
+widows/widowers are also eligible.
+Allows for a reduction in the
+property taxes due using a
+graduated income scale. Income
+limits apply.
+Deadline: April 1
+Contact your County Treasurer for
+more information.
+Senate Bill 216 (2025) was passed to help slow down rising property taxes by putting limits on how quickly home values
+and local government budgets can grow. The bill caps annual increases on overall owner-occupied valuation at 3% in each
+county and limits local government property tax budgets to 3% annual growth. These changes first appeared in the 2026
+assessment notices, and they will apply to taxes paid in 2027. Both limits are temporary and will last for five years.
+In 2023, lawmakers created a temporary “sales tax holiday” by lowering the sales tax to 4.2% until 2027. The sales tax will
+go back up to 4.5% on July 1, 2027. Senate Bill 245 (2026) says all the money from the 0.3% sales tax increase will be used
+to help lower property taxes for homeowners by giving more state money to schools. This will result in a lower school
+owner-occupied levy. To make sure tax relief happens quickly, SB 245 also added a one-time payment, so every
+homeowner in the state will see a lower school levy on their 2027 tax bill.
+Senate Bill 96 (2026) lets counties choose to add a local sales tax of up to 0.5%. The county commission decides whether
+to do this, but that decision is referable to a public vote. All the money from this sales tax must be used to lower property
+taxes on owner-occupied homes. If this is implemented, a property owner will see a tax credit applied to the county
+portion of their tax bill. Counties can start setting up this tax in July 2026, and the earliest it could begin is January 1, 2027.
+Recent Property Tax Relief Legislation
+Property must be owned and
+occupied by a veteran rated as
+permanently and totally disabled as
+the result of a service-connected
+disability. Un-remarried
+widows/widowers may be eligible.
+The approved exemption remains
+until the property is transferred or
+sold.
+First $200,000 of valuation exempted
+from taxation.
+Deadline: November 1
+Contact your County Director of
+Equalization for more information.
+Disabled Veteran Exemption Freeze on Assessments for
+Disabled and Senior Citizens
+Individual must be 65 years of age
+or legally disabled and own and
+occupy the property or retain a life
+estate. Un-remarried
+widows/widowers may also be
+eligible.
+Prevents the homeowner’s property
+from increasing in value for tax
+purposes. Income limits apply.
+Deadline: April 1
+Contact your County Treasurer for
+more information.
+Paraplegic Veteran Property
+Tax Exemption
+SDCL 10-4-24.11
+SDCL 10-4-40
+SDCL 10-6B
+SDCL 10-6A SDCL 10-2-24.10
+
+--- PDF page 2 of 2 ---
+
+If you have any questions, contact the South Dakota Department of Revenue.
+Call toll-free: 1-800-829-9188 (option 2)
+Property Tax Division Email: proptaxin@state.sd.us
+Website: http://dor.sd.gov/
+Mailing address and office location:
+South Dakota Department of Revenue
+445 East Capitol Ave
+Pierre, SD 57501
+Contact Us
+July 2026
+South Dakota state law (SDCL 10-4-44) provides a local property tax exemption for renewable energy systems less than 5
+megawatts in size.
+The exemption is 70% or $50,000, whichever is greater, of the assessed value of the renewable energy property. The
+Director of Equalization must assess the entire structure before the exemption is applied. The valuation of the renewable
+energy property is to be determined through acceptable appraisal process and in the same manner as other property.
+The exemption is a continuous exemption for all cases except geothermal. Residential geothermal energy is limited to the
+first four continuous years. Commercial geothermal facilities receive the exemption for the first three continuous years.
+The exemption is then applied to the assessed value of the renewable energy property only.
+Renewable energy property
+does not qualify for discretionary formula.
+Any of the following that are used to produce electricity or energy qualify for this exemption:
+Contact your local Director of Equalization to start the process. There is no application.
+Wind•
+Solar•
+Biomass•
+Hydrogen•
+Hydroelectric•
+Geothermal•
+Renewable Resource Property Valuation Exemption Program
+Inundated Farmlands
+Landowners with agricultural land inundated by floods and not farmable during the past three growing seasons may
+submit an application to the director of equalization for a possible valuation reduction.
+Deadline: Prior to November 1
+The form may be submitted by any landowner, landowner's agent, or attorney to the Director of Equalization in the county
+the parcel is located in.
+Eligible riparian buffer strips can receive a reduction in the assessed value for property tax purposes. Only land within 120
+feet of a listed lake, river, or stream may be classified as a riparian buffer strip and grazing is prohibited from May 1
+through September 30. Once approved, the new assessed value of the eligible property will be approved for 10 years or
+until the property changes use. Deadline: October 15
+Applications must be submitted to the Director of Equalization in the county where the property is located.
+Buffer Strip Program
+SDCL 10-6-116
+SDCL 10-6-126
