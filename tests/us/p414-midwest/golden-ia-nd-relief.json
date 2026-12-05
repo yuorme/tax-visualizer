@@ -1,0 +1,144 @@
+{
+  "pension": [
+    { "ages": [54], "wages": [50000], "pensions": [10000], "agi": 60000, "excluded": 0, "state": 1628 },
+    { "ages": [55], "wages": [50000], "pensions": [10000], "agi": 60000, "excluded": 10000, "state": 1248 },
+    {
+      "ages": [54, 55],
+      "wages": [30000, 30000],
+      "pensions": [6000, 10000],
+      "agi": 76000,
+      "excluded": 10000,
+      "state": 1204
+    }
+  ],
+  "surtax": [
+    { "wages": 9000, "children": 0, "line18": 0, "city": 0, "county": 0, "payment": 0 },
+    {
+      "wages": 75000,
+      "children": 0,
+      "line18": 2198,
+      "city": 72.361506515435,
+      "county": 0.43017156380630234,
+      "payment": 2270.791678079241
+    },
+    {
+      "wages": 20000,
+      "children": 1,
+      "line18": 68,
+      "city": 2.21179093172002,
+      "county": 0.008124723820840438,
+      "payment": 0
+    },
+    {
+      "wages": 18468,
+      "children": 0,
+      "line18": 50,
+      "city": 1.7973315110269403,
+      "county": 0.007806664243649694,
+      "payment": 51.80513817527059
+    }
+  ],
+  "iowaOwnerPayment": [
+    {
+      "wages": 35500,
+      "stateEitc": 385,
+      "payment": 0,
+      "federalTaxable": 11300,
+      "regularTax": 1133,
+      "yearly": 5214.919007595448
+    },
+    {
+      "wages": 36000,
+      "stateEitc": 373,
+      "payment": 0.13362115151771545,
+      "federalTaxable": 11799.866378848483,
+      "regularTax": 1178,
+      "yearly": 5409.837839949334
+    }
+  ],
+  "iowaTaxTable": [
+    {
+      "wages": 36864,
+      "mortgage": 9364,
+      "medical": 2766,
+      "property": 7500,
+      "cityRate": 0.078125,
+      "countyRate": 0,
+      "payment": 748.8,
+      "taxable": 19250,
+      "regularTax": 2065,
+      "yearlyCents": 1310590
+    },
+    {
+      "wages": 45600,
+      "mortgage": 20350,
+      "medical": 0,
+      "property": 4500,
+      "countyRate": 0.058079071084446175,
+      "payment": 800.0000000000024,
+      "taxable": 19949.999999999996,
+      "regularTax": 2143,
+      "yearlyCents": 1089949
+    }
+  ],
+  "owner": [
+    {
+      "age": 64,
+      "disabled": false,
+      "income": 40000,
+      "value": 10000,
+      "mills": 200,
+      "approved": true,
+      "bill": 1500,
+      "relief": 1500
+    },
+    {
+      "age": 65,
+      "disabled": false,
+      "income": 40000,
+      "value": 10000,
+      "mills": 200,
+      "approved": true,
+      "bill": 4000,
+      "relief": 3400
+    },
+    {
+      "age": 54,
+      "disabled": true,
+      "income": 40001,
+      "value": 10000,
+      "mills": 200,
+      "approved": true,
+      "bill": 4000,
+      "relief": 2500
+    },
+    {
+      "age": 65,
+      "disabled": false,
+      "income": 70000,
+      "value": 8001,
+      "mills": 200,
+      "approved": false,
+      "bill": 4000,
+      "relief": 800.2
+    },
+    {
+      "age": 65,
+      "disabled": false,
+      "income": 70001,
+      "value": 10000,
+      "mills": 200,
+      "approved": false,
+      "bill": 4000,
+      "relief": 0
+    }
+  ],
+  "renter": [
+    { "age": 65, "disabled": false, "income": 35000, "rent": 9600, "refund": 520 },
+    { "age": 64, "disabled": false, "income": 35000, "rent": 9600, "refund": 0 },
+    { "age": 54, "disabled": true, "income": 35000, "rent": 7001, "refund": 5 },
+    { "age": 65, "disabled": false, "income": 35000, "rent": 7000, "refund": 0 },
+    { "age": 65, "disabled": false, "income": 70000, "rent": 20000, "refund": 600 },
+    { "age": 65, "disabled": false, "income": 70001, "rent": 20000, "refund": 0 }
+  ]
+}

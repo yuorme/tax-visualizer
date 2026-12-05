@@ -54,6 +54,15 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     }
     const set = input.data.incomeTax.base;
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
+    if (
+      input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
+      !(set.status === "available" && set.programs.some(p => p.program === "ia-resident-income-v2"))
+    ) {
+      throw new CoverageError(
+        "annualQualifyingPension",
+        "Resident pension treatment is currently verified only for Iowa",
+      );
+    }
     if (set.status === "inapplicable") {
       if ((options.filing && options.filing !== "federal-unit") || options.deductionAllocation) {
         throw new CoverageError("incomeTax.base", "No filing election or federal subtraction for an inapplicable base");

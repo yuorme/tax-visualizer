@@ -18,6 +18,8 @@ export function federalCredits(
   const saverBand = rows(group(saver.schedules, "schedules")[unit.filingStatus], unit.filingStatus).find(
     row => agi <= number(row, "agi-through", "USD/year"),
   );
+  // Form 8880 line 4 enters current-year qualified distributions in both joint-return columns.
+  const distributions = unit.adults.reduce((sum, adult) => sum + (adult.annualQualifyingPension ?? 0), 0);
   const saverBase = workers.reduce((sum, w) => {
     const adult = unit.adults.find(a => a.id === w.workerId);
     return (
@@ -25,7 +27,7 @@ export function federalCredits(
       (adult && adult.age >= number(saver, "minimum-age", "years")
         ? Math.min(
             number(saver, "contribution-cap-per-adult", "USD/year"),
-            w.traditional401kReduction + w.roth401kPayment,
+            Math.max(0, w.traditional401kReduction + w.roth401kPayment - distributions),
           )
         : 0)
     );

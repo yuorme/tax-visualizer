@@ -1,0 +1,62 @@
+Title: Residential Property Tax
+URL: https://www.tax.nd.gov/residential-property-tax
+Fetched: 2026-12-05
+SHA-256 of the original: 3cc110f7f643f56106f7adc8347dc51ac9a7343de1393086b36c095594e4d678
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Residential Property Tax
+
+A building classified as residential is one that is used as a dwelling by an individual or group of individuals and provides separate family living quarters for less than 4 separate family units.
+
+Garages, barns and storage buildings located on a parcel and used in connection with a residence are also classified as residential.
+
+For locally assessed, the amount of the tax is usually determined by assessing the market value of the property and applying a specific tax rate, known as the millage rate. A mill is 0.1% or 1/10 of a percent, in order to calculate you take 0.001 times your taxable value and multiply that by your total mills to identify your total tax owed. Taxable value is calculated at 4.5% for residential property.
+
+For example, let's identify the property tax for a home that is worth $275,000 (true and full value) located where your local taxing entities total 250 mills.
+
+- Residential True and Full Value x 4.5%= Taxable Value. ($275,000 x .045 = $12,375)
+- Taxable Value x mill = Value of a Mill. ($12,375 x .001= $12.38)
+- Value of a mill x # of taxable mills= Total Tax Owed. ($12.38 x 250 = $3,095)
+
+The total tax owed on a home worth $275,000 with a 250 mill levy would be $3,095.
+
+Copy Link
+
+To file a property tax appeal, please contact our Property Tax division by email at propertytax@nd.gov or call 701-328-3127. When you file an appeal, you will need to complete a questionnaire and submit other evidence.
+
+More information is available in the Property Tax Assessment Process handout.
+
+Copy Link
+
+North Dakota offers the following property tax credits to qualified individuals:
+
+- Primary Residence Credit
+- Homestead Property Tax Credit and Renter's Refund
+- Disabled Veteran's Property Tax Credit
+
+North Dakota offers the following property tax exemptions to qualified individuals:
+
+- Property Tax Exemption (various qualifiers)
+- Improvements to Commercial and Residential Buildings
+- Solar, Wind, or Geothermal Devices
+
+Copy Link
+
+Property tax is a cumulation of different taxing entities and authorities. These various forms of local government include your county, city, township, school board, park board and any other entity that is authorized to levy property taxes. Although property taxes are payable to the county in which you reside, it is important to note that the funds are distributed as shown in the mill levy breakout on your statement. To contact your local county officials, please refer to the North Dakota Association of Counties website directory.
+
+Copy Link
+
+- N.D.C.C. § 57-02
+- North Dakota Association of Counties
+- Abatement Process
+
+Copy Link
+
+Find A Form
+
+We Have Plenty
+
+Tax Deadlines
+
+Find that Date
