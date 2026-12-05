@@ -1,0 +1,120 @@
+# Weight resident EIT, Philadelphia Wage Tax and worksite LST at the single-worker benchmark
+# using Vintage 2025 Census counts and the pinned collector's split-district allocations.
+# See docs/verification/2026/us/p4-pa.md for the independent calculation.
+year: 2026
+jurisdiction: US-PA
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: &weighted
+      sources:
+        - p4-pa-benchmark
+        - p4-pa-census-population
+        - p4-pa-census-psd-weights
+        - p4-pa-register-2026-1
+        - p4-pa-register-2026-2
+        - p4-pa-register-2026-3
+        - p4-pa-register-2025-prior
+        - p4-pa-register-realtime
+        - p4-pa-act32-faq
+        - p4-pa-dubois-sandy-guidance
+        - p4-pa-lancaster-lst
+        - p4-pa-lst
+        - p4-pa-pennsbury-resident-code
+        - p4-pa-philadelphia-rate-history
+      vintage: 2025 Census estimates and 2026 schedules
+      basis: derived
+      estimated: true
+      derivation: >
+        Weight each taxing district's annual liabilities at $75,000 by its share of all 13,059,432 residents,
+        including districts with zero liability. Allocate midyear wage levies by days in effect. Put municipal and
+        school EIT, Philadelphia Wage Tax and the per-worker LST benchmark once in city. Divide the combined
+        benchmark dollars by $75,000 and multiply by 100 to get the Basic percent of gross wages.
+  cityEffectivePercentOfGross:
+    status: available
+    value: 1.5899154186411348
+    unit: percent
+    evidence: *weighted
+  basicEffectivePercentOfGross:
+    status: available
+    value: 1.5899154186411348
+    unit: percent
+    evidence: *weighted
+  benchmark:
+    filingStatus: single
+    grossAnnualWages:
+      status: available
+      value: 75000
+      unit: USD/year
+      evidence:
+        sources: [p4-pa-benchmark]
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Selected full-year wage benchmark for one worker with no dependents and a local worksite.
+    dependents: 0
+    residenceAndWork: same-locality
+  population:
+    stateTotal: &population
+      status: available
+      value: 13059432
+      unit: count
+      evidence:
+        sources: [p4-pa-census-population]
+        vintage: "2025"
+        basis: survey-proxy
+        estimated: true
+        derivation: Vintage 2025 Census resident estimate used as the 2026 weighting denominator.
+    areas:
+      - id: pa-statewide-population-weighted
+        residents: *population
+        countyAnnualTaxAtBenchmark:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *weighted
+        cityAnnualTaxAtBenchmark:
+          status: available
+          value: 1192.4365639808511
+          unit: USD/year
+          evidence: *weighted
+        levies:
+          - id: pa-weighted-earned-income-and-wage-taxes
+            component: city
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: local-taxable-income
+              definition: Resident municipal and school taxable compensation plus Philadelphia covered wages.
+            effective: { from: 2026-01-01, through: 2026-12-31 }
+            evidence: *weighted
+            annualTaxAtBenchmark:
+              status: available
+              value: 1153.1568882644801
+              unit: USD/year
+              evidence: *weighted
+            effectivePercentOfGross:
+              status: available
+              value: 1.5375425176859734
+              unit: percent
+              evidence: *weighted
+          - id: pa-weighted-local-services-tax
+            component: city
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: per-worker
+              definition: Combined municipal and school worksite fee for one eligible full-year employee.
+            effective: { from: 2026-01-01, through: 2026-12-31 }
+            evidence: *weighted
+            annualTaxAtBenchmark:
+              status: available
+              value: 39.27967571637112
+              unit: USD/year
+              evidence: *weighted
+            effectivePercentOfGross:
+              status: available
+              value: 0.0523729009551615
+              unit: percent
+              evidence: *weighted

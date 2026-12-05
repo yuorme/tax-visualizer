@@ -198,14 +198,15 @@ function arcadiaOwner(column: JurisdictionData): Owner {
 assert.ok(year.jurisdictions.length > 0, "No production jurisdictions loaded");
 for (const column of year.jurisdictions) {
   test(`${column.jurisdiction} resident payment reaches Schedule A at the federal table edge`, () => {
-    // PA's local default is pending #421. Supply zero local payments to isolate state return rounding.
-    let owner = column.jurisdiction === "US-PA" ? { ...singleOwner, countyPercent: 0 } : singleOwner;
+    let owner = singleOwner;
     if (column.jurisdiction === "US-OH" && column.localIncome.status === "missing") {
       // #420 owns the district default. Enter Arcadia's filed SDIT as an effective gross rate.
       owner = arcadiaOwner(column);
     }
     const gap = paymentGaps[column.jurisdiction];
     for (const [side, result] of straddle(column, owner, edge).entries()) {
+      // PA-40 rounds to $2,456. Add the weighted EIT at $80,013 and exclude the $41.91 of LST.
+      if (column.jurisdiction === "US-PA") near(result.expectedPayment, 3686.233894676078, "PA income tax payment");
       assertReturn(result, owner, side === 0 ? lowerTax : upperTax, gap?.payment[side], gap?.federalTax[side]);
     }
   });
