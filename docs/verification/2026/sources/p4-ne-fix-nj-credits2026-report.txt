@@ -1,0 +1,327 @@
+Title: Rising to the Mission:
+URL: https://www.nj.gov/treasury/taxation/pdf/taxexpenditurereport2027.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 30d618dc627bdc09e8b80ec8d81cb999a8d41187e54db0be805a8b317da9cb63
+Publication date modified: 2026-03-10
+PDF pages: 39-48 of 145
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 39 of 145 ---
+
+35
+Gross Income Tax
+54 Social Security Income Exclusion
+Citation: N.J.S.A. 54A:6-2
+Effective Date: 7/8/1976 2027 Estimate: $2,394,300,000
+Applied Date: 7/1/1976
+Objective: To ensure that Social Security benefits received are not taxable under the Gross
+Income Tax to any extent.
+Description: Social Security benefits received are not taxable under the Gross Income Tax to any
+extent.
+Data Source: New Jersey Gross Income Tax Returns; Personal Current Transfer Data, SAINC35,
+New Jersey, Bureau of Economic Analysis.
+Reliability: 2 Based on a sample of verified tax returns.
+Effectiveness: The State of New Jersey does not tax monies received as Social Security benefits,
+preserving the value of this important component of income for New Jersey's
+seniors.
+53 Taxpayer and Spouse/CU Partner
+Citation: N.J.S.A. 54A:3-1
+Effective Date: 7/6/1976 2027 Estimate: $238,300,000
+Applied Date: 7/1/1976
+Objective: All taxpayers receive a personal exemption of $1,000 for themselves, their spouse
+and dependents, intended, in the same manner as federal tax exemptions, to shield
+from taxable income an allowance for personal needs.
+Description: Each taxpayer is allowed a personal exemption of $1,000 which may be taken as a
+deduction from his or her New Jersey gross income. An additional exemption is
+allowable for the taxpayer's spouse, or domestic partner, who does not file
+separately.
+Data Source: Gross Income Tax Calculator.
+Reliability: 2 Based on a sample of verified tax returns.
+Effectiveness: About 7,013,000 exemptions were claimed in Tax Year 2024.
+
+--- PDF page 40 of 145 ---
+
+36
+Gross Income Tax
+54 Temporary Disability Exclusion
+Citation: N.J.S.A. 54A:6-6 (P.L. 1976, Chapter 47)
+Effective Date: 7/8/1976 2027 Estimate: $35,800,000
+Objective: To ensure that gross income does not include amounts received as temporary
+disability payments through the New Jersey State temporary disability insurance law.
+Description: Gross income does not include amounts received as temporary disability payments
+through the New Jersey State temporary disability insurance law.
+Data Source: New Jersey Department of Labor and Workforce Development
+Reliability: 4 Based on average or marginal tax rates applied to aggregate data, including
+data from external and/or non-government sources.
+Effectiveness: The State’s Temporary Disability Insurance program covers nearly 2.9 million
+workers and pays out roughly $730 million in benefits annually. By excluding these
+benefits from State taxation, this law ensures that beneficiaries receive nearly the
+full value of payments during periods when a person is unable to work. Benefits may
+still be subject to federal taxation.
+55 Unemployment Insurance Exclusion
+Citation: N.J.S.A. 54A:6-13 (P.L. 1976, Chapter 47)
+Effective Date: 7/8/1976 2027 Estimate: $109,900,000
+Objective: To ensure that gross income does not include benefits received under any
+unemployment insurance law. This exclusion remains in effect.
+Description: Gross income does not include benefits received under any unemployment
+insurance law.
+Data Source: United States Department of Labor
+Reliability: 4 Based on average or marginal tax rates applied to aggregate data, including
+data from external and/or non-government sources.
+Effectiveness: The State’s Unemployment Insurance program covers more than four million
+workers and pays out roughly $3.3 billion in benefits annually. By excluding these
+benefits from State taxation, this law ensures that beneficiaries receive nearly the
+full value of payments during periods when a person is out of work. Benefits may still
+be subject to federal taxation.
+
+--- PDF page 41 of 145 ---
+
+37
+Gross Income Tax
+58 Family Leave Benefit Exclusion
+Citation: N.J.S.A. 54A:6-31 (P.L. 2008, Chapter 17)
+Effective Date: 5/2/2008 2027 Estimate: $22,400,000
+Objective: To ensure that gross income does not include benefits received under the State’s
+family leave insurance law. This exclusion remains in effect.
+Description: Gross income does not include benefits received benefits received under the State’s
+family leave insurance law.
+Data Source: New Jersey Department of Labor and Workforce Development
+Reliability: 3
+Effectiveness: The State’s Family Leave Insurance program covers more than four million workers
+and pays out roughly $600 million in benefits annually. By excluding these benefits
+from State taxation, this law ensures that beneficiaries receive nearly the full value
+of payments during periods when a person is unable to work due to a non-work-
+related illness, injury, or pregnancy. Benefits may still be subject to federal taxation.
+59 Welfare Assistance Payments
+Citation: N.J.S.A. 54A:6-13
+Effective Date: 7/8/1976 2027 Estimate: $73,800,000
+Objective: To ensure that monies received as welfare assistance are not included in gross
+income.
+Description: Monies received as welfare assistance are not included in gross income.
+Data Source: Personal Current Transfer Data, SAINC35, New Jersey, Bureau of Economic Analysis
+Reliability: 4 Based on average or marginal tax rates applied to aggregate data, including
+data from external and/or non-government sources.
+Effectiveness: New Jersey has taken the position that individuals who fall below the poverty line
+and receive money from Welfare Assistance programs are not taxed. All who are
+qualified take advantage of this exclusion.
+
+--- PDF page 42 of 145 ---
+
+38
+Gross Income Tax
+60 Workers’ Compensation Exclusion
+Citation: N.J.S.A. 54A:6-6
+Effective Date: 7/8/1976 2027 Estimate: $18,600,000
+Objective: To ensure that gross income does not include amounts received through worker’s
+compensation acts.
+Description: Gross income does not include amounts received through worker’s compensation
+acts.
+Data Source: Personal Current Transfer Data, SAINC35, New Jersey, Bureau of Economic Analysis
+Reliability: 4 Based on average or marginal tax rates applied to aggregate data, including
+data from external and/or non-government sources.
+Effectiveness: Like temporary disability payments, the State does not reduce the value of these
+payments which are received by taxpayers who cannot work during the period for
+which worker's compensation payments are received.
+64 Qualified Small Business Stock Capital Gains Exclusion
+Citation: N.J.S.A. 54A:6-34
+Effective Date: 1/1/2026 2027 Estimate: $26,700,000
+Objective: To help promote investment in small and medium-sized companies that find it
+difficult to attract initial capital investors.
+Description: Allows a Gross Income Tax exclusion for exempt gains from the sale or exchange of
+qualifying small-business stock, conforming to 26 U.S. Code § 1202.
+Data Source: U.S. Department of the Treasury.
+Reliability: 4 Based on average or marginal tax rates applied to aggregate data, including
+data from external and/or non-government sources.
+
+--- PDF page 43 of 145 ---
+
+39
+Gross Income Tax
+61 Veteran Personal Exemption
+Citation: N.J.S.A. 54A:3-1
+Effective Date: 1/1/2017 2027 Estimate: $32,800,000
+Applied Date: 10/14/2016
+Objective: To provide additional tax relief to veterans who were honorably discharged or
+released under honorable circumstances from active duty in the Armed Forces of the
+United States, a reserve component thereof, or the National Guard of New Jersey in
+a federal active duty in the Armed Forces of the United States, a reserve component
+thereof, or the National Guard of New Jersey in a federal active duty status.
+Description: For Tax Year 2019 and each tax year thereafter, a personal exemption of $6,000 is
+allowed for veterans who were honorably discharged or released under honorable
+circumstances from active duty in the Armed Forces of the United States, a reserve
+component thereof, or the National Guard of New Jersey in a federal active duty
+status, as defined in N.J.S.A. 38A:1-1. This exemption is in addition to the $1,000
+personal exemption that each taxpayer is entitled to, and any other additional
+exemption for which the veteran is eligible.
+Data Source: Gross Income Tax Calculator.
+Reliability: 2 Based on a sample of verified tax returns.
+Effectiveness: About 164,200 exemptions were claimed in Tax Year 2024.
+
+--- PDF page 44 of 145 ---
+
+40
+Gross Income Tax
+62 Child and Dependent Care Tax Credit
+Citation: N.J.S.A. 54A:4-17 2027 Estimate: $23,800,000
+Objective: To allow New Jersey resident taxpayers with taxable income of $150,000 or less who
+receive the federal Child and Dependent Care Credit to be granted a refundable
+Gross Income Tax credit.
+Description: For taxpayers with gross incomes below $150,000, provides a tax credit for expenses
+related to the care of one or more qualifying individuals. Qualifying individuals
+include children under age 13 and spouses or other dependents incapable of self-
+care. The credit is equal to between 10 percent and 50 percent of the federal credit
+for expenses for household and dependent care services (IRC 26 U.S.C. s. 21),
+depending on the taxpayer’s gross income (credit levels for Tax Year 2025 are shown
+in the table below). The credit is refundable.
+NJ taxable income: Amount of NJ credit:
+Not over $30,000 50 percent of federal credit
+Over $30,000 but not over $60,000 40 percent of federal credit
+Over $60,000 but not over $90,000 30 percent of federal credit
+Over $90,000 but not over $120,000 20 percent of federal credit
+Over $120,000 but not over $150,000 10 percent of federal credit
+Data Source: NJ-1040 data
+Reliability: 2 Based on a sample of verified tax returns.
+Effectiveness: About 116,600 credits were claimed in Tax Year 2024 with an average credit amount
+of $198.
+63 Child Tax Credit
+Citation: N.J.S.A. 54A:4-17.1
+Effective Date: 6/30/2022 2027 Estimate: $207,400,000
+Objective: To provide New Jersey resident taxpayers with taxable income of $80,000 or less as
+well as children age five or younger a refundable Gross Income Tax credit.
+Description: For taxpayers with gross incomes below $80,000, provides a refundable tax credit of
+$200 to $1,000 per dependent child aged five or younger. The credit is $1,000 per
+eligible child for filers with income of $30,000 or less, $800 for filers with income of
+over $30,000 but not over $40,000, $600 for filers with income of over $40,000 but
+not over $50,000, $400 for filers with income of over $50,000 but not over $60,000,
+and $200 for filers with income of over $60,000 but not over $80,000.
+Data Source: Gross Income Tax Calculator using NJ-1040 data.
+Reliability: 1 Based on the population of verified tax returns.
+Effectiveness: About 232,500 credits were claimed in Tax Year 2024 with an average credit amount
+of $949.
+
+--- PDF page 45 of 145 ---
+
+41
+Gross Income Tax
+64 Organ/Bone Marrow Donation Deduction/Credit
+Citation: N.J.S.A. 54A:3-10 and N.J.S.A. 54A:4-20
+Effective Date: 5/21/2020 2027 Estimate: $200,000
+Objective: To compensate New Jersey organ donors for unreimbursed expenses associated with
+organ donation, and to compensate employers of organ donors who provide their
+employees with additional paid time off associated with organ donation.
+Description: Taxpayers may deduct from gross income up to $10,000 of unreimbursed
+expenditures for travel, lodging and lost wages related to an organ donation incurred
+in the taxable year. Eligible employers can take a credit of 25 percent of the
+employee’s salary for up to 30 days of missed time for each donation, provided the
+paid time off was in addition to any other paid time off to which the employee was
+entitled.
+Data Source: NJ-1040 data
+Reliability: 1 Based on the population of verified tax returns.
+65 New Jersey College Affordability Act Deductions
+Citation: N.J.S.A. 54A:3-12 through 54A:3-14
+Effective Date: 6/29/2021 2027 Estimate: $16,500,000
+Objective: Provides Gross Income Tax deductions to help defray higher education costs for New
+Jersey taxpayers.
+Description: The law creates three deductions related to the costs of higher education. The first
+allows taxpayers with gross income under $200,000 to deduct up to $10,000
+annually in contributions made to an NJBEST college savings plan. The second allows
+for an annual deduction of up to $2,500 of principal and interest paid on student
+loans made under the NJCLASS program for taxpayers with gross income under
+$200,000. The third allows a deduction of up to $10,000 for tuition paid at New
+Jersey higher education institutions.
+Data Source: NJ-1040 data
+Reliability: 1 Based on average or marginal tax rates applied to aggregate data, including
+data from external and/or non-government sources.
+
+--- PDF page 46 of 145 ---
+
+42
+Gross Income Tax
+66 Alternative Business Calculation Adjustment Deduction
+Citation: N.J.S.A. 54A:3-9
+Effective Date: 1 /1/2012 2027 Estimate: $192,900,000
+Objective: Gross Income Tax deduction for taxpayers with business losses.
+Description: Four categories of business income are applicable under the calculation adjustment:
+1) net profits from business, 2) partnership income, 3) S corporation income, and 4)
+net gains or income from rents, royalties, patents, and copyrights. This adjustment
+allows taxpayers to partially offset gains in one or more categories of business
+income with losses in the other categories of business income. It also allows
+taxpayers to carry forward such unused losses for up to twenty years to calculate
+future adjustments.
+Data Source: Gross Income Tax Calculator.
+Reliability: 2 Based on a sample of verified tax returns.
+Effectiveness: This deduction was reported on approximately 199,300 returns reporting business
+income in Tax Year 2024.
+67 Gold Star Family Counseling Credit
+Citation: N.J.S.A. 54A:4–16
+Effective Date: 1/1/2018 2027 Estimate: $100,000
+Objective: Incentivize mental health care professionals to provide counseling to Gold Star family
+members free of charge.
+Description: Non-refundable credit amount is equal to the number of hours of counseling
+provided times the TRICARE rate for the service. The mental health care professional
+must provide at least 20 hours of counseling to qualify for the credit. The maximum
+number of hours authorized for the credit is 40. A Gold Star family member is a New
+Jersey resident and the surviving spouse, close relative, or legal guardian of a
+member of the United States Armed Forces or the National Guard who died while on
+active duty.
+Data Source: Gross Income Tax Calculator.
+Reliability: 2 Based on a sample of verified tax returns.
+
+--- PDF page 47 of 145 ---
+
+43
+Gross Income Tax
+68 Wounded Warriors Caregivers Credit
+Citation: N.J.S.A. 54A:4–14
+Effective Date: 1 /1/2018 2027 Estimate: $100,000
+Objective: Gross Income Tax credit to family caregivers of disabled armed service members.
+Description: Refundable credit for taxpayers that provide care for a relative who is a qualifying
+armed services member. Taxpayers gross income must be $100,000 or less (for joint
+filers, heads of households, and widow(er)s) or $50,000 or less (for single and
+separate filers). Disability must arise out of service in any war or conflict on or after
+September 11, 2001. Credit amount is equal to the federal veteran disability
+compensation of the armed services member for which the family caregiver renders
+care, or $675, whichever is less.
+Data Source: Gross Income Tax Calculator.
+Reliability: 1 Based on the population of verified tax returns.
+
+--- PDF page 48 of 145 ---
+
+44
+Sales and Use Tax
+Overview
+Description
+Sales and Use Tax applies to receipts from the retail sale, rental, or use of tangible personal
+property or digital property; retail sale of producing, fabricating, processing, installing,
+maintaining, repairing, and servicing tangible personal property or digital property; maintaining,
+servicing, or repairing real property; certain direct- mail services; tattooing, tanning, and massage
+services; investigation and security services; information services; limousine services; sales of
+restaurant meals and prepared food; rental of hotel and motel rooms; certain admission charges;
+certain membership fees; parking charges; storage services; sales of magazines and periodicals;
+delivery charges; and telecommunications services, except as otherwise provided in the Sales
+and Use Tax Act.
+A compensating Use Tax is also imposed when taxable goods and services are purchased and
+New Jersey Sales Tax is either not collected or is collected at a rate less than New Jersey’s Sales
+Tax rate. The Use Tax is due when such goods, or the goods on which taxable services are
+performed, come into New Jersey. If Sales Tax was paid to another state, the Use Tax is only due
+if the tax was paid at a rate that is less than New Jersey’s rate.
+All persons required to collect the tax must file a Business Registration Application (Form NJ-
+REG). Each registrant’s authority to collect the Sales Tax is certified by a Certificate of Authority
+issued by the Division, which must be prominently displayed at each place of business to which
+it applies.
+Major exemptions include: sales of newspapers; magazines and periodicals sold by subscription
+and membership periodicals; casual sales except motor vehicles and registered boats; clothing;
+farm supplies and equipment; flags of New Jersey and the United States; unprepared food and
+food ingredients purchased for human consumption; food sold in school cafeterias; prescription
+and certain nonprescription drugs and other medical aids; motor fuels; textbooks; professional
+and personal services unless otherwise taxable under the Act; real estate sales; tangible personal
+property used in research and development; production machinery and equipment.
+The Sales and Use Tax Act was amended, effective October 1, 2005, to conform New Jersey’s law
+to the requirements of the Streamlined Sales and Use Tax Agreement.
+SSUTA is a multi-state effort to simplify and modernize the collection and administration of Sales
+and Use Taxes. The adoption of the SSUTA resulted in significant changes in New Jersey’s tax
+policy and administration, including uniform product definitions and changes in the taxability of
+specific items. In addition, the SSUTA provided for the creation of a new central registration
+system, certain amnesty provisions, and minor changes in the treatment of exemption
+certificates.

@@ -1,0 +1,103 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-RI",
+  "sources": {
+    "p4-ne-fix-county-pop2025": {
+      "label": "Census2025 Northeast state/county population selected columns",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-fix-ri-local-zero": {
+      "label": "State Aid to Local Governments",
+      "publisher": "Rhode Island House Fiscal Advisory Staff",
+      "vintage": "2026 local aid report",
+      "url": "https://www.rilegislature.gov/housefiscalreport/2020/Local%20Aid%202026%20Edition.pdf",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-fix-county-pop2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-county-pop2025.txt",
+      "sha256": "11b93d31ec4eb53d3b8e30831453a6678cc0404ba1355b51dc194602144a4baa"
+    },
+    {
+      "source": "p4-ne-fix-ri-local-zero",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-ri-local-zero.txt",
+      "sha256": "43ed85b8a067d4f2bcc243140c7d57dacadfc7317f32004d439ed0f098b491f7"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-ne-fix-ri-local-zero"
+  },
+  "populationSource": "p4-ne-fix-county-pop2025",
+  "statePopulation": 1114521,
+  "counties": [
+    {
+      "id": "ri-county-001",
+      "residents": 50001,
+      "places": [],
+      "areas": [
+        {
+          "id": "ri-untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ri-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ri-county-003",
+      "residents": 173495,
+      "places": [],
+      "areas": [
+        {
+          "id": "ri-untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ri-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ri-county-005",
+      "residents": 83051,
+      "places": [],
+      "areas": [
+        {
+          "id": "ri-untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ri-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ri-county-007",
+      "residents": 678179,
+      "places": [],
+      "areas": [
+        {
+          "id": "ri-untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ri-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ri-county-009",
+      "residents": 129795,
+      "places": [],
+      "areas": [
+        {
+          "id": "ri-untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ri-local-zero"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}

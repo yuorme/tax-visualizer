@@ -1,0 +1,105 @@
+Title: Remit Contributions
+URL: https://www.ctpaidleave.org/remit-contributions
+Fetched: 2026-12-02
+SHA-256 of the original: 623941f89d8bb3b7b904def3e252c5073be0c566788cd372be9eb33b2e7364d6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+## Contribution Due Dates
+
+Before you can remit contributions, create a CT.gov account and register your business.
+
+After registering, sign in to your account by clicking "Sign In" in the upper right corner of your screen. Once signed in, your name will appear. Click on your name to open the drop-down menu and select "My Account for Business" to access your employer account.
+
+Contributions are due to the CT Paid Leave Authority on the last day of the month of each quarter. The Authority will not impose penalties or interest if the payment is submitted by the last day of the month following the end of the calendar quarter.
+
+Mar
+31
+
+End of first quarter, first quarter contribution due
+
+Jun
+30
+
+End of second quarter, second quarter contribution due
+
+Sep
+30
+
+End of third quarter, third quarter contribution due
+
+Dec
+31
+
+End of fourth quarter, fourth quarter contribution due
+
+Two Ways to Remit Contributions
+
+#### Online Portal Process
+
+If you are an employer remitting contributions for your own business or are a sole proprietor or self-employed individual remitting contributions, you will most likely choose to file and pay through My Account portal.
+If you are a TPA remitting contributions on behalf of a client employer, you also have the option to file and pay through the My Account portal. Keep in mind that this process requires you to individually register and remit contributions for each client employer using the online portal.
+
+online portal process
+
+#### Batch Process
+
+The batch process is most often used by TPAs who are remitting contributions for numerous client employers. This process requires creating files according to the CT Paid Leave file specifications. If you use this process, your client employers will need to complete their own registrations using the online portal.
+
+If you are an employer that would like to remit contributions with ACH credit, you also have the option to use the batch process.
+
+batch process
+
+#### Calculating Employee Obligations
+
+#### Contribution rate
+
+The contribution rate of one-half of one percent (0.5%) applies to an employee’s total wages, up to the Social Security contribution and benefit base.
+"Total wages" means an employee's salary or hourly wages, vacation pay, holiday pay, tips, commissions, severance pay, etc. including the cash value of any “in-kind” payments.
+Employers should exclude from the employees' total wages any benefits that are excluded for the purposes of calculating the employee's FICA taxable wage.
+
+The CT Paid Leave Authority Board of Directors voted to maintain the contribution rate at 0.5% for 2026.
+
+#### Contribution cap
+
+For all employees -- both those subject to FICA and those not subject to FICA -- the wages subject to contributions are capped at the Social Security benefit and contribution base, meaning that no contributions shall be deducted from any wages earned in excess of that amount.
+When an employee reaches the FICA limit, no further contributions should be deducted or remitted on their behalf. Report the subject earning wages up to the annual FICA wage limit per employee on batch returns and when remitting via the online portal.
+When remitting via batch, all future submissions for that employee should report their name and $0 wages. The summarized wages should also exclude the wages over the FICA limit.
+
+## Calculating Interest and Penalties
+
+Beginning May 1, 2023, contributions not submitted by the last day of the month immediately following the end of the calendar quarter will be considered late and will be subject to penalty and interest.
+
+Unpaid contributions shall accrue 1% non-compounding interest of the amount owed, accumulating monthly effective on the 1st of the month following the end of the calendar quarter for which the contributions were due. Interest on contributions for calendar year 2021 or 2022 accumulate monthly effective April 1, 2023.
+
+A single penalty up to 10% of the amount owed or $50, whichever is greater will also be assessed on any late or unpaid contribution payment.
+
+## Frequently Asked Questions
+
+The CT Paid Leave Authority cannot accept or process checks. ACH Debit and Credit/Debit are acceptable payment method options through the My Account portal.
+
+The employer bears the ultimate responsibility for complying with their contribution obligation, even if they use a third-party administrator to act on their behalf. Interest and penalties for late or missed payments will be assessed against the employer.
+
+To verify that your third-party administrator is complying with your contribution obligation, go to My Account for Business and view your filing history. If you do not see an invoice and payment in COMPLETED status, contact your third-party administrator for a status update.
+
+If you have not already registered, register your business.
+
+To request a refund for a contribution overpayment submit a Contact Us inquiry and select “Employer Refund Request” as the contact reason. In the body of your inquiry, specify your business name, FEIN, contribution quarter and contribution amount for which you are requesting a refund.
+Overpayments cannot be applied to a future pay period and cannot be cancelled. In general, requests for refunds are reviewed, and if approved, processed within approximately 30 days from the date the request for refund was initiated.
+
+The ability to directly transmit contributions from an employer’s payroll software to CT Paid Leave is not available. There are two ways to remit contributions:
+
+Online portal Batch Process
+
+- No later than twenty calendar days after the date the notice was mailed or sent by electronic mail request reconsideration by submitting a case to us with the contact reason of "Notice of CTPL Contributions Due".
+
+- After submitting a case to CT Paid Leave Authority, you will receive a confirmation email to which you can reply with any additional materials or attachments as needed.
+
+- If no such request is received by the Authority within twenty calendar days after the date of the notice, the individual/employer will be deemed to have admitted to the violation and accepted the penalty.
+- Please note that it could take up to two months for us to review your inquiry and make a determination on your request for reconsideration, so please ensure your initial submission includes all information to substantiate the request.
+
+No. The ability to schedule your payment for a future date to CT Paid Leave is not currently available. Payments should be updated to your bank account within a week after submission, however they will be processed the day they were initiated to CT Paid Leave.
+
+The CT Paid Leave Authority does not have an inbound call center. This was an intentional choice to provide the most comprehensive and economical customer service experience. If you are unable to find the information you are seeking on our website, please submit a customer inquiry form via our Contact Us page. If you wish to discuss your inquiry with a representative on the phone, select “phone” under the drop-down menu for “best way to reach you” on the inquiry form.
+
+Please do not call the CT Department of Labor with any CT Paid Leave related inquiries. If you wish to file a complaint that your employer interfered with your CT Paid Leave rights or an appeal relating to a denial of your claim for paid leave benefits, you may do so through the CT Department of Labor website. Any questions related to CT FMLA should also be directed to the CT Department of Labor.

@@ -1,0 +1,23 @@
+# P6c parameters for the RSA 198:57 owner-rebate eligibility check.
+nh-low-moderate-property-relief:
+  refundable: true
+  adult-age-from:
+    status: available
+    value: 18
+    unit: years
+    evidence:
+      sources:
+        - p6c-ne-r1-nh-adult
+      vintage: current statute/instructions
+      basis: published
+      estimated: false
+  household-minimum-adults:
+    status: available
+    value: 2
+    unit: count
+    evidence:
+      sources:
+        - p6c-ne-r1-nh-household
+      vintage: current statute/instructions
+      basis: published
+      estimated: false

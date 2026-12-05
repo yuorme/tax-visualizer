@@ -1,0 +1,138 @@
+Title: The State of New Jersey
+URL: https://www.nj.gov/treasury/omb/publications/26budget/FY2026-Budget-Detail-Full.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 5cd4e6e1b1a1b6331683513602a63aaa4aff88875e304dff930a56dad5350e81
+Publication date modified: 2025-04-02
+PDF pages: 463 of 590
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 463 of 590 ---
+
+TREASURY
+D--389
+OVERVIEW
+Mission and Goals
+The mission of the Department of the Treasury is to formulate and
+manage the State’s budget, generate and collect revenues, disburse
+the appropriations used to operate New Jersey State government,
+manage the State’s physical and financial assets and provide
+statewide support services to State and local government agencies as
+well as to the citizens of New Jersey.
+The Department has four core mission areas: Revenue Generation
+(including Cost Management), Asset Management, Services to the
+Public or other Local Government Entities and Statewide Support
+Services.
+Twelve core divisions focus on achieving the major objectives of
+these core missions. The Divisions of State Lottery, Taxation and
+Revenue and Enterprise Services are organized principally for the
+collection and generation of revenue. The Divisions of Investment,
+Risk Management, Property Management and Construction, the
+Office of Public Finance, the Office of Management and Budget and
+the Unclaimed Property Administration perform the Department’s
+asset management functions. The Division of Pensions and Benefits
+services specific needs of the public and local government entities.
+The Divisions of Administration and Purchase and Property provide
+specific support services on a statewide basis.
+The Department of the Treasury includes a number of in--but--not--of
+boards and agencies that receive funding through the State budget,
+including: the Economic Development Authority; the Board of
+Public Utilities; the Office of Information Technology; the Office of
+Administrative Law; the Casino Control Commission; the Office of
+the Public Defender; the State Legal Services Office; the Office of the
+State Comptroller; the Division of Rate Counsel; the State
+Long--Term Care Ombudsman; the Corrections Ombudsperson; the
+Ombudsman for Individuals with Intellectual or Developmental
+Disabilities and their Families; the Governor’s Council on Substance
+Use Disorder; the Cannabis Regulatory Commission; the Secure
+Choice Savings Program; the Maternal and Infant Health Innovation
+Authority; and various programs funding higher education. A
+complete description of the goals and objectives of these programs
+and agencies can be found on their respective budget pages.
+Budget Highlights
+The fiscal year 2026 budget for the Department of the Treasury totals
+$5.875 billion, a decrease of $150 million or 2.5% under the fiscal
+2025 adjusted appropriation of $6.025 billion.
+Property Tax Relief
+The fiscal 2026 budget provides $2.432 billion for the ANCHOR
+Property Tax Relief Program, which provides rebates for eligible
+homeowners and tenants. In fiscal 2026, homeowners with gross
+incomes up to $150,000 will receive a rebate up to $1,500, and
+homeowners with gross incomes above $150,000 and up to $250,000
+will receive a rebate up to $1,000. Tenants with gross incomes up to
+$150,000 will receive a rebate up to $450. Senior homeowners and
+tenants receive an additional $250 rebate.
+The Senior and Disabled Citizens’ Property Tax Freeze program is
+funded at $239.3 million in fiscal 2026. Under this program, eligible
+senior and disabled homeowners are reimbursed for increases in
+property taxes compared to their first year of eligibility.
+The Stay NJ Property Tax Credit Program is funded at $600 million,
+which includes the fiscal 2026 appropriation of $280 million and the
+prior year “lockbox” funds of $320 million, and will provide eligible
+seniors with a rebate up to fifty percent of the property tax billed, less
+the combined amount of the ANCHOR Property Tax Relief Program
+rebate and the Senior and Disabled Citizens’ Property Tax Freeze
+reimbursement, up to the statutory maximum amount allowable for
+the tax year. The fiscal 2026 program will provide a half--year benefit
+up to $3,250, in accordance with the Stay NJ Task Force
+recommendations.
+In--but--not--of agencies that have significant changes in the fiscal
+2026 budget recommendation are described below:
+Economic Development Programs
+The New Jersey Economic Development Authority (EDA) is an
+independent State agency that aims to strengthen New Jersey’s
+economy by retaining and growing businesses through financial
+assistance, renewing communities and promoting the State’s
+strategic advantages. The fiscal 2026 budget includes $130.3 million
+for Economic Development Programs, a decrease of $138.6 million
+or 51.5% under the fiscal 2025 adjusted appropriation of $268.9
+million. This decrease is due to the removal of several one--time
+appropriations, such as NJ Transit Property Acquisition (P.L.2024,
+c.25) and the CSIT Maternal & Infant Health R&D Grant Program,
+as well as reductions to other EDA programs, such as the Main Street
+Recovery Fund.
+Office of Information Technology
+The mission of the Office of Information Technology (OIT) is to
+provide and maintain the information technology infrastructure of
+the Executive Branch of State government, including all ancillary
+departments and agencies, and to coordinate and conduct all
+information technology operations in the Executive Branch of State
+government. OIT’s core mission areas include: establishing IT policy
+and guidance; maintaining a secure shared IT infrastructure;
+developing and maintaining enterprise applications; supporting State
+and local emergency telecommunications services; and delivering
+enterprise services. The fiscal 2026 budget recommends an
+appropriation of $117 million for OIT, a decrease of $16.7 million or
+12.5% under the fiscal 2025 adjusted appropriation of $133.7
+million.
+Higher Education System
+The Department of the Treasury budget also contains appropriations
+supporting certain higher educational services, including aid to
+independent colleges and universities, aid to county colleges and
+miscellaneous higher education grant and capital programs.
+There are 13 independent institutions eligible to receive funding to
+provide educational services to New Jersey students through the
+Independent College and University Assistance Act and participate
+in other State--funded programs, including facilities bond funds,
+programs for special populations and student grant, scholarship and
+loan programs. The total fiscal year 2026 recommendation for
+independent institutions is $5.9 million.
+The county college system is composed of 18 institutions that provide
+access to higher education for a broad range of New Jersey residents,
+many of whom might otherwise be denied the benefit of a college
+education. The total recommended funding for the county colleges
+for operating aid, fringe benefits and debt service is $255.9 million
+for fiscal 2026. Of this amount, $115.3 million in Property Tax Relief
+funds and $33.8 million in Supplemental Workforce for Basic Skills
+funds support direct aid to the county colleges.
+County colleges are eligible to participate in the Chapter 12 bond
+program, a $530 million self--renewing capital funding mechanism
+specifically for these institutions. Counties or eligible authorities
+issue bonds for new construction, acquisition, expansion or capital
+renewal or replacement. The State shares the debt service equally
+with the counties. In fiscal 2026, Chapter 12 debt service payments
+by the State are anticipated to be $39.5 million.
+The fiscal 2026 budget continues support for debt service costs
+associated with four higher education capital programs, including the
+$550 million Higher Education Capital Improvement Program, the
+$100 million Equipment Leasing Fund, the $220 million Higher
