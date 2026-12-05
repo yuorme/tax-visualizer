@@ -8,7 +8,7 @@ export function federalCredits(
   unit: FilingUnit,
   workers: readonly WorkerWageBases[],
   agi: number,
-  taxBeforeCredits: number,
+  remainingTax: number,
   eitc: number,
   employeeFica: () => number,
   data: FederalData,
@@ -33,7 +33,7 @@ export function federalCredits(
   }, 0);
   // Form 8880 precedes Schedule 8812's credit limit. EITC never consumes this nonrefundable credit limit.
   const saversCredit = Math.min(
-    taxBeforeCredits,
+    remainingTax,
     saverBase * (saverBand ? number(saverBand, "credit-rate", "fraction") : 0),
   );
   const child = program(data, "incomeTax", "us-federal-child-credits-v1", unit.filingStatus).params;
@@ -60,7 +60,7 @@ export function federalCredits(
     0,
     childCreditBeforePhaseout + otherDependentCreditBeforePhaseout - childCreditPhaseout,
   );
-  const childTaxCredit = Math.min(childCreditsAfterPhaseout, taxBeforeCredits - saversCredit);
+  const childTaxCredit = Math.min(childCreditsAfterPhaseout, remainingTax - saversCredit);
   const earnedRoute =
     Math.max(0, totalIncomeWages(workers) - number(child, "refundable-earned-income-floor", "USD/year")) *
     number(child, "refundable-earned-income-rate", "fraction");

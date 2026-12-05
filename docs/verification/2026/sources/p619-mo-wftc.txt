@@ -1,0 +1,98 @@
+Title: Missouri Working Family Tax Credit, lines 5–10
+URL: https://dor.mo.gov/forms/MO-WFTC_2025.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: ba3e734f74517386cbbac1c3447d389ad975f27ea342475305350275f183c9e4
+Publication date modified: 2025-12-29
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Form
+MO-WFTC 2025 Missouri Working Family Tax Credit Department Use Only
+(MM/DD/YY)
+This form, your federal return, and your Federal Schedule EIC must be attached with your MO-1040.
+Attach to Form MO-1040. The federal return must also be attached to your MO-1040 or your claim may be denied.
+To claim this credit, you must be a resident individual with a filing status of single, head of household, qualifying widow(er), or married filing
+combined, and who is allowed a Federal Earned Income Credit (EIC) on their federal return.
+Yes - Continue to calculate your Missouri Working Family Tax Credit.
+1. Did you qualify for the Federal Earned Income Credit (EIC) on Federal Form 1040 or 1040-SR?
+No - STOP. You do not qualify for the Missouri Working Family Tax Credit.
+Yes - STOP. You do not qualify for the Missouri Working Family Tax Credit.
+2. Do you have a filing status of married filing separately or claimed as a dependent?
+No - Continue to calculate your Missouri Working Family Tax Credit.
+3. Do you have investment income greater than $4,400 (see instructions)?
+Yes - STOP. You do not qualify for the Missouri Working Family Tax Credit.
+No - Continue to calculate your Missouri Working Family Tax Credit.
+Name of Qualifying Child Child’s Social Security Number Child’s Date of Birth (MM/DD/YYYY)
+4. Qualifying Children listed on your Federal Schedule EIC.
+5. Federal Earned Income Credit (EIC) from Federal Form 1040 or 1040-SR, Line 27a . . . . . . . . . . . . . . . . . . . . 5
+6. Multiply Line 5 by 20% and enter the result. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+00.
+00.
+7. Total Tax from Form MO-1040, Line 36. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+8. Add Line 42 and Line 43 from Form MO-1040 and enter the result. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+00.
+00.
+9. Subtract Line 8 from Line 7, if less than 0, enter 0 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+10. Enter the smaller amount of Line 6 or Line 9 here and on Form MO-1040, Line 44. . . . . . . . . . . . . . . . . . . . . . . . . . . . 10 00.
+Mail to: Balance Due: Refund or No Amount Due: Fax: (573) 522-1762
+Missouri Department of Revenue Missouri Department of Revenue Email: incometaxprocessing@dor.mo.gov
+P.O. Box 329 P.O. Box 500 Submission of Individual Income Tax Returns
+Jefferson City, MO 65105-0329 Jefferson City, MO 65105-0500 Email: income@dor.mo.gov
+Phone: (573) 751-7200 Phone: (573) 751-3505 Inquiry and correspondence
+Visit dor.mo.gov/taxation/individual/tax-types/income/ for additional information.
+Form MO-WFTC (Revised 12-2025)
+Social Security Number Spouse’s Social Security Number
+- - M.I. Last NameFirst Name
+Spouse’s Last NameSpouse’s First Name M.I.
+- -
+QualificationsCredit Amount 00.
+Ever served on active duty in the United States Armed Forces? If yes, visit dor.mo.gov/military/ to see the services and benefits DOR offers to all eligible military
+individuals, or complete the survey at mvc.dps.mo.gov/MoVeteransInformation/Survey/DOR to receive information from the Missouri Veterans Commission. A list of all state
+agency resourcesand benefits can be found at veteranbenefits.mo.gov/state-benefits/.
+
+--- PDF page 2 of 2 ---
+
+The Missouri Working Family Tax Credit is equal to 20% of your Federal Earned Income Credit for tax year 2025. The credit cannot be refunded
+and cannot be carried forward to a subsequent tax year. The credit is applied to your income tax liability after the application of other tax
+credits (Property Tax Credit and Miscellaneous Tax Credits). You must be a resident individual with a filing status of single, head of household,
+qualifying widow(er), or married filing combined, who is allowed a Federal Earned Income Credit (EIC) on your Federal Form 1040 or Form
+1040-SR. Your investment income cannot exceed $4,400. A qualifying child must not be taken into account in determining this credit if the
+taxpayer does not include the name, date of birth, and social security number of the qualifying child with the return for the tax year.
+Your claim may be denied if you do not attach the federal return.
+Line 1: If you were not entitled to an Earned Income Credit on your federal return, you do not qualify for the credit.
+Line 2: You must have the filing status of single, head of household, qualifying widow(er), or married filing combined to qualify for the credit.
+Line 3: If your investment income is greater than $4,400, you do not qualify for the credit. To find your investment income, add the
+following amounts from Federal Form 1040 or 1040-SR:
+• tax-exempt interest (from Line 2a of Federal Form 1040 or 1040-SR);
+• taxable interest (from Line 2b of Federal Form 1040 or 1040-SR);
+• ordinary dividends income (from Line 3b Federal Form 1040 or 1040-SR);
+• capital gain net income (from Line 7a of Federal Form 1040 or 1040-SR) if more than zero.
+Note: Do not use the above calculation of investment income if, for this tax year, you filed federal Forms 4797, Schedule E of the Form 1040,
+or Form 8814, or if you reported income from the rental of personal property not used in a trade or business, or if you have income or loss
+from a passive activity. Instead, complete and attach Worksheet 1 of the IRS Publication 596 (2024). If Line 14 of Worksheet 1 exceeds
+$4,400, you do not qualify for the credit.
+Line 4: Enter the name, social security number, and birthdate of qualifying child(ren).
+Line 5: Enter the amount you claimed for your Federal Earned Income Credit from Federal Form 1040 or Form 1040-SR, Line 27a.
+Line 6: Multiply Line 5 by 20 percent and enter the result.
+• Example: $500 x 0.20 = $100
+Line 7: Enter the amount of your total tax from your MO-1040, Line 36.
+Line 8: Add Lines 42 and 43 from your MO-1040 and enter the result. If nothing on Lines 42 or 43, leave blank.
+Line 9: Subtract Line 8 from Line 7 and enter the result. If the result is less than 0, enter 0.
+Line 10: Enter the smaller of Line 6 or Line 9 on Line 10, and on your Form MO-1040, Line 44.
+Federal Privacy Act Notice
+Section 143.961, RSMo, authorizes the Department to require the reporting of information deemed necessary to enforce the income tax law of the state of
+Missouri. 42 U.S.C. Section 405(c)(2)(C) authorizes the states to require taxpayers to provide social security numbers. The Department uses your social
+security number and the other social security numbers provided on this form to identify you; and the individuals you claim to be qualifying children on this
+form, to process your income tax return(s) and claim for this credit, to determine the correct amount of credit, to determine and collect the correct amount
+of income tax, to ensure you are complying with the income tax laws, and, where permitted or required by law, to exchange tax information with the Internal
+Revenue Service, other states, other state agencies, and the Multistate Tax Commission (see Chapters 32, 143, and 610, RSMo). If you are seeking the
+tax credit identified on this form, it is mandatory that you provide your social security number and the social security numbers of any individuals you claim to
+be qualifying children on this form. Failure to provide your social security number or the social security numbers of the individuals you claim to be qualifying
+children may delay the Department’s processing of this form or your return, may result in additional request(s) to you from the Department, and may result in
+the complete or partial denial of this tax credit.
+Information to Complete Form MO-WFTC
+Qualifications
+Credit Amount
