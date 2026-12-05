@@ -6,9 +6,12 @@ import test from "node:test";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import references from "../efff0289f6e0ef995427ae7349f2783f4ba0cbca/reference-values.json" with { type: "json" };
 import { pilotAmount, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
+import { inputFor } from "../p6b/helpers.ts";
 import golden from "./golden-batch1.json" with { type: "json" };
+import ksWorksheet from "./golden-ks-worksheet.json" with { type: "json" };
 import imports from "./imports-batch1.json" with { type: "json" };
 import { child, complete, household, moved, near, registerHouseholdTests, year } from "./production.ts";
 
@@ -41,7 +44,7 @@ function brackets(schedule: ReturnType<typeof program>) {
   return entries.map(pilotFields).map(row => [pilotAmount(row.from), pilotAmount(row.rate)]);
 }
 
-test("Midwest batch 1 import hashes match with only the #596 reviewed changes", () => {
+test("Midwest batch 1 import hashes match the #596 review and #603 Kansas worksheet", () => {
   assert.equal(imports.commit, "efff0289f6e0ef995427ae7349f2783f4ba0cbca");
   assert.equal(imports.files.length, 54);
   assert.deepEqual(imports.jurisdictions, ["IL", "KS", "SD"]);
@@ -52,7 +55,9 @@ test("Midwest batch 1 import hashes match with only the #596 reviewed changes", 
       .digest("hex");
     assert.equal(actual, "productionSha256" in file ? file.productionSha256 : file.sha256, file.path);
     if (actual !== file.sha256) {
-      assert.equal("change" in file ? file.change : undefined, "#596 review", file.path);
+      const reason =
+        file.path === "data/us/2026/midwest/KS.yaml" ? "#596 review and #603 K-40 worksheet" : "#596 review";
+      assert.equal("change" in file ? file.change : undefined, reason, file.path);
       changed.push(file.path);
     }
   }
@@ -334,9 +339,9 @@ for (const [filing, deduction, exemptions, taxable, grossTax] of [
   [status.joint, 8240, 18320, 46001, 2393],
   [status.single, 3605, 9160, 99999, 5491],
   [status.single, 3605, 9160, 100000, 5491],
-  [status.single, 3605, 9160, 100001, 5492.6558],
+  [status.single, 3605, 9160, 100001, 5493],
   [status.joint, 8240, 18320, 100000, 5404],
-  [status.joint, 8240, 18320, 100001, 5405.2558],
+  [status.joint, 8240, 18320, 100001, 5405],
 ] as const) {
   test(`KS ${filing} K-40 line 8 at $${taxable} taxable`, () => {
     const agi = taxable + exemptions + deduction;
@@ -423,8 +428,28 @@ test("KS food sales tax credit stays zero on both sides of the repealed $30,615 
   }
 });
 
-test("KS gap above the K-40 table understates the owner's federal tax by $11", () => {
-  const worksheet = references.KS.residentWorksheet;
+for (const filing of statuses) {
+  test(`KS K-40 table and worksheet goldens for ${filing}`, () => {
+    for (const row of ksWorksheet.line8) {
+      const input = inputFor({
+        id: "ks-line-8",
+        jurisdiction: "US-KS",
+        filingStatus: filing,
+        taxableIncome: row.taxable,
+        calculation: "K-40 page 34, line 8",
+      });
+      const result = calculateStateSchedule({ ...input, data: column("US-KS") });
+      assert.equal(result.status, "complete");
+      assert.equal(
+        result.value.taxBeforeCredits,
+        filing === status.joint ? row.joint : row.nonjoint,
+        String(row.taxable),
+      );
+    }
+  });
+}
+
+test("KS whole-dollar K-40 tax puts the review owner in the $98,200 federal table row", () => {
   const ks = stateResult(
     household("US-KS", {
       wages: [150000],
@@ -433,35 +458,27 @@ test("KS gap above the K-40 table understates the owner's federal tax by $11", (
       overrides: { annualPropertyBill: 4000, countyEffectivePercentOfGross: 4 },
     }),
   );
+  // K-40 line 7 = 150,000 - 36,276 - 4,000 - 9,160. Line 8 = 100,564 × 5.58% - 87 = 5,524.4712.
+  const expected = ksWorksheet.reviewOwner;
   assert.equal(ks.base.taxableIncome, 100564);
-  near(ks.tax("state-income"), 5524.0712, "current estimated schedule");
-  assert.equal(ks.tax("county-income"), 6000);
-  near(ks.income.estimatedStateLocalIncomeTaxPaid.value, 11524.0712, "current Schedule A payment");
-  near(ks.income.federal.taxableIncome, 98199.9288, "current federal taxable income");
-  assert.equal(ks.tax("federal-income"), 16311);
-  near(ks.bar.tax.netYearlyTax, 43310.0712, "current yearly total");
-
-  const publishedStateTax = Math.round(100564 * worksheet.rate - worksheet.nonjointSubtraction);
-  assert.equal(publishedStateTax, 5524);
-  assert.equal(150000 - 36276 - 4000 - 6000 - publishedStateTax, 98200);
-  const federalTaxFromPublishedRow = 16322;
-  assert.equal(federalTaxFromPublishedRow - 16311, 11);
-  const publishedYearly = federalTaxFromPublishedRow + publishedStateTax + 6000 + 4000 + 11475;
-  assert.equal(publishedYearly, 43321);
-  near(publishedYearly - 43310.0712, 10.9288, "yearly understatement");
+  assert.equal(ks.tax("state-income"), expected.stateTax);
+  assert.equal(ks.tax("county-income"), expected.countyTax);
+  assert.equal(ks.income.estimatedStateLocalIncomeTaxPaid.value, expected.payment);
+  // Schedule A leaves 150,000 - 36,276 - 4,000 - 11,524 = 98,200. Its $98,225 row midpoint
+  // gives 5,800 + (98,225 - 50,400) × 22% = 16,321.50, which rounds to 16,322.
+  assert.equal(ks.income.federal.taxableIncome, expected.federalTaxable);
+  assert.equal(ks.tax("federal-income"), expected.federalTax);
+  assert.equal(ks.bar.tax.netYearlyTax, expected.netYearlyTax);
 });
 
-test("KS gap at $100,010 requires the published worksheet subtraction as well as rounding", () => {
+test("KS uses the printed $87 subtraction at $100,010 on K-40 line 7", () => {
   const worksheet = references.KS.residentWorksheet;
-  const current = assertKansasIncome(
-    { wages: [112775] },
-    { deduction: 3605, exemptions: 9160, taxable: 100010, grossTax: 5493.158 },
-  );
   const publishedTax = Math.round(100010 * worksheet.rate - worksheet.nonjointSubtraction);
   assert.equal(publishedTax, 5494);
-  assert.equal(Math.round(current.line("ks-schedule-single")), 5493);
-  near(publishedTax - current.line("ks-schedule-single"), 0.842, "worksheet difference");
-  assert.equal(Math.round(100001 * worksheet.rate - worksheet.jointSubtraction), 5405);
+  assertKansasIncome(
+    { wages: [112775] },
+    { deduction: 3605, exemptions: 9160, taxable: 100010, grossTax: publishedTax },
+  );
 });
 
 test("KS preserves the published 2026 K-40SVR limits in the deferred inventory", () => {
@@ -722,11 +739,7 @@ const ksSingle = "ks-schedule-single";
 const ksAtTableLimit = (data: typeof year) =>
   assertKansasIncome({ wages: [112765] }, { deduction: 3605, exemptions: 9160, taxable: 100000, grossTax: 5491 }, data);
 const ksAboveTableLimit = (data: typeof year) =>
-  assertKansasIncome(
-    { wages: [112766] },
-    { deduction: 3605, exemptions: 9160, taxable: 100001, grossTax: 5492.6558 },
-    data,
-  );
+  assertKansasIncome({ wages: [112766] }, { deduction: 3605, exemptions: 9160, taxable: 100001, grossTax: 5493 }, data);
 const ksNewborn = (data: typeof year) =>
   assertKansasIncome(
     { status: status.head, wages: [80000], dependents: [child(0)] },
@@ -791,25 +804,29 @@ mutation(
   /Kansas deduction/,
 );
 mutation(
-  "lower rate",
+  "worksheet rounding to cents",
   "US-KS",
-  c => mutateBracket(c.incomeTax.schedule, ksSingle, 0, "rate", 0.051),
+  c => setValue(program(c.incomeTax.schedule, ksSingle).params["tax-decimal-places"], 2),
   ksAboveTableLimit,
-  /Kansas gross tax/,
+  /Kansas gross tax: 5493\.06 != 5493/,
 );
 mutation(
-  "top rate",
+  "worksheet cutoff one dollar late",
   "US-KS",
-  c => mutateBracket(c.incomeTax.schedule, ksSingle, 1, "rate", 0.055),
+  c => setValue(program(c.incomeTax.schedule, ksSingle).params["table-below"], 100002),
   ksAboveTableLimit,
-  /Kansas gross tax/,
+  /ks-schedule-single: No tax-table row for taxable income/,
 );
 mutation(
-  "bracket boundary",
+  "final table row one dollar too narrow",
   "US-KS",
-  c => mutateBracket(c.incomeTax.schedule, ksSingle, 1, "from", 23001),
-  ksAboveTableLimit,
-  /Kansas gross tax/,
+  c => {
+    const rows = program(c.incomeTax.schedule, ksSingle).params["tax-table-rows"];
+    assert.ok(Array.isArray(rows));
+    setValue(pilotFields(rows.at(-1)).through, 99999);
+  },
+  ksAtTableLimit,
+  /ks-schedule-single: No tax-table row for taxable income/,
 );
 mutation(
   "table cutoff",
