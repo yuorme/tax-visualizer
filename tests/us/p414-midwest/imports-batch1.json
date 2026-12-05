@@ -1,10 +1,14 @@
 {
   "commit": "efff0289f6e0ef995427ae7349f2783f4ba0cbca",
-  "jurisdictions": ["IL"],
+  "jurisdictions": ["IL", "KS"],
   "files": [
     {
       "path": "data/us/2026/midwest/IL.yaml",
       "sha256": "2d3e4c12b43618142a2ed03aa5988c4ab377c4b549f78a93d5da14826f4f4a41"
+    },
+    {
+      "path": "data/us/2026/midwest/KS.yaml",
+      "sha256": "0d6f42a3d29347c4719b2147e5ef74bd3561778e293ab73f6989ba24207c245d"
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",
@@ -83,6 +87,26 @@
       "sha256": "183dbdf74d6a45064e2bc3c761fc997903877d2b2ac92dc36e228c586bca3bd7"
     },
     {
+      "path": "docs/verification/2026/sources/p4-mw-ks-estimated.txt",
+      "sha256": "4f1ff621d01a4857e2847cb1972d1293c564f5e9ea3aa597d5dbb7d41d424bd9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ks-exemption.txt",
+      "sha256": "974ff1afd2cece2d79a10d3bd4439f10032f87e615576a12174b6f500cdb3403"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ks-faq.txt",
+      "sha256": "203d59dfbf57c0a3048ba858da4154bd7a40ba4a0bd3911b16f80d7acace6342"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ks-instructions.txt",
+      "sha256": "10a29c18856f3ff451b9fc9295e11c6c9a5aa701bf62fcb9b4fc7a70f10492df"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ks-sales.txt",
+      "sha256": "fe56c233fa34c20781d35f62d40d1713467e21a0e43a3fcea1237124a279fd74"
+    },
+    {
       "path": "docs/verification/2026/sources/p4-mw-leave-inventory.txt",
       "sha256": "fecbcbc280c855b944b29e40ce0d14b4cfb455284930cf888cd845534e20c26d"
     },
@@ -93,6 +117,26 @@
     {
       "path": "docs/verification/2026/sources/p4-mw-r1-il-volunteer.txt",
       "sha256": "74d40b30e91a606d3e7c6bd6b79156db7d0c926c9b7a4b656235a50bf9122b19"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ks-2026-presentation.txt",
+      "sha256": "2f74567920629ba95f464444130f50cfd5f66e4e82c4c5df509adcb51117253c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ks-adoption.txt",
+      "sha256": "8ea48a5c0d76086f08f14695fb44ac366e8c17978f9663f188d963694d06b49f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ks-care.txt",
+      "sha256": "4cea1775bfba0b4ebaf137b7915e3dfa6699351a8bff62be217dea08b40533b1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ks-faq.txt",
+      "sha256": "203d59dfbf57c0a3048ba858da4154bd7a40ba4a0bd3911b16f80d7acace6342"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ks-refunds.txt",
+      "sha256": "5996ee0303d4834b361339ba52a65460470fd4a39b496d6407585077b9395cea"
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-sales-2026.txt",
@@ -120,6 +164,21 @@
       "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/IL-irs-spending.json",
       "sourcePath": "tests/us/p4-mw/inputs/IL-irs-spending.json",
       "sha256": "e5802dd276bd0f9b58798975990baa6709fb1ea424a511ec06d073a394525d59"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/KS-driving.json",
+      "sourcePath": "tests/us/p4-mw/inputs/KS-driving.json",
+      "sha256": "cd78af2dd03f28b5b2c8b92e1b3311c2b2502c6e651a585f8606b4bd6dd1f3c1"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/KS-housing.json",
+      "sourcePath": "tests/us/p4-mw/inputs/KS-housing.json",
+      "sha256": "8ba4d3b4297d294cf4f8d1d9aff31d1048aae0fd4764e7ef71b39700af769f96"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/KS-irs-spending.json",
+      "sourcePath": "tests/us/p4-mw/inputs/KS-irs-spending.json",
+      "sha256": "b4db6c38dd44be0517b726a85536f9e6b6aaf6dd6c15fe730ac015039f223839"
     }
   ]
 }

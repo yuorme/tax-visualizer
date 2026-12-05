@@ -13,5 +13,32 @@
       "publishedTableWithholding": 8.38,
       "formulaWithholding": 8.33
     }
+  },
+  "KS": {
+    "source": "p4-mw-ks-estimated",
+    "topWageRatePercent": 5.58,
+    "nonjointBrackets": [[0, 0.052], [23000, 0.0558]],
+    "jointBrackets": [[0, 0.052], [46000, 0.0558]],
+    "scheduleCalculation": { "taxable": 100050, "tax": 5495.39 },
+    "residentTableSource": "p4-mw-ks-instructions",
+    "residentTableThrough": 100000,
+    "residentTableRows": [
+      [26, 50, 2, 2],
+      [51, 100, 4, 4],
+      [10601, 10650, 553, 553],
+      [22951, 23000, 1195, 1195],
+      [23001, 23050, 1197, 1197],
+      [45951, 46000, 2478, 2391],
+      [46001, 46050, 2481, 2393],
+      [66101, 66150, 3602, 3515],
+      [67901, 67950, 3703, 3615],
+      [99951, 100000, 5491, 5404]
+    ],
+    "foodSalesTaxCredit": {
+      "source": "p414-ks-food-credit-sunset",
+      "lastEligibleYear": 2024,
+      "formerAgiThrough": 30615,
+      "applicableCredit": 0
+    }
   }
 }

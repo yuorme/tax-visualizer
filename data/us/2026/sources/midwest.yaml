@@ -138,6 +138,48 @@ p4-mw-ui-financing:
   vintage: undated
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-ks-estimated:
+  label: Kansas 2026 Individual Estimated Tax - K-40ES - Revised 8-26-25
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/k-40es26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-instructions:
+  label: 2025 Individual Income Tax Booklet Rev. 9-26-25
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/ip25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-faq:
+  label: Frequently Asked Questions About Individual Income
+  publisher: Kansas Department of Revenue
+  url: https://ksrevenue.gov/faqs-taxii.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-exemption:
+  label: Notice 25-07 Changes to Individual Income Tax Personal Exemptions
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/taxnotices/notice25-07.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-sales:
+  label: Sales (Retailers)
+  publisher: Kansas Department of Revenue
+  url: https://ksrevenue.gov/bustaxtypessales.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ks-faq:
+  label: Frequently Asked Questions About Individual Income
+  publisher: Kansas Department of Revenue
+  url: https://ksrevenue.gov/faqs-taxii.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
 p4-mw-r1-il-education:
   label: Pub-112, Education Expense Credit General Rules and Requirements for Schools, Home Schools, Parents,
     and Guardians
@@ -151,6 +193,34 @@ p4-mw-r1-il-volunteer:
   publisher: Illinois Department of Revenue
   url: https://tax.illinois.gov/individuals/credits/volunteer-emergency-worker-credit.html
   vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ks-care:
+  label: Notice 24-09 Child and Dependent Care Expense Credit
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/taxnotices/notice24-09.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ks-adoption:
+  label: Notice 24-20 Adoption Credit
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/taxnotices/notice24-20.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ks-2026-presentation:
+  label: Kansas Tax Update
+  publisher: Kansas Department of Revenue
+  url: https://www.kscpa.org/kscpa-76th-annual-tax-conference-videocast?download_file=eyJpZCI6IjEwMzE4NiJ9
+  vintage: 2026; 2025
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ks-refunds:
+  label: 2025 Homestead or Property Tax Refund for Homeowners Instruction Booklet Rev. 9-26-25
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/k-40hbook25.pdf
+  vintage: 2026; 2025
   retrievedOn: 2026-12-02
   publicationStatus: final
 p4-mw-il-instructions:
@@ -178,6 +248,13 @@ p6c-mw-child-birth:
   label: IRS Publication 501, qualifying-child residence in the birth year
   publisher: Internal Revenue Service
   url: https://www.irs.gov/pub/irs-pdf/p501.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-ks-food-credit-sunset:
+  label: Kansas DOR Notice 25-08, Food Sales Tax Credit Sunset
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/taxnotices/notice25-08.pdf
   vintage: "2025"
   retrievedOn: 2026-12-04
   publicationStatus: final

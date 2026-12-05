@@ -29,6 +29,17 @@ The yearly total is **$31,420.58**. The Illinois return rounds line 14 to whole 
 Income is above the federal EITC range, so both Illinois refundable credits are zero. Sales are $1,075.20.
 The yearly total is **$17,836.34**. [Illinois exemption][il-exemption] · [Illinois EITC][il-eitc]
 
+**Kansas owner.** The ACS property bill is $4,929.041553. Kansas itemizes $18,000 plus $4,929 of property tax,
+exempts $9,160, and taxes $67,911. The $67,901–$67,950 nonjoint K-40 row gives $3,703. That exceeds $1,738 of
+sales for federal Schedule A. Federal taxable income is $100,000 − $18,000 − $4,929.041553 − $3,703 =
+$73,367.958447. The $73,350 federal row midpoint gives $5,800 + 22% × $22,975 = $10,854.50, rounded to $10,855.
+Fuel at 25.03¢ gives $85.130777. The yearly total is **$29,022.75**. [Kansas K-40 booklet][ks-return]
+
+**Kansas renting family.** The $8,240 joint standard deduction and $20,640 of exemptions ($18,320 plus $2,320)
+leave $66,120. The $66,101–$66,150 joint K-40 row gives $3,515, and neither the EITC nor the former food credit
+reduces it. Sales are $1,042.80, for a yearly total of **$17,050.80**. [Kansas K-40ES][ks-estimated]
+· [Kansas K-40 booklet][ks-return] · [Food credit sunset][ks-food]
+
 ### Illinois probes and supplements
 
 - At wages $2,924, $2,925 and $2,926, subtract $2,925 and floor taxable income at $0, $0 and $1. The computed tax
@@ -53,6 +64,34 @@ The yearly total is **$17,836.34**. [Illinois exemption][il-exemption] · [Illin
   allowances and one $1,000 allowance gives $8.33 per week. The reference test preserves both figures.
   [IL-700-T][il-withholding]
 
+### Kansas probes and schedule supplement
+
+- The K-40 line 8 table uses inclusive upper bounds. The nonjoint rows at $22,999/$23,000/$23,001 give
+  $1,195/$1,195/$1,197. The joint rows at $45,999/$46,000/$46,001 give $2,391/$2,391/$2,393.
+  At $100,000 the last table row gives $5,491 nonjoint and $5,404 joint. At $100,001 the brackets give
+  $5,492.6558 and $5,405.2558. K-40's worksheet subtracts printed amounts of $87 and $175 from
+  5.58% of taxable income, which yields a rounding-only difference. The K-40ES nonjoint computation
+  on $100,050 gives 5.2% × $23,000 + 5.58% × $77,050 = $5,495.39. [K-40 booklet][ks-return] · [K-40ES][ks-estimated]
+- The schedule supplement transcribes 2,000 rows from final 2025 K-40 pages 27–34, estimated while the 2026
+  resident return is pending. The 2026 K-40ES brackets are unchanged. The published table starts at $26,
+  so the supplement estimates $0 for $0–$25. Applying the 5.2% bracket directly to $25 would give $1.30.
+  The first published bands give $2 for $26–$50 and $4 for $51–$100. Tests compare every table cell to the
+  cached extract, with independently transcribed references at the important edges. [K-40 booklet][ks-return]
+- At $79,966 single, $3,604 or $3,605 of interest leaves the $3,605 standard deduction and $67,201 taxable,
+  with $3,664 tax. At $3,606 interest, state itemizing gives $67,200 and $3,661 while federal stays standard.
+  A $6,000 medical floor at $80,000 AGI gives $0 at $5,999 and $6,000 and $1 at $6,001. Adding $4,000
+  mortgage interest yields deductions of $4,000, $4,000 and $4,001. [Kansas Schedule A][ks-return]
+- At $80,000 head of household, the $6,180 standard deduction and $13,800 exemptions for one older child
+  leave $60,020 with $3,262 tax. A qualifying newborn adds $2,320 of exemptions, leaving $57,700 with $3,131
+  tax. Separate deductions and exemptions remain present in the published data. [Kansas K-40 booklet][ks-return]
+  · [Kansas exemptions][ks-exemptions]
+- An $8-year-old SSN child gives a parent earning $20,000 a $4,427 federal EITC. Kansas rounds 17% to $753
+  with an SSN for every listed person. An additional listed 20-year-old dependent with an ITIN leaves the
+  federal EITC at $4,427 and disqualifies the entire Kansas match. [Kansas FAQ][ks-faq]
+- Notice 25-08 sunsets the K-40 food sales tax credit after 2024. The old $30,615 AGI ceiling is historical.
+  A head of household with one child at $30,614, $30,615 or $30,616 gets $553 of gross tax from the
+  $10,601–$10,650 row and $570 of Kansas EITC, for −$17 with zero food credit in each case. [Notice 25-08][ks-food]
+
 [collector]: https://github.com/yuorme/tax-visualizer/pull/452
 [imports]: ../../../../tests/us/p414-midwest/imports-batch1.json
 [p8b]: p8b.md
@@ -66,3 +105,8 @@ The yearly total is **$17,836.34**. [Illinois exemption][il-exemption] · [Illin
 [birth]: ../sources/p6c-mw-child-birth.txt
 [il-withholding]: ../sources/p4-mw-il-withholding.txt
 [irs]: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+[ks-return]: ../sources/p4-mw-ks-instructions.txt
+[ks-estimated]: ../sources/p4-mw-ks-estimated.txt
+[ks-exemptions]: ../sources/p4-mw-ks-exemption.txt
+[ks-faq]: ../sources/p4-mw-r1-ks-faq.txt
+[ks-food]: ../sources/p414-ks-food-credit-sunset.txt

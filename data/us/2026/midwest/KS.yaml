@@ -1,0 +1,1353 @@
+# Tax year 2026 only. Program params are inputs for P6/P7, not implemented tax formulas.
+jurisdiction: US-KS
+name: Kansas
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ks-base
+        program: agi-less-deductions-and-status-exemptions
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-ks-estimated
+            - p4-mw-ks-faq
+            - p4-mw-ks-exemption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          starting-point: federal-adjusted-gross-income
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 3605
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-mw-ks-estimated
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 6180
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 8240
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 4120
+                unit: USD/year
+                evidence: *a1
+          personal-exemption:
+            fields:
+              single:
+                status: available
+                value: 9160
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 11480
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-mw-ks-exemption
+                    - p4-mw-ks-estimated
+                  vintage: 2026; 2025
+                  basis: derived
+                  estimated: true
+                  derivation: "Derived total: $9,160 ordinary personal exemption plus enacted $2,320 head-of-household addition
+                    = $11,480."
+              married-filing-jointly:
+                status: available
+                value: 18320
+                unit: USD/year
+                evidence: *a2
+              married-filing-separately:
+                status: available
+                value: 9160
+                unit: USD/year
+                evidence: *a2
+          dependent-exemption:
+            status: available
+            value: 2320
+            unit: USD/year
+            evidence: *a2
+          head-of-household-explanation: Head-of-household personal amount includes the additional $2,320 enacted
+            retroactively by 2025 HB2231.
+          itemized-allowed: true
+          itemized-independent-of-federal: true
+          itemized-components:
+            - eligible-home-mortgage-interest
+            - charitable-gifts
+            - real-estate-taxes
+            - medical-above-agi-floor
+          medical-floor:
+            status: available
+            value: 0.075
+            unit: fraction
+            evidence: &a3
+              sources:
+                - p4-mw-ks-instructions
+                - p4-mw-r1-ks-faq
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Final 2025 nonindexed wage-household deduction and credit rules carried forward to 2026.
+          property-tax-cap: No federal SALT dollar limitation on Kansas real/personal property deduction; state/local
+            income and general sales taxes excluded.
+          itemized-rule: Use eligible supported expenses under Kansas Schedule A, excluding pretax-paid medical
+            expenses; choose larger permitted deduction. Separate spouses must use same election.
+          newborn-additional-exemption:
+            status: available
+            value: 2320
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-ks-exemption
+              vintage: "2025"
+              basis: derived
+              estimated: true
+              derivation: Enacted Kansas K.S.A.79-32,121 amendments apply to 2026; extra exemption for dependent born during
+                taxable year.
+          newborn-rule: For a qualifying dependent with age=0, add newborn exemption in addition to ordinary dependent
+            exemption; age zero establishes birth in 2026. Stillbirth requires separate certification and is
+            collected as deferred, not inferred.
+          newborn-age:
+            status: available
+            value: 0
+            unit: years
+            evidence:
+              sources:
+                - p4-mw-ks-exemption
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Contract age at year end of zero identifies a child born during tax year 2026; requires otherwise
+                qualifying dependent.
+  schedule:
+    status: available
+    programs:
+      - id: ks-schedule-single
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.052
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 23000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0558
+                  unit: fraction
+                  evidence: *a1
+          tax-table-through:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a3
+          tax-table-rule: Final 2025 table uses 50-dollar bands, income above lower bound through upper bound; use the
+            published table below the schedule cutoff. Fixed brackets are unchanged for 2026.
+      - id: ks-schedule-head-of-household
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - head-of-household
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.052
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 23000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0558
+                  unit: fraction
+                  evidence: *a1
+          tax-table-through:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a3
+          tax-table-rule: Final 2025 table uses 50-dollar bands, income above lower bound through upper bound; use the
+            published table below the schedule cutoff. Fixed brackets are unchanged for 2026.
+      - id: ks-schedule-married-filing-jointly
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-jointly
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.052
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 46000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0558
+                  unit: fraction
+                  evidence: *a1
+          tax-table-through:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a3
+          tax-table-rule: Final 2025 table uses 50-dollar bands, income above lower bound through upper bound; use the
+            published table below the schedule cutoff. Fixed brackets are unchanged for 2026.
+      - id: ks-schedule-married-filing-separately
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-separately
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.052
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 23000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0558
+                  unit: fraction
+                  evidence: *a1
+          tax-table-through:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a3
+          tax-table-rule: Final 2025 table uses 50-dollar bands, income above lower bound through upper bound; use the
+            published table below the schedule cutoff. Fixed brackets are unchanged for 2026.
+  credits:
+    status: available
+    programs:
+      - id: ks-eitc
+        program: federal-eitc-match
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a3
+        params:
+          rate:
+            status: available
+            value: 0.17
+            unit: fraction
+            evidence: *a3
+          refundable: true
+          eligibility: Federal EITC plus Kansas valid-SSN rule for taxpayer, spouse and every dependent listed on the
+            return. Any listed ITIN dependent disqualifies the entire Kansas EITC, even if another SSN child
+            qualifies federally. Do not filter only federally counted EITC children.
+          all-listed-persons-require-eligible-ssn: true
+      - id: ks-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-r1-ks-care
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-allowed-credit-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a4
+          refundable: false
+          eligibility: Kansas resident direct child/dependent-care credit; enacted 50% rate applies from 2024, not
+            obsolete 25% rate.
+      - id: ks-adoption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-r1-ks-adoption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-before-liability-limit-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a5
+          special-needs-or-state-custody-addition:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a5
+          refundable: false
+          eligibility: Kansas resident; federal adoption credit without regard to federal section 23(c) liability
+            limitation. Additional credit for special-needs child or child in Secretary custody.
+      - id: ks-stillbirth-exemption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-mw-ks-exemption
+          vintage: "2025"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          additional-exemption:
+            status: available
+            value: 2320
+            unit: USD/year
+            evidence: *a6
+          eligibility: Enacted dependent exemption for certified stillbirth in taxable year; cannot infer from age-zero
+            living dependent; deduction-stage relief retained here as deferred inventory.
+      - id: ks-disabled-veteran-exemption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-mw-ks-exemption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          additional-exemption:
+            status: available
+            value: 2320
+            unit: USD/year
+            evidence: *a7
+          eligibility: Additional deduction-stage exemption for qualifying honorably discharged veteran with permanent
+            service-connected disability compensated at 100 percent rate; deferred certification facts absent
+            from launch household.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: ks-federal-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a3
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a3
+employeePayroll:
+  status: available
+  programs:
+    - id: ks-other-worker-payroll
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a8
+        sources:
+          - p4-mw-ui-financing
+          - p4-mw-ui-2026
+          - p4-mw-leave-inventory
+        vintage: 2025; 2026; undated
+        basis: carry-forward
+        estimated: true
+        derivation: DOL employee-UI inventory and CRS mandatory PFML/TDI inventory identify no worker-paid program in
+          KS. Carry the leave inventory to 2026. Employer UI, voluntary plans and paid-time-off benefits
+          excluded.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a8
+housingCredits:
+  status: available
+  programs:
+    - id: ks-general-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a9
+        sources:
+          - p4-mw-ks-instructions
+        vintage: "2025"
+        basis: carry-forward
+        estimated: true
+        derivation: No general resident-return housing credit in the supported ordinary wage return. Individualized
+          K-40H property-refund programs are outside first-release property-relief scope.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a9
+    - id: ks-homestead-deferred
+      program: deferred-credit-parameters
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a10
+        sources:
+          - p4-mw-r1-ks-2026-presentation
+          - p4-mw-r1-ks-refunds
+        vintage: 2026; 2025
+        basis: published
+        estimated: false
+      params:
+        not-yet-modelled: true
+        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        income-ceiling:
+          status: available
+          value: 44431
+          unit: USD/year
+          evidence: *a10
+        maximum:
+          status: available
+          value: 700
+          unit: USD/year
+          evidence: *a10
+        property-value-ceiling:
+          status: available
+          value: 350000
+          unit: USD/year
+          evidence: *a10
+        refundable: true
+        eligibility: "DOR 2026 conference published ceiling; 2025 nonindexed eligibility mechanics: full-year resident
+          owner, age 55+, qualifying disability/veteran/surviving spouse, or dependent under 18 all year.
+          Refund percentage requires statutory household-income table; no renters."
+    - id: ks-safesr-deferred
+      program: deferred-credit-parameters
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: *a10
+      params:
+        not-yet-modelled: true
+        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        income-ceiling:
+          status: available
+          value: 25968
+          unit: USD/year
+          evidence: *a10
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a10
+        property-value-ceiling:
+          status: available
+          value: 350000
+          unit: USD/year
+          evidence: *a10
+        tax-refund-rate:
+          status: available
+          value: 0.75
+          unit: fraction
+          evidence: *a10
+        refundable: true
+        eligibility: DOR 2026 conference published ceiling; timely paid principal-home property tax; full-year
+          resident; mutually exclusive with homestead refund.
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: &a11
+      sources:
+        - p4-mw-ks-faq
+      vintage: "2026"
+      basis: published
+      estimated: false
+  cityEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a11
+  basicEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a11
+sales:
+  stateRate:
+    status: available
+    value: 6.5
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-ks-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 2.19
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1, 2026 population-weighted local component, as printed; precision retained.
+  combinedRate:
+    status: available
+    value: 8.69
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
+        during 2026 are not reweighted. Published rounding can differ from state plus printed local.
+  spending:
+    evidence: &a12
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.065. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-mw-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence: *a12
+      status: available
+      unit: fraction
+      value: 0.065
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 417
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 493
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 544
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 586
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 619
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 668
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 572
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 675
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 745
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 801
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 848
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 914
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 647
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 764
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 844
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 907
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 960
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 1034
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 710
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 838
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 925
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 994
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 1052
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 1133
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 765
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 903
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 996
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1070
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1132
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1221
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 813
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 960
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1059
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1138
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1204
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1297
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 857
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1010
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1116
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1199
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1268
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1367
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 898
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1058
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1169
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1255
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1327
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1430
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 934
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1102
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1217
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1307
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1382
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1489
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 984
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1160
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1281
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1375
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1454
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1567
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1046
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1233
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1361
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1461
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1546
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1666
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1103
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1300
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1435
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1542
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1630
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1756
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1155
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1361
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1502
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1614
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1706
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1837
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1203
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1418
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1565
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1681
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1777
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1914
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1253
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1477
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1629
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1750
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1850
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1993
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1306
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1538
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1697
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1823
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1928
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 2076
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1355
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1595
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1761
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1891
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1999
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 2153
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1400
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1649
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1821
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1955
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 2067
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 2226
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1666
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1961
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2163
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2322
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2455
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2644
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence: &a13
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 3018555000
+  aggregateOwnerValue:
+    evidence: *a13
+    status: available
+    unit: USD
+    value: 244960807700
+  medianOwnerValue:
+    evidence: *a13
+    status: available
+    unit: USD
+    value: 252600
+  monthlyGrossRent:
+    evidence: *a13
+    status: available
+    unit: USD/month
+    value: 1134
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 3018555000 / 244960807700; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.012322603882400572
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 1745260
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 27603180500 miles/year."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 27603180500
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 27603180500 miles/year. Divide 27603180500 by 1745260
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 15816.084995931838
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.2503
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-mw-eia-2026-1
+              - p4-mw-eia-2026-2
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: "Both EIA sheets: 24-cent excise plus 1-cent environmental assurance plus 0.03-cent inspection =
+              25.03 cents per US gallon. No general sales component."

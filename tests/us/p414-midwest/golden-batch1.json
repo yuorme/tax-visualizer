@@ -50,5 +50,57 @@
         "il-other-worker-payroll": 0
       }
     }
+  },
+  "KS": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 3703,
+      "federalTaxable": 73367.95844703977,
+      "stateTaxable": [67911],
+      "score": 14558,
+      "netYearlyTax": 29022.753482669803,
+      "lines": {
+        "federal-income": 10855,
+        "state-income": 3703,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 85.13077597583766,
+        "sales": 1738.0,
+        "property": 4929.041552960229,
+        "county-income": 0,
+        "city-income": 0,
+        "ks-other-worker-payroll": 0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 3515,
+      "federalTaxable": 62800,
+      "stateTaxable": [66120],
+      "score": 8358,
+      "netYearlyTax": 17050.8,
+      "lines": {
+        "federal-income": 4843,
+        "state-income": 3515,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "sales": 1042.8,
+        "property": 0,
+        "county-income": 0,
+        "city-income": 0,
+        "ks-other-worker-payroll": 0
+      }
+    }
   }
 }

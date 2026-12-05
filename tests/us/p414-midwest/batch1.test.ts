@@ -42,8 +42,8 @@ function brackets(schedule: ReturnType<typeof program>) {
 
 test("Midwest batch 1 import hashes match the collector files", () => {
   assert.equal(imports.commit, "efff0289f6e0ef995427ae7349f2783f4ba0cbca");
-  assert.equal(imports.files.length, 29);
-  assert.deepEqual(imports.jurisdictions, ["IL"]);
+  assert.equal(imports.files.length, 43);
+  assert.deepEqual(imports.jurisdictions, ["IL", "KS"]);
   const changed: string[] = [];
   for (const file of imports.files) {
     const actual = createHash("sha256")
@@ -56,6 +56,7 @@ test("Midwest batch 1 import hashes match the collector files", () => {
 });
 
 registerHouseholdTests("US-IL", golden.IL);
+registerHouseholdTests("US-KS", golden.KS);
 
 function stateResult(scenario: UsScenario, data = year) {
   const result = complete(scenario, data);
@@ -186,3 +187,184 @@ for (const [name, dependent, federal, eitc, ctc] of [
     assertIllinoisCredits({ wages: [20000], dependents: [dependent] }, [federal, eitc, ctc]);
   });
 }
+
+const ksSchedule = (filing: (typeof statuses)[number], data = year) =>
+  program(column("US-KS", data).incomeTax.schedule, `ks-schedule-${filing}`);
+
+test("KS publishes 5.2% and 5.58% wage brackets for all four statuses", () => {
+  const reference = references.KS;
+  for (const filing of statuses) {
+    const schedule = ksSchedule(filing);
+    assert.deepEqual(schedule.filingStatuses, [filing]);
+    assert.ok(schedule.evidence.sources.includes(reference.source));
+    const rows = brackets(schedule);
+    assert.deepEqual(rows, filing === status.joint ? reference.jointBrackets : reference.nonjointBrackets);
+    near(rows[1][1] * 100, reference.topWageRatePercent, `Kansas ${filing} top rate`);
+  }
+  const [[, lowRate], [threshold, topRate]] = brackets(ksSchedule(status.single));
+  const example = reference.scheduleCalculation;
+  near(threshold * lowRate + (example.taxable - threshold) * topRate, example.tax, "Kansas schedule example");
+});
+
+test("KS resident tables cover every whole dollar and preserve the K-40 publisher's printed rows", () => {
+  const reference = references.KS;
+  const extract = fs.readFileSync(
+    path.join(root, `docs/verification/2026/sources/${reference.residentTableSource}.txt`),
+    "utf8",
+  );
+  const table = extract.slice(extract.indexOf("--- PDF page 27 of 36 ---"), extract.indexOf("100,001 and over"));
+  const expected = [[0, 25, 0, 0]];
+  for (const line of table.split("\n")) {
+    if (!/^[\d,]+(?: [\d,]+){3,15}$/.test(line)) continue;
+    const cells = line.split(" ").map(cell => Number(cell.replaceAll(",", "")));
+    assert.equal(cells.length % 4, 0, line);
+    for (let i = 0; i < cells.length; i += 4) expected.push(cells.slice(i, i + 4));
+  }
+  expected.sort(([a], [b]) => a - b);
+  assert.equal(expected.length, 2001);
+  for (const row of reference.residentTableRows)
+    assert.deepEqual(
+      expected.find(([from]) => from === row[0]),
+      row,
+    );
+  for (const filing of statuses) {
+    const schedule = ksSchedule(filing);
+    assert.equal(pilotAmount(schedule.params["table-below"]), reference.residentTableThrough + 1);
+    const rows = schedule.params["tax-table-rows"];
+    assert.ok(Array.isArray(rows), schedule.id);
+    let next = 0;
+    const actual = rows.map(value => {
+      const row = pilotFields(value);
+      const from = pilotAmount(row.from);
+      const through = pilotAmount(row.through);
+      assert.equal(from, next, `Kansas ${filing} table coverage`);
+      next = through + 1;
+      return [from, through, pilotAmount(row[filing])];
+    });
+    assert.equal(next, reference.residentTableThrough + 1);
+    assert.deepEqual(
+      actual,
+      expected.map(([from, through, nonjoint, joint]) => [from, through, filing === status.joint ? joint : nonjoint]),
+    );
+  }
+});
+
+function assertKansasIncome(
+  options: TestHousehold,
+  expected: { deduction: number; exemptions: number; taxable: number; grossTax: number; eitc?: number },
+  data = year,
+) {
+  const ks = stateResult(household("US-KS", options), data);
+  const eitc = expected.eitc ?? 0;
+  assert.equal(ks.base.deduction, expected.deduction, "Kansas deduction");
+  assert.equal(ks.base.exemptions, expected.exemptions, "Kansas exemptions");
+  assert.equal(ks.base.taxableIncome, expected.taxable, "Kansas taxable income");
+  near(ks.line(`ks-schedule-${ks.base.filingStatus}`), expected.grossTax, "Kansas gross tax");
+  assert.equal(ks.credit("ks-eitc"), eitc, "Kansas EITC");
+  near(ks.tax("state-income"), expected.grossTax - eitc, "Kansas net tax");
+  return ks;
+}
+
+for (const [filing, deduction, exemptions, taxable, grossTax] of [
+  [status.single, 3605, 9160, 0, 0],
+  [status.single, 3605, 9160, 1, 0],
+  [status.single, 3605, 9160, 25, 0],
+  [status.single, 3605, 9160, 26, 2],
+  [status.single, 3605, 9160, 50, 2],
+  [status.single, 3605, 9160, 51, 4],
+  [status.single, 3605, 9160, 22999, 1195],
+  [status.single, 3605, 9160, 23000, 1195],
+  [status.single, 3605, 9160, 23001, 1197],
+  [status.joint, 8240, 18320, 45999, 2391],
+  [status.joint, 8240, 18320, 46000, 2391],
+  [status.joint, 8240, 18320, 46001, 2393],
+  [status.single, 3605, 9160, 99999, 5491],
+  [status.single, 3605, 9160, 100000, 5491],
+  [status.single, 3605, 9160, 100001, 5492.6558],
+  [status.joint, 8240, 18320, 100000, 5404],
+  [status.joint, 8240, 18320, 100001, 5405.2558],
+] as const) {
+  test(`KS ${filing} K-40 line 8 at $${taxable} taxable`, () => {
+    const agi = taxable + exemptions + deduction;
+    const wages = filing === status.joint ? [agi - 10000, 10000] : [agi];
+    assertKansasIncome({ status: filing, wages, adultAge: 23 }, { deduction, exemptions, taxable, grossTax });
+  });
+}
+
+for (const [interest, deduction, taxable, grossTax] of [
+  [3604, 3605, 67201, 3664],
+  [3605, 3605, 67201, 3664],
+  [3606, 3606, 67200, 3661],
+]) {
+  test(`KS chooses the larger state deduction at $${interest} of mortgage interest`, () => {
+    const ks = assertKansasIncome(
+      {
+        wages: [79966],
+        tenure: "owner",
+        entries: { annualMortgageInterest: interest },
+        overrides: { annualPropertyBill: 0 },
+      },
+      { deduction, exemptions: 9160, taxable, grossTax },
+    );
+    assert.equal(ks.income.elections.federal, "standard");
+    if (interest !== 3605) assert.equal(ks.income.elections.state, interest < 3605 ? "standard" : "itemized");
+  });
+}
+
+test("KS head-of-household and newborn exemptions each add $2,320", () => {
+  for (const [age, exemptions, taxable, grossTax] of [
+    [1, 13800, 60020, 3262],
+    [0, 16120, 57700, 3131],
+  ]) {
+    assertKansasIncome(
+      { status: status.head, wages: [80000], dependents: [child(age)] },
+      { deduction: 6180, exemptions, taxable, grossTax },
+    );
+  }
+});
+
+test("KS itemizes medical only above 7.5% of AGI", () => {
+  for (const [medical, deduction, taxable] of [
+    [5999, 4000, 66840],
+    [6000, 4000, 66840],
+    [6001, 4001, 66839],
+  ]) {
+    const ks = assertKansasIncome(
+      {
+        wages: [80000],
+        tenure: "owner",
+        entries: { annualMortgageInterest: 4000, annualUnreimbursedMedical: medical },
+        overrides: { annualPropertyBill: 0 },
+      },
+      { deduction, exemptions: 9160, taxable, grossTax: 3641 },
+    );
+    assert.deepEqual(ks.income.elections, { federal: "standard", state: "itemized" });
+  }
+});
+
+test("KS allows a 17% EITC match only when every listed person has a valid SSN", () => {
+  for (const [eligibleSsn, eitc] of [
+    [true, 753],
+    [false, 0],
+  ] as const) {
+    const ks = assertKansasIncome(
+      { status: status.head, wages: [20000], dependents: [child(8), child(20, { eligibleSsn })] },
+      { deduction: 6180, exemptions: 16120, taxable: 0, grossTax: 0, eitc },
+    );
+    assert.equal(ks.income.federal.earnedIncomeCredit, 4427);
+  }
+});
+
+test("KS food sales tax credit stays zero on both sides of the repealed $30,615 income limit", () => {
+  const credit = references.KS.foodSalesTaxCredit;
+  assert.ok(year.sources[credit.source]);
+  assert.equal(credit.lastEligibleYear, 2024);
+  for (const offset of [-1, 0, 1]) {
+    const agi = credit.formerAgiThrough + offset;
+    const ks = assertKansasIncome(
+      { status: status.head, wages: [agi], dependents: [child(8)] },
+      { deduction: 6180, exemptions: 13800, taxable: 10635 + offset, grossTax: 553, eitc: 570 },
+    );
+    assert.equal(ks.tax("state-income"), 553 - 570 - credit.applicableCredit);
+  }
+});
