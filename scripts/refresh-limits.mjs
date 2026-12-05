@@ -1,5 +1,7 @@
 import { execFile, spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import {
+  linkSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -20,6 +22,8 @@ export const minuteMs = 60_000;
 export const maxClaudeAgeMs = 10 * minuteMs;
 const agentsPath = join(dirname(claudeLimitsPath), "rate-limits-agents.json");
 const probeDir = join(dirname(claudeLimitsPath), "rate-limits-probes");
+const readingsDir = join(dirname(claudeLimitsPath), "rate-limits-readings");
+const readingName = /^(\d+)-[\da-f-]+\.json$/;
 const cooldownMs = 2 * minuteMs;
 const agentsLifetimeMs = 60 * minuteMs;
 
@@ -28,6 +32,17 @@ function readJson(path) {
     return JSON.parse(readFileSync(path, "utf8"));
   } catch {
     return null;
+  }
+}
+
+export function readClaudeProbeReadings() {
+  try {
+    return readdirSync(readingsDir)
+      .filter(name => readingName.test(name))
+      .map(name => readJson(join(readingsDir, name)))
+      .filter(Boolean);
+  } catch {
+    return [];
   }
 }
 
@@ -84,7 +99,7 @@ async function parseWindows(output) {
     if (event?.type === "result" && event.is_error) return { reason: "Claude probe failed" };
     if (event?.type !== "rate_limit_event") continue;
     sawEvent = true;
-    const source_at = Math.floor(Date.now() / 1000);
+    const source_at = Date.now() / 1000;
     for (const key of claudeWindowKeys) {
       const { utilization, resetsAt } = event.rate_limit_info?.unifiedWindows?.[key] ?? {};
       if (
@@ -107,39 +122,32 @@ async function parseWindows(output) {
   };
 }
 
-function writeJsonAtomically(path, data) {
+function writeJsonAtomically(path, data, exclusive = false) {
   const temp = mkdtempSync(join(dirname(path), ".rate-limits-"));
   try {
     const staged = join(temp, "reading.json");
     writeFileSync(staged, `${JSON.stringify(data)}\n`, { mode: 0o600 });
-    renameSync(staged, path);
+    if (exclusive) linkSync(staged, path);
+    else renameSync(staged, path);
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
 }
 
-function mergeWindows(windows) {
-  mkdirSync(dirname(claudeLimitsPath), { recursive: true, mode: 0o700 });
-  let previous;
-  try {
-    previous = JSON.parse(readFileSync(claudeLimitsPath, "utf8"));
-  } catch (error) {
-    if (error.code !== "ENOENT" && !(error instanceof SyntaxError)) throw error;
+function storeWindows(windows) {
+  mkdirSync(readingsDir, { recursive: true, mode: 0o700 });
+  const now = Date.now();
+  const source_at = Math.max(...Object.values(windows).map(window => window.source_at));
+  const path = join(readingsDir, `${now}-${randomUUID()}.json`);
+  // Each probe commits its own observation. Readers can merge without a shared writer lock.
+  writeJsonAtomically(path, { ...windows, updated: now / 1000, source_at });
+  for (const name of readdirSync(readingsDir)) {
+    const stamp = readingName.exec(name)?.[1];
+    if (stamp && now - Number(stamp) > maxClaudeAgeMs) rmSync(join(readingsDir, name), { force: true });
   }
-  const updated = Math.floor(Date.now() / 1000);
-  const sourceAt = Math.max(...Object.values(windows).map(window => window.source_at));
-  const merged = { ...previous, updated, source_at: sourceAt };
-  for (const key of claudeWindowKeys) {
-    const incoming = windows[key];
-    const oldSource = previous?.[key]?.source_at;
-    if (incoming && !(Number.isFinite(oldSource) && oldSource > incoming.source_at)) merged[key] = incoming;
-    const source = merged[key]?.source_at;
-    if (Number.isFinite(source) && source <= updated) merged.source_at = Math.max(merged.source_at, source);
-  }
-  writeJsonAtomically(claudeLimitsPath, merged);
 }
 
-export async function refreshClaudeLimits(signal) {
+async function refreshClaudeLimits(signal) {
   if (!canProbeClaude()) return null;
   const env = { ...process.env };
   delete env.CLAUDECODE; // The usage guard can launch this from a Claude Code session.
@@ -185,65 +193,75 @@ export async function refreshClaudeLimits(signal) {
   if (signal?.aborted) return null;
   if (reason) return reason;
   try {
-    mergeWindows(windows);
+    storeWindows(windows);
   } catch {
-    return "Claude probe could not update rate-limits.json";
+    return "Claude probe could not save its rate-limit reading";
   }
   return claudeWindowKeys.every(key => windows[key]) ? null : "Claude probe returned only one valid rate-limit window";
 }
 
-export function reserveClaudeRefresh(intervalMs) {
+function savedClaims() {
+  return readdirSync(probeDir)
+    .filter(name => /^\d+\.json$/.test(name))
+    .map(name => Number.parseInt(name, 10));
+}
+
+export function reserveClaudeRefresh(intervalMs, force = false) {
   if (!canProbeClaude()) return {};
-  // Each interval has one exclusive claim. Check the previous interval for the
-  // rolling cooldown, and look further back when the adaptive interval is longer.
-  const now = Date.now();
-  const slot = Math.floor(now / cooldownMs);
-  const oldest = Math.floor((now - intervalMs) / cooldownMs);
   const recent = `Claude probe already requested in the past ${intervalMs / minuteMs} minutes`;
   try {
     mkdirSync(probeDir, { recursive: true, mode: 0o700 });
-    for (let attempt = slot; attempt >= oldest; attempt--) {
-      const path = join(probeDir, `${attempt}.json`);
-      const stat = statSync(path, { throwIfNoEntry: false });
-      if (!stat) continue;
-      const record = readJson(path);
-      if (now - (record?.started_at ?? stat.mtimeMs) < intervalMs) return { reason: record?.reason ?? recent };
-    }
-    const claim = join(probeDir, `${slot}.json`);
-    const started_at = Date.now();
-    writeFileSync(claim, JSON.stringify({ started_at }), { flag: "wx", mode: 0o600 });
-    if (Math.floor(Date.now() / cooldownMs) !== slot) {
-      // A request in the new interval could already have checked this claim.
-      rmSync(claim);
-      return reserveClaudeRefresh(intervalMs);
-    }
-    const keepFrom = Math.floor((started_at - maxClaudeAgeMs) / cooldownMs);
-    for (const name of readdirSync(probeDir)) {
-      if (/^\d+\.json$/.test(name) && Number.parseInt(name, 10) < keepFrom) {
-        rmSync(join(probeDir, name), { force: true });
+    for (let retry = 0; retry < 3; retry++) {
+      const claims = savedClaims();
+      const latest = Math.max(0, ...claims);
+      const lastPath = join(probeDir, `${latest}.json`);
+      const last = readJson(lastPath);
+      const started_at = Date.now();
+      const lastStart = last?.started_at ?? statSync(lastPath, { throwIfNoEntry: false })?.mtimeMs;
+      if (!force && started_at - lastStart < intervalMs) return { reason: last?.reason ?? recent };
+
+      // All callers that see the same latest attempt contend for the same next
+      // filename, even if their wall clocks disagree about the current time.
+      const slot = latest + 1;
+      const claim = join(probeDir, `${slot}.json`);
+      const reason = last?.reason;
+      try {
+        writeJsonAtomically(claim, { started_at, reason }, true);
+      } catch (error) {
+        if (error.code !== "EEXIST") throw error;
+        continue;
       }
+      // A suspended caller can race with cleanup of its obsolete claim.
+      if (Math.max(...savedClaims()) > slot) {
+        rmSync(claim, { force: true });
+        continue;
+      }
+      for (const old of claims) {
+        if (old < latest) rmSync(join(probeDir, `${old}.json`), { force: true });
+      }
+      return { claim, started_at, slot, reason };
     }
-    return { claim, started_at, slot };
+    return { reason: recent };
   } catch (error) {
-    return { reason: error.code === "EEXIST" ? recent : "Claude probe could not reserve a refresh" };
+    return { error: `Claude probe could not reserve a refresh (${error.code ?? "filesystem error"})` };
   }
 }
 
 export function startClaudeRefresh(intervalMs) {
-  const { claim, reason, slot } = reserveClaudeRefresh(intervalMs);
-  if (!claim) return reason;
+  const { claim, reason, error, slot } = reserveClaudeRefresh(intervalMs);
+  if (!claim) return error ?? reason;
   const worker = spawn(process.execPath, [fileURLToPath(import.meta.url), String(slot)], {
     detached: true,
     stdio: "ignore",
   });
   worker.on("error", () => {});
   worker.unref();
-  return "Claude probe started in the background";
+  return ["Claude probe started in the background", reason].filter(Boolean).join(". ");
 }
 
 export async function refreshReservedClaudeLimits({ claim, started_at }, signal) {
   const reason = await refreshClaudeLimits(signal);
-  if (reason) {
+  if (!signal?.aborted) {
     try {
       writeJsonAtomically(claim, { started_at, reason });
     } catch {

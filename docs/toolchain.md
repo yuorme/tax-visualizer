@@ -35,11 +35,12 @@
   Commands use the latest recorded count, and it expires after 60 minutes.
 - **Run `npm run limits:watch &` to watch in the background.** It picks up recorded count changes, prints
   one line per refresh with the time, both windows, and the next interval, and exits on SIGINT or SIGTERM.
-  The usage guard starts due probes in the background and shares the watcher's cooldown, with a two-minute
-  minimum between attempts. The guard uses the cached five-hour window for its current decision.
-- **The probe and interactive status line share `~/.claude/rate-limits.json`.** A reading needs a future reset
-  and a source timestamp at most ten minutes old, along with fresh file timestamps. To keep the status line
-  writing that format, replace the quoted filter in the rate-limits `jq` command in `~/.claude/statusline.sh`
-  with [statusline-rate-limits.jq](../scripts/statusline-rate-limits.jq). Keep the existing `src` and `old` arguments.
+  The guard starts due probes in the background. Automatic refreshes from the command, guard, and watcher
+  share a cooldown with a two-minute minimum. The guard warns when the cached five-hour reading is overdue.
+- **The reader selects the newest reading for each window.** Probes save observations under
+  `~/.claude/rate-limits-readings/`, and the interactive status line writes `~/.claude/rate-limits.json`.
+  A reading needs a future reset and fresh file and window timestamps. The status-line setup uses
+  [statusline-rate-limits.jq](../scripts/statusline-rate-limits.jq) as the quoted filter in the rate-limits
+  `jq` command in `~/.claude/statusline.sh`. Keep the existing `src` and `old` arguments.
 - Upgrade on a dedicated branch, not mid-feature. Move to the next Node major when it reaches Active LTS (each
   October; from v27 every major becomes LTS).

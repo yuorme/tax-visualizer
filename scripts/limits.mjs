@@ -11,8 +11,8 @@ import {
   claudeWindowKeys,
   maxClaudeAgeMs,
   minuteMs,
+  readClaudeProbeReadings,
   recordClaudeAgents,
-  refreshClaudeLimits,
   refreshReservedClaudeLimits,
   reserveClaudeRefresh,
 } from "./refresh-limits.mjs";
@@ -36,13 +36,11 @@ function windowUsage(percentage, reset) {
 
 function timestampAge(timestamp, now) {
   if (!Number.isFinite(timestamp) || timestamp <= 0) return null;
-  const age = now - timestamp * 1000;
+  const age = now - Math.round(timestamp * 1000);
   return age >= 0 ? age : null;
 }
 
-function readClaudeLimits() {
-  const data = readJson(claudeLimitsPath);
-  const now = Date.now();
+function assessClaudeReading(data, now) {
   const updatedAge = timestampAge(data?.updated, now);
   // The status line can rewrite an old reading without a new API response.
   const sourceAge = timestampAge(data?.source_at, now);
@@ -53,13 +51,7 @@ function readClaudeLimits() {
   else if (sourceAge === null) fileReason = "source_at timestamp is missing or invalid";
   else if (sourceAge > maxClaudeAgeMs) fileReason = "source reading is stale";
 
-  const result = {
-    five_hour: null,
-    seven_day: null,
-    updated_age_minutes: updatedAge === null ? null : Math.floor(updatedAge / minuteMs),
-    unknown_reasons: {},
-  };
-  let oldestAgeMs = Math.max(updatedAge, sourceAge);
+  const windows = {};
   for (const key of claudeWindowKeys) {
     const window = data?.[key];
     const age = timestampAge(window?.source_at, now);
@@ -70,15 +62,45 @@ function readClaudeLimits() {
       else if (age === null) reason = `${key} source_at is missing or invalid`;
       else if (age > maxClaudeAgeMs) reason = `${key} reading is stale`;
       else if (!usage) reason = `${key} window is invalid`;
-      else if (usage.resets_at * 1000 <= now) reason = `${key} reading is stale after reset`;
     }
-    if (reason) result.unknown_reasons[key] = reason;
-    else {
-      result[key] = usage;
-      oldestAgeMs = Math.max(oldestAgeMs, age);
+    // A reset invalidates an older observation of the same window as well.
+    const rank = reason ? Infinity : age;
+    if (!reason && usage.resets_at * 1000 <= now) reason = `${key} reading is stale after reset`;
+    windows[key] = { rank, age, updatedAge, readingAge: Math.max(updatedAge, sourceAge, age), usage, reason };
+  }
+  return windows;
+}
+
+function readClaudeLimits() {
+  const now = Date.now();
+  const windows = assessClaudeReading(readJson(claudeLimitsPath), now);
+  for (const reading of readClaudeProbeReadings()) {
+    const candidates = assessClaudeReading(reading, now);
+    for (const key of claudeWindowKeys) {
+      if (!reading[key]) continue;
+      const current = windows[key];
+      const candidate = candidates[key];
+      if (
+        candidate.rank < current.rank ||
+        (current.rank === Infinity && candidate.age !== null && (current.age === null || candidate.age < current.age))
+      ) {
+        windows[key] = candidate;
+      }
     }
   }
-  return { claude: result, oldestAgeMs, now };
+  const updatedAge = Math.min(...claudeWindowKeys.map(key => windows[key].updatedAge ?? Infinity));
+  const claude = {
+    five_hour: null,
+    seven_day: null,
+    updated_age_minutes: Number.isFinite(updatedAge) ? Math.floor(updatedAge / minuteMs) : null,
+    unknown_reasons: {},
+  };
+  for (const key of claudeWindowKeys) {
+    const window = windows[key];
+    if (window.reason) claude.unknown_reasons[key] = window.reason;
+    else claude[key] = window.usage;
+  }
+  return { claude, windows, now };
 }
 
 export function claudeLimits() {
@@ -86,12 +108,32 @@ export function claudeLimits() {
 }
 
 export function claudeRefreshState() {
-  const { claude, oldestAgeMs, now } = readClaudeLimits();
+  const { claude, windows, now } = readClaudeLimits();
   const count = activeClaudeAgents(now);
   const intervalMs = claudeProbeInterval(count, claude.five_hour?.used_percentage);
-  const remainingMs = intervalMs - oldestAgeMs + (count ? 0 : 1);
-  const resetsInMs = Math.min(...claudeWindowKeys.map(key => (claude[key]?.resets_at ?? 0) * 1000 - now));
-  return { claude, intervalMs, dueInMs: Math.max(0, Math.min(remainingMs, resetsInMs)) };
+  const overdue = [];
+  const dueInMs = Math.min(
+    ...claudeWindowKeys.map(key => {
+      if (!claude[key]) return 0;
+      const remainingMs = intervalMs - windows[key].readingAge + (count ? 0 : 1);
+      if (remainingMs <= 0) overdue.push(key);
+      return Math.max(0, Math.min(remainingMs, claude[key].resets_at * 1000 - now));
+    }),
+  );
+  return { claude, intervalMs, dueInMs, overdue };
+}
+
+export function claudeRefreshResult({ claude, overdue }, reason) {
+  for (const key of overdue) {
+    claude[key] = null;
+    claude.unknown_reasons[key] = `${key} reading is overdue`;
+  }
+  if (reason) {
+    const unknown = Object.keys(claude.unknown_reasons);
+    if (!unknown.length) claude.refresh_error = reason;
+    for (const key of unknown) claude.unknown_reasons[key] += `. ${reason}`;
+  }
+  return claude;
 }
 
 async function codexWeekly() {
@@ -164,20 +206,17 @@ export async function printLimits(json = false, claude = claudeLimits()) {
 }
 
 async function showLimits(args) {
-  const state = claudeRefreshState();
-  let { claude } = state;
-  if (canProbeClaude() && (args.includes("--refresh") || state.dueInMs === 0)) {
-    const reason = await refreshClaudeLimits();
-    claude = claudeLimits();
-    if (reason) {
-      const unknown = Object.keys(claude.unknown_reasons);
-      if (!unknown.length) claude.refresh_error = reason;
-      for (const key of unknown) {
-        claude.unknown_reasons[key] += `. ${reason}`;
-      }
-    }
+  let state = claudeRefreshState();
+  let reason;
+  const force = args.includes("--refresh");
+  if (canProbeClaude() && (force || state.dueInMs === 0)) {
+    const reservation = reserveClaudeRefresh(state.intervalMs, force);
+    reason = reservation.claim
+      ? await refreshReservedClaudeLimits(reservation)
+      : (reservation.error ?? reservation.reason);
+    state = claudeRefreshState();
   }
-  await printLimits(args.includes("--json"), claude);
+  await printLimits(args.includes("--json"), claudeRefreshResult(state, reason));
 }
 
 async function watchLimits() {
@@ -192,12 +231,18 @@ async function watchLimits() {
       const { intervalMs, dueInMs } = claudeRefreshState();
       if (dueInMs === 0) {
         const reservation = reserveClaudeRefresh(intervalMs);
+        if (reservation.error) {
+          console.warn(reservation.error);
+          await sleep(intervalMs, undefined, { signal });
+          continue;
+        }
         if (reservation.claim) {
           const reason = await refreshReservedClaudeLimits(reservation, signal);
           if (signal.aborted) break;
           const next = claudeRefreshState();
+          const claude = claudeRefreshResult(next);
           const percentage = window => (window ? `${window.used_percentage}%` : "unknown");
-          const status = `five-hour ${percentage(next.claude.five_hour)} | seven-day ${percentage(next.claude.seven_day)}`;
+          const status = `five-hour ${percentage(claude.five_hour)} | seven-day ${percentage(claude.seven_day)}`;
           const error = reason ? ` (${reason})` : "";
           console.log(
             `${new Date(Date.now()).toISOString()} | ${status}${error} | next ${next.intervalMs / minuteMs} min`,

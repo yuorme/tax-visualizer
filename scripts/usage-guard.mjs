@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
-import { claudeRefreshState } from "./limits.mjs";
+import { claudeRefreshResult, claudeRefreshState } from "./limits.mjs";
 import { recordClaudeAgents, startClaudeRefresh } from "./refresh-limits.mjs";
 
 // Read literal shell words only. Quoted operators stay in the word that contains them.
@@ -133,14 +133,15 @@ try {
 
 const agent = event?.tool_name === "Agent";
 if (agent || (event?.tool_name === "Bash" && matchesCodexExec(event.tool_input?.command))) {
-  const { claude: limits, intervalMs, dueInMs } = claudeRefreshState();
+  const state = claudeRefreshState();
   // The hook has a five-second deadline. Refresh for subsequent calls while
   // this decision uses the latest cached reading.
-  const refreshReason = dueInMs === 0 ? startClaudeRefresh(intervalMs) : null;
+  const refreshReason = state.dueInMs === 0 ? startClaudeRefresh(state.intervalMs) : null;
+  const limits = claudeRefreshResult(state, refreshReason);
   const window = limits.five_hour;
   const hookSpecificOutput = { hookEventName: "PreToolUse" };
   if (!window) {
-    const reason = [limits.unknown_reasons.five_hour, refreshReason].filter(Boolean).join(". ");
+    const reason = limits.unknown_reasons.five_hour;
     hookSpecificOutput.additionalContext = `Warning: Claude five-hour usage is unknown (${reason}). Ask the user for current Claude usage.`;
   } else if (window.used_percentage >= (agent ? 95 : 100)) {
     const reset = new Date(window.resets_at * 1000).toISOString();
