@@ -9491,6 +9491,7 @@ incomeTax:
                   value: 0.053
                   unit: fraction
                   evidence: *a45
+                base-tax: {"status":"available","value":2149.81,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
             - fields:
                 from:
                   status: available
@@ -9502,8 +9503,8 @@ incomeTax:
                   value: 0.0765
                   unit: fraction
                   evidence: *a45
-          tax-table-rule: For taxable income below $100,000 use the published Form 1 lookup table (20/60/100-dollar low
-            bands then 100-dollar bands), retained in source; use computation worksheet at $100,000 and above.
+                base-tax: {"status":"available","value":17030.62,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+          tax-table-rule: Use the Form 1 line 12 table below $100,000 and the computation worksheet at and above $100,000.
       - id: wi-schedule-head-of-household
         program: marginal-brackets
         stage: state-schedule
@@ -9548,6 +9549,7 @@ incomeTax:
                   value: 0.053
                   unit: fraction
                   evidence: *a45
+                base-tax: {"status":"available","value":2149.81,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
             - fields:
                 from:
                   status: available
@@ -9559,8 +9561,8 @@ incomeTax:
                   value: 0.0765
                   unit: fraction
                   evidence: *a45
-          tax-table-rule: For taxable income below $100,000 use the published Form 1 lookup table (20/60/100-dollar low
-            bands then 100-dollar bands), retained in source; use computation worksheet at $100,000 and above.
+                base-tax: {"status":"available","value":17030.62,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+          tax-table-rule: Use the Form 1 line 12 table below $100,000 and the computation worksheet at and above $100,000.
       - id: wi-schedule-married-filing-jointly
         program: marginal-brackets
         stage: state-schedule
@@ -9605,6 +9607,7 @@ incomeTax:
                   value: 0.053
                   unit: fraction
                   evidence: *a45
+                base-tax: {"status":"available","value":2866.09,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
             - fields:
                 from:
                   status: available
@@ -9616,8 +9619,8 @@ incomeTax:
                   value: 0.0765
                   unit: fraction
                   evidence: *a45
-          tax-table-rule: For taxable income below $100,000 use the published Form 1 lookup table (20/60/100-dollar low
-            bands then 100-dollar bands), retained in source; use computation worksheet at $100,000 and above.
+                base-tax: {"status":"available","value":22707.695,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+          tax-table-rule: Use the Form 1 line 12 table below $100,000 and the computation worksheet at and above $100,000.
       - id: wi-schedule-married-filing-separately
         program: marginal-brackets
         stage: state-schedule
@@ -9668,6 +9671,7 @@ incomeTax:
                   value: 0.053
                   unit: fraction
                   evidence: *a46
+                base-tax: {"status":"available","value":1433,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
             - fields:
                 from:
                   status: available
@@ -9679,8 +9683,8 @@ incomeTax:
                   value: 0.0765
                   unit: fraction
                   evidence: *a46
-          tax-table-rule: For taxable income below $100,000 use the published Form 1 lookup table (20/60/100-dollar low
-            bands then 100-dollar bands), retained in source; use computation worksheet at $100,000 and above.
+                base-tax: {"status":"available","value":11354.07,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+          tax-table-rule: Use the Form 1 line 12 table below $100,000 and the computation worksheet at and above $100,000.
   credits:
     status: available
     programs:

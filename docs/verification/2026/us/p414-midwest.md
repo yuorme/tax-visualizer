@@ -749,3 +749,200 @@ evidence. The ordinary wage-household scope excludes the special claimant and pa
 [mo-kc-form]: https://www.kcmo.gov/home/showpublisheddocument/12244/638429804274070000#page=1
 [mo-stl-form]: https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/documents/e-1-form.cfm
 [ne-staff-2026]: ../sources/p607-ne-readiness.txt
+
+## Batch 4 · Minnesota and Wisconsin
+
+Both 2026 columns start with collector commit `efff0289f6e0ef995427ae7349f2783f4ba0cbca`.
+The batch manifest covers 70 collector files, including the two original columns, six derivation packets
+and the shared or state-specific extracts. The two columns have separate production digests. The schedule
+supplements use P6b's transcriptions of the resident tax tables. The credit supplements supply the P6c
+worksheet parameters and Wisconsin's two school credit tables. Minnesota's November M1 resident booklet
+is a final draft. The Wisconsin Form 1 booklet and Schedule H instructions are final. An independent read of the cached
+tables matched 3,604 Minnesota and 4,008 Wisconsin resident tax cells and all 294 Wisconsin sliding
+deduction rows. Both Schedule H tables matched the printed bands, including the separate zero row
+and open-ended terminal rows.
+[Import manifest][mw4-imports] · [MN resident booklet][mw4-m1] · [WI Form 1 booklet][mw4-wi]
+
+### Moved P8b households
+
+The [P8b fixtures][p8b] carry the owner's $100,000 federal AGI and the renter's $95,000 AGI across columns.
+The two households each owe $6,200 Social Security and $1,450 Medicare. The owner uses $18,000 mortgage
+interest and the ACS aggregate owner-tax to aggregate owner-value ratio times $400,000. The owner's
+10,000 miles at 8 L/100 km come to 340.114966 US gallons after multiplying by 1.609344 km/mile and
+dividing by 3.785411784 L/gallon. Federal fuel tax is $62.581154. The renter uses the $32,200 federal
+standard deduction. The $62,825 midpoint yields $7,043 federal tax before the $2,200 child credit,
+for $4,843 net. [ACS inputs][acs]
+
+**Minnesota owner.** Property tax is $400,000 × $6,995,781,900 ÷ $692,218,894,900 = $4,042.525826.
+M1SA includes $4,043 and $18,000 mortgage interest, leaving $77,957 taxable. The $77,900–$77,999
+single tax-table row gives $4,818. M1MT tentative tax rounds to $1,816 after the $73,100 exemption
+on $100,000 alternative taxable income, so the addition is zero. Schedule A line 5a carries $4,818
+plus 0.44% of $101,000 ($444.40). Federal taxable income is $72,695.074174 using the full-precision
+property estimate. The $72,675 midpoint gives $5,800 + 22% × $22,275 = $10,700.50, rounded to $10,701.
+Sales are $1,628. Fuel is $113.509876, with $0.327 per gallon for 242 days and $0.347 for 123 days.
+The modeled yearly total is **$29,460.02**, including the full property bill. The M1PR gap is below.
+[M1 instructions][mw4-m1] · [Paid Leave rates][mw4-leave] · [Federal paid-leave treatment][mw4-leave-salt]
+
+**Minnesota renter.** Combined AGI less the $30,600 standard deduction and $5,300 dependent exemption
+leaves $59,100 taxable. M1's joint cell gives $3,316. M1MA selects the $40,000–$40,999 lesser-earner
+row and $59,000–$68,999 joint-taxable column, for $142 of credit and $3,174 tax. The $2,188 M1CWFC
+amount is fully phased out. Renter income after the $7,420 dependent subtraction is $87,580, above
+$79,330. Paid Leave on $64,000 and $40,000 gross is $457.60, including Section 125 premiums and the
+traditional deferral in the wage base. Sales are $976.80. Yearly tax is **$17,101.40**.
+[M1MA][mw4-m1ma] · [M1CWFC][mw4-m1cwfc] · [Rent worksheet][mw4-rent]
+
+**Wisconsin owner.** The bill is $400,000 × $7,411,078,800 ÷ $647,179,027,200 = $4,580.543243.
+The $4,344 sliding deduction and $700 exemption leave $94,956 taxable. The Form 1 single cell is
+$4,429. Schedule 1 gives 5% of ($18,000 − $4,344), or $683. School property credit reaches $300.
+The $3,446 net payment exceeds sales tax of $1,144. Federal taxable income is $73,973.456757.
+The $73,975 midpoint gives $5,800 + 22% × $23,575 = $10,986.50, rounded to $10,987. State fuel is
+$111.897824 at 32.9¢. Yearly tax is **$27,982.02**. [Form 1 tables and schedules][mw4-wi]
+
+**Wisconsin renter.** At $95,000 joint AGI, the standard deduction is $12,745 and three exemptions
+total $2,100, leaving $80,155 taxable. The joint cell gives $3,443. The school credit reaches $300
+on $18,000 rent using the heat-included column. Schedule 2 gives $480 on the $16,000 capped lesser
+earnings. Income is above the homestead and EITC ranges, and the couple owes $2,663. Sales are
+$686.40. Yearly tax is **$15,842.40**. [Form 1 and school credit tables][mw4-wi]
+
+### Minnesota probes
+
+- The published rate floors are checked for each filing status. M1 uses 901 rows through $89,999.
+  At $89,999 the single cell is $5,634. At $90,000, $1,782.09 + 6.8% × ($90,000 − $33,310) rounds
+  to $5,637. The November draft's MFS excess label says $96,470. Its bracket and the final inflation
+  bulletin both use $96,740. The published base amounts and whole-dollar step govern M1 line 10.
+  The standard-deduction probes check the $15,300 single, $23,000 head and $30,600 joint taxable
+  floors with the $5,300 exemption. At $244,416 the 3% deduction reduction rounds to zero.
+  At $244,417 it rounds to $1. Above $337,800, the first $93,400 reduces the deduction by $2,802
+  and the 10% step adds $1 from $337,805. The single dependent exemption first drops from $5,300
+  to $5,194 at $244,501 AGI. [2026 brackets][mw4-mn-brackets] · [M1 instructions][mw4-m1]
+- M1CWFC starts at 4% of up to $9,690, or $388 once rounded. Each young child adds $1,800.
+  The one-child credit starts to decline in whole dollars at $32,685 nonjoint and $38,775 joint.
+  The older-only phase-out uses 9%, moving the first rounded reduction to $32,686. The young-child
+  credit falls to $1 at $50,909 and $0 at $50,910. Ages 18 and 19 probe the older-child and student
+  rules. An independent M1MA publisher example gives $9 at $47,500 lesser earnings and $164,000
+  joint taxable income. [M1CWFC][mw4-m1cwfc] · [M1MA example][mw4-m1ma-example]
+- M1RENT uses 17% of annual rent. At $36,000 adjusted household income, $14,700 rent gives $2,499
+  in rent tax and the table cell of $1,391. $14,706 rent rounds to $2,500 rent tax. The worksheet
+  subtracts $648 and applies 75%, yielding $1,389. $14,712 gives $2,501 and a $1,390 award.
+  At high rent, $74,809 gives $1,250 and $74,810 gives $690. The final band gives $270 through
+  $79,329, then $0. The statute allows dependent subtractions for the first five, totaling $31,800.
+  A sixth dependent adds zero. At $111,129 with five or six dependents, adjusted income is $79,329.
+  The $5,300 senior or disability subtraction is retained as data. The household contract currently
+  covers ordinary workers through age 64 without an adult disability field. [M1RENT][mw4-m1rent] ·
+  [Rent worksheet][mw4-rent] · [Statute][mw4-rent-law]
+- Paid Leave uses the maximum employee share of 0.44% of gross covered wages, capped at $185,000
+  independently for each worker. At $184,999, $185,000 and $185,001, the annual contribution is
+  $813.9956, $814 and $814. A second worker with $10,000 adds $44 after the first worker reaches
+  the cap. Employer-paid shares and private plans are outside the default. [DEED rate and cap][mw4-leave]
+- Combined sales at 8.14% and the weighted 1.26% local component retain estimate flags. The statutory
+  rate is 6.875%. Motor gasoline adds $0.326 excise and debt surcharge plus $0.001 inspection, and
+  the $0.02 cleanup fee applies July 1 through October 31. Uniform annual driving weights the fee
+  by 123 of 365 days. [Weighted sales][mw4-sales] · [Minnesota fuel updates][mw4-fuel] · [EIA][mw4-eia]
+
+### Wisconsin probes
+
+- The four filing statuses use the published brackets. Form 1 line 12 takes 1,002 resident table rows
+  below $100,000. For joint $28,653 taxable, the Smiths example gives $1,079, versus $1,075 on the
+  prior row. The sliding single deduction is $13,960 at $19,999 and $13,944 at $20,000. At $94,999
+  it is $5,004, and at $95,000 it is $4,944. The credits use the household's actual Wisconsin
+  deduction under the existing federal elections. [Form 1 instructions][mw4-wi]
+- Form 1 line 31 multiplies federal EITC by 0%, 4%, 11% or 34% for zero, one, two or at least three
+  qualifying children. At $20,000 of wages the federal amounts for one through three children are
+  $4,427, $7,316 and $8,231. The Wisconsin refundable amounts are $177, $805 and $2,799.
+  [Form 1 line 31][mw4-wi]
+- Schedule H Table A gives zero through $8,059, then $5 through $8,174 and $15 starting at $8,175.
+  With a $500 bill those bands yield $404, $396 and $388 from Table B. At $8,000 household income,
+  property-tax pairs $259/$260, $499/$500 and $749/$750 give $204/$212, $396/$404 and $596/$604.
+  At $24,679 income with a $1,600 bill, the $1,460 eligible maximum less the $1,457 contribution
+  leaves $3 and a $10 award. At $24,680 the award is zero. With a $500 bill, age 18 is the first eligible
+  age for a wage earner. A claimant with no earned income qualifies from age 62 under the ordinary facts. [Schedule H instructions][mw4-wi-h]
+- Form 1 line 17b gives $11 at $99 paid and $14 at $100. The last row gives $299 through $2,499,
+  then $300 from $2,500. The heat-included renter column gives $143 at $5,999, $145 at $6,000
+  and $300 from $12,500. On the $15,000 wage owner, only $12 of the $300 school entitlement
+  fits the Wisconsin liability. The refundable $676 homestead credit still pays in full.
+  [Form 1 school credit tables][mw4-wi]
+- The 5% statutory sales rate is exact. The 0.72% local and 5.72% combined values use the population-weighted
+  January snapshot. The 32.9¢ gasoline default adds the 30.9¢ excise and 2¢ inspection fee from both EIA
+  snapshots. The gas default carries the matching snapshots across 2026 as an estimate.
+  [Weighted sales][mw4-sales] · [EIA January][mw4-eia] · [EIA July][mw4-eia-july]
+
+### Federal row edges and engine follow-ups
+
+At $100,000 wages, a $2,000 bill and $39,034 mortgage interest, the Minnesota M1 base is $58,966
+and the table gives $3,526. Adding $440 Paid Leave gives a $3,966 Schedule A line 5a payment.
+The Wisconsin owner at $80,000 wages, a $2,000 bill and $20,698 interest has $72,556 Wisconsin
+taxable after the $6,744 deduction and $700 exemption. Form 1 gives $3,242. Schedule 1 subtracts
+$698 and the school credit subtracts $242, leaving a $2,302 payment. Each federal return has
+$55,000 taxable and $6,818 tax. Increasing each mortgage interest input by $1 keeps the state payments
+and reduces federal taxable income to $54,999 and federal tax to $6,807. Both local wage taxes are
+verified zero in the ordinary resident case. [M1 instructions][mw4-m1] · [Form 1 instructions][mw4-wi]
+
+**Minnesota homeowner refund.** The 2025 M1PR uses prior-year household income and property tax
+payable in 2026. The maximum qualifying income is exclusive at $142,490. The 2026 draft uses property
+taxes payable in 2027, with a $147,110 exclusive limit. Only the earlier return adds a one-time 14.88%
+to the regular award. With $100,000 prior-year household income and a $4,000 qualifying bill, the
+2025 worksheet gives ($4,000 − 2.2% × $100,000) × 63% = $1,134. Line 17a adds $169, giving $1,303.
+Assume stable income and the same owner across years, no special increase, and receipt in 2026.
+With $18,000 interest, the model applies no refund and prices $27,626 yearly. M1SA line 5 and federal
+Schedule A reduce the bill to $2,697 after same-year receipt. Minnesota taxable rises from $78,000
+to $79,303 and state tax rises from $4,824 to $4,913. With $440 Paid Leave, federal taxable is $73,950
+and federal tax is $10,987 instead of $10,712. With the $1,303 refund, yearly tax would be $26,687.
+The production credit registry lacks the M1PR formula and the itemization path lacks a current-year
+refund input. The column retains both worksheet bands and the special refund's $100 minimum increase,
+strictly more than 12%, its 60% share of the increase over 12%, and its $1,000 cap.
+[Schedule M1PR-SR][mw4-m1pr-special]
+[2025 M1PR pp. 9 and 23][mw4-m1pr-payable] · [2026 M1PR][mw4-m1pr-27] · [M1SA line 5][mw4-m1sa] ·
+[IRS refund treatment][mi-salt] · [Integration issue #414][mw4-414]
+
+**Wisconsin computation worksheet.** At $104,515 wages, the $3,804 standard deduction and $700
+exemption leave $100,011 taxable. The worksheet gives 5.3% × $100,011 − $603.54 = $4,697.043,
+which rounds to $4,697 on Form 1 line 12. With $24,073 interest and a $2,000 bill, the $1,013
+itemized credit and $242 school credit leave $3,442 filed. Schedule A would place $75,000 taxable
+in the $11,218 federal row. The engine's generic resident table schedule returns cents above the
+cutoff and has no whole-dollar parameter for this path. It passes $3,442.043, giving $74,999.957
+taxable, $11,207 federal tax and $24,644.4405 yearly versus the filed $24,655.3975. The full
+published table and both printed worksheet subtractions are in production data.
+[Form 1 instructions pp. 13 and 44][mw4-wi] · [Schedule A issue #616][mw4-616]
+
+### Isolated mutations and estimates
+
+Mutations run the same production behavior assertions with one cloned column changed. Minnesota covers
+the deduction, resident table and cutoff, working earnings cap, family phase-out, renter worksheet
+transition, income limit, sixth dependent, and Paid Leave rate and cap. Wisconsin covers the sliding
+deduction, removing the table on the federal edge, the EITC tier, both independent Schedule H tables
+and the school credit. Both have reduced sales and gasoline rate variants. The four moved-household
+goldens use the hand calculations above. [Batch tests][mw4-tests]
+
+Property, rent, spending and driving defaults keep their matched ACS, IRS and FHWA vintages and
+estimate flags. The weighted local sales figures and annualized gasoline defaults retain their
+derivations. Minnesota's resident and credit draft inputs remain provisional where used, while the
+final inflation bulletin supplies the indexed dollar amounts. Wisconsin's supplemental itemized
+credit thresholds carry the indexed pre-TCJA figures from Virginia's 2026 worksheet and the four-place
+retained ratio from Wisconsin's prior worksheet until the supplemental Schedule I instructions appear.
+[Wisconsin rule and evidence][mw4-wi-itemize]
+
+[mw4-imports]: ../../../../tests/us/p414-midwest/imports-batch4.json
+[mw4-tests]: ../../../../tests/us/p414-midwest/batch4.test.ts
+[mw4-m1]: ../sources/p4-mw-mn-book.txt
+[mw4-m1sa]: ../sources/p4-mw-mn-itemized.txt
+[mw4-m1ma]: ../sources/p4-mw-mn-marriage.txt
+[mw4-m1ma-example]: ../sources/p4-mw-mn-marriage-algorithm.txt
+[mw4-m1cwfc]: ../sources/p4-mw-mn-family.txt
+[mw4-m1pr-payable]: ../sources/p414-mn-m1pr-payable-2026.txt
+[mw4-m1pr-special]: ../sources/p414-mn-m1pr-special.txt
+[mw4-m1pr-27]: ../sources/p414-mn-m1pr-instructions.txt
+[mw4-m1rent]: ../sources/p4-mw-mn-rent.txt
+[mw4-mn-brackets]: ../sources/p4-mw-mn-schedule.txt
+[mw4-rent]: ../sources/p4-mw-r1-mn-renter-instructions.txt
+[mw4-rent-law]: ../sources/p4-mw-mn-rent-law.txt
+[mw4-leave]: ../sources/p4-mw-mn-leave.txt
+[mw4-leave-salt]: ../sources/p414-mn-paid-leave-federal.txt
+[mw4-fuel]: ../sources/p4-mw-mn-fuel-updates.txt
+[mw4-wi]: ../sources/p4-mw-wi-instructions.txt
+[mw4-wi-h]: ../sources/p4-mw-wi-homestead-instructions.txt
+[mw4-wi-itemize]: p6c-wi.md#itemized-deduction-credit
+[mw4-sales]: ../sources/p4-mw-sales-2026.txt
+[mw4-eia]: ../sources/p4-mw-eia-2026-1.txt
+[mw4-eia-july]: ../sources/p4-mw-eia-2026-2.txt
+[mw4-414]: https://github.com/yuorme/tax-visualizer/issues/414
+[mw4-616]: https://github.com/yuorme/tax-visualizer/issues/616

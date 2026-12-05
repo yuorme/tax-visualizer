@@ -1,0 +1,144 @@
+# Parameters from the reviewed P6c worksheets that are absent from the collector column.
+mn-minimum-tax:
+  refundable: false
+  medical-floor-rate:
+    status: available
+    value: 0.1
+    unit: fraction
+    evidence:
+      sources:
+        - p4-mw-mn-amt
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Final-draft 11/13/26 AMT worksheet; final indexed exemptions.
+  charity-floor-rate:
+    status: available
+    value: 0.01
+    unit: fraction
+    evidence:
+      sources:
+        - p4-mw-mn-amt
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Final-draft 11/13/26 AMT worksheet; final indexed exemptions.
+  charity-ceiling-rate:
+    status: available
+    value: 0.6
+    unit: fraction
+    evidence:
+      sources:
+        - p4-mw-mn-amt
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Final-draft 11/13/26 AMT worksheet; final indexed exemptions.
+mn-child-working-family:
+  newborn-age:
+    status: available
+    value: 0
+    unit: years
+    evidence:
+      sources:
+        - p6c-mw-child-birth
+      vintage: "2025"
+      basis: derived
+      estimated: true
+      derivation: Whole-year age zero establishes birth in the tax year. Carry the federal birth-year residence
+        exception; assume a newborn lived with the claimant throughout the time alive because birth
+        date/lifetime residence are not contract inputs.
+  childless-minimum-age:
+    status: available
+    value: 19
+    unit: years
+    evidence:
+      sources:
+        - p4-mw-mn-inflation
+        - p4-mw-mn-family
+        - p4-mw-mn-credit-law
+        - p4-mw-mn-working-law
+        - p4-mw-r1-mn-children
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Final inflation bulletin and enacted law with final-draft 10/1/26 worksheet. Assume no advance
+        payments or prior-year minimum-credit base, ordinary eligible identification/residence, adults not
+        another dependent. MFS spouses living together do not qualify.
+  childless-maximum-age-exclusive:
+    status: available
+    value: 65
+    unit: years
+    evidence:
+      sources:
+        - p4-mw-mn-inflation
+        - p4-mw-mn-family
+        - p4-mw-mn-credit-law
+        - p4-mw-mn-working-law
+        - p4-mw-r1-mn-children
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Final inflation bulletin and enacted law with final-draft 10/1/26 worksheet. Assume no advance
+        payments or prior-year minimum-credit base, ordinary eligible identification/residence, adults not
+        another dependent. MFS spouses living together do not qualify.
+  child-residence-months-over:
+    status: available
+    value: 6
+    unit: months
+    evidence:
+      sources:
+        - p4-mw-mn-inflation
+        - p4-mw-mn-family
+        - p4-mw-mn-credit-law
+        - p4-mw-mn-working-law
+        - p4-mw-r1-mn-children
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Final inflation bulletin and enacted law with final-draft 10/1/26 worksheet. Assume no advance
+        payments or prior-year minimum-credit base, ordinary eligible identification/residence, adults not
+        another dependent. MFS spouses living together do not qualify.
+mn-renter-credit:
+  rent-tax-table-width:
+    status: available
+    value: 25
+    unit: USD/year
+    evidence:
+      sources:
+        - p4-mw-mn-rent
+        - p4-mw-mn-rent-instructions
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: 2026 vendor draft credit and published algorithm. Assume ordinary taxable rental, no assistance,
+        stipends or CRP line-A adjustment. Annual qualifying rent is proxied by the household annual rent.
+        Dependent subtraction derived from published $5,300 exemption and statutory cumulative multipliers
+        1.4/1.3/1.2/1.1/1.0.
+  additional-dependent-subtraction:
+    status: available
+    value: 0
+    unit: USD/year
+    evidence:
+      sources: [p4-mw-mn-rent-law]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  senior-minimum-age:
+    status: available
+    value: 65
+    unit: years
+    evidence:
+      sources: [p4-mw-mn-rent-law]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  senior-or-disabled-subtraction:
+    status: available
+    value: 5300
+    unit: USD/year
+    evidence:
+      sources: [p4-mw-mn-rent-law, p4-mw-mn-inflation]
+      vintage: "2026"
+      basis: published
+      estimated: false

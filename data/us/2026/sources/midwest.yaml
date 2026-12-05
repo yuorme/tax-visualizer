@@ -1581,3 +1581,66 @@ p4-mw-r1-wi-historic:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p414-mn-m1pr-instructions:
+  label: 2026 Form M1PR instructions, property taxes payable in 2027
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1pr-inst-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: draft
+p414-mn-m1pr-payable-2026:
+  label: 2025 Form M1PR instructions, property taxes payable in 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-06/m1pr-inst-25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p414-mn-paid-leave-federal:
+  label: Revenue Ruling 2025-4, employee paid-leave contributions
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/irb/2025-07_IRB
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p4-mw-r1-wi-refund-credits:
+  label: 2026 Form 1 instructions, refundable-credit lines
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-mw-wi-irc2026:
+  label: Fall 2026 Wisconsin Tax Update, slides 8, 9 and 35
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/Documents/2026-Fall-Tax-Update-Practitioners.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+wi-limited-workbook:
+  label: 2017 Form 1 instructions, p. 31, worksheet for limited itemized deductions
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2017through2019/2017-Form1-Inst.pdf
+  vintage: "2017"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+wi-pease-index:
+  label: 2026 Schedule A instructions, p. 3, federal Pease thresholds
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-sch-a-instructions-early-release.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: draft
+wi-rent-certificate:
+  label: 2026 rent certificate, line 4a and line 8
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-RentCertificate.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p414-mn-m1pr-special:
+  label: 2025 M1PR-SR special refund for property taxes payable in 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-03/m1prsr-25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
