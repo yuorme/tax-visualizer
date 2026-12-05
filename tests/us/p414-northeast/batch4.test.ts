@@ -82,9 +82,23 @@ function resultFor(scenario: ReturnType<typeof household>, fixture = data) {
   return result;
 }
 
+function withoutPaLocalIncome(fixture: typeof data): typeof data {
+  return {
+    ...fixture,
+    jurisdictions: [
+      {
+        ...column(home, fixture),
+        localIncome: { status: "missing", reason: "PA fixture with the local supplement absent" },
+      },
+    ],
+  };
+}
+
 function checkMoved(id: keyof typeof golden.PA.households, fixture = data) {
   const expected = golden.PA.households[id];
-  const bar = resultFor(moved(id, home), fixture);
+  const incomplete = withoutPaLocalIncome(fixture);
+  assert.equal(column(home, incomplete).localIncome.status, "missing");
+  const bar = resultFor(moved(id, home), incomplete);
   assert.equal(bar.incomeTax.status, "incomplete");
   assert.deepEqual(bar.incomeTax.gaps.map(gap => gap.path).sort(), ["city-income", "county-income"]);
   assert.equal(bar.tax.status, "incomplete");
@@ -104,9 +118,8 @@ function checkMoved(id: keyof typeof golden.PA.households, fixture = data) {
 }
 
 for (const id of ["ny-owner", "tx-renting-family"] as const) {
-  test(`PA moved P8b ${id} pins the known tax lines and missing local coverage (#421)`, () => {
+  test(`PA moved P8b ${id} pins the known tax lines in the incomplete local fixture (#421)`, () => {
     assert.equal(golden.PA.localIncomeIssue, 421);
-    assert.equal(column(home, data).localIncome.status, "missing");
     checkMoved(id);
   });
 }
@@ -402,6 +415,8 @@ test("PA employee UC uses the uncapped wage base including employee-financed ben
 });
 
 function checkFederalEdge(fixture = data) {
+  // The override supplies a filed EIT payment in full. The Basic estimate includes a share of LST.
+  const withoutDefault = withoutPaLocalIncome(fixture);
   const gross = 100000;
   const premium = 90;
   const localPayment = Math.round(((gross - premium) * pa.localEdge.ratePercent) / 100);
@@ -418,7 +433,7 @@ function checkFederalEdge(fixture = data) {
       entries: { annualMortgageInterest: expected.mortgageInterest },
     });
     scenario.filingUnit.adults[0].annualHealthPremium = premium;
-    const { bar, income, tax } = stateResult(scenario, fixture);
+    const { bar, income, tax } = stateResult(scenario, withoutDefault);
     assert.deepEqual(bar.selectedElections, {
       status: "complete",
       value: { federal: "itemized-income-tax", state: "no-deduction" },
