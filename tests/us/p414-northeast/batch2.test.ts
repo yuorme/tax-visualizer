@@ -479,7 +479,12 @@ test("NJ ANCHOR proxy cutoffs, payments and Stay NJ payment-year boundaries", ()
     }
   }
   assert.equal(
-    credit("US-NJ", "nj-senior-property-programs", { income: 100000, adultAge: 64, ownerTax: 15000 }),
+    credit("US-NJ", "nj-senior-property-programs", {
+      income: 100000,
+      adultAge: 64,
+      ownerTax: 15000,
+      propertyElection: 0,
+    }),
     undefined,
   );
 });
