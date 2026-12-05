@@ -1,0 +1,56 @@
+p609-vt-hs122:
+  label: HS-122 Homestead Declaration and Property Tax Credit Claim and HI-144 instructions
+  publisher: Vermont Department of Taxes
+  vintage: 2026 claim on 2025 income
+  url: https://tax.vermont.gov/sites/tax/files/documents/HS-122-Instr-2025.pdf
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p609-vt-rcc146:
+  label: RCC-146 Renter Credit Claim instructions
+  publisher: Vermont Department of Taxes
+  vintage: 2025 income
+  url: https://tax.vermont.gov/sites/tax/files/documents/RCC-146-Instr-2025.pdf
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p609-vt-act169:
+  label: "Act 169 as enacted, sections 10, 11 and 16"
+  publisher: Vermont General Assembly
+  vintage: "2026"
+  url: https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT169/ACT169%20As%20Enacted.pdf
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p609-vt-legislative-highlights:
+  label: "2026 Legislative Highlights"
+  publisher: Vermont Department of Taxes
+  vintage: "2026"
+  url: https://tax.vermont.gov/tax-law-and-guidance/tax-legislation/2026
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p609-vt-bill-year:
+  label: "32 V.S.A. § 6066a. Determination of property tax credit"
+  publisher: Vermont General Assembly
+  vintage: "2026"
+  url: https://legislature.vermont.gov/statutes/section/32/154/06066a
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p609-vt-billing-example:
+  label: "Education Tax Rate Calculations | Frequently Asked Questions"
+  publisher: Vermont Department of Taxes
+  vintage: "2026"
+  url: https://tax.vermont.gov/property/education-property-tax-rates/faqs
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p609-vt-lrc140:
+  label: "Form LRC-140 Instructions"
+  publisher: Vermont Department of Taxes
+  vintage: "2025"
+  url: https://tax.vermont.gov/instructions/form-LRC-140
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p609-vt-spending:
+  label: "32 V.S.A. § 5401. Definitions"
+  publisher: Vermont General Assembly
+  vintage: "2026"
+  url: https://legislature.vermont.gov/statutes/section/32/135/05401
+  retrievedOn: 2026-12-05
+  publicationStatus: final

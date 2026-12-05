@@ -7,7 +7,7 @@ import type { StateBaseInput } from "../../src/us/contracts/stages.ts";
 import type { Covered } from "../../src/us/contracts/values.ts";
 import type { JurisdictionData } from "../../src/us/data/schema.ts";
 import { calculateFederalProvisional } from "../../src/us/engine/federal/index.ts";
-import { calculateHousehold } from "../../src/us/engine/household.ts";
+import { calculateHousehold, type HouseholdJurisdictionResult } from "../../src/us/engine/household.ts";
 import { stateBaseCandidates } from "../../src/us/engine/state/base/index.ts";
 import references from "./p4-mw/reference-values.json" with { type: "json" };
 import { child, household, year } from "./p414-midwest/production.ts";
@@ -277,6 +277,67 @@ test("VT joint itemizer uses the worksheet above $75,000 of Vermont taxable inco
   assert.equal(upper.expectedPayment, 3748);
   assertReturn(upper, owner, 10247);
   assertReturn(lower, owner, 10241);
+});
+
+test("VT homestead credit on the following bill preserves both current-year Schedule A payments", () => {
+  const scenario = household("US-VT", {
+    tenure: "owner",
+    wages: [100000],
+    entries: { annualMortgageInterest: 20000 },
+    overrides: {
+      annualPropertyBill: 7500,
+      propertyReliefAlreadyIncluded: false,
+      vtHomestead: {
+        listedHousesiteValue: 250000,
+        commonLevelOfAppraisal: 1,
+        educationRatePercent: 2,
+        municipalRatePercent: 1,
+        incomeSpendingAdjustment: 1.25,
+      },
+    },
+  });
+  const overrides = scenario.homeOverrides;
+  assert.ok(overrides);
+  for (const [paid, allowedSalt, taxable, vtHomestead] of [
+    [7500, 11576, 68424, overrides.vtHomestead],
+    [5309, 9385, 70615, overrides.vtHomestead],
+    [5309, 9385, 70615, undefined],
+    [5309, 9385, 70615, { listedHousesiteValue: 250000 }],
+  ] as const) {
+    const homeOverrides: typeof scenario.homeOverrides = {
+      ...overrides,
+      vtHomestead,
+      annualPropertyBill: paid,
+      propertyReliefAlreadyIncluded: paid === 5309,
+    };
+    const bar: HouseholdJurisdictionResult = calculateHousehold(
+      { ...scenario, homeOverrides },
+      { ...year, jurisdictions: [jurisdiction("US-VT")] },
+    ).results[0];
+    const income = complete(bar.incomeTax);
+    const claim = income.stateTaxes[0].returnLines;
+    assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 4076);
+    assert.equal(income.federal.allowedSalt, allowedSalt);
+    assert.equal(income.federal.taxableIncome, taxable);
+    assert.equal(bar.tax.lines.find(line => line.id === "state-income")?.amount, 4076);
+    assert.equal(bar.tax.lines.find(line => line.id === "property")?.amount, paid);
+    const credit = income.stateTaxes[0].refundableCredits.find(c => c.programId === "vt-owner-property-credit");
+    const bill = credit?.deferredPropertyBill;
+    assert.equal(bill?.fiscalYear, 2028);
+    if (vtHomestead && "educationRatePercent" in vtHomestead) {
+      assert.deepEqual(bill.entitlement, { status: "complete", value: 2191.25 });
+      assert.equal(claim["credit:vt-owner-property-credit:entitlement"], 2191.25);
+    } else {
+      assert.equal(bill.entitlement.status, "incomplete");
+      assert.deepEqual(
+        bill.entitlement.gaps.map(g => g.path),
+        ["vt-owner-property-credit"],
+      );
+      assert.equal(claim["credit:vt-owner-property-credit:entitlement"], undefined);
+    }
+    assert.equal(claim["credit:vt-owner-property-credit:propertyBillFiscalYear"], 2028);
+    assert.equal(claim["credit:vt-owner-property-credit:applied"], 0);
+  }
 });
 
 test("WI rounds the Form 1 worksheet before the payment reaches the $75,000 federal row", () => {
