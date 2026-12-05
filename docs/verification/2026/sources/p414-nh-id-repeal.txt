@@ -1,0 +1,16 @@
+Title: New Hampshire RSA 77 repeal
+URL: https://gc.nh.gov/rsa/html/v/77/77-mrg.htm
+Fetched: 2026-12-04
+SHA-256 of the original: ee47f4063c84be2d86e84542932cc7b39e8ac767491c1b14382e2c8f0dd0d938
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# TITLE V
+TAXATION
+
+## Chapter 77
+TAXATION OF INCOMES
+
+Chapter 77 Repealed  Entire Chapter was repealed
+
+[Repealed by 2021, 91:99, II, eff. Jan. 1, 2025.]

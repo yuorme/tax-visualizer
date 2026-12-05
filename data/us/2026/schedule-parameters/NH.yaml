@@ -1,0 +1,12 @@
+# RSA 77 was repealed starting January 1, 2025. This evidence is outside the wage-only calculation.
+nh-wages-untaxed:
+  interest-and-dividends-rate:
+    status: available
+    value: 0
+    unit: percent
+    evidence:
+      sources:
+        - p414-nh-id-repeal
+      vintage: 2025 and later
+      basis: published
+      estimated: false

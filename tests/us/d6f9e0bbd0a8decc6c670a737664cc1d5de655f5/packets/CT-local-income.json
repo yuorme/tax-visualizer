@@ -1,0 +1,151 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-CT",
+  "sources": {
+    "p4-ne-fix-county-pop2025": {
+      "label": "Census2025 Northeast state/county population selected columns",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-ct-local-zero": {
+      "label": "Municipal Income Tax, OLR 2004-R-0827",
+      "publisher": "Connecticut General Assembly Office of Legislative Research",
+      "vintage": "2004 report, law in force",
+      "url": "https://www.cga.ct.gov/2004/rpt/2004-R-0827.htm",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-fix-county-pop2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-county-pop2025.txt",
+      "sha256": "11b93d31ec4eb53d3b8e30831453a6678cc0404ba1355b51dc194602144a4baa"
+    },
+    {
+      "source": "p4-ne-ct-local-zero",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-ct-local-zero.txt",
+      "sha256": "4f352155d65439cbae89ac57cc37a7b33d8255b0c8422044d237cf133d74a681"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-ne-ct-local-zero"
+  },
+  "populationSource": "p4-ne-fix-county-pop2025",
+  "statePopulation": 3688496,
+  "counties": [
+    {
+      "id": "ct-county-110",
+      "residents": 994115,
+      "places": [],
+      "areas": [
+        {
+          "id": "ct-untaxed-110",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ct-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ct-county-120",
+      "residents": 337697,
+      "places": [],
+      "areas": [
+        {
+          "id": "ct-untaxed-120",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ct-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ct-county-130",
+      "residents": 177311,
+      "places": [],
+      "areas": [
+        {
+          "id": "ct-untaxed-130",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ct-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ct-county-140",
+      "residents": 463349,
+      "places": [],
+      "areas": [
+        {
+          "id": "ct-untaxed-140",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ct-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ct-county-150",
+      "residents": 98096,
+      "places": [],
+      "areas": [
+        {
+          "id": "ct-untaxed-150",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ct-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ct-county-160",
+      "residents": 114690,
+      "places": [],
+      "areas": [
+        {
+          "id": "ct-untaxed-160",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ct-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ct-county-170",
+      "residents": 578741,
+      "places": [],
+      "areas": [
+        {
+          "id": "ct-untaxed-170",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ct-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ct-county-180",
+      "residents": 284015,
+      "places": [],
+      "areas": [
+        {
+          "id": "ct-untaxed-180",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ct-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "ct-county-190",
+      "residents": 640482,
+      "places": [],
+      "areas": [
+        {
+          "id": "ct-untaxed-190",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ct-local-zero"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}
