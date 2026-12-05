@@ -201,8 +201,8 @@ function renter(
 
 const dc = (input: UsScenario, data = dcYear) => complete(input, data);
 
-function assertSchedule(taxable: number, expected: number, data = dcYear, wages = taxable + 15000) {
-  const result = dc(owner(wages), data);
+function assertSchedule(taxable: number, expected: number, data = dcYear, input = owner(taxable + 15000)) {
+  const result = dc(input, data);
   assert.equal(result.income.stateReturn.bases[0].taxableIncome, taxable, "D-40 line 19");
   assert.equal(result.line(scheduleId), expected, "D-40 line 20");
 }
@@ -233,8 +233,8 @@ for (const [taxable, tax] of [
   test(`${label} D-40 taxable income $${taxable} gives $${tax}`, () => assertSchedule(taxable, tax));
 }
 
-// At these incomes the federal SALT deduction alone beats the federal standard deduction. Calculation F
-// then strips that payment from DC itemization, leaving DC taxable income equal to wages.
+// The $2,000 mortgage interest makes federal itemizing cheaper overall at these incomes. Calculation F
+// removes SALT and phases out the interest, leaving DC taxable income equal to wages.
 for (const [taxable, tax] of [
   [249999, 19650],
   [250000, 19650],
@@ -247,7 +247,10 @@ for (const [taxable, tax] of [
   [500005, 42775],
   [500006, 42776],
 ]) {
-  test(`${label} D-40 taxable income $${taxable} gives $${tax}`, () => assertSchedule(taxable, tax, dcYear, taxable));
+  test(`${label} D-40 taxable income $${taxable} gives $${tax}`, () => {
+    const input = owner(taxable, 0, { entries: { annualMortgageInterest: 2000 } });
+    assertSchedule(taxable, tax, dcYear, input);
+  });
 }
 
 function assertSalt(data = dcYear) {
