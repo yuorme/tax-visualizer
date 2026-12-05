@@ -54,8 +54,19 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       }
     }
     validateWorkerIds(filingUnit, workers);
-    const agi = totalIncomeWages(workers);
-    const deduction = deductions(scenario, candidate, agi, data, filingUnit.filingStatus, workers);
+    const wages = totalIncomeWages(workers);
+    const proxy = deductions(scenario, candidate, wages, data, filingUnit.filingStatus, workers);
+    const agi = wages + proxy.propertyTaxRecovery;
+    const deduction = proxy.propertyTaxRecovery
+      ? deductions(
+          scenario,
+          { ...candidate, priorYearPropertyTaxRefund: 0 },
+          agi,
+          data,
+          filingUnit.filingStatus,
+          workers,
+        )
+      : proxy;
     const taxableIncome = Math.max(0, agi - deduction.deduction);
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
     const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
@@ -73,7 +84,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       Math.max(0, amtTaxableExcess - amtRateBoundary) * number(amt, "upper-rate", "fraction");
     const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
     const taxBeforeCredits = regular + alternativeMinimumTax;
-    const earned = earnedIncomeCredit(filingUnit, agi, agi, data);
+    const earned = earnedIncomeCredit(filingUnit, wages, agi, data);
     const employeeFica = () => {
       const payroll = calculateFederalPayroll({ filingUnit, workers, data });
       // Schedule 8812 line 21 consumes only these employee taxes, not unrelated payroll programs.
@@ -117,8 +128,9 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       additionalLines: {
         ...(educationCredit && { nonrefundableEducationCredit: educationCredit }),
         ...(refundableAmericanOpportunityCredit && { refundableAmericanOpportunityCredit }),
-        federalIncomeWages: agi,
-        earnedIncome: agi,
+        ...(candidate.priorYearPropertyTaxRefund && { schedule1Line8z: proxy.propertyTaxRecovery }),
+        federalIncomeWages: wages,
+        earnedIncome: wages,
         saltCap: deduction.saltCap,
         medicalDeduction: deduction.medicalDeduction,
         charityDeduction: deduction.charityDeduction,

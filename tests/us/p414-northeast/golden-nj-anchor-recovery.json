@@ -1,0 +1,52 @@
+[
+  {
+    "case": "full recovery",
+    "property": 6000,
+    "interest": 18000,
+    "itemizes": true,
+    "award": 1500,
+    "recovery": 1500,
+    "taxable": 73109.64,
+    "federalTax": 10800
+  },
+  {
+    "case": "standard deduction",
+    "property": 6000,
+    "interest": 0,
+    "itemizes": false,
+    "award": 1500,
+    "recovery": 0,
+    "taxable": 83900,
+    "federalTax": 13176
+  },
+  {
+    "case": "SALT absorbs part of refund",
+    "property": 37500,
+    "interest": 18000,
+    "itemizes": true,
+    "award": 1500,
+    "recovery": 582.64,
+    "taxable": 42182.64,
+    "federalTax": 4813
+  },
+  {
+    "case": "SALT absorbs entire refund",
+    "property": 40000,
+    "interest": 18000,
+    "itemizes": true,
+    "award": 1500,
+    "recovery": 0,
+    "taxable": 41600,
+    "federalTax": 4747
+  },
+  {
+    "case": "deducted property tax limits rounded award",
+    "property": 1000.6,
+    "interest": 18000,
+    "itemizes": true,
+    "award": 1001,
+    "recovery": 1000.6,
+    "taxable": 77293.64,
+    "federalTax": 11713
+  }
+]

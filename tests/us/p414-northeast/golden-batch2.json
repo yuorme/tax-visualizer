@@ -60,10 +60,10 @@
         "state": "no-deduction"
       },
       "payment": 4429.56,
-      "federalTaxable": 71160.14394926099,
+      "federalTaxable": 72660.14394926099,
       "stateTaxable": [93590],
-      "score": 12705,
-      "netYearlyTax": 28934.64371023432,
+      "score": 13035,
+      "netYearlyTax": 29264.64371023432,
       "lines": {
         "county-income": 0,
         "city-income": 0,
@@ -78,7 +78,7 @@
         "nj-family-leave": 232.3,
         "nj-unemployment": 171.36,
         "nj-workforce": 19.04,
-        "federal-income": 10371,
+        "federal-income": 10701,
         "state-income": 2334
       }
     },

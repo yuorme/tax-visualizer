@@ -128,6 +128,7 @@ function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number
       // The resident table accumulates marginal rates across bands, including Schedule B's $70,000 boundary.
       return round(bracketTax(params.brackets, taxable, "marginal-rates"));
     }
+    // Pinned NJ test inputs still select the original estimated-payment schedules.
     case "nj-schedule-a":
     case "nj-schedule-b":
     case "ri-uniform-schedule":

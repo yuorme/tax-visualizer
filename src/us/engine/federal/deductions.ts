@@ -27,6 +27,7 @@ export function deductions(
         number(group(group(ordinary.schedules, "schedules")[status], status), "standard-deduction", "USD/year") +
         cashDeduction,
       allowedSalt: 0,
+      propertyTaxRecovery: 0,
       saltCap: 0,
       medicalDeduction: 0,
       charityDeduction: cashDeduction,
@@ -54,10 +55,9 @@ export function deductions(
   } else {
     throw new CoverageError("elections.federal", "Unsupported federal deduction election");
   }
-  const allowedSalt = Math.min(
-    saltCap,
-    electedTax + amount(candidate.deductibleRealPropertyTax, "deductibleRealPropertyTax"),
-  );
+  const propertyTax = amount(candidate.deductibleRealPropertyTax, "deductibleRealPropertyTax");
+  const totalSalt = electedTax + propertyTax;
+  const allowedSalt = Math.min(saltCap, totalSalt);
   const mortgageDeduction = amount(
     resolve(scenario.household.annualMortgageInterest, data.defaults.annualMortgageInterest),
     "mortgageInterest",
@@ -91,9 +91,22 @@ export function deductions(
     (Math.min(itemizedBeforeLimitation, Math.max(0, agi - byStatus(limitation, "taxable-income-threshold", status))) *
       number(limitation, "numerator", "count")) /
     positive(limitation, "denominator", "count");
+  const deduction = itemizedBeforeLimitation - section68Reduction;
+  let propertyTaxRecovery = 0;
+  if (candidate.priorYearPropertyTaxRefund) {
+    // Pub. 525 Worksheets 2a and 2 use the proxy return before the recovery enters AGI.
+    const standard = number(
+      group(group(ordinary.schedules, "schedules")[status], status),
+      "standard-deduction",
+      "USD/year",
+    );
+    const refund = Math.min(candidate.priorYearPropertyTaxRefund, propertyTax);
+    propertyTaxRecovery = Math.max(0, Math.min(refund - (totalSalt - allowedSalt), deduction - standard));
+  }
   return {
-    deduction: itemizedBeforeLimitation - section68Reduction,
+    deduction,
     allowedSalt,
+    propertyTaxRecovery,
     saltCap,
     medicalDeduction,
     charityDeduction,

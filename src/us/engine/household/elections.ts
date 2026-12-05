@@ -340,6 +340,10 @@ function priceRoute(
       eligibleGeneralSalesTax,
       deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
       estimatedStateLocalIncomeTaxPaid: payment,
+      priorYearPropertyTaxRefund: preliminary.value.reduce(
+        (sum, unit) => sum + (unit.returnLines.priorYearPropertyTaxRefund ?? 0),
+        0,
+      ),
     },
   });
   return federal.status === "complete"
