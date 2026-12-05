@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-ME",
+  "sources": {
+    "p4-ne-me-acs-2025": {
+      "label": "ACS1 2025 Maine housing E001",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-me-acs-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-me-acs-2025.txt",
+      "sha256": "0f75856d63871e0db19f7f66bee5ff8a57e5f1fbbaad81f282e1a441915a1342"
+    }
+  ],
+  "acs": {
+    "source": "p4-ne-me-acs-2025",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 370300,
+    "B25090_001E": 1820771800,
+    "B25082_001E": 202596679600,
+    "B25064_001E": 1329
+  }
+}
