@@ -252,6 +252,12 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   return {
     ...(overrides?.ctVehiclePropertyTaxPaid && { ctVehiclePropertyTaxPaid: overrides.ctVehiclePropertyTaxPaid }),
     ...(overrides?.mnPaidLeaveWithheld !== undefined && { mnPaidLeaveWithheld: overrides.mnPaidLeaveWithheld }),
+    ...(overrides?.mnPaidLeaveEmployerPickup !== undefined && {
+      mnPaidLeaveEmployerPickup: overrides.mnPaidLeaveEmployerPickup,
+    }),
+    ...(overrides?.mnPriorYearPropertyTaxRefund && {
+      mnPriorYearPropertyTaxRefund: overrides.mnPriorYearPropertyTaxRefund,
+    }),
     ...(overrides?.mnHomesteadRefundReceived && { mnHomesteadRefundReceived: overrides.mnHomesteadRefundReceived }),
     ...(overrides?.nhHomesteadRelief && { nhHomesteadRelief: overrides.nhHomesteadRelief }),
     combinedSalesPercent: resolveInput(data.sales.combinedRate, overrides?.combinedSalesPercent),

@@ -145,6 +145,8 @@ mn-renter-credit:
 mn-homeowner-refund:
   # Pages 14–23 of the 2025 M1PR booklet. Each income band starts at the previous upper bound.
   table-tax-width: {status: available, value: 25, unit: USD/year, evidence: &m1prTable {sources: [p414-mn-m1pr-payable-2026], vintage: "2025", basis: published, estimated: false}}
+  # Worksheet 1, step 1, uses last year’s CRP line 3 for a mobile-home owner paying lot rent.
+  qualifying-lot-rent-share: {status: available, value: 0.17, unit: fraction, evidence: *m1prTable}
   table-income-upper-bounds:
     - {status: available, value: 2190, unit: USD/year, evidence: *m1prTable}
     - {status: available, value: 4360, unit: USD/year, evidence: *m1prTable}

@@ -7,10 +7,13 @@ import { deriveDriving } from "../../../scripts/us/derive/driving.ts";
 import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
 import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
+import { parseScenario } from "../../../src/us/contracts/household.ts";
 import type { StateFilingStatus } from "../../../src/us/contracts/values.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
 import { minnesotaHomesteadRefund } from "../../../src/us/engine/state/credits/regions/mw/minnesota-homestead.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
+import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { pilotAmount, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-mw/reference-values.json" with { type: "json" };
 import { inputFor } from "../p6b/helpers.ts";
@@ -877,6 +880,161 @@ test("MN uses the actual Paid Leave withheld when supplied and the annual estima
   assert.equal(filed.income.federal.taxableIncome, expected.taxable);
   assert.equal(filed.tax("federal-income"), expected.federalTax);
   assert.equal(result("US-MN", { wages: [wages], overrides: { mnPaidLeaveWithheld: 0 } }).tax("mn-paid-leave"), 0);
+});
+
+function mnOwner(
+  overrides: NonNullable<Parameters<typeof household>[1]["overrides"]>,
+  bill = 4000,
+  wages = 100000,
+  interest = 18000,
+) {
+  return result("US-MN", {
+    wages: [wages],
+    tenure: "owner",
+    entries: { annualMortgageInterest: interest },
+    overrides: { annualPropertyBill: bill, propertyReliefAlreadyIncluded: false, ...overrides },
+  });
+}
+
+test("MN prior-bill receipt settles once with different M1SA and Schedule A deductions", () => {
+  const prior = { amountReceived: 720, federallyTaxableAmount: 0 };
+  const value = mnOwner({ mnPriorYearPropertyTaxRefund: prior });
+  const expected = golden.probes.MN.priorBill;
+  assert.equal(value.credit("mn-homeowner-refund"), expected.refund);
+  assert.equal(value.income.stateReturn.bases[0].taxableIncome, expected.stateTaxable);
+  assert.equal(value.income.federal.allowedSalt - value.income.estimatedStateLocalIncomeTaxPaid.value, 4000);
+  assert.equal(value.tax("federal-income"), expected.federalTax);
+  assert.equal(value.bar.tax.netYearlyTax, expected.yearly);
+
+  const both = mnOwner({
+    mnPriorYearPropertyTaxRefund: prior,
+    mnHomesteadRefundReceived: { priorYearHouseholdIncome: 100000 },
+  });
+  assert.equal(both.credit("mn-homeowner-refund"), 2023);
+  assert.equal(both.income.stateReturn.bases[0].taxableIncome, 80023);
+  assert.equal(both.income.federal.allowedSalt - both.income.estimatedStateLocalIncomeTaxPaid.value, 2697);
+});
+
+test("MN prior-bill tax-benefit recovery adds only the taxable portion to AGI and leaves earned income intact", () => {
+  const run = (federallyTaxableAmount: number) =>
+    result("US-MN", {
+      wages: [5000],
+      dependents: [child(4)],
+      overrides: { mnPriorYearPropertyTaxRefund: { amountReceived: 720, federallyTaxableAmount } },
+    });
+  const exempt = run(0);
+  const partial = run(300);
+  const expected = golden.probes.MN.partialRecovery;
+  assert.equal(partial.credit("mn-homeowner-refund"), 720);
+  assert.equal(partial.income.federal.adjustedGrossIncome, expected.agi);
+  assert.equal(partial.income.stateReturn.bases[0].adjustedGrossIncome, expected.agi);
+  assert.equal(partial.income.federal.additionalLines.federalIncomeWages, expected.earned);
+  assert.equal(partial.income.federal.additionalLines.earnedIncome, expected.earned);
+  assert.equal(partial.income.federal.earnedIncomeCredit, exempt.income.federal.earnedIncomeCredit);
+  assert.equal(partial.income.federal.additionalChildTaxCredit, expected.refundableChildCredit);
+  assert.throws(() => run(721), /cannot exceed the refund/);
+});
+
+test("MN filed special-only election skips the regular refund and accepts an omitted line 13", () => {
+  for (const priorYearHouseholdIncome of [100000, undefined]) {
+    const value = mnOwner({
+      mnHomesteadRefundReceived: {
+        specialOnly: true,
+        priorYearHouseholdIncome,
+        specialRefund: { adjustedPriorPropertyTax: 2500 },
+      },
+    });
+    assert.equal(value.credit("mn-homeowner-refund"), golden.probes.MN.filedSpecialOnly.refund);
+    assert.equal(value.income.stateReturn.bases[0].taxableIncome, 78720);
+    assert.equal(value.income.federal.allowedSalt - value.income.estimatedStateLocalIncomeTaxPaid.value, 3280);
+  }
+});
+
+test("MN employer pickup enters Schedule A and preserves cash withholding and W-2 wages", () => {
+  assert.throws(() => mnOwner({ mnPaidLeaveEmployerPickup: 440 }), /Enter actual withholding/);
+  const expected = golden.probes.MN.employerPickup;
+  for (const withheld of [0, 40]) {
+    const value = mnOwner(
+      { mnPaidLeaveWithheld: withheld, mnPaidLeaveEmployerPickup: 440 - withheld },
+      2000,
+      100440,
+      39474,
+    );
+    assert.equal(value.tax("mn-paid-leave"), withheld);
+    assert.equal(value.income.federal.adjustedGrossIncome, 100440);
+    assert.equal(value.income.federal.allowedSalt, expected.allowedSalt);
+    assert.equal(value.tax("federal-income"), expected.federalTax);
+  }
+});
+
+test("MN mobile-home lot rent enters Worksheet 1 separately from direct property tax", () => {
+  const value = mnOwner(
+    { mnHomesteadRefundReceived: { priorYearHouseholdIncome: 100000, qualifyingLotRent: 12000 } },
+    2000,
+  );
+  assert.equal(value.credit("mn-homeowner-refund"), golden.probes.MN.mobileHome.refund);
+  assert.equal(value.tax("property"), 2000);
+  assert.equal(value.income.stateReturn.bases[0].taxableIncome, 81331);
+  assert.equal(value.income.federal.allowedSalt - value.income.estimatedStateLocalIncomeTaxPaid.value, 669);
+});
+
+test("MN saved owner-to-renter edit clears the homeowner claim and preserves withholding", () => {
+  const scenario = household("US-MN", {
+    wages: [100000],
+    tenure: "owner",
+    overrides: {
+      annualPropertyBill: 4000,
+      mnHomesteadRefundReceived: { priorYearHouseholdIncome: 100000 },
+      mnPaidLeaveWithheld: 440,
+    },
+  });
+  const edit = fieldsFor("Home", scenario, viewSchema.parse({})).find(field => field.id === "tenure")?.set;
+  assert.ok(edit);
+  edit("renter");
+  const saved = parseScenario(JSON.parse(JSON.stringify(scenario)));
+  assert.equal(saved.tenure, "renter");
+  assert.equal(saved.homeOverrides?.mnHomesteadRefundReceived, undefined);
+  assert.equal(saved.homeOverrides?.mnPaidLeaveWithheld, 440);
+});
+
+test("MN special refund rounds the improvement on line 3 before pricing line 4", () => {
+  const value = mnOwner(
+    {
+      mnHomesteadRefundReceived: {
+        priorYearHouseholdIncome: 142490,
+        specialRefund: { adjustedPriorPropertyTax: 499, improvementsAndExclusionsPercent: 25 },
+      },
+    },
+    1002,
+    100000,
+    18022,
+  );
+  const expected = golden.probes.MN.specialRounding;
+  assert.equal(value.credit("mn-homeowner-refund"), expected.refund);
+  assert.equal(value.income.federal.taxableIncome, expected.taxable);
+  assert.equal(value.tax("federal-income"), expected.federalTax);
+});
+
+test("MN Paid Leave cents reach employee payroll and Schedule A at the federal table edge", () => {
+  const value = mnOwner({ mnPaidLeaveWithheld: 440.01 }, 2000, 100001, 39035);
+  const expected = golden.probes.MN.paidLeaveCents;
+  assert.equal(value.tax("mn-paid-leave"), 440.01);
+  assert.equal(value.income.estimatedStateLocalIncomeTaxPaid.value, expected.payment);
+  near(value.income.federal.taxableIncome, expected.taxable, "taxable after actual cents");
+  assert.equal(value.tax("federal-income"), expected.federalTax);
+});
+
+test("MN cached M1PR form has its publisher URL and original digest in the source INDEX", () => {
+  const index = fs.readFileSync(path.join(root, "docs/verification/2026/sources/INDEX.md"), "utf8");
+  const row = index.split("\n").find(line => line.startsWith("| [p627-mn-m1pr]"));
+  assert.ok(row);
+  for (const prefix of ["URL: ", "SHA-256 of the original: "]) {
+    const field = source("p627-mn-m1pr")
+      .split("\n")
+      .find(line => line.startsWith(prefix));
+    assert.ok(field);
+    assert.ok(row.includes(field.slice(prefix.length)));
+  }
 });
 
 function wiWorksheetRowEdge(data = year) {

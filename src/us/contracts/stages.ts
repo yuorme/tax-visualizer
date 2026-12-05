@@ -47,6 +47,8 @@ export interface SharedHouseholdQuantities {
 export interface JurisdictionInputs {
   ctVehiclePropertyTaxPaid?: NonNullable<UsScenario["homeOverrides"]>["ctVehiclePropertyTaxPaid"];
   mnPaidLeaveWithheld?: number;
+  mnPaidLeaveEmployerPickup?: number;
+  mnPriorYearPropertyTaxRefund?: NonNullable<UsScenario["homeOverrides"]>["mnPriorYearPropertyTaxRefund"];
   mnHomesteadRefundReceived?: NonNullable<UsScenario["homeOverrides"]>["mnHomesteadRefundReceived"];
   nhHomesteadRelief?: NonNullable<UsScenario["homeOverrides"]>["nhHomesteadRelief"];
   combinedSalesPercent: ResolvedInput<"percent">;
@@ -66,6 +68,7 @@ export interface ElectionPair {
 
 /** P8b fixes these for one candidate. Shopper tax is NOT automatically eligible Schedule A sales tax. */
 export interface DeductionCandidate {
+  taxablePropertyTaxRecovery?: number;
   elections: ElectionPair;
   estimatedStateLocalIncomeTaxPaid: Covered<{
     value: number;

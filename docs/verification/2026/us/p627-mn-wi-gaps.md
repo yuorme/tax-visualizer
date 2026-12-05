@@ -41,6 +41,42 @@ The special has no income ceiling and is capped at $1,000. A $4,000 bill and $2,
 $686 regular plus $102, for **$1,508** including the special. The one-time increase applies to line 17 alone.
 [Special schedule lines 1–13][special] · [M1PR lines 14–18][form]
 
+### Receipts paid after the bill year
+
+Minnesota accepted 2024 M1PR claims on taxes payable in 2025 through August 15, 2026. For a refund paid in 2026
+on an earlier bill, enter the receipt and the amount recoverable as income under the prior federal tax-benefit rule.
+A prior federal standard deduction gives a taxable recovery of zero. Schedule A line 5b keeps the full current bill.
+M1SA line 5 subtracts the refund received during the year. The property ledger records the gross bill and the
+credit ledger pays the receipt once, including when both an earlier and a current bill generate refunds.
+[2024 claim deadline][prior] · [M1SA instructions, p. 5][m1sa] · [Schedule A, refunds and rebates][salt]
+
+At $100,000 wages, $18,000 interest and a $4,000 current bill, a $720 prior-bill receipt gives a $3,280 M1SA
+property deduction. Minnesota taxable income is $78,720 and the M1 table gives $4,872. Federal taxable income is
+$100,000 − $18,000 − $4,000 − $4,872 − $440 = $72,688. The $72,675 midpoint gives $10,701. Yearly tax is
+$10,701 + $4,872 − $720 + $7,650 + $4,000 + $440 = **$26,943**, down from $27,626. With an additional $1,303
+current-bill award, receipts total $2,023, M1 taxable is $80,023, and the federal property deduction is $2,697.
+A separate partial-recovery case has $5,000 wages and $300 taxable out of $720. AGI is $5,300, earned income
+is $5,000, and one child's refundable earned-income route gives 15% × ($5,000 − $2,500) = $375.
+[M1 table][m1] · [IRS recovery rule][salt]
+
+### Special-only filing and mobile homes
+
+A filer claiming just the special refund skips the income and regular-refund lines. For the $4,000 and $2,500
+bills above, this gives **$1,508 → $720** with the same $100,000 income. The filer can also leave line 13 blank.
+Both property deductions are $4,000 − $720 = $3,280. A rounding probe uses a $1,002 bill, $499 on line 7 and
+25% on line 2. Line 3 rounds $250.50 to $251. Lines 4, 8, 10 and 11 are $751, $252, $100 and $152.
+Line 12 rounds $91.20 to **$91**. Keeping cents on line 3 instead produces $91.50 and an incorrect $92 award.
+At $100,000 wages and $18,022 interest the $911 net property deduction gives $81,067 M1 taxable and $5,028 M1 tax.
+After $440 Paid Leave, federal taxable is $75,599. The $75,575 midpoint gives $11,339. The incorrect award moves
+federal taxable to $75,600 and the next row gives $11,350.
+[M1PR filing elections, pp. 7 and 9][mn] · [M1PR-SR lines 1–13][special] · [M1 table][m1]
+
+For a mobile-home owner, Worksheet 1 adds 17% of prior-year qualifying lot rent from CRP line 3 to the direct tax.
+With $12,000 lot rent and a $2,000 bill, M1PR line 14 is $2,040 + $2,000 = $4,040. At $100,000 on line 13,
+($4,040 − $2,200) × 63% rounds to $1,159. Line 17a adds $172, for **$0 → $1,331**. The gross property ledger
+stays $2,000. A same-year receipt leaves $669 deductible and $81,331 M1 taxable at $18,000 interest.
+[Worksheet 1, p. 12 and refund worksheet, p. 23][mn]
+
 ## Minnesota Paid Leave
 
 Actual calendar-year employee withholding can be entered in cents for both the employee payroll line and
@@ -48,6 +84,14 @@ Schedule A line 5a. At $100,001 wages, 23 checks of $4,000 and one of $8,001 giv
 With $2,000 property tax, $39,035 interest and $3,526 state tax, federal taxable is $55,000 and tax is $6,818.
 The annual-wages estimate of $440.0044 gives $54,999.9956 and $6,807 when withholding is omitted.
 [IRS Rev. Rul. 2025-4, situation 1][leave] · [Minnesota maximum employee share][rate]
+
+At $100,440 W-2 wages including $440 of employer pickup, $39,474 interest and $2,000 property, M1 taxable is
+$58,966 and its tax is $3,526. The employee pays $0 in cash. Schedule A line 5a includes $3,526 + $440, and
+total SALT is $5,966. Federal taxable falls from $55,440 to $55,000, moving federal tax **$6,906 → $6,818**.
+A $400 pickup plus $40 withheld gives the same SALT and $40 cash payroll. On the $100,001 wage case above,
+$440.01 employee withholding gives a $3,966.01 payment and $54,999.99 taxable. The $54,975 midpoint gives
+**$6,807**. Rounding actual payroll to $440 instead gives $6,818. The W-2 input includes any taxable pickup.
+[IRS Rev. Rul. 2025-4, holding 5][leave] · [Minnesota DEED, W-2 reporting, p. 15][pickup]
 
 ## Wisconsin resident worksheet
 
@@ -78,3 +122,6 @@ All four original moved-household goldens keep their inputs and expected values.
 [rate]: ../sources/p4-mw-mn-leave.txt
 [wi]: ../sources/p4-mw-wi-instructions.txt
 [gold]: ../../../../tests/us/p414-midwest/golden-batch4.json
+
+[prior]: ../sources/p627-mn-prior-m1pr.txt
+[pickup]: ../sources/p627-mn-employer-pickup.txt

@@ -1209,6 +1209,7 @@ employeePayroll:
           - p4-mw-mn-leave-law
           - p4-mw-mn-payroll-wages
           - p414-mn-paid-leave-federal
+          - p627-mn-employer-pickup
         vintage: "2026"
         basis: derived
         estimated: true
@@ -1307,13 +1308,14 @@ housingCredits:
         sources:
           - p414-mn-m1pr-payable-2026
           - p627-mn-m1pr
+          - p627-mn-prior-m1pr
           - p4-mw-mn-itemized
           - p414-mi-federal-salt
           - p414-mn-m1pr-special
         vintage: "2025; 2026"
         basis: derived
         estimated: true
-        derivation: 2025 M1PR on the current bill, with receipt in the bill year and draft 2026 M1SA treatment.
+        derivation: Current-bill M1PR and prior-bill receipts under IRS Schedule A and draft 2026 M1SA.
       params:
         refundable: true
         tenure: owner

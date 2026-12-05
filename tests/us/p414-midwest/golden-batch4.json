@@ -107,6 +107,13 @@
   },
   "probes": {
     "MN": {
+      "priorBill": { "refund": 720, "stateTaxable": 78720, "federalTax": 10701, "yearly": 26943 },
+      "partialRecovery": { "agi": 5300, "earned": 5000, "refundableChildCredit": 375 },
+      "filedSpecialOnly": { "refund": 720 },
+      "employerPickup": { "allowedSalt": 5966, "federalTax": 6818 },
+      "mobileHome": { "refund": 1331 },
+      "specialRounding": { "refund": 91, "taxable": 75599, "federalTax": 11339 },
+      "paidLeaveCents": { "payment": 3966.01, "taxable": 54999.99, "federalTax": 6807 },
       "sameYearReceipt": {
         "refund": 1303,
         "grossProperty": 4000,

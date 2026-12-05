@@ -73,6 +73,13 @@ export const householdEntriesSchema = z.strictObject({
   annualUnreimbursedMedical: nonnegativeSchema.optional(),
 });
 
+// M1PR-SR line 7 is net of the previous special refund. Line 2 uses Worksheet 3's whole percent.
+const mnSpecialRefund = z.strictObject({
+  adjustedPriorPropertyTax: nonnegativeSchema.int(),
+  improvementsAndExclusionsPercent: percentSchema.int().optional(),
+});
+const moneyInCents = nonnegativeSchema.multipleOf(0.01);
+
 export const homeOverridesSchema = z
   .strictObject({
     home: jurisdictionSchema,
@@ -83,18 +90,30 @@ export const homeOverridesSchema = z
     ctVehiclePropertyTaxPaid: z.array(nonnegativeSchema).optional(),
     // Presence attests to a qualifying Minnesota homestead and receipt of this bill's M1PR refund this year.
     mnHomesteadRefundReceived: z
-      .strictObject({
-        priorYearHouseholdIncome: z.number(), // M1PR line 13, after all household additions and subtractions.
-        // Supply only for the same homestead on both January 2 dates. Line 7 is net of the prior special refund.
-        specialRefund: z
-          .strictObject({
-            adjustedPriorPropertyTax: nonnegativeSchema.int(),
-            improvementsAndExclusionsPercent: percentSchema.int().optional(), // M1PR-SR line 2 (worksheet 3).
-          })
-          .optional(),
-      })
+      .union([
+        z.strictObject({
+          specialOnly: z.literal(false).optional(),
+          priorYearHouseholdIncome: z.number(), // M1PR line 13 after all additions and subtractions.
+          specialRefund: mnSpecialRefund.optional(),
+          qualifyingLotRent: moneyInCents.optional(), // Mobile-home owner's prior-year CRP line 3.
+        }),
+        z.strictObject({
+          specialOnly: z.literal(true),
+          priorYearHouseholdIncome: z.number().optional(), // Special-only filers may leave lines 1–13 blank.
+          specialRefund: mnSpecialRefund,
+        }),
+      ])
       .optional(),
-    mnPaidLeaveWithheld: nonnegativeSchema.multipleOf(0.01).optional(),
+    // For taxes paid in an earlier year, enter the federal tax-benefit recovery from that year's filing.
+    mnPriorYearPropertyTaxRefund: z
+      .strictObject({
+        amountReceived: moneyInCents,
+        federallyTaxableAmount: moneyInCents,
+      })
+      .refine(r => r.federallyTaxableAmount <= r.amountReceived, "Taxable recovery cannot exceed the refund")
+      .optional(),
+    mnPaidLeaveWithheld: moneyInCents.optional(),
+    mnPaidLeaveEmployerPickup: moneyInCents.optional(), // Employee share already included in entered W-2 wages.
     nhHomesteadRelief: z
       .strictObject({
         assessedValueAfterExemptions: nonnegativeSchema,
@@ -111,8 +130,20 @@ export const homeOverridesSchema = z
   .superRefine((o, ctx) => {
     if (o.ctVehiclePropertyTaxPaid !== undefined && o.home !== "US-CT")
       ctx.addIssue({ code: "custom", path: ["ctVehiclePropertyTaxPaid"], message: "Requires a Connecticut home" });
-    if (o.home !== "US-MN" && (o.mnHomesteadRefundReceived || o.mnPaidLeaveWithheld !== undefined))
+    if (
+      o.home !== "US-MN" &&
+      (o.mnHomesteadRefundReceived ||
+        o.mnPriorYearPropertyTaxRefund ||
+        o.mnPaidLeaveWithheld !== undefined ||
+        o.mnPaidLeaveEmployerPickup !== undefined)
+    )
       ctx.addIssue({ code: "custom", message: "Minnesota refund and withholding entries require a Minnesota home" });
+    if (o.mnPaidLeaveEmployerPickup && o.mnPaidLeaveWithheld === undefined)
+      ctx.addIssue({
+        code: "custom",
+        path: ["mnPaidLeaveWithheld"],
+        message: "Enter actual withholding, including zero, with an employer pickup",
+      });
     if (o.nhHomesteadRelief !== undefined && o.home !== "US-NH")
       ctx.addIssue({ code: "custom", path: ["nhHomesteadRelief"], message: "Requires a New Hampshire home" });
     if (

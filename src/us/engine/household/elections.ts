@@ -297,7 +297,8 @@ function estimatedPayment(
         });
         for (const line of lines) {
           if (line.status === "missing") throw new CoverageError(line.id, line.reason);
-          value = decimalSum(value, line.amount ?? 0);
+          const pickup = line.id === "mn-paid-leave" ? inputs.jurisdictionInputs.mnPaidLeaveEmployerPickup : undefined;
+          value = decimalSum(value, line.amount ?? 0, pickup ?? 0);
           evidence = [...evidence, ...line.evidence];
         }
       }
@@ -339,6 +340,7 @@ function priceRoute(
     candidate: {
       elections: first.elections,
       eligibleGeneralSalesTax,
+      taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
       deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
       estimatedStateLocalIncomeTaxPaid: payment,
     },
@@ -443,6 +445,7 @@ function* scorePair(
       candidate: {
         elections,
         eligibleGeneralSalesTax,
+        taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
         deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
       },
     });

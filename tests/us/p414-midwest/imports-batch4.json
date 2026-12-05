@@ -5,8 +5,8 @@
     {
       "path": "data/us/2026/midwest/MN.yaml",
       "sha256": "99258e807f93f205c0ce0c4aa1748c49b7533dab45f408901e9ccf543e90742c",
-      "productionSha256": "451ee814dbda8cebe7ed97ad6e9e5d3a990565331760e79a7999e2fc5bc9b8b4",
-      "change": "Production review: Record M1's $90,000 table boundary and printed schedule bases, model the current-bill M1PR homeowner refund and its special worksheet floor, cite the federal treatment of employee Paid Leave, and restore seven exact M1RENT worksheet decimals."
+      "productionSha256": "e80f0dddd20218630cd0f364a2fa6434935deafc98a252aea7ae0ad6caa07b68",
+      "change": "Production review: Record M1's $90,000 table boundary and printed schedule bases, model current- and prior-bill M1PR receipts, cite the federal treatment of employee Paid Leave and employer pickup, and restore seven exact M1RENT worksheet decimals."
     },
     {
       "path": "data/us/2026/midwest/WI.yaml",

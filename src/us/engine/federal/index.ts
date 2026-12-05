@@ -1,5 +1,5 @@
 import type { FederalCalculator, FederalProvisionalCalculator } from "../../contracts/stages.ts";
-import { totalIncomeWages } from "../wage-arithmetic.ts";
+import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
 import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
@@ -54,7 +54,8 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       }
     }
     validateWorkerIds(filingUnit, workers);
-    const agi = totalIncomeWages(workers);
+    const wages = totalIncomeWages(workers);
+    const agi = candidate.taxablePropertyTaxRecovery ? decimalSum(wages, candidate.taxablePropertyTaxRecovery) : wages;
     const deduction = deductions(scenario, candidate, agi, data, filingUnit.filingStatus, workers);
     const taxableIncome = Math.max(0, agi - deduction.deduction);
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
@@ -73,7 +74,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       Math.max(0, amtTaxableExcess - amtRateBoundary) * number(amt, "upper-rate", "fraction");
     const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
     const taxBeforeCredits = regular + alternativeMinimumTax;
-    const earned = earnedIncomeCredit(filingUnit, agi, agi, data);
+    const earned = earnedIncomeCredit(filingUnit, wages, agi, data);
     const employeeFica = () => {
       const payroll = calculateFederalPayroll({ filingUnit, workers, data });
       // Schedule 8812 line 21 consumes only these employee taxes, not unrelated payroll programs.
@@ -85,7 +86,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
         return sum + line.amount;
       }, 0);
     };
-    const credits = federalCredits(filingUnit, workers, agi, taxBeforeCredits, earned, employeeFica, data);
+    const credits = federalCredits(filingUnit, workers, agi, taxBeforeCredits, earned, employeeFica, data, wages);
     const nonrefundableCredits = credits.saversCredit + credits.childTaxCredit;
     const refundableCredits = earned + credits.additionalChildTaxCredit;
     return {
@@ -104,8 +105,8 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       otherRefundableCredits: 0,
       netIncomeTax: taxBeforeCredits - nonrefundableCredits - refundableCredits,
       additionalLines: {
-        federalIncomeWages: agi,
-        earnedIncome: agi,
+        federalIncomeWages: wages,
+        earnedIncome: wages,
         saltCap: deduction.saltCap,
         medicalDeduction: deduction.medicalDeduction,
         charityDeduction: deduction.charityDeduction,

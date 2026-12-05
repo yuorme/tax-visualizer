@@ -1,7 +1,7 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { amount, CoverageError, number, positive, propertyBillCredit, rows } from "../../shared.ts";
-import type { PropertyBillReliefInput } from "../../types.ts";
+import type { CreditComponentDefinition, PropertyBillReliefInput } from "../../types.ts";
 
 type Claim = NonNullable<PropertyBillReliefInput["jurisdictionInputs"]["mnHomesteadRefundReceived"]>;
 
@@ -55,12 +55,29 @@ function regularRefund(line16: number, income: number, params: Fields): number {
   );
 }
 
-export const minnesotaHomesteadRefund = propertyBillCredit(120, ({ quantities, jurisdictionInputs }, { params }) => {
+const currentBillRefund = propertyBillCredit(120, ({ quantities, jurisdictionInputs }, { params }) => {
   const claim = jurisdictionInputs.mnHomesteadRefundReceived;
   if (!claim || quantities.tenure !== "owner" || jurisdictionInputs.propertyReliefAlreadyIncluded) return { amount: 0 };
   const bill = Math.round(amount(jurisdictionInputs.annualOwnerTax, "annualOwnerTax"));
   const special = specialRefund(bill, claim.specialRefund, params);
-  const regular = regularRefund(bill - special, Math.max(0, Math.round(claim.priorYearHouseholdIncome)), params);
+  if (claim.specialOnly) return { amount: special };
+  const lotTax = Math.round(
+    decimalProduct(claim.qualifyingLotRent ?? 0, number(params, "qualifying-lot-rent-share", "fraction")),
+  );
+  const regular = regularRefund(
+    bill + lotTax - special,
+    Math.max(0, Math.round(claim.priorYearHouseholdIncome)),
+    params,
+  );
   const increase = Math.round(decimalProduct(regular, number(params, "one-time-regular-increase", "fraction")));
   return { amount: special + regular + increase };
 });
+
+export const minnesotaHomesteadRefund: CreditComponentDefinition = {
+  ...currentBillRefund,
+  calculate(environment, program) {
+    const current = currentBillRefund.calculate(environment, program);
+    const prior = environment.input.jurisdictionInputs.mnPriorYearPropertyTaxRefund;
+    return prior ? { ...current, amount: decimalSum(current.amount, prior.amountReceived) } : current;
+  },
+};

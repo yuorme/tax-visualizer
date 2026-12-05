@@ -1,6 +1,7 @@
 import type { FilingUnit } from "../../contracts/household.ts";
 import type { WorkerWageBases } from "../../contracts/stages.ts";
 import type { FederalData } from "../../data/schema.ts";
+import { totalIncomeWages } from "../wage-arithmetic.ts";
 import { byStatus, group, number, positive, program, rows } from "./parameters.ts";
 
 export function federalCredits(
@@ -11,6 +12,7 @@ export function federalCredits(
   eitc: number,
   employeeFica: () => number,
   data: FederalData,
+  earnedIncome = totalIncomeWages(workers),
 ) {
   const saver = program(data, "incomeTax", "us-federal-savers-credit-v1", unit.filingStatus).params;
   const saverBand = rows(group(saver.schedules, "schedules")[unit.filingStatus], unit.filingStatus).find(
@@ -59,7 +61,7 @@ export function federalCredits(
   );
   const childTaxCredit = Math.min(childCreditsAfterPhaseout, taxBeforeCredits - saversCredit);
   const earnedRoute =
-    Math.max(0, agi - number(child, "refundable-earned-income-floor", "USD/year")) *
+    Math.max(0, earnedIncome - number(child, "refundable-earned-income-floor", "USD/year")) *
     number(child, "refundable-earned-income-rate", "fraction");
   const refundableLimit = Math.min(
     childCreditsAfterPhaseout - childTaxCredit,

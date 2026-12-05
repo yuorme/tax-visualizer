@@ -237,6 +237,7 @@ export function fieldsFor(
           delete s.household.annualMortgageInterest;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
+          delete s.homeOverrides?.mnHomesteadRefundReceived;
         }
       },
       "Owners can enter an actual bill for their home jurisdiction. Renters can enter qualifying rent for housing credits.",
