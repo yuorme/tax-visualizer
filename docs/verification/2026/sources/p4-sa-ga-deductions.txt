@@ -1,0 +1,23 @@
+Title: Employees' Retirement System of Georgia
+URL: https://www.ers.ga.gov/post/retirees-georgia-income-tax-rate-changes
+Fetched: 2026-12-02
+SHA-256 of the original: eca526ac23be9912a3a4977db459306620cc7252c3c78501b822c7ed1c6a173f
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Retirees: Georgia Income Tax Rate Changes
+June 25, 2026
+
+Post June 25, 2026
+
+The net amount of your retirement benefit may increase starting with your June 30, 2026, payment.
+
+This is due to Governor Kemp signing House Bill (HB) 463. The changes in HB 463 include:
+
+- The Georgia income tax rate has been reduced from 5.19% to 4.99%
+- The standard deductions have increased to $30,000 for taxpayers filing Married Filing Jointly and $15,000 for Single, Head of Household, and Married filling Separate taxpayers
+- The dependent deduction has raised from $4,000 to $5,000
+
+More information regarding HB 463 and the income tax cut can be found here.
+
+ERSGA cannot provide tax counseling. Questions about your taxes should be directed to your personal tax advisor, the IRS, or the Georgia Department of Revenue.

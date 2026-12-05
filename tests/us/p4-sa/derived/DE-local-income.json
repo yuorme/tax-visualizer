@@ -1,0 +1,398 @@
+{
+  "jurisdiction": "US-DE",
+  "localIncome": {
+    "basicEffectivePercentOfGross": {
+      "evidence": {
+        "basis": "derived",
+        "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+        "estimated": true,
+        "sources": [
+          "p4-sa-census-counties",
+          "p4-sa-census-places",
+          "p4-sa-fix-de-wilmington",
+          "p4-sa-local-assumptions"
+        ],
+        "vintage": "2025; 2026"
+      },
+      "status": "available",
+      "unit": "percent",
+      "value": 0.0866926049481486
+    },
+    "benchmark": {
+      "dependents": 0,
+      "filingStatus": "single",
+      "grossAnnualWages": {
+        "evidence": {
+          "basis": "derived",
+          "derivation": "Selected single-worker benchmark; no dependents; same residence and workplace.",
+          "estimated": true,
+          "sources": ["p4-sa-local-assumptions"],
+          "vintage": "2026"
+        },
+        "status": "available",
+        "unit": "USD/year",
+        "value": 75000
+      },
+      "residenceAndWork": "same-locality"
+    },
+    "cityEffectivePercentOfGross": {
+      "evidence": {
+        "basis": "derived",
+        "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+        "estimated": true,
+        "sources": [
+          "p4-sa-census-counties",
+          "p4-sa-census-places",
+          "p4-sa-fix-de-wilmington",
+          "p4-sa-local-assumptions"
+        ],
+        "vintage": "2025; 2026"
+      },
+      "status": "available",
+      "unit": "percent",
+      "value": 0.0866926049481486
+    },
+    "countyEffectivePercentOfGross": {
+      "evidence": {
+        "basis": "derived",
+        "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+        "estimated": true,
+        "sources": [
+          "p4-sa-census-counties",
+          "p4-sa-census-places",
+          "p4-sa-fix-de-wilmington",
+          "p4-sa-local-assumptions"
+        ],
+        "vintage": "2025; 2026"
+      },
+      "status": "available",
+      "unit": "percent",
+      "value": 0
+    },
+    "population": {
+      "areas": [
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "id": "rest-001",
+          "levies": [],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 194786
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "id": "rest-003",
+          "levies": [],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 514514
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 937.5
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "id": "wilmington",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "City Council2026 budget presentation page12 directly publishes resident gross earned income and1.25% wage tax; $75000 gross benchmark wages have no salary reductions. This replaces the state-law ceiling proxy. Base 75000; marginal brackets [{\"from\":0,\"rateFraction\":0.0125}]; add annual fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or statutory rounding.",
+                  "estimated": true,
+                  "sources": ["p4-sa-fix-de-wilmington", "p4-sa-local-assumptions"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 937.5
+              },
+              "component": "city",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "City Council2026 budget presentation page12 directly publishes resident gross earned income and1.25% wage tax; $75000 gross benchmark wages have no salary reductions. This replaces the state-law ceiling proxy. Base 75000; marginal brackets [{\"from\":0,\"rateFraction\":0.0125}]; add annual fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or statutory rounding. Period liability 937.5 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-fix-de-wilmington", "p4-sa-local-assumptions"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 1.25
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "City Council2026 budget presentation page12 directly publishes resident gross earned income and1.25% wage tax; $75000 gross benchmark wages have no salary reductions. This replaces the state-law ceiling proxy. Base 75000; marginal brackets [{\"from\":0,\"rateFraction\":0.0125}]; add annual fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or statutory rounding.",
+                "estimated": true,
+                "sources": ["p4-sa-fix-de-wilmington", "p4-sa-local-assumptions"],
+                "vintage": "2026"
+              },
+              "id": "wilmington",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Resident gross earned wages; benchmark has no salary reductions.",
+                "kind": "gross-wages"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 73512
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "id": "rest-005",
+          "levies": [],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-census-places",
+                "p4-sa-fix-de-wilmington",
+                "p4-sa-local-assumptions"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 277140
+          }
+        }
+      ],
+      "stateTotal": {
+        "evidence": {
+          "basis": "survey-proxy",
+          "derivation": "Census county/state resident estimates retained as the 2026 allocation denominators.",
+          "estimated": true,
+          "sources": ["p4-sa-census-counties"],
+          "vintage": "2025"
+        },
+        "status": "available",
+        "unit": "count",
+        "value": 1059952
+      }
+    },
+    "status": "available"
+  },
+  "sources": {
+    "p4-sa-census-counties": {
+      "label": "census-counties",
+      "publicationStatus": "final",
+      "publisher": "US Census Bureau",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025"
+    },
+    "p4-sa-census-places": {
+      "label": "census-places",
+      "publicationStatus": "final",
+      "publisher": "US Census Bureau",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+      "vintage": "2025"
+    },
+    "p4-sa-de-local-authority": {
+      "label": "The Delaware Code Online",
+      "publicationStatus": "final",
+      "publisher": "Delaware General Assembly",
+      "retrievedOn": "2026-12-02",
+      "url": "https://delcode.delaware.gov/title22/c009/index.html",
+      "vintage": "2026"
+    },
+    "p4-sa-fix-de-wilmington": {
+      "label": "Budget Presentation Final.pptx",
+      "publicationStatus": "final",
+      "publisher": "City of Wilmington Council",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.wilmingtoncitycouncil.com/wp-content/uploads/2026/10/Budget-Town-Hall-Final-PP.pdf",
+      "vintage": "2026"
+    },
+    "p4-sa-local-assumptions": {
+      "label": "Authorized P4-SA collection assumptions and independently worked local benchmark",
+      "publicationStatus": "final",
+      "publisher": "Project collector; assumptions authorized by orchestrator",
+      "retrievedOn": "2026-12-02",
+      "url": "https://github.com/yuorme/tax-visualizer/issues/417",
+      "vintage": "2026"
+    }
+  },
+  "year": 2026
+}
