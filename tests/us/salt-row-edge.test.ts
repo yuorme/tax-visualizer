@@ -229,6 +229,10 @@ test("WI rounds the Form 1 worksheet before the payment reaches the $75,000 fede
   assert.equal(upper.publishedFederalTaxable, 75000);
   assertReturn(upper, owner, 11218);
 
+  const lower = priceOwner(column, interest + 2, owner);
+  assert.equal(lower.publishedFederalTaxable, 74999);
+  assertReturn(lower, owner, 11207);
+
   const unrounded = structuredClone(column);
   assert.equal(unrounded.incomeTax.schedule.status, "available");
   const schedule = unrounded.incomeTax.schedule.programs.find(p => p.id === "wi-schedule-single");

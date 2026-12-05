@@ -46,6 +46,8 @@ export interface SharedHouseholdQuantities {
 
 export interface JurisdictionInputs {
   ctVehiclePropertyTaxPaid?: NonNullable<UsScenario["homeOverrides"]>["ctVehiclePropertyTaxPaid"];
+  mnPaidLeaveWithheld?: number;
+  mnHomesteadRefundReceived?: NonNullable<UsScenario["homeOverrides"]>["mnHomesteadRefundReceived"];
   nhHomesteadRelief?: NonNullable<UsScenario["homeOverrides"]>["nhHomesteadRelief"];
   combinedSalesPercent: ResolvedInput<"percent">;
   countyEffectivePercentOfGross: ResolvedInput<"percent">;
@@ -204,6 +206,7 @@ export type JurisdictionInputsResolver = (input: {
   data: JurisdictionData;
 }) => JurisdictionInputs;
 export type EmployeePayrollCalculator = (input: {
+  mnPaidLeaveWithheld?: number;
   filingUnit: FilingUnit;
   workers: readonly WorkerWageBases[];
   federal: FederalData;

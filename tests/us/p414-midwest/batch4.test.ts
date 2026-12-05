@@ -9,6 +9,7 @@ import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import type { StateFilingStatus } from "../../../src/us/contracts/values.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
+import { minnesotaHomesteadRefund } from "../../../src/us/engine/state/credits/regions/mw/minnesota-homestead.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { pilotAmount, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-mw/reference-values.json" with { type: "json" };
@@ -434,6 +435,14 @@ test("WI Form 1 rounds 36 computation worksheet probes across all four filing st
   }
 });
 
+test("WI line 12 rounds exact half dollars up in both worksheet bands for every status", () => {
+  for (const status of [single, head, joint, separate] as const) {
+    for (const [income, expected] of golden.probes.WI.worksheetTies[status]) {
+      assert.equal(tax("US-WI", income, status), expected);
+    }
+  }
+});
+
 function wiEarnedIncome(data = year) {
   for (const [count, federal, expected] of [
     [0, 0, 0],
@@ -670,70 +679,172 @@ function mnMarriageTransition(data = year) {
 test("MN M1MA moves from the $524 table cell to the $526 direct credit at $125,000 lesser wages", () =>
   mnMarriageTransition());
 
-test("MN M1PR for 2026 property tax is deferred even when the published worksheet awards $1,303", () => {
-  // The credit registry has no M1PR formula or route to reduce current-year deductible property tax.
-  // M1PR (2025) pp. 9 and 23 and M1SA line 5. Engine gap tracked in https://github.com/yuorme/tax-visualizer/issues/627
-  const evaluated = owner("US-MN", 100000, 4000, 18000);
-  const deferred = program(column("US-MN").incomeTax.credits, "mn-homeowner-refund-deferred");
-  const payable2026 = pilotFields(deferred.params["property-tax-payable-2026"]);
-  const payable2027 = pilotFields(deferred.params["property-tax-payable-2027"]);
+function refundOwner(
+  bill: number,
+  priorYearHouseholdIncome: number,
+  specialRefund?: { adjustedPriorPropertyTax: number; improvementsAndExclusionsPercent?: number },
+  data = year,
+  alreadyIncluded = false,
+) {
+  return result(
+    "US-MN",
+    {
+      wages: [100000],
+      tenure: "owner",
+      entries: { annualMortgageInterest: 18000 },
+      overrides: {
+        annualPropertyBill: bill,
+        propertyReliefAlreadyIncluded: alreadyIncluded,
+        mnHomesteadRefundReceived: { priorYearHouseholdIncome, specialRefund },
+      },
+    },
+    data,
+  );
+}
+
+function mnReceipt(data = year) {
+  const value = refundOwner(4000, 100000, undefined, data);
+  const expected = golden.probes.MN.sameYearReceipt;
+  assert.equal(value.credit("mn-homeowner-refund"), expected.refund, "MN current-bill M1PR");
+  assert.equal(value.tax("property"), expected.grossProperty);
+  assert.equal(value.income.stateReturn.bases[0].taxableIncome, expected.stateTaxable);
+  assert.equal(value.line("incomeTaxAfterCredits"), expected.stateBeforeRefund);
+  assert.equal(value.income.estimatedStateLocalIncomeTaxPaid.value, expected.payment);
+  assert.equal(value.income.federal.allowedSalt, expected.allowedSalt);
+  assert.equal(value.income.federal.taxableIncome, expected.federalTaxable);
+  assert.equal(value.tax("federal-income"), expected.federalTax);
+  assert.equal(value.bar.tax.netYearlyTax, expected.yearly);
+}
+
+test("MN M1PR receipt nets the owner expense for M1SA and Schedule A and pays the refund once", () => {
+  mnReceipt();
+  const omitted = owner("US-MN", 100000, 4000, 18000);
+  assert.equal(omitted.credit("mn-homeowner-refund"), 0);
+  assert.equal(omitted.income.federal.allowedSalt, 9264);
+  assert.equal(omitted.tax("federal-income"), 10712);
+  assert.equal(omitted.bar.tax.netYearlyTax, 27626);
+  assert.equal(refundOwner(2697, 100000, undefined, year, true).credit("mn-homeowner-refund"), 0);
+});
+
+test("MN refund and withholding inputs belong to the saved Minnesota home", () => {
+  const claim = { priorYearHouseholdIncome: 0 };
+  assert.throws(
+    () => household("US-MN", { wages: [0], overrides: { mnHomesteadRefundReceived: claim } }),
+    /requires owner tenure/,
+  );
+  assert.throws(
+    () => household("US-WI", { wages: [0], tenure: "owner", overrides: { mnHomesteadRefundReceived: claim } }),
+    /require a Minnesota home/,
+  );
+  assert.throws(
+    () => household("US-WI", { wages: [0], overrides: { mnPaidLeaveWithheld: 0 } }),
+    /require a Minnesota home/,
+  );
+});
+
+test("MN M1PR uses the final payable-year schedule and retains the following year's draft inventory", () => {
+  const active = program(column("US-MN").housingCredits, "mn-homeowner-refund");
+  const deferred = program(column("US-MN").incomeTax.credits, "mn-homeowner-refund-following-year");
+  const next = pilotFields(deferred.params["property-tax-payable-2027"]);
   assert.equal(deferred.params["not-yet-modelled"], true);
-  assert.equal(pilotAmount(payable2026["income-maximum-exclusive"]), 142490);
-  assert.equal(pilotAmount(payable2027["income-maximum-exclusive"]), 147110);
+  assert.equal(pilotAmount(active.params["income-maximum-exclusive"]), 142490);
+  assert.equal(pilotAmount(next["income-maximum-exclusive"]), 147110);
   assert.equal(year.sources["p414-mn-m1pr-instructions"].publicationStatus, "draft");
-  assert.equal(pilotAmount(payable2026["worksheet-property-tax-from"]), 3500);
-  assert.equal(pilotAmount(payable2026["one-time-regular-increase"]), 0.1488);
-  assert.equal(payable2027["one-time-regular-increase"], undefined);
-  assert.equal(pilotAmount(deferred.params["special-increase-rate-exclusive"]), 0.12);
-  assert.equal(pilotAmount(deferred.params["special-increase-minimum"]), 100);
-  assert.equal(pilotAmount(deferred.params["special-refund-share"]), 0.6);
-  assert.equal(pilotAmount(deferred.params["special-maximum"]), 1000);
-  const rows = payable2026["worksheet-rows"];
-  assert.ok(Array.isArray(rows));
-  const band = rows.map(pilotFields).find(fields => pilotAmount(fields.from) === 98850);
+  assert.equal(pilotAmount(active.params["worksheet-property-tax-from"]), 3500);
+  assert.equal(pilotAmount(active.params["one-time-regular-increase"]), 0.1488);
+  assert.equal(next["one-time-regular-increase"], undefined);
+  assert.equal(pilotAmount(active.params["special-increase-rate-exclusive"]), 0.12);
+  assert.equal(pilotAmount(active.params["special-increase-minimum"]), 100);
+  assert.equal(pilotAmount(active.params["special-refund-share"]), 0.6);
+  assert.equal(pilotAmount(active.params["special-maximum"]), 1000);
+  const bands = active.params["worksheet-rows"];
+  assert.ok(Array.isArray(bands));
+  const band = bands.map(pilotFields).find(fields => pilotAmount(fields.from) === 98850);
   assert.ok(band);
   assert.equal(pilotAmount(band["through-exclusive"]), 109840);
-  const base = Math.min(
-    pilotAmount(band.maximum),
-    Math.round((4000 - 100000 * pilotAmount(band.threshold)) * pilotAmount(band["refund-share"])),
-  );
-  assert.equal(base, 1134, "M1PR line 17");
   assert.equal(
-    base + Math.round(base * pilotAmount(payable2026["one-time-regular-increase"])),
-    1303,
-    "M1PR line 17 plus 17a",
+    Math.min(
+      pilotAmount(band.maximum),
+      Math.round((4000 - 100000 * pilotAmount(band.threshold)) * pilotAmount(band["refund-share"])),
+    ),
+    1134,
   );
-  assert.equal(evaluated.credit("mn-homeowner-refund-deferred"), 0);
-  assert.equal(evaluated.income.federal.allowedSalt, 9264);
-  assert.equal(evaluated.tax("federal-income"), 10712);
-  assert.equal(evaluated.bar.tax.netYearlyTax, 27626);
+});
+
+test("MN M1PR printed cells, worksheet threshold, rounded lines, cap and exclusive income limit", () => {
+  for (const [income, bill, refund] of golden.probes.MN.regular) {
+    assert.equal(refundOwner(bill, income).credit("mn-homeowner-refund"), refund, `income ${income}, bill ${bill}`);
+  }
+});
+
+test("MN M1PR line 17 reproduces every printed cell on pages 14–23", () => {
+  const rule = program(column("US-MN").housingCredits, "mn-homeowner-refund");
+  const input = inputFor({ jurisdiction: "US-MN", id: "M1PR", taxableIncome: 0, calculation: "2025 line 17" });
+  const relief = minnesotaHomesteadRefund.propertyBillRelief;
+  assert.ok(relief);
+  const table = source("p414-mn-m1pr-payable-2026").split("and line 16 is at least:\n").slice(1);
+  let count = 0;
+  for (const block of table) {
+    const [columns, , , , ...lines] = block.replaceAll(",", "").split("\n");
+    const floors = columns.split(" ").map(Number);
+    for (const line of lines) {
+      if (!/^\d+ \d+ /.test(line)) break;
+      const [from, , ...cells] = line.split(" ");
+      for (const [index, cell] of cells.entries()) {
+        if (cell === "*") continue; // The last column refers to the worksheet.
+        // A $1 bill belongs to the first column. A zero line 16 is blank on the form.
+        const bill = Math.max(1, floors[index]);
+        const { amount } = relief(
+          {
+            ...input,
+            filingStatus: single,
+            adjustedGrossIncome: 0,
+            jurisdictionInputs: {
+              ...input.jurisdictionInputs,
+              annualOwnerTax: {
+                status: "available",
+                unit: "USD/year",
+                origin: "User-entered",
+                estimated: false,
+                value: bill,
+              },
+              propertyReliefAlreadyIncluded: false,
+              mnHomesteadRefundReceived: { priorYearHouseholdIncome: Number(from) },
+            },
+          },
+          rule,
+        );
+        assert.equal(amount, Number(cell) + Math.round(Number(cell) * 0.1488), `M1PR at ${from}, ${bill}`);
+        count++;
+      }
+    }
+  }
+  assert.equal(count, 5524);
 });
 
 function mnSpecialRefund(data = year) {
-  const { params } = program(column("US-MN", data).incomeTax.credits, "mn-homeowner-refund-deferred");
-  const minimum = pilotAmount(params["special-increase-minimum"]);
-  const rate = pilotAmount(params["special-increase-rate-exclusive"]);
-  const share = pilotAmount(params["special-refund-share"]);
-  const maximum = pilotAmount(params["special-maximum"]);
-  // Published M1PR-SR worksheet on the same home with no bill adjustments.
-  for (const [priorBill, bill, expected] of [
-    [500, 599, 0],
-    [500, 600, 0],
-    [500, 700, 60],
-    [1000, 1200, 48],
-  ]) {
-    const excess = bill - priorBill - Math.max(minimum, Math.round(priorBill * rate));
-    const refund = Math.min(maximum, Math.round(Math.max(0, excess) * share));
-    assert.equal(refund, expected, "MN special refund worksheet award");
+  for (const [priorBill, bill, expected] of golden.probes.MN.specialOnly) {
+    const result = refundOwner(bill, 142490, { adjustedPriorPropertyTax: priorBill }, data);
+    assert.equal(result.credit("mn-homeowner-refund"), expected, "MN special refund worksheet award");
   }
+  assert.equal(
+    refundOwner(4000, 100000, { adjustedPriorPropertyTax: 2500 }, data).credit("mn-homeowner-refund"),
+    golden.probes.MN.combined,
+    "line 16 after special refund moves into the printed table",
+  );
+  assert.equal(
+    refundOwner(1000, 142490, { adjustedPriorPropertyTax: 500, improvementsAndExclusionsPercent: 30 }, data).credit(
+      "mn-homeowner-refund",
+    ),
+    60,
+    "exclude improvements from current bill on M1PR-SR line 4",
+  );
 }
 
-test("MN M1PR-SR worksheet data yields a $60 special refund on a bill rising from $500 to $700", () =>
-  mnSpecialRefund());
+test("MN M1PR-SR uses comparable bills and pays independently of the regular income limit", () => mnSpecialRefund());
 
-test("MN raw Paid Leave contribution reaches Schedule A and moves federal tax one row", () => {
-  // IRS Rev. Rul. 2025-4 uses employee contributions withheld. Engine gap tracked in
-  // https://github.com/yuorme/tax-visualizer/issues/627
+test("MN uses the actual Paid Leave withheld when supplied and the annual estimate when omitted", () => {
+  // IRS Rev. Rul. 2025-4, Situation 1, uses employee contributions withheld.
   const wages = 100001;
   const bill = 2000;
   const interest = 39035;
@@ -754,6 +865,18 @@ test("MN raw Paid Leave contribution reaches Schedule A and moves federal tax on
   near(evaluated.income.federal.allowedSalt, 5966.0044, "MN current allowed SALT");
   near(evaluated.income.federal.taxableIncome, 54999.9956, "MN current federal taxable income");
   assert.equal(evaluated.tax("federal-income"), 6807);
+  const filed = result("US-MN", {
+    wages: [wages],
+    tenure: "owner",
+    entries: { annualMortgageInterest: interest },
+    overrides: { annualPropertyBill: bill, mnPaidLeaveWithheld: filedLeave },
+  });
+  const expected = golden.probes.MN.paidLeave;
+  assert.equal(filed.tax("mn-paid-leave"), expected.withheld);
+  assert.equal(filed.income.estimatedStateLocalIncomeTaxPaid.value, expected.payment);
+  assert.equal(filed.income.federal.taxableIncome, expected.taxable);
+  assert.equal(filed.tax("federal-income"), expected.federalTax);
+  assert.equal(result("US-MN", { wages: [wages], overrides: { mnPaidLeaveWithheld: 0 } }).tax("mn-paid-leave"), 0);
 });
 
 function wiWorksheetRowEdge(data = year) {
@@ -761,15 +884,19 @@ function wiWorksheetRowEdge(data = year) {
   assert.equal(evaluated.bar.selectedElections.status, "complete");
   assert.equal(evaluated.bar.selectedElections.value.federal, "itemized-income-tax");
   assert.equal(evaluated.income.stateReturn.bases[0].taxableIncome, 100011);
-  assert.equal(evaluated.line("wi-schedule-single"), 4697, "WI rounded Form 1 line 12");
+  assert.equal(evaluated.line("wi-schedule-single"), golden.probes.WI.rowEdge.stateTax, "WI rounded Form 1 line 12");
   assert.equal(evaluated.credit("wi-itemized-credit"), 1013);
   assert.equal(evaluated.credit("wi-school-property-credit"), 242);
-  assert.equal(evaluated.income.estimatedStateLocalIncomeTaxPaid.value, 3442, "WI Schedule A line 5a");
+  assert.equal(
+    evaluated.income.estimatedStateLocalIncomeTaxPaid.value,
+    golden.probes.WI.rowEdge.payment,
+    "WI Schedule A line 5a",
+  );
   assert.equal(evaluated.income.federal.allowedSalt, 5442);
-  assert.equal(evaluated.income.federal.taxableIncome, 75000);
+  assert.equal(evaluated.income.federal.taxableIncome, golden.probes.WI.rowEdge.taxable);
   // At $75,000, the federal row uses $75,025 × 22% above $50,400 plus $5,800, which rounds to $11,218.
-  assert.equal(evaluated.tax("federal-income"), 11218);
-  near(evaluated.bar.tax.netYearlyTax, 24655.3975, "WI yearly tax");
+  assert.equal(evaluated.tax("federal-income"), golden.probes.WI.rowEdge.federalTax);
+  near(evaluated.bar.tax.netYearlyTax, golden.probes.WI.rowEdge.yearly, "WI yearly tax");
 }
 
 test("WI rounded Form 1 worksheet puts an itemizing owner on the $75,000 federal row", () => wiWorksheetRowEdge());
@@ -888,10 +1015,17 @@ mutation(
   /MN renter worksheet threshold tie/,
 );
 mutation(
+  "MN regular refund without the payable-year increase",
+  "US-MN",
+  state => amount(program(state.housingCredits, "mn-homeowner-refund").params, "one-time-regular-increase", 0),
+  mnReceipt,
+  /MN current-bill M1PR/,
+);
+mutation(
   "MN special refund without the $100 floor",
   "US-MN",
   state => {
-    amount(program(state.incomeTax.credits, "mn-homeowner-refund-deferred").params, "special-increase-minimum", 0);
+    amount(program(state.housingCredits, "mn-homeowner-refund").params, "special-increase-minimum", 0);
   },
   mnSpecialRefund,
   /MN special refund worksheet award/,

@@ -81,6 +81,20 @@ export const homeOverridesSchema = z
     propertyReliefAlreadyIncluded: z.boolean().optional(),
     // One entry per eligible vehicle, combining qualifying payments on that vehicle for the year.
     ctVehiclePropertyTaxPaid: z.array(nonnegativeSchema).optional(),
+    // Presence attests to a qualifying Minnesota homestead and receipt of this bill's M1PR refund this year.
+    mnHomesteadRefundReceived: z
+      .strictObject({
+        priorYearHouseholdIncome: z.number(), // M1PR line 13, after all household additions and subtractions.
+        // Supply only for the same homestead on both January 2 dates. Line 7 is net of the prior special refund.
+        specialRefund: z
+          .strictObject({
+            adjustedPriorPropertyTax: nonnegativeSchema.int(),
+            improvementsAndExclusionsPercent: percentSchema.int().optional(), // M1PR-SR line 2 (worksheet 3).
+          })
+          .optional(),
+      })
+      .optional(),
+    mnPaidLeaveWithheld: nonnegativeSchema.multipleOf(0.01).optional(),
     nhHomesteadRelief: z
       .strictObject({
         assessedValueAfterExemptions: nonnegativeSchema,
@@ -97,6 +111,8 @@ export const homeOverridesSchema = z
   .superRefine((o, ctx) => {
     if (o.ctVehiclePropertyTaxPaid !== undefined && o.home !== "US-CT")
       ctx.addIssue({ code: "custom", path: ["ctVehiclePropertyTaxPaid"], message: "Requires a Connecticut home" });
+    if (o.home !== "US-MN" && (o.mnHomesteadRefundReceived || o.mnPaidLeaveWithheld !== undefined))
+      ctx.addIssue({ code: "custom", message: "Minnesota refund and withholding entries require a Minnesota home" });
     if (o.nhHomesteadRelief !== undefined && o.home !== "US-NH")
       ctx.addIssue({ code: "custom", path: ["nhHomesteadRelief"], message: "Requires a New Hampshire home" });
     if (
@@ -138,6 +154,8 @@ export const scenarioSchema = z
         message: "renter has no direct owner bill",
       });
     }
+    if (s.tenure === "renter" && s.homeOverrides?.mnHomesteadRefundReceived)
+      ctx.addIssue({ code: "custom", message: "Minnesota homeowner refund requires owner tenure" });
     if (s.tenure === "renter" && s.household.annualMortgageInterest !== undefined) {
       ctx.addIssue({
         code: "custom",

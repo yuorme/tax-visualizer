@@ -9449,7 +9449,7 @@ incomeTax:
     programs:
       # Form 1 uses the resident table, then rounds the computation worksheet to whole dollars.
       - id: wi-schedule-single
-        program: md-single-schedule-v1
+        program: wi-form-one-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -9492,7 +9492,7 @@ incomeTax:
                   value: 0.053
                   unit: fraction
                   evidence: *a45
-                base-tax: {"status":"available","value":2149.81,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+                worksheet-subtraction: {status: available, value: 603.54, unit: USD/year, evidence: *a45}
             - fields:
                 from:
                   status: available
@@ -9504,10 +9504,10 @@ incomeTax:
                   value: 0.0765
                   unit: fraction
                   evidence: *a45
-                base-tax: {"status":"available","value":17030.62,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+                worksheet-subtraction: {status: available, value: 8422.46, unit: USD/year, evidence: *a45}
           tax-table-rule: Use the Form 1 line 12 table below $100,000 and the computation worksheet at and above $100,000.
       - id: wi-schedule-head-of-household
-        program: md-single-schedule-v1
+        program: wi-form-one-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -9550,7 +9550,7 @@ incomeTax:
                   value: 0.053
                   unit: fraction
                   evidence: *a45
-                base-tax: {"status":"available","value":2149.81,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+                worksheet-subtraction: {status: available, value: 603.54, unit: USD/year, evidence: *a45}
             - fields:
                 from:
                   status: available
@@ -9562,10 +9562,10 @@ incomeTax:
                   value: 0.0765
                   unit: fraction
                   evidence: *a45
-                base-tax: {"status":"available","value":17030.62,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+                worksheet-subtraction: {status: available, value: 8422.46, unit: USD/year, evidence: *a45}
           tax-table-rule: Use the Form 1 line 12 table below $100,000 and the computation worksheet at and above $100,000.
       - id: wi-schedule-married-filing-jointly
-        program: md-single-schedule-v1
+        program: wi-form-one-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -9608,7 +9608,7 @@ incomeTax:
                   value: 0.053
                   unit: fraction
                   evidence: *a45
-                base-tax: {"status":"available","value":2866.09,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+                worksheet-subtraction: {status: available, value: 804.69, unit: USD/year, evidence: *a45}
             - fields:
                 from:
                   status: available
@@ -9620,10 +9620,10 @@ incomeTax:
                   value: 0.0765
                   unit: fraction
                   evidence: *a45
-                base-tax: {"status":"available","value":22707.695,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+                worksheet-subtraction: {status: available, value: 11230, unit: USD/year, evidence: *a45}
           tax-table-rule: Use the Form 1 line 12 table below $100,000 and the computation worksheet at and above $100,000.
       - id: wi-schedule-married-filing-separately
-        program: md-single-schedule-v1
+        program: wi-form-one-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -9672,7 +9672,7 @@ incomeTax:
                   value: 0.053
                   unit: fraction
                   evidence: *a46
-                base-tax: {"status":"available","value":1433,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+                worksheet-subtraction: {status: available, value: 402.39, unit: USD/year, evidence: *a46}
             - fields:
                 from:
                   status: available
@@ -9684,7 +9684,7 @@ incomeTax:
                   value: 0.0765
                   unit: fraction
                   evidence: *a46
-                base-tax: {"status":"available","value":11354.07,"unit":"USD/year","evidence":{"sources":["p4-mw-wi-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Convert Form 1's printed multiplication and subtraction amounts to an equivalent base at the bracket start."}}
+                worksheet-subtraction: {status: available, value: 5615.16, unit: USD/year, evidence: *a46}
           tax-table-rule: Use the Form 1 line 12 table below $100,000 and the computation worksheet at and above $100,000.
   credits:
     status: available

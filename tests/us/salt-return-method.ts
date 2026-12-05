@@ -132,6 +132,17 @@ export function residentScheduleTax(
             ? printedTable(p["tax-table-rows"], income, "tax")
             : Math.round(ordinary()),
         ];
+      case "wi-form-one-schedule-v1": {
+        if (income < amount(p["table-below"])) return [printedTable(p["tax-table-rows"], income, "tax")];
+        const row = rows(p.brackets).findLast(row => amount(row.from) <= income);
+        assert.ok(row);
+        return [
+          Math.round(
+            (income * Math.round(rate(row.rate) * 10000) - Math.round(amount(row["worksheet-subtraction"]) * 10000)) /
+              10000,
+          ),
+        ];
+      }
       case "md-single-schedule-v1":
       case "sc-two-bracket-wage-tax-v1":
       case "wv-full-schedule-v1":

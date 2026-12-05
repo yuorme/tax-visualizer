@@ -142,3 +142,72 @@ mn-renter-credit:
       vintage: "2026"
       basis: published
       estimated: false
+mn-homeowner-refund:
+  # Pages 14–23 of the 2025 M1PR booklet. Each income band starts at the previous upper bound.
+  table-tax-width: {status: available, value: 25, unit: USD/year, evidence: &m1prTable {sources: [p414-mn-m1pr-payable-2026], vintage: "2025", basis: published, estimated: false}}
+  table-income-upper-bounds:
+    - {status: available, value: 2190, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 4360, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 6600, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 8810, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 10990, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 13180, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 15380, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 17560, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 19780, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 21970, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 24150, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 26360, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 28570, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 30770, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 32960, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 35170, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 37370, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 39570, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 41750, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 43950, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 46140, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 48340, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 50530, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 52720, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 54920, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 57120, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 59320, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 61500, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 63700, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 65890, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 68090, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 70280, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 72480, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 74680, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 76880, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 79080, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 81270, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 83470, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 85660, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 87860, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 90060, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 92250, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 94450, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 96650, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 98850, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 101050, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 103240, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 105440, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 107640, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 109840, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 112030, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 114220, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 116420, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 118620, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 120820, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 123020, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 125220, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 127420, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 129630, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 131840, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 134500, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 137160, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 138940, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 140710, unit: USD/year, evidence: *m1prTable}
+    - {status: available, value: 142490, unit: USD/year, evidence: *m1prTable}

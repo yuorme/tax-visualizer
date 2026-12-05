@@ -292,6 +292,7 @@ function estimatedPayment(
           filingUnit: first.filingUnit,
           workers: first.workers,
           federal: inputs.federalData,
+          mnPaidLeaveWithheld: inputs.jurisdictionInputs.mnPaidLeaveWithheld,
           jurisdiction: { ...first.data, employeePayroll: { ...set, programs } },
         });
         for (const line of lines) {
