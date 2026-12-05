@@ -14,11 +14,13 @@ function fixture(t: TestContext) {
     writeFileSync(path, contents);
     return path;
   };
-  const reset = Math.floor(Date.now() / 1000) + 300;
-  const claude = (used: number, resets_at = reset) =>
+  const now = Math.floor(Date.now() / 1000);
+  const reset = now + 300;
+  const claude = (used: number, resets_at = reset, updated = now) =>
     write(
       ".claude/rate-limits.json",
       JSON.stringify({
+        updated,
         five_hour: { used_percentage: used, resets_at },
         seven_day: { used_percentage: 90, resets_at: reset },
       }),
@@ -31,7 +33,16 @@ function fixture(t: TestContext) {
       encoding: "utf8",
       timeout: 5000,
     }).trim();
-  return { home, write, reset, claude, run, env };
+  return { home, write, now, reset, claude, run, env };
+}
+
+function assertGuardWarning(output: string, reason: RegExp) {
+  const { hookSpecificOutput: decision } = JSON.parse(output);
+  assert.equal(decision.hookEventName, "PreToolUse");
+  assert.equal(decision.permissionDecision, undefined);
+  assert.match(decision.additionalContext, /Warning: Claude five-hour usage is unknown/);
+  assert.match(decision.additionalContext, reason);
+  assert.match(decision.additionalContext, /Ask the user for current Claude usage/);
 }
 
 test("limits selects the last weekly window from the rollout with the newest mtime", t => {
@@ -56,10 +67,8 @@ test("limits selects the last weekly window from the rollout with the newest mti
   );
   f.claude(100, 100);
   const state = JSON.parse(f.run("limits", ["--json"]));
-  assert.deepEqual(state.claude, {
-    five_hour: { used_percentage: 0, resets_at: 100 },
-    seven_day: { used_percentage: 90, resets_at: f.reset },
-  });
+  assert.deepEqual(state.claude.five_hour, { used_percentage: 0, resets_at: 100 });
+  assert.deepEqual(state.claude.seven_day, { used_percentage: 90, resets_at: f.reset });
   assert.deepEqual(state.codex, {
     weekly: { used_percentage: 19, resets_at: f.reset },
     models: { sol: "gpt-6.10-sol", astra: "gpt-6.1-astra" },
@@ -74,23 +83,60 @@ test("missing or unreadable usage is unknown and leaves tools available", t => {
   const agent = JSON.stringify({ tool_name: "Agent" });
   for (const corrupt of [false, true]) {
     if (corrupt) f.write(".claude/rate-limits.json", "{");
-    assert.match(f.run("limits"), /Claude five-hour: unknown\nClaude seven-day: unknown\nCodex weekly: unknown/);
+    const state = JSON.parse(f.run("limits", ["--json"])).claude;
+    assert.equal(state.five_hour, null);
+    assert.equal(state.seven_day, null);
+    assert.match(f.run("limits"), /Claude five-hour: unknown \(rate-limits\.json is missing or unreadable\)/);
     assert.match(f.run("wait-limits"), /unknown/);
-    assert.equal(f.run("usage-guard", [], agent), "");
+    assertGuardWarning(f.run("usage-guard", [], agent), /missing or unreadable/);
   }
 });
 
-test("a status file with only seven-day usage reports a reset five-hour window", t => {
+test("fresh seven-day usage does not imply known five-hour usage", t => {
   const f = fixture(t);
   const sevenDay = { used_percentage: 90, resets_at: f.reset };
-  f.write(".claude/rate-limits.json", JSON.stringify({ seven_day: sevenDay }));
+  f.write(".claude/rate-limits.json", JSON.stringify({ updated: f.now - 180, seven_day: sevenDay }));
   assert.deepEqual(JSON.parse(f.run("limits", ["--json"])).claude, {
-    five_hour: { used_percentage: 0, resets_at: null },
+    five_hour: null,
     seven_day: sevenDay,
+    updated_age_minutes: 3,
+    unknown_reasons: { five_hour: "five_hour window is missing" },
   });
-  assert.match(f.run("limits"), /^Claude five-hour: 0%\n/);
-  assert.equal(f.run("wait-limits"), "Claude five-hour: 0%");
-  assert.equal(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })), "");
+  const output = f.run("limits");
+  assert.match(output, /^Claude five-hour: unknown \(five_hour window is missing\)\nClaude seven-day: 90%/);
+  assert.match(output, /updated 3 min ago/);
+  assert.equal(f.run("wait-limits"), "Claude five-hour: unknown");
+  assertGuardWarning(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })), /five_hour window is missing/);
+});
+
+test("the status file becomes stale after ten minutes even when a window has reset", t => {
+  const f = fixture(t);
+  const preload = f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`);
+  const nodeArgs = ["--require", preload];
+  f.claude(84, f.reset, f.now - 600);
+  assert.match(f.run("limits", [], "", nodeArgs), /^Claude five-hour: 84%/);
+  f.claude(100, 1, f.now - 600);
+  const fresh = f.run("limits", [], "", nodeArgs);
+  assert.match(fresh, /^Claude five-hour: 0% .*\nClaude seven-day: 90%/);
+  assert.match(fresh, /updated 10 min ago/);
+  f.claude(100, 1, f.now - 601);
+  const stale = f.run("limits", [], "", nodeArgs);
+  assert.match(stale, /^Claude five-hour: unknown \(status file is stale\)\nClaude seven-day: unknown/);
+  assert.match(stale, /updated 10 min ago/);
+  for (const resetsAt of [1, f.reset]) {
+    f.claude(100, resetsAt, f.now - 601);
+    for (const event of [{ tool_name: "Agent" }, { tool_name: "Bash", tool_input: { command: "codex exec" } }]) {
+      assertGuardWarning(f.run("usage-guard", [], JSON.stringify(event), nodeArgs), /status file is stale/);
+    }
+  }
+  const otherBash = JSON.stringify({ tool_name: "Bash", tool_input: { command: "npm run limits" } });
+  assert.equal(f.run("usage-guard", [], otherBash, nodeArgs), "");
+});
+
+test("a valid window still needs a valid update timestamp", t => {
+  const f = fixture(t);
+  f.write(".claude/rate-limits.json", JSON.stringify({ five_hour: { used_percentage: 95, resets_at: f.reset } }));
+  assert.match(f.run("limits"), /^Claude five-hour: unknown \(updated timestamp is missing or invalid\)/);
 });
 
 test("wait exits below the threshold and prints fresh usage at reset plus 60 seconds", t => {

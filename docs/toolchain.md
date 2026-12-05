@@ -24,5 +24,7 @@
 - **zod 4 rejects `Infinity` in `z.number()`.** Bracket limits use `.inf` in YAML, so the schema allows
   `z.literal(Infinity)` explicitly.
 - Python is fine for verification and analysis tooling; the engine stays TypeScript.
+- **Claude usage readings need an interactive Claude Code session open** with the status line enabled. Its status
+  line writes `~/.claude/rate-limits.json`, which `npm run limits` and the usage guard read.
 - Upgrade on a dedicated branch, not mid-feature. Move to the next Node major when it reaches Active LTS (each
   October; from v27 every major becomes LTS).
