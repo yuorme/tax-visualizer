@@ -9,7 +9,6 @@ import {
   claudeLimitsPath,
   claudeProbeInterval,
   claudeWindowKeys,
-  idleClaudeProbeIntervalMs,
   maxClaudeAgeMs,
   minuteMs,
   readClaudeProbeLog,
@@ -117,7 +116,7 @@ function readClaudeLimits() {
     if (unreadable) claude.unknown_reasons[key] = "a Claude probe observation is unreadable";
     else if (probeEnabled && window.rank === Infinity) {
       claude.unknown_reasons[key] =
-        `no Claude probe reading in the last ${idleClaudeProbeIntervalMs / minuteMs} minutes`;
+        `no Claude probe reading for ${key} in the last ${maxClaudeAgeMs / minuteMs} minutes`;
     } else if (window.reason) claude.unknown_reasons[key] = window.reason;
     else claude[key] = window.usage;
   }

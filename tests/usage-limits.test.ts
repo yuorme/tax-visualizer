@@ -208,13 +208,11 @@ setInterval(() => {}, 1000);
   const preload = f.write(
     "short-timeout.cjs",
     `
-    const childProcess = require("node:child_process");
-    const execFile = childProcess.execFile;
-    childProcess.execFile = (file, args, options, callback) => {
-      require("node:assert/strict").equal(options.timeout, 60_000);
-      return execFile(file, args, { ...options, timeout: 500 }, callback);
+    const timeout = AbortSignal.timeout;
+    AbortSignal.timeout = ms => {
+      require("node:assert/strict").equal(ms, 60_000);
+      return timeout(500);
     };
-    require("node:module").syncBuiltinESMExports();
     `,
   );
   const output = f.run("limits", ["--refresh"], "", ["--require", preload]);
@@ -248,7 +246,7 @@ test("probe merge preserves newer windows and does not refresh an unreported win
   f.mockClaude(`console.log(${JSON.stringify(rateLimitEvent({ seven_day: { utilization: 0, resetsAt: reset } }))});`);
   assert.match(
     f.run("limits", ["--refresh"], "", clock),
-    /^Claude five-hour: unknown \(no Claude probe reading in the last 10 minutes\. Claude probe returned only one valid rate-limit window\)\nClaude seven-day: 0%/,
+    /^Claude five-hour: unknown \(no Claude probe reading for five_hour in the last 15 minutes\. Claude probe returned only one valid rate-limit window\)\nClaude seven-day: 0%/,
   );
   assert.deepEqual(f.reading().five_hour, stale);
 });
@@ -569,19 +567,48 @@ test("the usage guard uses a successful probe for the dispatch that started it",
   assert.equal(f.calls().length, 1);
 });
 
+test("concurrent usage guards share a successful probe after a gap", async t => {
+  const f = fixture(t);
+  const window = { utilization: 0.52, resetsAt: f.reset };
+  const result = rateLimitEvent({ five_hour: window, seven_day: window });
+  f.claude(97, f.reset, f.now - 901);
+  f.write(
+    ".claude/rate-limits-probes/1.json",
+    JSON.stringify({ started_at: (f.now - 901) * 1000, reason: "previous probe failed" }),
+  );
+  f.mockClaude(`setTimeout(() => console.log(${JSON.stringify(result)}), 700);`);
+  const run = promisify(execFile);
+  const dispatch = () => {
+    const result = run(process.execPath, [resolve(import.meta.dirname, "../scripts/usage-guard.mjs")], {
+      env: f.env,
+      encoding: "utf8",
+      timeout: 5000,
+    });
+    result.child.stdin?.end(JSON.stringify({ tool_name: "Agent" }));
+    return result;
+  };
+  const results = await Promise.all([dispatch(), dispatch()]);
+  assert.deepEqual(
+    results.map(({ stdout }) => stdout),
+    ["", ""],
+  );
+  assert.equal(f.calls().length, 1);
+});
+
 test("the usage guard times out within five seconds and records why usage is unknown", t => {
   const f = fixture(t);
   const event = JSON.stringify({ tool_name: "Bash", tool_input: { command: "codex exec" } });
   const window = { utilization: 0.97, resetsAt: f.reset };
   f.claude(97, f.reset, f.now - 901);
   f.mockClaude(`
+process.on("SIGTERM", () => {});
 console.log(${JSON.stringify(rateLimitEvent({ five_hour: window, seven_day: window }))});
-setInterval(() => {}, 1000);
+setTimeout(() => {}, 6500);
 `);
   const reason = "Claude probe timed out in the hook";
   assertGuardWarning(
     f.run("usage-guard", [], event),
-    /no Claude probe reading in the last 10 minutes\. Claude probe timed out in the hook/,
+    /no Claude probe reading for five_hour in the last 15 minutes\. Claude probe timed out in the hook/,
   );
   assert.deepEqual(f.probeReadings(), []);
   const probes = join(f.home, ".claude/rate-limits-probes");
@@ -594,21 +621,20 @@ setInterval(() => {}, 1000);
   assert.equal(f.calls().length, 1);
 });
 
-test("the usage guard times out when a probe exits but its child keeps stderr open", t => {
-  let pidFile: string;
-  t.after(() => {
-    if (!existsSync(pidFile)) return;
-    try {
-      process.kill(Number(readFileSync(pidFile, "utf8")), "SIGKILL");
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error;
-    }
-  });
+test("the usage guard logs the signal that actually terminated the probe", t => {
   const f = fixture(t);
-  pidFile = join(f.home, "child-pid");
+  f.mockClaude('process.kill(process.pid, "SIGTERM");');
+  assertGuardWarning(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })), /Claude probe failed/);
+  const outcome = JSON.parse(readFileSync(join(f.home, ".claude/rate-limits-probes/log.jsonl"), "utf8"));
+  assert.equal(outcome.exit, "SIGTERM");
+});
+
+test("the usage guard kills a probe's child even if the probe has exited", async t => {
+  const f = fixture(t);
+  const pidFile = join(f.home, "child-pid");
   f.mockClaude(`
 const { spawn } = require("node:child_process");
-const child = spawn(process.execPath, ["-e", "setTimeout(() => {}, 10_000)"], {
+const child = spawn(process.execPath, ["-e", "process.on('SIGTERM', () => {}); setTimeout(() => {}, 6500)"], {
   stdio: ["ignore", "ignore", "inherit"],
 });
 fs.writeFileSync(${JSON.stringify(pidFile)}, String(child.pid));
@@ -618,7 +644,45 @@ child.unref();
     f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })),
     /Claude probe timed out in the hook/,
   );
+  const pid = Number(readFileSync(pidFile, "utf8"));
+  const alive = () => {
+    try {
+      // On Linux, an orphan might briefly remain as a zombie while its new parent reaps it.
+      if (process.platform === "linux") return !readFileSync(`/proc/${pid}/stat`, "utf8").includes(") Z ");
+      process.kill(pid, 0);
+      return true;
+    } catch (error) {
+      if (!["ESRCH", "ENOENT"].includes((error as NodeJS.ErrnoException).code ?? "")) throw error;
+      return false;
+    }
+  };
+  const deadline = Date.now() + 500;
+  while (alive() && Date.now() < deadline) await sleep(25);
+  assert.equal(alive(), false, "probe child survived the hook timeout");
   assert.equal(f.calls().length, 1);
+});
+
+test("ordinary limits can retry a timed-out hook probe after five seconds", t => {
+  const f = fixture(t);
+  const window = { utilization: 0.52, resetsAt: f.reset };
+  const result = rateLimitEvent({ five_hour: window, seven_day: window });
+  const started = f.now * 1000;
+  const clock = (ms: number) => ["--require", f.write("clock.cjs", `Date.now = () => ${ms};`)];
+  const fasterHook = f.write(
+    "short-hook.cjs",
+    `const timeout = AbortSignal.timeout;
+    AbortSignal.timeout = ms => timeout(ms === 3500 ? 400 : ms);`,
+  );
+  f.mockClaude("setTimeout(() => {}, 6500);");
+  assertGuardWarning(
+    f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" }), [...clock(started), "--require", fasterHook]),
+    /Claude probe timed out in the hook/,
+  );
+  f.mockClaude(`console.log(${JSON.stringify(result)});`);
+  assert.match(f.run("limits", [], "", clock(started + 4999)), /Claude probe timed out in the hook/);
+  assert.equal(f.calls().length, 1);
+  assert.match(f.run("limits", [], "", clock(started + 5000)), /^Claude five-hour: 52%/);
+  assert.equal(f.calls().length, 2);
 });
 
 test("a twelve-minute-old reading stays usable while a due probe fails", t => {

@@ -1,7 +1,12 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { claudeRefreshResult, claudeRefreshState } from "./limits.mjs";
-import { recordClaudeAgents, refreshReservedClaudeLimits, reserveClaudeRefresh } from "./refresh-limits.mjs";
+import {
+  recordClaudeAgents,
+  refreshReservedClaudeLimits,
+  reserveClaudeRefresh,
+  waitForClaudeRefresh,
+} from "./refresh-limits.mjs";
 
 // Read literal shell words only. Quoted operators stay in the word that contains them.
 function shellCommands(input) {
@@ -133,13 +138,16 @@ try {
 
 const agent = event?.tool_name === "Agent";
 if (agent || (event?.tool_name === "Bash" && matchesCodexExec(event.tool_input?.command))) {
+  // Leave time to record the outcome and respond before the five-second hook deadline.
+  const signal = AbortSignal.timeout(3_500);
   let state = claudeRefreshState();
   let refreshReason;
   if (state.dueInMs === 0) {
     const reservation = reserveClaudeRefresh(state.intervalMs);
     if (reservation.claim) {
-      // Leave time to record the outcome and respond before the five-second hook deadline.
-      refreshReason = await refreshReservedClaudeLimits(reservation, AbortSignal.timeout(3_500));
+      refreshReason = await refreshReservedClaudeLimits(reservation, signal);
+    } else if (reservation.pendingClaim) {
+      refreshReason = await waitForClaudeRefresh(reservation.pendingClaim, signal);
     } else {
       refreshReason = reservation.error ?? reservation.reason;
     }
