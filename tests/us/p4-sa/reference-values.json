@@ -1,0 +1,142 @@
+{
+  "DE": {
+    "sources": [
+      "p4-sa-de-law-rates",
+      "p4-sa-de-tax-rates",
+      "p4-sa-fix-de-table",
+      "p4-sa-fix-de-personal-credit",
+      "p4-sa-de-faq",
+      "p4-sa-de-leave",
+      "p4-sa-de-labor",
+      "p4-sa-local-assumptions"
+    ],
+    "topWageRatePercent": 6.6,
+    "schedule": [[0, 0], [2000, 2.2], [5000, 3.9], [10000, 4.8], [20000, 5.2], [25000, 5.55], [60000, 6.6]],
+    "baseAtTableBoundary": 2943.5,
+    "tableBoundaryTax": 2944,
+    "workedExamples": [
+      { "taxableIncome": 12345, "tax": 373 },
+      { "taxableIncome": 27555, "tax": 1144 },
+      { "taxableIncome": 75000, "tax": 3934 },
+      { "taxableIncome": 80106, "tax": 4271 }
+    ],
+    "standardDeductions": {
+      "single": 3250,
+      "head-of-household": 3250,
+      "married-filing-jointly": 6500,
+      "married-filing-separately": 3250
+    },
+    "personalCredit": 110,
+    "additionalCreditAge": 60,
+    "eitcNonrefundablePercent": 20,
+    "eitcRefundablePercent": 4.5,
+    "paidLeave": {
+      "ratesPercent": { "parental": 0.32, "medical": 0.4, "family": 0.08 },
+      "employerTotalPercent": 0.8,
+      "employeeSharePercent": 50,
+      "wageCap": 184500
+    },
+    "wilmingtonEffectivePercentOfGross": 0.0866926049481486,
+    "defaults": {
+      "combinedSalesPercent": 0,
+      "medianOwnerValue": 392600,
+      "aggregateOwnerTaxes": 673193200,
+      "aggregateOwnerValue": 136561101900,
+      "monthlyGrossRent": 1614,
+      "gasolinePerGallon": [0.23]
+    }
+  },
+  "FL": {
+    "sources": ["p4-sa-fl-no-income", "p4-sa-fl-sales", "p4-sa-fl-fuel", "p4-sa-sales-defaults"],
+    "topWageRatePercent": 0,
+    "schedule": [[0, 0]],
+    "defaults": {
+      "combinedSalesPercent": 6.98,
+      "medianOwnerValue": 396700,
+      "aggregateOwnerTaxes": 25941011800,
+      "aggregateOwnerValue": 3318329961100,
+      "monthlyGrossRent": 1866,
+      "gasolinePerGallon": [0.40096]
+    }
+  },
+  "GA": {
+    "sources": [
+      "p4-sa-ga-2026",
+      "p4-sa-ga-deductions",
+      "p4-sa-ga-return",
+      "p414-ga-salt-addback",
+      "p4-sa-fix-ga-child-credit",
+      "p4-sa-fix-ga-age-exclusion",
+      "p4-sa-ga-low-table",
+      "p4-sa-fix-ga-fuel",
+      "p4-sa-ga-suspension"
+    ],
+    "topWageRatePercent": 4.99,
+    "schedule": [[0, 4.99]],
+    "standardDeductions": {
+      "single": 15000,
+      "head-of-household": 15000,
+      "married-filing-jointly": 30000,
+      "married-filing-separately": 15000
+    },
+    "saltCap": {
+      "single": 10000,
+      "head-of-household": 10000,
+      "married-filing-jointly": 10000,
+      "married-filing-separately": 5000
+    },
+    "dependentDeduction": 5000,
+    "wageExclusion": { "minimumAge": 62, "cap": 5000 },
+    "underSixCredit": { "perChild": 250, "ageUnder": 6 },
+    "lowIncomeCredit": [[0, 26], [6000, 20], [8000, 14], [10000, 8], [15000, 5], [20000, 0]],
+    "defaults": {
+      "combinedSalesPercent": 7.49,
+      "medianOwnerValue": 346500,
+      "aggregateOwnerTaxes": 9203243500,
+      "aggregateOwnerValue": 1180595045600,
+      "monthlyGrossRent": 1575,
+      "gasolinePerGallon": [0.3405, 0.0075, 0.3405, 0.0075, 0.3405]
+    }
+  },
+  "NC": {
+    "sources": ["p4-sa-nc-rate", "p4-sa-nc-deductions", "p4-sa-nc-child", "p4-sa-nc-fuel", "p4-sa-nc-suspension"],
+    "topWageRatePercent": 3.99,
+    "schedule": [[0, 3.99]],
+    "standardDeductions": {
+      "single": 12750,
+      "head-of-household": 19125,
+      "married-filing-jointly": 25500,
+      "married-filing-separately": 12750
+    },
+    "mortgagePropertyTaxCap": 20000,
+    "childDeduction": {
+      "single": [[0, 3000], [20000, 2500], [30000, 2000], [40000, 1500], [50000, 1000], [60000, 500], [70000, 0]],
+      "head-of-household": [
+        [0, 3000],
+        [30000, 2500],
+        [45000, 2000],
+        [60000, 1500],
+        [75000, 1000],
+        [90000, 500],
+        [105000, 0]
+      ],
+      "married-filing-jointly": [
+        [0, 3000],
+        [40000, 2500],
+        [60000, 2000],
+        [80000, 1500],
+        [100000, 1000],
+        [120000, 500],
+        [140000, 0]
+      ]
+    },
+    "defaults": {
+      "combinedSalesPercent": 7,
+      "medianOwnerValue": 342800,
+      "aggregateOwnerTaxes": 8106726600,
+      "aggregateOwnerValue": 1277507891600,
+      "monthlyGrossRent": 1412,
+      "gasolinePerGallon": [0.4125, 0.0025, 0.4125]
+    }
+  }
+}

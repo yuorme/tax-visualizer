@@ -3691,3 +3691,535 @@ p584-ar-forms:
   vintage: "2026"
   retrievedOn: "2026-12-04"
   publicationStatus: final
+p4-sa-acs-housing:
+  label: ACS 2025 one-year housing totals, median values and gross rent
+  publisher: US Census Bureau
+  url: https://www.census.gov/programs-surveys/acs/data/summary-file.2025.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-census-counties:
+  label: census-counties
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-census-places:
+  label: census-places
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-collection-assumptions:
+  label: P4-SA authorized collection assumptions
+  publisher: Project collector; orchestrator assumptions
+  url: https://github.com/yuorme/tax-visualizer/issues/417
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-de-faq:
+  label: Personal Income Tax FAQs
+  publisher: Delaware Division of Revenue
+  url: https://revenue.delaware.gov/frequently-asked-questions/personal-income-tax-faqs/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-de-fuel:
+  label: The Delaware Code Online
+  publisher: Delaware General Assembly
+  url: https://delcode.delaware.gov/title30/c051/sc01/index.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-de-labor:
+  label: Delaware Paid Leave
+  publisher: Delaware Department of Labor
+  url: https://labor.delaware.gov/delaware-paid-leave/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-de-law-base:
+  label: The Delaware Code Online
+  publisher: Delaware General Assembly
+  url: https://delcode.delaware.gov/title30/c011/sc02/index.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-de-law-rates:
+  label: The Delaware Code Online
+  publisher: Delaware General Assembly
+  url: https://delcode.delaware.gov/title30/c011/sc01/index.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-de-leave:
+  label: The Delaware Code Online
+  publisher: Delaware General Assembly
+  url: https://delcode.delaware.gov/title19/c037/index.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-de-local-authority:
+  label: The Delaware Code Online
+  publisher: Delaware General Assembly
+  url: https://delcode.delaware.gov/title22/c009/index.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-de-sales:
+  label: Gross Receipts Tax FAQs
+  publisher: Delaware Division of Revenue
+  url: https://revenue.delaware.gov/frequently-asked-questions/gross-receipts-tax-faqs/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-de-tax-rates:
+  label: Tax Rate Changes
+  publisher: Delaware Division of Revenue
+  url: https://revenue.delaware.gov/software-developer/tax-rate-changes/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-drivers:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-eia-fuel:
+  label: eia-fuel
+  publisher: US Energy Information Administration
+  url: https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-de-historic-rules:
+  label: The Delaware Code Online
+  publisher: Delaware General Assembly
+  url: https://delcode.delaware.gov/title30/c018/sc02/index.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-de-land-rules:
+  label: The Delaware Code Online
+  publisher: Delaware General Assembly
+  url: https://delcode.delaware.gov/title30/c018/sc01/index.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-de-personal-credit:
+  label: The Delaware Code Online
+  publisher: Delaware General Assembly
+  url: https://delcode.delaware.gov/title30/c011/sc02/#1110
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-de-table:
+  label: TY09_DirLetr_Res.pmd
+  publisher: Delaware Division of Revenue
+  url: https://revenuefiles.delaware.gov/2025/TY25_taxtable.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-de-wilmington:
+  label: Budget Presentation Final.pptx
+  publisher: City of Wilmington Council
+  url: https://www.wilmingtoncitycouncil.com/wp-content/uploads/2026/10/Budget-Town-Hall-Final-PP.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-fl-housing:
+  label: NAL REAL PROPERTY EXEMPTION CODES FOR THE 2026 ROLL SUBMITTAL Florida Department of Revenue
+  publisher: Florida Department of Revenue
+  url: https://floridarevenue.com/property/Documents/2026NALexempt.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-fl-senior:
+  label: Two Additional Homestead Exemptions for Persons 65 and Older
+  publisher: Florida Department of Revenue
+  url: https://floridarevenue.com/property/Documents/AdditionalHomesteadExemptions.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-2026-donation-rules:
+  label: Rules and Regulations of the State of Georgia
+  publisher: Georgia Secretary of State
+  url: https://rules.sos.ga.gov/Download_pdf.aspx/?dept=Departments&pdf=Department+560+RULES+OF+DEPARTMENT+OF+REVENUE&st=GASOS&year=2026
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-adoption:
+  label: Adoption of a Foster Child Credit 2021
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/adoption-foster-child-credit-2021
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-adoption-pre2021:
+  label: Adoption of a Foster Child Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/adoption-foster-child-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-age-exclusion:
+  label: Retirement Income Exclusion
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/retirement-income-exclusion
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-care:
+  label: Child and Dependent Care Expense Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/child-and-dependent-care-expense-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-caregiving:
+  label: Qualified Caregiving Expense Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/qualified-caregiving-expense-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-child-credit:
+  label: Qualifying Child Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/qualifying-child-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-credit-inventory:
+  label: Tax Credits
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/taxes/tax-credits
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-disabled-home:
+  label: Disabled Person Home Purchase or Retrofit Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/disabled-person-home-purchase-or-retrofit-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-fuel:
+  label: MFT-2026-02 Suspension of Georgia Motor Fuel Taxes
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/mft-2026-02-suspension-georgia-motor-fuel-taxes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-guard:
+  label: Georgia National Guard/Air National Guard Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/georgia-national-guardair-national-guard-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-historic:
+  label: Historic Rehabilitation Credit for Historic Homes 2023 and 2024
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/historic-rehabilitation-credit-historic-homes-2023-and-2024
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-household-credit-rules:
+  label: Georgia household credit rules560-7-8-.44,.47,.56,.57,.60
+  publisher: Georgia Secretary of State
+  url: https://rules.sos.ga.gov/gac/560-7-8
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-land:
+  label: Land Conservation Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/land-conservation-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-personal-credits:
+  label: 2025 IT-511 Individual Income Tax Instructions
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-qed:
+  label: Qualified Education Donation Tax Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/qualified-education-donation-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-qee:
+  label: Qualified Education Expense Tax Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/qualified-education-expense-tax-credit-0
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-qee-2026:
+  label: QUALIFIED EDUCATION EXPENSE TAX CREDIT
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/document/document/2026-qualified-education-expense-tax-credit-cap-status-1-22-2026pdf/download
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-qfcd:
+  label: Qualified Foster Child Donation Credit Information
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/qualified-foster-child-donation-credit-information
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-qled:
+  label: Qualified Law Enforcement Donation Tax Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/qualified-law-enforcement-donation-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-rho:
+  label: Qualified Rural Hospital Organization Expense Tax Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/qualified-rural-hospital-organization-expense-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-rural:
+  label: Rural Health Care Professional Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/rural-health-care-professional-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-ga-teacher:
+  label: Teacher Recruitment and Retention Program Tax Credit
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/teacher-recruitment-and-retention-program-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-nc-care-repeal:
+  label: G.S. 105-151.11
+  publisher: North Carolina General Assembly
+  url: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-151.11.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-nc-historic:
+  label: G.S. 105-129.106
+  publisher: North Carolina General Assembly
+  url: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-129.106.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-nc-historic-general:
+  label: G.S. 105-129.108
+  publisher: North Carolina General Assembly
+  url: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-129.108.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-nc-housing-relief:
+  label: Form AV-9 2026 Application for Property Tax Relief
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/2026-av-9-securedpdf/open
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fl-fuel:
+  label: Florida ​Fuel Tax​​​​​
+  publisher: Florida Department of Revenue
+  url: https://floridarevenue.com/taxes/taxesfees/Pages/fuel.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fl-no-income:
+  label: Florida Department of Revenue, Tax Information for New Residents, Page 1
+  publisher: Florida Department of Revenue
+  url: https://floridarevenue.com/Forms_library/current/brochure/gt800025.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fl-sales:
+  label: Florida ​​Sales and Use Tax
+  publisher: Florida Department of Revenue
+  url: https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fl-ui:
+  label: Reemployment Tax Rate Information
+  publisher: Florida Department of Revenue
+  url: https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-ga-2026:
+  label: Gov. Kemp Signs Legislation Lowering Taxes and Supporting Economic Growth
+  publisher: Georgia Governor
+  url: https://gov.georgia.gov/press-releases/2026-05-11/gov-kemp-signs-legislation-lowering-taxes-and-supporting-economic-growth
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-ga-deductions:
+  label: Employees' Retirement System of Georgia
+  publisher: Employees Retirement System of Georgia
+  url: https://www.ers.ga.gov/post/retirees-georgia-income-tax-rate-changes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-ga-low-table:
+  label: 2024 Georgia Individual Income Tax Forms and Instructions
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/document/document/2024-it-511-individual-income-tax-booklet/download
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-ga-return:
+  label: 2025 IT-511 Individual Income Tax Instructions
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-ga-sales:
+  label: GEORGIA SALES AND USE TAX RATE CHART
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/document/document/general-rate-chart-effective-january-1-2026-through-march-31-2026/download
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-ga-spring-fuel:
+  label: June Net Tax Revenues Down 6.8% Due to Fuel Tax Suspension
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/press-releases/2026-07-08/june-net-tax-revenues-down-68-due-fuel-tax-suspension
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-ga-suspension:
+  label: 2026 Suspension of Georgia Motor Fuel Taxes - FAQs
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/2026-suspension-georgia-motor-fuel-taxes-faqs
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-irs-cells:
+  label: Instructions for Schedule A (Form 1040) (2025)
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040sca
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-local-assumptions:
+  label: Authorized P4-SA collection assumptions and independently worked local benchmark
+  publisher: Project collector; assumptions authorized by orchestrator
+  url: https://github.com/yuorme/tax-visualizer/issues/417
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-leave:
+  label: Family and Medical Leave Insurance Frequently Asked Contribution  Questions
+  publisher: Maryland Department of Labor
+  url: https://paidleave.maryland.gov/files/famli-faqs-contributions-april-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-nc-child:
+  label: North Carolina Child Deduction
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/north-carolina-child-deduction
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-nc-deductions:
+  label: North Carolina Standard Deduction or North Carolina Itemized Deductions
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/north-carolina-standard-deduction-or-north-carolina-itemized-deductions
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-nc-estimates:
+  label: 2026 Individual Income Tax Estimator Worksheet
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/taxes-forms/individual-income-tax/estimated-income-tax/2026-individual-income-tax-estimator-worksheet
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-nc-fuel:
+  label: Motor Fuels and Alternative Fuels Tax Rates Announcements
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/taxes-forms/motor-fuels-tax/motor-fuels-tax-rates/motor-fuels-and-alternative-fuels-tax-rates-announcements
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-nc-rate:
+  label: Tax Rate Schedules
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-nc-sales:
+  label: Current Sales and Use Tax Rates
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/current-sales-and-use-tax-rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-nc-suspension:
+  label: "Important Notice: Temporary Suspension of Motor Fuel Excise Tax and Dyed Diesel Enforcement"
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/taxes-forms/motor-fuels-tax/important-notices-and-frequently-asked-questions-about-motor-fuels-tax/important-notice-temporary-suspension-motor-fuel-excise-tax-and-dyed-diesel-enforcement
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-sales-defaults:
+  label: State and Local Sales Tax Rates, 2026
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/sales-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-vm2:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-vm4:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p414-ga-salt-addback:
+  label: Georgia Code 48-7-27 (effective January 1, 2025), subsection (b)(3) SALT add-back
+  publisher: Georgia General Assembly
+  url: https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t48-ch7-8-(v37)-2024-pdf.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p6c-sa-ga-itemizer-law:
+  label: Georgia signed SB 56 §2-5, eligible itemizer credit (O.C.G.A. §48-7-27.1)
+  publisher: State of Georgia
+  url: https://gov.georgia.gov/document/2023-signed-legislation/sb-56/download
+  vintage: "2023"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p586-ga-hb-463:
+  label: Georgia signed HB 463 §§2-1–2-3 and 5-1, 2026 income tax rate and deductions
+  publisher: State of Georgia
+  url: https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final

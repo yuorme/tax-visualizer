@@ -1,0 +1,30 @@
+Title: Historic Rehabilitation Credit for Historic Homes 2023 and 2024
+URL: https://dor.georgia.gov/historic-rehabilitation-credit-historic-homes-2023-and-2024
+Fetched: 2026-12-02
+SHA-256 of the original: d2faeeeeaa14972fb31e61fd15efc02ba4572805ca975ed17b299a7bd2f492b7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Historic Rehabilitation Credit for Historic Homes 2023 and 2024
+
+On this page find information and instructions for claiming the Historic Rehabilitation Credit for Historic Homes.
+
+- Tax Credit Code: 152
+
+## Summary
+
+Historic Rehabilitation Credit for Historic Homes. A credit is available for tax years 2023 through 2029 for the certified rehabilitation of a historic home. Standards set by the Georgia Department of Community Affairs must be met. Credits for a historic home cannot exceed $100,000 in any 120-month period and the aggregate amount of credits available for 2023 through 2029 is $5,000,000 per calendar year.
+
+## Forms
+
+Form IT-RHC Historic Rehabilitation Credit
+
+Form IT-RHC-AP is completed online using GTC
+
+## Relevant Links
+
+O.C.G.A. § 48-7-29.8
+
+Regulation 560-7-8-.56
+
+Department of Community Affairs

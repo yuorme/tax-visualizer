@@ -1,0 +1,26 @@
+Title: Qualified Caregiving Expense Credit
+URL: https://dor.georgia.gov/qualified-caregiving-expense-credit
+Fetched: 2026-12-02
+SHA-256 of the original: ddde3cac7186ef0db055664901e8013041d388c203e0d249b665e392d7acb976
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Qualified Caregiving Expense Credit
+
+On this page find instructions and information on the Qualified Caregiving Expense Credit.
+
+- Tax Credit Code: 204
+
+## Summary
+
+O.C.G.A. §48-7-29.2 provides a qualified caregiving expense credit equal to 10 percent of the cost of qualified caregiving expenses for a qualifying family member. The credit cannot exceed $150. Qualified services include home health agency services, personal care services, personal care attendant services, homemaker services, adult day care, respite care, or health care equipment and other supplies which have been determined by a physician to be medically necessary.
+
+Services must be obtained from an organization or individual not related to the taxpayer or the qualifying family member. The qualifying family member must be at least age 62 or been determined disabled by the Social Security Administration. A qualifying family member includes the taxpayer or an individual who is related to the taxpayer by blood, marriage or adoption. Qualified caregiving expenses do not include expenses that were subtracted to arrive at Georgia net taxable income or for which amounts were excluded from Georgia net taxable income.
+
+There is no carryover or carry-back available. The credit cannot exceed the taxpayer’s income tax liability.
+
+## Relevant Links
+
+O.C.G.A. § 48-7-29.2
+
+Revenue Regulation 560-7-8-.43
