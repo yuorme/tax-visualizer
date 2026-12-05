@@ -2,7 +2,8 @@
   "commit": "efff0289f6e0ef995427ae7349f2783f4ba0cbca",
   "jurisdictions": [
     "IA",
-    "IN"
+    "IN",
+    "ND"
   ],
   "files": [
     {
@@ -12,6 +13,10 @@
     {
       "path": "data/us/2026/midwest/IN.yaml",
       "sha256": "1a3522a1bdf3968bfd91b3d5b57d377875a30c94fca75eccd7bb792544f9fada"
+    },
+    {
+      "path": "data/us/2026/midwest/ND.yaml",
+      "sha256": "30837a2b67479cd79682bf7bffce6a624b21732f0cb2283cfbe90358870cac5d"
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",
@@ -142,6 +147,26 @@
       "sha256": "fecbcbc280c855b944b29e40ce0d14b4cfb455284930cf888cd845534e20c26d"
     },
     {
+      "path": "docs/verification/2026/sources/p4-mw-nd-book.txt",
+      "sha256": "86a76aaa1f878f65e17a5b9920c287b90138fa6acec90f160aebbde4c55b0d59"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-nd-estimated.txt",
+      "sha256": "23233c009b4975dad3592f9f977b666ac49df83b631f5849c25f5ebb31ad51a4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-nd-income.txt",
+      "sha256": "19772f41c7fe4ec2bfd3a87e0692eda828dda94e538e5b9226f169a21fe162f1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-nd-local.txt",
+      "sha256": "2b1fd89e011857f6ae4a6cb4e3707c26709fc9e998cac7491cdf60b04ef82abb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-nd-sales.txt",
+      "sha256": "36d385a257996e0290e68160ab6ffc07f77c31774c54f8c908d5a489c213f1d7"
+    },
+    {
       "path": "docs/verification/2026/sources/p4-mw-place-2025.txt",
       "sha256": "fdbe7a3576ed38949206df02cfbf0e3865dfa2ceaf0259f600d6593e6b2479e0"
     },
@@ -184,6 +209,14 @@
     {
       "path": "docs/verification/2026/sources/p4-mw-r1-in-credits.txt",
       "sha256": "477548479e878b1d6d08ee0155e1e4548eea63111b40a11c903237ada772843d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-nd-credit-law.txt",
+      "sha256": "bc418a4946051547bec67615745b9bd7d639bb6321684d24272e6fb3a69e2f01"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-nd-personal-law.txt",
+      "sha256": "7670923b71d35bef146acbb9641104dfde7d7e86b99f06c212e1d618d7ce53d1"
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-sales-2026.txt",
@@ -232,6 +265,18 @@
     {
       "path": "tests/us/p4-mw/inputs/IN-local-income.json",
       "sha256": "1af796cefca56f9cf682c9a78649df16e92db4f47a854a9ab851271225c68f34"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/ND-driving.json",
+      "sha256": "17c70e8fb9f0c2b03ab67b67494f5896e877fec8075c92293a1afff27326de22"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/ND-housing.json",
+      "sha256": "ac4ee143489286d0d14fd7220774fc0e34fe3d8505aca70b3542a1219c50e1c4"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/ND-irs-spending.json",
+      "sha256": "9b61da481baac164efbf4243b18a2faf1c05f789ef1aeabe981471449aac3952"
     }
   ]
 }
