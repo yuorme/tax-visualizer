@@ -635,7 +635,7 @@ housingCredits:
   status: available
   programs:
     - id: nd-income-return-housing-credit
-      program: verified-zero
+      program: nd-homestead-and-renter-relief
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -647,19 +647,13 @@ housingCredits:
         - married-filing-separately
       evidence: &a8
         sources:
-          - p4-mw-nd-book
-        vintage: "2025"
-        basis: carry-forward
-        estimated: true
-        derivation: No generic housing credit on the wage income return. Primary-residence credit is a property-bill
-          program, already-relieved bills must not receive it again; individualized property relief outside
-          launch supported credit rules.
+          - p414-nd-homestead
+          - p414-nd-primary-residence
+        vintage: "2026"
+        basis: published
+        estimated: false
       params:
-        amount:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: *a8
+        refundable: true
 localIncome:
   status: available
   countyEffectivePercentOfGross:

@@ -1,4 +1,4 @@
-# Property-bill and renter refund inventory. Form ND-1 has no separate housing credit.
+# Separate property-bill relief and renter refund. Form ND-1 has no housing credit.
 nd-income-return-housing-credit:
   primary-residence-maximum:
     status: available

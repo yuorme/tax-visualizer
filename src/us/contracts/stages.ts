@@ -46,6 +46,7 @@ export interface SharedHouseholdQuantities {
 
 export interface JurisdictionInputs {
   ctVehiclePropertyTaxPaid?: NonNullable<UsScenario["homeOverrides"]>["ctVehiclePropertyTaxPaid"];
+  ndPropertyRelief?: NonNullable<UsScenario["homeOverrides"]>["ndPropertyRelief"];
   nhHomesteadRelief?: NonNullable<UsScenario["homeOverrides"]>["nhHomesteadRelief"];
   combinedSalesPercent: ResolvedInput<"percent">;
   countyEffectivePercentOfGross: ResolvedInput<"percent">;

@@ -14,6 +14,7 @@ import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./de
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
+import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
@@ -116,7 +117,11 @@ function calculateBar(
   const eligibleGeneralSalesTax = salesDeduction(sales, data.year, actual);
   const inputs = { ...resolved, eligibleGeneralSalesTax };
   const local = lines.filter(line => line.category === "local-income");
-  const localGaps = local.flatMap(line => (line.status === "missing" ? [{ path: line.id, reason: line.reason }] : []));
+  // Iowa's default school and EMS lines are priced for each candidate once line 18 is known.
+  const iaProgram = iowaResidentProgram(data);
+  const localGaps = iaProgram
+    ? []
+    : local.flatMap(line => (line.status === "missing" ? [{ path: line.id, reason: line.reason }] : []));
   const workers = quantities.workers;
   const stateEvidence = programEvidence([...Object.values(data.incomeTax), data.housingCredits]);
   let incomeTax: Covered<ScoredElection>;
@@ -151,6 +156,21 @@ function calculateBar(
   }
   if (incomeTax.status === "complete") {
     const best = incomeTax.value;
+    const surtax = best.iowaLocalTax;
+    if (surtax && iaProgram) {
+      for (const [index, line] of lines.entries()) {
+        if ((line.id === "city-income" || line.id === "county-income") && line.status === "missing")
+          lines[index] = {
+            kind: "tax",
+            id: line.id,
+            category: "local-income",
+            jurisdiction,
+            status: "estimated",
+            amount: surtax[line.id],
+            evidence: [iaProgram.evidence],
+          };
+      }
+    }
     const federalEvidence = programEvidence([federalData.incomeTax]);
     const salesEstimated =
       eligibleGeneralSalesTax.status === "available" && eligibleGeneralSalesTax.origin === "Default";

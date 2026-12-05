@@ -1,0 +1,80 @@
+{
+  "pension": [
+    { "ages": [54], "wages": [50000], "pensions": [10000], "agi": 60000, "excluded": 0, "state": 1628 },
+    { "ages": [55], "wages": [50000], "pensions": [10000], "agi": 60000, "excluded": 10000, "state": 1248 },
+    {
+      "ages": [54, 55],
+      "wages": [30000, 30000],
+      "pensions": [6000, 10000],
+      "agi": 76000,
+      "excluded": 10000,
+      "state": 1204
+    }
+  ],
+  "surtax": [
+    { "wages": 9000, "children": 0, "line18": 0, "city": 0, "county": 0 },
+    { "wages": 75000, "children": 0, "line18": 2198, "city": 72.361506515435, "county": 0.43017156380630234 },
+    { "wages": 20000, "children": 1, "line18": 68, "city": 2.21179093172002, "county": 0.008124723820840438 },
+    { "wages": 18468, "children": 0, "line18": 50, "city": 1.7973315110269403, "county": 0.007806664243649694 }
+  ],
+  "owner": [
+    {
+      "age": 64,
+      "disabled": false,
+      "income": 40000,
+      "value": 10000,
+      "mills": 200,
+      "approved": true,
+      "bill": 1500,
+      "relief": 1500
+    },
+    {
+      "age": 65,
+      "disabled": false,
+      "income": 40000,
+      "value": 10000,
+      "mills": 200,
+      "approved": true,
+      "bill": 4000,
+      "relief": 3400
+    },
+    {
+      "age": 54,
+      "disabled": true,
+      "income": 40001,
+      "value": 10000,
+      "mills": 200,
+      "approved": true,
+      "bill": 4000,
+      "relief": 2500
+    },
+    {
+      "age": 65,
+      "disabled": false,
+      "income": 70000,
+      "value": 8001,
+      "mills": 200,
+      "approved": false,
+      "bill": 4000,
+      "relief": 800.2
+    },
+    {
+      "age": 65,
+      "disabled": false,
+      "income": 70001,
+      "value": 10000,
+      "mills": 200,
+      "approved": false,
+      "bill": 4000,
+      "relief": 0
+    }
+  ],
+  "renter": [
+    { "age": 65, "disabled": false, "income": 35000, "rent": 9600, "refund": 520 },
+    { "age": 64, "disabled": false, "income": 35000, "rent": 9600, "refund": 0 },
+    { "age": 54, "disabled": true, "income": 35000, "rent": 7001, "refund": 5 },
+    { "age": 65, "disabled": false, "income": 35000, "rent": 7000, "refund": 0 },
+    { "age": 65, "disabled": false, "income": 70000, "rent": 20000, "refund": 600 },
+    { "age": 65, "disabled": false, "income": 70001, "rent": 20000, "refund": 0 }
+  ]
+}

@@ -1,8 +1,31 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import type { JurisdictionData } from "../../src/us/data/schema.ts";
 import michiganLevyData from "./p4-mw/inputs/MI-local-income.json" with { type: "json" };
 import references from "./p4-mw/reference-values.json" with { type: "json" };
 import { amount } from "./salt-return-method.ts";
+
+// Rebuild line 19 from the collector's statutory rates and each area's resident count.
+const iowaRates = new Map<string, number>(
+  (
+    JSON.parse(readFileSync(new URL("./p4-mw/inputs/IA-local-income.json.fixture", import.meta.url), "utf8"))
+      .levies as { id: string; calculation: { brackets: { rateFraction: number }[] } }[]
+  ).map(l => [l.id, Math.round(l.calculation.brackets[0].rateFraction * 100)]),
+);
+export function iowaFiledSurtax(data: JurisdictionData, line18: number) {
+  const local = data.localIncome;
+  assert.ok(local.status === "available" && local.population);
+  return (
+    local.population.areas.reduce((sum, area) => {
+      const percent = area.levies.reduce((rate, levy) => {
+        const value = iowaRates.get(levy.id);
+        assert.notEqual(value, undefined);
+        return rate + (value ?? 0);
+      }, 0);
+      return sum + amount(area.residents) * Math.round((line18 * percent) / 100);
+    }, 0) / amount(local.population.stateTotal)
+  );
+}
 
 const michiganLevyMethods = new Map(michiganLevyData.levies.map(levy => [levy.id, levy.calculation.kind]));
 
