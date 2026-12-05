@@ -1,6 +1,6 @@
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { totalIncomeWages } from "../../../../wage-arithmetic.ts";
-import { amount, byStatus, CoverageError, makeBase, number } from "../../shared.ts";
+import { amount, byStatus, CoverageError, dependentExemptions, makeBase, number } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
 import { taxPayment } from "./itemized.ts";
 import { virginia } from "./rules.ts";
@@ -28,13 +28,14 @@ function itemizedShares(context: BaseRuleContext, joint: StateTaxBase): number[]
   );
 }
 
-function independent(context: BaseRuleContext, joint: StateTaxBase): readonly StateTaxBase[] {
+function independent(context: BaseRuleContext, joint: StateTaxBase, firstDependents?: number): readonly StateTaxBase[] {
   const { input, program } = context;
   if (input.filingUnit.filingStatus !== "married-filing-jointly")
     throw new CoverageError("filing", "Independent Virginia returns require a federal joint return");
   if (input.federalTaxSubtraction !== 0)
     throw new CoverageError("federalTaxSubtraction", "Virginia has no federal income tax subtraction");
-  if (input.filingUnit.dependents.some(d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible))
+  const dependentCount = dependentExemptions(input, 1);
+  if (dependentCount && firstDependents === undefined)
     throw new CoverageError(
       "virginia.dependentAllocation",
       "The joint claim does not identify which spouse claims each whole dependent exemption on separate Virginia returns",
@@ -49,29 +50,34 @@ function independent(context: BaseRuleContext, joint: StateTaxBase): readonly St
       : adults.map(() => byStatus(program.params, "standard-deduction", filingStatus));
   // P5 validates worker IDs. Reconcile the two line 1 entries to whole-dollar federal AGI.
   const firstWorker = input.workers.find(w => w.workerId === adults[0].id);
-  if (!firstWorker || Math.round(totalIncomeWages(input.workers)) !== joint.adjustedGrossIncome)
+  const federalAgi = Math.round(joint.returnLines.federalAdjustedGrossIncome);
+  if (!firstWorker || Math.round(totalIncomeWages(input.workers)) !== federalAgi)
     throw new CoverageError("workers", "Spouses' accepted wages must account for all Virginia AGI on the joint return");
   const firstIncome = Math.round(firstWorker.federalIncomeWages);
   return adults.map((adult, index) => {
-    const income = index === 0 ? firstIncome : joint.adjustedGrossIncome - firstIncome;
+    const federalIncome = index === 0 ? firstIncome : federalAgi - firstIncome;
+    const ageDeduction = joint.returnLines[`ageDeduction:${adult.id}`] ?? 0;
+    const income = federalIncome - ageDeduction;
+    const dependents = index === 0 ? (firstDependents ?? 0) : dependentCount - (firstDependents ?? 0);
     return {
       ...makeBase(
         input,
         {
           adjustedGrossIncome: income,
           additions: 0,
-          subtractions: 0,
+          subtractions: ageDeduction,
           deduction: deductions[index],
-          exemptions: personal,
+          exemptions: personal * (1 + dependents) + (joint.returnLines[`ageExemption:${adult.id}`] ?? 0),
         },
         {
           independentReturn: 1,
+          claimsAge: joint.returnLines.claimsAge ?? 0,
           familyVirginiaAgi: joint.adjustedGrossIncome,
           filingThreshold: threshold,
           belowFilingThreshold: income < threshold ? 1 : 0,
         },
       ),
-      unitId: `state-unit:${adult.id}`,
+      unitId: `state-unit:${adult.id}${joint.returnLines.claimsAge ? ":age" : ""}${dependentCount ? `:dependents-${dependents}` : ""}`,
       adultIds: [adult.id],
       filingStatus,
     };
@@ -87,8 +93,34 @@ export const virginiaRule: StateBaseRuleWithCandidates = {
     return context.options.filing === "independent-returns" ? independent(context, bases[0]) : bases;
   },
   candidates(context) {
-    const joint = { filing: "federal-unit" as const, bases: virginia(context) };
-    if (context.input.filingUnit.filingStatus !== "married-filing-jointly") return [joint];
-    return [joint, { filing: "independent-returns", bases: independent(context, joint.bases[0]) }];
+    const ordinary = virginia(context);
+    // A household can forgo the age deduction and exemption to elect the low-income or earned income credit.
+    const choices = ordinary[0].returnLines.claimsAge ? [ordinary, virginia(context, false)] : [ordinary];
+    return choices.flatMap(bases => {
+      const joint = { filing: "federal-unit" as const, bases };
+      if (context.input.filingUnit.filingStatus !== "married-filing-jointly") return [joint];
+      try {
+        // Section 58.1-324(C)(5) allows spouses to agree on whole dependent exemptions.
+        // Own and age exemptions stay with their taxpayer. Unit IDs replay the same split in the final pass.
+        const allocations = context.program.params["allocate-whole-dependent-exemptions"]
+          ? Array.from({ length: dependentExemptions(context.input, 1) + 1 }, (_, count) => count)
+          : [undefined];
+        return [
+          joint,
+          ...allocations.map(first => ({
+            filing: "independent-returns" as const,
+            bases: independent(context, bases[0], first),
+          })),
+        ];
+      } catch (error) {
+        if (
+          context.program.params["joint-when-allocation-unknown"] &&
+          error instanceof CoverageError &&
+          (error.path === "virginia.dependentAllocation" || error.path === "virginia.itemizedAllocation")
+        )
+          return [joint];
+        throw error;
+      }
+    });
   },
 };
