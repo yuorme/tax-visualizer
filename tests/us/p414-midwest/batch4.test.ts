@@ -342,6 +342,8 @@ function mnRentThresholdTie(data = year) {
     [20749, 1921],
     [20750, 1920],
     [20751, 1920],
+    [22749, 1786],
+    [22750, 1785],
   ]) {
     const evaluated = result("US-MN", { wages: [wages], entries: { monthlyQualifyingRent: 1250 } }, data);
     assert.equal(evaluated.credit("mn-renter-credit"), expected, "MN renter worksheet threshold tie");
@@ -660,6 +662,9 @@ function mnMarriageTransition(data = year) {
     assert.equal(evaluated.income.stateReturn.bases[0].taxableIncome, taxable);
     assert.equal(evaluated.credit("mn-marriage"), expected, "MN M1MA table to direct formula");
   }
+  const top = result("US-MN", { status: joint, wages: [238189, 125000] }, data);
+  assert.equal(top.income.stateReturn.bases[0].taxableIncome, 337930);
+  assert.equal(top.credit("mn-marriage"), 25, "MN M1MA top direct bracket");
 }
 
 test("MN M1MA moves from the $524 table cell to the $526 direct credit at $125,000 lesser wages", () =>

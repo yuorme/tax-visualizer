@@ -825,7 +825,12 @@ $686.40. Yearly tax is **$15,842.40**. [Form 1 and school credit tables][mw4-wi]
   table row gives $524. At $125,000 each, the $30,600 joint deduction is reduced by $168, leaving
   $219,568 taxable and $14,498 joint tax. The direct schedule rounds the two single taxes on $109,700
   and $109,868 to $6,979 and $6,993, giving a $526 credit. The single schedule supplement carries
-  the brackets and printed base amounts for M1MA lines 12 and 16.
+  the brackets and printed base amounts for M1MA lines 12 and 16. The top direct bracket is probed at
+  $238,189 and $125,000 wages: AGI $363,189, deduction $30,600 − $5,341 = $25,259, joint taxable $337,930.
+  Line 11 is $109,700, tax $6,958.25 + 7.85% × $270 = $6,979. Line 15 is $228,230, tax
+  $14,315.27 + 9.85% × $25,080 = $16,786. Line 17 is $23,789.82, or $23,790. Line 19 is
+  $23,790 − $6,979 − $16,786 = $25 (page 39 single schedule). The renter probe on the second 0.014 row gives
+  $1,786 at $22,749 and $1,785 at $22,750 wages with $1,250 monthly rent.
   [M1MA][mw4-m1ma] · [M1MA example][mw4-m1ma-example] · [M1 instructions p. 39][mw4-m1]
 - M1RENT uses 17% of annual rent. At $36,000 adjusted household income, $14,700 rent gives $2,499
   in rent tax and the table cell of $1,391. $14,706 rent rounds to $2,500 rent tax. The worksheet
