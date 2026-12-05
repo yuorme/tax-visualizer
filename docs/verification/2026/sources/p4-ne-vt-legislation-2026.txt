@@ -1,0 +1,53 @@
+Title: 2026 Legislative Highlights
+URL: https://tax.vermont.gov/tax-law-and-guidance/tax-legislation/2026
+Fetched: 2026-12-02
+SHA-256 of the original: b270db2943bf41803bf5ea80feadb664a0f22dcde5c158da619c0c02bfd5a8f8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Individuals
+- Businesses
+- Property
+- Tax Professionals
+- Municipal Officials
+- Forms and Publications
+- Tax Law and Guidance
+
+- By Tax
+- Highlights of Tax Legislation
+
+- 2026
+- 2025
+- 2024
+- 2023
+- 2022
+- 2021
+
+- H. R. 1 Reconciliation Bill (OBBBA) Conformity
+- Tax Cuts and Jobs Act
+- Formal Rulings
+- Publications and Fact Sheets
+- Rules
+- Statutes
+- Technical Bulletins
+- Compliance Corner
+
+- Data and Statistics
+- Help
+
+myVTax Upgrade December 2026
+
+myVTax will be unavailable Dec. 9, 2026, at 3 p.m. through Dec. 14, 2026, at 7:45 a.m. for a Scheduled Upgrade
+
+The Vermont Department of Taxes is upgrading myVTax, Vermont’s secure, online taxpayer portal. The upgrade includes security enhancements and a more streamlined user experience for taxpayers. Learn more: myVTax Upgrade December 2026.
+
+# 2026 Legislative Highlights
+
+The Department of Taxes has published its annual legislative highlights, summarizing the legislative initiatives that the Department followed closely and which became law this session.
+
+Select the tax type or topic to see more information and available resources pertaining to these important changes.
+
+Download a copy of the report (pdf)
+
+## Legislative Updates by Topic

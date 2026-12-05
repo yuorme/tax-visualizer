@@ -1,0 +1,184 @@
+{
+  "commit": "d6f9e0bbd0a8decc6c670a737664cc1d5de655f5",
+  "jurisdictions": [
+    "VT"
+  ],
+  "files": [
+    {
+      "path": "data/us/2026/northeast/VT.yaml",
+      "sha256": "b1f9f15515affe5f28dec0abf5fa05166c2b80652b90c700dde1b20a1f09de60"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-eia-fuel-2026.txt",
+      "sha256": "b7dd883d05bbbaf107a6bb5e5de7cbfdc852741aa22cc130308626fc2f2036ec"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-county-pop2025.txt",
+      "sha256": "11b93d31ec4eb53d3b8e30831453a6678cc0404ba1355b51dc194602144a4baa"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-vt-care-law.txt",
+      "sha256": "eb4aa981d3cc726f431a581dfbe7a6b21ea8fdc22f1f85400c69ea030b64cd44"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-vt-county-pop.txt",
+      "sha256": "d367799a0b8ed79851907de62af443d71a1fdf473fca5589242d4c95230e278d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-vt-credits-full.txt",
+      "sha256": "ee65184adf75b9194f25817f66420524e633789ef6c6ffb700911c8457ea84d9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-vt-medical.txt",
+      "sha256": "ac6c94d6332a5cffadf05b1c03df988a0257bd6ca439ed83cf115376f33826a3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-vt-renter-awards.txt",
+      "sha256": "a7c8a3608c241f885fbc861c30e3ae9eb40688481239388d0eb1b1d0bf332649"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-vt-renter-limits.txt",
+      "sha256": "94da38daf694a5ac77b8b30aebfff57c4328b84ff59ac28c86ac4d7a9f96a798"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-vt-veteran-law.txt",
+      "sha256": "091a983251f0e38650f991e01bad1c7a975ec0044bbd5946152fe80b390b1009"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-sales-2026.txt",
+      "sha256": "0919c47517dcd74f5237fa386d478edb41338a402855968f094a6b8a2f2b52f9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-acs-2025.txt",
+      "sha256": "044057089f268b51c3c9e1ba465c636f95f947c987ac4ac098e9df13968ef6d5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-ccc-guide.txt",
+      "sha256": "0b4c341637ad2c82d959ea7c3dc926b397bf3e2ce8f2f5f8bd8cb022776f0e3e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-ccc-pdf.txt",
+      "sha256": "4cfe5471078256000115c0a69bdeb77655c4d3dbdd75bfb54eab2c43548f4fa0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-charity-law.txt",
+      "sha256": "8527544cdc9713bf98e165a84a784d13a3eb4b587dfc49d115ad3dc3933b770e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-child-law.txt",
+      "sha256": "45dcac53b429b5a90e8a42fd6ff3e2603ded65da5e18c68c6e5ebfea75f0c9d3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-credit-instructions-2025.txt",
+      "sha256": "7403dd6d9099994da15538c252bcda413a8f6fff954e275eb6136bb626746b77"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-credits-law.txt",
+      "sha256": "e1feaf60ab9a03b08c513fb257dd096dffb74d11b2c5594e9fe766b2ed9553ce"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-credits.txt",
+      "sha256": "d2b9dead699d092b0f8e816f07b6f6de186748dfa49120ac2fb2925dc575f20a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-eitc-law.txt",
+      "sha256": "a5a901ea99b8a6dfcc3d02643f227eb63166109d096ed736026768c67c077cb3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-estimated-2026.txt",
+      "sha256": "47f1af2e339a053709ba3ec6becf2347dc1dc4af4bdf8808dd3d836df1392079"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-forms.txt",
+      "sha256": "d430dec9907b560361c29a2f71c81ce48b498aa2489812ef255a49e308f5210d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-housing-law.txt",
+      "sha256": "8579ca50b6095d0ea8faf065f60c2e6a1e0405630daac5cc81cce718c3cb91f7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-hud-limits-2026.txt",
+      "sha256": "3ae54a0994e3cd4f81fcbbf46c278b592bd32f9cdace6be8f79a9cf3fed1fc67"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-hud-rents-2026.txt",
+      "sha256": "313008d507e7dc459535b5677f4d83d03dfbb097542af7b782fe8968420062d3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-income-2025.txt",
+      "sha256": "03726d16e3f660475b9fb08ca43448c07638b573de266d8055dff472119efe89"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-income-law.txt",
+      "sha256": "9758d2463e671a56bf1694c37045f4d68f837d156ea82aa088309b4ddedd3c7c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-legislation-2026.txt",
+      "sha256": "e2432d517fa4859291a3fc21f0df0dbd12c3d54bbf68d2be6bcd62e77ba5653f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-legislation-pdf-2026.txt",
+      "sha256": "30faf0eacce6008e697360ec8a8fcb796e084889c0fe2f4dcd560b0673cb99b3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-local-zero.txt",
+      "sha256": "25c7f75b2d41cd08417c498ae779c65c48522fc884587e4f82594cca64169c4d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-payroll.txt",
+      "sha256": "d2708355afc9f0b150a3eaf2fd1243a109a09e6ac7b30ab2acb698ee232bcaba"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-property.txt",
+      "sha256": "d71832a7fcff7c5789fde799aad4b1e7771195ed5033014a6e7a56d7f72eff99"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-rates-2025.txt",
+      "sha256": "c38f55427bf30aeec03e567cfd9fd3718df8e801e72a0bd4df29c96f2c5ebbbc"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-renter-calculator-2025.txt",
+      "sha256": "a7c8a3608c241f885fbc861c30e3ae9eb40688481239388d0eb1b1d0bf332649"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-renter-definitions.txt",
+      "sha256": "25ef5c9fc072ea22f7229f73d2a3dbc8a4593d79e83bf02fd6f2c1eed7121d1d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-renter.txt",
+      "sha256": "3811809eed90429fa3f047eb8c27287666f08875ff6acaa555b8a4168eed4389"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-sales-rate.txt",
+      "sha256": "fdc70b258eabcc8f311e036e36e33b58d0d5ee8bd219e113f507bdbe1e900bc0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-symposium-2026.txt",
+      "sha256": "fff5ef78220ed131d507a47fd8a7a45ac39845e1e9022c966cdb99aa6303f6e4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-vt-withholding-2026.txt",
+      "sha256": "6696906138d985d41c891a049be608591834c36d389b94d7d5309faf411c77a7"
+    },
+    {
+      "path": "tests/us/p4-ne/VT-renter.test.ts",
+      "sha256": "5cc94685f5cc739c56de0065da6ceecd5c65b869c1ed11245ed0263d957d172f"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/VT-driving.json",
+      "sha256": "b011abae786736fdb7131f10557438b2480f8de645bdcdfedd14ae523c449416"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/VT-housing.json",
+      "sha256": "74c342818fcdfede86541df3c0ae06b5f8a48fba44cf7d8aa36a672bd001e0a6"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/VT-irs-spending.json",
+      "sha256": "be54a1d21234bf68c4aca2e68c5ce0f176c95e00c7305f9f401d81206ee70e18"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/VT-local-income.json",
+      "sha256": "5d65fabb03d7981b00736b2497d42507fa837279cbcc5c41f81b0afd6c9f8b60"
+    }
+  ]
+}

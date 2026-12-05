@@ -740,3 +740,248 @@ p414-ri-tax-table-draft:
   url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-10/2026%20RI%20Tax%20Tables_Multi_d.pdf
   retrievedOn: 2026-12-04
   publicationStatus: draft
+p4-ne-fix-vt-care-law:
+  label: "32 V.S.A. § 5828c. Child and dependent care credit"
+  publisher: Vermont Legislature
+  vintage: "2026 law/guidance in force"
+  url: https://legislature.vermont.gov/statutes/section/32/151/05828c
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-vt-county-pop:
+  label: "Census 2025 county population estimates, Vermont rows"
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-vt-credits-full:
+  label: "Vermont individual tax credit inventory including secondary accordion region"
+  publisher: Vermont Department of Taxes
+  vintage: "2026 law/guidance in force"
+  url: https://tax.vermont.gov/individuals/personal-income-tax/tax-credits
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-vt-medical:
+  label: "Vermont Medical Deduction"
+  publisher: Vermont Department of Taxes
+  vintage: "Current rule effective since2019; 2025 worksheet"
+  url: https://tax.vermont.gov/medical-deduction
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-vt-renter-awards:
+  label: "Calculator and Credit Amounts"
+  publisher: Vermont Department of Taxes
+  vintage: "2025 claims filed2026"
+  url: https://tax.vermont.gov/individuals/renter-credit/calculator-and-credit-amounts
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-vt-renter-limits:
+  label: "Income Eligibility Limits"
+  publisher: Vermont Department of Taxes
+  vintage: "2025 claims filed2026"
+  url: https://tax.vermont.gov/individuals/renter-credit/income-eligibility-limits
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-vt-veteran-law:
+  label: "32 V.S.A. § 5830g. Vermont veteran tax credit"
+  publisher: Vermont Legislature
+  vintage: "2026 law/guidance in force"
+  url: https://legislature.vermont.gov/statutes/section/32/151/05830g
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-acs-2025:
+  label: "ACS1 2025 Vermont housing E001"
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-ccc-guide:
+  label: "Child Care Contribution"
+  publisher: Vermont Department of Taxes
+  vintage: "current publication"
+  url: https://tax.vermont.gov/child-care-contribution
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-ccc-pdf:
+  label: "The Vermont Child Care Contribution"
+  publisher: Vermont Department of Taxes
+  vintage: "2024 rule in force"
+  url: https://tax.vermont.gov/sites/tax/files/documents/GB-1326.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-charity-law:
+  label: "32 V.S.A. § 5830c. Tax credits; charitable investments in housing"
+  publisher: Vermont General Assembly
+  vintage: "current publication"
+  url: https://legislature.vermont.gov/statutes/section/32/151/05830c
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-child-law:
+  label: "32 V.S.A. § 5830f. Vermont child tax credit"
+  publisher: Vermont General Assembly
+  vintage: "current statute"
+  url: https://legislature.vermont.gov/statutes/section/32/151/05830f
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-credit-instructions-2025:
+  label: "2025 Schedule IN-112 Instructions"
+  publisher: Vermont Department of Taxes
+  vintage: "2025"
+  url: https://tax.vermont.gov/sites/tax/files/documents/IN-112-Instr-2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-credits-law:
+  label: "32 V.S.A. § 5830e. Retirement income; Social Security income"
+  publisher: Vermont General Assembly
+  vintage: "current publication"
+  url: https://legislature.vermont.gov/statutes/section/32/151/05830e
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-credits:
+  label: "Tax Credits and Adjustments for Individuals"
+  publisher: Vermont Department of Taxes
+  vintage: "current publication"
+  url: https://tax.vermont.gov/individuals/personal-income-tax/tax-credits
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-eitc-law:
+  label: "32 V.S.A. § 5828b. Earned income tax credit"
+  publisher: Vermont General Assembly
+  vintage: "current statute"
+  url: https://legislature.vermont.gov/statutes/section/32/151/05828b
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-estimated-2026:
+  label: "2026 Form IN-114 Instructions"
+  publisher: Vermont Department of Taxes
+  vintage: "2026 preliminary"
+  url: https://tax.vermont.gov/sites/tax/files/documents/IN-114-Instr-2026.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-forms:
+  label: "Personal Income Tax"
+  publisher: Vermont Department of Taxes
+  vintage: "current publication"
+  url: https://tax.vermont.gov/personal-income-tax
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-housing-law:
+  label: "32 V.S.A. § 6066. Computation of property tax credit and renter credit"
+  publisher: Vermont General Assembly
+  vintage: "current statute"
+  url: https://legislature.vermont.gov/statutes/section/32/154/06066
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-hud-limits-2026:
+  label: "HUD FY 2026 Section 8 income limits, Vermont"
+  publisher: U.S. Department of Housing and Urban Development
+  vintage: "FY 2026"
+  url: https://www.huduser.gov/portal/datasets/il/il26/Section8-IncomeLimits-FY26.pdf
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-ne-vt-hud-rents-2026:
+  label: "HUD FY 2026 fair market rents, Vermont"
+  publisher: U.S. Department of Housing and Urban Development
+  vintage: "FY 2026"
+  url: https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY2026_FMR_Schedule.pdf
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-ne-vt-income-2025:
+  label: "2025 Form IN-111 Instructions"
+  publisher: Vermont Department of Taxes
+  vintage: "2025"
+  url: https://tax.vermont.gov/sites/tax/files/documents/IN-111-Instr-2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-income-law:
+  label: "32 V.S.A. § 5822. Tax on income of individuals, trusts, and estates"
+  publisher: Vermont General Assembly
+  vintage: "current statute"
+  url: https://legislature.vermont.gov/statutes/section/32/151/05822
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-legislation-2026:
+  label: "2026 Legislative Highlights"
+  publisher: Vermont Department of Taxes
+  vintage: "current publication"
+  url: https://tax.vermont.gov/tax-law-and-guidance/tax-legislation/2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-legislation-pdf-2026:
+  label: "2026 Legislative Highlights"
+  publisher: Vermont Department of Taxes
+  vintage: "2026"
+  url: https://tax.vermont.gov/sites/tax/files/documents/2026%20Legislative%20Highlights.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-local-zero:
+  label: "Local option taxes: principles and big questions"
+  publisher: Vermont Legislative Joint Fiscal Office
+  vintage: "2025"
+  url: https://legislature.vermont.gov/Documents/2026/Workgroups/Senate%20Finance/Bills/S.104/Drafts%2C%20Amendments%20and%20Legal%20Documents/S.104~Patrick%20Titterton~Principles%20and%20Big%20Questions~4-10-2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-payroll:
+  label: "Child Care Contribution Tax Begins for Vermont Employers and Self-Employed Individuals on July 1, 2024"
+  publisher: Vermont Department of Taxes
+  vintage: "current publication"
+  url: https://tax.vermont.gov/press-release/child-care-contribution-webinars
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-property:
+  label: "Property Tax Credit"
+  publisher: Vermont Department of Taxes
+  vintage: "current publication"
+  url: https://tax.vermont.gov/property/property-tax-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-rates-2025:
+  label: "2025 Vermont Tax Rate Schedules"
+  publisher: Vermont Department of Taxes
+  vintage: "current publication"
+  url: https://tax.vermont.gov/sites/tax/files/documents/TaxRateSched-2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-renter-calculator-2025:
+  label: "Calculator and Credit Amounts"
+  publisher: Vermont Department of Taxes
+  vintage: "current publication"
+  url: https://tax.vermont.gov/individuals/renter-credit/calculator-and-credit-amounts
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-renter-definitions:
+  label: "32 V.S.A. § 6061 — renter income limits and fair market rent"
+  publisher: Vermont General Assembly
+  vintage: "2026 statute"
+  url: https://legislature.vermont.gov/statutes/section/32/154/06061
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-ne-vt-renter:
+  label: "Renter Credit"
+  publisher: Vermont Department of Taxes
+  vintage: "current publication"
+  url: https://tax.vermont.gov/individuals/renter-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-sales-rate:
+  label: "Sales and Use Tax: Getting Started"
+  publisher: Vermont Department of Taxes
+  vintage: "current statutory general rate"
+  url: https://tax.vermont.gov/business/sales-and-use-tax/getting-started
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-symposium-2026:
+  label: "Vermont Department of Taxes 2026 Fall Tax Symposium"
+  publisher: Vermont Department of Taxes
+  vintage: "2026"
+  url: https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-withholding-2026:
+  label: "2026 Income Tax Withholding Instructions, Tables, and Charts"
+  publisher: Vermont Department of Taxes
+  vintage: "current publication"
+  url: https://tax.vermont.gov/sites/tax/files/documents/GB-1210-2026.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
