@@ -278,6 +278,11 @@ test("US 2026: Maryland deductions, exemptions, credits and renters' credit", ()
   assert.deepEqual(bands(renters["income-contribution-bands"], "from", "rate"), reference.renters.contributionBands);
   assert.equal(pilotAmount(renters["minimum-age"]), reference.renters.minimumAge);
   assert.equal(pilotAmount(renters["dependent-age-under"]), reference.renters.dependentAgeUnder);
+  assert.equal(pilotAmount(renters["minimum-rental-months"]), reference.renters.minimumRentalMonths);
+  assert.equal(pilotAmount(renters["eligibility-age-lookback"]), reference.renters.ageLookbackYears);
+  assert.equal(pilotAmount(renters["minimum-credit"]), reference.renters.minimumCredit);
+  const owners = housingProgram("MD", "md-homeowners-credit");
+  assert.equal(pilotAmount(owners["minimum-credit"]), reference.ownersMinimumCredit);
   // Chart 2's published limits follow the supplement's intercept and increment.
   const first = pilotAmount(renters["income-first-person"]);
   const next = pilotAmount(renters["income-additional-person"]);

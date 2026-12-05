@@ -196,8 +196,12 @@
       "contributionBands": [[0, 0], [4000, 2.5], [8000, 5.5]],
       "chart2": [[2, 21150], [3, 26650], [9, 59650]],
       "minimumAge": 60,
-      "dependentAgeUnder": 18
+      "dependentAgeUnder": 18,
+      "minimumRentalMonths": 6,
+      "ageLookbackYears": 1,
+      "minimumCredit": 1
     },
+    "ownersMinimumCredit": 1,
     "famliEmployeeAnnual": 0,
     "defaults": {
       "combinedSalesPercent": 6,
