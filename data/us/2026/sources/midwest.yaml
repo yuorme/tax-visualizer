@@ -831,3 +831,122 @@ p4-mw-r1-mi-sales:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-mo-estimated:
+  label: MO-1040ES - 2026 Declaration of Estimated Tax for Individuals
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/forms/MO-1040ES_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-withholding:
+  label: "12"
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/forms/Withholding%20Formula_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-book:
+  label: Form MO-1040 Book - Individual Income Tax Long Form and Instructions
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-local:
+  label: Individual Income Tax FAQs
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/faq/taxation/individual/general.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-eitc:
+  label: Missouri Working Family Tax Credit FAQs (Section 143.177 RSMo.)
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/faq/taxation/individual/missouri-working-family-tax-credit.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-sales:
+  label: Sales/Use Tax
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/taxation/business/tax-types/sales-use/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-kc:
+  label: Kansas City official earnings-tax explanation
+  publisher: City of Kansas City
+  url: https://www.kcmo.gov/city-hall/departments/finance/earnings-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-stl:
+  label: Earnings Tax Department
+  publisher: City of St. Louis
+  url: https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-working:
+  label: Missouri Working Family Tax Credit FAQs (Section 143.177 RSMo.)
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/faq/taxation/individual/missouri-working-family-tax-credit.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-deferred:
+  label: Miscellaneous Tax Credits
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-property-law:
+  label: Missouri Revisor of Statutes - Revised Statutes of Missouri, RSMo Section 135.030
+  publisher: Missouri Department of Revenue
+  url: https://www.revisor.mo.gov/main/OneSection.aspx?section=135.030
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-changes:
+  label: 2025 Tax Legislative Changes
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/documents/2025-Tax-Legislative-Changes.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-shared-care:
+  label: Shared Care Tax Credit (SCT)
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/sct.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-disabled-access:
+  label: Residential Dwelling Accessibility (DAT) Tax Credit
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/dat.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-surviving-spouse:
+  label: Public Safety Officer Surviving Spouse (SSC) (Section 135.090 )
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/ssc.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-adoption:
+  label: Refundable Adoption Tax Credit ( RAC) (Section 135.325 - Section 135.339 )
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/rac.html
+  vintage: 2025; 2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-food:
+  label: Food Pantry Tax Credit (FPT) (Section 135.647 )
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/fpt.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

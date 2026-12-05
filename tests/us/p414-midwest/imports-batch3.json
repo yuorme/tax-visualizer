@@ -1,12 +1,17 @@
 {
   "commit": "efff0289f6e0ef995427ae7349f2783f4ba0cbca",
   "jurisdictions": [
-    "MI"
+    "MI",
+    "MO"
   ],
   "files": [
     {
       "path": "data/us/2026/midwest/MI.yaml",
       "sha256": "20e8192088738e1dd91a65a9586c87ceaa5b5fb8e87166b0e1ddf6bba6440c02"
+    },
+    {
+      "path": "data/us/2026/midwest/MO.yaml",
+      "sha256": "14fd2784043f673769b663c3a659ed9a2a39a36ec81f0d64c8985ed1e6ad9f34"
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",
@@ -105,12 +110,88 @@
       "sha256": "e78ce3542b6657c9f9aa0470129599fff467d96b797d4254bc1969e41d3e0101"
     },
     {
+      "path": "docs/verification/2026/sources/p4-mw-mo-book.txt",
+      "sha256": "12f1243bc4e251d2ae9e538c29f3ac394207c0ecb29eb6aaab5bfbe760659794"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mo-eitc.txt",
+      "sha256": "b0152e0e3103480a67e11c8def864857bcf4bce9aa82f801f531c9205f5a1acb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mo-estimated.txt",
+      "sha256": "d557a2067d45d1ff05ed19481f6d7e456eb85c23a474237b12725061b7169b1a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mo-kc.txt",
+      "sha256": "816dbeb23ec747978b69c0ce9969acfd63872148d62bf1570eefa746b625ad62"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mo-local.txt",
+      "sha256": "137fa30f1e9d7db1116ed78535321e8733fa9a0c3dbfeee5547fb0c2bb2804b0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mo-sales.txt",
+      "sha256": "8850853e5246bc943affa82842fd03ea1b767f213dd57629d3b10080fc46deff"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mo-stl.txt",
+      "sha256": "fa2058d32225c53f55c8139f134117ecb1cb3fa41606a4536c0c95703c4379cf"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mo-withholding.txt",
+      "sha256": "d75fe825ddc524fc4bb001ea751407dca2c9d032e4e1a4c8700b392d2ca4c438"
+    },
+    {
       "path": "docs/verification/2026/sources/p4-mw-place-2025.txt",
       "sha256": "fdbe7a3576ed38949206df02cfbf0e3865dfa2ceaf0259f600d6593e6b2479e0"
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-r1-mi-sales.txt",
       "sha256": "5b0e25dba42c1017b2e13afafccf568e2fe1337ac686d7664d34f15607c05222"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mo-adoption.txt",
+      "sha256": "261c47066b3d7abd624e2f44200bc269c58ae899cf1e96695c7d96449a8bc9ed"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mo-changes.txt",
+      "sha256": "e4e3f7c66182110b9fc702fe76f2bdbdcfe5aae9b16ee7c3d396a3f6657b82eb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mo-deferred.txt",
+      "sha256": "7b4de8eef85f2b88c418d34e77f7339e0944919a4cddb87e7e83f8d3c470b03a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mo-disabled-access.txt",
+      "sha256": "1f9ab726ba05476ecb1d48569b2a62a6503f49fdf4ea72d2eefa2797a65cf5ab"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mo-food.txt",
+      "sha256": "4b6bd1162562fc0f79b44f83e5c4d9b4c50145601adbbe3cbef8dff6774046b0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mo-inventory.txt",
+      "sha256": "766ef16576a0025277602e19857e32b0a5638d123ff9f62e04fca4fb64a0ce5d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mo-property-law.txt",
+      "sha256": "bfd9747648da24f7e9741daaf06ba0fb2d97caee67052979279d0744ee2add93"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mo-property.txt",
+      "sha256": "73aa466efb00fe63212a6739e5e9879e2cc21083c15b85bba8795fec476dc750"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mo-shared-care.txt",
+      "sha256": "15690558dac4d4af61ddde99d87017dfb6deb78d9a9790f7d835d74d0dfd56fe"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mo-surviving-spouse.txt",
+      "sha256": "6bf15b669132d2b0c34c347743b2b06832d3bfd7e5c078cdbc3ff1e567959d87"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mo-working.txt",
+      "sha256": "7ae06f1daba793dbba693cf1cbb93f67059763142dd2c1cce7f9dc90a317cc10"
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-sales-2026.txt",
@@ -139,6 +220,22 @@
     {
       "path": "tests/us/p4-mw/inputs/MI-local-income.json",
       "sha256": "5700aaee005e143208a838d4b6e2dad84d0b8aef6f43ddb6a69c0d493be4ab0a"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/MO-driving.json",
+      "sha256": "6f7d04a3f82a45e6492eb9572fa9a51efb13879db875197c75cad1623ccc6047"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/MO-housing.json",
+      "sha256": "23df04cc72afb407cb985abf1b2ef01904eda4f508138ca6578e6f1b96df9b96"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/MO-irs-spending.json",
+      "sha256": "8c183da082b6440ca71ee21e81bf87eff06bbfdaab04246b3497ebb7406fca6f"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/MO-local-income.json",
+      "sha256": "dbf0c67ab048dd5e74ee2e2ba1a211a44e4d448480a94bebc9c783557dca80cf"
     }
   ]
 }
