@@ -819,11 +819,20 @@ $686.40. Yearly tax is **$15,842.40**. [Form 1 and school credit tables][mw4-wi]
   The one-child credit starts to decline in whole dollars at $32,685 nonjoint and $38,775 joint.
   The older-only phase-out uses 9%, moving the first rounded reduction to $32,686. The young-child
   credit falls to $1 at $50,909 and $0 at $50,910. Ages 18 and 19 probe the older-child and student
-  rules. An independent M1MA publisher example gives $9 at $47,500 lesser earnings and $164,000
-  joint taxable income. [M1CWFC][mw4-m1cwfc] · [M1MA example][mw4-m1ma-example]
+  rules. [M1CWFC][mw4-m1cwfc]
+- An M1MA publisher example gives $9 at $47,500 lesser earnings and $164,000 joint taxable income.
+  At $124,999 lesser wages and $125,000 higher wages, joint taxable is $219,567 and the last M1MA
+  table row gives $524. At $125,000 each, the $30,600 joint deduction is reduced by $168, leaving
+  $219,568 taxable and $14,498 joint tax. The direct schedule rounds the two single taxes on $109,700
+  and $109,868 to $6,979 and $6,993, giving a $526 credit. The single schedule supplement carries
+  the brackets and printed base amounts for M1MA lines 12 and 16.
+  [M1MA][mw4-m1ma] · [M1MA example][mw4-m1ma-example] · [M1 instructions p. 39][mw4-m1]
 - M1RENT uses 17% of annual rent. At $36,000 adjusted household income, $14,700 rent gives $2,499
   in rent tax and the table cell of $1,391. $14,706 rent rounds to $2,500 rent tax. The worksheet
   subtracts $648 and applies 75%, yielding $1,389. $14,712 gives $2,501 and a $1,390 award.
+  At $20,750 wages and $1,250 monthly rent, 17% of $15,000 gives $2,550. Step 4 uses the exact
+  0.014 factor to round $290.50 to $291. After the threshold and 15% copay, the credit rounds to
+  $1,920. The seven worksheet threshold entries with conversion artifacts now use the printed decimals.
   At high rent, $74,809 gives $1,250 and $74,810 gives $690. The final band gives $270 through
   $79,329, then $0. The statute allows dependent subtractions for the first five, totaling $31,800.
   A sixth dependent adds zero. At $111,129 with five or six dependents, adjusted income is $79,329.
@@ -842,8 +851,12 @@ $686.40. Yearly tax is **$15,842.40**. [Form 1 and school credit tables][mw4-wi]
 ### Wisconsin probes
 
 - The four filing statuses use the published brackets. Form 1 line 12 takes 1,002 resident table rows
-  below $100,000. For joint $28,653 taxable, the Smiths example gives $1,079, versus $1,075 on the
-  prior row. The sliding single deduction is $13,960 at $19,999 and $13,944 at $20,000. At $94,999
+  below $100,000 and rounds the computation worksheet to whole dollars from $100,000. The schedule
+  uses the existing table-then-rounded-brackets program. The table supplements name each status's
+  published amount `tax`, the column that program reads. Thirty-six worksheet probes cover all four
+  statuses, including the first worksheet dollars and the top-rate boundaries. For joint $28,653 taxable,
+  the Smiths example gives $1,079, versus $1,075 on the prior row.
+  The sliding single deduction is $13,960 at $19,999 and $13,944 at $20,000. At $94,999
   it is $5,004, and at $95,000 it is $4,944. The credits use the household's actual Wisconsin
   deduction under the existing federal elections. [Form 1 instructions][mw4-wi]
 - Form 1 line 31 multiplies federal EITC by 0%, 4%, 11% or 34% for zero, one, two or at least three
@@ -876,7 +889,17 @@ taxable after the $6,744 deduction and $700 exemption. Form 1 gives $3,242. Sche
 $698 and the school credit subtracts $242, leaving a $2,302 payment. Each federal return has
 $55,000 taxable and $6,818 tax. Increasing each mortgage interest input by $1 keeps the state payments
 and reduces federal taxable income to $54,999 and federal tax to $6,807. Both local wage taxes are
-verified zero in the ordinary resident case. [M1 instructions][mw4-m1] · [Form 1 instructions][mw4-wi]
+verified zero in the ordinary resident case. The shared tests also exercise both states' federal row edges.
+[M1 instructions][mw4-m1] · [Form 1 instructions][mw4-wi] · [Shared row-edge tests][mw4-shared-edge]
+
+**Minnesota Paid Leave on Schedule A.** At $100,001 wages, a $2,000 bill and $39,035 interest, the
+M1 base remains $58,966 and state tax remains $3,526. If the employer withholds $17.60 on each of
+23 checks of $4,000 and $35.20 on one check of $8,001, the total withheld is $440.00. Schedule A
+line 5a is $3,966, federal taxable is $55,000, and federal tax is $6,818. The engine transfers the
+raw annual premium of $440.0044. Line 5a becomes $3,966.0044, placing federal taxable at $54,999.9956
+and federal tax at $6,807. The payroll program reads only the statutory rate and cap and Schedule A
+sums its raw output. The data has no field for cent precision at the transfer.
+[DEED rate and cap][mw4-leave] · [IRS Rev. Rul. 2025-4][mw4-leave-salt] · [Engine issue #627][mw4-627]
 
 **Minnesota homeowner refund.** The 2025 M1PR uses prior-year household income and property tax
 payable in 2026. The maximum qualifying income is exclusive at $142,490. The 2026 draft uses property
@@ -889,30 +912,29 @@ Schedule A reduce the bill to $2,697 after same-year receipt. Minnesota taxable 
 to $79,303 and state tax rises from $4,824 to $4,913. With $440 Paid Leave, federal taxable is $73,950
 and federal tax is $10,987 instead of $10,712. With the $1,303 refund, yearly tax would be $26,687.
 The production credit registry lacks the M1PR formula and the itemization path lacks a current-year
-refund input. The column retains both worksheet bands and the special refund's $100 minimum increase,
-strictly more than 12%, its 60% share of the increase over 12%, and its $1,000 cap.
-[Schedule M1PR-SR][mw4-m1pr-special]
+refund input. Schedule M1PR-SR requires at least a $100 increase and subtracts the greater of $100 or
+12% of the adjusted prior bill. It then awards 60% of the positive remainder, capped at $1,000.
+For a bill that rises from $500 to $700 on the same home with no adjustments, line 8 is $200,
+line 10 is $100, and the special refund is $60. [Schedule M1PR-SR lines 8–13][mw4-m1pr-special]
 [2025 M1PR pp. 9 and 23][mw4-m1pr-payable] · [2026 M1PR][mw4-m1pr-27] · [M1SA line 5][mw4-m1sa] ·
-[IRS refund treatment][mi-salt] · [Integration issue #414][mw4-414]
+[IRS refund treatment][mi-salt] · [Engine issue #627][mw4-627]
 
 **Wisconsin computation worksheet.** At $104,515 wages, the $3,804 standard deduction and $700
 exemption leave $100,011 taxable. The worksheet gives 5.3% × $100,011 − $603.54 = $4,697.043,
 which rounds to $4,697 on Form 1 line 12. With $24,073 interest and a $2,000 bill, the $1,013
-itemized credit and $242 school credit leave $3,442 filed. Schedule A would place $75,000 taxable
-in the $11,218 federal row. The engine's generic resident table schedule returns cents above the
-cutoff and has no whole-dollar parameter for this path. It passes $3,442.043, giving $74,999.957
-taxable, $11,207 federal tax and $24,644.4405 yearly versus the filed $24,655.3975. The full
-published table and both printed worksheet subtractions are in production data.
-[Form 1 instructions pp. 13 and 44][mw4-wi] · [Schedule A issue #616][mw4-616]
+itemized credit and $242 school credit leave $3,442 for Schedule A line 5a. The resulting $75,000
+federal taxable income gives $11,218 federal tax and $24,655.3975 yearly.
+[Form 1 instructions pp. 13 and 44][mw4-wi]
 
 ### Isolated mutations and estimates
 
 Mutations run the same production behavior assertions with one cloned column changed. Minnesota covers
-the deduction, resident table and cutoff, working earnings cap, family phase-out, renter worksheet
-transition, income limit, sixth dependent, and Paid Leave rate and cap. Wisconsin covers the sliding
-deduction, removing the table on the federal edge, the EITC tier, both independent Schedule H tables
-and the school credit. Both have reduced sales and gasoline rate variants. The four moved-household
-goldens use the hand calculations above. [Batch tests][mw4-tests]
+the deduction, resident table and cutoff, working earnings cap, family phase-out, direct marriage credit
+bases, renter worksheet transition and half-dollar tie, income limit, sixth dependent, Paid Leave rate
+and cap, and the special refund worksheet floor. Wisconsin covers the sliding deduction, the last
+resident table dollar, whole-dollar worksheet rounding on the federal edge, the EITC tier, both
+independent Schedule H tables and the school credit. Both have reduced sales and gasoline rate
+variants. The four moved-household goldens use the hand calculations above. [Batch tests][mw4-tests]
 
 Property, rent, spending and driving defaults keep their matched ACS, IRS and FHWA vintages and
 estimate flags. The weighted local sales figures and annualized gasoline defaults retain their
@@ -945,5 +967,5 @@ retained ratio from Wisconsin's prior worksheet until the supplemental Schedule 
 [mw4-sales]: ../sources/p4-mw-sales-2026.txt
 [mw4-eia]: ../sources/p4-mw-eia-2026-1.txt
 [mw4-eia-july]: ../sources/p4-mw-eia-2026-2.txt
-[mw4-414]: https://github.com/yuorme/tax-visualizer/issues/414
-[mw4-616]: https://github.com/yuorme/tax-visualizer/issues/616
+[mw4-shared-edge]: ../../../../tests/us/salt-row-edge.test.ts
+[mw4-627]: https://github.com/yuorme/tax-visualizer/issues/627

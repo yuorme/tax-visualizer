@@ -1,5 +1,23 @@
 # Resident tax tables from the P6b transcription, checked against the 2026 return instructions.
 mn-schedule-single:
+  # M1MA lines 12 and 16 use the single rate schedule on page 39 of the M1 instructions.
+  m1ma-direct-brackets:
+    - fields:
+        from: { status: available, unit: USD/year, value: 0, evidence: &m1maRates {"sources":["p4-mw-mn-schedule","p4-mw-mn-inflation"],"vintage":"2026","basis":"published","estimated":false} }
+        rate: { status: available, unit: fraction, value: 0.0535, evidence: *m1maRates }
+        base-tax: { status: available, unit: USD/year, value: 0, evidence: &m1maBases {"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Single rate schedule in the November 2026 final-draft M1 instructions, page 39."} }
+    - fields:
+        from: { status: available, unit: USD/year, value: 33310, evidence: *m1maRates }
+        rate: { status: available, unit: fraction, value: 0.068, evidence: *m1maRates }
+        base-tax: { status: available, unit: USD/year, value: 1782.09, evidence: *m1maBases }
+    - fields:
+        from: { status: available, unit: USD/year, value: 109430, evidence: *m1maRates }
+        rate: { status: available, unit: fraction, value: 0.0785, evidence: *m1maRates }
+        base-tax: { status: available, unit: USD/year, value: 6958.25, evidence: *m1maBases }
+    - fields:
+        from: { status: available, unit: USD/year, value: 203150, evidence: *m1maRates }
+        rate: { status: available, unit: fraction, value: 0.0985, evidence: *m1maRates }
+        base-tax: { status: available, unit: USD/year, value: 14315.27, evidence: *m1maBases }
   table-below: { status: available, unit: USD/year, value: 90000, evidence: &s0 {"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."} }
   tax-table-rows:
     - fields: { from: { status: available, unit: USD/year, value: 0, evidence: *s0 }, below: { status: available, unit: USD/year, value: 20, evidence: *s0 }, single: { status: available, unit: USD/year, value: 0, evidence: *s0 } }

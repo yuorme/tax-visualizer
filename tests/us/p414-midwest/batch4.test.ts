@@ -22,6 +22,7 @@ const root = path.resolve(import.meta.dirname, "../../..");
 const states = ["MN", "WI"] as const;
 type Home = `US-${(typeof states)[number]}`;
 const joint = "married-filing-jointly";
+const separate = "married-filing-separately";
 const single = "single";
 const head = "head-of-household";
 
@@ -159,8 +160,7 @@ for (const state of states) {
     }
     assert.match(source(ref.tableSource), /Tax (?:Tables|Table for Form 1 Filers)/);
     const { taxable, tax: expected } = ref.scheduleCalculation;
-    // The WI worksheet's whole-dollar result is $29,828. Its state engine precision is pinned below.
-    assert.equal(Math.round(tax(home, taxable)), expected);
+    assert.equal(tax(home, taxable), expected);
   });
 }
 
@@ -337,6 +337,19 @@ function mnRent(data = year) {
 
 test("MN M1RENT follows its published table, worksheet threshold, and dependent subtraction", () => mnRent());
 
+function mnRentThresholdTie(data = year) {
+  for (const [wages, expected] of [
+    [20749, 1921],
+    [20750, 1920],
+    [20751, 1920],
+  ]) {
+    const evaluated = result("US-MN", { wages: [wages], entries: { monthlyQualifyingRent: 1250 } }, data);
+    assert.equal(evaluated.credit("mn-renter-credit"), expected, "MN renter worksheet threshold tie");
+  }
+}
+
+test("MN M1RENT rounds 1.4% of $20,750 to $291 and awards $1,920 on $1,250 monthly rent", () => mnRentThresholdTie());
+
 function leave(data = year) {
   const cases = [
     [184999, 813.9956],
@@ -401,6 +414,23 @@ function wiTable(data = year) {
 
 test("WI Form 1 resident tax table covers low bands, $100,000 cutoff and the published Smiths example", () =>
   wiTable());
+
+test("WI Form 1 rounds 36 computation worksheet probes across all four filing statuses", () => {
+  // Form 1 computation worksheet, page 44.
+  for (const [status, upperFloor, firstSubtraction, upperSubtraction] of [
+    [single, 332720, 603.54, 8422.46],
+    [head, 332720, 603.54, 8422.46],
+    [joint, 443630, 804.69, 11230],
+    [separate, 221820, 402.39, 5615.16],
+  ] as const) {
+    for (const income of [100000, 100001, 100010, 100011, upperFloor - 1, upperFloor, upperFloor + 1, 500000, 500001]) {
+      const expected = Math.round(
+        income < upperFloor ? income * 0.053 - firstSubtraction : income * 0.0765 - upperSubtraction,
+      );
+      assert.equal(tax("US-WI", income, status), expected, `${status} Form 1 worksheet at ${income}`);
+    }
+  }
+});
 
 function wiEarnedIncome(data = year) {
   for (const [count, federal, expected] of [
@@ -621,9 +651,23 @@ test("MN produces the published $9 marriage credit", () => {
   assert.equal(evaluated.credit("mn-marriage"), published.credit);
 });
 
+function mnMarriageTransition(data = year) {
+  for (const [lesserWages, taxable, expected] of [
+    [124999, 219567, 524],
+    [125000, 219568, 526],
+  ]) {
+    const evaluated = result("US-MN", { status: joint, wages: [125000, lesserWages] }, data);
+    assert.equal(evaluated.income.stateReturn.bases[0].taxableIncome, taxable);
+    assert.equal(evaluated.credit("mn-marriage"), expected, "MN M1MA table to direct formula");
+  }
+}
+
+test("MN M1MA moves from the $524 table cell to the $526 direct credit at $125,000 lesser wages", () =>
+  mnMarriageTransition());
+
 test("MN M1PR for 2026 property tax is deferred even when the published worksheet awards $1,303", () => {
   // The credit registry has no M1PR formula or route to reduce current-year deductible property tax.
-  // M1PR (2025) pp. 9 and 23 and M1SA line 5. Integration tracking: https://github.com/yuorme/tax-visualizer/issues/414
+  // M1PR (2025) pp. 9 and 23 and M1SA line 5. Engine gap tracked in https://github.com/yuorme/tax-visualizer/issues/627
   const evaluated = owner("US-MN", 100000, 4000, 18000);
   const deferred = program(column("US-MN").incomeTax.credits, "mn-homeowner-refund-deferred");
   const payable2026 = pilotFields(deferred.params["property-tax-payable-2026"]);
@@ -660,29 +704,70 @@ test("MN M1PR for 2026 property tax is deferred even when the published workshee
   assert.equal(evaluated.bar.tax.netYearlyTax, 27626);
 });
 
-test("WI above-table Form 1 worksheet rounding has a federal row-edge difference", () => {
-  // Form 1 instructions pp. 13 and 44. The generic resident table schedule returns cents above the cutoff.
-  // Schedule A tracking: https://github.com/yuorme/tax-visualizer/issues/616
-  const evaluated = owner("US-WI", 104515, 2000, 24073);
+function mnSpecialRefund(data = year) {
+  const { params } = program(column("US-MN", data).incomeTax.credits, "mn-homeowner-refund-deferred");
+  const minimum = pilotAmount(params["special-increase-minimum"]);
+  const rate = pilotAmount(params["special-increase-rate-exclusive"]);
+  const share = pilotAmount(params["special-refund-share"]);
+  const maximum = pilotAmount(params["special-maximum"]);
+  // Published M1PR-SR worksheet on the same home with no bill adjustments.
+  for (const [priorBill, bill, expected] of [
+    [500, 599, 0],
+    [500, 600, 0],
+    [500, 700, 60],
+    [1000, 1200, 48],
+  ]) {
+    const excess = bill - priorBill - Math.max(minimum, Math.round(priorBill * rate));
+    const refund = Math.min(maximum, Math.round(Math.max(0, excess) * share));
+    assert.equal(refund, expected, "MN special refund worksheet award");
+  }
+}
+
+test("MN M1PR-SR worksheet data yields a $60 special refund on a bill rising from $500 to $700", () =>
+  mnSpecialRefund());
+
+test("MN raw Paid Leave contribution reaches Schedule A and moves federal tax one row", () => {
+  // IRS Rev. Rul. 2025-4 uses employee contributions withheld. Engine gap tracked in
+  // https://github.com/yuorme/tax-visualizer/issues/627
+  const wages = 100001;
+  const bill = 2000;
+  const interest = 39035;
+  const stateTax = 3526;
+  const filedLeave = (23 * Math.round(4000 * 0.0044 * 100) + Math.round(8001 * 0.0044 * 100)) / 100;
+  assert.equal(filedLeave, 440);
+  const filedTaxable = wages - bill - interest - stateTax - filedLeave;
+  assert.equal(filedTaxable, 55000);
+  // The federal $55,000 row uses the $55,025 midpoint.
+  assert.equal(Math.round(5800 + 0.22 * (55025 - 50400)), 6818);
+
+  const evaluated = owner("US-MN", wages, bill, interest);
+  assert.equal(evaluated.bar.selectedElections.status, "complete");
+  assert.equal(evaluated.bar.selectedElections.value.federal, "itemized-income-tax");
+  assert.equal(evaluated.line("mn-schedule-single"), stateTax);
+  near(evaluated.tax("mn-paid-leave"), 440.0044, "MN raw Paid Leave contribution");
+  near(evaluated.income.estimatedStateLocalIncomeTaxPaid.value, 3966.0044, "MN current Schedule A line 5a");
+  near(evaluated.income.federal.allowedSalt, 5966.0044, "MN current allowed SALT");
+  near(evaluated.income.federal.taxableIncome, 54999.9956, "MN current federal taxable income");
+  assert.equal(evaluated.tax("federal-income"), 6807);
+});
+
+function wiWorksheetRowEdge(data = year) {
+  const evaluated = owner("US-WI", 104515, 2000, 24073, data);
+  assert.equal(evaluated.bar.selectedElections.status, "complete");
+  assert.equal(evaluated.bar.selectedElections.value.federal, "itemized-income-tax");
   assert.equal(evaluated.income.stateReturn.bases[0].taxableIncome, 100011);
-  const worksheet = 100011 * 0.053 - 603.54;
-  assert.equal(Math.round(worksheet), 4697);
+  assert.equal(evaluated.line("wi-schedule-single"), 4697, "WI rounded Form 1 line 12");
   assert.equal(evaluated.credit("wi-itemized-credit"), 1013);
   assert.equal(evaluated.credit("wi-school-property-credit"), 242);
-  const current = worksheet - 1013 - 242;
-  const filed = Math.round(worksheet) - 1013 - 242;
-  assert.equal(filed, 3442);
-  assert.equal(104515 - 2000 - 24073 - filed, 75000);
-  near(tax("US-WI", 100000), 4696.46, "first WI worksheet dollar");
-  near(tax("US-WI", 443631, joint), 443631 * 0.0765 - 11230, "WI joint printed worksheet subtraction");
-  near(evaluated.line("wi-schedule-single"), worksheet, "WI current unrounded line 12");
-  near(evaluated.income.estimatedStateLocalIncomeTaxPaid.value, current, "WI current Schedule A line 5a");
-  near(evaluated.income.federal.taxableIncome, 74999.957, "WI current federal taxable income");
-  assert.equal(evaluated.tax("federal-income"), 11207);
+  assert.equal(evaluated.income.estimatedStateLocalIncomeTaxPaid.value, 3442, "WI Schedule A line 5a");
+  assert.equal(evaluated.income.federal.allowedSalt, 5442);
+  assert.equal(evaluated.income.federal.taxableIncome, 75000);
   // At $75,000, the federal row uses $75,025 × 22% above $50,400 plus $5,800, which rounds to $11,218.
-  assert.equal(Math.round(5800 + 0.22 * (75025 - 50400)), 11218);
-  near(evaluated.bar.tax.netYearlyTax, 24644.4405, "WI current yearly tax");
-});
+  assert.equal(evaluated.tax("federal-income"), 11218);
+  near(evaluated.bar.tax.netYearlyTax, 24655.3975, "WI yearly tax");
+}
+
+test("WI rounded Form 1 worksheet puts an itemizing owner on the $75,000 federal row", () => wiWorksheetRowEdge());
 
 function mutation(
   name: string,
@@ -747,6 +832,17 @@ mutation(
   /MN child and working family phase-out/,
 );
 mutation(
+  "MN M1MA direct bracket base",
+  "US-MN",
+  state => {
+    const brackets = program(state.incomeTax.schedule, "mn-schedule-single").params["m1ma-direct-brackets"];
+    assert.ok(Array.isArray(brackets));
+    amount(pilotFields(brackets[2]), "base-tax", 6959.25);
+  },
+  mnMarriageTransition,
+  /MN M1MA table to direct formula/,
+);
+mutation(
   "MN renter cutoff",
   "US-MN",
   state => {
@@ -772,6 +868,28 @@ mutation(
   },
   mnRent,
   /MN five-dependent ceiling/,
+);
+mutation(
+  "MN renter worksheet threshold truncated by floating-point conversion",
+  "US-MN",
+  state => {
+    const rows = program(state.housingCredits, "mn-renter-credit").params.rows;
+    assert.ok(Array.isArray(rows));
+    const row = rows.map(pilotFields).find(fields => pilotAmount(fields.from) === 20410);
+    assert.ok(row);
+    amount(row, "threshold", 0.013999999999999999);
+  },
+  mnRentThresholdTie,
+  /MN renter worksheet threshold tie/,
+);
+mutation(
+  "MN special refund without the $100 floor",
+  "US-MN",
+  state => {
+    amount(program(state.incomeTax.credits, "mn-homeowner-refund-deferred").params, "special-increase-minimum", 0);
+  },
+  mnSpecialRefund,
+  /MN special refund worksheet award/,
 );
 mutation(
   "MN paid leave wage cap",
@@ -805,15 +923,23 @@ mutation(
   /WI standard deduction/,
 );
 mutation(
-  "WI income schedule in place of the resident table",
+  "WI worksheet replacing the last resident table row",
   "US-WI",
   state => {
     const p = program(state.incomeTax.schedule, "wi-schedule-single");
-    delete p.params["table-below"];
-    delete p.params["tax-table-rows"];
+    amount(p.params, "table-below", 99999);
   },
-  data => rowEdge("US-WI", data),
-  /row edge schedule/,
+  wiTable,
+  /WI line 12 table/,
+);
+mutation(
+  "WI above-table income schedule without whole-dollar rounding",
+  "US-WI",
+  state => {
+    program(state.incomeTax.schedule, "wi-schedule-single").program = "marginal-brackets";
+  },
+  wiWorksheetRowEdge,
+  /WI rounded Form 1 line 12/,
 );
 mutation(
   "WI middle EITC tier",

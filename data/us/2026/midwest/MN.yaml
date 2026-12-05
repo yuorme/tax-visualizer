@@ -1199,21 +1199,18 @@ incomeTax:
                 - fields: { from: {"status":"available","value":136110,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":141610,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":950,"unit":"USD/year", "evidence": *m1pr2026b } }
                 - fields: { from: {"status":"available","value":141610,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":147110,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":710,"unit":"USD/year", "evidence": *m1pr2026b } }
           special-increase-rate-exclusive: {"status":"available","value":0.12,"unit":"fraction", "evidence": *m1pr2025 }
-          special-increase-minimum: {"status":"available","value":100,"unit":"USD/year", "evidence": *m1pr2025 }
+          special-increase-minimum: {"status":"available","value":100,"unit":"USD/year", "evidence": &m1prSpecial {"sources":["p414-mn-m1pr-special"],"vintage":"2025","basis":"published","estimated":false} }
           special-refund-share:
             status: available
             value: 0.6
             unit: fraction
-            evidence:
-              sources: [p414-mn-m1pr-special]
-              vintage: "2025"
-              basis: published
-              estimated: false
+            evidence: *m1prSpecial
           special-maximum: {"status":"available","value":1000,"unit":"USD/year", "evidence": *m1pr2025 }
           calculation: Form M1PR uses the prior year's household income for the current year's bill.
             Use the published table below $3,500 and the income-band worksheet at and above $3,500.
-            Calculate the same-home tax increase separately on Schedule M1PR-SR. The 14.88% increase
-            applies only to the regular refund for bills payable in 2026.
+            Calculate the same-home tax increase separately on Schedule M1PR-SR. Subtract the greater
+            of $100 or 12% of the adjusted prior bill before applying the special refund share.
+            The 14.88% increase applies only to the regular refund for bills payable in 2026.
   federalSubtraction:
     status: available
     programs:
@@ -1537,7 +1534,7 @@ housingCredits:
                 evidence: *a13
               threshold:
                 status: available
-                value: 0.011000000000000001
+                value: 0.011
                 unit: fraction
                 evidence: *a13
               copay:
@@ -1642,7 +1639,7 @@ housingCredits:
                 evidence: *a14
               threshold:
                 status: available
-                value: 0.013000000000000001
+                value: 0.013
                 unit: fraction
                 evidence: *a14
               copay:
@@ -1673,7 +1670,7 @@ housingCredits:
                 evidence: *a14
               threshold:
                 status: available
-                value: 0.013000000000000001
+                value: 0.013
                 unit: fraction
                 evidence: *a14
               copay:
@@ -1704,7 +1701,7 @@ housingCredits:
                 evidence: *a14
               threshold:
                 status: available
-                value: 0.013999999999999999
+                value: 0.014
                 unit: fraction
                 evidence: *a14
               copay:
@@ -1735,7 +1732,7 @@ housingCredits:
                 evidence: *a14
               threshold:
                 status: available
-                value: 0.013999999999999999
+                value: 0.014
                 unit: fraction
                 evidence: *a14
               copay:
@@ -1902,7 +1899,7 @@ housingCredits:
                 evidence: *a15
               threshold:
                 status: available
-                value: 0.018000000000000002
+                value: 0.018
                 unit: fraction
                 evidence: *a15
               copay:
@@ -1933,7 +1930,7 @@ housingCredits:
                 evidence: *a15
               threshold:
                 status: available
-                value: 0.018000000000000002
+                value: 0.018
                 unit: fraction
                 evidence: *a15
               copay:
