@@ -221,6 +221,30 @@ test("VT joint itemizer uses the worksheet above $75,000 of Vermont taxable inco
   assertReturn(lower, owner, 10241);
 });
 
+test("WI rounds the Form 1 worksheet before the payment reaches the $75,000 federal row", () => {
+  const column = jurisdiction("US-WI");
+  const owner = { wages: [104515], property: 2000 };
+  const interest = 24073;
+  const upper = priceOwner(column, interest, owner);
+  assert.equal(upper.stateTaxable, 100011);
+  assert.equal(upper.expectedPayment, 3442);
+  assert.equal(upper.publishedFederalTaxable, 75000);
+  assertReturn(upper, owner, 11218);
+
+  const unrounded = structuredClone(column);
+  assert.equal(unrounded.incomeTax.schedule.status, "available");
+  const schedule = unrounded.incomeTax.schedule.programs.find(p => p.id === "wi-schedule-single");
+  assert.ok(schedule);
+  schedule.program = "marginal-brackets";
+  const mutated = priceOwner(unrounded, interest, owner);
+  assert.equal(mutated.expectedPayment, upper.expectedPayment);
+  assert.equal(mutated.income.federal.regularIncomeTax, 11207);
+  assert.throws(() => assertReturn(mutated, owner, 11218), {
+    name: "AssertionError",
+    message: /Schedule A line 5a difference/,
+  });
+});
+
 test("KS itemizer uses the K-40 worksheet above $100,000 of Kansas taxable income", () => {
   // K-40 line 8: $100,564 × 5.58% − $87 = $5,524.4712, filed as $5,524.
   const owner = { wages: [150000], property: 4000, countyPercent: 4 };

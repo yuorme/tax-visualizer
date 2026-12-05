@@ -924,7 +924,12 @@ exemption leave $100,011 taxable. The worksheet gives 5.3% × $100,011 − $603.
 which rounds to $4,697 on Form 1 line 12. With $24,073 interest and a $2,000 bill, the $1,013
 itemized credit and $242 school credit leave $3,442 for Schedule A line 5a. The resulting $75,000
 federal taxable income gives $11,218 federal tax and $24,655.3975 yearly.
-[Form 1 instructions pp. 13 and 44][mw4-wi]
+The shared row-edge test independently computes the Schedule 1 credit as 5% of the positive
+mortgage-interest excess over the Wisconsin standard deduction. It takes line 17b from the printed
+school credit owner table. Both credits reduce the expected payment before the federal comparison.
+Reverting the Wisconsin schedule to unrounded tax leaves the expected payment at $3,442, but the
+actual payment rises to $3,442.043. The shared payment assertion fails and federal tax drops to $11,207.
+[Form 1 instructions pp. 13, 16–17, 20 and 44][mw4-wi] · [Shared row-edge tests][mw4-shared-edge]
 
 ### Isolated mutations and estimates
 

@@ -1,6 +1,7 @@
+import assert from "node:assert/strict";
 import type { StateTaxBase } from "../../src/us/contracts/stages.ts";
 import type { JurisdictionData } from "../../src/us/data/schema.ts";
-import { amount, fields, rate } from "./salt-return-method.ts";
+import { amount, fields, rate, rows } from "./salt-return-method.ts";
 
 /** Offsets for the dependent-free, full-year wage homeowners in the row-edge probes. */
 export function incomeTaxCredits(
@@ -31,6 +32,23 @@ export function incomeTaxCredits(
             return credits + amount(fields(p["personal-credit"])[status]);
           case "property-tax-fraction-nonrefundable":
             return credits + Math.round(property * rate(p.rate));
+          case "wi-itemized-deduction-credit": {
+            // Form 1 Schedule 1. The wage-owner probe has mortgage interest as its only eligible expense.
+            assert.ok(
+              agi <= amount(fields(p["pease-agi-threshold"])[status]),
+              "WI probe is below the Schedule I limit",
+            );
+            return credits + Math.round(Math.max(0, mortgage - base.deduction) * rate(p.rate));
+          }
+          case "wi-school-property-credit": {
+            // Form 1 line 17b uses the printed owner table for the property tax paid.
+            if (property === 0) return credits;
+            const table = rows(p["owner-table"]);
+            const band = table.find(row => amount(row.from) <= property && property < amount(row["through-exclusive"]));
+            if (band) return credits + amount(band.amount);
+            assert.ok(property >= amount(table.at(-1)?.["through-exclusive"]), "No WI school credit band");
+            return credits + amount(p.maximum);
+          }
           case "or-personal-exemption-credit":
             return agi <= amount(fields(p["agi-maximum"])[status]) ? credits + amount(p["per-person"]) : credits;
           case "ct-property-tax-credit": {
