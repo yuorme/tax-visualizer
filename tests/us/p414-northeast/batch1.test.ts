@@ -56,7 +56,7 @@ test("Northeast batch 1 pins every collector import and the exact reviewed-chang
       .digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
     if (actual !== file.sha256) {
-      assert.equal(file.change, "#598", file.path);
+      assert.equal(file.change, "#598, #597 (Schedule 3 vehicle tax credit description)", file.path);
       changed.push(file.path);
     }
     if (file.collectorPath) {
@@ -487,12 +487,22 @@ test("NH RSA 198:57 property relief band coordinates and missing town inputs at 
   const net = household("US-NH", {
     wages: [37000],
     tenure: "owner",
-    overrides: { annualPropertyBill: 3000, propertyReliefAlreadyIncluded: true },
+    overrides: {
+      annualPropertyBill: 3000,
+      propertyReliefAlreadyIncluded: true,
+      nhHomesteadRelief: {
+        assessedValueAfterExemptions: 220000,
+        qualifyingHomesteadPercent: 100,
+        equalizationRatio: 0.851,
+        stateEducationTaxPerThousand: 1.15,
+      },
+    },
   });
-  assert.equal(stateResult(net).tax("property"), 3000);
-  assert.equal(stateResult(net).credit(id), 0);
+  const result = stateResult(net);
+  assert.equal(result.tax("property"), 3000);
+  assert.equal(result.credit(id), 43.06);
   const zero = household("US-NH", { wages: [37000], tenure: "owner", overrides: { annualPropertyBill: 0 } });
-  assert.equal(stateResult(zero).tax("property"), 0);
+  assert.ok(incomplete(zero, forState("US-NH")).some(gap => gap.path === id));
 });
 
 type Data = typeof year;
@@ -718,9 +728,11 @@ test("ME itemized cap adds federal medical above the floor to the $37,100 nonmed
   assert.equal(state.taxableIncome, 55100);
 });
 
-test("CT Schedule 3 retains the motor-vehicle limits outside the home-bill calculation", () => {
+test("CT Schedule 3 credits a renter's qualifying motor-vehicle payment", () => {
   const p = housing("US-CT", "ct-property-tax-credit", year);
   assert.equal(amount(p["motor-vehicle-limit-joint"]), 2);
   assert.equal(amount(p["motor-vehicle-limit-other"]), 1);
-  assert.equal(creditAmount("US-CT", "ct-property-tax-credit", { income: 40000, tenure: "renter" }), 0);
+  const renter = household("US-CT", { wages: [40000], overrides: { ctVehiclePropertyTaxPaid: [300] } });
+  // One eligible $300 payment, no phaseout at $40,000, and at least $300 of remaining income tax.
+  assert.equal(stateResult(renter).credit("ct-property-tax-credit"), 300);
 });

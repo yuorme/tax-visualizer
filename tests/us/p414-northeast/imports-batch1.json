@@ -5,8 +5,8 @@
     {
       "path": "data/us/2026/northeast/CT.yaml",
       "sha256": "0e754cdc976137978f098ab8c711296f4c3c697b407df7a12174d648a25f77a3",
-      "productionSha256": "3cdc48ea67234ff9fe811adacaa28c65dec292c699b15200b99674391ea0d319",
-      "change": "#598"
+      "productionSha256": "410ff79d21ea706876da763bb67217ad06414b544a81b920f07348087b0aceba",
+      "change": "#598, #597 (Schedule 3 vehicle tax credit description)"
     },
     {
       "path": "data/us/2026/northeast/ME.yaml",
