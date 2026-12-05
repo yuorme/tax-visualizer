@@ -1,0 +1,30 @@
+nj-property-tax-election:
+  refundable: true
+  filing-threshold-single-separate:
+    status: available
+    value: 10000
+    unit: USD/year
+    evidence: &election
+      sources: [p4-ne-nj-property-overview]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry the final 2025 Worksheet H working-adult eligibility thresholds to 2026.
+  filing-threshold-joint-head: { status: available, value: 20000, unit: USD/year, evidence: *election }
+nj-anchor-prior-year-proxy:
+  refundable: true
+nj-senior-property-programs:
+  staynj-2025-application-income-cap:
+    status: available
+    value: 500000
+    unit: USD/year
+    evidence: &application
+      sources: [p4-ne-fix-nj-staynj]
+      vintage: 2025 application, 2026/2027 payment-year guidance
+      basis: published
+      estimated: false
+  staynj-2025-owner-occupancy-months:
+    status: available
+    value: 12
+    unit: months
+    evidence: *application

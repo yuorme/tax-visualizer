@@ -1,0 +1,1121 @@
+{
+  "CT": {
+    "topWageRate": {
+      "jurisdiction": "US-CT",
+      "ratePercent": 6.99,
+      "sources": ["p4-ne-ct-estimated-2026"]
+    },
+    "publishedCases": [
+      {
+        "id": "ct-single-initial-tax",
+        "jurisdiction": "US-CT",
+        "filingStatus": "single",
+        "taxableIncome": 13000,
+        "initialTax": 335,
+        "sources": ["p4-ne-ct-estimated-2026"],
+        "scope": "CT1040ES line4 before addback, recapture and credits."
+      },
+      {
+        "id": "ct-joint-initial-tax",
+        "jurisdiction": "US-CT",
+        "filingStatus": "married-filing-jointly",
+        "taxableIncome": 22500,
+        "initialTax": 513,
+        "sources": ["p4-ne-ct-estimated-2026"],
+        "scope": "Published line4 whole-dollar rounding."
+      }
+    ],
+    "schedulesSource": "p4-ne-ct-estimated-2026",
+    "schedules": {
+      "single": {
+        "brackets": [
+          [0, 2, 0],
+          [10000, 4.5, 200],
+          [50000, 5.5, 2000],
+          [100000, 6, 4750],
+          [200000, 6.5, 10750],
+          [250000, 6.9, 14000],
+          [500000, 6.99, 31250]
+        ],
+        "exemption": [30000, 15000],
+        "property": [49500, 10000],
+        "examples": [[13000, 335], [525000, 32998]],
+        "addback": [
+          [0, 56500, 0],
+          [56500, 61500, 25],
+          [61500, 66500, 50],
+          [66500, 71500, 75],
+          [71500, 76500, 100],
+          [76500, 81500, 125],
+          [81500, 86500, 150],
+          [86500, 91500, 175],
+          [91500, 96500, 200],
+          [96500, 101500, 225],
+          [101500, 250]
+        ],
+        "recapture": [
+          [0, 105000, 0],
+          [105000, 110000, 25],
+          [110000, 115000, 50],
+          [115000, 120000, 75],
+          [120000, 125000, 100],
+          [125000, 130000, 125],
+          [130000, 135000, 150],
+          [135000, 140000, 175],
+          [140000, 145000, 200],
+          [145000, 150000, 225],
+          [150000, 200000, 250],
+          [200000, 205000, 340],
+          [205000, 210000, 430],
+          [210000, 215000, 520],
+          [215000, 220000, 610],
+          [220000, 225000, 700],
+          [225000, 230000, 790],
+          [230000, 235000, 880],
+          [235000, 240000, 970],
+          [240000, 245000, 1060],
+          [245000, 250000, 1150],
+          [250000, 255000, 1240],
+          [255000, 260000, 1330],
+          [260000, 265000, 1420],
+          [265000, 270000, 1510],
+          [270000, 275000, 1600],
+          [275000, 280000, 1690],
+          [280000, 285000, 1780],
+          [285000, 290000, 1870],
+          [290000, 295000, 1960],
+          [295000, 300000, 2050],
+          [300000, 305000, 2140],
+          [305000, 310000, 2230],
+          [310000, 315000, 2320],
+          [315000, 320000, 2410],
+          [320000, 325000, 2500],
+          [325000, 330000, 2590],
+          [330000, 335000, 2680],
+          [335000, 340000, 2770],
+          [340000, 345000, 2860],
+          [345000, 500000, 2950],
+          [500000, 505000, 3000],
+          [505000, 510000, 3050],
+          [510000, 515000, 3100],
+          [515000, 520000, 3150],
+          [520000, 525000, 3200],
+          [525000, 530000, 3250],
+          [530000, 535000, 3300],
+          [535000, 540000, 3350],
+          [540000, 3400]
+        ],
+        "personalCredit": [
+          [15000, 18800, 0.75],
+          [18800, 19300, 0.7],
+          [19300, 19800, 0.65],
+          [19800, 20300, 0.6],
+          [20300, 20800, 0.55],
+          [20800, 21300, 0.5],
+          [21300, 21800, 0.45],
+          [21800, 22300, 0.4],
+          [22300, 25000, 0.35],
+          [25000, 25500, 0.3],
+          [25500, 26000, 0.25],
+          [26000, 26500, 0.2],
+          [26500, 31300, 0.15],
+          [31300, 31800, 0.14],
+          [31800, 32300, 0.13],
+          [32300, 32800, 0.12],
+          [32800, 33300, 0.11],
+          [33300, 60000, 0.1],
+          [60000, 60500, 0.09],
+          [60500, 61000, 0.08],
+          [61000, 61500, 0.07],
+          [61500, 62000, 0.06],
+          [62000, 62500, 0.05],
+          [62500, 63000, 0.04],
+          [63000, 63500, 0.03],
+          [63500, 64000, 0.02],
+          [64000, 64500, 0.01]
+        ]
+      },
+      "married-filing-jointly": {
+        "brackets": [
+          [0, 2, 0],
+          [20000, 4.5, 400],
+          [100000, 5.5, 4000],
+          [200000, 6, 9500],
+          [400000, 6.5, 21500],
+          [500000, 6.9, 28000],
+          [1000000, 6.99, 62500]
+        ],
+        "exemption": [48000, 24000],
+        "property": [70500, 10000],
+        "examples": [[22500, 513], [1100000, 69490]],
+        "addback": [
+          [0, 100500, 0],
+          [100500, 105500, 50],
+          [105500, 110500, 100],
+          [110500, 115500, 150],
+          [115500, 120500, 200],
+          [120500, 125500, 250],
+          [125500, 130500, 300],
+          [130500, 135500, 350],
+          [135500, 140500, 400],
+          [140500, 145500, 450],
+          [145500, 500]
+        ],
+        "recapture": [
+          [0, 210000, 0],
+          [210000, 220000, 50],
+          [220000, 230000, 100],
+          [230000, 240000, 150],
+          [240000, 250000, 200],
+          [250000, 260000, 250],
+          [260000, 270000, 300],
+          [270000, 280000, 350],
+          [280000, 290000, 400],
+          [290000, 300000, 450],
+          [300000, 400000, 500],
+          [400000, 410000, 680],
+          [410000, 420000, 860],
+          [420000, 430000, 1040],
+          [430000, 440000, 1220],
+          [440000, 450000, 1400],
+          [450000, 460000, 1580],
+          [460000, 470000, 1760],
+          [470000, 480000, 1940],
+          [480000, 490000, 2120],
+          [490000, 500000, 2300],
+          [500000, 510000, 2480],
+          [510000, 520000, 2660],
+          [520000, 530000, 2840],
+          [530000, 540000, 3020],
+          [540000, 550000, 3200],
+          [550000, 560000, 3380],
+          [560000, 570000, 3560],
+          [570000, 580000, 3740],
+          [580000, 590000, 3920],
+          [590000, 600000, 4100],
+          [600000, 610000, 4280],
+          [610000, 620000, 4460],
+          [620000, 630000, 4640],
+          [630000, 640000, 4820],
+          [640000, 650000, 5000],
+          [650000, 660000, 5180],
+          [660000, 670000, 5360],
+          [670000, 680000, 5540],
+          [680000, 690000, 5720],
+          [690000, 1000000, 5900],
+          [1000000, 1010000, 6000],
+          [1010000, 1020000, 6100],
+          [1020000, 1030000, 6200],
+          [1030000, 1040000, 6300],
+          [1040000, 1050000, 6400],
+          [1050000, 1060000, 6500],
+          [1060000, 1070000, 6600],
+          [1070000, 1080000, 6700],
+          [1080000, 6800]
+        ],
+        "personalCredit": [
+          [24000, 30000, 0.75],
+          [30000, 30500, 0.7],
+          [30500, 31000, 0.65],
+          [31000, 31500, 0.6],
+          [31500, 32000, 0.55],
+          [32000, 32500, 0.5],
+          [32500, 33000, 0.45],
+          [33000, 33500, 0.4],
+          [33500, 40000, 0.35],
+          [40000, 40500, 0.3],
+          [40500, 41000, 0.25],
+          [41000, 41500, 0.2],
+          [41500, 50000, 0.15],
+          [50000, 50500, 0.14],
+          [50500, 51000, 0.13],
+          [51000, 51500, 0.12],
+          [51500, 52000, 0.11],
+          [52000, 96000, 0.1],
+          [96000, 96500, 0.09],
+          [96500, 97000, 0.08],
+          [97000, 97500, 0.07],
+          [97500, 98000, 0.06],
+          [98000, 98500, 0.05],
+          [98500, 99000, 0.04],
+          [99000, 99500, 0.03],
+          [99500, 100000, 0.02],
+          [100000, 100500, 0.01]
+        ]
+      },
+      "married-filing-separately": {
+        "brackets": [
+          [0, 2, 0],
+          [10000, 4.5, 200],
+          [50000, 5.5, 2000],
+          [100000, 6, 4750],
+          [200000, 6.5, 10750],
+          [250000, 6.9, 14000],
+          [500000, 6.99, 31250]
+        ],
+        "exemption": [24000, 12000],
+        "property": [35250, 5000],
+        "examples": [[13000, 335], [525000, 32998]],
+        "addback": [
+          [0, 50250, 0],
+          [50250, 52750, 25],
+          [52750, 55250, 50],
+          [55250, 57750, 75],
+          [57750, 60250, 100],
+          [60250, 62750, 125],
+          [62750, 65250, 150],
+          [65250, 67750, 175],
+          [67750, 70250, 200],
+          [70250, 72750, 225],
+          [72750, 250]
+        ],
+        "recapture": [
+          [0, 105000, 0],
+          [105000, 110000, 25],
+          [110000, 115000, 50],
+          [115000, 120000, 75],
+          [120000, 125000, 100],
+          [125000, 130000, 125],
+          [130000, 135000, 150],
+          [135000, 140000, 175],
+          [140000, 145000, 200],
+          [145000, 150000, 225],
+          [150000, 200000, 250],
+          [200000, 205000, 340],
+          [205000, 210000, 430],
+          [210000, 215000, 520],
+          [215000, 220000, 610],
+          [220000, 225000, 700],
+          [225000, 230000, 790],
+          [230000, 235000, 880],
+          [235000, 240000, 970],
+          [240000, 245000, 1060],
+          [245000, 250000, 1150],
+          [250000, 255000, 1240],
+          [255000, 260000, 1330],
+          [260000, 265000, 1420],
+          [265000, 270000, 1510],
+          [270000, 275000, 1600],
+          [275000, 280000, 1690],
+          [280000, 285000, 1780],
+          [285000, 290000, 1870],
+          [290000, 295000, 1960],
+          [295000, 300000, 2050],
+          [300000, 305000, 2140],
+          [305000, 310000, 2230],
+          [310000, 315000, 2320],
+          [315000, 320000, 2410],
+          [320000, 325000, 2500],
+          [325000, 330000, 2590],
+          [330000, 335000, 2680],
+          [335000, 340000, 2770],
+          [340000, 345000, 2860],
+          [345000, 500000, 2950],
+          [500000, 505000, 3000],
+          [505000, 510000, 3050],
+          [510000, 515000, 3100],
+          [515000, 520000, 3150],
+          [520000, 525000, 3200],
+          [525000, 530000, 3250],
+          [530000, 535000, 3300],
+          [535000, 540000, 3350],
+          [540000, 3400]
+        ],
+        "personalCredit": [
+          [12000, 15000, 0.75],
+          [15000, 15500, 0.7],
+          [15500, 16000, 0.65],
+          [16000, 16500, 0.6],
+          [16500, 17000, 0.55],
+          [17000, 17500, 0.5],
+          [17500, 18000, 0.45],
+          [18000, 18500, 0.4],
+          [18500, 20000, 0.35],
+          [20000, 20500, 0.3],
+          [20500, 21000, 0.25],
+          [21000, 21500, 0.2],
+          [21500, 25000, 0.15],
+          [25000, 25500, 0.14],
+          [25500, 26000, 0.13],
+          [26000, 26500, 0.12],
+          [26500, 27000, 0.11],
+          [27000, 48000, 0.1],
+          [48000, 48500, 0.09],
+          [48500, 49000, 0.08],
+          [49000, 49500, 0.07],
+          [49500, 50000, 0.06],
+          [50000, 50500, 0.05],
+          [50500, 51000, 0.04],
+          [51000, 51500, 0.03],
+          [51500, 52000, 0.02],
+          [52000, 52500, 0.01]
+        ]
+      },
+      "head-of-household": {
+        "brackets": [
+          [0, 2, 0],
+          [16000, 4.5, 320],
+          [80000, 5.5, 3200],
+          [160000, 6, 7600],
+          [320000, 6.5, 17200],
+          [400000, 6.9, 22400],
+          [800000, 6.99, 50000]
+        ],
+        "exemption": [38000, 19000],
+        "property": [54500, 10000],
+        "examples": [[20000, 500], [825000, 51748]],
+        "addback": [
+          [0, 78500, 0],
+          [78500, 82500, 40],
+          [82500, 86500, 80],
+          [86500, 90500, 120],
+          [90500, 94500, 160],
+          [94500, 98500, 200],
+          [98500, 102500, 240],
+          [102500, 106500, 280],
+          [106500, 110500, 320],
+          [110500, 114500, 360],
+          [114500, 400]
+        ],
+        "recapture": [
+          [0, 168000, 0],
+          [168000, 176000, 40],
+          [176000, 184000, 80],
+          [184000, 192000, 120],
+          [192000, 200000, 160],
+          [200000, 208000, 200],
+          [208000, 216000, 240],
+          [216000, 224000, 280],
+          [224000, 232000, 320],
+          [232000, 240000, 360],
+          [240000, 320000, 400],
+          [320000, 328000, 540],
+          [328000, 336000, 680],
+          [336000, 344000, 820],
+          [344000, 352000, 960],
+          [352000, 360000, 1100],
+          [360000, 368000, 1240],
+          [368000, 376000, 1380],
+          [376000, 384000, 1520],
+          [384000, 392000, 1660],
+          [392000, 400000, 1800],
+          [400000, 408000, 1940],
+          [408000, 416000, 2080],
+          [416000, 424000, 2220],
+          [424000, 432000, 2360],
+          [432000, 440000, 2500],
+          [440000, 448000, 2640],
+          [448000, 456000, 2780],
+          [456000, 464000, 2920],
+          [464000, 472000, 3060],
+          [472000, 480000, 3200],
+          [480000, 488000, 3340],
+          [488000, 496000, 3480],
+          [496000, 504000, 3620],
+          [504000, 512000, 3760],
+          [512000, 520000, 3900],
+          [520000, 528000, 4040],
+          [528000, 536000, 4180],
+          [536000, 544000, 4320],
+          [544000, 552000, 4460],
+          [552000, 800000, 4600],
+          [800000, 808000, 4680],
+          [808000, 816000, 4760],
+          [816000, 824000, 4840],
+          [824000, 832000, 4920],
+          [832000, 840000, 5000],
+          [840000, 848000, 5080],
+          [848000, 856000, 5160],
+          [856000, 864000, 5240],
+          [864000, 5320]
+        ],
+        "personalCredit": [
+          [19000, 24000, 0.75],
+          [24000, 24500, 0.7],
+          [24500, 25000, 0.65],
+          [25000, 25500, 0.6],
+          [25500, 26000, 0.55],
+          [26000, 26500, 0.5],
+          [26500, 27000, 0.45],
+          [27000, 27500, 0.4],
+          [27500, 34000, 0.35],
+          [34000, 34500, 0.3],
+          [34500, 35000, 0.25],
+          [35000, 35500, 0.2],
+          [35500, 44000, 0.15],
+          [44000, 44500, 0.14],
+          [44500, 45000, 0.13],
+          [45000, 45500, 0.12],
+          [45500, 46000, 0.11],
+          [46000, 74000, 0.1],
+          [74000, 74500, 0.09],
+          [74500, 75000, 0.08],
+          [75000, 75500, 0.07],
+          [75500, 76000, 0.06],
+          [76000, 76500, 0.05],
+          [76500, 77000, 0.04],
+          [77000, 77500, 0.03],
+          [77500, 78000, 0.02],
+          [78000, 78500, 0.01]
+        ]
+      }
+    },
+    "operativeCases": [
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 1,
+        "initialTaxCents": 2,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 1000,
+        "initialTaxCents": 2000,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 10001,
+        "initialTaxCents": 20005,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 11000,
+        "initialTaxCents": 24500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 50001,
+        "initialTaxCents": 200006,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 51000,
+        "initialTaxCents": 205500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 100001,
+        "initialTaxCents": 475006,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 101000,
+        "initialTaxCents": 481000,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 200001,
+        "initialTaxCents": 1075007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 201000,
+        "initialTaxCents": 1081500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 250001,
+        "initialTaxCents": 1400007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 251000,
+        "initialTaxCents": 1406900,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 500001,
+        "initialTaxCents": 3125007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-single",
+        "taxableIncome": 501000,
+        "initialTaxCents": 3131990,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 1,
+        "initialTaxCents": 2,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 1000,
+        "initialTaxCents": 2000,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 20001,
+        "initialTaxCents": 40005,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 21000,
+        "initialTaxCents": 44500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 100001,
+        "initialTaxCents": 400006,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 101000,
+        "initialTaxCents": 405500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 200001,
+        "initialTaxCents": 950006,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 201000,
+        "initialTaxCents": 956000,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 400001,
+        "initialTaxCents": 2150007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 401000,
+        "initialTaxCents": 2156500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 500001,
+        "initialTaxCents": 2800007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 501000,
+        "initialTaxCents": 2806900,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 1000001,
+        "initialTaxCents": 6250007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-jointly",
+        "taxableIncome": 1001000,
+        "initialTaxCents": 6256990,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 1,
+        "initialTaxCents": 2,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 1000,
+        "initialTaxCents": 2000,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 10001,
+        "initialTaxCents": 20005,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 11000,
+        "initialTaxCents": 24500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 50001,
+        "initialTaxCents": 200006,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 51000,
+        "initialTaxCents": 205500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 100001,
+        "initialTaxCents": 475006,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 101000,
+        "initialTaxCents": 481000,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 200001,
+        "initialTaxCents": 1075007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 201000,
+        "initialTaxCents": 1081500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 250001,
+        "initialTaxCents": 1400007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 251000,
+        "initialTaxCents": 1406900,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 500001,
+        "initialTaxCents": 3125007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-married-filing-separately",
+        "taxableIncome": 501000,
+        "initialTaxCents": 3131990,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 1,
+        "initialTaxCents": 2,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 1000,
+        "initialTaxCents": 2000,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 16001,
+        "initialTaxCents": 32005,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 17000,
+        "initialTaxCents": 36500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 80001,
+        "initialTaxCents": 320006,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 81000,
+        "initialTaxCents": 325500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 160001,
+        "initialTaxCents": 760006,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 161000,
+        "initialTaxCents": 766000,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 320001,
+        "initialTaxCents": 1720007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 321000,
+        "initialTaxCents": 1726500,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 400001,
+        "initialTaxCents": 2240007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 401000,
+        "initialTaxCents": 2246900,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 800001,
+        "initialTaxCents": 5000007,
+        "source": "p4-ne-ct-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-CT",
+        "program": "ct-tax-head-of-household",
+        "taxableIncome": 801000,
+        "initialTaxCents": 5006990,
+        "source": "p4-ne-ct-estimated-2026"
+      }
+    ]
+  },
+  "ME": {
+    "topWageRate": {
+      "jurisdiction": "US-ME",
+      "ratePercent": 9.15,
+      "sources": ["p4-ne-me-rates-2026"],
+      "estimated": true,
+      "derivation": "Published 7.15% top schedule rate plus enacted 2% surcharge."
+    },
+    "publishedCases": [
+      {
+        "id": "me-pfml-annual",
+        "jurisdiction": "US-ME",
+        "annualWages": 50000,
+        "annualPremium": 250,
+        "sources": ["p4-ne-me-pfml-2026", "p4-ne-me-pfml-examples-2026"]
+      },
+      {
+        "id": "me-pfml-capped",
+        "jurisdiction": "US-ME",
+        "annualWages": 200000,
+        "annualPremium": 922.5,
+        "sources": ["p4-ne-me-pfml-2026", "p4-ne-me-pfml-examples-2026"],
+        "scope": "Published 2026 per-worker Social Security base; federal collector owns the production cap."
+      }
+    ],
+    "schedulesSource": "p4-ne-me-rates-2026",
+    "schedules": {
+      "single": {
+        "brackets": [[0, 5.8, 0], [27400, 6.75, 1589], [64850, 7.15, 4117]],
+        "surcharge": 1000000,
+        "deduction": [15700, 102250, 75000],
+        "exemption": [5300, 341000, 125000],
+        "dependent": 102350,
+        "sales": [26050, 500, 10, [155]],
+        "property": [2600]
+      },
+      "head-of-household": {
+        "brackets": [[0, 5.8, 0], [41100, 6.75, 2384], [97300, 7.15, 6178]],
+        "surcharge": 1500000,
+        "deduction": [23550, 153400, 112500],
+        "exemption": [5300, 375050, 125000],
+        "dependent": 127950,
+        "sales": [39050, 750, 15, [220, 250, 280]],
+        "property": [3350, 4150]
+      },
+      "married-filing-jointly": {
+        "brackets": [[0, 5.8, 0], [54850, 6.75, 3181], [129750, 7.15, 8237]],
+        "surcharge": 1500000,
+        "deduction": [31400, 204550, 150000],
+        "exemption": [10600, 409150, 125000],
+        "dependent": 153500,
+        "sales": [52100, 1000, 20, [220, 250, 280]],
+        "property": [3350, 4150]
+      },
+      "married-filing-separately": {
+        "brackets": [[0, 5.8, 0], [27400, 6.75, 1589], [64850, 7.15, 4117]],
+        "surcharge": 750000,
+        "deduction": [15700, 102250, 75000],
+        "exemption": [5300, 204575, 62500],
+        "dependent": 76750
+      }
+    },
+    "operativeCases": [
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-single",
+        "taxableIncome": 1,
+        "initialTaxCents": 6,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-single",
+        "taxableIncome": 1000,
+        "initialTaxCents": 5800,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-single",
+        "taxableIncome": 27401,
+        "initialTaxCents": 158907,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-single",
+        "taxableIncome": 28400,
+        "initialTaxCents": 165650,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-single",
+        "taxableIncome": 64851,
+        "initialTaxCents": 411707,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-single",
+        "taxableIncome": 65850,
+        "initialTaxCents": 418850,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-head-of-household",
+        "taxableIncome": 1,
+        "initialTaxCents": 6,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-head-of-household",
+        "taxableIncome": 1000,
+        "initialTaxCents": 5800,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-head-of-household",
+        "taxableIncome": 41101,
+        "initialTaxCents": 238407,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-head-of-household",
+        "taxableIncome": 42100,
+        "initialTaxCents": 245150,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-head-of-household",
+        "taxableIncome": 97301,
+        "initialTaxCents": 617807,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-head-of-household",
+        "taxableIncome": 98300,
+        "initialTaxCents": 624950,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-jointly",
+        "taxableIncome": 1,
+        "initialTaxCents": 6,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-jointly",
+        "taxableIncome": 1000,
+        "initialTaxCents": 5800,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-jointly",
+        "taxableIncome": 54851,
+        "initialTaxCents": 318107,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-jointly",
+        "taxableIncome": 55850,
+        "initialTaxCents": 324850,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-jointly",
+        "taxableIncome": 129751,
+        "initialTaxCents": 823707,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-jointly",
+        "taxableIncome": 130750,
+        "initialTaxCents": 830850,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-separately",
+        "taxableIncome": 1,
+        "initialTaxCents": 6,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-separately",
+        "taxableIncome": 1000,
+        "initialTaxCents": 5800,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-separately",
+        "taxableIncome": 27401,
+        "initialTaxCents": 158907,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-separately",
+        "taxableIncome": 28400,
+        "initialTaxCents": 165650,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-separately",
+        "taxableIncome": 64851,
+        "initialTaxCents": 411707,
+        "source": "p4-ne-me-rates-2026"
+      },
+      {
+        "jurisdiction": "US-ME",
+        "program": "me-tax-married-filing-separately",
+        "taxableIncome": 65850,
+        "initialTaxCents": 418850,
+        "source": "p4-ne-me-rates-2026"
+      }
+    ]
+  },
+  "NH": {
+    "topWageRate": {
+      "jurisdiction": "US-NH",
+      "ratePercent": 0,
+      "sources": ["p4-ne-fix-nh-acfr"]
+    },
+    "publishedCases": [
+      {
+        "id": "nh-dp8-publisher-owner-rebate",
+        "sources": ["p414-nh-dp8-example"],
+        "year": 2025,
+        "jointAgi": 21700,
+        "assessment": 220000,
+        "equalizedMaximum": 187220,
+        "educationRatePerThousand": 1.15,
+        "rebate": 215.3
+      }
+    ],
+    "repeal": {
+      "ratePercent": 0,
+      "effective": "2025-01-01",
+      "source": "p414-nh-id-repeal"
+    },
+    "property": {
+      "source": "p4-ne-nh-property-law",
+      "valueCap": 220000,
+      "single": [[23100, 1], [27800, 0.6], [32400, 0.4], [37001, 0.2]],
+      "joint": [[29400, 1], [35300, 0.6], [41100, 0.4], [47001, 0.2]]
+    }
+  }
+}

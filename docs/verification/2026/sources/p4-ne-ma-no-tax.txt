@@ -1,0 +1,139 @@
+Title: No Tax Status and Limited Income Credit
+URL: https://www.mass.gov/info-details/no-tax-status-and-limited-income-credit
+Fetched: 2026-12-02
+SHA-256 of the original: 32f6ec796155cf48904871ae4f42735481aeeda9b1e2ca6fc21cd6e9f09c2dc2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- This page, No Tax Status and Limited Income Credit, is offered by
+- Massachusetts Department of Revenue
+
+# No Tax Status and Limited Income Credit
+
+If your Massachusetts Adjusted Gross Income (AGI) doesn’t exceed certain amounts for the taxable year, you might qualify for No Tax Status (NTS) or Limited Income Credit (LIC).
+
+- Check Your Refund with MassTaxConnect
+- Make a Payment with MassTaxConnect
+
+Updated: January 7, 2026
+
+Skip table of contents
+You skipped the table of contents section.
+
+## Overview
+
+No Tax Status and Limited Income Credit can reduce the amount of personal income tax you pay. Based on your Massachusetts Adjusted Gross Income (AGI), you may qualify for either one.
+
+Adjusted gross income is gross income reduced by certain business expenses and other deductions claimed on Massachusetts Schedule Y, lines 2-9b and line 10.
+
+Married filing separate taxpayers don't qualify for either NTS or LIC.
+
+## No Tax Status (NTS)
+
+If your Massachusetts AGI doesn't exceed certain amounts for the taxable year, you qualify for No Tax Status (NTS) and aren't required to pay any Massachusetts income tax, but still need to file a tax return.
+
+### See if you qualify for NTS
+
+Residents – Complete the Massachusetts AGI Worksheet in the Form 1 instructions. If you qualify, fill in the oval on Form 1, Line 27, and enter “0” on Line 28.
+If you’re submitting documents with an abatement application (Form ABT) or amended tax return, attach the Massachusetts AGI worksheet.
+
+Nonresidents and part-year residents – Complete Schedule NTS-L-NR/PY: No Tax Status and Limited Income Credit (PDF), Lines 1 - 11.
+
+- Compute your Massachusetts adjusted gross income (AGI) as if you were a Massachusetts resident for the entire taxable year
+- Include all income from whatever source derived - Massachusetts source income, as well as all non-Massachusetts source income, including any deductions from Schedule Y, lines 2-9b and line 10
+- Report all losses as 0
+- If you qualify, fill in the oval on Form 1-NR/PY, Line 31, and enter “0” on Line 32
+- If you’re submitting documents with an abatement application (Form ABT) or amended tax return, attach Massachusetts Form 1-NR/PY, Schedule NTS-L-NR/PY and a copy of your federal return
+
+If Line 7 of your Massachusetts AGI worksheet is lower than the maximum amounts below, you qualify for NTS.
+
+Filing status | Maximum NTS AGI | Additional amount per dependent
+Single | $8,000 | + | 0
+Head of household | $14,400 | + | $1,000
+Married filing joint | $16,400 | + | $1,000
+
+### Additional Resources
+
+- Personal Income Tax Forms and Instructions
+
+## Limited Income Credit (LIC)
+
+If you don't qualify for No Tax Status but your Massachusetts AGI still doesn't exceed certain limits, you might qualify for the Limited Income Credit (LIC), which can lower your taxes.
+
+### See if you qualify for LIC
+
+Residents – Complete both the Massachusetts AGI Worksheet and the Limited Income Credit Worksheet (in the Form 1 instructions). If you qualify, fill in Form 1, Line 29.
+If you’re submitting documents with an abatement application (Form ABT) or amended tax return, attach both the Massachusetts AGI worksheet and the Limited Income Credit worksheet.
+
+Nonresidents and part-year residents – Complete Schedule NTS-L-NR/PY: No Tax Status and Limited Income Credit (PDF), Lines 1 - 17.
+
+- Compute your Massachusetts adjusted gross income (AGI) as if you were a Massachusetts resident for the entire taxable year
+- Include all income from whatever source derived - Massachusetts source income, as well as all non-Massachusetts source income, including any deductions from Schedule Y, lines 2-9b and line 10
+- Report all losses as 0
+- If you qualify, fill in Form 1-NR/PY, Line 33
+- If you’re submitting documents with an abatement application (Form ABT) or amended tax return, attach Massachusetts Form 1-NR/PY, Schedule NTS-L-NR/PY and a copy of your federal return
+
+If Line 7 of your Massachusetts AGI worksheet is lower than the maximum amounts below, you qualify for LIC.
+
+Filing status | Maximum LIC AGI | Additional amount per dependent
+Single | $14,000 | + | 0
+Head of household | $25,200 | + | $1,750
+Married filing jointly | $28,700 | + | $1,750
+
+### Additional Resources
+
+- Personal Income Tax Forms and Instructions
+
+## Contact
+
+#### Online
+
+Contact the Massachusetts Department of Revenue
+Log in to MassTaxConnect
+Sign up for DOR updates
+Translation Help
+
+#### Phone
+
+Contact Center Call DOR Contact, Contact Center at (617) 887-6367
+Toll-free in Massachusetts Call DOR Contact, Toll-free in Massachusetts at (800) 392-6089
+
+9 a.m.–4 p.m., Monday through Friday
+
+## Related
+
+- Personal Income Tax Guide for Part-Year and Nonresidents
+- E-file and Pay Your MA Personal Income Taxes
+- Personal Income Tax forms and instructions
+
+## Contact
+
+### DOR Contact
+
+#### Online
+
+Contact the Massachusetts Department of Revenue
+Log in to MassTaxConnect
+Sign up for DOR updates
+Translation Help
+
+#### Phone
+
+Contact Center Call DOR Contact, Contact Center at (617) 887-6367
+Toll-free in Massachusetts Call DOR Contact, Toll-free in Massachusetts at (800) 392-6089
+
+9 a.m.–4 p.m., Monday through Friday
+
+## Related
+
+- Personal Income Tax Guide for Part-Year and Nonresidents
+- E-file and Pay Your MA Personal Income Taxes
+- Personal Income Tax forms and instructions
+
+## Help Us Improve Mass.gov with your feedback
+
+Thank you for your website feedback! We will use this information to improve this page.
+
+If you need assistance, please contact us.
+
+If you would like to continue helping us improve Mass.gov, join our user panel to test new features for the site.

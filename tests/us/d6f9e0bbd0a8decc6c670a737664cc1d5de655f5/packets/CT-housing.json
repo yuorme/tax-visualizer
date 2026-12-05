@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-CT",
+  "sources": {
+    "p4-ne-ct-acs-2025": {
+      "label": "ACS1 2025 Connecticut housing E001",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-ct-acs-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-ct-acs-2025.txt",
+      "sha256": "1ad13ff039f0b3a65fc81186be65bc5726952f5c2bb2de1df18cb81d28aa8bd9"
+    }
+  ],
+  "acs": {
+    "source": "p4-ne-ct-acs-2025",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 423900,
+    "B25090_001E": 7449597500,
+    "B25082_001E": 550296230700,
+    "B25064_001E": 1679
+  }
+}

@@ -1,0 +1,48 @@
+Title: Title 36, §5402: Definitions
+URL: https://legislature.maine.gov/statutes/36/title36sec5402.html
+Fetched: 2026-12-02
+SHA-256 of the original: 055bde54fa95ff6619cc3e612abbbaf7266ee69c6eaef51abfd518dba3582cfb
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- §5402 PDF
+- §5402 MS-Word
+- Statute Search
+- Ch. 841 Contents
+- Title 36 Contents
+- List of Titles
+- Maine Law & Disclaimer
+- Revisor's Office
+- Maine Legislature
+
+§5401
+Title 36: TAXATION
+Part 8: INCOME TAXES
+Chapter 841: INFLATION ADJUSTMENTS
+§5403
+
+### §5402. Definitions
+
+As used in this chapter, unless the context indicates otherwise, the following terms have the following meanings. [PL 1987, c. 430, §1 (AMD).]
+1. Chained Consumer Price Index. "Chained Consumer Price Index" means the average over a 12-month period of the most recently published Chained Consumer Price Index, not seasonally adjusted, published monthly by the Bureau of Labor Statistics, United States Department of Labor designated as the "Chained Consumer Price Index for All Urban Consumers-United States City Average" as of the date the assessor determines the cost-of-living adjustment pursuant to section 5403.
+[PL 2015, c. 390, §10 (AMD).]
+1-A. Base year index.
+[PL 1989, c. 495, §5 (RP).]
+1-B. Cost-of-living adjustment. The "cost-of-living adjustment" for any calendar year is the Chained Consumer Price Index for the 12-month period ending June 30th of the preceding calendar year divided by the Chained Consumer Price Index for the 12-month period ending June 30, 2014.
+[PL 2013, c. 368, Pt. Q, §10 (AMD).]
+2. Percentage adjustment factor.
+[PL 1999, c. 731, Pt. T, §9 (RP); PL 1999, c. 731, Pt. T, §11 (AFF).]
+3. Inflation factor.
+[PL 1999, c. 731, Pt. T, §9 (RP); PL 1999, c. 731, Pt. T, §11 (AFF).]
+SECTION HISTORY
+IB 1981, c. 2, §4 (NEW). PL 1983, c. 3, §5 (AMD). PL 1987, c. 430, §1 (AMD). PL 1987, c. 819, §13 (AMD). PL 1989, c. 495, §§5,6 (AMD). PL 1999, c. 731, §§T8,9 (AMD). PL 1999, c. 731, §T11 (AFF). PL 2011, c. 380, Pt. N, §17 (AMD). PL 2011, c. 380, Pt. N, §§19, 20 (AFF). PL 2013, c. 368, Pt. Q, §§9, 10 (AMD). PL 2015, c. 390, §10 (AMD).
+The Revisor's Office cannot provide legal advice or interpretation of Maine law to the public.
+If you need legal advice, please consult a qualified attorney.
+Office of the Revisor of Statutes · 7 State House Station · State House Room 108 · Augusta, Maine 04333-0007
+Data for this page extracted on 10/05/2026 17:28:28.
+Maine Government
+Legislature • Executive • Judicial • Agency Rules
+Visit the State House
+Tour Guide • Accessibility • Security Screening • Directions & Parking
+Email
+Office of the Revisor of Statutes

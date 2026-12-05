@@ -1,0 +1,294 @@
+{
+  "commit": "d6f9e0bbd0a8decc6c670a737664cc1d5de655f5",
+  "jurisdictions": ["CT", "ME", "NH"],
+  "files": [
+    {
+      "path": "data/us/2026/northeast/CT.yaml",
+      "sha256": "0e754cdc976137978f098ab8c711296f4c3c697b407df7a12174d648a25f77a3"
+    },
+    {
+      "path": "data/us/2026/northeast/ME.yaml",
+      "sha256": "dd936c116e4f2168a4952b895523d13fe8d170409353ed5947cf89bdf56f2789"
+    },
+    {
+      "path": "data/us/2026/northeast/NH.yaml",
+      "sha256": "9ab60e19d66680b9e9fbf7f9032b861a236d4ad32d071445f369a184d4b757d6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",
+      "sha256": "b8704a67450667eaf24e06103abd16a92e1091305080ec0677702c745596a7f9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-fhwa-vm2-2024.txt",
+      "sha256": "570452f5b13794de398132b2d1f2bdebaeee002a50950b9942f27126f7a1cba1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-fhwa-vm4-2024.txt",
+      "sha256": "1c9453734940bc139cba35d650da0b10a8e5cf25814a0e8052abd5ff9b2d6b76"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-irs-2025.txt",
+      "sha256": "0d39e0f690dd309271165b95ec55f4de732105a83bd76e2d6e1aa9b11d3e3926"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-acs-2025.txt",
+      "sha256": "1ad13ff039f0b3a65fc81186be65bc5726952f5c2bb2de1df18cb81d28aa8bd9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-amt-2025.txt",
+      "sha256": "09220357d80146b127935f455d614c05e52366bad551c62156d30c131ead0962"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-estimated-2026.txt",
+      "sha256": "11dc3cc599bead4ef9c097a684aee4e8c031072602afcb4ea285d6418b086ef9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-local-zero.txt",
+      "sha256": "4f352155d65439cbae89ac57cc37a7b33d8255b0c8422044d237cf133d74a681"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-petroleum-2026.txt",
+      "sha256": "8e5d5d08c1b19dbc5d265fa9fab98bf3fbe7c6164e995e05f7b4ca0294f404ed"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-petroleum-cap-2026.txt",
+      "sha256": "15fb192dc71f5b5e222272d1addbf8f9bacd5ae2c0be31e6cdf6b67d7a78a86e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-pfml-2026.txt",
+      "sha256": "9c009f89469f2efeee01fb05a2a3bba866cbda2ea93e062fd8f073eac6856865"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-resident-2025.txt",
+      "sha256": "f94a1cd074d236b7b59d777fa6c10038dd43d87dd949e2b3872a73db6b651e6f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-sales-rate-2026.txt",
+      "sha256": "0181bac39b6daad688affed7ae2de6dce49da6590f941ed65c7c93b7217fd0b6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ct-stillbirth-law.txt",
+      "sha256": "aea70719b5a7abf997e2b1491fe050194d8ba8ca442a5c3d991b3be447c4ffb0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-eia-fuel-2026.txt",
+      "sha256": "b7dd883d05bbbaf107a6bb5e5de7cbfdc852741aa22cc130308626fc2f2036ec"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-bls-api.txt",
+      "sha256": "04c107775bb99a1124ffbd6defd6f544513c7430bd95b63d061bf0400a5fa7c6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-county-pop2025.txt",
+      "sha256": "11b93d31ec4eb53d3b8e30831453a6678cc0404ba1355b51dc194602144a4baa"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ct-circuit-breaker-law.txt",
+      "sha256": "a591b95eb5bdea48e386feef756dff45861568acb6f3158742b0b2e23f0343a5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ct-credit-inventory.txt",
+      "sha256": "ec9a05c47e4cad47a87a2a41b2e6a199722999899b7e3e2527cfd5f3b00e302d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ct-developments.txt",
+      "sha256": "a4670d0855b08315cda8a91c2f8da548c27ba8c745c5597265eb418ab04b9a84"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ct-law-supp2026.txt",
+      "sha256": "281eadab8315e3551f618dccbc2f27ba94c91eb6ecead13ee99325a40c660b6c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ct-relief-opm-letter.txt",
+      "sha256": "de6ecf8b93fbe7a022eb5d5dd5de53a9282a32f78e60d49442828a513e624a50"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-me-adult-care-law.txt",
+      "sha256": "8fcc9eb4b5c1fbd5be932a3d50be469734913a47ff0b428e58317e6234c01731"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-me-care-law.txt",
+      "sha256": "4433018ff52f8c6b5d8008b5b6d70e33d890323ae54ba51718a8b7bd403ef7e1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-me-index-definition.txt",
+      "sha256": "689647fd2051aed37488c3aff0cff2622db0a8b71ee5e858960bbca76a7075e1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-me-index-law.txt",
+      "sha256": "120e076819c89bdac202ed37fe17505d9f133154c5ad2ee436b14d9511783683"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-me-local-zero.txt",
+      "sha256": "f468824924f7c4266c8270522c663a1ae66e91a6122603d44ce34ec9f3b38abc"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-me-sales-credit-law.txt",
+      "sha256": "88ef59af1d3b6c9ecece43a5a6a4543c9f9ff8994aa3a131de9da2b5c4aca8f8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-me-student-loan.txt",
+      "sha256": "0a9e79e4c082e4dea8133cd11d3f3e6daaef702cc298b07eaa8f76867dca676e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nh-acfr.txt",
+      "sha256": "03b0ef02938c5b6810c4295321a6b9ab637ee862f7e5217a08af051ccff32883"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nh-local-zero.txt",
+      "sha256": "df9eafc3ecfd2c7aa471c4164396ff68b1746798597ee00303177de3a25bcf13"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nh-pfml-currentlaw.txt",
+      "sha256": "f1c8f1a0df8c2bbd9a77abb08235af6059c6b39255c57ebddfc44dc2bb3db9e6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nh-property-exemptions.txt",
+      "sha256": "f086add2939d4bcf84f20c5409a699a715528eafeb2fc4051c56ee7a1f2c7315"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nh-ui69.txt",
+      "sha256": "383825c890f08ed828905ce481c9c8504fd04e37ae76c30ddfe23c6b0c1fc6f6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-acs-2025.txt",
+      "sha256": "0f75856d63871e0db19f7f66bee5ff8a57e5f1fbbaad81f282e1a441915a1342"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-child.txt",
+      "sha256": "4b50702b5a44d4aff9bfda9f717ba5ae925a7a46c9b64efbfb6f23847b8c73d7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-dependent-law.txt",
+      "sha256": "128cb6cda524ee47ea5ef14b6d4acd8f22804cd870b648722c974e5afa8fd615"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-eitc-2025.txt",
+      "sha256": "62792928d8c470a2be6f08d9daa0aff04fcbd282b3893f578339c441991e35c7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-estimated-2026.txt",
+      "sha256": "20b9d71a53b8858c359fe5b573e9deac6bdf908da1da59ba56b39c277a4039ad"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-exemption-phaseout-2026.txt",
+      "sha256": "a66816321cd27b752d09d9e414070b42fcf42e1eba89f81a9d5fc03cee448a14"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-fairness-2025.txt",
+      "sha256": "5280a6ac43a58f29612c6370fb245733d8594f63dd0f03a587cff70060a17188"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-forms-2026.txt",
+      "sha256": "3452cdc0ff2ac36af32e09e56e58a0a5c48284b62683c68efcf886b1be450ae0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-pfml-2026.txt",
+      "sha256": "c094ef0d9801b95331b42fa79820ccc0a062a7f82e5ccd98aa20c0973b38b865"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-pfml-examples-2026.txt",
+      "sha256": "9bba2d0dcbb2bbbeb17d72f31480ee735543b5da83fc062ce498beff2b2d9f18"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-phaseout-2026.txt",
+      "sha256": "8089b1a58bc4880ced6538f5b42344039f8a6dbb5bcec51e61620692220ab1ef"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-property-law.txt",
+      "sha256": "d4fb750e6cbf625f55c2f19955f34dfabb0ed2c9634cda663290fe16abdd5caf"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-rates-2026.txt",
+      "sha256": "5c8e2fe1dc4995d818d272201784ccddb387f301d236ea314936aa5565609400"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-sales-law.txt",
+      "sha256": "b2f79e4833409ad90188153a08d52096242133015395457bca60e8faf7bc6773"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nh-acs-2025.txt",
+      "sha256": "e2b19adbeb961efa741da5d8745e5392088ea7338aaf35bd0bd3c4b6500863d6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nh-property-law.txt",
+      "sha256": "48ee69fd3129431f7bdd3a82e24a977def85db86ef9c67c8192b17fcce860a2d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-populations-2025.txt",
+      "sha256": "8dc16931162ae16e722009190bc585e393e69dfe8099db2f49503c36a43c66aa"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-r2-me-adult-care-worksheet.txt",
+      "sha256": "0ffe13da244e5d273e99f17fb0dc295fbf6b636d4d731956275e1f0d39ca9a21"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-r2-nh-surviving-spouse-law.txt",
+      "sha256": "839d023975af1f1a1799483e82d6e67062e897cb5cf74d0b4e2db5e03808d04e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-sales-2026.txt",
+      "sha256": "0919c47517dcd74f5237fa386d478edb41338a402855968f094a6b8a2f2b52f9"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/CT-driving.json",
+      "sha256": "1005cf3290a098d4e251762463a21b7ca0676698373de0c8048ed09ffca6deec",
+      "collectorPath": "tests/us/p4-ne/packets/CT-driving.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/CT-housing.json",
+      "sha256": "3c5aeb47ce24e3e2d1c601a4c32d4b3f0fe84cdd4897e27fb952197f19f77246",
+      "collectorPath": "tests/us/p4-ne/packets/CT-housing.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/CT-irs-spending.json",
+      "sha256": "884e46929cf51a7fd32356f63ae188a259b627af6d145a5cbea284b46c7526e2",
+      "collectorPath": "tests/us/p4-ne/packets/CT-irs-spending.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/CT-local-income.json",
+      "sha256": "db68a89d8cff9e528bb11d1a9a1ff9b5ce65f86d77f78317f4e485d9d31ff49b",
+      "collectorPath": "tests/us/p4-ne/packets/CT-local-income.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/ME-driving.json",
+      "sha256": "e6799477538092c3b5d17d56cb8425553a5b1814a5875ac617cee703b6e5b763",
+      "collectorPath": "tests/us/p4-ne/packets/ME-driving.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/ME-housing.json",
+      "sha256": "59ddd31859fa1bbb24ecc5c7d1eb280edb75d469e7cfa831fbb45524c02c814d",
+      "collectorPath": "tests/us/p4-ne/packets/ME-housing.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/ME-irs-spending.json",
+      "sha256": "75f43eedbb36b21dcbe00caf696251abf2bf82cf2dff099612c5439fc90236b8",
+      "collectorPath": "tests/us/p4-ne/packets/ME-irs-spending.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/ME-local-income.json",
+      "sha256": "953cdb902fcd16957b95b3e1aa3f661efe898c244d3ffc5ca9b81450f81c2eb4",
+      "collectorPath": "tests/us/p4-ne/packets/ME-local-income.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/NH-driving.json",
+      "sha256": "6559f8cb0be7c690348f9c4397b28214b142d194f3873f86e544f40129e32df4",
+      "collectorPath": "tests/us/p4-ne/packets/NH-driving.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/NH-housing.json",
+      "sha256": "602db7a0202d48a33af52509834f0eaa0328eddfecf7b5b99f6d074d365efeaf",
+      "collectorPath": "tests/us/p4-ne/packets/NH-housing.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/NH-irs-spending.json",
+      "sha256": "42c0aec683c7814410ca4b3765b282d736196377cfa263cdc0f66142ba4a87af",
+      "collectorPath": "tests/us/p4-ne/packets/NH-irs-spending.json"
+    },
+    {
+      "path": "tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/packets/NH-local-income.json",
+      "sha256": "930c8867a2f5a1301190437709d516e2972290a24a03522ad159250c706abdc7",
+      "collectorPath": "tests/us/p4-ne/packets/NH-local-income.json"
+    }
+  ]
+}

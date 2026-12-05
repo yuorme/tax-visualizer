@@ -1,0 +1,18 @@
+Title: New Hampshire RSA 21:44 adult definition
+URL: https://gc.nh.gov/rsa/html/I/21/21-44.htm
+Fetched: 2026-12-04
+SHA-256 of the original: 935fa6a9e3ebcb205e11a66e97972570b51fefd0a0704f936037aa845daa5e72
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# TITLE I
+THE STATE AND ITS GOVERNMENT
+
+## CHAPTER 21
+STATUTORY CONSTRUCTION
+
+### Section 21:44
+
+21:44 Age of Majority; Adults.  Notwithstanding any provision of law to the contrary, the words "adult", "majority", "age of majority", "full age or lawful age", and all other terms of referring to those persons who are to be considered adults, shall mean those persons who have attained the age of 18 years.
+
+Source. 1973, 72:72, eff. June 3, 1973.

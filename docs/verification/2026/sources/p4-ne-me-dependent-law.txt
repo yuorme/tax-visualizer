@@ -1,0 +1,59 @@
+Title: Title 36, §5219-SS: Dependent exemption tax credit
+URL: https://legislature.maine.gov/statutes/36/title36sec5219-SS.html
+Fetched: 2026-12-02
+SHA-256 of the original: 347ac20ec8943d7eb02eee0ba6b7722cc12cf82be312e11c87a652bace2ecd10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- §5219-SS PDF
+- §5219-SS MS-Word
+- Statute Search
+- Ch. 822 Contents
+- Title 36 Contents
+- List of Titles
+- Maine Law & Disclaimer
+- Revisor's Office
+- Maine Legislature
+
+§5219-RR
+Title 36: TAXATION
+Part 8: INCOME TAXES
+Chapter 822: TAX CREDITS
+§5219-UU
+
+### §5219-SS. Dependent exemption tax credit
+
+1. Resident taxpayer. For tax years beginning on or after January 1, 2018, a resident individual is allowed a credit against the tax otherwise due under this Part equal to $300 for each qualifying child and dependent of the taxpayer for whom the taxpayer was eligible to claim the federal child tax credit pursuant to the Code, Section 24 for the same taxable year, subject to the phase-out provisions under subsection 4.
+[PL 2025, c. 650, Pt. K, §25 (AMD); PL 2025, c. 650, Pt. K, §27 (AFF).]
+1-A. Resident taxpayer; tax years beginning 2026 or after.
+[PL 2025, c. 650, Pt. K, §25 (RP); PL 2025, c. 650, Pt. K, §27 (AFF).]
+2. Nonresident taxpayer. For tax years beginning on or after January 1, 2018, a nonresident individual is allowed a credit against the tax otherwise due under this Part equal to $300 for each qualifying child and dependent of the taxpayer for whom the taxpayer was eligible to claim the federal child tax credit pursuant to the Code, Section 24 for the same taxable year, subject to the phase-out provisions under subsection 4, multiplied by the ratio of the individual's Maine adjusted gross income, as defined in section 5102, subsection 1‑C, paragraph B, to the individual's entire federal adjusted gross income as modified by section 5122.
+[PL 2025, c. 650, Pt. K, §25 (AMD); PL 2025, c. 650, Pt. K, §27 (AFF).]
+2-A. Nonresident taxpayer; tax years beginning 2026 or after.
+[PL 2025, c. 650, Pt. K, §25 (RP); PL 2025, c. 650, Pt. K, §27 (AFF).]
+3. Part-year resident taxpayer. For tax years beginning on or after January 1, 2018, an individual who files a return as a part-year resident in accordance with section 5224‑A is allowed a credit against the tax otherwise due under this Part equal to $300 for each qualifying child and dependent of the taxpayer for whom the taxpayer was eligible to claim the federal child tax credit pursuant to the Code, Section 24 for the same taxable year, subject to the phase-out provisions under subsection 4, multiplied by a fraction, the numerator of which is the individual's Maine adjusted gross income, as defined in section 5102, subsection 1‑C, paragraph A, for that portion of the taxable year during which the individual was a resident plus the individual's Maine adjusted gross income, as defined in section 5102, subsection 1‑C, paragraph B, for that portion of the taxable year during which the individual was a nonresident and the denominator of which is the individual's entire federal adjusted gross income as modified by section 5122.
+[PL 2025, c. 650, Pt. K, §25 (AMD); PL 2025, c. 650, Pt. K, §27 (AFF).]
+3-A. Part-year resident taxpayer; tax years beginning 2026 or after.
+[PL 2025, c. 650, Pt. K, §25 (RP); PL 2025, c. 650, Pt. K, §27 (AFF).]
+4. Refundability; phase-out. For tax years beginning before January 1, 2024, the credit allowed by this section may not reduce the tax otherwise due under this Part to less than zero. For tax years beginning on or after January 1, 2024, the credit allowed under subsections 1 and 3, as increased by subsection 5 for tax years beginning on or after January 1, 2025, is refundable.
+For tax years beginning before January 1, 2025, the amount of the credit allowed by this section must be reduced, but not below zero, by $7.50 for each $1,000 or fraction thereof by which the taxpayer's Maine adjusted gross income exceeds $400,000 in the case of a joint return and $200,000 in any other case.
+For tax years beginning on or after January 1, 2025, the amount of the credit allowed by this section, as increased by subsection 5, must be reduced, but not below zero, by $20 for each $500 or fraction thereof by which the taxpayer's Maine adjusted gross income exceeds:
+A. For a single individual, $100,000; [PL 2025, c. 388, Pt. Q, §1 (NEW).]
+B. For an individual filing as a head of household, $125,000; [PL 2025, c. 388, Pt. Q, §1 (NEW).]
+C. For individuals filing married joint returns or surviving spouses, $150,000; and [PL 2025, c. 388, Pt. Q, §1 (NEW).]
+D. For a married individual filing a separate return, 1/2 of the applicable amount under paragraph C. [PL 2025, c. 388, Pt. Q, §1 (NEW).]
+[PL 2025, c. 650, Pt. K, §25 (AMD); PL 2025, c. 650, Pt. K, §27 (AFF).]
+5. Increased credit for qualifying children and dependents under 6 years of age. For tax years beginning on or after January 1, 2025, the credit amount allowed in subsections 1, 2 and 3 for each qualifying child and dependent who has not attained 6 years of age before the end of the taxable year is multiplied by 2.
+[PL 2025, c. 650, Pt. K, §25 (AMD); PL 2025, c. 650, Pt. K, §27 (AFF).]
+SECTION HISTORY
+PL 2017, c. 474, Pt. B, §17 (NEW). PL 2017, c. 474, Pt. B, §26 (AFF). PL 2023, c. 412, Pt. ZZZ, §6 (AMD). PL 2025, c. 113, Pt. C, §§6-11 (AMD). PL 2025, c. 388, Pt. Q, §§1, 2 (AMD). PL 2025, c. 650, Pt. K, §25 (AMD). PL 2025, c. 650, Pt. K, §27 (AFF).
+The Revisor's Office cannot provide legal advice or interpretation of Maine law to the public.
+If you need legal advice, please consult a qualified attorney.
+Office of the Revisor of Statutes · 7 State House Station · State House Room 108 · Augusta, Maine 04333-0007
+Data for this page extracted on 10/05/2026 17:28:28.
+Maine Government
+Legislature • Executive • Judicial • Agency Rules
+Visit the State House
+Tour Guide • Accessibility • Security Screening • Directions & Parking
+Email
+Office of the Revisor of Statutes

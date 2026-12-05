@@ -63,7 +63,7 @@ export function inputFor(
     tenure: c.tenure ?? "owner",
     household: {
       homeValue: ownerEstimate?.homeValue,
-      annualMortgageInterest: c.mortgage ?? 0,
+      ...(c.tenure !== "renter" && { annualMortgageInterest: c.mortgage ?? 0 }),
       annualCharitableGifts: c.gifts ?? 0,
       annualUnreimbursedMedical: c.medical ?? 0,
     },

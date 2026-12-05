@@ -16,18 +16,19 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a2
+        evidence:
           sources:
             - p4-sc-al-full-return
             - p4-sc-al-withholding
-            - p4-fed-irs-p15
+            - p581-irs-withholding
           vintage: 2025; 2026
           basis: derived
           estimated: true
           derivation: "Carry 2025 annual filing and deduction shapes into 2026, with fixed standard deduction tiers
             corroborated by the January 2026 employer booklet. These tiers are statutory, not
             inflation-indexed. Assume ordinary wages with no tips, qualified overtime, adoption, school
-            transfer, special scholarship gifts or other narrow entitlements; care expenses zero under #425."
+            transfer, special scholarship gifts or other narrow entitlements; care expenses zero under #425.
+            IRS Publication 15 pp. 29–30 supports the employee FICA withholding used for Schedule A line 6."
         params:
           wage-starting-point: wages-less-section125-health-and-traditional401k; state-AGI-before-state-deductions
           state-election-independent-of-federal: true
@@ -153,7 +154,17 @@ incomeTax:
                 status: available
                 value: 1500
                 unit: USD/year
-                evidence: *a2
+                evidence: &a2
+                  sources:
+                    - p4-sc-al-full-return
+                    - p4-sc-al-withholding
+                  vintage: 2025; 2026
+                  basis: derived
+                  estimated: true
+                  derivation: "Carry 2025 annual filing and deduction shapes into 2026, with fixed standard deduction tiers
+                    corroborated by the January 2026 employer booklet. These tiers are statutory, not
+                    inflation-indexed. Assume ordinary wages with no tips, qualified overtime, adoption, school
+                    transfer, special scholarship gifts or other narrow entitlements; care expenses zero under #425."
               head-of-household:
                 status: available
                 value: 3000

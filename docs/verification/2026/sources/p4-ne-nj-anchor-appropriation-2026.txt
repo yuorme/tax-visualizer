@@ -1,0 +1,78 @@
+Title: FISCAL YEAR 2026
+URL: https://www.nj.gov/treasury/omb/publications/26approp/FY2026AppropriationsHandbook-Full.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 9c7b8aaec2fdcdadd1f907eb6839117828d451dc721f645c3684d82f2c46e29b
+Publication date modified: 2025-09-30
+PDF pages: 256 of 331
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 256 of 331 ---
+
+82. TREASURY
+B--235
+70. GOVERNMENT DIRECTION, MANAGEMENT, AND CONTROL
+75. STATE SUBSIDIES AND FINANCIAL AID
+Language ---- Grants--In--Aid -- Property Tax Relief Fund
+26--495--082--2077--001 2077--495--330200--61 The amount hereinabove appropriated for the ANCHOR Property Tax Relief Program shall be available to
+provide property tax benefits to eligible homestead owners and tenants on their principal residences, whether
+owned or rented, pursuant to the provisions of section 3 of P.L.1990, c.61 (C.54:4--8.59) as amended by
+P.L.2004, c.40 and by P.L.2007, c.62, as may be amended from time to time except that, notwithstanding the
+provisions of such laws to the contrary: (i) homestead owner residents with (a) gross income in excess of
+$150,000 but not in excess of $250,000 for tax year 2024 are eligible for a benefit in the amount of property
+taxes paid, but not to exceed the amount of $1,000; (b) gross income not in excess of $150,000 for tax year
+2024 are eligible for a benefit in the amount of property taxes paid, but not to exceed $1,500; homestead owner
+residents with gross income in excess of $250,000 for tax year 2024 are excluded from the program; (ii)
+residents whose homestead is a unit of residential rental property with (a) gross income in excess of $150,000
+for tax year 2024 are excluded from the program; and (b) gross income not in excess of $150,000 for tax year
+2024 are eligible for a benefit of $450; (iii) and provided further that residents who are eligible for a benefit
+pursuant to (i) and (ii) above and are 65 years of age or older at the close of tax year 2024 are eligible for an
+additional benefit of $250. These benefits listed pursuant to this paragraph will be based on the 2023 property
+tax amounts assessed or as would have been assessed on the October 1, 2024 principal residence of eligible
+applicants. The 2024 property tax benefit shall be paid as soon as possible, but not later than May as a rebate
+to all eligible homestead owners and residents whose homestead is a unit of residential rental property, subject
+to the approval of the Director of the Division of Budget and Accounting. If the amount hereinabove
+appropriated for the ANCHOR Property Tax Relief Program is not sufficient, there are appropriated from the
+Property Tax Relief Fund such additional amounts as may be required to provide such property tax benefits,
+subject to the approval of the Director of the Division of Budget and Accounting.
+26--495--082--2077--001 2077--495--330200--61 From the amount hereinabove appropriated for the ANCHOR Property Tax Relief Program, there are
+appropriated such amounts as may be necessary for the administration of the program, subject to the approval
+of the Director of the Division of Budget and Accounting.
+26--495--082--2077--001 2077--495--330200--61 From the amount hereinabove appropriated for the ANCHOR Property Tax Relief Program, there are
+appropriated such amounts as may be required for payments of homestead benefits that have been approved
+but not paid pursuant to the annual appropriations act for the fiscal year the claimant applied for such
+homestead benefit, subject to the approval of the Director of the Division of Budget and Accounting.
+26--495--082--2077--001 2077--495--330200--61 From the amount hereinabove appropriated for the ANCHOR Property Tax Relief Program, there are
+appropriated from the Property Tax Relief Fund such amounts as may be required for payments of property
+tax credits to homeowners and tenants pursuant to the “Property Tax Deduction Act,” P.L.1996, c.60
+(C.54A:3A--15 et seq.).
+26--495--082--2077--002 2077--495--330600--61 Notwithstanding the provisions of P.L.1997, c.348 (C.54:4--8.67 et seq.), the amount hereinabove appropriated
+for Senior and Disabled Citizens’ Property Tax Freeze, and any additional amounts which may be required for
+this purpose, is appropriated from the Property Tax Relief Fund.
+26--495--082--2077--002 2077--495--330600--61 Of the amount hereinabove appropriated for Senior and Disabled Citizens’ Property Tax Freeze, there are
+appropriated such amounts as may be necessary for the administration of the program, subject to the approval
+of the Director of the Division of Budget and Accounting.
+26--495--082--2077--007 2077--495--330700--61 From the amount hereinabove appropriated for the Stay NJ Property Tax Credit Program (P.L.2023, c.75 and
+P.L.2024, c.88), there are appropriated such amounts as may be necessary for the administration of the
+program, as determined by the Director of the Division of Taxation, subject to the approval of the Director of
+the Division of Budget and Accounting.
+26--495--082--2077--007 2077--495--330700--61 The unexpended balance at the end of the preceding fiscal year in the Stay NJ Property Tax Credit Program
+(P.L.2023, c.75 and P.L.2024, c.88) account is appropriated for the same purpose, subject to the approval of
+the Director of the Division of Budget and Accounting.
+26--495--082--2077--007 2077--495--330700--61 Notwithstanding the provisions of subsection e. of section 17 of P.L.2023, c.75 (C.54:4--8.75n), the amount
+hereinabove appropriated for Stay NJ Property Tax Credit Program (P.L.2023, c.75 and P.L.2024, c.88) is
+appropriated for the purpose of providing property tax benefits in accordance with subsection c. of section 16
+of P.L.2023, c.75 (C.54:4--8.75m).
+26--495--082--2077--007 2077--495--330700--61 Notwithstanding the provisions of P.L.2023, c.75 (C.54:4--8.75c et seq.), the amount hereinabove appropriated
+for Stay NJ Property Tax Credit Program (P.L.2023, c.75 and P.L.2024, c.88), and any additional amounts
+which may be required for this purpose, is appropriated from the Property Tax Relief Fund, subject to the
+approval of the Director of the Division of Budget and Accounting.
+Language ---- State Aid -- General Fund
+26--100--082--2078--020 2078--150--290010--60
+26--100--082--2078--044 2078--150--290060--60
+26--495--082--2078--020 2078--495--290100--60
+There are appropriated such additional amounts as may be certified to the Governor by the South Jersey Port
+Corporation as necessary to meet the requirements of the South Jersey Port Corporation Debt Service Reserve
+Fund under section 14 of P.L.1968, c.60 (C.12:11A--14) and the South Jersey Port Corporation Property Tax
+Reserve Fund under section 20 of P.L.1968, c.60 (C.12:11A--20), subject to the approval of the Director of the
+Division of Budget and Accounting.

@@ -31,7 +31,7 @@ export function numberField(key: string, label: string, max: number | null = nul
   return field(
     key,
     label,
-    `<input CONTROL type="number" min="0" ${limit} required
+    `<input CONTROL type="${money ? "text" : "number"}" min="0" ${limit} required
     inputmode="${money ? "decimal" : "numeric"}" step="${money ? "any" : "1"}" ${money ? "data-money" : ""}>`,
   );
 }
@@ -43,10 +43,17 @@ function check(key: string, label: string) {
 
 export const input = (key: string) => $<HTMLInputElement>(`us-${key}`);
 
+/** Accept plain and correctly grouped USD; malformed groups must not silently change pay. */
+export function wageDollars(text: string) {
+  const raw = text.trim();
+  return /^(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)
+    ? Math.round(Number(raw.replaceAll(",", "")))
+    : NaN;
+}
+
 function readNumber(key: string, name: string) {
   const control = input(key);
-  const value = control.valueAsNumber;
-  const rounded = control.hasAttribute("data-money") ? Math.round(value) : value;
+  const rounded = control.hasAttribute("data-money") ? wageDollars(control.value) : control.valueAsNumber;
   if (!control.validity.valid || !Number.isSafeInteger(rounded)) {
     control.setAttribute("aria-invalid", "true");
     const range = control.max ? ` from 0 to ${control.max}` : " of zero or more";
@@ -61,7 +68,7 @@ function adultRow(row: HTMLElement, n: number, adult?: Adult) {
     ${numberField(`age-${n}`, "Age at year end", adultMaxAge)}</div>
     ${check(`ssn-${n}`, "Eligible Social Security number")}`;
   if (adult) {
-    input(`wages-${n}`).value = String(adult.grossAnnualWages);
+    input(`wages-${n}`).value = adult.grossAnnualWages.toLocaleString("en-US");
     input(`age-${n}`).value = String(adult.age);
   }
   input(`ssn-${n}`).checked = adult?.eligibleSsn ?? true;
@@ -77,6 +84,8 @@ function dependentRow(row: HTMLElement, n: number, dep?: Dependent) {
       .join("");
   row.innerHTML = `<legend>Dependent ${n}</legend>
     ${numberField(`dependent-age-${n}`, "Age at year end", 120)}
+    <div class="lbl-row">Credit eligibility <button type="button" class="info" aria-label="About dependent credit eligibility"
+      data-tip="Check each credit this dependent qualifies for. Age alone does not establish eligibility, so new dependents start with these boxes unchecked.">i</button></div>
     ${checks(creditFacts)}
     <details><summary>Relationship and eligibility details</summary><div class="us-pair">
       ${field(`relationship-${n}`, "Relationship", `<select CONTROL>${options.join("")}</select>`)}

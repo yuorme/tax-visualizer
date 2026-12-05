@@ -10,6 +10,7 @@ import {
   localSupplementSchema,
   type ProgramSet,
   parameterSchema,
+  sourceFileSchema,
   type UsYearData,
   yearDataSchema,
 } from "./schema.ts";
@@ -111,9 +112,23 @@ export function loadYear(year: number, root = DATA_DIR): UsYearData {
     column.localIncome = supplement.localIncome;
   }
   jurisdictions.sort((a, b) => a.jurisdiction.localeCompare(b.jurisdiction));
+  const sourceFiles = ["sources.yaml", ...fs.globSync("sources/*.yaml", { cwd: directory }).sort()];
+  const sources: UsYearData["sources"] = {};
+  const fileBySource = new Map<string, string>();
+  for (const name of sourceFiles) {
+    const file = path.join(directory, name);
+    const result = sourceFileSchema.safeParse(read(file));
+    if (!result.success) throw new Error(`${file}: ${result.error.message}`);
+    for (const [id, source] of Object.entries(result.data)) {
+      const previous = fileBySource.get(id);
+      if (previous !== undefined) throw new Error(`duplicate source id "${id}" in ${previous} and ${file}`);
+      fileBySource.set(id, file);
+      sources[id] = source;
+    }
+  }
   return validateYear({
     year,
-    sources: read(path.join(directory, "sources.yaml")),
+    sources,
     federal: read(path.join(directory, "federal.yaml")),
     jurisdictions,
   });
