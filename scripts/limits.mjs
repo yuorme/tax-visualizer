@@ -36,8 +36,7 @@ function windowUsage(percentage, reset) {
 
 function timestampAge(timestamp, now) {
   if (!Number.isFinite(timestamp) || timestamp <= 0) return null;
-  const age = now - Math.round(timestamp * 1000);
-  return age >= 0 ? age : null;
+  return now - Math.round(timestamp * 1000);
 }
 
 function assessClaudeReading(data, now) {
@@ -56,25 +55,38 @@ function assessClaudeReading(data, now) {
     const window = data?.[key];
     const age = timestampAge(window?.source_at, now);
     const usage = windowUsage(window?.used_percentage, window?.resets_at);
-    let reason = fileReason;
+    const future = window != null && (updatedAge < 0 || sourceAge < 0 || age < 0);
+    let reason = future ? "reading is from the future after a backward clock step" : fileReason;
     if (!reason) {
       if (window == null) reason = `${key} window is missing`;
       else if (age === null) reason = `${key} source_at is missing or invalid`;
       else if (age > maxClaudeAgeMs) reason = `${key} reading is stale`;
       else if (!usage) reason = `${key} window is invalid`;
     }
+    // A future timestamp takes precedence over every other reading of this window.
+    let rank = age;
+    if (future) rank = -Infinity;
+    else if (reason) rank = Infinity;
     // A reset invalidates an older observation of the same window as well.
-    const rank = reason ? Infinity : age;
     if (!reason && usage.resets_at * 1000 <= now) reason = `${key} reading is stale after reset`;
-    windows[key] = { rank, age, updatedAge, readingAge: Math.max(updatedAge, sourceAge, age), usage, reason };
+    windows[key] = {
+      rank,
+      age,
+      updatedAge: updatedAge < 0 ? null : updatedAge,
+      readingAge: Math.max(updatedAge, sourceAge, age),
+      usage,
+      reason,
+    };
   }
   return windows;
 }
 
 function readClaudeLimits() {
+  const status = readJson(claudeLimitsPath);
+  const readings = readClaudeProbeReadings();
   const now = Date.now();
-  const windows = assessClaudeReading(readJson(claudeLimitsPath), now);
-  for (const reading of readClaudeProbeReadings()) {
+  const windows = assessClaudeReading(status, now);
+  for (const reading of readings) {
     const candidates = assessClaudeReading(reading, now);
     for (const key of claudeWindowKeys) {
       if (!reading[key]) continue;

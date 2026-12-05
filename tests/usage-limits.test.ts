@@ -264,6 +264,55 @@ test("a paused weekly-only probe cannot overwrite a newer five-hour reading", t 
   assert.equal(f.calls().length, 2);
 });
 
+test("a future-dated 97% five-hour probe masks a 16% status reading after a clock step", t => {
+  const f = fixture(t);
+  const clock = f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`);
+  const nodeArgs = ["--require", clock];
+  const future = f.now + 30;
+  f.claude(16, f.reset, f.now - 60);
+  f.write(
+    `.claude/rate-limits-readings/${future * 1000}-a.json`,
+    JSON.stringify({
+      updated: future,
+      source_at: future,
+      five_hour: { used_percentage: 97, resets_at: f.reset, source_at: future },
+    }),
+  );
+
+  const { claude } = JSON.parse(f.run("limits", ["--json"], "", nodeArgs));
+  assert.equal(claude.five_hour, null);
+  assert.match(claude.unknown_reasons.five_hour, /reading is from the future/);
+  assert.equal(claude.seven_day.used_percentage, 90);
+  const agent = JSON.stringify({ tool_name: "Agent" });
+  assertGuardWarning(f.run("usage-guard", [], agent, nodeArgs), /reading is from the future/);
+
+  f.write("clock.cjs", `Date.now = () => ${future * 1000};`);
+  assert.match(f.run("limits", [], "", nodeArgs), /^Claude five-hour: 97%/);
+});
+
+test("any future status timestamp masks a valid probe for the same Claude window", t => {
+  const f = fixture(t);
+  const nodeArgs = ["--require", f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`)];
+  f.claude(16);
+  const { five_hour, seven_day } = f.reading();
+  f.write(
+    `.claude/rate-limits-readings/${f.now * 1000}-a.json`,
+    JSON.stringify({ updated: f.now, source_at: f.now, five_hour, seven_day }),
+  );
+  const future = f.now + 30;
+  for (const timestamps of [
+    { updated: future },
+    { source_at: future },
+    { five_hour: { ...five_hour, source_at: future } },
+  ]) {
+    f.write(".claude/rate-limits.json", JSON.stringify({ updated: f.now, source_at: f.now, five_hour, ...timestamps }));
+    const { claude } = JSON.parse(f.run("limits", ["--json"], "", nodeArgs));
+    assert.equal(claude.five_hour, null);
+    assert.match(claude.unknown_reasons.five_hour, /reading is from the future/);
+    assert.equal(claude.seven_day.used_percentage, 90);
+  }
+});
+
 test("a failed refresh and its cooldown leave an overdue zero-percent reading unknown", t => {
   const f = fixture(t);
   f.env.CLAUDE_AGENTS_ACTIVE = "1";
@@ -794,6 +843,21 @@ test("wait exits below the threshold and checks usage again at reset plus 60 sec
   }
   f.claude(100, 1);
   assert.equal(f.run("wait-limits"), "Claude five-hour: unknown");
+});
+
+test("wait treats an overdue five-hour reading as unknown while agents are active", t => {
+  const f = fixture(t);
+  f.claude(97, f.reset, f.now - 120);
+  f.write(".claude/rate-limits-agents.json", JSON.stringify({ count: 1, updated_at: f.now * 1000 }));
+  const preload = f.write(
+    "clock.cjs",
+    `
+    Date.now = () => ${f.now * 1000};
+    require("node:timers/promises").setTimeout = async () => console.log("sleep called");
+    require("node:module").syncBuiltinESMExports();
+  `,
+  );
+  assert.equal(f.run("wait-limits", [], "", ["--require", preload]), "Claude five-hour: unknown");
 });
 
 test("registered PreToolUse guard enforces its boundaries from any working directory", t => {
