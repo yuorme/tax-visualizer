@@ -1,0 +1,837 @@
+{
+  "jurisdiction": "US-DE",
+  "sales": {
+    "spending": {
+      "evidence": {
+        "basis": "derived",
+        "derivation": "For each identical income/family cell, sum Census residents × (IRS cell / its source-edition heading fraction), then divide by donor population 333154013. Donors: US-AL, US-AR, US-AZ, US-CA, US-CO, US-CT, US-DC, US-FL, US-GA, US-HI, US-IA, US-ID, US-IL, US-IN, US-KS, US-KY, US-LA, US-MA, US-MD, US-ME, US-MI, US-MN, US-MO, US-MS, US-NC, US-ND, US-NE, US-NJ, US-NM, US-NV, US-NY, US-OH, US-OK, US-PA, US-RI, US-SC, US-SD, US-TN, US-TX, US-UT, US-VA, US-VT, US-WA, US-WI, US-WV, US-WY. 2026 spending proxy; no tax-amount averaging.",
+        "estimated": true,
+        "sources": ["p4-sa-census-counties", "p4-sa-irs-cells"],
+        "vintage": "2025"
+      },
+      "familySizeUnit": "count",
+      "incomeUnit": "USD/year",
+      "method": "population-weighted-irs",
+      "rows": [
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 6187.344756153032
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 7144.804687613659
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 7793.327387008944
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 8298.063622564816
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 8712.164035071559
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 9301.971992411545
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 8489.267433745548
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 9801.70016200609
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 10683.136310831496
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 11372.788561021829
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 11946.510887118042
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 12751.108858274327
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 9615.689395313648
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 11100.148973637954
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 12103.020801270042
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 12879.137455344888
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 13525.814104042493
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 14434.725786321056
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 10557.521181859742
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 12183.856453480383
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 13280.38520355213
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 14136.31933146127
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 14843.8605492554
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 15841.08897716106
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 11378.016884740271
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 13127.254029798465
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 14305.837270158696
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 15228.167305258097
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 15987.4529710859
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 17065.1502312926
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 12097.524889931921
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 13959.45973756967
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 15215.585208800054
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 16192.256996105683
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 17004.238392190844
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 18145.383493740766
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 12755.443931683343
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 14714.27563508651
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 16037.310489849555
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 17066.25124935586
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 17922.325230390026
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 19123.44740716222
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 13354.822662504292
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 15406.922116462094
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 16793.517263481433
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 17872.06325669184
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 18767.27107229965
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 20021.25707254404
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 13912.295722455503
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 16047.175532680207
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 17489.133009826142
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 18613.46535859523
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 19539.89884085735
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 20851.922487147676
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 14639.991450955515
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 16886.07645471993
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 18409.034608702077
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 19585.993954245452
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 20567.397133907318
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 21941.469025621118
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 15575.633719825964
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 17967.97135762701
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 19581.0664218728
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 20833.189009369253
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 21875.431609154035
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 23337.70252584389
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 16429.280358600387
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 18948.890277277926
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 20648.871778592555
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 21973.906394351583
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 23072.368438144444
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 24613.210667604068
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 17204.855701881035
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 19842.25363998678
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 21624.451277541393
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 23006.936268681533
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 24155.948797561927
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 25772.401675879333
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 17930.500415892686
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 20676.892355630753
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 22531.670039766013
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 23974.116665595957
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 25167.64803696422
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 26854.199858504893
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 18675.604517054508
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 21532.285054933982
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 23464.781872548407
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 24967.07054469211
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 26210.300855061156
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 27959.790560502028
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 19460.049404384234
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 22443.211005378413
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 24450.581944104597
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 26014.4070396782
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 27311.334321030816
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 29136.26512985002
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 20192.5383806574
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 23283.075144539594
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 25372.72946890938
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 26992.861892794677
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 28337.9697091938
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 30230.6927612809
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 20887.46839790664
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 24084.407452060208
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 26240.412821961712
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 27919.69643892252
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 29308.383087184953
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 31263.44883837532
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 24856.022084870718
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 28651.15697797747
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 31214.585324093896
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 33206.27498572966
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 34860.019837600215
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 37178.37626667309
+        }
+      ],
+      "valueUnit": "USD/year"
+    }
+  },
+  "sources": {
+    "p4-sa-census-counties": {
+      "label": "census-counties",
+      "publicationStatus": "final",
+      "publisher": "US Census Bureau",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025"
+    },
+    "p4-sa-irs-cells": {
+      "label": "Instructions for Schedule A (Form 1040) (2025)",
+      "publicationStatus": "final",
+      "publisher": "Internal Revenue Service",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.irs.gov/instructions/i1040sca",
+      "vintage": "2025"
+    }
+  },
+  "year": 2026
+}

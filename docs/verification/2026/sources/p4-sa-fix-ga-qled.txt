@@ -1,0 +1,36 @@
+Title: Qualified Law Enforcement Donation Tax Credit
+URL: https://dor.georgia.gov/qualified-law-enforcement-donation-tax-credit
+Fetched: 2026-12-02
+SHA-256 of the original: 4455e441c91e9b4441c112f255b57d72dfcc50d041f9e6cce501a16325c8a974
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Qualified Law Enforcement Donation Tax Credit
+
+On this page find information and instructions for claiming the Qualified Law Enforcement Donation Credit.
+
+- Tax Credit Code: 150
+
+## Summary
+
+For taxable years beginning on or after January 1, 2023, and ending on or before December 31, 2027, a taxpayer is allowed a tax credit for donations made to qualified law enforcement foundations for a local law enforcement unit (any agency, office or department of a county, municipality, or consolidated government).
+
+The aggregate amount of tax credits allowed shall not exceed $75 million per calendar year. Each qualified law enforcement foundation shall be limited to accepting $3 million per year of contributions. The total amount of the tax credit for a taxable year cannot exceed the taxpayer’s income tax liability.
+
+Any unused tax credit shall be allowed the taxpayer against the succeeding five years’ tax liability. For taxable years beginning on or after January 1, 2025, any credits generated but not used may be carried forward for three years. The credit shall not be allowed for the taxpayer against prior years’ tax liability.
+
+## Information
+
+Taxpayers must request preapproval to claim this credit on Form IT-QLED-TP1 through the Georgia Tax Center.
+
+Requirements for Taxpayers
+
+Qualified Law Enforcement Donation for Foundations
+
+## Relevant Links
+
+O.C.G.A. § 48-7-29.25
+
+Regulation 560-7-8-.69
+
+Georgia Tax Center

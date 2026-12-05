@@ -1,0 +1,427 @@
+{
+  "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+  "branch": "feat/417-us-data-south-atlantic",
+  "jurisdictions": ["DE", "FL", "GA", "NC"],
+  "files": [
+    {
+      "path": "data/us/2026/south-atlantic/DE.yaml",
+      "sha256": "9dcd81abfaeedb20c2fb499b81c61ed03b0404557a2350534fa467700331cafb",
+      "productionSha256": "5cbb5f53ae66a0252334722a7234274cbf4d13eef027007392cc39883227ecd3",
+      "change": "#586 review"
+    },
+    {
+      "path": "data/us/2026/south-atlantic/FL.yaml",
+      "sha256": "b1bf9155097851e4aab6e09b8f5119e04681ae2eb308c98b92bdb1412701d73e",
+      "productionSha256": "3d1c9eb7e33a6ed854ad76c58f262045f4af48792c9cc46a204ba36789c7934a",
+      "change": "#586 review"
+    },
+    {
+      "path": "data/us/2026/south-atlantic/GA.yaml",
+      "sha256": "46047da8d5b2a5f553d4f48b396727e02e1cec8ca36d173ebacc26db31f2dd48",
+      "productionSha256": "7f857a6b85e81d23eee015e8e3596c13e185879a54676fe2276a03641d3b7f42",
+      "change": "#586 review"
+    },
+    {
+      "path": "data/us/2026/south-atlantic/NC.yaml",
+      "sha256": "501920e68ea2939178701dab64d6046d12d38e897380d8e15ea730e314ee9112",
+      "productionSha256": "fc4fba41609ddaaa526fc7a0fb77852065d699885f10397e95c0021e0ebc89aa",
+      "change": "#586 review"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/DE-driving.json",
+      "sha256": "ead3f42ac9e4f83a4661000066163260948a9d6d631e3cf43bdaafe0e7330c0b"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/DE-housing.json",
+      "sha256": "fa8cc99d7f42c6a7260331354e1e23724115071373610bd8ec9338afc436f89a"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/DE-irs-spending.json",
+      "sha256": "49b3c38b808c5b82be93c18f66a56139a2c8e63183ee4b306ce7466a1ea0d838"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/DE-local-income.json",
+      "sha256": "0e77555b125e24cdf24d1c125b352b16b247dd3fae0ed474449c01402b9bbaa1"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/FL-driving.json",
+      "sha256": "156fc83df63308a385c3935b903de2772d7d14a729eeee61b994c9879df0dad9"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/FL-housing.json",
+      "sha256": "5a3f41d1922f2ede99c61a8197193e5b7cfeb2757f4b726ce57c8608e5c5ac9c"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/FL-irs-spending.json",
+      "sha256": "8ff43d671f9d72704c8fb4d9a492bc7c3376b1be126548e93d759fcd2af5f246"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/GA-driving.json",
+      "sha256": "668c6e1865c43ec12796dc9c6c9577c86a1626c4db516412133445866f41e8f8"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/GA-housing.json",
+      "sha256": "eefbbd9f528a0aae4715709b2f3ba36e3c3e85db5374595f747b7dfc9b717d19"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/GA-irs-spending.json",
+      "sha256": "68b6ba61ab9f367e307d63ee0ff40b0dde8d7513fb1c8b294c511a93493d0b89"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/NC-driving.json",
+      "sha256": "9919035809993c4701d075aa549ceb111028e68e9909c88e82f6cc37709ff6b3"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/NC-housing.json",
+      "sha256": "6ec7e58a53bcca499220b202c085d566457069e64554a4c7f5691ee1998f6e1b"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/NC-irs-spending.json",
+      "sha256": "37e8d742878b5cd73eff48480bed86634843f8f00532f147d134cfc45ed817d5"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/DE-driving.json",
+      "sha256": "66b63c3485912d57eea31e1f3125d2269dca7bd930b031ac887fb649ec018c91"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/DE-housing.json",
+      "sha256": "9f0c9f896868123eeda4956cc5bb575c940110272b9f1e5746de25227990d617"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/DE-irs-spending.json",
+      "sha256": "abb41b17c2b10752325082712cd1efbcacbef76836f6b54bd9ecb4e7432da301"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/DE-local-income.json",
+      "sha256": "e008be056fe6b6965397e3b520655103683edcb7c2b2e37e0218ef9319843f51"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/FL-driving.json",
+      "sha256": "650daa3549218c0eec948372ebe0f2682c207648ed299fe81cf9c295abbe51f6"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/FL-housing.json",
+      "sha256": "f55362370dbe9299a50b6db5011a7b0c0a4238f205f2b745ce30f68dd04e1630"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/FL-irs-spending.json",
+      "sha256": "b478c2649533bcf825b4d76ebde249421c7efb2956a9217a29e7bd121e1dc181"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/GA-driving.json",
+      "sha256": "e5b06a652b10898fd25eaba34ddf9e59ead95d143a2e6ec20acad5bcbf1d6238"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/GA-housing.json",
+      "sha256": "9034640e704a9898ef6bef6b2baf87b3c7940d075e9c642de663eb216232fd60"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/GA-irs-spending.json",
+      "sha256": "513af87feff0e0eedb5cafe873428d1cea62d8354eda4dda24b672bdb16d83a9"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/NC-driving.json",
+      "sha256": "b401d65b657d034a5eca66f75c5adbc1d636f76d5d4ec563fdb44cb6958404a4"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/NC-housing.json",
+      "sha256": "5175ed3f72ad0dd52a8ffdf3f453ca2636c49952a0167a8844c7ce5ae738cd32"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/NC-irs-spending.json",
+      "sha256": "9ac220c696c106abb6d803b2b99e2d964d7251efcd632f6e0b769e56edfd635d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-acs-housing.txt",
+      "sha256": "68fba1304a3fb1ac58dde6760a5235ab365a3c328348cce07903f0b4b728ceb2"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-census-counties.txt",
+      "sha256": "676633f16faed6ab20265b3c4928a718ac26fee9e538ab0605aca37edc038194"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-census-places.txt",
+      "sha256": "86e89c9acd83a9dac4cd8f7d081c7b79ba2146a5dfe1da4c74d1ea55ff985841"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-collection-assumptions.txt",
+      "sha256": "c67cba2e40e382e8391e060292eaada9169c47756b08bc1d8f1f01d11645ff69"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-de-faq.txt",
+      "sha256": "7280fcb2ed8a81ee82a523a4eb0a6e914213606cc61d29eaca5474c7587ca56e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-de-fuel.txt",
+      "sha256": "b5342984ce629071a305eef18897637683dcd8ebebe9bb0fc22864d311f00c8e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-de-labor.txt",
+      "sha256": "e14ac141e1eae4f1a6a8fdc0ac360b6a4f2515f42f85c648ea53e272809c689c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-de-law-base.txt",
+      "sha256": "fca64f83f410183560c1ae200854744697b80ccc548a2aa12bfaeb6ec15f74ce"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-de-law-rates.txt",
+      "sha256": "8135b06be6438316b799d4c6046f879b63c3936f4f6db548c51cc848a748de97"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-de-leave.txt",
+      "sha256": "9e2063e901b95b949dbc83608011b7c1b37f9ecddfc94b18eed2eda17164f581"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-de-local-authority.txt",
+      "sha256": "a47eb63219c45342b75f0cf280e7302affdf96800c4cb35d769b05270492d387"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-de-sales.txt",
+      "sha256": "cde48df3b3c7a1ee8b039398fd43c962101c646807e894eadb8b8dbadaf6799f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-de-tax-rates.txt",
+      "sha256": "e8e23e180fc1fbc4648574e410f0ac59d6ad7331b047766e2c793c00d71d3101"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-drivers.txt",
+      "sha256": "0d838308bebe5ed2ac2560a22152e13c651aeaef6cf3651f3a3396d264372150"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-eia-fuel.txt",
+      "sha256": "b08f91837dfd5033000a00d2fabc328c2cd18e3c3732c6f9615415d51d082569"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-de-historic-rules.txt",
+      "sha256": "642a771d31a1c53469d2900392a728e5b470788dbef16672d2678401ee90d1f1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-de-land-rules.txt",
+      "sha256": "ba28993a424edd32b7e63da150d17e39f946f3c6b8006e5773d903b305cb74fd"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-de-personal-credit.txt",
+      "sha256": "85f4eb48be5dc5d2205009e10fa5ee50a06505ffb0434587f9c47bef7f939f79"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-de-table.txt",
+      "sha256": "a08a35ad987d86982b5d6b31c46be79fe1072aeb0a8a63d6e0ea0450983417ed"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-de-wilmington.txt",
+      "sha256": "3d3a48c56302b3f7aa01c7268ea2ca1cb34c22e5d292d699195c8768fa1172d9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-fl-housing.txt",
+      "sha256": "3e7af5be147e54421667a5148e529a3b92a20cd64fbc2b426f59e9af588675c8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-fl-senior.txt",
+      "sha256": "f9252fd9c01f683d6d45581f89aac3fc848ac8501e435b6efc4273553ef81497"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-2026-donation-rules.txt",
+      "sha256": "315ee2fe6e17b824fe8441317276862e6077b360486f9c81c6ea664115027a10"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-adoption.txt",
+      "sha256": "b047e525d0ee81e852e8bfdfe6c6c1363f602489174c6eba97d391c722ee9673"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-adoption-pre2021.txt",
+      "sha256": "63adeaada62d75833c8f47e98de303e269eff43cfa6715edcbf92f827eb193c0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-age-exclusion.txt",
+      "sha256": "20f8d83c1c2f532f7353fb12621fadf41ae7967dfe83d9705a31f04eb3b1f4ca"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-care.txt",
+      "sha256": "3d1ebd30ce0b333690b111ff3eada99c7d17266b6ffb69053f3f5e97726ae462"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-caregiving.txt",
+      "sha256": "a95d2d1556ff0b085dd1cd0fb851116a889578598b6bd52c1998f9db5c9e4b27"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-child-credit.txt",
+      "sha256": "dffa86c4e0a8ee34889510ef80ea4977a4f1eaabac0c421a011a7a9b01a752c3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-credit-inventory.txt",
+      "sha256": "7d932ea6dd0dcf21297d5c8bf4482e266850b4a50edc3f81bce39500cf158dc4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-disabled-home.txt",
+      "sha256": "7c78ac8be3e8b8461b312ffc8d8848ffc2f65989e7f415a7459d5312f4139eb7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-fuel.txt",
+      "sha256": "0fe99928c0a948c6c27d95da12000a69bb359eeea946104f85cdf2a4728a15a9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-guard.txt",
+      "sha256": "fe667f1e26c51f213a1f63777e068943fe9d5512cfdbdd5594adac09b2d84de1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-historic.txt",
+      "sha256": "1e48bd50f510291f46748fa790e212f7303f9b09d0c804bdad5ff45f13760eb0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-household-credit-rules.txt",
+      "sha256": "ca9fe2f74d6a05952831db6834fcc03f0d160a93c58b27fc30288b1249ba7729"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-land.txt",
+      "sha256": "bffc9d71069ec8121db6bda54b0f8ba6784f07132166ae298253222d25bd62de"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-personal-credits.txt",
+      "sha256": "27fae4d3164a4f79b380f75a6d16d2714959397085f06a8c782cc564bc847f63"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-qed.txt",
+      "sha256": "c48bba3d91c52d11860e5d04a9486c50b564aa58648dc60b18b992dfe9a5ee97"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-qee.txt",
+      "sha256": "9778fe5e143c076042490017f3fc8b65157e4d45130969047db26fc499d6e721"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-qee-2026.txt",
+      "sha256": "468b490b67e2a51344a25f8f47aaffc7e4b6b98a528423f9759ae7dc279c6877"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-qfcd.txt",
+      "sha256": "dd6aab14cfc5aaeee32a64b92b478bb7be78ad2ae1c6dba458eff39f5c5cbc82"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-qled.txt",
+      "sha256": "211a0cb079a418332db9c3ee15be1fa554cb3686656a411b5dc06b8866846661"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-rho.txt",
+      "sha256": "e22ab7eea9034626b8e6210c9f13d20e6e2bee0ec029504aec2dd3dcd5b7f29c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-rural.txt",
+      "sha256": "478920ca26ec38c49d6fb3685ff35c769b42cadd4a2fc0130936504cb6fcad39"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-ga-teacher.txt",
+      "sha256": "14520910cc6834da78878d354e4d1be2d0f76f67e2130a62d0c04bcfaf353ede"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-nc-care-repeal.txt",
+      "sha256": "51a676dc835786922697c971ccf4d8143790f1b13c0496259258070b61f41bb1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-nc-historic.txt",
+      "sha256": "65b96dbf7daa0615e718ae5e8313bd3dd79fbd2bc365f915d5c417ca789c5bc2"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-nc-historic-general.txt",
+      "sha256": "16f091e05af51f633433e20c16470a3c438e32a1cd43d0dd62df4eb8f3a187d1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-nc-housing-relief.txt",
+      "sha256": "938b37a81556d6427708f6bd1b233fe1c4f6d6fed7bd3b8f58e44c96204dbf79"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fl-fuel.txt",
+      "sha256": "6e47d6595ce0821f1d407b8758b43a6d4b0fa89fe663ef8609cb2b50aa17f4fd"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fl-no-income.txt",
+      "sha256": "8190e8c641d3df44f16d2404509a71e5a8d8b3b66571f4edfae809ea830cbd70"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fl-sales.txt",
+      "sha256": "78ff3f55630f4974759eaaefcc67e5e92f2f0a83ad5f05583f26592a8b89fb92"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fl-ui.txt",
+      "sha256": "49c0ce983570ddb4721f237152ed27998548f0e1ad3416cc89cac454ce4b4f87"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-ga-2026.txt",
+      "sha256": "2fb802c1c92567b41f9583df80c9ab0e1f9c6640d29041970f06b9525d14832b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-ga-deductions.txt",
+      "sha256": "59ba7cb58f977b9e4439b5e8fb0fbded1370d2b08c4648b1358f4c9840623574"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-ga-low-table.txt",
+      "sha256": "756857aaac871da57cd61f20d67c8d74e3a1bf5f7e6c3e6812052854095a22f3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-ga-return.txt",
+      "sha256": "eeb45703ea4f818fb9ae30c089391e1be7dc477c22d9dc40a9c57b6ee8bf5248"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-ga-sales.txt",
+      "sha256": "c25f2eb8ef690b630f081ed55660b70d8581f53b4de70986f3fb911d34bcbb71"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-ga-spring-fuel.txt",
+      "sha256": "47e18306a3c852e1d959e76defba52890571fa69da9e90be49b4ad94385770fd"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-ga-suspension.txt",
+      "sha256": "20e980cf748a797a9b12953a3f00ce9836f90d794500637141a0c141778e54c3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-irs-cells.txt",
+      "sha256": "847eb1ab0e79b593b7285ff726b14ba70348673415c56b7795c86940b7d5bc9e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-local-assumptions.txt",
+      "sha256": "18db8a7a7e6f982dd3d28490790641bcfba1506e89d486aeba2ec84ac6ce723a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-md-leave.txt",
+      "sha256": "2623080ed6703bdae21b90c5a0cf51f89321373f59611f7cf40633f1efa56299"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-nc-child.txt",
+      "sha256": "64d4d29d5f0a2048a1e60d7f78855fc07c94342929f0db3edb9770659b5ddbe5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-nc-deductions.txt",
+      "sha256": "b6cf0453b92149478c4d3466eaf4230fd1900f24330cdc58d66b2e29c64d4c69"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-nc-estimates.txt",
+      "sha256": "37033c38f462090a64c37eda972e4819d60eaf3a088200974ca9857fdfcd6c69"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-nc-fuel.txt",
+      "sha256": "2775aee5cd2287f43bec45a9b5dc6e88aaf43cc49cc88642e61dcfc5197cad79"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-nc-rate.txt",
+      "sha256": "2bb92e0833ecb0c0e52b616d2f4e0405a55b7bf1ca5f7fd839800e3b246c80ba"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-nc-sales.txt",
+      "sha256": "52be8ee199d5fd3b827e520dff979770a7eda41e005156bb5bc173c707707ae3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-nc-suspension.txt",
+      "sha256": "e242a2a1bfd85cfc37908e751ebda74e3743a0da8b68cb9d384987463c6c1f9a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-sales-defaults.txt",
+      "sha256": "0919c47517dcd74f5237fa386d478edb41338a402855968f094a6b8a2f2b52f9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-vm2.txt",
+      "sha256": "f7f4aa5f63bf3c271c6831176d1d54d61304598c1e778bb4478c2a001d4587bc"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-vm4.txt",
+      "sha256": "067713113859bb3b7d7f93d1ac0d6b93c4bd707fbbedebdb048eb4a979d0608c"
+    }
+  ]
+}

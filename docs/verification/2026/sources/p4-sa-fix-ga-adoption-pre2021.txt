@@ -1,0 +1,22 @@
+Title: Adoption of a Foster Child Credit
+URL: https://dor.georgia.gov/adoption-foster-child-credit
+Fetched: 2026-12-02
+SHA-256 of the original: 6027ae477eb0d33ed2eae215baa85a6e9b2ba0bc6de54e54af5fa96d63f70226
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Adoption of a Foster Child Credit
+
+On this page find instructions and information on the Adoption of a Foster Child Credit for Adoptions Occurring in Taxable Years Beginning on or After January 1, 2008 and before January 1, 2021.
+
+- Tax Credit Code: 208
+
+## Summary
+
+Georgia Code § 48-7-29.15 provides an income tax credit for the adoption of a qualified foster child. The amount of the credit is $2,000 per qualified foster child per taxable year, commencing with the year in which the adoption becomes final, and ending in the year in which the adopted child attains the age of 18.
+
+This credit applies to adoptions occurring in the taxable years beginning on or after January 1, 2008 and before January 1, 2021. Any unused credit can be carried forward until used.
+
+## Relevant Links
+
+O.C.G.A. § 48-7-29.15
