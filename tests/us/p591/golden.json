@@ -1,0 +1,40 @@
+{
+  "childlessAge": [
+    { "age": 24, "januaryFirstBirthday": false, "stateEitc": 0, "relief": 40, "yearly": 572 },
+    { "age": 24, "januaryFirstBirthday": true, "stateEitc": 27, "relief": 0, "yearly": -29 },
+    { "age": 64, "januaryFirstBirthday": true, "stateEitc": 27, "relief": 0, "yearly": -29 }
+  ],
+  "jointTwoChildren": { "wages": [12000, 13000], "agi": 25000, "stateEitc": 296 },
+  "salesRelief": [
+    { "gross": 47629, "premium": 230, "relief": 120, "state": 806, "yearly": 95.0235 },
+    { "gross": 47630, "premium": 231, "relief": 0, "state": 926, "yearly": 215.0235 }
+  ],
+  "rounding": [{ "wages": 49.49, "stateEitc": 1 }, { "wages": 49.5, "stateEitc": 2 }],
+  "partialRows": [
+    { "joint": false, "children": 0, "from": 15800, "below": 15820, "preceding": 3, "credit": 1 },
+    { "joint": true, "children": 0, "from": 21700, "below": 21710, "preceding": 3, "credit": 0 },
+    { "joint": false, "children": 1, "from": 41750, "below": 41756, "preceding": 5, "credit": 0 },
+    { "joint": true, "children": 1, "from": 47600, "below": 47646, "preceding": 11, "credit": 4 },
+    { "joint": false, "children": 2, "from": 47400, "below": 47440, "preceding": 14, "credit": 4 },
+    { "joint": true, "children": 2, "from": 53300, "below": 53330, "preceding": 12, "credit": 3 },
+    { "joint": false, "children": 3, "from": 50950, "below": 50954, "preceding": 6, "credit": 0 },
+    { "joint": true, "children": 3, "from": 56800, "below": 56844, "preceding": 15, "credit": 5 }
+  ],
+  "worksheet": [
+    { "joint": false, "children": 2, "earned": 0, "agi": 0, "credit": 0 },
+    { "joint": false, "children": 2, "earned": 1, "agi": 1, "credit": 10 },
+    { "joint": false, "children": 2, "earned": 49, "agi": 49, "credit": 10 },
+    { "joint": false, "children": 2, "earned": 50, "agi": 50, "credit": 30 },
+    { "joint": false, "children": 1, "earned": 2455, "agi": 2455, "credit": 842 },
+    { "joint": false, "children": 1, "earned": 15000, "agi": 2455, "credit": 3584 },
+    { "joint": false, "children": 1, "earned": 2455, "agi": 30000, "credit": 842 },
+    { "joint": false, "children": 1, "earned": 15000, "agi": 30000, "credit": 1875 },
+    { "joint": false, "children": 0, "earned": 8000, "agi": 8800, "credit": 535 },
+    { "joint": true, "children": 0, "earned": 8000, "agi": 14700, "credit": 534 },
+    { "joint": false, "children": 3, "earned": 18000, "agi": 19350, "credit": 6651 },
+    { "joint": true, "children": 4, "earned": 18000, "agi": 25250, "credit": 6648 },
+    { "joint": true, "children": 2, "earned": 25000, "agi": 25525, "credit": 5856 },
+    { "joint": false, "children": 2, "earned": 47440, "agi": 15000, "credit": 0 },
+    { "joint": false, "children": 2, "earned": 15000, "agi": 47440, "credit": 0 }
+  ]
+}

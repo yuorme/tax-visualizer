@@ -1,0 +1,115 @@
+Title: IRS Publication 596 (2020), Rule 11 childless EIC age test
+URL: https://www.irs.gov/pub/irs-prior/p596--2020.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: c0829c0e8f3ac20e4575afe8844f1a84346e69344c8371f70c5c0f159e7b216d
+Publication date modified: 2021-01-27
+PDF pages: 16 of 41
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 16 of 41 ---
+
+Rule 11—You Must Be at Least
+Age 25 but Under Age 65
+You must be at least age 25 but under age 65 at the end
+of 2020. If you are married filing a joint return, either you or
+your spouse must be at least age 25 but under age 65 at
+the end of 2020. It doesn't matter which spouse meets the
+age test, as long as one of the spouses does.
+You meet the age test if you were born after December
+31, 1955, and before January 2, 1996. If you are married
+filing a joint return, you meet the age test if either you or
+your spouse was born after December 31, 1955, and be-
+fore January 2, 1996.
+If neither you nor your spouse meets the age test, you
+can’t claim the EIC. Enter “No” on the dotted line next to
+line 27 (Form 1040 or 1040-SR).
+Example 1. You are age 28 and unmarried. You meet
+the age test.
+Example 2—Spouse meets age test. You are mar-
+ried and filing a joint return. You are age 23 and your
+spouse is age 27. You meet the age test because your
+spouse is at least age 25 but under age 65.
+Death of spouse. If you are filing a joint return with your
+spouse who died in 2020, you meet the age test if your
+spouse was at least age 25 but under age 65 at the time
+of death.
+Your spouse is considered to reach age 25 on the day
+before his or her 25th birthday. However, the rule for
+reaching age 65 is different; your spouse reaches age 65
+on his or her 65th birthday.
+Even if your spouse was born before January 2, 1996,
+he or she isn't considered at least age 25 at the end of
+2020 unless he or she was at least age 25 at the time of
+death.
+Example 1. You are married and filing a joint return
+with your spouse who died in August 2020. You are age
+67. Your spouse would have become age 65 in November
+2020. Because your spouse was under age 65 when she
+died, you meet the age test.
+Example 2. Your spouse was born on February 14,
+1995, and died on February 13, 2020. Your spouse is con-
+sidered age 25 at the time of death. However, if your
+spouse died on February 12, 2020, your spouse isn't con-
+sidered age 25 at the time of death and isn't at least age
+25 at the end of 2020.
+Death of taxpayer. A taxpayer who died in 2020 meets
+the age test if the taxpayer was at least age 25 but under
+age 65 at the time of death.
+A taxpayer is considered to reach age 25 on the day
+before his or her 25th birthday. However, the rule for
+reaching age 65 is different; a taxpayer reaches age 65 on
+his or her 65th birthday.
+Even if the taxpayer was born before January 2, 1996,
+he or she isn't considered at least age 25 at the end of
+2020 unless he or she was at least age 25 at the time of
+death.
+Rule 12—You Cannot Be the
+Dependent of Another Person
+If you aren't filing a joint return, you meet this rule if you
+did not check the box under your name that says "Some-
+one can claim you as a dependent."
+If you are filing a joint return, you meet this rule if you
+did not check either box that says "Someone can claim
+you as a dependent" or "Someone can claim your spouse
+as a dependent."
+If you aren't sure whether someone else can claim you
+as a dependent, get Pub. 501 and read the rules for claim-
+ing a dependent.
+If someone else can claim you as a dependent on his
+or her return, but doesn't, you still can’t claim the credit.
+Example 1. In 2020, you were age 25, single, and liv-
+ing at home with your parents. You worked and weren't a
+student. You earned $7,500. Your parents can’t claim you
+as a dependent. When you file your return, you do not
+check the "Someone can claim you as a dependent"
+checkbox. You meet this rule. You can claim the EIC if you
+meet all the other requirements.
+Example 2. The facts are the same as in Example 1,
+except that you earned $2,000. Your parents can claim
+you as a dependent but decide not to. You don't meet this
+rule. You can’t claim the credit because your parents
+could have claimed you as a dependent.
+Joint returns. You generally can’t be claimed as a de-
+pendent by another person if you are married and file a
+joint return.
+However, another person may be able to claim you as
+a dependent if you and your spouse file a joint return
+merely to claim a refund of income tax withheld or estima-
+ted tax paid. But neither you nor your spouse can be
+claimed as a dependent by another person if you claim
+the EIC on your joint return.
+Example 1—Return filed to get refund of tax with-
+held. You are 26 years old. You and your wife live with
+your parents and had $800 of wages from part-time jobs
+and no other income. Neither you nor your wife is required
+to file a tax return. You don't have a child. Taxes were
+taken out of your pay so you file a joint return only to get a
+refund of the withheld taxes. Your parents aren't disquali-
+fied from claiming you as a dependent just because you
+filed a joint return.
+Example 2—Return filed to get EIC. The facts are
+the same as in Example 1 except no taxes were taken out
+of your pay. Also, you and your wife aren't required to file
+a tax return, but you file a joint return to claim an EIC of
+Page 16 Chapter 3 Rules If You Do Not Have a Qualifying Child

@@ -1,4 +1,4 @@
-import type { FilingUnit } from "../../../../../contracts/household.ts";
+import { attainedAge, type FilingUnit } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import {
   CoverageError,
@@ -11,6 +11,7 @@ import {
   rows,
 } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput } from "../../types.ts";
+import type { worksheetEic } from "./oklahoma.ts";
 
 type Dependent = FilingUnit["dependents"][number];
 
@@ -83,7 +84,7 @@ export const childCredit: CreditComponentDefinition = {
   },
 };
 
-export const frozenEitc: CreditComponentDefinition = {
+export const oklahomaEitc = (worksheet: typeof worksheetEic): CreditComponentDefinition => ({
   order: 100,
   scope: "filing-unit",
   calculate: ({ input }, { params }) => {
@@ -102,48 +103,52 @@ export const frozenEitc: CreditComponentDefinition = {
       !children &&
       !input.filingUnit.adults.some(
         adult =>
-          adult.age >= number(params, "childless-minimum-age", "count") &&
+          // Frozen Pub. 596 Rule 11 counts the day before the lower birthday and the actual upper birthday.
+          attainedAge(adult) >= number(params, "childless-minimum-age", "count") &&
           adult.age <= number(params, "childless-maximum-age", "count"),
       )
     )
       return { amount: 0 };
-    const table = rows(params.rows, "rows");
-    const category = Math.min(children, Math.max(...table.map(row => number(row, "children", "count"))));
-    const row = table.find(row => category === number(row, "children", "count"));
-    if (!row) throw new CoverageError("rows", "Missing frozen EITC child category");
-    const earned = Math.round(earnedIncome(input));
-    const income = Math.max(earned, Math.round(federalLines(input).adjustedGrossIncome));
-    const start = number(
-      row,
-      input.filingUnit.filingStatus === "married-filing-jointly" ? "joint-phase-out-start" : "phase-out-start",
-      "USD/year",
-    );
-    // The collector explicitly marks continuous frozen federal amounts as an estimate of the IRS table.
-    const federal = Math.round(
-      Math.max(
-        0,
-        Math.min(
-          earned * percentage(row, "phase-in-rate"),
-          number(row, "maximum", "USD/year") - Math.max(0, income - start) * percentage(row, "phase-out-rate"),
-        ),
-      ),
+    const federal = worksheet(
+      params,
+      input.filingUnit.filingStatus === "married-filing-jointly",
+      children,
+      Math.round(earnedIncome(input)),
+      Math.round(federalLines(input).adjustedGrossIncome),
     );
     return { amount: Math.round(Math.round(federal * percentage(params, "federal-percent")) * stateShare(input)) };
   },
+});
+
+export const continuousEic: typeof worksheetEic = (params, joint, children, earned, agi) => {
+  const table = rows(params.rows, "rows");
+  const category = Math.min(children, Math.max(...table.map(row => number(row, "children", "count"))));
+  const row = table.find(row => category === number(row, "children", "count"));
+  if (!row) throw new CoverageError("rows", "Missing frozen EITC child category");
+  const income = Math.max(earned, agi);
+  const start = number(row, joint ? "joint-phase-out-start" : "phase-out-start", "USD/year");
+  return Math.round(
+    Math.max(
+      0,
+      Math.min(
+        earned * percentage(row, "phase-in-rate"),
+        number(row, "maximum", "USD/year") - Math.max(0, income - start) * percentage(row, "phase-out-rate"),
+      ),
+    ),
+  );
 };
 
-export const salesRelief: CreditComponentDefinition = {
+export const salesRelief = (eitcProgram: string): CreditComponentDefinition => ({
   order: 110,
   scope: "filing-unit",
   calculate: ({ input, applied }, { params }) => {
     const dependents = input.filingUnit.dependents.filter(claimedDependent).length;
     // Form 538-S includes nontaxable W-2 income, but excludes deferred traditional retirement contributions.
-    // The source projection assumes no other household income and uses current EITC as a receipt proxy.
+    // The source projection assumes no other household income and uses current EITC as a receipt proxy (#654).
     const wages = Math.round(
       input.workers.reduce((sum, worker) => sum + worker.grossAnnualWages - worker.traditional401kReduction, 0),
     );
-    const income =
-      wages + Math.round(federalLines(input).earnedIncomeCredit) + requiredCredit(applied, "ok-frozen-federal-eitc");
+    const income = wages + Math.round(federalLines(input).earnedIncomeCredit) + requiredCredit(applied, eitcProgram);
     const maximum = number(
       params,
       dependents ? "gross-household-income-with-dependent-maximum" : "gross-household-income-maximum",
@@ -156,4 +161,4 @@ export const salesRelief: CreditComponentDefinition = {
           : 0,
     };
   },
-};
+});
