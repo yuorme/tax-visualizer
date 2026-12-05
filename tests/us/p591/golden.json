@@ -1,4 +1,10 @@
 {
+  "childlessAge": [
+    { "age": 24, "januaryFirstBirthday": false, "stateEitc": 0, "relief": 40, "yearly": 572 },
+    { "age": 24, "januaryFirstBirthday": true, "stateEitc": 27, "relief": 0, "yearly": -29 },
+    { "age": 64, "januaryFirstBirthday": true, "stateEitc": 27, "relief": 0, "yearly": -29 }
+  ],
+  "jointTwoChildren": { "wages": [12000, 13000], "agi": 25000, "stateEitc": 296 },
   "salesRelief": [
     { "gross": 47629, "premium": 230, "relief": 120, "state": 806, "yearly": 95.0235 },
     { "gross": 47630, "premium": 231, "relief": 0, "state": 926, "yearly": 215.0235 }

@@ -1,4 +1,4 @@
-import type { FilingUnit } from "../../../../../contracts/household.ts";
+import { attainedAge, type FilingUnit } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import {
   CoverageError,
@@ -103,7 +103,8 @@ export const oklahomaEitc = (worksheet: typeof worksheetEic): CreditComponentDef
       !children &&
       !input.filingUnit.adults.some(
         adult =>
-          adult.age >= number(params, "childless-minimum-age", "count") &&
+          // Frozen Pub. 596 Rule 11 counts the day before the lower birthday and the actual upper birthday.
+          attainedAge(adult) >= number(params, "childless-minimum-age", "count") &&
           adult.age <= number(params, "childless-maximum-age", "count"),
       )
     )
@@ -143,7 +144,7 @@ export const salesRelief = (eitcProgram: string): CreditComponentDefinition => (
   calculate: ({ input, applied }, { params }) => {
     const dependents = input.filingUnit.dependents.filter(claimedDependent).length;
     // Form 538-S includes nontaxable W-2 income, but excludes deferred traditional retirement contributions.
-    // The source projection assumes no other household income and uses current EITC as a receipt proxy.
+    // The source projection assumes no other household income and uses current EITC as a receipt proxy (#654).
     const wages = Math.round(
       input.workers.reduce((sum, worker) => sum + worker.grossAnnualWages - worker.traditional401kReduction, 0),
     );

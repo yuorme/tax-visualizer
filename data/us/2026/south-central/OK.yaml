@@ -380,12 +380,16 @@ incomeTax:
             status: available
             value: 25
             unit: count
-            evidence: *a5
+            evidence: &ok-eic-age
+              sources: [p591-ok-511-eic, p591-ok-2020-eic-rule-11]
+              vintage: 2020; 2026
+              basis: published
+              estimated: false
           childless-maximum-age:
             status: available
             value: 64
             unit: count
-            evidence: *a5
+            evidence: *ok-eic-age
           investment-income-maximum:
             status: available
             value: 3650

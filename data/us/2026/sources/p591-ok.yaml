@@ -5,3 +5,10 @@ p591-ok-511-eic:
   vintage: "2026"
   retrievedOn: 2026-12-05
   publicationStatus: final
+p591-ok-2020-eic-rule-11:
+  label: Publication 596 (2020), Rule 11 childless EIC age test
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p596--2020.pdf#page=16
+  vintage: "2020"
+  retrievedOn: 2026-12-05
+  publicationStatus: final

@@ -192,6 +192,32 @@ for (const expected of probes.okStudent) {
   });
 }
 
+// These relief totals use current-year EITC as receipts (https://github.com/yuorme/tax-visualizer/issues/654).
+for (const expected of oklahoma.childlessAge) {
+  test(`OK childless EITC at age ${expected.age}, January 1 birthday ${expected.januaryFirstBirthday}`, () => {
+    const scenario = household("US-OK", { wages: [19360] });
+    Object.assign(scenario.filingUnit.adults[0], {
+      age: expected.age,
+      januaryFirstBirthday: expected.januaryFirstBirthday,
+      annualHealthPremium: 11360,
+    });
+    const ok = complete(scenario);
+    assert.equal(ok.income.federal.adjustedGrossIncome, 8000);
+    assert.equal(ok.credit("ok-eitc"), expected.stateEitc);
+    assert.equal(ok.credit("ok-sales-relief"), expected.relief);
+    near(ok.bar.tax.netYearlyTax, expected.yearly, "yearly tax");
+  });
+}
+
+test("OK Form 511-EIC uses the married joint column for two children at $25,000", () => {
+  const { wages, agi, stateEitc } = oklahoma.jointTwoChildren;
+  const ok = complete(
+    household("US-OK", { status: "married-filing-jointly", wages, dependents: [child(8), child(10)] }),
+  );
+  assert.equal(ok.income.federal.adjustedGrossIncome, agi);
+  assert.equal(ok.credit("ok-eitc"), stateEitc);
+});
+
 for (const { wages, stateEitc } of oklahoma.rounding) {
   test(`OK Form 511-EIC rounds worksheet income and the 5% credit at $${wages} of wages`, () => {
     const ok = complete(
@@ -202,6 +228,7 @@ for (const { wages, stateEitc } of oklahoma.rounding) {
 }
 
 for (const expected of oklahoma.salesRelief) {
+  // Prior-year earnings and actual EITC receipts are tracked in https://github.com/yuorme/tax-visualizer/issues/654.
   test(`OK Form 538-S receipts with two children and $${expected.gross} in wages`, () => {
     const scenario = household("US-OK", {
       status: "head-of-household",
