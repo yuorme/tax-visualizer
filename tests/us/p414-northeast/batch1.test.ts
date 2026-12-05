@@ -695,7 +695,7 @@ test("NH DP-8 published rebate illustrates the missing town inputs", () => {
     status: "married-filing-jointly",
     tenure: "owner",
     wages: [example.jointAgi, 0],
-    overrides: { annualPropertyBill: 3000 },
+    overrides: { annualPropertyBill: 3000, propertyReliefAlreadyIncluded: false },
   });
   assert.ok(incomplete(owner, forState("US-NH")).some(gap => gap.path === "nh-low-moderate-property-relief"));
 });
