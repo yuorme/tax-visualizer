@@ -132,8 +132,8 @@ export const housingCredits: CreditRegistry = {
     order: 130,
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
-      if (input.quantities.tenure !== "owner" || input.jurisdictionInputs.propertyReliefAlreadyIncluded)
-        return { amount: 0 };
+      // RSA 198:57 VI pays the rebate separately after the final bill, including when other relief reduced that bill.
+      if (input.quantities.tenure !== "owner") return { amount: 0 };
       const income = federalLines(input).adjustedGrossIncome;
       const table =
         input.filingUnit.filingStatus === "married-filing-jointly" ||

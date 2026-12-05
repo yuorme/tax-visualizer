@@ -137,24 +137,35 @@ test("DP-8 counts a resident adult dependent for Table 2 and combines both spous
   assert.equal(stateResult(spouses).credit(nh), 43.06);
 });
 
-test("DP-8 retains the coverage gap without local inputs and skips relief already in the bill", () => {
+test("An actual NH bill alone leaves a DP-8 coverage gap for an eligible homeowner", () => {
   const owner = household("US-NH", {
     wages: [20000],
     tenure: "owner",
-    overrides: { annualPropertyBill: 3000, propertyReliefAlreadyIncluded: false },
+    overrides: { annualPropertyBill: 3000 },
   });
   assert.ok(incomplete(owner, forState("US-NH")).some(gap => gap.path === nh));
-  for (const [annualPropertyBill, propertyReliefAlreadyIncluded] of [
-    [3000, true],
-    [0, false],
-  ] as const) {
-    const net = household("US-NH", {
+});
+
+test("DP-8 pays separately with either bill-relief setting or the default", () => {
+  for (const propertyReliefAlreadyIncluded of [undefined, true, false]) {
+    const owner = household("US-NH", {
       wages: [20000],
       tenure: "owner",
-      overrides: { annualPropertyBill, propertyReliefAlreadyIncluded, nhHomesteadRelief: hooksett },
+      overrides: { annualPropertyBill: 3000, propertyReliefAlreadyIncluded, nhHomesteadRelief: hooksett },
     });
-    assert.equal(stateResult(net).credit(nh), 0);
+    const result = stateResult(owner);
+    assert.equal(result.tax("property"), 3000);
+    assert.equal(result.credit(nh), 215.3);
   }
+});
+
+test("DP-8 pays zero on a zero bill or a rental", () => {
+  const owner = household("US-NH", {
+    wages: [20000],
+    tenure: "owner",
+    overrides: { annualPropertyBill: 0, nhHomesteadRelief: hooksett },
+  });
+  assert.equal(stateResult(owner).credit(nh), 0);
   assert.equal(
     stateResult(household("US-NH", { wages: [20000], overrides: { nhHomesteadRelief: hooksett } })).credit(nh),
     0,

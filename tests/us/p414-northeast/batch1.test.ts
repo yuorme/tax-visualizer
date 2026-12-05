@@ -484,10 +484,20 @@ test("NH RSA 198:57 property relief band coordinates and missing town inputs at 
   const net = household("US-NH", {
     wages: [37000],
     tenure: "owner",
-    overrides: { annualPropertyBill: 3000, propertyReliefAlreadyIncluded: true },
+    overrides: {
+      annualPropertyBill: 3000,
+      propertyReliefAlreadyIncluded: true,
+      nhHomesteadRelief: {
+        assessedValueAfterExemptions: 220000,
+        qualifyingHomesteadPercent: 100,
+        equalizationRatio: 0.851,
+        stateEducationTaxPerThousand: 1.15,
+      },
+    },
   });
-  assert.equal(stateResult(net).tax("property"), 3000);
-  assert.equal(stateResult(net).credit(id), 0);
+  const result = stateResult(net);
+  assert.equal(result.tax("property"), 3000);
+  assert.equal(result.credit(id), 43.06);
   const zero = household("US-NH", { wages: [37000], tenure: "owner", overrides: { annualPropertyBill: 0 } });
   assert.equal(stateResult(zero).tax("property"), 0);
 });

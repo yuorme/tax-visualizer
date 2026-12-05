@@ -102,8 +102,8 @@ The [goldens][goldens] pin each election, preliminary payment, taxable base, tax
   [ME sales law][me-sales-fairness] · [ME property law][me-property] · [ME prior form][me-fairness]
 - **NH.** RSA 198:57 awards 100%, 60%, 40% or 20% of the eligible state education tax. Both sides of
   every income cutoff are probed. Above $37,000 single or $47,000 joint/head there is zero relief.
-  A zero bill or a bill already net of relief yields no additional award. Apply the DRA's published
-  DP-8 example to show the missing computation. At $21,700 joint AGI, the $220,000 assessed value is
+  A zero bill yields no award. DP-8 pays separately from the property bill, including when other relief
+  is already on that bill. In the DRA's example, at $21,700 joint AGI the $220,000 assessed value is
   limited to $187,220, then $187.22 × $1.15 × 100% rounds to $215.30. Wage tax also stays zero around
   the former I&D exemptions and at $1 million. [RSA 198:57][nh-property] · [DRA worked example][nh-dp8]
 
@@ -122,14 +122,14 @@ repealed I&D rate, property relief cap and ACS owner rate.
   to confirm them. The child-care expense percentages and limits, adult-care order of operations,
   student-loan credit and senior/disabled-veteran fairness provisions are retained in the import.
 - CT's prior resident form supplies the one-vehicle limit for nonjoint filers and the two-vehicle limit
-  for joint filers, carried forward to 2026. The engine credits a qualifying home bill only. A renter
-  with $300 of eligible vehicle property tax at $40,000 single AGI can claim it under Schedule 3,
-  subject to liability, but the scenario has no motor-vehicle tax input. The collector also retains
+  for joint filers, carried forward to 2026. Schedule 3 combines eligible vehicle payments with any qualifying
+  home bill. The engine-only vehicle input gives a renter who paid $300 at $40,000 single AGI a $300 credit.
+  The [verification note](p597.md) explains the open question about yearly vehicle tax costs. The collector also retains
   data for stillbirth, licensed family child-care homes, minimum-tax carryforward and senior/disabled
   housing relief. [CT Schedule 3][ct-resident]
 - NH validates the two-adult and age-18 definitions from P6c, and records the RSA 77 repeal as an
   explicit zero rate. The engine surfaces a coverage gap for otherwise eligible homeowners with positive
-  property bills. DP-8 needs the town's education mill rate, equalization ratio and the qualified portion
+  property bills when parcel details are missing. DP-8 uses the town's education mill rate, ratio and qualified portion
   of the local assessment. The ordinary household bill cannot supply these. The owner relief cutoffs and
   award fractions stay in data, along with veteran, blind and elderly programs and the lower 2026 ceiling
   for the optional surviving-spouse service-death credit. [RSA 198:56][nh-definitions] · [RSA 198:57][nh-property]
