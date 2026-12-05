@@ -56,6 +56,31 @@
       "yearly": 5409.837839949334
     }
   ],
+  "iowaTaxTable": [
+    {
+      "wages": 36864,
+      "mortgage": 9364,
+      "medical": 2766,
+      "property": 7500,
+      "cityRate": 0.078125,
+      "countyRate": 0,
+      "payment": 748.8,
+      "taxable": 19250,
+      "regularTax": 2065,
+      "yearlyCents": 1310590
+    },
+    {
+      "wages": 45600,
+      "mortgage": 20350,
+      "medical": 0,
+      "property": 4500,
+      "countyRate": 0.058079071084446175,
+      "payment": 800.0000000000024,
+      "taxable": 19949.999999999996,
+      "regularTax": 2143,
+      "yearlyCents": 1089949
+    }
+  ],
   "owner": [
     {
       "age": 64,

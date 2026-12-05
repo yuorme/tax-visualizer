@@ -82,6 +82,42 @@ for (const g of golden.iowaOwnerPayment) {
     near(result.bar.tax.netYearlyTax, g.yearly, "yearly tax");
   });
 }
+test("IA residents whose credit exactly covers the whole dollars still owe the fractional override", () => {
+  const result = complete(
+    household("US-IA", {
+      wages: [36000],
+      status: "head-of-household",
+      dependents: [child(17)],
+      tenure: "owner",
+      entries: { annualMortgageInterest: 19700 },
+      overrides: { annualPropertyBill: 4500, countyEffectivePercentOfGross: 0.00625 },
+    }),
+    data,
+  );
+  assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, (502638 + 0.25 * 39073) / 3238387);
+});
+for (const g of golden.iowaTaxTable) {
+  test(`IA Schedule A payment selects the published federal row for the ${g.wages} wage owner`, () => {
+    const result = complete(
+      household("US-IA", {
+        wages: [g.wages],
+        tenure: "owner",
+        entries: { annualMortgageInterest: g.mortgage, annualUnreimbursedMedical: g.medical },
+        overrides: {
+          annualPropertyBill: g.property,
+          cityEffectivePercentOfGross: g.cityRate,
+          countyEffectivePercentOfGross: g.countyRate,
+        },
+      }),
+      data,
+    );
+    assert.equal(result.income.federal.regularIncomeTax, g.regularTax);
+    assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, g.payment);
+    assert.equal(result.income.federal.taxableIncome, g.taxable);
+    assert.ok(result.bar.tax.netYearlyTax !== null);
+    assert.equal(Math.round(result.bar.tax.netYearlyTax * 100), g.yearlyCents);
+  });
+}
 for (const g of golden.owner) {
   test(`ND owner ${g.age}, income ${g.income}, approved ${g.approved}`, () => {
     const scenario = household("US-ND", {

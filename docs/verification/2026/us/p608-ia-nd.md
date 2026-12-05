@@ -50,6 +50,34 @@ a payment. Summing their positive balances times residents gives $432,717 / 3,23
 down from $10.837840. Flooring only after averaging would give $0. Federal taxable income is $11,799.866379,
 and regular tax is $1,178. Yearly tax is $1,178 − $500 − $2,488 + $2,754 + $4,500 − $45 + $10.837840 = $5,409.84.
 
+### Schedule A payments at federal tax-table boundaries
+
+For a single 40-year-old owner with $36,864 wages, the medical deduction is
+$2,766 − 7.5% × $36,864 = $1.20. Subtract $9,364 mortgage interest, $7,500 property tax and the $1.20 from
+wages to get $19,998.80 before deducting Iowa income tax. Preliminary line 18 is
+round($19,998.80 × 3.8%) − $40 = $720. Both local rates are entered, so every resident owes the same payment.
+The school override is $36,864 × 0.078125% = $28.80 and the county override is zero. Schedule A line 5a is
+$748.80. Federal taxable income is exactly $19,250. The single column charges $2,065 at that lower endpoint
+and $2,059 in the preceding row. Final Iowa tax is round($19,250 × 3.8%) − $40 = $692.
+Yearly tax is $2,065 + $692 + $28.80 + $7,500 + 7.65% × $36,864 = **$13,105.90** to cents.
+[2026 IRS tax table, p. 4](https://www.irs.gov/pub/irs-prior/p1040--2026.pdf#page=4) ·
+[Schedule A instructions, lines 4 and 5a](https://www.irs.gov/instructions/i1040sca)
+
+At $45,600 wages with $20,350 interest and $4,500 property tax, preliminary taxable income is $20,750.
+Line 18 is round($20,750 × 3.8%) − $40 = $749. For the default school rate, summing each district's
+whole-dollar school tax on $749 times its residents gives $79,392,113 / 3,238,387. Add the entered county
+tax of $45,600 × 0.058079071084446175% = $26.4840564145074558 and the $749. The payment is
+$800.000000000002333… and taxable income is just below $19,950. The single column charges $2,143 there and
+$2,149 at $19,950. Final Iowa tax is $718, giving $76,460,372 / 3,238,387 of school tax.
+Adding federal, Iowa, school and county tax, $4,500 property tax and $3,488.40 FICA gives **$10,899.49**.
+[2026 IRS tax table, p. 4](https://www.irs.gov/pub/irs-prior/p1040--2026.pdf#page=4)
+
+The $36,000 head-of-household example also tests a partial refund with a county override of 0.00625% ($2.25).
+The $45 credit left after line 18 covers the first $2 of county tax and up to $43 of school tax. Districts
+charging at least $43 of school tax have 39,073 residents, including 4,108 at exactly $43. All 39,073 still
+owe the $0.25. Their whole-dollar balances sum to $502,638, giving ($502,638 + 39,073 × $0.25) / 3,238,387
+= $0.15822885 per resident. This keeps the per-district refund floor and the precision of the entered rate.
+
 ## Iowa retirement income and separate filing
 
 The pension entry is per recipient and represents a fully federally taxable periodic qualified-plan payment
