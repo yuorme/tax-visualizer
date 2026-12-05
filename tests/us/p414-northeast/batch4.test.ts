@@ -236,7 +236,7 @@ test("PA Schedule SP adds the premium back once, combines spouse columns and exc
   ] as const) {
     assert.equal(credit(forgiveness, { ...joint, tax, stateAdultIds: [adult] }), expected);
   }
-  for (const relationship of ["child", "stepchild", "foster-child", "descendant", "sibling", "other"] as const) {
+  for (const relationship of ["child", "stepchild", "foster-child", "sibling", "other"] as const) {
     const expected = ["sibling", "other"].includes(relationship) ? 0 : 1000;
     assert.equal(
       credit(forgiveness, {
@@ -248,6 +248,36 @@ test("PA Schedule SP adds the premium back once, combines spouse columns and exc
       relationship,
     );
   }
+});
+
+// PA-40 p. 37 counts grandchildren. Both relationships use the same household input.
+// https://github.com/yuorme/tax-visualizer/issues/628
+function descendantReturn() {
+  const scenario = household(home, {
+    status: "head-of-household",
+    wages: [16000],
+    dependents: [child(8, { relationship: "descendant" })],
+    overrides: suppliedLocal,
+  });
+  scenario.filingUnit.adults[0].age = 64;
+  const { credit, tax } = stateResult(scenario);
+  return {
+    forgiveness: credit(forgiveness),
+    workingCredit: credit(workingCredit),
+    stateTax: tax("state-income"),
+  };
+}
+
+test("PA Schedule SP forgives all $491 for a federally claimed grandchild at $16,000", () => {
+  assert.deepEqual(descendantReturn(), { forgiveness: 491, workingCredit: 443, stateTax: -443 });
+});
+
+test("PA Schedule SP overstates forgiveness by $491 for the same input with a great-grandchild (#628)", () => {
+  const modeled = descendantReturn();
+  const expectedOnReturn = { forgiveness: 0, workingCredit: 443, stateTax: 48 };
+  assert.equal(modeled.forgiveness - expectedOnReturn.forgiveness, 491);
+  assert.equal(modeled.workingCredit, expectedOnReturn.workingCredit);
+  assert.equal(modeled.stateTax, expectedOnReturn.stateTax - 491);
 });
 
 function checkWorkingCredit(fixture = data) {
@@ -306,7 +336,9 @@ function checkRebateBands(fixture = data) {
   assert.deepEqual([supplement(cap - 1), supplement(cap), supplement(cap + 1)], [190, 190, 0]);
 }
 
-test("PA-1000 inventory prices whole-dollar boundaries at all four bands and the supplement cap", () => {
+// Deferred household eligibility and qualifying care inputs are tracked in
+// https://github.com/yuorme/tax-visualizer/issues/628.
+test("PA-1000 inventory verifies all four whole-dollar bands and the supplement cap (#628)", () => {
   checkSources(...pa.rebate.sources);
   const parameters = rebateParams();
   assert.equal(parameters["not-yet-modelled"], true);
@@ -320,6 +352,17 @@ test("PA-1000 inventory prices whole-dollar boundaries at all four bands and the
     pa.rebate.minimumAges,
   );
   checkRebateBands();
+});
+
+test("PA Schedule DC inventory retains the frozen 2022 percentages and defers calculation (#628)", () => {
+  checkSources("p4-ne-fix-pa-care", "p4-ne-r2-pa-care-conformity", "p4-ne-r2-irs-care-percentages-2022");
+  const parameters = params(column(home, data).incomeTax.credits, "pa-child-dependent-care");
+  assert.equal(parameters["modelled-at-launch"], false);
+  assert.equal(parameters["not-yet-modelled"], true);
+  assert.equal(parameters["use-current-year-federal-credit"], false);
+  assert.equal(amount(parameters["federal-percentage-reference-year"]), 2022);
+  assert.equal(amount(parameters["federal-maximum-applicable-percent"]), 35);
+  assert.equal(amount(parameters["federal-minimum-applicable-percent"]), 20);
 });
 
 test("PA applies the estimated 6.34% combined sales rate and the full $0.587 gasoline charge", () => {
