@@ -58,7 +58,7 @@ incomeTax:
     status: available
     programs:
       - id: ut-flat-income-tax
-        program: ut-flat-income-tax
+        program: ut-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -67,18 +67,23 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: &a2
-          sources:
-            - p4-w-ut-rate-law
+        evidence:
+          sources: [p4-w-ut-rate-law, p4-w-ut-2026-instructions]
           vintage: "2026"
           basis: published
-          estimated: false
+          estimated: true
+          derivation: Apply the enacted rate and draft TC-40 line 8 rounding pending the final instructions.
         params:
           rate:
             status: available
             value: 0.0445
             unit: fraction
-            evidence: *a2
+            evidence: &a2
+              sources:
+                - p4-w-ut-rate-law
+              vintage: "2026"
+              basis: published
+              estimated: false
           published-top-wage-rate:
             status: available
             value: 4.45

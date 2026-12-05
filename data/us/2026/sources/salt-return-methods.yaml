@@ -5,3 +5,10 @@ p616-mt-form-2:
   vintage: "2025"
   retrievedOn: 2026-12-05
   publicationStatus: final
+p624-nm-pit-trt:
+  label: 2025 New Mexico PIT-TRT resident income tax tables
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025trt.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final

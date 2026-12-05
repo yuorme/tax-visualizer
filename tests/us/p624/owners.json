@@ -1,0 +1,5 @@
+[
+  { "state": "MT", "interest": 20198, "payment": 2815, "federalTaxable": 55000, "federalTax": 6818 },
+  { "state": "NM", "interest": 20730, "payment": 2282, "federalTaxable": 55001, "federalTax": 6818 },
+  { "state": "UT", "interest": 19973, "payment": 3040, "federalTaxable": 55000, "federalTax": 6818 }
+]

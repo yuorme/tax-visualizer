@@ -28,16 +28,12 @@ const upperTax = 6818;
 const precision = 1e-8;
 
 // Engine minus published method, one value on each side of the federal edge.
-// https://github.com/yuorme/tax-visualizer/issues/624 tracks the MT, NM and UT rounding gaps.
 // NJ and RI table approximations are documented in docs/verification/2026/us/p414-northeast.md.
 const paymentGaps: Partial<
   Record<JurisdictionData["jurisdiction"], { payment: [number, number]; federalTax: [number, number] }>
 > = {
-  "US-MT": { payment: [0.241, 0.2975], federalTax: [0, -11] }, // Form 2 whole-dollar entry.
   "US-NJ": { payment: [-0.5219, -0.5219], federalTax: [0, 0] }, // NJ-1040 table row $77,000–$77,049.
-  "US-NM": { payment: [0.254, 0.301], federalTax: [0, -11] }, // PIT-1 whole-dollar entry.
   "US-RI": { payment: [-0.3875, -0.3875], federalTax: [0, 0] }, // Draft RI-1040 table row $63,550–$63,599.
-  "US-UT": { payment: [-0.4215, -0.4215], federalTax: [0, 0] }, // TC-40 whole-dollar entry.
 };
 
 function complete<T>(result: Covered<T>): T {
@@ -257,14 +253,13 @@ test("KS itemizer uses the K-40 worksheet above $100,000 of Kansas taxable incom
   assertReturn(lower, owner, 16311);
 });
 
-// https://github.com/yuorme/tax-visualizer/issues/624 tracks the remaining tax-rate multiplication gap.
 test("UT rounds the TC-40 line 17 credit phase-out before passing the payment to Schedule A", () => {
-  // Line 15 rounds $1,318.80 to $1,319. Line 17 rounds $797.199 to $797. The credit is $522.
+  // Line 14 rounds $1,318.80 to $1,319. Line 17 rounds $797.199 to $797. The credit is $522.
   const owner = { wages: [80019], property: 2000 };
   const result = priceOwner(jurisdiction("US-UT"), 19980, owner);
   assert.equal(result.expectedPayment, 3039);
   assert.equal(result.publishedFederalTaxable, edge);
-  assertReturn(result, owner, upperTax, -0.1545);
+  assertReturn(result, owner, upperTax);
 });
 
 test("MA Form 1 puts $24,000 in the upper-inclusive tax table row", () => {
