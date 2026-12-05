@@ -50,6 +50,17 @@ incomeTax:
               derivation: MI-1040 line 9b under MCL 206.30(3)(a) and (7). Multiply the $1,800 statutory base by
                 319.997 (October 2024 through September 2025) divided by 165.500 (October 1998 through September
                 1999), and round to the nearest $100.
+          disability-cutoff-age:
+            status: available
+            value: 66
+            unit: years
+            evidence:
+              sources: [p414-mi-return-rounding]
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry the line 9b disability age screen forward pending the 2026 instructions.
+                At the cutoff age, require confirmation of eligibility on the applicable cutoff date.
           special-personal-exemption-qualification: One additional exemption per qualifying taxpayer or dependent
             who is deaf, blind, paraplegic, quadriplegic, hemiplegic, or totally and permanently disabled. A dependent
             filing their own return and the taxpayer cannot both claim it for the same person.
@@ -157,8 +168,8 @@ incomeTax:
           inventory-zero: true
           eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
             individual-tax inventory.
-      - id: mi-home-heating-deferred
-        program: deferred-credit-parameters
+      - id: mi-home-heating
+        program: mi-home-heating-credit
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -176,8 +187,8 @@ incomeTax:
           derivation: Carry forward the nonindexed formula and 60% proration from 2025. Michigan publishes
             the 2026 claim form in January 2027.
         params:
-          not-yet-modelled: true
-          launch-treatment: Deferred pending support for qualifying costs and claimant facts.
+          refundable: true
+          paid-separately: true
           standard-allowances:
             - status: available
               value: 615
@@ -311,8 +322,8 @@ incomeTax:
             12 months through October and is unavailable for heat-included rent or partial-year claims.
             Apply the funding proration to either calculation. The credit is generally paid to the heating
             provider or issued as an energy draft.
-      - id: mi-farmland-preservation-deferred
-        program: deferred-credit-parameters
+      - id: mi-farmland-preservation
+        program: mi-farmland-preservation-credit
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -329,10 +340,9 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: Carry final 2025 nonindexed farmland-preservation rule to 2026. Requires certified farmland
-            agreement, absent at launch.
+            agreement and qualifying taxes.
         params:
-          not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          refundable: true
           income-floor-rate:
             status: available
             value: 0.035

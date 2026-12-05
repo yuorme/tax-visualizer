@@ -16,7 +16,7 @@ import { roundPercent, roundProduct, roundShare } from "./rounding.ts";
 export const federalSubtractionCoverage = {
   scope: "Ordinary full-year resident wage households; one subtraction for the entire federal filing unit.",
   assumptions: [
-    "No net investment income tax, foreign tax, premium tax credit, education/adoption credits, prior-year adjustments or federal income-tax recaptures.",
+    "No net investment income tax, foreign tax, premium tax credit, adoption credits, prior-year adjustments or federal income-tax recaptures. Missouri accepts a separately identified refundable American Opportunity Credit.",
     "Missouri AGI starts with federal AGI and subtracts qualified after-tax health premiums using Form 5695; no other wage-household modifications are assumed. P6a allocates the combined deduction between spouses.",
     "Alabama joint federal filers use a joint state return; separate-state allocation is outside this scalar interface.",
   ],
@@ -30,7 +30,7 @@ function amounts(value: Parameter | undefined, path: string): number[] {
 }
 
 function afterNonrefundableCredits(federal: FederalReturnLines): number {
-  // P5 already includes AMT and CTC/saver credits here. Net liability also subtracts EITC and ACTC.
+  // Form 1040 line 22 already reflects AMT and nonrefundable credits.
   return Math.max(0, federal.taxBeforeCredits - federal.nonrefundableCredits);
 }
 
@@ -75,7 +75,7 @@ function missouriAgi(input: StateContext & { federal: FederalReturnLines }): num
   return input.federal.adjustedGrossIncome - adjustment;
 }
 
-function missouri(input: StateContext & { federal: FederalReturnLines }, params: Fields): number {
+function missouri(input: StateContext & { federal: FederalReturnLines }, params: Fields, line29: number): number {
   const bands = rows(params["agi-bands"], "agi-bands");
   let previous = -Infinity;
   const parsed = bands.map(band => {
@@ -92,14 +92,10 @@ function missouri(input: StateContext & { federal: FederalReturnLines }, params:
     input.filingUnit.filingStatus === "married-filing-jointly" ? "joint-maximum" : "maximum",
     "USD/year",
   );
-  // Schedule 2 Part I is removed on line 9 and restored on line 10: AMT is included exactly once.
+  // MO-1040 line 9 subtracts federal lines 27a and 29. Line 28 (ACTC) is excluded.
+  // Schedule 2 Part I is removed on line 9 and restored on line 10, including AMT once.
   const eligible = Math.round(
-    Math.max(
-      0,
-      afterNonrefundableCredits(input.federal) -
-        input.federal.earnedIncomeCredit -
-        input.federal.additionalChildTaxCredit,
-    ),
+    Math.max(0, afterNonrefundableCredits(input.federal) - input.federal.earnedIncomeCredit - line29),
   );
   return Math.min(maximum, roundProduct(eligible, rate));
 }
@@ -144,7 +140,11 @@ export function calculateFederalSubtraction(input: FederalSubtractionInput): Cov
       throw new CoverageError(rule.id, "Partial-year subtraction programs are not implemented");
     }
     if (rule.program === "verified-zero") return 0;
-    if (input.federal.otherRefundableCredits !== 0) {
+    const line29 =
+      rule.params["deduct-refundable-aotc"] === true
+        ? (input.federal.additionalLines.refundableAmericanOpportunityCredit ?? 0)
+        : 0;
+    if (!Number.isFinite(line29) || line29 < 0 || input.federal.otherRefundableCredits !== line29) {
       throw new CoverageError(
         "federal.otherRefundableCredits",
         "State-specific refundable-credit detail is unavailable",
@@ -161,7 +161,7 @@ export function calculateFederalSubtraction(input: FederalSubtractionInput): Cov
           ),
         );
       case "mo-federal-income-tax-deduction":
-        return missouri(input, rule.params);
+        return missouri(input, rule.params, line29);
       case "or-federal-income-tax-subtraction":
         return oregon(input, rule.params);
       default:

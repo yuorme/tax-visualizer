@@ -797,8 +797,8 @@ incomeTax:
           refundable: false
           eligibility: Certified subsidized-child program, rating steps 1-5; average monthly qualifying attendance;
             shared staff/provider authorization and application ordering.
-      - id: ne-school-readiness-staff-deferred
-        program: deferred-credit-parameters
+      - id: ne-school-readiness-staff
+        program: ne-approved-staff-credit
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -816,8 +816,6 @@ incomeTax:
           basis: published
           estimated: false
         params:
-          not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
           per-classification:
             - status: available
               value: 2436
