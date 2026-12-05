@@ -28,6 +28,8 @@ Dispatching:
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
   directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
+- Run one Codex review at a time in `rev-codex`: check that none is running before checkout. A concurrent one uses a
+  temporary detached worktree, removed afterwards.
 - Review briefs are adversarial: diff, issue, sources and (delta review) prior findings, never the author's fix
   narrative. Tell the reviewer to assume the change is wrong and find a counterexample to the relevant requirement
   (for numbers, a household or input with a wrong result).
@@ -53,10 +55,9 @@ Reading results:
 
 Worktrees: lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
 and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
-checkouts (never the persistent Codex review worktree `.claude/worktrees/rev-codex`, used by one review at a time)
-and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for follow-ups. At session start,
-clean only confirmed finished leftovers. See README.md's Worktree lifecycle for safeguards, paused work and preview
-cleanup. Merging follows AGENTS.md.
+checkouts (never the persistent Codex review worktree `.claude/worktrees/rev-codex`) and PRs awaiting `needs-human`
+merge. Keep unfinished work; recreate a checkout for follow-ups. At session start, clean only confirmed finished
+leftovers. See README.md's Worktree lifecycle for safeguards, paused work and preview cleanup. Merging follows AGENTS.md.
 
 Report to the user per issue: outcome, pull request, open blockers, anything waiting on them; keep it short.
 
@@ -81,7 +82,9 @@ See the [golden-test requirements](../../AGENTS.md#rules-that-keep-the-numbers-t
 
 Once the pull request is final (reviewer approved, no open should-fix findings, no more commits planned), check
 [AGENTS.md's human-merge conditions](../../AGENTS.md#merging). If any apply, add `needs-human`, run `gh pr ready N`,
-and tell the user. A Complex pull request is final only once a Claude and a Codex reviewer approve the same head.
+and tell the user. A Complex pull request is final only once a Claude and a Codex reviewer approve the same head;
+they run independently and see no verdict until both have posted. A clean merge of main touching no reviewed file
+keeps both approvals; any other new head needs both again, as a delta review.
 Otherwise, say the pull request is final and queue it with `gh pr merge N --auto --merge`.
 
 GitHub merges a queued pull request once CI passes (at once if it already has) and the repo deletes the branch.

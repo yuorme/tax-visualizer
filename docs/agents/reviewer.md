@@ -7,12 +7,12 @@ Steps:
    head (`gh pr view N --json headRefOid,baseRefName`); a plain `git checkout <branch>` fails because the author's
    worktree holds the branch. Read AGENTS.md (the branch's copy), the task, and `git diff origin/<base>...HEAD`
    (never a local branch, which may be stale). Flag a data pull request whose sources aren't cached.
-2. Assume the change is wrong and look for a household or input where the number is wrong. If CI is pending,
-   wait for it (poll up to 15 minutes). If `check` passed on this head, cite it and run only the touched test files
-   and their directories (`tests/<scope>/`) plus your own mutation tests. If it failed, run
-   `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's Validation. A failure blocks.
+2. Assume the change is wrong and look for a counterexample to the relevant requirement (for numbers, a
+   household or input with a wrong result). CI passed on this head: run the targeted tests (touched files and
+   directories) and your own mutation tests. CI pending: wait up to 15 minutes, then treat it as missing. CI failed
+   or missing: run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's Validation. A failure blocks.
    On re-review, diff the last reviewed head against the fix and check what it touches.
-   File new test gaps elsewhere as follow-up issues unless they hide a wrong value. Post without waiting for CI.
+   File new test gaps elsewhere as follow-up issues unless they hide a wrong value.
 3. Check the rules in AGENTS.md:
    - For US engine work, verify the [US engine checklist](us-engine.md), including the worked calculation per state.
    - No amounts, rates or thresholds added to `src/engine/` or `src/ui/`.
@@ -25,8 +25,8 @@ Steps:
    - Every new/changed engine rule path has golden coverage in this PR, with independently checked expectations
      and material boundaries; passing old fixtures or capturing engine output alone does not establish coverage.
    - New data years have reference tests from outside sources.
-   - A pin without evidence that correct data can't fix the gap, or without a linked issue, blocks. A data error
-     can't be pinned.
+   - A pin (test or note) must itself carry evidence that correct data can't fix the gap and a linked issue, else
+     it blocks. A data error always blocks.
    - List findings in data the engine doesn't use yet (flagged not modelled) as deferred, unless a value is plainly
      wrong. Deferred findings don't block approval; the pull request that first uses that data must resolve them
      (Milestone 10 retro).
