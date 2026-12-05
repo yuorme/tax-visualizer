@@ -141,9 +141,20 @@ function storeWindows(windows) {
   const path = join(readingsDir, `${now}-${randomUUID()}.json`);
   // Each probe commits its own observation. Readers can merge without a shared writer lock.
   writeJsonAtomically(path, { ...windows, updated: now / 1000, source_at });
+  const oldest = now - maxClaudeAgeMs;
   for (const name of readdirSync(readingsDir)) {
     const stamp = readingName.exec(name)?.[1];
-    if (stamp && now - Number(stamp) > maxClaudeAgeMs) rmSync(join(readingsDir, name), { force: true });
+    if (!stamp || Number(stamp) >= oldest) continue;
+    const readingPath = join(readingsDir, name);
+    const reading = readJson(readingPath);
+    // A clock step between observation and save can make the filename older than the reading.
+    const timestamps = [
+      reading?.updated,
+      reading?.source_at,
+      ...claudeWindowKeys.map(key => reading?.[key]?.source_at),
+    ];
+    if (timestamps.some(timestamp => Number.isFinite(timestamp) && Math.round(timestamp * 1000) >= oldest)) continue;
+    rmSync(readingPath, { force: true });
   }
 }
 

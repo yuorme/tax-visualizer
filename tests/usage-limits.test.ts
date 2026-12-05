@@ -290,6 +290,46 @@ test("a future-dated 97% five-hour probe masks a 16% status reading after a cloc
   assert.match(f.run("limits", [], "", nodeArgs), /^Claude five-hour: 97%/);
 });
 
+test("weekly-only refreshes retain a future five-hour observation despite its old filename", t => {
+  const f = fixture(t);
+  const clock = f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`);
+  const nodeArgs = ["--require", clock];
+  const updated = f.now - 601;
+  const future = f.now + 30;
+  f.claude(16, f.reset, f.now - 60);
+  const futureProbe = f.write(
+    `.claude/rate-limits-readings/${updated * 1000}-a.json`,
+    JSON.stringify({
+      updated,
+      source_at: future,
+      five_hour: { used_percentage: 97, resets_at: f.reset, source_at: future },
+    }),
+  );
+  const staleProbe = f.write(
+    `.claude/rate-limits-readings/${updated * 1000}-b.json`,
+    JSON.stringify({ source_at: updated, updated, five_hour: { ...f.reading().five_hour, source_at: updated } }),
+  );
+  const event = rateLimitEvent({ seven_day: { utilization: 0.7, resetsAt: f.now + 1800 } });
+  f.mockClaude(`console.log(${JSON.stringify(event)});`);
+
+  for (const args of [["--json"], ["--refresh", "--json"]]) {
+    const { claude } = JSON.parse(f.run("limits", args, "", nodeArgs));
+    assert.equal(claude.five_hour, null);
+    assert.match(claude.unknown_reasons.five_hour, /reading is from the future/);
+    assert.equal(claude.seven_day.used_percentage, 70);
+    assert.ok(existsSync(futureProbe));
+    assert.ok(!existsSync(staleProbe));
+  }
+  assert.equal(f.calls().length, 2);
+
+  f.write("clock.cjs", `Date.now = () => ${(future + 600) * 1000};`);
+  f.run("limits", ["--refresh"], "", nodeArgs);
+  assert.ok(existsSync(futureProbe));
+  f.write("clock.cjs", `Date.now = () => ${(future + 601) * 1000};`);
+  f.run("limits", ["--refresh"], "", nodeArgs);
+  assert.ok(!existsSync(futureProbe));
+});
+
 test("any future status timestamp masks a valid probe for the same Claude window", t => {
   const f = fixture(t);
   const nodeArgs = ["--require", f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`)];
@@ -299,13 +339,17 @@ test("any future status timestamp masks a valid probe for the same Claude window
     `.claude/rate-limits-readings/${f.now * 1000}-a.json`,
     JSON.stringify({ updated: f.now, source_at: f.now, five_hour, seven_day }),
   );
+  const older = { ...five_hour, used_percentage: 97, source_at: f.now - 60 };
   const future = f.now + 30;
   for (const timestamps of [
     { updated: future },
     { source_at: future },
-    { five_hour: { ...five_hour, source_at: future } },
+    { five_hour: { ...older, source_at: future } },
   ]) {
-    f.write(".claude/rate-limits.json", JSON.stringify({ updated: f.now, source_at: f.now, five_hour, ...timestamps }));
+    f.write(
+      ".claude/rate-limits.json",
+      JSON.stringify({ updated: f.now, source_at: older.source_at, five_hour: older, ...timestamps }),
+    );
     const { claude } = JSON.parse(f.run("limits", ["--json"], "", nodeArgs));
     assert.equal(claude.five_hour, null);
     assert.match(claude.unknown_reasons.five_hour, /reading is from the future/);
@@ -858,6 +902,48 @@ test("wait treats an overdue five-hour reading as unknown while agents are activ
   `,
   );
   assert.equal(f.run("wait-limits", [], "", ["--require", preload]), "Claude five-hour: unknown");
+});
+
+test("wait marks an overdue seven-day reading unknown when it wakes", t => {
+  const f = fixture(t);
+  f.claude(97, f.now + 60);
+  const reading = f.reading();
+  reading.seven_day.used_percentage = 16;
+  f.write(".claude/rate-limits.json", JSON.stringify(reading));
+  f.write(".claude/rate-limits-agents.json", JSON.stringify({ count: 1, updated_at: f.now * 1000 }));
+  const preload = f.write(
+    "clock.cjs",
+    `
+    let now = ${f.now * 1000};
+    Date.now = () => now;
+    require("node:timers/promises").setTimeout = async delay => { now += delay; };
+    require("node:module").syncBuiltinESMExports();
+  `,
+  );
+  assert.match(f.run("wait-limits", [], "", ["--require", preload]), /Claude seven-day: unknown .*reading is overdue/);
+});
+
+test("wait sleeps until the original reset plus 60 seconds after a backward clock step", t => {
+  const f = fixture(t);
+  f.claude(97, f.now + 60);
+  const preload = f.write(
+    "clock.cjs",
+    `
+    let now = ${f.now * 1000};
+    const delays = [];
+    Date.now = () => now;
+    require("node:timers/promises").setTimeout = async delay => {
+      if (!delays.length) now -= 150_000;
+      delays.push(delay);
+      now += delay;
+    };
+    process.on("exit", () => console.log(JSON.stringify(delays)));
+    require("node:module").syncBuiltinESMExports();
+  `,
+  );
+  const output = f.run("wait-limits", [], "", ["--require", preload]).split("\n");
+  assert.deepEqual(JSON.parse(output.at(-1) ?? "[]"), [120_000, 150_000]);
+  assert.match(output[0], /^Claude five-hour: unknown .*stale after reset/);
 });
 
 test("registered PreToolUse guard enforces its boundaries from any working directory", t => {
