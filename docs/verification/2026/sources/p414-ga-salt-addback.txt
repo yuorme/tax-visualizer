@@ -1,0 +1,99 @@
+Title: Georgia Code 48-7-27 (effective January 1, 2025), subsection (b)(3) SALT add-back, official 2024 code volume 37
+URL: https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t48-ch7-8-(v37)-2024-pdf.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: 94ae5e1b204ad8182aec9f4edcf515af0bd4893baadbb41ff8e9988184ffbb90
+Publication date modified: 2024-07-11
+PDF pages: 100,108 of 1106
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 100 of 1106 ---
+
+48-7-27. (Effective January 1, 2025.) Computation of taxable net
+income.
+(a) Georgia taxable net income of an individual shall be the taxpay-
+er’s federal adjusted gross income, as defined in the United States
+Internal Revenue Code of 1986, less:
+(1) At the taxpayer’s election, either:
+(A) The sum of all itemized nonbusiness deductions used in
+computing such taxpayer’s federal taxable income; or
+(B) A standard deduction in an amount as follows:
+(i) In the case of a married couple filing a joint return,
+$24,000.00; or
+(ii) In the case of a single taxpayer, head of household, or
+married taxpayer filing a separate return, $12,000.00;
+(2) The exemptions provided for in Code Section 48-7-26 together
+with the adjustments provided for in subsection (b) of this Code
+section;
+(3)(A) The amount of salary and wage expenses eliminated in
+computing the individual’s federal adjusted gross income because
+the individual has taken a federal jobs tax credit which requires,
+as a condition to using the federal jobs tax credit, the elimination
+of related salary and wage expenses.
+(B) The amount of mortgage interest eliminated from federal
+itemized deductions for the purpose of computing mortgage
+interest credit on the federal return;
+(4)(A) Income received from public pension or retirement funds,
+programs, or systems the income from which is exempted by
+federal law or treaty when the income is otherwise included in the
+taxpayer’s federal adjusted gross income.
+(B) Except as specifically provided in subparagraph (A) of this
+paragraph, paragraph (5) of this subsection, and paragraph (7) of
+this subsection, for taxable years beginning on or after January 1,
+1989, no income from a public pension or retirement fund,
+program, or system (including those pension or retirement funds,
+programs, or systems provided for in Title 47) shall be exempt
+from income taxation in this state, notwithstanding any provision
+of Title 47 or any other provision of law to the contrary;
+(5)(A) Retirement income otherwise included in Georgia taxable
+net income shall be subject to an exclusion amount as follows:
+(i) For taxable years beginning on or after January 1, 1989,
+and prior to January 1, 1990, retirement income not to exceed
+48-7-27 48-7-27REVENUE AND TAXATION
+86
+
+--- PDF page 108 of 1106 ---
+
+income tax purposes, on obligations of any state except this state
+or of political subdivisions except political subdivisions of this
+state;
+(B) Interest or dividends on obligations of the United States or
+of any authority, commission, instrumentality, territory, or pos-
+session of the United States which by the laws of the United
+States are exempt from federal income taxes but not from state
+income taxes; and
+(C) Income consisting of lump sum distributions from an
+annuity, pension plan, or similar source which were removed from
+federal adjusted gross income for the purposes of special federal
+tax computations or treatment.
+(2) There shall be subtracted from taxable income interest or
+dividends on obligations of the United States and its territories and
+possessions or of any authority, commission, or instrumentality of the
+United States to the extent includable in gross income for federal
+income tax purposes but exempt from state income taxes under the
+laws of the United States. Any amount subtracted under this para-
+graph shall be reduced by any interest expenses directly or indirectly
+attributable to the production of the interest or dividend income.
+(3) There shall be added to taxable income any amount deducted
+pursuant to Section 164 of the Internal Revenue Code in determining
+federal taxable income that exceeds the following:
+(A) For a single taxpayer, a taxpayer filing as head-of-house-
+hold, or a married taxpayer filing jointly, $10,000.00; or
+(B) For a married taxpayer filing separately, $5,000.00.
+(4) No portion of any deductions or losses including, but not
+limited to, net operating losses, which occurred in a year in which the
+taxpayer was not subject to taxation in this state, may be deducted in
+any tax year. When federal adjusted gross income includes deduc-
+tions or losses not allowed pursuant to this paragraph, an adjustment
+deleting them shall be made under rules established by the commis-
+sioner.
+(5) Income, losses, and deductions previously used in computing
+Georgia taxable income shall not again be used in computing Georgia
+taxable income; and the commissioner shall provide for needed
+adjustments by regulation.
+(6) Reserved.
+(7) Except as otherwise provided in paragraph (4) of subsection (a)
+of this Code section, this chapter shall not be construed to repeal any
+tax exemptions contained in other laws of this state not referred to in
+48-7-27 48-7-27REVENUE AND TAXATION
+94

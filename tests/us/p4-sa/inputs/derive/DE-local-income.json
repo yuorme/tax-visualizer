@@ -1,0 +1,160 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-DE",
+  "sources": {
+    "p4-sa-census-counties": {
+      "label": "census-counties",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-census-places": {
+      "label": "census-places",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-de-local-authority": {
+      "label": "The Delaware Code Online",
+      "publisher": "Delaware General Assembly",
+      "url": "https://delcode.delaware.gov/title22/c009/index.html",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-local-assumptions": {
+      "label": "Authorized P4-SA collection assumptions and independently worked local benchmark",
+      "publisher": "Project collector; assumptions authorized by orchestrator",
+      "url": "https://github.com/yuorme/tax-visualizer/issues/417",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-fix-de-wilmington": {
+      "label": "Budget Presentation Final.pptx",
+      "publisher": "City of Wilmington Council",
+      "url": "https://www.wilmingtoncitycouncil.com/wp-content/uploads/2026/10/Budget-Town-Hall-Final-PP.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-sa-census-counties",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-census-counties.txt",
+      "sha256": "676633f16faed6ab20265b3c4928a718ac26fee9e538ab0605aca37edc038194"
+    },
+    {
+      "source": "p4-sa-census-places",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-census-places.txt",
+      "sha256": "86e89c9acd83a9dac4cd8f7d081c7b79ba2146a5dfe1da4c74d1ea55ff985841"
+    },
+    {
+      "source": "p4-sa-de-local-authority",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-de-local-authority.txt",
+      "sha256": "a47eb63219c45342b75f0cf280e7302affdf96800c4cb35d769b05270492d387"
+    },
+    {
+      "source": "p4-sa-local-assumptions",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-local-assumptions.txt",
+      "sha256": "18db8a7a7e6f982dd3d28490790641bcfba1506e89d486aeba2ec84ac6ce723a"
+    },
+    {
+      "source": "p4-sa-fix-de-wilmington",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-fix-de-wilmington.txt",
+      "sha256": "3d3a48c56302b3f7aa01c7268ea2ca1cb34c22e5d292d699195c8768fa1172d9"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-sa-local-assumptions"
+  },
+  "populationSource": "p4-sa-census-counties",
+  "statePopulation": 1059952,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 194786,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-001",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 588026,
+      "places": [
+        {
+          "id": "wilmington",
+          "source": "p4-sa-census-places",
+          "residents": 73512,
+          "areaIds": ["wilmington"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "rest-003",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        },
+        {
+          "id": "wilmington",
+          "levyKeys": ["wilmington"],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 277140,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-005",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "wilmington",
+      "id": "wilmington",
+      "component": "city",
+      "source": "p4-sa-fix-de-wilmington",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Resident gross earned wages; benchmark has no salary reductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sa-fix-de-wilmington",
+        "baseDerivation": "City Council2026 budget presentation page12 directly publishes resident gross earned income and1.25% wage tax; $75000 gross benchmark wages have no salary reductions. This replaces the state-law ceiling proxy.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0125
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    }
+  ]
+}

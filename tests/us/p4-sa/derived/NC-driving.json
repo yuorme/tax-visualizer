@@ -1,0 +1,68 @@
+{
+  "driving": {
+    "licensedDrivers": {
+      "evidence": {
+        "basis": "survey-proxy",
+        "derivation": "DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.",
+        "estimated": true,
+        "sources": ["p4-sa-drivers"],
+        "vintage": "2024"
+      },
+      "status": "available",
+      "unit": "count",
+      "value": 8151045
+    },
+    "lightDutyMiles": {
+      "evidence": {
+        "basis": "derived",
+        "derivation": "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100, matching all six rural/urban road classes: 120403936800 miles/year.",
+        "estimated": true,
+        "sources": ["p4-sa-drivers", "p4-sa-vm2", "p4-sa-vm4"],
+        "vintage": "2024"
+      },
+      "status": "available",
+      "unit": "miles/year",
+      "value": 120403936800
+    },
+    "milesPerDriver": {
+      "evidence": {
+        "basis": "derived",
+        "derivation": "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100, matching all six rural/urban road classes: 120403936800 miles/year. Divide 120403936800 by 8151045 licensed drivers, without rounding.",
+        "estimated": true,
+        "sources": ["p4-sa-drivers", "p4-sa-vm2", "p4-sa-vm4"],
+        "vintage": "2024"
+      },
+      "status": "available",
+      "unit": "miles/driver/year",
+      "value": 14771.595151296551
+    }
+  },
+  "jurisdiction": "US-NC",
+  "sources": {
+    "p4-sa-drivers": {
+      "label": "Highway Statistics Series",
+      "publicationStatus": "final",
+      "publisher": "Federal Highway Administration",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm",
+      "vintage": "2024"
+    },
+    "p4-sa-vm2": {
+      "label": "Highway Statistics Series",
+      "publicationStatus": "final",
+      "publisher": "Federal Highway Administration",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm",
+      "vintage": "2024"
+    },
+    "p4-sa-vm4": {
+      "label": "Highway Statistics Series",
+      "publicationStatus": "final",
+      "publisher": "Federal Highway Administration",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm",
+      "vintage": "2024"
+    }
+  },
+  "year": 2026
+}

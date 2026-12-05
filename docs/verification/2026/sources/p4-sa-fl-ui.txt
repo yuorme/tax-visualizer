@@ -1,0 +1,35 @@
+Title: Reemployment Tax Rate Information
+URL: https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: 48b3218fc2fa2d6f12d87e7143bfd618d6deaee89f166f60972d4c918dae8197
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+​​
+
+# Reemployment Tax Rate Information
+
+When a new employer becomes liable for reemployment tax, the initial tax rate is 0.0270 (2.7%). This rate remains in place until the employer has reported for 10 quarters. After that period, the Department calculates the employer’s tax rate by dividing the total benefits charged to the account by the taxable payroll reported for the first seven of the last nine quarters immediately before the quarter in which the new rate takes effect.
+
+An exception applies to employers who become liable by succession and choose to adopt the previous employer’s tax rate along with ownership of any outstanding tax liabilities. In those cases, the Department calculates the rate using the predecessor’s employment record and the rating factors that are part of the Reemployment Assistance Law.
+
+The maximum tax rate allowed by law is 0.0540 (5.4%), except for employers participating in the Short Time Compensation Program. The 5.4% rate may be assigned to employers with delinquencies greater than one year or to employers that fail to provide all requested work records during an audit. By law, an employer’s tax rate may not fall below 0.0010 (0.1%). Rate notices are mailed to all contributing employers each year.
+
+Effective January 1, 2026, the minimum rate is 0.0010 (0.1%).
+
+The minimum and maximum tax rates for wages paid in 2026 are as follows (based on annual wages up to $7,000 per employee):
+
+- Minimum rate: 0.0010 (0.1%) or $7 per employee
+- Maximum rate: 0.0540 (5.4%) or $378 per employee
+
+You can view your tax rate by logging in to the Department's Reemployment Tax eFile and Pay website.
+
+If you disagree with your tax rate determination, you may protest your tax rate within 20 days of the “Mailed On or Before” date printed on the Reemployment Tax Rate Notice (Form RT-20). Protests must be in writing and may be sent by mail, email, or fax using the following contact information:
+
+Mail:
+Florida Department of Revenue
+P.O. Box 6510
+Tallahassee, FL 32314-6510
+
+Email: Experience_Rating@floridarevenue.com
+Fax: (850) 488-5997

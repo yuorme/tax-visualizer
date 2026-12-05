@@ -1,0 +1,5 @@
+Title: P4-SA authorized benchmark and collection assumptions
+URL: https://github.com/yuorme/tax-visualizer/issues/417
+Vintage: 2026
+
+Authorized P4-SA collection assumptions: a single worker has $75,000 gross annual wages and no dependents; residence and work are the same locality; no health or retirement deductions in this benchmark. Nonlisted local employee charges are assumed zero, not verified zero. Weekly fees use 52 chargeable weeks, prorated by inclusive effective days when rates change. Delaware Wilmington uses the statutory 1.25% ceiling, corroborated by the city FY2026 budget (direct caching blocked). Maryland base: 75000 - 3400 standard deduction - 3200 personal exemption = 68400. Current Census county/place controls use Vintage 2025. Assumptions authorized in issue #417 dispatch; see verification note.

@@ -1,0 +1,22 @@
+Title: Child and Dependent Care Expense Credit
+URL: https://dor.georgia.gov/child-and-dependent-care-expense-credit
+Fetched: 2026-12-02
+SHA-256 of the original: 15d258dbb3f015cec6e370a35f45201a021762b25c5fe93b8daebb41b00cdaae
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Child and Dependent Care Expense Credit
+
+On this page find instructions and information on the Child and Dependent Care Expense Credit.
+
+- Tax Credit Code: 202
+
+## Summary
+
+O.C.G.A. § 48-7-29.10 provides taxpayers with a credit for qualified child and dependent care expenses.
+
+The credit is 50% of the credit claimed and allowed under Section 21 of the Internal Revenue Code and claimed by the taxpayer on the taxpayer’s Federal income tax return. The total amount of the tax credit for a taxable year cannot exceed the taxpayer’s income tax liability. This credit cannot be carried forward or carried back to prior years’ tax liability
+
+## Relevant Links
+
+- O.C.G.A. §48-7-29.10
