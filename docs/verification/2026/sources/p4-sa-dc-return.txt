@@ -1,0 +1,1772 @@
+Title: District of Columbia (DC) Individual Income Tax
+URL: https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Book_082026_v1.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 6c1df426c2a6b4cdbe5182f7b83b3f9c0cf31011ce177f1ce404ed566d1754d0
+Publication date modified: 2026-08-20
+PDF pages: 11-27,54-59,97 of 105
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 11 of 105 ---
+
+11
+$ .00
+•
+Fill in ovals completely.
+Do not . ✓º or ºx» ovals.
+✓ x
+3 7Write 3s with a rounded
+top, not a flat top.
+Write 7s without a
+middle bar.
+3• 7
+Leave a space between
+words and between
+words and numbers.
+8 •
+E L
+•
+R O B E R T S
+Use black ink.
+Print in CAPITAL letters.
+•
+Do not enter cents. Round
+cents to the nearest dollar.
+Note: Your taxpayer identification number is used for tax
+purposes only.
+•
+5 7 2 0 4
+Do not print outside the boxes.
+.00
+Personal information
+Complete the personal information as instructed using CAPITAL letters
+and black ink. Use one block per letter, including using a space between
+address fields. Please write clearly, as writing that is hard to read can
+delay processing your return.
+Wages, tips and salaries
+Enter the amount from your federal 1040, 1040-SR, 1040-NR, or 1040-
+NR-EZ, plus any unemployment compensation received on Line a.
+DC income tax withheld (paper filers)
+Add the DC income tax withheld as shown on your 2025 federal Forms
+W-2 and applicable Forms 1099. Attach all copies of your Forms W-2
+and 1099 that show DC tax withheld to Form D-40 and submit with
+Form D-40.
+Filing Status
+More than one filing status may apply to you. Use the one that will give
+you the lowest tax. Please ensure the oval to the left of the filing status
+is filled in.
+Generally, you will use the same filing status on your DC return as the one
+you used on your federal return. However, if you used married filing jointly
+on your federal return, it may be better for you to file your DC return using
+either married/registered domestic partners filing separately or married/
+registered domestic partners filing separately on the same return. If both
+have income, figure the tax both ways to determine which status will give
+you the lowest tax.
+Single
+You were unmarried, divorced or legally separated as of December 31,
+2025, or were widowed prior to January 1, 2026, and did not remarry
+before January 1, 2026.
+You must wait until you receive either one of these numbers before you
+file a DC return. Your return may be rejected if your TIN is missing,
+incorrect or invalid. You could be subject to a balance due or disallowance
+of credits if your dependent's or other qualifying person's TINs are missing,
+incorrect or invalid.
+__________________________________________
+Filling out the form
+To aid us in processing your return please follow these rules.
+v
+• Your 2025 W-2 and applicable 1099 forms with DC withholding
+tax or taxable income;
+• A pen with black ink;
+• A calculator.
+Not all items will apply. Fill in only those that do. If an amount is
+zero, make no entry, leave the line blank.
+Do not enter cents. Round to the nearest dollar.
+Examples:
+$10,500.50 rounds to $10,501
+$10,500.49 rounds to $10,500
+Taxpayer Identification Number(s) (TIN)
+You must have a TIN, whether it is a Federal Employer Identification
+Number (FEIN), Social Security Number (SSN) or Individual Taxpayer
+Identification Number (ITIN).
+v An FEIN is a valid number issued by the Internal Revenue
+Service. To apply for an FEIN, get Form SS-4, Application for
+Employer Identification Number, or get this form online at
+www.irs.gov/businesses. You may also get this form by
+calling 1-800-TAX-FORM (1-800-829-3676).
+An SSN is a valid number issued by the Social Security
+Administration (SSA) of the United States Government.
+To apply for an SSN, get Form SS-5, Application for a Social
+Security Card, from your local SSA office or online at
+www.ssa.gov. You may also get this form by calling
+1-800-772-1213.
+• An ITIN is a valid number issued by the IRS. The IRS
+issues ITINs to individuals who are required to have a U.S.
+taxpayer identification number but who do not have, and are
+not eligible to obtain an SSN from the SSA. ITINs do not
+serve any purpose other than federal and state tax reporting.
+•
+• A copy of your completed 2025 federal return, as applicable (Form
+1040, 1040-SR, 1040-NR, or 1040-NR-EZ) and any additional
+forms or worksheets related to the return. If you are not
+required to file the 2025 federal return, you should prepare a
+mock-up of the applicable form as if you are required to file it
+with the IRS. You can copy many entries directly from federal
+forms 1040, 1040-SR, 1040-NR or 1040-NR-EZ. Please be
+careful since the line numbers may differ from the District Form
+D-40 line numbers;
+A copy of your completed state return if you filed an income tax
+return with another state;
+Other Exclusion
+In addition to the grants listed above, and the exclusions enumerated in
+D.C. Code § 47-1803.02, for tax year 2025, forgiveness of River East at
+Grandview Condominium Loans are also excluded from DC income. If this
+item is included in your federal adjusted gross income, use Schedule I,
+Calculation B, Line 13, "Other" to subtract it from District gross income.
+Attach a statement identifying the item, including an explanation and/or
+computation for the amount.
+__________________________________________
+Getting Started
+To complete the paper Form D-40, in general you will need:
+Preparer Tax Identification Number (PTIN)
+A PTIN is an identification number issued by the IRS.• All paid
+tax preparers must use their PTIN on tax returns or claims for
+refund.
+
+--- PDF page 12 of 105 ---
+
+12
+Filing Jointly
+You were married or have a registered domestic partner and both
+spouses/registered domestic partners were DC residents as of December
+31, 2025, or your spouse/registered domestic partner died in 2025
+and you did not remarry/register in 2025. If legally separated, do not
+file jointly. If your spouse died during the year, you are considered
+married for the whole year for filing status purposes. If you did not
+remarry before the end of the tax year, you can file a joint return for
+yourself and your deceased spouse.
+If claiming injured spouse allocation, complete Form DC-8379 and
+attach it to your D-40 return.
+If you are filing a joint return or filing separately on the same return,
+enter the name and TIN shown first on your previous year return,
+then enter the name and TIN shown second on your previous year
+return.
+Registered domestic partners
+To be considered as a registered domestic partner for DC tax
+purposes, the parties must be registered with the Vital Records
+Division of the DC Department of Health. If you have registered your
+relationship you may either file a joint return or file separately on
+the same return. You may also file separately using the married filing
+separately status.
+Domestic partners or other similar relationship registered
+in other jurisdictions. If you have registered your relationship in
+another jurisdiction, you may file a joint return, or file separately on
+the same return, or file a separate return using the single status.
+• If filing jointly is chosen, enter the total federal adjusted
+gross income of both registered domestic partners on Line 4 of
+the Form D-40.
+• If you are married or registered domestic partners, you may file
+either a joint return or file separately on the same return. If filing
+jointly is chosen, enter the total federal adjusted gross income of
+both spouses/partners on Line 4, Form D-40.
+• If filing separately on the same return is chosen, follow the in-
+structions under Married or Registered Domestic Partners filing
+separately on the same return.
+Married or registered domestic partner filing separately
+If you are married or have a registered domestic partner and both
+spouses/partners had income, you can use this filing status. Include
+your spouse/registered domestic partner's name and Taxpayer Identi-
+fication Number (TIN) in the Personal Information section.
+You will each report only your own income, deductions, and credits.
+You will each report one-half of the income from any securities, bank
+accounts, real estate, etc., that are registered or titled in both names.
+Registered domestic partners who choose to file as married and married
+individuals must use this filing status if:
+• You and/or your spouse/registered domestic partner were part-
+year residents of DC during different periods of 2025;
+• You were a DC resident and your spouse/registered domestic
+partner was one of the following:
+– A member of the US armed forces and not considered a
+DC resident, but you are required to report income in DC;
+– A member of the US Congress or an employee on the personal
+staff of a member of Congress who is considered a resident of
+the member's state of residency;
+– An officer of the US Executive Branch whose primary residence
+was not in DC, who is appointed by the President, confirmed by
+the US Senate and serves at the pleasure of the President; or
+– A justice of the US Supreme Court whose primary residence
+was not in DC.
+Dependent claimed by someone else
+Married or registered domestic partner filing separately
+on the same return
+You and your spouse/registered domestic partner must combine your
+separate amounts using Calculation J on Schedule S so that you will
+either receive one refund or make one tax payment. You may also
+claim a credit for child and dependent care expenses. Using this filing
+status may reduce the amount of tax you owe by allowing each spouse/
+registered domestic partner to take advantage of lower tax brackets.
+Before completing Calculation J, and the Form D-40, you will need
+to figure the following for you and your spouse/registered domestic
+partner:
+• Each person's federal adjusted gross income;
+• Each person's additions to federal income;
+• Each person's subtractions from federal income; and
+• Each person's deductions.
+NOTE: If you and your spouse/registered domestic partner were part-
+year residents of DC during different periods of 2025, you cannot
+file separately on the same return. You must file separate returns.
+Injured Spouse Allocation
+If either spouse/registered domestic partner has an outstanding liability
+for prior federal tax, DC income tax, DC unemployment compensation
+debt, child support, a federal non-tax debt, such as a student loan or
+DC ticket and traffic penalties, the non-liable party may request that
+their portion of the refund, if any, not be offset to satisfy the other
+spouse’s/registered domestic partner’s debt by requesting “injured
+spouse” allocation. You must file Form DC-8379 before an offset
+occurs. Once the offset has been applied to a debt, you must contact
+the agency to which the offset was directed. After an offset has
+occurred, OTR cannot refund offset amounts. If not filing electronically,
+fill in the oval on the D-40 form, attach Form DC-8379 (Injured
+Spouse Allocation) to your return and mail to:
+Office of Tax and Revenue
+PO Box 96145
+Washington, DC 20090-6145
+Head of Household
+You may claim this status if you were unmarried or legally separated as
+of December 31, 2025, and paid over half of the costs of maintaining
+a home for a qualifying person, such as a child or parent. Certain
+individuals who lived apart from the spouse/domestic partner for the
+last six (6) months of 2025 may also be able to use this filing status.
+Use the appropriate section of Schedule S to enter the full name, TIN,
+relationship and Date of Birth (DOB) of the qualifying person whether
+that person is a dependent or the qualifying non-dependent. Failure to
+provide a Schedule S can delay processing. All the information must be
+complete, i.e., name, TIN, relationship and DOB.
+Qualifying Widow(er) with Dependent Child
+If your spouse/registered domestic partner died in 2025, you can use
+married filing jointly as your filing status for 2025 if you otherwise qualify
+to use this status. The year of death is the last year for which you can file
+jointly with your deceased spouse. You may be eligible to use qualifying
+widow(er) with dependent child as your filing status for 2 years following
+the year your spouse/registered domestic partner died. For example, if
+your spouse/registered domestic partner died in 2023, and you have not
+remarried, you may be able to use this filing status for 2025.
+f you are claimed as a de«endent on someone else¿s return] fill in the de-
+«endent claimed Ly someone else¿ oÛal on the {ä return° f you are a
+married dependent, and you are claiming the standard deduction, fill in the
+oÛal on -chedule -] alculation £.
+
+--- PDF page 13 of 105 ---
+
+13
+This filing status entitles you to use oint return taÝ rates and the highest
+standard deduction amount if you do not itemiâe deductions® but it does
+not entitle you to file a oint return°
+Eligibility rules° 9ou are eligible to file your 202x return as a μualifying
+ÜidoÜer® Üith dependent child if you meet all of the folloÜing tests\
+• 9ou Üere entitled to file a oint return Üith your spouseÉreg-
+istered domestic partner for the year your spouseÉregistered
+domestic partner died° t does not matter Ühether you actually
+filed a oint return°
+• Your spouse/registered domestic partner died in 2023 or 2024
+and you did not remarry by the end of 2025.
+• You have a child or stepchild whom you can claim as a
+dependent. This does not include a foster child.
+• Your child lived in your home all year, except for temporary
+absences. There are exceptions for a child who was born or
+died during the year and for a kidnapped child.
+• You paid more than half the cost of keeping up your home for
+the year.
+/he / has noÜ been eÝpanded to include residents Üho are not
+citiâens or resident aliens of the 1nited -tates° -tarting anuary £, 202Î, an
+indiÛidual taÝpayer identification number / ® issued by the ,- shall be
+permitted for the indiÛidual, the indiÛidual¿s spouse, or any μualifying child
+claimed on a {0 indiÛidual income taÝ return that claims the / °
+/his means taÝpayers not eligible for the federal earned income credit  ®
+because they do not haÛe social security numbers may claim the / by
+calculating the federal earned income credit amount, ignoring the --
+reμuirement° 9ou must meet all other reμuirements and haÛe a Ûalid / s®
+issued by the ,-°
+Payment of the credit amount allowed will be made differently than in previous
+years. For taxable years starting January 1, 2024, the DC EITC will be distributed
+as follows: if the amount of the DC EITC allowed is at least $1,200, you may
+choose to receive the DC EITC portion of your refund in 12 equal monthly
+payments instead of one total payment. To choose 12 equal monthly payments,
+fill in the oval on Line 27 of your D-40 return. If you do not fill in the oval, you
+will receive your refund, including the DC EITC portion of your refund, in one
+total payment. Please note: Choosing to receive this credit in monthly payments
+may cause you to lose your Supplemental Nutrition Assistance Program (SNAP)
+or other federal benefits. For more information about SNAP, contact the the
+Department of Human Services at (202) 807-0405 or dhs°dc.gov.
+f you choose to receiÛe monthly / payments, "/, Üill calculate the
+distribution of your net refund amount for you° 9our initial payment Üill be
+different from the {0, ine {Î et ,efund amount° "/, Üill send a notice
+to eÛery indiÛidual Üho chooses to receiÛe their / in £2 eμual monthly
+payments° /he notice Üill tell you the amount of your monthly / pay-
+ment°
+Taxpayers with a Qualifying Child
+The DC EITC is equal to 100% of federal EIC, or 100% of the federal EIC
+amount you would be eligible for if you met all other requirements for federal
+EIC but do not have an SSN. If married filing jointly, you, your spouse and
+your qualifying child(ren) must have an SSN or an ITIN issued by the IRS.
+If you and your spouse have SSNs or ITINs but your child(ren) do not, you
+need to claim the DC EITC for filers without a qualifying child.
+nter the number of μualifying children on ine 2Ça of the {0° nter your
+calculated federal  amount on ine 2Çc° nter the same amount on ine
+2Çd°
++ualivying il` vor / *ur«oses
+A qualifying child as defined by the IRS for the EIC is a child who is your son,
+daughter, stepchild, foster child, brother, sister, stepbrother, stepsister, or
+a descendant of any of them (for example, your grandchild, niece or nephew)
+and was:
+n addition, the μualifying child must haÛe liÛed Üith you in the 1- for more
+than half of 202x, unless you are claiming the / as a noncustodial
+parent see instructions for -chedule ®°
+f your child Üas married at the end of the year, the child is not a μualifying
+child, unless you can claim the child as a dependent or you haÛe been giÛen
+the right to claim the child as a dependent in an agreement signed by the child¿s
+custodial parent releasing the dependency eÝemption°
+Standard Deduction
+Starting Üith taÝ year 202x, the istrict has established its oÜn standard
+deduction amounts Ühich are different from the federal standard deduction
+amounts° ,efer to the ¸202x ndiÛidual ncome /aÝ iling ,eμuirements
+hart¸ on page Ç of this boolet°
+-ingle indiÛiduals, dependents and marriedÉregistered domestic partners
+filing separately are alloÜed a standard deduction amount of $£x,000°
+ead of household filers are alloÜed a standard deduction of $22,x00°
+Married/registered domestic partners filing jointly, qualifying widow(ers)
+with dependent children, and married/registered domestic partners filing
+separately on the same return are allowed a standard deduction of $30,000.
+An additional standard deduction amount of $1,600 ($2,000 if single,
+head of household, or dependent claimed by someone else and are not
+married) is allowed if you were born before January 2, 1961, or are blind.
+You must attach the Schedule S with a completed Calculation G-1 to claim
+the additional standard deduction.
+You are not entitled to the standard deduction if you itemize on your federal
+return. You are entitled to the itemized deductions excluding the state and
+local taxes and subject to the DC 5% limitation.
+District Code § 47-1803.04(b) states "If an individual elects to claim the
+standard deduction on the individual's federal income tax return, the individual
+must claim the standard deduction as defined in § 47-1801.04(44)
+and no itemized deductions and other additions to the standard deduction
+are allowed, except as otherwise provided in this chapter. If an individual
+elects to claim any itemized deductions on the individual's federal return,
+the individual must claim the itemized deduction as allowed under this
+section and the standard deduction is not allowed. For married individuals
+or domestic partners, if the net income of one of the spouses or registered
+domestic partners is determined by itemizing deductions on a separate
+return, neither of the spouses or registered domestic partners is allowed the
+standard deduction."
+DC Earned Income Tax Credit (EITC)
+The DC EITC is a credit for certain District residents who work. The credit
+may give you a refund even if you don't owe any tax or didn't have any tax
+withheld. You cannot claim the DC EITC, however, if your filing status is
+Dependent claimed by someone else.
+• At the end of the filing year, younger than you (or your spouse, if you
+file a joint return), and younger than 19;
+• At the end of the filing year, younger than you (or your spouse, if you
+file a joint return), younger than 24 and a full-time student; and,
+• At the end of the filing year, any age and permanently and totally
+disabled.
+
+--- PDF page 14 of 105 ---
+
+• Nine (9) digits in length, including zeros;
+• A current valid bank routing number.
+Your account number:
+• Is usually just to the right of your ABA routing number includ-
+ing zeros;
+• Can be up to 17 digits long; and
+• Can be both letters and numbers.
+You may want to verify your account and routing numbers with your
+financial institution before filling in the information.
+Fill in the oval to show the type of bank account. If you want the
+refund to go to a savings account instead of your checking account,
+you may need to contact your financial institution for the account
+and routing number information.
+Check the ABA routing number and account number carefully. If
+your bank account information is incorrect or missing digits, the
+money can be deposited in someone else's account. Please double
+check your routing and account number. OTR is not liable for any
+ABA routing and account numbers reported on the return in error.
+If you do not select the checking or savings oval, we will assume
+the refund will be deposited in your checking account. If the funds
+are returned to OTR, a paper check will be issued.
+In the event of a rejection of direct deposit, refunds will be reissued
+on a paper check.
+Note: Identity theft and fraud using direct deposit has grown signifi-
+cantly nationally and locally in recent years. To minimize direct
+deposit/identity theft refund fraud, OTR is converting new direct
+deposit refund requests to paper checks mailed to the taxpayer's
+address of record. Also see number 3, Paper Check section below for
+when paper checks will be issued.
+Refund direct deposit to a foreign account – International
+ACH Transaction (IAT)
+If you request your refund to be direct deposited to an account outside
+of the United States, you will receive a paper check.
+NOTE: Refer to your own check or financial institution for your
+numbers. The routing and account numbers may be in different places
+on your check.
+Your routing number is the left-most number located on your check,
+identified as the American Banking Association (ABA) routing number.
+The ABA number identifies your bank uniquely within the direct deposit
+system. It must be:
+Fill in the bank routing and account number information. You can
+obtain this information from the lower left portion of your check (see
+example below).
+14
+Schedule N,, DC Non-Custodial Parent EITC Claim
+DC Law also allows the same 100% of federal EIC to those who are
+not allowed to claim the EIC at the federal level but who meet other
+DC requirements, such as a non-custodial parent who is a District
+resident between the ages of 18 and 30, and is paying child support
+under a court order for a minor child. The taxpayer must have paid
+the child support of at least the amount due for the year through a
+government sponsored support collection unit and the order must have
+been in effect for at least one-half of the year. You must file a D-40
+form to use this exception. Complete Schedule N, DC Non-Custodial
+Parent EITC Claim and attach to the D-40. Also enter the amount to be
+claimed on Schedule U, Part 1B, Line 1.
+Taxpayers without a Qualifying Child
+Taxpayers without a qualifying child must use the DC Earned Income Tax
+Credit (DC EITC) Worksheet For Filers Without a Qualifying Child on page
+24 to determine the DC EITC. You may need information from the federal
+instruction booklet concerning the Earned Income Credit to determine your
+eligibility for the DC Earned Income Tax Credit. If you do not have a
+qualifying child for the EITC and did not qualify for the federal credit due
+to your income, or your lack of an SSN, you may still qualify for the DC
+EITC.
+Contributions
+There are 3 optional DC contributions. Contributions will be deducted
+from the refund due or added to the tax due. You can contribute as much
+as you would like. However your contribution cannot exceed your amount
+to be overpaid and the smallest contribution you can make to any one
+fund is $1.00.
+DC Statehood Delegation Fund
+Enter on Part II Contributions, Line 1 of the Schedule U, and attach to
+the D-40.
+Taxpayer Support for Afterschool Programs for At-Risk Students
+Enter on Part II Contributions, Line 2 of the Schedule U, and attach to
+the D-40.
+Anacostia River Cleanup and Protection Fund
+Enter on Part II Contributions, Line 3 of the Schedule U, and attach to
+the D-40.
+Tax tables
+If your taxable income is $100,000 or less, use the tax tables on
+pages93-102 to find the tax for Line 20 of the D-40.
+If your taxable income is greater than $100,000, use Calculation I on
+page 20 to determine your tax.
+Tax paid with extensions
+Report tax paid with extension of time to file on Line 33 of the D-40.
+Tax paid with original return
+If this is an amended return, report tax paid with original return on Line
+34 of the D-40.
+Refund Options
+There are 3 refund options offered for individual income tax returns. All
+individual income tax returns require that one of these refund options
+be selected.
+1. Direct deposit of refund
+Direct Deposit Facts:
+1. It’s simple. You don’t have to cash a check.
+2. It’s safe. No more lost, stolen or misplaced checks.
+3. It’s fast. Your money will be available the morning of the payment.
+All new direct deposit requests (taxpayers requesting a direct deposit
+for the first time) will receive a paper check.
+If you want your refund deposited directly in your bank account,
+complete the Direct Deposit Information on the D-40. If the routing
+or account number begins with zeros, include the zeros.
+
+--- PDF page 15 of 105 ---
+
+2. U.S. Bank ReliaCard
+If you want your refund on a ReliaCard, select "ReliaCard" under the
+Refund Options on the D-40 form. Refunds under $2 or greater than
+$4,000 do not qualify for the ReliaCard. Non-qualified refunds will
+receive a paper check if direct deposit is not selected. To obtain more
+information, visit https://www.usbankreliacard.com.
+Note: If you selected the ReliaCard as your refund choice and are
+eligible to receive monthly EITC refund payments, please retain
+your ReliaCard. Monthly payments will be reloaded onto the initial
+card that you received containing your initial lump sum refund
+payment.
+3. Paper Check
+A paper check will be issued if:
+• no refund option is selected;
+• the taxpayer selects this option, or direct deposit is not selected
+or if the taxpayer selects ReliaCard and it is beyond the
+threshold for a ReliaCard;
+• the taxpayer is a first time filer, even if they select direct deposit;
+• there is a gap between filing i.e., filed in 2022 and 2023, but
+did not file in 2024; or
+• the bank account changes from one year to the next; or
+• the taxpayer requests a refund on behalf of a deceased taxpayer.
+Refund status inquiry
+To check the status of your refund visit MyTax.DC.gov. You will need to
+enter your taxpayer identification number (TIN) and the refund amount
+you requested on your return.
+Third Party Designee
+If you want to authorize another person to discuss your 2025 tax
+return with OTR, fill-in the oval in the Third Party Designee block on
+page 3 of the D-40, and enter the designee's name and phone number.
+If you want to authorize your paid preparer, enter 'preparer' in the 'third
+party designee' block. If you are filing a joint return, filling in the third
+party designee block oval constitutes authorization by both filers.
+Filling in the oval also gives the designee authorization to:
+• Give OTR any information missing from your return;
+• Contact OTR for information about processing your return and
+the status of any refund or payment; and
+• Request, receive and/or respond to OTR notices related to your return.
+The authorization does not:
+• Give the designee the right to receive your refund;
+• Bind you to any additional tax liability related to your return; or
+• Otherwise give them the right to represent you before OTR.
+This authorization automatically ends on April 15, 2027 (without
+regard to extensions).
+Signature
+Sign and date your return. If your filing status is married filing jointly
+or married filing separately on the same return, both spouses/
+registered domestic partners must sign. If the return is not signed, it
+will be sent back to you. If the return was prepared by a paid tax
+preparer, the tax preparer must also sign the return and provide their
+identification (PTIN) and telephone number. You, the taxpayer(s)
+are responsible for the information prepared and submitted by a paid
+preparer.
+Email address
+Enter the email address of the person authorized to discuss your 2025
+tax return with OTR. This can be the taxpayer, the third party designee,
+or the paid preparer if you have filled in the oval authorizing the paid
+preparer to discuss this return with OTR.
+Send in your original return and attachments, if applicable; please
+keep a copy for your records.
+Do not understate your taxes
+There may be a penalty if an understatement of the tax required to
+be shown on your return exceeds the greater of:
+• 10% of the tax required to be shown on the return; or
+• $2,000
+The penalty is 20% of the excess of the amount required to be
+shown on the return over the tax shown on the return.
+Using a Paid Preparer
+Although you may use a paid preparer, you the taxpayer(s) are
+responsible for the filing and payment of your tax return. Please
+review the tax return before you allow a paid preparer to issue a
+return on your behalf.
+Preparers must pay a penalty for understating taxes where:
+• The refund or amount due is based on unrealistic information;
+or
+• The preparer should have been aware of a relevant law or
+regulation; or
+• Relevant facts about the return are not adequately disclosed.
+Penalties range from $250 to $10,000.
+__________________________________________
+Assembling your D-40 return
+• Staple Forms W-2 and applicable 1099 to the front of your return;
+• Staple any of the other required documents listed on this page in
+the upper left corner behind the return;
+• Send in an original, signed DC return with attachments, if ap-
+plicable, not a copy. Please fold your return once and use the
+return envelope provided;
+Staple all supporting forms and
+schedules behind the D-40.
+Staple Forms W-2 and 1099 to
+the front of Form D-40.
+D-40
+W2, 1099
+•
+•
+•
+•
+• There are two adhesive mail labels on the back flap of the return
+envelope. If you are sending a payment by mail with your return,
+use the PO Box 96169 label on the return envelope. If you are
+filing a return with no payment due or refund return, use the PO
+Box 96145 label.
+• Copies of the federal return and schedules are not required to be
+filed with DC and should not be attached unless:
+- your filing status is single, qualifying widow(er) with dependent
+with gross income exceeding $500,000; or
+- your filing status is individuals who are married/registered
+domestic partners filing jointly or separately on a combined
+return with gross income exceeding $1,000,000.
+(See Requirement to Submit an Electronic Copy of Federal Tax
+15
+Do not staple or otherwise damage the Bar Code located in the
+upper right hand corner of the form or schedule being attached;
+Do not cross out the tax year on the 2025 return. If you are not
+filing an Individual Income Tax Return, do not use this booklet.
+Request a booklet for the specific year you are filing by calling
+our Customer Service Center at (202) 727-4829, or visit our
+Customer Service Administration (CSA) at 1101 4th Street, SW,
+Washington, DC 20024. Visit DC Tax Forms/Instructions for
+prior year(s) individual income tax booklets/returns;
+Staple check or money order to the D-40P, Payment Voucher;•
+child, or married/registered domestic partners filing separately
+,iÌÕÀ] «>}i . Do not submit paper copies of your federal return.)
+
+--- PDF page 16 of 105 ---
+
+16
+/ist of otKer documents for ' filers
+-Ì>«iÊÌiÃiÊLi`ÊÌiÊ {äÊÀiÌÕÀÊÊviÊÀ`iÀ.Ê
+ -Vi`ÕiÊ-Ê-Õ««iiÌ>ÊvÀ>ÌÊ>`Ê i«i`iÌÃÆ
+ -Vi`ÕiÊ]ÊiÜiÀÊ>`Ê,iÌiÀÊ*À«iÀÌÞÊ/>ÝÊ Ài`ÌÆ
+ -Vi`ÕiÊ1]Ê``Ì>ÊÃVi>iÕÃÊ Ài`ÌÃÊ>`Ê ÌÀLÕÌÃÆ
+ nÈä]Ê ÃÌÀVÌÊvÊ ÕL>ÊÜViÊÕÃ}Ê/>ÝÊ Ài`Ì
+V>ÌÊ>`Ê iÀÌvV>ÌÆ
+ -Vi`ÕiÊ]Ê``ÌÃÊÌÊ>`Ê-ÕLÌÀ>VÌÃÊvÀÊi`iÀ>Ê`ÕÃÌi`
+ÀÃÃÊViÆ
+ -Vi`ÕiÊ ]Ê Ê  ÕÃÌ`>Ê*>ÀiÌÊ / Ê >Æ
+ -Vi`ÕiÊ  ]Êii«Ê `Ê >ÀiÊvvÀ`>LiÊ/>ÝÊ Ài`ÌÆ
+ -Vi`ÕiÊ-,]Ê Êi>ÌÊ >ÀiÊ->Ài`Ê,iÃ«ÃLÌÞÆ
+ nÎÇ]ÊÕÀi`Ê-«ÕÃiÊV>ÌÆ
+ ÓÓ£ä]Ê1`iÀ«>ÞiÌÊvÊ ÃÌ>Ìi`ÊViÊ/>ÝÊLÞÊ`Û`Õ>ÃÆ
+ {ä*]Ê*>ÞiÌÊ6ÕViÀÆ
+ ,£ÓÇ]Ê ÝÌiÃÊvÊ/iÊÌÊiÊ>Ê ÊViÊ/>ÝÊ,iÌÕÀÆ
+ ÊÀÊ,£{Ç]Ê,ivÕ`Ê >ÊvÀÊ iVi>Ãi`Ê/>Ý«>ÞiÀ]ÊÜÌÊiÌÌiÀÃ
+vÊ>`ÃÌÀ>ÌÊ>`Ê>ÊV«ÞÊvÊÌi `i>ÌÊViÀÌvV>ÌiÆ
+ ÊÀÊ Ó{{ä]Ê Ã>LÌÞÊViÊ ÝVÕÃÊ>`Ê>Þ
+ViÀÌvV>Ì®Æ
+ ÊÀÊ Ó{{£]Ê `Ê>`Ê i«i`iÌÊ >ÀiÊ Ài`ÌÊvÀÊ*>ÀÌ9i>À
+,iÃ`iÌÃÆ
+ Ê,iÃ`iÌ>ÊÀ]ÊÌiÀ>ÌÛiÊÕiÊ6iViÊ ÛiÀÃÊ>`
+vÀ>ÃÌÀÕVÌÕÀiÊ Ài`ÌÃ.
+vÊ>ÞÊvÊÌiÊ>LÛiÀiviÀiVi`ÊvÀÃÊ>ÀiÊii`i`]ÊÛÃÌÊ
+Ê/>ÝÊÀÃÉInstrucÌÃ >`ÊÃiiVÌÊvÀÃÊii`i`.Ê
+9ÕÊ>ÞÊ>ÃÊVÌ>VÌÊÕÀÊ ÕÃÌiÀÊ-iÀÛViÊ iÌiÀÊ>ÌÊÓäÓ®ÊÇÓÇÊ{nÓ.
+/ÊV«iÌiÊÞÕÀÊ {äÊÀiÌÕÀ]ÊÞÕÊÜÊii`ÊÌÊ`Ê>ÊÃiÀiÃÊvÊV>VÕ>ÌÃÊ
+VÌ>i`ÊÊÌiÃiÊÃÌÀÕVÌÃÊ>`ÊV«ÞÊ>ÞÊvÊÌiÊiÊÌiÃÊ>`Ê
+ÌÌ>ÃÊÌÊÞÕÀÊ {ä.Ê9ÕÊ>ÞÊ>ÃÊii`ÊÌÊ>ÌÌ>VÊ ÊÃVi`ÕiÃÊÀÊ
+vÀÃÊÌÊÞÕÀÊ {ä.Ê1iÃÃÊÃÌÀÕVÌi`ÊÌiÀÜÃi]ÊvÊÞÕÊV«iÌiÊ>ÞÊ
+«>ÀÌÊvÊ>ÞÊ-Vi`ÕiÃÊ-]Ê]Ê1]Ê]Ê ]Ê  ]Ê-,]Ê nÎÇ]ÊD-8609,
+ÓÓ£ä]Ê {ä*]Ê,£ÓÇ]Ê>ÌÌ>VÊÌÊÌÊÞÕÀÊÀiÌÕÀ.
+'& ,njured SSouse $llocation
+9ÕÊ>ÞÊLiÊ>ÊÕÀi`ÊÃ«ÕÃiÊvÊÞÕÊviÊ>ÊÌÊÀiÌÕÀÊ>`Ê>ÊÀÊ«>ÀÌÊvÊ
+ÞÕÀÊ«ÀÌÊvÊÌiÊÛiÀ«>ÞiÌÊÃÊiÝ«iVÌi`ÊÌÊLiÊvvÃiÌÊÌÊÞÕÀÊÃ«ÕÃiÉ
+Ài}ÃÌiÀi`Ê `iÃÌVÊ «>ÀÌiÀ½ÃÊ i}>ÞÊ ivÀVi>LiÊ «>ÃÌ`ÕiÊ vi`iÀ>Ê Ì>Ý]Ê
+ÃÌ>ÌiÊViÊÌ>Ý]ÊÃÌ>ÌiÊÕi«ÞiÌÊV«iÃ>ÌÊ`iLÌÃ]ÊV`ÊÃÕ«Ê
+«ÀÌ]ÊÀÊ>Êvi`iÀ>ÊÌ>ÝÊ`iLÌ]ÊÃÕVÊ>ÃÊ>ÊÃÌÕ`iÌÊ>.Ê9ÕÊÕÃÌÊviÊ
+ÌiÊ nÎÇÊÜÌÊÞÕÀÊÀiÌÕÀ.ÊÊoÀ`eÀÊtoÊLeÊe}LeÊvoÀÊtÃÊÀeev]
+ÞoÕÊÊÕÃtÊÊÃÕLtÊÊÞoÕÀÊÊVo«ete`ÊÊ nÎÇÊÊ«ÀoÀÊÊtoÊÊteÊÊovvÃet
+oVVÕÀÀ}Ê>`Êve`ÊÜtÊteÊÀetÕÀ°Ê"VeÊvÕ`ÃÊ>ÛeÊLeeÊovvÃet]ÊtÃ
+ÀeevÊ>ÞÊLeÊÕ>Û>>Le°
+ScKedule (/& .eeS &Kild &are $ffordable 7a[ &redit
+/ÃÊÊÃVi`ÕiÊÊ>ÜÃÊÊi}LiÊÊÌ>Ý«>ÞiÀÃÊÊÌÊÊV>ÊÊ>ÊÊi>ÀÞÊÊi>À}ÊÊ
+Ì>ÝÊVÀi`ÌÊvÀÊ>Êi}LiÊV`ÊÕ`iÀÊÌiÊ>}iÊvÊ{Ê>ÃÊvÊÉÎäÉÓxÊ>`ÊÊ
+«>ÞiÌÃÊ>`iÊ`ÕÀ}ÊÌiÊÌ>Ý>LiÊÞi>ÀÊ>vÌiÀÊÕ}ÕÃÌÊÎ£ÃÌÊvÊÌiÊi}LiÊÊÊ
+V`ÊiiÌÃÊ>}iÊÀiμÕÀiiÌÃÊvÀÊiÀiÌÊÊ*ÀiÊ>VVÀ`}ÊÌÊ ÊÊÊ
+`iÊÅÊÎnÓÇÎ.äÓ>®.
+ScKedule + +omeoZners and 5enter 3roSert\ 7a[ &redit
+/ÃÊÃVi`ÕiÊ >ÜÃÊ i}LiÊ ÀiÃ`iÌÃÊ ÌÊ V>Ê >Ê «À«iÀÌÞÊ Ì>ÝÊ VÀi`ÌÊÊ
+>}>ÃÌÊÌiÀÊ ÊViÊÌ>ÝÊ>LÌÞ.ÊÊ/iÊÌÌ>ÊÓäÓxÊvi`iÀ>Ê`ÕÃÌi`ÊÊ
+ÀÃÃÊ ViÊ ®Ê vÊ ÞÕÀÊ ¸Ì>ÝÊ v}Ê ÕÌ¸Ê V>ÌÊ iÝVii`Ê fÈÈ]äää
+Õ`iÀÊ>}iÊÇä®ÊÀÊ fä]äää >}iÊÇäÊÀÊ`iÀ®.ÊÊ oÊotÊV>ÊtÃÊVÀe`tÊ
+voÀÊ >Ê eÝe«tÊ «Ào«eÀtÞÊ oÜe`Ê LÞÊ >Ê }oÛeÀet]Ê >Ê oÕÃeÊ ovÊÜoÀÃ«ÊÊ
+oÀÊ>Êo«ÀovtÊoÀ}>â>to°ÊÊ-eeÊ-Ve`ÕeÊÊÊtÃÊLooet°
+>ÊÊÕÌÊvÊ`Û`Õ>ÊViÊÌ>ÝÊ«>`ÊÌÊÌiÀÊÃÌ>Ìi.Ê ÌiÀÊvÀÊÌiÊÌiÀÊÃÌ>Ìi¿ÃÊÀiÌÕÀ. >
+LÊ ViÊÃÕLiVÌÊÌÊ`Û`Õ>ÊViÊÌ>ÝÊÊÌiÊÌiÀÊÃÌ>ÌiÊÜÌÕÌÊ`i`ÕVÌÃÉiÝi«ÌÃÉ
+ÊÊÊÊVÀi`ÌÃÊÌ>ÌÊÃÊVÕ`i`ÊÊ Ê>`ÕÃÌi`Ê}ÀÃÃÊViÊ>`ÊÀiViÛi`ÊÜiÊ>ÊÀiÃ`iÌÊvÊ .Ê L
+VÊ Ê>`ÕÃÌi`Ê}ÀÃÃÊViÊvÀÊ {ä]ÊiÊ£È.Ê V
+`ÊÊ Û`iÊiÊLÊLÞÊiÊV°Ê ÌiÀÊÌiÊresult°®Ê `
+iÊ Ê/>ÝÊvÀÊ {ä]ÊiÊÓä.Ê i
+vÊ >ÝÕÊÕÌvÃÌ>ÌiÊVÀi`Ì.ÊÊÕÌ«ÞÊiÊiÊLÞÊiÊ`°Ê v
+}Ê ÌiÀÊÌiÊiÃÃiÀÊvÊiÊ>ÊÀÊiÊv°ÊÃÊiÌiÀÊÊ-Vi`ÕiÊ1]Ê*>ÀÌÊ£>°Ê }
+&alculation . "ÕÌvÃÌ>ÌiÊ`Û`Õ>ÊViÊÌ>ÝÊVÀi`ÌÊÊ>ÊÃi«>À>ÌiÊ >VÕ>ÌÊÊÕÃÌÊLiÊV«iÌi`ÊvÀÊi>VÊÃÌ>ÌiÊV>i`.
+Note:ÊiÊÌiÊ-Vi`ÕiÊÊÜÌÊÞÕÀÊ {äÊÀiÌÕÀ.ÊvÊÞÕÊ>ÀiÊÌÊÀiμÕÀi`Ê
+ÌÊviÊ>Ê {äÊLiV>ÕÃiÊÞÕÊ>ÀiÊLiÜÊÌiÊv}ÊÌÀiÃ`]ÊÞÕÊ>ÞÊviÊ
+ÌiÊ -Vi`ÕiÊ Ê LÞÊ ÌÃiv.Ê ÌÊ V>Ê LiÊ vi`Ê iÊ Û>Ê Þ/>Ý. .}ÛÊ vÊ
+ÞÕÊ>ÀiÊÌÊ>ÊvÀÃÌÊÌiÊ-Vi`ÕiÊÊviÀÊ>`ÊÀi}ÃÌiÀi`ÊÌÊÕÃiÊÌiÊÜiLÊ
+«ÀÌ>®]ÊÀÊ>i`ÊÌ\Ê
+"vvViÊvÊ/>ÝÊ>`Ê,iÛiÕi
+££ä£Ê{ÌÊ-ÌÊ-7]Ê{
+7>Ã}ÌÊ ÊÓääÓ{
+ScKedule +S5 '& +ealtK &are SKared 5esSonsibilit\
+Ê>ÜÊÀiμÕÀiÃÊ>ÊÀiÃ`iÌÃÊÌÊ>ÛiÊi>ÌÊV>ÀiÊVÛiÀ>}i]Ê>ÛiÊ>Ê
+iÝi«ÌÊÀÊ«>ÞÊ>ÊÌ>ÝÊ«i>ÌÞÊÊÌiÀÊ ÊÌ>ÝÊÀiÌÕÀ.Ê-iiÊÃÌÀÕVÌÃÊ
+vÀÊ-Vi`ÕiÊ-,]Ê Êi>ÌÊ >ÀiÊ->Ài`Ê,iÃ«ÃLÌÞ.
+ScKedule , $dditions to and Subtractions from )ederal $*,
+1ÃiÊ-Vi`ÕiÊÊÌÊÀi«ÀÌÊViÊÀÊ>`ÕÃÌiÌÃÊÌÊvi`iÀ>Ê>`ÕÃÌi`Ê
+}ÀÃÃÊVi.Ê
+``Ìs to ViÊareÊiÌiÀi`ÊÊ-Vi`ÕiÊ]Ê >VÕ>ÌÊ.ÊÊ/iÊ
+>ÕÌÊÊ >VÕ>ÌÊ]ÊiÊÊÃÊiÌiÀi`ÊÊÀÊ {ä]ÊiÊÈ.
+-ÕLÌÀ>VÌÃÊvÀÊvi`iÀ>Ê>`ÕÃÌi`Ê}ÀÃÃÊViÊ>ÀiÊiÌiÀi`ÊÊ
+-Vi`ÕiÊ]Ê >VÕ>ÌÊ .Ê/iÊ>ÕÌÊÊ >VÕ>ÌÊ ]ÊiÊ£ÈÊÃÊ
+iÌiÀi`ÊÊÀÊ {ä]ÊiÊ£{.Ê-iiÊÃÌÀÕVÌÃÊvÀÊ-Vi`ÕiÊÊÊÌÃÊ
+LiÌ.
+ScKedule 1 '& 1on&ustodial 3arent (,7& &laim
+1ÃiÊÌÃÊÃVi`ÕiÊÌÊ`iÌiÀiÊÜiÌiÀÊ>ÊVÕÃÌ`>Ê«>ÀiÌÊ>}Ê
+VÕÀÌÀ`iÀi`Ê V`Ê ÃÕ««ÀÌÊ «>ÞiÌÃÊ >ÞÊ V>Ê ÌiÊ Ê / .Ê -iiÊ
+-Vi`ÕiÊ ÊÊÌÃÊLiÌ.
+ScKedule S SuSSlemental ,nformation and 'eSendents
+vÊV>}Ê`i«i`iÌÃ]ÊÕÃiÊ-Vi`ÕiÊ-ÊÌÊÃÌÊi>VÊ`i«i`iÌ¿ÃÊ>i]Ê
+Ì>Ý«>ÞiÀÊ `iÌvV>ÌÊ ÕLiÀÊ / ®]Ê Ài>ÌÃ«Ê >`Ê `>ÌiÊ vÊ LÀÌÊ
+" ®.ÊvÊv}Êi>`ÊvÊÕÃi`ÉμÕ>vÞ}ÊÜ`ÜiÀ®ÊÕÃiÊ-Vi`ÕiÊ-ÊÌÊ
+Ài«ÀÌÊ`i«i`iÌÃÊÀÊÌiÀÊμÕ>vÞ}Ê`i«i`iÌÊ«iÀÃ.
+>VÕ>ÌÊ£ÊÃÊÕÃi`ÊÌÊ`iÌiÀiÊÌiÊV«ÕÌ>ÌÊvÊÌiÊÃÌ>`>À`Ê
+`i`ÕVÌ.Ê 9ÕÊ ÕÃÌÊ >ÃÊ ÕÃiÊ >VÕ>ÌÊ£Ê ÌÊ V>Ê ÌiÊ >``Ì>Ê
+ÃÌ>`>À`Ê `i`ÕVÌÊ vÀÊ ÞÕÀÃivÊ ÀÊ ÞÕÀÊ Ã«ÕÃiÉÀi}ÃÌiÀi`Ê `iÃÌVÊ «>ÀÌiÀÊ
+vÀÊ Li}Ê L`Ê >`ÉÀÊ >}iÊ ÈxÊ ÀÊ `iÀ.
+>VÕ>ÌÊ Ê ÃÊ ÕÃi`Ê ÌÊ `iÌiÀiÊ ÌiÊ Ê Ì>ÝÊ >ÕÌÊ vÀÊ >ÀÀi`Ê ÀÊ
+Ài}ÃÌiÀi`Ê`iÃÌVÊ«>ÀÌiÀÃÊv}ÊÃi«>À>ÌiÞÊÊÌiÊÃ>iÊÀiÌÕÀ.ÊÊ
+ÃÌÊ >ÞÊ / ÃÊ  ®Ê Ê Ì iÊ >««V>LiÊ Ã«>ViÃ ®Ê vÊ ÌiÀiÊ ÃÊ >Ê >ÕÌÊÊ
+{ä]ÊiÊ££.
+
+--- PDF page 17 of 105 ---
+
+17
+Calculation C Standard deduction for part-year DC residents
+aa Your standard deduction.
+See instructions, page 13.
+b Number of days you lived in DC from D-40, Line 2. b
+c Divide Line b by the number 365 (366 if leap year). c
+d Part-year DC standard deduction. Multiply Line a by Line c, enter result here and on D-40, Line 18. d
+(Note: Calculations A and B are on Schedule I)
+Calculation D DC Itemized deductions for part-year DC residents.
+a Total Itemized Deductions from Form 1040 or 1040-SR, Schedule A, Line 17, or a
+Form 1040-NR, Schedule A, Line 8.
+b Portion of Line a that applies to the time you were a DC resident. b
+cc Portion of your state and local tax deduction reported on Form 1040 or 1040-SR,
+Schedule A, Line 7, or Form 1040-NR, Schedule A, Line 1b that was paid to DC.
+d Subtract Line c from Line b. d
+e Portion of your state and local real estate tax deduction from Form 1040 or 1040-SR, e
+Schedule A, Line 5b that was paid to DC.
+f Portion of your other taxes deduction from Form 1040 or 1040-SR, Schedule A, Line 6 f
+that was paid to DC.
+g DC itemized deductions. Add Lines d, e, and f. If your District Adjusted Gross Income (AGI) g
+is equal to or less than $200,000 ($100,000 if married filing separately) stop here and
+enter this amount on Line 18 of the D-40.
+Note: If your District AGI is greater than $200,000 ($100,000 if married filing separately)
+continue below to determine the allowable itemized deductions.
+h Enter the sum of Form 1040 or 1040-SR, Schedule A, Lines 4, 9, and 15 allocable to the
+time you were a DC resident. h
+i Subtract amount on Line h from Line g. i
+j Enter the amount of DC adjusted gross income. j
+k Enter $200,000 (or $100,000 if married filing separately). k
+l Subtract amount on Line k from Line j. l
+m Multiply amount on Line l by 5%. m
+n Subtract amount on Line m from amount on Line i (if<0, enter 0). n
+o Add the amounts on Line h and Line n (enter the result on Line 18 of the D-40). o
+• Corporate franchise tax;
+• License tax;
+• Excise tax;
+• Unincorporated business franchise tax; and
+• Occupation tax.
+Schedule U, Additional Miscellaneous Credits and Contributions.
+This schedule lists certain additional non-refundable and refundable credits
+you may be able to claim. It also lists several contributions funds to which
+you may wish to contribute. See Schedule U in this booklet.
+Non-refundable credits include:
+1. Out of State tax credit. The amount taxpayers domiciled in DC may
+claim as a credit for individual income tax paid to other state(s) if the income
+taxed by that state is derived from that state. The tax paid to a State is the
+total state tax liability shown on the state tax return. (It is not the state
+withholding shown on your Form W-2.) The credit is limited to the rate of
+tax charged in the District. If you are a statutory resident, the state in which
+you are domiciled gives you a credit for the taxes paid to DC.
+Complete Calculation K on the previous page to determine your out of state
+credit. If you paid tax to more than one state, the credit for each state must
+be calculated separately on the Calculation K worksheet. Enter the respective
+amounts and other state codes in the spaces provided. Enter the total credit
+amount on Schedule U, Part 1a, Line 2.
+For information regarding credits for income taxes paid by pass-through entities
+(PTE taxes) to other states, see OTR Notice 2022-03, District Treatment
+of Pass-through Entities Taxes Paid to Other Jurisdictions. No DC credit is
+allowed for any other tax imposed by a state, including the following:
+
+--- PDF page 18 of 105 ---
+
+_________________________________________
+Who is a Resident?
+You are a resident of DC if:
+1. You are an individual domiciled in DC at any time during the
+taxable year, or
+2. You are an individual who maintains a place of abode within DC
+for an aggregate of 183 days or more during the taxable year, this
+is also known as a statutory resident.
+Domiciliary
+An individual is domiciled in DC if their permanent home is in DC.
+Domicile, once established, is presumed to continue until it is shown to
+have been changed. To establish a change of domicile from DC to a
+new jurisdiction, a person must demonstrate (1) physical presence in
+the new jurisdiction, (2) an intent to abandon their domicile in DC,
+and (3) an intent to remain in the new jurisdiction for an indefinite
+period of time. An individual can only have one domicile at a time. An
+individual domiciled in DC is a full-year resident under DC law and must
+file a full-year individual income tax return, except, if you establish or
+abandon your DC domicile during the year, then you are a part-year
+resident and will file a part-year return.
+Statutory Resident
+An individual is a DC statutory resident, even though not domiciled in
+DC, if they maintained a place of abode in DC for an aggregate of 183
+or more days during the taxable year. The period of residency does not
+have to be consecutive days. In determining whether an individual has
+maintained a place of abode in DC for 183 or more days, temporary
+absences from the DC residence i.e. vacations, hospitalization, business
+trips, and the like, shall be considered as periods of District residency. A
+statutory resident is a full-year resident under DC law and therefore must
+file a tax return reporting their entire income for the taxable year even if
+they maintained a place of abode for less than the full year. A statutory
+resident may seek credits for individual income taxes paid to other
+state(s), while concurrently a resident of DC. However, they must
+provide satisfactory proof of payment, including an individual income
+tax return filed with the other state(s), in order to be eligible for a credit.
+Part-Year Resident
+An individual is a part-year resident if they move into or out of DC
+during the year with the intent to establish or abandon their domicile
+in DC. The calculation of tax liability for a part-year resident is prorated
+based on the income earned in DC during the period of residency. An
+individual filing a part-year return must indicate the period of domicile
+on Line 2 of Form D-40. All credits, exemptions and deductions must
+be prorated according to the time domiciled in DC.
+Part-Year Instructions
+If you are a part-year resident for the 2025 tax year, fill in the oval on
+Line 2 of the D-40, complete the applicable month, day and year in the
+"from" and "to" boxes. Divide the number of days lived in DC by 365
+(366 if leap year). Use that number (standard rounding to four
+decimal places) and multiply by your credit, additions or subtractions
+amounts not previously prorated. Complete Calculation C for standard
+deduction and Calculation D for DC itemized deductions showing the
+type and amount of income received:
+• During the time you were domiciled in DC;
+• During the time you were not domiciled in DC; and
+• The total income reported on your federal return as adjusted for
+DC purposes.
+Before completing the D-40, calculate the following:
+• Income received when you were domiciled in DC;
+• Allowable expenses paid or incurred when you were domiciled in DC;
+Allowable expenses paid or incurred when you were domiciled outside
+of DC.
+2. Alternative Fuel Vehicle Conversion and Infrastructure
+Credits. There are 2 credits related to Alternative Fuel Vehicle
+Conversion and Infrastructure:
+(1) A credit up to 50% of the costs for purchase and installation
+of qualified alternative fuel storage and dispensing or charging
+equipment per qualified alternative fuel vehicle refueling property
+or private residence. The credit shall not exceed $1,000 per vehicle
+charging station for a private residence and $10,000 per qualified
+alternative fuel vehicle refueling property or vehicle charging station.
+The cost of the purchase of the land on which the refueling or
+charging station will be located or the construction or purchase of
+any structure is not included in the equipment or labor costs. The
+unused credit can be carried over for two years.
+(2) A credit not to exceed $19,000 per vehicle, up to the tax
+liability, for 50% of the cost of equipment and labor per vehicle for
+vehicle owners who modify their existing petroleum-derived gasoline
+or diesel fuel vehicle into a vehicle capable of operating on one of a
+list of acceptable operating fuels: 85% ethanol; natural gas;
+compressed natural gas; liquefied natural gas; liquefied petroleum
+gas; biodiesel (excluding kerosene); electricity from a vehicle charging
+station; or hydrogen. Any unused credit for vehicle conversion cannot
+be carried forward. See D.C. Code Sections 47-1806.12 and
+• Income received when you were domiciled outside of DC; and
+•
+The same allocation is required for credits and other deductions.
+Refundable credits include:
+1. DC Non-custodial parent EITC. See Schedule N.
+2. Keep Child Care Affordable Tax Credit. See Schedule ELC.
+Contributions include:
+1. DC Statehood Delegation Fund;
+2. Taxpayer Support for Afterschool Programs For At-Risk Stu-
+dents; and
+3. Anacostia River Cleanup and Protection Fund.
+18
+3. DC Low-Income Housing Tax Credit (DC LIHTC)
+The DC LIHTC is a non-refundable credit for taxpayers who invest in
+the construction and rehabilitation of housing for low and moderate-
+income individuals and families in the District of Columbia. The credit
+can be taken against income tax, franchise tax and insurance premium
+tax. For more information, see the "Instructions for Low-Income Housing
+Tax Credit Allocation and Certification" on DC Tax Forms/Instructions.
+4. Department of Housing and Community Development (DHCD)
+Rental Accommodations Division (RAD) Housing Provider Credit
+The DHCD RAD Housing Provider Credit is a non-refundable tax credit
+against income or franchise taxes that is available to certain housing
+providers as a result of a hardship petition filed with RAD. See DC
+Code § 42-3502.24 (g). To claim this credit on the D-40 return you
+must have a certification of income tax credit from RAD. Enter the
+amount of the certified income tax credit on Schedule U, Line 6.
+Attach a copy of the certification.
+47-1806.13.
+If you are claiming one of these credits, complete the residential
+form, Alternative Fuel Vehicle Conversion and Infrastructure Credits
+available online only at DC Tax Forms/Instructions under Individual
+Income Tax Forms: attach it to the D-40, Schedule U.
+If gross income derived from the operation of an alternative fuel
+dispensing or charging station exceeds $12,000, you must file a DC
+Form D-30 Unincorporated Business Franchise Tax Return.
+
+--- PDF page 19 of 105 ---
+
+Line b Business income or loss
+If you had gross business/self-employment income from DC sources
+of more than $12,000 from an unincorporated business or business
+activity, see the instructions for D-30, Unincorporated Franchise Tax
+Return, to see if you are required to file that return. If you are, do not
+include the income here, but report it on your D-30 return instead.
+Line c Capital gain or loss
+Enter the amount from your 1040, 1040-SR or 1040-NR. The maximum
+allowable annual capital loss claim is $3000 ($1500 if married or
+registered domestic partner filing separately).
+If you have farm income or loss listed on federal form 1040 or 1040SR
+or 1040 NR, Schedule 1, Part 1, Line 6, include the amount in the amount
+entered on Line c and attach a copy of Schedule 1. If a loss, fill in the
+oval.
+For DC tax purposes, upon disposing of an asset not fully depreciated,
+compute the capital gain/loss reported on your federal return for the year
+of disposition excluding any bonus depreciation.
+Line d Rental real estate, royalties, S corporations, trusts, etc
+Enter the amount from your 1040, 1040-SR or 1040-NR. If you had
+gross income, from DC sources, of more than $12,000 from a unincor-
+porated business or business activity, including rents and royalties, do
+not include on D-40. You are required to file a D-30 return. File a DC
+Form D-30, Unincorporated Franchise Tax Return if capital is a material
+income producing factor. An S Corporation must file a D-20, Corporation
+Franchise Tax Return.
+___________________________________________
+Computation of DC Gross and Adjusted Gross
+Income
+Line 4 Federal adjusted gross income
+Enter the amount from 1040, 1040-SR, 1040-NR, or 1040-NR-EZ.
+Include your taxable portion of pension/annuity in your federal adjusted
+gross income.
+NOTE: Any grants and stipends received by certain DC public or charter
+school teachers under the Housing Support for Teachers Act of 2007 are
+subject to both federal and DC income tax.
+___________________________________________
+Additions to DC Income
+Line 5 Franchise Tax
+Enter any franchise tax deducted on a federal business tax return, from
+federal Forms 1065 or 1120S.
+Line 6 Other additions from DC Schedule I
+Enter the amount from Line 9 of Calculation A, Schedule I.
+Line 7 Add Lines 4, 5 and 6
+Add federal adjusted gross income, franchise tax deducted and addi-
+tions to DC income. Fill in oval if loss.
+___________________________________________
+Subtractions from DC Income
+Line 8 Income received by a part-year resident during period
+domiciled outside DC
+For each type of income reported on your federal 1040 or 1040-SR,
+determine the amount you received when you were domiciled in DC.
+Subtract that amount from your total income and enter the results on
+Line 8.
+NOTE: Do not include any unemployment insurance benefits as a part
+of income received during the period domiciled outside DC on Line 8.
+Enter the total amount of all unemployment insurance benefits on Line
+13, provided this amount is also included on Line 4 of the D-40 return.
+19
+If you claimed itemized deductions on your federal income tax return,
+include for DC purposes only those relating to the time you were domiciled
+in DC. Your federal worksheet will assist you in completing Schedule I
+(Calculations A and B) and Calculation D (if applicable). Keep a copy
+of your worksheet, a copy of your tax return and all calculations. If you
+were domiciled in DC for only part of the 2025 tax year, allocate your
+DC income and deductions attributable to the time you were domiciled
+in DC. Also prorate your standard deduction and credits by dividing the
+number of days you were domiciled in DC by 365 (366 if leap year)
+and multiplying the result by the standard deduction/credit amount.
+Example: *71 days of residency domiciled in DC divided by 365
+(366 for leap year) equals 0.1945. For a taxpayer who is eligible to
+claim the maximum EITC For Filers Without a Qualifying Child, the
+credit amount is $649. Multiply $649 by 0.1945. The result $126 is
+the prorated amount of the credit.
+January February March
+31 + 28 + 12 = 71 Days*
+Line a Wages, salaries, unemployment compensation, and/or tips
+Enter the amount from your federal 1040, 1040-SR, 1040-NR
+or 1040-NR-EZ plus any unemployment compensation received.
+All unemployment compensation received in 2025 is taxable
+by the federal government. However, DC has enacted legislation
+that excludes all unemployment insurance benefits provided by
+the District, any other state, or the federal government, from
+District gross income. If any such unemployment insurance
+benefits are included in your D-40, Line 4 federal adjusted gross
+income, use Line 13 of the D-40 return to subtract all unemployment
+insurance benefits from District gross income.
+• Copy Line a through d from the appropriate lines on the federal
+return. Do not recalculate any amounts or totals.
+• Not all items will apply to you. Fill in only those that do. If the
+amount is zero, leave the line blank.
+• If you had a loss for Lines b, c, d, 4, 7, 16, or 19, fill in the "Fill
+in if loss" oval to indicate that the figure entered is a negative
+one. Do not enter a minus sign or brackets within the boxes.
+Standard deduction for part-year DC residents. Adjust your
+standard deduction to reflect the number of days you were
+domiciled in DC. Complete Calculation C on page 17.
+Itemized deductions for part-year DC residents. Effective
+January 1, 2011, DC Official Code §47-1803.03 (b-4) provides that
+certain DC itemized deductions of DC taxpayers with over $200,000
+of DC AGI ($100,000 for a separate return filed by a married individual)
+will be limited. Reduce the DC itemized deduction amount by 5% of
+the DC AGI in excess of $200,000 ($100,000 for a separate return
+filed by a married individual). The itemized deductions that are not
+subject to the 5% limitation are medical and dental expenses, expenses
+incurred in the production of investment interest, and casualty or theft
+loss deduction.
+If your DC deductions are limited and you were a part-year DC resident,
+complete Calculation D on page 17.
+Credit for child and dependent care expenses for part-year DC
+residents. Complete the DC Form D-2441 and enter the amount from
+Line 5 on Line 21 of the D-40. Attach a copy of your DC Form D-2441.
+Do not include income tax withheld for other states in the DC tax with-
+held, Line 31, D-40.
+Income Information Section
+
+--- PDF page 20 of 105 ---
+
+Calculation F DC Itemized deductions for full-year DC residents
+a Total itemized deductions from Form 1040 or 1040-SR, Schedule A, Line 17, or Form 1040-NR, a
+b Total state and local tax deductions. Enter the amount from your Form 1040 or 1040-SR, Schedule A,
+Line 7, or Form 1040-NR, Schedule A, Line 1b. b
+c Subtract Line b from Line a. c
+d State and local real estate tax from Form 1040 or 1040-SR, Schedule A, Line 5b. d
+e Other taxes from Form 1040 or 1040-SR, Schedule A, Line 6. e
+f DC itemized deductions. Add Lines c, d, and e. If your District Adjusted Gross Income (AGI) f
+is equal to or less than $200,000 ($100,000 if married filing separately) stop here and
+enter this amount on Line 18 of the D-40 form.
+Note: If your District AGI is greater than $200,000 ($100,000 if Married filing separately)
+continue below to determine the allowable itemized deductions
+g Enter the sum of Form 1040 or 1040-SR, Schedule A, Lines 4, 9 and 15 g
+h Subtract amount on Line g from Line f. h
+i Enter the amount of DC adjusted gross income. i
+j Enter $200,000 ($100,000 if married filing separately). j
+k Subtract amount on Line j from Line i. k
+l Multiply amount on Line k by 5%. l
+m Subtract amount on Line l from amount on Line h (if less than 0, enter 0). m
+n Add the amounts on Lines g and m (enter the result on Line 18 of the D-40). n
+Schedule A, Line 8.
+Line 12 DC and federal government survivor benefits
+If you are an annuitant's survivor and 62 years of age or older as of
+December 31, 2025, enter the total survivor benefits (do not include
+Social Security survivor benefits).
+Line 13 Unemployment Insurance Benefits
+Unemployment insurance benefits provided by the District or any
+other state are excluded in the computation of District gross
+income.
+Line 14 Other subtractions from DC Schedule I
+Line 15 Total subtractions from DC Income
+Add Lines 8-14.
+___________________________________________
+DC Adjusted Gross Income
+Line 16 DC adjusted gross income
+Subtract Line 15 from Line 7 and enter the result on Line 16.
+___________________________________________
+DC Taxable Income
+Line 17 Deduction type
+Indicate which type of deduction (itemized or standard) you are
+taking by filling in the appropriate oval. You must take the same type of
+deduction on your DC return as you took on your federal return.
+Calculation I/Tax Rate Schedule
+If your taxable income
+from D-40, Line 19 is:
+Not over $10,000
+Over $10,000 but not over $40,000
+Over $40,000 but not over $60,000
+Over $60,000 but not over $250,000
+Over $250,000 but not over $500,000 $19,650, plus 9.25% of the excess over
+$250,000
+Over $500,000 but not over $1,000,000 $42,775, plus 9.75% of the excess over
+Over $1,000,000
+$500,000
+$91,525, plus 10.75% of the excess over
+$1,000,000
+Then your tax rate is:
+4% of the taxable income
+$400, plus 6% of the excess over $10,000
+$2,200, plus 6.5% of the excess over $40,000
+$3,500, plus 8.5% of the excess over $60,000
+20
+Line 9 Taxable refunds, credits or offset of state and local income
+tax
+Enter the amount from your 1040, 1040-SR or 1040-NR.
+Line 10 Taxable amount of social security and tier 1 railroad retirement
+Enter the amount from 1040 or 1040-SR.
+Line 11 Income reported and taxed this year on a DC franchise
+or fiduciary return (D-20, D-30 or D-41)
+If the income reported on your 1040 or 1040-SR included income reported
+and taxed on a DC franchise or DC fiduciary return, enter that amount
+here. Provide the taxpayer identification number (TIN) and your share
+of the income reported. Refer to Instructions, page 11 regarding TINs.
+Include the TIN on page 2 of the Schedule S.
+
+--- PDF page 21 of 105 ---
+
+21
+If you were eligible for the Child and Dependent Care Credit but did not
+claim it for federal purposes, complete the federal Form 2441, multiply
+the result by .32 and claim the DC credit for child and dependent care
+expenses.
+Generally, married persons must file a joint return to claim the credit. If
+you claim the credit and your filing status is married filing separately, you
+are required to show you meet the special requirements listed in the
+IRS Form 2441 instructions.
+Line 22 Non-refundable credits from DC Schedule U
+This entry is the total of non-refundable amounts from DC Schedule U,
+Part 1a, Line 7.
+Line 23 Total non-refundable credits
+Add Lines 21 and 22.
+Line 24 Subtract Line 23 from Line 20
+Subtract Line 23 from Line 20 and enter the result on Line 24. If Line
+20 is less than Line 23, enter zero.
+Line 25 DC Health Care Shared Responsibility
+If you, your spouse/registered domestic partner (If filing jointly or
+separately on the same return), and anyone you or your spouse/
+registered domestic partner can claim as a dependent, had qualifying
+health coverage or an exemption for every month of 2025, enter zero.
+Otherwise complete Schedule HSR and accompanying worksheets
+to determine the amount of your Health Care Shared Responsibility
+Payment. From Schedule HSR, Part IV, Line 17.
+Line 26 Total tax and DC Health Care Shared Responsibility Add
+Lines 24 and 25.
+DC EITC
+Refer to Instructions, page 13. Filers with qualifying children must
+complete Lines 27a, 27b, 27c and 27d or the credit will be denied.
+Filers without qualifying children must complete Line 27e or the credit
+will be denied. Schedule N Non-Custodian Parent EITC filers must
+complete Schedule N and Schedule U and attach them to the D-40.
+Line 27a Qualified EITC children
+Refer to Instructions, page 13 If you have a qualifying child or children,
+enter the number of EITC children on Line 27a. Each qualifying child must
+have a valid social security number (SSN) or individual tax identification
+number (ITIN) issued by the IRS. If you have no children who qualify, you
+must claim the DC EITC without qualifying children.
+Line 27b Enter your earned income amount. If you filed a 2025 federal
+return, enter the earned income amount reported on your federal return.
+If you did not file a federal return because you are below the federal
+filing threshold and/or lack a social security number, you may still claim
+the DC EITC by filing a D-40 return with an ITIN. To calculate the amount
+of your earned income refer to IRS Publication 596, Earned Income
+Credit (EIC) and the EIC Worksheet in the instructions for IRS Form
+1040 and 1040-SR.
+Line 27c (For taxpayers with qualifying children only). Enter the amount
+of federal earned income credit reported on your 2025 federal return.
+If you did not file a federal return because you are below the federal
+filing threshold and/or lacked a social security number, you may still
+claim the DC EITC by filing a D-40 return with an ITIN. To calculate the
+amount of your earned income refer to IRS Publication 596, Earned
+Income Credit (EIC) and the EIC Worksheet in the instructions for IRS
+Form 1040 and 1040-SR.
+Line 18 DC deduction amount
+Standard deduction. Reference page 13 of the Instructions. Part-year
+DC residents, reference page 18.
+Itemized deductions. Do not copy the amount from your federal return.
+Use Calculation D if you are a part-year DC resident, or Calculation F if
+you are a full-year or statutory DC resident. DC does not allow a
+deduction for state and local income taxes. You can deduct your
+entire state and local real estate taxes.
+If your DC Adjusted Gross Income (AGI) is $200,000 or less, complete
+Calculation F on page 20. DC income taxes paid are not deductible
+on your DC return. Therefore, reduce your federal itemized deductions
+amount by those taxes before entering the total on your DC return.
+Certain DC itemized deductions of DC taxpayers with over $200,000 of
+DC adjusted gross income ($100,000 for a separate return filed by a
+married individual) will be limited. Reduce the DC itemized deduction
+amount by 5% of the DC AGI in excess of $200,000 ($100,000 for
+a separate return filed by a married individual). The itemized deductions
+that are not subject to the 5% limitation are medical and dental
+expenses, expenses incurred in the production of investment interest, and
+casualty or theft loss deduction.
+If your DC deductions are limited, complete Calculation F on page 20.
+_________________________________________
+Line 19 DC taxable income
+Subtract Line 18 from Line 16. Enter the result; if a loss, fill in the oval.
+Line 20 Tax
+If Line 19 is $100,000 or less, use the tax tables on pages 93-102
+to determine your tax. If Line 19 is more than $100,000, use
+Calculation I on page 20.
+Married or registered domestic partners filing separately on the same
+return - Before completing Calculation J, the tax computation, on
+Schedule S, you must determine each person's separate federal AGI,
+additions to income, subtractions from income, and deductions. You
+must combine the separate amounts for each person before making
+entries on Lines 21-35 of the D-40.
+____________________________________________
+DC tax, credits, and payments
+The credits claimed on Lines 21 and 22 are non-refundable, which
+means they can reduce the taxes you owe, but they will not result in a
+tax refund. The credits you claim on Lines 27d or 27e, 28 and 29 are
+refundable credits, which means if these credits plus any tax payments
+are greater than your total tax due, you may receive a refund.
+Line 21 Credit for child and dependent care expenses
+If your status is married or registered domestic partner filing separately on
+the same return, you may claim the credit and divide it between spouses/
+registered domestic partners any way you wish.
+If you were a full-year or statutory DC resident, to figure your DC credit,
+multiply the amount from federal Form 2441, Line 9c by .32. Enter
+the result on Line 21 of the D-40. (Do not use the DC Form D-2441.)
+If you were a part-year resident, see the instructions on page 18.
+
+--- PDF page 22 of 105 ---
+
+22
+Line 40 Underpayment interest
+Fill in the oval if Form D-2210 is attached.
+D-2210 Underpayment of Estimated Income Tax By Individuals
+You may use this form to calculate your underpayment interest when
+submitting your D-40 form. If you do, fill in the oval, attach the form
+to your tax return and enter the interest amount on Line 40 of the
+D-40. If you do not wish to calculate the interest, the Office of Tax
+and Revenue (OTR) will do it when your return is processed and will
+notify you of the amount due. You may also complete this form if you
+believe the interest assessed by OTR for underpayment of estimated
+income tax is incorrect.
+Line 41 Contribution amount from Schedule U, Part II, Line 5
+(Cannot exceed refund amount on Line 38) Reference Instructions,
+page 14.
+If you wish to contribute and you are not due a refund or do not owe
+additional tax, please enter the total contribution amount on Line 41.
+Make your payment payable to the DC Treasurer and include it with
+your return.
+Line 42 Total amount due
+Add Lines 37, 40 and 41. You must pay this amount in full with your
+return. See page 9 for payment options under Instructions.
+Line 43 Net Refund
+Subtract the total of Lines 39, 40 and 41 from Line 38. Be sure to
+use the PO Box 96145 mail label from the back flap of the return
+envelope when mailing your return if requesting a refund.
+If you answer yes to the question, "Will this refund go to an account
+outside the U.S?," you will be issued a paper check in lieu of direct
+deposit. See page 14 of the Instructions.
+Line 44 Injured spouse allocation
+Fill in the oval if either spouse is claiming injured spouse allocation,
+and attach Form DC-8379 (Injured Spouse Allocation). Your DC-8379
+must be attached to your return at the time of filing or the offsets
+cannot be recoverable by OTR.
+Electronic 1099-G
+The Office of Tax and Revenue (OTR) offers a paperless option for
+receiving the Form 1099-G income tax refund statement. If you agree
+to receive your statement electronically, fill in the oval. We will notify
+you in January 2026 that your statement is available to be viewed
+and printed from our web portal if you are a registered user. Otherwise,
+you will continue to receive your paper statement unless you choose
+the paperless option.
+Line 27d Multiply the calculated federal EIC amount x 1.00 and enter
+result (for taxpayers with qualifying children only). This will be the
+same amount as your calculated federal EIC amount on Line 27c.
+Line 27e For filers without qualifying children, use the DC Earned
+Income Tax Credit Worksheet For Filers Without a Qualifying Child
+to determine your DC EITC and enter the result.
+Line 28 Property tax credit
+If you filed a DC Schedule H, Homeowner and Renter Property Tax
+Credit, enter the amount from the appropriate Line (3 or 7). See the
+instructions in this booklet for assistance in completing Schedule H. If
+you are filing a D-40 and Schedule H by paper, attach Schedule H to
+your D-40.
+Line 29 Refundable credits from DC Schedule U
+Complete Schedule U, Part 1b. Attach Schedule U to your D-40. See
+Schedule N, DC Non-Custodial Parent EITC Claim, to determine if you
+are eligible to claim this credit. If you complete a Schedule N, attach
+it to your D-40.
+Line 30 Total Refundable Credits
+Add line 27d or 27e through Line 29.
+Line 31 DC income tax withheld
+Add the amount of DC income tax withheld as shown on your applicable
+2025 federal Forms W-2 and 1099 that show DC tax withheld.
+Line 32 2025 Estimated income tax payments and amount
+applied from 2024 return
+Enter the total of your 2025 DC estimated income tax payments and
+any amount applied from your 2024 return as a carryforward. If you are
+filing separate returns and paid estimated income tax payments, you
+and your spouse/registered domestic partner must divide the payments
+according to which spouse/registered domestic partner paid them. You
+cannot arbitrarily allocate the estimated payments between yourselves.
+Line 33 Tax paid with extension of time to file
+If you filed Form FR-127, Extension of Time to file a DC Income Tax
+Return, enter the amount you paid with the FR-127.
+Line 34 If this is an amended 2025 return, enter payments made
+with original 2025 D-40 return.
+Line 35 If this is an amended 2025 return, enter refunds requested
+with original 2025 D-40 return.
+Line 36 Total payments and refundable credits
+Add Lines 30 through Line 34. Do not include Line 35.
+Line 37 Tax due
+Subtract Line 36 from Line 26 and enter the result on Line 37.
+Line 38 Amount overpaid
+Subtract Line 26 from Line 36 and enter the result on Line 38.
+Line 39 Amount to be applied to your 2026 estimated tax
+
+--- PDF page 23 of 105 ---
+
+23
+
+--- PDF page 24 of 105 ---
+
+District of Columbia Earned Income Tax Credit (EITC) Worksheet
+For Filers Without A Qualifying Child
+This worksheet is for taxpayers who do not have a qualifying child for the Earned Income
+Credit. If you have a qualifying child DO NOT USE THIS WORKSHEET.
+If your earned income or federal adjusted gross income (fed AGI) is greater than $30,941
+Section A: General Eligibility for the DC Childless Worker EITC.
+If you qualified for the federal Earned Income Credit, go directly to Section B, below. If you did not qualify for the federal
+Earned Income Credit, answer these questions:
+YOU CANNOT CLAIM THIS CREDIT
+STOP
+1. Were you, or your spouse/registered domestic partner if married filing jointly, or married filing separately on
+the same return, at least age 25, but not age 65 at the end of 2025? (born after December 31, 1960, and
+before January 2, 2001). If your spouse died in 2025 or if you are preparing a return for someone who died
+in 2025, see IRS Pub. 596 before you answer. If YES continue. If NO, STOP, you cannot claim the EITC.
+2. Do you, and your spouse/registered domestic partner (if filing on the same tax return) have a social security
+number or individual taxpayer identification number that allows you to work, or is valid for DC EITC
+purposes? (See p. 13 herein and the federal tax return instruction booklet for more information).
+If YES, continue.
+3. If you answer YES to any of the following questions, STOP, you are not eligible for the EITC. If you can answer
+NO to all the questions, go to step 4.
+a. If you are unmarried, can you be claimed as a dependent on someone else’s 2025 tax return, or are you
+someone else’s qualifying child?
+b. If you are married, and you are not filing with your spouse, can you be claimed as a dependent on someone else’s
+2025 tax return, or are you someone else’s qualifying child?
+c. On your federal return are you filing form 2555?
+d. Is your investment income more than $11,950? (Investment income includes: taxable interest, tax-exempt interest,
+ordinary dividends and capital gains more than $0)
+e. Did you file form 4797 with your federal return?
+f. Did you file Schedule E with your federal return?
+g. Did you have income from the rental of personal property not used in trade or business on your federal return?
+h. Did you elect to report child's interest and dividends on your federal return?
+i. Are you a qualifying child of another person for the Earned Income Credit?
+4. If you had income or loss from a passive activity, see IRS Pub. 596 to see if you can claim the EITC.
+24
+
+--- PDF page 25 of 105 ---
+
+SECTION B: Calculating Your Earned Income
+(For Individuals without federal Schedule SE, Schedule C, and who were not members of the clergy
+or statutory employees)
+If you were self-employed at any time in 2025, or are filing federal Schedule SE because you were a member
+of the clergy or had church employee income, or are filing federal Schedule C as a statutory employee, DO
+NOT USE THIS WORKSHEET to figure out your earned income. See special instructions below.
+This worksheet is for taxpayers without a qualifying child only. If you claimed the federal EITC on a 1040 or a
+1040-SR, DO NOT USE THIS WORKSHEET to figure out your earned income. Report the earned income amount
+derived from the federal worksheet used to make your federal EITC claim on your 1040 or 1040-SR.
+1. Enter the amount of your wages, salaries, tips, etc.,
+(from federal Form 1040 or 1040-SR)..............................................................1.
+2. (QWHUDQ\DPRXQWLQFOXGHGRQ/LQHWKDWLVD0HGLFDLGZDLYHU
+SD\PHQW\RXH[FOXGHIURPLQFRPH 2.
+ 6XEWUDFW/LQHIURP/LQH and enter the result here
+. Enter all of your nontaxable combat pay if you elect to include it in
+earned income...............................................................................................
+. Add Lines  and . This is your earned income................................................. . .
+Special instructions for Members of the Clergy, Statutory employees and those filing Schedule SE, Schedule C.
+See IRS 1040 instruction, Worksheet B. Use the amount on line 4b as your earned income. (Ignore line 5). Clergy
+and Church employees take note of special instructions.
+25
+
+--- PDF page 26 of 105 ---
+
+SECTION C: Figuring your DC Earned Income Credit
+Note: This Earned Income Credit Worksheet is for filers without a qualifying child only. If you are a filer with
+a qualifying child, DO NOT USE THIS WORKSHEET.
+If your earned income or federal adjusted gross income (fed AGI) is greater than $30,941, STOP, you cannot claim
+this credit.
+1. Enter your earned income from Line 5 of the Earned Income worksheet on
+the previous page, or from Line 4b of Worksheet B from the IRS instructions.........1.
+2. If earned income is less than $8,484, multiply the amount by 0.0765.
+Otherwise enter $649. $649 is the maximum amount that can be claimed.
+This is your tentative EITC amount based on your earned income.
+Complete the Lines below to determine the actual EITC amount.......................... 2.
+3. Enter your federal adjusted gross income (from Form 1040 or 1040-SR)..............3.
+4. Enter the higher of Line 1 or Line 3................................................................. 4.
+If Line 4 is less than $23,288, enter the amount from Line 2. This is your
+actual EITC. If you are a part-year resident, you must prorate the credit
+attributable to the time of your DC residency. Enter this amount on
+Form D-40, Line 27e................................................................................ 5.
+6. If Line 4 is between $23,288 and $30,941 subtract $23,288 from the
+amount on Line 4 and enter the result here...................................................... 6.
+7. Multiply the amount on Line 6 by 0.0848 and enter the result here.................... 7.
+8. Subtract Line 7 from Line 2 and enter the result here. If less than zero, enter
+zero. If you are a part-year resident, you must prorate the credit
+attributable to the time of your DC residency. This is your actual EITC.
+Enter this amount on Form D-40, Line 27e......................................................8.
+5.
+26
+
+--- PDF page 27 of 105 ---
+
+27
+
+--- PDF page 54 of 105 ---
+
+ÛiÀiÌÊvÊÌi
+ÃÌÀVÌÊvÊ ÕL>
+«ÀÌ>Ì\Ê,i>`Êi}LÌÞÊÀiμÕÀiiÌÃÊLivÀiÊV«iÌ}°
+*ÀÌÊÊ */ÊiÌÌiÀÃÊÕÃ}ÊL>VÊ°
+xÊfÊ .ää
+.ää
+Ê.ää
+Round cents to nearest dollar.
+,iÛÃi`Ê11/2025 zz
+>`À`½ÃÊÌii«iÊÕLiÀ
+>`À`½ÃÊ>``ÀiÃÃÊÕLiÀ]ÊÃÌÀiiÌÊ>`ÊÃuÌi/>«>ÀÌiÌÊuLiÀÊvÊ>««V>Li®Ê «>ÀÌiÌÊÕLiÀ
+ÌÞÊ -Ì>ÌiÊ <«Ê `iÊ³{
+-iVÌÊ ÊÊ Ài`ÌÊV>ÊL>Ãi`ÊÊÀi>Ê«À«iÀÌÞÊÌ>ÝÊÜi`
+ÈÊfÊ
+Çf
+>}Ê>``ÀiÃÃÊÕLiÀ]ÊÃÌÀiiÌÊ>`ÊÃÕÌiÉ>«>ÀÌiÌÊÕLiÀÊvÊ>««V>Li®
+``ÀiÃÃÊvÊDC «À«iÀÌÞÊÕLiÀ]ÊÃÌÀiiÌÊ>`ÊÃÕÌiÉ>«>ÀÌiÌÊÕLiÀÊvÊ>««V>Li®ÊvÀÊÜVÊÞÕÊ>ÀiÊV>}ÊÌiÊVÀi`ÌÊ (vÊ`vviÀiÌÊvÀÊ>LÛi)
+ÌÞÊ -Ì>ÌiÊ <«Ê `iÊ³{
+Type of property for which you are claiming the credit. Fill in only one: Õ`ÊiÃÕÊ},ÊÊÊÌiÌÀ>«ÊÊÊiÃÕ
+*iÀÃ>ÊvÀ>ÌÊ
+9ÕÀÊvÀÃÌÊ>iÊ °°Ê >ÃÌÊ>i
+-«ÕÃi½ÃÉÀi}ÃÌiÀi`Ê`iÃÌVÊ«>ÀÌiÀ½ÃÊvÀÃÌÊ>iÊ °°Ê >ÃÌÊ>i
+Complete Section A or Section B, whichever applies. Do not claim this credit for an exempt property owned by a government,Ê
+a house of worship or a non-profit organization.
+" Ê1- Ê" 9ÊÊÊ6i`À6i`À6i`ÀÊ ääääÊ ääääÊ ääää
+-«ÕÃi½ÃÉÀi}ÃÌiÀi`Ê`iÃÌVÊ«>ÀÌiÀ½ÃÊ/andÊ >ÌiÊvÊ ÀÌÊ 9999® andÊ >ÌiÊvÊ ÀÌÊ 9999®9ÕÀÊÌ>Ý«>ÞiÀÊ`iÌvV>ÌÊÕLiÀÊ/ ®
+9ÕÀÊ`>ÞÌiÊÌii«iÊÕLiÀ
+ÓÊ,iÌÊ«>`ÊLÞÊÞÕÊÊÌiÊ«À«iÀÌÞÊÊÓäÓ5Ê
+ÎÊ*À«iÀÌÞÊÌ>ÝÊVÀi`Ì°ÊÊUse the "Worksheet to Compute Your Property Tax Credit."
+{Ê>`À`½ÃÊ>i
+Round cents to nearest dollar.
+£ÊfÊ .ää
+x.20ÊrÊfÊ °ää
+-iVÌÊÊÊ Ài`ÌÊV>ÊL>Ãi`ÊÊÀiÌÊ«>`
+£Êi`iÀ>Ê>`ÕÃÌi`Ê}ÀÃÃÊViÊvÊÌiÊÌ>ÝÊv}ÊÕÌÊ ÃiiÊÃÌÀÕVÌÃ®°ÊvÊiÃÃÊÌ>ÊâiÀ]ÊiÌiÀÊâiÀ°
+ÓÊfÊ .ää
+ÎÊfÊ .ää
+«iÀ>ÌÛi
+nÊ Enter information from your real property tax bill or assessment. If a section is blank on your property tax bill, leave it blank here.
+Ê-μÕ>ÀiÊÕLiÀÊ Ê-ÕvvÝÊÕLiÀÊ ÊÌÊÕLiÀÊ
+>Ê``ÀiÃÃÊ
+xÊi`iÀ> >`ÕÃÌi`Ê}ÀÃÃÊViÊvÊÌiÊÌ>ÝÊv}ÊÕÌÊ ÃiiÊÃÌÀÕVÌÃ®°ÊvÊiÃÃÊÌ>ÊâiÀ]ÊiÌiÀÊâiÀ°
+ÈÊ ÊÀi>Ê«À«iÀÌÞÊÌ>ÝÊLÊvÀÊÌ>ÝÊÞi>ÀÊÓäÓ5°Ê ÊÌÊVÕ`iÊÃ«iV>Ê>ÃÃiÃÃiÌÃ]ÊÌiÀiÃÌ]
+«i>ÌiÃÊ>`ÊÃiÀÛViÊV>À}iÃ°
+ÇÊ*À«iÀÌÞÊÌ>ÝÊVÀi`ÌÊÊÊ1ÃiÊÌiÊ¸Worksheet to «ÕÌeÊ9ÕÀÊ*À«iÀÌÞÊ/>ÝÊ Ài`Ì.¸
+-  1 ÊÊ iÜiÀÊÊÊÊÊ
+>`Ê,iÌiÀÊ*À«iÀÌÞÊ/>ÝÊ Ài`ÌÊ
+20Ó5
+*259980110000*
+
+--- PDF page 55 of 105 ---
+
+zz
+ÓäÓ5Ê-  1 ÊÊÊ* ÊÓÊLast name and TIN
+Refund Options: For information on the tax refund card and program limitations, see instructions or visit our website MyTax.DC.gov.
+>ÀÊoneÊÀivÕ`ÊVVi\ÊÊ ÊÊÊ ÀiVÌÊ`i«ÃÌÊorÊÊ ÊÊÊÊÊÊÊ,i> >À`Ê-iiÊÃÌÀÕVÌÃ®ÊorÊ ÊÊÊÊÊÊ*>«iÀÊViV
+ÀiVÌÊ i«ÃÌ°ÊTo have your refund deposited to your checking or
+*Ài«>ÀiÀ½ÃÊÃ}>ÌÕÀi >Ìi9ÕÀÊÃ}>ÌÕÀiÊ >Ìi
+ÊÊ ÊÊ >ÌiÊÊ *Ài«>ÀiÀ¿ÃÊ/>ÝÊ`iÌvV>ÌÊ ÕLiÀÊ*/ ®ÊÊ *reparer'sÊÌii«iÊÕLiÀÊ-«ÕÃi½ÃÉ`iÃÌVÊ«>ÀÌiÀ½ÃÊÃ}>ÌÕÀiÊvÊv}ÊÌÞÊÀÊÃi«>À>ÌiÞ
+ÊÃ>iÊÀiÌÕÀ°
+For STANDALONE FILERS only, please complete the following "Refund Options" information Will this refund go to an account outside of the U.S.?efund go 9iÃ
+,ÕÌ}Ê ÕLiÀ
+savings account, fill in oval and enter bank routing and account numbers. See instructions°Ê
+,iÛÃi`Ê11/2025
+£ fÊ fÊ£Ê Ê7>}iÃ]ÊÃ>>ÀiÃ]ÊÌ«Ã]ÊiÌV°Ê
+ÓÊ />Ý>LiÊÌiÀiÃÌÊ Ó
+ÎÊ "À`>ÀÞÊ Û`i`ÃÊ Î
+{Ê />Ý>LiÊÀivÕ`Ã]ÊVÀi`ÌÃ]ÊÀÊvvÃiÌÃÊvÊÃÌ>ÌiÊ>`ÊV>ÊViÊÌ>ÝiÃÊ {
+xÊ ÞÊÀiViÛi`Ê x
+ÈÊ ÕÃiÃÃÊViÊ ÊÊvÊÕÃÊ ÊÊÈ
+ÇÊ >«Ì>Ê}>sÊ ÊÊvÊÕÃÊ Ç
+nÊ "ÌiÀÊ}>ÃÊ ÊÊvÊÕÃÊ n
+Ê ,Ê`ÃÌÀLÕÌÃ\Ê/>Ý>LiÊ>ÕÌ 
+£äÊÊ*iÃÃÊ>`Ê>ÕÌiÃ\Ê/>Ý>LiÊ>ÕÌÊ £ä
+££ÊÊ,iÌ>ÊÀi>ÊiÃÌ>Ìi]ÊÀÞ>ÌiÃ]Ê«>ÀÌiÀÃ«Ã]Ê- À«°]ÊÌÀÕÃÌÃ]ÊiÌV°ÊÊÊÊvÊÕÃÊ ££
+£ÓÊ >ÀÊViÊ ÊÊvÊÕÃÊ £Ó
+£ÎÊÊ1i«ÞiÌÊV«iÃ>ÌÊ £ÎÊ
+£{£{ÊÊ-V>ÊÃiVÕÀÌÞÊLiivÌÃ\Ê/>Ý>LiÊ>ÕÌÊ
+£xÊÊ"ÌiÀÊÌ>Ý>LiÊVi°ÊÌÌ>VÊÃi«>À>ÌiÊÃiiÌÃ®Ê ÊÊvÊÕÃÊ £xÊ
+16 Add Lines 1 through 15 in each column. ÊÊvÊÕÃ 16
+£ÇÊÊ `ÕV>ÌÀÊiÝ«iÃiÃÊ £Ç
+£nÊÊ iÀÌ>ÊLÕÃiÃÃÊiÝ«iÃiÃÊvÊÀiÃiÀÛÃÌÃ]Ê«iÀvÀ}Ê>ÀÌÃÌÃ]Ê>`Ê
+viiL>ÃÃÊ}ÛiÀiÌÊvvV>ÃÊ £n
+£ÊÊi>ÌÊÃ>Û}ÃÊ>VVÕÌÊ`i`ÕVÌÊ £Ê
+ÓäÊÊÛ}ÊiÝ«iÃiÃÊvÀÊiLiÀÃÊvÊÌiÊ>Ài`ÊvÀViÃ°ÊÌÌ>VÊvi`°ÊÀÊÎäÎÊ ÓäÊ
+Ó£ÊÊ i`ÕVÌLiÊ«>ÀÌÊvÊÃivi«ÞiÌÊÌ>ÝÊ Ó£
+ÓÓÊÊ-ivi«Þi`Ê- *]Ê-* ]Ê>`ÊμÕ>vi`Ê«>ÃÊ ÓÓ
+ÓÎÊÊ-ivi«Þi`Êi>ÌÊÃÕÀ>ViÊ`i`ÕVÌÊ ÓÎ
+Ó{ÊÊ*i>ÌÞÊÊi>ÀÞÊÜÌ`À>Ü>ÊvÊÃ>Û}ÃÊ Ó{
+ÓxÊÊÞÊ«>` Óx
+ÓÈÊÊ,Ê`i`ÕVÌÊ ÓÈ
+ÓÇÊÊ-ÌÕ`iÌÊ>ÊÌiÀiÃÌÊ`i`ÕVÌÊ ÓÇ
+ÓnÊÊ/ÕÌÊ>`ÊviiÃÊ«iÀÊvi`iÀ>ÊÀÊn£ÇÊ Ón
+ÓÊ Add Lines 17 through 28 in each column Ó
+ÎäÊÊ-ÕLÌÀ>VÌÊiÊÓÊvÀÊiÊ£ÈÊ ÊÊvÊÕÃÊ
+Î£
+Î£ÊÊ/Ì>Êvi`iÀ>Ê>`ÕÃÌi`Ê}ÀÃÃÊVi°ÊAdd amounts entered on Line 30,] Columns A -Ê
+>`ÊiÌiÀÊÌÌ>ÊiÀiÊÊiÊÎ£ÊandÊÊ-iVÌÊ]ÊiÊ£ÊÀÊ-iVÌÊ ]ÊiÊx°
+"1 ÊÊ9"1®Ê "1 Ê Ê-*"1- É " -/ Ê*,/ ,® Ê
+ " 1-/ /-
+fÊ
+ÊÊvÊÕÃÊ
+ÊÊvÊÕÃÊ
+ÊÊvÊÕÃÊ
+ÊÊvÊÕÃÊ
+ÊÊvÊÕÃÊ
+ÊÊvÊÕÃÊ
+ÊÊvÊÕÃÊ
+ÊÊvÊÕÃÊ
+ÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚ
+",Ê-/ " Ê ,-Ê" 9ÊÊ7",- /Ê/"Ê / , Ê ,Ê 1-/ Ê,"--Ê " Ê
+/ÃÊ7ÀÃiiÌÊÃÊvÀÊÕÃiÊLÞÊÃÌ>`>iÊviÀÃÊÞ°ÊvÊÞÕÊ>ÀiÊv}Ê>Ê {äÊ,iÌÕÀ]Ê`ÊÌÊV«iÌiÊÌÃÊÜÀÃiiÌ°
+
+VVÕÌÊ ÕLiÀ
+UOEFSQFOBMUZPGMBX *EFDMBSFUIBU*IBWFFYBNJOFEUIJTSFUVSOBOE UPUIFCFTUPGNZLOPXMFEHF JUJTDPSSFDU%FDMBSBUJPOPGQBJEQSFQBSFSJTCBTFEPOJOGPSNBUJPOBWBJMBCMFUPUIFQSFQBSFS
+ÞÊvÊ`ÛÀViÊÀÊÃi«>À>ÌÊ>}ÀiiiÌÊÊÀÊLivÀiÊ£ÓÉÎ£É£n®
+ÞÊvÊ`ÛÀViÊÀÊÃi«>À>ÌÊ>}ÀiiiÌÊÊÀÊLivÀiÊ£ÓÉÎ£É£n®
+vÊiÃÃÊÌ>ÊâiÀ]ÊiÌiÀÊâiÀ°
+Îä
+*259980120000*
+
+--- PDF page 56 of 105 ---
+
+WORKSHEET72&20387(<2853523(57<7$;&5(',7
+/ÃÊVÀi`ÌÊ>ÞÊÌÊLiÊV>i`ÊvÊÞÕÊÛiÊÊ>Ê«À«iÀÌÞÊÜi`ÊLÞÊ>Ê}ÛiÀiÌ]Ê>ÊÕÃiÊvÊÜÀÃ«ÊÀÊ>Ê«ÀvÌÊÀ}>â>Ì°
+/iÊVÀi`ÌÊiμÕ>ÃÊ>Ê«iÀViÌ>}iÊvÊÌiÊ«À«iÀÌÞÊÌ>ÝiÃÊ«>`ÊÀÊ>VVÀÕi`,ÊorÊÌiÊ«ÀÌÊvÊÌiÊÀiÌÊ«>`ÊÌ>ÌÊÃÊiμÕÛ>iÌÊÌÊ
+«À«iÀÌÞÊÌ>ÝiÃÊÊÓä¯ÊvÊÀiÌÊ«>`®Êin excessÊvÊÌiÊ>««V>LiÊ«iÀViÌ>}iÊvÊÌiÊÌÌ>Êvi`iÀ>Ê>`ÕÃÌi`Ê}ÀÃÃÊVi°Ê/iÊ
+>ÝÕÊVÀi`ÌÊ>ÕÌÊÃÊf£425°
+*iÀViÌ>}iÊ
+/iÊ>ÕÌÊvÊ«À«iÀÌÞÊÌ>ÝÊÌ>ÌÊiÝVii`ÃÊÎ°ä¯ÊvÊÌiÊ>`ÕÃÌi`Ê}ÀÃÃÊVi
+/iÊ>ÕÌÊvÊ«À«iÀÌÞÊÌ>ÝÊÌ>ÌÊiÝVii`ÃÊ°ä¯ÊvÊÌiÊ>`ÕÃÌi`Ê}ÀÃÃÊVi
+5IFBNPVOUPGQSPQFSUZUBYUIBUFYDFFETPGUIFBEKVTUFEHSPTTJODPNF
+*iÀViÌ>}iÊ
+/iÊ>ÕÌÊvÊ«À«iÀÌÞÊÌ>ÝÊÌ>ÌÊiÝVii`ÃÊÎ°ä¯ÊvÊÌiÊ>`ÕÃÌi`Ê}ÀÃÃÊViÊvÊÌiÊÌ>ÝÊv}ÊÕÌ
+£° ÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚ
+Ó° ÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚ
+Î° ÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚ
+{° ÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚ
+x° ÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚ
+È° ÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚÚ
+-Vi`ÕiÊ]Ê-iVÌÊÊvÀÊVÀi`ÌÊL>Ãi`ÊÊÀiÌÊ«>`]ÊÀÊiÊÇÊvÊ-Vi`Õi
+]Ê-iVÌÊ ÊvÀÊVÀi`ÌÊL>Ãi`Ê Ài>Ê«À«iÀÌÞÊ Ì>ÝÊÜi`° Ê,Õ`ÊÌÊÌiÊ
+i>ÀiÃÌ ÜiÊ`>À°
+f£ 42x°ää
+vÊÞÕÊ>ÀiÊÕ`iÀÊ>}iÊÇäÊ>`ÊÌiÊ
+i`iÀ>ÊÊvÊÞÕÀÊÌ>ÝÊv}ÊÕÌÊis:
+ÊfäÊÊfÓ{]Ê
+f]äääÊÊfx 
+f ÊÊfÈ6]0ääÊ
+vÊÞÕÊ>ÀiÊ>}iÊÇäÊÀÊ`iÀÊ>`ÊÌiÊ
+i`iÀ>ÊÊvÊÞÕÀÊÌ>ÝÊv}ÊÕÌ is:
+fäÊÊf90]0ääÊ
+,iÛÃi`Ê11/2025
+£°Ê ÌiÀÊvi`iÀ>ÊÊiÊ£]Ê-iVÌÊ]Ê-Vi`ÕiÊÊÀÊiÊx]Ê-iVÌÊ ]
+-Vi`ÕiÊ®°
+Ó°Ê ÌiÀÊÀi>Ê«À«iÀÌÞÊÌ>ÝÊLÊvÀÊÓäÓ5ÊÀÊÓä¯ÊvÊÀiÌÊ«>`ÊÊÓäÓ5°
+ÊÌÊVÕ`iÊÃ«iV>Ê>ÃÃiÃÃiÌÃ]ÊÌiÀiÃÌ]Ê«i>ÌiÃÊ>`ÊÃiÀÛViÊV>À}iÃ®°
+Î°ÊÕÌ«ÞÊiÊ£ÊLÞÊÌiÊ>««V>LiÊ«iÀViÌ>}iÊ°äÎ  ä{®PS  °
+{°Ê >>ViÊ-ÕLÌÀ>VÌÊiÊÎÊvÀÊiÊÓ®°
+x°Ê*À«iÀÌÞÊ/>ÝÊ Ài`ÌÊ Ì°
+È°ÊEnterÊÌiÊÃ>iÀÊvÊiÊ{ÊÀÊiÊxÊiÀiÊÊiÊÈÊandÊÊiÊÎÊv
+
+--- PDF page 57 of 105 ---
+
+Instructions for Schedule H
+Homeowner and Renter Property Tax Credit
+Home Defined
+/iÊÌiÀÊºi»ÊÀiviÀÃÊÌÊÕÃiÃ]Ê>«>ÀÌiÌÃ]ÊÀ}ÊÕÃiÃ]ÊÊ
+V`ÕÃ]Ê>`ÊV«iÀ>ÌÛiÃ°
+Eligibility
+9ÕÊÕÃÌÊiiÌÊÌiÊvÜ}ÊÀiμÕÀiiÌÃÊÌÊV>ÊÌÃÊVÀi`Ì\
+X 9ÕÊÜiÀiÊ>Ê ÃÌÀVÌÊvÊ ÕL>Ê ®ÊÀiÃ`iÌÊ
+vÀÊ>Ê£°ÊÌÀÕ}Ê iV°ÊÎ£]ÊÓäÓ5Æ
+X 9ÕÀÊÀiÃ`iViÊÃÊÌÊ«>ÀÌÊvÊ>Ê«ÕLV
+X
+ÕÃ}Ê`Üi}Æ
+9ÕÊÀiÌi`ÊÀÊÜi`Ê>`ÊÛi`ÊÊ>Ê
+i]Ê>«>ÀÌiÌ]ÊÀ}ÊÕÃi]ÊÀÊ
+V`ÕÊÊ Ê`ÕÀ}Ê>ÊvÊÓäÓ5Æ
+X 9ÕÀÊÓäÓ5Êvi`iÀ>Ê>`ÕÃÌi`Ê}ÀÃÃÊViÊ®]Ê
+Ü>ÃÊ fÊÈ6]0ääÊ ÀÊ iÃÃÊ f90]0ääÊ ÀÊ iÃÃÊ vÊÞÕÊ
+>ÀiÊ>}iÊÇäÊÀÊ`iÀ®Æ
+X 9ÕÊ``ÊÌÊÀiÌÊvÀÊ>Ê>`À`ÊÜÃiÊ«À«iÀÌÞ
+X
+Ü>ÃÊiÌiÀÊiÝi«ÌÊvÀÊÀi>Ê«À«iÀÌÞÊÌ>ÝiÃÊÀ
+ÜÊ«>`Ê>Ê«iÀViÌ>}iÊvÊÀiÌ>ÊViÊÌÊ Ê
+ÃÌi>`ÊvÊ«>Þ}Ê>ÊÀi>ÊiÃÌ>ÌiÊÌ>ÝÆ
+9ÕÊÕÃÌÊÌÊLiÊV>i`Ê>ÃÊ>Ê`i«i`iÌÊÊ
+ÃiiÊiÃi½ÃÊvi`iÀ>]ÊÃÌ>Ìi]ÊÀÊ ÊViÊÌ>ÝÊ
+ÀiÌÕÀÊÕiÃÃÊÞÕÊÀi>Vi`Ê>}iÊÈxÊÊÀÊLivÀiÊ
+iViLiÀÊÎ£]ÊÓäÓ5°
+``Ì>ÊvÀ>Ì\
+X
+X
+ÊiÜiÀÊ>`Ê,iÌiÀÊ*À«iÀÌÞÊ/>ÝÊ
+Ài`ÌÊV>ÌÊLiÊV>i`ÊÊLi>vÊvÊ>Ê
+Ì>Ý«>ÞiÀÊÜÊ`i`ÊÊÀÊLivÀiÊ
+iViLiÀÊÎ£]ÊÓäÓ5°
+"ÞÊiÊV>>ÌÊ«iÀÊ¸Ì>ÝÊv}ÊÕÌ¸Ê
+V>ÊV>ÊÌiÊ«À«iÀÌÞÊÌ>ÝÊVÀi`Ì°
+X Ê`Û`Õ>ÊÜÊÃÊV>i`Ê>ÃÊ>
+`i«i`iÌÊÊÃiiÊiÃi¿ÃÊ`Û`Õ>
+ViÊÌ>ÝÊÀiÌÕÀÊÃÊonly eligible to file
+Ìi claim for their tax filing unit if they
+are ÈxÊÞi>ÀÃÊvÊ>}iÊÀÊ`iÀ°
+Tax Filing Unit Defined
+-1-
+ÊÌ>ÝÊv}ÊÕÌÊÃÊ`ivi`Ê>ÃÊ>Ê`Û`Õ>ÊÀÊ>ÀÀi`ÊVÕ«iÊ
+—ÊviÊ>Ê`Û`Õ>ÊViÊÌ>ÝÊÀiÌÕÀ°ÊÊ>ÀÀi`ÊVÕ«iÉ
+Ài}ÃÌiÀi`Ê`iÃÌVÊ«>ÀÌiÀÃÊÀiÃ`}ÊÊÌiÊÃ>iÊÕÃi`Ê>ÀiÊ
+«>ÀÌÊvÊÌiÊÃ>iÊÌ>ÝÊv}ÊÕÌÊÜiÌiÀÊv}ÊÌÞ]ÊÃi«>À>ÌiÞÊ
+ÊÌiÊÃ>iÊÀiÌÕÀ]ÊÀÊÃi«>À>ÌiÞÊÊÃi«>À>ÌiÊÀiÌÕÀÃ°
+D-40 Filers
+vÊÞÕÊ>ÀiÊÀiμÕÀi`ÊÌÊviÊ>Ê Ê`Û`Õ>ÊViÊÌ>ÝÊÀiÌÕÀÊÊ
+{ä®]Ê>ÌÌ>VÊ-Vi`ÕiÊÊÌÊÞÕÀÊ {äÊÀiÌÕÀ°Ê1ÃiÊÌiÊvi`iÀ>Ê
+>`ÕÃÌi`Ê}ÀÃÃÊViÊ>ÕÌÊvÀÊiÊÊvÊÞÕÀÊ {äÊ>`Ê
+ÌiÊÊvÊÞÕÀÊÃ«ÕÃiÉÀi}ÃÌiÀi`Ê`iÃÌVÊ«>ÀÌiÀÊvÊv}Ê
+Ãi«>À>ÌiÞÊÊÃi«>À>ÌiÊÀiÌÕÀÃ®°ÊÊ9ÕÊ>ÛiÊÌÀiiÊÞi>ÀÃÊvÀÊÌiÊ
+`ÕiÊ`>ÌiÊÌÊV>ÊÌiÊVÀi`Ì°ÊvÊÞÕÊ>ÛiÊ>Ài>`ÞÊÃÕLÌÌi`ÊÞÕÀÊ
+Ì>ÝÊÀiÌÕÀÊvÀÊ>Ê«ÀiÛÕÃÊÞi>ÀÊÜÌÕÌÊÌiÊ-Vi`ÕiÊÊvÀ]ÊÞÕÊ
+>ÞÊviÊ>Ê>i`i`ÊÀiÌÕÀÊÌÊVÕ`iÊ-Vi`ÕiÊ°
+Standalone Filers
+vÊ ÞÕÊ >ÀiÊ ÌÊ ÀiμÕÀi`Ê ÌÊ viÊ >Ê Ê `Û`Õ>Ê ViÊ Ì>ÝÊ ÀiÌÕÊÀÊ
+LiV>ÕÃiÊ ÞÕÊ >ÀiÊ LiÜÊ ÌiÊ ViÊ Ì>ÝÊ v}Ê ÌÀiÃ`]Ê ÞÕÊ V>Ê
+viÊ -Vi`Õi ÊÊ>Ã >ÊÃÌ>`>iÊÀiÌÕÀ°Ê :PVNBZ VTF UIÊF
+8PSLTIFFUÊ5PÊ%FUFSNJOFÊ'FEFSBMÊ"EKVTUFEGrossÊ*ODPNFÊPOÊQBHF
+PG4DIFEVMF)UPDBMDVMBUFUIFUPUBMGFEFSBMBEKVTUFEHSPTTJODPNF
+GPS ZPVSTFMG  BOE  JG BQQMJDBCMF  ZPVS TQPVTF PS SFHJTUFSFE
+EPNFTUJDQBSUOFS
+9ÕÊ V>Ê ÜÊ iiVÌÀV>ÞÊ viÊ ÌiÊ ÃÌ>`>iÊ -Vi`ÕiÊ Ê LÞÊ
+>VViÃÃ}ÊÊÌiÊÊÞ/>Ý° °}ÛÊÊÜiLÊÊ«ÀÌ>°ÊÊÀÊÊÀiÊÊvÀ>Ì]ÊÊ
+ÛÃÌÊÞ/>Ý° °}ÛÊÀÊV>Êi-iÀÛViÃÊ>ÌÊÓäÓ®ÊÇx£{È°
+When is Schedule H due?
+/iÊ-Vi`ÕiÊÊÃÊ`ÕiÊLÞÊ«ÀÊ£x]ÊÓä6°Ê9ÕÊ>ÛiÊÌÀiiÊÞi>ÀÃÊ
+vÀÊÌiÊ`ÕiÊ`>ÌiÊÌÊV>ÊÌiÊVÀi`Ì°Ê
+Where to Mail Schedule H
+vÊÞÕÊ>ÀiÊÀiμÕÀi`ÊÌÊviÊ>Ê ÊViÊÌ>ÝÊÀiÌÕÀ]ÊÊ>ÌÌ>VÊ
+-Vi`ÕiÊÊÌÊÞÕÀÊ ÊViÊÌ>ÝÊÀiÌÕÀ°Ê4i`ÊÌÊÌ\
+"vvViÊvÊ/>ÝÊ>`Ê,iÛiÕi
+*"Ê ÝÊÈ£{x
+7>Ã}Ì]Ê ÊÓäääÈ£{x
+*GZPVGJMF-Vi`ÕiÊÊLÞÊ>ÊBTBTUBOEBMPOFÊÀiÌÕÀ ÊTi`ÊÌÊÌ\
+"vvViÊvÊ/>ÝÊ>`Ê,iÛiÕi
+UI4USFFU 48 '-
+7>Ã}Ì]Ê ÊÓää
+Do I Use Section A or Section B?
+vÊÞÕÊrentÊÞÕÀÊi]Ê>«>ÀÌiÌ]ÊÀ}ÊÕÃi]ÊV`Õ]Ê
+ÀÊV«iÀ>ÌÛi]ÊÕÃiÊ-iVÌÊ°
+vÊÞÕÊownÊÞÕÀÊi]Ê>«>ÀÌiÌ]ÊÀ}ÊÕÃi]ÊV`ÕÊ
+ÀÊV«iÀ>ÌÛi]ÊÕÃiÊ-iVÌÊ °
+,iÛÃi`Ê11/2025
+Ì>Ì ÜÕ`Êp vÊÌiÀÊViÊÃÊ>LÛiÊÌiÊDC v}ÊÌÀiÃ`Ê
+
+--- PDF page 58 of 105 ---
+
+-2-
+RevisedÊ11/2025
+Section B—Credit claim based on realSection A—Credit claim based on rent paid
+Line 1 Total federal AGI of the tax filing unit
+If you filed a D-40, enter the amount that you and, if applicable,
+your spouse or registered domestic partner reported on Line 4 of
+your D-40. If you are a standalone filer, you must compute your
+federal adjusted gross income (AGI) and enter that amount on Line
+1 of Schedule H. For assistance in computing your federal adjusted
+gross income you can complete the “Worksheet To Determine
+Federal Adjusted Gross Income.”
+If the sum of your federal AGI is more than $6È,ä00,
+($ä,ä00 if you are age 70 or older) you are not eligible to
+claim the property tax credit.
+If you are a standalone filer it is important that you list the name,
+taxpayer identification number, and date of birth on page 1 of
+Schedule H of the person whose income is included in the total
+federal AGI of your tax filing unit.
+Line Ó Rent paid on the property in 2025
+Enter the total rent you paid for the property during the year and
+multiply it by .20. If you sublet part of your home to another
+person, the rent that you received is gross income and must be
+reported on your D-40, or D-30 if gross rental income is greater
+than $12,000.
+Note: If you rent more than one home in the District in the
+same calendar year, renÌ you paid during the year is
+determined by dividing the rent paid pursuant to the last rental
+agreement in force during the year by the number of months
+during the year for which this rent was paid and then multiplying
+the result by 12. Enter this number for “Rent paid by you on
+the property in 2025.” Multiply the rent entered by .20.
+LineÊÎ Property tax credit
+Using the amounts entered in Lines 1 and 3, calculate your
+property tax credit amount using the “Worksheet to Compute Your
+Property Tax Credit.”
+property tax paidÊÀÊ>VVÀÕi`
+Line xÊ/tal federal AGI of the tax filing unit
+If you filed a D-40, enter the amount that you and, if applicable,
+your spouse or registered domestic partner reported on Line 4 of
+your D-40. If you are a standalone filer, you must compute your
+federal adjusted gross income (AGI) and enter that amount on Line
+5 of Schedule H. For assistance in computing your federal adjusted
+gross income you may complete the “Worksheet To Determine
+Federal Adjusted Gross Income.”
+If the sum of your federal AGI is more than $6È,ä00, ($ä,ä00
+if you are age 70 or older) you are not eligible to claim the
+property tax credit.
+If you are a standalone filer, it is important that you list the name,
+taxpayer identification number, and date of birth on Page 1 of the
+person whose income is included in the total federal AGI of your
+tax filing unit.
+Line È DC real property tax bill for tax year 2025
+Refer to your real property tax bill. Enter the amount of DC real
+property tax for tax year 2025 as reflected on the District real
+estate tax bill ordinarily sent out in September each year. The
+credit is based upon the amount of real property taxes owed,
+whether paid or unpaid. Do not include interest, penalties, special
+assessments or service charges, and do not include taxes paid for
+earlier tax periods.
+If a home is an integral part of a larger unit such as a multi-purpose
+building or a multi-dwelling building, property taxes accrued shall
+be that percentage of the total property taxes accrued as the value
+of the home bears to the total value of the property.
+REMINDER: If you rent out part of your residence to another person,
+the rent you receive is gross income and needs to be reported on
+your federal and DC tax returns. If gross rental income is greater
+than $12,000, you will need to file a DC Form D-30.
+Line Ç Property tax credit
+Using the amounts entered on Lines 8 and 9, calculate your
+property tax credit amount using the “Worksheet to Compute Your
+Property Tax Credit.”
+
+--- PDF page 59 of 105 ---
+
+
+
+--- PDF page 97 of 105 ---
+
+96
+Taxable income Amount of tax Taxable income Amount of tax Taxable income Amount of tax Taxable income Amount of tax
+$30,000 - 32,499 $32,500 - 34,999 $35,000 - 37,499 $37,500 - 39,999
+$30,000 - 30,049 $1,602 $32,500 - 32,549 $1,752 $35,000 - 35,049 $1,902 $37,500 - 37,549 $2,052
+30,050 - 30,099 1,605 32,550 - 32,599 1,755 35,050 - 35,099 1,905 37,550 - 37,599 2,055
+30,100 - 30,149 1,608 32,600 - 32,649 1,758 35,100 - 35,149 1,908 37,600 - 37,649 2,058
+30,150 - 30,199 1,611 32,650 - 32,699 1,761 35,150 - 35,199 1,911 37,650 - 37,699 2,061
+30,200 - 30,249 1,614 32,700 - 32,749 1,764 35,200 - 35,249 1,914 37,700 - 37,749 2,064
+30,250 - 30,299 1,617 32,750 - 32,799 1,767 35,250 - 35,299 1,917 37,750 - 37,799 2,067
+30,300 - 30,349 1,620 32,800 - 32,849 1,770 35,300 - 35,349 1,920 37,800 - 37,849 2,070
+30,350 - 30,399 1,623 32,850 - 32,899 1,773 35,350 - 35,399 1,923 37,850 - 37,899 2,073
+30,400 - 30,449 1,626 32,900 - 32,949 1,776 35,400 - 35,449 1,926 37,900 - 37,949 2,076
+30,450 - 30,499 1,629 32,950 - 32,999 1,779 35,450 - 35,499 1,929 37,950 - 37,999 2,079
+30,500 - 30,549 1,632 $33,000 - 33,049 $1,782 35,500 - 35,549 1,932 $38,000 - 38,049 $2,082
+30,550 - 30,599 1,635 33,050 - 33,099 1,785 35,550 - 35,599 1,935 38,050 - 38,099 2,085
+30,600 - 30,649 1,638 33,100 - 33,149 1,788 35,600 - 35,649 1,938 38,100 - 38,149 2,088
+30,650 - 30,699 1,641 33,150 - 33,199 1,791 35,650 - 35,699 1,941 38,150 - 38,199 2,091
+30,700 - 30,749 1,644 33,200 - 33,249 1,794 35,700 - 35,749 1,944 38,200 - 38,249 2,094
+30,750 - 30,799 1,647 33,250 - 33,299 1,797 35,750 - 35,799 1,947 38,250 - 38,299 2,097
+30,800 - 30,849 1,650 33,300 - 33,349 1,800 35,800 - 35,849 1,950 38,300 - 38,349 2,100
+30,850 - 30,899 1,653 33,350 - 33,399 1,803 35,850 - 35,899 1,953 38,350 - 38,399 2,103
+30,900 - 30,949 1,656 33,400 - 33,449 1,806 35,900 - 35,949 1,956 38,400 - 38,449 2,106
+30,950 - 30,999 1,659 33,450 - 33,499 1,809 35,950 - 35,999 1,959 38,450 - 38,499 2,109
+$31,000 - 31,049 $1,662 33,500 - 33,549 1,812 $36,000 - 36,049 $1,962 38,500 - 38,549 2,112
+31,050 - 31,099 1,665 33,550 - 33,599 1,815 36,050 - 36,099 1,965 38,550 - 38,599 2,115
+31,100 - 31,149 1,668 33,600 - 33,649 1,818 36,100 - 36,149 1,968 38,600 - 38,649 2,118
+31,150 - 31,199 1,671 33,650 - 33,699 1,821 36,150 - 36,199 1,971 38,650 - 38,699 2,121
+31,200 - 31,249 1,674 33,700 - 33,749 1,824 36,200 - 36,249 1,974 38,700 - 38,749 2,124
+31,250 - 31,299 1,677 33,750 - 33,799 1,827 36,250 - 36,299 1,977 38,750 - 38,799 2,127
+31,300 - 31,349 1,680 33,800 - 33,849 1,830 36,300 - 36,349 1,980 38,800 - 38,849 2,130
+31,350 - 31,399 1,683 33,850 - 33,899 1,833 36,350 - 36,399 1,983 38,850 - 38,899 2,133
+31,400 - 31,449 1,686 33,900 - 33,949 1,836 36,400 - 36,449 1,986 38,900 - 38,949 2,136
+31,450 - 31,499 1,689 33,950 - 33,999 1,839 36,450 - 36,499 1,989 38,950 - 38,999 2,139
+31,500 - 31,549 1,692 $34,000 - 34,049 $1,842 36,500 - 36,549 1,992 $39,000 - 39,049 $2,142
+31,550 - 31,599 1,695 34,050 - 34,099 1,845 36,550 - 36,599 1,995 39,050 - 39,099 2,145
+31,600 - 31,649 1,698 34,100 - 34,149 1,848 36,600 - 36,649 1,998 39,100 - 39,149 2,148
+31,650 - 31,699 1,701 34,150 - 34,199 1,851 36,650 - 36,699 2,001 39,150 - 39,199 2,151
+31,700 - 31,749 1,704 34,200 - 34,249 1,854 36,700 - 36,749 2,004 39,200 - 39,249 2,154
+31,750 - 31,799 1,707 34,250 - 34,299 1,857 36,750 - 36,799 2,007 39,250 - 39,299 2,157
+31,800 - 31,849 1,710 34,300 - 34,349 1,860 36,800 - 36,849 2,010 39,300 - 39,349 2,160
+31,850 - 31,899 1,713 34,350 - 34,399 1,863 36,850 - 36,899 2,013 39,350 - 39,399 2,163
+31,900 - 31,949 1,716 34,400 - 34,449 1,866 36,900 - 36,949 2,016 39,400 - 39,449 2,166
+31,950 - 31,999 1,719 34,450 - 34,499 1,869 36,950 - 36,999 2,019 39,450 - 39,499 2,169
+$32,000 - 32,049 $1,722 34,500 - 34,549 1,872 $37,000 - 37,049 $2,022 39,500 - 39,549 2,172
+32,050 - 32,099 1,725 34,550 - 34,599 1,875 37,050 - 37,099 2,025 39,550 - 39,599 2,175
+32,100 - 32,149 1,728 34,600 - 34,649 1,878 37,100 - 37,149 2,028 39,600 - 39,649 2,178
+32,150 - 32,199 1,731 34,650 - 34,699 1,881 37,150 - 37,199 2,031 39,650 - 39,699 2,181
+32,200 - 32,249 1,734 34,700 - 34,749 1,884 37,200 - 37,249 2,034 39,700 - 39,749 2,184
+32,250 - 32,299 1,737 34,750 - 34,799 1,887 37,250 - 37,299 2,037 39,750 - 39,799 2,187
+32,300 - 32,349 1,740 34,800 - 34,849 1,890 37,300 - 37,349 2,040 39,800 - 39,849 2,190
+32,350 - 32,399 1,743 34,850 - 34,899 1,893 37,350 - 37,399 2,043 39,850 - 39,899 2,193
+32,400 - 32,449 1,746 34,900 - 34,949 1,896 37,400 - 37,449 2,046 39,900 - 39,949 2,196
+32,450 - 32,499 1,749 34,950 - 34,999 1,899 37,450 - 37,499 2,049 39,950 - 39,999 2,199
+Tax tables for Income of $100,000 or less continued

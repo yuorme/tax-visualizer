@@ -1,0 +1,67 @@
+{
+  "DC": {
+    "ny-owner": {
+      "elections": { "federal": "itemized-income-tax", "state": "itemized" },
+      "filing": "federal-unit",
+      "payment": 5154,
+      "federalTaxable": 74327.546734939135,
+      "stateTaxable": [79482],
+      "stateDeductions": [20518],
+      "stateSchedule": [5154],
+      "score": 16218,
+      "netYearlyTax": 27770.626916852395,
+      "lines": {
+        "sales": 1200,
+        "property": 2518.453265060865,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 121.59249805779455,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "dc-employer-only-paid-leave": 0,
+        "federal-income": 11064,
+        "state-income": 5154
+      }
+    },
+    "tx-renting-family": {
+      "elections": { "federal": "standard", "state": "standard" },
+      "filing": "separate-on-one-return",
+      "payment": 3501,
+      "federalTaxable": 62800,
+      "stateTaxable": [40199, 24801],
+      "stateDeductions": [14801, 15199],
+      "stateSchedule": [2211, 1290],
+      "score": 8344,
+      "netYearlyTax": 16714,
+      "lines": {
+        "sales": 720,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "dc-employer-only-paid-leave": 0,
+        "federal-income": 4843,
+        "state-income": 3501
+      }
+    }
+  },
+  "salt": {
+    "wages": 82746,
+    "mortgageInterest": 18000,
+    "payment": 3646,
+    "rows": [
+      { "property": 3000, "stateTaxable": 61746, "federalTaxable": 58100, "federalTax": 7500 },
+      { "property": 3001, "stateTaxable": 61745, "federalTaxable": 58099, "federalTax": 7489 }
+    ]
+  },
+  "gaps": {
+    "noncustodialParent": { "engineCredit": 0, "projectedReturnCredit": 3763 },
+    "childlessEitcJanuaryBirthday": { "engineCreditAtCalendarAge24": 0, "returnCreditAtTaxAge25": 664 },
+    "keepingChildCareAffordable": { "engineCredit": 0, "eligibleReturnCredit": 1225 },
+    "seniorScheduleH": { "engineCreditAtAge64": 0, "returnCreditAtAge70": 1475 },
+    "partialRentYear": { "path": "quantities.qualifyingRentMonths", "creditIfAnnualized": 1475 },
+    "subsidizedRent": { "path": "quantities.housingSubsidyStatus", "creditWithKnownSupplement": 675 }
+  }
+}
