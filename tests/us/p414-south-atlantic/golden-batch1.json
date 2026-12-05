@@ -24,6 +24,31 @@
         "federal-income": 11295,
         "state-income": 4155
       }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 3902.1603091460747,
+      "federalTaxable": 62800,
+      "stateTaxable": [51750, 36750],
+      "score": 8745.160309146075,
+      "netYearlyTax": 16795.160309146075,
+      "lines": {
+        "sales": 0,
+        "county-income": 0,
+        "city-income": 90.16030914607454,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "de-full-coverage-state-plan": 400,
+        "federal-income": 4843,
+        "state-income": 3812
+      }
     }
   },
   "FL": {
@@ -179,61 +204,6 @@
         "nc-employee-program-default": 0,
         "federal-income": 4843,
         "state-income": 2713
-      }
-    }
-  },
-  "gaps": {
-    "DE tx-renting-family": {
-      "reason": "Delaware combined-separate filing (PIT-RES status 4) is offered only to childless joint households; with a dependent the engine keeps the joint return.",
-      "engineJoint": {
-        "elections": {
-          "federal": "standard",
-          "state": "standard"
-        },
-        "payment": 4585.160309146075,
-        "federalTaxable": 62800,
-        "stateTaxable": [88500],
-        "score": 9428.160309146075,
-        "netYearlyTax": 17478.160309146075,
-        "lines": {
-          "sales": 0,
-          "county-income": 0,
-          "city-income": 90.16030914607454,
-          "property": 0,
-          "federal-gasoline": 0,
-          "state-gasoline": 0,
-          "federal-social-security": 6200,
-          "federal-medicare": 1450,
-          "federal-additional-medicare": 0,
-          "de-full-coverage-state-plan": 400,
-          "federal-income": 4843,
-          "state-income": 4495
-        }
-      },
-      "expected": {
-        "elections": {
-          "federal": "standard",
-          "state": "standard"
-        },
-        "payment": 3902.1603091460747,
-        "federalTaxable": 62800,
-        "stateTaxable": [51750, 36750],
-        "score": 8745.160309146075,
-        "netYearlyTax": 16795.160309146075,
-        "lines": {
-          "sales": 0,
-          "county-income": 0,
-          "city-income": 90.16030914607454,
-          "property": 0,
-          "federal-gasoline": 0,
-          "state-gasoline": 0,
-          "federal-social-security": 6200,
-          "federal-medicare": 1450,
-          "federal-additional-medicare": 0,
-          "de-full-coverage-state-plan": 400,
-          "federal-income": 4843,
-          "state-income": 3812
-        }
       }
     }
   },

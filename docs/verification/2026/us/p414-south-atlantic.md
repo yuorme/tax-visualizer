@@ -77,12 +77,14 @@ paid leave is 0.4% × $100,000 = $400. Federal itemizing takes $4,642.559531 + $
 leaving $75,385.595806 and $11,295 in the $75,350 row. With 23¢ gasoline ($78.226442) and no sales tax, the yearly
 total is **$25,700.21**.
 
-**Delaware renting family (engine gap).** Jointly, $95,000 − $6,500 = $88,500 gives $4,824.50, or $4,825, less three
-credits: $4,495, and $17,478.16 yearly. Delaware also lets federal joint filers compute separately on one return
-(PIT-RES filing status 4). Each spouse takes $3,250: $51,750 and $36,750 fall in the $51,775 and $36,775 midpoints,
-$2,487 and $1,655, and the three credits leave **$3,812**, $683 less. The yearly total should be **$16,795.16**. The
-engine offers the separate candidate only to childless couples (`delawareRule.candidates`), so it keeps the joint
-return. The test pins today's joint answer and the $683 difference; see the gap below.
+**Delaware renting family (#587).** The spouses have $55,000 and $40,000 of income after payroll deductions.
+The joint return taxes $95,000 − $6,500 = $88,500. Its $4,824.50 tax rounds to $4,825, less three $110 credits,
+giving the $4,495 pinned by #586. Under status 4 each deducts $3,250. The $51,750 and $36,750 table rows give
+$2,487 and $1,655. With one adult credit per column and the child's credit claimed once, Delaware tax is
+**$3,812**. Federal standard filing keeps federal tax at $4,843. Add FICA of $7,650, paid leave of $400 and
+Wilmington tax of $90.16 for **$16,795.16** yearly, down $683 from $17,478.16. The household golden now checks
+the winning return, including its taxable incomes, estimated payment, score and yearly total.
+[Resident form p. 2][de-form] · [Instructions pp. 5, 8–10][de-instructions] · [Tax table][de-table-587]
 
 **Florida owner.** Federal line 5a elects $1,396 of sales tax at 6.98%. With $3,126.996062 property, federal taxable
 income is $77,477.003938 and the $77,450 row gives $11,757. Gasoline at 40.096¢ is $136.372497 and the yearly total is
@@ -111,7 +113,7 @@ $25,500 and a $1,500 child deduction (joint AGI over $80,000 up to $100,000): $6
 | 2026 yearly tax | DE | FL | GA | NC |
 | --- | ---: | ---: | ---: | ---: |
 | NY owner | $25,700.21 | $24,128.95 | $27,109.43 | $26,456.31 |
-| TX renting family | $16,795.16 (engine $17,478.16) | $13,330.60 | $16,385.80 | $16,046.00 |
+| TX renting family | $16,795.16 | $13,330.60 | $16,385.80 | $16,046.00 |
 
 The [goldens][goldens] pin the same fields as South Central. `tests/us/p414-south-atlantic/batch1.test.ts` reuses the
 South Central `production.ts` helper; its packet path became an optional argument so the South Atlantic
@@ -162,15 +164,53 @@ byte check (script run with each file restored afterwards).
 | GA | 4.99%; standard single and joint; dependent; SALT cap single and separate; exclusion age and cap; under-six amount and age; $5 band; $20,000 cutoff; suspension fuel; sales |
 | NC | 3.99%; standard single, joint, head of household; $20,000 cap; child amount and band; head-of-household multiplier; October fuel; sales |
 
-### Known engine gap
+### Delaware status 4 verification (#587)
 
-**Delaware combined-separate with dependents.** PIT-RES filing status 4 lets federal joint filers compute Delaware tax
-separately on one return, allocating dependents. `src/us/engine/state/base/regions/sa/rules.ts` (`delawareRule`)
-offers that candidate only when the couple has no dependents, and the base throws for dependents, so a family keeps the
-joint return without a coverage gap. The moved renting family is overtaxed by $683 ($4,495 against $3,812). The
-P6a-sa review recorded dependent allocation as a coverage limit; it should become a 1-state engine issue, either
-allocating dependents (the personal credit follows each dependent; the EITC goes to the spouse with the greater tax) or
-returning a coverage gap. [Credits][de-credits]
+The 2026 calculation carries forward the 2025 PIT-RES instructions. Page 5 permits federal joint filers to compute
+two columns. Line 27a gives each spouse a personal credit and divides federal dependents between columns in whole
+$110 credits. Line 27b keeps the age credit with its spouse. Line 34 assigns the joint federal EITC once to the
+spouse with higher **line 23 taxable income**. Schedule II limits the 20% option to that spouse's line 33 balance
+and pays the 4.5% refundable option if it is at least as large. For equal taxable incomes the instructions give
+no tie-breaker. The model uses the larger remaining balance, then the primary filer on an exact tie.
+The archived collector's EITC parameter text says “higher Delaware liability”. Line 23 governs the election.
+[Form p. 2][de-form] · [Instructions pp. 8–10][de-instructions] · [30 Del. C. §§1110, 1117][de-credits]
+
+Line 27a uses attested federal dependent status, including an eligible other dependent with an ITIN.
+EITC-child eligibility alone adds no exemption. Line 34 uses the federal award, including its SSN, age and
+residence tests. Delaware adds no second birth-year or residence test. Line 31, the separate dependent-care
+expense credit, belongs to the lower-income column and requires Form 2441. Care expenses remain outside the
+household inputs. [Instructions pp. 8–10][de-instructions]
+
+- **First dollar status 4 wins.** One spouse earns $80,000 and the other $4,924 or $4,925, with one dependent.
+  Filing jointly, line 23 is $78,424 or $78,425. Add $2,943.50 to 6.6% of the excess over $60,000, rounding the
+  excess tax to cents first. The results round to $4,159 and $4,160. Less $330 gives $3,829 and $3,830.
+  Separately, the lower earner owes zero. The other has $76,750 taxable and owes $4,049 − $220 = $3,829.
+  Joint wins the tie at $4,924. Status 4 saves its first dollar at $4,925. The childless $70,000/$30,000 control
+  still owes $4,269. [Rate examples][de-examples] · [Tax table][de-table-587]
+- **Divide two dependents.** At wages of $13,250/$13,251 the separate table taxes are $262 each.
+  The one-per-column allocation uses all $440 of personal credits. The federal two-child plateau is $7,316 and
+  the $329 refundable option exceeds the higher earner's $42 remaining tax. Total Delaware tax is
+  $42 + $42 − $329 = **−$245**. Putting both dependents on one column wastes $68.
+  [Tax table][de-table-587] · [Federal limits][irs-2026]
+- **Claimant and liability cap.** Reverse those wages and use one child. The first column claims the dependent
+  on an allocation tie. Its $10,001 taxable income exceeds $10,000, though its $42 balance is below $152.
+  Its refund is 4.5% × $4,427, or $199, giving **−$5** across both columns. At $20,001/$20,000 the $16,750
+  table row gives $586 each. Federal EITC is $4,427 − 15.98% × ($40,025 − $31,160), rounded to $3,010.
+  Put the dependent on the lower earner. The higher earner uses $476 of the $602 offset and the lower owes
+  **$366**. At $20,000 each the primary can claim the dependent and the second spouse takes the $476 offset.
+  [Instructions p. 10][de-instructions] · [Tax table][de-table-587] · [Federal limits][irs-2026]
+- **Rounding.** At $6,150 combined wages with one child, the federal $6,175 midpoint at 34% yields $2,099.50,
+  rounded to $2,100. With no Delaware tax to offset, the $94.50 refund rounds up to **$95**.
+  [Instructions pp. 4, 10][de-instructions] · [Federal limits][irs-2026]
+
+Eleven scratch mutations each failed a targeted assertion. They reinstated the family exclusion, restricted the
+dependent splits, duplicated or miscounted dependents, lost the split between passes, changed the EITC claimant
+or the equal-income tie, pooled the EITC limit, or truncated the refund. The original direct-base family rejection
+now verifies both taxable columns. [Status 4 goldens](../../../../tests/us/p587/golden.json)
+
+[de-form]: ../sources/p587-de-pit-res.txt
+[de-instructions]: ../sources/p587-de-pit-res-instructions.txt
+[de-table-587]: ../sources/p4-sa-fix-de-table.txt
 
 ### Open questions and limits
 

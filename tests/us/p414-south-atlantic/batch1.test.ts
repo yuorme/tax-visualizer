@@ -123,23 +123,11 @@ test(`${label} DE local-income packet reproduces the Wilmington default`, () => 
   assert.equal(pilotColumn("DE").localIncome.status, "available");
 });
 
-// Known engine gap, kept visible: Delaware lets federal joint filers with dependents file combined separate
-// (PIT-RES filing status 4), but the engine offers that candidate only to childless couples. The engine's joint
-// answer is pinned so a fix fails this test and is then re-pinned to the hand-calculated separate result.
-test(`${label} DE renting family: engine still files jointly (combined-separate gap)`, () => {
-  const gap = golden.gaps["DE tx-renting-family"];
+test(`${label} DE renting family saves $683 with PIT-RES status 4`, () => {
   const de = complete(moved("tx-renting-family", "US-DE"));
-  const joint = gap.engineJoint;
-  assert.deepEqual(
-    de.income.stateReturn.bases.map(base => base.taxableIncome),
-    joint.stateTaxable,
-  );
-  near(de.tax("state-income"), joint.lines["state-income"], "joint state income tax");
-  near(de.bar.tax.netYearlyTax, joint.netYearlyTax, "joint yearly tax");
-  // The separate return the household is entitled to is cheaper by the hand-calculated difference.
-  assert.deepEqual(gap.expected.stateTaxable, [51750, 36750]);
-  assert.equal(joint.lines["state-income"] - gap.expected.lines["state-income"], 683);
-  near(joint.netYearlyTax - gap.expected.netYearlyTax, 683, "yearly overstatement");
+  assert.equal(de.income.stateReturn.filing, "separate-on-one-return");
+  assert.equal(de.tax("state-income"), 4495 - 683);
+  near(de.bar.tax.netYearlyTax, 17478.160309146075 - 683, "savings against joint filing");
 });
 
 interface Probe {
