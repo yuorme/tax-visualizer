@@ -201,21 +201,19 @@ payment and the bill, plus the $18,000 mortgage interest. There is no local inco
 - **Owner.** The ACS bill is `$400,000 × 23,015,962,900 ÷ 1,436,187,203,700 = $6,410.296051`.
   NJ wages include the Section 125 premium and total $101,000. The $1,000 premium falls below the
   $2,020 medical floor. Subtract the $1,000 exemption and rounded $6,410 property deduction from
-  wages, leaving $93,590. Schedule A gives `$93,590 × 6.37% − $2,126.25 = $3,835.433` in the
-  current schedule approximation. The deduction saves $408.317, more than the $50 alternative credit.
-  The $1,500 ANCHOR proxy reduces the yearly state income tax line to $2,335.433. It does not reduce
-  the SALT payment estimate. Worker premiums are $191.90 disability and $232.30 leave on $101,000,
+  wages, leaving $93,590. The resident table gives $3,834. The $1,500 ANCHOR payment leaves
+  $2,334 on the state income line and enters federal income under the prior-year tax-benefit proxy.
+  Worker premiums are $191.90 disability and $232.30 leave on $101,000,
   plus $171.36 unemployment and $19.04 workforce on capped $44,800. Eligible disability, leave
-  and unemployment add $595.56, giving a $4,430.993 preliminary payment. Federal taxable is
-  $71,158.710949 and the $71,175 table midpoint gives $10,371. Sales at 6.625% are $1,325. Fuel at
-  $0.4915/gal is $167.166506. Yearly tax is **$28,936.08**.
+  and unemployment add $595.56, giving a $4,429.56 preliminary payment. Federal taxable is
+  $72,660.143949 and the $72,675 table midpoint gives $10,701. Sales at 6.625% are $1,325. Fuel at
+  $0.4915/gal is $167.166506. Yearly tax is **$29,264.64**. [Recovery calculation](p601-nj.md#household-goldens)
 - **Renter.** NJ wages are $104,000 less the $5,000 traditional deferral. Qualifying premiums of
   $4,000 less 2% of $99,000 give $2,020 medical. Exemptions for two adults and one child are $3,500.
-  On $18,000 rent, the 18% property equivalent is $3,240. Schedule B on $90,240 gives
-  `$90,240 × 5.525% − $2,775 = $2,210.76`, a $179.01 reduction from the undeducted return.
-  The child exceeds the age limit. The $450 ANCHOR proxy leaves $1,760.76 tax and $2,210.76 preliminary
+  On $18,000 rent, the 18% property equivalent is $3,240. The joint resident table on $90,240 gives $2,210.
+  The child exceeds the age limit. The $450 ANCHOR proxy leaves $1,760 tax and $2,210 preliminary
   payment. Disability and leave on $104,000 are $197.60 and $239.20. UI and workforce on
-  `$44,800 + $40,000` are $324.36 and $36.04. Sales are $795. Yearly tax is **$15,845.96**.
+  `$44,800 + $40,000` are $324.36 and $36.04. Sales are $795. Yearly tax is **$15,845.20**.
   [NJ estimated schedules][nj-schedules] · [NJ resident Worksheet H][nj-worksheet] ·
   [NJ Section 125][nj-wages] · [NJ withholding][nj-payroll] · [NJ ANCHOR][nj-anchor]
 
@@ -236,8 +234,8 @@ payment and the bill, plus the $18,000 mortgage interest. There is no local inco
 
 | 2026 yearly tax | Massachusetts | New Jersey | Rhode Island |
 | --- | ---: | ---: | ---: |
-| NY owner | $28,755.68 | $28,936.08 | $28,188.91 |
-| TX renting family | $17,141.40 | $15,845.96 | $16,509.88 |
+| NY owner | $28,755.68 | $29,264.64 | $28,188.91 |
+| TX renting family | $17,141.40 | $15,845.20 | $16,509.88 |
 
 The [six batch 2 goldens][goldens-2] pin both elections, preliminary payment, taxable bases, combined
 income tax and all yearly lines.
@@ -310,9 +308,8 @@ household column, and the TDI/TCI wage cap.
   EITC and ANCHOR. The engine correctly selects the deduction, which is $209 better. The test pins both
   results. [N.J.S.A. 54A:3A-20(a)][nj-property-election] · [NJ resident Worksheet H][nj-worksheet] ·
   [NJ child credit law][nj-child]
-- **NJ resident tax table.** Production uses estimated brackets below the $100,000 resident-table cutoff.
-  The supplement retains the 2025 table cutoff and the property-credit filing gates.
-  [NJ resident tax table][nj-worksheet]
+- **NJ resident tax table.** NJ-1040 line 43 uses $50 table rows below $100,000 and the rate schedules
+  beginning at $100,000. [NJ resident instructions][nj-worksheet] · [Verified midpoints](p601-nj.md#nj-1040-line-43)
 - **NJ program timing and eligibility.** ANCHOR uses current household facts as an estimated stand-in for
   the prior claim year, including tenure and income. For example, a wage-only owner with current $150,000
   income and prior $250,001 income receives $1,500 in production and zero under the prior-year rules.

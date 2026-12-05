@@ -437,19 +437,19 @@
     "owner": {
       "sources": [
         "p4-ne-vt-housing-law",
-        "p4-ne-vt-property",
+        "p609-vt-act169",
         "p4-ne-vt-symposium-2026",
-        "p4-ne-vt-legislation-pdf-2026"
+        "p609-vt-legislative-highlights"
       ],
       "incomeLimit": 109100,
-      "lowIncomeThrough": 47000,
+      "lowIncomeThrough": 50000,
       "higherIncomeFrom": 90000,
       "higherIncomeValueCap": 225000,
       "otherValueCap": 400000,
       "lowIncomeValueReduction": 15000,
       "incomePercentBase": 2,
-      "educationCap": 5600,
-      "municipalCap": 2400,
+      "educationCap": 6000,
+      "municipalCap": 2600,
       "educationBands": [[0, 0.5], [10000, 1.5], [25000, 2]],
       "municipalBands": [[0, 1.5], [10000, 3]]
     },

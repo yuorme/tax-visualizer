@@ -20,6 +20,7 @@ interface Example extends Omit<Fixture, "jurisdiction" | "tax" | "expected" | "n
   tax?: number;
   credit?: number;
   gap?: string;
+  deferredGap?: string;
   entitlement?: number;
   charity?: number;
   reliefIncluded?: boolean;
@@ -76,6 +77,16 @@ for (const [program, examples] of Object.entries(golden)) {
       assert.ok(example.credit !== undefined);
       near(line.amount, example.credit);
       near(value.netIncomeTax, (example.tax ?? 1000) - example.credit);
+      if (example.deferredGap) {
+        const claim = line.deferredPropertyBill;
+        assert.equal(claim?.fiscalYear, 2028);
+        assert.equal(claim.entitlement.status, "incomplete");
+        assert.deepEqual(
+          claim.entitlement.gaps.map(gap => gap.path),
+          [example.deferredGap],
+        );
+        assert.equal(value.returnLines[`credit:${program}:entitlement`], undefined);
+      }
       if (example.entitlement !== undefined)
         assert.equal(value.returnLines[`credit:${program}:entitlement`], example.entitlement);
     });
@@ -124,8 +135,8 @@ test("owner relief distinguishes a missing bill, a zero bill, and income above t
   // The known zero bill settles the claim even without the federal FICA parameters.
   assert.equal(complete(createStateCreditCalculator()(value)).refundableCredits[0].amount, 0);
   value.jurisdictionInputs.annualOwnerTax = { status: "missing", unit: "USD/year", reason: "Bill unavailable" };
-  const below = calculate(value);
-  assert.ok(below.status === "incomplete");
+  const below = complete(calculate(value)).refundableCredits[0].deferredPropertyBill?.entitlement;
+  assert.equal(below?.status, "incomplete");
   assert.equal(below.gaps[0].path, "jurisdictionInputs.annualOwnerTax");
   const above = input({ id: "owner", income: 118139, reliefIncluded: false }, ["vt-owner-property-credit"]);
   above.jurisdictionInputs.annualOwnerTax = value.jurisdictionInputs.annualOwnerTax;

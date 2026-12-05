@@ -59,11 +59,11 @@
         "federal": "itemized-income-tax",
         "state": "no-deduction"
       },
-      "payment": 4430.993,
-      "federalTaxable": 71158.71094926099,
+      "payment": 4429.56,
+      "federalTaxable": 72660.14394926099,
       "stateTaxable": [93590],
-      "score": 12706.433,
-      "netYearlyTax": 28936.07671023432,
+      "score": 13035,
+      "netYearlyTax": 29264.64371023432,
       "lines": {
         "county-income": 0,
         "city-income": 0,
@@ -78,8 +78,8 @@
         "nj-family-leave": 232.3,
         "nj-unemployment": 171.36,
         "nj-workforce": 19.04,
-        "federal-income": 10371,
-        "state-income": 2335.433000000001
+        "federal-income": 10701,
+        "state-income": 2334
       }
     },
     "tx-renting-family": {
@@ -87,11 +87,11 @@
         "federal": "standard",
         "state": "no-deduction"
       },
-      "payment": 2210.76,
+      "payment": 2210,
       "federalTaxable": 62800,
       "stateTaxable": [90240],
-      "score": 6603.76,
-      "netYearlyTax": 15845.960000000003,
+      "score": 6603,
+      "netYearlyTax": 15845.2,
       "lines": {
         "county-income": 0,
         "city-income": 0,
@@ -107,7 +107,7 @@
         "nj-unemployment": 324.36,
         "nj-workforce": 36.04,
         "federal-income": 4843,
-        "state-income": 1760.7600000000002
+        "state-income": 1760
       }
     }
   },

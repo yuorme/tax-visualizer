@@ -267,6 +267,10 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     }),
     ...(overrides?.mnHomesteadRefundReceived && { mnHomesteadRefundReceived: overrides.mnHomesteadRefundReceived }),
     ...(overrides?.nhHomesteadRelief && { nhHomesteadRelief: overrides.nhHomesteadRelief }),
+    ...(overrides?.vtHomestead && { vtHomestead: overrides.vtHomestead }),
+    ...(overrides?.vtAnnualUnitNetRent !== undefined && {
+      vtAnnualUnitNetRent: overrides.vtAnnualUnitNetRent,
+    }),
     combinedSalesPercent: resolveInput(data.sales.combinedRate, overrides?.combinedSalesPercent),
     countyEffectivePercentOfGross: component("countyEffectivePercentOfGross"),
     cityEffectivePercentOfGross: component("cityEffectivePercentOfGross"),

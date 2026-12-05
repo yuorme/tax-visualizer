@@ -7,7 +7,7 @@ import type { StateBaseInput } from "../../src/us/contracts/stages.ts";
 import type { Covered } from "../../src/us/contracts/values.ts";
 import type { JurisdictionData } from "../../src/us/data/schema.ts";
 import { calculateFederalProvisional } from "../../src/us/engine/federal/index.ts";
-import { calculateHousehold } from "../../src/us/engine/household.ts";
+import { calculateHousehold, type HouseholdJurisdictionResult } from "../../src/us/engine/household.ts";
 import { stateBaseCandidates } from "../../src/us/engine/state/base/index.ts";
 import references from "./p4-mw/reference-values.json" with { type: "json" };
 import { child, household, year } from "./p414-midwest/production.ts";
@@ -30,11 +30,10 @@ const upperTax = 6818;
 const precision = 1e-8;
 
 // Engine minus published method, one value on each side of the federal edge.
-// NJ and RI table approximations are documented in docs/verification/2026/us/p414-northeast.md.
+// The RI table approximation is documented in docs/verification/2026/us/p414-northeast.md.
 const paymentGaps: Partial<
   Record<JurisdictionData["jurisdiction"], { payment: [number, number]; federalTax: [number, number] }>
 > = {
-  "US-NJ": { payment: [-0.5219, -0.5219], federalTax: [0, 0] }, // NJ-1040 table row $77,000–$77,049.
   "US-RI": { payment: [-0.3875, -0.3875], federalTax: [0, 0] }, // Draft RI-1040 table row $63,550–$63,599.
 };
 
@@ -279,6 +278,67 @@ test("VT joint itemizer uses the worksheet above $75,000 of Vermont taxable inco
   assertReturn(lower, owner, 10241);
 });
 
+test("VT homestead credit on the following bill preserves both current-year Schedule A payments", () => {
+  const scenario = household("US-VT", {
+    tenure: "owner",
+    wages: [100000],
+    entries: { annualMortgageInterest: 20000 },
+    overrides: {
+      annualPropertyBill: 7500,
+      propertyReliefAlreadyIncluded: false,
+      vtHomestead: {
+        listedHousesiteValue: 250000,
+        commonLevelOfAppraisal: 1,
+        educationRatePercent: 2,
+        municipalRatePercent: 1,
+        incomeSpendingAdjustment: 1.25,
+      },
+    },
+  });
+  const overrides = scenario.homeOverrides;
+  assert.ok(overrides);
+  for (const [paid, allowedSalt, taxable, vtHomestead] of [
+    [7500, 11576, 68424, overrides.vtHomestead],
+    [5309, 9385, 70615, overrides.vtHomestead],
+    [5309, 9385, 70615, undefined],
+    [5309, 9385, 70615, { listedHousesiteValue: 250000 }],
+  ] as const) {
+    const homeOverrides: typeof scenario.homeOverrides = {
+      ...overrides,
+      vtHomestead,
+      annualPropertyBill: paid,
+      propertyReliefAlreadyIncluded: paid === 5309,
+    };
+    const bar: HouseholdJurisdictionResult = calculateHousehold(
+      { ...scenario, homeOverrides },
+      { ...year, jurisdictions: [jurisdiction("US-VT")] },
+    ).results[0];
+    const income = complete(bar.incomeTax);
+    const claim = income.stateTaxes[0].returnLines;
+    assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 4076);
+    assert.equal(income.federal.allowedSalt, allowedSalt);
+    assert.equal(income.federal.taxableIncome, taxable);
+    assert.equal(bar.tax.lines.find(line => line.id === "state-income")?.amount, 4076);
+    assert.equal(bar.tax.lines.find(line => line.id === "property")?.amount, paid);
+    const credit = income.stateTaxes[0].refundableCredits.find(c => c.programId === "vt-owner-property-credit");
+    const bill = credit?.deferredPropertyBill;
+    assert.equal(bill?.fiscalYear, 2028);
+    if (vtHomestead && "educationRatePercent" in vtHomestead) {
+      assert.deepEqual(bill.entitlement, { status: "complete", value: 2191.25 });
+      assert.equal(claim["credit:vt-owner-property-credit:entitlement"], 2191.25);
+    } else {
+      assert.equal(bill.entitlement.status, "incomplete");
+      assert.deepEqual(
+        bill.entitlement.gaps.map(g => g.path),
+        ["vt-owner-property-credit"],
+      );
+      assert.equal(claim["credit:vt-owner-property-credit:entitlement"], undefined);
+    }
+    assert.equal(claim["credit:vt-owner-property-credit:propertyBillFiscalYear"], 2028);
+    assert.equal(claim["credit:vt-owner-property-credit:applied"], 0);
+  }
+});
+
 test("WI rounds the Form 1 worksheet before the payment reaches the $75,000 federal row", () => {
   const column = jurisdiction("US-WI");
   const owner = { wages: [104515], property: 2000 };
@@ -322,6 +382,15 @@ test("UT rounds the TC-40 line 17 credit phase-out before passing the payment to
   const owner = { wages: [80019], property: 2000 };
   const result = priceOwner(jurisdiction("US-UT"), 19980, owner);
   assert.equal(result.expectedPayment, 3039);
+  assert.equal(result.publishedFederalTaxable, edge);
+  assertReturn(result, owner, upperTax);
+});
+
+test("NJ's $2,780 resident table payment keeps federal taxable income on the $55,000 row", () => {
+  const owner = { wages: [80034], property: 2000 };
+  const result = priceOwner(jurisdiction("US-NJ"), 20254, owner);
+  assert.equal(result.stateTaxable, 77034);
+  assert.equal(result.expectedPayment, 2780);
   assert.equal(result.publishedFederalTaxable, edge);
   assertReturn(result, owner, upperTax);
 });
