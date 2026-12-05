@@ -1,0 +1,54 @@
+{
+  "IL": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "no-deduction"
+      },
+      "payment": 4451.2125,
+      "federalTaxable": 70469.01477578057,
+      "stateTaxable": [97075],
+      "score": 14668.2125,
+      "netYearlyTax": 31420.583171129605,
+      "lines": {
+        "federal-income": 10217,
+        "state-income": 4451.2125,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 168.01679317644349,
+        "sales": 1792.0,
+        "property": 7079.772724219426,
+        "county-income": 0,
+        "city-income": 0,
+        "il-other-worker-payroll": 0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 4268.1375,
+      "federalTaxable": 62800,
+      "stateTaxable": [86225],
+      "score": 9111.1375,
+      "netYearlyTax": 17836.3375,
+      "lines": {
+        "federal-income": 4843,
+        "state-income": 4268.1375,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "sales": 1075.2,
+        "property": 0,
+        "county-income": 0,
+        "city-income": 0,
+        "il-other-worker-payroll": 0
+      }
+    }
+  }
+}

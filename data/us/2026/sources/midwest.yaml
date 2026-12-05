@@ -1,0 +1,183 @@
+p4-mw-il-base:
+  label: Additions/Subtractions
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/individuals/credits/additionssubtractions.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-exemption:
+  label: What is the Illinois personal exemption allowance?
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/questionsandanswers/answer.851.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-withholding:
+  label: 2026 IL-700-T Illinois Withholding Tax Tables
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/forms/withholding/currentyear/il-700-t-withholding-guide-tables.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-eitc:
+  label: Pub-132, Illinois Earned Income Tax Credit (EITC) Information for tax year 2025
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/research/publications/pubs/illinois-earned-income-tax-credit-information.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-eitc-2026:
+  label: Schedule IL-E/EITC Instructions
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/content/dam/soi/en/web/tax/taxprofessionals/draft-forms/documents/iit-draft-forms/2026-iit-vendor-forms-and-instructions/2026-sch-il-e-eitc-instr-vendor.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-il-property:
+  label: Pub-108, Illinois Property Tax Credit
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/research/publications/pubs/illinois-property-tax-credit.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-local:
+  label: Illinois Tax Handbook for Legislators, 2026; personal income tax local authority
+  publisher: Illinois General Assembly
+  url: https://cgfa.ilga.gov/commission/lru/TaxHandbook2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-sales:
+  label: Sales and Use Taxes
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/research/taxinformation/sales.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-gas:
+  label: Motor Fuel Tax Rates and Fees
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/research/taxrates/motorfuel.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-eia-2026-1:
+  label: eia-2026-1
+  publisher: U.S. Energy Information Administration
+  url: https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-eia-2026-2:
+  label: eia-2026-2
+  publisher: U.S. Energy Information Administration
+  url: https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ui-2026:
+  label: "1"
+  publisher: U.S. Department of Labor
+  url: https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-leave-inventory:
+  label: Paid Family and Medical Leave in the United States
+  publisher: Congressional Research Service
+  url: https://www.congress.gov/crs_external_products/R/PDF/R44835/R44835.28.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-irs-2025:
+  label: Instructions for Schedule A (Form 1040) (2025)
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040sca
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-acs-housing-2025:
+  label: ACS 2025 one-year housing; four tables
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-fhwa-vm2-2024:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-fhwa-vm4-2024:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-fhwa-drivers-2024:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-sales-2026:
+  label: State and Local Sales Tax Rates, 2026
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/sales-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ui-financing:
+  label: Financing of UI Benefit and Administrative Taxes
+  publisher: U.S. Department of Labor
+  url: https://oui.doleta.gov/unemploy/pdf/financing.html
+  vintage: undated
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-il-education:
+  label: Pub-112, Education Expense Credit General Rules and Requirements for Schools, Home Schools, Parents,
+    and Guardians
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/research/publications/pubs/education-expense-credit-general-rules.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-il-volunteer:
+  label: Volunteer Emergency Worker Credit
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/individuals/credits/volunteer-emergency-worker-credit.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-instructions:
+  label: 2025 IL-1040 Form Instructions
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/forms/incometax/currentyear/individual/il-1040-instr.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-credits:
+  label: Credits - Illinois Individual Income Taxes
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/individuals/credits.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-mw-il-child-credit:
+  label: "Illinois Child Tax Credit: nondependent qualifying children"
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/individuals/credits/childtaxcredit.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-mw-child-birth:
+  label: IRS Publication 501, qualifying-child residence in the birth year
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-pdf/p501.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
