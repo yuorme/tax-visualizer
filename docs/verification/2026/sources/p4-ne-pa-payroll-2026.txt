@@ -1,0 +1,213 @@
+Title: CONTRIBUTION RATE CHART
+URL: https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc-tax-rates/uc-749%20rev%2009-25.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 8f13848f63c6ab76eb0c1a4b40e3e2958288e8dc334c29b488a9c2eee0f47640
+Publication date modified: 2025-09-22
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+CONTRIBUTION RATE CHART
+(For rates prior to 2019, see prior revisions)
+UC-749 REV 09-25 (Page 1)
+CALENDAR YEARS 2019 2020 2021 2022 2023 2024 2025 2026
+Employee Withholding on Gross Wages [A] .0006 .0006 .0006 .0006 .0007 .0007 .0007 .0007
+Taxable Wage Base $10,000 $10,000 $10,000 $10,000 $10,000 $10,000 $10,000 $10,000
+ASSIGNED RATES
+1. Standard [B] .072916*
+.112968*
+.061916*
+.101968*
+.061916*
+.101968*
+.061916*
+.101968*
+.064968*
+.106464*
+.064968*
+.106464*
+.064968*
+.106464*
+.064968*
+.106464*
+2. Newly Liable Non Construction [C] .036890 .036890 .036890 .036890 .038220 .038220 .038220 .038220
+3. Newly Liable Construction [C] .102238 .102238 .102238 .102238 .105924 .105924 .105924 .105924
+4. Debit Reserve Election [D] .110333* .099333* .099333* .099333* .103734* .103734* .103734* .103734*
+EXPERIENCE RATES
+5. Reserve Ratio [E] minimum
+[E] maximum
+.000
+.032
+.000
+.032
+.000
+.032
+.000
+.032
+.000
+.032
+.000
+.032
+.000
+.032
+.000
+.032
+6. Benefit Ratio [F] minimum
+[F] maximum
+.000
+.050
+.000
+.050
+.000
+.050
+.000
+.050
+.000
+.050
+.000
+.050
+.000
+.050
+.000
+.050
+7. State Adjustment Factor [G] .0075 .0075 .0075 .0075 .0075 .0075 .0075 .0075
+8. Basic Rate [H] minimum
+[H] maximum
+.0075
+.0895
+.0075
+.0895
+.0075
+.0895
+.0075
+.0895
+.0075
+.0895
+.0075
+.0895
+.0075
+.0895
+.0075
+.0895
+9. Increase for UC Delinquency [I] .030 .030 .030 .030 .030 .030 .030 .030
+10. Surcharge [J] .054 .054 .054 .054 .092 .092 .092 .092
+11. Surcharge Adjustment [K] Calculation Calculation Calculation Calculation Calculation Calculation Calculation Calculation
+12. Additional Contributions [L] .0050 .0050 .0050 .0050 .0060 .0060 .0060 .0060
+13. Reserve Account Tax Rate [M] minimum
+[M] maximum
+.012905
+.099333
+.012905
+.099333
+.012905
+.099333
+.012905
+.099333
+.014190
+.103734
+.014190
+.103734
+.014190
+.103734
+.014190
+.103734
+14. Interest Factor [N] .0110 .0000 .0000 .0000 .0000 .0000 .0000 .0000
+15. Total Rate [O] minimum
+[O] maximum
+.023905*
+.110333*
+.012905*
+.099333*
+.012905*
+.099333*
+.012905*
+.099333*
+.014190*
+.103734*
+.014190*
+.103734*
+.014190*
+.103734*
+.014190*
+.103734*
+*Total Rate includes “Surcharge Adjustment” line 11, “Additional Contributions” line 12, and “Interest Factor” line 14, applicable for calendar year.
+A. No cap on gross wages for employee withholding.
+B. The lower value is assigned if the Reserve Account Balance is zero or positive; the higher value is assigned if the Reserve Account Balance is negative. [Not groupable and/or missing prior fiscal year]
+C. Newly liable rates are not subject to Additional Contributions and Interest Factor, unless the employer is also subject to the .030 Increase for UC Delinquency. [Construction/Non- Construction]
+D. Maximum experience-based rate is assigned for three years from the date of election. [Negative Reserve Account Balance Election]
+E. The Reserve Ratio is determined by applying the employer percentage to the applicable Group Number on the table on page 2 of Form UC-748, Contribution Rates. (The employer percentage is determined by dividing the Lifetime Re
+serve Account Balance by the Average Annual Taxable Payroll.)
+F. The Benefit Ratio is determined by dividing the Average Annual Benefits by the Average Annual Taxable Payroll, with fractional parts rounded to the nearest tenth (e.g., .0228 becomes .023). Maximum by Law is .050 for rate purposes.
+G. State Adjustment Factor (SAF) is determined annually by Law.
+H. There is no cap on the Basic Rate, only on the individual factors (lines 5, 6, and 7).
+I. .030 is added to the Basic Rate before the Surcharge Adjustment is calculated. See reverse for Total Delinquent Rate. [Registration; Report and/or Money Delinquent in prior fiscal years – excludes Legal Fees and Civil Penalty]
+J. Surcharge is determined annually by a formula in the Law and is the same for all employers.
+K. The Surcharge Adjustment is the Basic Rate (line 8) plus the Increase for UC Delinquency (line 9), if applicable, multiplied by the applicable Surcharge (line 10). See reverse for Total Delinquent and Non-Delinquent Rates.
+L. Additional Contributions are determined annually by Law.
+M. The Reserve Account Tax Rate is the sum of the Basic Rate (line 8), plus the Increase for UC Delinquency (line 9), plus the Surcharge Adjustment (line 11), plus the Additional Contributions (line 12). Contributions paid at this rate are
+credited to an employer’s Reserve Account. This rate is used for federal certification purposes.
+N. Contributions attributable to the Interest Factor percentage are not included in the Reserve Account Balance or for federal certification purposes.
+O. The Total Rate is the sum of the Reserve Account Tax Rate (line 13) plus the Interest Factor, when applicable (line 14).
+
+--- PDF page 2 of 2 ---
+
+UC-749 REV 09-25 (Page 2)
+CONTRIBUTION RATE TABLE EFFECTIVE FOR CALENDAR YEAR 2026
+The Trigger Percentage as of July 1, 2025 calculated to 119%, resulting in the following solvency measures for calendar year 2026:
+9.20% Surcharge Adjustment
+0.60% Additional Contributions
+0.00% Interest Factor
+Non-Delinquent Rate Delinquent Rate Non-Delinquent Rate Delinquent Rate
+Basic Total Basic Total Basic Total Basic Total
+0.75% 0.014190 3.75% 0.046950 4.95% 0.060054 7.95% 0.092814
+0.85% 0.015282 3.85% 0.048042 5.05% 0.061146 8.05% 0.093906
+0.95% 0.016374 3.95% 0.049134 5.15% 0.062238 8.15% 0.094998
+1.05% 0.017466 4.05% 0.050226 5.25% 0.063330 8.25% 0.096090
+1.15% 0.018558 4.15% 0.051318 5.35% 0.064422 8.35% 0.097182
+1.25% 0.019650 4.25% 0.052410 5.45% 0.065514 8.45% 0.098274
+1.35% 0.020742 4.35% 0.053502 5.55% 0.066606 8.55% 0.099366
+1.45% 0.021834 4.45% 0.054594 5.65% 0.067698 8.65% 0.100458
+1.55% 0.022926 4.55% 0.055686 5.75% 0.068790 8.75% 0.101550
+1.65% 0.024018 4.65% 0.056778 5.85% 0.069882 8.85% 0.102642
+1.75% 0.025110 4.75% 0.057870 5.95% 0.070974 8.95% 0.103734
+1.85% 0.026202 4.85% 0.058962 6.05% 0.072066 9.05% 0.104826
+1.95% 0.027294 4.95% 0.060054 6.15% 0.073158 9.15% 0.105918
+2.05% 0.028386 5.05% 0.061146 6.25% 0.074250 9.25% 0.107010
+2.15% 0.029478 5.15% 0.062238 6.35% 0.075342 9.35% 0.108102
+2.25% 0.030570 5.25% 0.063330 6.45% 0.076434 9.45% 0.109194
+2.35% 0.031662 5.35% 0.064422 6.55% 0.077526 9.55% 0.110286
+2.45% 0.032754 5.45% 0.065514 6.65% 0.078618 9.65% 0.111378
+2.55% 0.033846 5.55% 0.066606 6.75% 0.079710 9.75% 0.112470
+2.65% 0.034938 5.65% 0.067698 6.85% 0.080802 9.85% 0.113562
+2.75% 0.036030 5.75% 0.068790 6.95% 0.081894 9.95% 0.114654
+2.85% 0.037122 5.85% 0.069882 7.05% 0.082986 10.05% 0.115746
+2.95% 0.038214 5.95% 0.070974 7.15% 0.084078 10.15% 0.116838
+3.05% 0.039306 6.05% 0.072066 7.25% 0.085170 10.25% 0.117930
+3.15% 0.040398 6.15% 0.073158 7.35% 0.086262 10.35% 0.119022
+3.25% 0.041490 6.25% 0.074250 7.45% 0.087354 10.45% 0.120114
+3.35% 0.042582 6.35% 0.075342 7.55% 0.088446 10.55% 0.121206
+3.45% 0.043674 6.45% 0.076434 7.65% 0.089538 10.65% 0.122298
+3.55% 0.044766 6.55% 0.077526 7.75% 0.090630 10.75% 0.123390
+3.65% 0.045858 6.65% 0.078618 7.85% 0.091722 10.85% 0.124482
+3.75% 0.046950 6.75% 0.079710 7.95% 0.092814 10.95% 0.125574
+3.85% 0.048042 6.85% 0.080802 8.05% 0.093906 11.05% 0.126666
+3.95% 0.049134 6.95% 0.081894 8.15% 0.094998 11.15% 0.127758
+4.05% 0.050226 7.05% 0.082986 8.25% 0.096090 11.25% 0.128850
+4.15% 0.051318 7.15% 0.084078 8.35% 0.097182 11.35% 0.129942
+4.25% 0.052410 7.25% 0.085170 8.45% 0.098274 11.45% 0.131034
+4.35% 0.053502 7.35% 0.086262 8.55% 0.099366 11.55% 0.132126
+4.45% 0.054594 7.45% 0.087354 8.65% 0.100458 11.65% 0.133218
+4.55% 0.055686 7.55% 0.088446 8.75% 0.101550 11.75% 0.134310
+4.65% 0.056778 7.65% 0.089538 8.85% 0.102642 11.85% 0.135402
+4.75% 0.057870 7.75% 0.090630 8.95% 0.103734* 11.95% 0.136494
+4.85% 0.058962 7.85% 0.091722 3.5% 0.038220 a 6.5% 0.076980
+9.7% 0.105924 a 12.7% 0.144684
+5.4% 0.064968 b 8.4% 0.097728
+9.2% 0.106464 b 12.2% 0.139224
+* Maximum computed rate, per Section 301.1 of the PA UC Law
+a New employer rates (non-construction and construction) are not subject to Additional Contributions or Interest Factor, per Sections 301.2 and 301.6 of the
+PA UC Law, unless the employer is also subject to an increase for UC delinquency, in which case Additional Contributions and Interest Factor do apply,
+per Section 301(a)(2) and (2.1).
+b Low and High Standard Rate.

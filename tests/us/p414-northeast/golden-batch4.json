@@ -1,0 +1,38 @@
+{
+  "PA": {
+    "missingLines": ["city-income", "county-income", "income-election"],
+    "localIncomeIssue": 421,
+    "households": {
+      "ny-owner": {
+        "knownTaxSubtotal": 13724.477824665095,
+        "lines": {
+          "sales": 1268,
+          "property": 4473.549185922102,
+          "federal-gasoline": 62.581153733736,
+          "state-gasoline": 199.647485009256,
+          "federal-social-security": 6200,
+          "federal-medicare": 1450,
+          "federal-additional-medicare": 0,
+          "pa-employee-unemployment": 70.7
+        }
+      },
+      "tx-renting-family": {
+        "knownTaxSubtotal": 8483.6,
+        "lines": {
+          "sales": 760.8,
+          "property": 0,
+          "federal-gasoline": 0,
+          "state-gasoline": 0,
+          "federal-social-security": 6200,
+          "federal-medicare": 1450,
+          "federal-additional-medicare": 0,
+          "pa-employee-unemployment": 72.8
+        }
+      }
+    },
+    "rowEdge": [
+      { "mortgageInterest": 35775, "federalTaxable": 54999, "federalTax": 6807, "netYearlyTax": 23586.115 },
+      { "mortgageInterest": 35774, "federalTaxable": 55000, "federalTax": 6818, "netYearlyTax": 23597.115 }
+    ]
+  }
+}

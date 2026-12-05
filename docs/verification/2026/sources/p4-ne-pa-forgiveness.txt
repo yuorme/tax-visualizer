@@ -1,0 +1,218 @@
+Title: Tax Forgiveness
+URL: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/tax-forgiveness
+Fetched: 2026-12-02
+SHA-256 of the original: 7bca14fb3d3a325bd2709d9b08d5a07e91a2124b243b899641787a1a7944f8cc
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Personal Income Tax
+
+# Tax Forgiveness
+
+Depending on your income and family size, you may qualify for a refund or reduction of your Pennsylvania income tax liability with the state’s Tax Forgiveness program.
+
+Retired persons and individuals that have low income and did not have PA tax withheld may have their PA tax liabilities forgiven.
+
+For example, a family of four (couple with two dependent children) can earn up to $34,250 and qualify for Tax Forgiveness. And a single-parent, two-child family with income of up to $27,750 can also qualify for Tax Forgiveness.
+
+Nearly one in five households qualify for Tax Forgiveness. See if you qualify for all or part of Tax Forgiveness when you file your state income tax return. Simply file your state income tax return and include PA Schedule SP.
+
+For more information, see the department’s brochure on the Tax Forgiveness program.
+
+Taxpayers who qualify for PA’s Tax Forgiveness program may also qualify for the federal Earned Income Tax Credit program. For more information, visit the Internal Revenue Service’s Web site at www.irs.gov or call the IRS toll-free, 1-800-829-1040.
+
+Philadelphia residents who qualify for PA’s Tax Forgiveness program can get a partial refund of city wage tax withheld by their employer. Visit the City of Philadelphia Department of Revenue website for more information.
+
+Use this calculator to estimate the amount of Pennsylvania personal income tax you may have forgiven under PA Schedule SP. Enter your filing status, number of dependents, and eligibility income below.
+
+Tax Forgiveness is determined based on marital status, family size and eligibility income.
+
+To receive Tax Forgiveness, you must file a PA income tax return and complete PA Schedule SP. PA Schedule SP Eligibiliy Income Tables and step-by-step Instructions for a PA Schedule SP are below.
+
+- Download PA Schedule SP
+
+If you need additional assistance, call or visit the Revenue District Office nearest you.
+
+Are you ready to begin?
+
+If you are filing a paper return, make sure that you have completed Lines 1 through 18 of your PA-40, PA Personal Income Tax Return, before completing PA Schedule SP.
+
+Begin completing Schedule SP by entering your name and your spouse’s name, marital status and Social Security number(s). If you are single, leave the space for spouse blank. You must also answer the eligibility questions at the top of the schedule.
+
+If you are a student and may be claimed as a dependent on another person's (parent, grandparent, guardian, etc.) federal tax return, check "Yes" for Question 1. Ask the person who may claim you if he/she is eligible for PA Tax Forgiveness. If so, check "Yes" for Question 2 and complete Line 1b or 3c in Part A. If you check "No" to Question 2, stop - you are not eligible for Tax Forgiveness. If you check "No" to Question 1, you may still be eligible for Tax Forgiveness. Please continue to determine if you are eligible.
+
+PA Schedule SP is divided into four parts -- A, B, C and D.
+
+#### Part A
+
+Indicating your filing status:
+
+- If you are unmarried, fill in the appropriate ovals.
+
+- Most people select the first "Single" oval. Fill in this oval if you are unmarried, widowed or divorced.
+- Fill in the second "Single" oval if you may be claimed as a dependent on someone else’s federal return and that person qualifies for Tax Forgiveness. Also include the Social Security number and name of the person on whose tax return you are a claimed as a dependent.
+
+- Fill in the "Separated" oval if you are legally separated or legally married but have lived apart for the last six months or more of the taxable year.
+- If married, fill in the appropriate ovals.
+
+- The first "Married" oval is for people who are married and file a joint return.
+- The second oval is for married couples who file separate returns.
+- The third oval is for anyone married and claimed as a dependent on another person's federal return and that person qualifies for Tax Forgiveness. Enter the Social Security number and name of the person on whose return you are claimed.
+- The fourth oval is for anyone separated and living apart from his/her spouse for less than the last six months of the year. Enter the spouse's Social Security number and name at the top of the PA Schedule SP.
+
+- The "Deceased" oval is to be used when the person named on the return has died. The deceased's income must be annualized for the year to determine if he/she qualifies for Tax Forgiveness. To annualize income, calculate the amount of income the person would have received if he/she had lived all year.
+
+- You may base eligibility income on the prior year’s return if the individual was eligible for Tax Forgiveness and would have received approximately the same income during this taxable year.
+
+NOTE: If any one-time transactions occurred, such as the sale of stock or real property, these amounts should not be considered when determining income for the decedent.
+
+- You may calculate eligibility income by dividing the income realized by the decedent in the taxable year by the number of days or months the decedent lived, then multiplying by 365 days or 12 months, respectively.
+- The department will accept a reasonable calculation of the decedent’s annualized income.
+IMPORTANT: Do not include a surviving spouse’s income (including one-half of any joint income received prior to the decedent’s death) in the calculation of the decedent’s income. Similarly, surviving spouses should not include any income from the decedent (including income included on the estate tax return and the decedent’s half of any joint income received prior to the decedent’s death) in his/her own taxable or eligibility income.
+
+IMPORTANT: Do not include a surviving spouse’s income (including one-half of any joint income received prior to the decedent’s death) in the calculation of the decedent’s income. Similarly, surviving spouses should not include any income from the decedent (including income included on the estate tax return and the decedent’s half of any joint income received prior to the decedent’s death) in his/her own taxable or eligibility income.
+
+Students
+Any full-time student who is a dependent on his/her parents’ federal income tax return cannot claim this credit, regardless of income, unless his/her parents are eligible for Tax Forgiveness. In this case, the student must file his/her own tax return and PA Schedule SP.
+
+#### Part B
+
+Part B is for taxpayers who have dependent children to claim for Tax Forgiveness. If you do not have children, move on to Part C.
+
+To complete Part B, record the name, age, relationship and Social Security number for each dependent child. A dependent child is a child you claim on your federal income tax return in this taxable year. If you have more than four dependents, record the information on another sheet of paper, label the attachment "PA Schedule SP, Additional Dependents" and include the list with your PA Schedule SP.
+
+For these purposes, a dependent is a minor or adult child claimed as a dependent on your federal income tax return.
+
+The Department of Revenue has a two-step test for to determine dependent children:
+
+- Is the individual a child of the claimant?
+For PA income tax purposes, parents' natural children, adopted children and step-children may be claimed as dependents. Grandchildren of grandparents and a foster children of foster parents may also be claimed. Therefore, you may claim any son, daughter, grandchild or foster child as a dependent for PA Schedule SP if you can claim the child as a dependent on your federal income tax return.
+However, for PA purposes an aunt, uncle or unrelated person may not claim a child as a dependent, even if claiming the child as a dependent on a federal income tax return.
+- Can the claimant claim the child as a dependent for federal tax purposes?
+The age, status as a full-time student and gross income of a daughter, son, granddaughter, grandson or foster child are factors only in determining whether the claimant may claim the child as a dependent for federal purposes. For example, parents who may claim a qualifying 30-year-old child for federal purposes may claim that child as a dependent for PA purposes.
+You may not claim a dependent child on PA Schedule SP if:
+
+- The dependent is not your child, as defined above;
+- You cannot claim the child on your federal tax return; or
+- You are unmarried and your former spouse may claim your child as a dependent for federal and PA purposes.
+
+The Department of Revenue may ask to see your federal income tax return if you claim a foster child, adult child or more than four dependents. To avoid delays, include with PA Schedule SP a copy of the first page of your federal return.
+
+The department may also ask first time filers to provide a copy of a Social Security card and birth certificate for each dependent claimed.
+
+Record the number of dependents you claim in Box 2 on the right-hand side of the schedule.
+
+#### Part C
+
+In Part C, add in nontaxable income to determine eligibility income.
+
+Line 1. Record your taxable income from Line 9 of your PA-40 Personal Income Tax return. If filing as married or unmarried, use the column to the left to report income amounts. If filing as separated, use the two columns to the right. You must also obtain and report your spouse's income when filing as separated.
+
+Line 2. Enter nontaxable income, including interest, dividends and gains. Include income you do not report as taxable on your PA return. The most common form of a federal government security is U.S. savings bonds. If you cashed in bonds, the interest is not taxable, but it is to be included in eligibility income.
+
+Also include any nontaxable income you received as a beneficiary of an estate or trust and nontaxable income from investments in direct obligations of the federal government, Pennsylvania and/or its political subdivisions, even if they were purchased through a mutual fund or other regulated investment company.
+
+Line 3. Enter the amount of federally taxable alimony you received.
+
+Line 4. Enter the amount of any insurance or inheritances you received, including proceeds from life or other insurance policies and the value of property or cash inherited.
+
+Line 5. Enter the amount of nontaxable cash or property you received as gifts from others. Also include awards given in recognition of civic and social achievements and winnings from the PA Lottery.
+
+Line 6. This line is for part-year residents or nonresidents claiming Tax Forgiveness. Enter the total of all other income earned, received and realized while residing outside PA. This includes income that would be taxable if earned and received in Pennsylvania and nontaxable income you would report on this schedule if you were a PA resident. If you are a part-year resident or nonresident and you file a paper PA-40 return, also include a copy of Page 1 of your federal tax return. If you file your return through the Fed/State e-file program, you are not required to include a copy of Page 1 of your federal return.
+
+Line 7. Enter nontaxable military income. This is the difference between the total military income you earned and the amount you report on your PA tax return. Do not include combat zone pay or hazardous duty zone pay.
+
+Line 8. Record any nontaxable gain from the sale of your principal residence.
+
+Line 9. Record the total value of any nontaxable scholarships, fellowships and stipends you received, including government educational grants, but not student loans. Include the value of any tuition reductions offered as part of your employer’s benefit plan.
+
+Line 10. If a spouse or former spouse not living in your household pays support to you, include that support in your eligibility income. Also include any payments received from other persons outside your household, including nontaxable cash or property received for personal use. Examples include cash received from a parent to buy clothing and gifts from grown children. Do not include monies paid pursuant to a cost-sharing arrangement. Do not include child support, as child support is considered your child's nontaxable income if he or she files for Tax Forgiveness. Include on Line 10 the following kinds of nontaxable income:
+
+- Support you receive from a spouse or former spouse who does not live in your household;
+- Nontaxable payments to your employer's withholding plan for hospitalization, sickness, disability, death, supplemental unemployment or strike benefits; and
+- Payments received as a foster parent for providing in-home care for foster children.
+
+Line 11. Add Lines 1 through 10 and enter the total on Line 11. If filing as married, add both columns and enter the total in the Joint Income box to the far left. If filing as unmarried, enter the total in the box to the far left.
+
+#### Part D
+
+In Part D, calculate the amount of your Tax Forgiveness.
+
+Line 12. Record the your PA tax liability from Line 12 of your PA-40.
+
+Line 13. Record tax paid to other states or countries. If none, leave blank.
+
+Line 14. Subtract Line 13 from 12. If Line 13 is blank, enter the amount from Line 12.
+
+Line 15. To fill in Line 15, refer to the Eligibility Income Tables or Page 36 of the PA-40 tax booklet. If filing as unmarried, use Table 1. If filing as married, use Table 2.
+
+- Move down the left side of the table until you come to the number of dependent children entered in Part B, Box 2.
+- Then move across the row to find your income category. At the bottom of that column is an the percentage of Tax Forgiveness for which you qualify. Record the decimal in the space provided on Line 15.
+
+Line 16. Multiply Line 14 by Line 15 and record the amount on Line 16. Then enter the amount from Line 16 on Line 21 of your PA-40 tax return.
+
+When you return to the PA-40, record the following information from your PA Schedule SP on your PA-40: your filing status (Part A of PA Schedule SP) on Line 19a, the number of dependents (Part B of PA Schedule SP) on Line 19b and your eligibility income (Part C of PA Schedule SP) on Line 20.
+
+To finish completing your PA-40 return, add the amounts on Lines 13, 18, 21, 22 and 23 and enter the total on Line 24. Next, follow the instructions on you PA-40 to determine if you have an overpayment or owe PA income tax.
+
+Taxpayers may only claim dependents who are minor or adult children claimed as dependents on their federal income tax returns. For PA purposes, qualifying children include parents' natural children, adopted children and step-children. Qualified children also include grandchildren of grandparents and foster children of foster parents. An aunt, uncle or unrelated person may not claim a child as a dependent for PA purposes, even if claiming the child as a dependent on a federal return. Adult children can be claimed as dependents for PA purposes if they meet qualifications for and are claimed as dependents on federal income tax returns.
+
+Generally, if a taxpayer is claimed as a dependent on someone’s federal income tax return, the taxpayer does not qualify for Tax Forgiveness unless the person who claims the taxpayer also qualifies for Tax Forgiveness. For example, say the parents of a student with a part-time job claim the student on their federal return. If the parents qualify for Tax Forgiveness, the student may also claim Tax Forgiveness on his/her state tax return.
+
+Eligibility income for Tax Forgiveness is different from taxable income. Eligibility income is greater because it includes many nontaxable forms of income, such as interest on savings bonds, alimony, the nontaxable gain on the sale of a home, insurance proceeds, inheritances, winnings from the PA Lottery, foster care payments and the value of gifts from people living outside the household.
+
+Taxpayers do not have to include qualified retirement payments, Social Security benefits, unemployment, child support, military combat pay, hazardous duty pay or public assistance in eligibility income.
+
+Pennsylvania taxpayers who qualify for 100 percent Tax Forgiveness can arrange to have their employer discontinue withholding state income tax from their paychecks. To discontinue withholding, taxpayers and their employers must submit the Employee’s Nonwithholding Application, REV-419 [PDF], to the PA Department of Revenue.
+
+To qualify for nonwithholding, employees must have:
+
+- Filed for Tax Forgiveness in the previous tax year.
+- Qualified for a full refund (100%) of state taxes paid.
+- Appear to qualify for a full refund in the current tax year.
+
+Workers filing for nonwithholding must be sure that their annual income does not exceed eligibility income levels. Otherwise, they could owe taxes when they file their return. The loss of a dependent, a raise, overtime pay, alimony, or any other unearned income can affect the yearly taxable income total. As soon as a taxpayer realizes that their income will exceed their eligibility income limit for Tax Forgiveness, they should revoke the nonwithholding arrangement with their employer.
+
+Still, nonwithholding gives employees immediate access to income that would have been inaccessible otherwise. Remember these critical points:
+
+Everyone making more than $33 a year must file a Pennsylvania income tax return. Tax Forgiveness is not automatic.
+
+Workers filing for nonwithholding of PA Personal Income Taxes must be sure that their annual income will not exceed eligibility income levels.
+
+### PA Schedule SP Eligibility Income Tables
+
+If you are filing as Unmarried, use Table 1. If you are filing as Married, use Table 2.
+
+Move down the left-hand side of the table until you come to the number of dependent children you may claim. Then move across the row to find your eligibility income. At the bottom of that column is the percentage of Tax Forgiveness for which you qualify.
+
+ELIGIBILITY INCOME TABLE 1. Unmarried and Deceased Taxpayers If your Eligibility Income from PA Schedule SP, Line 11, does not exceed:
+YOU | $6,500 | $6,750 | $7,000 | $7,250 | $7,500 | $7,750 | $8,000 | $8,250 | $8,500 | $8,750
+DEPENDENT CHILDREN
+1 | $16,000 | $16,250 | $16,500 | $16,750 | $17,000 | $17,250 | $17,500 | $17,750 | $18,000 | $18,250
+2 | $25,500 | $25,750 | $26,000 | $26,250 | $26,500 | $26,750 | $27,000 | $27,250 | $27,500 | $27,750
+3 | $35,000 | $35,250 | $35,500 | $35,750 | $36,000 | $36,250 | $36,500 | $36,750 | $37,000 | $37,250
+4 | $44,500 | $44,750 | $45,000 | $45,250 | $45,500 | $45,750 | $46,000 | $46,250 | $46,500 | $46,750
+5 | $54,000 | $54,250 | $54,500 | $54,750 | $55,000 | $55,250 | $55,500 | $55,750 | $56,000 | $56,250
+6 | $63,500 | $63,750 | $64,000 | $64,250 | $64,500 | $64,750 | $65,000 | $65,250 | $65,500 | $65,750
+7 | $73,000 | $73,250 | $73,500 | $73,750 | $74,000 | $74,250 | $74,500 | $74,750 | $75,000 | $75,250
+8 | $82,500 | $82,750 | $83,000 | $83,250 | $83,500 | $83,750 | $84,000 | $84,250 | $84,500 | $84,750
+9 | $92,000 | $92,250 | $92,500 | $92,750 | $93,000 | $93,250 | $93,500 | $93,750 | $94,000 | $94,250
+Your percentage of Tax Forgiveness and the Decimal Equivalent is:
+| 100% | 90% | 80% | 70% | 60% | 50% | 40% | 30% | 20% | 10%
+| 1.0 | .90 | .80 | .70 | .60 | .50 | .40 | .30 | .20 | .10
+
+ELIGIBILITY INCOME TABLE 2. Married Taxpayers If your Eligibility Income from PA Schedule SP, Line 11, does not exceed:
+YOU & SPOUSE | $13,000 | $13,250 | $13,500 | $13,750 | $14,000 | $14,250 | $14,500 | $14,750 | $15,000 | $15,250
+DEPENDENT CHILDREN
+1 | $22,500 | $22,750 | $23,000 | $23,250 | $23,500 | $23,750 | $24,000 | $24,250 | $24,500 | $24,750
+2 | $32,000 | $32,250 | $32,500 | $32,750 | $33,000 | $33,250 | $33,500 | $33,750 | $34,000 | $34,250
+3 | $41,500 | $41,750 | $42,000 | $42,250 | $42,500 | $42,750 | $43,000 | $43,250 | $43,500 | $43,750
+4 | $51,000 | $51,250 | $51,500 | $51,750 | $52,000 | $52,250 | $52,500 | $52,750 | $53,000 | $53,250
+5 | $60,500 | $60,750 | $61,000 | $61,250 | $61,500 | $61,750 | $62,000 | $62,250 | $62,500 | $62,750
+6 | $70,000 | $70,250 | $70,500 | $70,750 | $71,000 | $71,250 | $71,500 | $71,750 | $72,000 | $72,250
+7 | $79,500 | $79,750 | $80,000 | $80,250 | $80,500 | $80,750 | $81,000 | $81,250 | $81,500 | $81,750
+8 | $89,000 | $89,250 | $89,500 | $89,750 | $90,000 | $90,250 | $90,500 | $90,750 | $91,000 | $91,250
+9 | $98,500 | $98,750 | $99,000 | $99,250 | $99,500 | $99,750 | $100,000 | $100,250 | $100,500 | $100,750
+Your percentage of Tax Forgiveness and the Decimal Equivalent is:
+| 100% | 90% | 80% | 70% | 60% | 50% | 40% | 30% | 20% | 10%
+| 1.0 | .90 | .80 | .70 | .60 | .50 | .40 | .30 | .20 | .10
