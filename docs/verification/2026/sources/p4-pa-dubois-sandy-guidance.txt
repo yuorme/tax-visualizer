@@ -1,0 +1,9 @@
+Title: Keystone Collections Group: DuBois/Sandy consolidation reporting date
+URL: https://keystonecollects.com/faq/dubois-city-and-sandy-township-are-consolidating-how-does-that-affect-local-earned-income-tax-filing/
+Fetched: 2026-12-02
+Extraction: Paraphrased collector guidance retrieved with the web reader. Direct fetch-source returned HTTP 403. This extract establishes the reporting-code transition, not historical Sandy rates.
+================================================================================
+
+Keystone assigns DuBois PSD 170303 to the former Sandy territory beginning January 1, 2026. Employers and residents should use that code for payroll and quarterly reporting, including 2025's fourth-quarter filing.
+
+The collection therefore applies the published DuBois PSD schedule throughout calendar 2026 to both former municipal pieces. It does not infer that the pre-consolidation DuBois and Sandy tax rates or LST amounts were equal. The civil-government consolidation date and the collector's reporting-code effective date are distinct.

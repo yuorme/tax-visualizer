@@ -1,0 +1,14 @@
+Title: DCED real-time register checked December 2, 2026: material numeric/date changes
+URL: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=R;2026
+Fetched: 2026-12-02
+SHA-256 of the original: 7b3aba0be05ad2d35ee0139de23cdb4bfbd44d684ec7284eac55093b9fd06354
+Extraction: xlrd 2.0.2; compare all 2,627 rows against official June register after grouping duplicate PSDs; selected rows preserve every changed numeric rate/fee and future schedule. East Marlborough and Kennett dates are 2027 and are not applied to 2026. Lancaster LST and Philadelphia changes independently checked against their cities.
+================================================================================
+
+Reporting Year,County,Municipality ID,Municipality,School District ID,School District Name,Municipal Nonresident EIT (percent),Municipal Nonresident EIT Effective Date,Municipal Resident EIT (percent),Municipal Resident EIT Effective Date,School District EIT (percent),School District EIT Effective Date,School District PIT (percent),Total Resident Income Tax (percent),Municipal EIT LIE (dollars),School District EIT LIE (dollars),Municipal LST (dollars),Municipal LST Effective Date,School District LST (dollars),School District LST Effective Date,Total LST (dollars),Municipal LST LIE (dollars),School District LST LIE (dollars),PSD Code,Tax Collection District Name
+2026,CHESTER,150425,EAST MARLBOROUGH TWP,154003,KENNETT CONSOLIDATD S D,0.0,,0.0,,0.5,01/01/2027,0.0,0.5,0.0,0.0,52.0,01/01/2010,0.0,,52.0,12000.0,0.0,150501,CHESTER TAX COLLECTION DISTRICT
+2026,CHESTER,150813,KENNETT SQUARE BORO,154003,KENNETT CONSOLIDATD S D,1.0,,0.5,,0.5,01/01/2027,0.0,1.0,0.0,0.0,52.0,01/01/2008,0.0,,52.0,12000.0,0.0,150502,CHESTER TAX COLLECTION DISTRICT
+2026,CHESTER,150845,KENNETT TWP,154003,KENNETT CONSOLIDATD S D,1.0,01/01/1998,0.75,01/01/2016,0.5,01/01/2027,0.0,1.25,0.0,0.0,52.0,01/01/2021,0.0,,52.0,12000.0,0.0,150503,CHESTER TAX COLLECTION DISTRICT
+2026,LANCASTER,360842,LANCASTER CITY,363603,LAMPETER-STRASBG S D,1.0,01/01/2012,1.1,01/01/2025,0.5,,0.0,1.6,0.0,0.0,52.0,,0.0,,52.0,12000.0,0.0,360999,LANCASTER TAX COLLECTION DISTRICT
+2026,CHESTER,151055,NEW GARDEN TWP,154003,KENNETT CONSOLIDATD S D,1.0,,0.625,01/01/2016,0.5,01/01/2027,0.0,1.125,0.0,0.0,52.0,01/01/2019,0.0,,52.0,12000.0,0.0,150504,CHESTER TAX COLLECTION DISTRICT
+2026,PHILADELPHIA,510012,PHILADELPHIA CITY,515001,PHILADELPHIA CITY S D,3.425,07/01/2026,3.735,07/01/2026,0.0,,0.0,3.735,0.0,0.0,0.0,,0.0,,0.0,0.0,0.0,510101,PHILADELPHIA CITY *

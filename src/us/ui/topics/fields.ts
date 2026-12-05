@@ -117,6 +117,7 @@ export function fieldsFor(
       | "combinedSalesPercent"
       | "countyEffectivePercentOfGross"
       | "cityEffectivePercentOfGross"
+      | "paCityIncomeTaxPercentOfGross"
       | "annualPropertyBill",
     label: string,
     resolved?: ResolvedInput,
@@ -135,6 +136,14 @@ export function fieldsFor(
         } else if (s.homeOverrides) {
           delete s.homeOverrides[key];
           if (key === "annualPropertyBill") delete s.homeOverrides.propertyReliefAlreadyIncluded;
+        }
+        // Retyping a city rate can pass through zero. An explicit zero EIT remains valid.
+        if (
+          key === "cityEffectivePercentOfGross" &&
+          s.homeOverrides &&
+          (n === undefined || (n === 0 && s.homeOverrides.paCityIncomeTaxPercentOfGross !== 0))
+        ) {
+          delete s.homeOverrides.paCityIncomeTaxPercentOfGross;
         }
       },
       hint,
@@ -170,6 +179,14 @@ export function fieldsFor(
         inputs?.cityEffectivePercentOfGross,
         localHelp,
       );
+      if (s.home === "US-PA" && s.homeOverrides?.cityEffectivePercentOfGross !== undefined) {
+        scoped(
+          "paCityIncomeTaxPercentOfGross",
+          "City income tax only (% of gross wages)",
+          inputs?.cityEffectivePercentOfGross,
+          "Enter the income-tax portion if the city override includes Local Services Tax. Leave this blank if the entire override is income tax.",
+        );
+      }
     }
     const tier = workers[0]?.healthPremiumTier;
     fields.push({
