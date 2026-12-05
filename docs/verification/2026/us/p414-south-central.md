@@ -627,10 +627,12 @@ caught only by reference assertions. The engine takes the medical floor from fed
 
 - The engine applies the federal SALT phase-down to Mississippi's taxes line. The 2025 instructions print only the
   $40,000 limit and say to enter federal Schedule A amounts. The $600,000 probe follows the federal line.
-- The engine also applies the 2026 federal limit on itemized deductions (IRC §68) to Mississippi Schedule A. The 2025
-  Schedule A adds its lines without a limit, and no 2026 form is published. It changes the result only above the 37%
-  bracket. A single $900,000 owner would itemize $37,838 instead of $40,000, about $86 less tax. No probe pins it;
-  it is an open question for the 2026 Schedule A.
+- Mississippi adopts federal itemized amounts and the federal income-based limit under 35 Miss. Admin. Code
+  III.2.11.100 and .103. Federal §68 was suspended for 2025, so that year's Mississippi Schedule A adds its lines
+  without applying the limit. In 2026, §68 applies when federal taxable income before itemized deductions exceeds
+  the start of the federal 37% bracket for the taxpayer's filing status. For a single owner with $900,000 in income,
+  the deduction falls from $40,000 to $37,838 and Mississippi tax increases by $86. The P6a Mississippi tests cover
+  the reduction. [Mississippi regulation][ms-itemized-reg] · [26 U.S.C. §68][federal-section-68]
 - Combined-return goldens and probes depend on the engine keeping the first lowest-tax split. Every tied split gives
   the same tax, so the probes pin totals only.
 - Separate returns (two returns) are not modelled; they are never cheaper than the best combined split.
@@ -698,6 +700,8 @@ caught only by reference assertions. The engine takes the medical floor from fed
 [ms-faq]: ../sources/p4-sc-ms-faq.txt
 [ms-incentives]: ../sources/p4-sc-ms-incentives-2026.txt
 [ms-gas]: ../sources/p4-sc-ms-gas.txt
+[ms-itemized-reg]: https://www.sos.ms.gov/adminsearch/ACCode/00000158c.pdf#page=20
+[federal-section-68]: https://uscode.house.gov/us/usc/t26/s68/
 [ar-annual]: ../sources/p584-ar-annual-brackets.txt
 [ar-bands]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=33
 [ar-forms]: ../sources/p584-ar-forms.txt
