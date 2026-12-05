@@ -1,0 +1,91 @@
+Title: What is the Illinois personal exemption allowance?
+URL: https://tax.illinois.gov/questionsandanswers/answer.851.html
+Fetched: 2026-12-02
+SHA-256 of the original: b1816d621df4efa98e653ad785834ebcbf2e04311338066184f1c31fa0bc3346
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Illinois.gov]
+
+- Agencies
+- Services
+
+[image: Revenue]
+Employment Sign Up for Updates
+
+When is withholding income tax considered withheld?
+
+Question
+Question
+
+# What is the Illinois personal exemption allowance?
+
+When is withholding income tax considered withheld?
+
+Answer
+Answer
+
+Page Content
+
+The standard personal exemption is calculated using the basic exemption amount of $2,050 plus the cost-of-living adjustment.
+
+- For tax year beginning January 1, 2025, it is $2,850 per exemption. If someone else can claim you as a dependent and your Illinois income is $2,850 or less, your exemption allowance is $2,850. If income is greater than $2,850, your exemption allowance is 0.
+- For tax year beginning January 1, 2026, it is $2,925 per exemption. If someone else can claim you as a dependent and your Illinois base income is $2,925 or less, your exemption allowance is $2,925. If income is greater than $2,925, your exemption allowance is 0.
+- For prior tax years, see Form IL-1040 instructions for that year.
+
+If you (or your spouse if married filing jointly) were 65 or older and/or legally blind, the exemption allowance is an additional $1,000, whichever is applicable. (If you turned 65 at any point during the tax year, you may claim this exemption.) Please see the IL-1040 instructions for additional information.
+
+Note: The Illinois exemption allowance is not allowed if a taxpayer’s federal adjusted gross income (AGI) exceeds $500,000 for returns with a federal filing status of married filing jointly, or $250,000 for all other returns.
+
+#### Other Related Links
+
+When is withholding income tax considered withheld?
+
+Answers others found helpful
+Answers others found helpful
+
+You may access additional information by searching the entire Illinois Department of Revenue website.
+
+If you have additional inquiries, you may submit them on the Questions, Comments, or Requests form.
+
+## Footer
+
+### About IDOR
+
+- Contact Us
+- Employment
+- Press Releases
+- Legal Notices
+- Procurements
+- What We Do
+- Webmaster
+
+### Quick Links
+
+- Taxpayer Answer Center
+- Make a Payment
+- MyTax Illinois
+- MyDec
+- Business Incentives Reporting
+- Lien Registry
+- Tax Rate Database
+
+### Related Sites
+
+- IDOR Tax Archive Library
+- State of Illinois
+- Illinois Business Portal
+- Illinois Liquor Control Commission
+- Illinois Independent Tax Tribunal
+- Federation of Tax Administrators
+- Internal Revenue Service (IRS)
+- Additional Related Sites
+
+- Web Accessibility
+- Missing & Exploited Children
+- Amber Alerts
+- Illinois Privacy Info
+
+- Governor JB Pritzker
+- © 2026
+- State of Illinois

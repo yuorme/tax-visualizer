@@ -1,0 +1,1164 @@
+# Tax year 2026 only. Program params are inputs for P6/P7, not implemented tax formulas.
+jurisdiction: US-IL
+name: Illinois
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: il-base
+        program: agi-less-personal-exemptions
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-il-base
+            - p4-mw-il-exemption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          starting-point: federal-adjusted-gross-income
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          itemized-allowed: false
+          personal-exemption:
+            status: available
+            value: 2925
+            unit: USD/year
+            evidence: *a1
+          dependent-exemption:
+            status: available
+            value: 2925
+            unit: USD/year
+            evidence: *a1
+          exemption-disallow-above:
+            fields:
+              single:
+                status: available
+                value: 250000
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 250000
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 500000
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 250000
+                unit: USD/year
+                evidence: *a1
+          exemption-rule: Zero entire allowance when federal AGI exceeds threshold; otherwise taxpayer, spouse on joint
+            return, and eligible dependents.
+  schedule:
+    status: available
+    programs:
+      - id: il-schedule
+        program: us-marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-mw-il-withholding
+            - p4-mw-il-schedule-2026
+          vintage: "2026"
+          basis: published
+          estimated: true
+          derivation: Final 2026 rate from IL-700-T. The 2026 IL-1040 vendor draft rounds return lines to whole dollars.
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: &a2
+                    sources:
+                      - p4-mw-il-withholding
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0495
+                  unit: fraction
+                  evidence: *a2
+  credits:
+    status: available
+    programs:
+      - id: il-eitc
+        program: federal-eitc-match-expanded
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-mw-il-eitc
+            - p4-mw-il-eitc-2026
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: 20% match and age expansion from final 2025 guidance and tentative final 2026 instructions.
+        params:
+          federal-match:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence:
+              sources:
+                - p4-mw-il-eitc
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Statutory 20% federal EITC match carried to 2026; latest final general publication is 2025.
+          refundable: true
+          childless-minimum-age:
+            status: available
+            value: 18
+            unit: years
+            evidence:
+              sources:
+                - p4-mw-il-eitc-2026
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: 2026 tentative final vendor instructions; eligible childless filers at least 18, no upper age
+                restriction.
+          eligibility: Federal rules with Illinois age/ITIN expansion. Common case assumes valid qualifying
+            identification, US residence, and no IRS credit disallowance.
+      - id: il-child-credit
+        program: state-eitc-match-with-young-child
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-mw-il-eitc
+            - p4-mw-il-eitc-2026
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: 2026 tentative final instructions plus final 2025 percentage carried forward.
+        params:
+          state-eitc-match:
+            status: available
+            value: 0.4
+            unit: fraction
+            evidence:
+              sources:
+                - p4-mw-il-eitc
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: 40% Illinois EITC match carried forward; 2026 draft confirms continuing child-credit eligibility.
+          child-age-exclusive:
+            status: available
+            value: 12
+            unit: years
+            evidence:
+              sources:
+                - p4-mw-il-eitc-2026
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: 2026 tentative final instructions specify a qualifying child under 12.
+          refundable: true
+          per-child: false
+          eligibility: At least one qualifying child under the age limit; one credit per return, not per child.
+      - id: il-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a3
+          sources:
+            - p4-mw-il-instructions
+            - p4-mw-il-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a3
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+      - id: il-education-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-r1-il-education
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a4
+          expense-floor:
+            status: available
+            value: 250
+            unit: USD/year
+            evidence: *a4
+          maximum:
+            status: available
+            value: 750
+            unit: USD/year
+            evidence: *a4
+          eligibility: "Qualified Illinois K-12 dependent education expenses above floor. Apply statutory federal-AGI
+            exclusion: $250,000 nonjoint/$500,000 joint; full-time pupil under age 21. Exclude reimbursed
+            expenses."
+      - id: il-volunteer-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-r1-il-volunteer
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a5
+          annual-certificates:
+            status: available
+            value: 10000
+            unit: count
+            evidence: *a5
+          eligibility: Certified volunteer emergency worker; first approved certificates, earned through required
+            service; nonrefundable; applies through tax year 2027.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: il-federal-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-mw-il-base
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a6
+employeePayroll:
+  status: available
+  programs:
+    - id: il-other-worker-payroll
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a7
+        sources:
+          - p4-mw-ui-financing
+          - p4-mw-ui-2026
+          - p4-mw-leave-inventory
+        vintage: 2025; 2026
+        basis: carry-forward
+        estimated: true
+        derivation: DOL financing chapter employee-UI inventory, January 2026 employer tables and CRS mandatory
+          PFML/TDI inventory identify no Midwest worker-paid program except Minnesota PFML. Carry forward the
+          2025 leave inventory for 2026; excludes employer UI, voluntary insurance and paid-time-off benefits.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a7
+housingCredits:
+  status: available
+  programs:
+    - id: il-property-credit
+      program: property-tax-fraction-nonrefundable
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a8
+        sources:
+          - p4-mw-il-property
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        rate:
+          status: available
+          value: 0.05
+          unit: fraction
+          evidence: *a8
+        refundable: false
+        tenure: owner
+        qualifying-tax: Prior-year Illinois principal-residence property tax paid during claim year; annual bill used
+          as steady-state proxy; no credit on already relieved tax.
+        maximum-agi:
+          fields:
+            single:
+              status: available
+              value: 250000
+              unit: USD/year
+              evidence: *a8
+            head-of-household:
+              status: available
+              value: 250000
+              unit: USD/year
+              evidence: *a8
+            married-filing-jointly:
+              status: available
+              value: 500000
+              unit: USD/year
+              evidence: *a8
+            married-filing-separately:
+              status: available
+              value: 250000
+              unit: USD/year
+              evidence: *a8
+        common-case: Full-year eligible Illinois principal residence; estimated bill is an annual paid-tax proxy when
+          actual qualifying tax unavailable.
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: &a9
+      sources:
+        - p4-mw-il-local
+      vintage: "2026"
+      basis: published
+      estimated: false
+  cityEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a9
+  basicEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a9
+sales:
+  stateRate:
+    status: available
+    value: 6.25
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-il-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 2.71
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1, 2026 population-weighted local component, as printed; precision retained.
+  combinedRate:
+    status: available
+    value: 8.96
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
+        during 2026 are not reweighted. Published rounding can differ from state plus printed local.
+  spending:
+    evidence: &a10
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.0625. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-mw-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence: *a10
+      status: available
+      unit: fraction
+      value: 0.0625
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 356
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 421
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 466
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 503
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 532
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 576
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 485
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 573
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 633
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 681
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 722
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 780
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 548
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 646
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 714
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 769
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 813
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 878
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 600
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 707
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 781
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 841
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 891
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 961
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 646
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 760
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 840
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 903
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 957
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1033
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 686
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 806
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 892
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 959
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1015
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1096
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 722
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 849
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 938
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1008
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1067
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1153
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 755
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 888
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 981
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1054
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1116
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1204
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 785
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 923
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1020
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1097
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1161
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1253
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 826
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 971
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1071
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1152
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1220
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1316
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 876
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1031
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1137
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1223
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1294
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1396
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 924
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1086
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1198
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1288
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1363
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1470
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 966
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1135
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1252
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1346
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1425
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1537
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1005
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1181
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1303
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1400
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1482
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1599
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1047
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1229
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1356
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1456
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1542
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1662
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1090
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1279
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1411
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1515
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1604
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1730
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1129
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1325
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1462
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1570
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1661
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1792
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1168
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1370
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1510
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1623
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1716
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1851
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1383
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1621
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1787
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1918
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2030
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2188
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence: &a11
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 22114331100
+  aggregateOwnerValue:
+    evidence: *a11
+    status: available
+    unit: USD
+    value: 1249437345600
+  medianOwnerValue:
+    evidence: *a11
+    status: available
+    unit: USD
+    value: 294400
+  monthlyGrossRent:
+    evidence: *a11
+    status: available
+    unit: USD/month
+    value: 1419
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 22114331100 / 1249437345600; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.017699431810548564
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 8799495
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 90655855900 miles/year."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 90655855900
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 90655855900 miles/year. Divide 90655855900 by 8799495
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 10302.393023690563
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.494
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-mw-eia-2026-1
+              - p4-mw-eia-2026-2
+              - p4-mw-il-gas
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 48.3 cents excise plus 0.3 cents underground storage and 0.8 cents environmental fee = 49.4
+              cents/US gallon. Remove EIA prepaid general sales tax. Illinois suspension of the scheduled July
+              increase overrides the unreconciled 49.6-cent EIA July excise entry. Excludes local fuel taxes.
