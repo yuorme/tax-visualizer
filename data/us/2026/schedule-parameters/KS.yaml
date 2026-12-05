@@ -1,6 +1,17 @@
 # K-40 line 8 uses the published table through $100,000. Bounds include both endpoints.
 # The final 2025 table is carried pending the 2026 resident booklet.
 ks-schedule-single:
+  worksheet-subtraction: &nonjoint-subtraction
+    status: available
+    value: 87
+    unit: USD/year
+    evidence: &worksheet-evidence
+      sources: [p4-mw-ks-instructions]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry forward the page 34 worksheet and the whole-dollar K-40 line 8 pending the 2026 booklet.
+  tax-decimal-places: &tax-places {status: available, value: 0, unit: count, evidence: *worksheet-evidence}
   table-below: &table-below {status: available, value: 100001, unit: USD/year, evidence: {sources: [p4-mw-ks-instructions], vintage: "2025", basis: carry-forward, estimated: true, derivation: "2025 K-40 table pending final 2026 booklet."}}
   tax-table-rows: &nonjoint-table
     - fields:
@@ -12010,6 +12021,8 @@ ks-schedule-single:
         head-of-household: {status: available, value: 5491, unit: USD/year, evidence: {sources: [p4-mw-ks-instructions], vintage: "2025", basis: carry-forward, estimated: true, derivation: "2025 K-40 table pending final 2026 booklet."}}
         married-filing-separately: {status: available, value: 5491, unit: USD/year, evidence: {sources: [p4-mw-ks-instructions], vintage: "2025", basis: carry-forward, estimated: true, derivation: "2025 K-40 table pending final 2026 booklet."}}
 ks-schedule-married-filing-jointly:
+  worksheet-subtraction: {status: available, value: 175, unit: USD/year, evidence: *worksheet-evidence}
+  tax-decimal-places: *tax-places
   table-below: *table-below
   tax-table-rows:
     - fields:
@@ -20017,8 +20030,12 @@ ks-schedule-married-filing-jointly:
         through: {status: available, value: 100000, unit: USD/year, evidence: {sources: [p4-mw-ks-instructions], vintage: "2025", basis: carry-forward, estimated: true, derivation: "2025 K-40 table pending final 2026 booklet."}}
         married-filing-jointly: {status: available, value: 5404, unit: USD/year, evidence: {sources: [p4-mw-ks-instructions], vintage: "2025", basis: carry-forward, estimated: true, derivation: "2025 K-40 table pending final 2026 booklet."}}
 ks-schedule-head-of-household:
+  worksheet-subtraction: *nonjoint-subtraction
+  tax-decimal-places: *tax-places
   table-below: *table-below
   tax-table-rows: *nonjoint-table
 ks-schedule-married-filing-separately:
+  worksheet-subtraction: *nonjoint-subtraction
+  tax-decimal-places: *tax-places
   table-below: *table-below
   tax-table-rows: *nonjoint-table
