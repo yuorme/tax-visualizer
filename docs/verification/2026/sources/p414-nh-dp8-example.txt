@@ -1,0 +1,17 @@
+Title: New Hampshire 2025 DP-8 instructions, worked example
+URL: https://www.revenue.nh.gov/sites/g/files/ehbemt736/files/documents/dp-8-form-instructions-2025.pdf#page=4
+Verified: 2026-12-04
+Page: 4 of 6 (Version 5, April 2026)
+Retrieval: publisher PDF web extract. Direct download returned HTTP 403, so there is no original-file hash.
+================================================================================
+
+Transcribed figures from the example and its municipality's line entries:
+
+Table 2 (married or head of New Hampshire household)
+Combined household AGI: $21,700
+Homestead share: 100%
+Assessed property value after exemptions: $220,000
+Municipality's equalized maximum: $187,220
+State education tax per $1,000 of local assessment: $1.15
+Income factor: 100%
+Published rebate: $215.30
