@@ -11,8 +11,8 @@
     {
       "path": "data/us/2026/midwest/KS.yaml",
       "sha256": "0d6f42a3d29347c4719b2147e5ef74bd3561778e293ab73f6989ba24207c245d",
-      "productionSha256": "54238e2371e468453a0ea4c6112bea954cb6ee7397233c137e750597c00ff1c2",
-      "change": "#596 review"
+      "productionSha256": "ef5422eb85160dcb929d8cd3e7bfc6d4640a2a6d127cc67fa683b70e365072e2",
+      "change": "#596 review and #603 K-40 worksheet"
     },
     {
       "path": "data/us/2026/midwest/SD.yaml",
