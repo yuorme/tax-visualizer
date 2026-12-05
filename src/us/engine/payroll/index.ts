@@ -235,7 +235,12 @@ function contribution(program: Program, workers: readonly WorkerWageBases[], evi
 }
 
 /** P7 state/DC worker contributions only. P5 owns federal FICA; P8b combines their tax lines. */
-export const calculateEmployeePayroll: EmployeePayrollCalculator = ({ filingUnit, workers, jurisdiction }) => {
+export const calculateEmployeePayroll: EmployeePayrollCalculator = ({
+  filingUnit,
+  workers,
+  jurisdiction,
+  mnPaidLeaveWithheld,
+}) => {
   const identity = (id: string): TaxLineIdentity => ({
     kind: "tax",
     id,
@@ -287,6 +292,12 @@ export const calculateEmployeePayroll: EmployeePayrollCalculator = ({ filingUnit
     }
     const evidence = [program.evidence];
     try {
+      if (
+        program.id === "mn-paid-leave" &&
+        program.program === "capped-worker-wage-contribution" &&
+        mnPaidLeaveWithheld !== undefined
+      )
+        return { ...line, status: "calculated", amount: mnPaidLeaveWithheld, evidence };
       const amount = contribution(program, workers, evidence);
       return { ...line, status: evidence.some(e => e.estimated) ? "estimated" : "calculated", amount, evidence };
     } catch (error) {

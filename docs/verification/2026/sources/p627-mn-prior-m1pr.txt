@@ -1,0 +1,48 @@
+Title: Minnesota DOR, deadline for the 2024 Homestead Credit Refund
+URL: https://www.revenue.state.mn.us/mndor-pp/22446?type=html
+Fetched: 2026-12-05
+SHA-256 of the original: 0710715ddf3604103dff97819a2636ba76406f4e788e86fca7f5d8bf207a7026
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: MNDOR logo]
+
+Published on Minnesota Department of Revenue (https://www.revenue.state.mn.us)
+
+# Homestead Credit Refund deadline approaches for Minnesota homeowners
+
+ryan.brown Wed, 08/12/2026 - 08:35
+field_block:node:press_release:title
+
+# Homestead Credit Refund deadline approaches for Minnesota homeowners
+
+field_block:node:press_release:field_date_of_release
+Date of Release
+August 12, 2026
+field_block:node:press_release:body
+
+ST. PAUL, Minn. – The Minnesota Department of Revenue reminds homeowners that the deadline to file for a Homestead Credit Refund is August 15. Claims for the 2024 credit expire on August 15, 2026. The 2025 credit, which includes a one-time 15% increase that was passed by lawmakers and signed into law by Governor Tim Walz earlier this year, is available until August 2027, and homeowners are encouraged to file now to take advantage of the larger refund.
+
+Eligible homeowners can use the department’s free electronic filing system to file for their Homestead Credit Refund.
+
+Nearly 600,000 homeowners claim the Homestead Credit Refund each year, with an average credit of more than $1,330.
+
+Taxpayers should keep these tips in mind as they file for property tax refunds:
+
+- Find out if you qualify for a property tax refund. Homeowners that meet certain requirements may be eligible. Visit our website to see if you qualify or type property tax refund into the Search box.
+- Include all information. Homeowners should make sure to use the information from their property tax statements issued by their county each spring.
+- Track your refund. Homeowners can track where their refund is in the process by using the Where’s My Refund? system. The system will show which stage the refund is in and whether any action is required to complete processing. Homeowners will see the date the refund was issued when it is finished processing.
+- Property tax relief for senior citizens. The Senior Citizens’ Property Tax Deferral Program allows seniors whose property taxes are high relative to their incomes an option to stay in their homes by deferring a portion of the property taxes they owe each year. If they are currently in the program, qualified seniors may claim a property tax refund and it will apply to their outstanding loan balance. Learn more about the Property Tax Deferral for Senior Citizens.
+
+Each tax return is different, and the department reviews every return to verify the information on the return. Some returns may take longer to review and process than others.
+
+Get the latest news and updates from the Minnesota Department of Revenue by following the department on Facebook, Instagram, and on X (formerly Twitter) or by signing up for email alerts.
+
+field_block:node:press_release:field_pr_position
+Media Contact
+field_block:node:press_release:field_name
+Ryan Brown
+field_block:node:press_release:field_phone
+651-556-6397
+field_block:node:press_release:field_email
+ryan.brown@state.mn.us

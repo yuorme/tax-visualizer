@@ -1,4 +1,5 @@
 import type { StateScheduleCalculator, StateScheduleTax } from "../../../contracts/stages.ts";
+import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
 import {
   bracketTax,
   fields,
@@ -49,6 +50,11 @@ function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number
       );
     case "us-marginal-brackets":
       return annualMarginalTax(p, input);
+    case "wi-form-one-schedule-v1": {
+      if (income < number(params["table-below"])) return requiredTable(params["tax-table-rows"], income);
+      const band = rows(params.brackets).findLast(row => income >= number(row.from));
+      return Math.round(decimalSum(decimalProduct(income, rate(band?.rate)), -number(band?.["worksheet-subtraction"])));
+    }
     case "ks-resident-schedule-v1": {
       if (income < number(params["table-below"])) {
         return requiredTable(params["tax-table-rows"], income, input.base.filingStatus);
