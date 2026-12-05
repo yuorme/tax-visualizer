@@ -1,0 +1,167 @@
+Title: Montgomery Township 2026 taxes
+URL: https://www.montgomerytwp.org/home-property/taxes/
+Fetched: 2026-12-05
+SHA-256 of the original: 46d1e1a58190f79c9a8d16029aeb8718b7d5e9bc5a48833a70cc8e710288a8d4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Taxes
+
+Montgomery Township's revenues are primarily derived from two sources: taxes or fees for services. As a Township of the second class, Montgomery Township has the legal authority to tax for financing municipal services. Residents in Montgomery Township remit tax dollars to three different, independent local taxing authorities:
+
+- Montgomery Township
+- Montgomery County
+- North Penn School District
+
+Real Estate (Property) Tax
+
+## Collector
+
+### 2026 Tax Collection and Information
+
+For 2026 Tax information and details, please contact the current elected Real Estate Tax Collector, Tina Stoll.
+
+Phone: 215-371-2913
+
+Email: MontTwpTaxCollector@gmail.com
+
+Website: www.MontgomeryTownshipTaxCollector.com
+
+Mailing Address:
+
+PO Box 160
+
+Montgomeryville, PA 18936
+
+Drop Box: A locked drop box is available outside the Montgomery Township Administration Building (1001 Stump Road). Place payments in a sealed envelope and include a self-addressed, stamped envelope for receipt return. Include your phone number in case an issue needs to be resolved.
+
+### 2025 or Earlier Tax Information
+
+For tax information prior to 2026, please contact the former elected Real Estate Tax Collector, Patricia Gallagher.
+
+Phone: 215-996-9999
+
+Email: TGallagher@MontgomeryTwp.org
+
+## Fast Facts
+
+- Residents of Montgomery Township pay, on average $647.38 in property taxes.
+- The average assessment of a Township home is $164,391.
+
+- Average assessment does not equal market value.
+
+- Montgomery Township levied property taxes totaling 3.94 mills, or 0.394%, depending on the value determined by the Montgomery County Board of Assessment of an individual's home.
+
+- General Fund: 1.25 mills
+- Fire Protection: 1.00 mills
+- Parks and Recreation: 0.27 mills
+- Debt Service: 0.52 mills
+- Capital: 0.90 mills
+
+## Homestead Exclusion
+
+Owner Occupied Residences are eligible to exclude a portion of the assessed value of their property from the calculation of the Montgomery Township Real Estate Tax. Currently, this exclusion is $30,000. In order for a property owner to qualify, the owner must file an application with the Montgomery County assessment office and be approved. The property must be the resident's primary residence. Residents cannot claim a primary residence and receive a benefit in another state or county. Information regarding the Homestead Exclusion application process can be obtained by contacting the Montgomery County Assessment Office at 610-278-3761, office hours 8:30 a.m. - 4:15 p.m. Monday through Friday or online at www.montcopa.org
+
+Earned Income Tax
+
+## Collector
+
+Berkheimer Tax Innovations
+
+Phone: 866-701-7206
+
+Email: edoc1@goberk.com
+
+Berkheimer Website
+
+Berkheimer Tax Innovations Information and Contacts (Business Tax)
+
+Local Earned Income Tax Form
+
+## Fast Facts
+
+- Montgomery Township instituted a 1.0% Earned Income Tax (EIT) in 2003.
+- This tax is levied on all residents of Montgomery Township, regardless of where they work.
+- Individuals working in Montgomery Township who live in another municipality that does not collect Earned Income Tax pays the Earned Income Tax to Montgomery Township.
+- Individuals living and working in municipalities without an Earned Income Tax are not taxed.
+
+Local Services Tax
+
+## Collector
+
+Berkheimer Tax Innovations
+
+Phone: 866-701-7206
+
+Email: eLST@goberk.com
+
+Berkheimer Website
+
+Berkheimer Tax Innovations Information and Contacts (Business Tax)
+
+Local Services Tax Exemption Form
+
+## Fast Facts
+
+- Not to exceed $52 a year.
+- Payroll withholding tax.
+- This tax may be used solely for the following purposes: emergency services, which includes emergency medical services, police services, and/or fire services; road construction and/or maintenance; reduction of property taxes; or property tax relief through implementation of a homestead and farmstead exclusion.
+
+Mercantile Tax, Business Privilege Tax, Wholesale Tax, and Amusement Tax
+
+## Collector
+
+Berkheimer Tax Innovations
+
+Phone: 866-701-7206
+
+Email: eBOT@goberk.com
+
+Berkheimer Website
+
+Berkheimer Tax Innovations Information and Contacts (Business Tax)
+
+## Fast Facts
+
+- This tax is a gross receipts tax with an annual twenty-five-dollar ($25) licensure fee requirement.
+- In general, the "gross receipts" or "gross volume of business" upon which the tax is imposed is the value of all cash, credits, or property received by a person which is attributable to the carrying on of business in the Township, undiminished by any costs of doing business, including both services, labor, and materials.
+- Every person engaged in a business, trade, occupation, or profession in the Township shall pay an annual business privilege tax for each calendar year at the rate of 1 1/2 (1.50) mills on each dollar of the gross volume of business transacted by them during the license year.
+- Wholesale vendors or dealers in goods, wares, and merchandise of every kind, at the rate of 1/5 (0.2) of a mill on each dollar of the gross volume of business transacted by them during the license year.
+- Retail vendors or dealers in goods, wares, and merchandise of every kind and all persons engaged in conducting restaurants or other places where food, drink, or refreshments are sold, at the rate of 1 1/2 (1.50) of a mill on each dollar of the gross volume of business transacted by them during the license year.
+- Wholesale and retail vendors or dealers in goods, wares, and merchandise of every kind at the rate of 1/5 (0.2) mill on each dollar of the gross volume of wholesale business transacted by them during the license year, and retail vendors or dealers in goods, wares, and merchandise of every kind at the rate of one and 1 1/2 (1.50) mill on each dollar of gross volume of retail business transacted by them during the license year.
+
+- Amusement Tax License - Initial License $60
+- Amusement Tax License - Annual renewal $30
+- Amusement Tax License - Temporary Business $30
+- Amusement Tax Rate = 4% of Green Fees (Golf Course Only)
+- Amusement Tax Rate = 5% of coin or token-operated mechanical devices and/or other amusements
+
+Real Estate Transfer Tax
+
+## Collector
+
+Montgomery County Recorder of Deeds
+
+## Fast Facts
+
+- The Pennsylvania real estate transfer tax is imposed at a rate of one percent on the value of real estate (including contracted-for improvements to property) transferred by deed, instrument, long-term lease, or other writing.
+- This one percent is split equally between Montgomery Township and North Penn School District.
+- Both the grantor and grantee are held jointly and severally liable for payment of the tax.
+- Collections from the Real Estate Transfer Tax are affected by the number of properties transferred in each period and their sale value. Some significant influencing factors on revenue are fluctuations, market conditions, and time of year.
+
+The information presented on this website is not definitive and does not supersede or invalidate the Township tax ordinances or regulations governing the above-mentioned taxes, licensures, and or fees.
+
+Contact Us
+
+1001 Stump Rd.
+Montgomeryville, PA 18936
+Phone: 215-393-6900
+Fax: 215-855-6656
+Email Us
+Mon-Fri 8:30am-4:30pm
+
+Sign up for our News and Notices
+
+Stay up to date on the Township's activities, events, programs and operations by subscribing to our News and Notices.
+
+Sign Up Today!

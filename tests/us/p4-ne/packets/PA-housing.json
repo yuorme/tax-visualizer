@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-PA",
+  "sources": {
+    "p4-ne-pa-acs-2025": {
+      "label": "ACS1 2025 Pennsylvania housing E001",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-pa-acs-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-pa-acs-2025.txt",
+      "sha256": "7545088162b9ee52c5f7981c035c17277acc83c9b74da40f464837c25211216c"
+    }
+  ],
+  "acs": {
+    "source": "p4-ne-pa-acs-2025",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 292400,
+    "B25090_001E": 14778233600,
+    "B25082_001E": 1321387827500,
+    "B25064_001E": 1329
+  }
+}
