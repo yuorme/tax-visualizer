@@ -1,0 +1,107 @@
+Title: 2026 Indiana IT-40 return rounding
+URL: https://forms.in.gov/Download.aspx?id=17336
+Fetched: 2026-12-04
+SHA-256 of the original: dc24c64d7f104f616dcb6db72ca04f9c14a45da4b8fd2867810bad52e2a91a12
+Publication date modified: 2026-10-26
+PDF pages: 5 of 56
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 56 ---
+
+IT-40 Booklet 2026Page 5
+See Form IT-40 and supporting schedules at
+www.in.gov/dor/tax-forms/individual/current. For prior years,
+see the instructions for that year.
+Before You Begin
+Important. You must complete your federal tax return first.
+Filling in the Boxes – Use Ink
+If you are filling out the form by hand, use black or blue ink and print
+your letters and numbers neatly within each box. If you do not have an
+entry for a particular line, leave it blank. Do not use dashes, zeros or
+other symbols to indicate that you have no entry for that line.
+Social Security Number
+Be sure to enter your full 9-digit SSN in the boxes at the top of the
+form. If filing a joint return, enter your SSN in the first set of boxes
+and your spouse’s full 9-digit SSN in the second set of boxes. An
+incorrect or missing SSN can increase your tax due, reduce your
+refund, or delay timely processing of your filing.
+Individual Taxpayer Identification Number (ITIN)
+If you already have an ITIN, enter it wherever your SSN is requested
+on your tax return. If you are in the process of applying for an ITIN,
+check the box located directly beneath the SSN area at the top of
+the form. For information on how to get an ITIN, contact the IRS at
+1-800-829-3676 and request federal Form W-7, or find it online at
+www.irs.gov.
+Name and Suffix
+Use all capital letters when entering your information. For example,
+Jim Smith Junior should be entered as JIM SMITH JR.
+Name. If your last name includes an apostrophe, do not use it. For
+example, enter O’Shea as OSHEA. If your name includes a hyphen, use
+it. For example, enter SMITH-JONES.
+Suffix. Enter the suffix associated with your name in the appropriate
+box.
+• Use JR for junior and SR for senior.
+• Numeric characters must be replaced by alphabetic Roman
+Numerals. For example, if your last name is Charles 3rd, do not
+use 3rd; instead, enter III in the suffix field.
+• Do not enter any titles or designations, such as M.D., Ph. D., RET.,
+Minor, or DEC’D.
+Married Filing Requirements
+• Married Filing Jointly
+If you filed your federal income tax return as married filing
+jointly, you also must file married filing jointly with Indiana.
+• Married Filing Separately
+If you filed your federal income tax return as married filing
+separately, you must also file as married filing separately with
+Indiana. Enter both of your SSNs in the boxes on the top of the
+form, and then check the box directly to the right of those boxes.
+Enter the name of the person filing the return on the top line, but
+do not enter the spouse’s name on the second name line.
+• Married Persons Who Live Apart Filing Status
+If you were not divorced or legally separated during the tax year
+you may have qualified for and filed as “head of household”
+on your federal income tax return. If you did, do not check the
+married filing separately box. Also, do not enter either your
+spouse’s name or SSN.
+Military Address
+Overseas military addresses must contain the APO, FPO designation
+in the “city” field along with a two-character “state” abbreviation of
+AE, AP, or AA and the ZIP code. Place these two- and three-letter
+designations in the city name area.
+ZIP/Postal Code
+Enter your 5- or 9-digit ZIP code (do not use a dash). For example,
+enter 46217 or 462174540. If filing with a foreign address, enter the
+associated postal code.
+Foreign Country Code
+Complete this area if the address you are using is located in a foreign
+country. Enter the 2-character foreign country code, which may be
+found online at
+www.in.gov/dor/resources/tax-library/foreign-country-code-listing.
+County Information
+Enter the 2-digit code numbers for the county(s) where you and your
+spouse, if filing jointly, lived and worked on Jan. 1, 2026. You can find
+these code numbers on the chart found on the back of Schedule CT-
+40. See the instructions beginning on page 52 for more information,
+including the definitions of the county where you live and work,
+details for military personnel, retired individuals, homemakers,
+unemployed individuals, out-of-state filers, etc.
+Refund Check Address
+Your refund check will be issued in the name(s), address and SSN(s)
+shown on your tax return. It is very important that this information is
+correct and legible. Any wrong information will delay your refund.
+Rounding Required
+Each line on which an amount can be entered has “.00” already filled
+in. This is to let you know that rounding is required when completing
+your tax return.
+You must round your amounts to the nearest whole dollar.
+To do this, drop amounts of less than $0.50.
+Example. $432.49 rounds down to $432.00.
+Increase amounts of $0.50 or more to the next higher dollar.
+Example. $432.50 rounds up to $433.00.
+Losses or Negative Entries
+When reporting a loss or negative entry, use a negative sign.
+Example. Enter a $125 loss as -125.
+Commas
+Do not use commas when entering amounts. For instance, express
+1,000 as 1000.

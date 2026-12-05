@@ -36,19 +36,19 @@ incomeTax:
     status: available
     programs:
       - id: mt-schedule-single
-        program: mt-schedule-single
+        program: mt-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - single
-        evidence: &a1
-          sources:
-            - p4-w-mt-rate
-          vintage: "2026"
-          basis: published
-          estimated: false
+        evidence: &mt-return
+          sources: [p4-w-mt-rate, p616-mt-form-2]
+          vintage: "2026 brackets, 2025 Form 2"
+          basis: carry-forward
+          estimated: true
+          derivation: Apply the 2026 wage brackets and carry forward the whole-dollar entry on Form 2 line 12.
         params:
           brackets:
             - fields:
@@ -56,7 +56,12 @@ incomeTax:
                   status: available
                   value: 0
                   unit: USD/year
-                  evidence: *a1
+                  evidence: &a1
+                    sources:
+                      - p4-w-mt-rate
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
                 rate:
                   status: available
                   value: 0.047
@@ -80,14 +85,14 @@ incomeTax:
             evidence: *a1
           calculation: Marginal brackets on taxable ordinary wages; no capital-gain income in model.
       - id: mt-schedule-head-of-household
-        program: mt-schedule-head-of-household
+        program: mt-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - head-of-household
-        evidence: *a1
+        evidence: *mt-return
         params:
           brackets:
             - fields:
@@ -119,14 +124,14 @@ incomeTax:
             evidence: *a1
           calculation: Marginal brackets on taxable ordinary wages; no capital-gain income in model.
       - id: mt-schedule-married-filing-jointly
-        program: mt-schedule-married-filing-jointly
+        program: mt-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - married-filing-jointly
-        evidence: *a1
+        evidence: *mt-return
         params:
           brackets:
             - fields:

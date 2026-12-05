@@ -1,0 +1,37 @@
+# RSMo 135.010 supplies the claimant and resource rules for the deferred 2026 statutory table.
+mo-property-relief-deferred:
+  senior-age:
+    status: available
+    value: 65
+    unit: years
+    evidence: &definitions
+      sources: [p414-mo-ptc-eligibility, p414-mo-ptc-qualified-tax]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  surviving-spouse-minimum-age:
+    status: available
+    value: 60
+    unit: years
+    evidence: *definitions
+  rent-equivalent-fraction:
+    status: available
+    value: 0.2
+    unit: fraction
+    evidence: *definitions
+  joint-full-year-owner-income-exemption:
+    status: available
+    value: 5800
+    unit: USD/year
+    evidence: *definitions
+  joint-other-income-exemption:
+    status: available
+    value: 2800
+    unit: USD/year
+    evidence: *definitions
+  qualified-tax-and-rent: Use taxes actually paid, excluding assessments, penalties, interest and service charges,
+    or rent paid excluding care and food. The homestead includes up to five surrounding acres. Apply the cap in
+    section 135.025 before using the section 135.030 table.
+  qualification: A Missouri resident qualifies through the applicable age-65, qualifying disability, veteran
+    with 100% service-connected disability, or age-60 surviving spouse receiving surviving-spouse Social Security
+    pathway. Verify the statutory residence period and include both spouses' income where required.

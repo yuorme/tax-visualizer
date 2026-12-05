@@ -1,0 +1,75 @@
+Title: Credits - Illinois Individual Income Taxes
+URL: https://tax.illinois.gov/individuals/credits.html
+Fetched: 2026-12-02
+SHA-256 of the original: aa09c28f2b72c15d812a7297fea19fb9ba9e9135d9e2ddc1e92749bb660c86d7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Illinois.gov]
+
+- Agencies
+- Services
+
+[image: Revenue]
+Employment Sign Up for Updates
+
+# Credits - Illinois Individual Income Taxes
+
+## Refundable Credits
+
+A refundable credit is a credit towards your Illinois income tax that is first applied to your tax balance and then can be refunded to you.
+
+- Earned Income Tax Credit
+- Child Tax Credit
+
+## Non-Refundable Credits
+
+A non-refundable credit is a credit towards your Illinois income tax that is only applied to your tax balance. It cannot be refunded; however, it is applied to your tax balance before withholding and payments, which, in turn, can be refunded. Some credits can be carried forward to future income tax balances for a certain amount of years. These credits are usually claimed on Schedule 1299-C.
+
+- Education Expense Credit
+- Invest in Kids Credit - Note: No new Invest in Kids credits may be awarded after December 31, 2023.
+- Property Tax Credit
+- Volunteer Emergency Worker Credit
+- Credits that can be carried forward
+
+## Footer
+
+### About IDOR
+
+- Contact Us
+- Employment
+- Press Releases
+- Legal Notices
+- Procurements
+- What We Do
+- Webmaster
+
+### Quick Links
+
+- Taxpayer Answer Center
+- Make a Payment
+- MyTax Illinois
+- MyDec
+- Business Incentives Reporting
+- Lien Registry
+- Tax Rate Database
+
+### Related Sites
+
+- IDOR Tax Archive Library
+- State of Illinois
+- Illinois Business Portal
+- Illinois Liquor Control Commission
+- Illinois Independent Tax Tribunal
+- Federation of Tax Administrators
+- Internal Revenue Service (IRS)
+- Additional Related Sites
+
+- Web Accessibility
+- Missing & Exploited Children
+- Amber Alerts
+- Illinois Privacy Info
+
+- Governor JB Pritzker
+- © 2026
+- State of Illinois

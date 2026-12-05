@@ -1,0 +1,104 @@
+{
+  "commit": "d6f9e0bbd0a8decc6c670a737664cc1d5de655f5",
+  "jurisdictions": ["PA"],
+  "files": [
+    {
+      "path": "data/us/2026/northeast/PA.yaml",
+      "sha256": "532616bb9cccec4ca6fc7235ae09528a20c416dbac0bf44c4f7f03c38f02f6e3",
+      "productionSha256": "5b87ee57bf53ea23dd8feeb2af23486d5e4d43df33260a6957a6e8337af23ad2",
+      "change": "2026 PTRR brackets and supplement ceiling published in 56 Pa.B. 4456; PA-1000 and Act 7 eligibility parameters"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",
+      "sha256": "b8704a67450667eaf24e06103abd16a92e1091305080ec0677702c745596a7f9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-fhwa-vm2-2024.txt",
+      "sha256": "570452f5b13794de398132b2d1f2bdebaeee002a50950b9942f27126f7a1cba1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-fhwa-vm4-2024.txt",
+      "sha256": "1c9453734940bc139cba35d650da0b10a8e5cf25814a0e8052abd5ff9b2d6b76"
+    },
+    {
+      "path": "docs/verification/2026/sources/p3a-irs-2025.txt",
+      "sha256": "0d39e0f690dd309271165b95ec55f4de732105a83bd76e2d6e1aa9b11d3e3926"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-eia-fuel-2026.txt",
+      "sha256": "b7dd883d05bbbaf107a6bb5e5de7cbfdc852741aa22cc130308626fc2f2036ec"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-pa-care.txt",
+      "sha256": "622f2e1070342c3d4033eb4cb12b049a32657f909103e7451a2cf075435aa8c7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-pa-ptrr-current.txt",
+      "sha256": "333aa61928eaa095c1d1c465b42f094fbbd72b1a8f2dd8b4c887f8c9fd8d96de"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-pa-uc-wages.txt",
+      "sha256": "c74dee73027d4f8f3ae4b1647a5174a20712c2dc5cfa986c95676cbc5df05c4b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-pa-acs-2025.txt",
+      "sha256": "7545088162b9ee52c5f7981c035c17277acc83c9b74da40f464837c25211216c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-pa-base.txt",
+      "sha256": "fdb4ebb738630f6c298fc63ca9fd1f0e17489c8754909f8043b4dbec7152149f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-pa-estimated-2026.txt",
+      "sha256": "855ea5f00ebb2c9efd90e884fd6d4b6bf95d79ba9c85410caf67850b5daa4d4a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-pa-forgiveness.txt",
+      "sha256": "9d712f20991b080ff4097666831b7c73d2523a05d16fc2452e61056804b16a5c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-pa-fuel-2026.txt",
+      "sha256": "889aaf48ad92bd2aab99a707df0418f4fa60d002b9a6a5fee254b2d12e5aef78"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-pa-housing-eligibility.txt",
+      "sha256": "333aa61928eaa095c1d1c465b42f094fbbd72b1a8f2dd8b4c887f8c9fd8d96de"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-pa-payroll-2026.txt",
+      "sha256": "8a1605ade2ea62cbc7336113683d70e3fd1168b7a02b3bbc33053d208a82036c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-pa-sales.txt",
+      "sha256": "080bc82a9e2adf44796b36a9f846db8311a85875e1cd697136752b06f1641f99"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-pa-working-credit.txt",
+      "sha256": "54fd2abd84588228f903d6b0b9db2762f3d6e584af154b51c3926b55d2c20f33"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-r2-irs-care-percentages-2022.txt",
+      "sha256": "c3951c54ff7f175eb6ccfba423f55dbcc363f414f6f343c96567411658f210ec"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-r2-pa-care-conformity.txt",
+      "sha256": "6c58ecb34fcf73dd537efe05574f825f9a3bfc55952e71d1c99ce9be0c667938"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-sales-2026.txt",
+      "sha256": "0919c47517dcd74f5237fa386d478edb41338a402855968f094a6b8a2f2b52f9"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/PA-driving.json",
+      "sha256": "04f00da32723f1e4094b672791ecb85c94acc99dadc3685420d4b2177f0755e8"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/PA-housing.json",
+      "sha256": "2e0f37d77d189b66d756fef7d5f3c191f9b1c8cf6f24f5d491e7c0e1c3571da1"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/PA-irs-spending.json",
+      "sha256": "2b7dcadc7e049085dbb87fd2f5899d33691cf10a1c08dc4955e1cf2e148d6bbf"
+    }
+  ]
+}

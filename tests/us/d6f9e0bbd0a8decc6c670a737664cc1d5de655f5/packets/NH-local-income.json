@@ -1,0 +1,176 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-NH",
+  "sources": {
+    "p4-ne-fix-county-pop2025": {
+      "label": "Census2025 Northeast state/county population selected columns",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-fix-nh-local-zero": {
+      "label": "Budgets, elections and the tax rate process",
+      "publisher": "Town of Allenstown, NH Tax Collector",
+      "vintage": "Current official municipal tax inventory",
+      "url": "https://www.allenstownnh.gov/1484/Budgets-elections-and-the-tax-rate-proce",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-fix-nh-acfr": {
+      "label": "2024 - ACFR",
+      "publisher": "New Hampshire Department of Administrative Services",
+      "vintage": "2024 ACFR",
+      "url": "https://www.gc.nh.gov/lba/Budget/FiscalItems/2025-04-18_Agenda_Items/SONH_FY24_ACFR_SECURED.pdf",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-fix-county-pop2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-county-pop2025.txt",
+      "sha256": "11b93d31ec4eb53d3b8e30831453a6678cc0404ba1355b51dc194602144a4baa"
+    },
+    {
+      "source": "p4-ne-fix-nh-local-zero",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-nh-local-zero.txt",
+      "sha256": "df9eafc3ecfd2c7aa471c4164396ff68b1746798597ee00303177de3a25bcf13"
+    },
+    {
+      "source": "p4-ne-fix-nh-acfr",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-nh-acfr.txt",
+      "sha256": "03b0ef02938c5b6810c4295321a6b9ab637ee862f7e5217a08af051ccff32883"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-ne-fix-nh-local-zero"
+  },
+  "populationSource": "p4-ne-fix-county-pop2025",
+  "statePopulation": 1415342,
+  "counties": [
+    {
+      "id": "nh-county-001",
+      "residents": 65147,
+      "places": [],
+      "areas": [
+        {
+          "id": "nh-untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-nh-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "nh-county-003",
+      "residents": 52784,
+      "places": [],
+      "areas": [
+        {
+          "id": "nh-untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-nh-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "nh-county-005",
+      "residents": 78269,
+      "places": [],
+      "areas": [
+        {
+          "id": "nh-untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-nh-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "nh-county-007",
+      "residents": 31343,
+      "places": [],
+      "areas": [
+        {
+          "id": "nh-untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-nh-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "nh-county-009",
+      "residents": 93225,
+      "places": [],
+      "areas": [
+        {
+          "id": "nh-untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-nh-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "nh-county-011",
+      "residents": 433415,
+      "places": [],
+      "areas": [
+        {
+          "id": "nh-untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-nh-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "nh-county-013",
+      "residents": 158078,
+      "places": [],
+      "areas": [
+        {
+          "id": "nh-untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-nh-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "nh-county-015",
+      "residents": 324077,
+      "places": [],
+      "areas": [
+        {
+          "id": "nh-untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-nh-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "nh-county-017",
+      "residents": 135043,
+      "places": [],
+      "areas": [
+        {
+          "id": "nh-untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-nh-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "nh-county-019",
+      "residents": 43961,
+      "places": [],
+      "areas": [
+        {
+          "id": "nh-untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-nh-local-zero"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}

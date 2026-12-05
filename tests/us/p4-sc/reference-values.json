@@ -122,5 +122,253 @@
     "aggregateOwnerValue": 856769742400,
     "combinedSalesPercent": 9.61,
     "gasolinePerGallon": 0.274
+  },
+  "AL": {
+    "topWageRatePercent": 5,
+    "sources": ["p4-sc-al-estimated"],
+    "irsFirstCell": 306,
+    "irsHeadingRate": 0.04,
+    "irs75000SingleCell": 581,
+    "impliedSpending75000Single": 14525,
+    "licensedDrivers": 3810682,
+    "medianOwnerValue": 246500,
+    "monthlyGrossRent": 1121,
+    "aggregateOwnerTaxes": 1614295100,
+    "aggregateOwnerValue": 440335190100,
+    "combinedSalesPercent": 9.46,
+    "gasolinePerGallon": 0.31,
+    "collectorWorkedCase": {
+      "source": "p4-sc-al-withholding",
+      "kind": "published-2026-withholding",
+      "annualWages": 44200,
+      "federalWithholdingUsedOnlyByThisWithholdingExample": 1830,
+      "dependents": 2,
+      "taxableWages": 32370,
+      "annualTax": 1538.5,
+      "weeklyWithholding": 29.59
+    },
+    "scheduleReference": {
+      "sources": ["p4-sc-al-rates", "p4-sc-al-estimated"],
+      "schedules": [
+        {
+          "id": "al-single-schedule",
+          "parameter": "brackets",
+          "rows": [[0, 2], [500, 4], [3000, 5]]
+        },
+        {
+          "id": "al-joint-schedule",
+          "parameter": "brackets",
+          "rows": [[0, 2], [1000, 4], [6000, 5]]
+        }
+      ]
+    },
+    "annualTableReference": {
+      "sources": ["p4-sc-al-full-return"],
+      "kind": "published-2025-form-40-tax-table-rows-transcribed-for-2026-carry",
+      "columns": ["at-least", "less-than", "single-head-separate", "joint"],
+      "rows": [
+        [0, 50, 0, 0],
+        [50, 100, 1, 1],
+        [100, 200, 3, 3],
+        [10800, 10900, 503, 463],
+        [13400, 13500, 633, 593],
+        [20500, 20600, 988, 948],
+        [26900, 27000, 1308, 1268],
+        [27100, 27200, 1318, 1278],
+        [39700, 39800, 1948, 1908],
+        [40200, 40300, 1973, 1933],
+        [46200, 46300, 2273, 2233],
+        [59600, 59700, 2943, 2903],
+        [78800, 78900, 3903, 3863],
+        [81600, 81700, 4043, 4003],
+        [81800, 81900, 4053, 4013],
+        [99900, 100000, 4958, 4918]
+      ],
+      "worksheetBases": {
+        "single": 4958,
+        "joint": 4918
+      }
+    }
+  },
+  "AR": {
+    "topWageRatePercent": 3.7,
+    "sources": ["p4-sc-ar-act2"],
+    "irsFirstCell": 420,
+    "irsHeadingRate": 0.065,
+    "irs75000SingleCell": 894,
+    "impliedSpending75000Single": 13753.846153846154,
+    "licensedDrivers": 2969286,
+    "medianOwnerValue": 228400,
+    "monthlyGrossRent": 1055,
+    "aggregateOwnerTaxes": 1262968800,
+    "aggregateOwnerValue": 249240054000,
+    "combinedSalesPercent": 9.46,
+    "gasolinePerGallon": 0.25,
+    "collectorWorkedCase": {
+      "source": "p4-sc-ar-withholding",
+      "kind": "published-2026-withholding",
+      "name": "Gary",
+      "monthlyWages": 2127,
+      "annualWages": 25524,
+      "taxableWages": 23054,
+      "tableMidpoint": 23050,
+      "grossAnnualTax": 496,
+      "exemptions": 2,
+      "netAnnualTax": 438,
+      "monthlyWithholding": 36.5
+    },
+    "scheduleReference": {
+      "sources": ["p4-sc-ar-withholding", "p4-sc-ar-act2", "p4-sc-ar-return"],
+      "schedules": [
+        {
+          "id": "ar-schedule",
+          "parameter": "regular-brackets",
+          "rows": [[0, 0], [5600, 2], [11200, 3], [16000, 3.4], [26400, 3.7]]
+        },
+        {
+          "id": "ar-schedule",
+          "parameter": "high-income-brackets",
+          "rows": [[0, 2], [4700, 3.7]]
+        }
+      ]
+    },
+    "publishedTopRate": {
+      "sources": ["p4-sc-ar-rates", "p4-sc-ar-handbook", "p4-sc-ar-act2"],
+      "kind": "published-2026-rate-tables",
+      "topRatePercent": 3.7,
+      "regularScheduleNetIncomeThrough": 94700
+    },
+    "estimatedTaxWorksheet": {
+      "sources": ["p4-sc-ar-estimated"],
+      "kind": "published-2026-ar1000es-r-5-6-2026",
+      "standardDeductionPerTaxpayer": 2470,
+      "credits": {
+        "single": 29,
+        "jointOrHead": 58,
+        "dependent": 29
+      },
+      "regularRows": [[70000, 80000.99, 2221, 69999.99], [80001, 94700.99, 2591, 80000.99]],
+      "adjustmentBandFrom": 94701,
+      "adjustmentBandTaxes": [
+        3136, 3150, 3163, 3177, 3191, 3204, 3218, 3232, 3245, 3259, 3273, 3287, 3300, 3314, 3328, 3341, 3355, 3369,
+        3382, 3396, 3410, 3424, 3437, 3451, 3465, 3478, 3492, 3506, 3519
+      ],
+      "upperRows": [[97601, 99999.99, 3533, 97600.99], [100000, null, 3618, 99999.99]]
+    },
+    "actBracketAdjustments": {
+      "sources": ["p4-sc-ar-act2"],
+      "first": [94701, 94800, 290],
+      "last": [97501, 97600, 10],
+      "count": 29
+    },
+    "lowIncomeTableRows": {
+      "sources": ["p4-sc-ar-return"],
+      "kind": "published-2025-ar1000f-low-income-rows-transcribed-for-2026-carry",
+      "columns": ["from", "through", "tax"],
+      "groups": {
+        "single": [[0, 14643, 0], [14644, 14700, 29], [15901, 16000, 117], [17401, 17500, 222]],
+        "head-of-household-zero-or-one-dependent": [[0, 20820, 0], [20821, 20900, 67], [25201, 25300, 481]],
+        "head-of-household-two-plus-dependents": [[0, 24818, 0], [24819, 24900, 94], [28901, 29000, 603]],
+        "joint-zero-or-one-dependent": [[0, 24695, 0], [24696, 24700, 77], [26401, 26500, 264], [28901, 29000, 524]],
+        "joint-two-plus-dependents": [[0, 29722, 0], [29723, 29800, 111], [36001, 36100, 790]]
+      }
+    },
+    "additionalCreditTable": {
+      "sources": ["p4-sc-ar-return"],
+      "kind": "published-2025-ar1000f-additional-credit-table",
+      "rows": [
+        [0, 26500, 60],
+        [26501, 26600, 55],
+        [26601, 26700, 50],
+        [26701, 26800, 45],
+        [26801, 26900, 40],
+        [26901, 27000, 35],
+        [27001, 27100, 30],
+        [27101, 27200, 25],
+        [27201, 27300, 20],
+        [27301, 27400, 15],
+        [27401, 27500, 10],
+        [27501, 27600, 5],
+        [27601, null, 0]
+      ]
+    }
+  },
+  "MS": {
+    "topWageRatePercent": 4,
+    "sources": ["p4-sc-ms-general"],
+    "irsFirstCell": 611,
+    "irsHeadingRate": 0.07,
+    "irs75000SingleCell": 1191,
+    "impliedSpending75000Single": 17014.285714285714,
+    "licensedDrivers": 2081880,
+    "medianOwnerValue": 192700,
+    "monthlyGrossRent": 1033,
+    "aggregateOwnerTaxes": 1101790400,
+    "aggregateOwnerValue": 210343587700,
+    "combinedSalesPercent": 7.06,
+    "gasolinePerGallon": 0.214,
+    "collectorWorkedCase": {
+      "source": "p4-sc-ms-general",
+      "kind": "published-2025-examples-adapted-to-enacted-2026-rate",
+      "taxableIncomeJohn": 23000,
+      "taxableIncomeMary": 40000,
+      "published2025JohnTax": 572,
+      "published2025CombinedTax": 1892,
+      "independent2026JohnTax": 520,
+      "independent2026CombinedTax": 1720
+    },
+    "scheduleReference": {
+      "sources": ["p4-sc-ms-general"],
+      "schedules": [
+        {
+          "id": "ms-schedule",
+          "parameter": "brackets",
+          "rows": [[0, 0], [10000, 4]]
+        }
+      ]
+    },
+    "publishedRates": {
+      "sources": ["p4-sc-ms-general", "p4-sc-ms-guide", "p4-sc-ms-return"],
+      "kind": "published-2025-2027-rate-table",
+      "zeroBandThrough": 10000,
+      "excessRatePercentByYear": {
+        "2025": 4.4,
+        "2026": 4,
+        "2027": 3.75
+      }
+    },
+    "exemptionsAndDeductions": {
+      "sources": ["p4-sc-ms-general", "p4-sc-ms-guide", "p4-sc-ms-return"],
+      "kind": "published-statutory-amounts",
+      "exemptions": {
+        "single": 6000,
+        "head-of-household": 8000,
+        "married-filing-jointly": 12000,
+        "married-filing-separately": 6000
+      },
+      "dependentExemption": 1500,
+      "headOfFamilyWithRequiredDependent": 9500,
+      "standardDeductions": {
+        "single": 2300,
+        "head-of-household": 3400,
+        "married-filing-jointly": 4600,
+        "married-filing-separately": 2300
+      },
+      "medicalFloorPercent": 7.5
+    },
+    "filingThresholds": {
+      "source": "p4-sc-ms-general",
+      "single": 8300,
+      "married": 16600,
+      "perDependent": 1500
+    },
+    "gasolinePerGallonFromJuly": 0.244,
+    "dependentCareCredit": {
+      "source": "p4-sc-ms-faq",
+      "kind": "published-faq-unmodelled",
+      "federalCreditPercent": 25,
+      "federalAgiMaximum": 50000,
+      "formCode": "44"
+    }
   }
 }

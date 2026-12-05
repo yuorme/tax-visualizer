@@ -1,0 +1,80 @@
+Title: Schedule AAC TY 2025 Print_6-20-25_F.pdf
+URL: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25schaacblk.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: e05ce2e3c423eb2975bc9a4e54dd9aae09909050bd7db82b14e55c9e93649c60
+Publication date modified: 2025-06-20
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+THIS SCHEDULE CAN ONLY BE SUBMITTED AND/OR PRINTED VIA LANDSCAPE
+*250022AC*SCHEDULE
+AAC 2025
+Alabama Department of Revenue
+Alabama Adoption Tax Credit
+NAME(S) AS SHOWN ON TAX RETURN PRIMARYʼS SOCIAL SECURITY NO. SPOUSEʼS SOCIAL SECURITY NO.
+ADOR
+Part III – Adoption Credit
+1. Multiply the total number of qualifying adoptees from Part 1 by $2,000 and enter amount here. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2. Multiply the total number of qualifying adoptees from Part 2 by $1,000 and enter amount here . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3. Add lines 1 and 2 and enter total here and on Schedule OC, Section B, Part M, line M1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+2
+3
+4
+5
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+D
+Name of Birth Mother
+B
+Effective Date
+of Adoption
+A
+Name of Child
+E
+Name of Adoption Agency
+C
+Social Security Number
+of Child
+F
+Address of Adoption Agency
+1
+2
+3
+•
+•
+•
+1
+2
+3
+4
+5
+D
+Name of Birth Mother
+B
+Effective Date
+of Adoption
+A
+Name of Child
+E
+Name of Adoption Agency
+C
+Social Security Number
+of Child
+F
+Address of Adoption Agency
+Part I – (Adoptee was an Alabama resident): Information about your eligible child who was either a qualified foster child or was adopted through a private adoption and the adoptive parent/parents reside in
+Alabama. Adopting children of either parent will not qualify for the adoption credit.
+Part II – (Adoptee was not an Alabama resident): Information about your eligible child who was adopted through an out-of-state adoption or is otherwise not a resident of Alabama and the adoptive parent/parents
+reside in Alabama. Adopting children of either parent will not qualify for the adoption credit.

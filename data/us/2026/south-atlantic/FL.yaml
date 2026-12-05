@@ -1,0 +1,1122 @@
+# 2026 only. Sources staged in tests/us/p4-sa/sources.json for P4-fed integration.
+# Collected rule definitions; P6/P7 implement the engine.
+jurisdiction: US-FL
+name: Florida
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: fl-no-income-base
+        program: fl-no-income-base-v1
+        stage: state-base
+        effective: &a2
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-sa-fl-no-income
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a3
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          annual-amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          explanation: Florida has no personal income tax.
+  schedule:
+    status: available
+    programs:
+      - id: fl-verified-zero-wage-tax
+        program: fl-verified-zero-wage-tax-v1
+        stage: state-schedule
+        effective: *a2
+        evidence: *a1
+        filingStatuses: *a3
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a1
+  credits:
+    status: available
+    programs:
+      - id: fl-no-income-credits
+        program: fl-no-income-credits-v1
+        stage: state-credit
+        effective: *a2
+        evidence: *a1
+        filingStatuses: *a3
+        params:
+          annual-amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          explanation: No Florida personal income tax return or wage tax credit.
+      - id: fl-dependent-care-no-personal-tax
+        program: fl-dependent-care-no-personal-tax-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-sa-fl-no-income
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a7
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          annual-credit:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-fl-no-income
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: false
+          explanation: Florida has no individual income tax or state individual dependent-care income-tax credit; this
+            is a verified tax-system zero.
+          modelled-at-launch: false
+          not-modelled-reason: No Florida individual income-tax program.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+  federalSubtraction:
+    status: available
+    programs:
+      - id: fl-no-federal-tax-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective: *a2
+        evidence: &a4
+          sources:
+            - p4-sa-fl-no-income
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a3
+        params:
+          annual-amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a4
+          explanation: No federal income-tax subtraction in ordinary resident wage route.
+employeePayroll:
+  status: available
+  programs:
+    - id: fl-employee-program-default
+      program: fl-employee-program-default-v1
+      stage: employee-payroll
+      effective: *a2
+      evidence: &a5
+        sources:
+          - p4-sa-fl-no-income
+          - p4-sa-fl-ui
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Official resident tax/UI inventories reviewed; ordinary covered private-sector worker assumed to
+          have no other mandatory worker-paid SDI/PFML/UI/transit program. Absence beyond cited employer-only
+          UI is an explicit estimated common-case default.
+      filingStatuses: *a3
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a5
+        explanation: Employee state-program default zero; federal FICA collected once by P4-fed. Employer UI and
+          voluntary payroll insurance excluded.
+housingCredits:
+  status: available
+  programs:
+    - id: fl-ordinary-housing-relief-default
+      program: fl-ordinary-housing-relief-default-v1
+      stage: housing-credit
+      effective: *a2
+      evidence: &a6
+        sources:
+          - p4-sa-fl-no-income
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
+          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
+          reductions in reported bills, so do not subtract bill-level relief again.
+      filingStatuses: *a3
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a6
+        explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
+          of every local property-relief program.
+    - id: fl-homestead-exemptions
+      program: fl-homestead-exemptions-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a8
+        sources:
+          - p4-sa-fix-fl-housing
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a7
+      params:
+        basic-assessed-value-exemption:
+          status: available
+          value: 25000
+          unit: USD/year
+          evidence: *a8
+        additional-nonschool-exemption:
+          status: available
+          value: 26411
+          unit: USD/year
+          evidence: *a8
+        rule: 2026 NAL codes1-2; homestead eligibility, assessed-value bands and taxing-unit millage required.
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-blind-widow-disabled-exemption
+      program: fl-blind-widow-disabled-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a8
+      filingStatuses: *a7
+      params:
+        assessed-value-exemption:
+          status: available
+          value: 5000
+          unit: USD/year
+          evidence: *a8
+        rule: "2026 NAL codes31-34: blind, widow, widower or totally/permanently disabled qualifying owner."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-disabled-veteran-exemption
+      program: fl-disabled-veteran-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a8
+      filingStatuses: *a7
+      params:
+        partial-disability-exemption:
+          status: available
+          value: 5000
+          unit: USD/year
+          evidence: *a8
+        total-exemption-percent:
+          status: available
+          value: 100
+          unit: percent
+          evidence: *a8
+        rule: "NAL codes5-6 and35: permanent service-connected total/wheelchair disability or eligible surviving
+          spouse full exemption; partial disabled ex-service member5000."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-disabled-person-first-responder-exemption
+      program: fl-disabled-person-first-responder-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a8
+      filingStatuses: *a7
+      params:
+        exemption-percent:
+          status: available
+          value: 100
+          unit: percent
+          evidence: *a8
+        rule: "NAL codes8 and41: qualifying permanent total disability or line-of-duty disabled/deceased first
+          responder and eligible surviving spouse; certification/income conditions apply."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-optional-senior-homestead-exemption
+      program: fl-optional-senior-homestead-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &senior2026
+        sources:
+          - p4-sa-fix-fl-senior
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a7
+      params:
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *senior2026
+        local-option-exemption-cap:
+          status: available
+          value: 50000
+          unit: USD/year
+          evidence: *senior2026
+        household-income-maximum:
+          status: available
+          value: 38686
+          unit: USD/year
+          evidence: *senior2026
+        long-residence-minimum:
+          status: available
+          value: 25
+          unit: years
+          evidence: *senior2026
+        initial-just-value-below:
+          status: available
+          value: 250000
+          unit: USD
+          evidence: *senior2026
+        rule: Local county/municipal adoption required; both routes require age65+ and household income at most38686.
+          Full assessed-value route additionally requires25years permanent residence and just value below250000
+          in the first year of application and eligibility. Applies only to adopting county/city millage.
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-deployed-service-member-exemption
+      program: fl-deployed-service-member-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a8
+      filingStatuses: *a7
+      params:
+        year-days:
+          status: available
+          value: 365
+          unit: count
+          evidence: *a8
+        rule: "NAL38: exemption=taxable homestead value*qualifying deployment days/365; certification and actual
+          deployment days required."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: &a9
+      sources:
+        - p4-sa-fl-no-income
+        - p4-sa-collection-assumptions
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: No ordinary resident employee local income levy located in official statewide resident/UI
+        inventory. Authorized common-case assumption is zero; this is not a verified statewide ordinance
+        census.
+  cityEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a9
+  basicEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a9
+sales:
+  stateRate:
+    status: available
+    value: 6
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-fl-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 0.98
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-sales-defaults
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January1,2026 population-weighted local sales component, published January20.
+        Survey-weighted default held for2026; Virginia mandatory1%local levy is included in5.3%state component
+        by publisher convention.
+  combinedRate:
+    status: available
+    value: 6.98
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-sales-defaults
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation's January 1, 2026 combined rate adds the state rate and population-weighted local
+        rates. Use this snapshot for the full year as a statewide default.
+  spending:
+    evidence:
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.06. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-sa-irs-cells
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence:
+        basis: carry-forward
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.06. No current combined-rate substitution.
+        estimated: true
+        sources:
+          - p4-sa-irs-cells
+        vintage: "2025"
+      status: available
+      unit: fraction
+      value: 0.06
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 379
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 433
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 468
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 497
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 519
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 550
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 524
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 599
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 649
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 688
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 719
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 764
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 596
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 681
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 738
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 782
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 818
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 868
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 656
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 751
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 812
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 861
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 901
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 956
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 709
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 810
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 877
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 929
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 972
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1032
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 755
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 863
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 935
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 990
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1036
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1100
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 797
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 911
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 987
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1046
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1094
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1162
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 836
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 956
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1035
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1097
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1148
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1218
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 871
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 996
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1080
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1144
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1196
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1270
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 918
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1050
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1137
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1205
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1261
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1339
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 979
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1119
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1213
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1285
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1344
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1427
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1034
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1182
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1281
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1357
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1420
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1507
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1084
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1240
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1344
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1423
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1489
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1581
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1131
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1294
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1401
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1485
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1554
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1649
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1179
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1349
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1461
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1549
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1620
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1720
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1230
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1408
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1525
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1616
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1691
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1795
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1278
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1461
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1584
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1679
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1756
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1865
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1323
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1513
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1640
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1738
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1818
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1931
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1582
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1810
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1961
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2078
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2174
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2309
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 25941011800
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 3318329961100
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 396700
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1866
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 25941011800 / 3318329961100; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.007817490154415133
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-sa-drivers
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 17137725
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 226860533300 miles/year."
+      estimated: true
+      sources:
+        - p4-sa-drivers
+        - p4-sa-vm2
+        - p4-sa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 226860533300
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 226860533300 miles/year. Divide 226860533300 by 17137725
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-sa-drivers
+        - p4-sa-vm2
+        - p4-sa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 13237.494083958052
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.40096
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-sa-eia-fuel
+              - p4-sa-fl-fuel
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: "EIA state total22cents plus18.096cents fees/minimumlocal levies=.40096. Florida18cent
+              fuel-specific sales levy is not ordinary6%retail tax and remains. Additional discretionary
+              county fuel options not modelled: conservative lower default."

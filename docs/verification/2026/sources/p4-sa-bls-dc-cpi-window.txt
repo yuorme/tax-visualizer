@@ -1,0 +1,11 @@
+Title: p4-sa-bls-dc-cpi-window
+URL: https://api.bls.gov/publicAPI/v2/timeseries/data/CUURS35ASA0?startyear=2023&endyear=2025
+Fetched: 2026-12-02
+SHA-256 of the original: c04214932ccf048a63e32e9fac49ed0665b82cc632f562aad3ddab4aa1ab655e
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+{"status":"REQUEST_SUCCEEDED","responseTime":16,"message":[],"Results":{
+"series":
+[{"seriesID":"CUURS35ASA0","data":[{"year":"2025","period":"M11","periodName":"November","value":"324.286","footnotes":[{}]},{"year":"2025","period":"M09","periodName":"September","value":"325.312","footnotes":[{}]},{"year":"2025","period":"M07","periodName":"July","value":"322.730","footnotes":[{}]},{"year":"2025","period":"M05","periodName":"May","value":"321.560","footnotes":[{}]},{"year":"2025","period":"M03","periodName":"March","value":"320.604","footnotes":[{}]},{"year":"2025","period":"M01","periodName":"January","value":"318.175","footnotes":[{}]},{"year":"2024","period":"M11","periodName":"November","value":"316.745","footnotes":[{}]},{"year":"2024","period":"M09","periodName":"September","value":"317.382","footnotes":[{}]},{"year":"2024","period":"M07","periodName":"July","value":"316.445","footnotes":[{}]},{"year":"2024","period":"M05","periodName":"May","value":"315.667","footnotes":[{}]},{"year":"2024","period":"M03","periodName":"March","value":"313.108","footnotes":[{}]},{"year":"2024","period":"M01","periodName":"January","value":"309.961","footnotes":[{}]},{"year":"2023","period":"M11","periodName":"November","value":"308.419","footnotes":[{}]},{"year":"2023","period":"M09","periodName":"September","value":"309.254","footnotes":[{}]},{"year":"2023","period":"M07","periodName":"July","value":"305.273","footnotes":[{}]},{"year":"2023","period":"M05","periodName":"May","value":"305.614","footnotes":[{}]},{"year":"2023","period":"M03","periodName":"March","value":"302.930","footnotes":[{}]},{"year":"2023","period":"M01","periodName":"January","value":"299.149","footnotes":[{}]}]}]
+}}

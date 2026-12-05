@@ -1,0 +1,233 @@
+Title: Wisconsin Legislature: 66.0611
+URL: https://docs.legis.wisconsin.gov/statutes/statutes/66/vi/0611
+Fetched: 2026-12-02
+SHA-256 of the original: b388a358ad68d0d92cf5557e62a74e30ce99a0a93df59c535b357f6f5fd9bb4a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip navigation [image: Wisconsin State Legislature]
+
+- Home
+- Documents
+- Senate
+- Assembly
+- Committees
+- Service Agencies
+
+- Docs
+- Options
+- Help
+- [image: PDF]
+- [image: Feed for /statutes/statutes/66]
+
+- 2025 Biennium
+- Statutes
+- Admin. Rules
+- Indices
+- Miscellaneous
+- Archives
+
+- Home
+
+- Bill, Rule, and Appointment Histories
+- Senators
+- Representatives
+- Committees
+- Text of Introduced Proposals
+- Amendment Text
+- Acts
+- Veto Messages
+- Enrolled Bills
+- Votes
+- Assembly and Senate Floor Calendars
+- Schedule of Committee Activities
+- Assembly and Senate Journals
+- Committee Records (ROCPs)
+- Legislative Rules
+- All Session-Related Documents
+
+- Subject Index to Acts
+- Subject Index to Legislation
+- Subject Index to Journals
+- Author Index to Legislation
+- Subject Index to Clearinghouse Rules
+- Miscellaneous Budget Documents
+
+- Executive Orders
+- Rulings of the Chair
+- Wisconsin Supreme Court Rules
+- Opinions of the Attorney General
+- Town Law Forms
+
+- Law
+- Districts
+- Session
+- Drafting Files
+
+- Feeds
+- Preferences
+- Show tree
+- Hide tree
+- Feedback
+- Help
+
+- Home
+
+- Senate Home
+- Senators
+- Committees
+- Session
+- Chief Clerk
+- Sergeant at Arms
+- Civics Education
+- Human Resources
+
+- Assembly Home
+- Representatives
+- Committees
+- Session
+- Chief Clerk
+- Sergeant at Arms
+- Human Resources
+
+- Schedule
+- Joint
+- Senate
+- Assembly
+- Study
+
+- Legislative Audit Bureau
+- Legislative Council
+- Legislative Fiscal Bureau
+- Legislative Human Resources Office
+- Legislative Reference Bureau
+- Legislative Technology Services Bureau
+
+- Menu
+- »Statutes Related
+- »Statutes
+- »Chapter 66
+
+Up
+Up
+66.0608(2m)(b)2.b.b. The number of full-time equivalent fire fighters and emergency medical services personnel employed by or assigned to the political subdivision, not including fire fighters and emergency medical services personnel whose positions are funded by grants received from the state or federal government. For volunteer fire and emergency medical services, those volunteer fire fighters and emergency medical services personnel who responded to at least 40 percent of calls to which volunteer fire protective or emergency medical services responded may be counted as full-time equivalent volunteer fire fighters and emergency medical services personnel under this subd. 2. b. The person in charge of providing fire protective and emergency medical services for the political subdivision may use any reasonable method of estimating the average number of full-time equivalent fire fighters and emergency medical services personnel employed by or assigned to the political subdivision for the year, but may consider only positions that are actually filled.
+66.0608(2m)(b)2.c.c. The level of training of and maintenance of licensure for fire fighters and emergency medical services personnel providing fire protective and emergency medical services within the political subdivision.
+66.0608(2m)(b)2.d.d. Response times for fire protective and emergency medical services throughout the political subdivision, adjusted for the location of calls for service.
+66.0608(2m)(c)(c)
+66.0608(2m)(c)1.1. Except for a political subdivision that made a certification under subds. 2. to 4., if a political subdivision failed to make a certification under par. (b) 1. or 2. in the previous year, in making the certification under par. (b) 1. or 2., the political subdivision shall certify that the political subdivision has maintained a level of law enforcement or fire protective and emergency medical service that is at least equivalent to that provided in the most recent year that the political subdivision made a certification under par. (b) 1. or 2. or to that provided in 2023, whichever year is most recent.
+66.0608(2m)(c)2.2. A political subdivision that has consolidated its law enforcement services or fire protective or emergency medical services with another political subdivision or entered into a contract with a private entity to provide fire protective or emergency medical services may provide a certified statement to that effect in lieu of certification under par. (b) 1. or 2. This subdivision applies only to the year following consolidation or entry into a contract.
+66.0608(2m)(c)3.3. A political subdivision that has a newly established or joined a newly established law enforcement agency or fire protection or emergency medical service agency may provide a certified statement to that effect, in lieu of certification under par. (b) 1. or 2. This subdivision applies only to the year following establishment of the agency.
+66.0608(2m)(c)4.4. If law enforcement services in a city, village, or town are provided solely by the county sheriff on a noncontractual basis, the city, village, or town may provide a certified statement to that effect, in lieu of certification under par. (b) 1.
+66.0608(3m)(3m) Separate accounts for municipal fire, emergency medical services practitioner, and emergency medical responder volunteer funds.
+66.0608(3m)(a)(a) General authority. Subject to pars. (b) and (c), the governing body of a municipality may enact an ordinance that does all of the following:
+66.0608(3m)(a)1.1. Authorizes a particular official or employee of the municipality’s fire department, emergency medical services practitioner department, or emergency medical responder department to deposit volunteer funds of the department for which the individual serves as an official or employee, in an account in the name of the fire department, emergency medical services practitioner department, or emergency medical responder department, in a public depository.
+66.0608(3m)(a)2.2. Gives the municipality’s fire department, emergency medical services practitioner department, or emergency medical responder department, through the official or employee described under subd. 1., exclusive control over the expenditure of volunteer funds of the department for which the individual serves as an official or employee in an account described under subd. 1.
+66.0608(3m)(b)(b) Limitations, requirements. An ordinance enacted under par. (a) may include any of the following limitations or requirements:
+66.0608(3m)(b)1.1. A limit on the type and amount of funds that may be deposited into the account described under par. (a) 1.
+66.0608(3m)(b)2.2. A limit on the amount of withdrawals from the account described under par. (a) 1. that may be made, and a limit on the purposes for which such withdrawals may be made.
+66.0608(3m)(b)3.3. Reporting and audit requirements that relate to the account described under par. (a) 1.
+66.0608(3m)(c)(c) Ownership of funds. Notwithstanding an ordinance enacted under par. (a), volunteer funds shall remain the property of the municipality until the funds are disbursed.
+66.0608 HistoryHistory: 2001 a. 16; 2007 a. 130; 2017 a. 12; 2023 a. 12; 2025 a. 127, 129.
+66.060966.0609 Financial procedure; alternative system of approving claims.
+66.0609(1)(1) The governing body of a village or of a city of the 2nd, 3rd or 4th class may by ordinance enact an alternative system of approving financial claims against the municipal treasury other than claims subject to s. 893.80. The ordinance shall provide that payments may be made from the city or village treasury after the comptroller or clerk of the city or village audits and approves each claim as a proper charge against the treasury, and endorses his or her approval on the claim after having determined that all of the following conditions have been complied with:
+66.0609(1)(a)(a) That funds are available for the claim pursuant to the budget approved by the governing body.
+66.0609(1)(b)(b) That the item or service covered by the claim has been duly authorized by the proper official, department head or board or commission.
+66.0609(1)(c)(c) That the item or service has been actually supplied or rendered in conformity with the authorization described in par. (b).
+66.0609(1)(d)(d) That the claim is just and valid pursuant to law. The comptroller or clerk may require the submission of proof to support the claim as the officer considers necessary.
+66.0609(2)(2) The ordinance under sub. (1) shall require that the clerk or comptroller file with the governing body not less than monthly a list of the claims approved, showing the date paid, name of claimant, purpose and amount.
+66.0609(3)(3) The ordinance under sub. (1) shall require that the governing body of the city or village obtain an annual detailed audit of its financial transactions and accounts by a certified public accountant licensed or certified under ch. 442 and designated by the governing body.
+66.0609(4)(4) The system under sub. (1) is operative only if the comptroller or clerk is covered by a fidelity bond or insurance policy of not less than $5,000 in villages and 4th class cities, of not less than $10,000 in 3rd class cities, and of not less than $20,000 in 2nd class cities, as described in s. 61.25 (intro.) or 62.09 (4) (b).
+66.0609(5)(5) If an alternative procedure is adopted by ordinance in conformity with this section, the claim procedure required by ss. 61.25 (6), 61.51, 62.09 (10), 62.11 and 62.12 and other relevant provisions, except s. 893.80, is not applicable in the city or village.
+66.0609 HistoryHistory: 1971 c. 108 ss. 5, 6; 1971 c. 125 s. 523; 1977 c. 285 s. 12; 1979 c. 323; 1985 a. 29; 1991 a. 316; 1999 a. 150 s. 113; Stats. 1999 s. 66.0609; 2001 a. 16; 2017 a. 51.
+66.061166.0611 Political subdivisions prohibited from levying tax on incomes. No county, city, village, town, or other unit of government authorized to levy taxes may assess, levy or collect any tax on income, or measured by income, and any tax so assessed or levied is void.
+66.0611 HistoryHistory: 1999 a. 150 s. 562; Stats. 1999 s. 66.0611.
+66.061366.0613 Assessment on racing prohibited. Notwithstanding subch. V of ch. 77, no county, town, city or village may levy or collect from any licensee, as defined in s. 562.01 (7), any fee, tax or assessment on any wager in any race, as defined in s. 562.01 (10), or on any admission to any racetrack, as defined in s. 562.01 (12), except as provided in s. 562.08.
+66.0613 HistoryHistory: 1987 a. 354; 1991 a. 39; 1999 a. 150 s. 564; Stats. 1999 s. 66.0613.
+66.061566.0615 Room tax; forfeitures.
+66.0615(1)(1) In this section:
+66.0615(1)(a)(a) “Commission” means an entity created by one municipality or by 2 or more municipalities in a zone, to coordinate tourism promotion and tourism development for the zone.
+66.0615(1)(am)(am) “District” has the meaning given in s. 229.41 (4m).
+66.0615(1)(b)(b) “Hotel” has the meaning given in s. 77.52 (2) (a) 1.
+66.0615(1)(bt)(bt) “Marketplace provider” has the meaning given in s. 77.51 (7i), to the extent that the marketplace provider facilitates the sale or furnishing of rooms, lodging, or other accommodations to transients under sub. (1m) (a).
+66.0615(1)(bu)(bu) “Marketplace seller” has the meaning given in s. 77.51 (7j).
+66.0615(1)(c)(c) “Motel” has the meaning given in s. 77.52 (2) (a) 1.
+66.0615(1)(d)(d) “Municipality” means any city, village or town.
+66.0615(1)(de)(de) “Occupant” means a person who rents a short-term rental through a marketplace provider.
+66.0615(1)(df)(df) “Owner” means the person who owns the residential dwelling that has been rented.
+66.0615(1)(di)(di) “Residential dwelling” means any building, structure, or part of the building or structure, that is used or intended to be used as a home, residence, or sleeping place by one person or by 2 or more persons maintaining a common household, to the exclusion of all others.
+66.0615(1)(dk)(dk) “Short-term rental” means a residential dwelling that is offered for rent for a fee and for fewer than 30 consecutive days.
+66.0615(1)(dm)(dm) “Sponsoring municipality” means a city, village or town that creates a district either separately or in combination with another city, village, town or county.
+66.0615(1)(e)(e) “Tourism” means travel for recreational, business or educational purposes.
+66.0615(1)(f)(f) “Tourism entity” means a nonprofit organization that came into existence before January 1, 2015, spends at least 51 percent of its revenues on tourism promotion and tourism development, and provides destination marketing staff and services for the tourism industry in a municipality, except that if no such organization exists, a municipality may contract with one of the following entities:
+66.0615(1)(f)1.1. A nonprofit organization that spends at least 51 percent of its revenues on tourism promotion and tourism development, and provides destination marketing staff and services for the tourism industry in a municipality.
+66.0615(1)(f)2.2. A nonprofit organization that was incorporated before January 1, 2015, spends 100 percent of the room tax revenue it receives from a municipality on tourism promotion and tourism development, and provides destination marketing staff and services for the tourism industry in a municipality.
+66.0615(1)(fm)(fm) “Tourism promotion and tourism development” means any of the following that are significantly used by transient tourists and reasonably likely to generate paid overnight stays at more than one establishment on which a tax under sub. (1m) (a) may be imposed, that are owned by different persons and located within a municipality in which a tax under this section is in effect; or, if the municipality has only one such establishment, reasonably likely to generate paid overnight stays in that establishment:
+66.0615(1)(fm)1.1. Marketing projects, including advertising media buys, creation and distribution of printed or electronic promotional tourist materials, or efforts to recruit conventions, sporting events, or motorcoach groups.
+66.0615(1)(fm)2.2. Transient tourist informational services.
+66.0615(1)(fm)3.3. Tangible municipal development, including a convention center.
+66.0615(1)(g)(g) “Transient” has the meaning given in s. 77.52 (2) (a) 1.
+66.0615(1)(h)(h) “Zone” means an area made up of 2 or more municipalities that, those municipalities agree, is a single destination as perceived by the traveling public.
+66.0615(1m)(1m)
+66.0615(1m)(a)(a) The governing body of a municipality may enact an ordinance, and a district, under par. (e), may adopt a resolution, imposing a tax on the sales price from selling or furnishing, at retail, except sales for resale, rooms or lodging to transients by hotelkeepers, motel operators, marketplace providers, owners of short-term rentals, and other persons or retailers selling or furnishing accommodations that are available to the public, irrespective of whether membership is required for use of the accommodations. A tax imposed under this paragraph may be collected from the consumer or user, but may not be imposed on sales to the federal government and persons listed under s. 77.54 (9a). A tax imposed under this paragraph by a municipality shall be paid to the municipality and, with regard to any tax revenue that may not be retained by the municipality, shall be forwarded by the municipality to a tourism entity or a commission if one is created under par. (c), as provided in par. (d). Except as provided in par. (am), a tax imposed under this paragraph by a municipality may not exceed 8 percent of the sales price. Except as provided in par. (am), if a tax greater than 8 percent of the sales price under this paragraph is in effect on May 13, 1994, the municipality imposing the tax shall reduce the tax to 8 percent, effective on June 1, 1994.
+66.0615(1m)(am)(am) A municipality that imposes a room tax under par. (a) is not subject to the limit on the maximum amount of tax that may be imposed under that paragraph if any of the following apply:
+66.0615(1m)(am)1.1. The municipality is located in a county with a population of at least 380,000 and a convention center is being constructed or renovated within that county.
+66.0615(1m)(am)2.2. The municipality intends to use at least 60 percent of the revenue collected from its room tax, of any room tax that is greater than 7 percent, to fund all or part of the construction or renovation of a convention center that is located in a county with a population of at least 380,000.
+66.0615(1m)(am)3.3. The municipality is located in a county with a population of less than 380,000 and that county is not adjacent to a county with a population of at least 380,000, and the municipality is constructing a convention center or making improvements to an existing convention center.
+66.0615(1m)(am)4.4. The municipality has any long-term debt outstanding with which it financed any part of the construction or renovation of a convention center.
+66.0615(1m)(b)(b)
+66.0615(1m)(b)1.1. If a single municipality imposes a room tax under par. (a), the municipality may create a commission under par. (c). The commission shall contract with another organization to perform the functions of a tourism entity if no tourism entity exists in that municipality.
+66.0615(1m)(b)2.2. If 2 or more municipalities in a zone impose a room tax under par. (a), the municipalities shall enter into a contract under s. 66.0301 to create a commission under par. (c). If no tourism entity exists in any of the municipalities in the zone that have formed a commission, the commission shall contract with another organization in the zone to perform the functions of the tourism entity. Each municipality in a single zone that imposes a room tax shall levy the same percentage of tax. If the municipalities are unable to agree on the percentage of tax for the zone, the commission shall set the percentage.
+66.0615(1m)(b)3.3. A commission shall monitor the collection of room taxes from each municipality in a zone that has a room tax.
+66.0615(1m)(b)4.4. A commission shall contract with one tourism entity from the municipalities in the zone to obtain staff, support services and assistance in developing and implementing programs to promote the zone to visitors.
+66.0615(1m)(c)(c)
+66.0615(1m)(c)1.1. If a commission is created by a single municipality, the commission shall consist of 4 to 6 members. One of the commission members shall represent the Wisconsin hotel and motel industry. Members shall be appointed under subd. 3.
+66.0615(1m)(c)2.2.
+66.0615(1m)(c)2.a.a. If the commission is created by more than one municipality in a zone, the commission shall consist of 3 members from each municipality in which annual tax collections exceed $1,000,000, 2 members from each municipality in which annual tax collections exceed $300,000 but are not more than $1,000,000 and one member from each municipality in which annual tax collections are $300,000 or less. Except as provided in subd. 2. b., members shall be appointed under subd. 3.
+66.0615(1m)(c)2.b.b. Two additional members, who represent the Wisconsin hotel and motel industry, shall be appointed to the commission by the chairperson of the commission, shall serve for a one-year term at the pleasure of the chairperson and may be reappointed.
+66.0615(1m)(c)3.3. Members of the commission shall be appointed by the principal elected official in the municipality and shall be confirmed by a majority vote of the members of the municipality’s governing body who are present when the vote is taken. Commissioners shall serve for a one-year term, at the pleasure of the appointing official, and may be reappointed.
+66.0615(1m)(c)4.4. The commission shall meet regularly, and, from among its members, it shall elect a chairperson, vice chairperson and secretary.
+66.0615(1m)(c)5.5. The commission shall report any delinquencies or inaccurate reporting to the municipality that is due the tax.
+66.0615(1m)(d)(d)
+66.0615(1m)(d)1.1. A municipality that first imposes a room tax under par. (a) after May 13, 1994, shall spend at least 70 percent of the amount collected on tourism promotion and tourism development. Any amount of room tax collected that must be spent on tourism promotion and tourism development shall either be forwarded to the commission for its municipality or zone if the municipality has created a commission, or forwarded to a tourism entity.
+66.0615(1m)(d)2.2. Subject to par. (dm), if a municipality collects a room tax on May 13, 1994, it may retain not more than the same percentage of the room tax that it retains on May 13, 1994. If a municipality that collects a room tax on May 1, 1994, increases its room tax after May 1, 1994, the municipality may retain not more than the same percentage of the room tax that it retains on May 1, 1994, except that if the municipality is not exempt under par. (am) from the maximum tax that may be imposed under par. (a), the municipality shall spend at least 70 percent of the increased amount of room tax that it begins collecting after May 1, 1994, on tourism promotion and development. Any amount of room tax collected that must be spent on tourism promotion and tourism development shall either be forwarded to the commission for its municipality or zone if the municipality has created a commission, or forwarded to a tourism entity.
+66.0615(1m)(d)3.3. A commission shall use the room tax revenue that it receives from a municipality for tourism promotion and tourism development in the zone or in the municipality.
+66.0615(1m)(d)4.4. The commission shall report annually to each municipality from which it receives room tax revenue the purposes for which the revenues were spent.
+66.0615(1m)(d)5.5. The commission may not use any of the room tax revenue to construct or develop a lodging facility.
+66.0615(1m)(d)6.6. If a municipality issued debt or bond anticipation notes before January 1, 2005, to finance the construction of a municipally owned convention center or conference center, nothing in this section may prevent the municipality from meeting all of the terms of its obligation.
+66.0615(1m)(d)7.7. Notwithstanding the provisions of subds. 1. and 2., any amount of room tax revenue that a municipality described under s. 77.994 (3) is required to spend on tourism promotion and tourism development shall be forwarded to, and spent by, the municipality’s tourism entity, unless the municipality creates a commission and forwards the revenue to the commission.
+66.0615(1m)(d)8.8. The governing body of a tourism entity shall include either at least one owner or operator of a lodging facility that collects the room tax described in this section and that is located in the municipality for which the room tax is collected or at least 4 owners or operators of lodging facilities that collect the room tax described in this section and that are located in the zone for which the room tax is collected. Subdivision 4., as it applies to a commission, applies to a tourism entity.
+66.0615(1m)(dm)(dm) Beginning with the room tax collected on January 1, 2017, by a municipality that collected a room tax on May 13, 1994, as described in par. (d) 2., and retained more than 30 percent of the room tax collected for purposes other than tourism promotion and tourism development, such a municipality may continue to retain, each year, the greater of either 30 percent of its current year revenues or one of the following amounts:
+66.0615(1m)(dm)1.1. For fiscal year 2017, the same dollar amount of the room tax retained as the municipality retained in its 2014 fiscal year.
+66.0615(1m)(dm)2.2. For fiscal year 2018, the same dollar amount of the room tax retained as the municipality retained in its 2013 fiscal year.
+Down
+Down
+/statutes/statutes/66 true statutes /statutes/statutes/66/vi/0611 Chs. 59-68, Functions and Government of Municipalities statutes/66.0611 statutes/66.0611 section true
+[image: Loading...]
+[image: Loading...]
+
+- Menu
+- »Statutes Related
+- »Statutes
+- »Chapter 66
+
+× Details for
+PDF view
+Link (Permanent link)
+Bookmark this location
+View toggle
+Go to top of document
+Search in this chapter
+Search in this section
+Search in this agency
+Search in this chapter group
+Search in this chapter
+Search in this section
+Cross references for section
+Acts affecting this section
+References to this
+1970 Statutes Annotations
+Appellate Court Citations
+Administrative Code Index
+Reference lines
+Clear highlighting
+2023-24 Wisconsin Statutes updated through 2025 Wis. Act 247 and through all Supreme Court Orders and Controlled Substances Board Orders filed before and in effect on December 4, 2026. Published and certified under s. 35.18. Changes effective after December 4, 2026, are designated by NOTES. (Published 12-4-26)

@@ -1,0 +1,32 @@
+Title: Iowa Income Tax Reduction Worksheet, 41146
+URL: https://revenue.iowa.gov/media/4387/download?inline=
+Fetched: 2026-12-02
+SHA-256 of the original: 491842f92c04692766703fee0a77538ad270c6852ca823abc6f6724f0be5db1a
+Publication date modified: 2025-09-26
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+2025 Iowa Income Tax Reduction Worksheet
+revenue.iowa.gov
+41-146 (08/19/2025)
+Taxpayers using filing status 1, Single, and not claimed as a dependent on another person’s Iowa return
+may owe less tax by using this worksheet.
+1. Enter:
+a. Iowa taxable income from IA 1040, line 4.......................................... 1a. __________
+b. Itemized/standard deduction from federal form 1040, line 12............ 1b. __________
+c. Personal exemption deduction allowed for federal purposes ............ 1c. __________
+d. QBI deduction from federal form 1040, line 13 .................................. 1d. __________
+e. Net Operating Loss carryover from IA 1040 Schedule 1, line 17b ..... 1e. __________
+f. Lump Sum Tax distributions of taxable income
+reported on federal form 4972, line 8 ................................................ 1f. ___________
+Total. Add 1a through 1f ......................................................................................... 1. ___________
+2. Age as of 12/31/2025:
+Enter $9,000 if you were 64 or younger OR
+Enter $24,000 if you were 65 or older ..................................................................... 2. ___________
+3. Subtract line 2 from line 1 ....................................................................................... 3. ___________
+4. Enter the amount from IA 1040, line 12 .................................................................. 4. ___________
+5. Compare lines 3 and 4. Enter the smaller number here and on IA 1040, line 12.
+Check the box on IA 1040, step 5 if the amount on line 3 is used .......................... 5. ___________

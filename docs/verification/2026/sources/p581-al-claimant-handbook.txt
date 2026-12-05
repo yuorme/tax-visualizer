@@ -1,0 +1,52 @@
+Title: Alabama unemployment compensation claimant handbook, financing
+URL: https://labor.alabama.gov/boa/Data/uc_brr.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: fc45ec2b376b034acb4496125797699e217dc6611d85149790305bebb75aaa97
+Publication date modified: 2020-12-11
+PDF pages: 4 of 19
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 19 ---
+
+PART ONE: UNEMPLOYMENT COMPENSATION BASICS
+WHAT IS UNEMPLOYMENT COMPENSATION?
+The Unemployment Compensation Division pays unemployment benefits to workers who are either unemployed or working
+reduced hours, through no fault of their own. Not everyone who applies for unemployment benefits will qualify. Certain
+conditions must be met in order to meet initial eligibility requirements and to remain eligible to receive benefits.
+THE UNEMPLOYMENT COMPENSATION TRUST FUND
+The unemployment compensation program is financed by employer taxes. Most employers pay federal and state unemployment
+taxes. Employees do not pay any unemployment compensation taxes on wages earned.
+Unemployment tax is paid by employers on the first $8,000.00 of their workers’ gross earnings during a tax year. These are called
+insured wages. Quarterly state tax payments are deposited into the Unemployment Compensation Trust Fund and used solely for
+the payment of unemployment compensation benefits to eligible claimants.
+Not all employers are required to pay the unemployment compensation tax. Some employers elect to reimburse the
+Unemployment Compensation Trust Fund the amount of benefits paid to their workers on a dollar-for-dollar basis.
+YOUR SOCIAL SECURITY NUMBER
+The Unemployment Compensation Division can only process your claim if you provide your social security number. We use your
+social security number to verify your identity, locate your employer(s) and your wages, determine other income, determine
+eligibility, keep records of your benefit payments, and gather statistics.
+The authority to require your social security number is found under the Internal Revenue Code of 1954, and the Code of Alabama, 1975.
+INCOME TAX WITHHOLDING
+Unemployment compensation benefits are taxable income. Each year all of your unemployment benefit payments are reported to
+the Internal Revenue Service and to the Alabama Department of Revenue.
+You can request to have federal income taxes withheld from your unemployment benefit payments. If you elect to have federal tax
+withheld, your weekly benefits will be reduced by 10 percent (10%). You will be given the option to change your withholding
+status only once during your claim year. We will mail a Statement of Benefits, Form 1099-G, to your last address of record no
+later than January 31st of each year. A copy of your Form 1099-G is also available on our website at www.labor.alabama.gov.
+BENEFIT PAYMENT OPTIONS
+Alabama provides two options for receiving unemployment benefit payments:
+Direct Deposit or the AL Vantage Prepaid Benefits Card.
+To have your benefit payment deposited into your personal checking or savings account, please have your bank routing and
+account number available when you file your unemployment claim. You can locate the nine-digit bank routing number on the
+bottom left of your check. Once your claim is approved, funds are deposited into your checking or savings account within two
+business days.
+The AL Vantage Prepaid Benefits Card is currently serviced by Comerica Bank. The service provider is subject to change. There
+are fees associated with certain activities. Your AL Vantage Card will not be mailed until your claim has been approved. This
+could delay receipt of your first payment by 7-10 days, for card delivery. Additional information about the AL Vantage Card is
+available online at www.labor.alabama.gov/benefitscard.
+AL VANTAGE CUSTOMER SERVICE
+Lost or stolen AL Vantage cards should be reported immediately to 833-888-2779. Any other problems with your AL Vantage
+Card should be addressed with cardholder services at this same number.
+You may also access your AL Vantage account information online at https://goprogram.com.
+(1)

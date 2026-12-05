@@ -1,0 +1,17 @@
+# Schedule 3 also covers qualifying motor vehicles. The 2025 instructions are carried forward.
+ct-property-tax-credit:
+  motor-vehicle-limit-joint:
+    status: available
+    value: 2
+    unit: count
+    evidence: &motor
+      sources: [p4-ne-ct-resident-2025, p597-ct-schedule3]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry Schedule 3's vehicle eligibility limits forward pending 2026 resident instructions.
+  motor-vehicle-limit-other:
+    status: available
+    value: 1
+    unit: count
+    evidence: *motor

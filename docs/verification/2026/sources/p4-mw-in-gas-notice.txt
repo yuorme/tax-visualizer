@@ -1,0 +1,103 @@
+Title: Suspension of the Gasoline Use Tax Effective from April 8, 2026, through December 4, 2026, and Suspension of the Gasoline Excise Tax from May 6, 2026, through December 4, 2026
+URL: https://www.in.gov/dor/files/reference/dn45.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: e5013a7274bbbc144f72517782e29722b21bf278536254920e50be06659b0877
+Publication date modified: 2026-11-19
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+Indiana Department of Revenue
+Indiana Government Center • 100 N. Senate Ave. Indianapolis, IN 46204 • dor.in.gov
+1
+Departmental Notice #45
+Subject: Suspension of the Gasoline Use Tax Effective from April 8, 2026, through
+December 4, 2026, and Suspension of the Gasoline Excise Tax from May
+6, 2026, through December 4, 2026
+Publication Date: November 2026
+Effective Date: November 4, 2026
+Reference(s): IC 6-2.5-3.5; IC 6-6-1.1; IC 6-6-13; IC 16-44-2-18; IC 10-14-3-13
+Disclaimer: Departmental notices are intended to provide nontechnical assistance to the general public. Every attempt
+is made to provide information that is consistent with the appropriate statutes, rules, and court decisions. Any
+information that is not consistent with the law, regulations, or court decisions is not binding on the department or the
+taxpayer. Therefore, the information provided herein should serve only as a foundation for further investigation and
+study of the current law and procedures related to the subject matter covered herein. This document does not meet
+the definition of a “statement” required to be published in the Indiana Register under IC 4-22-2-7.
+Summary of Suspensions by Executive Order
+On April 8, 2026, Governor Mike Braun issued Executive Order 26-09, which declared an energy
+emergency to deal with the increasingly high prices charged for gasoline in Indiana. The Governor
+suspended, effective immediately, the gasoline use tax on motor fuel, relying on the Energy
+Emergency Statute found at IC 10-14-3-13. The suspension was scheduled to end on May 8, 2026.
+On May 6, 2026, Governor Braun issued Executive Order 26-11, which extended the energy
+emergency. The Governor continued the suspension of the gasoline use tax on motor fuel, relying
+on the Energy Emergency Statute found at IC 10-14-3-13. The suspension of the gasoline use tax
+was scheduled to end on June 7, 2026.
+In addition, Executive Order 26-11 suspended the gasoline excise tax, effective immediately, for
+the remaining duration of the energy emergency. The suspension covers the gasoline excise tax
+collected on gasoline delivered to taxable marina facilities. The gasoline excise tax was suspended
+for May 6, 2026, until June 7, 2026.
+On June 3, 2026, Governor Braun issued Executive Order 26-13, in which he declared a second
+energy emergency to deal with the increasingly high prices charged for gasoline in Indiana. The
+Governor suspended, effective June 7, 2026, the gasoline use tax and gasoline excise tax, relying
+again on the Energy Emergency Statute found at IC 10-14-3-13. The suspension was scheduled
+to end on July 7, 2026.
+On July 2, 2026, Governor Braun issued Executive Order 26-16, which extended the second energy
+emergency. The Governor suspended the gasoline use tax and gasoline excise tax, relying again
+
+--- PDF page 2 of 3 ---
+
+Indiana Department of Revenue • Departmental Notice #45
+2
+on the Energy Emergency Statute found at IC 10-14-3-13. The energy emergency ended on
+August 6, 2026.
+On August 5, 2026, Governor Braun issued Executive Order 26-20, which declared a new energy
+emergency to deal with the increasingly high prices charged for gasoline in Indiana. The Governor
+suspended the gasoline use tax and gasoline excise tax, relying again on the Energy Emergency
+Statute found at IC 10-14-3-13. The suspension was scheduled to end on September 5, 2026.
+On September 2, 2026, Governor Braun issued Executive Order 26-25, which extended the energy
+emergency. The Governor suspended the gasoline use tax and gasoline excise tax, relying again
+on the Energy Emergency Statute found at IC 10-14-3-13. The suspension was scheduled to end
+on October 5, 2026.
+On October 2, 2026, Governor Braun issued Executive Order 26-33, which extended the energy
+emergency. The Governor suspended the gasoline use tax and gasoline excise tax, relying again
+on the Energy Emergency Statute found at IC 10-14-3-13. The suspension was scheduled to end
+on November 4, 2026.
+On November 4, 2026, Governor Braun issued Executive Order 26-35, which extended the energy
+emergency. The Governor suspended the gasoline use tax and gasoline excise tax, relying again
+on the Energy Emergency Statute found at IC 10-14-3-13. The suspension will end on December
+4, 2026.
+NOTE: The suspension on gasoline excise tax did not suspend the corresponding annual
+inventory tax. Furthermore, neither suspensions on gasoline excise tax covers gasoline subject
+to the aviation fuel tax imposed under IC 6-6-13 and does not cover the oil inspection fee
+imposed under IC 16-44-2-18.
+Instructions for Distributors and Retailers
+These suspensions entail various temporary changes, both for the department and for distributors
+and retailers of gasoline. Gasoline use tax is imposed when a distributor, refiner, or terminal
+operator sells gasoline for delivery to a retail merchant. A retail merchant then includes that
+amount in the price that they sell at the pump. Unlike sales tax imposed under IC 6-2.5, the
+gasoline use tax is not a retail level tax.
+Gasoline excise tax is imposed when a distributor first receives gasoline in Indiana or as otherwise
+provided in IC 6-6-1.1. A distributor then includes the gasoline excise tax in the price of gasoline
+sold by the distributor in Indiana. A retail merchant selling gasoline includes the gasoline excise
+tax in the price that they sell at the pump. The gasoline excise tax is not a retail level tax.
+Instructions for the temporary changes have been issued through INTIME to licensed distributors.
+Additional information and instructions for both the gasoline use tax and gasoline excise tax are
+found on the gasoline use tax page on the department’s website: in.gov/dor/i-am-a/business-
+corp/gasoline-use-tax/.
+
+--- PDF page 3 of 3 ---
+
+Indiana Department of Revenue • Departmental Notice #45
+3
+Additional information on filing and instructions for both the gasoline excise tax and gasoline use
+tax will be updated on the gasoline use tax page on the department’s website above. Sales Tax
+Information Bulletin #83 (in.gov/dor/files/reference/sib83.pdf), which provides the department’s
+guidance on gasoline use tax, should also be referenced.
+Additionally, the current gasoline use tax rate can be found in Department Notice #2
+(in.gov/dor/files/reference/dn02.pdf). The rate will continue to be updated regardless of whether
+a suspension remains in effect.
+Christopher W. Russell
+General Counsel
+Indiana Department of Revenue

@@ -1,9 +1,22 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { execFile, execFileSync, spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { type TestContext, test } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
+import { promisify } from "node:util";
 
 function fixture(t: TestContext) {
   const home = mkdtempSync(join(tmpdir(), "tax-usage-"));
@@ -14,16 +27,21 @@ function fixture(t: TestContext) {
     writeFileSync(path, contents);
     return path;
   };
-  const reset = Math.floor(Date.now() / 1000) + 300;
-  const claude = (used: number, resets_at = reset) =>
+  const now = Math.floor(Date.now() / 1000);
+  const reset = now + 300;
+  const claude = (used: number, resets_at = reset, updated = now, source_at = updated) =>
     write(
       ".claude/rate-limits.json",
       JSON.stringify({
-        five_hour: { used_percentage: used, resets_at },
-        seven_day: { used_percentage: 90, resets_at: reset },
+        updated,
+        source_at,
+        five_hour: { used_percentage: used, resets_at, source_at },
+        seven_day: { used_percentage: 90, resets_at: reset, source_at },
       }),
     );
-  const env = { ...process.env, TAX_LIMITS_HOME: home };
+  const env: NodeJS.ProcessEnv = { ...process.env, TAX_LIMITS_HOME: home };
+  delete env.TAX_LIMITS_CLAUDE;
+  delete env.CLAUDE_AGENTS_ACTIVE;
   const run = (name: string, args: string[] = [], input = "", nodeArgs: string[] = []) =>
     execFileSync(process.execPath, [...nodeArgs, resolve(import.meta.dirname, `../scripts/${name}.mjs`), ...args], {
       env,
@@ -31,7 +49,485 @@ function fixture(t: TestContext) {
       encoding: "utf8",
       timeout: 5000,
     }).trim();
-  return { home, write, reset, claude, run, env };
+  const path = join(home, ".claude/rate-limits.json");
+  const mockClaude = (code: string) => {
+    env.TAX_LIMITS_CLAUDE = write(
+      "mock-claude",
+      `#!/usr/bin/env node
+const fs = require("node:fs");
+const path = ${JSON.stringify(path)};
+fs.appendFileSync(${JSON.stringify(join(home, "probes"))}, JSON.stringify(process.argv.slice(2)) + "\\n");
+${code}
+`,
+    );
+    chmodSync(env.TAX_LIMITS_CLAUDE, 0o700);
+    env.PATH = `${dirname(process.execPath)}:${env.PATH}`;
+    delete env.CI;
+  };
+  const reading = () => JSON.parse(readFileSync(path, "utf8"));
+  const probeReadings = () => {
+    const dir = join(home, ".claude/rate-limits-readings");
+    return existsSync(dir)
+      ? readdirSync(dir)
+          .filter(name => name.endsWith(".json"))
+          .map(name => JSON.parse(readFileSync(join(dir, name), "utf8")))
+      : [];
+  };
+  const calls = () =>
+    readFileSync(join(home, "probes"), "utf8")
+      .trim()
+      .split("\n")
+      .map(line => JSON.parse(line));
+  return { home, write, now, reset, claude, run, env, mockClaude, reading, probeReadings, calls };
+}
+
+function rateLimitEvent(unifiedWindows: object) {
+  return JSON.stringify({ type: "rate_limit_event", rate_limit_info: { unifiedWindows } });
+}
+
+test("limits probes for unknown windows and refreshes known windows only when forced", t => {
+  const f = fixture(t);
+  const reset = f.now + 1800;
+  const event = rateLimitEvent({
+    five_hour: { utilization: 0.835, resetsAt: reset },
+    seven_day: { utilization: 0.63, resetsAt: reset },
+  });
+  f.mockClaude(`
+if (process.env.CLAUDECODE) process.exit(1);
+console.log('{"type":"system","session_id":"secret"}');
+console.log(${JSON.stringify(event)});
+console.error("secret");
+`);
+  f.env.CLAUDECODE = "1";
+  const before = f.now;
+  const output = f.run("limits", ["--json"]);
+  assert.doesNotMatch(output, /secret/);
+  const [file] = f.probeReadings();
+  assert.ok(file.source_at >= before && file.source_at <= Date.now() / 1000);
+  assert.ok(file.updated >= file.source_at);
+  const expected = {
+    five_hour: { used_percentage: 83.5, resets_at: reset },
+    seven_day: { used_percentage: 63, resets_at: reset },
+  };
+  for (const [key, window] of Object.entries(expected)) {
+    assert.deepEqual(file[key], { ...window, source_at: file.source_at });
+  }
+  assert.deepEqual(JSON.parse(output).claude, { ...expected, unknown_reasons: {}, updated_age_minutes: 0 });
+  assert.deepEqual(f.calls()[0], [
+    "-p",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--setting-sources",
+    "",
+    "--settings",
+    '{"disableAllHooks":true}',
+    "--no-session-persistence",
+    "--",
+    "hi",
+  ]);
+  f.run("limits");
+  assert.equal(f.calls().length, 1);
+  f.run("limits", ["--refresh"]);
+  assert.equal(f.calls().length, 2);
+  f.claude(20, f.reset, f.now - 601);
+  const later = f.write("later.cjs", `Date.now = () => ${(f.now + 620) * 1000};`);
+  f.run("limits", [], "", ["--require", later]);
+  assert.equal(f.calls().length, 3);
+});
+
+test("failed probes explain unknown windows and leave the cache untouched", t => {
+  const f = fixture(t);
+  f.claude(86, f.reset, f.now - 601);
+  const old = f.reading();
+  for (const [code, reason] of [
+    ['console.log(\'{"type":"result"}\');', /no rate_limit_event/],
+    ['console.log(\'{"type":"rate_limit_event","private"\');', /malformed JSON/],
+    [
+      `console.log(${JSON.stringify(rateLimitEvent({ five_hour: { utilization: -1, resetsAt: f.reset } }))});`,
+      /no valid rate-limit windows/,
+    ],
+    ['console.error("secret"); process.exit(1);', /Claude probe failed/],
+  ] as const) {
+    f.mockClaude(code);
+    const output = f.run("limits", ["--refresh", "--json"]);
+    const { claude } = JSON.parse(output);
+    for (const key of ["five_hour", "seven_day"]) {
+      assert.equal(claude[key], null);
+      assert.match(claude.unknown_reasons[key], reason);
+    }
+    assert.doesNotMatch(output, /secret|private/);
+    assert.deepEqual(f.reading(), old);
+  }
+  f.env.TAX_LIMITS_CLAUDE = join(f.home, "missing-claude");
+  assert.match(f.run("limits", ["--refresh"]), /claude is not on PATH/);
+  assert.deepEqual(f.reading(), old);
+  f.claude(86);
+  assert.match(f.run("limits", ["--refresh"]), /Claude refresh: claude is not on PATH/);
+});
+
+test("a timed-out probe reports unknown without caching its output", t => {
+  const f = fixture(t);
+  f.mockClaude(`
+console.log(${JSON.stringify(rateLimitEvent({ five_hour: { utilization: 0.9, resetsAt: f.reset } }))});
+setInterval(() => {}, 1000);
+`);
+  const preload = f.write(
+    "short-timeout.cjs",
+    `
+    const childProcess = require("node:child_process");
+    const execFile = childProcess.execFile;
+    childProcess.execFile = (file, args, options, callback) => {
+      require("node:assert/strict").equal(options.timeout, 60_000);
+      return execFile(file, args, { ...options, timeout: 500 }, callback);
+    };
+    require("node:module").syncBuiltinESMExports();
+    `,
+  );
+  const output = f.run("limits", ["--refresh"], "", ["--require", preload]);
+  assert.match(output, /^Claude five-hour: unknown .*Claude probe timed out/);
+  assert.match(output, /Claude seven-day: unknown .*Claude probe timed out/);
+  assert.deepEqual(f.probeReadings(), []);
+});
+
+test("probe merge preserves newer windows and does not refresh an unreported window", t => {
+  const f = fixture(t);
+  const clock = ["--require", f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`)];
+  const reset = f.now + 1800;
+  const path = f.claude(97, f.reset, f.now + 1);
+  const newer = f.reading().five_hour;
+  f.mockClaude(
+    `console.log(${JSON.stringify(
+      rateLimitEvent({
+        five_hour: { utilization: 0.8, resetsAt: reset },
+        seven_day: { utilization: 0.7, resetsAt: reset },
+      }),
+    )});`,
+  );
+  writeFileSync(path, JSON.stringify({ ...f.reading(), seven_day: { ...newer, source_at: f.now - 601 } }));
+  f.run("limits", ["--refresh"], "", clock);
+  assert.deepEqual(f.reading().five_hour, newer);
+  assert.deepEqual(f.probeReadings()[0].seven_day, { used_percentage: 70, resets_at: reset, source_at: f.now });
+  const later = f.now + 620;
+  const stale = { ...newer, resets_at: reset, source_at: later - 601 };
+  writeFileSync(path, JSON.stringify({ updated: later, source_at: later, five_hour: stale }));
+  f.write("clock.cjs", `Date.now = () => ${later * 1000};`);
+  f.mockClaude(`console.log(${JSON.stringify(rateLimitEvent({ seven_day: { utilization: 0, resetsAt: reset } }))});`);
+  assert.match(
+    f.run("limits", ["--refresh"], "", clock),
+    /^Claude five-hour: unknown \(five_hour reading is stale\. Claude probe returned only one valid rate-limit window\)\nClaude seven-day: 0%/,
+  );
+  assert.deepEqual(f.reading().five_hour, stale);
+});
+
+test("a paused weekly-only probe cannot overwrite a newer five-hour reading", t => {
+  const f = fixture(t);
+  const statusPath = f.claude(16, f.reset, f.now - 1);
+  const probeDir = join(f.home, ".claude/rate-limits-readings");
+  const limitsPath = resolve(import.meta.dirname, "../scripts/limits.mjs");
+  const weekly = rateLimitEvent({ seven_day: { utilization: 0.63, resetsAt: f.reset } });
+  const fiveHour = rateLimitEvent({ five_hour: { utilization: 0.97, resetsAt: f.reset } });
+  f.mockClaude(`console.log(process.env.MOCK_FIVE_HOUR ? ${JSON.stringify(fiveHour)} : ${JSON.stringify(weekly)});`);
+  const newerClock = f.write("newer-clock.cjs", `Date.now = () => ${(f.now + 1) * 1000};`);
+  const pause = f.write(
+    "pause-weekly.cjs",
+    `
+    const fs = require("node:fs");
+    const { dirname } = require("node:path");
+    const { execFileSync } = require("node:child_process");
+    const rename = fs.renameSync;
+    Date.now = () => ${f.now * 1000};
+    fs.renameSync = (from, to) => {
+      if (dirname(to) === ${JSON.stringify(probeDir)} || to === ${JSON.stringify(statusPath)}) {
+        execFileSync(process.execPath, ["--require", ${JSON.stringify(newerClock)}, ${JSON.stringify(limitsPath)}, "--refresh"], {
+          env: { ...process.env, MOCK_FIVE_HOUR: "1" },
+          timeout: 3000,
+        });
+      }
+      return rename(from, to);
+    };
+    require("node:module").syncBuiltinESMExports();
+    `,
+  );
+  f.run("limits", ["--refresh"], "", ["--require", pause]);
+  const clock = ["--require", newerClock];
+  const merged = f.run("limits", [], "", clock);
+  assert.match(merged, /^Claude five-hour: 97% .*\nClaude seven-day: 63%/);
+  const guard = f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" }), clock);
+  assert.equal(JSON.parse(guard).hookSpecificOutput.permissionDecision, "deny");
+  assert.equal(f.reading().five_hour.used_percentage, 16);
+  assert.equal(f.calls().length, 2);
+});
+
+test("a failed refresh and its cooldown leave an overdue zero-percent reading unknown", t => {
+  const f = fixture(t);
+  f.env.CLAUDE_AGENTS_ACTIVE = "1";
+  f.claude(0, f.reset, f.now - 301);
+  f.mockClaude("process.exit(1);");
+  const { claude } = JSON.parse(f.run("limits", ["--json"]));
+  assert.equal(claude.five_hour, null);
+  assert.match(claude.unknown_reasons.five_hour, /overdue.*Claude probe failed/);
+  const agent = JSON.stringify({ tool_name: "Agent" });
+  assertGuardWarning(f.run("usage-guard", [], agent), /overdue.*Claude probe failed/);
+  assert.match(f.run("limits"), /^Claude five-hour: unknown .*overdue.*Claude probe failed/);
+  f.claude(0);
+  assert.match(f.run("limits"), /^Claude five-hour: 0%/);
+  assert.equal(f.run("usage-guard", [], agent), "");
+  assert.equal(f.calls().length, 1);
+});
+
+test("four concurrent ordinary limits calls share a single probe reservation", async t => {
+  const f = fixture(t);
+  const data = { utilization: 0.52, resetsAt: f.reset };
+  const event = rateLimitEvent({ five_hour: data, seven_day: data });
+  f.mockClaude(`setTimeout(() => console.log(${JSON.stringify(event)}), 300);`);
+  const run = promisify(execFile);
+  const results = await Promise.all(
+    Array.from({ length: 4 }, () =>
+      run(process.execPath, [resolve(import.meta.dirname, "../scripts/limits.mjs")], {
+        env: f.env,
+        encoding: "utf8",
+        timeout: 5000,
+      }),
+    ),
+  );
+  assert.equal(f.calls().length, 1);
+  assert.ok(results.some(({ stdout }) => /^Claude five-hour: 52%/.test(stdout)));
+});
+
+test("a backward clock step across the two-minute boundary does not reserve another probe", t => {
+  const f = fixture(t);
+  const boundary = Math.floor(f.now / 120) * 120_000;
+  const clock = (ms: number) => ["--require", f.write("rollback.cjs", `Date.now = () => ${ms};`)];
+  f.env.CLAUDE_AGENTS_ACTIVE = "1";
+  f.mockClaude("process.exit(1);");
+  assert.match(f.run("limits", [], "", clock(boundary + 1)), /Claude probe failed/);
+  assert.match(f.run("limits", [], "", clock(boundary - 1)), /Claude probe failed/);
+  assert.equal(f.calls().length, 1);
+  f.run("limits", [], "", clock(boundary + 120_001));
+  assert.equal(f.calls().length, 2);
+});
+
+test("the watcher warns and backs off when the reservation directory is unusable", t => {
+  const f = fixture(t);
+  f.write(".claude/rate-limits-probes", "not a directory");
+  f.mockClaude("process.exit(1);");
+  const preload = f.write(
+    "backoff.cjs",
+    `
+    const timers = require("node:timers/promises");
+    timers.setTimeout = async delay => {
+      require("node:assert/strict").equal(delay, 120_000);
+      process.emit("SIGTERM");
+    };
+    require("node:module").syncBuiltinESMExports();
+    `,
+  );
+  assert.match(f.run("limits"), /^Claude five-hour: unknown .*could not reserve a refresh/);
+  const watch = spawnSync(
+    process.execPath,
+    ["--require", preload, resolve(import.meta.dirname, "../scripts/limits.mjs"), "--watch", "--claude-agents", "1"],
+    { env: f.env, encoding: "utf8", timeout: 5000 },
+  );
+  assert.equal(watch.status, 0, watch.stderr);
+  assert.equal(watch.stdout, "");
+  assert.match(watch.stderr, /^Claude probe could not reserve a refresh \(EEXIST\)\s*$/);
+  assert.throws(f.calls, { code: "ENOENT" });
+});
+
+test("the usage guard probes in the background and throttles repeated requests", async t => {
+  const f = fixture(t);
+  const agent = JSON.stringify({ tool_name: "Agent" });
+  const result = rateLimitEvent({ five_hour: { utilization: 0.97, resetsAt: f.reset } });
+  f.mockClaude(`setTimeout(() => console.log(${JSON.stringify(result)}), 300);`);
+  assert.equal(f.run("usage-guard", [], JSON.stringify({ tool_name: "Bash", tool_input: { command: "ls" } })), "");
+  assert.throws(f.calls, { code: "ENOENT" });
+  assertGuardWarning(f.run("usage-guard", [], agent), /probe started in the background/);
+  const next = f.run("usage-guard", [], agent);
+  assert.doesNotMatch(next, /probe started in the background/);
+  const deadline = Date.now() + 5000;
+  while (Date.now() < deadline) {
+    const decision = JSON.parse(f.run("usage-guard", [], agent)).hookSpecificOutput;
+    if (decision.permissionDecision === "deny") {
+      assert.match(decision.permissionDecisionReason, /97%/);
+      assert.equal(f.calls().length, 1);
+      return;
+    }
+    assertGuardWarning(JSON.stringify({ hookSpecificOutput: decision }), /already requested/);
+    await sleep(100);
+  }
+  assert.fail("The guard never received the background reading");
+});
+
+test("CI skips probes even when a command is configured", t => {
+  const f = fixture(t);
+  f.mockClaude("process.exit(1);");
+  f.env.CI = "true";
+  assert.doesNotMatch(f.run("limits", ["--refresh"]), /probe/);
+  assert.equal(f.run("limits", ["--watch"]), "");
+  assertGuardWarning(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })), /missing or unreadable/);
+  assert.throws(f.calls, { code: "ENOENT" });
+});
+
+test("active-agent refresh uses the older window and the exact five-hour band boundaries", t => {
+  for (const [usage, minutes] of [
+    [49.99, 5],
+    [50, 3],
+    [79.99, 3],
+    [80, 2],
+  ]) {
+    const f = fixture(t);
+    const clock = ["--require", f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`)];
+    const event = rateLimitEvent({
+      five_hour: { utilization: 0.7, resetsAt: f.reset },
+      seven_day: { utilization: 0.6, resetsAt: f.reset },
+    });
+    f.mockClaude(`console.log(${JSON.stringify(event)});`);
+    const path = f.claude(usage, f.reset, f.now - 1);
+    const reading = f.reading();
+    reading.seven_day.source_at = f.now - minutes * 60 + 1;
+    writeFileSync(path, JSON.stringify(reading));
+    assert.match(f.run("limits", ["--claude-agents", "2"], "", clock), new RegExp(`^Claude five-hour: ${usage}%`));
+    assert.throws(f.calls, { code: "ENOENT" });
+
+    reading.seven_day.source_at--;
+    writeFileSync(path, JSON.stringify(reading));
+    assert.match(f.run("limits", [], "", clock), /^Claude five-hour: 70%/);
+    assert.equal(f.calls().length, 1);
+  }
+});
+
+test("active-agent records use the latest update, support clearing, and expire after 60 minutes", t => {
+  const f = fixture(t);
+  const record = () => JSON.parse(readFileSync(join(f.home, ".claude/rate-limits-agents.json"), "utf8"));
+  const clock = (seconds: number) => ["--require", f.write("clock.cjs", `Date.now = () => ${seconds * 1000};`)];
+  f.env.CLAUDE_AGENTS_ACTIVE = "1";
+  f.claude(81);
+  f.run("limits", [], "", clock(f.now));
+  assert.deepEqual(record(), { count: 1, updated_at: f.now * 1000 });
+
+  f.run("limits", ["--claude-agents", "0"], "", clock(f.now + 1));
+  assert.deepEqual(record(), { count: 0, updated_at: (f.now + 1) * 1000 });
+  delete f.env.CLAUDE_AGENTS_ACTIVE;
+  f.run("usage-guard", ["--claude-agents", "2"], JSON.stringify({ tool_name: "Agent" }), clock(f.now + 2));
+  assert.deepEqual(record(), { count: 2, updated_at: (f.now + 2) * 1000 });
+
+  f.mockClaude("process.exit(1);");
+  const expires = f.now + 2 + 3600;
+  const reading = (at: number) => {
+    const path = f.claude(81, f.reset + 3600, at);
+    const file = f.reading();
+    file.seven_day.resets_at = f.reset + 3600;
+    writeFileSync(path, JSON.stringify(file));
+  };
+  reading(expires - 121);
+  assert.match(f.run("limits", [], "", clock(expires - 1)), /^Claude five-hour: unknown .*reading is overdue/);
+  reading(expires - 120);
+  assert.match(f.run("limits", [], "", clock(expires)), /^Claude five-hour: 81%/);
+  assert.equal(f.calls().length, 1);
+});
+
+test("guard throttles an unknown active-agent reading for two minutes across a cooldown boundary", t => {
+  const f = fixture(t);
+  const start = Math.floor(f.now / 120) * 120;
+  const now = start + 1;
+  const clock = ["--require", f.write("clock.cjs", `Date.now = () => ${now * 1000};`)];
+  f.mockClaude("process.exit(1);");
+  f.write(`.claude/rate-limits-probes/${start / 120 - 1}.json`, JSON.stringify({ started_at: (start - 1) * 1000 }));
+  assertGuardWarning(
+    f.run("usage-guard", ["--claude-agents", "1"], JSON.stringify({ tool_name: "Agent" }), clock),
+    /already requested in the past 2 minutes/,
+  );
+  assert.throws(f.calls, { code: "ENOENT" });
+});
+
+test("watch schedules refreshes from the latest reading and picks up count changes while waiting", t => {
+  const f = fixture(t);
+  const events = [0.4999, 0.5, 0.8].map(utilization =>
+    rateLimitEvent({
+      five_hour: { utilization, resetsAt: f.now + 3600 },
+      seven_day: { utilization: 0.6, resetsAt: f.now + 3600 },
+    }),
+  );
+  f.mockClaude(`
+const called = fs.readFileSync(${JSON.stringify(join(f.home, "probes"))}, "utf8").trim().split("\\n").length;
+console.log(${JSON.stringify(events)}[called - 2] ?? "{}");
+`);
+  const start = f.now * 1000;
+  const minutes = 60_000;
+  const preload = f.write(
+    "watch-clock.cjs",
+    `
+    const fs = require("node:fs");
+    const timers = require("node:timers/promises");
+    let time = ${start};
+    Date.now = () => time;
+    timers.setTimeout = async delay => {
+      time += delay;
+      if (time === ${start + 11 * minutes}) {
+        fs.writeFileSync(${JSON.stringify(join(f.home, ".claude/rate-limits-agents.json"))},
+          JSON.stringify({ count: 0, updated_at: time }));
+      }
+      if (time >= ${start + 12 * minutes + 5000}) process.emit("SIGINT");
+    };
+    require("node:module").syncBuiltinESMExports();
+    `,
+  );
+  const output = f.run("limits", ["--watch", "--claude-agents", "2"], "", ["--require", preload]);
+  const stamp = (offset: number) => new Date(start + offset * minutes).toISOString();
+  assert.deepEqual(output.split("\n"), [
+    `${stamp(0)} | five-hour unknown | seven-day unknown (Claude probe returned no rate_limit_event) | next 2 min`,
+    `${stamp(2)} | five-hour 49.99% | seven-day 60% | next 5 min`,
+    `${stamp(7)} | five-hour 50% | seven-day 60% | next 3 min`,
+    `${stamp(10)} | five-hour 80% | seven-day 60% | next 2 min`,
+  ]);
+  assert.equal(f.calls().length, 4);
+});
+
+test("SIGTERM stops npm run limits:watch with a probe in flight", async t => {
+  const f = fixture(t);
+  f.mockClaude("setInterval(() => {}, 1000);");
+  const watch = spawn("npm", ["run", "--silent", "limits:watch"], {
+    env: f.env,
+    stdio: ["ignore", "pipe", "pipe"],
+    detached: true,
+  });
+  const exit = once(watch, "close", { signal: AbortSignal.timeout(10_000) });
+  t.after(() => {
+    try {
+      if (watch.pid) process.kill(-watch.pid, "SIGTERM");
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error;
+    }
+  });
+  let output = "";
+  watch.stdout.setEncoding("utf8").on("data", chunk => {
+    output += chunk;
+  });
+  watch.stderr.setEncoding("utf8").on("data", chunk => {
+    output += chunk;
+  });
+  const deadline = Date.now() + 5000;
+  while (!existsSync(join(f.home, "probes")) && Date.now() < deadline) await sleep(25);
+  assert.equal(f.calls().length, 1);
+  assert.equal(watch.kill("SIGTERM"), true);
+  assert.deepEqual(await exit, [0, null]);
+  assert.equal(output, "");
+  assert.deepEqual(f.probeReadings(), []);
+});
+
+function assertGuardWarning(output: string, reason: RegExp) {
+  const { hookSpecificOutput: decision } = JSON.parse(output);
+  assert.equal(decision.hookEventName, "PreToolUse");
+  assert.equal(decision.permissionDecision, undefined);
+  assert.match(decision.additionalContext, /Warning: Claude five-hour usage is unknown/);
+  assert.match(decision.additionalContext, reason);
+  assert.match(decision.additionalContext, /Ask the user for current Claude usage/);
 }
 
 test("limits selects the last weekly window from the rollout with the newest mtime", t => {
@@ -56,10 +552,9 @@ test("limits selects the last weekly window from the rollout with the newest mti
   );
   f.claude(100, 100);
   const state = JSON.parse(f.run("limits", ["--json"]));
-  assert.deepEqual(state.claude, {
-    five_hour: { used_percentage: 0, resets_at: 100 },
-    seven_day: { used_percentage: 90, resets_at: f.reset },
-  });
+  assert.equal(state.claude.five_hour, null);
+  assert.match(state.claude.unknown_reasons.five_hour, /stale after reset/);
+  assert.deepEqual(state.claude.seven_day, { used_percentage: 90, resets_at: f.reset });
   assert.deepEqual(state.codex, {
     weekly: { used_percentage: 19, resets_at: f.reset },
     models: { sol: "gpt-6.10-sol", astra: "gpt-6.1-astra" },
@@ -74,26 +569,203 @@ test("missing or unreadable usage is unknown and leaves tools available", t => {
   const agent = JSON.stringify({ tool_name: "Agent" });
   for (const corrupt of [false, true]) {
     if (corrupt) f.write(".claude/rate-limits.json", "{");
-    assert.match(f.run("limits"), /Claude five-hour: unknown\nClaude seven-day: unknown\nCodex weekly: unknown/);
+    const state = JSON.parse(f.run("limits", ["--json"])).claude;
+    assert.equal(state.five_hour, null);
+    assert.equal(state.seven_day, null);
+    assert.match(f.run("limits"), /Claude five-hour: unknown \(rate-limits\.json is missing or unreadable\)/);
     assert.match(f.run("wait-limits"), /unknown/);
-    assert.equal(f.run("usage-guard", [], agent), "");
+    assertGuardWarning(f.run("usage-guard", [], agent), /missing or unreadable/);
   }
 });
 
-test("a status file with only seven-day usage reports a reset five-hour window", t => {
+test("fresh seven-day usage does not imply known five-hour usage", t => {
   const f = fixture(t);
   const sevenDay = { used_percentage: 90, resets_at: f.reset };
-  f.write(".claude/rate-limits.json", JSON.stringify({ seven_day: sevenDay }));
+  f.write(
+    ".claude/rate-limits.json",
+    JSON.stringify({
+      updated: f.now - 180,
+      source_at: f.now - 180,
+      seven_day: { ...sevenDay, source_at: f.now - 180 },
+    }),
+  );
   assert.deepEqual(JSON.parse(f.run("limits", ["--json"])).claude, {
-    five_hour: { used_percentage: 0, resets_at: null },
+    five_hour: null,
     seven_day: sevenDay,
+    updated_age_minutes: 3,
+    unknown_reasons: { five_hour: "five_hour window is missing" },
   });
-  assert.match(f.run("limits"), /^Claude five-hour: 0%\n/);
-  assert.equal(f.run("wait-limits"), "Claude five-hour: 0%");
-  assert.equal(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })), "");
+  const output = f.run("limits");
+  assert.match(output, /^Claude five-hour: unknown \(five_hour window is missing\)\nClaude seven-day: 90%/);
+  assert.match(output, /updated 3 min ago/);
+  assert.equal(f.run("wait-limits"), "Claude five-hour: unknown");
+  assertGuardWarning(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })), /five_hour window is missing/);
 });
 
-test("wait exits below the threshold and prints fresh usage at reset plus 60 seconds", t => {
+test("file write and source ages must both be at most ten minutes, even if the reset passed", t => {
+  const f = fixture(t);
+  const preload = f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`);
+  const nodeArgs = ["--require", preload];
+  const expiredReset = f.now - 1;
+  f.claude(84, f.reset, f.now - 600);
+  assert.match(f.run("limits", [], "", nodeArgs), /^Claude five-hour: 84%/);
+  for (const [updatedAge, sourceAge] of [
+    [599, 600],
+    [600, 599],
+    [600, 600],
+  ]) {
+    f.claude(0, f.reset, f.now - updatedAge, f.now - sourceAge);
+    const fresh = f.run("limits", [], "", nodeArgs);
+    assert.match(fresh, /^Claude five-hour: 0% .*\nClaude seven-day: 90%/);
+    assert.ok(fresh.includes(`updated ${Math.floor(updatedAge / 60)} min ago`));
+    assert.equal(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" }), nodeArgs), "");
+  }
+  for (const [updatedAge, sourceAge, reason] of [
+    [601, 600, "status file is stale"],
+    [600, 601, "source reading is stale"],
+  ] as const) {
+    for (const resetsAt of [expiredReset, f.reset]) {
+      f.claude(97, resetsAt, f.now - updatedAge, f.now - sourceAge);
+      const stale = f.run("limits", [], "", nodeArgs);
+      assert.deepEqual(stale.split("\n").slice(0, 2), [
+        `Claude five-hour: unknown (${reason})`,
+        `Claude seven-day: unknown (${reason})`,
+      ]);
+      assert.match(stale, /updated 10 min ago/);
+      for (const event of [{ tool_name: "Agent" }, { tool_name: "Bash", tool_input: { command: "codex exec" } }]) {
+        assertGuardWarning(f.run("usage-guard", [], JSON.stringify(event), nodeArgs), new RegExp(reason));
+      }
+    }
+  }
+  const otherBash = JSON.stringify({ tool_name: "Bash", tool_input: { command: "npm run limits" } });
+  assert.equal(f.run("usage-guard", [], otherBash, nodeArgs), "");
+});
+
+test("a valid window still needs a valid update timestamp", t => {
+  const f = fixture(t);
+  f.write(
+    ".claude/rate-limits.json",
+    JSON.stringify({ source_at: f.now, five_hour: { used_percentage: 95, resets_at: f.reset, source_at: f.now } }),
+  );
+  assert.match(f.run("limits"), /^Claude five-hour: unknown \(updated timestamp is missing or invalid\)/);
+});
+
+test("a valid window still needs a valid source timestamp", t => {
+  const f = fixture(t);
+  for (const [updated, source_at, reason] of [
+    [f.now, undefined, "source_at timestamp is missing or invalid"],
+    [f.now, 0, "source_at timestamp is missing or invalid"],
+    [f.now - 7200, undefined, "status file is stale"],
+  ] as const) {
+    const window = { used_percentage: 95, resets_at: f.reset, source_at: f.now };
+    f.write(".claude/rate-limits.json", JSON.stringify({ updated, source_at, five_hour: window }));
+    assert.equal(f.run("limits").split("\n")[0], `Claude five-hour: unknown (${reason})`);
+    assertGuardWarning(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })), new RegExp(reason));
+  }
+});
+
+test("a fresh status write cannot refresh a six-hour-old reading whose reset passed", t => {
+  const f = fixture(t);
+  f.claude(97, f.now - 3600, f.now, f.now - 6 * 3600);
+  const output = f.run("limits");
+  assert.match(output, /^Claude five-hour: unknown \(source reading is stale\)/);
+  assert.match(output, /updated 0 min ago/);
+  assertGuardWarning(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })), /source reading is stale/);
+});
+
+test("each Claude window needs its own fresh source and a future reset", t => {
+  const f = fixture(t);
+  const clock = ["--require", f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`)];
+  const file = { updated: f.now, source_at: f.now };
+  const active = { used_percentage: 97, resets_at: f.reset, source_at: f.now - 600 };
+  const stale = { ...active, source_at: f.now - 601 };
+  f.write(".claude/rate-limits.json", JSON.stringify({ ...file, five_hour: active, seven_day: stale }));
+  assert.match(
+    f.run("limits", [], "", clock),
+    /^Claude five-hour: 97% .*\nClaude seven-day: unknown \(seven_day reading is stale\)/,
+  );
+
+  for (const [five_hour, reason] of [
+    [stale, "five_hour reading is stale"],
+    [{ ...active, resets_at: f.now }, "five_hour reading is stale after reset"],
+  ] as const) {
+    f.write(".claude/rate-limits.json", JSON.stringify({ ...file, five_hour, seven_day: active }));
+    const output = f.run("limits", [], "", clock).split("\n");
+    assert.equal(output[0], `Claude five-hour: unknown (${reason})`);
+    assert.match(output[1], /^Claude seven-day: 97%/);
+    assertGuardWarning(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" }), clock), new RegExp(reason));
+  }
+});
+
+test("legacy windows without source_at stay unknown even with fresh file timestamps", t => {
+  const f = fixture(t);
+  for (const resets_at of [f.now - 1, f.reset]) {
+    const window = { used_percentage: 97, resets_at };
+    f.write(
+      ".claude/rate-limits.json",
+      JSON.stringify({ updated: f.now, source_at: f.now, five_hour: window, seven_day: window }),
+    );
+    const output = f.run("limits").split("\n");
+    assert.equal(output[0], "Claude five-hour: unknown (five_hour source_at is missing or invalid)");
+    assert.equal(output[1], "Claude seven-day: unknown (seven_day source_at is missing or invalid)");
+    assertGuardWarning(
+      f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })),
+      /five_hour source_at is missing/,
+    );
+  }
+});
+
+test("a weekly-only status-line refresh preserves the five-hour source through its reset", t => {
+  if (spawnSync("jq", ["--version"]).error?.message.includes("ENOENT")) return t.skip("jq is unavailable");
+  const f = fixture(t);
+  const path = f.write(".claude/rate-limits.json", "{}");
+  const filter = readFileSync(new URL("../scripts/statusline-rate-limits.jq", import.meta.url), "utf8");
+  assert.doesNotMatch(filter, /'/, "the status line embeds this filter in shell single quotes");
+  // Fix jq's write clock independently of the API reply time.
+  const writeStatus = (src: number, now: number, rate_limits: object) => {
+    const json = execFileSync(
+      "jq",
+      [
+        "--argjson",
+        "src",
+        String(src),
+        "--argjson",
+        "clock",
+        String(now),
+        "--slurpfile",
+        "old",
+        path,
+        `def now: $clock;\n${filter}`,
+      ],
+      { input: JSON.stringify({ rate_limits }), encoding: "utf8" },
+    );
+    if (json) writeFileSync(path, json);
+    return json;
+  };
+  const five = { used_percentage: 97, resets_at: f.now + 5 };
+  const weekly = { used_percentage: 82, resets_at: f.reset };
+  const old = f.now - 1200;
+  writeStatus(old, old, { five_hour: five });
+  const refreshed = JSON.parse(writeStatus(f.now, f.now, { seven_day: weekly }));
+  assert.deepEqual(refreshed, {
+    updated: f.now,
+    source_at: f.now,
+    five_hour: { ...five, source_at: old },
+    seven_day: { ...weekly, source_at: f.now },
+  });
+  assert.equal(writeStatus(old, f.now + 1, { five_hour: five }), "");
+  const clock = ["--require", f.write("clock.cjs", `Date.now = () => ${(f.now + 6) * 1000};`)];
+  assert.match(
+    f.run("limits", [], "", clock),
+    /^Claude five-hour: unknown \(five_hour reading is stale\)\nClaude seven-day: 82%/,
+  );
+  assertGuardWarning(
+    f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" }), clock),
+    /five_hour reading is stale/,
+  );
+});
+
+test("wait exits below the threshold and checks usage again at reset plus 60 seconds", t => {
   const f = fixture(t);
   // Advance the child clock by exactly the requested sleep, without a real five-minute wait.
   const preload = f.write(
@@ -115,10 +787,13 @@ test("wait exits below the threshold and prints fresh usage at reset plus 60 sec
     f.claude(threshold - 0.01);
     assert.equal(f.run("wait-limits", [...args], "", ["--require", preload]), "");
     f.claude(threshold);
-    assert.match(f.run("wait-limits", [...args], "", ["--require", preload]), /Claude five-hour: 0%/);
+    assert.match(
+      f.run("wait-limits", [...args], "", ["--require", preload]),
+      /Claude five-hour: unknown .*stale after reset/,
+    );
   }
   f.claude(100, 1);
-  assert.equal(f.run("wait-limits"), "");
+  assert.equal(f.run("wait-limits"), "Claude five-hour: unknown");
 });
 
 test("registered PreToolUse guard enforces its boundaries from any working directory", t => {
@@ -176,8 +851,8 @@ test("registered PreToolUse guard enforces its boundaries from any working direc
     }
   }
   f.claude(100, 1);
-  assert.equal(run("Agent"), "");
-  assert.equal(run("Bash", codex), "");
+  assertGuardWarning(run("Agent"), /stale after reset/);
+  assertGuardWarning(run("Bash", codex), /stale after reset/);
 });
 
 test("Bash guard identifies Codex exec by command and subcommand", t => {

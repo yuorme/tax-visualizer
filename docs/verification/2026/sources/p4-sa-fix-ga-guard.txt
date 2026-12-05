@@ -1,0 +1,28 @@
+Title: Georgia National Guard/Air National Guard Credit
+URL: https://dor.georgia.gov/georgia-national-guardair-national-guard-credit
+Fetched: 2026-12-02
+SHA-256 of the original: 8c18726a9d227cc741f7dd85229e00cb6fd8545faf245b8b9cdf08da396e9e9c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Georgia National Guard/Air National Guard Credit
+
+On this page find instructions and information on the Georgia National Guard/Air National Guard Credit.
+
+- Tax Credit Code: 203
+
+## Summary
+
+O.C.G.A. § 48-7-29.9 provides a tax credit for Georgia residents who are members of the National Guard or Air National Guard and are on active duty full time in the United States Armed Forces, or active duty training in the United States Armed Forces for a period of more than 90 consecutive days.
+
+The credit shall be claimed and allowed in the year in which the majority of such days are served. In the event an equal number of consecutive days are served in two calendar years, then the exclusion shall be claimed and allowed in the year in which the ninetieth day occurs.
+
+The credit shall apply with respect to each taxable year in which such member serves for such qualifying period of time. The credit cannot exceed the amount expended for qualified life insurance premiums nor the taxpayer’s income tax liability. Qualified life insurance premiums are the premiums paid for insurance coverage through the service member’s Group Life Insurance Program administered by the United States Department of Veterans Affairs. Any unused tax credit is allowed to be carried forward to the taxpayer’s succeeding years’ tax liability.
+
+For taxable years beginning on or after January 1, 2025, any credits generated but not used may be carried forward for three years.
+
+## Relevant Links
+
+O.C.G.A. § 48-7-29.9
+
+United States Department of Veterans Affairs

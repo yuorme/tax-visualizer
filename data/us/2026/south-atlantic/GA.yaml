@@ -1,0 +1,1985 @@
+# 2026 only. Sources staged in tests/us/p4-sa/sources.json for P4-fed integration.
+# Collected rule definitions; P6/P7 implement the engine.
+jurisdiction: US-GA
+name: Georgia
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ga-resident-base
+        program: ga-resident-base-v1
+        stage: state-base
+        effective: &a3
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p586-ga-hb-463
+            - p4-sa-ga-2026
+            - p4-sa-ga-deductions
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a4
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-income: federal-adjusted-gross-income
+          section125-treatment: exclude qualifying employee health salary reductions once through federal income wages
+          traditional401k-treatment: exclude qualifying elective deferrals once through federal income wages
+          roth401k-treatment: no deduction
+          national-inputs: Use P4-fed shared KFF premiums, federal wage/credit outputs, retirement limits and
+            deduction-election inputs; do not duplicate national constants.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 30000
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *a1
+          dependent-deduction:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a1
+          adult-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          deduction-election: Match federal standard/itemized election. Apply Georgia's SALT cap and retain Georgia
+            income tax; no separate adult personal exemption after consolidation into standard deduction.
+            Other-state income taxes are outside the full-year same-jurisdiction case.
+          itemized-salt-cap:
+            fields:
+              single:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence: &salt-cap
+                  sources:
+                    - p414-ga-salt-addback
+                    - p4-sa-ga-return
+                  vintage: "2025"
+                  basis: carry-forward
+                  estimated: true
+                  derivation: O.C.G.A. 48-7-27(b)(3), effective January 1, 2025, adds back any IRC section 164
+                    deduction above $10,000 ($5,000 married filing separately). No 2026 amendment or 2026 IT-511 is
+                    published, so the statutory cap is carried forward; the final 2025 IT-511 line 12 note uses the
+                    same $10,000/$5,000 limit and only removes other-state income taxes. Issue 414 review correction
+                    carried from the P6a-sa review of collector issue 445.
+              head-of-household:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence: *salt-cap
+              married-filing-jointly:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence: *salt-cap
+              married-filing-separately:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence: *salt-cap
+      - id: ga-retirement-earned-income-exclusion
+        program: ga-retirement-earned-income-exclusion-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-fix-ga-age-exclusion
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a7
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          minimum-age:
+            status: available
+            value: 62
+            unit: years
+            evidence: *a2
+          earned-income-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a2
+          rule: Retirement-income exclusion includes up to $5000 of earned income per qualifying person, age62+ or
+            permanently and totally disabled. For launch ages62-64 the wage-only exclusion is min(earned
+            wages,5000); spouse eligibility is separate. Nonwage pension amounts remain outside wage scope.
+  schedule:
+    status: available
+    programs:
+      - id: ga-flat-wage-tax
+        program: ga-flat-wage-tax-v1
+        stage: state-schedule
+        effective: *a3
+        evidence: *a1
+        filingStatuses: *a4
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 4.99
+                  unit: percent
+                  evidence: *a1
+          enactment: HB 463 signed May 11, 2026; 4.99% applies retroactively January 1. Supersedes earlier 5.09%
+            guidance.
+  credits:
+    status: available
+    programs:
+      - id: ga-eligible-itemizer
+        program: ga-eligible-itemizer-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &itemizer
+          sources:
+            - p6c-sa-ga-itemizer-law
+            - p4-sa-ga-return
+          vintage: "2024 onward"
+          basis: published
+          estimated: false
+        filingStatuses: *a4
+        params:
+          refundable: false
+          carryforward-allowed: false
+          per-taxpayer:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *itemizer
+      - id: ga-low-income-credit
+        program: ga-low-income-credit-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &a5
+          sources:
+            - p4-sa-ga-low-table
+            - p4-sa-ga-return
+          vintage: 2024/2025
+          basis: carry-forward
+          estimated: true
+          derivation: The readable 2024 published $26/$20/$14/$8/$5 table is carried forward; the 2025 instructions
+            confirm eligibility below $20,000. No indexing provision or enacted replacement located.
+        filingStatuses: *a4
+        params:
+          refundable: false
+          income-base: federal-adjusted-gross-income
+          per-person-bands:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a5
+                per-person:
+                  status: available
+                  value: 26
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 6000
+                  unit: USD/year
+                  evidence: *a5
+                per-person:
+                  status: available
+                  value: 20
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 8000
+                  unit: USD/year
+                  evidence: *a5
+                per-person:
+                  status: available
+                  value: 14
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 10000
+                  unit: USD/year
+                  evidence: *a5
+                per-person:
+                  status: available
+                  value: 8
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 15000
+                  unit: USD/year
+                  evidence: *a5
+                per-person:
+                  status: available
+                  value: 5
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a5
+                per-person:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a5
+          eligibility: Resident and federal AGI below ceiling; exemptions count taxpayer, spouse and dependents; cannot
+            be claimed by another taxpayer.
+      - id: ga-dependent-care
+        program: ga-dependent-care-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &a6
+          sources:
+            - p4-sa-fix-ga-care
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a4
+        params:
+          federal-credit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a6
+          refundable: false
+          eligible-expenses-default:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-collection-assumptions
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
+                estimates, not verified absence of a program.
+          carryforward-allowed: false
+          modelled-at-launch: false
+          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
+            later modelling.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-qualifying-child-under-six
+        program: ga-qualifying-child-under-six-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a8
+          sources:
+            - p4-sa-fix-ga-child-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a7
+        params:
+          per-child:
+            status: available
+            value: 250
+            unit: USD/year
+            evidence: *a8
+          age-under:
+            status: available
+            value: 6
+            unit: years
+            evidence: *a8
+          custody-months-must-exceed:
+            status: available
+            value: 6
+            unit: months
+            evidence: *a8
+          refundable: false
+          carryforward-allowed: false
+          qualifying-child: Federal IRC §24(c) qualifying child under six at year end, one resident claimant per child.
+            For nonjoint filers the modeled claimant must have custody for more than six months.
+      - id: ga-qualified-caregiving-credit
+        program: ga-qualified-caregiving-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a9
+          sources:
+            - p4-sa-fix-ga-caregiving
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a10
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          expense-percent:
+            status: available
+            value: 10
+            unit: percent
+            evidence: *a9
+          annual-cap:
+            status: available
+            value: 150
+            unit: USD/year
+            evidence: *a9
+          minimum-family-member-age:
+            status: available
+            value: 62
+            unit: years
+            evidence: *a9
+          refundable: false
+          carryforward-allowed: false
+          rule: Family member age62+ or SSA-disabled; unrelated qualified caregiver/medical equipment; no expenses
+            already deducted or excluded.
+          modelled-at-launch: false
+          not-modelled-reason: Caregiving expenses and disability/provider facts not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-foster-adoption-credit
+        program: ga-foster-adoption-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a11
+          sources:
+            - p4-sa-fix-ga-adoption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a10
+        params:
+          first-five-years-per-child:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence: *a11
+          later-years-per-child:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a11
+          initial-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a11
+          child-age-through:
+            status: available
+            value: 18
+            unit: years
+            evidence: *a11
+          refundable: false
+          carryforward-allowed: false
+          rule: Qualified foster adoption finalized2021or later; annual credit from finalization for five years then2000
+            through year child turns18 inclusive; no duplicate child claimant.
+          modelled-at-launch: false
+          not-modelled-reason: Foster/adoption status and date not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-disabled-home-credit
+        program: ga-disabled-home-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a12
+          sources:
+            - p4-sa-fix-ga-disabled-home
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a10
+        params:
+          new-home-cap:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a12
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a12
+          refundable: false
+          rule: Qualifying permanent disabled taxpayer/spouse, permit and specified no-step entrance,32-inch doors,
+            bathroom reinforcement and accessible switches; min(cost,cap,tax).
+          modelled-at-launch: false
+          not-modelled-reason: Disability certification and accessible-home expenses not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+          retrofit-per-feature-cap:
+            status: available
+            value: 125
+            unit: USD/year
+            evidence: *a12
+          retrofit-total-cap:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-fix-ga-personal-credits
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: 2025 official IND-CR201 explicitly caps combined retrofit features at500; structural rule carried
+                to2026.
+      - id: ga-national-guard-life-insurance-credit
+        program: ga-national-guard-life-insurance-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a13
+          sources:
+            - p4-sa-fix-ga-guard
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a10
+        params:
+          premium-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a13
+          active-duty-days-must-exceed:
+            status: available
+            value: 90
+            unit: count
+            evidence: *a13
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a13
+          refundable: false
+          rule: Eligible NationalGuard/AirGuard resident, consecutive qualifying active duty; min(SGLI premiums,tax);
+            claim majority-days year, equal split year includes90thday.
+          modelled-at-launch: false
+          not-modelled-reason: Guard service and SGLI premiums not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-rural-health-professional-credit
+        program: ga-rural-health-professional-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a14
+          sources:
+            - p4-sa-fix-ga-rural
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a10
+        params:
+          annual-credit:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a14
+          maximum-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a14
+          statewide-cap:
+            status: available
+            value: 2000000
+            unit: USD/year
+            evidence: *a14
+          refundable: false
+          carryforward-allowed: false
+          rule: Resident/practising qualified rural dentist or physician; first-come certification,
+            new/returning-practice tests; cannot combine code207.
+          modelled-at-launch: false
+          not-modelled-reason: Profession, county and certification not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-teacher-recruitment-retention-credit
+        program: ga-teacher-recruitment-retention-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a15
+          sources:
+            - p4-sa-fix-ga-teacher
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a10
+        params:
+          annual-credit:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a15
+          maximum-consecutive-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a15
+          refundable: false
+          rule: "Code214: DOE-designated participating teacher in statutory recruitment/retention program."
+          modelled-at-launch: false
+          not-modelled-reason: Designated teaching employment and participation not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-rural-physician-legacy-credit
+        program: ga-rural-physician-legacy-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a16
+          sources:
+            - p4-sa-fix-ga-credit-inventory
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a10
+        params:
+          annual-credit:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a16
+          refundable: false
+          rule: Code207 applies to physician qualifying on or before May15,2024; code154 is the newer route and cannot
+            combine.
+          modelled-at-launch: false
+          not-modelled-reason: Preexisting rural-physician qualification not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-disaster-assistance-credit
+        program: ga-disaster-assistance-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a17
+          sources:
+            - p4-sa-fix-ga-personal-credits
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: 2025 IND-CR individual-credit structural rules carried to2026; nonindexed dollars unchanged;
+            current official inventory corroborates programs.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          credit-cap:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a17
+          assistance-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a17
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a17
+          refundable: false
+          rule: "Code206: credit=min500,actualGEMA/FEMA disaster assistance,tax; approval letter required; SBA disaster
+            loans excluded."
+          modelled-at-launch: false
+          not-modelled-reason: Special expenses, occupational certification, preapproval or donation category not
+            supplied by launch household contract.
+          collection-decision: "User standing rule #425: retain official parameters even when not modelled."
+      - id: ga-foster-adoption-pre2021-credit
+        program: ga-foster-adoption-pre2021-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &adoptionOld
+          sources:
+            - p4-sa-fix-ga-adoption-pre2021
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          per-child-annual-credit:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *adoptionOld
+          child-age-through:
+            status: available
+            value: 18
+            unit: years
+            evidence: *adoptionOld
+          carryforward-allowed: true
+          carryforward-rule: Any unused credit carries forward until used, including after the final accrual year.
+          refundable: false
+          rule: Code208 qualified foster adoption finalized2008-2020; annual credit from finalization through year child
+            turns18 inclusive; current adoption2021+ is separate code213.
+          modelled-at-launch: false
+          not-modelled-reason: Special expenses, occupational certification, preapproval or donation category not
+            supplied by launch household contract.
+          collection-decision: "User standing rule #425: retain official parameters even when not modelled."
+      - id: ga-community-faculty-preceptor-credit
+        program: ga-community-faculty-preceptor-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a17
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          physician-first-three-rotations:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a17
+          physician-later-rotations:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a17
+          nurse-pa-first-three-rotations:
+            status: available
+            value: 375
+            unit: USD/year
+            evidence: *a17
+          nurse-pa-later-rotations:
+            status: available
+            value: 750
+            unit: USD/year
+            evidence: *a17
+          maximum-rotations:
+            status: available
+            value: 10
+            unit: count
+            evidence: *a17
+          refundable: false
+          carryforward-allowed: false
+          rule: "Code212 through2026: unpaid community faculty preceptor; fourth-tenth rotations at higher rate;
+            AHEC/AugustaUniversity certification required."
+          modelled-at-launch: false
+          not-modelled-reason: Special expenses, occupational certification, preapproval or donation category not
+            supplied by launch household contract.
+          collection-decision: "User standing rule #425: retain official parameters even when not modelled."
+      - id: ga-qualified-education-expense-credit
+        program: ga-qualified-education-expense-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a18
+          sources:
+            - p4-sa-fix-ga-household-credit-rules
+            - p4-sa-fix-ga-qee
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a18
+          married-separate-cap:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a18
+          single-head-cap:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: &qeeCaps
+              sources:
+                - p4-sa-fix-ga-qee-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          joint-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *qeeCaps
+          statewide-cap:
+            status: available
+            value: 120000000
+            unit: USD/year
+            evidence: *a18
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a18
+          refundable: false
+          rule: "Code125: min(actual eligible SSO contribution,Commissioner preapproved amount,tax), subject to
+            individual filing-status dollar limits in48-7-29.16; separate2500 explicitly published inRule.47.
+            Claim within1year; add back related federal charitable deduction.2025+3-year carryforward in
+            current DOR guidance supersedes older5-year text."
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-qualified-rural-hospital-donation-credit
+        program: ga-qualified-rural-hospital-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a19
+          sources:
+            - p4-sa-fix-ga-household-credit-rules
+            - p4-sa-fix-ga-rho
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a19
+          first-half-single-separate-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a19
+          first-half-joint-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a19
+          statewide-cap:
+            status: available
+            value: 100000000
+            unit: USD/year
+            evidence: *a19
+          per-hospital-cap:
+            status: available
+            value: 4000000
+            unit: USD/year
+            evidence: *a19
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a19
+          refundable: false
+          rule: "Code136: January-June filing-status limits; July-December no individual dollar ceiling beyond actual
+            contribution/preapproval/tax.2025+make contribution within180days of approval and byOct31 if
+            approved bySep30, otherwise byDec31; related federal charity addback."
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-qualified-law-enforcement-donation-credit
+        program: ga-qualified-law-enforcement-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a20
+          sources:
+            - p4-sa-fix-ga-2026-donation-rules
+            - p4-sa-fix-ga-qled
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a20
+          single-head-separate-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a20
+          joint-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a20
+          statewide-cap:
+            status: available
+            value: 75000000
+            unit: USD/year
+            evidence: *a20
+          per-foundation-cap:
+            status: available
+            value: 3000000
+            unit: USD/year
+            evidence: *a20
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a20
+          refundable: false
+          rule: "Code150: approved qualified local law-enforcement foundation donation,
+            min(actual,preapproval,filing-status cap,tax); no credit after2027; related charity addback."
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-qualified-foster-child-donation-credit
+        program: ga-qualified-foster-child-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a21
+          sources:
+            - p4-sa-fix-ga-2026-donation-rules
+            - p4-sa-fix-ga-qfcd
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a21
+          first-half-single-head-separate-cap:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a21
+          first-half-joint-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a21
+          statewide-cap:
+            status: available
+            value: 20000000
+            unit: USD/year
+            evidence: *a21
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a21
+          refundable: false
+          rule: "Code151: approved qualified foster-child support organization; January-June dollar caps, July-December
+            no individual dollar ceiling beyond actual/preapproval/tax; no double federal charity
+            deduction;2025+carryforward3years."
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-qualified-education-donation-credit
+        program: ga-qualified-education-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a22
+          sources:
+            - p4-sa-fix-ga-household-credit-rules
+            - p4-sa-fix-ga-qed
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a22
+          single-head-separate-cap:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a22
+          joint-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a22
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a22
+          refundable: false
+          rule: Code140 PEACH/PublicEducationInnovationFund donation; min(actual,preapproval,filing-status cap,tax);
+            current DOR2025+carryforward3years; related federal charity addback.
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-historic-home-rehabilitation-credit
+        program: ga-historic-home-rehabilitation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a23
+          sources:
+            - p4-sa-fix-ga-household-credit-rules
+            - p4-sa-fix-ga-historic
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          qualified-cost-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a23
+          target-area-additional-percent:
+            status: available
+            value: 5
+            unit: percent
+            evidence: *a23
+          credit-cap-per-window:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a23
+          window-months:
+            status: available
+            value: 120
+            unit: months
+            evidence: *a23
+          statewide-home-cap:
+            status: available
+            value: 5000000
+            unit: USD/year
+            evidence: *a23
+          carryforward-years:
+            status: available
+            value: 10
+            unit: years
+            evidence: *a23
+          refundable: false
+          rule: Code152 certified historic home placed in service2023-2029; DCA certification and DOR preapproval; no
+            credit for homes completed2030+; projects/transfer rules inRule.56.
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-land-conservation-credit
+        program: ga-land-conservation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a24
+          sources:
+            - p4-sa-fix-ga-land
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          donation-value-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a24
+          individual-credit-cap:
+            status: available
+            value: 250000
+            unit: USD/year
+            evidence: *a24
+          statewide-cap:
+            status: available
+            value: 4000000
+            unit: USD/year
+            evidence: *a24
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a24
+          refundable: false
+          rule: Code124 qualified conservation property/easement gift, net of consideration; DNR certification,
+            state-property determination and appraisal; no golf/density exactions;
+            taxable2025+carryforward5years; DNR cannot accept new applications afterDec31,2026; federal
+            charity addback.
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+  federalSubtraction:
+    status: available
+    programs:
+      - id: ga-no-federal-tax-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective: *a3
+        evidence: &a25
+          sources:
+            - p4-sa-ga-return
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Resident deduction/subtraction inventory contains no deduction for federal income tax in the
+            scoped ordinary wage calculation; assume zero, not a deduction inferred from federal SALT.
+        filingStatuses: *a4
+        params:
+          annual-amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a25
+          explanation: No federal income-tax subtraction in ordinary resident wage route.
+employeePayroll:
+  status: available
+  programs:
+    - id: ga-employee-program-default
+      program: ga-employee-program-default-v1
+      stage: employee-payroll
+      effective: *a3
+      evidence: &a26
+        sources:
+          - p4-sa-ga-return
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Official resident tax/UI inventories reviewed; ordinary covered private-sector worker assumed to
+          have no other mandatory worker-paid SDI/PFML/UI/transit program. Absence beyond cited employer-only
+          UI is an explicit estimated common-case default.
+      filingStatuses: *a4
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a26
+        explanation: Employee state-program default zero; federal FICA collected once by P4-fed. Employer UI and
+          voluntary payroll insurance excluded.
+housingCredits:
+  status: available
+  programs:
+    - id: ga-ordinary-housing-relief-default
+      program: ga-ordinary-housing-relief-default-v1
+      stage: housing-credit
+      effective: *a3
+      evidence: &a27
+        sources:
+          - p4-sa-ga-return
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
+          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
+          reductions in reported bills, so do not subtract bill-level relief again.
+      filingStatuses: *a4
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a27
+        explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
+          of every local property-relief program.
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: &a28
+      sources:
+        - p4-sa-ga-return
+        - p4-sa-collection-assumptions
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: No ordinary resident employee local income levy located in official statewide resident/UI
+        inventory. Authorized common-case assumption is zero; this is not a verified statewide ordinance
+        census.
+  cityEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a28
+  basicEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a28
+sales:
+  stateRate:
+    status: available
+    value: 4
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-ga-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 3.49
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-sales-defaults
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January1,2026 population-weighted local sales component, published January20.
+        Survey-weighted default held for2026; Virginia mandatory1%local levy is included in5.3%state component
+        by publisher convention.
+  combinedRate:
+    status: available
+    value: 7.49
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-sales-defaults
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation's January 1, 2026 combined rate adds the state rate and population-weighted local
+        rates. Use this snapshot for the full year as a statewide default.
+  spending:
+    evidence:
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.04. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-sa-irs-cells
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence:
+        basis: carry-forward
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.04. No current combined-rate substitution.
+        estimated: true
+        sources:
+          - p4-sa-irs-cells
+        vintage: "2025"
+      status: available
+      unit: fraction
+      value: 0.04
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 235
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 270
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 295
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 313
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 328
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 350
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 324
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 373
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 406
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 432
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 453
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 483
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 368
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 423
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 461
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 491
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 515
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 548
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 404
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 466
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 507
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 539
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 566
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 603
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 436
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 503
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 547
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 582
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 610
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 651
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 464
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 535
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 583
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 619
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 650
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 694
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 490
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 565
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 614
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 654
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 687
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 731
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 513
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 591
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 644
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 686
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 719
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 767
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 535
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 616
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 671
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 714
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 749
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 799
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 564
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 649
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 708
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 753
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 790
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 842
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 600
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 692
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 754
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 801
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 841
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 897
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 633
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 730
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 795
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 846
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 888
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 947
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 663
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 765
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 834
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 887
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 930
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 992
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 692
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 798
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 869
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 924
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 970
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1035
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 721
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 832
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 906
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 964
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1012
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1079
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 752
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 867
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 944
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1004
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1054
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1124
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 781
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 901
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 981
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1043
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1095
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1168
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 808
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 931
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1015
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1080
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1133
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1209
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 964
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1112
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1212
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1289
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1353
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1442
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 9203243500
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 1180595045600
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 346500
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1575
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 9203243500 / 1180595045600; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.007795427851658265
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-sa-drivers
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 7836120
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 109110096300 miles/year."
+      estimated: true
+      sources:
+        - p4-sa-drivers
+        - p4-sa-vm2
+        - p4-sa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 109110096300
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 109110096300 miles/year. Divide 109110096300 by 7836120
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-sa-drivers
+        - p4-sa-vm2
+        - p4-sa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 13923.995076645075
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-03-19
+        rate:
+          status: available
+          value: 0.3405
+          unit: USD/US-gallon
+          evidence: &a29
+            sources:
+              - p4-sa-eia-fuel
+              - p4-sa-ga-spring-fuel
+              - p4-sa-ga-suspension
+              - p4-sa-fix-ga-fuel
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: EIA2026 full excise33.30c plus GUST0.75c gives34.05c; holiday retains GUST0.75c. Official May19
+              bulletin ends spring holiday June2 at11:59pm; full rate resumesJune3. Autumn holiday
+              endsDecember30 under latest notice; December31 return to full rate is projected and may be
+              extended. General retail sales tax excluded.
+      - effective:
+          from: 2026-03-20
+          through: 2026-06-02
+        rate:
+          status: available
+          value: 0.0075
+          unit: USD/US-gallon
+          evidence: *a29
+      - effective:
+          from: 2026-06-03
+          through: 2026-09-28
+        rate:
+          status: available
+          value: 0.3405
+          unit: USD/US-gallon
+          evidence: *a29
+      - effective:
+          from: 2026-09-29
+          through: 2026-12-30
+        rate:
+          status: available
+          value: 0.0075
+          unit: USD/US-gallon
+          evidence: *a29
+      - effective:
+          from: 2026-12-31
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.3405
+          unit: USD/US-gallon
+          evidence: *a29

@@ -2,6 +2,20 @@ import fs from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { setTimeout as sleep } from "node:timers/promises";
+import {
+  activeClaudeAgents,
+  canProbeClaude,
+  claudeLimitsPath,
+  claudeProbeInterval,
+  claudeWindowKeys,
+  maxClaudeAgeMs,
+  minuteMs,
+  readClaudeProbeReadings,
+  recordClaudeAgents,
+  refreshReservedClaudeLimits,
+  reserveClaudeRefresh,
+} from "./refresh-limits.mjs";
 
 const home = process.env.TAX_LIMITS_HOME ?? homedir();
 
@@ -17,20 +31,109 @@ function windowUsage(percentage, reset) {
   if (!Number.isFinite(percentage) || !Number.isFinite(reset) || Number.isNaN(new Date(reset * 1000).getTime())) {
     return null;
   }
-  return { used_percentage: reset * 1000 <= Date.now() ? 0 : percentage, resets_at: reset };
+  return { used_percentage: percentage, resets_at: reset };
+}
+
+function timestampAge(timestamp, now) {
+  if (!Number.isFinite(timestamp) || timestamp <= 0) return null;
+  const age = now - Math.round(timestamp * 1000);
+  return age >= 0 ? age : null;
+}
+
+function assessClaudeReading(data, now) {
+  const updatedAge = timestampAge(data?.updated, now);
+  // The status line can rewrite an old reading without a new API response.
+  const sourceAge = timestampAge(data?.source_at, now);
+  let fileReason;
+  if (data === null) fileReason = "rate-limits.json is missing or unreadable";
+  else if (updatedAge === null) fileReason = "updated timestamp is missing or invalid";
+  else if (updatedAge > maxClaudeAgeMs) fileReason = "status file is stale";
+  else if (sourceAge === null) fileReason = "source_at timestamp is missing or invalid";
+  else if (sourceAge > maxClaudeAgeMs) fileReason = "source reading is stale";
+
+  const windows = {};
+  for (const key of claudeWindowKeys) {
+    const window = data?.[key];
+    const age = timestampAge(window?.source_at, now);
+    const usage = windowUsage(window?.used_percentage, window?.resets_at);
+    let reason = fileReason;
+    if (!reason) {
+      if (window == null) reason = `${key} window is missing`;
+      else if (age === null) reason = `${key} source_at is missing or invalid`;
+      else if (age > maxClaudeAgeMs) reason = `${key} reading is stale`;
+      else if (!usage) reason = `${key} window is invalid`;
+    }
+    // A reset invalidates an older observation of the same window as well.
+    const rank = reason ? Infinity : age;
+    if (!reason && usage.resets_at * 1000 <= now) reason = `${key} reading is stale after reset`;
+    windows[key] = { rank, age, updatedAge, readingAge: Math.max(updatedAge, sourceAge, age), usage, reason };
+  }
+  return windows;
+}
+
+function readClaudeLimits() {
+  const now = Date.now();
+  const windows = assessClaudeReading(readJson(claudeLimitsPath), now);
+  for (const reading of readClaudeProbeReadings()) {
+    const candidates = assessClaudeReading(reading, now);
+    for (const key of claudeWindowKeys) {
+      if (!reading[key]) continue;
+      const current = windows[key];
+      const candidate = candidates[key];
+      if (
+        candidate.rank < current.rank ||
+        (current.rank === Infinity && candidate.age !== null && (current.age === null || candidate.age < current.age))
+      ) {
+        windows[key] = candidate;
+      }
+    }
+  }
+  const updatedAge = Math.min(...claudeWindowKeys.map(key => windows[key].updatedAge ?? Infinity));
+  const claude = {
+    five_hour: null,
+    seven_day: null,
+    updated_age_minutes: Number.isFinite(updatedAge) ? Math.floor(updatedAge / minuteMs) : null,
+    unknown_reasons: {},
+  };
+  for (const key of claudeWindowKeys) {
+    const window = windows[key];
+    if (window.reason) claude.unknown_reasons[key] = window.reason;
+    else claude[key] = window.usage;
+  }
+  return { claude, windows, now };
 }
 
 export function claudeLimits() {
-  const data = readJson(join(home, ".claude/rate-limits.json"));
-  const five = data?.five_hour;
-  const seven = data?.seven_day;
-  // The status line omits the five-hour window after reset until usage resumes.
-  const omitted =
-    data !== null && typeof data === "object" && !Array.isArray(data) && !Object.hasOwn(data, "five_hour");
-  return {
-    five_hour: omitted ? { used_percentage: 0, resets_at: null } : windowUsage(five?.used_percentage, five?.resets_at),
-    seven_day: windowUsage(seven?.used_percentage, seven?.resets_at),
-  };
+  return readClaudeLimits().claude;
+}
+
+export function claudeRefreshState() {
+  const { claude, windows, now } = readClaudeLimits();
+  const count = activeClaudeAgents(now);
+  const intervalMs = claudeProbeInterval(count, claude.five_hour?.used_percentage);
+  const overdue = [];
+  const dueInMs = Math.min(
+    ...claudeWindowKeys.map(key => {
+      if (!claude[key]) return 0;
+      const remainingMs = intervalMs - windows[key].readingAge + (count ? 0 : 1);
+      if (remainingMs <= 0) overdue.push(key);
+      return Math.max(0, Math.min(remainingMs, claude[key].resets_at * 1000 - now));
+    }),
+  );
+  return { claude, intervalMs, dueInMs, overdue };
+}
+
+export function claudeRefreshResult({ claude, overdue }, reason) {
+  for (const key of overdue) {
+    claude[key] = null;
+    claude.unknown_reasons[key] = `${key} reading is overdue`;
+  }
+  if (reason) {
+    const unknown = Object.keys(claude.unknown_reasons);
+    if (!unknown.length) claude.refresh_error = reason;
+    for (const key of unknown) claude.unknown_reasons[key] += `. ${reason}`;
+  }
+  return claude;
 }
 
 async function codexWeekly() {
@@ -58,7 +161,10 @@ async function codexWeekly() {
         continue; // The session may still be writing its last record.
       }
       const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === 10080);
-      if (w) weekly = windowUsage(w.used_percent, w.resets_at);
+      if (w) {
+        weekly = windowUsage(w.used_percent, w.resets_at);
+        if (weekly && weekly.resets_at * 1000 <= Date.now()) weekly.used_percentage = 0;
+      }
     }
   } catch {
     return null;
@@ -75,14 +181,13 @@ function newestModels() {
   return Object.fromEntries(["sol", "astra"].map(family => [family, slugs.find(s => s.endsWith(family)) ?? null]));
 }
 
-export function displayWindow(w) {
-  if (!w) return "unknown";
+export function displayWindow(w, reason) {
+  if (!w) return reason ? `unknown (${reason})` : "unknown";
   if (w.resets_at === null) return `${w.used_percentage}%`;
   return `${w.used_percentage}% (resets ${new Date(w.resets_at * 1000).toISOString()})`;
 }
 
-export async function printLimits(json = false) {
-  const claude = claudeLimits();
+export async function printLimits(json = false, claude = claudeLimits()) {
   const weekly = await codexWeekly();
   const models = newestModels();
   if (json) {
@@ -90,11 +195,82 @@ export async function printLimits(json = false) {
     return;
   }
   console.log(
-    `Claude five-hour: ${displayWindow(claude.five_hour)}\nClaude seven-day: ${displayWindow(claude.seven_day)}`,
+    `Claude five-hour: ${displayWindow(claude.five_hour, claude.unknown_reasons.five_hour)}\n` +
+      `Claude seven-day: ${displayWindow(claude.seven_day, claude.unknown_reasons.seven_day)}`,
   );
+  if (claude.updated_age_minutes !== null) console.log(`Claude status: updated ${claude.updated_age_minutes} min ago`);
+  if (claude.refresh_error) console.log(`Claude refresh: ${claude.refresh_error}`);
   console.log(
     `Codex weekly: ${displayWindow(weekly)}\nCodex models: Sol ${models.sol ?? "unknown"}, Astra ${models.astra ?? "unknown"}`,
   );
 }
 
-if (import.meta.main) await printLimits(process.argv.includes("--json"));
+async function showLimits(args) {
+  let state = claudeRefreshState();
+  let reason;
+  const force = args.includes("--refresh");
+  if (canProbeClaude() && (force || state.dueInMs === 0)) {
+    const reservation = reserveClaudeRefresh(state.intervalMs, force);
+    reason = reservation.claim
+      ? await refreshReservedClaudeLimits(reservation)
+      : (reservation.error ?? reservation.reason);
+    state = claudeRefreshState();
+  }
+  await printLimits(args.includes("--json"), claudeRefreshResult(state, reason));
+}
+
+async function watchLimits() {
+  if (!canProbeClaude()) return;
+  const stop = new AbortController();
+  const abort = () => stop.abort();
+  process.on("SIGINT", abort);
+  process.on("SIGTERM", abort);
+  const { signal } = stop;
+  try {
+    while (!signal.aborted) {
+      const { intervalMs, dueInMs } = claudeRefreshState();
+      if (dueInMs === 0) {
+        const reservation = reserveClaudeRefresh(intervalMs);
+        if (reservation.error) {
+          console.warn(reservation.error);
+          await sleep(intervalMs, undefined, { signal });
+          continue;
+        }
+        if (reservation.claim) {
+          const reason = await refreshReservedClaudeLimits(reservation, signal);
+          if (signal.aborted) break;
+          const next = claudeRefreshState();
+          const claude = claudeRefreshResult(next);
+          const percentage = window => (window ? `${window.used_percentage}%` : "unknown");
+          const status = `five-hour ${percentage(claude.five_hour)} | seven-day ${percentage(claude.seven_day)}`;
+          const error = reason ? ` (${reason})` : "";
+          console.log(
+            `${new Date(Date.now()).toISOString()} | ${status}${error} | next ${next.intervalMs / minuteMs} min`,
+          );
+          continue;
+        }
+      }
+      // Recheck the shared state so a new agent count can shorten a pending wait.
+      await sleep(Math.min(dueInMs || 5_000, 5_000), undefined, { signal });
+    }
+  } catch (error) {
+    if (!signal.aborted || error.name !== "AbortError") throw error;
+  } finally {
+    process.off("SIGINT", abort);
+    process.off("SIGTERM", abort);
+  }
+}
+
+if (import.meta.main) {
+  const args = process.argv.slice(2);
+  try {
+    recordClaudeAgents(args);
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+  if (!process.exitCode) {
+    if (args.includes("--watch")) await watchLimits();
+    else await showLimits(args);
+  }
+}

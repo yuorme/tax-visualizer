@@ -1,0 +1,549 @@
+{
+  "AR": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 2562,
+      "federalTaxable": 77411.08854699574,
+      "stateTaxable": [79973],
+      "score": 14308,
+      "netYearlyTax": 26024.52134822405,
+      "lines": {
+        "sales": 1892,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 2026.911453004259,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 85.02874148605441,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ar-employee-payroll-zero": 0,
+        "federal-income": 11746,
+        "state-income": 2562
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2512,
+      "federalTaxable": 62800,
+      "stateTaxable": [52530, 37530],
+      "score": 7355,
+      "netYearlyTax": 16140.2,
+      "lines": {
+        "sales": 1135.2,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ar-employee-payroll-zero": 0,
+        "federal-income": 4843,
+        "state-income": 2512
+      }
+    }
+  },
+  "probes": [
+    {
+      "name": "single table zero row",
+      "status": "single",
+      "wages": [14643],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 12173,
+          "line28": 14643,
+          "schedule": 0
+        }
+      ],
+      "credits": [[29, 0, 60, 0]],
+      "state": 0
+    },
+    {
+      "name": "single table first taxed row",
+      "status": "single",
+      "wages": [14644],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 12174,
+          "line28": 14644,
+          "schedule": 29
+        }
+      ],
+      "credits": [[29, 29, 60, 0]],
+      "state": 0
+    },
+    {
+      "name": "single table mid row",
+      "status": "single",
+      "wages": [16000],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 13530,
+          "line28": 16000,
+          "schedule": 117
+        }
+      ],
+      "credits": [[29, 29, 60, 60]],
+      "state": 28
+    },
+    {
+      "name": "single table last row",
+      "status": "single",
+      "wages": [17500],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 15030,
+          "line28": 17500,
+          "schedule": 222
+        }
+      ],
+      "credits": [[29, 29, 60, 60]],
+      "state": 133
+    },
+    {
+      "name": "single first regular dollar",
+      "status": "single",
+      "wages": [17501],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 15031,
+          "line28": 15031,
+          "schedule": 228
+        }
+      ],
+      "credits": [[29, 29, 60, 60]],
+      "state": 139
+    },
+    {
+      "name": "head one child zero row",
+      "status": "head-of-household",
+      "wages": [20820],
+      "children": [8],
+      "bases": [
+        {
+          "filingStatus": "head-of-household",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 18350,
+          "line28": 20820,
+          "schedule": 0
+        }
+      ],
+      "credits": [[87, 0, 60, 0]],
+      "state": 0
+    },
+    {
+      "name": "head one child first taxed row",
+      "status": "head-of-household",
+      "wages": [20821],
+      "children": [8],
+      "bases": [
+        {
+          "filingStatus": "head-of-household",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 18351,
+          "line28": 20821,
+          "schedule": 67
+        }
+      ],
+      "credits": [[87, 67, 60, 0]],
+      "state": 0
+    },
+    {
+      "name": "head two children zero row",
+      "status": "head-of-household",
+      "wages": [24818],
+      "children": [8, 10],
+      "bases": [
+        {
+          "filingStatus": "head-of-household",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 22348,
+          "line28": 24818,
+          "schedule": 0
+        }
+      ],
+      "credits": [[116, 0, 60, 0]],
+      "state": 0
+    },
+    {
+      "name": "head two children first taxed row",
+      "status": "head-of-household",
+      "wages": [24819],
+      "children": [8, 10],
+      "bases": [
+        {
+          "filingStatus": "head-of-household",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 22349,
+          "line28": 24819,
+          "schedule": 94
+        }
+      ],
+      "credits": [[116, 94, 60, 0]],
+      "state": 0
+    },
+    {
+      "name": "head two children last row",
+      "status": "head-of-household",
+      "wages": [29000],
+      "children": [8, 10],
+      "bases": [
+        {
+          "filingStatus": "head-of-household",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 26530,
+          "line28": 29000,
+          "schedule": 603
+        }
+      ],
+      "credits": [[116, 116, 0, 0]],
+      "state": 487
+    },
+    {
+      "name": "head two children first regular dollar",
+      "status": "head-of-household",
+      "wages": [29001],
+      "children": [8, 10],
+      "bases": [
+        {
+          "filingStatus": "head-of-household",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 26531,
+          "line28": 26531,
+          "schedule": 615
+        }
+      ],
+      "credits": [[116, 116, 55, 55]],
+      "state": 444
+    },
+    {
+      "name": "joint two children last row",
+      "status": "married-filing-jointly",
+      "wages": [36100, 0],
+      "children": [8, 10],
+      "bases": [
+        {
+          "filingStatus": "married-filing-jointly",
+          "election": "standard",
+          "deduction": 4940,
+          "taxableIncome": 31160,
+          "line28": 36100,
+          "schedule": 790
+        }
+      ],
+      "credits": [[116, 116, 0, 0]],
+      "state": 674
+    },
+    {
+      "name": "joint two children first regular dollar",
+      "status": "married-filing-jointly",
+      "wages": [36101, 0],
+      "children": [8, 10],
+      "bases": [
+        {
+          "filingStatus": "married-filing-jointly",
+          "election": "standard",
+          "deduction": 4940,
+          "taxableIncome": 31161,
+          "line28": 31161,
+          "schedule": 785
+        }
+      ],
+      "credits": [[116, 116, 0, 0]],
+      "state": 669
+    },
+    {
+      "name": "additional credit full",
+      "status": "single",
+      "wages": [28970],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 26500,
+          "line28": 26500,
+          "schedule": 615
+        }
+      ],
+      "credits": [[29, 29, 60, 60]],
+      "state": 526
+    },
+    {
+      "name": "additional credit first step",
+      "status": "single",
+      "wages": [28971],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 26501,
+          "line28": 26501,
+          "schedule": 615
+        }
+      ],
+      "credits": [[29, 29, 55, 55]],
+      "state": 531
+    },
+    {
+      "name": "additional credit last step",
+      "status": "single",
+      "wages": [30070],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 27600,
+          "line28": 27600,
+          "schedule": 656
+        }
+      ],
+      "credits": [[29, 29, 5, 5]],
+      "state": 622
+    },
+    {
+      "name": "additional credit ends",
+      "status": "single",
+      "wages": [30071],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 27601,
+          "line28": 27601,
+          "schedule": 656
+        }
+      ],
+      "credits": [[29, 29, 0, 0]],
+      "state": 627
+    },
+    {
+      "name": "joint one earner doubles the credit",
+      "status": "married-filing-jointly",
+      "wages": [31440, 0],
+      "bases": [
+        {
+          "filingStatus": "married-filing-jointly",
+          "election": "standard",
+          "deduction": 4940,
+          "taxableIncome": 26500,
+          "line28": 26500,
+          "schedule": 615
+        }
+      ],
+      "credits": [[58, 58, 120, 120]],
+      "state": 437
+    },
+    {
+      "name": "two earners file separately on one return",
+      "status": "married-filing-jointly",
+      "wages": [15720, 15720],
+      "bases": [
+        {
+          "filingStatus": "married-filing-separately",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 13250,
+          "line28": 13250,
+          "schedule": 174
+        },
+        {
+          "filingStatus": "married-filing-separately",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 13250,
+          "line28": 13250,
+          "schedule": 174
+        }
+      ],
+      "credits": [[29, 29, 60, 60], [29, 29, 60, 60]],
+      "state": 170
+    },
+    {
+      "name": "last midpoint band below $70,000",
+      "status": "single",
+      "wages": [72469],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 69999,
+          "line28": 69999,
+          "schedule": 2221
+        }
+      ],
+      "credits": [[29, 29, 0, 0]],
+      "state": 2192
+    },
+    {
+      "name": "annual regular band ending at $80,000",
+      "status": "single",
+      "wages": [82470],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 80000,
+          "line28": 80000,
+          "schedule": 2591
+        }
+      ],
+      "credits": [[29, 29, 0, 0]],
+      "state": 2562
+    },
+    {
+      "name": "last annual regular band ends at $94,700",
+      "status": "single",
+      "wages": [97170],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 94700,
+          "line28": 94700,
+          "schedule": 3135
+        }
+      ],
+      "credits": [[29, 29, 0, 0]],
+      "state": 3106
+    },
+    {
+      "name": "first Act 2 adjustment band",
+      "status": "single",
+      "wages": [97171],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 94701,
+          "line28": 94701,
+          "schedule": 3136
+        }
+      ],
+      "credits": [[29, 29, 0, 0]],
+      "state": 3107
+    },
+    {
+      "name": "last Act 2 adjustment band",
+      "status": "single",
+      "wages": [100070],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 97600,
+          "line28": 97600,
+          "schedule": 3519
+        }
+      ],
+      "credits": [[29, 29, 0, 0]],
+      "state": 3490
+    },
+    {
+      "name": "high schedule midpoint band",
+      "status": "single",
+      "wages": [100071],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 97601,
+          "line28": 97601,
+          "schedule": 3533
+        }
+      ],
+      "credits": [[29, 29, 0, 0]],
+      "state": 3504
+    },
+    {
+      "name": "last high midpoint band",
+      "status": "single",
+      "wages": [102469],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 99999,
+          "line28": 99999,
+          "schedule": 3618
+        }
+      ],
+      "credits": [[29, 29, 0, 0]],
+      "state": 3589
+    },
+    {
+      "name": "last high midpoint dollar at $100,000",
+      "status": "single",
+      "wages": [102470],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2470,
+          "taxableIncome": 100000,
+          "line28": 100000,
+          "schedule": 3618
+        }
+      ],
+      "credits": [[29, 29, 0, 0]],
+      "state": 3589
+    },
+    {
+      "name": "medical above 10% of AGI",
+      "status": "single",
+      "wages": [60000],
+      "medical": 10000,
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "itemized",
+          "deduction": 4000,
+          "taxableIncome": 56000,
+          "line28": 56000,
+          "schedule": 1707
+        }
+      ],
+      "credits": [[29, 29, 0, 0]],
+      "state": 1678
+    }
+  ]
+}

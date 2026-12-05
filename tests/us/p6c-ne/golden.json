@@ -1034,18 +1034,6 @@
       "reliefIncluded": false
     },
     {
-      "id": "nh-net-bill",
-      "jurisdiction": "US-NH",
-      "programs": ["nh-low-moderate-property-relief"],
-      "income": 20000,
-      "tax": 1000,
-      "expected": {
-        "nh-low-moderate-property-relief": 0
-      },
-      "net": 1000,
-      "ownerTax": 1000
-    },
-    {
       "id": "nj-eitc",
       "jurisdiction": "US-NJ",
       "programs": ["nj-earned-income"],
@@ -1838,6 +1826,17 @@
       "childAges": [5],
       "childrenQualify": false,
       "otherDependents": [true]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "nh-net-bill",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 20000,
+      "tax": 1000,
+      "ownerTax": 1000,
+      "gap": "nh-low-moderate-property-relief"
     }
   ]
 }

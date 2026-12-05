@@ -1,0 +1,76 @@
+{
+  "housing": {
+    "aggregateOwnerTaxes": {
+      "evidence": {
+        "basis": "survey-proxy",
+        "derivation": "ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.",
+        "estimated": true,
+        "sources": ["p4-sa-acs-housing"],
+        "vintage": "2025"
+      },
+      "status": "available",
+      "unit": "USD/year",
+      "value": 7952609200
+    },
+    "aggregateOwnerValue": {
+      "evidence": {
+        "basis": "survey-proxy",
+        "derivation": "ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.",
+        "estimated": true,
+        "sources": ["p4-sa-acs-housing"],
+        "vintage": "2025"
+      },
+      "status": "available",
+      "unit": "USD",
+      "value": 871583103600
+    },
+    "medianOwnerValue": {
+      "evidence": {
+        "basis": "survey-proxy",
+        "derivation": "ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.",
+        "estimated": true,
+        "sources": ["p4-sa-acs-housing"],
+        "vintage": "2025"
+      },
+      "status": "available",
+      "unit": "USD",
+      "value": 445800
+    },
+    "monthlyGrossRent": {
+      "evidence": {
+        "basis": "survey-proxy",
+        "derivation": "ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.",
+        "estimated": true,
+        "sources": ["p4-sa-acs-housing"],
+        "vintage": "2025"
+      },
+      "status": "available",
+      "unit": "USD/month",
+      "value": 1822
+    },
+    "ownerEffectiveRate": {
+      "evidence": {
+        "basis": "derived",
+        "derivation": "B25090_001E / B25082_001E = 7952609200 / 871583103600; identical ACS vintage, geography and owner-occupied universe. No median ratio.",
+        "estimated": true,
+        "sources": ["p4-sa-acs-housing"],
+        "vintage": "2025"
+      },
+      "status": "available",
+      "unit": "fraction",
+      "value": 0.009124326948460134
+    }
+  },
+  "jurisdiction": "US-MD",
+  "sources": {
+    "p4-sa-acs-housing": {
+      "label": "ACS 2025 one-year housing totals, median values and gross rent",
+      "publicationStatus": "final",
+      "publisher": "US Census Bureau",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.2025.html",
+      "vintage": "2025"
+    }
+  },
+  "year": 2026
+}

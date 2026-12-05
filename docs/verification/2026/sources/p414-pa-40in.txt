@@ -1,0 +1,458 @@
+Title: 2025 PA-40 instructions, rounding and Schedule SP
+URL: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: e8996504a4302a65055e697ba6301a3e41a411a4802645a5fc5f653f7538c172
+Publication date modified: 2026-02-10
+PDF pages: 4,35-37 of 48
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 48 ---
+
+4 revenue.pa.govPA-40
+BEFORE YOU BEGIN
+Filing Due Date
+You must file before midnight, Wednesday, April 15, 2026. The U.S. Postal
+Service postmark date on your envelope is proof of timely filing. You must
+report all taxable income received or accrued from Jan. 1, 2025, through
+Dec. 31, 2025.
+If you cannot file by the due date, request an extension of time to file.
+Read the instructions on Page 40. If you do not file your return by the due
+date, the department imposes late filing penalties and interest charges.
+Who Must File a PA Tax Return?
+If you are a PA resident, nonresident or a part-year PA resident, you must
+file a 2025 PA tax return if:
+• You received total PA gross taxable income in excess of $33 during
+2025, even if no tax is due with your PA return; and/or
+• You incurred a loss from any transaction as an individual, sole
+proprietor, partner in a partnership or PA S corporation shareholder.
+Minors
+PA law does not exempt a minor from the previously described
+requirements to file a PA tax return even if claimed as a dependent on
+a federal return. A parent/guardian must file a return on behalf of the
+minor child in such circumstances.
+Decedents
+The executor, administrator, or other person responsible for the affairs
+of a decedent must file a PA tax return if the decedent met the
+previously described requirements.
+Persons Not Required to File Federal Income Tax Returns
+If you are not required to file a federal income tax return, you may still be
+required to file a PA personal income tax return because the requirements
+for filing a return in Pennsylvania are different than federal requirements.
+You must file a return in Pennsylvania if any of the situations previously
+described apply. See the PA Personal Income Tax Guide – Brief Overview
+and Filing Requirements for Pennsylvania Personal Income Tax Returns
+section found on the department’s website, for more information.
+REMINDERS FOR FILING YOUR 2025 PA-40
+Supporting Schedules
+An acceptable return has not been filed until all schedules required by
+the department have been filed. Failing to provide required schedules
+may not only delay the processing of your return, but also subject you to
+late-filing penalties.
+Assembling Your PA-40
+Arrange your documents in the following order when submitting your 2025
+PA tax return:
+• Original PA-40. Do not mail a photocopy of your PA-40 or a copy of
+your electronic PA tax return.
+• Federal Forms, W-2, 1099-R, 1099-MISC, 1099-NEC. Photocopies
+of your Form(s) W-2 (be sure the information is legible), or your
+actual Form(s) W-2. Include a statement to list and total your other
+taxable compensation. You must submit photocopies of your Form(s)
+1099-R, 1099-MISC, 1099-NEC, and other statements that show
+other compensation and any PA tax withheld.
+NOTE: Do not include copies of Form(s) 1099-DIV and 1099-INT,
+unless the forms show PA income tax withheld.
+• PA Schedule OC and the required supporting documents when
+claiming any of the restricted tax credits that PA law allows.
+• PA Schedule(s) RK-1, PA Schedule(s) NRK-1. If you did not
+receive PA schedules, then submit federal Schedule(s) K-1. See
+Partnership, Limited Liability Company and PA S Corporation
+Partners, Members and Shareholders beginning on Page 16.
+• PA Schedule(s) G-L. If you are claiming a resident credit for taxes
+paid to other states, include each schedule followed by any required
+supporting documents for the schedule.
+• All other required PA schedules and forms, including any
+additional sheets you prepared.
+IMPORTANT: Please include your name(s), Social Security
+number(s), tax year, and a brief line reference to the PA-40 or
+PA-40 schedule for any additional sheets you include with your return.
+• All other required documents, including federal schedules (where
+the instructions allow the use of federal schedules), that explain the
+information you entered.
+• Using PA Payment Voucher (Form PA-40 V) and payment. See
+the instructions on Page 25.
+IMPORTANT: Do not staple your check or money order to your
+Form PA-40 V or your PA-40 form. If you do not use a Form
+PA-40 V, see the instructions on Page 25.
+Entering Information
+• Social Security Number(s)
+Carefully write your SSN, and your spouse’s SSN if married, in the
+boxes provided on your PA-40 form. You must enter your entire SSN.
+Please double-check your SSN.
+• Rounding Numbers
+On the PA-40 form and schedules, show money amounts in whole-
+dollars. Eliminate any amount less than $0.50 and increase any
+amount that is $0.50 or more to the next highest dollar.
+• Your Address
+Print your name and address on the form.
+NOTE: If you are using a military address, please use your APO
+or FPO address.
+EXAMPLES:
+KEVIN TAXPAYER JOSEPH TAXPAYER
+UNIT 2050 BOX 4190 USCGC HAMILTON
+APO AP 96278-2050 FPO AP 96667-3931
+Foreign Address Instructions
+If you live outside of the U.S., it is important that you write your foreign
+address on your PA-40 using the department's guidelines. Failure to use
+these guidelines may delay any refunds you request or correspondence
+necessary to complete the processing of your return. To comply with the
+foreign address guidelines, use the following rules when completing the
+address portion of your PA-40 form: write your name(s) in the spaces
+provided; write the first and second line of your address in the First Line
+of Address spaces; write the state/province, if one exists, and then the
+foreign postal number (ZIP code equivalent), separated by a comma (do
+not abbreviate on this line), in the Second Line of Address spaces; leave
+
+--- PDF page 35 of 48 ---
+
+35revenue.pa.gov PA-40
+However, expenses incurred by a landowner to improve the property or
+increase its value are not allowable.
+IMPORTANT: Per Act 56 of 2024, a person may claim a deduction
+for depletion of a mine, oil and gas well, and other natural deposits.
+IMPORTANT: Renting Part of Your Home. If you rent out only
+part of your home or other property, deduct only those expenses
+(or percentages of expenses) that apply to the rented part.
+3. Advertising
+4. Automobile and travel. Deduct ordinary and necessary auto and
+travel expenses related to your rental activities, including 100 percent
+of meal expenses incurred while traveling away from home.
+Pennsylvania differs from federal treatment on the meals and
+entertainment expense. You generally can either deduct your actual
+expenses or take the standard federal mileage rate.
+5. Cleaning and maintenance
+6. Commissions
+7. Insurance
+8. Legal and professional fees
+9. Management fees
+10. Mortgage interest. If you have a mortgage on your rental property,
+enter the amount of interest you paid for the current year to banks
+or other financial institutions.
+11. Other interest. Generally, to determine the interest expense
+allocable to your rental activities, you must have records to show
+how the proceeds of each debt were used. Pennsylvania does not
+follow federal rules regarding prepaid interest.
+12. Repairs. Deduct the cost of repairs made to keep your property in
+good working condition. Repairs (fixing a broken lock or painting a
+room) generally do not add significant value to the property or extend
+its life. Improvements that increase the value of the property or
+extend its life (such as replacing a roof or renovating a kitchen) must
+be capitalized. You cannot expense such costs in full in the year paid
+or incurred.
+13. Supplies
+14. Taxes. Deduct taxes directly related to the rental activity. Deduct the
+proportionate share of real estate taxes. You may not deduct taxes
+based on income. You may deduct gross receipts and business
+privilege taxes.
+15. Utilities. Deduct the cost of ordinary and necessary telephone calls
+related to your rental activities or royalty income. However, the base
+rate (including taxes and other charges) for telephone service for
+the first telephone line into your residence is a personal expense
+and is not deductible.
+CAUTION: Certain utilities, which are not subject to sales and
+use tax when purchased exclusively for residential use,
+become subject to sales and use tax when used for commercial
+purposes. Commercial purposes includes rental property owned by
+an individual and held out for rent by another individual or business.
+Exceptions include properties with separate metering for rental units
+and common areas where the common area utilities are included as
+used for commercial purposes and the rental unit property is
+residential rental property when the utilities are paid for by the
+tenants. If you are including electricity, natural gas, fuel oil, or
+kerosene in your calculation of utilities expense and the property is
+not listed as commercial property with the utility company or as a
+commercial entity with the fuel oil or kerosene supplier, you should
+report use tax due on the related expense amounts for these utility
+expenses. The use tax on these utilities should be paid via the online
+Use Tax Return, or if you are required to file a sales tax return, as
+part of that return. Please visit the myPATH website at
+mypath.pa.gov to file the Use Tax Return or to register for a use
+tax account if you have regular recurring use tax liability on utilities.
+16. Depreciation expense. See DIFFERENCES BETWEEN PA PIT
+AND IRS on Page 9. You may use any other generally accepted
+depreciation method, but you must use it consistently.
+17. Depletion. A person may claim a deduction for depletion of a mine,
+oil and gas well, and other natural deposits.
+18. Other expenses. Include any production costs, transmission costs
+or gathering fees taken as a direct deduction by the lessor from
+royalty payments. Please itemize.
+19. Total Expenses. Add Lines 3 through 18.
+20. Income. Subtract Line 19 from Line 1 or 2.
+21. Loss. Subtract Line 1 or 2 from Line 19, and fill in the oval.
+NOTE: PA law does not permit losses from property rented
+where there is no intent to realize a profit.
+22. Net Income (Loss). For all properties answering “Yes” to Section
+II, Line c, add the amounts for Lines 20 and 21. If a net loss, fill in
+the oval. Include the amount on Line 22 along with any other net
+income or loss amounts from Line 1 of all Schedule(s) RK-1 or NRK-
+1 for PA S corporation(s), Line 1 and Line 12 of all Schedule(s) RK-1,
+Line 1 and Line 10 of all Schedule(s) or NRK-1 for partnerships, Line
+39 of PA Schedule(s) C, and/or Line 41 of PA Schedule(s) F on Line
+4 of the PA-40.
+CAUTION: If any property has rental periods of less than 30
+days and the same property has rental periods of 30 days or
+more, enter the property as two separate properties on Schedule E
+and provide the income and expenses for each rental period length.
+23. For all properties answering “No” to Section II, Line c, add the
+amounts for Lines 20 and 21. If a net loss, fill in the oval.
+NOTE: Pennsylvania does not follow federal At-Risk Rules
+or Passive Activity Loss Rules.
+24. Rent or Royalty Income (Loss) from PA S Corporations and
+Partnerships. For Line 24, enter the rent and royalty income (loss)
+amounts from your PA Schedule(s) RK-1 or NRK-1. If PA Schedules
+RK-1 or NRK-1 are not provided, enter the amount from the federal
+Schedule K-1. Include a statement providing the entity name and
+FEIN along with the income (loss) by entity if rent or royalty income
+(loss) from any pass-through entity is reported on this line.
+25. Net Rent and Royalty Income (Loss). Add Lines 23 and 24. Include
+the total on Line 6 of your PA-40.
+IMPORTANT: For Lines 22 and 25, amounts reported on Lines 4
+and 6 of the PA-40 filed using the Married, Filing Joint filing status
+must be calculated separately. If a taxpayer and spouse are reporting
+income and losses, a taxpayer’s income may not be offset by a spouse’s
+loss and vice versa. All joint income and losses must be split equally when
+calculating net income (loss) for the taxpayer and spouse. If both the
+taxpayer and spouse have net income or both have net loss from all
+income sources (including PA S corporations and partnerships) the
+amounts may be added together for the taxpayer and spouse and the
+result entered on Line 4 or 6 of PA-40. If the taxpayer has net income and
+the spouse has a net loss (or vice versa), the net income amount
+separately calculated for the taxpayer or spouse must be entered on Line
+4 or 6 of the PA-40.
+
+--- PDF page 36 of 48 ---
+
+36 revenue.pa.govPA-40
+As a beneficiary of an estate or trust, you should receive a PA Schedule
+RK-1 and/or NRK-1. Report the total income that you received or that the
+estate or trust credited to you. For PA income tax purposes, an estate or
+trust cannot distribute a loss.
+Enter the name, identification number, and amount of PA-taxable income
+from each PA Schedule RK-1 or NRK-1. Check the box on the schedule
+to indicate if the estate or trust income you are reporting is received from
+a PA resident estate or trust as reported on a PA Schedule RK-1 or NRK-
+1. Do not check this box if you use a federal Schedule K-1 to report the
+income. If you only receive a federal Schedule K-1, enter the total amount
+of positive income reported, whether the income is your income, your
+spouse’s income, or your joint income. Include a photocopy of the federal
+Schedule K-1 with your return for all nonresident estates or trusts and/or
+each estate or trust for which you fail to receive a PA Schedule RK-1 or
+NRK-1.
+Include any nonresident withholding reported on Line 2 of a PA-
+41 Schedule NRK-1 in Line 17 of the PA-40, Personal Income Tax
+Return. When nonresident withholding from an estate or trust is included
+in Line 17, you must also provide a copy of the PA-41 Schedule NRK-1
+with the PA-40, Personal Income Tax Return.
+CAUTION: The federal amount may not be correct for PA
+purposes. You should contact the fiduciary of the estate or trust to
+verify the correct PA income.
+IMPORTANT: Irrevocable trusts do not distribute losses as trust
+income. Therefore, all amounts for PA Schedule J should be
+positive.
+The instructions for PA Schedule T are on the schedule. Also, please see
+Page 19 LINE 8, GAMBLING AND LOTTERY WINNINGS for more
+information.
+The instructions for PA Schedule O are on the schedule. Also, please see
+Page 20 Line 10, OTHER DEDUCTIONS for more information.
+What is Tax Forgiveness?
+Tax Forgiveness is a credit that allows eligible taxpayers to reduce all or
+part of their PA tax liability. Tax Forgiveness:
+• Gives a state tax refund to some taxpayers; and
+• Forgives some taxpayers of their liabilities even if they have not paid
+their PA personal income tax.
+Who is Eligible for Tax Forgiveness?
+You, and your spouse if applicable, are eligible if:
+1. You are subject to PA personal income tax. You and/or your spouse
+are liable for PA tax on your income (or would be liable if you earned,
+received, or realized PA-taxable income);
+2. You are not a dependent on another person's federal tax return; and
+3. You meet the eligibility requirements.
+NOTE: A dependent child may be eligible if they are a dependent
+on the PA Schedule SP of their parents, grandparents, or foster
+parents. See Pages 37 through 39.
+How Do I Claim Tax Forgiveness?
+To claim Tax Forgiveness, complete and submit a PA Schedule SP, and:
+1. Determine your Eligibility Income. If married, whether filing jointly or
+separately, you must determine your total (your Eligibility Income
+plus your spouse’s Eligibility Income) joint Eligibility Income in
+Section III.
+2. Determine your Filing Status in Section I.
+3. Calculate your Tax Forgiveness Credit, using the applicable Eligibility
+Income Table, in Section IV.
+IMPORTANT: There is no advantage to filing separately because
+married claimants must report their Joint Eligibility Income on PA
+Schedule SP. You must include your spouse’s SSN if filing separate.
+Claiming Dependents on Separate PA Schedules SP
+It is possible that you and your spouse file jointly for federal purposes,
+but must file separately for PA purposes. If you qualify for Tax
+Forgiveness, you must each complete PA Schedule SP as if filing jointly.
+You each must report the same information including dependents and
+your joint eligibility income. You must fill in the Married and Filing Separate
+oval in Section I of each PA Schedule SP. You must each submit a copy
+of the PA Schedule SP with your PA tax return.
+Section I. Filing Status
+Fill in the oval that describes your status as of Dec. 31, 2025.
+Unmarried means single, widowed and could not or did not elect to file
+a joint return in the year of death of the taxpayer and/or spouse, or
+divorced on Dec. 31, 2025.
+Separated means:
+• Separated and living apart at all times during the last six months of
+2025; or
+• Separated pursuant to a written separation agreement.
+Married means:
+• Married and lived together; or
+• Separated and lived apart, but for less than the last six months of
+2025; or
+• Separated, but not by a written separation agreement; or
+• Elected to file a joint return in the year of death with a deceased
+taxpayer and/or spouse.
+Also, fill in the correct oval for your specific filing condition.
+When claiming Tax Forgiveness together, one of you must meet the
+eligibility requirements, but you must use your Joint Eligibility Income and
+Eligibility Income Table 2.
+When filing separately, the taxpayer and spouse must combine their
+eligibility incomes to determine if they meet the eligibility requirements. A
+married taxpayer cannot claim Tax Forgiveness independently of their
+spouse. Married claimants are not dependents of one another for Tax
+Forgiveness purposes, even when one spouse does not have any
+Eligibility Income. You each must use your Joint Eligibility Income and
+Eligibility Income Table 2, and fill in the oval and certify that you are using
+the same information for PA Schedule SP.
+When one spouse is claimed as a dependent on another person’s federal
+income tax return, otherwise qualifying married taxpayers must file
+separately.
+EXAMPLE: Scott is a dependent on his parents’ federal income tax return
+and is not eligible for Tax Forgiveness. His wife, Paula, is not a dependent,
+and may complete PA Schedule SP. Paula may not claim Scott as a
+dependent, but must include his Eligibility Income when calculating her
+PA SCHEDULE J (LINE 7)
+PA SCHEDULE T (LINE 8)
+PA SCHEDULE O (LINE 10)
+PA SCHEDULE SP (LINE 21)
+
+--- PDF page 37 of 48 ---
+
+37revenue.pa.gov PA-40
+Total Eligibility Income. Additionally, if Scott’s parents qualify for Tax
+Forgiveness, Scott may also qualify if he included Paula’s income in his
+Total Eligibility Income.
+Deceased means you are filing for a person who died during 2025 and/or
+the deceased person’s surviving spouse or deceased spouse could not
+or did not elect to file a joint return with the deceased taxpayer.
+Annualization of a deceased taxpayer and/or spouse’s income may be
+required in order to determine total eligibility income for Tax Forgiveness
+purposes.
+Annualization of Income
+In order to annualize a taxpayer’s income, you may use the income
+realized by the decedent, divided by the number of days or months the
+taxpayer lived and multiplied by 365 days or 12 months. Subtract from
+that product the amount of realized income and include the remainder in
+the amount reported on Line 2 of Section III for PA Schedule SP. One
+time transactions, such as those from the sale of stock or real property,
+need not be included when determining the amount of the daily or monthly
+income for a decedent.
+When determining the amount of annualized income, you may also base
+the total eligibility income on the prior year’s return if the individual was
+eligible for Tax Forgiveness, received approximately the same income
+during this taxable year and did not have any transactions that were
+different from the previous tax year. The department will accept a
+reasonable calculation of the decedent’s annual Eligibility Income.
+EXAMPLES: Jerry and Pat have been married for 50 years and Jerry
+dies on October 1 of the most recent tax year. Pat elects to file a joint
+return with her deceased spouse. Jerry worked as a custodian for a local
+school to supplement their social security income and died while still
+employed. Jerry and Pat also had joint interest and dividend income
+during the tax year. Jerry’s compensation income must be annualized
+and the amount Jerry might have earned for the remaining three months
+of the tax year must be included on Line 2 in Section III of PA Schedule
+SP. Because Pat is electing to file a joint return, the interest and dividend
+income from the joint ownership of the assets is not required to be
+annualized. If the surviving spouse (Pat) or Jerry’s estate elects to file a
+separate return, Jerry’s return would need to include annualized income
+from the interest and dividend classes of income in addition to the
+annualized compensation income.
+IMPORTANT: Surviving spouses should not include any income
+in respect of a decedent, income that should be included on the
+estate tax return, or any income of the deceased taxpayer (including the
+decedent’s half of any joint income received prior to the decedent’s date
+of death) in the taxable income or in the calculation of the eligibility income
+of the surviving spouse when a separate return is filed by the surviving
+spouse.
+Students
+A full-time student who is a dependent on their parents’ federal income
+tax return cannot claim this credit, regardless of their income, unless their
+parents are eligible for Tax Forgiveness. In this case, the student claimant
+must file their own tax return and PA Schedule SP.
+Nonresidents and Part-Year Residents
+Taxpayers who are nonresidents and part-year residents of Pennsylvania
+may claim Tax Forgiveness if meeting all the eligibility requirements. Such
+taxpayers must include in their eligibility income all income as described
+whether earned within or outside Pennsylvania. Nonresident and part-
+year resident taxpayers who file paper copies of the PA-40 must also
+include a copy of Pages 1 and 2 of their federal income tax return along
+with their completed PA Schedule SP.
+CAUTION: If you are a resident of a reciprocal state and have PA-
+taxable income in classes other than compensation (see also
+Resident of a Reciprocal State Filing for a Refund on Page 11), you must
+include all your nontaxable income (including the compensation not
+taxable to Pennsylvania as a resident of a reciprocal state) earned outside
+Pennsylvania on Line 6 of PA Schedule SP.
+Section II. Dependent Children
+A dependent is a minor or adult child claimed as a dependent on a 2025
+federal income tax return.
+The Department of Revenue has a two-step test for a dependent child:
+1. Is the individual a child of the claimant?
+For PA income tax purposes, child includes the natural child, adopted
+child, or step-child of a parent. Child also includes a grandchild of a
+grandparent and a foster child of a foster parent. Therefore, you can
+claim a son or daughter, a grandchild, or a foster child as a
+dependent for PA Schedule SP if you can claim the child as a
+dependent on your federal income tax return.
+However, an aunt, uncle, or unrelated person cannot claim a child
+as a dependent, as defined above, even if claiming the child as a
+dependent on a federal income tax return.
+2. Can the claimant claim the child as a dependent for federal tax
+purposes?
+The age, status as a full-time student, and gross income of a
+daughter, son, granddaughter, grandson, or foster child are factors
+only in determining whether the claimant can claim the child as a
+dependent for federal purposes. For example, parents that can claim
+a qualifying 30-year-old child for federal purposes can claim that
+child as a dependent for PA Schedule SP purposes.
+You cannot claim a dependent child on PA Schedule SP if:
+• The dependent is not your child, as defined in questions 1 and 2;
+• You cannot claim the child on your federal tax return;
+• You are unmarried for Tax Forgiveness purposes, and your former
+spouse by agreement or court decree can claim your child as a
+dependent for federal and PA Schedule SP purposes; or
+• Your child’s other parent, by agreement or court decree, can claim
+your child as a dependent for federal tax and PA Tax Forgiveness
+purposes.
+You cannot claim any other adult as a dependent, even if doing so on a
+federal tax return.
+A dependent child with taxable income in excess of $33 must file a PA
+tax return. If that child’s parents qualify for Tax Forgiveness, that child is
+also eligible for this credit. The child must file a tax return and a PA
+Schedule SP. The child must also include any child support paid to their
+parent on their behalf in their Eligibility Income.
+Complete Lines 1 and 2.
+1. Provide all the requested information for each child.
+2. Enter the number of dependent children you are claiming.
+NOTE : If you do not have any dependents, go to Section III.
+CAUTION: If claiming an adult child, an adopted child, a foster
+child or a child with a different last name than yours, you must
+include a copy of Pages 1 and 2 of your 2025 federal income tax return.
+If you are filing PA Schedule SP for the first time or claiming a new
+dependent for first time that enables you to qualify for tax
+forgiveness, please include copies of the birth certificates and Social
+Security cards of all the dependents listed in Section II. For taxpayers

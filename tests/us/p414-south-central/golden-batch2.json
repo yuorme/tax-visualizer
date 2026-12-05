@@ -1,0 +1,215 @@
+{
+  "AL": {
+    "ny-owner": {
+      "elections": { "federal": "itemized-income-tax", "state": "itemized" },
+      "payment": 3631.3937437609375,
+      "federalTaxable": 76902.18237162208,
+      "stateTaxable": [59640],
+      "federalTaxSubtraction": [11636],
+      "score": 14687.393743760938,
+      "netYearlyTax": 25863.834421554362,
+      "lines": {
+        "sales": 1892,
+        "county-income": 1.6158170244756107,
+        "city-income": 106.777926736462,
+        "property": 1466.4238846169837,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 105.43563944270747,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "al-employee-payroll-zero": 0,
+        "federal-income": 11636,
+        "state-income": 2943
+      }
+    },
+    "tx-renting-family": {
+      "elections": { "federal": "standard", "state": "itemized" },
+      "payment": 4219.613359912252,
+      "federalTaxable": 62800,
+      "stateTaxable": [78895],
+      "federalTaxSubtraction": [4843],
+      "score": 8817.613359912253,
+      "netYearlyTax": 17602.813359912252,
+      "lines": {
+        "sales": 1135.2,
+        "county-income": 1.6638115895590446,
+        "city-income": 109.94954832269354,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "al-employee-payroll-zero": 0,
+        "federal-income": 4843,
+        "state-income": 3863
+      }
+    }
+  },
+  "probes": {
+    "alStandard": [
+      {
+        "status": "single",
+        "wages": [25999],
+        "deduction": 3000,
+        "federalTax": 988,
+        "subtraction": 988,
+        "stateTaxable": 20511,
+        "state": 988,
+        "yearly": 3992.8257667726793
+      },
+      {
+        "status": "single",
+        "wages": [26000],
+        "deduction": 2975,
+        "federalTax": 993,
+        "subtraction": 993,
+        "stateTaxable": 20532,
+        "state": 988,
+        "yearly": 3997.903339978063
+      },
+      {
+        "status": "married-filing-jointly",
+        "wages": [20000, 15499],
+        "deduction": 5175,
+        "federalTax": 328,
+        "subtraction": 328,
+        "stateTaxable": 26996,
+        "state": 1268,
+        "yearly": 4349.77121791851
+      },
+      {
+        "status": "married-filing-jointly",
+        "wages": [20000, 15500],
+        "deduction": 5000,
+        "federalTax": 333,
+        "subtraction": 333,
+        "stateTaxable": 27167,
+        "state": 1278,
+        "yearly": 4364.8487911238935
+      }
+    ],
+    "alDependentBands": [
+      {
+        "wages": [25000, 25000],
+        "election": "standard",
+        "deduction": 5000,
+        "exemptions": 4000,
+        "federalTax": 1283,
+        "stateTaxable": 39717,
+        "state": 1908,
+        "yearly": 7069.660269188583
+      },
+      {
+        "wages": [25000, 25001],
+        "election": "standard",
+        "deduction": 5000,
+        "exemptions": 3500,
+        "federalTax": 1283,
+        "stateTaxable": 40218,
+        "state": 1933,
+        "yearly": 7094.737842393966
+      },
+      {
+        "wages": [50000, 50000],
+        "election": "itemized",
+        "deduction": 7757,
+        "exemptions": 3500,
+        "federalTax": 7143,
+        "stateTaxable": 81600,
+        "state": 4003,
+        "yearly": 18903.320538377164
+      },
+      {
+        "wages": [50000, 50001],
+        "election": "itemized",
+        "deduction": 7757,
+        "exemptions": 3300,
+        "federalTax": 7143,
+        "stateTaxable": 81801,
+        "state": 4013,
+        "yearly": 18913.39811158255
+      }
+    ],
+    "alFederalDeduction": [
+      {
+        "status": "single",
+        "wages": 18000,
+        "child": false,
+        "federalTax": 75,
+        "eitc": 116,
+        "actc": 0,
+        "subtraction": 75,
+        "deduction": 3000,
+        "exemptions": 1500,
+        "stateTaxable": 13425,
+        "state": 633,
+        "yearly": 2104.31769690789
+      },
+      {
+        "status": "head-of-household",
+        "wages": 48000,
+        "child": true,
+        "federalTax": -259,
+        "eitc": 570,
+        "actc": 0,
+        "subtraction": 0,
+        "deduction": 3724,
+        "exemptions": 4000,
+        "stateTaxable": 40276,
+        "state": 1973,
+        "yearly": 5437.51385842104
+      },
+      {
+        "status": "head-of-household",
+        "wages": 20000,
+        "child": true,
+        "federalTax": -6127,
+        "eitc": 4427,
+        "actc": 1700,
+        "subtraction": 0,
+        "deduction": 5200,
+        "exemptions": 4000,
+        "stateTaxable": 10800,
+        "state": 503,
+        "yearly": -4072.5358923245667
+      }
+    ],
+    "alSmallTable": [
+      { "wages": 4549, "eitc": 346, "stateTaxable": 49, "state": 0, "yearly": 6.880511290777292 },
+      { "wages": 4550, "eitc": 350, "stateTaxable": 50, "state": 1, "yearly": 3.9580844961611206 },
+      { "wages": 4600, "eitc": 354, "stateTaxable": 100, "state": 3, "yearly": 5.836744765349636 }
+    ],
+    "alWorksheet": {
+      "wages": 150000,
+      "deduction": 11636,
+      "federalTax": 24734,
+      "stateTaxable": 112130,
+      "state": 5565,
+      "yearly": 41934.98080756575
+    },
+    "alPropertyCap": {
+      "wages": 600000,
+      "fica": 23739,
+      "occupational": 644,
+      "property": 11900,
+      "deduction": 66283,
+      "federalTaxable": 558100,
+      "federalTax": 164104.25,
+      "subtraction": 164104,
+      "stateTaxable": 368113,
+      "state": 18364,
+      "yearly": 221851.173230263
+    },
+    "alMedical": {
+      "wages": 60000,
+      "medical": 2600,
+      "deduction": 7254,
+      "federalTax": 5023,
+      "stateTaxable": 46223,
+      "state": 2273,
+      "yearly": 11950.392323026299
+    }
+  }
+}

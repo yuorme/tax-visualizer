@@ -79,11 +79,26 @@ export const homeOverridesSchema = z
     year: taxYearSchema,
     annualPropertyBill: nonnegativeSchema.optional(),
     propertyReliefAlreadyIncluded: z.boolean().optional(),
+    // One entry per eligible vehicle, combining qualifying payments on that vehicle for the year.
+    ctVehiclePropertyTaxPaid: z.array(nonnegativeSchema).optional(),
+    nhHomesteadRelief: z
+      .strictObject({
+        assessedValueAfterExemptions: nonnegativeSchema,
+        qualifyingHomesteadPercent: percentSchema,
+        // Local-to-equalized value ratio (e.g. 0.851). Ratios above one are possible.
+        equalizationRatio: z.number().positive(),
+        stateEducationTaxPerThousand: nonnegativeSchema,
+      })
+      .optional(),
     combinedSalesPercent: percentSchema.optional(),
     countyEffectivePercentOfGross: percentSchema.optional(),
     cityEffectivePercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if (o.ctVehiclePropertyTaxPaid !== undefined && o.home !== "US-CT")
+      ctx.addIssue({ code: "custom", path: ["ctVehiclePropertyTaxPaid"], message: "Requires a Connecticut home" });
+    if (o.nhHomesteadRelief !== undefined && o.home !== "US-NH")
+      ctx.addIssue({ code: "custom", path: ["nhHomesteadRelief"], message: "Requires a New Hampshire home" });
     if (
       o.home === "US-DC" &&
       (o.countyEffectivePercentOfGross !== undefined || o.cityEffectivePercentOfGross !== undefined)
@@ -121,6 +136,13 @@ export const scenarioSchema = z
         code: "custom",
         path: ["homeOverrides", "annualPropertyBill"],
         message: "renter has no direct owner bill",
+      });
+    }
+    if (s.tenure === "renter" && s.household.annualMortgageInterest !== undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["household", "annualMortgageInterest"],
+        message: "mortgage interest requires owner tenure",
       });
     }
   });

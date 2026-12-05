@@ -1,0 +1,42 @@
+Title: 56 Pa.B. 4456 — 2026 Property Tax/Rent Rebate income limits
+URL: https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-30/1061.html
+Fetched: 2026-12-05
+SHA-256 of the original: fcd5966548bebd799478e887ec955e3de5465c634e579ab459c68cdf77ff6f89
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Navigation]
+
+# NOTICES
+
+## DEPARTMENT OF REVENUE
+
+### Notice of Annual Household Income Increase for Property Tax Rent Rebate Claims for 2026
+
+#### [56 Pa.B. 4456]
+[Saturday, July 25, 2026]
+
+&emsp;In accordance with sections 704 and 1304 of the Taxpayer Relief Act (53 P.S. §§&ensp;6926.704 and 6926.1304), the Department of Revenue is required to publish the annual increase in the household income limits for Property Tax and Rent Rebate base and supplemental claims.
+
+&emsp;Therefore, the Secretary of Revenue hereby announces that the percentage increase in the household income limits for 2026 Property Tax and Rent Rebate claims is 4.10%. The resulting household income limits for 2026 are as follows:
+
+CLAIM YEAR 2026
+Income Limits | Max Rebate
+$0—$8,900 | $1,000
+$8,901—$16,700 | $770
+$16,701—$20,030 | $460
+$20,031—$50,080 | $380
+Supplement Rebate Household Income Limit $33,390
+
+PATRICK BROWNE,&emsp;
+Secretary
+
+##### [Pa.B. Doc. No. 26-1061. Filed for public inspection July 24, 2026, 9:00 a.m.]
+
+No part of the information on this site may be reproduced for profit or sold for profit.
+
+This material has been drawn directly from the official Pennsylvania Bulletin full text database. Due to the limitations of HTML or differences in display capabilities of different browsers, this version may differ slightly from the official printed version.
+
+[image: Navigation]
+
+webmaster@PaBulletin.com

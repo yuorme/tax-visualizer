@@ -1,0 +1,18 @@
+{
+  "line8": [
+    { "taxable": 99999, "nonjoint": 5491, "joint": 5404 },
+    { "taxable": 100000, "nonjoint": 5491, "joint": 5404 },
+    { "taxable": 100001, "nonjoint": 5493, "joint": 5405 },
+    { "taxable": 100006, "nonjoint": 5493, "joint": 5405 },
+    { "taxable": 100010, "nonjoint": 5494, "joint": 5406 },
+    { "taxable": 102500, "nonjoint": 5633, "joint": 5545 }
+  ],
+  "reviewOwner": {
+    "stateTax": 5524,
+    "countyTax": 6000,
+    "payment": 11524,
+    "federalTaxable": 98200,
+    "federalTax": 16322,
+    "netYearlyTax": 43321
+  }
+}

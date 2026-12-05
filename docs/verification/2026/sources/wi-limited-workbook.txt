@@ -1,0 +1,95 @@
+Title: 2017 I-111 Form 1 Instructions - Wisconsin Income Tax
+URL: https://www.revenue.wi.gov/TaxForms2017through2019/2017-Form1-Inst.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: cb26029864b371ff6e35fdd8d2bb7cbbc5717eee65171ddec3990597a9895357
+Publication date modified: 2018-03-09
+PDF pages: 31 of 58
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 31 of 58 ---
+
+31Line Instructions
+Line 20 Itemized Deduction Credit – continued
+EXCEPTIONS Even though Schedule 1
+has entry lines for medical expenses,
+interest paid, gifts to charity, and
+casualty losses, not all of the amounts
+of these items that are deducted on
+federal Schedule A can be used for the
+itemized deduction credit. The following
+describes the portion of these items that
+may not be used to compute the itemized
+deduction credit.
+• Medical expenses – the amount of
+medical care insurance and long-
+term care insurance claimed as a
+subtraction on line 11. If this applies
+to you, complete the worksheet below
+to figure the amount which you are
+allowed, if any, for purposes of the
+itemized deduction credit.
+• Interest – paid to purchase a second
+home located outside
+Wisconsin.
+– paid to purchase a resi-
+dence which is a boat.
+– pai d to purc hase o r
+hold U.S. government
+securities.
+– mortgage insurance pre-
+miums treated as interest.
+(If extended by Congress)
+Worksheet for Limited Itemized Deductions
+1. Amount from line 3 of the federal Itemized
+Deductions Worksheet . . . . . . . . . . . . . . . . . . . . . . . . . . . . .1.
+2. Amount from line 9 of the federal Itemized
+Deductions Worksheet . . . . . . . . . . . . . . . . . . . . . . . . . . . . .2.
+3. Subtract line 2 from line 1 . . . . . . . . . . . . . . . . . . . . . . . . . .3.
+4. Divide line 3 by line 1. Carry the decimal to 4 places . . . . . .4. .
+Interest Expense Limitations
+5. Fill in the total of lines 10-12 of federal Schedule A, but do not
+include interest paid to purchase a second home located
+outside Wisconsin or a residence that is a boat* . . . . . . . . 5.
+6. Multiply line 5 by the decimal amount on line 4 . . . . . . . . . .6.
+7. Fill in the amount of investment interest from line 14 of
+federal Schedule A, but do not include interest paid
+to purchase or hold U.S. government securities* . . . . . . . . . . 7.
+8. Add lines 6 and 7. Fill in here and on line 2 of the
+Wisconsin itemized deduction credit schedule . . . . . . . . . .8.
+* Do not include federal interest passed through from a tax-option (S)
+corporation that was claimed as a subtraction from income.
+Gifts to Charity Limitation
+9. Amount from line 19 of federal Schedule A ** Do not include
+gifts to charity passed through from a tax-option (S) corpora-
+tion that were claimed as a subtraction from income . . . . . .9.
+10. Multiply line 9 by the decimal on line 4. Fill in here and on
+line 3 of the Wisconsin itemized deduction credit schedule 10.
+(Note: If you are filing Wisconsin Schedule I, the federal limitation is based on
+the federal adjusted gross income under the provisions of the Internal Revenue
+Code that are in effect for Wisconsin.)
+** Use the amount of gifts to charity that would be allowed on Schedule A under
+the Internal Revenue Code in effect for Wisconsin. See Part II of Wisconsin
+Schedule I.
+1. Amount of medical care insurance (MCI) included in line 1 of federal Schedule A.
+If none, skip lines 1-5 and go to line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+2. Total medical expenses from line 1 of federal Schedule A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+3. Divide the amount on line 1 by the amount on line 2.
+Carry the decimal to 4 places. This is your MCI ratio . . . . . . . . . . . . . . . . 3. .
+4. Fill in the amount from line 4 of federal Schedule A . . . . . . . . . . . . . . . . . . 4.
+5. Multiply line 4 by the decimal on line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+6. Long-term care (LTCI) included in line 1 of federal Schedule A.
+If none, skip lines 7 and 8 and go to line 9 . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+7. Divide the amount on line 6 by the amount on line 2.
+Carry the decimal to 4 places. This is your LTCI ratio . . . . . . . . . . . . . . . . 7. .
+8. Multiply line 4 by the decimal amount on line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+9. Add lines 5 and 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+10. Subtract line 9 from line 4. If zero or less, enter 0 (zero) . . . . . . . . . . . . . . 10.
+11. MCI subtracted on line 11 of Form 1. If none, skip to line 13 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+12. Subtract line 11 from line 5. If zero or less, enter 0 (zero) . . . . . . . . . . . . . 12.
+13. LTCI subtracted on line 11 of Form 1. If none, skip to line 15 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+14. Subtract line 13 from line 8. If zero or less, enter 0 (zero) . . . . . . . . . . . . . 14.
+15. Add lines 10, 12 and 14. This is the amount that may be used as medical
+expenses for the itemized deduction credit on line 1 of Schedule 1 . . . . . . . 15.
+Worksheet for Medical Care Insurance and Long‑Term Care Insurance Allowable for the Itemized Deduction Credit
+(continued on page 32)

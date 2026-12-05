@@ -1,0 +1,136 @@
+Title: Battle Creek BC-1040 whole-dollar instructions
+URL: https://www.battlecreekmi.gov/DocumentCenter/View/11268/20221-Battle-Creek-1040-Booklet-Fillable-PDF
+Fetched: 2026-12-05
+SHA-256 of the original: 31a1e3c49be607c2a53a561cec8c14369f23dabe0c54603b1b1bf1d882579c4a
+Publication date modified: 2022-12-19
+PDF pages: 4 of 33
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 33 ---
+
+2022 BATTLE CREEK FORM BC-1040 INSTRUCTIONS FOR RESIDENTS, NONRESIDENTS AND PART-YEAR RESIDENTS
+FORM BC-1040, PAGE 1, INSTRUCTIONS
+TOTAL INCOME AND TAX COMPUTATION
+Round all figures to the nearest dollar and report whole dollar amounts.
+Lines 1 – 16, Columns A & B – Federal Data and Exclusions
+In column A enter data from federal return for each line. In column B
+enter exclusions and adjustments to federal data. NOTE: Schedules,
+attachments and other documentation that support tax withheld,
+exclusions, adjustments or deductions must be provided. Failure to
+attach or attaching incomplete supporting information will delay
+processing of your return or result in tax withheld, exclusions,
+adjustments or deductions being disallowed.
+Lines 1 - 16, Column C – Figure Taxable Income Subtract column B
+from column A and enter difference in column C. Support figures with
+schedules.
+Line 17 – Total Additions Add lines 2 through 16.
+Line 18 – Total Income Add lines 1 through 16.
+Line 19 – Total Deductions Enter the total deductions from line 7 of
+Deductions Schedule, page 2.
+Line 20 – Total Income after Deductions Subtract line 19 from line
+18.
+Line 21 – Exemptions Enter the total number of exemptions (page 2,
+Exemptions Schedule, line 1h) on line 21a, multiply line 21a by
+$750.00 and enter the product on line 21b.
+Line 22 – Total Income Subject to Tax Subtract line 21b from line 20.
+If result is less than zero, enter zero.
+Line 23 – Tax Multiply line 22 by the appropriate tax rate to compute
+tax liability, and enter it on line 23b. (The resident tax rate is 1%. The
+nonresident rate is 0.5%.) If you were a part-year resident using Form
+BC-1040TC to compute your tax, mark (X) line 23a, and attach Form
+BC-1040TC to your return.
+Line 24 – Payments and Credits Line 24a – Battle Creek Tax
+Withheld by Employers. The Battle Creek tax withheld by each of
+your employers is to be reported on page 2 on the Excludible Wages
+and City Tax Withheld Schedule. Total Battle Creek tax withheld, line
+11 of this schedule, is reported on line 24a. The Form W-2 (Wage and
+Tax Statement) you received from each employer shows the tax
+withheld in box 19 and the locality name in box 20. You must attach a
+copy of each Form W-2 showing the amount of BATTLE CREEK
+tax withheld and the locality name as Battle Creek (or an
+equivalent indicating the tax was withheld for Battle Creek). Credit
+for Battle Creek tax withheld will not be allowed without a supporting
+Form W-2.
+Line 24b – Other Tax Payments Enter the total of the following:
+estimated tax paid, credit forward from past tax year, tax paid with an
+extension, tax paid on your behalf by a partnership.
+Line 24c – Tax Credit for Tax Paid to Another City (Residents only)
+Enter on line 24c the credit for income taxes paid to another city. If you
+had income subject to tax in another city while you were a resident of
+Battle Creek, you may claim this credit. The credit is NOT necessarily
+the tax paid to the other city. This credit must be based on income
+taxable by both cities, and the credit may not exceed the tax that a
+nonresident of Battle Creek would pay on the same income. Base the
+credit on the amount actually paid to another city, not the amount
+withheld. You must complete attachment 21 and attach a copy of
+the income tax return filed with the other city to receive this
+credit.
+Line 24d. – Total Payments and Credits Add lines 24a through 24c.
+Enter the total on line 24d.
+Line 25 – Interest and Penalty for Failure to Make Estimated Tax
+Payments; Underpayment of Estimated tax; or Late Payment of Tax
+Nonpayment or underpayment of estimated income tax and late payment of
+tax is subject to interest and penalty. You may calculate the amounts and
+enter interest on line 25a, penalty on 25b, and the total interest and penalty
+on line 25c or the city may calculate and assess it. Calculate estimated tax
+interest and penalty using Form BC-2210.
+TAX DUE OR REFUND
+Line 26 – Tax Due and Payment of Tax If the tax on line 23b plus the
+interest and penalty on line 25c exceeds the total Payments and Credits on
+line 24d, enter the difference, the tax due, on line 26, otherwise leave blank.
+The tax due must be paid with the return when filed. The due date for the
+return is May 01, 2023.
+Pay by Check or Money Order. Make the check or money order payable
+to the CITY OF BATTLE CREEK, place the check or money order in front of
+page 1 of the tax form and mail the return with the payment to: Battle Creek
+City Income Tax, P. O. Box 1657, Battle Creek, MI 49016-1657. Do not
+send cash for your tax payment. The tax is due at the time of filing the
+return.
+Line 27 – Overpayment If the total payments and credits on line 24d
+exceed the tax on line 23b plus the interest and penalty on line 25c, enter
+the difference, the overpayment, on line 27, otherwise leave blank. Use
+lines 28 through 31 to indicate what you want done with the overpayment.
+You must file the return even if there is no tax due.
+Line 28 – You may donate your overpayment, or a part of it to the following:
+United Way (line 28a), or City of Battle Creek (line 28b). Donations to Other
+must be a local 501 (c)(3) organization; attach a statement with the name
+and address of the organization. Enter the amount of your donation on the
+line or the donations(s) of your choice and enter total on line 28d.
+Line 29 – Credit Forward Enter on line 29 the amount of overpayment to
+credit to the next year.
+Line 30 – Refund Enter on Line 30 the amount of the overpayment to be
+refunded. Please allow 45 DAYS before calling about a refund. You may
+choose to receive the refund as a paper check or a direct bank deposit.
+Refund Check. If you want your refund issued as a paper check, do not
+complete line 31 and a check will be issued for the amount on line 30.
+Direct Deposit Refund. To have your refund deposited directly into your
+bank account, complete line 31. On line 31a, mark (X) the box
+“Refund (direct deposit)” and enter the bank routing number on line 31c;
+the bank account number on line 31d; and the account type on line 31e.
+Please Note: If the refund amount is adjusted, direct deposit is not available
+and a paper check will be issued.
+FORM BC-1040, PAGE 2 INSTRUCTIONS
+EXEMPTIONS SCHEDULE
+Complete the Exemptions Schedule to report and claim the number of
+personal and dependency exemptions allowed. You may claim an
+exemption even if someone else claims you as a dependent on their
+return. Lines 1a - 1c – You and Spouse. Enter your date of birth and
+mark (X) the exemption boxes that apply to you. If filing jointly, complete
+line 1b for spouse. If you are age 65 years or older or you are blind, you
+get an additional exemption. If the taxpayer is both 65 years or older and
+blind, 2 additional exemptions are allowed. Mark (X) the boxes that apply,
+and enter on line 1e the total number of exemption boxes marked. Lines 1d
+– Dependents. Determine dependents using the same rules as on the
+federal return. If you cannot claim a dependent on the federal return, you
+cannot claim them on a Battle Creek return. Enter the names of your
+dependent children that live with you, then the names of other dependents
+and their relationship to you. Provide dependents’ full Social Security
+numbers and dates of birth. Enter totals on 1f and 1g. Lines 1e - 1h –
+Total Exemptions. Add the amounts on 1e, 1f and 1g; enter the total on
+line 1h; and also enter the total on page 1, line 21a.
+EXCLUDED WAGES AND TAX WITHHELD SCHEDULE
+Complete columns A through F for each employer or other source of wages.
+In Column A enter T for taxpayer’s or S for spouse’s employer. In column B
+enter the social security number from the employer’s Form W-2, box a.
+Page 2 of 6

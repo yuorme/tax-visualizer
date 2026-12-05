@@ -1,0 +1,367 @@
+{
+  "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+  "branch": "feat/417-us-data-south-atlantic",
+  "jurisdictions": ["MD", "SC", "VA", "WV"],
+  "files": [
+    {
+      "path": "data/us/2026/south-atlantic/MD.yaml",
+      "sha256": "4029aa4f8af0c1c96cfa8be8ee964a076fa33d69e3a0e90c82e2d37a912e909f",
+      "productionSha256": "f74ac3f6ac9aaf4bc95fd5d119ab68e0db5fff59e8003f2a6ab09e60875061f6",
+      "change": "#606 review"
+    },
+    {
+      "path": "data/us/2026/south-atlantic/SC.yaml",
+      "sha256": "637ed951532fafab9540139b2a68f94718a5ad35068eb41eae9de0055428bfc8",
+      "productionSha256": "fe1a05020141d87ccd0b4dcd02a8e5fdf7530cc8017165af4f56a6ec439a1ff3",
+      "change": "#606 review"
+    },
+    {
+      "path": "data/us/2026/south-atlantic/VA.yaml",
+      "sha256": "a3c757a60ffaecd2218b4837f10acc348b1da98e6fd0fa9143eef7aec439b990",
+      "productionSha256": "38789cd9a1665051525014ce79c98a9556159a5312fbcc45cfabb11a3624d812",
+      "change": "#606 review"
+    },
+    {
+      "path": "data/us/2026/south-atlantic/WV.yaml",
+      "sha256": "ac4e29c6387a017b4a8b011779205d52e3ccae62f359b89467ef2be647666f11",
+      "productionSha256": "6e1e1f07ce0f09d4e0e443bab647eae746e0a2dd77ed2ae6ca463fc035bdcc6c",
+      "change": "#606 review"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/MD-driving.json",
+      "sha256": "a4740ed2595c746b14398ae2a1911be016ce7086311208bce9d32fcdbc075e35"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/MD-housing.json",
+      "sha256": "24c731be31683a5fbb40f76ca4c4eea15ac54af735395a1e1d7a8191ca55b639"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/MD-irs-spending.json",
+      "sha256": "cbcdde24e3f12939e4ab5499ac786dbf803342f3a8d0e9b96a4604d06415c196"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/MD-local-income.json",
+      "sha256": "706aa097d627bee88b54af7f12ec7f68a1209616c5616e8c522a39a279250032"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/SC-driving.json",
+      "sha256": "3916157e9ab7537e4164e8641de20b6ca02a8fd7786f384ae3f4cc324d5fcc90"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/SC-housing.json",
+      "sha256": "3eb4dbe3915614b5802af4fda0e07dec8eb8ea429102fceb190cc98a9e04fa86"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/SC-irs-spending.json",
+      "sha256": "3fde657ca1aa507bfe59ad212c353fb609cfc851154b0200f69c3dc01830bd1c"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/VA-driving.json",
+      "sha256": "7734a88704541342f12ac2c4a77a406368f62f0db5f0741775c8d8a1968ac384"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/VA-housing.json",
+      "sha256": "b6f12e33fea52326d6b68f885f71cd9097d33e06a8722fa50834856026a5aa01"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/VA-irs-spending.json",
+      "sha256": "04f5d42cc526ab0250bbe588eaf2f7a3ac548301dad89d54068361b6f3388f34"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/WV-driving.json",
+      "sha256": "de010badba945b543118138a869010b1be7425f0c61f873351d341eac2213399"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/WV-housing.json",
+      "sha256": "a7f142d124c2ef7323e15139580183a63bc061aa099f687917d50da65caf993f"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/WV-irs-spending.json",
+      "sha256": "685916b3168881a8c0bbec04d43ed3122f588ec15f5e2a9460a6060447e2c40e"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/WV-local-income.json",
+      "sha256": "aa2f6a5021400e493ffcef8d701b49c4a5bf479055d9fc4ba02a2af243c4e391"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/MD-driving.json",
+      "sha256": "0fb2f6717431a23def7ca60a91e3e18e7cb6821895b47beb79c79ccc08a18b79"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/MD-housing.json",
+      "sha256": "5127985fcad9623bba98a63df512e78b1eaf8dd4cdeaf1ec3a97da6717d2a904"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/MD-irs-spending.json",
+      "sha256": "51fbd168ee5fca9141631b04178ef4b88df5e81aca020444fa12ee63caaa9b35"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/MD-local-income.json",
+      "sha256": "02dfce190a9f8d3b86ced7e6fb79ce06a96d29d9b7598f947e9dc7449d13c486"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/SC-driving.json",
+      "sha256": "8d33a08c5eadb8c0d6e4c8c823bb576ff3dbc076c9f33f17790c2d0c57f26302"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/SC-housing.json",
+      "sha256": "6178690379cc3276e5af74b4ee11ca694e8642bde1966e0eb6f19822903e1884"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/SC-irs-spending.json",
+      "sha256": "2be871002d535170c7fbb0a505a43a62cddb7e9c18cfcb6f2d395d9e4a2b7434"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/VA-driving.json",
+      "sha256": "e66e3f32cd5f530a7538226dd95fc873b36d6cdce7087dd0d2e9497ce758232f"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/VA-housing.json",
+      "sha256": "19813a322341e962364f710ed9301c287fa169947ac48e767ef9853961d8373a"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/VA-irs-spending.json",
+      "sha256": "def2c10823b1b63dece95779818ac070102daf5fbf47e148d3e26530de8cedc2"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/WV-driving.json",
+      "sha256": "5612ae58b22c80080ec85c71584909edba81a352780adc76d4ee1a48f2401c09"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/WV-housing.json",
+      "sha256": "c752cc6f296e80660de20a148e7a816ca5e45b139debe864ca8ca60362ff218b"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/WV-irs-spending.json",
+      "sha256": "632b3dd8e37c5770ae98d13301d700546c6018894cbf206ba918b3d429813b85"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/WV-local-income.json",
+      "sha256": "5c4ab9063128abf8a0d1495ee8082a17a5c1349d60a1f957eb62c5ce82d17199"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-bls-chained-cpi.txt",
+      "sha256": "724be283618535ec9ed81df012570b707931ea350f2c80da395c39a265a3c3bb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-md-care-cpi-vintage.txt",
+      "sha256": "aa985598f7b7bb63ee9c167a8e1911c8190d7a863d0ec65238756e0a1b97851e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-md-care-law.txt",
+      "sha256": "2378591b31050dcdb4d3105c8ad9069f1fb2e3b36d14b08d76caf07e7e5c639f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-md-child-law.txt",
+      "sha256": "c45674dfdc21e6dde407c542ac98ed106173da56b104062cf7f888e77e90105e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-md-complete-tables.txt",
+      "sha256": "017e20a4b2ba5875d451246547ff5eab3968237c1706017b2f8736977b941575"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-md-credits.txt",
+      "sha256": "b8724b790fe999c40d004218f4c934428429666659baa17ffa33780f41b3ae84"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-md-disability-law.txt",
+      "sha256": "bf91082132ad7745baf24b7a091935e1e23e3de96d9e89239b8e8d010f80b280"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-md-historic.txt",
+      "sha256": "ead40337432184dd8c3e9c970b814d3cb04d95704c121179b66e8388e9e50b9c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-sc-credit-inventory.txt",
+      "sha256": "aa37bcd7b7620d643e5dda85dad0b4d3cc4103bb5a547106064be965ff5a80f3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-sc-instructions.txt",
+      "sha256": "2d5e73f656defb700588c21d7974558a610d9a1472fb6f0802f9e93a63c54eb1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-sc-pregnancy.txt",
+      "sha256": "229a03c3cc9bf70017265554b2c8fd68bfeb89c62399029944524354e754db5d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-sc-table.txt",
+      "sha256": "5f9f4d7389dc4df2376080bdf3011a6c48643d0be1cd3d96386c1bfc96ff0209"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-va-a-form.txt",
+      "sha256": "8006365af50656ca4901dff7a7f5d838ced661858c6a1cc5a14f5c32d1bf81b1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-va-credits.txt",
+      "sha256": "04693a323eb799b731279d55275c1639a6ed93f4a109736a8264340d0aa2666f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-va-neighborhood.txt",
+      "sha256": "02c1ec891efe7f3c5f172389ec14eb91e7e29c45896287a71ef8e902b2b4caef"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-va-resident.txt",
+      "sha256": "60661a44c6f8e97af7357e125af3a5605b37fce2745dc6144d83307b0f3cae7b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-va-schedule-a.txt",
+      "sha256": "13b3d6d492fb3fe074afde03f78f2403644b254f02a9fa24758054bf99a3f67c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-wv-adoption.txt",
+      "sha256": "d795a18cb3e21fbca422d8a65f23b3970c348d57d941f50a3f69d0ad6ef9a4cf"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-wv-care.txt",
+      "sha256": "08e8aaa58c2b978938832d234e4b6934bcb049ce876b0a35fdbdc530fb68b175"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-wv-instructions.txt",
+      "sha256": "43579081a97a1669665c3dd5b70ae717572eb039f26c1b87140380bdeedb65cc"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-wv-tables.txt",
+      "sha256": "bb1a7d10261578935f05a1eab5a077dc94f99b8842f0a1b0d0d07ef5d7137795"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-md-allowances.txt",
+      "sha256": "d8df02d9bd62320129a32d4c698433475ae0746ddabf2c3690ffd15961a93c49"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-md-deduction-law.txt",
+      "sha256": "800671b38be8517570e8ba59ac1f4c378d74d65b34af426d72cf0790898422e8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-md-fuel-chart-2025.txt",
+      "sha256": "3d6d0fcd15399441060ffe903e8638a9de0b13666d8aeed3dc23c39e1151c988"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-md-fuel-chart-2026.txt",
+      "sha256": "d0416e1f1fe2ff0babf09064183b207d0a96542d6daa1e32a1a3b0d1075b1932"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-md-owner-credit.txt",
+      "sha256": "7f0f0284c7f8400fb198999053c04db7b1c08ddbb1ce745971230a061d200bc5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-md-phaseout.txt",
+      "sha256": "3eafa2c29bfe0f6fd939a8da8927b3a6dcf14f66e151aa01aca977ebecfad179"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-md-renter-credit.txt",
+      "sha256": "854a41041a14a2373b4911693aa308a46c3063d45e77de4f733b68f624a328a0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-md-return.txt",
+      "sha256": "ae765fc11fbae230496db316bf7e16629cc932e55d01efbd265f425883bbad11"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-md-sales.txt",
+      "sha256": "c65329b34e75a073193e03012fbcc902cd69d0744291d90a8d91fcd3738c5c68"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-md-withholding.txt",
+      "sha256": "aa34772a8d418ab0c8d0a87f54a4c49bcf60825ab85129191fdb6392b14d4d72"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-poverty.txt",
+      "sha256": "f092e42fbddb22030794215b03efa9343e15c1a37b0a6e7265b8c29b8c0ef353"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-sc-changes.txt",
+      "sha256": "39de5389f3f09bca7048bc84f805fd8543eedae104542fc880fa6157bd0fedf6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-sc-fuel.txt",
+      "sha256": "4305c09da3750f0dca18463a3e2dd09a7921f019cf6e255087d2f3ae39896f30"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-sc-law.txt",
+      "sha256": "748feb10b351a9cac8881823c7c20a76580f1cfa8a4a19b6c7aa70cea1f755f4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-sc-sales.txt",
+      "sha256": "9f5d0a78d827095cb0b691bc0611ce19b1145464febd5c85a76cee24638ad9a6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-va-fuel-rate.txt",
+      "sha256": "5de11891ebedaa0e20381dc84020be3dc1b87095a4d8c3ded67cced30657a121"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-va-laws.txt",
+      "sha256": "a4597e6d4bcac1edacbebdcf5859b08583b5a088fb45a04c91cad150d0ed79e1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-va-leave.txt",
+      "sha256": "a169bd2b700ee26d3669d04eeb2798d83941c86a909160876127542858f4e11a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-va-rates.txt",
+      "sha256": "ac9bda801189feb9a7565ef2b38c727efd5bb00c214616728dd690d6dbfd0fb0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-va-return.txt",
+      "sha256": "1f756ec785e407b76c051c8802daff42d7b19ccb419ac57686a1d44909d68575"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-va-sales.txt",
+      "sha256": "c8a73d948b9572ae25b0146129b7945412734eb10b6b863498cf0d3e490ad170"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-charleston-text.txt",
+      "sha256": "b3aa6a9993097dd05f3bcb6d14e9b88806415b12c0975aab2627ed491f1708b8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-family-definitions.txt",
+      "sha256": "119dbea6f419929ca01e6b93217ec5738f3a0709c51f623a1e9b3e7521396f6e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-family-law.txt",
+      "sha256": "e3b701e23d2ef7805c7de3a3e4bb177cdeee3c72128f873f82d66d9d7c98c0b8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-fuel.txt",
+      "sha256": "ab1441b5a58e6b37c1886c9033453ee3770a3fbf0199b94ac814dd74184daf85"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-huntington.txt",
+      "sha256": "7e81c5edea55660327dac19755c4c85cb690f93a4b7349dd638267654b267e27"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-law.txt",
+      "sha256": "b2a1a373702eeac280c2e4e81783657d0e7817ade537549215f4e9f8bc57dde0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-madison.txt",
+      "sha256": "0f2805ee5ed5d18463d5b84c95dedf1f12e90afe150e1b932d77ad98bec4c269"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-morgantown-agenda.txt",
+      "sha256": "2ba5efc4cc77311b8c75db2c1cd27beb548d5eab18af40e7eb9267a0158dee0d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-parkersburg-fee.txt",
+      "sha256": "1ccf8289d2a61dc9ab10badf2e3dfd797271902ec6942db11e07e028812ab549"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-return.txt",
+      "sha256": "ef3d8fca02da1a6dfb0149f1edf4bc6d32e616977630cb7d28c2004c4b865b0d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-sales.txt",
+      "sha256": "4d482689250996105c70e33f64bc7295fd07e50f895c7e82c454dfc78de6aa85"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-ui.txt",
+      "sha256": "42e7aa60c463cbe1f9fd2a8a3e217e9ab2c6f9667552355e29e0d980a7e935f0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-weirton-2026.txt",
+      "sha256": "ab68b9215d8d4901dded99c9495185a9cb384eeb285a064fa669604e5e81f6a5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-wv-wheeling.txt",
+      "sha256": "9a2e9ee2d9724e8f9fe724709361e11b959e385da8ab1165aa105ebaca71722b"
+    }
+  ]
+}

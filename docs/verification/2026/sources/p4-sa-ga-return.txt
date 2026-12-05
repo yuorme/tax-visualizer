@@ -1,0 +1,781 @@
+Title: 2025 IT-511 Individual Income Tax Instructions
+URL: https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download
+Fetched: 2026-12-02
+SHA-256 of the original: ae43633e68ca423609607b0f93b1ebcd6056bce06ffb91829c448292e48a693f
+Publication date modified: 2026-02-16
+PDF pages: 9-17 of 69
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 9 of 69 ---
+
+92025 I T-511 I nstructions Booklet
+allowed to the extent the payments were included in
+Federal adjusted gross income.
+Georgia Tax Court and Pending Tax Tribunal Cases
+Starting July 1, 2026, the Georgia Tax Court will officially
+succeed the Tax Tribunal and begin accepting tax
+appeal petitions. Also, any cases pending before
+the Tax Tribunal as of June 30, 2026, are transferred
+to the Georgia Tax Court. Any petitioner with a case
+pending before the Tax Tribunal has until December
+31, 2025, to submit a written demand to not transfer
+their case to the Georgia Tax Court. On June 30, 2026,
+any unresolved cases that were requested not to be
+transferred to the Georgia Tax Court are dismissed.
+Subtraction for Federal Crop Insurance Proceeds
+Received for Hurricane Helene: For taxable years
+beginning on or after January 1, 2025, and ending
+on or before December 31, 2025, taxpayers can
+subtract from Georgia taxable income federal crop
+insurance proceeds received for the destruction or
+damage to crops due to Hurricane Helene during the
+2024 calendar year. The subtraction is only allowed
+to the extent the proceeds were included in Federal
+adjusted gross income.
+Tax Credit Changes
+Georgia Eligible Itemizer Tax Credit: Full-year and
+part-year residents who itemize their deductions
+shall be entitled to a credit up to the amount of $300
+per taxpayer. The credit cannot be greater than the
+tax liability and cannot be carried forward to future
+returns. This credit is claimed on Form 500, Line 19.
+Child and Dependent Care Expense Credit (Credit
+Code 202): The amount of the credit has been
+increased to 50 percent of the federal child and
+dependent care expense credit.
+Credit Carryforward Years Reduced for Several
+Credits: The number of carryforward years for several
+2025 income tax credits have been reduced. In
+addition, installment periods for certain credits have
+been reduced. For more information on income tax
+credits and their carryforward periods, please see
+https://dor.georgia.gov/tax-credits.
+New Tax Credit: Timber Tax Credit (2025) (Credit
+Code 155): This is a refundable income tax credit for
+taxpayers that suffered damage due to Hurricane
+Helene during 2024. Taxpayers must request
+What's New
+2025 Income Tax Changes: Effective January 1, 2025,
+the income tax rate is 5.19%. Form 500EZ has been
+discontinued and is no longer accepted for tax years
+beginning on or after January 1, 2025. Taxpayers
+should use Georgia Form 500 for all filings from the
+2025 tax year forward.
+45-day Period to File an Appeal or Protest Beginning
+July 1, 2025, taxpayers will have 45 days to take action
+based on the following notices:
+• From the date of a notice of proposed
+assessment, they have 45 days to file a protest.
+• Following a notice of refund denial or notice
+of partial payment, they also have 45 days to
+submit a protest.
+• Upon issuance of the Official Assessment and
+Demand for Payment Notice, taxpayers have
+45 days to file a petition with the Tax Tribunal
+or the Georgia Tax Court.
+Update to Final Determination Date for Reporting
+Federal Changes: Taxpayers must report any federal
+changes or corrections resulting from a federal audit
+within 180 days of the final determination date. When
+those changes result from an amended federal
+return, a federal refund claim, an administrative
+adjustment request, or a similar report filed under
+Section 6225(c) of the Internal Revenue Code, the
+final determination date is the date the amended
+return, claim, adjustment request, or related report is
+filed.
+Subtraction for Hurricane Helene Disaster Relief
+Payments: For taxable years beginning on or after
+January 1, 2025, and ending on or before December
+31, 2029, taxpayers can subtract from Georgia
+taxable income payments received from a Federal or
+Georgia disaster relief or assistance grant program
+for agricultural losses suffered due to Hurricane
+Helene during the 2024 calendar year.
+The programs must be administered by Georgia or
+its instrumentalities or the United States Department
+of Agriculture and established specifically to address
+agricultural losses suffered due to Hurricane Helene
+during the 2024 calendar year. The subtraction is only
+
+--- PDF page 10 of 69 ---
+
+102025 I T-511 I nstructions Booklet
+preapproval electronically from the Department
+through the Georgia Tax Center by December 31, 2025.
+The aggregate amount of tax credits allowed is $200
+million. The credit can be sold to a Georgia taxpayer,
+but the credit is not refundable for the purchaser of
+the credit. The credit must be claimed on or before
+December 31, 2030. For more information, refer to
+O.C.G.A. §48-7-40.37.
+Converted Vehicle Tax Credit (Credit Code 156): This
+is a credit for the conversion of a conventionally fueled
+vehicle to a converted vehicle that is registered in
+Georgia. A converted vehicle is a motor vehicle that
+is retrofitted to be fueled solely by an alternative fuel
+and meets the emission standards for low-emission
+vehicles when operating on such alternative fuel or
+the emission standards for zero emission vehicles as
+defined under the rules of regulations of the Board
+of Natural Resources. The amount of the credit is
+the lesser of 10 percent of the cost of conversion or
+$2,500.00. A certification issued by the Environmental
+Protection Division of the Department of Natural
+Resources must be provided with the return to claim
+the credit. Any credit claimed but not used may
+be carried forward for three years from the year of
+conversion. For more information, refer to O.C.G.A.
+§48-7-40.16
+Qualified Rural Hospital Organization Expense
+Tax Credit (Credit Code 136): The credit has been
+extended through December 31, 2029. For the first
+half of each calendar year, the individual credit limit
+is now set at $25,000 for members of limited liability
+companies, Subchapter “S” corporation shareholders,
+and partners in partnerships. Additionally, the annual
+aggregate cap has been raised to $100 million.
+Taxpayers who receive preapproval on or before
+September 30 must make their contributions within
+180 days of preapproval, but not later than October 31.
+Those preapproved after September 30 must make
+their contributions by December 31. If a taxpayer
+submits a credit preapproval request for an amount
+that exceeds the yearly contribution cap for their
+chosen rural hospital organization, the request will
+not be denied. Instead, the requested amount will be
+attributed to the chosen rural hospital organization
+up to its yearly contribution cap, and the remaining
+amount will be attributed to the next available rural
+hospital organization with the highest financial need
+that has not yet reached its yearly contribution cap.
+For more information, refer to O.C.G.A. §48-7-29.20
+and Regulation 560-7-8-.57.
+General Information
+When to File. Calendar year taxpayers are required
+to file on or before April 15, 2026. Fiscal year
+taxpayers must file on or before the 15th day of the
+fourth month after the close of their taxable year.
+Extension to File. The Georgia return must be filed
+along with a copy of Federal Form 4868 or the
+IRS confirmation letter on or before the extended
+Federal due date. If you do not need a Federal
+extension, you may use Georgia Form IT-303 to
+request an extension to file your Georgia return.
+An extension to file does not extend the date for
+paying the tax. Taxes must be paid by the statutory
+due date to avoid late payment penalties and
+interest. The amount paid should be entered on Form
+500, Line 26.
+Amended Returns. File Form 500X to correct
+information reported on Form 500. Do not
+use Form 500 to correct a previously filed
+return or use Form 500X as an original return.
+When is Electronic Filing Required?
+Electronic filing is required for the following:
+• Taxpayers that remit payments by electronic
+funds transfer, whether on a mandatory or
+voluntary basis, must file all associated returns
+electronically.
+• A return preparer who prepares an income
+tax return, must electronically file the return
+when the Federal counterpart of such return is
+required to be filed electronically pursuant to
+the Internal Revenue Code of 1986 or Internal
+Revenue Service regulations.
+• A return is required to be electronically filed if
+the return generates, allocates, claims, utilizes,
+or includes in any manner a series 100 tax
+credit (see page 36).
+
+--- PDF page 11 of 69 ---
+
+112025 I T-511 I nstructions Booklet
+Penalty and Interest. Tax not paid by the statutory
+due date of the return is subject to interest and 0.5
+percent late payment penalty per month, or fraction
+thereof. Also, a monthly late filing penalty is imposed
+at a rate of 5 percent of the tax not paid by the original
+due date. Interest accrues until the tax due has been
+paid in full. The combined total of late filing and late
+payment penalty cannot exceed 25 percent of the
+tax not paid by the original due date. An extension
+of time for filing the return does not extend the date
+for making the payment. Additional penalties may
+apply as follows:
+• Frivolous Return Penalty - $1,000. (A frivolous
+return is one that contains incorrect or
+insufficient information necessary to accurately
+compute the appropriate tax liability with the
+intent to delay or impede Georgia tax law or is
+based on a frivolous position.)
+• Negligent Underpayment Penalty - 5 percent
+of the underpaid amount.
+• Fraudulent Underpayment Penalty - 50
+percent of the underpaid amount.
+• Failure to File Estimated Tax Penalty - 9 percent
+per year for the period of underpayment. Use
+Form 500 UET to calculate the penalty.
+Interest that accrues beginning July 1, 2016, accrues
+at an annual rate equal to the Federal Reserve
+prime rate plus 3 percent. The interest rate will
+be reviewed and may be adjusted in January
+of each subsequent calendar year. See https://
+dor.georgia.gov/annual-notice-interest-rate-
+adjustment for the annual interest rate. For more
+information on Penalties and Interest, see: https://
+dor.georgia.gov/penalty-and-interest-rates.
+Assessments. If your return is reviewed and it is
+determined that you owe additional taxes, generally,
+you will be issued a Proposed Assessment. Once a
+Proposed Assessment is issued, you have 45 days
+to submit a protest on the Georgia Tax Center (GTC)
+website. After 45 days, the Department will issue
+an Official Assessment and Demand for Payment.
+You then have 45 days to file an appeal with either
+the Georgia Tax Tribunal or in the appropriate
+Superior Court. For more information and rights as
+a taxpayer, see the Taxpayer Bill of Rights on the
+Department’s website at https://dor.georgia.gov.
+Supporting Documents. The Department will request
+information to support the amounts listed on your
+Georgia income tax return and related schedules
+when necessary. However, in addition to withholding
+statements (W-2s, 1099s, G2-RPs, etc.) where
+taxes were withheld you must include the following
+documentation with your Georgia return when it is
+filed for the following situations:
+• The amount on Form 500, Line 8 is $40,000 or
+more, or less than the total income on your
+W-2(s) - submit a copy of Pages 1, 2, and
+Schedule 1 of your Federal return (the Federal
+Schedule 1 must be included if a copy was
+submitted with your Federal return).
+• You itemize deductions - submit a copy of
+Federal Form 1040 Schedule A.
+• You claim the Georgia child and dependent
+care expense credit - submit the appropriate
+Federal child care credit schedule.
+• You claim a credit for taxes paid to another
+state(s)- submit a copy of your return filed
+with the other state(s).
+Address Changes. You must notify the Department
+of your address change. Notification of an address
+change can be made through GTC inside a logon, or
+by calling 1-877-423-6711 or writing the new address
+on your tax return and checking the address change
+box.
+Name Changes. The Department currently requires a
+copy of one of the following documents plus a copy
+of a photo ID reflecting name change.
+Legal document reflecting name change:
+• Superior Court Order/Decree/Certificate
+• Marriage Certificate/Divorce Decree
+• Social Security Card
+Valid photo ID issued reflecting name change:
+• US State or US Territory issued ID card (front
+and back)
+• US Passport
+These documents should be submitted with your tax
+return.
+
+--- PDF page 12 of 69 ---
+
+122025 I T-511 I nstructions Booklet
+Injured Spouse Relief. If the IRS has taken your share
+of a refund to pay for a liability owed by your spouse,
+you are an injured spouse. Offsets may have been
+for Child Support, Student Loan, Unemployment
+Insurance Payments, etc.
+Documentation that is needed for an Injured Spouse
+claim:
+• Federal Form 8379 “Injured Spouse Allocation”
+• Original or amended Federal return
+• All W-2’s and W-2G’s for both spouses and
+any Forms 1099 showing state income tax
+withholding
+Send the information to revenue.taxpayerservice@
+dor.ga.gov.
+Innocent Spouse Relief. Individuals who were granted
+innocent spouse relief by the Internal Revenue Service
+may be eligible for relief from liability for Georgia tax,
+interest and penalty.
+Georgia law O.C.G.A. §48-7-86(g) allows relief from
+a Georgia liability when:
+• The liability was caused by the unreported or
+incorrectly reported income of a person on a
+joint return.
+• The person requesting relief has proof that he
+or she did not know, and did not have reason
+to know, the income was omitted or reported
+incorrectly.
+• Under the circumstances, it is inequitable
+to hold the person responsible for tax on the
+unreported or incorrectly reported income.
+• The person was granted relief from a Federal
+tax balance under Section 6015 of the Internal
+Revenue Code.
+Documentation that is needed for the Innocent
+Spouse claim:
+• IRS final determination letter-email to
+Compliance.ResearchUnit@dor.ga.gov
+Individual Retirement Accounts. The provisions
+concerning taxability and conversion from a
+traditional IRA to a Roth IRA are the same for Georgia
+and the Internal Revenue Service.
+Withholding on Lump-sum Distributions. The payee
+of any non-periodic payment may elect to have
+withholding made on the non-periodic distributions
+from a pension, annuity, or similar fund.
+The election shall remain in effect until revoked by
+the payee. See Form G-4P for more information.
+Income from Partnerships and S Corporations.
+Nonresident partners must pay Georgia income tax
+on their portion of the partnership’s Georgia income.
+Nonresident shareholders must pay Georgia income
+tax on their portion of the S Corporation's Georgia
+income; resident shareholders and partners must
+report their total S Corporation or partnership income
+(but may be eligible for the credit for taxes paid to
+other states or a subtraction when the income is
+taxed at the entity level in Georgia or another state).
+Federal Audits. Whenever a Federal audit or other
+Federal adjustment results in a change in net income
+for any year, you are required to furnish, within 180 days,
+a Form 500X with supporting schedules and a copy
+of Form 1040 to the Georgia Department of Revenue
+reflecting all changes. Additionally, if the changes
+result in a refund, the refund must be claimed within
+one year from the date the changes are submitted.
+If you do not submit a return reflecting all changes
+and the State Revenue Commissioner receives
+this information in a report from the United States
+Government, the Commissioner will issue an assess-
+ment for tax due within five years from the date the
+report is received from the United States Government.
+A taxpayer who fails to notify the Commissioner
+within 180 days forfeits any Georgia refund as
+a result of an IRS audit if the normal statute of
+limitations has expired. However, 90 percent of any
+overpayment can be applied to a balance due for
+another year that is a result of the same IRS audit.
+For more information see https://dor.georgia.gov/
+individual-income-tax-audits.
+Withholding
+Withholding is required on the member’s share of
+the taxable income sourced to this state, whether
+distributed or not, from Partnerships, Limited Liability
+Companies, and S Corporations. Withholding should
+be reported on Form G2-A and entered on Form 500,
+
+--- PDF page 13 of 69 ---
+
+132025 I T-511 I nstructions Booklet
+Line 25. Include a copy of Form G2-A with your return.
+Withholding is also required on the sale or transfer
+of real property and associated tangible personal
+property by nonresidents of Georgia. Tax withheld is
+reported on Form G2-RP and should be entered on
+Form 500, Line 25. Include a copy of Form G2-RP with
+your return.
+FILING REQUIREMENTS
+Full-year Residents
+Full-year residents are taxed on all income, except
+tax-exempt income, regardless of the source or
+where derived. You are required to file a Georgia
+income tax return if:
+• You are required to file a Federal income tax;
+• You have income subject to Georgia income
+tax that is not subject to Federal income tax;
+• Your income exceeds the standard deduction
+as indicated below:
+Married filing jointly $24,000
+Single $12,000
+Married filing separately $12,000
+Head of household $12,000
+Qualifying surviving spouse $12,000
+These requirements apply as long as your legal
+residence is Georgia, even if you are absent from or
+live outside the state temporarily. A credit for taxes
+paid to another state is allowed. See the worksheet
+on page 34 for more information.
+Part-year and Nonresidents
+1. Part-year residents and nonresidents who
+work in Georgia or receive income from
+Georgia sources are required to file Geor-
+gia Form 500 and complete Form 500 Sched-
+ule 3 to calculate Georgia taxable income.
+2. Married part-year residents with income earned
+in Georgia whose spouse is a nonresident can file
+a separate return claiming their own allowable
+exemptions and deductions, or file a joint return.
+Part-year Residents
+1. If you are a legal resident of Georgia for only a
+portion of the tax year and are required to file a
+Federal income tax return, you are required to file
+a Georgia income tax return.
+2. Part-year residents who claim a credit for taxes
+paid to another state for income earned while
+a resident must include a copy of the individual
+income tax return filed with that state(s) with their
+Georgia return. Otherwise, the credit will not be
+allowed.
+Nonresidents
+1. Nonresidents who work in Georgia or receive
+income from Georgia sources and are required to
+file a Federal return are required to file a Georgia
+income tax return.
+2. Legal residents of other states are not required
+to file a Georgia tax return if their only activity
+for financial gain or profit in Georgia consists
+of performing services for an employer as an
+employee where the wages for such services do
+not exceed the lesser of five percent of the income
+received from performing services in all places
+during the taxable year or $5,000.
+3. A nonresident who receives deferred compensa-
+tion or income from the exercise of stock options
+that were earned in Georgia in a prior year is re-
+quired to pay tax on the income, but only if the
+prior year’s income exceeds the lesser of: 5 per-
+cent of the income received by the person in all
+places during the current taxable year; or $5,000.
+However, the income is not taxed if Federal law
+prohibits the state from taxing it. Federal law pro-
+hibits state taxation of some types of retirement
+income including pensions as well as income re-
+ceived from nonqualified deferred compensation
+plans if the income is paid out over the life expec-
+tancy of the person or at least 10 years. See Regu-
+lation 560-7-4-.05 for more information.
+
+--- PDF page 14 of 69 ---
+
+142025 I T-511 I nstructions Booklet
+Taxpayers Required to File Form
+1040NR
+Individuals who are required to file Federal Form
+1040NR must file Georgia Form 500. Similar to Federal
+income tax rules, most of these Georgia taxpayers
+are only allowed to deduct the applicable Georgia
+expenses reflected on Form 1040NR. Most taxpayers
+are not allowed to take the standard deduction and
+are allowed only limited itemized deductions as
+shown on Form 1040NR, Schedule A.
+Military Personnel Residents
+Military personnel who are legal residents of
+Georgia are subject to Georgia income tax on all
+income regardless of the source or where earned,
+unless specifically exempt by Georgia law. Military
+personnel who serve outside of the continental U.S.
+may file their Georgia income tax return within six
+months after they come back to the continental U.S.
+No penalties or interest will accrue during this period.
+Members of the National Guard or Air National
+Guard who are on active duty for a period of more
+than 90 consecutive days are allowed a tax credit
+against their individual income tax. The credit
+cannot exceed the amount expended for qualified
+life insurance premiums or the taxpayer’s income tax
+liability and should be claimed on Form IND-CR 203.
+Military Nonresidents
+Military personnel who are not legal residents of
+Georgia are only required to file a Georgia income
+tax return if the person earns income during their off
+duty hours from sources in Georgia, if the person has
+income from property located in Georgia, the person
+receives business income from Georgia sources. If
+required, nonresident military personnel should file
+Georgia Form 500 and use Schedule 3 to calculate
+Georgia taxable income. (See pages 26-28 for in-
+structions on completing Schedule 3.)
+Spouses of Military Personnel
+A spouse of a military person shall neither lose nor
+acquire their legal residence solely to be with the
+military person serving in compliance with military
+orders but this provision only applies if the legal res-
+idence of the spouse is the same as the military per-
+son or the spouse of a military person has elected to
+use the same residence for purposes of taxation as
+the military person. Income for services performed
+by the spouse of a military person shall not be con-
+sidered Georgia income if the military person is not
+a legal resident of Georgia but this only applies if the
+spouse is in Georgia solely to be with the military per-
+son serving in compliance with military orders and
+the legal residence of the spouse is the same as the
+military person or the spouse of a military person has
+elected to use the same residence for purposes of
+taxation as the military person. The affected taxpayer
+should exclude the income on Schedule 3, Column C,
+Line 7 of the Form 500. No amounts should be entered
+on Schedule 3, Column A, Line 7 of Georgia Form 500.
+Combat Zone Pay
+Military income earned by a member of the Nation-
+al Guard or any reserve component of the armed
+services while stationed in a combat zone or sta-
+tioned in defense of the borders of the United States
+pursuant to military orders is not subject to Georgia
+income tax. The exclusion from income is only with
+respect to military income earned during the period
+covered by such military orders. A copy of the Fed-
+eral return must be enclosed with the Georgia return
+to claim this exclusion. The exclusion is limited to the
+amount included in Federal Adjusted Gross Income.
+Estimated Tax
+Estimated tax is required for each individual subject
+to Georgia income tax who reasonably expects to
+have gross income during the year which exceeds
+(1) exemption for dependents, plus (2) estimated
+deductions, plus (3) $1,000 of income not subject to
+withholding.
+Estimated tax required from persons not regarded as
+farmers or fishermen shall be filed on or before April 15
+of the taxable year, except if the estimated tax require-
+ments are first met on or after April 1 and before June
+1, estimated tax must be filed by June 15; on or after
+June 1 but before September 1, by September 15; and
+on or after September 1, by January 15 of the following
+year. Individuals filing on a fiscal year basis ending
+
+--- PDF page 15 of 69 ---
+
+152025 I T-511 I nstructions Booklet
+a street address and post office box in the address
+field.
+Line 4:
+Enter the appropriate number for your residency
+status.
+1. FULL YEAR RESIDENT-You lived in Georgia the en-
+tire year, regardless of temporary living arange-
+ments.
+2. PART-YEAR RESIDENT- You lived in Georgia part of
+the year. Or if one spouse is a resident and one is
+a part-year or nonresident. List the dates you lived
+in Georgia, and you must complete Schedule 3 to
+calculate Georgia taxable income.
+3. NONRESIDENT - You did not live in Georgia or,
+if filing Married Filing Jointly and neither lived
+in Georgia. You must complete Schedule 3 to
+calculate Georgia taxable income.
+Married Filing Jointly
+Taxpayers who are married filing jointly with mixed
+Georgia residencies are allowed to file separate
+returns claiming their own allowable exemptions, and
+deductions, or file a joint return. If filing a joint return:
+Enter 2: If one spouse is a resident and the oth-
+er is a part-year resident or nonresident,
+Enter 2: If both spouses are part-year residents,
+Enter 3: If both spouses are nonresidents
+Line 5:
+Enter the appropriate letter for your filing status. Use
+the same status that is on your Federal return.
+A - Single
+B - Married filing jointly;
+C - Married filing separately;
+D - Head of household or Qualifying surviving
+spouse
+Georgia recognizes same sex marriage.
+after December 31 must file on corresponding dates.
+Other State’s Tax Return
+If you claim the credit for taxes paid to another
+state(s):
+• You must include a copy of your return filed with
+that state along with your Georgia return.
+• No credit for taxes paid to another state will be
+allowed unless the other state’s return is enclosed
+with the Georgia return.
+Filing for Dependents
+If the parent or guardian prepared the minor child’s
+or dependent’s return, the Department recommends
+that the parent or guardian check the box allowing the
+preparer to discuss the return with the Department. If
+this is not done, and the parent did not sign the return
+on the child’s behalf as allowed by IRS Publication 929,
+then the parent or guardian will have to be included
+on a Power of Attorney (Form RD-1061) prepared by
+the minor in order for the Department to discuss the
+return with the parent or guardian.
+Filing for Deceased Taxpayers
+The surviving spouse, administrator, or executor
+may file a return on behalf of a taxpayer who dies
+during the taxable year. When filing, use the same
+filing status that was used on the Federal income
+tax return. The due date for filing is the same as for
+Federal purposes.
+Note: To have a refund check in the name of a de-
+ceased taxpayer reissued, mail Georgia Form GA-
+5347, a copy of the death certificate, and the infor-
+mation specified on Georgia Form GA-5347 along
+with the check to the address on the form.
+FORM 500 INSTRUCTIONS
+Lines 1 - 3:
+Print or type your name(s), address (including
+apartment number if applicable), Social Security
+Number(s), Date of Birth and check the checkbox if
+deceased in the spaces provided. Do not write both
+
+--- PDF page 16 of 69 ---
+
+162025 I T-511 I nstructions Booklet
+Exceptions:
+If one spouse is a resident and the other is a
+nonresident without any Georgia-source income, your
+Georgia return may be filed jointly or separately with
+each spouse claiming the appropriate exemptions
+and deductions.
+Line 6:
+Reserved
+Lines 7a - d: Dependents
+7a: Enter the total number of qualified dependents.
+• Do not include yourself, your spouse, and/or
+dependent unborn children.
+• Georgia follows the Federal rules for qualified
+dependents.
+• If married filing separately, only one spouse may
+claim the dependent, and the prior Federal rules
+(those applicable when Federal exemptions were
+available for dependents) are used to determine
+who is entitled to claim the dependent.
+7b: Enter the number of unborn dependents.
+• The Unborn Dependent Exemption cannot be
+claimed if the child is born during the same tax
+year.
+• If the child is born during the tax year, include
+that dependent on Line 7a, not 7b. For more
+information, see https://dor.georgia.gov/life-act-
+guidance.
+7c: Enter the total number of dependents.
+• Add Lines 7a and 7b.
+7d: List the requested information about your
+qualified dependents in the spaces provided.
+• Do not include yourself, spouse and/or
+unborn dependents in this section.
+Line 8:
+Enter Federal adjusted gross income from Form 1040.
+Do not use Federal taxable income.
+If the amount on Form 500, Line 8 is greater than
+$40,000 or less than the total income on your W-2s,
+you must submit a copy of your Federal Form
+1040 (primary pages) and Schedule 1. The Federal
+Schedule 1 must be included if a copy was submitted
+with your Federal return.
+Line 9:
+You must adjust your Federal adjusted gross
+income if you have income that is taxable by the
+Federal Government but not taxable to Georgia or
+vice versa. You must document your adjustments
+on Schedule 1 and enter the total amount here.
+There are certain adjustments that must be added
+if applicable and some adjustments that may
+be subtracted. Please see pages 20-25 for more
+information about additions and subtractions. Note:
+Part-year residents and nonresidents must skip
+Lines 9-14 and follow the Schedule 3 instructions
+that begin on page 26.
+Line 10:
+Enter Georgia adjusted gross income (net total of
+Line 8 and Line 9).
+Line 11:
+Standard Deductions (Leave Line 11 blank if you
+itemize deductions on your Federal return)
+Enter the standard deduction that corresponds
+to your marital status. If you use the standard
+deduction on your Federal return, you must use the
+Georgia standard deduction on your Georgia return.
+Married filing jointly $24,000
+Single $12,000
+Married filing separately $12,000
+Head of household $12,000
+Qualifying surviving spouse $12,000
+Lines 12a-c: Itemized Deduction
+(Leave Lines 12a-c blank if you use
+the standard deduction)
+Note: If you itemize deductions on your Federal re-
+turn, or if you are married filing separately and your
+
+--- PDF page 17 of 69 ---
+
+172025 I T-511 I nstructions Booklet
+spouse itemizes deductions, you must itemize de-
+ductions on your Georgia return. Include a copy of
+Federal Schedule A with your Georgia return.
+Line 12a: Enter the itemized deductions from your
+Federal Schedule A.
+Line 12b: Enter adjustments for income taxes other
+than Georgia and investment interest expense for the
+production of income exempt from Georgia tax.
+Line 12c: Subtract Line 12b from Line 12a, and enter the
+total.
+Note: For all taxpayers (full year, part year, and
+nonresident), if state & local income taxes were
+limited on the Federal return to $10,000 ($5,000 if
+married filing separately), the following formula
+should be used to determine the disallowed other
+state income taxes:
+• Other state income taxes divided by the total
+taxes on Line 5d of Schedule A multiplied by the
+lesser of the amount on Line 5d of Schedule A or
+$10,000 ($5,000 if married filing separately).
+• For part-year and nonresidents on the Schedule 3,
+the same computation should be used in arriving
+at the amount of itemized deductions that would
+then be subject to proration using the part-year/
+nonresident income ratio on Form 500 Schedule 3
+Line 9. Do not include state taxes paid by entities
+that pay income tax at the entity level.
+Line 13:
+Subtract Line 11 or 12c from Line 10, and enter the
+total.
+Lines 14: Dependent Exemption
+Multiply the number of dependents on Line 7c by
+$4,000 and enter the total.
+Line 15a:
+Subtract Line 14 from Line 13 (or enter Schedule 3,
+Line 14) to get your Georgia taxable income before
+Georgia Net Operating Losses (NOLs).
+Line 15b: Georgia NOL Utilized
+Net operating losses (NOLs) for tax years 2018 and
+later that are applied to Georgia income cannot
+exceed 80% of Georgia income before NOLs. Use the
+following worksheet to compute the net operating
+losses that can be used in the current year.
+1. NOL carry forward available for
+current year from years before 2018
+2. NOL carry forward available for
+current year from years 2018 and
+later
+3. Income before GA NOL (Line 15a of
+Form 500)
+4. NOL from Line 1 applied to current
+year
+5. NOL from Line 2 applied to current
+year (cannot exceed 80% of Line 3)
+6. Total NOL applied - add Lines 4 and
+5, also enter on Line 15b of Form 500
+Line 15c:
+Subtract Line 15b from Line 15a.
+Line 16:
+Multiply the amount on Line 15c by 5.19%. Round to
+nearest dollar.
+Line 17:
+Complete the Low Income Credit Worksheet on page
+35 to determine your credit amount. On Line 17a,
+enter the amount from Line 4 of the worksheet. On
+Line 17b, enter the credit amount from Line 5 of the
+worksheet. On Line 17c, enter the result from Line 6 of
+the worksheet.
+Note: You may claim the Low Income Credit if your
+Federal adjusted gross income is less than $20,000
+and you are not claimed or eligible to be claimed
+as a dependent on another taxpayer’s Federal or
+Georgia income tax return. Part-year residents may
+only claim the credit if they were residents at the end
+of the tax year. Taxpayers filing a separate return for
+a taxable year in which a joint return could have been
+filed can only claim the credit that would have been
+allowed had a joint return been filed. You cannot
+claim this credit if you are an inmate in a correctional
+facility. This credit must be claimed on or before
+the end of the 12th month following the close of the

@@ -1,0 +1,164 @@
+Title: Renter Credit
+URL: https://tax.vermont.gov/individuals/renter-credit
+Fetched: 2026-12-02
+SHA-256 of the original: 742cd49966431863a3d915637a3b208730afbc38b73dd531ba783682037d9d09
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Individuals
+
+- Forms and Instructions
+- Refund Status
+- Who Should File
+- How to File
+- Filing Season FAQs
+- Free Tax Preparation Assistance
+- File an Extension
+- Paying Tax Owed
+- Amend a Return
+- Property Tax Credit
+- Personal Income Tax
+- Renter Credit
+
+- SPAN Finder
+- Calculator and Credit Amounts
+- Income Eligibility Limits
+
+- Information for Landlords
+- Estimated Income Tax
+- Income Tax Withholding
+- Use Tax
+- Estate Tax
+- Fiduciary Tax
+- Determine Household Income
+- Homestead Declaration
+- Free File
+
+- Businesses
+- Property
+- Tax Professionals
+- Municipal Officials
+- Forms and Publications
+- Tax Law and Guidance
+- Data and Statistics
+- Help
+
+myVTax Upgrade December 2026
+
+myVTax will be unavailable Dec. 9, 2026, at 3 p.m. through Dec. 14, 2026, at 7:45 a.m. for a Scheduled Upgrade
+
+The Vermont Department of Taxes is upgrading myVTax, Vermont’s secure, online taxpayer portal. The upgrade includes security enhancements and a more streamlined user experience for taxpayers. Learn more: myVTax Upgrade December 2026.
+
+# Renter Credit
+
+The Renter Credit is a refundable tax credit for Vermont renters, based on income. To get a Renter Credit, you must file a Renter Credit Claim each year. Refundable tax credits can make your tax refund larger or reduce how much you pay in taxes.
+
+You can get a Renter Credit if all of these are true:
+
+- You lived within Vermont as your main home for all of the past year
+- You paid rent for at least six months in Vermont (does not need to be six months in a row)
+- Your income is at or below the Renter Credit limits, based on the county you live in and the number of family members who live with you
+- No one claims you as a dependent on their taxes
+
+## What You Need to File
+
+- Form RCC-146, Renter Credit Claim
+- Your School Property Account Number (SPAN) – if you don’t know this number, enter your street address in our SPAN Finder,
+
+## How to File
+
+### You can file for Renter Credit (Form RCC-146) in three ways:
+
+- File online at myvtax.vermont.gov, under Returns
+- File online as part of your Vermont income tax return with online tax software
+- Fill and mail a paper Renter Credit Claim form to: Vermont Department of Taxes, 133 State St., Montpelier, VT 05633
+
+### Paper form options
+
+- Print the Renter Credit Claim Form, RCC-146.
+- Order a Renter Credit Form with our online order form
+- Call us and we’ll mail you a Renter Credit form: 802-828-2515
+
+Renter Credit claims are due October 15; we do not accept late filings.
+
+## Special Circumstances:
+
+- If you rented less than a year, but at least 6 months, your credit will be for the number of months you rented.
+- If you get government assistance with your rent, your credit is based on the rent you paid yourself.
+- If you have housemates/roommates who are not family members, you can each file for a Renter Credit. Each housemate/roommate will get 50% of the credit for which the person is eligible.
+- While you don’t need anything from your landlord, your landlord must complete their Landlord Certificate each year. If your landlord will not complete a Landlord Certificate, please call us at 802-828-2865
+- If you sublease your home from someone else, you are eligible to file for a Renter Credit. Provide a copy of the sublease agreement and proof of payment. Attach them to the paper form RCC-146, Renter Credit Claim. Mail the form and documentation to Vermont Department of Taxes, PO Box 1881, Montpelier, VT 05601-1881.
+
+## Estimate Your Credit
+
+The credit is based off your income, and 10% of the U.S. Housing and Urban Development (HUD)'s fair market rent for an apartment of your family size, in your county. Use the Renter Credit Calculator to estimate your credit.
+
+## Income Eligibility Limits
+
+Find out about Determining Your Eligibility.
+
+Looking for information for landlords?
+
+## SPAN Finder
+
+Enter an address in the search bar to find the School Property Account Number (SPAN) of a property. Open the SPAN finder in a new window.
+
+## How-to Videos
+
+#### Watch: How to File a Renter Credit Claim
+
+#### Watch: How to Find a School Property Account Number (SPAN)
+
+### Paper Returns
+
+To file a paper claim, download a copy of form RCC-146, Renter Credit Claim, or you may request paper forms be mailed to you.
+
+Mail the completed form to:
+
+Vermont Department of Taxes
+P.O. Box 1881
+Montpelier, VT 05601-1645
+
+For questions about filing a renter credit claim, contact us at tax.individualincome@vermont.gov or call 802-828-2865 or toll-free within Vermont at 866-828-2865.
+
+## Renter Credit Forms and Guidance
+
+### myVTax Instructions
+
+Title | Revised
+How to Check the Status of a Return or a Refund | 2025
+How to Complete the Renter Credit Claim in myVTax | 2026
+
+### Tax Forms and Instructions
+
+Form Number | Instructions | Title | Revised
+2025 Income Tax Return Booklet | Included with form | Tax Year 2025 Vermont Income Tax Return Booklet - This booklet includes forms and instructions for IN-111, IN-112, IN-113, IN-116, HS-122, RCC-146, HI-144 | 2025
+RCC-146 | RCC-146 Instructions | Vermont Renter Credit Claim | 2025
+
+### Calculators
+
+Title | Revised
+2025 Renter Credit Calculator (xlsx) | 2025
+
+### Fact Sheets and Guidance
+
+Title | Number | Revised
+Free File | FL-1167 | 2025
+Renter Credit Program - Information for Renters | FL-1305 | 2026
+Vermont Tax Guide for Military and National Services (update pending) | GB-1099 | 2024
+
+### Filing Due Dates
+
+No claims will be accepted after the October due date.
+
+Due Date | Final Date Accepted
+April 15, 2026 | October 15, 2026
+
+### Laws, Rules, and Regulations
+
+Title | Section
+H.934 (Act 160) An act relating to renter rebate reform | H.934
+Homestead Property Tax Credit and Renter Credit | 32 V.S.A. Chapter 154
+
+## Frequently Asked Questions

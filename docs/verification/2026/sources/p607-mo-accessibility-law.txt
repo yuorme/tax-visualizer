@@ -1,0 +1,101 @@
+Title: RSMo 135.562 residential dwelling accessibility tax credit
+URL: https://www.revisor.mo.gov/main/OneSection.aspx?section=135.562
+Fetched: 2026-12-05
+SHA-256 of the original: be364b275cdd4f953e204ea0d5a4640f7f63906f6450fe5f7c7d15c60a0f2518
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+&emsp;☰&emsp;Revisor of Missouri
+[image: Revisor Home]
+
+Constitution | Committee | Publications
+
+Other Links | Help / FAQ | Appendices and Tables | [image: Revisor Home]
+
+Title X TAXATION AND REVENUE
+
+Chapter 135
+
+< > • Effective - 28 Aug 2019, 3 histories [image: bottom]
+
+135.562. Principal dwellings, tax credit for renovations for disability access. — 1. If any taxpayer with a federal adjusted gross income of thirty thousand dollars or less incurs costs for the purpose of making all or any portion of such taxpayer's principal dwelling accessible to an individual with a disability who permanently resides with the taxpayer, such taxpayer shall receive a tax credit against such taxpayer's Missouri income tax liability in an amount equal to the lesser of one hundred percent of such costs or two thousand five hundred dollars per taxpayer, per tax year.
+
+2. Any taxpayer with a federal adjusted gross income greater than thirty thousand dollars but less than sixty thousand dollars who incurs costs for the purpose of making all or any portion of such taxpayer's principal dwelling accessible to an individual with a disability who permanently resides with the taxpayer shall receive a tax credit against such taxpayer's Missouri income tax liability in an amount equal to the lesser of fifty percent of such costs or two thousand five hundred dollars per taxpayer per tax year. No taxpayer shall be eligible to receive tax credits under this section in any tax year immediately following a tax year in which such taxpayer received tax credits under the provisions of this section.
+
+3. Tax credits issued under this section may be refundable in an amount not to exceed two thousand five hundred dollars per tax year.
+
+4. Eligible costs for which the credit may be claimed include:
+
+(1) Constructing entrance or exit ramps;
+
+(2) Widening exterior or interior doorways;
+
+(3) Widening hallways;
+
+(4) Installing handrails or grab bars;
+
+(5) Moving electrical outlets and switches;
+
+(6) Installing stairway lifts;
+
+(7) Installing or modifying fire alarms, smoke detectors, and other alerting systems;
+
+(8) Modifying hardware of doors; or
+
+(9) Modifying bathrooms.
+
+5. The tax credits allowed, including the maximum amount that may be claimed, under this section shall be reduced by an amount sufficient to offset any amount of such costs a taxpayer has already deducted from such taxpayer's federal adjusted gross income or to the extent such taxpayer has applied any other state or federal income tax credit to such costs.
+
+6. A taxpayer shall claim a credit allowed by this section in the same tax year as the credit is issued, and at the time such taxpayer files his or her Missouri income tax return; provided that such return is timely filed.
+
+7. The department may, in consultation with the department of social services, promulgate such rules or regulations as are necessary to administer the provisions of this section. Any rule or portion of a rule, as that term is defined in section 536.010, that is created under the authority delegated in this section shall become effective only if it complies with and is subject to all of the provisions of chapter 536 and, if applicable, section 536.028. This section and chapter 536 are nonseverable and if any of the powers vested with the general assembly pursuant to chapter 536 to review, to delay the effective date or to disapprove and annul a rule are subsequently held unconstitutional, then the grant of rulemaking authority and any rule proposed or adopted after August 28, 2007, shall be invalid and void.
+
+8. The provisions of this section shall apply to all tax years beginning on or after January 1, 2008.
+
+9. The provisions of this section shall expire December 31, 2025, unless reauthorized by the general assembly. This section shall terminate on September first of the calendar year immediately following the calendar year in which the program authorized under this section is sunset. The provisions of this subsection shall not be construed to limit or in any way impair the department's ability to redeem tax credits authorized on or before the date the program authorized under this section expires or a taxpayer's ability to redeem such tax credits.
+
+10. In no event shall the aggregate amount of all tax credits allowed under this section exceed one hundred thousand dollars in any given fiscal year. The tax credits issued pursuant to this section shall be on a first-come, first-served filing basis.
+
+­­--------
+
+(L. 2007 H.B. 741, A.L. 2013 S.B. 20, 15 & 19, A.L. 2019 S.B. 87)
+
+Sunset date 12-31-25
+
+Termination date 9-01-26
+
+---- end of effective 28 Aug 2019 ----
+
+use this link to bookmark section 135.562
+
+- All versions
+| Effective | End
+135.562 | 8/28/2019
+135.562 | 3/29/2013 | 8/28/2019
+135.562 | 8/28/2007 | 3/29/2013
+
+| Click here for the Reorganization Act of 1974 - or - Concurrent Resolutions Having Force & Effect of Law
+| In accordance with Section 3.090, the language of statutory sections enacted during a legislative session are updated and available on this website on the effective date of such enacted statutory section. | [image: Revisor Home]
+
+Other Information
+
+&emsp;Recent Sections | Editorials | May Be Cited As | Tables & Forms | Multiple Enact
+&emsp; | Repeal & Transfer | | Definitions | End Report
+| | Site changes | Pictures | Contact
+
+Other Links
+
+| Legislative Research | Oversight | MOLIS
+| Library | | | MO WebMasters
+
+[image: Senate]
+Missouri Senate
+
+[image: State of Missouri]
+MO.gov
+
+[image: House]
+Missouri House
+
+Errors / suggestions - WebMaster@LR.mo.gov | [image: Marie Elizabeth Oliver] History and Fun Facts | ©Missouri Legislature, all rights reserved.
+[image: home] | | [image: facebook] | [image: twitter] | | | [image: google] | [image: bing]

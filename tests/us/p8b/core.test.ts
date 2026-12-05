@@ -10,6 +10,7 @@ import { type JurisdictionData, jurisdictionDataSchema, type UsYearData } from "
 import { type Fields, number, rows } from "../../../src/us/engine/federal/parameters.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { child, complete, scenario } from "../p5/helpers.ts";
+import { addCollectorAlabamaCharityFloor } from "../p6a-sc/collector-alabama.ts";
 import cases from "./core-elections.json" with { type: "json" };
 import { newYork, pilot, texas } from "./production.ts";
 import virginiaCases from "./virginia-independent.json" with { type: "json" };
@@ -30,6 +31,7 @@ const oregonLocal = parse(gunzipSync(readFileSync(new URL("./core-oregon-local.y
 Object.assign(sources, oregonLocal.sources);
 function joined(code: string, region: string, suffix: string): JurisdictionData {
   const base = column(`p6a${suffix}`, region, code);
+  if (code === "AL") addCollectorAlabamaCharityFloor(base);
   const schedule = column("p6b", region, code);
   const credits = column(`p6c${suffix}`, region, code);
   const payroll = column("p7", region, code);

@@ -1,0 +1,20 @@
+Title: P4-SA authorized collection assumptions
+Publisher: Project collector, following orchestrator decision
+URL: https://github.com/yuorme/tax-visualizer/issues/417
+Vintage: 2026
+Recorded: 2026-12-02
+
+This is an assumption record, not an official statistical or tax publication.
+The orchestrator authorized common-case assumptions or conservative estimates for individual facts that do not
+fit the household contract, with estimated:true and explicit derivations. Only an unrepresentable whole core rule
+requires stopping. Delaware assumes a state-plan employer with at least25employees, full paid-leave coverage and
+the maximum permitted employee share. Private plans are excluded. Decision also recorded on issue427/P7.
+
+Ordinary covered private-sector wage employment, full-year residence and work in the same jurisdiction, adults
+under65, no unsupported special disability/veteran/asset facts or qualifying care expenses. Unknown asset-tested
+housing-credit eligibility is conservatively false. DC ScheduleH instead assumes an unsubsidized private-market
+tenant, zero rental supplements and that ACS gross rent approximates qualifying rent. A household with the
+national qualifying Section125 health plan is assumed covered all year. Additional mandate facts are unavailable.
+Zero defaults based on incomplete program/ordinance inventories are estimates, not verified zero laws.
+Federal/KFF shared constants are owned by P4-fed; regional files reference their resolved outputs and do not
+duplicate those national defaults. Data-only program IDs are rule specifications for later P6/P7 implementation.

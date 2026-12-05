@@ -189,8 +189,9 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       for (const field of fields) {
         const text = pending.get(field.id);
         if (text === undefined) continue;
-        // Tenure can remove a bill (and its relief flag) while an invalid bill is still being edited.
-        if (s.tenure === "renter" && (field.id === "annualPropertyBill" || field.id === "relief")) continue;
+        // Switching tenure can hide an owner field while its invalid entry is still pending.
+        if (s.tenure === "renter" && ["annualPropertyBill", "relief", "annualMortgageInterest"].includes(field.id))
+          continue;
         if (field.id === "relief" && s.homeOverrides?.annualPropertyBill === undefined) continue;
         try {
           field.set?.(text);

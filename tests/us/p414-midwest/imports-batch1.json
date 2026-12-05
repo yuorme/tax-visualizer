@@ -1,0 +1,237 @@
+{
+  "commit": "efff0289f6e0ef995427ae7349f2783f4ba0cbca",
+  "jurisdictions": ["IL", "KS", "SD"],
+  "files": [
+    {
+      "path": "data/us/2026/midwest/IL.yaml",
+      "sha256": "2d3e4c12b43618142a2ed03aa5988c4ab377c4b549f78a93d5da14826f4f4a41",
+      "productionSha256": "946add29d8d01376def292c11a0f975762e82243f0712e3e124033dcc7284b8e",
+      "change": "#596 review"
+    },
+    {
+      "path": "data/us/2026/midwest/KS.yaml",
+      "sha256": "0d6f42a3d29347c4719b2147e5ef74bd3561778e293ab73f6989ba24207c245d",
+      "productionSha256": "ef5422eb85160dcb929d8cd3e7bfc6d4640a2a6d127cc67fa683b70e365072e2",
+      "change": "#596 review and #603 K-40 worksheet"
+    },
+    {
+      "path": "data/us/2026/midwest/SD.yaml",
+      "sha256": "d33504827137ee8bc6527eba4f72c93db07adc814dd91fdc413a36b9c3fc4f96",
+      "productionSha256": "0cd6f7c24a557c8eb48a37e2fee59684f1e0e9fb4ac5457902dd77258a5d0bf1",
+      "change": "#596 review"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-acs-b25064-2025.txt",
+      "sha256": "0422a305cf862334777fab35a3f9859ee8ea4e46cbc61ce71b4c7e4634543d65"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-acs-b25077-2025.txt",
+      "sha256": "e5f55811a80b9711db1c545f07be656459b46e9064d29d4173cbb9801e2e3737"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-acs-b25082-2025.txt",
+      "sha256": "36f633514439313584e8f8aee6165a3c15d0198d529d42efe38ff92b49d39cac"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-acs-b25090-2025.txt",
+      "sha256": "4fa4c236a3b857c914b6b5a80101071a4b6e134a5b30ffba8cd233cd29ba9a7d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",
+      "sha256": "6c7b2480d62a50c6c08ec2235ee2265e7ac53d0a9a53eee16e691c2cb3efdb43"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-eia-2026-1.txt",
+      "sha256": "d232ecbe60e35392196850da0075bd9f7031a6d25eba1eb9c44bea6a56c20851"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-eia-2026-2.txt",
+      "sha256": "67d569c3d4bc03d9f09b651c0375a54f462eda01efad055f377509b39171b655"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-drivers-2024.txt",
+      "sha256": "0d838308bebe5ed2ac2560a22152e13c651aeaef6cf3651f3a3396d264372150"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-vm2-2024.txt",
+      "sha256": "f7f4aa5f63bf3c271c6831176d1d54d61304598c1e778bb4478c2a001d4587bc"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-vm4-2024.txt",
+      "sha256": "067713113859bb3b7d7f93d1ac0d6b93c4bd707fbbedebdb048eb4a979d0608c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-base.txt",
+      "sha256": "4a519cda6488ff0f25ecab923828e7095f1e62b1641dc8cae2ed5df7d54956c4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-credits.txt",
+      "sha256": "9ef804c5b493609b05f6ebd829d900c0d4ca4a4cb9da29f267a67c6dce97434a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-eitc-2026.txt",
+      "sha256": "644d74bed48afee7b52a54425814f5194bbb16436b6e4b0499269c033ae89f8f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-eitc.txt",
+      "sha256": "63eedcfa3c0d69db6cbd01d388e1af5dd7116b9ff3d92c448ef2f2c217875a06"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-exemption.txt",
+      "sha256": "924ddfb5e1abdbf1fae285660552809e26537606317d42509de9c032b34933e1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-gas.txt",
+      "sha256": "2636ebcd5b71850ea957f4b34049ca3efeedac06c6210865726307ae2918d7fb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-instructions.txt",
+      "sha256": "1b0866fe184e296cda05e6f7dd383277b98435e01f88bac18cb4d2435a176dd4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-local.txt",
+      "sha256": "dfac6564eb7cfb5db157c91c90ea3610c6fbbc58734503ef6e87b1c85f7413d3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-property.txt",
+      "sha256": "fc2db356a697ead56f96c6a23245042238a6249dd7cb99b0610667e61b6f53c1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-sales.txt",
+      "sha256": "37d799fc721e13e3e83250db6f8431f85447a7cae1edddf8dff3aedab7a2ba2a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-schedule-2026.txt",
+      "sha256": "cda14b24650525c06b074be0feaff4b24e7e3ba3e4277b3381446d137b7bf22c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-il-withholding.txt",
+      "sha256": "eb98ce0285d7ec057299bef119c356e175493ac6def4baaad9096b2774149f56"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-irs-2025.txt",
+      "sha256": "183dbdf74d6a45064e2bc3c761fc997903877d2b2ac92dc36e228c586bca3bd7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ks-estimated.txt",
+      "sha256": "4f1ff621d01a4857e2847cb1972d1293c564f5e9ea3aa597d5dbb7d41d424bd9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ks-exemption.txt",
+      "sha256": "974ff1afd2cece2d79a10d3bd4439f10032f87e615576a12174b6f500cdb3403"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ks-faq.txt",
+      "sha256": "203d59dfbf57c0a3048ba858da4154bd7a40ba4a0bd3911b16f80d7acace6342"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ks-instructions.txt",
+      "sha256": "10a29c18856f3ff451b9fc9295e11c6c9a5aa701bf62fcb9b4fc7a70f10492df"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ks-sales.txt",
+      "sha256": "fe56c233fa34c20781d35f62d40d1713467e21a0e43a3fcea1237124a279fd74"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-leave-inventory.txt",
+      "sha256": "fecbcbc280c855b944b29e40ce0d14b4cfb455284930cf888cd845534e20c26d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-cpi.txt",
+      "sha256": "98463b24c48a3e3cfc195667abf6a4cd69e639b9e8e611ea1e83f5be4460530a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-il-education.txt",
+      "sha256": "1551a985fb61e775678782bf1d4b63613d9d1ff9bd78e4a7277192548eab1c82"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-il-volunteer.txt",
+      "sha256": "74d40b30e91a606d3e7c6bd6b79156db7d0c926c9b7a4b656235a50bf9122b19"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ks-2026-presentation.txt",
+      "sha256": "2f74567920629ba95f464444130f50cfd5f66e4e82c4c5df509adcb51117253c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ks-adoption.txt",
+      "sha256": "8ea48a5c0d76086f08f14695fb44ac366e8c17978f9663f188d963694d06b49f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ks-care.txt",
+      "sha256": "4cea1775bfba0b4ebaf137b7915e3dfa6699351a8bff62be217dea08b40533b1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ks-faq.txt",
+      "sha256": "203d59dfbf57c0a3048ba858da4154bd7a40ba4a0bd3911b16f80d7acace6342"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ks-refunds.txt",
+      "sha256": "5996ee0303d4834b361339ba52a65460470fd4a39b496d6407585077b9395cea"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-sd-relief.txt",
+      "sha256": "3a756fe40edef2ea56c65b9141484fac5853a7586ef132e933f8b85d83b4421e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-sales-2026.txt",
+      "sha256": "5565b8033abebd8cd56fd79ac53e33d0f82d984bee0096d669b18ba1586363d4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-sd-guide.txt",
+      "sha256": "fd6218a679f9a66881a4adfe4f7a97fb6cc09bfdd70111da2e45fa2fc5d6c63f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ui-2026.txt",
+      "sha256": "cfafad4d9162967f5c00e6b1e1301f5ff8ee409854424106778c8f56f18e9af8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ui-financing.txt",
+      "sha256": "e6855a15d1b4c131255dc7c4f2212e65841b6af24206afeb62c7d50a043ebebd"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/IL-driving.json",
+      "sourcePath": "tests/us/p4-mw/inputs/IL-driving.json",
+      "sha256": "ad853939cff2ecf26b5113001c233c5c96169f8ae8834c36add32cf9bfbdb906"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/IL-housing.json",
+      "sourcePath": "tests/us/p4-mw/inputs/IL-housing.json",
+      "sha256": "63ef60a9181969bd6dba3a65ccccc5fddad4f256c53ec12c31c9b26b733f1cf7"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/IL-irs-spending.json",
+      "sourcePath": "tests/us/p4-mw/inputs/IL-irs-spending.json",
+      "sha256": "e5802dd276bd0f9b58798975990baa6709fb1ea424a511ec06d073a394525d59"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/KS-driving.json",
+      "sourcePath": "tests/us/p4-mw/inputs/KS-driving.json",
+      "sha256": "cd78af2dd03f28b5b2c8b92e1b3311c2b2502c6e651a585f8606b4bd6dd1f3c1"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/KS-housing.json",
+      "sourcePath": "tests/us/p4-mw/inputs/KS-housing.json",
+      "sha256": "8ba4d3b4297d294cf4f8d1d9aff31d1048aae0fd4764e7ef71b39700af769f96"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/KS-irs-spending.json",
+      "sourcePath": "tests/us/p4-mw/inputs/KS-irs-spending.json",
+      "sha256": "b4db6c38dd44be0517b726a85536f9e6b6aaf6dd6c15fe730ac015039f223839"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/SD-driving.json",
+      "sourcePath": "tests/us/p4-mw/inputs/SD-driving.json",
+      "sha256": "42edbe0ac23c7474d562b7088c59e2a4427bad9527e2c6d8399850e701e78675"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/SD-housing.json",
+      "sourcePath": "tests/us/p4-mw/inputs/SD-housing.json",
+      "sha256": "ffd1bd9788229887ae516eb78659417171487ae9553338c694f02356f6067d35"
+    },
+    {
+      "path": "tests/us/efff0289f6e0ef995427ae7349f2783f4ba0cbca/inputs/SD-irs-spending.json",
+      "sourcePath": "tests/us/p4-mw/inputs/SD-irs-spending.json",
+      "sha256": "48519ef3739e1667d7fc74d81aa2f1748db9535c9e31b3056cad70381a2eaba1"
+    }
+  ]
+}

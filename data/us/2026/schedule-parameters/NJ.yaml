@@ -1,0 +1,25 @@
+# The 2025 resident return's table cutoff is carried forward. The engine uses the estimated schedules below it.
+nj-schedule-a:
+  table-below: &cutoff
+    status: available
+    value: 100000
+    unit: USD/year
+    evidence:
+      sources: [p4-ne-nj-resident-2025]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry the 2025 NJ-1040 line 43 resident table cutoff pending the final 2026 instructions.
+  table-band-width: &width
+    status: available
+    value: 50
+    unit: USD/year
+    evidence:
+      sources: [p4-ne-nj-resident-2025]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry the $50 resident table rows on booklet pages 54–62 pending the final 2026 instructions.
+nj-schedule-b:
+  table-below: *cutoff
+  table-band-width: *width

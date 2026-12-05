@@ -1,0 +1,1376 @@
+Title: A R K A N S A S
+URL: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FAssembly%2F2027%2FSummary+Budget+Manuals%2F2026+Tax+Handbook.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: c8762705e7ae2452aa06142128472ca6347b644e61ec81a4ddf5cd2d84ac0a2a
+Publication date modified: 2026-09-25
+PDF pages: 43-55 of 212
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 43 of 212 ---
+
+Page 36 2026 ARKANSAS LEGISLATIVE TAX HANDBOOK
+Recruitment Program under Ark. Code Ann. §§ 6-81-701 - 6-
+81-722 from income tax.
+Act 999 of 2017 provided that erroneously paid refunds are
+considered underpayments of tax and are subject to
+assessment, created statutes of limitation specific to
+assessments for erroneously paid refunds, provided a formal
+mechanism to issue assessments for erroneously paid refunds,
+and provided that tax liens may be filed and executions issued
+to recover erroneously paid refunds.
+Act 1042 of 2017 consolidated the youth apprenticeship
+program income tax credit with the youth apprenticeship or
+work-based learning program tax credit and expanded the
+income tax credit for employing an apprentice to apply to all
+apprentices above a certain age who are employed in an
+apprenticeship or a work-based learning program.
+Act 1046 of 2017 amended the income tax credit for waste
+reduction, reuse, or recycling equipment to allow a taxpayer to
+claim the credit for a qualified expansion project or a qualified
+steel specialty products manufacturing facility, subject to
+certain conditions.
+Act 1125 of 2017 extended the carry-forward period for the
+income tax credit allowed for water impoundments under the
+Water Resource Conservation and Development Incentives Act
+from 9 years to 15 years.
+Act 201 of 2019 provided state tax incentives for investments
+in federally established opportunity zones in the state.
+Act 327 of 2019 provided an additional tax credit under the
+Advantage Arkansas program if a certain hourly wage
+threshold is met; created tiered investment thresholds for the
+Tax Back program; and allowed the Arkansas Economic
+Development Commission to offer lower thresholds and
+additional payroll rebates for businesses located in certain
+counties.
+Act 537 of 2019 clarified the time period during which a tax
+credit under the Equity Investment Incentive Act of 2007 may
+be sold.
+Act 819 of 2019 required the Department of Finance and
+Administration to submit a biennial report on the effect of
+exemptions, discounts, credits, and deductions relating to
+income tax.
+Act 822 of 2019 apportioned corporate income using a single
+sales factor apportionment formula; phased in a reduction of
+the top corporate income tax rate to 5.9% in 2022; and phased
+in an extension of the net operating loss carry-forward period
+to 10 years.
+Act 1073 of 2019 allowed for the transfer of income tax credits
+related to water resource conservation and development.
+Act 95 of 2020 (Fiscal Sess.) exempted from income tax
+payments made under the U.S. Market Facilitation Program or
+Coronavirus Aid, Relief, and Economic Security Act.
+Act 143 of 2021 required the electronic filing of income tax
+returns by tax practitioners.
+Act 248 of 2021 conformed state income tax laws to federal
+laws relating to the tax treatment of coronavirus 2019
+(COVID-19) relief programs, including the Paycheck
+Protection Program, emergency financial aid grants, and the
+Coronavirus Food Assistance Program.
+Act 362 of 2021 allowed businesses to reduce their federal tax
+burden by electing entity-level taxation.
+Act 563 of 2021 extended the time period during which
+projects are required to be completed under the Water Resource
+Conservation and Development Incentives Act. The act applied
+retroactively to all projects for which a certificate of tax credit
+approval was issued on or after January 1, 2017.
+Act 594 of 2021 created the Arkansas Wood Energy Products
+and Forest Maintenance Income Tax Credit, which provides an
+income tax credit for 30% of the costs of certain wood energy
+products equipment.
+Act 628 of 2021 increased the amount of the income tax credit
+allowed under the Arkansas Public Roads Improvements
+Credit Act from 50% to 100% of tax liability and extended the
+carry-forward period applicable to the unused portions of the
+income tax credit from 3 years to 10 years.
+Act 840 of 2021 increased the annual cap on the Arkansas
+historic rehabilitation income tax credit beginning fiscal year
+2022, allowed the Division of Arkansas Heritage to use fees
+collected under the Arkansas Historic Rehabilitation Income
+Tax Credit Act for personnel costs related to the administration
+of the act, and extended the sunset date of the act.
+Act 875 of 2021 amended the Water Resource Conservation
+and Development Incentives Act to increase the amount of the
+income tax credits allowed for certain water impoundments
+and for surface water conservation outside of critical areas. The
+act also extended the time during which unused tax credits may
+be carried forward to 15 years.
+Act 895 of 2021 amended the definition of "qualified specialty
+steel products manufacturing facility" for purposes of the
+income tax credit for waste reduction, reuse, or recycling
+equipment.
+Act 967 of 2021 created an income tax credit for certain
+railroad track maintenance expenditures and required the
+Department of Finance and Administration to adopt rules to
+enable the certification of the income tax credit earned by a
+taxpayer.
+Acts 1 and 2 of 2021 (2nd Ex. Sess.) reduced the top tax rate
+for corporations from 6.2% to 5.7% for tax years beginning on
+or after January 1, 2023, and to 5.3% for tax years beginning
+on or after January 1, 2025, if certain conditions are met.
+Acts 3 and 4 of 2021 (2nd Ex. Sess.) amended the state tax
+income tax credit for waste reduction, reuse, or recycling
+equipment by adding and defining a "qualified growth project"
+to the list of projects that can qualify for the income tax credit.
+The acts also establish the criteria under which a qualified
+growth project qualifies for the income tax credit and clarify
+the distribution of the income tax credits.
+Acts 1 and 2 of 2022 (3rd Ex. Sess.) accelerated the reduction
+for the top tax rate for corporations to 5.3% so it would take
+effect for tax years beginning on or after January 1, 2023, and
+updated the income-tax deduction for depreciation and
+
+--- PDF page 44 of 212 ---
+
+2026 ARKANSAS LEGISLATIVE TAX HANDBOOK Page 37
+expensing of property to reflect 26 U.S.C. § 179 as in effect on
+January 1, 2022.
+Act 532 of 2023 reduced the top tax rate for corporations to
+5.1% for tax years beginning January 1, 2023.
+Act 796 of 2023, § 71 provided that up to 6.309% of the total
+funds of the Work Force Development 2000 Fund may be made
+available to technical institutes or comprehensive lifelong
+learning centers during each fiscal year. Certain excess
+amounts collected would be deposited into the Skills
+Development Fund to be used for the programs of the Office
+of Skills Development of the Department of Commerce.
+Act 6 of 2023 (1st Ex. Sess.) adjusted the corporate income tax
+rates for tax years beginning on or after January 1, 2024, as
+follows:
+1. On the first $3,000 of net income ............................. 1.0%
+2. On the next $3,000 of net income ............................. 2.0%
+3. On the next $5,000 of net income ............................. 3.0%
+4. On the net income exceeding $11,000 ...................... 4.8%
+Acts 1 and 4 of 2024 (2nd Ex. Sess.) reduced the top marginal
+tax rate for corporations to 4.3% for tax years beginning on or
+after January 1, 2024.
+Act 546 of 2025 created an income tax credit for a qualified
+manufacturer of sustainable aviation fuel.
+Act 616 of 2025 required an employer that has at least 75
+employees to file its annual income tax withholding statement
+electronically and required an employer that is required to file
+its annual statement of withholding electronically to file its
+withholding return electronically.
+Act 696 of 2025 created an income tax exemption for certain
+disaster relief payments by the United States Department of
+Agriculture.
+Acts 701 and 709 of 2025 amended the Arkansas Wood Energy
+Products and Forest Maintenance Income Tax Credit to include
+wood byproducts, increased the required investment and job-
+creation amounts for a project to qualify for the income tax
+credit, and decreased the amount of the income tax credit
+allowed.
+Acts 719 of 2025 changed the method for the sourcing of
+receipts for services and intangibles from the cost of
+performance to market-based sourcing for purposes of
+determining the apportionment of income derived from
+multistate operations.
+Act 881 of 2025 allowed an entity to use the investment tax
+credit allowed under the Consolidated Incentive Act of 2003 to
+offset its income tax or sales and use tax liability, changed the
+amount of the investment tax credit that the Arkansas
+Economic Development Commission may offer, repealed the
+tax incentives offered for technology-based enterprises, and
+created an income tax credit for businesses that relocate their
+corporate headquarters to Arkansas. The act also created a
+claw-back provision for businesses that receive tax incentives
+but do not satisfy the annual payroll requirements for the tax
+incentives.
+Act 882 of 2025 created the modernization and automation tax
+credit for businesses that invest in projects in the state.
+Acts 1 and 2 of 2026 (1st Ex. Session) reduced the corporate
+income tax rates on net income exceeding $11,000, for tax
+years beginning on or after January 1, 2027, from 4.3% to
+4.1%.
+Revenues Generated:
+General Revenues
+Fiscal Year
+Ending June 30 Amount %Change
+2015 $ 493,112,194 12.02
+2016 $ 486,708,889 (1.30)
+2017 $ 433,849,524 (10.86)
+2018 $ 406,653,144 (6.27)
+2019 $ 570,169,978 40.21
+2020 $ 482,167,180 (15.43)
+2021 $ 651,918,059 35.21
+2022 $ 849,625,913 30.33
+2023 $ 1,103,485,070 29.88
+2024 $ 1,070,940,335 (2.95)
+2025 $ 765,859,977 (28.49)
+2026 $ 768,009,985 0.28
+Special Revenues: Work Force 2000 Fund
+Fiscal Year
+Ending June 30 Amount %Change
+2015 $ 27,017,823 (1.09)
+2016 $ 32,310,286 19.59
+2017 $ 30,520,788 (5.54)
+2018 $ 26,915,863 (11.81)
+2019 $ 26,493,281 (1.57)
+2020 $ 36,199,391 36.64
+2021 $ 31,800,148 (12.15)
+2022 $ 41,931,425 31.86
+2023 $ 56,050,487 33.67
+2024 $ 56,827,293 1.39
+2025 $ 45,128,287 (20.59)
+2026 $ 29,892,170 (33.76)
+Elective Pass-Through Entity Tax Is Included in Corporate
+Value Since Fiscal Year 2022.
+Distribution of Tax:
+General Revenues
+Certain revenues generated from the increase in the corporate
+tax rate are credited to the Work Force 2000 Development
+Fund. The amount credited to the Work Force 2000
+Development Fund is 6.78% of the previous year's collections.
+Up to 6.309% of the total funds of the Work Force
+Development Fund may be made available to technical
+institutes or comprehensive lifelong learning centers during
+each fiscal year.
+Administered by:
+Revenue Division of the Department of Finance and
+Administration
+
+--- PDF page 45 of 212 ---
+
+Page 38 2026 ARKANSAS LEGISLATIVE TAX HANDBOOK
+Cite:
+Arkansas Code (1987) 26-51-205; 26-51-301 et seq.; 26-51-
+404
+2.2. INDIVIDUAL INCOME TAX
+A tax is imposed upon and with respect to the entire income of
+every resident, individual, trust, or estate and paid annually
+upon such entire net income by the taxpayer to the state.
+Rate and Base:
+On and after January 1, 2026, for taxpayers with net income
+less than or equal to $94,700:
+From Less Than or Equal To
+Bracket
+Adjustment
+Amount
+$0 $5,599 0.0%
+$5,600 $11,199 2.0%
+$11,200 $15,999 3.0%
+$16,000 $26,399 3.4%
+$26,400 $94,700 3.7%
+On and after January 1, 2024, for taxpayers with net income
+greater than $89,600:
+From Less Than or Equal To
+Bracket
+Adjustment
+Amount
+$0 $4,700 2.0%
+$4,501 and above 3.7%
+Exemptions:
+1. Proceeds of life insurance policies
+2. Return of premiums paid on life insurance, endowment, or
+annuity contracts
+3. Interest on obligations of United States or State of
+Arkansas
+4. Income received through accident or health insurance or
+Workmen’s Compensation and proceeds or benefits paid
+upon the illness or death of an insured
+5. Expenses paid in carrying on any trade or business.
+6. Interest paid on indebtedness (phased out)
+7. Losses arising from fires, storms, shipwrecks, or other
+casualty and theft
+8. Gain resulting when property is destroyed and property is
+acquired to replace lost property
+9. Gain resulting from sale of residence if another residence
+is acquired within a period of 2 years
+10. Social Security payments, Railroad Retirement benefits,
+federal Unemployment Compensation benefits
+11. The first $6,000 of benefits received from an individual
+retirement account or from public or private employment-
+related retirement systems, plans, or programs
+12. Retirement benefits received by a member of the
+uniformed services from any of the uniformed services
+and survivor benefits that are funded by the retirement pay
+of a member of the uniformed services
+13. The service pay or allowance received by an active duty
+member of the armed forces and the first $9,000 of service
+pay or allowance for any member of the armed services
+14. All of disability benefits received by disabled veterans
+
+--- PDF page 46 of 212 ---
+
+2026 ARKANSAS LEGISLATIVE TAX HANDBOOK Page 39
+15. The income received by residents of a city that borders on
+a city in an adjoining state in which the state does not levy
+a state income tax
+16. Contributions to Individual Retirement Accounts –
+$2,000/$4,000; Keogh Plan – $15,000 or 15% of income,
+whichever is less. (Changed to follow federal)
+17. Rental value of a home or rental allowance paid to a
+minister
+18. Certain low-income taxpayers
+19. Payments from certain agricultural disaster programs
+20. Community match income incentives received by a
+taxpayer under the Community Match Rural Physician
+Recruitment Program
+21. The value of property acquired by gift, bequest, devise, or
+descent
+22. Payments received under a cafeteria plan
+23. Dependent care assistance
+24. Group term life insurance and disability and health plan
+payments
+25. Moving expense reimbursements and meals and lodging
+furnished for the convenience of the employer
+26. Amounts received by a foster care provider as qualified
+foster care payments
+27. Certain fringe benefits
+28. Education expenses paid by an employer
+29. Interest or dividends earned or capital gains recognized on
+a long-term intergenerational security trust
+30. Interest or dividends earned on an individual development
+account and matching funds deposited in an individual
+development account
+31. Benefits received under an employer's adoption assistance
+program
+32. Limited contributions by an employer to an employee's
+health savings account
+33. Child support payments
+34. Unemployment compensation benefits received in 2020 or
+2021 from income tax.
+35. Rollover contributions from tax-deferred tuition savings
+programs to Roth IRAs.
+36. Rollover contributions from tax-deferred tuition savings
+programs to Roth IRAs.
+Act 379 of 1983, also known as the “Technical Correction Tax
+Act of 1983,” made technical amendments to Act 118 of 1929,
+also known as the “Income Tax Act of 1929,” to make the
+Arkansas income tax statutes conform to recent amendments
+in the federal income tax statutes by adopting the federal
+statutes on alimony, medical expenses, casualty losses, capital
+gains on sale of property used as principal residence, charitable
+contributions, individual retirement plans, and dependent care
+credits.
+Act 785 of 1983 provided a tax credit of $100 for an individual
+manufacturing enterprise as an incentive for each new job
+created which did not previously exist in the enterprise during
+the taxable year for which the credit allowed by Act 785 is
+claimed.
+Act 410 of 1985 provided various preferential tax treatment for
+capital development corporations and for persons purchasing
+stock in such corporations.
+Act 417 of 1985 provided income tax credit for water resource
+conservation and a credit for switching from ground water to
+surface water for irrigation.
+Acts 469 and 759 of 1985 provided income tax credit for
+donation or sale below cost of new machinery or equipment to
+educational institutions.
+Act 486 of 1985 exempted the first $6,000 of retirement
+benefits received on and after January 1, 1985. Those
+retirement benefits that are totally exempt from State income
+tax will continue to be totally exempt until December 31, 1989.
+Act 848 of 1985 provided a phase-in of capital gains exclusion.
+As in effect on and after January 1, 1987, 10%; as in effect on
+and after January 1, 1988, 30%; as in effect on and after
+January 1, 1989, 60%.
+Acts 24 and 30 of 1985 (1st Ex. Sess.) provided a credit of 33%
+for contributions made to public and private colleges and
+universities. The credit is limited to $100 single or $200 joint
+filers.
+Act 26 of 1985 (1st Ex. Sess.) amended Act 417 of 1985 by
+limiting the credit to 50% and provided a minimum size of 20
+acre-feet on qualifying water impoundments.
+Act 35 of 1987 postponed until January 1, 1989, the phase-in
+exclusion of capital gains.
+Act 382 of 1987 adopted several provisions of the new federal
+income tax law and eliminated many of the differences
+previously existing in the Arkansas income tax law, and
+increased the personal tax credits for dependents and taxpayer
+to $20. The provisions are effective on and after January 1,
+1987.
+Act 521 of 1987 allowed military retirees to receive a military
+retirement exclusion in addition to a State retirement exclusion
+for residents who received such benefits prior to January 1,
+1985.
+Act 536 of 1987 repealed the income tax withholding provision
+on State consultant contracts.
+Act 899 of 1987 required the withholding of 7% for income tax
+purposes from dog and horse racing winnings. The “winnings”
+must be on a single wager and be more than $1,000 or at least
+300 times as large as the amount wagered.
+Act 512 of 1989 extended from December 31, 1989, to July 1,
+1990, the deadline for retiring under the Arkansas Teacher
+Retirement System in order to receive full tax exemption on
+retirement benefits.
+Act 615 of 1989 provided that net operating loss which results
+from farming operations and were not fully used may be
+carried forward an additional 2 years.
+Act 660 of 1989 provided various preferential tax treatment for
+County Industrial Development Corporations, including
+exemption from county tax and state income tax, and for
+persons purchasing stock in such corporations.
+
+--- PDF page 47 of 212 ---
+
+Page 40 2026 ARKANSAS LEGISLATIVE TAX HANDBOOK
+Act 771 of 1989 established the Arkansas Educational
+Excellence Program and provided a voluntary check-off to
+fund the program.
+Act 826 of 1989, also known as the “Arkansas Income Tax
+Technical Revenue Act of 1989,” adopted various federal
+income tax provisions dealing with foreign income exclusion,
+charitable contributions, moving expenses, and other federal
+income tax provisions. This Act increased the estimated tax
+threshold to $250.
+Act 854 of 1989 amended Act 462 of 1989 to provide that those
+Enterprise Zone businesses that qualified under Act 813 of
+1983, but not under Act 854 of 1989, may continue to receive
+the enterprise zone tax benefits until June 30, 1991.
+Act 910 of 1989 provided a special installment deferral of up
+to 15 years at an interest rate of 4% for the payment of
+Arkansas estate tax for certain qualifying businesses.
+Act 933 of 1989 provided for the implementation of
+preferential tax treatment for capital gains as in effect on and
+after January 1, 1991. This Act also contained a provision that
+would implement the special capital gains treatment prior to
+January 1, 1991, if such a law is enacted by Congress.
+Act 27 of 1989 (3rd Ex. Sess.) provided for a $6,000 income
+tax exemption for the residents on retirement and disability
+income and repealed the total exemption of retirement income
+for Arkansas public employees and teachers. It provided that
+any individual over 65 years of age who does not claim the
+retirement income exemption is entitled to a $20 tax credit.
+Persons receiving military retirement pay are entitled to only
+one $6,000 exemption.
+Act 172 of 1991 provided that taxpayers may contribute a
+portion of their income tax refund to the Home Delivered Meal
+Fund Program for the elderly.
+Act 386 of 1991 adopted sections 112 and 692 of the Internal
+Revenue Code regarding combat pay of members of the Armed
+Forces and income tax of members of the Armed Forces on
+death.
+Act 685 of 1991 adopted various changes in the federal Internal
+Revenue Code which were in effect as of January 1, 1991, for
+State income tax purposes.
+Act 687 of 1991 provided that a taxpayer must recognize a gain
+or loss when the exchange of property involves the transfer of
+securities for property.
+Act 707 of 1991 provided an income exemption for royalties
+received by in-state inventors.
+Act 708 of 1991 provided a deduction of $500 for individuals
+who maintain and care for a totally and permanently disabled
+child in their home.
+Act 815 of 1991 reduced the penalty for failure to file from 5%
+to 1%.
+Act 882 of 1991 provided for a maximum capital gains tax rate
+of 6% for individuals and S corporations and repealed the
+capital gains deduction.
+Act 471 of 1993 created an income tax check-off program for
+contributions to the United States Olympic Committee.
+Act 721 of 1993 provided an income tax credit for shareholders
+of S Corporations for taxes paid in states that do not recognize
+S Corporations.
+Act 785 of 1993 amended various sections of the Arkansas
+Code Annotated pertaining to individual income tax.
+Act 942 of 1993 required that taxpayers claiming an income
+tax credit on the cost of construction or restoration of water
+compounds or the cost of abandoning or reducing the
+extraction of groundwater be assessed a fee of 3% of the total
+credit not to exceed $150. The fee is payable to the Soil and
+Water Conservation Commission.
+Act 341 of 1995 allowed an income tax credit up to $9,000 per
+year and deductions for constructing various water resource
+projects approved by the Soil and Water Conservation
+Commission.
+Act 363 of 1995 amended the County and Regional Industrial
+Development Act, to extend the time for taking an income tax
+credit for purchase of common stock in a qualified corporation.
+Act 535 of 1995 allowed a credit for adoption expense. The
+maximum credit is $800 for each adoption process per
+household per year.
+Act 560 of 1995 adopted Internal Revenue Code sections 126
+and 175, which relate to exclusions and deductions for soil and
+water conservation programs.
+Act 561 of 1995 allowed a maximum income tax credit of
+$5,000 per year for cost of projects to restore wetlands and
+riparian zones. Projects must be approved by the Soil and
+Water Commission.
+Act 617 of 1995 authorized counties to issue tax exempt bonds
+for water work facilities.
+Act 732 of 1995 exempted from gross income all life insurance
+proceeds, regardless of the identity of the beneficiary.
+Act 916 of 1995 provided for the imposition of a 10%
+individual income surcharge on the individual’s tax liability if
+the school district in which the individual resides fails to levy
+at least a 25 mill property tax.
+Act 1044 of 1995 amended the County & Regional Industrial
+Development Act to extend from January 1, 1996, until
+December 31, 1999, the time in which to take an income tax
+credit for purchasing common stock in a qualified corporation.
+Act 1160 of 1995 readopted and adopted various Internal
+Revenue Code sections for Arkansas income tax purposes.
+Act 1224 of 1995 provided that upon the approval of the voters,
+the Soil and Water Commission or Arkansas Development
+Finance Authority is authorized to issue general obligation
+bonds which are tax exempt.
+Act 1303 of 1995, also known as the “Long Term
+Intergenerational Security Act of 1995,” provided that an
+individual may contribute up to $4,000 per year to such
+account. State tax on interest, dividends, and capital gains are
+deferred until distribution.
+Initiated Act 1 of 1996 provided an individual income tax
+credit for contributions to the State political candidates and
+
+--- PDF page 48 of 212 ---
+
+2026 ARKANSAS LEGISLATIVE TAX HANDBOOK Page 41
+candidates for positions in subdivisions of the State. The credit
+is limited to $50 per person or $100 per tax return.
+Act 590 of 1997 authorized the organization of Red Imported
+Fire Ant abatement districts. These districts are permitted to
+issue bonds; the interest on the bonds is exempt from income
+tax and estate tax.
+Act 607 of 1997 authorized the Soil and Water Commission to
+issue up to $300,000,000 in general obligation bonds. Interest
+from the bonds is exempt from income tax.
+Act 883 of 1997 provided an income tax deduction for net
+capital gains recognized from the sale of certain stock in a
+qualified small business. The deduction is available if:
+1. Stock is issued on or after January 1, 1998.
+2. The business is a domestic corporation with total
+capitalization of less than $100,000,000 and with less than
+10% of its assets held in real estate.
+3. The stock must be held at least 5 years. Stocks held for 5
+years created a 50% deduction with the deduction
+increasing to 100% for stock held for 10 years.
+Act 1075 of 1997 provided for a deduction from adjusted gross
+income of up to 50% of the college tuition paid during the
+taxable year. The deduction is limited to the lesser of 50% of
+actual tuition paid or 50% of a “weighted tuition average”
+which is calculated using actual tuition rates and student
+enrollment in Arkansas higher education institutions. The
+weighted tuition is calculated for each group of Arkansas 4-
+year schools, 2-year schools, and technical institutes.
+Act 1309 of 1997 established the Arkansas Tax-Deferred
+Tuition Savings Program in accordance with Internal Revenue
+Code Section 529. An individual taxpayer may make
+contributions to an account administered by the Arkansas
+Teachers’ Retirement System. The contributions, earnings, and
+distributions are excluded from income of the contributor and
+the beneficiary of the account.
+Act 1331 of 1997 allowed an income tax credit for investors in
+the construction or rehabilitation of “affordable housing.”
+Proposals for such projects are to be approved by Arkansas
+Development Finance Authority. The credit is equal to 30% of
+the total investment and may be carried forward for 5 years.
+The total amount of tax credit available for any tax year is
+limited to $750,000 per calendar year.
+Act 1332 of 1997 allowed an income or premium tax credit
+equal to 20% of the federal low income housing tax credit. A
+housing project is to be certified by the Arkansas Development
+Finance Authority. Unused credits may be carried forward for
+5 years. The total amount of tax credits available for any tax
+year is limited to $250,000 per calendar year.
+Act 1345 of 1997 allowed a deduction from income for
+contributions made to a long-term intergenerational trust.
+Contributions are limited to $4,000 per year. The beneficiary
+may receive distributions beginning at age 55. All distributions
+(principal and interest) are taxed to the beneficiary.
+Acts 144 and 513 of 1999 adopted federal law concerning Roth
+and Education Individual Retirement Accounts (IRA).
+Contributions to a Roth IRA are not excluded from income, but
+distributions and accumulated earnings are exempt from
+income tax if the funds are held for at least 5 years and
+distributions are made after age 59 and 6 months. Each
+taxpayer may contribute up to $2,000 annually subject to phase
+out based on income limitations – Joint filers – $150,000 to
+$160,000 Adjusted Gross Income; Single filers – $95,000 to
+110,000. Converting a traditional IRA to a Roth results in
+taxable income; however, if the roll over occurred before
+January 1, 1999, the tax may be paid over 4 years. Act 513 also
+provided that joint filers with Adjusted Gross Income of less
+than $150,000 may contribute up to $500 yearly to an account
+for the benefit of a minor. The contribution is not deductible,
+but the distribution of earnings is not taxed if used for the
+minor’s post-secondary education expense.
+Act 765 of 1999 amended the Water Resource Conservation
+and Development Incentives Act by increasing the annual
+income tax credit for surface water conversion in critical areas
+to $200,000 for projects using water for industrial or
+commercial purposes. The Act increased the total amount of
+tax credits available under the Act to $10,000,000 in any
+calendar year and provided that the tax credit shall expire in
+the year following the year in which the total tax credits exceed
+$10,000,000.
+Act 817 of 1999 extended the $6,000 exemption of benefits
+from an employer-sponsored retirement plan to include
+distributions from an Individual Retirement Account (IRA).
+Act 900 of 1999 provided that for claims filed in 1999, $100
+will be available to households making less than $25,000. On
+or after January 1, 2000, the maximum income limit is raised
+from $16,000 to $30,000 and the maximum credit has been
+raised from $300 to $325. These changes would not be
+effective for claims filed after December 31, 2001, if a
+constitutional amendment that provided other property tax
+relief is approved in November 2000.
+Act 940 of 1999 extended the personal property tax refund to
+totally and permanently disabled veterans and to a person who
+is disabled as defined under federal Social Security provisions.
+This change will become effective for claims filed on and after
+January 1, 2000.
+Act 996 of 1999 established the Arkansas Tax-Deferred Tuition
+Savings Program Act of 1999 to be administered by the
+Arkansas Teacher Retirement System. Savings accounts may
+be established for a beneficiary. Contributions to the account
+are not excluded from the contributor’s income. Distributions
+to the beneficiary for educational uses are exempt from income
+tax. Distributions to the beneficiary for non-educational uses
+are taxable.
+Act 1005 of 1999 excluded from income 30% of capital gains
+with the remaining 70% being treated as “regular” income. The
+special 6% rate is repealed.
+Act 1113 of 1999 allowed an income tax credit of up to $2,400
+per year for a taxpayer with a dependent child diagnosed with
+PKU (phenylketonuria), a disorder that required special food.
+The credit is based on food purchases. Unused credit may be
+carried forward for 2 years.
+
+--- PDF page 49 of 212 ---
+
+Page 42 2026 ARKANSAS LEGISLATIVE TAX HANDBOOK
+Act 1116 of 1999 added the Employment Security Department
+to the list of agencies who may intercept State income tax
+refunds for debts to the department.
+Act 1126 of 1999 adopted updated federal income tax
+provisions to conform State law to federal law; adopted some
+newly enacted federal income tax provisions; amended State
+tax procedure provisions to create similar tax treatment as
+provided by federal law such as innocent spouse protection,
+use of digital signatures, and suspension of limitation period
+for taxpayers with financial disability.
+Act 1217 of 1999, also known as the “The Family Savings
+Initiative Act,” created a tax credit, limited to the lesser of
+$25,000 or the tax due with a 3-year carryover for 50% of
+contributions to a designated fiduciary organization for use as
+matching funds for "Individual Development Accounts."
+Taxpayers receive certification from the Department of Human
+Services. Calendar year credits certified cannot exceed
+$100,000.
+Act 1347 of 1999, also known as the “Arkansas Public Roads
+Improvements Credit Act,” created a tax credit, limited to 50%
+of the tax liability with a 3-year carryover, for 33% of
+contributions to the Public Roads Incentive Fund for projects.
+Act 1446 of 1999 permitted the taxpayer to make political
+contributions up to May 15 and still claim the credit on the
+earlier year’s return.
+Act 361 of 2001 permitted widowed spouses of disabled
+veterans to be eligible for the homestead and personal property
+tax exemption upon becoming a widow again.
+Act 773 of 2001 made technical corrections to amend various
+State income tax provisions adopting recent changes in the
+Internal Revenue Code such as inclusion in gross income and
+moving expense reimbursements and inclusion of annuity
+income from employment related tax plans. The Act created a
+pilot program permitting eligible senior citizens to establish
+Medicare plus choice medical savings accounts, allowed
+deductions of cost paid to improve access to facilities and
+vehicles for elderly and handicapped people, and the exclusion
+from gross income of gains from the involuntary conversion of
+taxpayer's property.
+Act 982 of 2001 exempted the bonds and interest from all
+taxation, state, county, and municipal, including income and
+inheritance taxation, associated with the financing of
+consolidated waterworks systems.
+Act 1661 of 2001 amended the manufacturer investment tax
+credit to allow income tax credits for paper manufacturers
+investing at least $100,000,000 in our approval plant
+improvement projects.
+Act 1791 of 2001 created income tax credits up to $10,000,000
+annually to a designated venture capital investor group selected
+by the Arkansas Development Finance Authority.
+Act 1819 of 2001 adjusted the personal income tax credit based
+upon the inflation rate after 2 economic triggers have been met.
+Act 336 of 2003 adopted current Internal Revenue Code
+provisions for deductions of contributions to medical savings
+accounts.
+Act 662 of 2003 clarified credit available for income tax paid
+to another state.
+Act 663 of 2003 exempted beneficiary's income from tax
+deferred tuition savings program established by another state
+under 26 USC§529 from State income tax.
+Act 857 of 2003 revised definitions associated with the
+computation of capital gains and losses.
+Act 860 of 2003 established an income tax credit for a person
+purchasing an equity interest in a capital development
+company as in effect on and after January 1, 2003, until
+December 31, 2013.
+Act 997 of 2003 clarified that married taxpayers must both
+elect to use the standard deduction or both claim itemized
+deductions.
+Act 1183 of 2003 clarified allocation and apportionment of
+taxable income pursuant to the Uniform Division of Income for
+Tax Purposes Act.
+Act 1440 of 2003 provided tax credits for parents of infants
+with catastrophic metabolic disorders.
+Act 29 of 2005 adopted federal Internal Revenue Code
+provisions to exempt combat zone compensation of members
+of the armed services from State income tax.
+Act 2187 of 2005 increased the State income tax exemption for
+enlisted armed service members to $9,000 annually.
+Act 10 of 2005 (1st Ex. Sess.) revised the income tax credit
+refund by allowing bio-diesel mixtures exceeding 2% per
+gallon to be up to 2% of the total gallons of bio-diesel mixture.
+Act 160 of 2007 allowed military officers of the armed services
+to receive the same income tax exemption as enlisted personnel
+of the armed services.
+Act 498 of 2009 provided an income tax credit or a premium
+tax credit for the rehabilitation of historic structures in
+Arkansas.
+Act 1192 of 2009 amended the Delta Geotourism Incentive Act
+by including a greater portion of the Lower Mississippi River
+Delta.
+Act 736 of 2011 provided additional income tax relief to head
+of household taxpayers with 2 or more dependents.
+Act 829 of 2011 amended the equity investment incentive tax
+credit defining when a purchase tax credit may be taken and to
+correctly state the governance of the tax credit.
+Act 1408 of 2013 exempted service pay or allowance received
+by active duty, National Guard, and Reserve unit armed forces
+from income tax.
+Act 1452 of 2013 provided a deduction of up to $1,000 to
+volunteer firefighters for purchases of required equipment and
+for property lost in the course of duty.
+Act 1488 of 2013 increased the standard deduction to $2,200,
+and the exemption on capital gains to 50%.
+
+--- PDF page 50 of 212 ---
+
+2026 ARKANSAS LEGISLATIVE TAX HANDBOOK Page 43
+Act 567 of 2015 clarified the definition of “certified
+rehabilitation” and extended the credit to be in effect until
+December 31, 2027.
+Act 864 of 2015 exempted out-of-state businesses and their
+employees from paying income taxes on work or services
+performed during a declared State disaster or emergency
+during a disaster response period.
+Act 891 of 2015 created an income tax exemption for payments
+from agricultural disaster programs.
+Act 1173 of 2015 increased the amount of net capital gain
+exempt from income tax from 40% to 45% as in effect on and
+after February 1, 2015, and increased the amount exempt to
+50% as in effect on and after July 1, 2015.
+Act 141 of 2017 exempted military retirement and survivor
+benefits from income tax and included unemployment
+compensation in the definition of “gross income.”
+Act 763 of 2017 exempted incentive payments received by
+physicians as part of the Community Match Rural Physician
+Recruitment Program under Ark. Code Ann. §§ 6-81-701 - 6-
+81-722.
+Act 669 of 2019 clarified who is eligible for the income tax
+exemption allowed for service pay received by an active-duty
+member of the armed forces.
+Act 154 of 2021 exempts unemployment compensation
+benefits received in 2020 or 2021 from income tax.
+Act 696 of 2025 created an income tax exemption from certain
+disaster relief payments by the United States Department of
+Agriculture.
+Act 802 of 2025 adopted federal law to provide an income tax
+exemption for rollover contributions from a tax-deferred
+tuition savings program, including an Arkansas Brighter Future
+Fund Plan, to a Roth IRA.
+Act 839 of 2025 exempted income received by a student-
+athlete from an institution of higher education as compensation
+for the use of his or her name, image, or likeness or as a
+percentage of institutional athletic revenue from state income
+tax.
+Act 878 of 2025 increased the amount of the income tax
+deduction allowed for a teacher's classroom investments to
+$1,000 per taxpayer.
+History:
+Act 118 of 1929 known as the "Income" Tax Act of 1929
+enacted the individual income tax and imposed the following
+rates:
+On the first $3,000 of net income or any part thereof, 1%. On
+the second $3,000 of net income or any part thereof, 2%. On
+the next $5,000 of net income or any part thereof, 3%. On the
+next $14,000 of net income or any part thereof, 4%. On all net
+income in excess of $25,000, 5%.
+Act 118 also provided that there shall be deducted from the net
+income the following exemptions:
+1. In the case of a single individual, a personal exemption of
+$1,500;
+2. In the case of a married individual, a personal exemption
+of $2,500;
+3. Four hundred dollars ($400) for each individual (other
+than husband and wife) dependent upon and receiving his
+chief support from the taxpayer.
+Act 135 of 1947 increased the exemptions to $2,500 for a
+single individual and to $3,500 for a married individual, but
+reduced the deduction for federal income taxes to 50%.
+Act 234 of 1949 repealed the deduction for federal income
+taxes.
+Act 124 of 1951 provided that, in lieu of itemizing deductions,
+the taxpayer may elect to use the Standard Deduction, which
+shall be computed in the following manner:
+1. If his gross income is $5,000 or more, the standard
+deduction shall be $1,000, or an amount equal to 10% of
+the gross income, whichever is the lesser, except in the
+case of a separate return by a married individual, the
+standard deduction shall be $500; and
+2. If his gross income is less than $5,000, the standard
+deduction shall be an amount equal to 10% of the gross
+income.
+Act 20 of 1957 amended the Income Tax Act of 1929 in such
+manner as to allow the following tax credits in lieu of personal
+exemptions:
+1. For a single individual ............................................ $17.50
+2. For a married individual ......................................... $35.00
+3. For each dependent ................................................... $6.00
+Act 132 of 1965 established a major change in the individual
+income tax which required withholding of State income taxes
+and the filing of a declaration of estimated tax for certain
+taxpayers.
+Act 221 of 1971 raised the individual income tax rates for the
+first time since the original Income Tax Act was enacted in
+1929 as follows:
+1. On the first $2,999 of net income ..............................1.0%
+2. On the next $3,000 of net income ..............................2.5%
+3. On the next $3,000 of net income ..............................3.5%
+4. On the next $6,000 of net income ..............................4.5%
+5. On the next $10,000 of net income ............................6.0%
+6. On net income of $25,000 and above ........................7.0%
+Act 502 of 1987 authorized a tax penalty amnesty period from
+September 1, 1987, to November 30, 1987, for all taxes
+collected by the Revenue Department.
+Act 95 of 1991 eliminated the income tax liability and filing
+requirements of certain low-income individuals. It reduced the
+rate of tax under the reduced tax tables and adopted Internal
+Revenue Code sections to limit itemized deductions.
+Act 688 of 1991 provided for a penalty of $50 for failure to file
+a timely tax report after the taxpayer has been notified that he
+has failed to file the reports.
+
+--- PDF page 51 of 212 ---
+
+Page 44 2026 ARKANSAS LEGISLATIVE TAX HANDBOOK
+Act 848 of 1993 provided that taxpayers with certain monthly
+tax liabilities must remit tax by electronic fund transfer. The
+requirement to remit by electronic fund transfer only applies to
+monthly withholding.
+Act 943 of 1993 repealed the following income tax check-off
+contributions: Home Delivered Meal Program, War Memorial
+Stadium Improvement and Expansion Program, Non-game
+Preservation Program, Cancer Research Program, Literacy
+Program, Vocational Education Program, Higher Education
+Program, Elementary and Secondary Education Program, and
+Non-Designated Educational Program.
+Act 328 of 1997 provided for the following:
+1. Increased the standard income tax deduction from o$1,000
+to $2,000 per taxpayer.
+2. Amended the reduced income tax tables to provide that
+families under the federal poverty level do not file and pay
+income tax.
+3. Provided a credit of up to 4% of OASDI (Old Age,
+Survivors, and Disability Insurance – Social Security) tax
+paid by a taxpayer.
+4. Provided for indexing of “regular” income tax brackets
+using Consumer Price Index (CPI). As in effect on and
+after January 1, 1999, the brackets will be adjusted by
+increases in CPI up to 3%.
+5. Increased child care credit from 10% to 20% of the federal
+credit. Excluded from income gain on the sale of a primary
+residence if the taxpayer has resided in the home for 3 of
+the last 5 years.
+6. Increased the homestead property tax refund amounts and
+increased income limit.
+7. If food becomes exempt from the State sales tax on or
+before November 15, 1998, then the above provisions will
+become void.
+Act 951 of 1997 readopted a number of Internal Revenue Code
+statutes as in effect on and after January 1, 1997, in order to
+have Arkansas income tax credits and deductions mirror
+federal law.
+Act 1040 of 1997 amended the 10% income tax surcharge on
+individuals living in school districts which did not levy at least
+25 mills for school operations. The income surcharge will
+apply only to the taxable year beginning on January 1, 1996.
+Act 1181 of 1997 provided for an individual income tax return
+“check-off” for contributions to the Arkansas Disaster Relief
+Program.
+Act 1280 of 1997 allowed debts to technical institutes to be
+collected by capturing State income tax refunds.
+Act 417 of 1999 changed current law that provided a $500
+income tax credit to a person who cares for a “mentally
+retarded” child, replacing the phrase “mentally retarded” with
+“individual with a diagnosis of developmental disability.” In
+addition, under current law, a taxpayer is entitled to a deduction
+for the cost of caring for a totally and permanently disabled
+child and required a physician’s certification each year. This
+Act removed the certification requirement.
+Act 980 of 1999 permitted farm cooperatives to make
+distributions to their members in accordance with federal law.
+This Act did not adopt the particular Federal Internal Revenue
+Code provisions needed to provide an exclusion from income
+for State tax purposes. Consequently, patronage distributions
+will be subject to State income tax.
+Act 634 of 2001 readopted the medical savings account
+provision of the Internal Revenue Code.
+Act 727 of 2001 broadened the allowance of tax credits to
+commercial projects associated with water conservation.
+Act 218 of 2003 adopted certain sections of the Internal
+Revenue Code related to deferred compensation annuities,
+retirement savings, and education Individual Retirement
+Accounts.
+Act 279 of 2003, also known as “The Baby Sharon Act,”
+provided for an individual income tax return "check off" for
+the Arkansas Children's Catastrophic Illness Grant Program.
+Act 515 of 2003 amended the Arkansas Tax-Deferred Tuition
+Savings Program Act to adopt current federal Internal Revenue
+Code changes.
+Act 774 of 2003 changed due date of tax returns to due date for
+filing federal tax returns.
+Act 996 of 2003 allowed members of the National Guard or
+Reserves ordered to active duty outside this State at least an
+additional 90 days and not more than 1 year after returning to
+the State to renew State registrations, credentials, or
+certificates; and to pay State taxes, fees, assessments, or tuition
+without penalty.
+Act 1017 of 2003 increased the threshold for employers to file
+an annual withholding tax return rather than a monthly return
+from $200 to $1,000.
+Act 1023 of 2003 allowed a set off against a tax refund for any
+past due rent owed to a housing authority created under
+Chapter 169 of Title 14.
+Act 1718 of 2003 clarified the definition of a taxpayer, the time
+for claiming a refund of an overpaid tax, and the procedure for
+repealing a tax assessment after payment.
+Act 1724 of 2003 repealed the federal Social Security tax
+credit, known as the working taxpayer credit (OASDI),
+associated with State individual income tax as in effect on and
+after January 1, 2003.
+Act 1800 of 2003 added county and district courts to the
+definition of a "claimant agency" which allowed fines to be
+collected against State tax refunds.
+Act 38 of 2003 (1st Ex. Sess.) added a 3% income tax
+surcharge on the tax liability of resident and nonresident
+individuals, as well as domestic and foreign corporations. In
+addition, the tax surcharge is applicable to residents of
+exemption-qualifying border cities. The tax surcharge is
+effective on and after January 1, 2003.
+Act 53 of 2005 provided an individual income tax charitable
+deduction for contribution to the Indian Ocean tsunami relief
+efforts for contribution made by January 31, 2005.
+
+--- PDF page 52 of 212 ---
+
+2026 ARKANSAS LEGISLATIVE TAX HANDBOOK Page 45
+Act 63 of 2005 repealed the income tax surcharge as in effect
+on and after January 1, 2005, therefore Act 38 of 2003 (1st Ex.
+Sess.) was only in effect from January 1, 2003, until December
+31, 2004.
+Act 94 of 2005 adopted federal income tax treatment of
+contributions to health savings accounts as in effect on and
+after January 1, 2004.
+Act 189 of 2005 clarified that cost recovery for annuitants is
+allowed under the Income Tax Act of 1929.
+Act 277 of 2005 added Office Personnel Management of
+Department of Finance and Administration as a claimant
+agency for purposes of offsetting individual income tax
+refunds for repayment of debts to the office.
+Act 675 of 2005 adopted various Internal Revenue Code
+sections for the purpose of computing State income tax
+liability.
+Act 668 of 2005 allowed up to a $10,000 deduction from
+individual income tax for organ donation.
+Act 1028 of 2005 provided an individual income tax check-off
+program to fund the Military Family Relief Trust Fund.
+Act 1309 of 2005 required withholding of Arkansas income tax
+from deferred income.
+Act 1821 of 2005 created the Arkansas Area Agencies on
+Aging income tax check-off program benefiting the agencies
+as in effect on and after January 1, 2005.
+Act 1982 of 2005 provided for withholding of income tax by
+pass-through entities on nonresident taxpayers.
+Act 1973 of 2005 provided contributions to Arkansas Tax
+Deferred Tuition Saving Program are deductible from
+Arkansas income taxes not to exceed $5,000 per taxpayer
+annually.
+Act 195 of 2007 provided income tax relief for low-income
+taxpayers by raising the minimum income tax brackets.
+Act 196 of 2007 allowed tax free distributions from Individual
+Retirement Account (IRA) plans for charitable purposes as
+adopted in the Internal Revenue Code.
+Act 212 of 2007 provided additional time for taxpayers to
+request an administrative hearing and to clarify the time for
+requesting a review of administrative decisions.
+Act 218 of 2007 made technical corrections to the Arkansas
+income tax laws by adopting current Internal Revenue Code
+provisions.
+Act 369 of 2007 allowed an extension of time 180 days to file
+certain tax returns and conform certain tax filing dates with the
+corresponding federal filing date.
+Act 518 of 2007 created an income tax credit for geotourism in
+the Lower Mississippi River Delta.
+Act 732 of 2007 levied an income tax of 3% on winnings paid
+by electronic games of skill when winnings are $1,200 or more.
+Act 1607 of 2007 allowed up to a 100% income tax credit with
+9-year carry-forward for donations to a college or university.
+Act 211 of 2009 allowed taxpayers to divert all or part of their
+state income tax refund to an Arkansas Tax Deferred Tuition
+Savings Program account.
+Act 237 of 2009 defined developmental disability in the
+Arkansas income tax law.
+Act 238 of 2009 extended the time for a veteran to file a claim
+for refund of income taxes paid when a disability claim is
+pending but not determined.
+Act 272 of 2009 amended the Arkansas Tax Procedures Act to
+allow disclosure to Chapter 13 bankruptcy trustees of whether
+or not a taxpayer has filed a state tax return.
+Act 360 of 2009 provided for the closure of businesses that fail
+to report or remit state withholding taxes for 3 months during
+a consecutive 24-month period.
+Act 372 of 2009 made technical corrections to the Arkansas
+income tax law by adopting current Internal Revenue Code
+provisions.
+Act 373 of 2009 clarified the time limitations and issues
+involved with a correction of income received from the Internal
+Revenue Service.
+Act 713 of 2009 authorized a set off against an Arkansas
+individual income tax refund for a tax debt owed by an
+Arkansas taxpayer to the Internal Revenue Service.
+Act 755 of 2009 changed the standard of proof concerning
+claims for exemptions, deductions, and credits and sets the
+standard for review on appeal.
+Act 724 of 2011 clarified the provisions concerning a setoff of
+debts from State income tax refunds by changing the length of
+delinquency from 1 year to 6 months.
+Act 736 of 2011 provided additional income tax relief to Head
+of Household taxpayers with 2 or more dependents.
+Act 785 of 2011 allowed delinquent taxes, penalty, and interest
+owed to Department of Finance and Administration to be paid
+from the proceeds of tax delinquent land sales.
+Act 787 of 2011 made technical corrections to Arkansas
+Income tax laws.
+Act 789 of 2011 allowed Department of Finance and
+Administration (DFA) to offset any tax refund due for any tax
+collected by DFA against a debt for any tax administered by
+DFA.
+Act 815 of 2011 included the Arkansas Department of Health
+within the definition of “claimant agencies” for the purpose of
+obtaining a setoff of State income tax refund for debts owed to
+State.
+Act 831 of 2011 extended the Arkansas Historic Rehabilitation
+Income Tax Credit Act to be in effect until December 31, 2021.
+Act 160 of 2013 allowed the Department of Finance and
+Administration to enter into an installment agreement with a
+taxpayer whose individual income tax debt is under $2,000, if
+certain conditions are met.
+Act 1254 of 2013 adopted recent changes to the Internal
+Revenue Code.
+
+--- PDF page 53 of 212 ---
+
+Page 46 2026 ARKANSAS LEGISLATIVE TAX HANDBOOK
+Act 1284 of 2013 adopted Internal Revenue Code provisions
+concerning computation of income tax when a taxpayer
+restores a substantial amount held under a claim of right.
+Act 1459 of 2013 changed the individual income tax brackets
+to the following:
+Tax years beginning on or after January 1, 2012
+On the first $4,099 of net income ............................... 1.0%
+On the next $4,100 of net income............................... 2.5%
+On the next $4,000 of net income............................... 3.5%
+On the next $8,200 of net income............................... 4.5%
+On the next $13,600 of net income............................. 6.0%
+On net income above $34,000 .................................... 7.0%
+On or after January 1, 2014
+On the first $4,099 of net income ............................... 0.9%
+On or after January 1, 2015
+On the next $4,100 of net income............................... 2.4%
+On the next $4,000 of net income............................... 3.4%
+On the next $8,200 of net income............................... 4.4%
+On the next $13,600 of net income............................. 5.9%
+On net income above $34,000 .................................... 6.9%
+Act 22 of 2015 changed the income tax rates as in effect on and
+after January 1, 2014, January 1, 2015, and January 1, 2016. It
+created new rates tables for those with net income less than
+$21,000 and for those with net income greater than $75,000,
+and created a bracket adjustment for net income between
+$75,000 and $80,000.
+Act 709 of 2015 provided for a reduction of certain income tax
+rates contingent on federal authorization to collect sales and
+use tax from sellers without a physical presence in the State.
+Act 79 of 2017 reduced all income tax rates for individuals,
+trusts and estates with a net income of less than $21,000 and
+reduced the bottom income tax rate for individuals, trusts, and
+estates with a net income between $21,000 and $75,000. The
+Act also created the Arkansas Tax Reform and Relief
+Legislative Task Force to study tax reform and recommend
+legislation for the 2019 session. The Act is identical to Act 78
+of 2017. The income tax reductions in Section 2 of the Act are
+effective for tax years beginning on and after January 1, 2019.
+Act 141 of 2017 exempted military retirement and survivor
+benefits from income tax and included unemployment
+compensation in the definition of “gross income.”
+Act 155 of 2017 clarified that child support payments are not
+included in the gross income of the recipient and that gambling
+losses are deductible to the extent of gambling winnings
+Act 393 of 2017 increased the Arkansas historic rehabilitation
+income tax credit for projects that start on or after July 1, 2017.
+Act 435 of 2017 allowed for the disclosure of confidential and
+privileged tax records to a bankruptcy trustee or an employee
+of a bankruptcy trustee.
+Act 481 of 2017 provided that a tax deduction for contribution
+to a tuition savings account in the Arkansas Tax-Deferred
+Tuition Savings Program may be carried forward for the next
+4 succeeding tax years.
+Act 482 of 2017 required that partnership income be
+determined for State income tax purposes by using the
+apportionment method.
+Act 666 of 2017 created an income tax deduction for teachers
+who expend money on qualified classroom investment
+expenses.
+Act 760 of 2017 amended the corporate income tax
+withholding requirements for members or owners of a pass-
+through entity to include Subchapter C corporations.
+Act 762 of 2017 clarified the ability of the Director of the
+Department of Finance and Administration to cancel or refuse
+to issue, extend, or reinstate a license, permit, or registration
+under State tax law for a person’s failure to pay interest and
+penalties on a delinquent tax.
+Act 763 of 2017 created an income tax exemption for
+incentives received under the Community Match Rural
+Physician Recruitment Program.
+Act 883 of 2017 provided that contributions to a tuition savings
+account under a tax-deferred tuition savings program
+established by another state may be deducted from a taxpayer’s
+income tax.
+Act 884 of 2017 allowed an employer to make a matching
+contribution to an employee’s tax-deferred tuition savings
+program as an employee benefit and limits the maximum
+contribution amount to $500 per employee per year.
+Act 999 of 2017 provided that erroneously paid refunds are
+considered underpayments of tax and are subject to
+assessment, created statutes of limitation specific to
+assessments for erroneously paid refunds, provided a formal
+mechanism to issue assessments for erroneously paid refunds,
+and provided that tax liens may be filed and executions issued
+to recover erroneously paid refunds.
+Act 182 of 2019 reduced the top income tax rate to 5.9% in
+2020 for middle-income individuals and provided fewer
+brackets and rates for high-income individuals, including a top
+rate of 6.6% in 2020 and 5.9% in 2021. The Act also repealed
+language providing for a reduction in a specific income tax
+bracket based on certain sales tax collections.
+Act 201 of 2019 provided state tax incentives for investments
+in federally established opportunity zones in the state.
+Act 203 of 2019 allowed an income tax credit for cash
+donations to certain educational institutions for the purchase of
+machinery and equipment and created an application process
+for being granted an income tax credit for donations or sales to
+certain educational institutions.
+Act 470 of 2019 reduced the investment threshold necessary to
+qualify for the Arkansas historic rehabilitation income tax
+credit.
+Act 669 of 2019 clarified who is eligible for the income tax
+exemption allowed for service pay received by an active duty
+member of the armed forces.
+Act 774 of 2019 required the Department of Finance and
+Administration to provide space on individual income tax
+forms for a taxpayer to designate more than 1 account for the
+
+--- PDF page 54 of 212 ---
+
+2026 ARKANSAS LEGISLATIVE TAX HANDBOOK Page 47
+direct deposit of the taxpayer’s refund beginning with returns
+filed for tax year January 1, 2020.
+Act 819 of 2019 required the Department of Finance and
+Administration to submit a biennial report on the effect of
+exemptions, discounts, credits, and deductions relating to
+income tax.
+Act 825 of 2019 provided for an income tax deduction for
+contributions to disability savings accounts.
+Act 855 of 2019 created a temporary income tax credit for
+major historic rehabilitation projects.
+Act 1066 of 2019 required signage along designated music
+highways in the State and provided tax incentives for art
+projects along designated music highways in the state to
+recognize the State’s musical heritage and promote tourism.
+Act 1073 of 2019 allowed for the transfer of income tax credits
+related to water resource conservation and development.
+Act 143 of 2021 requires the electronic filing of income tax
+returns by tax practitioners.
+Act 154 of 2021 exempts unemployment compensation
+benefits received in 2020 or 2021 from income tax.
+Act 283 of 2021 allows for the withholding of income tax from
+unemployment compensation benefits and unemployment
+insurance benefits. The act provides that the withholding will
+not occur until the Division of Workforce Services' computer
+technology and information management systems are prepared
+to handle the withholding and the United States Secretary of
+Labor either approves the program or determines that approval
+is not necessary.
+Act 362 of 2021 creates the Elective Pass-Through Entity Tax
+Act, which allows pass-through entities to elect to have their
+income be subject to the pass-through entity tax instead of the
+state income tax.
+Act 592 of 2021 requires casinos to report gambling winnings
+to the Secretary of the Department of Finance and
+Administration and to withhold and remit state income tax
+from gambling winnings.
+Act 629 of 2021 extends the extended deadline for filing state
+income tax returns to 1 month after the due date of the federal
+income tax return. The act is effective for tax years beginning
+on and after January 1, 2021.
+Act 635 of 2021 changes the deadline for filing 2020 income
+tax returns for taxpayers other than Subchapter C corporations
+to May 17, 2021.
+Act 765 of 2021 creates the Law Enforcement Family Relief
+Check-off Program, which allows an individual taxpayer to
+designate some or all of the taxpayer's income tax refund to the
+program, which assists the family of an Arkansas-certified law
+enforcement officer who was killed in the line of duty or
+diagnosed by a medical professional with a terminal illness.
+Act 841 of 2021 creates an income tax credit for retired law
+enforcement officers who work on behalf of the Division of
+Arkansas State Police to investigate cold cases.
+Act 882 of 2021 allows for the carry forward of contributions
+to an ABLE account in excess of the maximum amount of
+deductible contributions allowed under the Achieving a Better
+Life Experience Program Act and allows state employees to
+have a distribution made from their payroll deposit to an ABLE
+account.
+Act 904 of 2021 creates the Philanthropic Investment in
+Arkansas Kids Program Act, which creates a tax credit for
+eligible contributions made to a sponsor-granting organization,
+the total of which shall not exceed $2,000,000 per calendar
+year.
+Act 935 of 2021, known as "Paisley's Law", creates an income
+tax credit for a stillborn child.
+Act 966 of 2021 changes the name of the statutes governing
+Arkansas's 529 college savings program from "Arkansas Tax-
+Deferred Tuition Savings Program" to the "Arkansas Brighter
+Future Fund Plan." The act also adopts recent changes
+contained in the Internal Revenue Code as in effect on January
+1, 2020.
+Act 971 of 2021 doubles the income tax deduction allowed to
+classroom teachers for expenses they incur in providing
+materials for their classroom.
+Act 1019 of 2021 clarifies that nonresident income is allocated
+based on where the employee is located when performing the
+work associated with the income and amends the definition of
+"employer" for purposes of income tax withholding to include
+a person doing business in or deriving income from sources
+outside this state who has control of the payment of wages to
+an individual for services performed within Arkansas.
+Acts 1 and 2 of 2021 (2nd Ex. Sess.) changed the individual
+income tax brackets to the following:
+On and after January 1, 2022, for taxpayers with net income
+less than or equal to $84,500:
+From Less Than or Equal To Rate
+$0 $4,999 0%
+$5,000 $9,999 2%
+$10,000 $14,299 3%
+$14,300 $23,599 3.4%
+$23,600 $39,699 5%
+$39,700 $84,500 5.5%
+On and after January 1, 2022, for taxpayers with net income
+greater than $84,500:
+From Less Than or Equal To Rate
+$0 $4,300 2%
+$4,301 $8,500 4%
+$8,501 and above 5.5%
+The acts amend the individual income tax laws to consolidate
+the low-and middle-income tax tables, amend the brackets for
+individuals taxpayers, reduce the top rate for individuals to
+5.5% in 2022 and 5.3% in 2023, indexing the standard
+deduction to inflation, create a nonrefundable credit for certain
+low-income taxpayers, and reduce the top rate for corporations
+to five and seven-tenths percent in 2023. The acts provide that
+the top individual and corporate rates will be further reduced
+to 4.9% for individuals and 5.3% for corporations by 2025 if
+
+--- PDF page 55 of 212 ---
+
+Page 48 2026 ARKANSAS LEGISLATIVE TAX HANDBOOK
+certain conditions are met. The acts also amend the income tax
+rate for the pass-through entity tax to align with the top
+individual income tax rate and clarify the income tax
+exemption for funds received under the Coronavirus Food
+Assistance Program. With the exception of the provision
+concerning the Coronavirus Food Assistance Program, these
+provisions were effective for tax years beginning on and after
+January 1, 2022.
+Acts 1 and 2 of 2022 (3rd Ex. Sess.) accelerated the reduction
+for the top tax rate to 4.9% so it would take effect for tax years
+beginning on or after January 1, 2022. The acts created a
+temporary inflationary relief income tax credit and adopted
+federal law regarding depreciation and expensing of property
+for the purpose of computing state tax liability.
+Act 532 of 2023 changed the individual tax income brackets to
+the following:
+On and after January 1, 2023, for taxpayers with net income
+less than or equal to $87,000:
+From Less Than or Equal To Rate
+$0 $5,099 0%
+$5,100 $10,299 2%
+$10,300 $14,699 3%
+$14,700 $24,299 3.4%
+$24,300 $87,000 4.7%
+On and after January 1, 2023, for taxpayers with net income
+greater than $87,000:
+From Less Than or Equal To Rate
+$0 $4,400 2%
+$4,401 $8,800 4%
+$8,801 and above 4.7%
+Act 6 of 2023 (1st Ex. Sess.) lowered the top tax rate from 4.7%
+to 4.4% for tax years beginning on or after January 1, 2024.
+The act created a temporary inflationary relief income tax
+credit.
+Acts 1 and 4 of 2024 (2nd Ex. Sess.)
+On and after January 1, 2024, for taxpayers with net income
+less than or equal to $89,600:
+From Less Than or Equal To Rate
+$0 $5,299 0.0%
+$5,300 $10,599 2.0%
+$10,600 $15,099 3.0%
+$15,100 $24,999 3.4%
+$25,000 $89,600 3.9%
+On and after January 1, 2024, for taxpayers with net income
+greater than $89,600:
+From Less Than or Equal To Rate
+$0 $4,500 2.0%
+$4,501 and above 3.9%
+Act 696 of 2025 provided an income tax exemption for certain
+disaster relief payments by the United States Department of
+Agriculture.
+Act 802 of 2025 adopted federal law to provide an income tax
+exemption for rollover contributions from a tax-deferred
+tuition savings program, including an Arkansas Brighter Future
+Fund Plan, to a Roth IRA.
+Act 839 of 2025 exempted income received by a student-
+athlete from an institution of higher education as compensation
+for the use of his or her name, image, or likeness or as a
+percentage of institutional athletic revenue from state income
+tax.
+Act 878 of 2025 increased the amount of the income tax
+deduction allowed for a teacher's classroom investments to
+$1,000 per taxpayer.
+Acts 1 and 2 of 2026 (1st Ex. Sess.) reduced the top individual
+income tax rate from 3.9% to a 3.7% rate for tax years
+beginning on and after January 1, 2026.
+Revenues Generated:
+Fiscal Year
+Ending June 30 Amount %Change
+2015 $ 3,232,146,158 3.75
+2016 $ 3,152,159,153 (2.47)
+2017 $ 3,220,116,636 2.16
+2018 $ 3,362,665,678 4.43
+2019 $ 3,606,454,576 7.25
+2020 $ 3,424,402,784 (5.05)
+2021 $ 3,979,434,897 16.21
+2022 $ 4,166,579,333 4.70
+2023 $ 3,662,320,639 (12.10)
+2024 $ 3,534,613,514 (3.49)
+2025 $ 3,367,685,928 (4.72)
+2026 $ 3,624,659,342 7.63
+Distribution of Tax:
+General Revenues
+Administered by:
+Revenue Division of the Department of Finance and
+Administration
+Cite:
+Arkansas Code (1987) 26-51-107; 26-51-201; 26-51-301 et
+seq.; 26-51-404

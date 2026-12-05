@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
-import { claudeLimits } from "./limits.mjs";
+import { claudeRefreshResult, claudeRefreshState } from "./limits.mjs";
+import { recordClaudeAgents, startClaudeRefresh } from "./refresh-limits.mjs";
 
 // Read literal shell words only. Quoted operators stay in the word that contains them.
 function shellCommands(input) {
@@ -120,26 +121,34 @@ const flagOptions = new Set(
 
 let event;
 try {
+  recordClaudeAgents(process.argv.slice(2));
+} catch {
+  // Keep using the last recorded count if the update is invalid or unwritable.
+}
+try {
   event = JSON.parse(readFileSync(0, "utf8"));
 } catch {
   // Leave the normal permission flow in place for unreadable input.
 }
 
-const window = claudeLimits().five_hour;
-if (window) {
-  const agent = event?.tool_name === "Agent" && window.used_percentage >= 95;
-  const codex =
-    event?.tool_name === "Bash" && window.used_percentage >= 100 && matchesCodexExec(event.tool_input?.command);
-  if (agent || codex) {
+const agent = event?.tool_name === "Agent";
+if (agent || (event?.tool_name === "Bash" && matchesCodexExec(event.tool_input?.command))) {
+  const state = claudeRefreshState();
+  // The hook has a five-second deadline. Refresh for subsequent calls while
+  // this decision uses the latest cached reading.
+  const refreshReason = state.dueInMs === 0 ? startClaudeRefresh(state.intervalMs) : null;
+  const limits = claudeRefreshResult(state, refreshReason);
+  const window = limits.five_hour;
+  const hookSpecificOutput = { hookEventName: "PreToolUse" };
+  if (!window) {
+    const reason = limits.unknown_reasons.five_hour;
+    hookSpecificOutput.additionalContext = `Warning: Claude five-hour usage is unknown (${reason}). Ask the user for current Claude usage.`;
+  } else if (window.used_percentage >= (agent ? 95 : 100)) {
     const reset = new Date(window.resets_at * 1000).toISOString();
-    console.log(
-      JSON.stringify({
-        hookSpecificOutput: {
-          hookEventName: "PreToolUse",
-          permissionDecision: "deny",
-          permissionDecisionReason: `Claude five-hour usage is ${window.used_percentage}%. It resets at ${reset}.`,
-        },
-      }),
-    );
+    hookSpecificOutput.permissionDecision = "deny";
+    hookSpecificOutput.permissionDecisionReason = `Claude five-hour usage is ${window.used_percentage}%. It resets at ${reset}.`;
+  }
+  if (hookSpecificOutput.additionalContext || hookSpecificOutput.permissionDecision) {
+    console.log(JSON.stringify({ hookSpecificOutput }));
   }
 }

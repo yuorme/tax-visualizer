@@ -12,8 +12,8 @@ export const calculateWageBases: WageBaseCalculator = (scenario, data) =>
     const payer = unit.defaultPremiumPayerId
       ? unit.adults.find(a => a.id === unit.defaultPremiumPayerId)
       : unit.adults.reduce((a, b) => (b.grossAnnualWages > a.grossAnnualWages ? b : a));
-    const householdPremium =
-      unit.adults.length + unit.dependents.length > 1 ? health.familyAnnualPremium : health.singleAnnualPremium;
+    const healthPremiumTier = unit.adults.length + unit.dependents.length > 1 ? "family" : "single";
+    const householdPremium = health[`${healthPremiumTier}AnnualPremium`];
     return unit.adults.map(worker => {
       const gross = worker.grossAnnualWages;
       const healthPremium = resolve(
@@ -72,6 +72,7 @@ export const calculateWageBases: WageBaseCalculator = (scenario, data) =>
         traditional401kReduction,
         roth401kPayment,
         healthPremium: healthPremium.status === "available" ? { ...healthPremium, value: premium } : healthPremium,
+        healthPremiumTier,
         healthPremiumTreatment: treatment,
         treatmentOrigin: worker.healthPremiumTreatment === undefined ? "Default" : "User-entered",
         traditional401k,

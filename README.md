@@ -143,6 +143,14 @@ When a rule changes shape in a later (or earlier) year, add a new program id wit
 adding year checks inside an existing one. Values that are estimates rather than published figures carry
 `estimated: true`.
 
+### US source records
+
+For each US tax year, the loader reads `data/us/<year>/sources.yaml` first, then `sources/*.yaml` in filename
+order. Source ids must be unique across all these files. New regional data batches add records to their own
+file, such as `sources/northeast.yaml` or `sources/midwest.yaml`. Local income batches can use
+`sources/local-pa.yaml` or `sources/local-oh.yaml`. Cite an existing id wherever it is defined.
+Publication extracts from `fetch-source` share `docs/verification/<year>/sources/INDEX.md`.
+
 ## How the numbers are checked
 
 - **Data validation** (`tests/data.test.ts`, `src/data/schema.ts`): every file must match the schema, with

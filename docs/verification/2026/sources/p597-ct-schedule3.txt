@@ -1,0 +1,92 @@
+Title: Form CT-1040 Schedule 3, lines 60–68
+URL: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040_1225.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: fadbe2acfd629a61c59266fd5d5f80cb0f717da556203b8cd73f6ae49d538b9b
+Publication date modified: 2025-10-03
+PDF pages: 4 of 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 4 ---
+
+Visit us at portal.ct.gov/DRS for more information.
+Schedule 3 - Property Tax Credit ‑ See instructions.
+60. Primary Residence 60. .00
+61. Auto 1 61. .00
+62. Auto 2 ‑ Married filing 62. .00
+jointly or qualifying surviving spouse only.
+63. Total property tax paid: Add Lines 60, 61, and 62. 63. .00
+64. Maximum property tax credit allowed. 64. .00
+65. Enter the lesser of Line 63 or Line 64. 65. .00
+66. Enter the decimal amount for your filing status and Connecticut AGI from the Property Tax Credit Table.
+If zero, enter the amount from Line 65 on Line 68. 66.
+67. Multiply Line 65 by Line 66. 67. .00
+68. Subtract Line 67 from Line 65. Enter here and on Line 11. Attach Schedule 3 to your return or
+your credit will be disallowed. 68. .00
+Name of
+Connecticut Tax
+Town or District
+Description of Property
+If primary residence, enter street address. If
+motor vehicle, enter year, make, and model.
+Date(s) Paid
+(MMDDYYYY)
+Amount PaidQualifying Property
+
+
+
+
+
+
+
+
+
+
+
+
+3 0 0
+
+
+
+Complete and send all four pages of the return to DRS.
+For refunds and all other tax forms without payment:
+Department of Revenue Services
+PO Box 2976
+Hartford CT 06104‑2976
+Make your check payable to:
+Commissioner of Revenue Services
+To ensure proper posting, write your
+SSN(s) (optional) and “2025 Form
+CT-1040” on your check.
+For all tax forms with payment:
+Department of Revenue Services
+PO Box 2977
+Hartford CT 06104‑2977
+Use the correct mailing address for returns with a payment or requesting a refund.
+Form CT‑1040
+Page 4 of 4
+(Rev. 12/25)
+1040 1225W 04 9999
+Schedule 4 - Individual Use Tax
+Do you owe use tax for online or other purchases where you paid no sales tax? See instructions.
+Complete the Connecticut Individual Use Tax Worksheet to calculate your use tax liability. See instructions.
+Failure to report and pay use tax is subject to as much as a
+$5,000 fine, imprisonment for as much as 5 years, or both.
+70a. AIDS Research 70a. .00
+70b. Organ Transplant 70b. .00
+70c. Endangered Species/Wildlife 70c. .00
+70d. Breast Cancer Research 70d. .00
+70e. Safety Net Services 70e. .00
+70f. Military Relief 70f. .00
+70g. Connecticut Baby Bond Trust 70g. .00
+70h. Mental Health Community Investment Account 70h. .00
+70. Total Contributions: Add Lines 70a through 70h. Enter amount here and on Line 24a. 70. .00
+Schedule 5 - Contributions to Designated Charities ‑ See instructions.
+Your Social Security Number 
+.
+69a. Total use tax due at 1%: From Connecticut Individual Use Tax Worksheet, Section A, Column 7 69a. .00
+69b. Total use tax due at 6.35%: From Connecticut Individual Use Tax Worksheet, Section B, Column 7 69b. .00
+69c. Total use tax due at 7.75%: From Connecticut Individual Use Tax Worksheet, Section C, Column 7 69c. .00
+69d. Total use tax due at 2.99%: From Connecticut Individual Use Tax Worksheet, Section D, Column 7 69d. .00
+69. Individual use tax: Add Lines 69a through 69d. If no use tax is due, you must enter “0.”
+Enter here and on Line 15. 69. .00

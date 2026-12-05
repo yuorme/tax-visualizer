@@ -1,0 +1,128 @@
+Title: WH Tax Tables Bklt (1-26).pdf
+URL: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 11aa9a42eb1ba920918bcb7ed9356d6b2aad5b446079ac14c170b46c7313f628
+Publication date modified: 2026-01-13
+PDF pages: 7-8 of 84
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 84 ---
+
+PAGE 6
+Auburn/Opelika Service Center
+1800 Samford Trace Court,
+Suite 100
+Auburn, AL 36830
+P.O. Box 3164 (mailing)
+Auburn, AL 36831-3164
+Phone: 334-887-9549
+Dothan Service Center
+121 Adris Place
+P.O. Box 5739 (mailing)
+Dothan, AL 36302-5739
+Phone 334-793-5803
+Gadsden Service Center
+701 Forrest Avenue
+P.O. Drawer 1190 (mailing)
+Gadsden, AL 35902-1190
+Phone: 256-547-0554
+Huntsville Service Center
+4920 Corporate Drive, Suite H
+P.O. Box 11487 (mailing)
+Huntsville, AL 35814-1487
+Phone: 256-837-2319
+Jefferson/Shelby Service Center
+2020 Valleydale Road, Suite 208
+Hoover, AL 35244
+P.O. Box 1927 (mailing)
+Pelham, AL 35124
+Phone: 205-733-2740
+Mobile Service Center
+851 East I-65 Service Road South,
+Suite 100
+P.O. Drawer 160406 (mailing)
+Mobile, AL 36616-1406
+Phone: 251-344-4737
+Montgomery Service Center
+2545 Taylor Road
+P.O. Box 327490 (mailing)
+Montgomery, AL 36132-7490
+Phone: 334-242-2677
+Shoals Taxpayer Service Center
+201 South Court Street, Suite 200
+P.O. Box 219 (mailing)
+Florence, Alabama 35631-0219
+Phone: 256-383-4631
+Tuscaloosa Service Center
+1434 22nd Avenue
+P.O. Box 2467 (mailing)
+Tuscaloosa, AL 35403-2467
+Phone: 205-759-2571
+Taxpayer Service Centers
+
+--- PDF page 8 of 84 ---
+
+PAGE 7
+Formula For Computing Alabama Withholding Tax
+1. Multiply employeeʼs gross wages for current payroll period by number of such
+payroll periods in a year to obtain Gross Income (GI) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $
+2. Deduct:
+A. Standard Deduction: See Schedule of Standard Deduction Amounts on the following page.
+Employee claims “0” or “Single (S)” exemption:
+– GI of $25,999 or less deduct $3,000
+– GI greater than $25,999 but less than $35,500
+deduct $3,000 less $25 for each $500 increment or part thereof of GI above $25,999
+– GI of $35,500 or more deduct $2,500
+Employee claims “Married Filing Separately (MS)” exemption:
+– GI of $12,999 or less deduct $4,250
+– GI greater than $12,999 but less than $17,750
+deduct $4,250 less $88 for each $250 increment or part thereof of GI above $12,999
+– GI of $17,750 or more deduct $2,500
+Employee claims “Married Filing Jointly (M)” exemption:
+– GI of $25,999 or less deduct $8,500
+– GI greater than $25,999 but less than $35,500
+deduct $8,500 less $175 for each $500 increment or part thereof of GI above $25,999
+– GI of $35,500 or more deduct $5,000
+Employee claims “Head of Family (H)” exemption:
+– GI of $25,999 or less deduct $5,200
+– GI greater than $25,999 but less than $35,500
+deduct $5,200 less $135 for each $500 increment or part thereof of GI above $25,999
+– GI of $35,500 or more deduct $2,500 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $
+B. Employeeʼs annual Federal withholding tax. Actual amount for this payroll
+period multiplied by number of such payroll periods in a year . . . . . . . . . . . . . . . . . . . . . . . . . . $
+C. Personal Exemption:
+– None if employee claims “0” exemption
+– $1,500 if employee claims “S” or “MS”
+– $3,000 if employee claims “M” or “H” . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $
+D. Dependents:
+Multiply number of dependents other than spouse by the following:
+– $1,000 if gross income less than or equal to $50,000
+– $500 if gross income greater than $50,000 but less than or equal to $100,000
+– $300 if gross income greater than $100,000 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $
+3. Add Lines 2A, 2B, 2C, and 2D . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $
+4. Taxable Amount (subtract Line 3 from Line 1). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $
+5. Compute tax on the amount on Line 4 as follows:
+Employee claims “0”, “S”, Employee claims
+“H” or “MS” exemption “M” exemption
+1st $ 500 2% 1st $1,000 2%
+Next $2,500 4% Next $5,000 4%
+Over $3,000 5% Over $6,000 5% . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $
+6. Alabama Withholding Tax.
+(Divide amount on Line 5 by number of payroll periods in year.) . . . . . . . . . . . . . . . . . . . . $
+Example: Employee claims “M-2” exemption on Form A-4
+Weekly wages – $850.00
+1. $850.00 x 52 payroll periods. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ 44,200.00
+2. A. Standard Deduction Amount (See Schedule on the following page) . . . . . . . . . . . . . . . . . . . . . $ 5,000.00
+B. Federal Withholding $35.19 x 52
+(example may not reflect current Federal tax rates) . . . . . $ 1830.00
+C. “M” Personal Exemption. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ 3,000.00
+D. 2 Dependents x $1,000 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ 2,000.00
+3. Add Lines 2A, 2B, 2C, and 2D . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ 11,830.00
+4. Taxable Amount.
+(Subtract Line 3 From Line 1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ 32,370.00
+5. Tax rates “M” applied to taxable amount on line 4:
+$1,000 x 2% ($ 20.00)
+$5,000 x 4% ($200.00)
+$26,370.00 x 5% ($1,318.50) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ 1,538.50
+6. Annualized Tax of $1,538.50 ÷ 52 payroll periods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ 29.59

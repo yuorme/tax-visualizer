@@ -1,0 +1,152 @@
+Title: 2026Government of the District of Columbia
+URL: https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2026_D40ES_Book_wLinks04012026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: fcce08263b771ebdb42910e9b5e181de0c5d151ef15790a7e48d69ad29c6373b
+Publication date modified: 2026-04-01
+PDF pages: 3,8-10 of 24
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 24 ---
+
+-1-
+General Instructions
+Estimated Payment for Individual Income Tax
+________________________________________________________
+Who must file a Form D-40ES?
+You must file these vouchers if you are required to file a District
+of Columbia (DC) income tax return and, you expect to owe $100 or
+more in taxes. See Worksheet to Estimate DC Tax Payments on page 8.
+________________________________________________________
+What must be filed?
+If you plan to file jointly on your 2025 D-40 return, you should file joint
+2026 D-40ES vouchers to ensure that you receive credit for any esti-
+mated income tax you pay. Enter both social security numbers.
+No joint declaration may be made if spouses have separated under
+a decree of divorce or separate maintenance or if they have different
+taxable years, or periods of residency.
+If you are filing separately, please enter only one tax identification num-
+ber and name on your D-40ES voucher.
+If you file joint vouchers, but you do not later file jointly on your D-40
+return, you may divide the estimated tax paid between you and your
+spouse/registered domestic partner any way you wish by submitting a
+written request to:
+Customer Service Administration
+1101 4th Street, SW, 2nd Floor
+Washington, DC 20024
+The request must be signed by both spouses/registered domestic part-
+ners.
+If filing jointly or filing separately on the same voucher, enter the
+name and tax identification number (TIN) shown first on your
+previous year D-40 return, then enter the name and TIN shown sec-
+ond on your previous year return. Please be consistent when entering
+the names on the vouchers with the order used on the return. Failure
+to do so could delay the processing of your D-40 return.
+
+--- PDF page 8 of 24 ---
+
+-6-
+_______________________________________________________
+Getting started
+To complete the paper Form D-40ES, in general you will need:
+A pen with black ink
+A calculator
+Not all items will apply. Fill in only those that do apply. If an amount
+is zero, make no entry, leave the line blank.
+Taxpayer Identification Number (TIN)
+You must have a TIN, whether it is a Federal Employer Identification
+Number (FEIN), Social Security Number (SSN), Individual Taxpayer Iden-
+tification Number (ITIN) or Preparer Tax Identification Number (PTIN).
+• An FEIN is a number issued by the Internal Revenue Service
+(IRS). To apply for an FEIN, get Form SS-4, Application for
+Employer Identification Number, or get this form online at
+www.irs.gov/businesses and click on Employer Identification
+Number (EIN) under Starting a Business. You may also get this
+form by calling 1-800-TAX-FORM (1-800-829-3676).
+• An SSN is a valid number issued by the Social Security
+Administration (SSA) of the United States Government. To apply for
+an SSN, get form SS-5, Application for a Social Security Card, from
+your local SSA office or get this form online at www.ssa.gov. You
+may also get this form by calling 1-800-772-1213.
+• An Individual Taxpayer Identification Number (ITIN) is a tax
+processing number issued by the IRS. The IRS issues ITINs to
+individuals who are required to have a U.S. taxpayer identification
+number but who do not have, and are not eligible to obtain, a
+Social Security number (SSN) from the Social Security
+Administration (SSA). ITINs do not serve any purpose other than
+federal tax reporting.
+• The Preparer Tax Identification Number (PTIN) is an identification
+number issued by the IRS that all paid tax preparers must use on
+tax returns or claims for refund.
+
+--- PDF page 9 of 24 ---
+
+-7-
+Personal Information
+Complete the personal information as instructed, using CAPITAL letters
+and black ink. Use one block per letter, including a space between ad-
+dress fields. Please write clearly, otherwise processing your return may
+be delayed.
+If you are filing a joint return or filing separately on the same return,
+enter the name and TIN shown first on your previous year D-40 return,
+then enter the name and TIN shown second on your previous year D-40
+return.
+Filling out the form
+To aid us in processing your return, please follow these rules.
+Do not print outside the boxes.
+R O B E R T S
+Using black ink, print in
+CAPITAL letters.
+Leave a space between words
+and between number and words. 8 E L M
+Round cents to the nearest dollar. $Do not enter cents. 5 7 22 0 .00
+Fill in ovals completely.
+Do not 4 or “x” ovals.
+4 x
+3 7Write 3s with rounded tops,
+not flat tops.
+Write 7s without middle bars.
+3 7
+Yes No
+4
+
+--- PDF page 10 of 24 ---
+
+
+Worksheet to Estimate DC Tax Payments
+1
+2a
+1 Federal adusted gross income expected for 2026. Include taxable pensions and annuities subect to DC income tax°
+2 a° If you expect to itemize your deductions] enter the estimated deduction amount alloÜed by DC°
+Note: State and local income taxes and sales taxes are not alloÜable deductions in DC°
+Use Calculation F in 2025 D-40 pacage if you expect your DC adusted gross income to be over $200]000 OR
+b° If you expect to tae a standard deduction] enter $16,100 if single] married/registered domestic partners filing separately or a dependent°
+Enter $24,150 if head of household° Enter $32,200 if married/registered domestic partner filing ointly] married/registered
+domestic partners filing separately on the same return] or qualifying Üidow(er) Üith dependent children°
+c° Enter 1 if you are age 65 or over.
+d° Enter 1 if you are blind.
+e° Enter 1 if married/registered domestic partner filing jointly or filing separately on same return and your spouse/registered domestic partner is 65 or over.
+f° Enter 1 if married/registered domestic partner filing jointly or filing separately on same return and your spouse/registered domestic partner is blind°
+g° Total number of additions to standard deductions° Add Lines c through f°
+h° Additional standard deduction amount for aged or blind. Multiply $1,650 (or $2,050 if the individual is also unmarried and not a surviving spouse)
+by number on Line g°
+c°
+d°
+e°
+f°
+g°
+2b
+Ç
+2h
+Î
+4
+x
+È
+n
+3 Add Lines 2b and 2h.
+4 Estimated taxable income. If you itemize, subtract Line 2a from Line 1. If you take the standard deduction, subtract Line 3 from Line 1.
+5 DC tax. Use the 2025 tax rate table or the tax computation worksheet.
+6 DC income tax to be withheld during 2026 plus DC tax credits, if any.
+7 Estimated DC tax. Subtract Line 6 from Line 5.
+8 Amount of each payment. Divide Line 7 by the number of voucher payments due this year. Apply the full amount of any overpayment
+of tax from prior year’s DC income tax return to the first payment of your estimated taxes. See page 9.

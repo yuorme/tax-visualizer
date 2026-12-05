@@ -39,6 +39,8 @@ function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number
     case "co-flat-income-tax":
     case "pa-flat-wages":
       return round(income * rate(params.rate));
+    case "ut-resident-schedule-v1":
+      return round(income * rate(params.rate), number(params["tax-decimal-places"], "count"));
     case "ut-flat-income-tax":
       return income * rate(params.rate);
     case "id-flat-income-tax":
@@ -47,6 +49,15 @@ function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number
       );
     case "us-marginal-brackets":
       return annualMarginalTax(p, input);
+    case "ks-resident-schedule-v1": {
+      if (income < number(params["table-below"])) {
+        return requiredTable(params["tax-table-rows"], income, input.base.filingStatus);
+      }
+      // K-40 line 8 applies the upper rate to all of line 7, then subtracts the printed dollar amount.
+      const top = rows(params.brackets).at(-1);
+      const tax = income * rate(top?.rate) - number(params["worksheet-subtraction"]);
+      return round(tax, number(params["tax-decimal-places"], "count"));
+    }
     case "marginal-brackets": {
       // Some collectors retain only estimated-payment schedules, with the pending resident table noted in data.
       const cutoff =
@@ -87,6 +98,19 @@ function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number
       return income < number(params["table-below"])
         ? requiredTable(params.rows, income, input.base.filingStatus)
         : undefined;
+    case "mt-resident-schedule-v1":
+      return round(bracketTax(params.brackets, income), number(params["tax-decimal-places"], "count"));
+    case "nm-resident-schedule-v1": {
+      const places = number(params["tax-decimal-places"], "count");
+      if (income > number(params["table-through"]))
+        return round(bracketTax(params["worksheet-brackets"], income), places);
+      if (income <= number(params["zero-tax-through"])) return 0;
+      // PIT-TRT labels its bands “more than … but not over”. Each upper dollar stays in its row.
+      const width = number(params["table-bin"]);
+      if (width <= 0) throw new ScheduleGap("Tax-table band width must be positive");
+      const rowMidpoint = (Math.ceil(income / width) - 0.5) * width;
+      return round(bracketTax(params.brackets, rowMidpoint), places);
+    }
     case "mt-schedule-single":
     case "mt-schedule-head-of-household":
     case "mt-schedule-married-filing-jointly":
@@ -220,19 +244,28 @@ function calculate(input: ScheduleInput): StateScheduleTax {
               rate(p.params["surcharge-rate"]),
           );
           break;
+        case "vt-resident-schedule-v1":
         case "vt-schedule-single":
         case "vt-schedule-head-of-household":
         case "vt-schedule-married-filing-jointly":
-        case "vt-schedule-married-filing-separately":
-          result.scheduleTax = bracketTax(p.params.brackets, input.base.taxableIncome);
-          {
-            const federalAgi = returnLine(input.base.returnLines, "federalAdjustedGrossIncome");
-            result.surcharges =
-              federalAgi > number(p.params["minimum-tax-agi-over"])
-                ? Math.max(0, federalAgi * rate(p.params["minimum-rate"]) - result.scheduleTax)
-                : 0;
+        case "vt-schedule-married-filing-separately": {
+          const federalAgi = returnLine(input.base.returnLines, "federalAdjustedGrossIncome");
+          const minimumApplies = federalAgi > number(p.params["minimum-tax-agi-over"]);
+          const residentReturn = p.program === "vt-resident-schedule-v1";
+          let taxable = input.base.taxableIncome;
+          // IN-111 line 8 compares against the rate schedule when the minimum tax applies.
+          if (residentReturn && !minimumApplies && taxable < number(p.params["table-below"])) {
+            taxable =
+              taxable < number(p.params["zero-tax-below"]) ? 0 : midpoint(taxable, number(p.params["table-bin"]));
+          }
+          const regularTax = bracketTax(p.params.brackets, taxable);
+          result.scheduleTax = residentReturn ? round(regularTax) : regularTax;
+          if (minimumApplies) {
+            const minimum = federalAgi * rate(p.params["minimum-rate"]);
+            result.surcharges = Math.max(0, (residentReturn ? round(minimum) : minimum) - result.scheduleTax);
           }
           break;
+        }
         default: {
           const amount = primaryTax(p, input, m1Return);
           if (amount === undefined) continue;

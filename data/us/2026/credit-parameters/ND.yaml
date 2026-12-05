@@ -1,0 +1,77 @@
+# Property-bill and renter refund inventory. Form ND-1 has no separate housing credit.
+nd-income-return-housing-credit:
+  primary-residence-maximum:
+    status: available
+    value: 1600
+    unit: USD/year
+    evidence: &prc
+      sources: [p414-nd-primary-residence]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  primary-residence-eligibility: One approved credit per household, limited to remaining property tax after
+    homestead or disabled veterans relief. Applicants own and occupy the North Dakota home as their primary
+    residence. Applications for 2026 real property were due April 1, 2026. No age or income test.
+  homestead-and-renter-minimum-age:
+    status: available
+    value: 65
+    unit: years
+    evidence: &homestead
+      sources: [p414-nd-homestead]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  homestead-and-renter-income-through:
+    status: available
+    value: 70000
+    unit: USD/year
+    evidence: *homestead
+  homestead-full-reduction-income-through:
+    status: available
+    value: 40000
+    unit: USD/year
+    evidence: *homestead
+  homestead-full-reduction-fraction:
+    status: available
+    value: 1
+    unit: fraction
+    evidence: *homestead
+  homestead-full-reduction-maximum:
+    status: available
+    value: 9000
+    unit: USD
+    evidence: *homestead
+  homestead-partial-reduction-fraction:
+    status: available
+    value: 0.5
+    unit: fraction
+    evidence: *homestead
+  homestead-partial-reduction-maximum:
+    status: available
+    value: 4500
+    unit: USD
+    evidence: *homestead
+  renter-rent-fraction:
+    status: available
+    value: 0.2
+    unit: fraction
+    evidence: *homestead
+  renter-income-fraction:
+    status: available
+    value: 0.04
+    unit: fraction
+    evidence: *homestead
+  renter-minimum-positive-refund:
+    status: available
+    value: 5
+    unit: USD/year
+    evidence: *homestead
+  renter-refund-maximum:
+    status: available
+    value: 600
+    unit: USD/year
+    evidence: *homestead
+  homestead-and-renter-eligibility: At least 65 or permanently and totally disabled. Only one spouse applies.
+    For the owner credit reduce taxable assessed value before applying the mill rate. For the renter refund
+    exclude utilities and other non-rent charges. Use prior-calendar-year household income and the qualifying
+    adjustments in the guidance.

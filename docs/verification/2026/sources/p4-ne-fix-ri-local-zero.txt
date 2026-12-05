@@ -1,0 +1,53 @@
+Title: State Aid to Local Governments
+URL: https://www.rilegislature.gov/housefiscalreport/2020/Local%20Aid%202026%20Edition.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: fb2d373ad17d03fac4e6e75e8a197a477cbcc9a51673e44cc8fc32b6c361a4a4
+Publication date modified: 2026-09-24
+PDF pages: 62 of 249
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 62 of 249 ---
+
+58
+Other Recent Legislation Affecting Municipalities
+Rhode Island municipalities have traditionally relied heavily on taxation of real and
+personal property. With the exception of three taxes that are collected by the Division of
+Taxation and remitted to the cities and towns, local governments do not have the option of
+levying a local sales tax or income tax.
+Pensions. The 2024 Assembly made changes to the pension plan affecting retirees and
+active members in the Municipal Employees’ Retirement System, including the cost-of-
+living adjustment, pension benefit calculation, and post-retirement employment. These
+changes amended earlier actions to limit expenses as part of a larger statewide initiative.
+It repeals the 80 percent funding target for the return of cost-of-living adjustments for
+members who retired before July 1, 2012, and decreases the threshold to 75 percent for all
+others. It changes the calculation for pension benefits from the highest five consecutive
+years of compensation to the highest three consecutive years. These changes are estimated
+to cost local municipalities $15.1 million, primarily for teachers. It also extends for one
+year to June 20, 2025, the allowance for retirees to work more than 90 days at a local
+educational agency without forfeiting retirement benefits. The extension of this provision
+does come with the requirement that the employer make contributions to the retirement
+system as if the retiree exceeding this limit had been hired as a new employee.
+Presumptive Firefighter Benefits. The 2023 Assembly enacted two pieces of legislation
+expanding access to a variety of benefits. Legislation in 2023-H 5286 expands access to
+the disability and illness salary, tuition, and retirement benefits for occupational cancer to
+emergency medical services personnel; 2023-H 5201 expands access to those
+aforementioned benefits and death and tuition annuity benefits for firefighters and
+emergency medical services personnel diagnosed with heart disease or hypertension,
+subject to certain limitations.
+Municipal Employee Wages. The 2019 Assembly enacted three pieces of legislation
+regarding municipal employee wages. The first, 2019-H 5437, Substitute A, extends the
+expired collective bargaining agreement provisions for wages and benefits for certified
+public school teachers until a new agreement is reached. Upon expiration of current
+agreements, 2019-H 5662 and 2019-H 5663 require municipalities to compensate all
+professional uniformed municipal firefighter employees, except fire chiefs, at a wage of
+one and one-half their regular wage for all hours worked over 42 hours for an average work
+week. The average work week is equivalent to hours of a seven-day week for the prior
+eight weeks.
+Municipal Transparency Portal. The 2016 Assembly adopted legislation requiring the
+Division of Municipal Finance to implement a standardized method of financial reporting
+for municipalities and develop an online “portal for report submission and the public
+posting of municipal financial information.” Municipal financial data must include audited
+annual financial statements, the status of its general fund, and a comparison of the
+municipality’s budget to actual expenditures. Municipalities are required to use the portal
+to provide the Division of Municipal Finance with financial reports.

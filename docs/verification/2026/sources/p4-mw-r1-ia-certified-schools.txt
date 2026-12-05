@@ -1,0 +1,331 @@
+Title: FY 2027 certified Aid and Levy, Tax Certification, and Program Summary
+URL: https://drive.google.com/uc?id=1aFioW964sv0Cqub75nFYFCpCprpO4XDZ&export=download
+Fetched: 2026-12-02
+SHA-256 of the original: 6b4064c41c02b9ffe2ac0ef9767e0c2d4aae4e8a22652c7a49ad3939e50736ba
+Extraction: Iowa DOM linked certified workbook, ProgramData (sheet8); original FiscalYear, Dist, Label, instructional-support rate (L), educational-improvement rate (P), voted-PPEL rate (Z). Total column is their sum, derived; fiscal 2027 school income surtax applies calendar tax 2026 under Iowa Code 257.21. Only rows with FY2027 and real district IDs, no total rows.
+
+district,name,instructional,improvement,vppel,total
+0009,AGWSR,0.0,0.0,17.0,17.0
+0441,AHSTW,1.0,0.0,0.0,1.0
+0018,Adair-Casey,4.0,0.0,4.0,8.0
+0027,Adel-Desoto-Minburn,0.0,0.0,0.0,0.0
+0063,Akron-Westfield,10.0,0.0,0.0,10.0
+0072,Albert City-Truesdale,0.0,0.0,0.0,0.0
+0081,Albia,1.0,0.0,0.0,1.0
+0099,Alburnett,0.0,0.0,1.0,1.0
+0108,Alden,8.0,0.0,0.0,8.0
+0126,Algona,6.0,0.0,0.0,6.0
+0135,Allamakee,0.0,0.0,10.0,10.0
+0171,Alta-Aurelia,4.0,0.0,1.0,5.0
+0225,Ames,3.0,0.0,0.0,3.0
+0234,Anamosa,4.0,0.0,0.0,4.0
+0243,Andrew,6.0,0.0,0.0,6.0
+0261,Ankeny,0.0,0.0,0.0,0.0
+0279,Aplington-Parkersburg,9.0,0.0,0.0,9.0
+0355,Ar-We-Va,5.0,0.0,0.0,5.0
+0387,Atlantic,6.0,0.0,4.0,10.0
+0414,Audubon,2.0,0.0,0.0,2.0
+0540,BCLUW,5.0,0.0,0.0,5.0
+0472,Ballard,0.0,0.0,2.0,2.0
+0513,Baxter,7.0,0.0,2.0,9.0
+0549,Bedford,7.0,0.0,0.0,7.0
+0576,Belle Plaine,1.0,0.0,1.0,2.0
+0585,Bellevue,0.0,0.0,7.0,7.0
+0594,Belmond-Klemme,8.0,0.0,0.0,8.0
+0603,Bennett,1.0,0.0,0.0,1.0
+0609,Benton,4.0,0.0,4.0,8.0
+0621,Bettendorf,0.0,0.0,0.0,0.0
+0720,Bondurant-Farrar,0.0,0.0,0.0,0.0
+0729,Boone,1.0,0.0,0.0,1.0
+0747,Boyden-Hull,1.0,0.0,0.0,1.0
+1917,Boyer Valley,4.0,0.0,4.0,8.0
+0846,Brooklyn-Guernsey-Malcom,1.0,0.0,1.0,2.0
+0882,Burlington,0.0,0.0,0.0,0.0
+0916,CAL,8.0,0.0,3.0,11.0
+0914,CAM,11.0,0.0,0.0,11.0
+0918,Calamus-Wheatland,10.0,0.0,0.0,10.0
+0936,Camanche,0.0,0.0,1.0,1.0
+0977,Cardinal,7.0,0.0,0.0,7.0
+0981,Carlisle,0.0,0.0,0.0,0.0
+0999,Carroll,4.0,0.0,0.0,4.0
+1044,Cedar Falls,1.0,0.0,0.0,1.0
+1053,Cedar Rapids,5.0,0.0,0.0,5.0
+1062,Center Point-Urbana,1.0,0.0,0.0,1.0
+1071,Centerville,3.0,0.0,2.0,5.0
+1089,Central City,0.0,0.0,1.0,1.0
+1080,Central Clayton,1.0,0.0,0.0,1.0
+1082,Central De Witt,7.0,0.0,0.0,7.0
+1093,Central Decatur,1.0,0.0,0.0,1.0
+1079,Central Lee,6.0,0.0,0.0,6.0
+1095,Central Lyon,1.0,0.0,0.0,1.0
+4772,Central Springs,6.0,0.0,6.0,12.0
+1107,Chariton,3.0,0.0,2.0,5.0
+1116,Charles City,1.0,0.0,1.0,2.0
+1134,Charter Oak-Ute,1.0,0.0,1.0,2.0
+1152,Cherokee,5.0,0.0,0.0,5.0
+1197,Clarinda,8.0,0.0,0.0,8.0
+1206,Clarion-Goldfield-Dows,8.0,0.0,0.0,8.0
+1211,Clarke,2.0,0.0,2.0,4.0
+1215,Clarksville,3.0,0.0,2.0,5.0
+1218,Clay Central-Everly,1.0,0.0,0.0,1.0
+2763,Clayton Ridge,0.0,0.0,0.0,0.0
+1221,Clear Creek-Amana,1.0,0.0,1.0,2.0
+1233,Clear Lake,5.0,0.0,0.0,5.0
+1278,Clinton,6.0,0.0,0.0,6.0
+1332,Colfax-Mingo,0.0,0.0,5.0,5.0
+1337,College Community,0.0,0.0,0.0,0.0
+1350,Collins-Maxwell,2.0,0.0,0.0,2.0
+1359,Colo-Nesco,1.0,0.0,0.0,1.0
+1368,Columbus,13.0,0.0,0.0,13.0
+1413,Coon Rapids-Bayard,6.0,0.0,0.0,6.0
+1431,Corning,1.0,0.0,0.0,1.0
+1476,Council Bluffs,0.0,0.0,0.0,0.0
+1503,Creston,6.0,0.0,2.0,8.0
+1576,Dallas Center-Grimes,0.0,0.0,0.0,0.0
+1602,Danville,7.0,0.0,0.0,7.0
+1611,Davenport,0.0,0.0,0.0,0.0
+1619,Davis County,8.0,0.0,0.0,8.0
+1638,Decorah,6.0,0.0,0.0,6.0
+1675,Delwood,7.0,2.0,0.0,9.0
+1701,Denison,5.0,0.0,0.0,5.0
+1719,Denver,4.0,0.0,0.0,4.0
+1737,Des Moines,0.0,0.0,0.0,0.0
+1782,Diagonal,8.0,0.0,0.0,8.0
+1791,Dike-New Hartford,8.0,0.0,0.0,8.0
+1863,Dubuque,0.0,0.0,0.0,0.0
+1908,Dunkerton,1.0,0.0,0.0,1.0
+1926,Durant,8.0,0.0,11.0,19.0
+1944,Eagle Grove,1.0,0.0,0.0,1.0
+1953,Earlham,5.0,0.0,0.0,5.0
+1963,East Buchanan,10.0,0.0,0.0,10.0
+3582,East Marshall,8.0,0.0,0.0,8.0
+3978,East Mills,10.0,0.0,10.0,20.0
+6741,East Sac County,1.0,0.0,0.0,1.0
+1970,East Union,2.0,0.0,0.0,2.0
+1972,Eastern Allamakee,8.0,0.0,0.0,8.0
+1965,Easton Valley,4.0,0.0,0.0,4.0
+0657,Eddyville-Blakesburg-Fremont,12.0,0.0,0.0,12.0
+1989,Edgewood-Colesburg,5.0,0.0,1.0,6.0
+2007,Eldora-New Providence,2.0,0.0,0.0,2.0
+2088,Emmetsburg,1.0,0.0,1.0,2.0
+2097,English Valleys,4.0,0.0,4.0,8.0
+2113,Essex,9.0,0.0,0.0,9.0
+2124,Estherville-Lincoln Central,10.0,0.0,0.0,10.0
+2151,Exira-Elk Horn-Kimballton,1.0,0.0,0.0,1.0
+2169,Fairfield,1.0,0.0,0.0,1.0
+2295,Forest City,9.0,0.0,3.0,12.0
+2313,Fort Dodge,1.0,0.0,1.0,2.0
+2322,Fort Madison,7.0,0.0,0.0,7.0
+2369,Fremont-Mills,10.0,0.0,10.0,20.0
+2682,GMG,10.0,0.0,0.0,10.0
+2376,Galva-Holstein,9.0,0.0,1.0,10.0
+2403,Garner-Hayfield-Ventura,4.0,0.0,7.0,11.0
+2457,George-Little Rock,6.0,0.0,4.0,10.0
+2466,Gilbert,0.0,0.0,0.0,0.0
+2493,Gilmore City-Bradgate,1.0,0.0,0.0,1.0
+2502,Gladbrook-Reinbeck,9.0,0.0,10.0,19.0
+2511,Glenwood,10.0,0.0,0.0,10.0
+2520,Glidden-Ralston,8.0,0.0,0.0,8.0
+2556,Graettinger-Terril,7.0,0.0,2.0,9.0
+3195,Greene County,7.0,0.0,3.0,10.0
+2709,Grinnell-Newburg,1.0,0.0,1.0,2.0
+2718,Griswold,1.0,0.0,0.0,1.0
+2727,Grundy Center,6.0,0.0,0.0,6.0
+2754,Guthrie Center,7.0,0.0,0.0,7.0
+2766,HLV,5.0,0.0,5.0,10.0
+2772,Hamburg,5.0,0.0,10.0,15.0
+2781,Hampton-Dumont,3.0,0.0,0.0,3.0
+2826,Harlan,7.0,0.0,0.0,7.0
+2846,Harris-Lake Park,0.0,0.0,0.0,0.0
+2862,Hartley-Melvin-Sanborn,1.0,0.0,1.0,2.0
+2977,Highland,1.0,0.0,0.0,1.0
+2988,Hinton,7.0,0.0,1.0,8.0
+3029,Howard-Winneshiek,3.0,0.0,3.0,6.0
+3033,Hubbard-Radcliffe,0.0,0.0,0.0,0.0
+3042,Hudson,6.0,0.0,0.0,6.0
+3060,Humboldt,2.0,0.0,0.0,2.0
+3168,IKM-Manning,4.0,0.0,1.0,5.0
+3105,Independence,1.0,0.0,0.0,1.0
+3114,Indianola,5.0,0.0,0.0,5.0
+3119,Interstate 35,1.0,0.0,0.0,1.0
+3141,Iowa City,4.0,0.0,0.0,4.0
+3150,Iowa Falls,4.0,0.0,0.0,4.0
+3154,Iowa Valley,6.0,0.0,6.0,12.0
+3186,Janesville,6.0,0.0,0.0,6.0
+3204,Jesup,0.0,0.0,0.0,0.0
+3231,Johnston,0.0,0.0,0.0,0.0
+3312,Keokuk,0.0,0.0,0.0,0.0
+3330,Keota,5.0,0.0,0.0,5.0
+3348,Kingsley-Pierson,1.0,0.0,1.0,2.0
+3375,Knoxville,8.0,0.0,0.0,8.0
+3420,Lake Mills,6.0,0.0,0.0,6.0
+3465,Lamoni,3.0,0.0,1.0,4.0
+3537,Laurens-Marathon,4.0,0.0,5.0,9.0
+3555,Lawton-Bronson,1.0,0.0,0.0,1.0
+3600,Le Mars,0.0,0.0,0.0,0.0
+3609,Lenox,1.0,0.0,1.0,2.0
+3645,Lewis Central,7.0,0.0,0.0,7.0
+3715,Linn-Mar,0.0,0.0,0.0,0.0
+3744,Lisbon,2.0,0.0,0.0,2.0
+3798,Logan-Magnolia,8.0,0.0,0.0,8.0
+3816,Lone Tree,1.0,0.0,2.0,3.0
+3841,Louisa-Muscatine,9.0,0.0,1.0,10.0
+3906,Lynnville-Sully,3.0,0.0,1.0,4.0
+4419,MFL Mar Mac,6.0,0.0,4.0,10.0
+3942,Madrid,6.0,0.0,0.0,6.0
+4023,Manson-Northwest Webster,8.0,0.0,0.0,8.0
+4033,Maple Valley-Anthon Oto,4.0,0.0,0.0,4.0
+4041,Maquoketa,8.0,0.0,0.0,8.0
+4043,Maquoketa Valley,0.0,0.0,0.0,0.0
+4068,Marcus-Meriden Cleghorn,7.0,0.0,0.0,7.0
+4086,Marion,2.0,0.0,2.0,4.0
+4104,Marshalltown,6.0,0.0,0.0,6.0
+4122,Martensdale-St Marys,1.0,0.0,0.0,1.0
+4131,Mason City,2.0,0.0,0.0,2.0
+4203,Mediapolis,4.0,0.0,3.0,7.0
+4212,Melcher-Dallas,5.0,0.0,0.0,5.0
+4271,Mid-Prairie,3.0,0.0,3.0,6.0
+4269,Midland,12.0,0.0,0.0,12.0
+4356,Missouri Valley,4.0,0.0,0.0,4.0
+4149,Moc-Floyd Valley,1.0,0.0,0.0,1.0
+4437,Montezuma,2.0,0.0,0.0,2.0
+4446,Monticello,6.0,0.0,1.0,7.0
+4491,Moravia,1.0,0.0,0.0,1.0
+4505,Mormon Trail,10.0,0.0,0.0,10.0
+4509,Morning Sun,1.0,0.0,0.0,1.0
+4518,Moulton-Udell,10.0,0.0,0.0,10.0
+4527,Mount Ayr,5.0,0.0,0.0,5.0
+4536,Mount Pleasant,4.0,0.0,0.0,4.0
+4554,Mount Vernon,5.0,0.0,0.0,5.0
+4572,Murray,1.0,0.0,0.0,1.0
+4581,Muscatine,2.0,0.0,0.0,2.0
+4599,Nashua-Plainfield,6.0,0.0,5.0,11.0
+4617,Nevada,5.0,0.0,0.0,5.0
+4662,New Hampton,7.0,0.0,0.0,7.0
+4689,New London,8.0,0.0,3.0,11.0
+4644,Newell-Fonda,7.0,0.0,0.0,7.0
+4725,Newton,7.0,0.0,0.0,7.0
+2673,Nodaway Valley,11.0,0.0,0.0,11.0
+0153,North Butler,1.0,0.0,0.0,1.0
+3691,North Cedar,7.0,0.0,5.0,12.0
+4774,North Fayette Valley,3.0,0.0,0.0,3.0
+0873,North Iowa,3.0,0.0,4.0,7.0
+4778,North Kossuth,1.0,0.0,1.0,2.0
+4777,North Linn,1.0,0.0,0.0,1.0
+4776,North Mahaska,3.0,0.0,0.0,3.0
+4779,North Polk,5.0,0.0,0.0,5.0
+4784,North Scott,2.0,0.0,0.0,2.0
+4785,North Tama,9.0,0.0,0.0,9.0
+0333,North Union,2.0,0.0,2.0,4.0
+4773,Northeast,9.0,0.0,0.0,9.0
+4788,Northwood-Kensett,4.0,0.0,0.0,4.0
+4797,Norwalk,0.0,0.0,0.0,0.0
+4860,Odebolt Arthur Battle Creek Ida Grove,2.0,0.0,0.0,2.0
+4869,Oelwein,1.0,0.0,2.0,3.0
+4878,Ogden,4.0,0.0,0.0,4.0
+4890,Okoboji,1.0,0.0,0.0,1.0
+4905,Olin,1.0,0.0,0.0,1.0
+4995,Osage,4.0,0.0,3.0,7.0
+5013,Oskaloosa,5.0,0.0,0.0,5.0
+5049,Ottumwa,6.0,0.0,0.0,6.0
+5319,PCM,7.0,0.0,0.0,7.0
+5121,Panorama,4.0,0.0,0.0,4.0
+5139,Paton-Churdan,5.0,0.0,0.0,5.0
+5163,Pekin,8.0,0.0,6.0,14.0
+5166,Pella,4.0,0.0,0.0,4.0
+5184,Perry,0.0,0.0,3.0,3.0
+5250,Pleasant Valley,0.0,0.0,0.0,0.0
+5256,Pleasantville,8.0,0.0,0.0,8.0
+5283,Pocahontas Area,10.0,0.0,0.0,10.0
+5310,Postville,17.0,0.0,3.0,20.0
+5463,Red Oak,8.0,0.0,1.0,9.0
+5486,Remsen-Union,1.0,0.0,0.0,1.0
+5508,Riceville,10.0,0.0,5.0,15.0
+1975,River Valley,1.0,0.0,14.0,15.0
+4824,Riverside,9.0,0.0,0.0,9.0
+5607,Rock Valley,0.0,0.0,0.0,0.0
+5643,Roland-Story,6.0,0.0,3.0,9.0
+5697,Rudd-Rockford-Marble Rock,8.0,0.0,0.0,8.0
+5724,Ruthven-Ayrshire,7.0,0.0,0.0,7.0
+5805,Saydel,0.0,0.0,0.0,0.0
+5823,Schaller-Crestland,1.0,0.0,1.0,2.0
+5832,Schleswig,5.0,0.0,0.0,5.0
+5877,Sergeant Bluff-Luton,0.0,0.0,0.0,0.0
+5895,Seymour,9.0,0.0,0.0,9.0
+5949,Sheldon,7.0,0.0,0.0,7.0
+5976,Shenandoah,5.0,0.0,5.0,10.0
+5994,Sibley-Ocheyedan,7.0,0.0,3.0,10.0
+6003,Sidney,10.0,0.0,10.0,20.0
+6012,Sigourney,1.0,0.0,0.0,1.0
+6030,Sioux Center,1.0,0.0,0.0,1.0
+6048,Sioux Central,5.0,0.0,0.0,5.0
+6039,Sioux City,4.0,0.0,0.0,4.0
+6093,Solon,1.0,0.0,0.0,1.0
+6091,South Central Calhoun,1.0,0.0,0.0,1.0
+6095,South Hamilton,7.0,0.0,0.0,7.0
+5157,South O'Brien,2.0,0.0,1.0,3.0
+6097,South Page,2.0,0.0,0.0,2.0
+6098,South Tama,8.0,0.0,0.0,8.0
+6100,South Winneshiek,5.0,0.0,3.0,8.0
+6101,Southeast Polk,5.0,0.0,0.0,5.0
+6096,Southeast Valley,7.0,0.0,4.0,11.0
+6094,Southeast Warren,6.0,0.0,0.0,6.0
+6102,Spencer,4.0,0.0,0.0,4.0
+6120,Spirit Lake,1.0,0.0,0.0,1.0
+6138,Springville,2.0,0.0,0.0,2.0
+5751,St Ansgar,7.0,0.0,0.0,7.0
+6165,Stanton,1.0,0.0,1.0,2.0
+6175,Starmont,1.0,0.0,1.0,2.0
+6219,Storm Lake,8.0,0.0,0.0,8.0
+6246,Stratford,4.0,0.0,0.0,4.0
+6273,Sumner-Fredericksburg,5.0,0.0,3.0,8.0
+6408,Tipton,5.0,0.0,5.0,10.0
+6453,Treynor,4.0,0.0,0.0,4.0
+6460,Tri-Center,1.0,0.0,0.0,1.0
+6462,Tri-County,1.0,0.0,1.0,2.0
+6471,Tripoli,7.0,0.0,0.0,7.0
+6509,Turkey Valley,0.0,0.0,0.0,0.0
+6512,Twin Cedars,5.0,0.0,0.0,5.0
+6516,Twin Rivers,4.0,5.0,0.0,9.0
+6534,Underwood,0.0,0.0,0.0,0.0
+1935,Union,3.0,0.0,1.0,4.0
+6561,United,1.0,0.0,0.0,1.0
+6579,Urbandale,0.0,0.0,0.0,0.0
+6592,Van Buren County,9.0,0.0,0.0,9.0
+6615,Van Meter,3.0,0.0,0.0,3.0
+6651,Villisca,0.0,0.0,5.0,5.0
+6660,Vinton-Shellsburg,2.0,0.0,1.0,3.0
+6700,Waco,0.0,0.0,0.0,0.0
+6759,Wapello,1.0,0.0,1.0,2.0
+6762,Wapsie Valley,8.0,0.0,2.0,10.0
+6768,Washington,8.0,0.0,0.0,8.0
+6795,Waterloo,0.0,0.0,0.0,0.0
+6822,Waukee,0.0,0.0,0.0,0.0
+6840,Waverly-Shell Rock,6.0,0.0,0.0,6.0
+6854,Wayne,3.0,0.0,0.0,3.0
+6867,Webster City,6.0,0.0,0.0,6.0
+6921,West Bend-Mallard,0.0,0.0,0.0,0.0
+6930,West Branch,1.0,0.0,1.0,2.0
+6937,West Burlington,0.0,0.0,0.0,0.0
+6943,West Central,1.0,0.0,1.0,2.0
+6264,West Central Valley,5.0,0.0,0.0,5.0
+6950,West Delaware Co,7.0,0.0,0.0,7.0
+6957,West Des Moines,0.0,0.0,0.0,0.0
+5922,West Fork,4.0,0.0,0.0,4.0
+0819,West Hancock,5.0,0.0,5.0,10.0
+6969,West Harrison,2.0,0.0,2.0,4.0
+6975,West Liberty,1.0,0.0,1.0,2.0
+6983,West Lyon,7.0,0.0,0.0,7.0
+6985,West Marshall,7.0,0.0,0.0,7.0
+6987,West Monona,2.0,0.0,2.0,4.0
+6990,West Sioux,6.0,0.0,0.0,6.0
+6961,Western Dubuque Co,5.0,0.0,0.0,5.0
+6992,Westwood,3.0,0.0,0.0,3.0
+7002,Whiting,5.0,0.0,0.0,5.0
+7029,Williamsburg,6.0,0.0,0.0,6.0
+7038,Wilton,7.0,0.0,0.0,7.0
+7047,Winfield-Mt Union,10.0,0.0,0.0,10.0
+7056,Winterset,4.0,0.0,0.0,4.0
+7092,Woodbine,12.0,0.0,2.0,14.0
+7098,Woodbury Central,2.0,0.0,2.0,4.0
+7110,Woodward-Granger,2.0,0.0,0.0,2.0

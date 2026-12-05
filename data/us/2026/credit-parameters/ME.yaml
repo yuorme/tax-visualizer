@@ -1,0 +1,104 @@
+# P6c carries the 2025 fairness worksheet's dependent columns into the indexed 2026 tables.
+me-sales-fairness-single:
+  dependent-columns:
+    - fields:
+        from:
+          status: available
+          value: 0
+          unit: count
+          evidence:
+            sources:
+              - p4-ne-fix-me-index-law
+              - p4-ne-fix-me-index-definition
+              - p4-ne-me-rates-2026
+              - p4-ne-fix-bls-api
+              - p4-ne-fix-me-sales-credit-law
+            vintage: 2026 law; 2026; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
+            basis: derived
+            estimated: true
+            derivation: "2026 statutory estimate: section5403(5) multiplies statutory income threshold 20000 by published
+              2015-base factor1.303, rounded DOWN to50 =26050; base credit125/175 and additional25/50 use
+              2017-base factor1.279, each rounded DOWN to5. Phaseout 10 per 500 or fraction is unindexed.
+              Joint/head columns follow prior final worksheet dependent counts. Pending final 2026 fairness
+              worksheet."
+me-sales-fairness-head-of-household:
+  dependent-columns:
+    - fields:
+        from:
+          status: available
+          value: 0
+          unit: count
+          evidence: &a1
+            sources:
+              - p4-ne-fix-me-index-law
+              - p4-ne-fix-me-index-definition
+              - p4-ne-me-rates-2026
+              - p4-ne-fix-bls-api
+              - p4-ne-fix-me-sales-credit-law
+            vintage: 2026 law; 2026; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
+            basis: derived
+            estimated: true
+            derivation: "2026 statutory estimate: section5403(5) multiplies statutory income threshold 30000 by published
+              2015-base factor1.303, rounded DOWN to50 =39050; base credit125/175 and additional25/50 use
+              2017-base factor1.279, each rounded DOWN to5. Phaseout 15 per 750 or fraction is unindexed.
+              Joint/head columns follow prior final worksheet dependent counts. Pending final 2026 fairness
+              worksheet."
+    - fields:
+        from:
+          status: available
+          value: 2
+          unit: count
+          evidence: *a1
+    - fields:
+        from:
+          status: available
+          value: 3
+          unit: count
+          evidence: *a1
+me-sales-fairness-married-filing-jointly:
+  dependent-columns:
+    - fields:
+        from:
+          status: available
+          value: 0
+          unit: count
+          evidence: &a2
+            sources:
+              - p4-ne-fix-me-index-law
+              - p4-ne-fix-me-index-definition
+              - p4-ne-me-rates-2026
+              - p4-ne-fix-bls-api
+              - p4-ne-fix-me-sales-credit-law
+            vintage: 2026 law; 2026; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
+            basis: derived
+            estimated: true
+            derivation: "2026 statutory estimate: section5403(5) multiplies statutory income threshold 40000 by published
+              2015-base factor1.303, rounded DOWN to50 =52100; base credit125/175 and additional25/50 use
+              2017-base factor1.279, each rounded DOWN to5. Phaseout 20 per 1000 or fraction is unindexed.
+              Joint/head columns follow prior final worksheet dependent counts. Pending final 2026 fairness
+              worksheet."
+    - fields:
+        from:
+          status: available
+          value: 1
+          unit: count
+          evidence: *a2
+    - fields:
+        from:
+          status: available
+          value: 2
+          unit: count
+          evidence: *a2
+me-property-fairness:
+  head-higher-base-minimum-dependents:
+    status: available
+    value: 2
+    unit: count
+    evidence:
+      sources:
+        - p4-ne-me-property-law
+      vintage: 2026 statute
+      basis: published
+      estimated: false
+      derivation: Title 36 section 5219-KK(1)(A-1)(3) assigns the higher base to a head of household who
+        can claim the federal section 24 credit for more than one qualifying child or dependent.

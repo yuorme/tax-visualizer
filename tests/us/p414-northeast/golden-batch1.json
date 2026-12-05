@@ -1,0 +1,158 @@
+{
+  "CT": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "no-deduction"
+      },
+      "payment": 5445,
+      "federalTaxable": 71140.02742021416,
+      "stateTaxable": [100000],
+      "score": 15305,
+      "netYearlyTax": 30359.31272132326,
+      "lines": {
+        "sales": 1270.0,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 5414.972579785835,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 156.7589878036899,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ct-paid-leave": 500,
+        "federal-income": 10360,
+        "state-income": 4945
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 3397,
+      "federalTaxable": 62800,
+      "stateTaxable": [95000],
+      "score": 8240,
+      "netYearlyTax": 17152.0,
+      "lines": {
+        "sales": 762.0,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ct-paid-leave": 500,
+        "federal-income": 4843,
+        "state-income": 3397
+      }
+    }
+  },
+  "ME": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 5207,
+      "federalTaxable": 73198.13002760979,
+      "stateTaxable": [73105],
+      "score": 15518,
+      "netYearlyTax": 28532.42408521272,
+      "lines": {
+        "sales": 1100.0,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 3594.869972390209,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 106.97295908877533,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "me-pfml": 500,
+        "federal-income": 10811,
+        "state-income": 4707
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2759,
+      "federalTaxable": 62800,
+      "stateTaxable": [53000],
+      "score": 7602,
+      "netYearlyTax": 16412.0,
+      "lines": {
+        "sales": 660.0,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "me-pfml": 500,
+        "federal-income": 4843,
+        "state-income": 2759
+      }
+    }
+  },
+  "NH": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "no-deduction"
+      },
+      "payment": 0,
+      "federalTaxable": 76536.53609600224,
+      "stateTaxable": [0],
+      "score": 11548,
+      "netYearlyTax": 24804.80875754461,
+      "lines": {
+        "sales": 0.0,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 5463.463903997762,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 80.76369981311392,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "nh-no-mandatory-worker-premium": 0,
+        "federal-income": 11548,
+        "state-income": 0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 0,
+      "federalTaxable": 62800,
+      "stateTaxable": [0],
+      "score": 4843,
+      "netYearlyTax": 12493.0,
+      "lines": {
+        "sales": 0.0,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "nh-no-mandatory-worker-premium": 0,
+        "federal-income": 4843,
+        "state-income": 0
+      }
+    }
+  }
+}

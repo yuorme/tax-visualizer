@@ -1,0 +1,262 @@
+{
+  "IA": {
+    "source": "p4-mw-ia-rate",
+    "topWageRatePercent": 3.8,
+    "brackets": [[0, 0.038]],
+    "scheduleCalculation": { "taxable": 100000, "tax": 3800 },
+    "withholding": {
+      "source": "p4-mw-ia-withholding",
+      "grossBiweekly": 2100,
+      "deductionBiweekly": 500,
+      "annualAllowance": 40,
+      "periods": 26,
+      "withheld": 59.26
+    },
+    "exemptionCredit": {
+      "single": 40,
+      "head-of-household": 80,
+      "married-filing-jointly": 80,
+      "married-filing-separately": 40
+    },
+    "dependentCredit": 40,
+    "eitcShare": 0.15
+  },
+  "IN": {
+    "source": "p4-mw-in-withholding",
+    "topWageRatePercent": 2.95,
+    "brackets": [[0, 0.0295]],
+    "scheduleCalculation": { "taxable": 100000, "tax": 2950 },
+    "countySource": "p414-in-ct40",
+    "counties": 92,
+    "boone": { "january": 0.017, "october": 0.0171, "residentReturn": 0.017025 },
+    "elderly": {
+      "source": "p414-in-2026-return",
+      "age": 65,
+      "residenceMonths": 6,
+      "incarcerationDays": 180,
+      "incomeThroughExclusive": [1000, 3000, 10000],
+      "jointBoth": [140, 90, 80],
+      "one": [100, 50, 40],
+      "sc40ThroughExclusive": [2500, 3500, 5000]
+    }
+  },
+  "MI": {
+    "source": "p4-mw-mi-withholding",
+    "topWageRatePercent": 4.25,
+    "brackets": [[0, 0.0425]],
+    "scheduleCalculation": { "taxable": 100000, "tax": 4250 },
+    "personalExemption": 5900,
+    "specialDependentExemption": 3500,
+    "homeHeating": {
+      "allowances": [615, 834, 1053, 1272, 1490, 1709],
+      "standardCeilings": [17557, 23814, 30071, 36329, 42557, 48814],
+      "alternativeCeilings": [19201, 25837, 32479, 35348],
+      "heatingCap": 4005
+    },
+    "eitcShare": 0.3,
+    "cityRatesAndExemptions": {
+      "albion": [0.01, 600],
+      "battle-creek": [0.01, 750],
+      "benton-harbor": [0.01, 750],
+      "big-rapids": [0.01, 600],
+      "detroit": [0.024, 600],
+      "east-lansing": [0.01, 600],
+      "flint": [0.01, 600],
+      "grand-rapids": [0.015, 600],
+      "grayling": [0.01, 3000],
+      "hamtramck": [0.01, 600],
+      "highland-park": [0.02, 600],
+      "hudson": [0.01, 1000],
+      "ionia": [0.01, 700],
+      "jackson": [0.01, 600],
+      "lansing": [0.01, 600],
+      "lapeer": [0.01, 600],
+      "muskegon": [0.01, 600],
+      "muskegon-heights": [0.01, 600],
+      "pontiac": [0.01, 600],
+      "port-huron": [0.01, 600],
+      "portland": [0.01, 1000],
+      "saginaw": [0.015, 750],
+      "springfield": [0.01, 750],
+      "walker": [0.01, 600]
+    }
+  },
+  "MO": {
+    "source": "p4-mw-mo-estimated",
+    "topWageRatePercent": 4.7,
+    "brackets": [
+      [0, 0, 0],
+      [1348, 0.02, 0],
+      [2696, 0.025, 27],
+      [4044, 0.03, 61],
+      [5392, 0.035, 101],
+      [6740, 0.04, 148],
+      [8088, 0.045, 202],
+      [9436, 0.047, 263]
+    ],
+    "scheduleCalculations": [{ "taxable": 4000, "tax": 60 }, { "taxable": 12300, "tax": 398 }],
+    "standardDeductions": {
+      "single": 16100,
+      "head-of-household": 24150,
+      "married-filing-jointly": 32200,
+      "married-filing-separately": 16100
+    },
+    "headOfHouseholdExemption": 1400,
+    "cityRates": { "kansas-city": 0.01, "st-louis": 0.01 },
+    "propertyCredit": {
+      "ownerMaximum": 1550,
+      "renterMaximum": 1055,
+      "ownerSingleThrough": 42200,
+      "renterSingleThrough": 38200,
+      "ownerJointThrough": 48000,
+      "renterJointThrough": 41000,
+      "minimumBase": 14300,
+      "incomeStep": 495,
+      "taxStep": 25,
+      "stepRate": 0.000625,
+      "maximumRate": 0.02
+    }
+  },
+  "ND": {
+    "source": "p4-mw-nd-estimated",
+    "topWageRatePercent": 2.5,
+    "brackets": {
+      "single": [[0, 0], [49575, 0.0195], [250400, 0.025]],
+      "head-of-household": [[0, 0], [66400, 0.0195], [277600, 0.025]],
+      "married-filing-jointly": [[0, 0], [82800, 0.0195], [304850, 0.025]],
+      "married-filing-separately": [[0, 0], [41400, 0.0195], [152425, 0.025]]
+    },
+    "scheduleCalculation": { "taxable": 300000, "tax": 5156.0875, "printedBaseTax": 3916.09 },
+    "property": {
+      "primaryResidenceMaximum": 1600,
+      "minimumAge": 65,
+      "incomeThrough": 70000,
+      "fullReductionIncomeThrough": 40000,
+      "fullReductionCap": 9000,
+      "partialReductionFraction": 0.5,
+      "partialReductionCap": 4500,
+      "renterRentFraction": 0.2,
+      "renterIncomeFraction": 0.04,
+      "renterMinimum": 5,
+      "renterMaximum": 600,
+      "publishedExample": { "annualRent": 9600, "income": 35000, "refund": 520 }
+    }
+  },
+  "NE": {
+    "source": "p4-mw-ne-schedule",
+    "topWageRatePercent": 4.55,
+    "schoolReadinessStaff": [2436, 2754, 3072, 3389, 3707],
+    "brackets": {
+      "single": [[0, 0.0246, 0], [4130, 0.0351, 101.6], [24760, 0.0455, 825.71], [39900, 0.0455, 1514.58]],
+      "head-of-household": [[0, 0.0246, 0], [7700, 0.0351, 189.42], [39620, 0.0455, 1309.81], [59160, 0.0455, 2198.88]],
+      "married-filing-jointly": [
+        [0, 0.0246, 0],
+        [8250, 0.0351, 202.95],
+        [49530, 0.0455, 1651.88],
+        [79800, 0.0455, 3029.16]
+      ],
+      "married-filing-separately": [
+        [0, 0.0246, 0],
+        [4130, 0.0351, 101.6],
+        [24760, 0.0455, 825.71],
+        [39900, 0.0455, 1514.58]
+      ]
+    },
+    "standardDeductions": {
+      "single": 8850,
+      "head-of-household": 12950,
+      "married-filing-jointly": 17700,
+      "married-filing-separately": 8850
+    },
+    "personalCredit": 176,
+    "eitcShare": 0.1,
+    "paperTable": { "top": 79860, "width": 100, "topRowSingleTax": 3330, "singleOverflowBaseTax": 3333 },
+    "propertyCredit": { "rate": 1, "exampleEligibleTax": [259, 275, 119, 247], "exampleRefund": 900 }
+  },
+  "MN": {
+    "source": "p4-mw-mn-schedule",
+    "topWageRatePercent": 9.85,
+    "rates": [0.0535, 0.068, 0.0785, 0.0985],
+    "floors": {
+      "single": [0, 33310, 109430, 203150],
+      "head-of-household": [0, 41010, 164800, 270060],
+      "married-filing-jointly": [0, 48700, 193480, 337930],
+      "married-filing-separately": [0, 24350, 96740, 168965]
+    },
+    "standardDeduction": {
+      "single": 15300,
+      "head-of-household": 23000,
+      "married-filing-jointly": 30600,
+      "married-filing-separately": 15300
+    },
+    "dependentExemption": 5300,
+    "tableSource": "p4-mw-mn-book",
+    "tableBelow": 90000,
+    "scheduleCalculation": { "taxable": 300000, "tax": 23855 },
+    "publishedMarriageCredit": {
+      "source": "p4-mw-mn-marriage-algorithm",
+      "lesserWages": 47500,
+      "jointTaxable": 164000,
+      "credit": 9
+    }
+  },
+  "OH": {
+    "source": "p4-mw-oh-law",
+    "topWageRatePercent": 2.75,
+    "zeroThrough": 26050,
+    "baseTax": 332,
+    "scheduleCalculation": { "taxable": 100000, "tax": 2366 },
+    "publishedMitchellExample": { "taxable": 68050, "tax": 1487 },
+    "exemptionSource": "p414-oh-hb96-exemptions",
+    "exemptionTiers": [[40000, 2400], [80000, 2150], [499999, 1900]],
+    "jointCreditSource": "p4-mw-oh-joint-credit",
+    "jointTiers": [[25000, 0.2], [50000, 0.15], [75000, 0.1], [499999, 0.05]],
+    "eitcSource": "p4-mw-oh-eitc",
+    "eitcShare": 0.3,
+    "retirementSource": "p414-oh-retirement-law",
+    "retirementIncomeThrough": [500, 1500, 3000, 5000, 8000],
+    "retirementCredits": [0, 25, 50, 80, 130, 200],
+    "seniorCredit": 50,
+    "seniorAge": 65,
+    "retirementAndSeniorMagiLessExemptionsBelow": 100000,
+    "sditSource": "p414-oh-sdit-law",
+    "sditDistricts": {
+      "source": "p414-oh-sdit-rates",
+      "arcadia": { "id": "3201", "type": "TRADITIONAL", "rate": 0.01 },
+      "athens": { "id": "0502", "type": "EARNED INCOME", "rate": 0.01 }
+    },
+    "sditTraditionalPublishedExample": { "magiLessExemptions": 65000, "residency": 0.3342, "base": 21723 },
+    "sditEarnedPublishedExample": {
+      "wages": 58000,
+      "annualNetSelfEmployment": 89000,
+      "annualAdjustment": 9000,
+      "residency": 0.5863,
+      "base": 104904
+    },
+    "sales": {
+      "statePercent": 5.75,
+      "hamiltonQ4CombinedPercent": 7.8,
+      "januaryWeightedLocalPercent": 1.54,
+      "januaryWeightedCombinedPercent": 7.29
+    },
+    "gasoline": {
+      "ordinary": ["2026-01-01", "2026-10-03", 0.385],
+      "holiday": ["2026-10-04", "2026-12-31", 0.0001]
+    }
+  },
+  "WI": {
+    "source": "p4-mw-wi-instructions",
+    "topWageRatePercent": 7.65,
+    "rates": [0.035, 0.044, 0.053, 0.0765],
+    "floors": {
+      "single": [0, 15110, 51950, 332720],
+      "head-of-household": [0, 15110, 51950, 332720],
+      "married-filing-jointly": [0, 20150, 69260, 443630],
+      "married-filing-separately": [0, 10080, 34630, 221820]
+    },
+    "tableSource": "p4-mw-wi-instructions",
+    "tableBelow": 100000,
+    "scheduleCalculation": { "taxable": 500000, "tax": 29828 },
+    "publishedSmithExample": { "taxable": 28653, "tax": 1079 }
+  }
+}

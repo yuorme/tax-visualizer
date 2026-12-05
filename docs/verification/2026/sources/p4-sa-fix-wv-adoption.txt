@@ -1,0 +1,49 @@
+Title: West Virginia Code
+URL: https://code.wvlegislature.gov/11-21-10a/
+Fetched: 2026-12-02
+SHA-256 of the original: a77af58e9e009c4cccee39000c70a67f824f9535956a33363e53444bf66106ad
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+### CHAPTER 11. TAXATION.
+
+Article 20
+All Articles
+Article 21A
+ARTICLE 21. PERSONAL INCOME TAX.
+
+#### §11-21-10a. Adoption tax credit.
+
+A one time credit against the tax imposed by the provisions of this article shall be allowed as follows:
+
+Nonfamily adoptions. — For nonfamily adoptions, the credit is equal to $5,000 which may be taken in the year of the adoption of each nonfamily child, whose age at adoption is under eighteen years. This credit may, at the option of the taxpayer, be taken over a period of three years.
+
+For the purpose of this section and credit "nonfamily adoptions" means adoptions of a child or children by a taxpayer or taxpayers who are not the father, mother, or stepparent of the child.
+
+Previous§11-21-10. Low income exclusion.
+§11-21-10a. Adoption tax credit.
+Next§11-21-11. West Virginia taxable income of resident individual.
+
+### Loading Articles
+
+1.9225730895996
+
+## Bill History For §11-21-10a
+
+2023 Regular Session
+HB2002
+2022 Third Special Session
+SB3001
+2011 Regular Session
+SB35
+1997 Regular Session
+SB61
+
+## Signed Bills For §11-21-10a
+
+2023 Regular Session
+Enrolled Committee Substitute for House Bill 2002
+2011 Regular Session
+Enrolled Senate Bill 35
+1997 Regular Session
+Enrolled Committee Substitute for Senate Bill 61

@@ -1,0 +1,39 @@
+nm-schedule-single:
+  tax-decimal-places: &whole-dollars
+    status: available
+    value: 0
+    unit: count
+    evidence: &table-evidence
+      sources: [p4-w-nm-2025, p624-nm-pit-trt]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry PIT-1 line 18 and PIT-TRT forward pending the 2026 return. Through the table ceiling,
+        the zero band and rounded midpoints reproduce every printed row. Above it use page T-7's base taxes.
+  table-through: &table-through { status: available, value: 100000, unit: USD/year, evidence: *table-evidence }
+  table-bin: &table-bin { status: available, value: 100, unit: USD/year, evidence: *table-evidence }
+  zero-tax-through: &zero-tax-through { status: available, value: 60, unit: USD/year, evidence: *table-evidence }
+  worksheet-brackets:
+    - fields:
+        from: *table-through
+        base-tax: { status: available, value: 4356, unit: USD/year, evidence: *table-evidence }
+        rate: { status: available, value: 0.049, unit: fraction, evidence: *table-evidence }
+    - fields:
+        from: { status: available, value: 210000, unit: USD/year, evidence: *table-evidence }
+        base-tax: { status: available, value: 9746, unit: USD/year, evidence: *table-evidence }
+        rate: { status: available, value: 0.059, unit: fraction, evidence: *table-evidence }
+nm-schedule-head-of-household: &joint
+  tax-decimal-places: *whole-dollars
+  table-through: *table-through
+  table-bin: *table-bin
+  zero-tax-through: *zero-tax-through
+  worksheet-brackets:
+    - fields:
+        from: *table-through
+        base-tax: { status: available, value: 4087, unit: USD/year, evidence: *table-evidence }
+        rate: { status: available, value: 0.049, unit: fraction, evidence: *table-evidence }
+    - fields:
+        from: { status: available, value: 315000, unit: USD/year, evidence: *table-evidence }
+        base-tax: { status: available, value: 14622, unit: USD/year, evidence: *table-evidence }
+        rate: { status: available, value: 0.059, unit: fraction, evidence: *table-evidence }
+nm-schedule-married-filing-jointly: *joint

@@ -1,0 +1,447 @@
+{
+  "DC": {
+    "sources": [
+      "p4-sa-dc-income-law",
+      "p4-sa-dc-notice",
+      "p4-sa-dc-return",
+      "p4-sa-dc-tax-table",
+      "p4-sa-dc-credit-law",
+      "p4-sa-bls-dc-cpi-window",
+      "p414-dc-schedule-n",
+      "p4-sa-fix-dc-care-dates",
+      "p4-sa-fix-dc-temporary",
+      "p4-sa-fix-dc-repeal",
+      "p4-sa-dc-disapproval",
+      "p4-sa-dc-housing-law",
+      "p414-dc-schedule-h",
+      "p4-sa-dc-leave-law",
+      "p4-sa-dc-payroll",
+      "p414-dc-motor-fuel"
+    ],
+    "topWageRatePercent": 10.75,
+    "schedule": [[0, 4], [10000, 6], [40000, 6.5], [60000, 8.5], [250000, 9.25], [500000, 9.75], [1000000, 10.75]],
+    "tableThrough": 100000,
+    "tableBin": 50,
+    "standardDeductions": {
+      "single": 15000,
+      "head-of-household": 22500,
+      "married-filing-jointly": 30000,
+      "married-filing-separately": 15000
+    },
+    "eitc": {
+      "federalCreditPercentWithChildren": 85,
+      "childless": { "phaseInPercent": 7.65, "phaseoutStart": 23839, "phaseoutPercent": 8.48, "minimumAge": 25 },
+      "noncustodial": {
+        "minimumAge": 18,
+        "maximumAge": 30,
+        "minimumOrderYearShare": 0.5,
+        "currentSupportPaidPercent": 100
+      }
+    },
+    "keepingChildCareAffordable": {
+      "perChild": 1225,
+      "ageUnder": 4,
+      "ageTestDate": "2026-09-30",
+      "preKExpensesThrough": "2026-08-31",
+      "incomeLimits": {
+        "single": 184300,
+        "head-of-household": 184300,
+        "married-filing-jointly": 184300,
+        "married-filing-separately": 92100
+      }
+    },
+    "childCredit": {
+      "fullYearDefault": 0,
+      "temporaryPerChild": 1000,
+      "temporaryAgeUnder": 18,
+      "temporaryThresholds": {
+        "single": 55000,
+        "head-of-household": 55000,
+        "married-filing-jointly": 70000,
+        "married-filing-separately": 35000
+      },
+      "temporaryPhaseoutReduction": 50,
+      "temporaryPhaseoutIncrement": 1000
+    },
+    "scheduleH": {
+      "maximum": 1475,
+      "nonSeniorIncomeCap": 67600,
+      "seniorIncomeCap": 92100,
+      "seniorMinimumAge": 70,
+      "seniorContributionPercent": 3,
+      "rentPropertyTaxPercent": 20,
+      "incomeContributionBands": [[0, 3], [25000, 4], [52000, 5]]
+    },
+    "salesRatePercent": 6,
+    "employeePaidLeave": 0,
+    "employerPaidLeavePercent": 0.75,
+    "gasoline": [["2026-01-01", "2026-09-30", 0.357], ["2026-10-01", "2026-12-31", 0.359]]
+  },
+  "DE": {
+    "sources": [
+      "p4-sa-de-law-rates",
+      "p4-sa-de-tax-rates",
+      "p4-sa-fix-de-table",
+      "p4-sa-fix-de-personal-credit",
+      "p4-sa-de-faq",
+      "p4-sa-de-leave",
+      "p4-sa-de-labor",
+      "p4-sa-local-assumptions"
+    ],
+    "topWageRatePercent": 6.6,
+    "schedule": [[0, 0], [2000, 2.2], [5000, 3.9], [10000, 4.8], [20000, 5.2], [25000, 5.55], [60000, 6.6]],
+    "baseAtTableBoundary": 2943.5,
+    "tableBoundaryTax": 2944,
+    "workedExamples": [
+      { "taxableIncome": 12345, "tax": 373 },
+      { "taxableIncome": 27555, "tax": 1144 },
+      { "taxableIncome": 75000, "tax": 3934 },
+      { "taxableIncome": 80106, "tax": 4271 }
+    ],
+    "standardDeductions": {
+      "single": 3250,
+      "head-of-household": 3250,
+      "married-filing-jointly": 6500,
+      "married-filing-separately": 3250
+    },
+    "personalCredit": 110,
+    "additionalCreditAge": 60,
+    "eitcNonrefundablePercent": 20,
+    "eitcRefundablePercent": 4.5,
+    "paidLeave": {
+      "ratesPercent": { "parental": 0.32, "medical": 0.4, "family": 0.08 },
+      "employerTotalPercent": 0.8,
+      "employeeSharePercent": 50,
+      "wageCap": 184500
+    },
+    "wilmingtonEffectivePercentOfGross": 0.0866926049481486,
+    "defaults": {
+      "combinedSalesPercent": 0,
+      "medianOwnerValue": 392600,
+      "aggregateOwnerTaxes": 673193200,
+      "aggregateOwnerValue": 136561101900,
+      "monthlyGrossRent": 1614,
+      "gasolinePerGallon": [0.23]
+    }
+  },
+  "FL": {
+    "sources": ["p4-sa-fl-no-income", "p4-sa-fl-sales", "p4-sa-fl-fuel", "p4-sa-sales-defaults"],
+    "topWageRatePercent": 0,
+    "schedule": [[0, 0]],
+    "defaults": {
+      "combinedSalesPercent": 6.98,
+      "medianOwnerValue": 396700,
+      "aggregateOwnerTaxes": 25941011800,
+      "aggregateOwnerValue": 3318329961100,
+      "monthlyGrossRent": 1866,
+      "gasolinePerGallon": [0.40096]
+    }
+  },
+  "GA": {
+    "sources": [
+      "p4-sa-ga-2026",
+      "p4-sa-ga-deductions",
+      "p4-sa-ga-return",
+      "p414-ga-salt-addback",
+      "p4-sa-fix-ga-child-credit",
+      "p4-sa-fix-ga-age-exclusion",
+      "p4-sa-ga-low-table",
+      "p4-sa-fix-ga-fuel",
+      "p4-sa-ga-suspension"
+    ],
+    "topWageRatePercent": 4.99,
+    "schedule": [[0, 4.99]],
+    "standardDeductions": {
+      "single": 15000,
+      "head-of-household": 15000,
+      "married-filing-jointly": 30000,
+      "married-filing-separately": 15000
+    },
+    "saltCap": {
+      "single": 10000,
+      "head-of-household": 10000,
+      "married-filing-jointly": 10000,
+      "married-filing-separately": 5000
+    },
+    "dependentDeduction": 5000,
+    "wageExclusion": { "minimumAge": 62, "cap": 5000 },
+    "underSixCredit": { "perChild": 250, "ageUnder": 6 },
+    "lowIncomeCredit": [[0, 26], [6000, 20], [8000, 14], [10000, 8], [15000, 5], [20000, 0]],
+    "defaults": {
+      "combinedSalesPercent": 7.49,
+      "medianOwnerValue": 346500,
+      "aggregateOwnerTaxes": 9203243500,
+      "aggregateOwnerValue": 1180595045600,
+      "monthlyGrossRent": 1575,
+      "gasolinePerGallon": [0.3405, 0.0075, 0.3405, 0.0075, 0.3405]
+    }
+  },
+  "NC": {
+    "sources": ["p4-sa-nc-rate", "p4-sa-nc-deductions", "p4-sa-nc-child", "p4-sa-nc-fuel", "p4-sa-nc-suspension"],
+    "topWageRatePercent": 3.99,
+    "schedule": [[0, 3.99]],
+    "standardDeductions": {
+      "single": 12750,
+      "head-of-household": 19125,
+      "married-filing-jointly": 25500,
+      "married-filing-separately": 12750
+    },
+    "mortgagePropertyTaxCap": 20000,
+    "childDeduction": {
+      "single": [[0, 3000], [20000, 2500], [30000, 2000], [40000, 1500], [50000, 1000], [60000, 500], [70000, 0]],
+      "head-of-household": [
+        [0, 3000],
+        [30000, 2500],
+        [45000, 2000],
+        [60000, 1500],
+        [75000, 1000],
+        [90000, 500],
+        [105000, 0]
+      ],
+      "married-filing-jointly": [
+        [0, 3000],
+        [40000, 2500],
+        [60000, 2000],
+        [80000, 1500],
+        [100000, 1000],
+        [120000, 500],
+        [140000, 0]
+      ]
+    },
+    "defaults": {
+      "combinedSalesPercent": 7,
+      "medianOwnerValue": 342800,
+      "aggregateOwnerTaxes": 8106726600,
+      "aggregateOwnerValue": 1277507891600,
+      "monthlyGrossRent": 1412,
+      "gasolinePerGallon": [0.4125, 0.0025, 0.4125]
+    }
+  },
+  "MD": {
+    "sources": [
+      "p4-sa-md-return",
+      "p4-sc-irs-filing-chart-a",
+      "p606-md-filing-requirement",
+      "p606-md-no-liability",
+      "p606-md-dependent-exemption",
+      "p4-sa-fix-md-complete-tables",
+      "p4-sa-md-allowances",
+      "p4-sa-md-deduction-law",
+      "p4-sa-md-phaseout",
+      "p4-sa-fix-md-child-law",
+      "p4-sa-fix-md-credits",
+      "p4-sa-md-renter-credit",
+      "p414-md-renter-application",
+      "p414-md-renter-statute",
+      "p414-md-owner-statute",
+      "p4-sa-md-fuel-chart-2025",
+      "p4-sa-md-fuel-chart-2026"
+    ],
+    "topWageRatePercent": 6.5,
+    "schedule": [
+      [0, 2],
+      [1000, 3],
+      [2000, 4],
+      [3000, 4.75],
+      [100000, 5],
+      [125000, 5.25],
+      [150000, 5.5],
+      [250000, 5.75],
+      [500000, 6.25],
+      [1000000, 6.5]
+    ],
+    "jointSchedule": [
+      [0, 2],
+      [1000, 3],
+      [2000, 4],
+      [3000, 4.75],
+      [150000, 5],
+      [175000, 5.25],
+      [225000, 5.5],
+      [300000, 5.75],
+      [600000, 6.25],
+      [1200000, 6.5]
+    ],
+    "scheduleBaseAt500000": 27135,
+    "tableBelow": 100000,
+    "anneArundelSingleRows": [[49999, 2321, 1349], [50000, 2324, 1351]],
+    "standardDeductionSingle": 3400,
+    "ordinaryWageFilingThresholds": { "single": 16100, "head-of-household": 24150 },
+    "additionalDependentExemption": { "minimumAge": 65, "maximum": 3200 },
+    "exemptionBands": {
+      "single-and-separate": [[0, 3200], [100000, 1600], [125000, 800], [150000, 0]],
+      "joint-and-head": [[0, 3200], [150000, 1600], [175000, 800], [200000, 0]]
+    },
+    "twoIncomeSubtractionCap": 1200,
+    "itemizedPhaseout": { "ratePercent": 7.5, "singleThreshold": 200000 },
+    "childCredit": { "perChild": 500, "threshold": 15000, "step": 1000, "reductionPerStep": 50, "ageUnder": 6 },
+    "eitc": { "nonrefundablePercent": 50, "refundablePercent": 45, "childlessPercent": 100 },
+    "renters": {
+      "rentPercent": 15,
+      "maximum": 1000,
+      "contributionBands": [[0, 0], [4000, 2.5], [8000, 5.5]],
+      "chart2": [[2, 21150], [3, 26650], [9, 59650]],
+      "minimumAge": 60,
+      "dependentAgeUnder": 18,
+      "minimumRentalMonths": 6,
+      "ageLookbackYears": 1,
+      "minimumCredit": 1
+    },
+    "ownersMinimumCredit": 1,
+    "famliEmployeeAnnual": 0,
+    "defaults": {
+      "combinedSalesPercent": 6,
+      "medianOwnerValue": 445800,
+      "aggregateOwnerTaxes": 7952609200,
+      "aggregateOwnerValue": 871583103600,
+      "monthlyGrossRent": 1822,
+      "gasolinePerGallon": [0.4621, 0.4681]
+    },
+    "localEffectivePercentOfGross": { "county": 2.5636375521249395, "city": 0.2655047270007551 }
+  },
+  "SC": {
+    "sources": [
+      "p4-sa-sc-changes",
+      "p4-sa-sc-law",
+      "p4-sa-fix-sc-instructions",
+      "p4-sa-fix-sc-table",
+      "p4-sa-sc-fuel",
+      "p4-sa-sc-sales"
+    ],
+    "topWageRatePercent": 5.21,
+    "schedule": [[0, 1.99], [30000, 5.21]],
+    "upperBracketOffset": 966,
+    "tableBelow": 100000,
+    "sciad": {
+      "maximum": {
+        "single": 15000,
+        "head-of-household": 22500,
+        "married-filing-jointly": 30000,
+        "married-filing-separately": 15000
+      },
+      "start": {
+        "single": 40000,
+        "head-of-household": 60000,
+        "married-filing-jointly": 80000,
+        "married-filing-separately": 40000
+      },
+      "end": {
+        "single": 95000,
+        "head-of-household": 142500,
+        "married-filing-jointly": 190000,
+        "married-filing-separately": 95000
+      },
+      "roundingIncrement": 10
+    },
+    "dependentExemption": 5040,
+    "underSixDeduction": 5040,
+    "underSixAgeExclusive": 6,
+    "twoWageEarner": { "percent": 0.7, "incomeCap": 50000, "creditCap": 350 },
+    "eitc": { "multiplier": 1.25, "cap": 200 },
+    "defaults": {
+      "combinedSalesPercent": 7.49,
+      "medianOwnerValue": 306200,
+      "aggregateOwnerTaxes": 3044687600,
+      "aggregateOwnerValue": 677545626500,
+      "monthlyGrossRent": 1395,
+      "gasolinePerGallon": [0.2875]
+    }
+  },
+  "VA": {
+    "sources": [
+      "p4-sa-va-rates",
+      "p4-sa-va-laws",
+      "p4-sa-va-return",
+      "p4-sa-fix-va-resident",
+      "p4-sa-fix-va-schedule-a",
+      "p4-sa-fix-va-a-form",
+      "p4-sa-va-fuel-rate",
+      "p4-sa-va-sales"
+    ],
+    "topWageRatePercent": 5.75,
+    "schedule": [[0, 2], [3000, 3], [5000, 5], [17000, 5.75]],
+    "standardDeductions": {
+      "single": 8750,
+      "head-of-household": 8750,
+      "married-filing-jointly": 17500,
+      "married-filing-separately": 8750
+    },
+    "personalExemption": 930,
+    "filingThresholds": {
+      "single": 11950,
+      "head-of-household": 11950,
+      "married-filing-jointly": 23900,
+      "married-filing-separately": 11950
+    },
+    "spouseTaxAdjustment": {
+      "maximum": 259,
+      "splitThreshold": 17000,
+      "jointThreshold": 34000,
+      "example": { "jointTaxable": 47000, "smaller": 12000, "tax": 2445, "adjustment": 220 }
+    },
+    "lowIncomeCredit": {
+      "perPerson": 300,
+      "eitcPercent": 20,
+      "firstPersonPoverty": 15960,
+      "additionalPersonPoverty": 5680
+    },
+    "ageDeduction": {
+      "minimumAge": 65,
+      "latestBirthDate": "1962-01-01",
+      "maximum": 12000,
+      "singlePhaseoutStart": 50000,
+      "additionalExemption": 800
+    },
+    "itemizedLimitation": {
+      "ratePercent": 3,
+      "maximumPercent": 80,
+      "singleThreshold": 340750,
+      "jointThreshold": 408900,
+      "ratioDecimals": 3
+    },
+    "saltCap": { "single": 40400, "married-filing-separately": 20200 },
+    "defaults": {
+      "combinedSalesPercent": 5.77,
+      "medianOwnerValue": 422600,
+      "aggregateOwnerTaxes": 9422815200,
+      "aggregateOwnerValue": 1245632235700,
+      "monthlyGrossRent": 1734,
+      "gasolinePerGallon": [0.416, 0.424]
+    }
+  },
+  "WV": {
+    "sources": [
+      "p4-sa-wv-law",
+      "p4-sa-wv-return",
+      "p4-sa-fix-wv-instructions",
+      "p4-sa-fix-wv-tables",
+      "p414-wv-heptc-law",
+      "p4-sa-wv-fuel",
+      "p4-sa-wv-sales"
+    ],
+    "topWageRatePercent": 4.58,
+    "schedule": [[0, 2.11], [10000, 2.81], [25000, 3.16], [40000, 4.22], [60000, 4.58]],
+    "separateSchedule": [[0, 2.11], [5000, 2.81], [12500, 3.16], [20000, 4.22], [30000, 4.58]],
+    "baseOver60000": 1950.5,
+    "separateBaseOver30000": 975.25,
+    "personalExemption": 2000,
+    "lowIncomeExclusion": { "single": 10000, "married-filing-jointly": 10000, "married-filing-separately": 5000 },
+    "familyTaxCredit": {
+      "step": 300,
+      "separateStep": 150,
+      "creditStepPercent": 10,
+      "endAbovePoverty": 2700,
+      "separateThresholdPercent": 50
+    },
+    "heptc": { "incomePercent": 4, "maximum": 1000, "povertyMultiplier": 3, "minimumRefund": 10 },
+    "defaults": {
+      "combinedSalesPercent": 6.59,
+      "medianOwnerValue": 176300,
+      "aggregateOwnerTaxes": 604135300,
+      "aggregateOwnerValue": 128952517900,
+      "monthlyGrossRent": 921,
+      "gasolinePerGallon": [0.357]
+    },
+    "localEffectivePercentOfGross": { "county": 0, "city": 0.025696629438890027 }
+  }
+}

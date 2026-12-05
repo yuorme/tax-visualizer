@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-MA",
+  "sources": {
+    "p4-ne-ma-acs-2025": {
+      "label": "ACS1 2025 Massachusetts housing E001",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-ma-acs-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-ma-acs-2025.txt",
+      "sha256": "4242faf4c3315c04211dc43045f29f7d17897e9f469c1b6fa56e60378730e8b5"
+    }
+  ],
+  "acs": {
+    "source": "p4-ne-ma-acs-2025",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 626900,
+    "B25090_001E": 12879992300,
+    "B25082_001E": 1368115191800,
+    "B25064_001E": 1962
+  }
+}

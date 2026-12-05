@@ -1,0 +1,143 @@
+Title: Breadcrumbs
+URL: https://www.in.gov/dor/tax-forms/individual/current/
+Fetched: 2026-12-02
+SHA-256 of the original: 227c7d08d15ea5ac62d27662df4ba64ee30346f00192a5e94be0f5a71d2d1e74
+Publication date modified: 2026-11-20T13:42:39-05:00
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Current Year Individual Tax Forms
+
+Prior year tax forms can be found in the Individual and Fiduciary Prior Year Forms webpage. Not seeing the form you need? Check Miscellaneous Forms.
+
+Do not manually change any part of a tax form, including the year, as it could apply present information or payments to a prior year. You must download and use the correct form for the desired filing year. Including information outside the spaces provided on the forms may not be recorded correctly and may delay the return and refund processes. DOR recommends e-filing your taxes for a quicker and more secure experience.
+
+## Indiana Full-Year Residents
+
+Federal forms such as Form 1040 and W-4 can be found on the IRS website.
+
+Name | State Form Number | Description | Rev Date | File Type
+IT-40 Booklet | SP 265 | 2025 IT-40 Income Tax Instruction Booklet (not including form or schedules) See revised adoption credit instructions and worksheet on pages 32 through 34. If you need a printed copy of the Tax Instruction Booklet contact DOR at 317-615-2581, Monday through Friday, 8 a.m. to 4:30 p.m., E.T. or email: PubReq@dor.in.gov. | 12/25 | pdf
+IT-40 Form | 154 | 2025 IT-40 Income Tax Form Important. When filing, you must include Schedules 3, 7, and CT-40, along with Form IT-40. You must include Schedules 1 (add-backs), 2 (deductions), 5 (credits, such as Indiana withholding), 6 (offset credits) and IN-DEP (dependent information) if you have entries on those schedules. | 09/25 | fill-in pdf
+Schedule 1 | 53995 | Add-Backs | 09/25 | fill-in pdf
+Schedule 2 | 53996 | Deductions | 09/25 | fill-in pdf
+Schedule 3 | 53997 | Exemptions Complete and enclose Schedule IN-DEP if claiming any dependent exemptions on Schedule 3. | 09/25 | fill-in pdf
+Schedule IN-DEP | 54815 | Dependent Information and Additional Dependent Information | 09/25 | fill-in pdf
+Schedule IN-DEP-A | 53111 | Adopted Dependent Information | 09/25 | fill-in pdf
+Schedule 4 | 56540 | Other Taxes | 09/25 | fill-in pdf
+Schedule 5 / Schedule IN-DONATE | 53998 | Credits / Donations | 09/25 | fill-in pdf
+Schedule 6 | 53999 | Offset Credits | 09/25 | fill-in pdf
+Schedule 7 | 54000 | Additional Required Information | 09/25 | fill-in pdf
+Schedule IN-W | 53056 | Indiana Withholding Statements | 09/25 | fill-in pdf
+CT-40 | 47907 | County Tax Schedule for Indiana Residents | 09/25 | fill-in pdf
+IT-40 Booklet (Spanish Version) | SP 270 | 2025 IT-40 Residente de a&ntilde;o completo Folleto del impuesto sobre la renta para personas f&iacute;sicas | 09/25 | pdf
+
+## Indiana Part-Year Residents and Full-Year Nonresidents
+
+Name | State Form Number | Description | Rev Date | File Type
+IT-40PNR Booklet | SP 258 | 2025 IT-40PNR Income Tax Instruction Booklet (not including form or schedules) See revised adoption credit instructions and worksheet on pages 39 through 41. | 12/25 | pdf
+IT-40PNR Form | 472 | 2025 IT-40 PNR Form Important. When filing, you must include Schedules A, D, H (both pages), and CT-40PNR, along with Form IT-40PNR. You must include Schedules B (add-backs), C (deductions), F (credits, such as Indiana withholding), G (offset credits) and IN-DEP (dependent information) if you have entries on those schedules. | 09/25 | fill-in pdf
+Schedule A | 48719 | Income / Loss, Proration and Adjustments to Income | 09/25 | fill-in pdf
+Schedule B | 54030 | Add-Backs | 09/25 | fill-in pdf
+Schedule C | 54031 | Deductions | 09/25 | fill-in pdf
+Schedule D | 54032 | Exemptions - Complete and enclose Schedule IN-DEP if claiming any dependent exemptions on Schedule D. | 09/25 | fill-in pdf
+Schedule IN-DEP | 54815 | Dependent Information and Additional Dependent Information | 09/25 | fill-in pdf
+Schedule IN-DEP-A | 53111 | Adopted Dependent Information | 09/25 | fill-in pdf
+Schedule E / Schedule IN-PRO | 56541 | Other Taxes / Nonresident Professional Team Members | 09/25 | fill-in pdf
+Schedule F / Schedule IN-DONATE | 54033 | Credits / Donations | 09/25 | fill-in pdf
+Schedule G | 54034 | Offset Credits | 09/25 | fill-in pdf
+Schedule H | 54035 | Additional Required Information | 09/25 | fill-in pdf
+Schedule IN-W | 53056 | Indiana Withholding Statements | 09/25 | fill-in pdf
+CT-40PNR | 47906 | County Tax Schedule for Part-Year and Full-Year Nonresidents | 09/25 | fill-in pdf
+IT-40RNR Form | 44406 | 2025 Reciprocal State Nonresident Individual Tax Form | 09/25 | fill-in pdf
+
+## Other Individual Tax Forms/Schedules
+
+Name | State Form Number | Description | Rev Date | File Type
+CC-40 | 20152 | Indiana College Credit | 09/25 | fill-in pdf
+ES-40 | 46005 | 2026 Estimated Tax Payment Voucher | 09/25 | fill-in pdf
+FCD-A | 53019 | Application for Foster Care Donation Credit | 05/22 | fill-in pdf
+IN-ABLE | 57379 | Indiana’s ABLE 529A Savings Plan Credit | 09/25 | fill-in pdf
+IN-CR | 56680 | Credit Recapture | 09/25 | fill-in pdf
+IN-EDGE | 55327 | Economic Development for a Growing Economy Credit | 09/25 | fill-in pdf
+IN-EDGE R | 55363 | Economic Development for a Growing Economy Retention Credit | 09/25 | fill-in pdf
+IN-EIC | 49469 | Indiana's Earned Income Credit | 09/25 | fill-in pdf
+IN-H | 48684 | Indiana Household Employment Taxes | 09/25 | fill-in pdf
+IN-OCC | 55629 | Other Certified Credits | 09/25 | fill-in pdf
+IN-OPT | 53952 | Indiana Electronic Filing Opt-Out Declaration | 09/25 | fill-in pdf
+IN-PAT | 54084 | Qualified Patents Exemption Schedule | 08/25 | fill-in pdf
+IN-PPOTC | 57839 | Physician Practice Ownership Tax Credit Application | 07/25 | INTIME
+IN-529 | 53385 | Indiana's Indiana529 Education Savings Plan Credit | 09/25 | fill-in pdf
+IN-2058SP | 54259 | Nonresident Military Spouse Earned Income Deduction | 09/25 | fill-in pdf
+IT-2210 | 46002 | Underpayment of Estimated Tax by Individuals | 09/25 | fill-in pdf
+IT-2210A | 48437 | Annualized Schedule for Underpayment of Estimated Tax | 09/25 | fill-in pdf
+IT-2440 | 46003 | Indiana Disability Retirement Deduction | 09/25 | fill-in pdf
+IT-40NOL | 46004 | Net Operating Loss Computation for Individuals | 09/25 | fill-in pdf
+IT-40PNRA | 49059 | Indiana Apportionment Schedule for Nonresident Individuals | 09/25 | fill-in pdf
+IT-9 | 21006 | 2025 Application for Extension of Time to File | 09/25 | fill-in pdf
+SC-40 | 44404 | 2025 Unified Tax Credit for the Elderly | 09/25 | fill-in pdf
+IT-40QEC | 21928 | Enterprise Zone Qualified Employee Deduction Certificate | 09/25 | fill-in pdf
+NOL-MOD | 57441 | Current Year Net Operating Loss Modification Information | 09/25 | fill-in pdf
+IH-5 | 48834 | Claim for Refund - Inheritance and Estate Taxes | 02/19 | fill-in pdf
+GA-110L | 615 | Claim for Refund | 05/25 | fill-in pdf
+IN-40PA | 51754 | Indiana Post-liability Allocation Worksheet | 06/22 | fill-in pdf
+POA-1 | 49357 | Power of Attorney | 12/25 | fill-in pdf
+POA-R | 57909 | Revocation of Power of Attorney | 05/26 | fill-in pdf
+Multiple | Multiple | Motorsports | - | -
+TAO | - | The Indiana Tax Advocacy Office Procedures and Forms | - | html
+
+[image: Indiana Department of Revenue]
+
+Indiana Department of Revenue
+
+## I Want To
+
+Find Indiana tax forms.
+
+Know when I will receive my tax refund.
+
+File my taxes as an Indiana resident while I am in the military, but my spouse is not an Indiana resident.
+
+Take the renter's deduction.
+
+Pay my tax bill in installments.
+
+How are my state income taxes spent?
+
+Social Media
+
+- Facebook
+- Twitter
+- Instagram
+- LinkedIn
+- Email
+
+## Find Information
+
+- State Information Center Live Chat
+- Email State Information Center
+- Find an Agency
+- Call: 1-800-457-8283
+- Text: 1-888-311-1846
+
+## Quick Information
+
+- IN.gov User Survey
+- Advanced Search
+- Policies
+- Sitemap
+- IN.gov FAQs
+- State Employee Resources
+
+## State Information
+
+- Maps & Information
+- IN.gov News & Events
+- Email Updates
+- Indiana Code
+- Indiana Administrative Code
+- Awards
+
+- Report Accessibility Issues
+
+Copyright © 2026 State of Indiana - All rights reserved.

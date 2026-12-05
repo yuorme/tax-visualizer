@@ -1,0 +1,539 @@
+{
+  "DE": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 4642.55953099763,
+      "federalTaxable": 75385.59580567222,
+      "stateTaxable": [80028],
+      "score": 15537.55953099763,
+      "netYearlyTax": 25700.21179022869,
+      "lines": {
+        "sales": 0,
+        "county-income": 0,
+        "city-income": 87.55953099763008,
+        "property": 1971.8446633301512,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 78.22644216717006,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "de-full-coverage-state-plan": 400,
+        "federal-income": 11295,
+        "state-income": 4155
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 3902.1603091460747,
+      "federalTaxable": 62800,
+      "stateTaxable": [51750, 36750],
+      "score": 8745.160309146075,
+      "netYearlyTax": 16795.160309146075,
+      "lines": {
+        "sales": 0,
+        "county-income": 0,
+        "city-income": 90.16030914607454,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "de-full-coverage-state-plan": 400,
+        "federal-income": 4843,
+        "state-income": 3812
+      }
+    }
+  },
+  "FL": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-sales-tax",
+        "state": "no-deduction"
+      },
+      "payment": 0,
+      "federalTaxable": 77477.00393823395,
+      "stateTaxable": [0],
+      "score": 11757,
+      "netYearlyTax": 24128.949712244783,
+      "lines": {
+        "sales": 1396,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 3126.996061766053,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 136.3724967449935,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "fl-employee-program-default": 0,
+        "federal-income": 11757,
+        "state-income": 0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 0,
+      "federalTaxable": 62800,
+      "stateTaxable": [0],
+      "score": 4843,
+      "netYearlyTax": 13330.6,
+      "lines": {
+        "sales": 837.6,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "fl-employee-program-default": 0,
+        "federal-income": 4843,
+        "state-income": 0
+      }
+    }
+  },
+  "GA": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 3636,
+      "federalTaxable": 75245.8288593367,
+      "stateTaxable": [75246],
+      "score": 14717,
+      "netYearlyTax": 27109.431600150958,
+      "lines": {
+        "sales": 1498,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 3118.1711406633062,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 63.67930575391485,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ga-employee-program-default": 0,
+        "federal-income": 11262,
+        "state-income": 3455
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2994,
+      "federalTaxable": 62800,
+      "stateTaxable": [60000],
+      "score": 7837,
+      "netYearlyTax": 16385.8,
+      "lines": {
+        "sales": 898.8,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ga-employee-program-default": 0,
+        "federal-income": 4843,
+        "state-income": 2994
+      }
+    }
+  },
+  "NC": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 3192,
+      "federalTaxable": 76269.7059813707,
+      "stateTaxable": [80000],
+      "score": 14685,
+      "netYearlyTax": 26456.30615451658,
+      "lines": {
+        "sales": 1400,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 2538.2940186292935,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 120.43098215354944,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "nc-employee-program-default": 0,
+        "federal-income": 11493,
+        "state-income": 3192
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2713,
+      "federalTaxable": 62800,
+      "stateTaxable": [68000],
+      "score": 7556,
+      "netYearlyTax": 16046,
+      "lines": {
+        "sales": 840,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "nc-employee-program-default": 0,
+        "federal-income": 4843,
+        "state-income": 2713
+      }
+    }
+  },
+  "probes": [
+    {
+      "home": "DE",
+      "name": "single at the $60,000 table boundary",
+      "wages": [63250],
+      "taxable": [60000],
+      "schedule": [2944],
+      "credits": 110,
+      "state": 2834
+    },
+    {
+      "home": "DE",
+      "name": "single $1 below the table boundary uses the $59,975 midpoint",
+      "wages": [63249],
+      "taxable": [59999],
+      "schedule": [2942],
+      "credits": 110,
+      "state": 2832
+    },
+    {
+      "home": "DE",
+      "name": "single at the $25,000 bracket start",
+      "wages": [28250],
+      "taxable": [25000],
+      "schedule": [1002],
+      "credits": 110,
+      "state": 892
+    },
+    {
+      "home": "DE",
+      "name": "personal credit stops at the tax; the refundable EITC still pays",
+      "wages": [5250],
+      "taxable": [2000],
+      "schedule": [1],
+      "credits": 19,
+      "federalEitc": 404,
+      "state": -18
+    },
+    {
+      "home": "DE",
+      "name": "age 60 adds the second $110 credit",
+      "wages": [50000],
+      "age": 60,
+      "taxable": [46750],
+      "schedule": [2210],
+      "credits": 220,
+      "state": 1990
+    },
+    {
+      "home": "DE",
+      "name": "age 59 keeps one credit",
+      "wages": [50000],
+      "age": 59,
+      "taxable": [46750],
+      "schedule": [2210],
+      "credits": 110,
+      "state": 2100
+    },
+    {
+      "home": "DE",
+      "name": "childless joint couple files combined separate",
+      "status": "married-filing-jointly",
+      "wages": [70000, 30000],
+      "taxable": [66750, 26750],
+      "schedule": [3389, 1100],
+      "credits": 220,
+      "jointTax": 4935,
+      "state": 4269
+    },
+    {
+      "home": "DE",
+      "name": "paid-leave contribution stops at the $184,500 wage cap",
+      "wages": [200000],
+      "taxable": [196750],
+      "schedule": [11969],
+      "credits": 110,
+      "payroll": 738,
+      "state": 11859
+    },
+    {
+      "home": "DE",
+      "name": "refundable 4.5% EITC beats the 20% offset",
+      "status": "head-of-household",
+      "wages": [15000],
+      "children": [5, 8],
+      "taxable": [11750],
+      "schedule": [346],
+      "credits": 600,
+      "federalEitc": 6010,
+      "state": -254
+    },
+    {
+      "home": "FL",
+      "name": "single $500,000 owes no state income tax",
+      "wages": [500000],
+      "taxable": [0],
+      "schedule": [0],
+      "credits": 0,
+      "state": 0
+    },
+    {
+      "home": "FL",
+      "name": "joint family owes no state income tax",
+      "status": "married-filing-jointly",
+      "wages": [30000, 20000],
+      "children": [3],
+      "taxable": [0],
+      "schedule": [0],
+      "credits": 0,
+      "state": 0
+    },
+    {
+      "home": "GA",
+      "name": "single at the $15,000 standard deduction",
+      "wages": [15000],
+      "taxable": [0],
+      "schedule": [0],
+      "credits": 0,
+      "state": 0
+    },
+    {
+      "home": "GA",
+      "name": "single $19,999 takes the $5 low-income credit",
+      "wages": [19999],
+      "taxable": [4999],
+      "schedule": [249],
+      "credits": 5,
+      "state": 244
+    },
+    {
+      "home": "GA",
+      "name": "single $20,000 has no low-income credit",
+      "wages": [20000],
+      "taxable": [5000],
+      "schedule": [250],
+      "credits": 0,
+      "state": 250
+    },
+    {
+      "home": "GA",
+      "name": "joint couple with a five-year-old takes the $250 credit",
+      "status": "married-filing-jointly",
+      "wages": [60000, 0],
+      "children": [5],
+      "taxable": [25000],
+      "schedule": [1248],
+      "credits": 250,
+      "state": 998
+    },
+    {
+      "home": "GA",
+      "name": "joint couple with a six-year-old has no under-six credit",
+      "status": "married-filing-jointly",
+      "wages": [60000, 0],
+      "children": [6],
+      "taxable": [25000],
+      "schedule": [1248],
+      "credits": 0,
+      "state": 1248
+    },
+    {
+      "home": "GA",
+      "name": "head of household with a five-year-old in custody all year takes the $250 credit",
+      "status": "head-of-household",
+      "wages": [60000],
+      "children": [5],
+      "taxable": [40000],
+      "schedule": [1996],
+      "credits": 250,
+      "state": 1746
+    },
+    {
+      "home": "GA",
+      "name": "head of household with six months of custody has no under-six credit",
+      "status": "head-of-household",
+      "wages": [60000],
+      "children": [5],
+      "childMonthsInHome": 6,
+      "taxable": [40000],
+      "schedule": [1996],
+      "credits": 0,
+      "state": 1996
+    },
+    {
+      "home": "GA",
+      "name": "head of household with seven months of custody takes the $250 credit",
+      "status": "head-of-household",
+      "wages": [60000],
+      "children": [5],
+      "childMonthsInHome": 7,
+      "taxable": [40000],
+      "schedule": [1996],
+      "credits": 250,
+      "state": 1746
+    },
+    {
+      "home": "GA",
+      "name": "age 62 excludes $5,000 of wages",
+      "wages": [40000],
+      "age": 62,
+      "taxable": [20000],
+      "schedule": [998],
+      "credits": 0,
+      "state": 998
+    },
+    {
+      "home": "GA",
+      "name": "age 61 has no wage exclusion",
+      "wages": [40000],
+      "age": 61,
+      "taxable": [25000],
+      "schedule": [1248],
+      "credits": 0,
+      "state": 1248
+    },
+    {
+      "home": "GA",
+      "name": "owner itemizes with SALT capped at $10,000",
+      "wages": [200000],
+      "owner": {
+        "annualMortgageInterest": 20000,
+        "homeValue": 500000,
+        "annualPropertyBill": 15000
+      },
+      "taxable": [170000],
+      "schedule": [8483],
+      "credits": 300,
+      "state": 8183
+    },
+    {
+      "home": "NC",
+      "name": "single at the $12,750 standard deduction",
+      "wages": [12750],
+      "taxable": [0],
+      "schedule": [0],
+      "credits": 0,
+      "state": 0
+    },
+    {
+      "home": "NC",
+      "name": "single $12 above rounds down",
+      "wages": [12762],
+      "taxable": [12],
+      "schedule": [0],
+      "credits": 0,
+      "state": 0
+    },
+    {
+      "home": "NC",
+      "name": "single $13 above rounds up",
+      "wages": [12763],
+      "taxable": [13],
+      "schedule": [1],
+      "credits": 0,
+      "state": 1
+    },
+    {
+      "home": "NC",
+      "name": "joint $40,000 with a child deducts $3,000",
+      "status": "married-filing-jointly",
+      "wages": [40000, 0],
+      "children": [8],
+      "taxable": [11500],
+      "schedule": [459],
+      "credits": 0,
+      "state": 459
+    },
+    {
+      "home": "NC",
+      "name": "joint $40,001 with a child deducts $2,500",
+      "status": "married-filing-jointly",
+      "wages": [40001, 0],
+      "children": [8],
+      "taxable": [12001],
+      "schedule": [479],
+      "credits": 0,
+      "state": 479
+    },
+    {
+      "home": "NC",
+      "name": "head of household $45,000 deducts $2,500",
+      "status": "head-of-household",
+      "wages": [45000],
+      "children": [8],
+      "taxable": [23375],
+      "schedule": [933],
+      "credits": 0,
+      "state": 933
+    },
+    {
+      "home": "NC",
+      "name": "head of household $45,001 deducts $2,000",
+      "status": "head-of-household",
+      "wages": [45001],
+      "children": [8],
+      "taxable": [23876],
+      "schedule": [953],
+      "credits": 0,
+      "state": 953
+    },
+    {
+      "home": "NC",
+      "name": "owner's interest and property tax capped at $20,000",
+      "wages": [100000],
+      "owner": {
+        "annualMortgageInterest": 25000,
+        "homeValue": 400000,
+        "annualPropertyBill": 5000
+      },
+      "taxable": [80000],
+      "schedule": [3192],
+      "credits": 0,
+      "state": 3192
+    },
+    {
+      "home": "NC",
+      "name": "owner below the cap itemizes $15,000",
+      "wages": [100000],
+      "owner": {
+        "annualMortgageInterest": 12000,
+        "homeValue": 400000,
+        "annualPropertyBill": 3000
+      },
+      "taxable": [85000],
+      "schedule": [3392],
+      "credits": 0,
+      "state": 3392
+    }
+  ]
+}

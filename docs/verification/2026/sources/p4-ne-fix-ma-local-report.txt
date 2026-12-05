@@ -1,0 +1,65 @@
+Title: City of Methuen, Massachusetts
+URL: https://www.methuen.gov/DocumentCenter/View/5817/FY27-Budget-Document
+Fetched: 2026-12-02
+SHA-256 of the original: 2c7158005fc13eebe47b6adf9274e49f6a23f95b4e5471f1b891ff59c6822ce6
+Publication date modified: 2026-05-18
+PDF pages: 52 of 72
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 52 of 72 ---
+
+M A S S A C H U S E T T S M U N I C I P A L A S S O C I A T I O N | An Analysis of Fiscal Pressures on Massachusetts Municipalities — October 20253
+What follows is a fuller exploration of these core findings, including background on municipal finance in
+Massachusetts, and a detailed presentation of the different issues facing rural, urban, and suburban locales.
+T H E M A N Y R E S T R I C T I O N S O N M U N I C I PA L F I N A N C E
+Massachusetts has a strict set of rules for how cities and towns fund fire departments, public schools,
+and other core services. Chief among them is that cities and towns don’t get to set their own strategies
+for raising revenue.
+Local income taxes are prohibited, and local sales taxes are restricted to very limited levies on hotels
+and meals. Motor vehicle excise taxes are a core part of local revenues, but they are subject to minimal
+growth and economic volatility.
+This leaves the property tax as the overwhelming source of revenue for all Massachusetts municipalities.
+And even here there are strict limits put in place by a 1980 ballot question called Proposition 2½.1
+As the name suggests, the cardinal rule is that property tax revenue cannot increase by more than 2.5
+percent from year to year (allowing for adjustments to reflect new and upgraded buildings).
+There is a limited exception, where a city or town can raise property taxes by more than 2.5 percent in a
+Real, inflation-adjusted spending
+on municipal operations grew
+at just 0.6 percent per year —
+far slower than the U.S. average.
+given year to fund vital investments in things like
+new school buildings or to fill short-term budget
+shortfalls. But the relief is temporary and it
+requires a costly and uncertain public referendum.
+A comparison with cities and towns in other
+states highlights this constraint. Between 2010
+and 2022 (the most recent year available), real,
+inflation-adjusted spending on current operations
+in Massachusetts municipalities grew at just 0.6
+percent per year, which is slower than the U.S.
+average for local spending growth. It’s also vastly
+slower than the growth in real spending through
+the state budget, which has risen at roughly 2.8
+percent per year.
+Proposition 2½ was intended to limit local
+spending, but real spending growth of 0.6 percent
+per year suggests the constraints may be too
+restrictive. This austere growth in spending has
+made it extremely difficult for cities and towns to
+attract staff, repair roads, and generally fund the
+essential services their residents demand.
+1. See Appendix for more on this law.
+0%
+1%
+2%
+3%
+MA Cities and Towns US Cities and Towns MA State Budget
+Annual Spending Growth (%)
+0.6%
+1.0%
+2.8%
+U.S. Census Bureau, MassBudget’s Budget Browser, CSPA calculations
+Massachusetts Municipalities Have Been Frugal
+Annual change in total operating spending, 2010-2022
+F I G U R E 1

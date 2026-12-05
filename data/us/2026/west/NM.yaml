@@ -129,19 +129,19 @@ incomeTax:
     status: available
     programs:
       - id: nm-schedule-single
-        program: nm-schedule-single
+        program: nm-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - single
-        evidence: &a3
-          sources:
-            - p4-w-nm-rate-law
-          vintage: "2024"
-          basis: published
-          estimated: false
+        evidence: &nm-return
+          sources: [p4-w-nm-rate-law, p4-w-nm-2025, p624-nm-pit-trt]
+          vintage: "2024 law, 2025 PIT-1 and PIT-TRT"
+          basis: carry-forward
+          estimated: true
+          derivation: Apply the enacted rates and carry forward the 2025 PIT-TRT return method pending the 2026 tables.
         params:
           brackets:
             - fields:
@@ -149,7 +149,12 @@ incomeTax:
                   status: available
                   value: 0
                   unit: USD/year
-                  evidence: *a3
+                  evidence: &a3
+                    sources:
+                      - p4-w-nm-rate-law
+                    vintage: "2024"
+                    basis: published
+                    estimated: false
                 rate:
                   status: available
                   value: 0.015
@@ -216,16 +221,16 @@ incomeTax:
             unit: percent
             evidence: *a3
           calculation: Enacted HB2522024 schedule effective2025 onward, six marginal brackets; HOH shares joint
-            schedule. Use final annual return tax-table rounding where published.
+            schedule. PIT-TRT supplies the resident lookup table and upper-income worksheet.
       - id: nm-schedule-head-of-household
-        program: nm-schedule-head-of-household
+        program: nm-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - head-of-household
-        evidence: *a3
+        evidence: *nm-return
         params:
           brackets:
             - fields:
@@ -305,16 +310,16 @@ incomeTax:
             unit: percent
             evidence: *a4
           calculation: Enacted HB2522024 schedule effective2025 onward, six marginal brackets; HOH shares joint
-            schedule. Use final annual return tax-table rounding where published.
+            schedule. PIT-TRT supplies the resident lookup table and upper-income worksheet.
       - id: nm-schedule-married-filing-jointly
-        program: nm-schedule-married-filing-jointly
+        program: nm-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - married-filing-jointly
-        evidence: *a4
+        evidence: *nm-return
         params:
           brackets:
             - fields:
@@ -394,7 +399,7 @@ incomeTax:
             unit: percent
             evidence: *a5
           calculation: Enacted HB2522024 schedule effective2025 onward, six marginal brackets; HOH shares joint
-            schedule. Use final annual return tax-table rounding where published.
+            schedule. PIT-TRT supplies the resident lookup table and upper-income worksheet.
   credits:
     status: available
     programs:

@@ -1,0 +1,1765 @@
+p4-mw-il-base:
+  label: Additions/Subtractions
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/individuals/credits/additionssubtractions.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-exemption:
+  label: What is the Illinois personal exemption allowance?
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/questionsandanswers/answer.851.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-withholding:
+  label: 2026 IL-700-T Illinois Withholding Tax Tables
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/forms/withholding/currentyear/il-700-t-withholding-guide-tables.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-eitc:
+  label: Pub-132, Illinois Earned Income Tax Credit (EITC) Information for tax year 2025
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/research/publications/pubs/illinois-earned-income-tax-credit-information.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-eitc-2026:
+  label: Schedule IL-E/EITC Instructions
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/content/dam/soi/en/web/tax/taxprofessionals/draft-forms/documents/iit-draft-forms/2026-iit-vendor-forms-and-instructions/2026-sch-il-e-eitc-instr-vendor.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-il-property:
+  label: Pub-108, Illinois Property Tax Credit
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/research/publications/pubs/illinois-property-tax-credit.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-local:
+  label: Illinois Tax Handbook for Legislators, 2026; personal income tax local authority
+  publisher: Illinois General Assembly
+  url: https://cgfa.ilga.gov/commission/lru/TaxHandbook2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-sales:
+  label: Sales and Use Taxes
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/research/taxinformation/sales.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-gas:
+  label: Motor Fuel Tax Rates and Fees
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/research/taxrates/motorfuel.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-eia-2026-1:
+  label: eia-2026-1
+  publisher: U.S. Energy Information Administration
+  url: https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-eia-2026-2:
+  label: eia-2026-2
+  publisher: U.S. Energy Information Administration
+  url: https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ui-2026:
+  label: "1"
+  publisher: U.S. Department of Labor
+  url: https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-leave-inventory:
+  label: Paid Family and Medical Leave in the United States
+  publisher: Congressional Research Service
+  url: https://www.congress.gov/crs_external_products/R/PDF/R44835/R44835.28.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-irs-2025:
+  label: Instructions for Schedule A (Form 1040) (2025)
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040sca
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-acs-b25077-2025:
+  label: ACS 2025 one-year B25077 state rows
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-acs-b25090-2025:
+  label: ACS 2025 one-year B25090 state rows
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-acs-b25082-2025:
+  label: ACS 2025 one-year B25082 state rows
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25082.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-acs-b25064-2025:
+  label: ACS 2025 one-year B25064 state rows
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-acs-housing-2025:
+  label: ACS 2025 one-year housing; four tables
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-fhwa-vm2-2024:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-fhwa-vm4-2024:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-fhwa-drivers-2024:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-sales-2026:
+  label: State and Local Sales Tax Rates, 2026
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/sales-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ui-financing:
+  label: Financing of UI Benefit and Administrative Taxes
+  publisher: U.S. Department of Labor
+  url: https://oui.doleta.gov/unemploy/pdf/financing.html
+  vintage: undated
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-sd-guide:
+  label: July 2026 • South Dakota Department of Revenue
+  publisher: South Dakota Department of Revenue
+  url: https://dor.sd.gov/media/avyep2sr/2026-7_sales-use-tax-guide.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-estimated:
+  label: Kansas 2026 Individual Estimated Tax - K-40ES - Revised 8-26-25
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/k-40es26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-instructions:
+  label: 2025 Individual Income Tax Booklet Rev. 9-26-25
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/ip25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-faq:
+  label: Frequently Asked Questions About Individual Income
+  publisher: Kansas Department of Revenue
+  url: https://ksrevenue.gov/faqs-taxii.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-exemption:
+  label: Notice 25-07 Changes to Individual Income Tax Personal Exemptions
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/taxnotices/notice25-07.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-cpi:
+  label: BLS Consumer Expenditures 2025, CPI technical note
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cesan_10292026.htm
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-sales:
+  label: Sales (Retailers)
+  publisher: Kansas Department of Revenue
+  url: https://ksrevenue.gov/bustaxtypessales.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ks-faq:
+  label: Frequently Asked Questions About Individual Income
+  publisher: Kansas Department of Revenue
+  url: https://ksrevenue.gov/faqs-taxii.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-il-education:
+  label: Pub-112, Education Expense Credit General Rules and Requirements for Schools, Home Schools, Parents,
+    and Guardians
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/research/publications/pubs/education-expense-credit-general-rules.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-il-volunteer:
+  label: Volunteer Emergency Worker Credit
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/individuals/credits/volunteer-emergency-worker-credit.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ks-care:
+  label: Notice 24-09 Child and Dependent Care Expense Credit
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/taxnotices/notice24-09.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ks-adoption:
+  label: Notice 24-20 Adoption Credit
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/taxnotices/notice24-20.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ks-2026-presentation:
+  label: Kansas Tax Update
+  publisher: Kansas Department of Revenue
+  url: https://www.kscpa.org/kscpa-76th-annual-tax-conference-videocast?download_file=eyJpZCI6IjEwMzE4NiJ9
+  vintage: 2026; 2025
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ks-refunds:
+  label: 2025 Homestead or Property Tax Refund for Homeowners Instruction Booklet Rev. 9-26-25
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/k-40hbook25.pdf
+  vintage: 2026; 2025
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-sd-relief:
+  label: Tax Refund Program Open to Senior Citizens and Citizens with Disabilities
+  publisher: South Dakota Department of Revenue
+  url: https://dor.sd.gov/newsroom/tax-refund-program-open-to-senior-citizens-and-citizens-with-disabilities/
+  vintage: 2025; 2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-instructions:
+  label: 2025 IL-1040 Form Instructions
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/forms/incometax/currentyear/individual/il-1040-instr.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-il-credits:
+  label: Credits - Illinois Individual Income Taxes
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/individuals/credits.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-mw-il-child-credit:
+  label: "Illinois Child Tax Credit: nondependent qualifying children"
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/individuals/credits/childtaxcredit.html
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p6c-mw-child-birth:
+  label: IRS Publication 501, qualifying-child residence in the birth year
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-pdf/p501.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-ks-food-credit-sunset:
+  label: Kansas DOR Notice 25-08, Food Sales Tax Credit Sunset
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/taxnotices/notice25-08.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-sd-property-2027:
+  label: South Dakota DOR 2026 property tax reduction programs
+  publisher: South Dakota Department of Revenue
+  url: https://dor.sd.gov/media/pzopolsk/2026-pt-tax-reduction-programs.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p4-mw-il-schedule-2026:
+  label: Draft 2026 IL-1040 instructions, whole-dollar return rounding
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/content/dam/soi/en/web/tax/taxprofessionals/draft-forms/documents/iit-draft-forms/2026-iit-vendor-forms-and-instructions/2026-il-1040-instr-vendor.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p596-ks-svr-form:
+  label: Kansas DOR 2025 K-40SVR and instructions
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/k-40svr25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p596-sd-sb21:
+  label: South Dakota 2026 Session Laws chapter 37 (SB 21)
+  publisher: South Dakota Legislature
+  url: https://mylrc.sdlegislature.gov/api/Documents/SessionLaw/305067.pdf?Year=2026
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p596-sdcl-10-45a:
+  label: South Dakota Codified Laws chapter 10-45A
+  publisher: South Dakota Legislature
+  url: https://sdlegislature.gov/api/Statutes/10-45A.html?all=true
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+
+p4-mw-county-2025:
+  label: county-2025
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-alternate:
+  label: Iowa Alternate Tax Worksheet (41145)
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4386/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-block-sums:
+  label: ia-block-sums
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Iowa/ia2020.pl.zip
+  vintage: "2020"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-book:
+  label: 2025 Expanded Instructions
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4435/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-ccd:
+  label: ia-ccd
+  publisher: National Center for Education Statistics
+  url: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2425_w_1a_073025.zip
+  vintage: 2024-25
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-census-layout:
+  label: 2020 Census State Redistricting Data (Public Law 94-171) Summary File
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/complete-tech-docs/summary-file/2020Census_PL94_171Redistricting_StatesTechDoc_English.pdf
+  vintage: "2021"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-credit-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-local:
+  label: Iowa Surtax Rates, 41-027
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4382/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-local-columns:
+  label: ia-local-columns
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4382/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-local-instructions:
+  label: "Line 19: School District Surtax / Emergency Medical Services Tax"
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/school-district-surtaxemergency
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-mergers:
+  label: IowaSchoolDistricts2023_2024 (FeatureServer)
+  publisher: Iowa Department of Education
+  url: https://services.arcgis.com/vPD5PVLI6sfkZ5E4/ArcGIS/rest/services/IowaSchoolDistricts2023_2024/FeatureServer
+  vintage: 2023-24
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-rate:
+  label: IDR Announces 2026 Individual Income Tax and Interest Rates
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-reduction:
+  label: Iowa Income Tax Reduction Worksheet, 41146
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/4387/download?inline=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-sales:
+  label: Sales & Use Tax Guide
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/sales-use-tax-guide
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ia-withholding:
+  label: "1"
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/53/download?inline=
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-irs-2026-deductions:
+  label: Instructions for Form 1040-C (01/2026)
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040c
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-place-2025:
+  label: place-2025
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-adoption-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12A
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12A.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-boundary-crosswalk:
+  label: Iowa DOE 2026-2027 Orient-Macksburg successor crosswalk
+  publisher: Iowa Department of Education; U.S. Census Bureau
+  url: https://services.arcgis.com/vPD5PVLI6sfkZ5E4/ArcGIS/rest/services/IowaSchoolDistricts2026_2027/FeatureServer/0/query?f=json&where=1%3D1&geometry=-94.7%2C40.95%2C-94.1%2C41.5&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SchoolDistName%2CDOM_ID%2CUNIFIED&outSR=4326&returnGeometry=true&geometryPrecision=7
+  vintage: 2026-27; 2020
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-care-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12C
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12C.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-certified-schools:
+  label: FY 2027 certified Aid and Levy, Tax Certification, and Program Summary
+  publisher: Iowa Department of Management
+  url: https://drive.google.com/uc?id=1aFioW964sv0Cqub75nFYFCpCprpO4XDZ&export=download
+  vintage: 2026; FY2027
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-deferred-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.12
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.12.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-health-law:
+  label: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.7
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.7.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ia-school-law:
+  label: 1 FINANCING SCHOOL PROGRAMS, §257.21
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/257.21.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+
+p4-mw-in-book:
+  label: IT-40 Full Year Resident Individual Income Tax Booklet
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=16915
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-county-january:
+  label: State Budget Agency - 2026 Certified Local Income Tax Report
+  publisher: Indiana State Budget Agency
+  url: https://www.in.gov/dlgf/files/2026-reports/251125-STATE-BUDGET-AGENCY-2026-Certified-Local-Income-Tax-Report.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-deductions:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/i-am-a/individual/deductions/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-gas:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-gas-license:
+  label: Rates for the Gasoline License Tax and Special Fuel License Tax
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/dn43.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-gas-notice:
+  label: Suspension of the Gasoline Use Tax Effective from April 8, 2026, through December 4, 2026, and
+    Suspension of the Gasoline Excise Tax from May 6, 2026, through December 4, 2026
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/reference/dn45.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-sales:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/i-am-a/business-corp/sales-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-withholding:
+  label: How to Compute Withholding for State and County Income Tax
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/dn01.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-in-529:
+  label: Indiana 529 Savings Plan Credit
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/reference/ib98.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-in-adoption:
+  label: Income Tax Credit for Eligible Adoptions
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/ib111.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-in-credits:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/i-am-a/individual/tax-credits/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+
+p4-mw-nd-book:
+  label: Individual Income Tax Return and Booklet 2025
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-estimated:
+  label: Form ND-1ES 20265
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/software-developer/individual-income-forms/28709-form-nd-1es-2026%20final.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-income:
+  label: Income Tax
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/income-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-local:
+  label: Local Taxes by Location Guideline
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/local-taxes-by-location.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-sales:
+  label: Sales and Use Tax
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sales-and-use-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-nd-credit-law:
+  label: North Dakota Century Code t57c38
+  publisher: North Dakota Legislature
+  url: https://ndlegis.gov/cencode/t57c38.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-nd-personal-law:
+  label: North Dakota Century Code t57c38
+  publisher: North Dakota Legislature
+  url: https://ndlegis.gov/cencode/t57c38.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+
+p414-ia-retirement:
+  label: Retirement Income Tax Guidance
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/retirement-income-tax-guidance
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-ia-schedule1:
+  label: IA 1040 Schedule 1
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/ia-1040-schedule-1
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-in-2026-return:
+  label: 2026 Indiana IT-40 resident instructions
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17336
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-in-ct40:
+  label: 2026 Indiana CT-40 county tax schedule
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17279
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-in-sc40:
+  label: 2026 Indiana SC-40 refundable elderly credit
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17308
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-nd-homestead:
+  label: Property Tax Credits for North Dakota Homeowners and Renters
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/guidelines/homestead-veterans-renters/credits-for-nd-homeowners-renters-guideline.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-nd-primary-residence:
+  label: Primary Residence Credit
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/prc
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+
+p600-ia-taxable-income:
+  label: Iowa IA 1040 line 4 taxable income
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/iowa-taxable-income
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-in-gas-resumption:
+  label: Indiana DOR gasoline tax resumption December 5, 2026
+  publisher: Indiana Department of Revenue
+  url: https://secure.in.gov/dor/i-am-a/business-corp/gasoline-use-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-in-return-rounding:
+  label: 2026 Indiana IT-40 return rounding
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17336
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-nd-resident-table:
+  label: 2025 North Dakota ND-1 resident table and tax rate schedules
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-nd-return-rounding:
+  label: North Dakota ND-1 tax return specifications
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/software-developer/2025-2d-barcode-specifications.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+
+p600-r2-in-able:
+  label: 2026 Indiana Schedule IN-ABLE, ABLE 529A Savings Plan Credit
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17325
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-in-cc40:
+  label: 2026 Indiana Schedule CC-40, College Credit
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17277
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-in-college-credit-bulletin:
+  label: Indiana DOR Information Bulletin 14, Income Tax Credit for Donations to Colleges
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/reference/ib14.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-in-resident-exemptions-credits:
+  label: 2026 Indiana IT-40 resident instructions, exemptions and credits
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17336
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-nd-school-contribution:
+  label: North Dakota Nonprofit Private School Contribution Credit
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/nonprofit-private-school-contribution-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p4-mw-mi-withholding:
+  label: Michigan Treasury 2026 income withholding parameters
+  publisher: Michigan Department of Treasury
+  url: https://www.michigan.gov/taxes/business-taxes/withholding/calendar-year-tax-information
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-usda:
+  label: Michigan State Income Tax Withholding
+  publisher: USDA National Finance Center
+  url: https://help.nfc.usda.gov/bulletins/2026/1781704387.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-guide:
+  label: TAXPAYER’S GUIDETAXPAYER’S GUIDE
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/publications/TaxpayerGuide.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-homestead-law:
+  label: Michigan Legislature
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-520
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-homestead-formula:
+  label: Michigan Legislature
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-522
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-resource-law:
+  label: Michigan Legislature
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-508
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-resource-definition:
+  label: Michigan Legislature
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-510
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-value:
+  label: Property Notice Information
+  publisher: City of Grand Rapids
+  url: https://www.grandrapidsmi.gov/departments/assessor/real-property-tax/property-notice-information/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-fuel-law:
+  label: Michigan Legislature
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-207-1008
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-city-comparison:
+  label: Other Michigan Cities with Income Tax
+  publisher: City of Grand Rapids
+  url: https://www.grandrapidsmi.gov/departments/fiscal-services/income-tax/other-michigan-cities-with-income-tax/
+  vintage: current
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-city-saginaw:
+  label: "MAIL TO:"
+  publisher: City of Saginaw
+  url: https://www.saginaw-mi.com/DocumentCenter/View/4689/SagIns1040---2025?bidId=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-city-battle-creek:
+  label: TAX RATES AND
+  publisher: City of Battle Creek
+  url: https://www.battlecreekmi.gov/DocumentCenter/View/18605/2025-Battle-Creek-1040-Part-2-Attachments-PDF
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-city-ionia:
+  label: 2011 Tax Book.pmd
+  publisher: City of Ionia
+  url: https://ci.ionia.mi.us/DocumentCenter/View/2311/Employer-Withholding-Tax-Forms-and-Instructions-2026-PDF
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-city-east-lansing:
+  label: Income Tax
+  publisher: City of East Lansing
+  url: https://www.cityofeastlansing.com/1812/Income-Tax
+  vintage: current
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mi-sales:
+  label: Revenue Administrative Bulletin 2026-11
+  publisher: Michigan Department of Treasury
+  url: https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-11
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-estimated:
+  label: MO-1040ES - 2026 Declaration of Estimated Tax for Individuals
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/forms/MO-1040ES_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-withholding:
+  label: "12"
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/forms/Withholding%20Formula_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-book:
+  label: Form MO-1040 Book - Individual Income Tax Long Form and Instructions
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-local:
+  label: Individual Income Tax FAQs
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/faq/taxation/individual/general.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-eitc:
+  label: Missouri Working Family Tax Credit FAQs (Section 143.177 RSMo.)
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/faq/taxation/individual/missouri-working-family-tax-credit.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-sales:
+  label: Sales/Use Tax
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/taxation/business/tax-types/sales-use/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-kc:
+  label: Kansas City official earnings-tax explanation
+  publisher: City of Kansas City
+  url: https://www.kcmo.gov/city-hall/departments/finance/earnings-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mo-stl:
+  label: Earnings Tax Department
+  publisher: City of St. Louis
+  url: https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-working:
+  label: Missouri Working Family Tax Credit FAQs (Section 143.177 RSMo.)
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/faq/taxation/individual/missouri-working-family-tax-credit.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-deferred:
+  label: Miscellaneous Tax Credits
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-property-law:
+  label: Missouri Revisor of Statutes - Revised Statutes of Missouri, RSMo Section 135.030
+  publisher: Missouri Department of Revenue
+  url: https://www.revisor.mo.gov/main/OneSection.aspx?section=135.030
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-changes:
+  label: 2025 Tax Legislative Changes
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/documents/2025-Tax-Legislative-Changes.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-shared-care:
+  label: Shared Care Tax Credit (SCT)
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/sct.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-disabled-access:
+  label: Residential Dwelling Accessibility (DAT) Tax Credit
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/dat.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-surviving-spouse:
+  label: Public Safety Officer Surviving Spouse (SSC) (Section 135.090 )
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/ssc.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-adoption:
+  label: Refundable Adoption Tax Credit ( RAC) (Section 135.325 - Section 135.339 )
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/rac.html
+  vintage: 2025; 2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mo-food:
+  label: Food Pantry Tax Credit (FPT) (Section 135.647 )
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/tax-credits/fpt.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-schedule:
+  label: 2026 Nebraska Tax Calculation Schedule for Individual Income Tax
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/2026_tax_calculation_schedule.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-estimated:
+  label: 8-014-2025 Rev. 11-2025
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_1040N-ES.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-return:
+  label: Form 1040N - 2026 Nebraska Individual Income Tax Return
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-book:
+  label: 8-307-2025
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-credit-law:
+  label: NEBRASKA LEGISLATURE
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://www.nebraskalegislature.gov/laws/statutes.php?statute=77-2715.07
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-liability-cap:
+  label: NEBRASKA LEGISLATURE
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://www.nebraskalegislature.gov/laws/statutes.php?statute=77-2715
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-sales:
+  label: Nebraska Sales and Use Tax
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/businesses/sales-and-use-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-ptc:
+  label: Form PTC - Nebraska Property Tax Credit
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_ptc.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-gas:
+  label: Fuel Tax Rates
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/motor-fuels/fuel-tax-rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-tax-expenditures:
+  label: 2026 Tax Expenditure Report
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/research/tax-expenditure/2026_Tax_Expenditure_Report.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ne-deferred:
+  label: 2026 Tax Expenditure Report
+  publisher: Nebraska Department of Revenue
+  url: https://nebraskalegislature.gov/FloorDocs/109/PDF/Agencies/Revenue__Department_of/151_20261015-064317.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ne-care:
+  label: Child Care Refundable Tax Credit
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/tax-credits/child-care-tax-credit-act/child-care-refundable-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ne-caregiver:
+  label: "Tax Year of Application:"
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/taxcredits/f_3165.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ne-provider:
+  label: School Readiness Tax Credit for Childcare and Education Provider (Nonrefundable Tax Credit)
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/school-readiness-tax-credit-childcare-and-education-provider-nonrefundable-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ne-school-law:
+  label: p4-mw-r1-ne-school-law
+  publisher: Nebraska Legislature
+  url: https://nebraskalegislature.gov/laws/display_html.php?begin_section=77-3601&end_section=77-3607
+  vintage: 2025; 2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ne-staff:
+  label: School Readiness Tax Credit for Staff Member
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/school-readiness-tax-credit-staff-member
+  vintage: 2025; 2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-bls-aug2025:
+  label: BLS CPI-U August 2025 all-items annual indexing inputs
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cpi_09112025.htm
+  vintage: 2025; 2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ne-adoption:
+  label: NEBRASKA LEGISLATURE
+  publisher: Nebraska Legislature
+  url: https://nebraskalegislature.gov/laws/statutes.php?statute=77-3172
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ne-volunteer:
+  label: Volunteer Emergency Responders Incentive Act General Information
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/incentives/volunteer-emergency-responders-incentive-act-general-information
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-ne-care-donations:
+  label: Child Care Nonrefundable Tax Credit
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/tax-credits/child-care-tax-credit-act/child-care-nonrefundable-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p414-mi-return-rounding:
+  label: "Michigan MI-1040 whole-dollar instructions and homestead worksheet"
+  publisher: Michigan Department of Treasury
+  url: https://michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040-Book.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-mi-detroit:
+  label: "2026 Detroit resident withholding guide"
+  publisher: Michigan Department of Treasury
+  url: https://www.michigan.gov/-/media/Project/Websites/taxes/Forms/City-Withholding/TY2026/5469_ty2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-mi-tips-overtime:
+  label: "Michigan Treasury September 2026 notice on qualified tips and overtime"
+  publisher: Michigan Department of Treasury
+  url: https://www.michigan.gov/treasury/-/media/Project/Websites/treasury/Newsletters/Treasury-Update-Newsletter_Sept2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-mo-ptc-eligibility:
+  label: "Missouri RSMo 135.010 property tax credit eligibility and household income"
+  publisher: Missouri Revisor of Statutes
+  url: https://revisor.mo.gov/main/OneSection.aspx?section=135.010
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-mo-ptc-qualified-tax:
+  label: "Missouri RSMo 135.025 property tax and rent caps"
+  publisher: Missouri Revisor of Statutes
+  url: https://revisor.mo.gov/main/OneSection.aspx?section=135.025
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-ne-paper-table:
+  label: "2026 Nebraska paper resident tax table"
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/2026_tax_tables.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-ne-2441n:
+  label: "2026 Nebraska Form 2441N child and dependent care"
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_2441n.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-mi-federal-salt:
+  label: IRS Schedule A refunds and rebates of real estate taxes
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040sca
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p607-mi-battle-creek-whole-dollars:
+  label: Battle Creek BC-1040 whole-dollar instructions
+  publisher: City of Battle Creek Income Tax Department
+  url: https://www.battlecreekmi.gov/DocumentCenter/View/11268/20221-Battle-Creek-1040-Booklet-Fillable-PDF
+  vintage: "2022"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mi-benton-harbor-return:
+  label: 2025 Benton Harbor CF-1040 resident return
+  publisher: City of Benton Harbor Income Tax Department
+  url: https://www.bhcity.us/files/documents/2025CF-1040Resident1747104449011426AM.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mi-detroit-return:
+  label: 2025 Detroit resident return and whole-dollar instructions
+  publisher: Michigan Department of Treasury
+  url: https://www.michigan.gov/-/media/Project/Websites/taxes/Forms/City-IIT/TY2025/5313_City-Book.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mi-springfield-return:
+  label: Springfield SF-1040 resident return and whole-dollar instruction
+  publisher: City of Springfield Income Tax Department
+  url: https://cms8.revize.com/revize/springfieldmi/2022%20Tax%20Booklet%20Fillable.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mi-heating-law:
+  label: MCL 206.527a home heating credit
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/documents/mcl/pdf/mcl-206-527a.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mi-special-exemption:
+  label: MCL 206.30 Michigan special personal exemptions
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/documents/mcl/pdf/mcl-206-30.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-hhs-poverty:
+  label: 2026 HHS poverty guidelines
+  publisher: U.S. Department of Health and Human Services
+  url: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mo-accessibility-law:
+  label: RSMo 135.562 residential dwelling accessibility tax credit
+  publisher: Missouri Revisor of Statutes
+  url: https://www.revisor.mo.gov/main/OneSection.aspx?section=135.562
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mo-adoption-rule:
+  label: 12 CSR 10-2.740 adoption tax credit
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/resources/official-final-rules/documents/12_CSR_10-2_740_Adoption_Tax_Credit.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-ne-readiness:
+  label: 2026 Nebraska School Readiness Tax Credit classification table
+  publisher: Nebraska Department of Education
+  url: https://stepuptoquality.ne.gov/tax-credits/
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-bls-household-energy:
+  label: Household energy CPI-U (U.S. city average, not seasonally adjusted)
+  publisher: U.S. Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SAH21?startyear=2024&endyear=2026
+  vintage: "2024–2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-bls-all-items:
+  label: All-items CPI-U (U.S. city average, not seasonally adjusted)
+  publisher: U.S. Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2024&endyear=2026
+  vintage: "2024–2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-bls-all-items-base:
+  label: All-items CPI-U, Michigan 1998–99 fiscal-year base
+  publisher: U.S. Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1998&endyear=1999
+  vintage: "1998–1999"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p4-mw-wi-instructions:
+  label: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-estimated:
+  label: 2026 D-101a Form 1-ES Instructions - Estimated Income Tax for Individuals, Estates, and Trusts
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-ES-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-local:
+  label: "Wisconsin Legislature: 66.0611"
+  publisher: Wisconsin Legislature
+  url: https://docs.legis.wisconsin.gov/statutes/statutes/66/vi/0611
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-form:
+  label: 2026 I-010 Form 1-Wisconsin income tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-homestead:
+  label: 2026 I-016 Schedule H, Wisconsin homestead credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-homestead-instructions:
+  label: 2026 I-016a Schedule H & H-EZ Instructions - Wisconsin Homestead Credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-mw-mn-inflation:
+  label: Inflation Adjusted Amounts for 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-schedule:
+  label: Minnesota income tax brackets, standard deduction and dependent exemption amounts for tax year 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/mndor-pp/21641?type=html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-local:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/477A.016
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-credit-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/290.0661
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-working-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/290.0671
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-rent-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/290.0693
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-sales:
+  label: Taxes and Rates
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/so/node/9576
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-book:
+  label: 2026 Minnesota Individual Income Tax Return (M1) Instructions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-family:
+  label: 2026 M1CWFC, Minnesota Child and Working Family Credits
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-marriage:
+  label: 2026 M1MA, Marriage Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1ma-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-marriage-algorithm:
+  label: Computation of the Marriage Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/marriage-credit-computation-steps-ty2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-rent:
+  label: 2026 M1RENT, Renter's Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1rent-26-grid.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-rent-algorithm:
+  label: Renter Schedule for Property Tax Refunds (algorithms)
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/renter-schedule-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-rent-instructions:
+  label: 2026 Minnesota Individual Income Tax Return (M1) Instructions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-amt:
+  label: 2026 M1MT, Alternative Minimum Tax
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1mt-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-itemized:
+  label: 2026 M1SA, Minnesota Itemized Deductions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-children:
+  label: 2026 M1DQC, Dependents and Qualifying Children
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1dqc-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-modifications:
+  label: 2026 M1M, Income Additions and Subtractions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1m-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-leave:
+  label: Minnesota Paid Leave Small Employer Premium Rate Designation
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://mn.gov/deed/assets/paid-leave-small-employer-premium-rate-designation-acc_tcm1045-716947.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-leave-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/268B.01
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-payroll-wages:
+  label: Reportable wages and exclusions
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://mn.gov/uimn/employers/publications/emp-hbook/reportable-wages.jsp
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-local-inventory:
+  label: Minnesota’s State & Local Tax System
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2025-07/shares-state-and-local-taxes-march-2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-fuel-updates:
+  label: What's New for Petroleum Tax
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/whats-new-petroleum-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-income-comparison-2026:
+  label: State Individual Income Tax Rates and Brackets, 2026
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-wi-health:
+  label: Individual Income Tax - Medical Care Insurance Subtraction
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/Pages/FAQS/pcs-medins.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mn-itemized:
+  label: 2026 M1SA, Minnesota Itemized Deductions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-mn-children:
+  label: 2026 M1DQC, Dependents and Qualifying Children
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1dqc-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-mn-renter-instructions:
+  label: 2026 Minnesota Individual Income Tax Return (M1) Instructions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-wi-care:
+  label: 2026 I-244 Schedule WI-2441 - Additional Child and Dependent Care Credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441f.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-wi-care-instructions:
+  label: 2026 I-1244 2026 Schedule WI-2441 Instructions - Additional Child and Dependent Care Credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-wi-more-credits:
+  label: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-wi-final-credits:
+  label: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mn-care2026:
+  label: 2025 M1CD, Child and Dependent Care Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cd-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-mn-deferred:
+  label: State of Minnesota Tax Expenditure Budget
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/2026-tax-expenditure-budget.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mn-education:
+  label: 2026 M1ED, K-12 Education Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1ed-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-mn-masters:
+  label: 2026 Schedule M1CMD, Credit for Attaining Master's Degree in Teacher's Licensure Field
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cmd-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-mn-529:
+  label: 2026 Schedule M1529, Education Savings Account Contribution Credit or Subtraction
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1529-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-wi-historic:
+  label: 2026 Wisconsin Instructions for Schedule HR
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleHR-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p414-mn-m1pr-instructions:
+  label: 2026 Form M1PR instructions, property taxes payable in 2027
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1pr-inst-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: draft
+p414-mn-m1pr-payable-2026:
+  label: 2025 Form M1PR instructions, property taxes payable in 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-06/m1pr-inst-25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p414-mn-paid-leave-federal:
+  label: Revenue Ruling 2025-4, employee paid-leave contributions
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/irb/2025-07_IRB
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p4-mw-r1-wi-refund-credits:
+  label: 2026 Form 1 instructions, refundable-credit lines
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-mw-wi-irc2026:
+  label: Fall 2026 Wisconsin Tax Update, slides 8, 9 and 35
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/Documents/2026-Fall-Tax-Update-Practitioners.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+wi-limited-workbook:
+  label: 2017 Form 1 instructions, p. 31, worksheet for limited itemized deductions
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2017through2019/2017-Form1-Inst.pdf
+  vintage: "2017"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+wi-pease-index:
+  label: 2026 Schedule A instructions, p. 3, federal Pease thresholds
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-sch-a-instructions-early-release.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: draft
+wi-rent-certificate:
+  label: 2026 rent certificate, line 4a and line 8
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-RentCertificate.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p414-mn-m1pr-special:
+  label: 2025 M1PR-SR special refund for property taxes payable in 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-03/m1prsr-25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p4-mw-oh-book:
+  label: "Instructions for Filing Original and Amended:"
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/it1040-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-credit-law:
+  label: Section 5747.022 | Tax credits for exemptions.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.022
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-draft:
+  label: Tax Year 2026
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-oh-eitc:
+  label: Section 5747.71 | Earned income tax credit.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.71
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-exemption-law:
+  label: Section 5747.025 | Personal exemptions.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.025
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-gas-holiday:
+  label: "Ohio Motor Fuel Tax Holiday: Information for Consumers & Businesses"
+  publisher: Ohio Department of Taxation
+  url: https://tax.ohio.gov/business/motor-fuel-tax/motor-fuel-tax-holiday
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-gas-release:
+  label: Ohio Department of Taxation Issues Guidance for 90-Day Motor Fuel Tax Holiday in Ohio
+  publisher: Ohio Department of Taxation
+  url: https://content.govdelivery.com/accounts/OHTAX/bulletins/42d9a3d
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-joint-credit:
+  label: Section 5747.05 | Tax credits.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.05
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-law:
+  label: Section 5747.02 | Tax rates.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.02/9-30-2025
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-sales:
+  label: Section 5739.02 | Levy of sales tax - purpose - rate - exemptions.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5739.02
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-oh-credit-tables:
+  label: Tax Year 2026
+  publisher: Ohio Department of Taxation
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-oh-credits:
+  label: Tax Year 2026
+  publisher: Ohio Department of Taxation
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p414-oh-retirement-law:
+  label: "Section 5747.055 | Tax credit for retirement income."
+  publisher: Ohio Laws
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.055
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p414-oh-sdit-law:
+  label: "Section 5748.01 | School district income tax definitions."
+  publisher: Ohio Laws
+  url: https://codes.ohio.gov/ohio-revised-code/section-5748.01
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p414-oh-return-method:
+  label: "Ohio 2026 draft IT 1040 and SD 100 return methods"
+  publisher: Ohio Department of Taxation
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: draft
+p414-oh-hb96-exemptions:
+  label: Ohio H.B. 96 as enacted, personal exemption indexing freeze
+  publisher: Ohio Legislative Service Commission
+  url: https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-tax-comparison-document-as-enacted-136th-general-assembly.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p414-oh-sdit-rates:
+  label: Ohio Finder 2026 school district income tax rates
+  publisher: Ohio Department of Taxation
+  url: https://thefinder.tax.ohio.gov/api/file-downloads/content?target=SD%2FOHSDRateTable.csv
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final

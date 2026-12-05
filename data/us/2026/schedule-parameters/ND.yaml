@@ -1,0 +1,27 @@
+# Project the final 2025 resident layout using the published 2026 ND-1ES brackets.
+nd-schedule-single:
+  tax-table-ceiling: &ceiling
+    status: available
+    value: 100000
+    unit: USD/year
+    evidence: &residentTable
+      sources: [p600-nd-resident-table, p4-mw-nd-estimated]
+      vintage: "2025; 2026"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry the 2025 resident table's exclusive cutoff and $50 bands. Apply the 2026 brackets to the
+        midpoint and round to whole dollars. At and above the cutoff, round tax on actual taxable income.
+  table-band-width: &width
+    status: available
+    value: 50
+    unit: USD/year
+    evidence: *residentTable
+nd-schedule-head-of-household:
+  tax-table-ceiling: *ceiling
+  table-band-width: *width
+nd-schedule-married-filing-jointly:
+  tax-table-ceiling: *ceiling
+  table-band-width: *width
+nd-schedule-married-filing-separately:
+  tax-table-ceiling: *ceiling
+  table-band-width: *width

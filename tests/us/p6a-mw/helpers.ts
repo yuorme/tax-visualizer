@@ -61,7 +61,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
     employment: "ordinary-covered-private-sector",
     tenure: c.renter ? "renter" : "owner",
     household: {
-      annualMortgageInterest: c.mortgage ?? 0,
+      ...(!c.renter && { annualMortgageInterest: c.mortgage ?? 0 }),
       annualCharitableGifts: c.gifts ?? 0,
       annualUnreimbursedMedical: c.medical ?? 0,
     },

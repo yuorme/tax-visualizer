@@ -1,0 +1,71 @@
+Title: West Virginia Code
+URL: https://code.wvlegislature.gov/11-21-4J/
+Fetched: 2026-12-02
+SHA-256 of the original: 4e1d089486f86aebc10ed637bf5314269155d4f0b05dabd36b3cbbf00a318ba5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+### CHAPTER 11. TAXATION.
+
+Article 20
+All Articles
+Article 21A
+ARTICLE 21. PERSONAL INCOME TAX.
+
+#### §11-21-4j. Rate of tax — Taxable years beginning on and after January 1, 2026.
+
+(a) Rate of tax on individuals (except married individuals filing separate returns), individuals filing joint returns, heads of households, and estates and trusts. — For taxable years beginning on and after January 1, 2026, the tax imposed by §11-21-3 of this code on the West Virginia taxable income of every individual (except married individuals filing separate returns); every individual who is a head of a household in the determination of his or her federal income tax for the taxable year; every husband and wife who file a joint return under this article; every individual who is entitled to file his or her federal income tax return for the taxable year as a surviving spouse; and every estate and trust (except non-grantor trusts administered by licensed private trust companies created pursuant to the provisions of §31I-1-1 et seq. of this code) shall be determined in accordance with the following table:
+
+If the West Virginia taxable
+
+income is: The tax is:
+
+Not over $10,000 2.11% of the taxable income
+
+Over $10,000 but not over $25,000 $211 plus 2.81% of excess over $10,000
+
+Over $25,000 but not over $40,000 $632.50 plus 3.16% of excess over $25,000
+
+Over $40,000 but not over $60,000 $1,106.50 plus 4.22% of excess over $40,000
+
+Over $60,000 $1,950.50 plus 4.58% of excess over $60,000
+
+(b) Rate of tax on married individuals filing separate returns. — For taxable years beginning on and after January 1, 2026, in the case of husband and wife filing separate returns under this article for the taxable year, the tax imposed by §11-21-3 of this code on the West Virginia taxable income of each spouse shall be determined in accordance with the following table:
+
+If the West Virginia taxable
+
+income is: The tax is:
+
+Not over $5,000 2.11% of the taxable income
+
+Over $5,000 but not over $12,500 $105.50 plus 2.81% of excess over $5,000
+
+Over $12,500 but not over $20,000 $316.25 plus 3.16% of excess over $12,500
+
+Over $20,000 but not over $30,000 $553.25 plus 4.22% of excess over $20,000
+
+Over $30,000 $975.25 plus 4.58% of excess over $30,000
+
+(c) Rate of tax on non-grantor trusts administered by licensed private trust companies. – In the case of non-grantor trusts administered by licensed private trust companies created pursuant to §31I-1-1 et seq. of this code, there is no tax imposed by §11-21-3 of this code.
+
+(d) Effect of rates on nonresident composite and withholding obligations. — Notwithstanding any provision of this article to the contrary, for taxable years beginning on and after the date specified in subsection (e) of this section, whenever the words "six and one-half percent" appear in §11-21-51a, §11-21-71a, §11-21-71b, or §11-21-77 of this code, with relation to a tax return of, or the tax rate imposed on income of individuals, individuals filing joint returns, heads of households, and estates and trusts (except non-grantor trusts administered by licensed private trust companies created pursuant to the provisions of §31I-1-1 et seq. of this code), the stated percentage shall be changed to 4.58 percent.
+
+(e) Applicability of this section. — The provisions of this section shall be applicable in determining the rates of tax imposed by this article and shall apply for all taxable years beginning on and after January 1, 2026, and shall be in lieu of the rates of tax specified in §11-21-4i of this code.
+
+Previous§11-21-4i. Rate of tax — Taxable years beginning on and after January 1, 2025.
+§11-21-4j. Rate of tax — Taxable years beginning on and after January 1, 2026.
+Next§11-21-5. Optional tax for certain resident individuals.
+
+### Loading Articles
+
+0.0052480697631836
+
+## Bill History For §11-21-4J
+
+2026 Regular Session
+SB392
+
+## Signed Bills For §11-21-4J
+
+2026 Regular Session
+Enrolled Committee Substitute for Senate Bill 392
