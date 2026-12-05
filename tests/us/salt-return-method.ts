@@ -19,7 +19,7 @@ export function amount(parameter: Parameter | undefined): number {
   return parameter.value;
 }
 
-function rate(parameter: Parameter | undefined): number {
+export function rate(parameter: Parameter | undefined): number {
   assert.ok(parameter && typeof parameter === "object" && "unit" in parameter);
   return amount(parameter) / (parameter.unit === "percent" ? 100 : 1);
 }
@@ -60,11 +60,12 @@ function printedTable(parameter: Parameter | undefined, income: number, column: 
 }
 
 /**
- * Price the primary resident tax schedule independently of the engine. The test supplies the state tax
- * base and applies credits separately. These branches describe the methods for the single wage-earner
- * probes. A new primary program needs a published-method calculation before the probe can pass.
+ * Price the resident schedule and applicable adjuncts for the wage-owner probes from their worksheets.
  */
-export function residentScheduleTax(data: JurisdictionData, base: StateTaxBase): number {
+export function residentScheduleTax(
+  data: JurisdictionData,
+  base: Pick<StateTaxBase, "taxableIncome" | "filingStatus" | "adjustedGrossIncome" | "returnLines">,
+): number {
   const set = data.incomeTax.schedule;
   assert.equal(set.status, "available");
   const income = base.taxableIncome;
@@ -145,10 +146,19 @@ export function residentScheduleTax(data: JurisdictionData, base: StateTaxBase):
         const agi = base.returnLines.federalAdjustedGrossIncome;
         const usesMinimum = agi > amount(p["minimum-tax-agi-over"]);
         const taxable = !usesMinimum && income < amount(p["table-below"]) ? midpoint(income, p["table-bin"]) : income;
-        return [Math.round(brackets(p.brackets, taxable))];
+        const tableTax = Math.round(brackets(p.brackets, taxable));
+        return [usesMinimum ? Math.max(tableTax, Math.round(agi * rate(p["minimum-rate"]))) : tableTax];
       }
-      case "ma-wage-schedule":
-        return [Math.round(income * rate(p["wage-rate"]))];
+      case "ma-wage-schedule": {
+        const width = amount(p["table-band-width"]);
+        const taxable =
+          income <= amount(p["table-through"])
+            ? income < amount(p["zero-tax-below"])
+              ? 0
+              : (Math.ceil(income / width) - 0.5) * width
+            : income;
+        return [Math.round(taxable * rate(p["wage-rate"]))];
+      }
       case "ri-uniform-schedule": {
         const taxable = income < amount(p["table-below"]) ? midpoint(income, p["table-band-width"]) : income;
         return [Math.round(brackets(p.brackets, taxable))];
@@ -162,9 +172,21 @@ export function residentScheduleTax(data: JurisdictionData, base: StateTaxBase):
       case "mt-schedule-single":
       case "nm-schedule-single":
         return [returnPrecision(ordinary(), p["tax-decimal-places"])];
+      case "ct-schedule-addback-recapture": {
+        const agi = base.adjustedGrossIncome;
+        const steps = Math.ceil(Math.max(0, agi - amount(p["addback-agi-over"])) / amount(p["addback-step"]));
+        const row = rows(p["recapture-table"]).find(
+          row => agi > amount(row["agi-over"]) && agi <= amount(row["agi-through"]),
+        );
+        assert.ok(row, "the wage-owner probe must have a printed CT recapture row");
+        return [
+          Math.round(ordinary()) +
+            amount(row.amount) +
+            Math.min(steps, amount(p["addback-steps-maximum"])) * amount(p["addback-per-step"]),
+        ];
+      }
       case "or-schedule-single":
       case "brackets-with-published-base-tax":
-      case "ct-schedule-addback-recapture":
       case "ny-schedule-recapture":
       case "me-brackets-surcharge":
       case "va-resident-schedule-v1":
@@ -177,5 +199,6 @@ export function residentScheduleTax(data: JurisdictionData, base: StateTaxBase):
     }
   });
   assert.equal(taxes.length, 1, `${data.jurisdiction}: expected one primary resident schedule`);
-  return taxes[0];
+  const buildingFund = schedules.find(program => program.program === "id-permanent-building-fund");
+  return taxes[0] + (buildingFund ? amount(buildingFund.params["annual-charge"]) : 0);
 }

@@ -6,13 +6,18 @@ import type { JurisdictionData } from "../../src/us/data/schema.ts";
 import { calculateFederalProvisional } from "../../src/us/engine/federal/index.ts";
 import { calculateHousehold } from "../../src/us/engine/household.ts";
 import { stateBaseCandidates } from "../../src/us/engine/state/base/index.ts";
-import { createStateCreditCalculator } from "../../src/us/engine/state/credits/index.ts";
-import { calculateStateSchedule } from "../../src/us/engine/state/schedules/index.ts";
 import { child, household, year } from "./p414-midwest/production.ts";
-import { amount, residentScheduleTax } from "./salt-return-method.ts";
+import { localIncomePayment } from "./salt-local-payment.ts";
+import { incomeTaxCredits } from "./salt-return-credits.ts";
+import { residentScheduleTax } from "./salt-return-method.ts";
 
-const wages = 80013;
-const propertyTax = 2000;
+interface Owner {
+  wages: number[];
+  property: number;
+  countyPercent?: number;
+}
+
+const singleOwner: Owner = { wages: [80013], property: 2000 };
 const edge = 55000;
 // 2026 single rate schedule on either midpoint ($54,975 and $55,025), rounded to dollars.
 const lowerTax = 6807;
@@ -20,7 +25,8 @@ const upperTax = 6818;
 const precision = 1e-8;
 
 // Engine minus published method, one value on each side of the federal edge.
-// https://github.com/yuorme/tax-visualizer/issues/616 tracks the new case measurements for follow-up.
+// https://github.com/yuorme/tax-visualizer/issues/624 tracks the MT, NM and UT rounding gaps.
+// NJ and RI table approximations are documented in docs/verification/2026/us/p414-northeast.md.
 const paymentGaps: Partial<
   Record<JurisdictionData["jurisdiction"], { payment: [number, number]; federalTax: [number, number] }>
 > = {
@@ -40,9 +46,12 @@ function near(actual: number, expected: number, line: string) {
   assert.ok(Math.abs(actual - expected) < precision, `${line}: expected ${expected}, received ${actual}`);
 }
 
-function priceOwner(column: JurisdictionData, interest: number) {
+function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
+  assert.ok(Number.isInteger(interest), "mortgage interest must be in whole dollars");
+  const wages = owner.wages.reduce((sum, wage) => sum + wage, 0);
   const scenario = household(column.jurisdiction, {
-    wages: [wages],
+    status: owner.wages.length === 2 ? "married-filing-jointly" : "single",
+    wages: owner.wages,
     tenure: "owner",
     entries: {
       homeValue: 400000,
@@ -50,7 +59,13 @@ function priceOwner(column: JurisdictionData, interest: number) {
       annualCharitableGifts: 0,
       annualUnreimbursedMedical: 0,
     },
-    overrides: { annualPropertyBill: propertyTax, propertyReliefAlreadyIncluded: true },
+    overrides: {
+      annualPropertyBill: owner.property,
+      propertyReliefAlreadyIncluded: true,
+      ...(owner.countyPercent === undefined
+        ? {}
+        : { countyEffectivePercentOfGross: owner.countyPercent, cityEffectivePercentOfGross: 0 }),
+    },
   });
   assert.equal(column.incomeTax.schedule.status, "available");
   // Line 5a can also contain deductible employee-plan contributions. Zero those for this probe
@@ -69,15 +84,8 @@ function priceOwner(column: JurisdictionData, interest: number) {
   } = calculateHousehold(scenario, { ...year, jurisdictions: [data] });
   const income = complete(bar.incomeTax);
   assert.equal(income.elections.federal, "itemized-income-tax");
-  // The population-weighted local data already includes the publisher's benchmark return rounding.
-  // A population consisting of per-worker fees contributes no local income tax to Schedule A.
-  const local = data.localIncome;
-  const levies = local.status === "available" ? local.population?.areas.flatMap(area => area.levies) : undefined;
-  const levyIsOccupational = levies?.length && levies.every(levy => levy.statutoryBase.kind === "per-worker");
   const localPayment =
-    local.status === "available" && !levyIsOccupational
-      ? (wages * amount(local.basicEffectivePercentOfGross)) / 100
-      : 0;
+    owner.countyPercent === undefined ? localIncomePayment(data, wages) : (wages * owner.countyPercent) / 100;
   const annualOwnerTax = bar.inputs.annualOwnerTax;
   assert.equal(annualOwnerTax.status, "available");
   const workers = complete(quantities.workers);
@@ -120,66 +128,130 @@ function priceOwner(column: JurisdictionData, interest: number) {
   const [base, extra] = selected.bases;
   assert.ok(base && !extra, "probe must have one state return");
 
-  // The stage under test is the primary liability; use the existing credit and ancillary-tax stages
-  // so their rules do not have to be reimplemented to predict the payment.
-  const schedule = complete(calculateStateSchedule({ ...first, base }));
   const beforeCredits = residentScheduleTax(data, base);
-  const oracleSchedule = {
-    ...schedule,
-    scheduleTax: beforeCredits,
-    taxBeforeCredits: beforeCredits + schedule.recapture + schedule.surcharges,
+  const statePayment = Math.max(0, beforeCredits - incomeTaxCredits(data, base, owner.property, interest));
+  const expectedPayment = statePayment + localPayment;
+  return {
+    income,
+    expectedPayment,
+    stateTaxable: base.taxableIncome,
+    publishedFederalTaxable: wages - (expectedPayment + owner.property + interest),
   };
-  const stateTax = complete(
-    createStateCreditCalculator({ federalData: year.federal })({
-      ...first,
-      base,
-      schedule: oracleSchedule,
-    }),
-  );
-  const expectedState = Math.max(0, stateTax.returnLines.incomeTaxAfterCredits);
-
-  return { income, expectedPayment: expectedState + localPayment };
 }
 
-function homeownerAt(column: JurisdictionData, taxable: number) {
-  let interest = wages - taxable - propertyTax;
-  // An itemizing state's own taxable income can change with mortgage interest. Solve against the
-  // published payment, so an engine regression cannot move the fixture to a different row.
-  for (let i = 0; i < 12; i++) {
-    const result = priceOwner(column, interest);
-    const requiredInterest = wages - taxable - (propertyTax + result.expectedPayment);
-    if (Math.abs(requiredInterest - interest) < precision) return result;
-    interest = requiredInterest;
+function straddle(column: JurisdictionData, owner: Owner, federalEdge: number) {
+  const deductionRoom = owner.wages.reduce((sum, wage) => sum + wage, 0) - federalEdge - owner.property;
+  let interest = deductionRoom;
+  // Use the published payment to choose whole-dollar inputs even when a mutation moves the actual
+  // federal row. The state's own taxable income can change with the interest deduction.
+  for (let i = 0; i < 16; i++) {
+    const upper = priceOwner(column, interest, owner);
+    const target = Math.floor(deductionRoom - upper.expectedPayment + precision);
+    if (target !== interest) {
+      interest = target;
+      continue;
+    }
+    const lower = priceOwner(column, interest + 1, owner);
+    if (lower.publishedFederalTaxable >= federalEdge) {
+      interest++;
+      continue;
+    }
+    assert.ok(upper.publishedFederalTaxable >= federalEdge);
+    return [lower, upper] as const;
   }
-  assert.fail(`${column.jurisdiction}: could not construct the homeowner at federal taxable income ${taxable}`);
+  assert.fail(`${column.jurisdiction}: could not straddle federal taxable income ${federalEdge}`);
+}
+
+function assertReturn(
+  result: ReturnType<typeof priceOwner>,
+  owner: Owner,
+  federalTax: number,
+  paymentDelta = 0,
+  federalTaxDelta = 0,
+) {
+  const { income, expectedPayment, publishedFederalTaxable } = result;
+  near(income.estimatedStateLocalIncomeTaxPaid.value - expectedPayment, paymentDelta, "Schedule A line 5a difference");
+  near(income.federal.allowedSalt, expectedPayment + paymentDelta + owner.property, "federal SALT deduction");
+  near(income.federal.taxableIncome, publishedFederalTaxable - paymentDelta, "federal taxable income");
+  assert.equal(income.federal.regularIncomeTax - federalTax, federalTaxDelta, "federal tax difference");
 }
 
 assert.ok(year.jurisdictions.length > 0, "No production jurisdictions loaded");
 for (const column of year.jurisdictions) {
   test(`${column.jurisdiction} resident payment reaches Schedule A at the federal table edge`, () => {
     const gap = paymentGaps[column.jurisdiction];
-    for (const [side, { taxable, federalTax }] of [
-      { taxable: edge - 1, federalTax: lowerTax },
-      { taxable: edge, federalTax: upperTax },
-    ].entries()) {
-      const { income, expectedPayment } = homeownerAt(column, taxable);
-      const paymentDelta = gap?.payment[side] ?? 0;
-      near(
-        income.estimatedStateLocalIncomeTaxPaid.value - expectedPayment,
-        paymentDelta,
-        "Schedule A line 5a difference",
-      );
-      near(income.federal.allowedSalt, expectedPayment + paymentDelta + propertyTax, "federal SALT deduction");
-      near(income.federal.taxableIncome, taxable - paymentDelta, "federal taxable income");
-      assert.equal(income.federal.regularIncomeTax - federalTax, gap?.federalTax[side] ?? 0, "federal tax difference");
+    for (const [side, result] of straddle(column, singleOwner, edge).entries()) {
+      assertReturn(result, singleOwner, side === 0 ? lowerTax : upperTax, gap?.payment[side], gap?.federalTax[side]);
     }
   });
 }
 
+function jurisdiction(home: JurisdictionData["jurisdiction"]) {
+  const column = year.jurisdictions.find(column => column.jurisdiction === home);
+  assert.ok(column, home);
+  return column;
+}
+
+test("MI city worksheets round before weighting and preserve the $75,000 federal row edge", () => {
+  const owner = { wages: [99012], property: 2000 };
+  const [lower, upper] = straddle(jurisdiction("US-MI"), owner, 75000);
+  near(lower.expectedPayment, 4201.0144878399005, "rounded Michigan state and city payment");
+  assertReturn(lower, owner, 11207);
+  assertReturn(upper, owner, 11218);
+});
+
+test("VT joint itemizer uses the worksheet above $75,000 of Vermont taxable income", () => {
+  // IN-111: $125,005 − $15,700 − 2 × $5,400 = $98,505.
+  // IN-114: $2,837 + ($98,505 − $84,700) × 6.6% = $3,748.13, filed as $3,748.
+  const owner = { wages: [65000, 60005], property: 5000 };
+  const [lower, upper] = straddle(jurisdiction("US-VT"), owner, 89500);
+  assert.equal(upper.stateTaxable, 98505);
+  assert.equal(upper.expectedPayment, 3748);
+  assertReturn(upper, owner, 10247);
+  assertReturn(lower, owner, 10241);
+});
+
+test("KS itemizer uses the K-40 worksheet above $100,000 of Kansas taxable income", () => {
+  // K-40 line 8: $100,564 × 5.58% − $87 = $5,524.4712, filed as $5,524.
+  const owner = { wages: [150000], property: 4000, countyPercent: 4 };
+  const [lower, upper] = straddle(jurisdiction("US-KS"), owner, 98200);
+  assert.equal(upper.stateTaxable, 100564);
+  assert.equal(upper.expectedPayment, 11524);
+  assertReturn(upper, owner, 16322);
+  assertReturn(lower, owner, 16311);
+});
+
+// https://github.com/yuorme/tax-visualizer/issues/624 tracks the remaining tax-rate multiplication gap.
+test("UT rounds the TC-40 line 17 credit phase-out before passing the payment to Schedule A", () => {
+  // Line 15 rounds $1,318.80 to $1,319. Line 17 rounds $797.199 to $797. The credit is $522.
+  const owner = { wages: [80019], property: 2000 };
+  const result = priceOwner(jurisdiction("US-UT"), 19980, owner);
+  assert.equal(result.expectedPayment, 3039);
+  assert.equal(result.publishedFederalTaxable, edge);
+  assertReturn(result, owner, upperTax, -0.1545);
+});
+
+test("MA Form 1 puts $24,000 in the upper-inclusive tax table row", () => {
+  const data = jurisdiction("US-MA");
+  for (const [taxableIncome, tax] of [
+    [23999, 1199],
+    [24000, 1199],
+    [24001, 1200],
+  ]) {
+    assert.equal(
+      residentScheduleTax(data, {
+        taxableIncome,
+        adjustedGrossIncome: taxableIncome,
+        filingStatus: "single",
+        returnLines: {},
+      }),
+      tax,
+    );
+  }
+});
+
 function calculateHome(scenario: ReturnType<typeof household>) {
-  const column = year.jurisdictions.find(column => column.jurisdiction === scenario.home);
-  assert.ok(column);
-  return calculateHousehold(scenario, { ...year, jurisdictions: [column] }).results[0];
+  return calculateHousehold(scenario, { ...year, jurisdictions: [jurisdiction(scenario.home)] }).results[0];
 }
 
 // https://github.com/yuorme/tax-visualizer/issues/608

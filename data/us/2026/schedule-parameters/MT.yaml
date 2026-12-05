@@ -8,7 +8,7 @@ mt-schedule-single:
       vintage: "2025"
       basis: carry-forward
       estimated: true
-      derivation: Carry the whole-dollar amount on Form 2 page 2 line 12 forward to 2026.
+      derivation: Carry Form 2 page 2 line 12 with its preprinted 00 cents forward to 2026.
 mt-schedule-head-of-household:
   tax-decimal-places: *whole-dollars
 mt-schedule-married-filing-jointly:
