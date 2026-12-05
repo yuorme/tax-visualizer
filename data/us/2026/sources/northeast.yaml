@@ -346,6 +346,401 @@ p414-nh-dp8-example:
   retrievedOn: "2026-12-04"
   publicationStatus: final
 
+p4-ne-fix-census-local-tax:
+  label: Census2024 state/local individual income tax totals, MA and NJ
+  publisher: US Census Bureau
+  vintage: 2024 state/local finance, published2026
+  url: https://www2.census.gov/programs-surveys/gov-finances/tables/2024/2024_Individual_Unit_Files.zip
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-community-credit:
+  label: "Regulation 830 CMR 62.6M.1: Community Investment Tax Credit"
+  publisher: Massachusetts Department of Revenue
+  vintage: Current regulation; statutory extension supersedes printed2025 expiration
+  url: https://www.mass.gov/regulations/830-CMR-626m1-community-investment-tax-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-community-statute:
+  label: Section 6M
+  publisher: Massachusetts General Court
+  vintage: Current law, permanent program and2025 onward allocation
+  url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6m
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-credit-law:
+  label: Section 6
+  publisher: Massachusetts General Court
+  vintage: Current Chapter62 Section6
+  url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-local-report:
+  label: City of Methuen, Massachusetts
+  publisher: City of Methuen, Massachusetts
+  vintage: FY2027 budget published2026
+  url: https://www.methuen.gov/DocumentCenter/View/5817/FY27-Budget-Document
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-pfml-wages:
+  label: Wage contributions & reporting for Paid Family and Medical Leave
+  publisher: Massachusetts Department of Family and Medical Leave
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/wage-contributions-reporting-for-paid-family-and-medical-leave
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-residential-credits:
+  label: Residential Property Tax Credits
+  publisher: Massachusetts Department of Revenue
+  vintage: 2026 law/guidance in force
+  url: https://www.mass.gov/info-details/residential-property-tax-credits
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-senior-2026:
+  label: Senior Circuit Breaker Tax Credit
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/senior-circuit-breaker-tax-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-acs-2025:
+  label: ACS1 2025 Massachusetts housing E001
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-base:
+  label: Gross, Adjusted Gross, and Taxable Income
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/gross-adjusted-gross-and-taxable-income
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-charity-irc2024:
+  label: Page 841 TITLE 26—INTERNAL REVENUE CODE § 170
+  publisher: US Government Publishing Office
+  vintage: 2024 Code edition
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleA-chap1-subchapB-partVI-sec170.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-charity-reg:
+  label: "Regulation 830 CMR 62.3.2: Charitable Contribution Deduction"
+  publisher: Massachusetts Department of Revenue
+  vintage: current regulation
+  url: https://www.mass.gov/regulations/830-CMR-6232-charitable-contribution-deduction
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-child:
+  label: "Technical Information Release TIR 24-4: Provisions in the 2023 Tax Relief Legislation"
+  publisher: Massachusetts Department of Revenue
+  vintage: 2024 statute in force
+  url: https://www.mass.gov/technical-information-release/tir-24-4-provisions-in-the-2023-tax-relief-legislation
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-code-date:
+  label: Section 1
+  publisher: Massachusetts General Court
+  vintage: current statute
+  url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section1
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-conformity-2026:
+  label: "Technical Information Release TIR 26-4: Massachusetts Conformity to Certain Provisions in Public Law No. 119-21"
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/technical-information-release/tir-26-4-massachusetts-conformity-to-certain-provisions-in-public-law-no-119-21
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-eitc:
+  label: Earned Income Tax Credit (EITC)
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/earned-income-tax-credit-eitc
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-exemptions:
+  label: Personal Income Tax Exemptions
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/massachusetts-personal-income-tax-exemptions
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-no-tax:
+  label: No Tax Status and Limited Income Credit
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/no-tax-status-and-limited-income-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-pfml-2026:
+  label: Paid Family and Medical Leave employer contribution rates and calculator
+  publisher: Massachusetts Department of Family and Medical Leave
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/paid-family-and-medical-leave-employer-contribution-rates-and-calculator
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-rates-2026:
+  label: Tax Rates
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/tax-rates
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-rent:
+  label: Deductions on Rent Paid in Massachusetts
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/deductions-on-rent-paid-in-massachusetts
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-sales:
+  label: Sales and Use Tax
+  publisher: Massachusetts DOR
+  vintage: current statutory general rate
+  url: https://www.mass.gov/guides/sales-and-use-tax
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6b-ma-form-1-table:
+  label: Massachusetts DOR 2025 Form 1 instructions, line 22 tax table
+  publisher: Massachusetts Department of Revenue
+  url: https://www.mass.gov/doc/2025-form-1-instructions/download
+  vintage: "2025"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p6c-ne-r1-irs-residence:
+  label: Dependent residence and birth-year exception
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/publications/p501
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+
+p4-ne-fix-nj-anchor:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2025 benefit facts
+  url: https://www.nj.gov/treasury/taxation/anchor/calculated.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-care:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2021-2025 published table
+  url: https://www.nj.gov/treasury/taxation/depcarecred.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-caregiver:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2026 law/guidance in force
+  url: https://www.nj.gov/treasury/taxation/military/woundedwarrior.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-child-law-2026:
+  label: P.L. 2026, c.026 (S4531)
+  publisher: New Jersey Legislature
+  vintage: 2026 enacted June30
+  url: https://pub.njleg.state.nj.us/Bills/2026/PL26/26_.HTM
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-credits2026-report:
+  label: "Rising to the Mission:"
+  publisher: New Jersey Division of Taxation
+  vintage: 2027 tax expenditure report published2026-03-10
+  url: https://www.nj.gov/treasury/taxation/pdf/taxexpenditurereport2027.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-freeze:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2025 benefit paid2026
+  url: https://www.nj.gov/treasury/taxation/ptr/eligibility.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-local-payroll-law:
+  label: P.L. 2018, c.068 A4163 1R
+  publisher: New Jersey Legislature
+  vintage: 2018 enacted, current authorization
+  url: https://pub.njleg.state.nj.us/Bills/2018/PL18/68_.HTM
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-staynj:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2026/2027 payment-year guidance
+  url: https://www.nj.gov/treasury/taxation/staynj/index.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-acs-2025:
+  label: ACS1 2025 New Jersey housing E001
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-cafeteria:
+  label: Cafeteria Plans
+  publisher: New Jersey Division of Taxation
+  vintage: 2003 bulletin, current
+  url: https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb39r.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-child:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/individuals/childtaxcredit.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-eitc-current:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Treasury
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/media/njeitc/index.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-estimated-2026:
+  label: 2026 NJ-1040-ES Instructions
+  publisher: New Jersey Division of Taxation
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/taxation/pdf/current/1040esi.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-payroll-2026:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Department of Labor
+  vintage: "2026"
+  url: https://www.nj.gov/labor/myleavebenefits/employer/index.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-payroll-base:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Department of Labor
+  vintage: current handbook
+  url: https://www.nj.gov/labor/ea/help/employer_handbook/taxes_wages.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-property-overview:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/njit35.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-resident-2025:
+  label: 2025 NJ-1040 instructions, Worksheet H and resident tax table
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-sales-rate:
+  label: "1"
+  publisher: New Jersey Division of Taxation
+  vintage: 2022 rule in force
+  url: https://www.nj.gov/treasury/taxation/pdf/pubs/sales/su4.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-ui-2026:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Department of Labor
+  vintage: "2026"
+  url: https://www.nj.gov/labor/ea/employer-services/rate-info/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-wage-base:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/njit5.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+
+p4-ne-fix-ri-es:
+  label: 2026 RI-1040ES
+  publisher: Rhode Island Division of Taxation
+  vintage: "2026"
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2026%20RI-1040ES_w.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ri-lead-draft2026:
+  label: 2026 RI-6238_v2_Layout 1
+  publisher: Rhode Island Division of Taxation
+  vintage: 2026 draft posted2026-11-06
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%20RI-6238_bd.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-ne-fix-ri-local-zero:
+  label: State Aid to Local Governments
+  publisher: Rhode Island House Fiscal Advisory Staff
+  vintage: 2026 local aid report
+  url: https://www.rilegislature.gov/housefiscalreport/2020/Local%20Aid%202026%20Edition.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ri-wages:
+  label: DLT employer tax FAQ, employee benefit contributions
+  publisher: Rhode Island Department of Labor and Training
+  vintage: Current guidance, updated 2025-07-15
+  url: https://dlt.ri.gov/employers/employer-tax-unit/frequently-asked-employer-tax-questions
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ri-acs-2025:
+  label: ACS1 2025 Rhode Island housing E001
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ri-housing-2026:
+  label: 2026 1040H_Layout 1
+  publisher: Rhode Island Division of Taxation
+  vintage: "2026"
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%201040H_bd.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-ne-ri-income-law:
+  label: Title 44 Taxation
+  publisher: Rhode Island General Assembly
+  vintage: current statute
+  url: https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-I/44-30-2.6.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ri-payroll-2026:
+  label: UNEMPLOYMENT TDI/TCI
+  publisher: Rhode Island Department of Labor and Training
+  vintage: "2026"
+  url: https://dlt.ri.gov/sites/g/files/xkgbur571/files/2025-12/FINAL%202026%20Quick%20Reference.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ri-rates-2026:
+  label: 2025 Inflation Adjustments
+  publisher: Rhode Island Division of Taxation
+  vintage: "2026"
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-11/ADV_2025_22_Inflation_Adjustments.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ri-resident-2026:
+  label: 2026 1040R Instructions_112026_Layout 1
+  publisher: Rhode Island Division of Taxation
+  vintage: "2026"
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%201040R%20Instructions_112026_b.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-ne-ri-sales-rate:
+  label: Title 44 Taxation
+  publisher: Rhode Island General Assembly
+  vintage: current statutory general rate
+  url: https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p414-ri-tax-table-draft:
+  label: Rhode Island 2026 draft personal income tax tables
+  publisher: Rhode Island Division of Taxation
+  vintage: "2026"
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-10/2026%20RI%20Tax%20Tables_Multi_d.pdf
+  retrievedOn: 2026-12-04
+  publicationStatus: draft
+
 p597-ct-schedule3:
   label: Form CT-1040 Schedule 3, lines 60–68
   publisher: Connecticut Department of Revenue Services

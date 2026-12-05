@@ -158,3 +158,196 @@ repealed I&D rate, property relief cap and ACS owner rate.
 [nh-definitions]: ../sources/p6c-ne-r1-nh-household.txt
 [nh-dp8]: ../sources/p414-nh-dp8-example.txt
 [fuel]: ../sources/p4-ne-eia-fuel-2026.txt
+
+# Northeast production batch 2
+
+Massachusetts, New Jersey and Rhode Island use the same collector commit
+`d6f9e0bbd0a8decc6c670a737664cc1d5de655f5`. The [batch 2 manifest][pins-2] pins all 80 imports, including
+three columns, twelve derivation packets and 65 state and shared extracts. The exact reviewed-change list
+is empty. The [reference blocks][references-2] retain the collector's reference rows and add transcribed
+publisher brackets, credit bands and worked table entries. All four packets per state replay against
+production. The region registry reuses existing source IDs and the frozen P6 fixture source registries
+already cover their inputs.
+
+## Independent P8b household calculations
+
+Both households use the same federal wage, FICA, rent and owner inputs introduced in batch 1. The renter's
+`$95,000 − $32,200` produces $62,800 federal taxable and $4,843 federal income tax after the $2,200 child
+credit. Both have $6,200 Social Security and $1,450 Medicare. The owner uses 340.114966 gallons and owes
+$62.581154 of federal fuel tax. For each state the owner's ACS bill is $400,000 multiplied by aggregate
+owner tax divided by aggregate home value. Federal itemization uses the higher preliminary state tax
+payment and the bill, plus the $18,000 mortgage interest. There is no local income tax in either scenario.
+[P8b households][p8b] · [IRS 2026 table instructions][irs] · [EIA fuel rates][fuel]
+
+### Massachusetts
+
+- **Owner.** The ACS bill is `$400,000 × 12,879,992,300 ÷ 1,368,115,191,800 = $3,765.762526`.
+  Subtract the $4,400 single exemption and $2,000 FICA deduction from $100,000 Massachusetts wages.
+  Tax on $93,600 is $4,680 at 5%. PFML is $181.80 family and $282.80 medical on $101,000 gross at
+  0.18% and 0.28%. Preliminary payment is $5,144.60. Federal taxable is $73,089.637474 and the
+  $73,075 table midpoint gives $10,789. Sales tax is $1,250 at 6.25%, and fuel at $0.275593/gal is
+  $93.733304. Yearly tax is **$28,755.68**.
+- **Renter.** Subtract $4,000 FICA, $4,000 rent, $8,800 joint exemption and $1,000 dependent
+  exemption from $95,000. Tax on $77,200 is $3,860. The age-eight child qualifies for the refundable
+  $440 credit, leaving $3,420 of state tax and preliminary payment. PFML on $104,000 gross is
+  $187.20 family and $291.20 medical. Sales tax is $750. Yearly tax is **$17,141.40**.
+  [MA taxable base][ma-base] · [MA exemptions][ma-exemptions] · [MA rent][ma-rent] ·
+  [MA rates][ma-rates] · [MA PFML][ma-pfml] · [MA child and family credit][ma-child]
+
+### New Jersey
+
+- **Owner.** The ACS bill is `$400,000 × 23,015,962,900 ÷ 1,436,187,203,700 = $6,410.296051`.
+  NJ wages include the Section 125 premium and total $101,000. The $1,000 premium falls below the
+  $2,020 medical floor. Subtract the $1,000 exemption and rounded $6,410 property deduction from
+  wages, leaving $93,590. Schedule A gives `$93,590 × 6.37% − $2,126.25 = $3,835.433` in the
+  current schedule approximation. The deduction saves $408.317, more than the $50 alternative credit.
+  The $1,500 ANCHOR proxy reduces the yearly state income tax line to $2,335.433. It does not reduce
+  the SALT payment estimate. Worker premiums are $191.90 disability and $232.30 leave on $101,000,
+  plus $171.36 unemployment and $19.04 workforce on capped $44,800. Eligible disability, leave
+  and unemployment add $595.56, giving a $4,430.993 preliminary payment. Federal taxable is
+  $71,158.710949 and the $71,175 table midpoint gives $10,371. Sales at 6.625% are $1,325. Fuel at
+  $0.4915/gal is $167.166506. Yearly tax is **$28,936.08**.
+- **Renter.** NJ wages are $104,000 less the $5,000 traditional deferral. Qualifying premiums of
+  $4,000 less 2% of $99,000 give $2,020 medical. Exemptions for two adults and one child are $3,500.
+  On $18,000 rent, the 18% property equivalent is $3,240. Schedule B on $90,240 gives
+  `$90,240 × 5.525% − $2,775 = $2,210.76`, a $179.01 reduction from the undeducted return.
+  The child exceeds the age limit. The $450 ANCHOR proxy leaves $1,760.76 tax and $2,210.76 preliminary
+  payment. Disability and leave on $104,000 are $197.60 and $239.20. UI and workforce on
+  `$44,800 + $40,000` are $324.36 and $36.04. Sales are $795. Yearly tax is **$15,845.96**.
+  [NJ estimated schedules][nj-schedules] · [NJ resident Worksheet H][nj-worksheet] ·
+  [NJ Section 125][nj-wages] · [NJ withholding][nj-payroll] · [NJ ANCHOR][nj-anchor]
+
+### Rhode Island
+
+- **Owner.** The ACS bill is `$400,000 × 1,575,809,300 ÷ 171,314,046,700 = $3,679.346394`.
+  Subtract $11,200 standard deduction and $5,250 exemption from $100,000 to get $83,550.
+  The schedule gives `$3,076.88 + 4.75% × $1,500 = $3,148.13`. The draft resident table shows
+  $3,149 for this taxable income. TDI/TCI at 1.1% of $100,000 adds $1,100 to the preliminary
+  payment, giving $4,248.13. Federal taxable is $74,072.523606 and the $74,075 midpoint gives
+  $11,009. Sales at 7% are $1,400. Fuel at $0.4112/gal is $139.855274. Yearly tax is **$28,188.91**.
+- **Renter.** $95,000 minus the $22,400 joint standard deduction and three $5,250 exemptions
+  gives $56,850. The schedule gives $2,131.875 and the draft resident table gives $2,133.
+  That schedule amount is the preliminary payment. TDI/TCI excludes both the Section 125 premium
+  and the traditional deferral. It is $1,045 on $95,000. UI is zero and sales are $840.
+  Yearly tax is **$16,509.88**. [RI inflation advisory][ri-rates] · [RI draft table][ri-table] ·
+  [RI payroll rates][ri-payroll] · [RI payroll wage exclusions][ri-wages]
+
+| 2026 yearly tax | Massachusetts | New Jersey | Rhode Island |
+| --- | ---: | ---: | ---: |
+| NY owner | $28,755.68 | $28,936.08 | $28,188.91 |
+| TX renting family | $17,141.40 | $15,845.96 | $16,509.88 |
+
+The [six batch 2 goldens][goldens-2] pin both elections, preliminary payment, taxable bases, combined
+income tax and all yearly lines.
+
+## Whole-dollar probes and isolated mutations
+
+- **MA.** The $10 zero-band exit and $24,000 Form 1 handoff use the table's upper-inclusive $50 bands.
+  The 4% surtax begins above $1,107,750 and first rounds to a dollar at $13 of excess. Base probes cover
+  the $4,400/$6,800/$8,800 exemptions, claimed dependents, per-worker $2,000 FICA cap, half-rent capped at
+  $4,000, the federal itemized 7.5% medical floor, and the estimated 50% cash-charity cap. Single no-tax
+  status applies through $8,000 and the limited-income credit through $14,000. The head and joint limits
+  use their own thresholds and dependent add-ons. The latter computation leaves 10% of AGI above the
+  no-tax limit when it reduces the ordinary liability. The $440 credit checks age 12/13, residence
+  months six/seven, the birth-year exception and three children. The EITC is 40% of the federal award,
+  rounded to a dollar. PFML uses gross wages to the $184,500 cap.
+  [MA Form 1 table][ma-table] · [MA no-tax status][ma-no-tax] · [MA child and family credit][ma-child]
+- **NJ.** All four filing statuses exercise the published A/B multiplication-minus-subtraction schedules
+  on both sides of each floor. The working-adult filing gates are inclusive at $10,000 single/separate
+  and $20,000 joint/head. Section 125 is taxable, qualifying traditional deferrals are excluded, and
+  the medical deduction starts above 2% of NJ gross. Worksheet H candidates preserve distinct bases.
+  They probe rounded 18% rent, the $15,000 cap, a $50 credit even with zero liability and election
+  changes as property payments increase. The 2026 child credit is $1,250/$1,000/$750/$500/$250 at
+  ceilings of $30,000/$40,000/$50,000/$60,000/$80,000, with a qualifying child age five or younger.
+  The EITC uses 40% of the federal award, or $266 when age 18–24 alone disqualifies a worker from the
+  federal childless award. Both NJ wage limits, $44,800 and $171,100, are probed.
+  [NJ estimated schedules][nj-schedules] · [NJ resident Worksheet H][nj-worksheet] ·
+  [NJ child credit statute][nj-child] · [NJ EITC][nj-eitc]
+- **NJ property relief.** The ordinary ANCHOR owner proxy pays at most $1,500 through $150,000 and
+  $1,000 through $250,000. The tenant proxy pays $450 through $150,000 if rent is positive. A gross
+  owner bill limits the award and a bill marked net suppresses it. Stay NJ retains age 65, 12-month
+  owner occupancy, the $500,000 2025 application threshold and a 50% original bill share. The
+  published 2027 annualized cap is $6,500/$5,000/$4,000 through $100,000/$150,000/$200,000 for 2025
+  facts. In 2026, three of the four original 2024-fact quarters imply 75% or up to $4,875.
+  [NJ ANCHOR][nj-anchor] · [NJ Stay NJ][nj-stay]
+- **RI.** Three brackets use floors $82,050 and $186,450 and published upper-band base tax. Whole-dollar
+  AGI crosses each $7,450 phaseout step from $261,000, removing 20% of the deduction and exemption
+  per step. Exactly $290,800 retains a fifth, and $290,801 retains zero. The 1% surtax starts in
+  2027. The EITC is 16% of the federal award and combined TDI/TCI stops at $100,000 per worker.
+  [RI inflation advisory][ri-rates] · [RI statute][ri-law] · [RI draft tax table][ri-table]
+- **MA and RI property relief.** MA's Schedule CB retains age 65, $77,000/$96,000/$115,000 income limits,
+  assessed value up to $1,371,000, $2,890 maximum and the 10% income share. A $4,500 bill plus
+  50% of $1,000 utilities less 10% of $40,000 gives $1,000. The draft RI-1040H retains the age 65
+  or disability rule and $41,425 income ceiling. The five brackets use two household-size columns.
+  At $10,000 one-person income, a $1,000 owner bill less 4% of income gives $600. Rent of $6,000
+  gives $1,200 at 20%, then subtracting $400 leaves $800 limited to $715. The test independently
+  applies the published eligibility and award coordinates to these inventory rules.
+  [MA Schedule CB][ma-senior] · [RI draft RI-1040H][ri-housing]
+
+The tests change one loaded parameter at a time. Each original assertion passes and each mutant fails
+with its field label. The 21 mutations cover MA flat tax, surtax, rent, exemption, limited-income limit,
+residence, and senior maximum. NJ covers both schedule rates, deduction cap, election eligibility,
+ANCHOR, Stay NJ, the child band and EITC. RI covers the top rate, both phaseouts, RI-1040H ceiling and
+household column, and the TDI/TCI wage cap.
+
+## Supplements and follow-ups
+
+- **MA Form 1 and child credit.** The Form 1 table cutoff, zero band and width use the frozen 2025 Form 1
+  instructions pending the final 2026 table. Child residence uses seven whole months, or age zero for
+  the birth-year exception. The collector retains dependent-care replacement, adult-dependent extension,
+  charitable and residential credits. Schedule CB needs senior age, taxable and nontaxable household
+  income, subsidy, assessment and water/sewer facts. Its $1,000 worked calculation is outside production.
+  Draft/form carry-forwards and the estimated cash-charity interpretation remain open.
+  [MA Form 1 table][ma-table] · [IRS residence definition][ma-residence] · [MA Schedule CB][ma-senior]
+- **NJ Worksheet H.** The 2025 worksheet comparison uses income tax before other credits. For a
+  $33,000 head of household with one newborn, $2,500 exemptions and $2,780 qualifying rent, the $500 rent
+  equivalent lowers taxable income from $30,500 to $30,000. The resident table gives $464 and $455,
+  so the $9 savings selects the $50 credit. Applying the 2026 $1,000 child credit leaves −$586
+  before shared EITC and ANCHOR. The engine minimizes the return after credits and picks the deduction
+  with a $1,250 child credit and $455 schedule tax, leaving −$795 on the same basis. The $209 difference
+  is pinned. Confirm line 8 in the final 2026 instructions. Production also approximates the below-$100,000
+  resident tax table with estimated brackets. The supplement retains the 2025 table cutoff and the
+  property-credit filing gates. [NJ resident Worksheet H and table][nj-worksheet] · [NJ child credit law][nj-child]
+- **NJ program timing and eligibility.** ANCHOR uses current household facts as an estimated stand-in for
+  the prior claim year, including tenure and income. For example, a wage-only owner with current $150,000
+  income and prior $250,001 income receives $1,500 in production and zero under the prior-year rules.
+  Stay NJ and Senior Freeze require historical income, ownership and bills, plus age or disability
+  qualifications. The payment-year bands and older income thresholds are preserved along with the
+  dependent-care shares and wounded-warrior caregiver credit. [NJ ANCHOR][nj-anchor] ·
+  [NJ Stay NJ][nj-stay] · [NJ Senior Freeze][nj-freeze]
+- **RI resident table and housing.** The engine uses the continuous schedule below $100,000. At the
+  draft table's $25,300 example it returns $948.75 on a published $950 entry. The draft cutoff and $50
+  width are retained. RI-1040H requires age/disability, other household income and qualifying housing
+  facts. The engine skips the program and the test preserves the $600 owner example and $715 renter
+  cap. Final Rhode Island resident schedules, property relief and lead forms remain open. The collector
+  also retains the nonrefundable dependent-care share and lead mitigation/abatement caps.
+  [RI draft resident tax table][ri-table] · [RI draft RI-1040H][ri-housing]
+
+[pins-2]: ../../../../tests/us/p414-northeast/imports-batch2.json
+[references-2]: ../../../../tests/us/p4-ne/reference-values.json
+[goldens-2]: ../../../../tests/us/p414-northeast/golden-batch2.json
+[ma-base]: ../sources/p4-ne-ma-base.txt
+[ma-exemptions]: ../sources/p4-ne-ma-exemptions.txt
+[ma-rent]: ../sources/p4-ne-ma-rent.txt
+[ma-rates]: ../sources/p4-ne-ma-rates-2026.txt
+[ma-pfml]: ../sources/p4-ne-ma-pfml-2026.txt
+[ma-child]: ../sources/p4-ne-ma-child.txt
+[ma-no-tax]: ../sources/p4-ne-ma-no-tax.txt
+[ma-table]: ../sources/ma-form-1-2025.txt
+[ma-senior]: ../sources/p4-ne-fix-ma-senior-2026.txt
+[ma-residence]: ../sources/p6c-ne-r1-irs-residence.txt
+[nj-schedules]: ../sources/p4-ne-nj-estimated-2026.txt
+[nj-worksheet]: ../sources/p4-ne-nj-resident-2025.txt
+[nj-wages]: ../sources/p4-ne-nj-cafeteria.txt
+[nj-payroll]: ../sources/p4-ne-nj-ui-2026.txt
+[nj-anchor]: ../sources/p4-ne-fix-nj-anchor.txt
+[nj-stay]: ../sources/p4-ne-fix-nj-staynj.txt
+[nj-freeze]: ../sources/p4-ne-fix-nj-freeze.txt
+[nj-child]: ../sources/p4-ne-fix-nj-child-law-2026.txt
+[nj-eitc]: ../sources/p4-ne-nj-eitc-current.txt
+[ri-rates]: ../sources/p4-ne-ri-rates-2026.txt
+[ri-law]: ../sources/p4-ne-ri-income-law.txt
+[ri-table]: ../sources/p414-ri-tax-table-draft.txt
+[ri-payroll]: ../sources/p4-ne-ri-payroll-2026.txt
+[ri-wages]: ../sources/p4-ne-fix-ri-wages.txt
+[ri-housing]: ../sources/p4-ne-ri-housing-2026.txt

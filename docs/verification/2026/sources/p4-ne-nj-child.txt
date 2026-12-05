@@ -1,0 +1,204 @@
+Title: Official Site of The State of New Jersey
+URL: https://www.nj.gov/treasury/taxation/individuals/childtaxcredit.shtml
+Fetched: 2026-12-02
+SHA-256 of the original: 4c6127fa5ba795f63282a40d2a26424ab06beb9c4169181e23d8f911c30a573e
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### Child Tax Credit
+
+Eligible New Jersey residents can claim a refundable Child Tax Credit on their New Jersey Resident Income Tax Return (Form NJ-1040). The credit amount can be up to $1,000 for each dependent child age 5 or younger that is claimed on Form NJ-1040. The credit reduces any tax owed and can result in an increased refund for the taxpayer.
+
+Claim your NJ Child Tax Credit with SimpleFile
+
+Eligibility Requirements for the Child Tax Credit
+
+- You must be a New Jersey resident for either all or part of Tax Year 2025;
+- You must have a valid Social Security number or Individual Tax Identification Number;
+- You must be allowed to claim the child as a deduction for the tax year for federal income tax purposes;
+- The child must be age 5 or younger by the end of the tax year;
+- You must have taxable income of $80,000 or less;
+- You cannot have a filing status of married filing separately. You must file as:
+
+- Single;
+- Married/civil union couple filing joint;
+- Head of household; or
+- Qualifying widow(er)/surviving civil union partner.
+
+How to Claim the Child Tax Credit
+
+If you are required to file a resident return, complete and file Form NJ-1040. You can file your return electronically for free using the New Jersey Online Income Tax Filing system.
+
+If you are not required to file a resident return, you can use SimpleFile to claim the NJ Child Tax Credit by providing only your household information.
+
+If you need assistance preparing your New Jersey Resident Income Tax return, volunteers are available to offer free Income Tax preparation at sites throughout the state.
+
+How to Claim the New Jersey Child Tax Credit with SimpleFile
+
+Income Limits and Credit Amount
+
+The Child Tax Credit amounts below are for full-year residents.
+
+Tax Year 2025
+If the taxable income is: | The credit per child is:
+$30,000 or less | $1,000
+Over $30,000 but not over $40,000 | $800
+Over $40,000 but not over $50,000 | $600
+Over $50,000 but not over $60,000 | $400
+Over $60,000 but not over $80,000 | $200
+
+Part-year residents: If you lived in New Jersey for only part of the tax year, your Child Tax Credit will be prorated based on the number of months you were a New Jersey resident. One month constitutes 15 days or more.
+
+Prior Year Credit Amounts
+
+Tax Year 2024
+If the taxable income is: | The credit per child is:
+$30,000 or less | $1,000
+Over $30,000 but not over $40,000 | $800
+Over $40,000 but not over $50,000 | $600
+Over $50,000 but not over $60,000 | $400
+Over $60,000 but not over $80,000 | $200
+
+Tax Year 2023
+If the taxable income is: | The credit per child is:
+$30,000 or less | $1,000
+Over $30,000 but not over $40,000 | $800
+Over $40,000 but not over $50,000 | $600
+Over $50,000 but not over $60,000 | $400
+Over $60,000 but not over $80,000 | $200
+
+Tax Year 2022
+If the taxable income is: | The credit per child is:
+$30,000 or less | $500
+Over $30,000 but not over $40,000 | $400
+Over $40,000 but not over $50,000 | $300
+Over $50,000 but not over $60,000 | $200
+Over $60,000 but not over $80,000 | $100
+
+Documentation
+
+You do not need to include any supporting documents with your NJ-1040. However, you may be asked to submit documentation after your return is processed and reviewed.
+
+You can find more information on how to claim the Child Tax Credit in the NJ-1040 Instructions.
+
+Child and Dependent Care Credit
+
+The Child Tax Credit is different from the Child and Dependent Care Credit. If you are eligible for both credits, you can claim both of them on your Form NJ-1040.
+
+Last Updated: Wednesday, 07/15/26
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Division of Taxation
+
+##### Filing and Payments
+
+- File, Pay, and Manage Your Taxes
+- New Jersey Tax Portal
+- Forms and Instructions
+
+##### I am a(n)
+
+- Individual
+- Business
+- Nonprofit
+- Estate or Executor/Administrator
+- Tax Professional
+- U.S. Military Personnel/Veteran
+
+##### I Need To
+
+- Manage My Taxes
+- Check Refund Status
+- Respond to a Notice
+- Update My Information
+- Request a Payment Plan
+- Upload Requested Documents
+- Get a Copy of My Tax Return
+- Request an Inheritance Tax Waiver
+- Get Help and Support
+- Frequently Asked Questions
+- Office of the Taxpayer Advocate
+- Tax Resources
+- Events and Community Relations
+- Schedule an Appointment
+- Publications and Guidance
+- Audits and Collections
+- Explore Tax Information
+- Latest News and Updates
+- Property Tax Relief Programs
+- Disaster Relief
+- Tax Laws and Regulations
+- NJ Tax Alert
+- Fraud Prevention
+- Public Auctions
+
+##### Tax Types
+
+- Individual Income Tax
+- Sales and Use Tax
+- Corporation Business Tax
+- Partnerships
+- Employer Withholding (Payroll) Taxes
+- Pass-Through Business Alternative Income Tax (PTE/BAIT)
+- Inheritance and Estate Tax
+- Local Property Tax Administration
+- More Tax Types
+
+##### About Us
+
+##### Contact Us
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996- Department of the Treasury
+Division of Taxation
+PO Box 281
+Trenton, NJ 08695-0281
+Site Maintained by Division of Revenue and Enterprise Services

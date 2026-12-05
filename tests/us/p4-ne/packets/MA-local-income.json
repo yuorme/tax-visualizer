@@ -1,0 +1,224 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-MA",
+  "sources": {
+    "p4-ne-fix-county-pop2025": {
+      "label": "Census2025 Northeast state/county population selected columns",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-fix-ma-local-report": {
+      "label": "City of Methuen, Massachusetts",
+      "publisher": "City of Methuen, Massachusetts",
+      "vintage": "FY2027 budget published2026",
+      "url": "https://www.methuen.gov/DocumentCenter/View/5817/FY27-Budget-Document",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-fix-census-local-tax": {
+      "label": "Census2024 state/local individual income tax totals, MA and NJ",
+      "publisher": "US Census Bureau",
+      "vintage": "2024 state/local finance, published2026",
+      "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2024/2024_Individual_Unit_Files.zip",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-fix-county-pop2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-county-pop2025.txt",
+      "sha256": "11b93d31ec4eb53d3b8e30831453a6678cc0404ba1355b51dc194602144a4baa"
+    },
+    {
+      "source": "p4-ne-fix-ma-local-report",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-ma-local-report.txt",
+      "sha256": "ade84bb189e4762120ecf6b2b29cd97eb77435686a69070e787f42c0721f3318"
+    },
+    {
+      "source": "p4-ne-fix-census-local-tax",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-census-local-tax.txt",
+      "sha256": "2ba9c07c4d7dbe7d4ecf0e44dfc52400dac9322ec708bdcc5812e9a2daf86b68"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-ne-fix-ma-local-report"
+  },
+  "populationSource": "p4-ne-fix-county-pop2025",
+  "statePopulation": 7154084,
+  "counties": [
+    {
+      "id": "ma-county-001",
+      "residents": 233539,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-003",
+      "residents": 128224,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-005",
+      "residents": 593640,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-007",
+      "residents": 21219,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-009",
+      "residents": 826653,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-011",
+      "residents": 70698,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-013",
+      "residents": 464338,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-015",
+      "residents": 164065,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-017",
+      "residents": 1669979,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-019",
+      "residents": 14758,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-021",
+      "residents": 739749,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-023",
+      "residents": 546829,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-025",
+      "residents": 791891,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    },
+    {
+      "id": "ma-county-027",
+      "residents": 888502,
+      "places": [],
+      "areas": [
+        {
+          "id": "ma-untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-ma-local-report"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}
