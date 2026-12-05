@@ -6,7 +6,9 @@ import { roundedPercentOf } from "./common.ts";
 
 function qualifyingPayment(input: CreditInput): number {
   const { pa1000, annualOwnerTax, annualQualifyingRent } = input.jurisdictionInputs;
-  if (pa1000?.qualifyingPayment !== undefined) return pa1000.qualifyingPayment;
+  const field = input.quantities.tenure === "owner" ? "qualifyingPropertyTaxPaid" : "qualifyingRentPaid";
+  const paid = pa1000?.[field];
+  if (paid !== undefined) return paid;
   if (
     input.quantities.tenure === "owner" &&
     annualOwnerTax.status === "available" &&
@@ -15,7 +17,7 @@ function qualifyingPayment(input: CreditInput): number {
     return annualOwnerTax.value;
   if (input.quantities.tenure === "renter" && input.quantities.rentBasis === "actual-qualifying-rent")
     return amount(annualQualifyingRent, "annualQualifyingRent");
-  throw new CoverageError("pa1000.qualifyingPayment", "Enter eligible property taxes or rent actually paid");
+  throw new CoverageError(`pa1000.${field}`, "Enter eligible property taxes or rent actually paid");
 }
 
 export const pennsylvaniaCredits: CreditRegistry = {

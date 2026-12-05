@@ -248,17 +248,17 @@ export const incomeCredits: CreditRegistry = {
         throw new CoverageError("qualifying-relationships", "Schedule SP requires a relationship list");
       let confirmed = 0;
       let possible = 0;
+      const details = input.filingUnit.paDescendantRelationships;
       for (const d of input.filingUnit.dependents.filter(claimed)) {
+        const detail = details && Object.hasOwn(details, d.id) ? details[d.id] : undefined;
         const keys =
-          d.relationship === "descendant" && !d.descendantRelationship
-            ? ["grandchild", "other-descendant"]
-            : [d.descendantRelationship ?? d.relationship];
+          d.relationship !== "descendant" ? [d.relationship] : detail ? [detail] : ["grandchild", "other-descendant"];
         if (keys.every(key => allowed.includes(key))) confirmed++;
         if (keys.some(key => allowed.includes(key))) possible++;
       }
       const amount = paForgiveness(input, params, confirmed);
       if (possible !== confirmed && paForgiveness(input, params, possible) !== amount)
-        throw new CoverageError("descendantRelationship", "Schedule SP needs the claimed descendant's relationship");
+        throw new CoverageError("paDescendantRelationships", "Schedule SP needs the claimed descendant's relationship");
       return { amount };
     },
   },

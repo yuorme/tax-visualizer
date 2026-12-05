@@ -27,6 +27,8 @@ export const filingUnitSchema = z
     filingStatus: filingStatusSchema,
     // Eligibility is entered explicitly; a Canadian marital status cannot select US joint filing.
     eligibleForFilingStatus: z.literal(true),
+    // Schedule SP Part B relationship for a claimed descendant, keyed by the shared dependent ID.
+    paDescendantRelationships: z.record(z.string().min(1), z.enum(["grandchild", "other-descendant"])).optional(),
     // Filed Form 2441 facts for PA Schedule DC. One net expense per qualifying person,
     // including zero when a second qualifying person had no payments.
     paScheduleDC: z
@@ -64,7 +66,6 @@ export const filingUnitSchema = z
           eligibleSsn: z.boolean(),
           monthsInHome: nonnegativeSchema.int().max(12),
           relationship: z.enum(["child", "stepchild", "foster-child", "sibling", "descendant", "other"]),
-          descendantRelationship: z.enum(["grandchild", "other-descendant"]).optional(),
           fullTimeStudent: z.boolean(),
           permanentlyDisabled: z.boolean(),
           // MI-1040 line 9b claimed here, including the age-cutoff and separate dependent-return checks.
@@ -89,10 +90,6 @@ export const filingUnitSchema = z
               ),
             })
             .optional(),
-        })
-        .refine(d => !d.descendantRelationship || d.relationship === "descendant", {
-          path: ["descendantRelationship"],
-          message: "Descendant detail requires the descendant relationship",
         })
         .refine(
           d => !d.providedOverHalfOwnSupport || !(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible),
@@ -156,7 +153,8 @@ export const homeOverridesSchema = z
         landlordPaidTaxOrPilt: z.boolean().optional(),
         supplementalCityResident: z.boolean().optional(),
         // Eligible payment after any PA-1000 schedules, line 14 (owner) or 16 (renter).
-        qualifyingPayment: moneyInCents.optional(),
+        qualifyingPropertyTaxPaid: moneyInCents.optional(),
+        qualifyingRentPaid: moneyInCents.optional(),
       })
       .optional(),
     dcScheduleH: z

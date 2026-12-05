@@ -267,9 +267,10 @@ function descendantReturn(descendantRelationship: "grandchild" | "other-descenda
   const scenario = household(home, {
     status: "head-of-household",
     wages: [16000],
-    dependents: [child(8, { relationship: "descendant", descendantRelationship })],
+    dependents: [child(8, { relationship: "descendant" })],
     overrides: suppliedLocal,
   });
+  scenario.filingUnit.paDescendantRelationships = { [scenario.filingUnit.dependents[0].id]: descendantRelationship };
   scenario.filingUnit.adults[0].age = 64;
   const { credit, tax } = stateResult(scenario);
   return { forgiveness: credit(forgiveness), workingCredit: credit(workingCredit), stateTax: tax("state-income") };

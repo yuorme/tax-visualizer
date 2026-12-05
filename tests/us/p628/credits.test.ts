@@ -20,7 +20,7 @@ function applicant(claim: Claim, tenure: UsScenario["tenure"] = "renter") {
 const rentClaim: Claim = {
   claimantAge: 65,
   householdIncomeLine13: 8000,
-  qualifyingPayment: 5000,
+  qualifyingRentPaid: 5000,
   landlordPaidTaxOrPilt: true,
 };
 const award = (scenario: UsScenario, id = rebate) => stateResult(scenario, data).credit(id);
@@ -57,12 +57,12 @@ test("PA-1000 uses calendar age for the applicant, resident spouse, widow and di
 });
 
 test("PA-1000 uses actual rent, the landlord's tax or PILT, and the amount paid", () => {
-  const scenario = applicant({ ...rentClaim, qualifyingPayment: undefined });
+  const scenario = applicant({ ...rentClaim, qualifyingRentPaid: undefined });
   scenario.household.monthlyQualifyingRent = 100.03;
   scenario.household.qualifyingRentMonths = 1;
   assert.equal(award(scenario), 20.01);
   assert.equal(award(applicant({ ...rentClaim, landlordPaidTaxOrPilt: false })), 0);
-  assert.equal(award(applicant({ ...rentClaim, qualifyingPayment: 0, landlordPaidTaxOrPilt: undefined })), 0);
+  assert.equal(award(applicant({ ...rentClaim, qualifyingRentPaid: 0, landlordPaidTaxOrPilt: undefined })), 0);
 });
 
 test("PA-1000 owner supplement uses a strict burden test, inclusive income limit and actual payment cap", () => {
@@ -76,7 +76,7 @@ test("PA-1000 owner supplement uses a strict burden test, inclusive income limit
     assert.equal(award(scenario), expected, JSON.stringify({ income, tax, city }));
   }
   const scenario = applicant(
-    { claimantAge: 65, householdIncomeLine13: 20000, qualifyingPayment: 500, supplementalCityResident: true },
+    { claimantAge: 65, householdIncomeLine13: 20000, qualifyingPropertyTaxPaid: 500, supplementalCityResident: true },
     "owner",
   );
   assert.ok(scenario.homeOverrides);
@@ -88,12 +88,18 @@ test("PA-1000 reports missing deciding facts and excludes the rebate from estima
   for (const [key, tenure] of [
     ["householdIncomeLine13", "renter"],
     ["landlordPaidTaxOrPilt", "renter"],
-    ["qualifyingPayment", "renter"],
-    ["qualifyingPayment", "owner"],
+    ["qualifyingRentPaid", "renter"],
+    ["qualifyingPropertyTaxPaid", "owner"],
     ["supplementalCityResident", "owner"],
   ] as const) {
     const scenario = applicant(
-      { ...rentClaim, householdIncomeLine13: 20000, qualifyingPayment: 1500, [key]: undefined },
+      {
+        ...rentClaim,
+        householdIncomeLine13: 20000,
+        qualifyingRentPaid: 1500,
+        qualifyingPropertyTaxPaid: 1500,
+        [key]: undefined,
+      },
       tenure,
     );
     assert.ok(
@@ -183,9 +189,9 @@ test("Schedule SP reads the qualifying relationship from data and asks only when
     overrides: locals,
   });
   scenario.filingUnit.adults[0].age = 64;
-  assert.ok(incomplete(scenario, data).some(gap => gap.path.includes("descendantRelationship")));
+  assert.ok(incomplete(scenario, data).some(gap => gap.path.includes("paDescendantRelationships")));
   for (const kind of ["grandchild", "other-descendant"] as const) {
-    scenario.filingUnit.dependents[0].descendantRelationship = kind;
+    scenario.filingUnit.paDescendantRelationships = { [scenario.filingUnit.dependents[0].id]: kind };
     const result = stateResult(scenario, data);
     assert.deepEqual(
       {
@@ -204,7 +210,7 @@ test("Schedule SP reads the qualifying relationship from data and asks only when
   program.params["qualifying-relationships"] = ["other-descendant"];
   assert.equal(stateResult(scenario, changed).credit(forgiveness), 491);
 
-  delete scenario.filingUnit.dependents[0].descendantRelationship;
+  delete scenario.filingUnit.paDescendantRelationships;
   scenario.filingUnit.adults[0].grossAnnualWages = 50000;
   assert.equal(award(scenario, forgiveness), 0);
 });
