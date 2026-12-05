@@ -55,9 +55,9 @@ Reading results:
 
 Worktrees: lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
 and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
-checkouts and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for follow-ups. At session
-start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`). See README.md's
-Worktree lifecycle for safeguards, paused work and preview cleanup. Merging follows AGENTS.md.
+checkouts (except `rev-codex`) and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for
+follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`).
+See README.md's Worktree lifecycle for safeguards, paused work and preview cleanup. Merging follows AGENTS.md.
 
 Report to the user per issue: outcome, pull request, open blockers, anything waiting on them; keep it short.
 
@@ -83,8 +83,8 @@ See the [golden-test requirements](../../AGENTS.md#rules-that-keep-the-numbers-t
 Once the pull request is final (reviewer approved, no open should-fix findings, no more commits planned), check
 [AGENTS.md's human-merge conditions](../../AGENTS.md#merging). If any apply, add `needs-human`, run `gh pr ready N`,
 and tell the user. A Complex pull request needs a Claude and a Codex approval on the current head (independent
-reviews, no verdict shown until both post); it never gets `--auto` or update-branch, and you merge it yourself. Any
-other pull request: say it is final and queue it with `gh pr merge N --auto --merge`.
+reviews, no verdict shown until both post); you merge it yourself, never `--auto` or update-branch, only if no
+human-merge condition applies. Any other pull request: say it is final and queue it with `gh pr merge N --auto --merge`.
 
 GitHub merges a queued pull request once CI passes (at once if it already has) and the repo deletes the branch.
 Engine and rule changes follow this path once the reviewer verifies the golden-test requirements above. The

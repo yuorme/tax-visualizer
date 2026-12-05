@@ -26,9 +26,9 @@ and browser commands, so its brief has it do its own git, pull request and verdi
 Send review fixes to the same session from inside the worktree: `codex exec resume <id>` with the same `-m`, `-c`
 and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (no `--approve-for-me`
 or `-C`). Codex reviews start a fresh session with `docs/agents/reviewer.md` in the persistent detached worktree
-`.claude/worktrees/rev-codex` (one at a time; check out each head); Claude reviews use the harness's. A UI review
-runs the browser steps itself. Don't use the plugin's `task` command for issue work or reviews; `/codex:rescue` is for
-an ad-hoc second opinion in the current checkout.
+`.claude/worktrees/rev-codex` (this session only, one at a time); any other Codex review uses a temporary detached
+worktree; Claude reviews use the harness's. A UI review runs the browser steps itself. Don't use the plugin's `task`
+command for issue work or reviews; `/codex:rescue` is for an ad-hoc second opinion in the current checkout.
 
 When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash call so its exit wakes the session.
 
