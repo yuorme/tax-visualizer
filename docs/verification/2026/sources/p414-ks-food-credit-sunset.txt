@@ -1,0 +1,45 @@
+Title: Kansas DOR Notice 25-08, Food Sales Tax Credit Sunset
+URL: https://www.ksrevenue.gov/taxnotices/notice25-08.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: 38b7d5d767fcf4de0cac8064365dbaecc240dc2467c93c6ee5ae14d8113cdfd4
+Publication date modified: 2025-11-19
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Policy and Research
+109 SW 9th Street
+PO Box 3506
+Topeka KS 66601-3506
+Phone: 785-368-8222
+Fax: 785-296-1279
+www.ksrevenue.gov
+Mark A. Burghart, Secretary Laura Kelly, Governor
+NOTICE 25-08
+FOOD SALES TAX CREDIT SUNSET
+(NOVEMBER 19, 2025)
+Prior to tax year 2025, K.S.A. 79-32,271 provided an income tax credit for individual income
+taxpayers who purchased food in Kansas, had federal adjusted gross income for the tax year that
+did not exceed $30,615, and met certain other qualifications.
+During the 2022 Legislative Session House Bill 2106 was passed and signed into law.
+Amendments made by Section 4 of the Bill sunset the food sales tax credit in K.S.A. 79-32,271 at
+the end of tax year 2024. Due to these changes, the last time a qualified taxpayer could claim the
+credit was on their 2024 tax year income tax return, which was to be filed with the Department of
+Revenue in 2025.
+To reiterate, a taxpayer may not claim a food sales tax credit on their individual income tax
+return for tax year 2025, which will be filed with the Department of Revenue in 2026, or on their
+individual income tax returns for subsequent years.
+TAXPAYER ASSISTANCE
+Additional copies of this notice, forms or publications are available from our web site,
+www.ksrevenue.gov. If you have questions about this Notice, please contact:
+Taxpayer Assistance Center
+Kansas Department of Revenue
+Scott Office Building, 1st Floor
+120 SE 10th Ave
+P. O. Box 3506
+Topeka, KS 66601-3506
+Phone: 785-368-8222
+Hearing Impaired TTY: 785-296-6461
+Fax: 785-291-3614

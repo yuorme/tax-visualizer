@@ -1,0 +1,68 @@
+{
+  "IL": {
+    "source": "p4-mw-il-withholding",
+    "topWageRatePercent": 4.95,
+    "brackets": [[0, 0.0495]],
+    "scheduleCalculation": { "taxable": 100000, "tax": 4950 },
+    "maryWithholding": {
+      "weeklyWages": 300,
+      "weeks": 52,
+      "line1Allowances": 2,
+      "line2Allowances": 1,
+      "line2AllowanceAmount": 1000,
+      "publishedTableWithholding": 8.38,
+      "formulaWithholding": 8.33
+    }
+  },
+  "KS": {
+    "source": "p4-mw-ks-estimated",
+    "topWageRatePercent": 5.58,
+    "nonjointBrackets": [[0, 0.052], [23000, 0.0558]],
+    "jointBrackets": [[0, 0.052], [46000, 0.0558]],
+    "scheduleCalculation": { "taxable": 100050, "tax": 5495.39 },
+    "residentTableSource": "p4-mw-ks-instructions",
+    "residentTableThrough": 100000,
+    "residentWorksheet": { "rate": 0.0558, "nonjointSubtraction": 87, "jointSubtraction": 175 },
+    "residentTableRows": [
+      [26, 50, 2, 2],
+      [51, 100, 4, 4],
+      [10601, 10650, 553, 553],
+      [22951, 23000, 1195, 1195],
+      [23001, 23050, 1197, 1197],
+      [45951, 46000, 2478, 2391],
+      [46001, 46050, 2481, 2393],
+      [66101, 66150, 3602, 3515],
+      [67901, 67950, 3703, 3615],
+      [99951, 100000, 5491, 5404]
+    ],
+    "propertyTaxRelief": {
+      "source": "p4-mw-r1-ks-2026-presentation",
+      "incomeCeiling": 59436,
+      "baseYearPropertyValueCeiling": 350000,
+      "minimumAge": 65
+    },
+    "foodSalesTaxCredit": {
+      "source": "p414-ks-food-credit-sunset",
+      "lastEligibleYear": 2024,
+      "formerAgiThrough": 30615,
+      "applicableCredit": 0
+    }
+  },
+  "SD": {
+    "source": "p4-mw-sd-guide",
+    "topWageRatePercent": 0,
+    "scheduleCalculation": { "taxable": 100000, "tax": 0 },
+    "stateSalesRatePercent": 4.2,
+    "weightedLocalSalesRatePercent": 1.91,
+    "combinedSalesRatePercent": 6.11,
+    "ownerProperty": { "taxAggregate": 872352000, "valueAggregate": 87561302100 },
+    "deferredRelief": {
+      "source": "p596-sdcl-10-45a",
+      "minimumAge": 65,
+      "singleIncomeLimit": 17215,
+      "multipleIncomeLimit": 23265,
+      "singleRefundCap": 500,
+      "multipleRefundCap": 1000
+    }
+  }
+}

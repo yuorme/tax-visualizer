@@ -3558,6 +3558,62 @@ p4-sc-ar-rates:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-ms-general:
+  label: "Individual income tax: exemptions, deductions, 2026 rates and official 2025 examples"
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/general-information
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-return:
+  label: Resident income tax instructions; filing units, deductions and credit inventory
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100251%202.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-faq:
+  label: Individual income tax FAQ; dependent-care credit code 44
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/individual/individual-income-tax-frequently-asked-questions
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-gas:
+  label: "Petroleum tax rates: enacted July 2026 gasoline change"
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/sites/default/files/business/Petroleum/Tax%20Rates.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-sales:
+  label: General retail sales and use tax rate
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/business/sales-use-tax/mississippi-sales-and-use-taxes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-incentives-2026:
+  label: January2026 incentives guide, pages68–82
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/sites/default/files/resources/Incentives%20and%20Credits/2026%20Incentive%20Booklet%20v1.2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-pregnancy-law:
+  label: Mississippi SB 3124, 2026 individual pregnancy-resource credit eligibility
+  publisher: Mississippi Legislature
+  url: https://billstatus.ls.state.ms.us/documents/2026/pdf/SB/3100-3199/SB3124SG.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-guide:
+  label: Mississippi withholding guidelines 89-700-25 (rev. 1/13/2026), 2026 exemptions, deductions and rate
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/sites/default/files/tax-forms/business/89700251revised1.13.2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
 p581-al-obbba:
   label: OBBBA Executive Summary, Appendix A p. 19, individual itemized charitable floor effective 2026
   publisher: Alabama Department of Revenue

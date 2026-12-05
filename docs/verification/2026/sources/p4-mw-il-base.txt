@@ -1,0 +1,76 @@
+Title: Additions/Subtractions
+URL: https://tax.illinois.gov/individuals/credits/additionssubtractions.html
+Fetched: 2026-12-02
+SHA-256 of the original: 6ce1c2f2f45db866b927d312c9aedfd2126147eaa2688d76b07fb3343e898339
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Illinois.gov]
+
+- Agencies
+- Services
+
+[image: Revenue]
+Employment Sign Up for Updates
+
+# Additions/Subtractions
+
+Your Illinois income includes the adjusted gross income (AGI) amount figured on your federal return, plus any additional income that must be added to your AGI. Some of your income may be subtracted when figuring your Illinois base income.
+
+Schedule M, Other Additions and Subtractions for Individuals, allows you to figure the total amount of additions you must include on Form IL-1040, Individual Income Tax Return, Line 3 and subtractions you may claim on Form IL-1040, Line 7.
+
+Important for 529 College Savings Contributions: Resources for determining your additions and subtractions on Schedule M are available by visiting Bright Start 529 Illinois Taxpayer Guide or Bright Directions 529 Tax Center.
+
+You may not subtract anything that is not listed on Schedule M.
+
+For example, you may not subtract
+
+- unemployment compensation. Unemployment compensation included in your federal adjusted gross income, except railroad unemployment, is fully taxable to Illinois.
+- gambling losses. Illinois does not allow a deduction for gambling losses.
+- your federal itemized deductions from U.S. 1040 Schedule A, Itemized Deductions.
+- any wages reported on your federal return. If you believe the wages reported on the Form W-2, Wage and Tax Statement, you received from your employer are incorrect, you must obtain a corrected Form W-2 or a statement from your employer, on company letterhead, stating that your Form W-2 was incorrect. We will not accept a letter from you or your tax preparer.
+- Income received from Social Security benefits and retirement plans (including Illinois Teacher's Retirement) - Eligible retirement income should be subtracted on IL-1040, Line 5.
+
+Note about out-of-state income: If you are filing as a resident or a part-year resident, you may be allowed to take a credit against Illinois income tax for income tax you paid to another state. See the instructions for Form IL-1040, Line 15, and for Schedule CR, Instructions for Credit for Tax Paid to Other States.
+
+## Footer
+
+### About IDOR
+
+- Contact Us
+- Employment
+- Press Releases
+- Legal Notices
+- Procurements
+- What We Do
+- Webmaster
+
+### Quick Links
+
+- Taxpayer Answer Center
+- Make a Payment
+- MyTax Illinois
+- MyDec
+- Business Incentives Reporting
+- Lien Registry
+- Tax Rate Database
+
+### Related Sites
+
+- IDOR Tax Archive Library
+- State of Illinois
+- Illinois Business Portal
+- Illinois Liquor Control Commission
+- Illinois Independent Tax Tribunal
+- Federation of Tax Administrators
+- Internal Revenue Service (IRS)
+- Additional Related Sites
+
+- Web Accessibility
+- Missing & Exploited Children
+- Amber Alerts
+- Illinois Privacy Info
+
+- Governor JB Pritzker
+- © 2026
+- State of Illinois

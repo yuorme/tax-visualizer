@@ -1,0 +1,262 @@
+Title: Frequently Asked Questions About Individual Income
+URL: https://ksrevenue.gov/faqs-taxii.html
+Fetched: 2026-12-02
+SHA-256 of the original: 17ef74e63f119b61ec5f3b7e48a5a093b335a8de89646e119c333d3e3e4396a9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Frequently Asked Questions About Individual Income
+
+- Extensions
+- Filing Status
+- Military Personnel
+- Personal Exemptions
+- Retirement Contributions and Benefits
+- Subtractions from Income
+- Standard Deduction / Itemized Deductions
+- Credits
+- Payment of Tax
+- Refunds
+- Contribution Programs
+- Amended Returns
+- Help with Taxes
+
+Extensions
+
+If you file Form 4868 with the Internal Revenue Service requesting an automatic extension of time to file your federal tax return, you will automatically receive an extension of time to file your Kansas return. A copy of Form 4868 must be enclosed with your Kansas income tax return when filed. This is not an extension of time to pay.
+
+To make an extension payment on your Kansas income tax, use the Kansas Payment Voucher (K-40V). Check the box on the voucher for extension payment. The extension payment must be postmarked on or before April 15, 2026.
+
+Any balance due remaining after April 15, 2026 will accrue interest. To avoid a separate penalty charge, 90% of your tax must be paid by April 15 and the return filed and any remaining balance due paid within the extended due date.
+
+If any due date falls on a Saturday, Sunday, or legal holiday, substitute the next regular workday.
+
+Back to top
+
+Filing Status
+
+The filing status on your Kansas return must be the same as on your Federal return. There is one exception. If your filing status on your Federal return is Qualifying Widow or Widower with Dependent Child, your filing status on the Kansas return is Head of Household.
+
+To qualify for Head of Household filing status on your Kansas return, you must claim Head of Household or Qualifying Widow or Widower with a Dependent Child on your federal return.
+
+If you moved into Kansas last year, you have the option to file a Kansas return as either a resident or a nonresident. As a resident, you must file a Kansas income tax return if you file a Federal income tax return or if your income is greater than the combined total of your Kansas standard deduction and your personal exemption amount.
+
+As a nonresident or part year resident, you must file a Kansas income tax return if you have any income from Kansas sources. It is to your benefit to examine both the resident and nonresident filing options in determining your tax liability.
+
+You must file as a Kansas resident and report all income to Kansas, regardless of where it was earned. If the other state requires an income tax return to be filed, you must complete the worksheet in the Kansas tax booklet to determine your credit for taxes paid to other states. Be sure to include a copy of the other state’s return with your Kansas return. Copies of the other state’s W-2 forms alone are not acceptable. If the other state does not require an income tax return, you cannot claim a credit on the Kansas return.
+
+You are required to file a Kansas income tax return. File as a nonresident and complete Kansas Schedule S, Part B.
+
+Kansas law provides that if a husband or wife is a resident of Kansas while the other is a nonresident of Kansas, and they file a married filing joint federal return, they must file a married filing joint Kansas return and file as “non-residents” of Kansas.
+
+Back to top
+
+Military Personnel
+
+If your military home of record is Kansas, you are required to file a Kansas income tax return, even if you were not stationed in Kansas last year.
+
+The service pay you or your spouse received as members of the armed forces is taxable only by your state of legal residence — usually the state you lived in at the time of induction into the service.
+
+Kansas income for services performed by a non-military spouse of a nonresident military servicemember is exempt from Kansas income tax. To qualify, the spouse must be residing in Kansas solely because the military servicemember is stationed in Kansas under military orders. The exemption from Kansas income tax does not extend to income from Kansas sources earned by the nonresident servicemember. See Tax Notice 09-12.
+
+The Servicemember Civil Relief Act (SCRA) is a federal statute allowing servicemembers to suspend or postpone some civil obligations so the servicemember can devote full attention to military duties.
+
+The Kansas Department of Revenue (KDOR) follows the IRS in automatically extending income tax deadlines for 180 days after deactivation for filing returns, paying taxes, filing claims for refunds, and taking other actions with the department if any of the following situations apply:
+
+- You serve in the Armed Forces in a combat zone or have qualifying service outside of a combat zone.
+- You serve in the Armed Forces in a qualified hazardous duty area or are deployed overseas away from your permanent duty station in support of operations in a qualified hazardous duty area, but your deployment station is outside the qualified hazardous duty area.
+- You serve in the Armed Forces on deployment outside the United States away from your permanent duty station while participating in a contingency operation.
+
+If you qualify for deferment of taxes and find yourself in one or more of the following situations, complete Form KS-2848, Servicemember Mobilization Notice, and submit it to KDOR:
+
+- You cannot file your income tax return and pay any tax due until you return from deployment.
+- You have an existing debt with the department for taxes due and are unable to pay while deployed.
+- You have received an assessment or a set-up return notice from the department and will not be able to file your return and/or pay the tax due until you return from deployment.
+
+Get the fillable Kansas Servicemember Mobilization Notice (KS-2848) here.
+
+Send your completed Form KS-2848, along with a copy of your deployment orders and any Revenue Department assessment or set-up return notices you may have received, to:
+
+Kansas Department of Revenue
+PO Box 750260
+Topeka, KS 66675-0260
+
+You must continue to file sales and withholding returns and remit any tax due unless you are a sole proprietor with no sales tax or withholding obligations. If your business continues to operate while you are deployed and you have employee(s) obligations, you should seek additional advice from your accountant or Certified Public Accountant.
+
+When you return you should file the appropriate tax documents and/or pay the balance due to bring your account up-to-date. You may contact the Kansas Department of Revenue at 785-368-8222 and a Customer Representative will assist you with that process.
+
+Back to top
+
+Personal Exemptions
+
+For tax year 2024 and all tax years thereafter, a taxpayer shall be allowed to claim a Kansas exemption as follows: (1) married individuals filing a joint return: a personal exemption of $18,320; (2) all other individuals (single, head of household, or married filing separate): a personal exemption of $9,160; and (3) in addition to the amount under (1) or (2), a personal exemption of $2,320 for each dependent for which such taxpayer is entitled to a deduction for federal income tax purposes.
+
+An additional exemption is allowed for certain disabled veterans: Any individual honorably discharged from active service in any branch of the U.S. armed forces who is certified by the U.S. Department of Veterans Affairs to be in receipt of disability compensation at the 100% rate, if the disability is permanent and was sustained through military action or accident or resulted from disease contracted while in such active service, shall be allowed an additional Kansas exemption of $2,320 for tax year 2025 and all tax years thereafter.
+
+For tax year 2025 and forward, a taxpayer shall be allowed to claim an additional exemption for any child born in this tax year, and a personal exemption of $2,320 will be allowed for the birth of a child in the tax year that does not result in a live birth (stillbirth).
+
+Yes. A taxpayer that can be claimed on another person’s return as a dependent will qualify for the personal exemption allowance of $9,160 when filing their own return. The individual that can claim this taxpayer as a dependent will be allowed a $2,320 personal exemption allowance for this taxpayer.
+
+Yes. Social Security numbers are required for each dependent in order to claim most Kansas tax credits such as the earned income credit and the food sales tax credit. You will also need to provide dependents’ dates of birth to claim the credits.
+
+The primary taxpayer, spouse and all dependents must have a valid SSN in order to receive a Kansas earned income credit and any refundable credit (except for credit for taxes paid to another state). For example, if the K-40 has 5 exemptions (MFJ and 3 children) and one of the children has an ITIN, the entire K-40 is disqualified from receiving the Kansas tax credits.
+
+Dependent information must be sent on all K-40 returns regardless of whether or not the return is claiming any credits. Taxpayer(s) must have a valid Social Security number for the entire tax year for which the credit is claimed. This provision does not apply to dependent children of the taxpayer(s).
+
+Back to top
+
+Retirement Contributions and Benefits
+
+The amount you contributed from your salary to the Kansas Public Employees Retirement System is not taxable on your Federal return but is taxable on the Kansas return. You must report this amount on Kansas Schedule S, Part A.
+
+To determine the amount to report, subtract the amount shown in the wages, tips and compensation box on your W-2 from the amount shown in the state and local wages box on your W-2. Some employers indicate this amount on your W-2 as “KPERS.”
+
+The amount you received as retirement benefits from KPERS is not taxable on your Kansas return. The retirement benefits must be included in your federal adjusted gross income before it can be subtracted on your Kansas return. Retirement benefits taxed on your Federal return must be entered on Kansas Schedule S, Part A.
+
+Other common Kansas pension plan retirement benefits not taxable on the Kansas return include: Kansas Police and Fireman’s Retirement System Pensions, Kansas Teacher’s Retirement Annuities, Kansas Highway Patrol pensions, Justices and Judges Retirement system, Board of Public Utilities and State Board of Regents.
+
+KPERS retirement benefits, and all earnings thereon, that are rolled over into a qualified retirement account are not subject to Kansas income tax. Subsequent distributions from these qualified retirement accounts of KPERS retirement benefits and earnings thereon are also exempt from Kansas income tax, whether the KPERS benefits are segregated from or commingled with other retirement funds.
+
+Therefore, amounts withdrawn from a qualified retirement account are not subject to Kansas income tax to the extent the amounts withdrawn were: (1) originally received as a KPERS lump sum payment at retirement that you rolled over into a qualified retirement account (or earnings thereon), and (2) the amount of the withdrawal is included in federal adjusted gross income.
+
+Retirement annuity contracts purchased for faculty and others employed by the State Board of Regents or by educational institutions under its management with either their direct contributions or through salary reduction plans are exempt from Kansas income tax. However, when these Regents retirement benefits are rolled into an unrelated retirement plan and distributions are taken from those unrelated retirement plans, said distributions are subject to Kansas income tax.
+
+Effective for all taxable years commencing after December 31, 2023, Social Security benefits that are included in federal adjusted gross income are not subject to Kansas income tax. These Social Security benefits will be reported as a subtraction modification on Schedule S, Part A. For taxable years prior to January 1, 2024, if your federal adjusted gross income is $75,000 or less, regardless of your filing status, your Social Security benefits are exempt from Kansas income tax (to the extent the benefits are included in your federal adjusted gross income).
+
+No. The retirement benefits must be included in your federal adjusted gross income before they can be subtracted on your Kansas return. Retirement benefits taxed on your Federal return must be entered on Kansas Schedule S, Part A.
+
+No. The retirement benefits must be included in your federal adjusted gross income before they can be subtracted on your Kansas return. Retirement benefits taxed on your Federal return must be entered on Kansas Schedule S, Part A.
+
+No. Retirement plans administered by the U.S. Railroad Retirement Board are not taxable, including tier one, tier two, dual vested benefits, and supplemental annuities. The retirement benefits must be included in your federal adjusted gross income before they can be subtracted on your Kansas return. Retirement benefits taxed on your Federal return must be entered on Kansas Schedule S, Part A.
+
+Back to top
+
+Subtractions from Income
+
+If you have reported a previous year’s state income tax refund on your current Federal income tax return, you must subtract this on your Kansas return by entering the amount of the refund on Kansas Schedule S, Part A.
+
+You may reduce your Kansas taxable income by the amount you contribute to Quest529 Education Savings Programs, up to a maximum of $6,000 per student if married filing joint, and $3,000 per student for any other filing status. Enter the amount to be subtracted on Kansas Schedule S, Part A. Any taxpayer who contributes to the account is entitled to the deduction regardless of whether they are the account owner. For more information about Quest529, call 1-800-579-2203, or visit www.quest529.com.
+
+Contributions to another state’s qualified 529 tuition program are also eligible for these subtractions, up to the same maximums.
+
+You may reduce your Kansas taxable income by: (1) contributions to a qualified Adoption Savings Account up to a maximum of $12,000 if married filing joint, and $6,000 for any other filing status, and (2) amounts received as income earned from assets in an Adoption Savings Account. Enter the amount to be subtracted on Kansas Schedule S, Part A. Note that if distributions are not used for authorized purposes or are not held for the minimum required time per K.S.A. 38-2504, contributions and earnings must be added back to Kansas income.
+
+You may reduce your Kansas taxable income by: (1) contributions to a qualified First-Time Home Buyer Savings Account up to a maximum of $6,000 if married filing joint, and $3,000 for any other filing status, and (2) amounts received as income earned from assets in a First-Time Home Buyer Savings Account. Enter the amount on Kansas Schedule S, Part A. Note that if distributions are not used for authorized purposes per K.S.A. 58-4904 or are not held for the minimum required time, contributions and earnings must be added back to Kansas income. See Department of Revenue Notice 24-04.
+
+Back to top
+
+Standard Deduction / Itemized Deductions
+
+$3,605. An additional $850 can be claimed if you are 65 years or older, and an additional $850 if you are blind.
+
+$8,240. An additional $700 can be claimed if you are 65 or older, and an additional $700 if you are blind. If your spouse is 65 or older, an additional $700 can be claimed; if your spouse is blind, an additional $700 can also be claimed.
+
+$4,120. An additional $700 can be claimed if you are 65 or older, and an additional $700 if you are blind. If your spouse (claimed on your return) is over 65, an additional $700 can be claimed; if your spouse is blind, an additional $700 can also be claimed.
+
+$6,180. An additional $850 can be claimed if you are 65 or older, and an additional $850 if you are blind.
+
+Yes. You may itemize your deductions on your Kansas return even if you did not itemize your deductions on your federal return. To compute your Kansas itemized deductions, you must complete Kansas Schedule A.
+
+Back to top
+
+Credits
+
+If you are a resident of Kansas but worked in another state and are required to file an income tax return there, you may claim a credit for the taxes paid to that state. You must complete the worksheet for residents in the Kansas tax booklet to determine your credit. Be sure to include a copy of the other state’s return with your Kansas return. Copies of the other state’s W-2 forms alone are not acceptable. If the other state does not require an income tax return, you will not receive a credit from Kansas.
+
+If you lived in Kansas part of the year and worked in another state while living here and are filing as a part year resident, you may claim a credit for taxes paid to the other state. Income earned in another state must be reported on Kansas Schedule S, Part B, in the column labeled “amount from Kansas sources.” Please note that credit for taxes paid to other states is based on the other state’s actual tax liability, not the other state’s withholding.
+
+In Kansas, local jurisdictions cannot impose an income tax. However, Kansas allows a tax credit for income tax paid to another state, foreign country or local unit of government. If you do pay an income tax to a local jurisdiction in another state, you may claim these payments on your Kansas return. You must complete the Other States Credit worksheet and include the taxes paid to the local jurisdiction on line 1 of the worksheet. You must provide a copy of your local jurisdiction return with your filing.
+
+If you are a Kansas resident and claimed an earned income credit on your Federal return, you can claim an earned income tax credit on your Kansas income tax return. Nonresidents and part year residents cannot claim the earned income credit.
+
+The Kansas earned income tax credit is seventeen percent of the federal earned income credit. If you do not know the amount of your federal earned income credit by the filing due date, file your Kansas return without claiming the earned income credit and pay any amount due. Once you know the amount of your federal earned income credit, amend your Kansas return to claim the earned income credit.
+
+Back to top
+
+Payment of Tax
+
+If you file using WebFile you can have your payment directly debited from your bank account. You can also make a payment through the KDOR Customer Service Center or the Kansas Payment Portal.
+
+If paying by check, send the check or money order with a completed Kansas Payment Voucher (K-40V) for the balance due on your return. The K-40V must be completed in black or blue ink. Do not staple, tape or attach your payment to the voucher. Make your payment payable to “Kansas Income Tax” and write your Social Security number on the check or money order and on the voucher. If you filed a joint return, include your spouse’s name and Social Security number on both your payment and the voucher.
+
+Yes. The Kansas Department of Revenue will accept credit card payments. Visit the service provider’s website to pay — you will receive a confirmation number at the end of the transaction. A convenience fee will be charged by the service provider based on the amount of tax you are paying. The Department of Revenue cannot answer questions regarding your credit card statement. See Credit Card Payment FAQ for more information. You can also make a payment at the Kansas Payment Portal.
+
+If you are not able to pay the full amount due, you should file your Kansas income tax return and pay as much as you can by the filing date. Penalties and interest will accrue on any unpaid balance until fully paid. Contact our department at 785-296-6121 to make arrangements to pay the remaining balance. Send a Kansas Payment Voucher (K-40V) with each payment made payable to “Kansas Income Tax.”
+
+Additional Kansas forms are available on the Kansas Department of Revenue’s forms page. Forms may also be requested by calling the Kansas Taxline at 785-368-8222.
+
+Yes. See Payment Plan Request if you owe an individual income tax debt or taxes for your business.
+
+Back to top
+
+Refunds
+
+Direct deposit is only available if you use WebFile or Federal/State electronic filing. Simply provide your bank routing number and account number. With direct deposit, you can avoid postal delays and long lines at your bank.
+
+Normal processing time for a paper return is 16 weeks. You may check the status of your refund using the Web Refund Status application. You will need to provide the Social Security number shown on your return as well as the exact amount of your refund in whole dollars only. Refund information regarding prior year or amended returns is not available using this system.
+
+Yes. Your refund, or part of your refund, can be applied to next year’s Kansas estimated income tax. The amount you credit forward needs to be claimed on next year’s Kansas return as an estimated tax payment. By state law, refunds less than $5 will not be sent to you or directly deposited into your bank account, so it would be to your benefit to credit forward refunds less than $5.
+
+You must check the appropriate box below the heading of the paper Individual Income Tax (K-40) indicating the taxpayer is deceased.
+
+If you are a surviving spouse requesting a refund of less than $100, enclose ONE of the following:
+
+- Federal Form 1310 — Statement of person claiming refund due a deceased taxpayer; OR
+- Death Certificate; OR
+- Obituary statement; OR
+- Funeral home notice; OR
+- Kansas Decedent Refund Claim (RF-9)
+
+If you are a surviving spouse requesting a refund of over $100, or if a refund of any amount is being requested by someone other than the surviving spouse, you must submit:
+
+- Proof of death (death certificate, obituary statement or funeral home notice); AND
+- Kansas Decedent Refund Claim (RF-9)
+
+Kansas law provides that if a return was not filed by the original due date, the taxpayer must file the return within 3 years of the original due date (plus extensions) in order to receive a refund. If the return is filed later than 3 years after the original due date, no refund will be issued.
+
+Kansas law provides that your income tax refund, or part of your refund, can be applied to certain government debts incurred by you, such as Kansas taxes, back child support, student loans, parking tickets or a city water bill. The remaining amount will be refunded to you; if the remaining balance is less than $5, by Kansas law that amount will not be refunded. The set-off process will cause a 10 to 12 week delay to any remaining refund.
+
+Back to top
+
+Contribution Programs
+
+You may use your refund, or part of your refund, to contribute to the Kansas nongame wildlife improvement program. This donation is tax deductible. Contributions have been used for protecting threatened and endangered species, monitoring bald eagles and peregrine falcon nesting, and many other wildlife programs. If you have a balance due, you may still donate by writing one check for your balance due plus the amount you wish to contribute.
+
+You may use your refund, or part of your refund, to contribute to the Senior Citizens Meals on Wheels Contribution Program. All contributions are used solely for the purpose of providing funds for this program. If you have a balance due, you may still donate by writing a check for your balance due plus the amount you wish to contribute.
+
+The Breast Cancer Research Fund was created to support research related to the prevention, diagnosis and treatment of breast cancer. If you have a balance due, you may still donate by writing a check for your balance due plus the amount you wish to contribute.
+
+Contributions will be used to help military families with the cost of food, housing, utilities and medical services incurred while a member of the family is on active military duty. If you have a balance due, you may still donate by writing a check for your balance due plus the amount you wish to contribute.
+
+All contributions are used solely for the purpose of advocating and assisting Kansas Veterans, dependents and survivors in ensuring they receive all federal and state benefits they have earned.
+
+All money generated from this fund helps the Kansas Creative Arts Industries Commission (KCAIC) support the creative arts industry, leverage it to grow the Kansas economy, create jobs, and better the state.
+
+Contributions help finance education for students in school districts across Kansas. Your donation of $1 or more will go to the school district of your choice by entering the three-digit school district number in the spaces provided.
+
+Contributions support state-owned historic sites administered by the Kansas State Historical Society for the purpose of operating, maintaining, and preserving these sites. Taxpayers may choose which historic site will receive their contribution. For a detailed description of each historic site, visit ksrevenue.gov/hsdescription.html.
+
+Back to top
+
+Amended Returns
+
+An amended return is filed when it is necessary to make a correction to your original Kansas tax return. If you amend your Federal return or your Federal return was changed by the Internal Revenue Service, you must report these changes to the Kansas Department of Revenue. Your amended return must be filed within 180 days of the date the federal adjustments are paid, agreed to or become final, whichever is earlier. To avoid penalties, any additional Kansas tax owed must be paid with interest when filing your amended return.
+
+To report changes to your current Kansas tax return, you must complete the Individual Income Tax (K-40) and check the box for amended return. In addition, check one of the boxes to show the reason for amending. When filing an amended return include copies of all supporting documentation, such as your amended federal return and additional W-2 forms.
+
+Back to top
+
+Help with Taxes
+
+Customers needing help are encouraged to visit the various sections of our website or call the Kansas Taxline at 785-368-8222. The Kansas Department of Revenue also provides free assistance in Topeka at the Scott State Office Building, 120 SE 10th Avenue, 8:00 a.m. to 4:45 p.m., Monday through Friday. You can schedule an appointment at https://telegov.egov.com/kdor-tac.
+
+File the federal and Kansas tax return by paper. To file the federal return: complete IRS Form 14039, Identity Theft Affidavit, and submit with your 1040. To file your Kansas return: attach a copy of the completed IRS Form 14039 to your paper Kansas return and mail to:
+
+Kansas Income Tax
+Kansas Department of Revenue
+PO Box 750260
+Topeka, KS 66675-0260
+
+For more information on tax-related identity theft, visit the IRS Identity Protection page.
+
+Back to top
