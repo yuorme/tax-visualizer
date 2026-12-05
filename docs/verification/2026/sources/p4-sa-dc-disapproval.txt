@@ -1,0 +1,37 @@
+Title: untitled
+URL: https://www.govinfo.gov/content/pkg/PLAW-119publ78/pdf/PLAW-119publ78.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 06e7316d9edc13f60be43b98433a00a6572334488f9119f8affed5eaeb561208
+Publication date modified: 2026-02-26
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+140 STAT. 747PUBLIC LAW 119–78—FEB. 18, 2026
+LEGISLATIVE HISTORY—H.J. Res. 142:
+CONGRESSIONAL RECORD, Vol. 172 (2026):
+Feb. 4, considered and passed House.
+Feb. 11, 12, considered and passed Senate.
+Æ
+Public Law 119–78
+119th Congress
+Joint Resolution
+Disapproving the action of the District of Columbia Council in approving the D.C.
+Income and Franchise Tax Conformity and Revision Temporary Amendment Act
+of 2025.
+Resolved by the Senate and House of Representatives of the
+United States of America in Congress assembled, That the Con-
+gress disapproves of the action of the District of Columbia Council
+described as follows: The D.C. Income and Franchise Tax Con-
+formity and Revision Temporary Amendment Act of 2025 (D.C.
+Act 26–217), enacted by the Council of the District of Columbia
+on December 20, 2025, and transmitted to Congress pursuant to
+section 602(c)(1) of the District of Columbia Home Rule Act on
+December 30, 2025.
+Approved February 18, 2026.
+Feb. 18, 2026
+[H.J. Res. 142]
+VerDate Sep 11 2014 23:32 Feb 20, 2026 Jkt 069139 PO 00078 Frm 00001 Fmt 6580 Sfmt 6580 E:\PUBLAW\PUBL078.119 PUBL078
+kcroghan on LAP5R21GR3PROD with PUBLAWS

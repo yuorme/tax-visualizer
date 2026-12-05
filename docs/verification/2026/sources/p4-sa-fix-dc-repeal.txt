@@ -1,0 +1,17 @@
+Title: D.C. Law26-55, Child Tax Credit Repeal subtitle
+URL: https://code.dccouncil.gov/us/dc/council/laws/26-55
+Retrieved:2026-12-02
+SHA-256 of the original: b4a844539049041dd419e8a844053f6c3e9cec99fa77f4efd996c1e6d70aae6b
+Extraction: fetch-source exceeded250KB; unchanged repository htmlToText, selected sections7061-7063.
+
+Sec. 7061. Short title.
+
+This subtitle may be cited as the "Child Tax Credit Amendment Act of 2025".
+
+Sec. 7062. Section 47-1806.17 of the District of Columbia Official Code is repealed.
+
+Sec. 7063. Applicability.
+
+This subtitle shall apply as of October 1, 2024.
+
+## SUBTITLE H. NON-LAPSING FUND MODIFICATIONS AND REPEALS
