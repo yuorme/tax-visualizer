@@ -1,0 +1,46 @@
+Title: Ohio H.B. 96 as enacted, personal exemption indexing freeze
+URL: https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-tax-comparison-document-as-enacted-136th-general-assembly.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 27309df94e568158dde78345088e7169cfb160d1895eb52e9d0a6b55b79fff0b
+Publication date modified: 2025-10-02
+PDF pages: 8 of 115
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 115 ---
+
+Department of Taxation Main Operating Appropriations Bill
+H.B. 96
+Executive As Passed By House As Passed By Senate As Enacted
+TAXCD103 State income tax: rate reduction, joint filer credit and personal exemption, withholding adjustments
+IId-6145 R.C. 5747.02, 5747.025, 5747.05, Section
+757.120
+R.C. 5747.02, 5747.025, 5747.05, Section
+757.120
+No provision. | No provision. | Phases down the state income tax to a flat
+rate of 2.75% over two years. For tax year
+2025, reduces the top bracket rate (income
+over $100,000) from 3.5% to 3.125%, while
+retaining the 2.75% rate for income between
+$26,050 and $100,000. For tax year 2026,
+further reduces the top bracket rate so that a
+flat 2.75% rate applies to all income over
+$26,050.
+| Same as the Senate.
+No provision. | No provision. | Reduces the tax due on all taxpayers' first
+$26,050 of income by $18.69 for taxpayers
+with an income of $26,051 to $100,000 in
+2025. In 2026, further reduces the amount
+due by $10 for taxpayers with an income of
+$26,051 to $100,000 and by $28.69 for
+taxpayers with an income of more than
+$100,000, which effectively creates a single
+tax bracket of $332 plus 2.75% of income
+above $26,050.
+| Same as the Senate.
+No provision. | No provision. | Suspends the inflation indexing of both the
+income tax brackets and of personal
+exemption amounts in tax year 2025 and
+2026.
+| Same as the Senate.
+Legislative Budget Office Office of Research and Drafting|LSC 8
