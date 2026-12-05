@@ -1,0 +1,130 @@
+Title: Income Tax
+URL: https://www.cityofeastlansing.com/1812/Income-Tax
+Fetched: 2026-12-02
+SHA-256 of the original: 604004849db6c4053b9e1a192d6266434c9239533d91440e8db0943e6f4b5511
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Government
+- City Council
+- Income Tax
+
+# Income Tax
+
+[image: income tax banner]
+
+## Overview
+
+The City of East Lansing's income tax took effect on Jan. 1, 2019. The tax will expire after 12 years and revenue from the tax will be dedicated for specific purposes: 20% for police and fire protection, 20% for infrastructure and 60% for supplemental payments for unfunded pension liabilities. Residents (working in East Lansing or another community) will pay a 1% tax and nonresidents working in East Lansing will pay a 0.5% tax.
+
+## Current Information
+
+### E-Filing is Now Available!
+
+Individual Income Taxes can now be filed online at michigan-east-lansing.insourcetax.com. Avoid the headache of paper returns and e-file through this new, user friendly online solution instead. Please note: E-filing will reopen on Jan. 28, 2026, for 2025 taxes.
+
+### Current Refund Processing and Electronic Payments Status
+
+For all refund returns for which there were no questions, please allow 45 days for processing. If a refund has not been received after 45 days, please email incometax@cityofeastlansing. Returns are processed in the order they are received.
+
+For taxpayers who filed a paper return or e-filed AND provided banking information, please be aware that it may take up to two weeks before the amount will be deducted from the payor's bank account.
+
+### Income Tax Boundary Maps
+
+The City of East Lansing has created an interactive Income Tax Boundary Map using Geographic Information System (GIS) mapping technology. This interactive map shows the area where the income tax will be assessed and is searchable by address, parcel number and MSU building name.
+
+- Income Tax Boundary Map (GIS)*
+*If unable to open the GIS map, try updating the web browser.
+
+For those unable to open the GIS map, PDF maps have also been created.
+
+- Income Tax Boundary Map - North of Grand River Avenue (PDF)
+- Income Tax Boundary Map - South of Grand River Avenue (PDF)
+
+## Information for Individuals
+
+### Income Tax Forms
+
+Taxpayers can find current instruction guides and income tax forms on the Income Tax Forms page. Income Tax Forms for 2025 were due on April 30, 2026.
+
+### Payments
+
+The most efficient way to make payment is online: michigan-east-lansing.insourcetax.com. Payments for income tax returns can also be made via check, money order or direct debit if account information is included on the tax return. Payments via check or money order need to be accompanied by a tax return or a payment voucher that lists the name, address and full social security number (or account number) for the taxpayer.
+
+### Income Tax Filing Instructions
+
+Individuals can file their income tax returns online at michigan-east-lansing.insourcetax.com. This is the preferred and most efficient way to file city income taxes. Individuals can otherwise file returns by mail to PO Box 526, Eaton Rapids, MI 48827 or file in person at 410 Abbot Road, East Lansing, MI 48823.
+
+### FAQ for Individuals
+
+Review the FAQ for Individuals to get answers to many common questions related to Income Tax for Individuals.
+
+## Information for Employers
+
+### Employer Withholding Online Portal
+
+Employers can use the City of East Lansing's Employer Withholding Tool to set up their withholding tax account and complete their withholding tax reporting and payments.
+
+### Withholders Tax Forms
+
+Withholders can find current instruction guides and tax forms under the Employer Withholding section on the Income Tax Forms page.
+
+### FAQ for Employers
+
+Review the FAQ for Employers to get answers to many common questions related to Income Tax for Employers.
+
+## Corporations and Partnerships
+
+### Corporations and Partnerships Tax Forms
+
+Corporations and Partnerships can find current instruction guides and tax forms under the Employer Withholding section on the Income Tax Forms page.
+
+### Contact Us
+
+## Katrina Tomlinson
+
+Income Tax Administrator
+incometax@cityofeastlansing.com
+
+410 Abbot Road
+1st Floor
+East Lansing, MI 48823
+
+Ph: (517) 319-6862
+Fax: (517) 337-2156
+
+### City of East Lansing Income Tax Department:
+(517) 337-0448
+
+### Filing FAQs
+
+- Who needs to file?
+- Where can I get forms?
+
+View All
+/FAQ.aspx
+
+### General FAQs
+
+- What is an income tax?
+- What other communities in Michigan have an income tax?
+
+View All
+/FAQ.aspx
+
+### FAQs for Individuals
+
+- Who will pay the East Lansing income tax?
+- How will the income tax be collected?
+
+View All
+/FAQ.aspx
+
+### FAQs for Employers
+
+- Are we required to withhold East Lansing income tax from our employee's pay?
+- How often do we need to submit payment to the City of East Lansing?
+
+View All
+/FAQ.aspx

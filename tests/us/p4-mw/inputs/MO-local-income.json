@@ -1,0 +1,1576 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-MO",
+  "sources": {
+    "p4-mw-county-2025": {
+      "label": "county-2025",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-mw-place-2025": {
+      "label": "Census Vintage 2025 taxable city populations and county parts",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-mw-mo-kc": {
+      "label": "Kansas City official earnings-tax explanation",
+      "publisher": "City of Kansas City",
+      "url": "https://www.kcmo.gov/city-hall/departments/finance/earnings-tax",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-mw-mo-stl": {
+      "label": "Earnings Tax Department",
+      "publisher": "City of St. Louis",
+      "url": "https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-mw-mo-local": {
+      "label": "Individual Income Tax FAQs",
+      "publisher": "Missouri Department of Revenue",
+      "url": "https://dor.mo.gov/faq/taxation/individual/general.html",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-mw-county-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-county-2025.txt",
+      "sha256": "c89fbc7c4f9de88df643a8bb885ef29a0641374a03e255cf587f8e74080d914f"
+    },
+    {
+      "source": "p4-mw-place-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-place-2025.txt",
+      "sha256": "fdbe7a3576ed38949206df02cfbf0e3865dfa2ceaf0259f600d6593e6b2479e0"
+    },
+    {
+      "source": "p4-mw-mo-kc",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-mo-kc.txt",
+      "sha256": "816dbeb23ec747978b69c0ce9969acfd63872148d62bf1570eefa746b625ad62"
+    },
+    {
+      "source": "p4-mw-mo-stl",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-mo-stl.txt",
+      "sha256": "fa2058d32225c53f55c8139f134117ecb1cb3fa41606a4536c0c95703c4379cf"
+    },
+    {
+      "source": "p4-mw-mo-local",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-mo-local.txt",
+      "sha256": "137fa30f1e9d7db1116ed78535321e8733fa9a0c3dbfeee5547fb0c2bb2804b0"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-mw-mo-kc"
+  },
+  "populationSource": "p4-mw-county-2025",
+  "statePopulation": 6270541,
+  "counties": [
+    {
+      "id": "mo-001",
+      "residents": 25684,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-001-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-003",
+      "residents": 18241,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-003-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-005",
+      "residents": 5175,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-005-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-007",
+      "residents": 24528,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-007-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-009",
+      "residents": 36200,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-009-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-011",
+      "residents": 11795,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-011-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-013",
+      "residents": 16512,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-013-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-015",
+      "residents": 20536,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-015-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-017",
+      "residents": 10646,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-017-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-019",
+      "residents": 191746,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-019-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-021",
+      "residents": 83540,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-021-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-023",
+      "residents": 41904,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-023-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-025",
+      "residents": 9012,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-025-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-027",
+      "residents": 45765,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-027-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-029",
+      "residents": 44047,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-029-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-031",
+      "residents": 83999,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-031-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-033",
+      "residents": 8417,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-033-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-035",
+      "residents": 5418,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-035-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-037",
+      "residents": 115859,
+      "places": [
+        {
+          "id": "mo-place-38000",
+          "source": "p4-mw-place-2025",
+          "residents": 99,
+          "areaIds": ["mo-037-38000"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mo-037-38000",
+          "levyKeys": ["mo-kansas-city"]
+        },
+        {
+          "id": "mo-037-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-039",
+      "residents": 14888,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-039-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-041",
+      "residents": 7377,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-041-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-043",
+      "residents": 96725,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-043-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-045",
+      "residents": 6475,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-045-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-047",
+      "residents": 265032,
+      "places": [
+        {
+          "id": "mo-place-38000",
+          "source": "p4-mw-place-2025",
+          "residents": 144263,
+          "areaIds": ["mo-047-38000"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mo-047-38000",
+          "levyKeys": ["mo-kansas-city"]
+        },
+        {
+          "id": "mo-047-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-049",
+      "residents": 21661,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-049-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-051",
+      "residents": 77908,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-051-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-053",
+      "residents": 17136,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-053-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-055",
+      "residents": 22929,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-055-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-057",
+      "residents": 7804,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-057-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-059",
+      "residents": 18025,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-059-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-061",
+      "residents": 8558,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-061-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-063",
+      "residents": 9795,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-063-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-065",
+      "residents": 14584,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-065-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-067",
+      "residents": 12342,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-067-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-069",
+      "residents": 26855,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-069-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-071",
+      "residents": 108090,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-071-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-073",
+      "residents": 14784,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-073-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-075",
+      "residents": 6384,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-075-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-077",
+      "residents": 309286,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-077-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-079",
+      "residents": 9744,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-079-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-081",
+      "residents": 8281,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-081-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-083",
+      "residents": 22671,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-083-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-085",
+      "residents": 9044,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-085-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-087",
+      "residents": 4200,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-087-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-089",
+      "residents": 10180,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-089-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-091",
+      "residents": 40798,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-091-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-093",
+      "residents": 9318,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-093-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-095",
+      "residents": 732994,
+      "places": [
+        {
+          "id": "mo-place-38000",
+          "source": "p4-mw-place-2025",
+          "residents": 320794,
+          "areaIds": ["mo-095-38000"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mo-095-38000",
+          "levyKeys": ["mo-kansas-city"]
+        },
+        {
+          "id": "mo-095-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-097",
+      "residents": 127428,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-097-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-099",
+      "residents": 233132,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-099-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-101",
+      "residents": 56670,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-101-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-103",
+      "residents": 3728,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-103-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-105",
+      "residents": 36943,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-105-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-107",
+      "residents": 33531,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-107-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-109",
+      "residents": 39401,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-109-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-111",
+      "residents": 9879,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-111-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-113",
+      "residents": 66676,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-113-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-115",
+      "residents": 11815,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-115-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-117",
+      "residents": 14708,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-117-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-119",
+      "residents": 23992,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-119-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-121",
+      "residents": 15190,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-121-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-123",
+      "residents": 12858,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-123-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-125",
+      "residents": 8397,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-125-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-127",
+      "residents": 28525,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-127-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-129",
+      "residents": 3404,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-129-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-131",
+      "residents": 25817,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-131-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-133",
+      "residents": 12003,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-133-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-135",
+      "residents": 15428,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-135-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-137",
+      "residents": 8959,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-137-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-139",
+      "residents": 11590,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-139-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-141",
+      "residents": 22418,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-141-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-143",
+      "residents": 15086,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-143-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-145",
+      "residents": 62263,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-145-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-147",
+      "residents": 20174,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-147-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-149",
+      "residents": 8709,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-149-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-151",
+      "residents": 13611,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-151-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-153",
+      "residents": 9172,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-153-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-155",
+      "residents": 14465,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-155-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-157",
+      "residents": 19093,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-157-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-159",
+      "residents": 44254,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-159-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-161",
+      "residents": 45247,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-161-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-163",
+      "residents": 17955,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-163-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-165",
+      "residents": 114400,
+      "places": [
+        {
+          "id": "mo-place-38000",
+          "source": "p4-mw-place-2025",
+          "residents": 56064,
+          "areaIds": ["mo-165-38000"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mo-165-38000",
+          "levyKeys": ["mo-kansas-city"]
+        },
+        {
+          "id": "mo-165-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-167",
+      "residents": 33604,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-167-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-169",
+      "residents": 54442,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-169-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-171",
+      "residents": 4546,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-171-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-173",
+      "residents": 10444,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-173-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-175",
+      "residents": 24513,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-175-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-177",
+      "residents": 23398,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-177-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-179",
+      "residents": 5992,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-179-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-181",
+      "residents": 10717,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-181-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-183",
+      "residents": 426499,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-183-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-185",
+      "residents": 9976,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-185-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-186",
+      "residents": 18689,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-186-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-187",
+      "residents": 67809,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-187-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-189",
+      "residents": 990911,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-189-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-195",
+      "residents": 23265,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-195-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-197",
+      "residents": 4140,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-197-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-199",
+      "residents": 4796,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-199-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-201",
+      "residents": 37975,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-201-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-203",
+      "residents": 7285,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-203-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-205",
+      "residents": 5870,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-205-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-207",
+      "residents": 28284,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-207-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-209",
+      "residents": 32503,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-209-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-211",
+      "residents": 5738,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-211-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-213",
+      "residents": 57001,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-213-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-215",
+      "residents": 25994,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-215-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-217",
+      "residents": 19946,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-217-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-219",
+      "residents": 39016,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-219-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-221",
+      "residents": 23810,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-221-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-223",
+      "residents": 10782,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-223-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-225",
+      "residents": 43054,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-225-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-227",
+      "residents": 1914,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-227-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-229",
+      "residents": 19671,
+      "places": [],
+      "areas": [
+        {
+          "id": "mo-229-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    },
+    {
+      "id": "mo-510",
+      "residents": 278144,
+      "places": [
+        {
+          "id": "mo-place-65000",
+          "source": "p4-mw-place-2025",
+          "residents": 278144,
+          "areaIds": ["mo-510-65000"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mo-510-65000",
+          "levyKeys": ["mo-st-louis"]
+        },
+        {
+          "id": "mo-510-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mo-local"
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "mo-kansas-city",
+      "id": "mo-kansas-city",
+      "component": "city",
+      "source": "p4-mw-mo-kc",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 0 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. City official current rate carried across 2026, no elective benefit reductions at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-mw-mo-kc",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 0. City official current rate carried across 2026, no elective benefit reductions at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mo-st-louis",
+      "id": "mo-st-louis",
+      "component": "city",
+      "source": "p4-mw-mo-stl",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 0 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. City official current rate carried across 2026; resident/workplace same city, no intercity credit."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-mw-mo-stl",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 0. City official current rate carried across 2026; resident/workplace same city, no intercity credit.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    }
+  ]
+}

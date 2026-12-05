@@ -1,0 +1,179 @@
+Title: 12
+URL: https://dor.mo.gov/forms/Withholding%20Formula_2026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 943ce02894aefe7bdc2bf4cf08fe6428266607ee95a5f1816a1fbffa103b0777
+Publication date modified: 2025-11-21
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+12
+(Refer to Federal Publication 15 for questions concerning
+gross taxable income.)
+1. Gross Taxable Income — Determine the employ-
+ee’s total wages for the payroll period. Multiply
+this amount by the number of payroll periods you
+have in a year. The result is the employee’s annual
+wage. (Multiply by: 260 if you pay daily, 52 if you
+pay weekly, 26 if you pay bi-weekly, 24 if you pay
+semi-monthly, or 12 if you pay monthly.)
+Note: If the employee has supplemental or overtime
+pay, see the withholding procedures outlined below.
+2. Filing Status - Standard Deduction (annual amounts)
+Single: $16,100
+Married and Spouse Works: $16,100
+Married Filing Separate: $16,100
+Married and Spouse Does Not Work (this is
+determined by the check box on Form MO W-4, Line
+1, and is not a separate filing status): $32,200
+Head of Household: $24,150
+3. Missouri Taxable Income — Subtract the annual
+Standard Deduction from the annual gross taxable income.
+The result is the employee’s Missouri taxable income.
+2026 Missouri Withholding Tax Formula
+Step 2
+1. Missouri Withholding Tax — Multiply the
+employee’s Missouri taxable income by the
+applicable annual payroll period rate. Begin at the
+lowest rate and accumulate the total withholding
+amount for each rate. The result is the employee’s
+annual Missouri withholding tax.
+2. Missouri Withholding Tax Per Payroll Period —
+Divide the employee’s annual Missouri withholding
+amount by: 260 if you pay daily, 52 if you pay weekly,
+26 if you pay bi-weekly, 24 if you pay semi-monthly,
+12 if you pay monthly. The result is the employee’s
+Missouri withholding tax per pay period.
+Rounding on Missouri Withholding Reports. You must
+round the amounts that you withhold from your employees
+to the nearest whole dollar.
+Visit
+https://mytax.mo.gov/rptp/portal/home/withholding-calculator
+to access our online withholding tax calculator.
+Step 1—Using Annual Amounts
+Supplemental Pay Withholding
+If the employee has supplemental or overtime pay, and the payment is included with normal wages, apply the
+withholding formula to the total payment as if it was a regular payroll wage payment.
+If the employee has supplemental or overtime pay and the overtime wages are paid separately from regular
+wages, you may withhold based upon one of the following two methods.
+• Withhold a flat percentage rate of 4.7 percent of the supplemental wages; or
+• Add the supplemental wages to the regular wages paid for the payroll period and apply the withholding
+formula to the total amount as if it was a regular payroll wage payment. Then subtract the tax already
+withheld from the regular wage payment and withhold the remaining tax from the supplemental payment.
+
+--- PDF page 2 of 2 ---
+
+13
+Weekly
+Payroll
+$ 0.00 to $ 26.00
+26.01 to 52.00
+52.01 to 78.00
+78.01 to 104.00
+104.01 to 130.00
+130.01 to 156.00
+156.01 to 181.00
+181.01 and over
+Missouri Withholding Formula Example
+Employee is married (spouse works)
+Annual Gross Taxable Income $35,000.00
+Annual Standard
+Deduction – 16,100.00
+Missouri Taxable
+Income 18,900.00
+Rates
+0.00%
+2.00%
+2.50%
+3.00%
+3.50%
+4.00%
+4.50%
+4.70%
+Daily
+Payroll
+$ 0.00 to $ 5.00
+5.01 to 10.00
+10.01 to 16.00
+16.01 to 21.00
+21.01 to 26.00
+26.01 to 31.00
+31.01 to 36.00
+36.01 and over
+Bi-Weekly
+Payroll
+$ 0.00 to $ 52.00
+52.01 to 104.00
+104.01 to 156.00
+156.01 to 207.00
+207.01 to 259.00
+259.01 to 311.00
+311.01 to 363.00
+363.01 and over
+Semi-Monthly
+Payroll
+$ 0.00 to $ 56.00
+56.01 to 112.00
+112.01 to 169.00
+169.01 to 225.00
+225.01 to 281.00
+281.01 to 337.00
+337.01 to 393.00
+393.01 and over
+Monthly
+Payroll
+$ 0.00 to $ 112.00
+112.01 to 225.00
+225.01 to 337.00
+337.01 to 449.00
+449.01 to 562.00
+562.01 to 674.00
+674.01 to 786.00
+786.01 and over
+Annual
+Payroll
+$ 0.00 to $1,348.00
+1,348.01 to 2,696.00
+2,696.01 to 4,044.00
+4,044.01 to 5,392.00
+5,392.01 to 6,740.00
+6,740.01 to 8,088.00
+8,088.01 to 9,436.00
+9,436.01 and over
+Note: By agreement between the employee and the employer, the employee may designate additional withholding per pay period if he
+or she expects to owe more than the amount withheld. Additional amount of withholding may be claimed on Line 2, of the Employer’s
+Withholding Certificate (Form MO W-4).
+Income Tax Withholding Percentage Tax
+Tips
+• Make employees aware of their option to change or update their Form MO W-4.
+• If employees have overtime pay, use the appropriate formula for supplemental pay withholding.
+• If the employee is married, but spouse does not work, apply the full standard deduction.
+• In order to keep your account up to date and fully filed you will need to submit returns for each filing period,
+even if no tax was withheld.
+Income Tax Withholding Percentage Table
+(Annual Payroll Period)
+$ 1,348.00 x 0.0% = $ 0.00 $ 18,900.00
+1,348.00 x 2.0 = 27.00 – 9,436.00
+1,348.00 x 2.5 = 34.00 $ 9,464.00 EXCESS
+1,348.00 x 3.0 = 40.00 x 4.70%
+1,348.00 x 3.5 = 47.00 $ 444.81
+1,348.00 x 4.0 = 54.00
+1,348.00 x 4.5 = 61.00 $ 444.81
++ 263.00
+9,436.00 263.00 $ 707.81 Annual
+Missouri
+Withholding
+707.81 ÷ 12 = $59.00 Monthly Missouri Withholding
+(Rounded to the nearest
+whole dollar.)
+Rates
+0.00%
+2.00%
+2.50%
+3.00%
+3.50%
+4.00%
+4.50%
+4.70%

@@ -1,0 +1,10 @@
+Title: Revenue Administrative Bulletin 2026-11
+URL: https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-11
+Fetched: 2026-12-02
+Extraction: indexed Michigan Department of Treasury bulletin. Direct fetch-source attempts to both the Treasury
+sales/use landing page and this bulletin returned HTTP 403. Retained short publisher excerpt and collector paraphrase;
+no original-download hash is claimed. This is a Treasury publication, not the legislative taxpayer guide.
+
+The Treasury bulletin identifies Michigan's general sales and use tax rate as six percent. Its use-tax statement
+describes the rate as "6% of the purchase price". The separate motor-fuel exemption does not change the ordinary
+state sales rate used for the taxable-spending default.

@@ -1,0 +1,9 @@
+Title: Michigan Treasury 2026 income withholding parameters
+URL: https://www.michigan.gov/taxes/business-taxes/withholding/calendar-year-tax-information
+Fetched: 2026-12-02
+Extraction: Direct fetch-source attempt returned HTTP 403. Short publisher excerpt verified through web retrieval;
+no original-download hash asserted. Treasury's April 15 rate determination independently confirms the annual rate.
+
+2026
+Withholding Rate: 4.25%
+Personal Exemption: $5,900

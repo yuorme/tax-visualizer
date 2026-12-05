@@ -1,0 +1,562 @@
+Title: 8-307-2025
+URL: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: c3aff5d0f5b99141ae3f69ad9c701bd18e172ef0d17ea641537712638dd57419
+Publication date modified: 2026-04-23
+PDF pages: 12-20 of 51
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 12 of 51 ---
+
+revenue.nebraska.gov
+Line 1 Federal Filing Status. Your Nebraska filing status is the same as your federal filing status.
+There is an exception for married, filing jointly taxpayers where one spouse is a Nebraska resident and
+the other spouse is a nonresident or partial-year resident of Nebraska. These taxpayers may elect to file
+either a married, filing jointly return (both spouses are taxed as residents) or married, filing separately
+returns with Nebraska.
+If you file a married, filing separately return for Nebraska, it must be calculated as if a married,
+filing separately federal return had been filed. The married, filing separately income, deductions,
+and exemptions must be used. The spouse’s SSN and name must be entered on the married, filing
+separately line.
+Nonresident military servicemembers should review line 24, Nebraska Schedule I instructions.
+Amended Return to Change Filing Status. If filing an amended return, a married couple, with
+different residences, who filed separate Nebraska returns may elect, either before or after the original
+return is due, to file a married, filing jointly return in Nebraska. They are then taxed as though both
+were Nebraska residents during the time either was a resident.
+A married couple with different residences who originally filed a married, filing jointly Nebraska return
+and wish to amend to married, filing separately returns must satisfy the following conditions:
+1. Both spouses must file a separate Nebraska return with a “married, filing separately” status.
+ The spouse whose Social Security number was listed first on the original return must file
+an amended Nebraska Individual Income Tax Return, Form 1040N.
+ The spouse whose Social Security number was listed as the spouse on the original return
+must file a Nebraska Individual Income Tax Return, Form 1040N.
+2. A copy of the actual federal married, filing jointly return and copies of federal returns
+recalculated on a married, filing separately basis must be attached to each of the spouse’s returns.
+3. Each Nebraska return as required in “1” above, must include the full name and Social Security
+number of the other spouse.
+4. Both spouses must sign each Nebraska return as required in “1”.
+Line 2a Check the appropriate boxes if, during 2025:
+Box 1. You were 65 or older (taxpayers born before January 2, 1961);
+Box 2. You were blind;
+Box 3. Your spouse was 65 or older (taxpayers born before January 2, 1961); or
+Box 4. Your spouse was blind.
+Line 2b Check the appropriate boxes if someone, such as a parent, can claim you or your spouse as a dependent
+on their return.
+Line 3 Type of Return. Check the appropriate box if, during 2025:
+Box 1. You were a resident;
+Box 2. You were a partial-year resident; or
+Box 3. You were a nonresident.
+Partial-year residents must also complete dates of residency. Nonresidents and partial-year residents
+must complete and attach Form 1040N, Schedule III, even if all income is earned in Nebraska. If one
+spouse is a full-year resident and the other is a nonresident or partial-year resident, and they elect to
+file a married, filing jointly return, a resident return must be filed and Schedule III cannot be used. For
+additional information, refer to the Determining Residency Status for Nebraska Individual Income Tax
+Filing Information Guide. Military servicemembers and their spouses can refer to the Nebraska Income
+Tax for U.S. Servicemembers, Their Spouses, and Civilians Working with U.S. Forces information
+guide on DOR’s website.
+Line 4a Enter 1 in line 4a for yourself. You cannot enter a 1 in line 4a if you are claimed by another taxpayer
+for child tax credit or dependent tax credit purposes. The box should be left blank if a 1 is not entered.
+Line 4b If your status is married, filing jointly enter 1 in line 4b for your spouse. You cannot enter a 1 in line
+4b if your spouse is claimed by another taxpayer for federal child tax credit or dependent tax credit
+purposes. The box should be left blank if a 1 is not entered.
+Line 4c Enter the dependents’ names and social security numbers listed in columns 1 and 2 of the Federal
+Form 1040 or 1040-SR that qualify for the child tax credit or dependent tax credit. If you have more
+than three dependents, attach a listing for the remaining dependents using the same format as line 4c.
+12
+
+--- PDF page 13 of 51 ---
+
+revenue.nebraska.gov
+Line 4 Total Nebraska Personal Exemptions. Add lines 4a, 4b, and 4c and enter the result on line 4.
+If you filed a married, filing jointly federal return and elect to file married, filing separately for Nebraska
+because one spouse is a resident of Nebraska and the other is not, a federal return must be computed for
+each taxpayer as if married, filing separately federal returns had been filed. The taxpayer claiming the
+child tax credit or dependent credit on the reworked federal return must have earned more than half of
+the income used to support the family. For example, if a couple has three children, a taxpayer earning
+one-third of the income cannot claim any of the family's three children. Support payments are presumed
+to go to all children equally. The recalculated federal return information is used to determine the Nebraska
+personal exemptions that can be claimed on each married, filing separately Nebraska return.
+Line 5 Federal Adjusted Gross Income (AGI). This is the amount reported on your federal return as AGI.
+Enter the amount from Federal Form 1040 or 1040-SR, page 1, line 11a. Do not leave line 5 blank on
+the Nebraska individual income tax return.
+Special Circumstances.
+If you were not required to file a federal return, but must file a Nebraska return to report state and
+local bond interest of $5,000 or more, you must enter all income that would have been included in
+federal AGI. This includes both earned income (such as wages), retirement income (such as 401K
+distributions, pensions, etc.), and investment income (such as dividends, bank interest, etc.).
+Nonresidents and partial-year residents must include your total federal AGI on line 5, Form 1040N,
+not just your Nebraska source income. When completing Nebraska Schedule III, you will report
+Nebraska income and apportion your tax liability based on a calculated ratio of Nebraska income to
+total income.
+Line 6 Nebraska Standard Deduction. Enter your Nebraska standard deduction. If you use the standard
+deduction on the federal return, you must use the Nebraska standard deduction on the Nebraska
+return. All taxpayers that claimed itemized deductions on their federal return are allowed the larger
+of the Nebraska standard deduction or federal itemized deductions, minus state and local income taxes
+claimed on Federal Schedule A.
+If you or your spouse cannot be claimed by another taxpayer for the federal child tax credit or dependent
+tax credit, enter the appropriate Nebraska standard deduction from the following chart. Do not enter
+the amount of your federal itemized deductions.
+If you or your spouse can be claimed by another taxpayer for federal child tax credit or dependent tax
+credit purposes, your standard deduction is the smaller of the federal standard deduction allowed on
+line 12e of the Federal Form 1040 or 1040-SR, or the Nebraska standard deduction from the following
+chart.
+Nebraska Standard Deduction Chart
+See instructions above if you or your spouse can be claimed by another taxpayer for child or
+dependent tax credit purposes.
+Number of Boxes Standard
+Filing Status Checked on Line 2a Deduction
+Single 0 $8,600
+1 $10,600
+2 $12,600
+Married, Filing Jointly 0 $ 17,200
+1 $18,850
+2 $20,500
+3 $22,150
+4 $23,800
+Qualifying surviving spouse 0 $ 17,200
+1 $18,850
+2 $20,500
+Married, Filing Separately 0 $8,600
+1 $10,250
+2 $11,900
+3 $13,550
+4 $15,200
+If married, filing separately, the additional amounts for spouse 65 and over and blind apply
+only if the primary taxpayer can claim a personal exemption for his or her spouse.
+Head of Household 0 $12,600
+1 $14,600
+2 $16,600
+13
+
+--- PDF page 14 of 51 ---
+
+revenue.nebraska.gov
+Line 7 Total Itemized Deductions. If you itemized deductions on your federal return, enter the amount from
+line 17 of Schedule A, Federal Form 1040. If you did not itemize deductions on your federal return,
+skip lines 7 through 9 and enter the line 6 amount on line 10. State and local personal property taxes are
+limited to the amount of motor vehicle taxes paid upon registration. Only motor vehicle tax based on
+the value of the vehicle and paid every year upon renewal of the vehicle registration is allowable. For
+Nebraska residents, the statement or registration receipt from the county treasurer shows the amount
+of motor vehicle tax paid.
+Line 8 State and Local Income Taxes. If you itemized deductions on your federal return, you must enter
+the amount of state and local income taxes reported on Federal Schedule A, line 5a even if the total
+amount of state and local taxes was limited to $40,000 ($20,000 married, filing separately) on Federal
+Schedule A, line 5e. If you entered general sales taxes on Federal Schedule A, line 5a, do not enter an
+amount on line 8.
+Line 9 Nebraska Itemized Deductions. Line 7 minus line 8.
+Line 10 Nebraska Deductions. Enter line 6 or line 9, whichever is greater.
+Line 11 Nebraska Income Before Adjustments. Line 5 minus line 10.
+Line 12 Adjustments Increasing Federal AGI. Enter amount from line 13 of Nebraska Schedule I.
+See Schedule I instructions for additional information.
+Line 13 Adjustments Decreasing Federal AGI. Enter the amount from line 44 of Nebraska Schedule I. See
+Schedule I instructions for additional information.
+Amended Return. Must include amended Schedule I when an amount different from the amount
+reported on the previous return filed.
+Line 14 Nebraska Taxable Income. If you do not have adjustments to federal AGI, enter the line 11 amount
+on line 14. If you have adjustments, line 14 equals line 11 plus line 12 minus line 13.
+Line 15 Nebraska Income Tax. Nonresidents and partial-year residents, enter the amount from line 9, Nebraska
+Schedule III. Paper filers may use the Nebraska Tax Table. Electronic filers must use the Nebraska
+Tax Calculation Schedule.
+Line 16 Nebraska Other Tax. You are required to calculate Nebraska other tax if you were required to pay:
+u Federal tax on lump-sum distributions of qualified retirement plans; and/or
+u Federal tax on early distributions of qualified retirement plans.
+The Nebraska other tax is 29.6% of the federal other tax on the items shown above.
+Residents use the calculation from line 16 of Form 1040N to calculate the amount of total other taxes.
+Partial-year residents and nonresidents use line 10, Nebraska Schedule III to calculate the amount
+of other tax due. The other tax is 29.6% of the federal other tax multiplied by the ratio from line 4,
+Nebraska Schedule III.
+Amended Return. Paper filers attach a copy of your Federal Form 4972 or Form 5329 if you are
+amending the tax previously reported. If Form 5329 is not required, attach Form 1040 and Federal
+Schedule 2.
+Line 17 Total Nebraska Tax. Enter the total of lines 15 and 16.
+Amended Return. If line 17 is changed, and you had previously claimed a credit for tax paid to another
+state, enter the revised tax amount on line 1 of the amended Nebraska Schedule II, Form 1040N and
+complete the rest of the Nebraska Schedule II.
+Line 18 Nebraska Personal Exemption Credit for Residents Only. Residents may claim a $171 credit for
+each Nebraska personal exemption reported on line 4, Form 1040N. Multiply $171 by the number of
+Nebraska exemptions on line 4, Form 1040N. Nonresidents and partial-year residents will claim this
+credit on line 7, Nebraska Schedule III.
+Line 19 Credit for Tax Paid to Another State. Enter the amount from line 6, Nebraska Schedule II. Attach
+a complete copy of the other state’s return, including schedules. (For instructions on what lines to use
+from the other state’s return, refer to the Conversion Chart on DOR’s website).
+A separate Schedule II must be completed for each state. Nebraska law does not allow credit for taxes
+paid to a foreign country or its political subdivisions. Dual state residents must refer to the Special
+Conversion Chart instructions to properly calculate tax paid to another state.
+The Special Conversion Chart instructions must be used when Nebraska residents claiming the
+decreasing adjustment for S corporation or LLC non-Nebraska income are taxed in several states and
+the apportionment computations for the taxing states exceed 100% of the S corporation or LLC non-
+Nebraska income.
+14
+
+--- PDF page 15 of 51 ---
+
+revenue.nebraska.gov
+Please note: This situation is rare and generally, the adjustment on Nebraska Schedule I removing the
+non-Nebraska income from being taxed by Nebraska is sufficient and apportionment will not exceed
+100% in the other states.
+Amended Return. If line 19 is changed, complete an amended Nebraska Schedule II, Form 1040N to
+determine the amount to enter on line 19. If the other state's income tax return is amended or changed
+by the other state, file an amended Form 1040N including an amended Schedule II to report the change.
+Explain any change in detail in the Explanation of Changes section. Include a complete copy of the
+other state's income tax return. (see Schedule II instructions).
+Line 20 Credit for the Elderly or the Disabled. Residents enter the amount of Credit for the Elderly or the
+Disabled included in line 6d of Schedule 3, Federal Form 1040. If the federal credit has been limited
+by your federal tax liability, use the lesser amount. Attach Federal Schedule R. Partial-year residents
+use line 6b, Schedule III, to report Credit for the Elderly or Disabled. Nonresidents may not claim this
+credit.
+Amended Return. If you are correcting this credit, the change must be explained in detail in the
+Explanation of Changes section. Paper filers attach a copy of the corrected Federal Schedule R.
+Line 21 Community Development Assistance Act (CDAA) Credit. Enter the credit allowable for contributions
+to approved projects of community betterment organizations recognized by the Nebraska Department
+of Economic Development (NDED). Nebraska Community Development Assistance Act Credit
+Computation, Form CDN, must be attached to the Form 1040N.
+Amended Return. Paper filers claiming an amount or amending the amount previously claimed, must
+attach the Form CDN.
+Line 22 Form 3800N Nonrefundable Credit. Enter the total of nonrefundable credits from the Nebraska
+Incentives Credit Computation, Form 3800N. Attach Form 3800N. Required supporting documentation
+may be submitted as an attached PDF document when e-filing your return if your software supports
+these types of attachments. If the supporting documentation is not received with the return, DOR may
+request the required documentation during the processing of your return. Your income tax refund may
+be delayed if the business entity that distributed the Form 3800N credit to you has not filed its entity
+income tax return.
+Amended Return. If you are correcting the amount of any of the nonrefundable Form 3800N credits,
+copies of the original and corrected credit computations (Form 3800N) must be attached if you are a
+paper filer. E-filed returns submit as an attached PDF document if your software supports these types
+of attachments.
+Line 23 Nebraska Child/Dependent Care Nonrefundable Credit. Resident taxpayers with AGI greater
+than $29,000 can claim this credit (if AGI is $29,000 or less, see line 48 instructions). Multiply the
+amount on line 2 of Schedule 3, Federal Form 1040 by 25% (.25). Partial-year residents use line 6c,
+Schedule III, to claim this credit, if applicable. Nonresidents may not claim this credit. Include a copy
+of Federal Form 2441. If Federal Form 2441 is not received, the credit will be disallowed. Taxpayers
+who are filing married, filing jointly federally, but filing married, filing separately on their Nebraska
+return cannot claim this Nebraska credit.
+Amended Return. Paper filers correcting this credit, must attach the Federal Form 2441 to substantiate
+the amount claimed. The change must be explained in detail in the Explanation of Changes section.
+Line 24 Credit for Financial Institution Tax. Enter the amount of the tax credit available to you from the
+2025 Statement of Nebraska Financial Institution Tax Credit, Form NFC, supplied by the financial
+institution in which you are a shareholder. You must include a copy of the 2025 Form NFC to claim
+the credit. This credit amount must also be added back to your income on line 4 of Nebraska Schedule
+I and included on line 1 of Nebraska Schedule III, if applicable. Required supporting documentation
+may be submitted as an attached PDF document when e-filing your return, if your software supports
+these types of attachments. If the supporting documentation is not received with the return, DOR may
+request the required documentation when processing your return. This may result in a delayed refund.
+Amended Return. Paper filers attach supporting documentation if this credit is changed. E-filed returns
+attach the documentation as a PDF attachment.
+Line 25 Employer's Credit for Expenses Incurred for TANF (ADC) Recipients. An employer may claim
+an income tax credit equal to 20% of the employer's qualified expenses for eligible employees. An
+eligible employee is defined as a parent or caretaker relative who is a member of a unit that received
+benefits under the state or federally funded TANF program for any nine months of the eighteen-month
+period immediately prior to the employee's hiring date, and whose hiring date is on or after the first
+day of the tax year for which the credit is claimed. Qualified expenses are tuition at Nebraska public
+15
+
+--- PDF page 16 of 51 ---
+
+revenue.nebraska.gov
+institutions for postsecondary education; the costs of a high school equivalency program; and the cost
+for transportation of eligible employees to and from work. Enter the total credit from line 2, Nebraska
+Form TANF. Attach the Form TANF.
+Line 26 Designated Extremely Blighted Area Tax Credit. An individual may claim a $5,000 tax credit in
+the year the individual purchased a residence upon meeting all the following requirements:
+u Residence is located in a designated extremely blighted area;
+u Residence is the buyer's primary residence;
+u Buyer did not purchase the residence from a family member or spouse’s family member.
+Complete and attach the Form 1040N-EB. The buyer may carryforward any unused credit to subsequent
+years until the credit is used. The credit allowed is subject to recapture if the individual claiming the
+credit sells or transfers the residence or no longer uses the residence as a primary residence within
+five years after the end of the taxable year the credit was claimed. When the nonrefundable tax credit
+is recaptured, the individual must file an amended return for the initial year the credit was claimed
+and each subsequent year the tax credit was carried forward and used. If it is a recapture event, do not
+enter an amount. Leave the line blank to remove the credit previously claimed.
+Line 27 Nebraska Employer Tax Credit for Employing Convicted Felons. Enter the certified credit amount and
+the certificate number from the Nebraska Employer Tax Credit Application for Employing Convicted
+Felons, Form ETC-A. The employer must file an application with DOR and be approved to receive
+the tax credit prior to claiming the credit. If approved for more than one certificate number, you must
+attach a schedule listing each certificate number and approved amount.
+Line 28 School Readiness Tax Credit for providers. This nonrefundable income tax credit is available to an
+individual or may be distributed to an individual who is a shareholder, partner, beneficiary or member
+of an S corporation, partnership, fiduciary or limited liability company that owns or operates an
+eligible childcare or education program that serves children who participate in the childcare subsidy
+program established in Neb. Rev. Stat. § 68-1202. Applications for the School Readiness Tax Credit
+for Childcare and Education Provider, Form SR-3604, must be submitted electronically through the
+Electronic Document & Application Submission Hub (eDASH). DOR will publicize on our website
+the date the applications will be available for submission. Sign up for a free subscription service at the
+DOR's website to receive email updates regarding the applications availability. The credit may only
+be claimed after the application has been approved in writing by DOR. Enter the certificate number
+and the credit amount from your approved Form SR-3604. If the tax credit was distributed, enter the
+certificate number and credit amount from the Schedule K-1N. Paper filers attach the Schedule K-1N
+from the distributing entity. When e-filing a return, submit the Schedule K-1N as an attached PDF
+document. For more information about this credit, go to School Readiness Tax Credit Act.
+Line 29 Child Care Tax Credit for contributors. The nonrefundable credit may only be claimed after the
+application has been approved in writing by DOR. Enter the approved child care tax credit amount and
+certificate number from Form CCTC-A. An individual may only claim a credit on the portion of the
+contribution that was not deducted as a charitable contribution on their federal return. The taxpayer
+may carry forward the excess credit for up to five taxable years after the taxable year in which the
+credit was first allowed. Taxpayers must use the carryover credit in the earliest taxable year possible.
+Line 30 Opportunity Scholarships Act credit for contributors. Enter the carryforward credit not used on
+the 2024 Form 1040N. The granting of the tax credit for the contributions was limited to the 2024 tax
+year. The unused tax credits granted in 2024 may be carried forward five years from the year granted.
+Taxpayers must use the carryover credit in the earliest taxable year possible.
+Line 31 Creating High Impact Economic Futures (CHIEF) Credit. This nonrefundable credit is allowable for
+contributions to community betterment organization programs or projects certified for tax credit status
+by the Nebraska Department of Economic Development. The credit must be claimed on the tax return
+for the year in which the contribution was made. The granting of the tax credit for the contributions
+was limited to the 2025 tax year. The unused tax credits granted in 2025 may be carried forward five
+years from the year granted. Attach Form 1879NTC.
+More detailed information on this credit can be obtained by contacting:
+Nebraska Department of Economic Development
+245 Fallbrook Blvd, Suite 002
+Lincoln NE 68521
+https://opportunity.nebraska.gov/programs/incentives/chief/
+16
+
+--- PDF page 17 of 51 ---
+
+revenue.nebraska.gov 17
+Line 32 Family Caregiver Tax Credit Act. The nonrefundable tax credit is for eligible family caregivers
+providing care and support to an eligible family member. The family caregiver must apply for the tax
+credit with DOR. The credit may only be claimed after the Family Caregiver Tax Credit Application,
+Form 3165 has been approved in writing by DOR. The approved tax credit must be claimed in the
+year the uncompensated expenses were incurred. Enter the certificate number and amount from the
+approved application. Any unused credit cannot be carried forward.
+Line 33 Pregnancy Help Act Credit for contributors. Enter the lesser of the amount of contributions made
+to an approved Pregnancy Help Organization and verified by DOR or 50% of the income tax liability
+(line 15, Form 1040N). Any unused credit may be carried forward for the next five years after the
+credit was first allowed. The tax credit cannot be carried back. A taxpayer may only claim a credit on
+the portion of the contribution that was not claimed as a charitable contribution on their federal return.
+Line 34 Total Nonrefundable Credits. Add lines 18 through 33.
+Line 35 Nebraska Tax After Nonrefundable Credits. Do not complete the worksheet below if the result of
+line 12 minus line 13 is $5,000 or more. Otherwise, if your federal tax liability is -0- or is less than
+your Nebraska tax, complete the Federal Tax Liability Worksheet below. On line 35, enter the smaller
+of the amounts from line 2 or line 3 of the worksheet. If entering federal tax liability, attach a copy of
+your federal return.
+Line 36 Nebraska Income Tax Withheld on Federal Forms W-2. Use line 36 to enter the total Nebraska
+income tax withholding from Federal Forms W-2. Do not use state wages. Your income tax withholding
+credit will not be allowed if you do not attach the proper forms to a paper filed return or if the
+form shows income tax withholding from a state other than Nebraska.
+A fiscal year taxpayer who receives Federal Forms W-2 issued on a calendar-year basis must attach
+any 2025 Federal Forms W-2 to the 2025 Form 1040N for the fiscal year beginning in 2025. If you
+receive any 2026 Federal Forms W-2 before filing your 2025 Form 1040N, save them to attach to the
+2026 Form 1040N.
+Amended Return. Paper filers changing the amount of income tax withheld and claimed on line 36,
+must attach a Nebraska copy of any additional or corrected Wage and Tax Statements, Federal Forms
+W-2. When e-filing a return submit the additional or corrected Wage and Tax Statements, Federal
+Forms W-2 as an attached PDF document.
+Line 37 Nebraska Income Tax Withheld on Federal Forms W-2G, 1099-R, 1099-MISC, 1099-NEC, etc.
+Use line 37 to enter the total Nebraska income tax withholding from federal forms other than Form
+W-2. Must attach all federal forms that show Nebraska income tax withheld.
+Amended Return. Paper filers correcting the amount of income tax withheld and claimed on line 37,
+must attach a Nebraska copy of any additional or corrected federal forms.
+Federal Tax Liability Worksheet
+1. Nebraska Adjustments to AGI
+a. Amount of adjustments increasing federal AGI
+(line 12, Form 1040N) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1a. ________________
+b. Amount of adjustments decreasing federal AGI
+(line 13, Form 1040N) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1b. ________________
+Net adjustments to federal AGI (line 1a minus line 1b) . . . . . . 1. ________________
+If the amount on line 1 is $5,000 or more Stop. Line 35 of Form 1040N
+must be the mathematical result of line 17 minus line 34.
+2. Nebraska Tax after Nonrefundable Credits
+a. Nebraska tax, line 17 of Form 1040N . . . . . . . . . . . . . . . . . . . . . 2a. $ _______________
+b. Total Nonrefundable Credits, line 34 of Form 1040N . . . . . . . . . . 2b. _______________
+Line 2a minus line 2b. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2. _______________
+If the amount on line 2 is zero or less, enter -0- on line 35 of Form 1040N;
+and Stop here. Do not complete the remainder of the Worksheet.
+3. Federal tax before credits:
+a. Line 16 of Form 1040 or 1040-SR, page 2 . . . . . . . . . . . . . . . . . 3a. _______________
+b. Line 2 of Form 1040 Schedule 2 . . . . . . . . . . . . . . . . . . . . . . . . . 3b. _______________
+c. Line 8 of Form 1040 Schedule 2 . . . . . . . . . . . . . . . . . . . . . . . . . 3c. _______________
+d. Total tax–Form 1040 or 1040-SR (add lines 3a, 3b, and 3c) . . . 3d _______________
+Total federal tax (enter tax from line 3d) . . . . . . . . . . . . . . . . . . . 3. _______________
+On line 35, enter the smaller of the amounts from line 2 or line 3
+of this worksheet, and check the federal tax box if line 3 is used.
+You MUST attach all
+Forms W-2G, 1099-R,
+1099-MISC, 1099-NEC.
+You MUST attach all
+Forms W-2.
+
+--- PDF page 18 of 51 ---
+
+revenue.nebraska.gov18
+Line 38 Nebraska Income Tax Withheld from Nebraska Schedules K-1N. Nonresidents claiming credit for
+Nebraska income tax withholding reported by a partnership, limited liability company, S corporation,
+estate, or trust must attach a copy of the appropriate Schedule K-1N. The tax year ending date on the
+Schedule K-1N must be the same as the tax year of the individual’s return being filed.
+Line 39 Pass-Through Entity Tax (PTET). Individuals claiming credit for the PTET credit received from an
+electing partnership or S corporation in which you hold an ownership interest, must attach a copy of
+the appropriate Schedule K-1N. Enter the pass-through entity's name in 39a, Nebraska ID Number in
+39b, and the amount of the credit in 39c. If the PTET credit was received from multiple pass-through
+entities, attach a schedule listing the name, Nebraska ID number, and amount of credit from each PTET.
+Required supporting documentation may be submitted as an attached PDF document when e-filing
+your return, if your software supports these types of attachments. If the supporting documentation is
+not received with the return, DOR may request the required documentation during the processing of
+your return. This may result in a delayed, reduced, or disallowed refund.
+Line 40 2025 Estimated Tax Payments. Report your 2025 estimated income tax payments and any tax year
+2024 carryover on this line. Include any payments submitted with an extension request.
+If you file a married, filing jointly return, the name and SSN of the spouse whose SSN was used to
+make the 2025 estimated income tax payments should be listed first in the name and SSN area on the
+Form 1040N.
+You are encouraged to make your estimated income tax payments using DOR’s e-pay system, or the
+EFW option when e-filing your 2025 Nebraska return, which allows you to schedule all four of your
+estimated income tax payments at one time. A Form 1040N-ES payment voucher should NOT be
+mailed in when you pay electronically.
+Distributors and operators of cash devices will enter the total of their required quarterly income tax
+payments made with the total of any estimated tax payments made.
+Line 41 Form 3800N Refundable Credit. Enter the total of refundable credits calculated on Form 3800N.
+Attach Form 3800N. Required supporting documentation may be submitted as an attached PDF document
+when e-filing your return, if your software supports these types of attachments. If the supporting
+documentation is not received with the return, DOR may request the required documentation in order to
+process your return. This may result in a delayed refund. Your income tax refund may also be delayed
+if the business entity that distributed the Form 3800N credit to you has not yet filed its entity income
+tax return.
+Line 42 Nebraska Child/Dependent Care Refundable Credit (AGI $29,000 or Less and Full-Year or
+Partial-Year Resident). Attach the Nebraska Child And Dependent Care Expenses, Form 2441N, to
+your Nebraska return. If Form 2441N is not received, the credit will be disallowed. Taxpayers who
+file married, filing jointly federally, but file married, filing separately on their Nebraska return cannot
+claim this Nebraska credit.
+Note: The Federal Form 2441 will not be accepted when claiming the Nebraska child/dependent care
+refundable credit. Nebraska Form 2441N must be completed and attached.
+Line 43 Beginning Farmer Credit (NDA NextGen). Enter the credit granted to eligible claimants who receive
+a Statement of Nebraska Tax Credit, Form 1099 BFC, from the Nebraska Department of Agriculture
+(NDA). For further information, contact NextGen, which administers the Beginning Farmer Tax Credit
+Act through the NDA at 402-471-4876, nextgen.nebraska.gov.
+Line 44 Nebraska Earned Income Credit. Paper filers must attach a copy of pages 1 and 2 of Federal
+Form 1040 or pages 1, 2, and 3 of Federal Form 1040-SR to your Nebraska return. Nebraska
+residents and partial-year residents who have a federal earned income credit are allowed a state
+credit equal to 10% of the federal credit. Complete the federal credit information from line 27a
+(Form 1040 or 1040-SR, page 2). Enter the number of qualifying children using information
+from Federal Schedule EIC (Form 1040). If you are a nonresident, you cannot claim this credit.
+If you file a Nebraska married, filing separately return, your ability to claim this credit depends on
+whether you are allowed the federal EIC on your federal married, filing separately return.
+Partial-year residents enter amount calculated on line 12, Nebraska Schedule III.
+Attach Form 3800N
+You MUST attach all
+the Schedules K-1N.
+You MUST attach a
+copy of the Schedule
+K-1N.
+
+--- PDF page 19 of 51 ---
+
+revenue.nebraska.gov
+Line 45 Credit for Community College Property Taxes. Enter the credit calculated on line 1 of the Form
+PTC. The completed Form PTC is required to be filed with the return when claiming the credit.
+Line 46 Credit for Qualified Volunteer Emergency Responders. A $250 income tax credit is available to
+each qualified volunteer who has been certified by the volunteer department's certification administrator
+and this certification has been sent to DOR by February 15 of the year following qualification.
+DOR must have received certification of the qualified volunteer for at least two years to claim the tax
+credit. A qualified volunteer is an emergency responder, rescue squad member, or volunteer firefighter
+who has accumulated at least 50 points during each year of service. Additional information can be
+found on DOR's Volunteer Emergency Responders Incentive Act General Information page.
+Line 47 Stillborn Child Tax Credit. A parent who experienced the stillbirth of a child in Nebraska may qualify
+for a $2,000 income tax credit upon meeting all the following requirements:
+u The parent would have been eligible to claim the stillborn child as dependent if the child had
+been born alive.
+u The Birth Resulting in a Stillbirth Certificate issued by the Nebraska Department of Health &
+Human Services must be attached when claiming the credit.
+u The stillborn child advanced to at least the twentieth week of gestation.
+u This credit must be claimed for the taxable year in which the stillbirth occurred.
+Only one credit is allowed per stillborn child. If you experienced more than one birth of a stillborn
+child, attach the Birth Resulting in a Stillbirth Certificate for each child and allow $2,000 for each
+stillborn child, entering the total on line 47.
+Line 48 Child Care Tax Credit for parent or legal guardian. Prior to claiming the tax credit, the parent or
+legal guardian must submit the Child Care Refundable Tax Credit Application, Form 7203 to DOR. After
+the Form 7203 is reviewed, DOR will notify the parent or legal guardian of the reserved tax credit and
+the assigned certificate number to claim the tax credit. To claim the tax credit, the certificate number
+must be entered. The information on the individual income tax return must support the information
+submitted on the Form 7203. The tax credit amount claimed cannot exceed the amount reserved from
+the submitted Form 7203. Do not claim this credit if your federal AGI reported on line 5 exceeds
+$150,000.
+Line 49 School Readiness tax credit for qualified staff member. An income tax credit is available to an
+individual who is employed with, or who is a self-employed individual providing child care and early
+childhood education for, an eligible program for at least six months during the taxable year and who is
+classified in the Nebraska Early Childhood Professional Record System. Applications for the School
+Readiness Tax Credit - Staff Member, Form SR-3605, must be submitted electronically through the
+Electronic Document & Application Submission Hub (eDASH). DOR will publicize on our website
+the date the applications will be available for submission. Sign up for a free subscription service at the
+DOR's website to receive email updates regarding the applications availability. The credit may only be
+claimed after the application has been approved in writing by DOR. Enter the certificate number and
+the credit amount from your approved Form SR-3605. For additional information, see DOR’s website.
+19
+Nebraska Earned Income Worksheet
+for Taxpayers Claiming a Net Operating Loss Deduction (NOL)
+Complete this worksheet only if you are claiming an
+NOL carryforward on Federal Form 1040 or 1040-SR.
+1. Earned Income. Enter the amount from the line 27a,
+Form 1040 or 1040-SR instructions, Step 5, line 5 . . . . .1. $ ____________
+2. Federal Net Operating Loss (NOL) Carryforward,
+from line 8a, Schedule 1, Federal Form 1040. . . . . . . . .2. $ ____________
+3. Earned income plus Federal NOL Carryforward.
+Line 1 plus line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .3. $ ____________
+If line 3 is less than:
+$61,555 ($68,675 if married, filing jointly) for three or more qualifying children;
+$57,310 ($64,430 if married, filing jointly) for two qualifying children;
+$50,434 ($57,554 if married, filing jointly) for one qualifying child; or
+$19,104 ($26,214 if married, filing jointly) for no qualifying children,
+calculate the Nebraska earned income credit on line 44, Form 1040N using
+the amount from line 27a, Federal Form 1040 or 1040-SR. If line 3 equals or
+exceeds the respective amounts, you do not qualify for the Nebraska earned
+income credit and line 44, Form 1040N should be -0-.
+
+--- PDF page 20 of 51 ---
+
+revenue.nebraska.gov
+Line 50 Reverse Osmosis System Tax Credit. The credit may only be claimed after the application has
+been approved in writing by DOR. Enter the certificate number from the approved Form 1040N-OS.
+Additional information may be found on DOR's website.
+Line 51 Intellectual and Developmental Disabilities Direct Support Professional Tax Credit. This is a
+refundable credit for an individual that worked at least six months and 500 hours during the taxable
+year as a direct support professional. The Intellectual and Developmental Disabilities Direct Support
+Professional Tax Credit Application, Form 3157-A and the Intellectual and Developmental Disabilities
+Direct Support Professional Employer Verification, Form 3157-E must be submitted to apply for
+the credit. Enter the certificate number and credit amount from your approved Form 3157-A. The
+application forms must be submitted electronically through the Electronic Document & Application
+Submission Hub (eDASH). DOR will publicize on our website the date the applications will be available
+for submission. Sign up for a free subscription service at the DOR's website to receive email updates
+regarding the applications availability. See DOR's website for additional information.
+Line 54 Amended Return Only. Overpayment allowed on original return, plus additional overpayments of
+tax allowed after it was filed. Enter the amount of overpayment allowed on your original income tax
+return, previous amended income tax returns, or as later corrected by the DOR. This includes:
+ Amounts refunded;
+ Amount applied to 2025 estimated income tax; and
+ Donations to the Wildlife Conservation Fund.
+Do not include interest received on any refund.
+Line 55 Actual tax paid, line 53 minus line 54 (Original returns enter line 53).
+Line 56 Penalty for Underpayment of Estimated Tax. Use Nebraska Individual Underpayment of Estimated
+Tax, Form 2210N, to determine if you owe this penalty. Also, see page 8 of these instructions. If you are
+required to calculate a Form 2210N penalty, report it on line 56, check the box, and attach Form 2210N
+to your return. Do not include any late filing penalty on this line.
+Amended Return Only. A penalty for underpayment of estimated tax calculated on Form 2210N and
+reported on an original income tax return cannot be changed unless an amended return is filed on or
+before the due date of the original income tax return (including any extended due date). Any change
+being made by the due date should be entered here.
+Line 57 Total Tax and Penalty for Underpayment of Estimated Tax. Add lines 35 and 56.
+Line 58 Use Tax. Use tax is due on all taxable purchases when Nebraska and any applicable local sales tax is
+not paid. You may owe use tax if you have not paid the Nebraska sales tax or any applicable local sales
+tax on purchases delivered into Nebraska from out-of-state, mail order, or Internet sellers. Nebraska
+law requires that if sales tax is not collected by the seller on any taxable sale, the purchaser must remit
+the applicable use tax directly to the state. See the Nebraska Use Tax Information Guide for additional
+information.
+Enter your total taxable 2025 purchases if Nebraska sales tax was not collected by the seller. Multiply
+this amount by 5.5% (.055). If local tax applies, enter your local code from the local sales and use tax
+codes and rates schedule on page 50 of these instructions, and multiply your total taxable purchases by
+the local rate (.005, .010, .015, .0175, or .02). Add the state and local tax amounts together and enter
+on line 58. You can also report only local tax not paid if your vendor charged you the state tax but not
+the local tax.
+Example. You purchase a computer from a seller in South Dakota over the Internet
+for $1,470 plus $30 shipping and handling charges. Both charges are taxable. The
+computer is shipped to you in Scottsbluff, Nebraska and no tax is charged or collected
+by the seller. Your state tax is $83 ($1,500 X 5.5% = $83) and the local tax is $23
+($1,500 X 1.5% = $23). The total use tax owed is $106 ($83 + $23 = $106). When
+calculating state and local tax, round your results, and then add them together to arrive
+at your line 54 entry. Round any amount from 50 cents to 99 cents to the next higher
+dollar. Round any amount less than 50 cents to the next lower dollar.
+Note: If you owe use tax to more than one Nebraska local jurisdiction, do not report use tax here.
+Instead, report state and local use taxes by filing the Nebraska Individual Use Tax Return, Form 3.
+Special state sales and use tax rates apply for your taxable purchases if made inside a good life district
+(GLD) that is within city boundaries. If Nebraska sales tax was not collected by the seller for purchases
+in the GLD within city limits, file the Nebraska Individual Use Tax Return, Form 3 to report the correct
+GLD code and calculate the applicable state use tax.
+20

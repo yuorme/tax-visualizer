@@ -1,0 +1,358 @@
+Title: Individual Income Tax FAQs
+URL: https://dor.mo.gov/faq/taxation/individual/general.html
+Fetched: 2026-12-02
+SHA-256 of the original: 57c086d79a810aaf9d3452e6a8d176fe91267f59adecb75ef9a73c653959fcd3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Missouri Department of Revenue [image: Missouri Department of Revenue]
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+# Individual Income Tax FAQs
+
+Filing
+Nonresidents, Military, Partial Residents, Residents with Out-of-State Income
+Additional Standard Deductions
+Tax Extensions, Late Filing
+Other Questions
+
+## Filing
+
+#### Am I required to file a Missouri return?
+
+You do not have to file a Missouri return if you are not required to file a federal return.
+
+If you are required to file a federal return, you may not have to file a Missouri return if:
+
+- You are a resident and have less than $1,200 of Missouri adjusted gross income;
+- You are a nonresident with less than $600 of Missouri income; OR
+- Your Missouri adjusted gross income is less than the amount of your standard deduction plus your exemption amount.
+
+Note: If you are not required to file a Missouri return, but you received a W-2 form stating you had Missouri tax withheld, you must file a Missouri return to get a refund of your Missouri withholding. If you are not required to file a Missouri return and you do not anticipate an increase in income, you may change your W-4 form to "exempt" so your employer will not withhold Missouri tax.
+
+#### When do I need to file my individual income tax return?
+
+The due date for the 2025 Missouri Individual Income Tax Return is April 15, 2026.
+Fiscal year filers must file no later than the 15th day of the fourth month following the close of their taxable year.
+
+#### What filing options and forms are available to file my income tax return?
+
+Missouri offers the following filing options:
+
+- Electronic Filing (e-filing of your state and federal return)
+- 2-D Barcode Filing (Filing your state paper return using a barcode)
+- Paper Short Forms - MO-1040A
+- Paper Long Form - MO-1040
+
+Remember: No matter what method you choose, your 2025 income tax return is due April 15, 2026.
+
+If you choose to file a paper return, you can use our Tax Form Selector to find out which form is right for you. The form selector walks you through a series of brief questions and recommends the easiest form to file.
+
+For Individual Income Tax Forms, click here.
+
+#### How do I request a refund for a decedent?
+
+In order to claim a refund for a decedent, the following documents are required:
+
+- Refund check payable to decedent;
+- Completed MO-1310D, Statement of Person Claiming Refund Due a Deceased Taxpayer;
+- Death Certificate; and
+- If requestor is a personal representative, verification of appointment.
+
+Mail all required documentation to:
+Missouri Department of Revenue
+PO Box 2200
+Jefferson City, MO 65105-2200
+
+#### Will I receive interest on my refund from my Missouri Individual Income Tax Return or Property Tax Credit Claim?
+
+Under Section 143.811 RSMo, refunds issued after 45 days from the date the return or claim for refund was filed will receive interest if the interest is one dollar or more. View the refund interest rate, set in accordance with Section 32.065 RSMo.
+
+## Nonresidents, Military, Partial Residents, Residents with Out-of-State Income
+
+#### I am a resident of Missouri. Are the wages I earn in Missouri for "remote work" subject to Missouri withholding?
+
+Yes. Any time an employee is performing services in exchange for wages in Missouri, those wages are subject to Missouri withholding. This applies in the case of "remote work" where an employee is located in Missouri, and performs services for the employer on a remote basis. This rule also applies if the service for which the employee is receiving wages is "standing down" (i.e., when the employer instructs the employee not to work, but the employee is still being paid).
+
+#### I am a resident of Kansas. I am performing "remote work" at my residence in Kansas for a Missouri-based employer. Am I obligated to withhold Missouri tax from my wages?
+
+No. If a nonresident employee performs all of his or her services outside of Missouri, the wages paid to that employee are not subject to Missouri withholding.
+
+#### I am a nonresident with Missouri source income. Why am I required to include my non-Missouri source income on my return?
+
+If you begin with only Missouri source income, your deductions will be too high. You must begin your Missouri return with your total federal adjusted gross income, even if you have income from a state other than Missouri. Your deductions and exemptions apply to your total income, not just your Missouri source income.
+
+For more information, refer to the Resident/Nonresident and Military Status pages.
+
+#### I am a nonresident. What form do I need?
+
+You need Form MO-1040.
+
+For more information, refer to the Resident/Nonresident and Military Status pages.
+
+#### If I serve in the United States military, what income is taxable to Missouri?
+
+Military pay is subject to income tax only by the state that is your home of record. If you entered the military in Missouri, your home of record is presumed to be Missouri (you are presumed to be domiciled in Missouri).
+
+If you are entering or leaving the armed forces and are in Missouri more than 30 days, your total income (military pay included) is 100 percent taxable to Missouri.
+
+If you are a Missouri resident and you are stationed in Missouri, your military pay is subject to Missouri tax. If you and your spouse are residents of Missouri and your spouse remains in Missouri while you are out of Missouri on military orders, your total income (military pay included) is taxable to Missouri.
+
+If your home of record is Missouri, but you and your spouse did not spend more than 30 days in Missouri and you did not maintain permanent living quarters in Missouri, your military pay will not be subject to Missouri tax. You must file a Form MO-1040 and Form MO-NRI to verify your military/nonresident tax status. Be sure to include a copy of your federal return.
+
+If your home of record is not Missouri, but you are stationed in Missouri due to military orders, your military pay is not subject to Missouri income tax. You are not required to file a Missouri individual income tax return. However, please complete the "No Return Required - Military Online Form" to ensure the Department is aware you are not required to file a Missouri income tax return. If you or your spouse earned Missouri source income of $600 or more (other than military pay), you must file a Missouri income tax return by completing Form MO-1040 and Form MO-NRI. Be sure to include a copy of your federal return.
+
+For more information about the taxation of military pay, see DOR-558, Military Information , or refer to the Military Status page.
+
+#### How should my income be reported to Missouri if I am a resident of another state and work in Missouri but also travel to various other states?
+
+You must include all income on your Missouri return. If you perform services partly within and partly out of the state, only the wages you are paid for the services performed within Missouri are subject to Missouri income tax. The Form(s) W-2 issued to you from your employer(s) should indicate the state in which the wages were paid, along with the wages you earned in that state. You must allocate your Missouri source income on Form MO-NRI and complete Form MO-1040. You must include a copy of your federal return with your state return. Interstate transportation employees who regularly travel and perform duties in more than one state, may only be taxed by their state of residence. For more information regarding interstate transportation employees, you may download the state of Missouri Employer's Tax Guide.
+
+For more information, refer to the Resident/Nonresident and Military Status pages.
+
+#### I was a part-year Missouri resident. When completing my income tax return, should I complete Form MO-CR or Form MO-NRI, so I am only taxed on the income I earned in Missouri?
+
+Taxpayers who were part-year Missouri residents can complete either Form MO-CR (Credit for Income Taxes Paid to Other States) or Form MO-NRI (Missouri Income Percentage):
+
+- Form MO-CR should be completed if you are a part-year resident filing as a resident. A copy of the other state's return is required.
+- Form MO-NRI should be completed if you were a part-year resident filing as a nonresident. A copy of your federal return is required.
+
+For more information, refer to the Resident/Nonresident and Military Status pages.
+
+#### I am a Missouri resident who earns income in another state and pays income tax to the other state. How must I report my income to Missouri?
+
+If you are a full-year or part-year Missouri resident and earn income from another state, you must include all income on your Form MO-1040. You may be entitled to claim a credit against your Missouri tax liability for the income taxes paid to the other state. To determine your allowable credit, complete Form MO-CR (Credit for Income Taxes Paid to Other States). You must include a copy of the other state's return.
+
+If you are a part-year Missouri resident filing as a nonresident, you must include the other state's income on your Form MO-1040. You may be entitled to reduce your Missouri tax liability. To determine the income tax you must pay to Missouri, complete Form MO-NRI (Missouri Income Percentage) and include a copy of your federal return.
+
+For more information, refer to the Resident/Nonresident and Military Status pages.
+
+#### I am a nonresident of Missouri who is required to file a Missouri income tax return. I pay property taxes to another state. Am I required to report the amounts paid on my Missouri return?
+
+In accordance with Section 143.121.2 RSMo, for tax years beginning January 1, 2007, if a nonresident reported property taxes paid to another state or political subdivision on their federal Schedule A, they must report the amount of property taxes paid to a state other than Missouri as an addition modification on Form MO-A, unless that state or political subdivision allows a subtraction to income for Missouri property taxes. For more information see the Nonresidents and Residents with Other State Income FAQ.
+
+#### When calculating my Missouri income percentage on Form MO-NRI, should I report on Line S of Part B, (Missouri modifications – additions to federal adjusted gross income from Form MO-1040, Line 2) my nonresident property taxes paid?
+
+Only report the amount of property taxes which relate to income derived from Missouri source income. If 100 percent of your taxable income was derived from Missouri sources, 100 percent of the nonresident property taxes paid were related to income derived from Missouri, and the full amount paid must be reported on Line S. If a lesser percentage of your income was derived from Missouri, you may exclude from Line S, the amounts paid in nonresident property taxes that were not from Missouri sources.
+
+#### I am a resident of Missouri. I own property located in another state, and pay property taxes to that state. Do I need to report my property taxes paid on Form MO-A?
+
+No, if you are a resident of Missouri, you are not required to report property taxes paid to another state on Form MO-A.
+
+## Additional Standard Deductions
+
+#### Can I claim an additional standard deduction for a net qualified disaster loss on my Missouri return?
+
+Yes. The Missouri standard deduction equals the allowable federal standard deduction. If you had a net qualified disaster loss and elected to increase your federal standard deduction by that amount, your Missouri standard deduction will also increase. For details, see IRS Instructions for Federal Form 1040, Line 12e, Exception 5.
+
+#### How do I claim the additional standard deduction for a net qualified disaster loss on my Missouri return?
+
+To claim this increase, you must:
+
+- File a paper individual income tax return.
+- Enter the increased amount on the Missouri standard deduction line of Form MO-1040 or MO-1040A, and write “net qualified disaster loss increase” on the dotted line.
+- Attach your federal return, Federal Form 4684, and Federal Schedule A.
+
+## Tax Extensions, Late Filing
+
+#### If I am unable to file my return by the due date, can I get an extension?
+
+If you receive an extension of time to file your federal income tax return, you will automatically be granted an extension of time to file your Missouri income tax return. Attach a copy of your federal extension (Federal Form 4868 or 2688) with your Missouri income tax return when you file.
+
+If you expect to owe income tax, file Form MO-60 with your payment by the original due date of the return. An extension of time to file does not extend the time to pay. A 5 percent addition to tax penalty will apply if the tax is not paid by the original due date, provided your return is filed by the extension due date.
+
+#### What are addition to tax and interest charges?
+
+An addition to tax is imposed for failure to file or failure to pay. An addition to tax is imposed for failure to file by the due date at the rate of 5 percent per month, not to exceed 25 percent of the unpaid balance. An addition to tax is imposed for failure to pay by the due date at the rate of 5 percent of the unpaid balance.
+
+Interest is imposed on the portion of your Missouri tax liability that is not received on or before the due date. Simple interest is charged on all delinquent taxes. Click here to obtain current or previous interest rates.
+
+If you have delinquent tax and want help figuring the amount due, access the Addition to Tax and Interest Calculator.
+
+#### What are my payment options?
+
+The Missouri Department of Revenue accepts the following types of payments:
+
+- Electronic Bank Draft (E-Check). With your routing number, checking/savings account number you can pay online, or call 888-929-0513. There will be a $0.50 handling fee to use this service.
+- Check or Money Order. Your check or money order (U.S. funds only), payable to the Missouri Department of Revenue, should be mailed to the Department of Revenue, PO Box 385, Jefferson City, MO 65105-0385. By submitting payment by check, you authorize the Department to process the check electronically upon receipt. Do not postdate. The Department may electronically resubmit checks returned for insufficient or uncollected funds. If you mail your payment after your return is filed, attach your payment to Form MO-1040V.
+- Credit Card. The department accepts MasterCard, Discover, Visa, and American Express. You can pay online, or call 888-929-0513. A convenience fee of 2.0% + $0.25 will be charged for each credit or debit card transaction.
+
+#### I am unable to file and pay the tax owed by the due date. Can I get a pay plan?
+
+If you are unable to pay the tax owed in full by the due date, you may set up a pay plan using our Internet Installment Agreement Application. For further information, email the Department of Revenue Individual Income Tax office at income@dor.mo.gov
+
+Interest and addition to tax are imposed on the tax not paid by the due date. Any portion of the tax you are able to pay prior to the due date will reduce the addition and interest to tax imposed.
+
+#### When is a tax lien filed?
+
+A lien may be filed in any case in which an assessment of tax, interest, addition to tax or penalty imposed under Sections 143.005 to 143.998 RSMo, has been made and has become final. The lien may be filed for record in the recorder's office of the county in which the person resides or owns property. The lien attaches to real or personal property or interest in real or personal property owned by the person or acquired by the person after the filing of the certificate of lien.
+
+## Other Questions
+
+#### At what rate does Missouri tax my income?
+
+Section 143.011, RSMo mandates tax is imposed for every taxable year on the Missouri taxable income of every resident. The tax shall be determined by applying the tax table or the rate provided in section 143.021, which is based upon the following rates:
+
+If the Missouri taxable income is: | The tax is:
+$0 - $1,313 | $0
+Over $1,313 but not over $2,626 | 2.00% of excess over $1,313
+Over $2,626 but not over $3,939 | $26 plus 2.50% of excess over $2,626
+Over $3,939 but not over $5,252 | $59 plus 3.00% of excess over $3,939
+Over $5,252 but not over $6,565 | $98 plus 3.50% of excess over $5,252
+Over $6,565 but not over $7,878 | $144 plus 4.00% of excess over $6,565
+Over $7,878 but not over $9,191 | $197 plus 4.50% of excess over $7,878
+Over $9,191 | $256 plus 4.70% of excess over $9,191
+
+You may calculate your Missouri tax liability using the Individual Income Tax Calculator.
+
+#### Do I need to pay or report my St. Louis City or Kansas City earnings taxes to the Missouri Department of Revenue?
+
+The cities of St. Louis City and Kansas City levy a city earnings tax. The Missouri Department of Revenue does NOT collect these taxes. You may need to report the amount paid on Form MO-A, itemized deductions. For additional reporting requirements to either city, you may select the appropriate link:
+
+- St. Louis City
+- Kansas City
+
+#### How do I claim gambling losses on my Missouri income tax return?
+
+Gambling income is included in your federal adjusted gross income. If you itemize your deductions on the federal return, (non-professional gambler) losses may be deducted as a miscellaneous itemized deductions. If you elect to itemize deductions on your Missouri return, your gambling losses will reduce your Missouri taxable income
+
+#### Do I qualify for a property tax credit?
+
+To see if you qualify for a credit of up to $750 if you rent or $1,100 if you own your home, click here for the property tax credit diagram.
+
+If you are required to file a Missouri income tax return, you may file a Form MO-1040 and Form MO-PTS (together) to claim your credit or refund. If you are NOT required to file a Missouri income tax return, you must file a Form MO-PTC, Property Tax Credit Claim, to claim your credit.
+
+For more information, you may visit our Property Tax Credit Claim page or email us at PropertyTaxCredit@dor.mo.gov
+
+#### Does Missouri have a special form for filing an amended return?
+
+Missouri does not have a special form for amending a tax return. Form MO-1040 Individual Income Tax - Long Form should be completed (for the year being amended) with the corrected figures. The box indicating an amended return on page 1 should be marked in the top left corner.
+
+The long form should be used even if you originally filed electronically, or used a short form. Remember to also complete the "Amended Return" section when completing page 2 of the return. To avoid a delay in processing your amended Missouri return, please include a copy of your amended federal income tax return and any supporting documentation, including Form MO-A (Individual Income Tax Adjustments), if applicable.
+
+Amended returns currently have the highest error rate among all types of income tax returns filed. The top reasons for taxpayer errors are:
+
+- Entering the wrong amount that was previously paid on the original return. This amount should include tax, interest, addition to tax, and any penalty that was previously paid.
+- Entering the wrong amount that was previously refunded on the original return. This amount should include the full amount overpaid, including the refund amount, interest, any amount transferred to next year's taxes, and any amount intercepted and applied to another debt.
+- Failing to attach Form MO-A with the amended return. Complete and attach Form MO-A to your amended return if you itemize your deductions, claim modifications, or claim a pension exemption. (Even if changes were not made to this form, Form MO-A should still be attached with your amended return.)
+
+#### How do I obtain copies of returns I previously filed?
+
+The department retains individual income tax returns for four years after they are filed.
+
+To request a copy of your return, complete and sign Form 1937 and submit by:
+
+- Email: TaxForms@dor.mo.gov;
+- Mail:
+Missouri Department of Revenue
+PO Box 385
+Jefferson City, MO 65105-0385; or
+- Fax: 573-526-1881.
+
+#### What identifying information is needed when I write in with a question on my state income tax return?
+
+To expedite your inquiry, the following information should be included in your correspondence:
+
+- Your tax identification number or social security number (copy of notice if one was received);
+- The "tax type" in question;
+- Your current address;
+- Day time telephone number; and
+- Detailed explanation of your inquiry.
+
+#### What type of information is needed to support the subtraction for my Qualified Health Insurance Premiums?
+
+Any of the following information would be acceptable to support your subtraction regarding your health insurance premiums:
+
+- A letter from the plan provider verifying the amount of premiums paid
+- A bank statement showing the amount and to whom the premiums were paid
+- Copies of cancelled checks verifying the premiums paid
+- A copy of a SSA-1099 (for Medicare withheld from Social Security)
+- A copy of a W-2 (for some types of after tax premiums) with a detailed explanation from the taxpayer
+
+**NOTE: Premiums that are paid on your behalf by your employer, or that are otherwise excluded from your taxable income do not qualify for the subtraction.
+
+#### Can the Missouri Department of Revenue help me with questions about my real estate or personal property tax bill?
+
+No. The Missouri Department of Revenue does not handle real estate or personal property tax assessments or billing. These responsibilities are handled by your local county government.
+
+If you have questions about your property tax bill, including assessments, payment options, or due dates, please contact your county assessor or collector’s office directly. You can find contact information for your county office by visiting the Missouri State Tax Commission’s directory.
+
+#### Can I pay my tax obligations with gold or silver?
+
+The Department of Revenue does not accept physical gold, silver, or privately minted precious metal coins for payment. An exception is for coins officially minted as currency by the U.S. federal government. Pursuant to Missouri statute (Section 408.010.2, RSMo), if you attempt to pay with an electronic representation of gold or silver through a custody agent or other entity, the attempted payment must be converted to U.S. dollars by the custody agent or other entity that received the payment request before being sent to the Department.
+
+If you still have questions, please visit other Individual Income Tax FAQs.
+
+Can't find an answer to your question(s)? Email us! We look forward to hearing from you!
+
+Governor
+Mike Kehoe
+
+Mo.gov State of Missouri
+
+Click Here to Save a Life
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age
+
+Click Here to Save a Life [image: save a life]
+Mo.gov State of Missouri [image: mogov logo]
+
+Governor
+Mike Kehoe
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age
