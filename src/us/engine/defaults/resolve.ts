@@ -7,6 +7,7 @@ import type {
 } from "../../contracts/stages.ts";
 import type { Covered, Datum, Evidence, ResolvedInput, Unit } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
+import { resolveIndianaCountyTax } from "../state/base/regions/mw/indiana.ts";
 import { decimalProduct } from "../wage-arithmetic.ts";
 
 export function resolveInput<U extends Unit>(datum: Datum<U>, entry?: number): ResolvedInput<U> {
@@ -252,7 +253,8 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const local = data.localIncome;
   const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
-  return {
+  const inputs = {
+    ...(overrides?.inLakeResidentialCreditClaimed && { inLakeResidentialCreditClaimed: true }),
     ...(overrides?.miFarmland && { miFarmland: overrides.miFarmland }),
     ...(overrides?.miHomesteadTaxableValueExcludingFarmland !== undefined && {
       miHomesteadTaxableValueExcludingFarmland: overrides.miHomesteadTaxableValueExcludingFarmland,
@@ -306,4 +308,6 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       "Shared monthly qualifying rent (ACS gross-rent proxy unless entered) × qualifying months; no renter credit calculated here.",
     ),
   };
+  const inCountyTax = resolveIndianaCountyTax(scenario, quantities, inputs, data);
+  return inCountyTax ? { ...inputs, inCountyTax } : inputs;
 };
