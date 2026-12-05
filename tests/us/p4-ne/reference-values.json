@@ -1,0 +1,15 @@
+{
+  "MA": {
+    "topWageRate": {
+      "jurisdiction": "US-MA",
+      "ratePercent": 9,
+      "sources": [
+        "p4-ne-ma-rates-2026"
+      ],
+      "estimated": true,
+      "derivation": "Published 5% wage rate plus enacted 4% surtax."
+    },
+    "publishedCases": [],
+    "operativeCases": []
+  }
+}

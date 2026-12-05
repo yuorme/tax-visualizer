@@ -1,0 +1,136 @@
+{
+  "commit": "d6f9e0bbd0a8decc6c670a737664cc1d5de655f5",
+  "jurisdictions": [
+    "MA"
+  ],
+  "files": [
+    {
+      "path": "data/us/2026/northeast/MA.yaml",
+      "sha256": "a03f40ea91ee3074ce40bf2d9d662b594f7bf499d68b491019be04dc313d83b3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-eia-fuel-2026.txt",
+      "sha256": "b7dd883d05bbbaf107a6bb5e5de7cbfdc852741aa22cc130308626fc2f2036ec"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-census-local-tax.txt",
+      "sha256": "2ba9c07c4d7dbe7d4ecf0e44dfc52400dac9322ec708bdcc5812e9a2daf86b68"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-county-pop2025.txt",
+      "sha256": "11b93d31ec4eb53d3b8e30831453a6678cc0404ba1355b51dc194602144a4baa"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ma-community-credit.txt",
+      "sha256": "6fd35d31baf803f2eb74470423dd384cfe09ec204b08bae34ec57792abfa529b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ma-community-statute.txt",
+      "sha256": "6f9e2221eb1911324cecef4c53b29242d763be26c5ca3c8b092573c45de64a8c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ma-credit-law.txt",
+      "sha256": "646026f9672c2d5288edd98600231c675e5018daa6db8af3ec14f1a9d8778f1c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ma-local-report.txt",
+      "sha256": "ade84bb189e4762120ecf6b2b29cd97eb77435686a69070e787f42c0721f3318"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ma-pfml-wages.txt",
+      "sha256": "1140332676e3c7feda7b0eb77a3a0b05a98b5da91e97e264464539653b1515e2"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ma-residential-credits.txt",
+      "sha256": "10e0c9d330e2b4bb62f943785e1740870867e26b34f9022fc32acf7dbfc33dc5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ma-senior-2026.txt",
+      "sha256": "40871a601d6800b5c3f5cd88f4430214d684d3a8f037335216507c9401944946"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-acs-2025.txt",
+      "sha256": "4242faf4c3315c04211dc43045f29f7d17897e9f469c1b6fa56e60378730e8b5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-base.txt",
+      "sha256": "b042d9d5e6a8c9bed022f060762c44dd9d89c523436c5d3306b486bad8a09d44"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-charity-irc2024.txt",
+      "sha256": "531e8712d23c3de9a2fbd03d907385a34df594ca8a114974ca263bf69e2d09d6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-charity-reg.txt",
+      "sha256": "bb5a22b38e0bd9f6e8b35593a9bf60f56fbd41027e0364e20f5c34ede0bd9625"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-child.txt",
+      "sha256": "4fc523913bc45079782a15c6163f5854739815991788384494dbf55cea03c1cb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-code-date.txt",
+      "sha256": "c87849e35ff6fe8f55b852e69a2384a17ddfbef009e984b6ba2d71473a4946e7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-conformity-2026.txt",
+      "sha256": "967469bb20c898f3dca6a248200548ad047d6a004bc9d664d70ed9d354b6abae"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-eitc.txt",
+      "sha256": "72e75dab499dfe93308e9447c08259ee1692aadfc3dc74f5753e727570e39c6b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-exemptions.txt",
+      "sha256": "4ea80d6c2e83d778b7c5a44f4e7c396c26eb6833f250a00af2c40c1d73fe3f48"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-form-instructions-2025.txt",
+      "sha256": "9b16e45fe165cb1819e43a090a499ed918d1758744a8f15a95a1fe4273bc17e9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-no-tax.txt",
+      "sha256": "b24cb677820b4e19538ea45bab63e09f41cf0edab697ec9d2f7f7d63a388065d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-pfml-2026.txt",
+      "sha256": "681af7c0083788aa448c6c03c80af689b2ce88d2ebb37a5f50981ac26c5db505"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-rates-2026.txt",
+      "sha256": "e2058ada27c21eedf4131579b78be1d36c10ed28340f53b4cdb7b30a6b377a5f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-rent.txt",
+      "sha256": "98c0e5a3a1cb11d6491648a29bbe5865b453a456c45b5dd340f3624da8ed3500"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ma-sales.txt",
+      "sha256": "c3e1c9f3544687c747e940094758ae95f4b8e1b9b66fa51d4cc88e7ce6896532"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-me-pfml-examples-2026.txt",
+      "sha256": "9bba2d0dcbb2bbbeb17d72f31480ee735543b5da83fc062ce498beff2b2d9f18"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-sales-2026.txt",
+      "sha256": "0919c47517dcd74f5237fa386d478edb41338a402855968f094a6b8a2f2b52f9"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/MA-driving.json",
+      "sha256": "0dbcf24c9883553e24eef6659b274e04bccbaad199ff1e17608e2aa7703f9bc4"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/MA-housing.json",
+      "sha256": "620f81adf6b0a9241f371aca57a7c426ba0da9f19a6573a534ea35e8e2491555"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/MA-irs-spending.json",
+      "sha256": "73763005f68a0bc328b077511f1f1278649ed4e8045dfbc0b4f85b6919dd0455"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/MA-local-income.json",
+      "sha256": "21c9fd704f3dc248097557bf480130302b555dcaa4dee48a4bf0546ce50dad81"
+    }
+  ]
+}

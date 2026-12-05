@@ -345,3 +345,172 @@ p414-nh-dp8-example:
   url: https://www.revenue.nh.gov/sites/g/files/ehbemt736/files/documents/dp-8-form-instructions-2025.pdf#page=4
   retrievedOn: "2026-12-04"
   publicationStatus: final
+
+p4-ne-fix-census-local-tax:
+  label: Census2024 state/local individual income tax totals, MA and NJ
+  publisher: US Census Bureau
+  vintage: 2024 state/local finance, published2026
+  url: https://www2.census.gov/programs-surveys/gov-finances/tables/2024/2024_Individual_Unit_Files.zip
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-community-credit:
+  label: "Regulation 830 CMR 62.6M.1: Community Investment Tax Credit"
+  publisher: Massachusetts Department of Revenue
+  vintage: Current regulation; statutory extension supersedes printed2025 expiration
+  url: https://www.mass.gov/regulations/830-CMR-626m1-community-investment-tax-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-community-statute:
+  label: Section 6M
+  publisher: Massachusetts General Court
+  vintage: Current law, permanent program and2025 onward allocation
+  url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6m
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-credit-law:
+  label: Section 6
+  publisher: Massachusetts General Court
+  vintage: Current Chapter62 Section6
+  url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-local-report:
+  label: City of Methuen, Massachusetts
+  publisher: City of Methuen, Massachusetts
+  vintage: FY2027 budget published2026
+  url: https://www.methuen.gov/DocumentCenter/View/5817/FY27-Budget-Document
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-pfml-wages:
+  label: Wage contributions & reporting for Paid Family and Medical Leave
+  publisher: Massachusetts Department of Family and Medical Leave
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/wage-contributions-reporting-for-paid-family-and-medical-leave
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-residential-credits:
+  label: Residential Property Tax Credits
+  publisher: Massachusetts Department of Revenue
+  vintage: 2026 law/guidance in force
+  url: https://www.mass.gov/info-details/residential-property-tax-credits
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-senior-2026:
+  label: Senior Circuit Breaker Tax Credit
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/senior-circuit-breaker-tax-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-acs-2025:
+  label: ACS1 2025 Massachusetts housing E001
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-base:
+  label: Gross, Adjusted Gross, and Taxable Income
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/gross-adjusted-gross-and-taxable-income
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-charity-irc2024:
+  label: Page 841 TITLE 26—INTERNAL REVENUE CODE § 170
+  publisher: US Government Publishing Office
+  vintage: 2024 Code edition
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleA-chap1-subchapB-partVI-sec170.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-charity-reg:
+  label: "Regulation 830 CMR 62.3.2: Charitable Contribution Deduction"
+  publisher: Massachusetts Department of Revenue
+  vintage: current regulation
+  url: https://www.mass.gov/regulations/830-CMR-6232-charitable-contribution-deduction
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-child:
+  label: "Technical Information Release TIR 24-4: Provisions in the 2023 Tax Relief Legislation"
+  publisher: Massachusetts Department of Revenue
+  vintage: 2024 statute in force
+  url: https://www.mass.gov/technical-information-release/tir-24-4-provisions-in-the-2023-tax-relief-legislation
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-code-date:
+  label: Section 1
+  publisher: Massachusetts General Court
+  vintage: current statute
+  url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section1
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-conformity-2026:
+  label: "Technical Information Release TIR 26-4: Massachusetts Conformity to Certain Provisions in Public Law No. 119-21"
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/technical-information-release/tir-26-4-massachusetts-conformity-to-certain-provisions-in-public-law-no-119-21
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-eitc:
+  label: Earned Income Tax Credit (EITC)
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/earned-income-tax-credit-eitc
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-exemptions:
+  label: Personal Income Tax Exemptions
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/massachusetts-personal-income-tax-exemptions
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-no-tax:
+  label: No Tax Status and Limited Income Credit
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/no-tax-status-and-limited-income-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-pfml-2026:
+  label: Paid Family and Medical Leave employer contribution rates and calculator
+  publisher: Massachusetts Department of Family and Medical Leave
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/paid-family-and-medical-leave-employer-contribution-rates-and-calculator
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-rates-2026:
+  label: Tax Rates
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/tax-rates
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-rent:
+  label: Deductions on Rent Paid in Massachusetts
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/deductions-on-rent-paid-in-massachusetts
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-sales:
+  label: Sales and Use Tax
+  publisher: Massachusetts DOR
+  vintage: current statutory general rate
+  url: https://www.mass.gov/guides/sales-and-use-tax
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6b-ma-form-1-table:
+  label: Massachusetts DOR 2025 Form 1 instructions, line 22 tax table
+  publisher: Massachusetts Department of Revenue
+  url: https://www.mass.gov/doc/2025-form-1-instructions/download
+  vintage: "2025"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p6c-ne-r1-irs-residence:
+  label: Dependent residence and birth-year exception
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/publications/p501
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final

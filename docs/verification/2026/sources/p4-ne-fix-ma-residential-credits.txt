@@ -1,0 +1,262 @@
+Title: Residential Property Tax Credits
+URL: https://www.mass.gov/info-details/residential-property-tax-credits
+Fetched: 2026-12-02
+SHA-256 of the original: 36a8154f04b3c6ce64b9b3061567c69fc37f8d028bd7dc759c3be535f13766d8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- This page, Residential Property Tax Credits, is offered by
+- Massachusetts Department of Revenue
+
+# Residential Property Tax Credits
+
+If you own residential property in Massachusetts, you may be able to claim certain credits on your Massachusetts personal income tax return.
+
+- Check Your Refund with MassTaxConnect
+- Make a Payment with MassTaxConnect
+
+Updated: March 10, 2026
+
+Skip table of contents
+You skipped the table of contents section.
+
+## Lead paint removal credit
+
+You can get a tax credit if you own residential property in Massachusetts and paid for de-leading (removing or covering lead paint):
+
+- Fully comply with the Massachusetts Lead Law, or
+- Bringing it into interim control (pending full compliance) according to Section 197b
+
+Nonresidents and part-year residents only qualify for this credit if the property is residential and located in Massachusetts. It does not need to be a principal residence in Massachusetts.
+
+If you fully complied with the Massachusetts Lead Law, the credit you're allowed per de-leaded residential unit is the smaller of:
+
+- The cost of removing or covering any paint, plaster, or other structural accessible materials that have dangerous levels of lead, or
+- $3,000
+
+To qualify as fully complying with the credit:
+
+- A licensed inspector establishes that there is a dangerous level of lead in the residence's accessible structural materials.
+- After an authorized person de-leads the premises, get a letter of compliance from a licensed inspector.
+- Complete Schedule LP and enclose it with the tax return.
+
+If you brought your residence into interim control according to Section 197b, the credit you're allowed per de-leaded residential unit is the smaller of:
+
+- Half the cost of removing or covering any paint, plaster, or other structural accessible materials that have dangerous levels of lead, or
+- $1,000
+
+To qualify as an interim control de-leading credit:
+
+- A licensed risk assessor establishes that there is a dangerous level of lead in the residence's accessible structural materials.
+- After an authorized person de-leads the premises, get a letter of interim control from a licensed risk assessor which certifies that the costs of establishing interim control measures are necessary for achieving full compliance.
+- Complete Schedule LP and enclose it with the return. You should also keep the letter of interim control.
+
+If the credit is greater than the tax due, you can carry the excess credit forward for up to 7 tax years.
+If you own a condominium, you can claim the credit for the amount you paid to de-lead common areas as well as what you paid to de-lead the individual unit. Owning a condominium means that your interest extends both to your individual unit and to common areas.
+
+Condominium common areas and facilities include:
+
+- Party walls
+- Common walls
+- Halls
+- Lobbies
+- Public stairs
+- The land on which the building is located
+- The basement
+- Yard
+- Recreational facilities
+- Other areas normally in common use
+
+If you claim the de-leading expense as a deduction on U.S. Schedule E, adjust Massachusetts Schedule E by the amount of the Massachusetts allowable credit.
+
+To claim the credit on your tax return:
+
+- Complete Schedule LP and enter the amount of the credit using credit code "LEDPNT" on Schedule CMS
+- Include both the completed Schedule LP and Schedule CMS with the return
+- Enter the amount of credit allowed from Schedule CMS on Form 1, Line 31 or Form 1-NR/PY, Line 35
+
+If you're submitting an abatement/amended tax return, attach:
+
+- Schedule LP, Credit for Removing or Covering Lead Paint on Residential Premises
+- Letter of compliance you received from a licensed inspector certifying the removal of lead, and/or
+- Letter of interim control you received from a licensed risk assessor
+
+### Additional Resources
+
+- 830 CMR 62.6.3: Lead Paint Removal Credit
+- DD 92-8: The Deleading Credit; Residential Condominium Common Areas and Facilities
+
+## Repair or replacement of failed cesspool or septic system credit (Title V)
+
+If you:
+
+- Are not a dependent of another taxpayer
+- Own residential property in Massachusetts
+- Occupy the residential property as your principal residence
+
+You're allowed a credit for expenses you paid to:
+
+- Repair or replace a failed cesspool or septic system to comply with state sewer system requirements
+- Connect to a municipal sewer system to follow a federal court order, administrative consent order, state court order, consent decree, or similar mandate
+- Effective for tax years beginning on or after January 1, 2024, the credit for expenses incurred in repairing or replacing failed cesspool or septic systems has been expanded to included expenses incurred for repairs, replacements, upgrades or sewer connections that are required by Title 5 of the State Environmental Code, 310 CMR 15.000, or a watershed permit issued by the Department of Environmental Protection. See TIR 24-14 for additional information
+
+Nonresidents do not qualify for this credit since the property must be an owner-occupied principal residence in Massachusetts. However, former Massachusetts residents who have to file Massachusetts nonresident tax returns may claim their unused prior year credit carryovers.
+Part-year residents qualify for the full credit if the property is an owner-occupied principal residence in Massachusetts.
+
+Qualified expenses you paid to bring a failed system into full compliance include:
+
+- An upgraded system
+- An alternative system
+- A shared system
+- A connector to a sewer system
+
+Effective for tax years beginning on or after January 1, 2024, the credit for expenses incurred in repairing or replacing failed cesspool or septic systems has been expanded to included expenses incurred for repairs, replacements, upgrades or sewer connections that are required by Title 5 of the State Environmental Code, 310 CMR 15.000, or a watershed permit issued by the Department of Environmental Protection. See TIR 24-14 for additional information
+
+Generally, only expenses for services or costs in connecting or hooking-up a sewer line from your property to the public sewer line qualify when calculating the credit. If you obtained a loan to finance a sewer line hook-up or connection, you can include it in calculating the Title V credit if you are required to or are allowed to connect to a town or city sewer system to cure a failed system.
+
+To qualify for the credit:
+
+- The credit is 60% (.60) of the costs (not to exceed $30,000). The total amount of the credit cannot exceed $18,000.
+- When calculating the credit, subtract any interest subsidies you received from Massachusetts.
+- You can claim the credit for the year the repair or replacement work is completed.
+
+If the credit is greater than the tax you owe, you can carry forward the excess credit for up to the next 5 tax years.
+
+### Interest subsidies
+
+If you received a below market interest rate loan from Massachusetts or another source, or a below market interest rate betterment from a municipality, the amount of credit you can claim is reduced by the amount of interest subsidy you received at the time you claim the credit.
+
+A below market interest rate loan is a low interest rate loan or betterment to repair and replace a failed septic system offered by:
+
+- The Department of Environmental Protection
+- The Massachusetts Housing Finance Authority
+- Any city or town
+- Any other source
+
+The amount of interest subsidy you need to deduct from the septic credit is the difference between:
+
+- What you would have paid in interest if you used the non-subsidized state interest rate when claiming the credit
+- What interest you actually paid using the below market interest rate (the subsidized rate)
+
+The non-subsidized state interest rate is an annual rate that is the average of the 4 quarterly state interest rates for the calendar year.
+
+### Special rules for court-mandated sewer hookups
+
+A court-mandated sewer hookup is when you're ordered by federal or state court to connect to, or "hook up" to an existing municipal sewer system.
+
+If you have to connect your septic system to the city or town sewer system because of:
+
+- A federal court order
+- A Massachusetts state court order
+- An Administrative Consent Order from the Massachusetts Department of Environmental Protection
+- A consent decree or similar mandate from a federal or state court
+
+You can claim this Title V credit, even if your septic system was not inspected and determined a "failed system" and you didn't receive a Certificate of Compliance.
+
+To claim the credit on your tax return:
+
+- Complete Schedule SC and enter the amount of the credit using credit code "SEPTIC" on Schedule CMS
+- Include both the completed Schedule SC and Schedule CMS with your return
+- Enter the amount of credit allowed from Schedule CMS on Form 1, Line 31 or Form 1-NR/PY, Line 35
+- If you don't have a Certificate of Compliance, get a verification letter from your city or town and attach it
+
+If you're submitting an abatement/amended tax return, attach:
+
+- Schedule SC, Septic Credit
+- A Certificate of Compliance issued by the appropriate authority or a verification letter from your city or town
+
+### Additional Resources
+
+- TIR 99-20: Title 5 Septic System Expenditures Credit - Calculation of Subsidy Deduction
+- TIR 99-5: The Title V Credit and federally Mandated Sewer Connections
+- TIR 98-8: Massachusetts 1998 Reducing Income Taxes Act ("the Act")
+- TIR 97-12: Personal Income Tax Credit for Failed Cesspool or Septic System Title V Expenditures
+- DD 01-6: The Title 5 Credit and State Mandated Sewer Connections
+
+## Solar, wind, and energy credit (Renewable Energy Source Property)
+
+If you:
+
+- Are not a dependent of another taxpayer
+- Own or rent residential property in Massachusetts
+- Occupy the residential property as your principal residence
+
+You can get an energy credit for spending money on certain renewable source items.
+
+Part-year residents qualify for this credit only if the property is in Massachusetts and used as a principal residence.
+Nonresidents do not qualify for this credit since the property must be an owner-occupied principal residence in Massachusetts. However, former Massachusetts residents who have to file Massachusetts nonresident tax returns can claim their unused prior year credit carryovers.
+
+This credit is only for installing solar/wind systems. This credit is not the same as the federal credit for energy efficiency items. Renewable energy source items include equipment which uses or transmits solar or wind energy to heat, cool, or provide hot water for a principal residence in Massachusetts.
+
+For the credit, you're allowed the smaller of:
+
+- 15% of the net expenditure for a renewable energy source property, or
+- $1,000
+
+You cannot claim credit for expenses you paid for:
+
+- Air and water heat pumps
+- Caulking or weather stripping
+- Costs of energy conservation
+- Insulation
+- Storm or thermal windows or doors
+- Wood burning stoves and furnaces
+
+If the credit is more than the tax you owe, you can carry the excess credit forward for up to the next 3 tax years.
+
+To claim the credit on your tax return:
+
+- Complete the Massachusetts Schedule EC and enter the amount of the credit sing credit code "SLRWND" on Schedule CMS
+- Include both the completed Schedule EC and Schedule CMS with your return
+- Enter the amount of credit allowed from Schedule CMS on Form 1, Line 31 or Form 1-NR/PY, Line 35
+
+If you're submitting an abatement/amended tax return, attach:
+
+- Schedule EC, Residential Energy Credit
+- Schedule CMS
+
+### Additional Resources
+
+- 830 CMR 62.6.1: Residential Energy Credit
+
+## Contact
+
+#### Online
+
+Contact the Massachusetts Department of Revenue
+Log in to MassTaxConnect
+Sign up for DOR updates
+Translation Help
+
+#### Phone
+
+Contact Center Call DOR Contact, Contact Center at (617) 887-6367
+Toll-free in Massachusetts Call DOR Contact, Toll-free in Massachusetts at (800) 392-6089
+
+9 a.m.–4 p.m., Monday through Friday
+
+## Contact
+
+### DOR Contact
+
+#### Online
+
+Contact the Massachusetts Department of Revenue
+Log in to MassTaxConnect
+Sign up for DOR updates
+Translation Help
+
+#### Phone
+
+Contact Center Call DOR Contact, Contact Center at (617) 887-6367
+Toll-free in Massachusetts Call DOR Contact, Toll-free in Massachusetts at (800) 392-6089
+
+9 a.m.–4 p.m., Monday through Friday
+
+## Help Us Improve Mass.gov with your feedback
+
+Thank you for your website feedback! We will use this information to improve this page.
+
+If you need assistance, please contact us.
+
+If you would like to continue helping us improve Mass.gov, join our user panel to test new features for the site.
