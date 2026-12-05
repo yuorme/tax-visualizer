@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 
 const home = process.env.TAX_LIMITS_HOME ?? homedir();
+const minuteMs = 60_000;
+const maxClaudeAgeMs = 10 * minuteMs;
 
 function readJson(path) {
   try {
@@ -17,20 +19,50 @@ function windowUsage(percentage, reset) {
   if (!Number.isFinite(percentage) || !Number.isFinite(reset) || Number.isNaN(new Date(reset * 1000).getTime())) {
     return null;
   }
-  return { used_percentage: reset * 1000 <= Date.now() ? 0 : percentage, resets_at: reset };
+  return { used_percentage: percentage, resets_at: reset };
+}
+
+function timestampAge(timestamp, now) {
+  if (!Number.isFinite(timestamp) || timestamp <= 0) return null;
+  const age = now - timestamp * 1000;
+  return age >= 0 ? age : null;
 }
 
 export function claudeLimits() {
   const data = readJson(join(home, ".claude/rate-limits.json"));
-  const five = data?.five_hour;
-  const seven = data?.seven_day;
-  // The status line omits the five-hour window after reset until usage resumes.
-  const omitted =
-    data !== null && typeof data === "object" && !Array.isArray(data) && !Object.hasOwn(data, "five_hour");
-  return {
-    five_hour: omitted ? { used_percentage: 0, resets_at: null } : windowUsage(five?.used_percentage, five?.resets_at),
-    seven_day: windowUsage(seven?.used_percentage, seven?.resets_at),
+  const now = Date.now();
+  const updatedAge = timestampAge(data?.updated, now);
+  // The status line can rewrite an old reading without a new API response.
+  const sourceAge = timestampAge(data?.source_at, now);
+  let fileReason;
+  if (data === null) fileReason = "rate-limits.json is missing or unreadable";
+  else if (updatedAge === null) fileReason = "updated timestamp is missing or invalid";
+  else if (updatedAge > maxClaudeAgeMs) fileReason = "status file is stale";
+  else if (sourceAge === null) fileReason = "source_at timestamp is missing or invalid";
+  else if (sourceAge > maxClaudeAgeMs) fileReason = "source reading is stale";
+
+  const result = {
+    five_hour: null,
+    seven_day: null,
+    updated_age_minutes: updatedAge === null ? null : Math.floor(updatedAge / minuteMs),
+    unknown_reasons: {},
   };
+  for (const key of ["five_hour", "seven_day"]) {
+    const window = data?.[key];
+    const age = timestampAge(window?.source_at, now);
+    const usage = windowUsage(window?.used_percentage, window?.resets_at);
+    let reason = fileReason;
+    if (!reason) {
+      if (window == null) reason = `${key} window is missing`;
+      else if (age === null) reason = `${key} source_at is missing or invalid`;
+      else if (age > maxClaudeAgeMs) reason = `${key} reading is stale`;
+      else if (!usage) reason = `${key} window is invalid`;
+      else if (usage.resets_at * 1000 <= now) reason = `${key} reading is stale after reset`;
+    }
+    if (reason) result.unknown_reasons[key] = reason;
+    else result[key] = usage;
+  }
+  return result;
 }
 
 async function codexWeekly() {
@@ -58,7 +90,10 @@ async function codexWeekly() {
         continue; // The session may still be writing its last record.
       }
       const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === 10080);
-      if (w) weekly = windowUsage(w.used_percent, w.resets_at);
+      if (w) {
+        weekly = windowUsage(w.used_percent, w.resets_at);
+        if (weekly && weekly.resets_at * 1000 <= Date.now()) weekly.used_percentage = 0;
+      }
     }
   } catch {
     return null;
@@ -75,8 +110,8 @@ function newestModels() {
   return Object.fromEntries(["sol", "astra"].map(family => [family, slugs.find(s => s.endsWith(family)) ?? null]));
 }
 
-export function displayWindow(w) {
-  if (!w) return "unknown";
+export function displayWindow(w, reason) {
+  if (!w) return reason ? `unknown (${reason})` : "unknown";
   if (w.resets_at === null) return `${w.used_percentage}%`;
   return `${w.used_percentage}% (resets ${new Date(w.resets_at * 1000).toISOString()})`;
 }
@@ -90,8 +125,10 @@ export async function printLimits(json = false) {
     return;
   }
   console.log(
-    `Claude five-hour: ${displayWindow(claude.five_hour)}\nClaude seven-day: ${displayWindow(claude.seven_day)}`,
+    `Claude five-hour: ${displayWindow(claude.five_hour, claude.unknown_reasons.five_hour)}\n` +
+      `Claude seven-day: ${displayWindow(claude.seven_day, claude.unknown_reasons.seven_day)}`,
   );
+  if (claude.updated_age_minutes !== null) console.log(`Claude status: updated ${claude.updated_age_minutes} min ago`);
   console.log(
     `Codex weekly: ${displayWindow(weekly)}\nCodex models: Sol ${models.sol ?? "unknown"}, Astra ${models.astra ?? "unknown"}`,
   );
