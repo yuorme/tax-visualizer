@@ -1,0 +1,31 @@
+Title: Arkansas employer handbook, financing unemployment insurance
+URL: https://reemployment.arkansas.gov/wp-content/uploads/2026/08/Employer_Handbook_20220811.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: dbacde7b882473beea4b6ca5cc864bd6f2d8938b81e5b2ce9ad868d4cfc3208c
+Publication date modified: 2023-12-28
+PDF pages: 1 of 38
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 38 ---
+
+“An Equal Opportunity Employer”
+Dear Arkansas Employer:
+It is a privilege for the Division of Workforce Services to provide this Employer Handbook. It
+includes a brief explanation of the Division of Workforce Services Law, Regulations and
+procedures as they relate to the administration of Arkansas’ Unemployment Insurance program.
+This Handbook is intended to provide clear, concise information to help employers protect their
+rights, fulfill their responsibilities and make the best possible use of services offered by the
+Division.
+References to the Arkansas Annotated Code are provided and easily accessed through the Lexis
+Nexis website at no cost.
+Arkansas employers are solely responsible for the funding of the UI program. The state
+unemployment insurance tax is used exclusively for the payment of benefits to eligible
+unemployed workers, while the annual federal unemployment or FUTA tax is used to fund the
+administrative costs of the program.
+Tax dollars can be saved by becoming familiar with the UI program. For example, FUTA taxes can
+be reduced by paying state UI taxes on time. In addition, benefit payment accuracy can be
+improved by responding to requests for information in a timely and precise manner.
+While the Division encourages all employers to utilize this handbook it should be noted that it is
+being provided as general information and should not be relied upon as a substitute for legal
+advice.
