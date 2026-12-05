@@ -59,3 +59,9 @@ Lead with the verdict (approve or request changes) and the commit reviewed, then
 as blocking / should fix / minor, each with file, line and a suggested fix. Post the same report as a comment on
 the pull request (`gh pr comment <N> --body-file <file>`), headed
 "Reviewer verdict (<your actual model>, <effort>)", and return it.
+
+**Pre-launch US (until #640).** For US pull requests, request changes only for blocking findings. These are a
+wrong dollar amount on a supported household (apply step 7's rounding rule), a wrong rule, rate, threshold or
+data value, a new rule with no test, or a script that misreports state used for decisions. A mutation survivor
+in an otherwise tested rule is a should-fix. If there are no blocking findings, approve and list should-fix
+and minor findings for the follow-up issue.
