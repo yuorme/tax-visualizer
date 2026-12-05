@@ -53,6 +53,16 @@
       "ratio": 1.1,
       "rate": 1.5,
       "credit": 72.6
+    },
+    {
+      "id": "salem-zero-net-bill",
+      "wages": [20000],
+      "bill": 0,
+      "assessment": 50000,
+      "share": 100,
+      "ratio": 1,
+      "rate": 1,
+      "credit": 50
     }
   ]
 }

@@ -499,7 +499,7 @@ test("NH RSA 198:57 property relief band coordinates and missing town inputs at 
   assert.equal(result.tax("property"), 3000);
   assert.equal(result.credit(id), 43.06);
   const zero = household("US-NH", { wages: [37000], tenure: "owner", overrides: { annualPropertyBill: 0 } });
-  assert.equal(stateResult(zero).tax("property"), 0);
+  assert.ok(incomplete(zero, forState("US-NH")).some(gap => gap.path === id));
 });
 
 type Data = typeof year;

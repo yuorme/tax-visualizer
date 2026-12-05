@@ -102,8 +102,8 @@ The [goldens][goldens] pin each election, preliminary payment, taxable base, tax
   [ME sales law][me-sales-fairness] · [ME property law][me-property] · [ME prior form][me-fairness]
 - **NH.** RSA 198:57 awards 100%, 60%, 40% or 20% of the eligible state education tax. Both sides of
   every income cutoff are probed. Above $37,000 single or $47,000 joint/head there is zero relief.
-  A zero bill yields no award. DP-8 pays separately from the property bill, including when other relief
-  is already on that bill. In the DRA's example, at $21,700 joint AGI the $220,000 assessed value is
+  DP-8 pays separately even when another credit reduces the property bill to zero.
+  In the DRA's example, at $21,700 joint AGI the $220,000 assessed value is
   limited to $187,220, then $187.22 × $1.15 × 100% rounds to $215.30. Wage tax also stays zero around
   the former I&D exemptions and at $1 million. [RSA 198:57][nh-property] · [DRA worked example][nh-dp8]
 
@@ -128,8 +128,8 @@ repealed I&D rate, property relief cap and ACS owner rate.
   data for stillbirth, licensed family child-care homes, minimum-tax carryforward and senior/disabled
   housing relief. [CT Schedule 3][ct-resident]
 - NH validates the two-adult and age-18 definitions from P6c, and records the RSA 77 repeal as an
-  explicit zero rate. The engine surfaces a coverage gap for otherwise eligible homeowners with positive
-  property bills when parcel details are missing. DP-8 uses the town's education mill rate, ratio and qualified portion
+  explicit zero rate. The engine surfaces a coverage gap for otherwise eligible homeowners who omit parcel
+  details. DP-8 uses the town's education mill rate, ratio and qualified portion
   of the local assessment. The ordinary household bill cannot supply these. The owner relief cutoffs and
   award fractions stay in data, along with veteran, blind and elderly programs and the lower 2026 ceiling
   for the optional surviving-spouse service-death credit. [RSA 198:56][nh-definitions] · [RSA 198:57][nh-property]

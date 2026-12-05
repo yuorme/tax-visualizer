@@ -47,12 +47,13 @@ for (const c of golden.ctCeilings) {
 
 for (const c of golden.nh) {
   test(`NH DP-8 golden: ${c.id}`, () => {
+    const bill = c.bill ?? 3000;
     const scenario = household("US-NH", {
       status: c.wages.length === 2 ? "married-filing-jointly" : "single",
       wages: c.wages,
       tenure: "owner",
       overrides: {
-        annualPropertyBill: 3000,
+        annualPropertyBill: bill,
         propertyReliefAlreadyIncluded: false,
         nhHomesteadRelief: {
           assessedValueAfterExemptions: c.assessment,
@@ -66,7 +67,7 @@ for (const c of golden.nh) {
     assert.equal(result.credit(nh), c.credit);
     assert.equal(result.line("incomeTaxAfterCredits"), 0);
     assert.equal(result.tax("state-income"), -c.credit);
-    assert.equal(result.tax("property"), 3000);
+    assert.equal(result.tax("property"), bill);
   });
 }
 
@@ -137,35 +138,27 @@ test("DP-8 counts a resident adult dependent for Table 2 and combines both spous
   assert.equal(stateResult(spouses).credit(nh), 43.06);
 });
 
-test("An actual NH bill alone leaves a DP-8 coverage gap for an eligible homeowner", () => {
-  const owner = household("US-NH", {
-    wages: [20000],
-    tenure: "owner",
-    overrides: { annualPropertyBill: 3000 },
+for (const annualPropertyBill of [0, 3000]) {
+  test(`An NH bill of $${annualPropertyBill} alone leaves a DP-8 coverage gap for an eligible homeowner`, () => {
+    const owner = household("US-NH", { wages: [20000], tenure: "owner", overrides: { annualPropertyBill } });
+    assert.ok(incomplete(owner, forState("US-NH")).some(gap => gap.path === nh));
   });
-  assert.ok(incomplete(owner, forState("US-NH")).some(gap => gap.path === nh));
-});
 
-test("DP-8 pays separately with either bill-relief setting or the default", () => {
-  for (const propertyReliefAlreadyIncluded of [undefined, true, false]) {
-    const owner = household("US-NH", {
-      wages: [20000],
-      tenure: "owner",
-      overrides: { annualPropertyBill: 3000, propertyReliefAlreadyIncluded, nhHomesteadRelief: hooksett },
-    });
-    const result = stateResult(owner);
-    assert.equal(result.tax("property"), 3000);
-    assert.equal(result.credit(nh), 215.3);
-  }
-});
-
-test("DP-8 pays zero on a zero bill or a rental", () => {
-  const owner = household("US-NH", {
-    wages: [20000],
-    tenure: "owner",
-    overrides: { annualPropertyBill: 0, nhHomesteadRelief: hooksett },
+  test(`DP-8 pays separately on a $${annualPropertyBill} bill with either bill-relief setting or the default`, () => {
+    for (const propertyReliefAlreadyIncluded of [undefined, true, false]) {
+      const owner = household("US-NH", {
+        wages: [20000],
+        tenure: "owner",
+        overrides: { annualPropertyBill, propertyReliefAlreadyIncluded, nhHomesteadRelief: hooksett },
+      });
+      const result = stateResult(owner);
+      assert.equal(result.tax("property"), annualPropertyBill);
+      assert.equal(result.credit(nh), 215.3);
+    }
   });
-  assert.equal(stateResult(owner).credit(nh), 0);
+}
+
+test("DP-8 pays zero to a renter even with parcel details", () => {
   assert.equal(
     stateResult(household("US-NH", { wages: [20000], overrides: { nhHomesteadRelief: hooksett } })).credit(nh),
     0,

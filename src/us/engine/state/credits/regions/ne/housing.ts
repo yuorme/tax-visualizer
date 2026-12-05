@@ -146,8 +146,7 @@ export const housingCredits: CreditRegistry = {
           ? "joint-head"
           : "single";
       const cap = number(params, `${table}-income-cap`, "USD/year");
-      if (income > cap || amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax") === 0)
-        return { amount: 0 };
+      if (income > cap) return { amount: 0 };
       const parcel = input.jurisdictionInputs.nhHomesteadRelief;
       if (!parcel)
         throw new CoverageError(
