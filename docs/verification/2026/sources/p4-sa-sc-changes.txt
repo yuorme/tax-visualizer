@@ -1,0 +1,222 @@
+Title: SC Information letter #26-23
+URL: https://dor.sc.gov/sites/dor/files/policies/IL26-23.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 07abab35be891de9ce531acd092ebd378941d3be9a309c8619c16452c545a643
+Publication date modified: 2026-10-02
+PDF pages: 8-11,17-18 of 46
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 46 ---
+
+8
+INCOME TAXES, BANK TAXES, WITHHOLDING, AND
+CORPORATE LICENSE FEES
+House Bill 4216, Section 1 (Act No. 110)
+Income Tax Rates
+Section 12-6-510(C) is amended to change the previous three income tax brackets to two brackets
+and to reduce the top marginal individual income tax rates. For tax years beginning after 2025, the
+tax on the South Carolina taxable income of individuals, estates, trusts, and any other entity that is
+not taxed at corporate rates or exempted from income tax is computed as follows:
+Taxable Income 2026 Tax Computation
+$0 - $29,999 1.99% times taxable income
+$30,000 or more (5.21% times taxable income) minus $966
+The taxable income amounts in the brackets will be adjusted each year using the Chained Consumer
+Price Index for All Consumers, as provided in Section 12-6-520 of the South Carolina Code.
+Beginning with the 2027 tax year, the top marginal income tax rate of 5.21% will be decreased if
+the Board of Economic Advisors (BEA) determines individual income tax revenues collected,
+minus amounts credited to the Trust Fund for Tax Relief, are projected to increase by at least 5% in
+the fiscal year that begins during the tax year when compared with the current fiscal year amounts.
+If the 5% threshold is met, the rate will be permanently and cumulatively reduced by a percentage
+that the BEA projects will result in a reduction in individual income tax revenues collected equal to
+the greater of $200 million or 25% of the recurring income tax revenue surplus for the fiscal year
+that begins during the tax year. If the 5% threshold is not projected to result in increased collections
+of $200 million in the fiscal year, the reduction is limited to the projected amount of increased
+collections. Any reductions in the tax rate are rounded up to the nearest hundredth of a percent.
+This rate reduction will continue until the top marginal tax rate reaches 1.99%. Once the top
+marginal rate reaches 1.99%, the two brackets will be reduced to one bracket with a rate that will
+apply to all South Carolina taxable income. Beginning with the first tax year after the top marginal
+rate reaches 1.99%, the rate will continue to be decreased in the same manner until the rate equals
+0%.
+The Executive Director of the Revenue and Fiscal Affairs Office, or his designee, will notify the
+Department of Revenue of the projected percentage adjustment upon the issuance of the initial
+forecast and if subsequent modifications to the forecast change the projected percentage adjustment.
+The forecast in effect on February 15 of the fiscal year will be the final forecast used to determine
+the percentage adjustment for the tax year beginning in that fiscal year.
+Effective Date: May 30, 2026 and first applies to tax years beginning after 2025.
+
+--- PDF page 9 of 46 ---
+
+9
+House Bill 4216, Section 2 (Act No. 110)
+Internal Revenue Code Sections Not Adopted
+Section 12-6-50, which lists the Internal Revenue Code (IRC) Sections not adopted by South
+Carolina, is amended to include IRC Section 63(b) through (g). These are the deductions
+subtracted from federal adjusted gross income (AGI) to arrive at federal taxable income. As a
+result of decoupling from these federal deductions, the calculation for South Carolina taxable
+income will begin with federal AGI instead of federal taxable income.
+Effective Date: May 30, 2026 and first applies to tax years beginning after 2025.
+House Bill 4216, Section 3 (Act No. 110)
+South Carolina Income Adjusted Deduction
+Section 12-6-1140 is amended to add a new South Carolina Income Adjusted Deduction
+(SCIAD). The SCIAD is based on the federal filing status, and may be reduced based on the
+taxpayer’s federal AGI, as follows:
+Filing Status AGI SCIAD
+Single or Married Filing Separately
+$0 to $40,000 $15,000
+$40,001 to $94,999 $15,000 reduced by fraction:
+(AGI – 40,000)/55,000
+$95,000 or more $0
+Head of Household
+$0 to $60,000 $22,500
+$60,001 to $142,499 $22,500 reduced by fraction:
+(AGI – 60,000)/82,500
+$142,500 or more $0
+Married Filing Jointly or Surviving
+Spouse
+$0 to $80,000 $30,000
+$80,001 to $189,999 $30,000 reduced by fraction:
+(AGI – 80,000)/110,000
+$190,000 or more $0
+Any reduction amount which is not a multiple of $10 is rounded down to the next lowest $10.
+The SCDOR will provide an online calculator tool to assist taxpayers in calculating their SCIAD.
+Effective Date: May 30, 2026 and first applies to tax years beginning after 2025.
+House Bill 4216, Section 4 (Act No. 110)
+Income Tax Filing
+The individual income tax filing requirements in Section 12-6-4910(1) are amended based on the
+SCIAD and the deduction for taxpayers age 65 and older. Returns are required for:
+
+--- PDF page 10 of 46 ---
+
+10
+1. Individuals under age 65 who file as Single or Married Filing Separately and have
+South Carolina gross income over $15,000;
+2. Individuals under age 65 who file as Head of Household and have South Carolina
+gross income over $22,500;
+3. Individuals who file as Married Filing Jointly, are both under age 65, and have South
+Carolina gross income over $30,000;
+4. Individuals age 65 and older who file as Single or Married Filing Separately and
+have South Carolina gross income over $30,000;
+5. Individuals age 65 and older who file as Head of Household and have South Carolina
+gross income over $37,500;
+6. Individuals who file as Married Filing Jointly with only one spouse age 65 and older
+who have South Carolina gross income over $45,000; and
+7. Individuals who file as Married Filing Jointly with both spouses age 65 and older
+who have South Carolina gross income over $60,000.
+Effective Date: May 30, 2026 and first applies to tax years beginning after 2025.
+House Bill 4216, Section 5 (Act No. 110)
+Nonresident Income Tax Filing
+For a nonresident individual, the SCIAD must be reduced in the same proportion as South Carolina
+adjusted gross income is to federal adjusted gross income.
+Effective Date: May 30, 2026 and first applies to tax years beginning after 2025.
+House Bill 4216, Section 6 (Act No. 110)
+Withholding Tables
+The SCDOR will consult with the Revenue and Fiscal Affairs Office to adjust withholding tables to
+reflect the amended tax tables and tax rates. Adjustments to withholding tables must be made in
+accordance with fiscal responsibility.
+Effective Date: May 30, 2026 and first applies to tax years beginning after 2025.
+
+--- PDF page 11 of 46 ---
+
+11
+House Bill 4216, Section 7 (Act No. 110)
+Earned Income Tax Credit
+The South Carolina Earned Income Tax Credit is a nonrefundable individual income tax credit
+calculated at 125% of the federal earned income tax credit allowed under IRC Section 32. Section
+12-6-3632 is amended to limit the credit allowed in a year to a maximum of $200.
+Effective Date: May 30, 2026 and first applies to tax years beginning after 2025.
+House Bill 3551 (Act No. 183)
+Poll Worker Pay
+Section 12-6-1120 is amended to add an exclusion from South Carolina gross income for amounts
+paid to managers and clerks of elections to the extent they are not subject to Federal Insurance
+Contribution Act (FICA) tax under IRC Sections 3121(b)(7)(F)(iv) and 3121(u)(2)(B)(ii)(V). The
+exclusion amount is determined under section 218(c)(8)(B) of the Social Security Act and is
+published in the Federal Register by the Commissioner of Social Security no later than November 1
+of the preceding year. The exclusion amount for the 2026 tax year is $2,500.
+Effective Date: May 18, 2026, and applies to tax years beginning after 2025.
+Senate Bill 32 (Act No. 162)
+Pregnancy Resource Tax Credit
+The Pregnancy Resource Act adds Section 12-6-3383, establishing a new, nonrefundable income
+tax credit for taxpayers who make voluntary cash contributions to eligible charitable organizations.
+The credit is available for tax years beginning after 2024 and is repealed on December 31, 2030.
+An eligible charitable organization is a pregnancy resource center, crisis pregnancy center,
+maternity home, or residential program for human trafficking victims that provides services for:
+1. the prevention and diversion of children from custody with the Department of Social
+Services;
+2. the safety, care, and well-being of children in custody of the Department of Social
+Services;
+3. the express purpose of creating permanency for children through adoption;
+4. the prevention of abuse, neglect, abandonment, exploitation, or trafficking of children; or
+5. the provision of assistance related to carrying a pregnancy to term, preventing abortion,
+and promoting healthy childbirth.
+
+--- PDF page 17 of 46 ---
+
+17
+2. certified special school classroom teachers;
+3. certified media specialists;
+4. certified guidance counselors; or
+5. career specialists.
+The reimbursement also applies to lead teachers employed in a publicly funded full day 4K
+classroom approved by South Carolina First Steps to School Readiness. The reimbursement is not
+considered South Carolina taxable income.
+This proviso also allows any classroom teacher not eligible for the teacher supply reimbursement
+described above, including a classroom teacher at a South Carolina private school, to claim a
+refundable income tax credit on his/her 2026 tax return. The credit is the lesser of $400 or the
+amount spent on teacher supplies and materials. The return or amended return claiming the credit
+must be filed on or before June 30, 2027, and may include expenses incurred after December 31,
+2026.
+A teacher may not receive the reimbursement provided by this proviso and also claim the income
+tax credit.
+House Bill 5126, Part IB, Section 1A, Proviso 1A.10 (Act No. 259)
+Teacher of the Year Awards – Not Subject to South Carolina Income Tax
+This temporary proviso provides for various teacher of the year awards. The awards made according
+to this proviso are not subject to South Carolina income tax.
+House Bill 5126, Part IB, Section 117, Proviso 117.110 (Act No. 259)
+Retail Facilities Revitalization Act – Repeal of Act Suspended
+The South Carolina Retail Facilities Revitalization Act (Title 6, Chapter 34) was enacted in 2006
+(Act No. 285) to create an incentive for the renovation, improvement, and redevelopment of
+abandoned retail facility sites in South Carolina. A taxpayer who renovates, improves, or redevelops
+an abandoned retail facility at an eligible site may elect to take either an income tax credit or a
+property tax credit. By its terms Act No. 285 of 2006 was automatically repealed on July 1, 2016.
+This temporary proviso suspends the repeal of the South Carolina Retail Facilities Revitalization
+Act for fiscal year 2026-2027 for sites where written notification of election of mode of credit was
+provided to the Department prior to July 1, 2016 and a building permit was issued prior to July 1,
+2016.
+
+--- PDF page 18 of 46 ---
+
+18
+House Bill 5126, Part IB, Section 63, Proviso 63.9 (Act No. 259)
+Governor’s Law Enforcement Officer of the Year Awards – Not Subject to South Carolina
+Income Tax
+This temporary proviso provides for an advisory committee created by the Department of Public
+Safety to select a state law enforcement officer of the year, a county law enforcement officer of the
+year, and a municipal law enforcement officer of the year. Each winner is recognized by the Office
+of the Governor and receives a $10,000 award. These awards are not subject to South Carolina
+income tax.
+House Bill 5126, Part IB, Section 109, Proviso 109.15 (Act No. 259)
+Income Tax Withholding at Highest Individual Income Tax Rate
+This temporary proviso requires the Department to clarify that any income tax withholding
+provision requiring withholding at the rate of 7% means withholding at the maximum individual
+income tax rate.
+This affects the provisions requiring withholding on:
+1. prizes or winnings of $500 or more (Section 12-8-530);
+2. rent or royalty payments to nonresidents (Section 12-8-540);
+3. distributions by a trust or estate to a nonresident beneficiary (Section 12-8-570);
+4. purchases of real property from a nonresident seller (Section 12-8-580); and
+5. wages paid to an individual who fails to provide a taxpayer identification number or social
+security number (Section 12-8-595).
+This change was made permanent effective July 2, 2024 with 2024 Act No. 215.
+House Bill 5126, Part IB, Section 117, Proviso 117.159 (Act No. 259)
+Abandoned Textile Mills Credit – Effective Date of Notice of Intent to Rehabilitate
+The South Carolina Textiles Communities Revitalization Act (Chapter 65, Title 12) was enacted in
+2008 to create an incentive for the renovation, improvement, and redevelopment of abandoned
+textile mill sites in South Carolina.
+Section 12-65-30(A) provides qualifying taxpayers a credit against either income taxes or real
+property taxes for the rehabilitation of an abandoned textile mill site in South Carolina.
+A Notice of Intent to Rehabilitate (Notice) filed by June 30, 2025 shall be effective as of the
+effective date designated by the taxpayer in the Notice for any project involving an abandoned
+textile mill of:
+1. between 50,000 and 55,000 square feet (if the rehabilitation began by June 30, 2022); or
+2. between 130,000 and 135,000 square feet;

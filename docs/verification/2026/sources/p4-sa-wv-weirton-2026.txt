@@ -1,0 +1,99 @@
+Title: ~ 1 ~
+URL: https://www.cityofweirton.com/DocumentCenter/View/68/Municipal-Service-Fee-Administrative-Regulations-PDF
+Fetched: 2026-12-02
+SHA-256 of the original: 0a1ca12b4ad15ac03240796d13442a3c84d6c09f04d980136b302786eb80e08c
+Publication date modified: 2026-04-24
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+~ 1 ~
+CITY OF WEIRTON
+MUNICIPAL SERVICE FEE ORDINANCE
+ADMINISTRATIVE REGULATIONS
+1.0 Employer Responsibility
+1.1 The burden for payment of the Municipal Service Fee under Ordinance No. 1417 as
+amended by Ordinance No. 2272 (hereinafter “the Ordinance” or “the fee Ordinance”) is imposed
+on the employee who benefits from the Municipal services as defined in the Ordinance provided
+from the City of Weirton. Employers of employees working in the City of Weirton conducting
+business in the City of Weirton are required to collect and remit the fee and maintain records as
+provided in these regulations on behalf of their employees who are subject to the Municipal
+Service Fee imposed by the fee Ordinance.
+1.2 Each employer and/or self-employed individual who employs one or more persons full or
+part-time for at least thirty (30) days per calendar year within the City of Weirton shall, on behalf
+of the employee, deduct from the compensation of the employee at the time the payment of
+compensation is due the employee, the amount of the weekly service fee provided in the
+Ordinance, five dollars ($5.00) per calendar week. Allowing for those situations where
+employees are paid other than weekly, it is appropriate for the employer to deduct from the
+compensation of their employees ten dollars and eighty-three cents ($10.83) if paid twice
+a month, ten dollars ($10.00) if paid every other week, and twenty-one dollars and
+sixty-six cents ($21.66) if paid monthly.
+1.3 The employer and/or self-employed individual shall file quarterly reports to the Director
+of Finance. For the quarter beginning April 1, 2026, the withholding will be two dollars ($2.00)
+per week from April 1, 2026 through May 16, 2026 and five dollars ($5.00) per week for the
+period May 17, 2026 through June 30, 2026 and all periods thereafter. The report shall
+be filed with the Finance Department within thirty (30) days of the end of the reporting quarter.
+Fees not received within thirty (30) days of said due date shall be considered delinquent. There
+shall be added to each delinquent account a penalty of five percent (5%) of the balance thereof on
+the thirty-first (31st) day after the reporting period ends. Thereafter, a penalty of two percent (2%)
+shall be added to the total outstanding balance at the end of each quarter. At the time of filing, the
+employer shall make the payment of the amounts withheld on behalf of each employee pertaining
+to the quarterly period. The penalties are assessed against the employer.
+1.4 The forms to be used in the reports required above shall be prepared by the Director of
+Finance and made available to the employers within the City of Weirton at the Finance
+Department. At the discretion of the Director of Finance, the forms may be mailed to employers.
+Failure to receive the forms shall not in any way reduce the liability of the employer under
+provisions of the fee Ordinance to report and remit the Municipal Service Fee.
+1.5 All employers with employees employed within the City of Weirton shall maintain a full
+and complete typed record of the names, Social Security numbers, addresses, weeks worked, hire
+and termination dates, and full or part-time status of all employees who work within the City of
+Weirton for any period of time during the preceding quarter, coinciding with the remittance for
+that quarter.
+1.6 Each employer with employees within the City of Weirton shall annually by June 30
+submit to the Director of Finance the records as shown in Regulation 1.5 above. Section VI of the
+Ordinance gives the Finance Director or his/her designee the power to examine or cause to be
+
+--- PDF page 2 of 2 ---
+
+~ 2 ~
+examined any books, papers, records, memoranda, documents, and any other payroll data and
+information.
+1.7 For employees that work more than one job, it is only required for one employer to
+withhold the Municipal Service Fee. The employee may choose which employer withholds the fee.
+The employee’s pay stub will be proof to the other employer(s) that the fee is being withheld so as
+not to withhold the fee from more than one employer.
+1.8 It is the employer’s responsibility to notify their employees that this payroll deduction is
+required and of the new amount to begin May 17, 2026 and continuing each pay thereafter. Any
+questions about this can be referred to the City’s Finance Department at 304-797-8500 ext. 1012.
+2.0 Remittance of Underpayment
+2.1 Each employer with employees within the City of Weirton who is notified of or discovers
+an underpayment of the Municipal Service Fee will correct the previously submitted returns which
+show the underpayment and shall submit to the Director of Finance any underpayment in full
+within ten (10) days of discovery or notification of underpayment along with any penalty and
+interest due as provided in the Ordinance or Administrative Regulation 1.3.
+3.0 Liability of Employers Who Fail to Comply
+3.1 Any employer and/or self-employed individual required to withhold the Municipal Service
+Fee by the Ordinance or these Administrative Regulations, and/or who fails to furnish the forms
+and records required under these regulations, shall be subject to a fine of not more than two
+hundred fifty dollars ($250) for each occurrence.
+3.2 Any corporate officer, employer, and/or self-employed individual with employees within
+the City of Weirton who shall willingly fail or refuse to file forms required under these regulations
+or attempt in any manner to evade or defeat the payment of the Municipal Service Fee required
+under the Ordinance or these Administrative Regulations, shall be subject to a fine of not more
+than two hundred fifty dollars ($250) for each occurrence.
+3.3 Any employer and/or self-employed individual who shall withhold the Municipal Service
+Fee required by the Ordinance or these Administrative Regulations and fail to remit said
+Municipal Service Fee to the Director of Finance shall be subject to a fine of not more than two
+hundred fifty dollars ($250) for each occurrence in addition to any other penalties prescribed by
+law.
+3.4 The City Attorney has the power to institute appropriate legal proceedings in the corporate
+name of the City.
+4.0 Late Remittance
+4.1 The Director of Finance shall have the authority to resolve Municipal Service Fee
+controversies to the extent of waiving a penalty where it is shown to the satisfaction of the Director
+that failure to file or pay in a timely fashion is due to reasonable cause and not willful neglect. The
+Director of Finance has no authority to waive any Municipal Service Fee due or payable. No waiver
+of penalty shall be allowed due to failure of the employer to secure the necessary forms. Further,
+ignorance of the law shall not be grounds for waiver of penalty.

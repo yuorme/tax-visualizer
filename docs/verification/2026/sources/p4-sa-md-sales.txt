@@ -1,0 +1,78 @@
+Title: MARYLAND AT A GLANCE
+URL: https://2026mdmanual.msa.maryland.gov/msa/mdmanual/01glance/economy/html/tax.html
+Fetched: 2026-12-02
+SHA-256 of the original: 48004211f4743d82854a45f948e4073cb460530289a9e87f11a774760b101ec9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Maryland Economy - Taxes
+
+# MARYLAND AT A GLANCE
+
+## ECONOMY
+
+### TAXES
+
+- Taxes
+- Tax Information & Services
+
+[image: [photo, Goldstein Treasury Building, Annapolis, Maryland]] In Maryland oversight for tax issues and collections is conducted by the Comptroller of Maryland. Within the Comptroller's Office, the Compliance Division is responsible for enforcement of State tax laws. With regard to taxable value of real and personal property, appraisals are conducted by the State Department of Assessments and Taxation, while counties or municipalities are responsible for setting assessment and property tax rates.
+
+Office of Comptroller of Maryland, Goldstein Treasury Building, Annapolis, Maryland, July 2010. Photo by Diane F. Evartt.
+Real property has been reassessed on a three-year cycle by the Real Property Valuation Division of the State Department of Assessments and Taxation since 1980. These assessments are carried out by local assessment offices within the Division.
+
+For some states, unemployment insurance tax is collected by the federal government. In Maryland, however, the Division of Unemployment Insurance within the Maryland Department of Labor is responsible for collection. The tax is paid in Maryland by employers, not employees.
+
+The current sales and use tax rate in Maryland is 6%. Special rates apply to vehicle rentals. For short-term passenger car and recreational vehicle rentals, an 11.5% tax is imposed. Short-term truck rentals are taxed at 8%.
+
+According to Ernst & Young's "Total state & local business taxes: State-by-state estimates for FY23," businesses in Maryland pay the lowest share of state and local taxes in the nation, 29.7% of total taxes collected statewide, as compared to the nationwide average of 44.7%.
+TAXES
+
+Individuals:
+- Fiduciary Tax
+- Income Tax
+- Estate & Inheritance Tax
+- Property Tax
+
+Business:
+- Income Tax
+- Personal Property Tax
+- Sales & Use Tax
+
+TAX INFORMATION & SERVICES
+
+- Tax Calculators
+- Unclaimed Property
+- What's New for the Tax Filing Season?
+
+Individuals:
+- Filing Information
+- Tax Credits & Deductions
+- Tax Extensions
+- Tax Forms & Instructions
+- Tax Help: e-mail: taxhelp@marylandtaxes.gov
+- Tax Rates
+- Where's My Refund?
+
+Business:
+- Filing Information
+- Sole Proprietorships
+- Tax Credits
+- Tax Extensions
+- Tax Forms & Instructions
+- Withholding Information
+
+Tax Professionals
+
+#### Maryland Constitutional Offices & Agencies
+Maryland Departments
+Maryland Independent Agencies
+Maryland Executive Commissions, Committees, Task Forces, & Advisory Boards
+Maryland Universities & Colleges
+Maryland Counties
+Maryland Municipalities
+Maryland at a Glance
+
+### Maryland Manual On-Line
+
+© Copyright Maryland State Archives
