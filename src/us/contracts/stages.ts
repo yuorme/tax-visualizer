@@ -53,6 +53,7 @@ export interface JurisdictionInputs {
   miHomesteadTaxableValueExcludingFarmland?: number;
   miHomeHeating?: NonNullable<UsScenario["homeOverrides"]>["miHomeHeating"];
   ctVehiclePropertyTaxPaid?: NonNullable<UsScenario["homeOverrides"]>["ctVehiclePropertyTaxPaid"];
+  ndPropertyRelief?: NonNullable<UsScenario["homeOverrides"]>["ndPropertyRelief"];
   mnPaidLeaveWithheld?: number;
   mnPaidLeaveEmployerPickup?: number;
   mnPriorYearPropertyTaxRefund?: NonNullable<UsScenario["homeOverrides"]>["mnPriorYearPropertyTaxRefund"];

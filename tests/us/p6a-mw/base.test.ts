@@ -56,7 +56,9 @@ test("P6a-mw fixture hashes, production loader and every collector base program"
     j.incomeTax.base.status === "available" ? j.incomeTax.base.programs.map(p => p.program) : [],
   );
   assert.equal(programs.length, 12);
-  assert.deepEqual(programs.filter(p => p !== "verified-zero").sort(), Object.keys(rules).sort());
+  // The frozen collector predates the production IA pension and surtax rule.
+  const expected = [...programs.filter(p => p !== "verified-zero"), "ia-resident-income-v2"];
+  assert.deepEqual(expected.sort(), Object.keys(rules).sort());
 });
 
 test("P6a-mw both passes preserve independently checked base results", () => {
