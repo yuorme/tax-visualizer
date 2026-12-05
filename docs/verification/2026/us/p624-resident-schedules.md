@@ -12,7 +12,9 @@
   reproduces all 1,001 printed rows, including the second row using the first hundred's midpoint.
   An independent comparison against the cached table checked both endpoints of every row for single, head of
   household and joint filers (6,006 comparisons). Above $100,000 use page T-7's printed base plus the rate
-  on the excess. At $100,500 single this gives $4,356 + $24.50 = $4,380.50, entered as $4,381.
+  on the excess. New Mexico's printed page T-7 bases ($4,356 single and $4,087 for joint and head-of-household
+  filers) are deliberately $2 below the statutory tax at $100,000 because they match the table's last row.
+  At $100,500 single this gives $4,356 + $24.50 = $4,380.50, entered as $4,381.
   [PIT-1 instructions][nm-form] · [PIT-TRT pp. T-1–T-7][nm-table] · [Rate statute][nm-law]
 - **Utah.** The draft 2026 TC-40 requires rounding each return line to the nearest dollar, with 50 cents
   rounded up. Apply 4.45% on line 8 before subtracting the taxpayer credit. Lines 14 and 17 already round
