@@ -1,0 +1,65 @@
+# Form 1040N line 15 models electronic filing. Paper-table and senior/blind details are collected for later use.
+ne-schedule-single:
+  paper-table-through: &through
+    status: available
+    value: 79860
+    unit: USD/year
+    evidence: &table
+      sources: [p4-mw-ne-return, p414-ne-paper-table]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  paper-table-band-width: &width
+    status: available
+    value: 100
+    unit: USD/year
+    evidence: *table
+  paper-table-overflow-base-tax: &separateTax
+    status: available
+    value: 3333
+    unit: USD/year
+    evidence: *table
+  additional-standard-deduction-per-age-or-blindness: &singleExtra
+    status: available
+    value: 2050
+    unit: USD/year
+    evidence: &extra
+      sources: [p4-mw-ne-estimated]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  additional-standard-deduction-minimum-age: &minimumAge
+    status: available
+    value: 65
+    unit: years
+    evidence: *extra
+ne-schedule-head-of-household:
+  paper-table-through: *through
+  paper-table-band-width: *width
+  paper-table-overflow-base-tax:
+    status: available
+    value: 3141
+    unit: USD/year
+    evidence: *table
+  additional-standard-deduction-per-age-or-blindness: *singleExtra
+  additional-standard-deduction-minimum-age: *minimumAge
+ne-schedule-married-filing-jointly:
+  paper-table-through: *through
+  paper-table-band-width: *width
+  paper-table-overflow-base-tax:
+    status: available
+    value: 3032
+    unit: USD/year
+    evidence: *table
+  additional-standard-deduction-per-age-or-blindness: &marriedExtra
+    status: available
+    value: 1700
+    unit: USD/year
+    evidence: *extra
+  additional-standard-deduction-minimum-age: *minimumAge
+ne-schedule-married-filing-separately:
+  paper-table-through: *through
+  paper-table-band-width: *width
+  paper-table-overflow-base-tax: *separateTax
+  additional-standard-deduction-per-age-or-blindness: *marriedExtra
+  additional-standard-deduction-minimum-age: *minimumAge

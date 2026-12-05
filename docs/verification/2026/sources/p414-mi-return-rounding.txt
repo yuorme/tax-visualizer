@@ -1,0 +1,777 @@
+Title: Michigan MI-1040 whole-dollar instructions and homestead worksheet
+URL: https://michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040-Book.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: 35b38086176f867d1365e20f4f31a40b9b85ef68befb3e44d6021eb4502f66cd
+Publication date modified: 2026-02-11
+PDF pages: 3,5,10,31-34 of 40
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 40 ---
+
+General Information
+Adjusted Gross Income (AGI)
+Throughout this booklet, Treasury refers to adjusted gross
+income as AGI. When AGI is asked for, copy your AGI
+directly from your U.S. Form 1040, 1040NR or 1040SR.
+Tax Rate, Exemption Allowances, and Deductions
+for Retirees and Seniors
+The income tax rate for 2025 is 4.25 percent.
+For tax year 2025, the personal and stillbirth exemption
+allowances are $5,800. The special exemption allowance
+for deaf, blind, hemiplegic, paraplegic, quadriplegic, or
+totally and permanently disabled is $3,400. The exemption
+allowance for qualified disabled veterans is $500. See page 10
+for more information.
+Retirement and pension benefits included in AGI from
+qualifying employer plans or individual accounts, such as
+an IRA, may be deductible. See Form 4884 instructions
+beginning on page 19 for further details regarding retirement
+and pension benefit deductions based on year of birth and
+filing status.
+Senior citizens born prior to 1946 may be able to deduct part
+of their interest, dividends, and capital gains that are included
+in AGI. For 2025, the deduction is limited to a maximum
+of $14,688 for single filers and $29,376 for joint filers. See
+Michigan Schedule 1 (Schedule 1) instructions beginning on
+page 13 for further details regarding dividend/interest/capital
+gains deductions.
+Appeals of Adjusted Refunds or Credits
+Taxpayers have 60 days from the issuance of refund denials,
+refund adjustments, or Treasury decisions (other than final
+assessment), that may be appealed under Section 21 of the
+Revenue Act, to request informal conferences.
+Choose e-file Instead of Paper Returns to Get Your
+Refund Fast
+E-filing eliminates many of the errors that lengthen
+processing times. E-filed returns are usually processed
+within 14 days. Tax preparers who complete 11 or more
+individual income tax returns are required to e-file all
+eligible returns. Visit www.MIfastfile.org for a list of
+e-file resources, how to find an e-file provider, and more
+information on free e-file services. When e-filing, do not mail
+a paper copy of your return.
+Property Tax Credits/Refunds
+A reminder from the Internal Revenue Service (IRS):
+Michigan homestead property tax credits and Principal
+Residence Exemption refunds received in 2025 may be
+taxable on your 2025 U.S. Form 1040. If you claimed
+an itemized deduction for property taxes on your 2024
+U.S. Form 1040 and then received a refund in 2025 from the
+State or your local unit of government for a portion of those
+taxes, you must include that refund as income on your 2025
+U.S. Form 1040. If you have questions about the taxability
+(for federal tax purposes) of the refunds, call the IRS at
+1-800-829-1040.
+What You Should Know About Your Michigan 1099-G
+If you claimed itemized deductions on your 2024 federal
+income tax return and received a Michigan tax refund
+in 2025, you will be mailed a 2025 Michigan 1099-G in
+early 2026 that shows the amount of your 2024 refund that
+was issued in 2025. The refund amount will include any
+amounts credited forward to 2025 estimated tax, prior year
+refunds issued in 2025, refund amounts intercepted for
+back tax assessments or other debts (such as child support
+or court-ordered garnishments), and any portion of a refund
+assigned to pay use tax or any amount you contributed as a
+voluntary contribution. The refund amount will not include
+homestead property tax credits, earned income tax credits, or
+other refundable tax credits claimed on your MI-1040. The
+1099-G is not a bill. Visit www.michigan.gov/taxes for more
+information about your Michigan 1099-G.
+A Note About Debts
+By law, any money you owe to the State and other state
+agencies must be deducted from your refund or credit before
+it is issued. Debts include money you owe for past-due taxes,
+student loans, child support due to the Friend of the Court,
+an IRS levy, money due to a state agency, a court-ordered
+garnishment, or other court orders. Taxpayers who are
+married filing jointly may receive an Income Allocation for
+Non-Obligated Spouse (Form 743) after the return is filed.
+Completing and filing this form may limit the portion of the
+refund that can be applied to a debt. If Treasury applies all or
+part of your refund to any of these debts, you will receive a
+letter of explanation.
+Who Must File a Return
+File a return if you owe tax, are due a refund, or your AGI
+exceeds your exemption allowance. You should also file a
+Michigan return if you file a federal return, even if you do
+not owe Michigan tax. This will eliminate unnecessary
+correspondence from Treasury.
+If your parents (or someone else) can claim you as a
+dependent on their return and your AGI is $1,500 or less if
+single or married filing separately or $3,000 or less if filing
+a joint return, you do not need to file a return unless you are
+claiming a refund of withholding.
+Important: If your income subject to tax (MI-1040, line 14)
+is less than your personal exemption allowance (line 15) and
+Michigan income tax was withheld from your earnings, you
+must file a return to claim a refund of the tax withheld.
+Who Must File a Joint Return
+If you are considered married for federal tax purposes, you must
+file your Michigan return using either the married filing jointly
+or married filing separately filing status. This applies to all
+couples who are married under the laws of the State of Michigan
+or under the laws of another state. If you filed a joint federal
+income tax return, you must file a joint Michigan income tax
+return. If you and your spouse filed separate federal returns, you
+may file separate or joint Michigan returns.
+3
+
+--- PDF page 5 of 40 ---
+
+How to Complete and File Paper Returns
+Completing Michigan Forms
+Treasury captures the information from paper income tax
+returns using an Intelligent Character Recognition (ICR)
+process. If completing a paper return, avoid unnecessary
+delays by following the guidelines below so your return is
+processed quickly and accurately.
+• Use black or blue ink. Do not use pencil, red ink, or felt tip
+pens. Do not highlight information.
+• Print using capital letters (UPPERCASE). Capital letters
+are easier to recognize.
+• Fill check boxes with an [X]. Do not use a check mark.
+• Leave lines/boxes blank if they do not apply or if the
+amount is zero unless otherwise directed.
+• Do not write extra numbers, symbols, or notes on the
+return, such as cents, dashes, decimal points, commas, or
+dollar signs. Enclose any explanations on a separate sheet
+unless you are instructed to write explanations on the
+return.
+• Stay within the lines when entering information in boxes.
+• If a form is multiple pages, all pages must be filed.
+• Report all amounts in whole dollars. Round down
+amounts of 49 cents or less. Round up amounts of 50 cents
+or more. If cents are entered on the form, they will be
+treated as whole dollar amounts.
+Assemble your returns and attachments. Do not staple your
+check to your return. A sequence number is printed in the
+upper-right corner of the following Michigan forms to help you
+assemble them in the correct order behind your MI-1040:
+• Additions and Subtractions (Schedule 1)
+• Nonresident and Part-Year Resident (Schedule NR)
+• Farmland Preservation Tax Credit (MI-1040CR-5)
+• Schedule of Taxes and Allocation to Each Agreement
+(Schedule CR-5)
+• Property Tax Credit (MI-1040CR or MI-1040CR-2)
+• Schedule of Apportionment (MI-1040H)
+• Underpayment of Estimated Income Tax (MI-2210)
+• Withholding Tax Schedule (Schedule W)
+• Adjustments of Capital Gains and Losses (MI-1040D)
+• Adjustments of Gains and Losses From Sales of Business
+Property (MI-4797)
+• Voluntary Contributions and Organ Donor Registry
+Schedule (4642)
+• Sales and Other Dispositions of Capital Assets (MI-8949)
+• Retirement and Pension Schedule (4884)
+• Retirement and Pension Continuation Schedule (4973)
+• Married Filing Separately and Divorced or Separated
+Claimants Schedule (5049)
+• Michigan Amended Return Explanation of Changes
+(Schedule AMD)
+• Michigan Excess Business Loss (MI-461)
+• Michigan Excess Business Loss Continuation Schedule
+(Form 5606)
+• Michigan Net Operating Loss Schedule MI-1045 (Schedule
+MI-1045)
+• Michigan Net Operating Loss Deduction (Form 5674)
+• Michigan Signed Distribution Statement for Joint Owners of
+Farmland Development Rights Agreements (Form 5678)
+• Michigan Resident Credit for Tax Imposed by a Canadian
+Province (Form 777)
+• Michigan First-Time Home Buyer Savings Program (Form
+5792)
+• Michigan Historic Preservation Tax Credit for Plans
+Approved after December 31, 2020 (Form 5803)
+• Michigan Report of Oil, Gas, and Nonferrous Metallic
+Minerals Extraction - Income and Expenses (Form 5889)
+• Michigan Schedule FTE (Form 6072)
+• Michigan Schedule of Tiered Entities (Form 6074)
+• Federal Schedules (see Table 3, page 67)
+If you are also filing a Home Heating Credit Claim
+(MI-1040CR-7), do not attach it to your return; fold it and
+leave it loose in the envelope.
+If you are also filing a City of Detroit return, do not staple it to
+your State of Michigan return; fold it and leave it loose in the
+envelope.
+Where to Mail Your Return
+Mail refund, credit, or zero due returns to:
+Michigan Department of Treasury
+Lansing, MI 48956
+If you owe tax, mail your return to:
+Michigan Department of Treasury
+Lansing, MI 48929
+Make your check payable to “State of Michigan” and print
+the last four digits of your Social Security number and
+“2025 income tax” on the front of your check. To ensure
+accurate processing of your return, send one check for each
+return. Do not staple your check to your return.
+Do not mail your 2025 return in the same envelope with a
+return for years prior to 2025; mail your 2025 return in a
+separate envelope.
+Important Reminders
+• Missing pages. The MI-1040, MI-1040CR, MI-1040CR-2,
+and MI-1040CR-7 are multiple-page forms. All pages must
+be completed and submitted for Treasury to process the
+return timely.
+• Use correct tax year forms. For example, do not use a 2024
+form to file your 2025 return.
+• Required attachments. If you do not include all the
+required attachments with your return, your refund may
+be reduced, denied, or delayed.
+• Schedules received alone. Only the MI-1040,
+MI-1040CR, MI-1040CR-2 and MI-1040CR-7 forms may
+be filed alone. All other forms must be filed with a
+completed MI-1040.
+• Missing, incomplete, or applied for Social Security
+number. Include full Social Security number(s). If you
+don’t have an SSN or an Individual Taxpayer
+Identification Number (ITIN), apply for one through the
+IRS. Do not file your Michigan return until you have
+received your SSN or ITIN.
+5
+
+--- PDF page 10 of 40 ---
+
+Line-by-Line Instructions for Individual Income Tax Return (MI-1040)
+Lines not listed are explained on the form.
+Amended Return box: If amending your 2025 return,
+check the box at the top of the form, include a completed
+Schedule AMD and supporting documentation.
+Line 1: Enter your name and address.
+Lines 2 and 3: Enter your full nine-digit Social Security
+number(s). Failure to provide a complete Social Security
+number may result in processing delays.
+Line 5: State Campaign Fund. These funds are only
+disbursed to candidates for governor, regardless of political
+party, who agree to limit campaign spending and meet the
+campaign fund requirements. Checking the box will not raise
+your tax or reduce your refund.
+Line 6: Farmers, fishermen, or seafarers may have to
+make estimated payments, and have different filing options.
+If at least two-thirds of your gross income is from farming,
+fishing, or seafaring, check this box. (For estimate filing
+information, see page 6.)
+Line 7: Filing Status. Check the box to identify your
+filing status. If you filed a joint federal return, you
+must also file a joint Michigan return. Married couples
+who file separate federal returns may file a separate or
+joint Michigan return. If your status is married filing
+separately (box c), enter your spouse’s full name in the
+space provided and enter their Social Security number on
+line 3. If you filed your federal return as head of household
+or qualifying surviving spouse, you must file your Michigan
+return as single.
+NOTE: If you are claiming a homestead property tax credit
+or home heating credit and you lived with your spouse, it may
+be easier to file a joint Michigan return because joint total
+household resources are the basis for computing these credits.
+Line 8: Residency. Check the box that describes your
+Michigan residency for 2025. If you and your spouse had
+a different residency status during the year, check a box
+for each of you. Both nonresidents and part-year residents
+must file Nonresident and Part-Year Resident Schedule
+(Schedule NR). For definition of residency, see page 6.
+Line 9: Exemptions. Use this line to compute your Michigan
+exemption amount plus your Michigan special exemptions.
+Line 9a: Enter the number of exemptions for you, your
+spouse (if filing jointly), and your dependents. Dependents
+include both qualifying children and qualifying relatives
+under the Internal Revenue Code. You may claim an
+exemption for these dependents even if your AGI exceeds
+the limits to claim federal tax credits for these dependents.
+Multiply the number of exemptions by your exemption
+allowance of $5,800 and enter that amount.
+Line 9b: Michigan Special Exemptions: Deaf, Blind, or
+Certain Disabilities. You qualify for this exemption if you
+are deaf, blind, hemiplegic, paraplegic, quadriplegic, or totally
+and permanently disabled. Complete this line, claiming only
+one exemption per person as it applies to you, your spouse
+and your dependents. If your dependent files a return, you
+or your dependent, but not both, may claim the dependent’s
+special exemption.
+• Deaf means the primary way you receive messages is
+through a sense other than hearing (e.g., lip reading or
+sign language).
+• Blind means your better eye permanently has 20/200
+vision or less with corrective lenses, or your peripheral
+field of vision is 20 degrees or less.
+• Totally and permanently disabled means disabled as
+defined under Social Security Guidelines 42 USC 416. If
+you reached age 66 by February 28, 2025, you may not
+claim an exemption as totally and permanently
+disabled.
+Line 9c: Qualified Disabled Veterans. A taxpayer may
+claim an exemption of $500 in addition to the taxpayer’s
+other exemptions if (a) the taxpayer or spouse is a qualified
+disabled veteran, or (b) a dependent of the taxpayer is a
+qualified disabled veteran. To be eligible for the additional
+exemption an individual must be a veteran of the active
+military, naval, marine, coast guard, or air service who
+received an honorable or general discharge and has a
+disability incurred or aggravated in the line of duty as
+described in 38 USC 101(16). This additional exemption may
+not be claimed on more than one tax return.
+Line 9d: Stillbirth Exemption. If you are a parent of a
+stillborn delivered during 2025 and have been issued a
+Certificate of Stillbirth from the Michigan Department of
+Health and Human Services (MDHHS), include a copy of the
+certificate with the MI-1040. If you do not have a certificate,
+contact MDHHS at 517-335-8666 for an application or
+information on obtaining the certificate.
+Line 9e: If someone else can claim you as a dependent,
+check the box, enter 0 on line 9a and enter $1,500 on
+line 9e. If your AGI is less than $1,500 and you had no
+Michigan income tax withheld from your wages, you do not
+need to file this form.
+Line 10: Adjusted Gross Income. Enter your AGI from
+your U.S. Form 1040, 1040NR or 1040SR. You must include
+copies of federal schedules that apply to you (see Table 3,
+page 67). For Michigan adjustments to AGI, see Schedule 1
+on page 47. Instructions for completing Schedule 1 begin
+on page 13. If your AGI includes an excess business loss
+limitation, complete Michigan Excess Business Loss
+(Form MI-461).
+Line 17: Tax. Multiply the amount on line 16 by 4.25
+percent (0.0425).
+Line 18: Income Tax Imposed by Government Units Outside
+Michigan. Include the amount of income tax paid to:
+• A nonreciprocal state (see page 7)
+• A local government unit outside Michigan, including tax
+paid to local units located in reciprocal states
+• The District of Columbia
+• A Canadian province.
+Include only income tax paid to another government unit(s)
+on income earned while you were a Michigan resident and
+taxed by Michigan. For assistance with calculating this
+credit, go to www.michigan.gov/iit.
+Include a copy of the return filed with the other
+government unit(s) with your MI-1040. If you do not
+include the return filed with the other government unit(s)
+10
+
+--- PDF page 31 of 40 ---
+
+share of the home. Each adult should file an individual claim taxes levied or rent paid, and prorated share of the taxable
+based on their total household resources, prorated share of value.
+Line-by-Line Instructions for Homestead Property Tax Credit (MI-1040CR)
+Lines not listed are explained on the form.
+Amended Return box: If amending your 2025 credit, check
+the box at the top of the form. See pages 8 and 26.
+Lines 1, 2, and 3: Enter your name(s), address, and full
+nine-digit Social Security number(s). If you are married filing
+separately, enter both Social Security numbers, but do not enter
+your spouse’s name.
+Line 5: Check the box that applies to you or your spouse as of
+December 31, 2025, if any. If both boxes 5a and 5b apply, check
+both.
+Line 5a: Age 65 or older. This includes the unremarried
+surviving spouse of a person who was 65 or older at the time of
+death. You are considered 65 the day before your 65th birthday.
+Line 5b: Deaf, blind, hemiplegic, paraplegic, quadriplegic,
+or totally and permanently disabled.
+• Deaf means the primary way you receive messages is
+through a sense other than hearing (e.g., lip reading or
+sign language)
+• Blind means your better eye permanently has 20/200 vision
+or less with corrective lenses, or your peripheral field of
+vision is 20 degrees or less.
+• Totally and permanently disabled means disabled as defined
+under Social Security Guidelines 42 USC 416. If you were
+age 66 by February 28, 2025, you may not file a claim as
+totally and permanently disabled.
+Line 6: Filing Status. Check the box to identify your filing
+status. All couples who are married under the laws of the State
+of Michigan, or under the laws of another state, and are treated
+as married for federal tax purposes must claim either married
+filing jointly or married filing separately status on the property
+tax credit. If you file a joint federal return, you must file a joint
+property tax credit. If you filed married filing separately, you
+must include the total household resources of both spouses
+unless you maintained separate homesteads. If you filed your
+federal return as head of household or qualifying surviving
+spouse, file your property tax credit as single.
+Line 7: Residency. Check the box that describes your
+Michigan residency for 2025. If you and your spouse had
+a different residency status during the year, check a box for
+each of you. If you checked box c, enter the dates of Michigan
+residency in 2025.
+Property Tax
+Line 8: Homestead Status. Check this box if the taxable
+value of your homestead includes unoccupied farmland
+classified as agricultural by your assessor.
+Line 9: If the taxable value of your homestead is greater
+than $165,400, STOP; you are not eligible for the
+homestead property tax credit. If your taxable value is less
+than $165,400, enter the 2025 taxable value from your 2025
+property tax statement or assessment notice. If you do not
+know your taxable value, contact your local assessor. Farmers
+should include the taxable value of all land that qualifies for
+this credit (see instructions for farmers on page 28). Farmers
+should note that the $165,400 limit on taxable value does
+not apply to the taxable value on the portion of their
+homestead that is attributable to unoccupied farmland
+classified as agricultural.
+Line 10: Read “Property Taxes Eligible for Credit” on
+page 27 before you complete this line.
+Line 11: Read “Rent Eligible for Credit” on page 28 before
+you complete this line.
+Total Household Resources
+Include all taxable and nontaxable income you and your
+spouse received in 2025. If your family lived in Michigan
+and one spouse earned wages outside Michigan, include
+the income earned both in and out-of-state in your total
+household resources. (See “Total Household Resources,”
+page 26.)
+Line 14: Enter all compensation received as an employee.
+Include strike pay, supplemental unemployment benefits
+(SUB pay), sick pay, or long-term disability benefits,
+including income protection insurance, and any other
+amounts reported to you on Form W-2.
+Line 15: Do not include business dividend and interest
+income reported as a distributive share on your federal
+Schedule K-1. See line 16 instructions.
+Line 16: Enter amounts to the extent included in AGI
+from:
+• U.S. Schedule C (Profit or Loss from Business).
+• Part II (Ordinary Gains and Losses) of the U.S. Form 4797.
+• Part II (Income or Loss from Partnerships and
+S Corporations) and Part III (Income or Loss from Estates
+and Trusts) of the U.S. Schedule E.
+• U.S. Schedule F (Profit or Loss from Farming).
+• Include income items reported as a distributive share.
+If the total is negative enter “0.” Include amounts from
+sources outside Michigan. Include the above federal
+schedules with your claim.
+Line 17: Enter amounts to the extent included in AGI
+from:
+• Part I (Income or Loss from Rental Real Estate and
+Royalties) of the U.S. Schedule E.
+• Part IV (Income or Loss from Real Estate Mortgage
+Investment Conduits (REMIC)) of the U.S. Schedule E
+(rents, royalties).
+• Part V (Net farm rental income or (loss) from Form 4835)
+of the U.S. Schedule E.
+If the total is negative enter “0.” Include amounts from
+sources outside Michigan. Include the above federal
+schedules with your claim.
+31
+
+--- PDF page 32 of 40 ---
+
+Line 18: Enter all annuity, retirement, pension and individual
+retirement account (IRA) benefits. This should be the taxable
+amount shown on your U.S. Form 1099-R. If no taxable
+amount is shown on your U.S. Form 1099-R, use the amount
+required to be included in AGI. Enter “0” if all of your
+distribution is from your contributions made with income
+previously included in AGI. Include reimbursement payments
+such as an increase in a pension to pay for Medicare charges.
+Also include the total amount of any lump sum distribution
+including amounts reported on your U.S. Form 4972. Do
+not include recoveries of after-tax contributions or amounts
+rolled over into another plan (amounts rolled over into a
+Roth IRA must be included to the extent included in AGI).
+You must include any part of a distribution from a Roth
+IRA that exceeds your total contributions to the Roth
+IRA regardless of whether this amount is included in AGI.
+Assume all contributions to the Roth IRA are withdrawn
+first. NOTE: Losses from Roth IRAs cannot be deducted.
+Line 19: Enter net capital gains and losses. This is the
+total of short-term and long-term gains, less short-term and
+long-term losses from your U.S. Schedule D (losses cannot
+exceed $3,000 if single or married filing jointly, or $1,500 if
+married filing separately). Include gains realized on the sale
+of your residence whether or not these gains are exempt from
+federal income tax.
+Line 20: Enter alimony received and other taxable income.
+Only include alimony received if due to a divorce granted
+prior to 2019. Other taxable income includes: awards, prizes,
+lottery, bingo, and other gambling winnings over $300;
+farmland preservation tax credits if not included in net
+farm income on line 16; and forgiveness of debt to the extent
+included in federal AGI (e.g., mortgage foreclosure).
+Line 21: Enter all Social Security, Supplemental Security
+Income (SSI), and/or Railroad Retirement benefits. Include
+death benefits and amounts received for minor children or
+other dependent adults who live with you. Report the amount
+actually received for the year. Medicare premiums reported on
+your Social Security or Railroad Retirement statement should
+be deducted.
+Line 22: Enter child support and all payments received as a
+foster parent. NOTE: If you received a 2025 Custodial Party
+End of Year Statement (FEN-851) showing child support
+payments paid to the Friend of the Court, enter the child
+support portion here and include a copy of the statement.
+See line 27 instructions.
+Line 23: Enter all unemployment compensation received
+during 2025.
+Line 24: Enter the value over $300 in gifts of cash or
+merchandise received, or expenses paid on your behalf (rent,
+taxes, utilities, food, medical care, etc.) by parents, relatives,
+or friends. This includes the amount of financial support
+you received if you are claimed as a dependent on someone
+else’s return. Do not include government payments made
+directly to third parties such as an educational institution or
+subsidized housing project.
+Line 25: Enter other nontaxable income. This includes:
+• Nongovernmental scholarship, stipend or grant payments
+paid directly to an educational institution
+• Compensation for damages to character or for personal
+injury or sickness
+• An inheritance (except an inheritance from your spouse)
+• Proceeds of a life insurance policy paid on the death of the
+insured (except benefits from a policy on your spouse)
+• Death benefits paid by or on behalf of an employer
+• Minister’s housing allowance
+• Forgiveness of debt to the extent not included in federal AGI
+(e.g., mortgage foreclosure)
+• Reimbursement from dependent care and/or medical care
+spending accounts
+• If you are married filing separately, include your spouse’s
+income unless you maintained separate homesteads
+during the year. Complete and include Form 5049.
+Line 26: Enter workers’ compensation, service-connected
+disability compensation and pension benefits from the
+Veterans Administration. Veterans receiving retirement
+benefits should enter the benefits on line 18.
+Line 27: Enter the total payments made to your household
+by MDHHS and all other public assistance payments
+such as state adoption subsidies. Your 2025 Client Annual
+Statement (DHS-1241) mailed by MDHHS in January 2026
+will show your total MDHHS payments. Your statement(s)
+may include the following: Family Independence Program
+(FIP) assistance, State Disability Assistance (SDA), Refugee
+Assistance, Repatriate Assistance, and vendor payments for
+shelter, heat, and utilities.
+NOTE: If you received a 2025 FEN-851 (include a copy),
+subtract the amount of child support payments entered on
+line 22 from the total MDHHS payments and enter the
+difference here.
+Line 30: Enter total adjustments from your U.S.
+Form 1040, Schedule 1. Describe adjustments to income.
+These adjustments reduce total household resources and
+include some of the following:
+• Payments to IRAs, SEP, SIMPLE, or qualified plans
+• Student loan interest deduction
+• Moving expenses incurred by members of the Armed
+Forces on active duty and, due to a military order, move
+into or within Michigan because of a permanent change
+in station. Moving expenses when moving out of
+Michigan cannot be included in “Other Adjustments” to
+reduce total household resources
+• Deduction for self-employment tax
+• Self-employed health insurance deduction
+• Penalty on early withdrawal of savings
+• Alimony paid if deductible on your U.S. Form 1040
+• Jury duty pay you gave to your employer
+• Archer Medical Savings Account (MSA) deduction
+• Health Savings Account (HSA) deduction
+• Any other adjustments to gross income included on your
+2025 U.S. Form 1040, Schedule 1. This does not include
+Medicaid waiver payments.
+Line 31: Enter health insurance premiums, Health
+Maintenance Organization (HMO) premiums, or other
+insurance premiums you paid for yourself and your family.
+Include the following premiums:
+• Medical insurance
+32
+
+--- PDF page 33 of 40 ---
+
+• Dental insurance
+• Vision insurance
+• Prescription drug plan
+• Automobile insurance (medical care portion only).
+Do not include any insurance premiums deducted on lines
+21 or 30, amounts paid for income protection insurance
+(long-term disability), long-term care insurance, or amounts
+paid by an employer with pre-tax payroll contributions.
+You must reduce an insurance premium by the federal
+premium tax credit received under the Patient Protection and
+Affordable Care Act. Use the 2025 U.S. Premium Tax Credit
+Form 8962 to calculate the net insurance premium. The
+annual total insurance premium (line 11(a) of U.S. Form 8962
+or the sum of lines 12(a) through 23(a) of U.S. Form 8962)
+less the total premium tax credit (line 24 of U.S. Form 8962)
+may be claimed.
+Property Tax Credit
+Line 34: Multiply line 33 by 3.2 percent (0.032) or the
+percentage from MI-1040CR Table 2. This is the amount
+that will not be refunded. The personal representative
+claiming a credit for a deceased taxpayer with total household
+resources of $6,000 or less must annualize the decedent’s
+income and use the annualized figure to determine the
+nonrefundable percentage from Table 2. Then use the
+actual total household resources to compute the credit. See
+“Annualizing Total Household Resources” on page 29.
+MI-1040CR TABLE 2:
+PERCENT OF TAXES NOT REFUNDABLE
+ALL GENERAL CLAIMANTS
+Income % of Income
+$0 - $71,500 ..................................... 3.2%
+OTHER CLAIMANTS *
+Income % of Income
+$3,000 or less ................................... 0%
+$3,001 - $4,000 ................................ 1%
+$4,001 - $5,000 ................................ 2%
+$5,001 - $6,000 ................................ 3%
+More than $6,000 ............................. 3.2%
+*Other claimants are senior citizens or people
+who are paraplegic, hemiplegic, quadriplegic,
+deaf, or totally and permanently disabled or
+unremarried spouse of an individual 65 or older.
+PART 1: Allowable Computation Based on
+Claimant Status
+Complete only Section A, B, or C, whichever applies to you.
+Senior claimants who checked only 5a complete Section A.
+Claimants who checked only 5b or checked both boxes 5a
+and 5b complete Section B. All other claimants complete
+Section C.
+Line 37: Enter the percentage from MI-1040CR Table A that
+applies to your total household resources from line 33. A
+senior, age 65 or older, filing a part-year credit must calculate
+annualized total household resources to determine the
+reduction percentage using MI-1040CR Table A.
+MI-1040CR TABLE A:
+SENIOR CREDIT REDUCTION
+Total Household Resources Percentage
+$21,000 or less........................... 100% (1.00)
+$21,001 - $22,000 ........................ 96% (0.96)
+$22,001 - $23,000 ........................ 92% (0.92)
+$23,001 - $24,000 ........................ 88% (0.88)
+$24,001 - $25,000 ........................ 84% (0.84)
+$25,001 - $26,000 ........................ 80% (0.80)
+$26,001 - $27,000 ....................... 76% (0.76)
+$27,001 - $28,000 ....................... 72% (0.72)
+$28,001 - $29,000 ........................ 68% (0.68)
+$29,001 - $30,000 ........................ 64% (0.64)
+$30,001 - $71,500 ........................ 60% (0.60)
+Line 42: If you checked only 5a enter the amount from
+line 38. If you checked only 5b or checked both 5a and 5b
+enter the amount from line 39. All others enter the amount
+from line 41. If you received FIP assistance or other MDHHS
+benefits in 2025, prorate your credit to reflect the ratio of
+income from other sources to total household resources. To
+prorate your credit use the information from your form to
+complete MI-1040CR Worksheet 4.
+MI-1040CR WORKSHEET 4: FIP/MDHHS BENEFITS
+A. Enter amount from line 27 (FIP and
+other MDHHS benefits) .....................
+B. Enter amount from line 33 (Total
+Household Resources) ......................
+C. Subtract line A from line B (if
+amount is a negative value, enter “0”)
+D. Divide line C by line B and enter
+percentage here ................................
+E. If you checked only box 5a, enter
+the amount from line 38. If you
+checked box 5b, enter the amount
+from line 39. All others, enter the
+amount from line 41 here (maximum
+$1,900) ..............................................
+F. Multiply line E by line D. ENTER
+here and on your MI-1040CR, line 42
+* NOTE: If you are age 65 or older and you rent your home,
+see Worksheet 5.
+MI-1040CR TABLE B:
+HOMESTEAD PROPERTY TAX CREDIT PHASE OUT
+Total Household Resources Percentage
+$62,500 or less...............................100% (1.00)
+$62,501 - $63,500 ............................90% (0.90)
+$63,501 - $64,500 ............................80% (0.80)
+$64,501 - $65,500 ............................70% (0.70)
+$65,501 - $66,500 ............................60% (0.60)
+$66,501 - $67,500 ............................50% (0.50)
+$67,501 - $68,500 ............................40% (0.40)
+$68,501 - $69,500 ........................... 30% (0.30)
+$69,501 - $70,500 ........................... 20% (0.20)
+$70,501 - $71,500 ............................10% (0.10)
+$71,501 or above ...............................0% (0.00)
+33
+
+--- PDF page 34 of 40 ---
+
+Line 43: The computed credit is reduced by 10 percent for
+every $1,000 (or part of $1,000) that your total household
+resources exceed $62,500. Enter the percentage from
+MI-1040CR Table B that applies to your total household
+resources from line 33.
+NOTE: If you are filing a part-year credit and the
+annualized income is more than $62,500, use annualized
+total household resources to determine the percentage
+allowable in MI-1040CR Table B.
+Alternate Property Tax Credit for Renters Age 65
+or Older
+If you are a senior renter age 65 or older you may
+qualify for the Alternate Property Tax Credit. Complete
+MI-1040CR Worksheet 5 to determine if you qualify. Visit
+www.michigan.gov/iit for help calculating the Alternate
+Property Tax Credit for Renters Age 65 or Older.
+MI-1040CR Worksheet 5, Line B: Enter rent paid
+from line 53 and/or line 55. If you moved from one rental
+homestead to another during the last two years (also see
+“If You Moved in 2025” on page 28), enter smaller of:
+• The final month’s rent on your previous rented homestead
+multiplied by 12 , or
+• The actual rent paid from line 53 and/or line 55.
+MI-1040CR WORKSHEET 5: ALTERNATE PROPERTY
+TAX CREDIT FOR RENTERS AGE 65 AND OLDER
+A. Enter the amount from line 42 or,
+if line 33 exceeds $62,500, line 42
+multiplied by line 43. ...............................
+B. Enter rent paid from line 53 and/or
+line 55 ...................................................
+C. Multiply amount on line 33 by 40%
+(0.40) and enter here............................
+D. Subtract line C from line B. If line C is
+more than line B, enter “0”....................
+E. Enter the larger of line A or line D here
+and carry amount to your MI-1040CR,
+line 44 (maximum $1,900) ....................
+PART 4: Renters
+See “Rent Eligible for Credit” on page 28.
+Line 52: If you rented a Michigan homestead subject to
+local property taxes, enter the street number and name,
+city, landlord’s name and address, number of months
+rented, rent paid per month, and total rent paid. Do this
+for each Michigan homestead rented during 2025 and for
+each time rental amounts changed. If you need more space,
+include an additional sheet. Do not include more than 12
+months’ rent. If you married during 2025, see page 29.
+Do not include amounts paid directly to the landowner on
+your behalf by a government agency, unless payment is made
+with money withheld from your benefit. If you pay lot rent
+on your mobile home, subtract the $3 per month specific
+property tax from the monthly rent amount. Claim the
+remaining balance of rent on lines 52, 53 and on line 11. If
+you lived in a special housing facility (other than cooperative
+housing) and received an itemized statement from your
+landlord that separates rent from other services (such as
+food), report rent on this line.
+PART 5: Alternate Housing Facilities
+If you are completing lines 54 through 57, you must also
+complete line 58.
+Line 54: If your housing costs are subsidized, check
+box 54a and enter the total amount of rent you paid on line 55
+and on line 11. Do not include amounts paid on your behalf
+by a government agency. Complete lines 12 through 44 to
+calculate your credit.
+If you lived in Service Fee Housing (even if it was subsidized
+housing), check box 54b and enter the amount of rent you
+paid on line 55. Do not include amounts paid on your behalf
+by a government agency. Enter 10 percent of the rent on
+lines 56 and 10 (as property taxes), and complete lines 13
+through 44 to calculate your credit.
+Line 57: If you lived in one of the special housing facilities
+identified and rent is not itemized, check the appropriate box
+and calculate your prorated share of property taxes. If you
+lived in a special housing facility (other than cooperative
+housing) and received an itemized statement from your
+landlord that separates rent from other services, do not
+complete line 57 since rent is reported on line 52. See “Rent
+Eligible for Credit” and “Residents of Adult Care Homes
+including Assisted Living Facilities” on pages 28 and 30,
+respectively
+34

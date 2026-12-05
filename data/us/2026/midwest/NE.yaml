@@ -79,6 +79,7 @@ incomeTax:
         evidence: &a3
           sources:
             - p4-mw-ne-schedule
+            - p4-mw-ne-return
           vintage: "2026"
           basis: published
           estimated: false
@@ -148,8 +149,8 @@ incomeTax:
                   value: 1514.58
                   unit: USD/year
                   evidence: *a3
-          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
-            brackets have the same rate in 2026.
+          calculation: Use the published base tax plus rate times excess and round Form 1040N line 15 to whole dollars.
+            Electronic returns use the calculation schedule. Paper filers may use the Nebraska Tax Table.
       - id: ne-schedule-married-filing-separately
         program: brackets-with-published-base-tax
         stage: state-schedule
@@ -225,8 +226,8 @@ incomeTax:
                   value: 1514.58
                   unit: USD/year
                   evidence: *a3
-          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
-            brackets have the same rate in 2026.
+          calculation: Use the published base tax plus rate times excess and round Form 1040N line 15 to whole dollars.
+            Electronic returns use the calculation schedule. Paper filers may use the Nebraska Tax Table.
       - id: ne-schedule-married-filing-jointly
         program: brackets-with-published-base-tax
         stage: state-schedule
@@ -302,8 +303,8 @@ incomeTax:
                   value: 3029.16
                   unit: USD/year
                   evidence: *a3
-          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
-            brackets have the same rate in 2026.
+          calculation: Use the published base tax plus rate times excess and round Form 1040N line 15 to whole dollars.
+            Electronic returns use the calculation schedule. Paper filers may use the Nebraska Tax Table.
       - id: ne-schedule-head-of-household
         program: brackets-with-published-base-tax
         stage: state-schedule
@@ -384,8 +385,8 @@ incomeTax:
                   value: 2198.88
                   unit: USD/year
                   evidence: *a4
-          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
-            brackets have the same rate in 2026.
+          calculation: Use the published base tax plus rate times excess and round Form 1040N line 15 to whole dollars.
+            Electronic returns use the calculation schedule. Paper filers may use the Nebraska Tax Table.
   credits:
     status: available
     programs:

@@ -1090,3 +1090,59 @@ p4-mw-r1-ne-care-donations:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p414-mi-return-rounding:
+  label: "Michigan MI-1040 whole-dollar instructions and homestead worksheet"
+  publisher: Michigan Department of Treasury
+  url: https://michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040-Book.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-mi-detroit:
+  label: "2026 Detroit resident withholding guide"
+  publisher: Michigan Department of Treasury
+  url: https://www.michigan.gov/-/media/Project/Websites/taxes/Forms/City-Withholding/TY2026/5469_ty2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-mi-tips-overtime:
+  label: "Michigan Treasury September 2026 notice on qualified tips and overtime"
+  publisher: Michigan Department of Treasury
+  url: https://www.michigan.gov/treasury/-/media/Project/Websites/treasury/Newsletters/Treasury-Update-Newsletter_Sept2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-mo-ptc-eligibility:
+  label: "Missouri RSMo 135.010 property tax credit eligibility and household income"
+  publisher: Missouri Revisor of Statutes
+  url: https://revisor.mo.gov/main/OneSection.aspx?section=135.010
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-mo-ptc-qualified-tax:
+  label: "Missouri RSMo 135.025 property tax and rent caps"
+  publisher: Missouri Revisor of Statutes
+  url: https://revisor.mo.gov/main/OneSection.aspx?section=135.025
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-ne-paper-table:
+  label: "2026 Nebraska paper resident tax table"
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/2026_tax_tables.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-ne-2441n:
+  label: "2026 Nebraska Form 2441N child and dependent care"
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_2441n.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-mi-federal-salt:
+  label: IRS Schedule A refunds and rebates of real estate taxes
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040sca
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final

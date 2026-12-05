@@ -1,0 +1,164 @@
+{
+  "MI": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "no-deduction"
+      },
+      "payment": 4247.873561609053,
+      "federalTaxable": 73207.65416277497,
+      "stateTaxable": [94100],
+      "federalSubtraction": [0],
+      "score": 15069.873561609053,
+      "netYearlyTax": 28708.548382772977,
+      "lines": {
+        "federal-income": 10822,
+        "state-income": 3999,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 181.6213918142122,
+        "sales": 1200.0,
+        "property": 4544.472275615976,
+        "county-income": 0,
+        "city-income": 248.87356160905216,
+        "mi-other-worker-payroll": 0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 3541.2658456172417,
+      "federalTaxable": 62800,
+      "stateTaxable": [77300],
+      "federalSubtraction": [0],
+      "score": 8384.265845617241,
+      "netYearlyTax": 16754.265845617243,
+      "lines": {
+        "federal-income": 4843,
+        "state-income": 3285,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0,
+        "sales": 720.0,
+        "property": 0,
+        "county-income": 0,
+        "city-income": 256.26584561724184,
+        "mi-other-worker-payroll": 0
+      }
+    }
+  },
+  "MO": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 3287.754064441968,
+      "federalTaxable": 75418.31064202484,
+      "stateTaxable": [69231],
+      "federalSubtraction": [1696],
+      "score": 14507.754064441968,
+      "netYearlyTax": 27304.270989995573,
+      "lines": {
+        "federal-income": 11306,
+        "state-income": 3073,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 102.00047828667086,
+        "sales": 1688.0,
+        "property": 3293.9352935331995,
+        "county-income": 0,
+        "city-income": 128.7540644419676,
+        "mo-other-worker-payroll": 0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2722.578442593709,
+      "federalTaxable": 62800,
+      "stateTaxable": [36003, 26071],
+      "federalSubtraction": [421, 305],
+      "score": 7532.578442593709,
+      "netYearlyTax": 16195.378442593708,
+      "lines": {
+        "federal-income": 4843,
+        "state-income": 2557,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0,
+        "sales": 1012.8,
+        "property": 0,
+        "county-income": 0,
+        "city-income": 132.5784425937092,
+        "mo-other-worker-payroll": 0
+      }
+    }
+  },
+  "NE": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 3024.0,
+      "federalTaxable": 73910.08468061558,
+      "stateTaxable": [76934],
+      "federalSubtraction": [0],
+      "score": 14000.0,
+      "netYearlyTax": 28285.714066981927,
+      "lines": {
+        "federal-income": 10976,
+        "state-income": 3024,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 111.21759386375916,
+        "sales": 1396.0,
+        "property": 5065.91531938443,
+        "county-income": 0,
+        "city-income": 0.0,
+        "ne-other-worker-payroll": 0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2387.0,
+      "federalTaxable": 62800,
+      "stateTaxable": [77300],
+      "federalSubtraction": [0],
+      "score": 7230.0,
+      "netYearlyTax": 15717.6,
+      "lines": {
+        "federal-income": 4843,
+        "state-income": 2387,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0,
+        "sales": 837.6,
+        "property": 0,
+        "county-income": 0,
+        "city-income": 0.0,
+        "ne-other-worker-payroll": 0
+      }
+    }
+  }
+}

@@ -436,3 +436,208 @@ estimates. [Collector evidence][collector-note]
 [in-rounding]: ../sources/p600-in-return-rounding.txt
 [nd-table]: ../sources/p600-nd-resident-table.txt
 [nd-rounding]: ../sources/p600-nd-return-rounding.txt
+
+## Batch 3 · Michigan, Missouri and Nebraska
+
+The [collector import manifest][imports-batch3] pins 85 SHA-256 digests from [collector PR #452][collector].
+All eleven packets and 71 extracts retain the collector bytes. Michigan and Nebraska have separate production
+hashes for whole-dollar resident return schedules. Missouri already applies line rounding to each spouse. The
+supplements carry P6c's Nebraska liability cap refundability and collect additional published parameters for future
+rule coverage. The frozen P6 fixtures use their own source records.
+
+### Moved P8b households
+
+The [P8b owner and renter][p8b] have federal AGIs of $100,000 and $95,000 and each pays $7,650 of FICA.
+The owner pays $18,000 mortgage interest and buys 340.114966 gallons, adding $62.581154 in federal fuel tax.
+The renter's $32,200 federal standard deduction leaves $62,800 taxable. The $62,825 midpoint gives $7,043 gross
+federal income tax and $4,843 after the $2,200 CTC. The owner bills use ACS aggregate taxes divided by aggregate
+value times $400,000. Housing, fuel, spending and locality assumptions follow the collector. [ACS inputs][acs]
+
+**Michigan owner.** The bill is $400,000 × $11,236,493,100 ÷ $989,025,120,500 = $4,544.472276. State taxable
+income is $100,000 − $5,900 = $94,100. Tax is $3,999.25 at 4.25%, or $3,999 on MI-1040 line 17. The
+population-weighted city rate of 0.246409466940% on $101,000 gross adds $248.873562. The $4,247.873562
+payment beats $1,200 sales for Schedule A. After interest, property and income taxes, federal taxable income
+is $73,207.654163. The $73,225 midpoint gives $5,800 + 22% × $22,825 = $10,821.50, rounded to $10,822.
+The owner receives zero homestead credit. State fuel at 53.4¢ adds $181.621392. Yearly tax is **$28,708.55**.
+[MI-1040 rounding][mi-rounding] · [Michigan rates and exemption][mi-withholding]
+
+**Michigan renting family.** The two adults and one dependent exempt $17,700. At 4.25%, $77,300 taxable
+gives $3,285.25, rounded to $3,285. Income is above the homestead and EITC ranges. Local tax on $104,000
+gross is $256.265846. Sales at 6% add $720. Yearly tax is **$16,754.27**. [Michigan rates and exemption][mi-withholding]
+
+**Missouri owner.** The bill is $400,000 × $4,786,695,300 ÷ $581,273,749,900 = $3,293.935294. Preliminary
+MO-A deduction is $18,000 plus property rounded together to $21,294, plus $7,650 of FICA. On $71,056 taxable,
+the chart gives $263 + 4.7% × ($71,056 − $9,436) = $3,159.14, rounded to $3,159. The weighted city rate of
+0.127479271725% gives $128.754064 on gross wages. The $3,287.754064 payment beats $1,688 sales for Schedule A.
+Federal taxable income is $75,418.310642 and the $75,425 midpoint gives $11,306 rounded. The final MO-A deduction
+keeps the $129 rounded city earnings tax alongside mortgage interest, property and FICA, for $29,073 after
+removing the state payment. The 15% federal deduction is $1,696 rounded, leaving $69,231 taxable and $3,073
+state tax. Fuel at 29.99¢ adds $102.000478. Yearly tax is **$27,304.27**. [MO return][mo-book] · [2026 chart][mo-es]
+
+**Missouri renting family.** Combined AGI of $95,000 is $55,000 plus $40,000. The whole-percent shares are
+58% and 42%. Apply these to the $62,800 subtotal after the $32,200 standard deduction, giving preliminary bases
+of $36,424 and $26,376. Round each chart tax separately to $1,531 and $1,059. Add $132.578443 city tax to get
+$2,722.578443 in preliminary payments. The 15% deduction on $4,843 federal tax rounds to $726. Its reported
+shares are $421 and $305. Apply 58% and 42% to the $62,074 final taxable subtotal and round each to $36,003
+and $26,071. Chart taxes round to $1,512 and $1,045, or $2,557 combined. Family sales are $1,012.80. Yearly tax
+is **$16,195.38**. [Missouri deduction and spouse worksheets][mo-book] · [2026 chart][mo-es]
+
+**Nebraska owner.** The bill is $400,000 × $2,240,566,000 ÷ $176,913,024,300 = $5,065.915319. Nebraska
+retains interest and property on its itemized return and removes Schedule A income taxes. The $23,066 rounded
+deduction leaves $76,934 taxable. The electronic schedule gives $1,514.58 + 4.55% × ($76,934 − $39,900) =
+$3,199.627, rounded to $3,200. The $176 exemption credit leaves $3,024. No eligible community college payment
+is supplied. The $3,024 payment beats $1,396 sales for Schedule A. Federal taxable income is $73,910.084681 and
+the $73,925 midpoint gives $10,976 federal tax. At 32.7¢, state fuel adds $111.217594. Yearly tax is
+**$28,285.71**. [1040N][ne-return] · [Electronic schedule][ne-schedule] · [Form PTC][ne-ptc]
+
+**Nebraska renting family.** The $17,700 joint standard deduction leaves $77,300. The schedule gives
+$1,651.88 + 4.55% × ($77,300 − $49,530) = $2,915.415, rounded to $2,915. Three $176 credits leave $2,387.
+Neither household hits the federal liability cap or receives an EITC. Nebraska city and county income taxes
+are zero. Sales add $837.60, yielding **$15,717.60** yearly. [1040N][ne-return] · [Electronic schedule][ne-schedule]
+
+| 2026 yearly tax | MI | MO | NE |
+| --- | ---: | ---: | ---: |
+| NY owner | $28,708.55 | $27,304.27 | $28,285.71 |
+| TX renting family | $16,754.27 | $16,195.38 | $15,717.60 |
+
+The [household goldens][goldens-batch3] pin elections, preliminary payments, all state bases and federal
+subtractions, combined income tax, ledger amounts, yearly totals, ranking eligibility and health costs.
+
+### Michigan probes and supplements
+
+- The exemption floor is $5,900 single and $17,700 for two adults and one dependent. Single wages $5,911
+  and $5,912 give tax of $0 and $1. The 30% EITC share gives $1,328 on $4,427 federal EITC at $20,000 with one
+  qualifying child. On $349 of state tax, the refund brings the state line to −$979. [Michigan return][mi-rounding]
+- The indexed homestead estimate carries $169,800 taxable value, $64,100 resources before phase-out and a $1,900
+  cap from the 2025 amounts of $165,400, $62,500 and $1,900 using CPI-U 321.943 ÷ 313.689, rounded to $100.
+  Half of market value proxies for taxable value. At $30,000 of resources, the $960 contribution is 3.2%.
+  A $961 bill gives $1 after rounding 60% of the excess. Bills of $4,125, $4,126 and $4,127 give $1,899,
+  $1,900 and $1,900. Market value $339,600 gives $169,800 taxable and $339,601 rounds to $169,801, above the cap.
+  At $1,000 monthly rent, 23% of $12,000 is $2,760 and the credit is 60% of $1,800, or $1,080.
+  A capped claim falls from $1,900 to $1,710 at $64,101 and from $190 to zero at $73,101. The test exercises
+  every intervening step. [MCL 206.520][mi-homestead] · [MI-1040CR worksheet][mi-rounding] · [CPI-U][mi-cpi]
+- The local packet reproduces 24 city levies, with residence/work in the same city at the $75,000 benchmark.
+  Detroit's 2.4% on $74,400 is $1,785.60 before city return rounding. The Basic weighted result is $184.807100,
+  and a 2.4% gross rate override gives $1,800. City selection, exemptions and intercity credits need a statutory
+  local path. Saginaw's city instructions supply 1.5% over $750, and Battle Creek and Ionia supply their own
+  exemptions of $750 and $700. [City inventory][mi-cities] · [Detroit guide][mi-detroit]
+- The supplement records the 40% senior alternate rent threshold, the 10% service-charge rent share and
+  six-month residency. The engine uses ordinary private housing and does not support the alternate computation
+  or actual cap-assessed property value. PA 24 allows the federal qualified-tip and qualified-overtime
+  deductions in 2026–2028. The contract supplies generic wages and does not carry those deductions into Michigan
+  taxable income. Home heating and farmland parameters remain deferred. [MCL 206.520][mi-homestead]
+  · [Treasury PA 24 update][mi-tips]
+- An owner earns $65,000, pays $6,000 in property tax and $15,000 in mortgage interest, and enters zero local
+  income tax. Line 17 gives $2,512, and the $1,900 capped homestead credit falls to $1,710 after phase-out.
+  The engine subtracts this credit from current-year income-tax payments and passes $802 into federal Schedule A.
+  It gives $43,198 federal taxable and $4,933 federal tax. If the owner pays both taxes in 2026 and receives
+  the 2026 homestead credit in 2027, current-year Schedule A includes all $2,512 of income tax and $6,000 of
+  property tax. Federal taxable income is $41,488 and tax is $4,729, a $204 difference. The next-year property
+  tax recovery is subject to the federal tax benefit rule. [Michigan booklet, page 3][mi-rounding]
+  · [Schedule A line 5b][mi-salt]
+
+### Missouri probes and supplements
+
+- MO-1040ES uses the zero band through $1,348, six subsequent cutoffs through $9,436, and a 4.7% top rate.
+  Its $4,000 and $12,300 cases round to $60 and $398. The tests check $1 below, at, and $1 above every cutoff.
+  The standard amounts are $16,100 single/separate, $24,150 head of household and $32,200 joint, with the
+  carried $1,400 head-of-household exemption. The federal deduction changes rates above $25,000, $50,000,
+  $100,000 and $125,000 of Missouri AGI. At $20,000 with a child, $885 of potential Working Family Tax Credit
+  is limited to $57 of state tax. [2026 chart][mo-es] · [MO-1040 instructions][mo-book] · [WFTC][mo-wftc]
+- Kansas City and St. Louis use 1% of covered earnings. The $75,000 wage benchmark gives $750 in either city
+  and $95.609454 after weighting the two cities and untaxed areas. Both cities' packet rows reproduce production.
+  Local taxable-pay adjustments remain outside the gross-wage override. [Kansas City][mo-kc] · [St. Louis][mo-stl]
+- RSMo 135.030 gives inclusive income ceilings of $42,200 single owner, $38,200 single other, $48,000 joint
+  owner and $41,000 joint other. Property tax and rent equivalents cap at $1,550 and $1,055. At $14,300 the
+  contribution rate is zero, then the rate accumulates 0.0625 percentage points per $495 to 2%. The state
+  table uses income midpoints and $25 tax bands. RSMo 135.010 adds a 20% rent equivalent, spouse income
+  adjustments of $5,800 or $2,800, and the claimant tests starting at age 65 or age 60 with qualifying
+  survivor benefits. The household contract caps adults at 64 and lacks the disability and survivor facts.
+  A $14,000 wage claimant with $1,550 eligible property tax would qualify up to the statutory maximum if
+  eligible. The ordinary age-64 household produces zero, and the age-65 scenario is rejected. The final 2026
+  credit chart is pending. [Claimant definitions][mo-ptc-eligibility] · [Qualified taxes][mo-ptc-qualified]
+  · [Statutory table][mo-ptc-law]
+
+### Nebraska probes and supplements
+
+- The tests cover all four published schedule columns at each cutoff, the standard deduction floors and the
+  $176 credit per taxpayer, spouse and dependent. Form 1040N line 15 uses the schedule for electronic filing.
+  The optional paper table counts in $100 bands through $79,860, with early bands published separately.
+  The last single row gives $3,330 versus $3,333 electronically at $79,860. The printed paper overflow
+  worksheet starts at $3,333 and adds 4.55% of income above $79,860. This filing method is outside the
+  household election contract. [Form 1040N][ne-return] · [Electronic schedule][ne-schedule] · [Paper table][ne-paper]
+- The $5,000 exclusive additions threshold for the federal liability cap is applied after the personal credit
+  and before the 10% refundable EITC match. At $1,000 gross state tax, $176 personal credit, $300 federal tax
+  before credits and $100 Nebraska EITC, result is $200 at $4,999 net additions and $724 at $5,000 and $5,001.
+  Refundability is a required parameter supplied by the P6c supplement. The production household contract
+  supplies wage-only AGI. [Federal liability cap law][ne-cap] · [Form 1040N][ne-return]
+- Form PTC credits 100% of qualifying community college taxes actually paid. The publisher's example has
+  $259 + $275 + $119 + $247 = $900 eligible across parcels and years. The total-bill input cannot identify
+  that component. A bill of $4,500 produces zero under the conservative proxy and $900 if 20% were
+  separately identified as eligible. Renter property tax and this credit both stay zero. [Form PTC][ne-ptc]
+- The 2026 elderly/blind standard-deduction additions of $2,050 single/head and $1,700 per married person and
+  condition are collected for future coverage. Form 2441N adds expense caps of $3,000 and $6,000 and an age-19
+  threshold for a child providing care. The refundable credit and other narrower Nebraska credits remain
+  deferred. [2026 1040N-ES][ne-es] · [2026 Form 2441N][ne-care]
+
+### State payments on federal Schedule A
+
+Each homeowner earns $100,000, pays a $2,000 property bill and enters zero local earnings tax. The tests move
+mortgage interest by one dollar and disable state rounding independently. The federal results use the 2026
+bracket schedule evaluated at the $50 row midpoint. [Federal tax evidence][irs]
+
+| State | Mortgage interest | State payment after rounding | Federal taxable | Federal tax | Yearly tax |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MI | $19,001 | $3,999 | $75,000 | $11,218 | $24,867 |
+| MO | $19,868 | $3,132 | $75,000 | $11,218 | $23,921 |
+| NE | $19,977 | $3,073 | $74,950 | $11,207 | $23,930 |
+
+- Michigan's unrounded $3,999.25 leaves $74,999.75 taxable and $11,207 federal tax. The rounded payment uses
+  $75,025 as the federal midpoint. One more dollar of interest gives $74,999 taxable and $11,207.
+- Missouri's preliminary taxable income is $100,000 − $19,868 − $2,000 − $7,650 = $70,482. On that amount the
+  chart gives $3,132.162. Without state rounding, federal taxable is $74,999.838, leaving $11,207 federal
+  tax. Correct rounding leaves $75,000 taxable, so the final Missouri federal deduction is $1,683,
+  with $68,799 taxable and $3,053 state tax. One more dollar of interest gives $74,999 taxable.
+- Nebraska's preliminary $78,023 taxable gives $3,249.1765 under the electronic schedule. After the $176 credit,
+  the unrounded $3,073.1765 leaves $74,949.8235 taxable and $11,196 federal tax. Rounding brings federal taxable
+  income to $74,950 and the midpoint to $74,975. One more dollar of interest gives $74,949 taxable.
+
+### Isolated mutations and coverage
+
+The [production tests][batch3-tests] mutate each rounding path independently. Other mutations change the MI
+schedule, exemption, EITC and homestead parameters, an MI and an MO city levy, MO chart base and standard deduction,
+the deferred MO circuit-breaker ceiling and rent share, and NE brackets, standard deduction, personal exemption,
+federal liability cap and eligible property share. The tests first establish the expectation against production,
+then require the altered data to fail that assertion.
+
+The 2025 state return procedures used for Michigan and Missouri remain carry-forwards where final 2026 guidance
+was unavailable. Michigan's homestead and home-heating inputs retain their documented inflation estimates.
+Population-weighted taxes, ACS housing, FHWA driving, IRS spending and projected rates retain their collector
+evidence. The ordinary wage-household scope excludes the special claimant and paper-filing cases above.
+
+[imports-batch3]: ../../../../tests/us/p414-midwest/imports-batch3.json
+[goldens-batch3]: ../../../../tests/us/p414-midwest/golden-batch3.json
+[batch3-tests]: ../../../../tests/us/p414-midwest/batch3.test.ts
+[mi-rounding]: ../sources/p414-mi-return-rounding.txt
+[mi-withholding]: ../sources/p4-mw-mi-withholding.txt
+[mi-homestead]: ../sources/p4-mw-mi-homestead-law.txt
+[mi-cpi]: ../sources/p4-mw-mi-cpi.txt
+[mi-cities]: ../sources/p4-mw-mi-city-comparison.txt
+[mi-detroit]: ../sources/p414-mi-detroit.txt
+[mi-tips]: ../sources/p414-mi-tips-overtime.txt
+[mi-salt]: ../sources/p414-mi-federal-salt.txt
+[mo-book]: ../sources/p4-mw-mo-book.txt
+[mo-es]: ../sources/p4-mw-mo-estimated.txt
+[mo-wftc]: ../sources/p4-mw-mo-eitc.txt
+[mo-kc]: ../sources/p4-mw-mo-kc.txt
+[mo-stl]: ../sources/p4-mw-mo-stl.txt
+[mo-ptc-eligibility]: ../sources/p414-mo-ptc-eligibility.txt
+[mo-ptc-qualified]: ../sources/p414-mo-ptc-qualified-tax.txt
+[mo-ptc-law]: ../sources/p4-mw-r1-mo-property-law.txt
+[ne-return]: ../sources/p4-mw-ne-return.txt
+[ne-schedule]: ../sources/p4-mw-ne-schedule.txt
+[ne-ptc]: ../sources/p4-mw-ne-ptc.txt
+[ne-paper]: ../sources/p414-ne-paper-table.txt
+[ne-cap]: ../sources/p4-mw-ne-liability-cap.txt
+[ne-es]: ../sources/p4-mw-ne-estimated.txt
+[ne-care]: ../sources/p414-ne-2441n.txt

@@ -1,14 +1,12 @@
 {
   "commit": "efff0289f6e0ef995427ae7349f2783f4ba0cbca",
-  "jurisdictions": [
-    "MI",
-    "MO",
-    "NE"
-  ],
+  "jurisdictions": ["MI", "MO", "NE"],
   "files": [
     {
       "path": "data/us/2026/midwest/MI.yaml",
-      "sha256": "20e8192088738e1dd91a65a9586c87ceaa5b5fb8e87166b0e1ddf6bba6440c02"
+      "sha256": "20e8192088738e1dd91a65a9586c87ceaa5b5fb8e87166b0e1ddf6bba6440c02",
+      "productionSha256": "040c854163a813d9ce9c7191ad51c862c13f455861fdbed8c86c96558fa28e8b",
+      "change": "Production review: round MI-1040 line 17 before federal SALT using the resident whole-dollar rule."
     },
     {
       "path": "data/us/2026/midwest/MO.yaml",
@@ -16,7 +14,9 @@
     },
     {
       "path": "data/us/2026/midwest/NE.yaml",
-      "sha256": "fb016ffd203c9083aaa2f5f20d02011ce3d2400ca4c81aa7176c0260433b5c22"
+      "sha256": "fb016ffd203c9083aaa2f5f20d02011ce3d2400ca4c81aa7176c0260433b5c22",
+      "productionSha256": "676319523f61d219a791985cdb9668c1603525916fed71b347973313059a9326",
+      "change": "Production review: use whole-dollar Form 1040N line 15 with the electronic-filing calculation schedule."
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",

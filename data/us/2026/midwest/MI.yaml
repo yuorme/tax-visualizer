@@ -60,7 +60,7 @@ incomeTax:
     status: available
     programs:
       - id: mi-schedule
-        program: marginal-brackets
+        program: us-marginal-brackets
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -70,7 +70,12 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: *a1
+        evidence:
+          sources: [p4-mw-mi-withholding, p414-mi-return-rounding]
+          vintage: "2025; 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Apply the published 2026 rate and carry forward the MI-1040 whole-dollar instruction.
         params:
           brackets:
             - fields:

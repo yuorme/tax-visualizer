@@ -1,0 +1,15 @@
+# 2025 PA 24 follows the federal return for the 2026–2028 Michigan deductions.
+mi-schedule:
+  qualified-tips-overtime-not-yet-modelled: true
+  qualified-tips-overtime-federal-share:
+    status: available
+    value: 1
+    unit: fraction
+    evidence: &pa24
+      sources: [p414-mi-tips-overtime]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  qualified-tips-overtime-eligibility: For tax years 2026 through 2028, use the allowed federal IRC 224 and 225
+    deductions for the same tax year, excluding amounts already deducted in AGI. Nonresidents use only compensation
+    for Michigan services.
