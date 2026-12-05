@@ -1,0 +1,111 @@
+Title: MCL 206.30 Michigan special personal exemptions
+URL: https://www.legislature.mi.gov/documents/mcl/pdf/mcl-206-30.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 9e1d1b0b756a789eec6a1dd9db5139f406beb6ed1186458a4390543e2340237d
+PDF pages: 7-8 of 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 12 ---
+
+(ff) For tax years beginning after December 31, 2024, adjusted gross income must be
+calculated as if both of the following conditions applied, subject to any necessary adjustments
+under subparagraph (iii):
+(i) Sections 168(n) and 174A of the internal revenue code were not in effect.
+(ii) Sections 163(j), 168(k), 174, and 179 of the internal revenue code applied as those
+provisions were in effect on December 31, 2024.
+(iii) The state treasurer shall, if necessary, modify the application of any references in the
+internal revenue code to the sections identified in subparagraphs (i) and (ii) in a reasonable
+manner to carry out the purpose of this subdivision, including, but not limited to, modifying
+the application of section references that were amended under Public Law 119-21.
+(gg) For tax years beginning after December 31, 2021, adjusted gross income must be
+calculated as if the transition rules under section 70302 of Public Law 119-21, including, but
+not limited to, any provisions related to the application of section 174A of the internal revenue
+code, do not apply.
+(hh) Add, to the extent deducted in determining adjusted gross income, wages paid for
+organ donation leave for which a credit under section 279 or 679 is claimed.
+(2) Except as otherwise provided in subsection (7), and section 30a, a personal exemption of
+$3,700.00 multiplied by the number of personal and dependency exemptions shall be
+subtracted in the calculation that determines taxable income. The number of personal and
+dependency exemptions allowed shall be determined as follows:
+(a) Each taxpayer may claim 1 personal exemption. However, if a joint return is not made
+by the taxpayer and the taxpayer's spouse, the taxpayer may claim a personal exemption for
+the spouse if the spouse, for the calendar year in which the taxable year of the taxpayer begins,
+does not have any gross income and is not the dependent of another taxpayer.
+(b) A taxpayer may claim a dependency exemption for each individual who is a dependent
+of the taxpayer for the tax year.
+(c) A taxpayer may claim an additional exemption under this subsection in the tax year for
+which the taxpayer has a certificate of stillbirth from the department of health and human
+services as provided under section 2834 of the public health code, 1978 PA 368, MCL
+333.2834.
+(3) Except as otherwise provided in subsection (7), a single additional exemption
+determined as follows shall be subtracted in the calculation that determines taxable income in
+each of the following circumstances:
+(a) $1,800.00 for each taxpayer and every dependent of the taxpayer who is a deaf person as
+defined in section 2 of the deaf persons' interpreters act, 1982 PA 204, MCL 393.502; a
+paraplegic, a quadriplegic, or a hemiplegic; a person who is blind as defined in section 504; or
+a person who is totally and permanently disabled as defined in section 522. When a dependent
+of a taxpayer files an annual return under this part, the taxpayer or dependent of the taxpayer,
+but not both, may claim the additional exemption allowed under this subdivision.
+(b) For tax years beginning after 2007, $250.00 for each taxpayer and every dependent of
+the taxpayer who is a qualified disabled veteran. When a dependent of a taxpayer files an
+annual return under this part, the taxpayer or dependent of the taxpayer, but not both, may
+claim the additional exemption allowed under this subdivision. As used in this subdivision:
+(i) "Qualified disabled veteran" means a veteran with a service-connected disability.
+(ii) "Service-connected disability" means a disability incurred or aggravated in the line of
+duty in the active military, naval, or air service as described in 38 USC 101(16).
+Rendered Tuesday, November 24, 2026 Page 7 of 12 Michigan Compiled Laws Complete Through PA 114 of 2026
+Courtesy of legislature.mi.gov
+
+--- PDF page 8 of 12 ---
+
+(iii) "Veteran" means an individual who served in the active military, naval, marine, coast
+guard, or air service and who was discharged or released from the individual's service with an
+honorable or general discharge.
+(4) An individual with respect to whom a deduction under subsection (2) is allowable to
+another taxpayer during the tax year is not entitled to an exemption for purposes of subsection
+(2), but may subtract $1,500.00 in the calculation that determines taxable income for a tax
+year.
+(5) A nonresident or a part-year resident is allowed that proportion of an exemption or
+deduction allowed under subsection (2), (3), or (4) that the taxpayer's portion of adjusted gross
+income from Michigan sources bears to the taxpayer's total adjusted gross income.
+(6) In calculating taxable income, a taxpayer shall not subtract from adjusted gross income
+the amount of prizes won by the taxpayer under the McCauley-Traxler-Law-Bowman-
+McNeely lottery act, 1972 PA 239, MCL 432.1 to 432.47.
+(7) For each tax year beginning on and after January 1, 2013, the personal exemption
+allowed under subsection (2) shall be adjusted by multiplying the exemption for the tax year
+beginning in 2012 by a fraction, the numerator of which is the United States Consumer Price
+Index for the state fiscal year ending in the tax year prior to the tax year for which the
+adjustment is being made and the denominator of which is the United States Consumer Price
+Index for the 2010-2011 state fiscal year. For the 2022 tax year and each tax year after 2022,
+the adjusted amount determined under this subsection shall be increased by an additional
+$600.00. The resultant product shall be rounded to the nearest $100.00 increment. For each tax
+year, the exemptions allowed under subsection (3) shall be adjusted by multiplying the
+exemption amount under subsection (3) for the tax year by a fraction, the numerator of which
+is the United States Consumer Price Index for the state fiscal year ending the tax year prior to
+the tax year for which the adjustment is being made and the denominator of which is the
+United States Consumer Price Index for the 1998-1999 state fiscal year. The resultant product
+shall be rounded to the nearest $100.00 increment.
+(8) As used in this section, "retirement or pension benefits" means distributions from all of
+the following:
+(a) Except as provided in subdivision (d), qualified pension trusts and annuity plans that
+qualify under section 401(a) of the internal revenue code, including all of the following:
+(i) Plans for self-employed persons, commonly known as Keogh or HR10 plans.
+(ii) Individual retirement accounts that qualify under section 408 of the internal revenue
+code if the distributions are not made until the participant has reached 59-1/2 years of age,
+except in the case of death, disability, or distributions described by section 72(t)(2)(A)(iv) of
+the internal revenue code.
+(iii) Employee annuities or tax-sheltered annuities purchased under section 403(b) of the
+internal revenue code by organizations exempt under section 501(c)(3) of the internal revenue
+code, or by public school systems.
+(iv) Distributions from a 401(k) plan attributable to employee contributions mandated by
+the plan or attributable to employer contributions.
+(b) The following retirement and pension plans not qualified under the internal revenue
+code:
+(i) Plans of the United States, state governments other than this state, and political
+subdivisions, agencies, or instrumentalities of this state.
+(ii) Plans maintained by a church or a convention or association of churches.
+(iii) All other unqualified pension plans that prescribe eligibility for retirement and
+predetermine contributions and benefits if the distributions are made from a pension trust.
+Rendered Tuesday, November 24, 2026 Page 8 of 12 Michigan Compiled Laws Complete Through PA 114 of 2026
+Courtesy of legislature.mi.gov

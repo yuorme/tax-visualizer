@@ -1,0 +1,278 @@
+Title: Sales/Use Tax
+URL: https://dor.mo.gov/taxation/business/tax-types/sales-use/
+Fetched: 2026-12-02
+SHA-256 of the original: b37e98d8a5afe854b033be16a653a0be0284f756ac013f16dc8972274ca0fd77
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Missouri Department of Revenue [image: Missouri Department of Revenue]
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+# Sales/Use Tax
+
+- [image: Have a Question? Click here to contact a live agent]
+- [image: Looking for assistance with filing your sales/use tax returns electronically? Check out our video tutorial series.]
+
+Chapter 144, RSMo: The state’s sales tax is imposed on the purchase price of tangible personal property or taxable service sold at retail. Use tax is imposed on the storage, use or consumption of tangible personal property in this state. The 4.225 percent state sales and use tax is distributed into four funds to finance portions of state government – General Revenue (3.0 percent), Conservation (0.125 percent), Education (1.0 percent), and Parks/Soils (0.10 percent). Cities and counties may impose a local sales and use tax. Special taxing districts (such as fire districts) may also impose additional sales taxes. Any seller who sells more than five hundred thousand dollars worth of goods per year and provides a purchaser with a sales receipt or sales invoice in conjunction with a sale, as defined under section 144.010, shall clearly state on such sales receipt or sales invoice the total rate of all sales tax imposed on the sale referenced by such document. This total rate shall reflect any applicable state or local sales tax authorized under the laws of this state. Generally, the department collects and distributes only state and local sales and use taxes. A sales or use tax return must be filed for the reporting period even though you have no tax to report. More detailed information is listed below.
+
+Missouri Sales and Use Tax Lookup Tool
+
+County, City, and District Tax Rates Breakdown
+
+The Missouri Department of Revenue has worked with local taxing authorities, such as; cities, counties, and districts, to collect GIS shape files and maps to construct this portal. The portal displays the sales and use tax rates applicable at addresses throughout Missouri and displays special item tax rates, such as; food, textbook, domestic utilities, and adult use marijuana.
+
+Notice: All businesses reporting sales or use tax from three or more locations are required to file sales and use tax return(s) electronically. Returns can be conveniently filed electronically through the secure MyTax Missouri Portal at mytax.mo.gov.
+
+## Forms, News & Facts
+
+- Emergency Telecommunications Services Fees
+- Sales & Use Tax Return Format
+- Sales and Use Tax Exemptions
+- Sales Tax Holiday Information
+- Sales/Use Tax Facts
+- Sales/Use Tax Forms
+- Tax Identification Number Scams
+- Sales and Use Tax Rate Map
+- Special Item Taxes
+
+## Sales/Use Tax Rates
+
+The Missouri Supreme Court issued a ruling on July 22, 2025, regarding the stacking of local adult use recreational marijuana sales taxes imposed by cities and counties. This ruling states a county can only impose an additional local sales tax on adult use marijuana sales in unincorporated areas (county). We are working on updates to accommodate this change as soon as possible. If you have questions on what the tax rate should be, please send an email to localgov@dor.mo.gov.
+
+Access the latest sales and use tax rate changes for cities and counties. Local sales taxes are effective on the first day of the second calendar quarter after the Department of Revenue receives notification of the rate change (January, April, July, October). Local taxes can also have an expiration date, lowering the sales or use tax rate for that particular city or county. Expirations also take place on the first day of the calendar quarter (January, April, July, October).
+
+- Adult Use Marijuana Additional Local Sales Tax Table
+- Sales/Use Tax Rate Information System
+- October 2026 Sales and Use Tax Rate Changes
+
+- PDF Version
+- Excel Version
+
+July 2026 Sales and Use Tax Rate Changes
+
+- PDF Version
+- Excel Version
+
+- May 2026 Sales and Use Tax Rate Changes
+
+- PDF Version
+- Excel Version
+
+- April 2026 Sales and Use Tax Rate Changes
+
+- PDF Version
+- Excel Version
+
+- January 2026 Sales and Use Tax Rate Changes
+
+- PDF Version
+- Excel Version
+
+- October 2025 Sales and Use Tax Rate Changes
+
+- PDF Version
+- Excel Version
+
+- Sales Tax Rate Cards
+- Sales/Use Tax Rate Tables
+
+View archived reports
+
+## Tax Rates Breakdown
+
+- Q4 2026 Tax Rates Breakdown
+- Q3 2026 Tax Rates Breakdown
+- Q2 2026 Tax Rates Breakdown
+- Q1 2026 Tax Rates Breakdown
+
+## Sales Tax Electronic Filing
+
+- E-file Required for Quarter-Monthly Sales Tax
+- E-file Information and Due Dates for Sales Tax
+- File Sales Tax Return Online
+- File Vendor's Use Tax Return Online
+- File Consumer's Use Tax Return Online
+
+## FAQs
+
+- Sales Tax Filing
+- Use Tax Filing
+- Sales/Use Tax, Taxability and Exemptions
+- Sales/Use Tax Refund
+- Sales Tax at Special Events
+- Taxable Services
+
+## Bulletins & Miscellaneous
+
+- Sales Tax Reduction on Food
+- Public Information Reports
+
+## Sales/Use Tax Refunds
+
+- Completing a Seller's Claim for Sales or Use Tax Refund or Credit
+
+- Seller Refund Claim Instructional Video
+
+- Completing a Purchaser's Claim for Sales or Use Tax Refund
+
+- Purchaser Refund Request Checklist
+- Purchaser Refund Worksheet of Invoices
+- Purchaser Refund Claim Instructional Video
+
+- Domestic Utility Refund Claims
+
+- Up to 25 Meter - Domestic Utility Taxed Usage Calculator
+- 150 (and up) Meter - Domestic Utility Taxed Usage Calculator
+- Domestic Utility Refund Calculator
+- Domestic Utility Annual
+- Domestic or Hotel Utility Refund Claim Instructional Video
+
+- Hotel Utility Formulas
+
+## Compliance
+
+- Search for Businesses with Revoked Sales Tax License
+- Missouri State Vendor Sales/Use Tax Compliance
+- Branson/Lakes Area Tourism Community Enhancement District Sales Tax
+
+## Remote Seller and Marketplace Facilitator
+
+The Missouri Supreme Court issued a ruling on July 22, 2025, regarding the stacking of local adult use recreational marijuana sales taxes imposed by cities and counties. This ruling states a county can only impose an additional local sales tax on adult use marijuana sales in unincorporated areas (county). We are working on updates to accommodate this change as soon as possible. If you have questions on what the tax rate should be, please send an email to localgov@dor.mo.gov.
+
+- Remote Seller and Marketplace Facilitator FAQs
+- Sales and Use Tax Rate Map
+- Industry Tax Matrices
+- Using the Rate and Boundary Files
+- Q4 2026
+
+- DOR Rate Database - Q4 2026
+- DOR Boundary Database - Q4 2026
+- DOR Jurisdiction and Total Rate Database - Q4 2026
+
+- Q3 2026
+
+- DOR Rate Database - Q3 2026
+- DOR Boundary Database - Q3 2026
+- DOR Jurisdiction and Total Rate Database - Q3 2026
+
+- Q2 2026
+
+- DOR Rate Database - Q2 2026
+- DOR Boundary Database - Q2 2026
+- DOR Jurisdiction and Total Rate Database - Q2 2026
+
+- Q1 2026
+
+- DOR Rate Database - Q1 2026
+- DOR Boundary Database - Q1 2026
+- DOR Jurisdiction and Total Rate Database - Q1 2026
+
+View archived reports
+
+*If you have questions about the DOR Rate and Boundary Databases, please contact us at localgov@dor.mo.gov.
+
+## Political Subdivisions
+
+- Local Sales/Use Tax Interest Distribution
+- Local Government Tax Guide
+- Transportation Development Districts (TDD)
+- Education Videos for Political Subdivisions
+
+- Requesting, Accessing and Reviewing Reports
+- MyTax Registration
+- Forms 4379 and 5507
+- Imposing a New Tax
+
+## Email Address/Contact Information
+
+For Business Tax contact information and email addresses, please visit our Business Tax Contact Information page.
+
+## Sales Tax
+
+Sales tax is imposed on retail sales of tangible personal property and certain services. All sales of tangible personal property and taxable services are generally presumed taxable unless specifically exempted by law. Persons making retail sales collect the sales tax from the purchaser and remit the tax to the Department of Revenue. The state sales tax rate is 4.225%. Cities, counties and certain districts may also impose local sales taxes as well, so the amount of tax sellers collect from the purchaser depends on the combined state and local rate at the location of the seller. The state and local sales taxes are remitted together to the Department of Revenue. Once the seller remits sales tax to the department, the department then distributes the local sales taxes remitted by the sellers to the cities, counties and districts.
+
+## Use Tax
+
+Use tax is imposed on the storage, use or consumption of tangible personal property in this state. The state use tax rate is 4.225%. Cities and counties may impose an additional local use tax. The amount of use tax due on a transaction depends on the combined (local and state) use tax rate in effect at the Missouri location where the tangible personal property is stored, used or consumed. Local use taxes are distributed in the same manner as sales taxes.
+
+Unlike sales tax, which requires a sale at retail in Missouri, use tax is imposed directly upon the person that stores, uses, or consumes tangible personal property in Missouri. Use tax does not apply if the purchase is from a Missouri retailer and subject to Missouri sales tax.
+
+Missouri cannot require out-of-state companies that do not have nexus or a "direct connection" with the state to collect and remit use tax. If an out-of -state seller does not collect use tax from the purchaser, the purchaser is responsible for remitting the use tax to Missouri.
+
+A seller not engaged in business is not required to collect Missouri tax but the purchaser in these instances is responsible for remitting use tax to Missouri. A purchaser is required to file a use tax return if the cumulative purchases subject to use tax exceed two thousand dollars in a calendar year.
+
+Any vendor and its affiliates selling tangible personal property to Missouri customers should collect and pay sales or use tax in order to be eligible to receive Missouri state contracts, regardless of whether that vendor or affiliate has nexus with Missouri.
+
+Section 34.040.7 states, "The commissioner of administration and other agencies to which the state purchasing law applies shall not contract for goods or services with a vendor if the vendor or an affiliate of the vendor makes sales at retail of tangible personal property or for the purpose of storage, use, or consumption in this state but fails to collect and properly pay the tax as provided in Chapter 144, RSMo. For purposes of this section, "affiliate of the vendor" shall mean any person or entity that is controlled by or is under common control with the vendor, whether through stock ownership or otherwise."
+
+Governor
+Mike Kehoe
+
+Mo.gov State of Missouri
+
+Click Here to Save a Life
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age
+
+Click Here to Save a Life [image: save a life]
+Mo.gov State of Missouri [image: mogov logo]
+
+Governor
+Mike Kehoe
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age

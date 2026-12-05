@@ -1,0 +1,116 @@
+Title: Missouri Working Family Tax Credit FAQs (Section 143.177 RSMo.)
+URL: https://dor.mo.gov/faq/taxation/individual/missouri-working-family-tax-credit.html
+Fetched: 2026-12-02
+SHA-256 of the original: 1c2127c3f7ac1ef7d56dc27601b9249b25788e5cda580d70d99de53aa7200a3a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Missouri Department of Revenue [image: Missouri Department of Revenue]
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+# Missouri Working Family Tax Credit FAQs (Section 143.177 RSMo.)
+
+Beginning in 2023, the Missouri Working Family Tax Credit is a credit equal to a certain percentage of your federal earned income credit. To calculate the credit, complete Form MO-WFTC and attach it to your Missouri Individual Income Tax Return Form MO-1040 along with a copy of your federal return.
+
+#### What are the qualifications for the Missouri Working Family Tax Credit?
+
+- You are allowed a federal earned income credit on your federal return for the same tax year.
+- You claim a filing status of single, head of household, qualifying widow(er), or married filing combined.
+- You have a tax liability after the application of a miscellaneous tax credit or a Property Tax Credit.
+- You do not have investment income equal to or greater than the amount below for the corresponding tax year.
+
+Tax year | Investment income amount
+2023 | $4,050
+2024 | $4,300
+2025 | $4,400
+
+#### How do I calculate the Missouri Working Family Tax Credit?
+
+The Missouri Working Family Tax credit is calculated using Form MO-WFTC. MO-WFTC to your Missouri Individual Income Tax Return Form MO-1040 along with a copy of your federal return. If your federal return is not attached, the credit will be disallowed.
+
+#### Is the Missouri Working Tax Credit refundable?
+
+No. The credit is nonrefundable and cannot be carried forward to a subsequent tax year.
+
+#### What dependent information is required on the Form MO-WFTC?
+
+The qualifying child’s name, social security number, and birthdate.
+
+#### What percent of the federal earned income credit applies to the Missouri Working Family Tax Credit?
+
+- 10% for tax year 2023
+- 20% for tax year 2024 and forward
+
+If you still have questions, please check out other Individual Income Tax FAQs.
+
+Governor
+Mike Kehoe
+
+Mo.gov State of Missouri
+
+Click Here to Save a Life
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age
+
+Click Here to Save a Life [image: save a life]
+Mo.gov State of Missouri [image: mogov logo]
+
+Governor
+Mike Kehoe
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age

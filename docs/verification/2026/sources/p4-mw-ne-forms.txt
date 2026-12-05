@@ -1,0 +1,89 @@
+Title: 2026 Final Income Tax Forms
+URL: https://revenue.nebraska.gov/tax-professionals/2026-final-income-tax-forms
+Fetched: 2026-12-02
+SHA-256 of the original: dd58b1a989414d15802ce36998e78d4e0d385bba7589042823fa7efa0a670ea9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# 2026 Final Income Tax Forms
+
+If a final form posted below has not been changed from a draft form used for a substitute form approval, then no re-submission is necessary for approval.
+
+Guidelines for Substitute Nebraska Tax Forms
+
+## Corporation and S Corporation Income Tax
+
+- Form 1120-SN, Schedule A, I, II, III and PTET (updated 10/15/2026)
+- Form 1120-SN, Schedule K-1N - Shareholder's Share of Income, Deductions, Modifications, and Credits (updated 10/15/2026)
+- Form 1120N-ES - Nebraska Corporation Estimated Income Tax Payment Vouchers
+- Form 1120N-V - Nebraska Corporation Income Tax Payment Voucher
+- Form 1120XN - Amended Nebraska Corporation Income Tax Return for Tax Years After 2025
+- Form 1120-XSN - Amended Nebraska S Corporation Tax Return (updated 10/15/2026)
+- Form 2220N - Corporation Underpayment of Estimated Income Tax
+- Form 4466N - Corporation Application for Adjustment of Overpayment of Estimated Income Tax
+- Form 7004N Application for Automatic Extension of Time to File Nebraska Corporation, Fiduciary, or Partnership Return
+- Nebraska E-file Opt-Out Record for Corporations and Partnerships
+- Nebraska Corporation Net Operating Loss Worksheet
+
+## Fiduciary Income Tax
+
+- Form 1041N and Schedules I, II, III, and PTET (updated 10/15/2026)
+- Form 1041N ESBT Worksheet - Electing Small Business Trust (ESBT) Tax Calculation Worksheet (updated 10/15/2026)
+- Form 1041N-ES - Nebraska Fiduciary Voluntary Estimated Income Tax Payment Voucher
+- Form 1041N Schedule K-1N - Beneficiary’s Share of Income, Deductions, Modifications, and Credits (updated 10/15/2026)
+- Form 1041N-V - Nebraska Fiduciary Income Tax Payment Voucher
+- Nebraska E-file Opt-Out Record for Fiduciary
+
+## Financial Institution Tax
+
+- Form 1120NF - 2025 Nebraska Financial Institution Tax Return & Shareholder's Schedule
+- Form 1120NF-ES, Financial Institution Voluntary Estimated Tax Payment Voucher and Worksheet
+- Form 1120XNF - Amended Nebraska Financial Institution Tax Return
+- Form NFC - Statement of Nebraska Financial Institution Tax Credit
+
+## Income Tax Withholding
+
+- Form W-3N - Reconciliation Of Income Tax Withheld
+- Amended Form W-3N - Reconciliation Of Income Tax Withheld
+- Form 501N - Nebraska Monthly Income Tax Withholding Deposit (no changes)
+- Form 941N - Nebraska Income Tax Withholding Return (no changes)
+
+## Individual Income Tax
+
+- Form 1040N - 2026 Nebraska Individual Income Tax Return (updated 10/15/2026)
+- Form 1040N - Schedules I, II, and III (updated 10/15/2026)
+- Form 1040N-EB - Purchase of a Nebraska Residence in a Designated Extremely Blighted Area Credit
+- Form 1040N-ES - Nebraska Individual Estimated Income Tax Payment Vouchers (updated 9/25/2026)
+- Form 1040N-V - Nebraska Individual Income Tax Payment Voucher
+- Form 12N - Nebraska Nonresident Income Tax Agreement (no changes)
+- Form 1310N - Statement of Person Claiming Refund Due a Deceased Person (no changes)
+- Form 2210N - Individual Underpayment of Estimated Tax
+- Form 2441N - Nebraska Child and Dependent Care Expenses
+- Form 4797N - Special Capital Gains/Extraordinary Dividend Election and Computation (updated 9/21/2026)
+- Form 4868N - Nebraska Application of Automatic Extension of Time
+- Form NOL - Nebraska Net Operating Loss Worksheet (updated 10/15/2026)
+- Form CDN - Nebraska Community Development Assistance Act Credit Computation
+- Employer's Credit for Expenses Incurred for TANF (ADC) Recipients (no changes)
+- Nebraska E-File Opt-Out Record for Individuals
+- 2026 Nebraska Tax Calculation Schedule for Individual Income Tax
+- 2026 Nebraska Tax Table
+- 2026 Public High School District Codes
+
+## Nebraska Incentives Credit Computation, Form 3800N
+
+- Form 3800N - Nebraska Incentives Credit Computation for Tax Year 2026 (updated 11/12/2026)
+- Form 3800N Worksheet RD - Research Tax Credit Worksheet for Tax Year 2026
+
+## Nebraska Advantage Act Forms
+
+## Multi-Use Tax Forms
+
+- Form 27242 - Nebraska Qualified Property/Qualified Improvement Property and Research or Experimental Expenditures Depreciation Deduction Worksheet
+- Form PTC - 2026 Nebraska Property Tax Credit
+- Form PTCX - 2026 Amended Nebraska Property Tax Credit
+
+## Partnership Income Tax
+
+- Form 1065N, Schedule A, I, II, and PTET (updated 11/10/2026)
+- Form 1065N Schedule K-1N - Partner’s Share of Income, Deductions, Modifications, and Credits
+- Form 1065N-V - Nebraska Partnership Return of Income Payment Voucher

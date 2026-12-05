@@ -1,0 +1,25 @@
+ne-federal-liability-cap:
+  # Form 1040N applies the federal liability ceiling before the refundable credits on page 2.
+  refundable: false
+ne-dependent-care-deferred:
+  one-person-expense-cap:
+    status: available
+    value: 3000
+    unit: USD/year
+    evidence: &expenses
+      sources: [p414-ne-2441n]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  two-or-more-person-expense-cap:
+    status: available
+    value: 6000
+    unit: USD/year
+    evidence: *expenses
+  child-provider-minimum-age:
+    status: available
+    value: 19
+    unit: years
+    evidence: *expenses
+  refundable-rate-table: Use Form 2441N line 8 federal factor for federal AGI through $29,000 and line 9 state
+    match. Limit qualifying expenses to the smaller of the capped expenses and each spouse's earned income.

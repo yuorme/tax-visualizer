@@ -1,0 +1,475 @@
+Title: 2025 Detroit resident return and whole-dollar instructions
+URL: https://www.michigan.gov/-/media/Project/Websites/taxes/Forms/City-IIT/TY2025/5313_City-Book.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: b99078dbb6ea1657beac9d1539333dee25723926148a275450e5fda19ee6a957
+Publication date modified: 2026-01-05
+PDF pages: 3-6 of 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 16 ---
+
+• Missing, incomplete, or applied for Social Security
+number. If you don’t have a Social Security number
+(SSN) or an Individual Taxpayer Identification Number
+(ITIN), apply for one through the IRS. Do not file your
+City of Detroit income tax return until you have
+received your SSN or ITIN.
+Who Must File a Return
+File a return if you owe tax, are due a refund, or your AGI
+(Resident Return) or Wages (Part-Year or Nonresident
+Return) exceeds your exemption allowance. City residents
+should also file a City return if you file a federal return,
+even if you do not owe City tax. This will eliminate
+unnecessary correspondence from Treasury.
+Important: If your AGI (Resident Return) or Wages
+(Part-Year or Nonresident Return) are less than your
+personal exemption allowance and City income tax was
+withheld from your earnings, you must file a return to
+claim a refund of the tax withheld.
+Residency and Determining Which Form You
+Must File
+You only have one residency status, and that status
+determines which form you will file.
+If you lived inside the City of Detroit for all of 2025
+(January through December), you are a resident of
+Detroit. File a City of Detroit Resident Income Tax Return
+(Form 5118).
+If you lived outside the City of Detroit for all of 2025
+(January through December), you are a nonresident of
+Detroit. File a City of Detroit Nonresident Income Tax
+Return (Form 5119) if you earned income in the City of
+Detroit.
+If you lived in the City of Detroit less than a full
+year (anytime between January and December),
+you are a part-year resident. File a City of Detroit
+Part-Year Resident Income Tax Return (Form 5120).
+Forms and instructions are available on the
+Michigan Department of Treasury’s City Income Tax
+Administration website at www.michigan.gov/citytax.
+Married Persons — Joint or Separate
+Individuals considered married for federal tax purposes
+may file either a joint return or separate returns.
+When a filer and spouse have a different residency status,
+they should file married filing separately with each spouse
+using the appropriate form.
+When a filer had a different residency status than their
+spouse during the tax year, they should file separate
+returns with each spouse using the appropriate form.
+Deceased Taxpayers
+A personal representative for the estate of a taxpayer
+who died in 2025 (or 2026 before filing a 2025 City
+income tax return) must file if the taxpayer owes tax or
+is due a refund. A full-year exemption is allowed for a
+deceased taxpayer on the 2025 City Income Tax Return.
+Use the decedent’s Social Security number and your
+address. If the taxpayer died after December 31, 2024,
+enter the date of death in the “Deceased Taxpayer” box in
+the Certification section of the City Income Tax Return.
+If filing as a personal representative or claimant and
+you are claiming a refund for a single deceased taxpayer,
+you must include a U.S. Form 1310 or Michigan Claim
+for Refund Due a Deceased Taxpayer (MI-1310). Enter
+the decedent’s name in the Filer’s Name lines and the
+representative’s or claimant’s name, title, and address in
+the Home Address line.
+The surviving spouse is considered married for the year
+in which the deceased spouse died and may file a joint
+return for that year. Write your name and the decedent’s
+name and both Social Security numbers on the return.
+Write “DECD” after the decedent’s last name. You must
+report the decedent’s income if the income is subject
+to City of Detroit income tax. Sign the return. In the
+deceased’s signature line, write “Filing as surviving
+spouse.” If the taxpayer died after December 31, 2024,
+enter the date of death in the “Deceased Taxpayer” box in
+the Certification section of the City Income Tax Return.
+If filing as a personal representative or claimant of a
+deceased taxpayer(s) for a jointly filed return, you must
+include a U.S. Form 1310 or Michigan Claim for a
+Refund Due a Deceased Taxpayer (MI-1310). Enter the
+names of the deceased persons in the Filer’s and Spouse’s
+Name lines and the representative’s or claimant’s name,
+title, and address in the Home Address line.
+Estates and Trusts (Forms 5118 and 5120 only)
+Estates and trusts with a Detroit taxable income who are
+required to file a U.S. Income Tax Return for Estates
+and Trusts, Form 1041, must file a 2025 City of Detroit
+Income Tax – Estates and Trusts (Form 5462) available at
+www.michigan.gov/citytax.
+Extensions
+To request more time to file your 2025 City income tax
+return, complete a CITY Income Tax Return Application
+for Extension of Time to File (Form 5209) by the original
+due date (April 15, 2026 for the 2025 tax year) and submit
+to the Michigan Department of Treasury. This extension,
+if approved, will be granted for a period not to exceed
+six months. A copy of the federal extension will not be
+accepted in place of Form 5209.
+Amended Returns
+For amended returns, place an “X” in the box on the top
+of page 1 and complete Part 6: AMENDED RETURN.
+There is no specific form used to file an amended City
+return. To amend your original return, select the form
+type you originally filed for which you are amending.
+Include any documents necessary to support the reason
+for amending your return.
+An amended City of Detroit income tax return is required
+for any year that a determination is made by the Internal
+Revenue Service that affects your City of Detroit tax
+liability. This return is due within 90 days from the date
+of the Internal Revenue Service’s final determination. If
+you file an amended federal tax return that affects your
+City of Detroit tax liability, you must file an amended city
+income tax return.
+An amended income tax return is also used to correct
+errors on previous City of Detroit returns. The statute of
+limitations to file an amended return is four years from
+the due date of the return.
+3
+
+--- PDF page 4 of 16 ---
+
+Renaissance Zone (Forms 5118 and 5120 only)
+Certain areas in the City of Detroit have been designated
+Renaissance Zones by the State of Michigan. Certain
+income of qualified residents and businesses in those areas
+is not taxable. Contact the City of Detroit Renaissance
+Zone Manager at 313-224-3560 to determine if you are in
+a Renaissance Zone and qualify for this tax exemption.
+Completing City Forms
+Treasury captures the information from paper income
+tax returns using an Intelligent Character Recognition
+(ICR) process. If filing a paper return, avoid unnecessary
+delays by following the guidelines below so your return is
+processed quickly and accurately.
+• Use black or blue ink. Do not use pencil, red ink, or
+felt tip pens. Do not highlight information.
+• Print using capital letters (UPPER CASE). Capital
+letters are easier to recognize.
+• Fill check boxes with an [X]. Do not use a check mark.
+• Leave lines/boxes blank if they do not apply or if the
+amount is zero unless otherwise directed.
+• Do not write extra numbers, symbols, or notes on
+the return, such as cents, dashes, decimal points,
+commas, or dollar signs. Enclose any explanations on a
+separate sheet of paper unless you are instructed to
+write explanations on the return.
+• Stay within the lines when entering information in
+boxes.
+• If a form has multiple pages, all pages must be filed.
+• Report all amounts in whole dollars. Round down
+amounts of 49 cents or less. Round up amounts of 50
+cents or more. If cents are entered on the form, they
+will be treated as whole dollar amounts.
+Where to Mail Your Return
+Mail refund or zero due returns to:
+Michigan Department of Treasury
+Lansing, MI 48956
+If you owe tax, mail your return to:
+Michigan Department of Treasury
+Lansing, MI 48929
+Make your check payable to “State of Michigan -
+Detroit” and print the last four digits of your Social
+Security Number and “2025 Detroit Income Tax” on
+the front of your check. Do not staple your check to your
+return.
+A Note About Debts
+By law, any money you owe to the City of Detroit for
+income tax or a court-ordered garnishment must be
+deducted from your refund before it is issued. Taxpayers
+who are married filing jointly may receive a CITY
+Non-Obligated Spouse (Form 5245) after the return is
+filed. Completing and filing this form may limit the
+portion of the refund that can be applied to a debt. If
+Treasury applies all or part of your refund to any of these
+debts, you will receive a letter of explanation.
+Disclaimer
+These instructions are interpretations of the Detroit
+Income Tax Ordinance. The Detroit Income Tax
+Ordinance will prevail in any disagreements
+between the instructions and the Detroit Income Tax
+Ordinance.
+Line-by-Line Instructions for Form 5118,
+2025 City of Detroit Resident Income Tax Return
+Lines not listed are explained on the form.
+If you are a resident of a city other than Detroit, do not
+file this form. If you are a resident of Detroit and your
+Adjusted Gross Income (AGI) is greater than your total
+exemption allowance, you should file a City of Detroit
+Resident Income Tax Return (Form 5118).
+You are required to file a tax return and pay tax even if
+your employer did not withhold Detroit income tax from
+your paycheck. You are required to make estimated tax
+payments if you work for an employer not withholding
+Detroit tax from your wages.
+Line 1: Only married filers may file joint returns. You
+must complete the address section of the City of Detroit
+return. If one or both of the taxpayers is deceased, write
+“DECD” after the decedent’s last name.
+Lines 2 and 3: Print your full Social Security number(s).
+Line 5: Place an “X” in the box to identify your filing
+status. An individual who is married for federal purposes
+must either file a joint return with her/his spouse or file
+using the status married filing separately. If your status
+is married filing separately (box c), print your spouse’s
+full name in the space provided and be sure to print his
+or her full Social Security number on line 3. If you filed
+your federal return as head of household or qualifying
+surviving spouse, file your City return as single.
+Line 6: Individuals who can be claimed as a dependent by
+someone else cannot claim an exemption for themselves.
+Place an “X” in the box if someone else can claim you as
+a dependent. If taxable income is less than $600, no tax
+is due and any tax withheld will be refunded. If income
+is $600 or more, the tax shall be computed on the full
+amount.
+Line 8: Enter the number that applies to you and your
+spouse only for lines 8a-8c. Enter the number that applies
+to you, your spouse, and your dependents on lines 8d and
+8e, as of December 31, 2025.
+Line 8a: Enter “1” if you are single or married filing
+separately; “2” if you are married filing jointly. Do
+not claim an exemption on line 8a if you are a taxpayer
+eligible to be claimed as a dependent by another taxpayer.
+Line 8b: You qualify for this exemption if you are 65
+years of age or older. This applies for you and/or your
+spouse only.
+Line 8c: You and/or your spouse qualify for this
+exemption if you are deaf, blind, hemiplegic, paraplegic,
+quadriplegic, or totally and permanently disabled.
+4
+
+--- PDF page 5 of 16 ---
+
+You may claim as many as apply to you and/or your
+spouse.
+• Deaf means the primary way you receive messages is
+through a sense other than hearing (e.g., lip reading or
+sign language).
+• Blind means your better eye permanently has 20/200
+vision or less with corrective lenses or your peripheral
+field of vision is 20 degrees or less.
+• Totally and permanently disabled means disabled as
+defined under Social Security Guidelines 42 USC 416.
+If you were age 66 by February 28, 2025, you may not
+claim an exemption as totally and permanently
+disabled.
+PART 1: Income
+The following income is subject to tax:
+• Compensation.
+• Net profits of an unincorporated business, profession,
+enterprise, undertaking or other activity.
+• Dividends, interest, capital gains less capital losses,
+income from estates and trusts and net profits from
+rental of real and tangible personal property.
+The following income is not subject to tax:
+• Gifts, inheritances and bequests.
+• Pensions and annuities, including disability pensions.
+(Pre-retirement distributions are taxable.)
+• Proceeds from insurance (except payments from a
+health and accident policy paid for by your employer
+are taxable to the same extent as provided by the
+Internal Revenue Code).
+• Unemployment compensation, Welfare relief payments,
+supplemental unemployment benefits (sub-pay).
+• Worker’s compensation or similar payments for death,
+injury or illness arising out of and in the course of an
+employee’s job.
+• Interest on obligations of the United States, the states
+or subordinate units of government of the states.
+• Military pay for members of the Armed Forces of the
+United States and the National Guard.
+• Social Security income or benefits.
+Line 9: Enter your AGI from your federal
+return. This is the amount from your
+U.S. Form 1040, 1040NR or 1040SR. You must include
+copies of federal schedules that apply to you.
+Line 15: If you can be claimed as a dependent by another
+taxpayer and this line is less than $600 enter $0 on Line 16.
+PART 2: Credits and Payments
+Line 17: Enter the amount of city income tax withheld
+from a City of Detroit Withholding Tax Schedule
+(Form 5121), line 5. W-2 forms are no longer accepted.
+File Form 5121 and a City of Detroit Withholding Tax
+Continuation Schedule (Form 5253), when applicable.
+The credit for withholding may be denied if you do not
+complete and include Form 5121.
+Use Form 5253 when you have more than eight W-2s
+to list on Form 5121. Carry the total from column E on
+Form 5253 and add it to the total on line 5 on Form 5121.
+Line 18: Enter total payments made on a 2025 City
+Estimated Individual Income Tax Voucher (Form 5123).
+Include the amount of your credit forward from the prior
+year and payments made with extensions for 2025.
+Line 19: Enter the amount of city income tax paid for you
+by a partnership from Form 5121, line 6.
+Use Form 5253 when you have more than three
+partnerships to list on Form 5121. Carry the total from
+column C on Form 5253 and add it to the total on line 6
+on Form 5121.
+Line 20: Enter tax paid to another City. This credit may
+not exceed the tax a nonresident of Detroit would have
+paid on the same income earned in the City of Detroit.
+The credit only applies for the tax paid on income
+received while a resident. Enter the name of the city to
+which tax was paid.
+PART 3: Refund or Tax Due
+Line 22a: If line 16 is greater than line 21, subtract
+line 21 from line 16. Enter the difference on line 22a.
+Line 22b: You will owe interest for late payment of tax if
+you pay after the due date. The interest rate is 1 percent
+above the adjusted prime rate and is adjusted on January
+1 and July 1 of each year. Interest is charged from the
+original due date of the return to the date the balance of
+the tax is paid. The interest rate through June 30, 2026 is
+8.48 percent annually (0.0002324 daily rate). For interest
+rates after June 30, 2026 visit www.michigan.gov/citytax
+or call 517-636-5829. Calculate your interest, if applicable,
+and enter on line 22b.
+Line 22c: You will owe penalty for late payment of tax if
+you pay after the due date. Penalty accrues monthly at one
+percent of the tax due, and increases by an additional one
+percent per month (a partial month is considered a full
+month for the purposes of calculating penalty). Calculate
+your penalty, if applicable, and enter on line 22c.
+Line 22d: Typically, if you owe more than $100, you are
+required to make estimated payments. You may owe
+penalty and interest for underpayment, late payment, or
+for failing to make estimated tax payments. Use the City
+Underpayment of Estimated Income Tax (Form 5338) to
+compute penalty and interest. If you do not file Form 5338,
+Treasury will compute your penalty and interest and send
+you a bill. Enter the penalty and interest due from Form
+5338, line 28.
+Line 22e: Add lines 22a through 22d and enter the total
+on line 22e. This is the total balance due with your return.
+If the balance due is less than $1, no payment is required,
+but you must still file your return.
+See “Pay” address on page 2 of Form 5118. Make checks
+payable to “State of Michigan - Detroit.” or visit
+www.michigan.gov/citytax to pay electronically
+Line 25: Subtract line 24 from line 23. The Department
+of Treasury does not refund amounts less than $1. Mail
+your city income tax return to the “Refund or zero
+returns” address on page 2 of Form 5118.
+PART 4: Additions to Income
+Line 26: Enter the deduction taken for self-employment
+tax on your federal return and for other taxes on or
+measured by income, such as your share of City of Detroit
+5
+
+--- PDF page 6 of 16 ---
+
+income tax paid by partnerships or S-Corporations, or
+your share of the taxes paid by an estate or trust.
+Miscellaneous business expenses such as professional
+dues, supplies, education and others not covered in
+Line 28: Enter other additions to income listed below: the above list are not deductible for City of Detroit tax
+• Enter losses from S-Corporations to the extent
+included in AGI
+• Enter the other adjustments below if subtracted to
+reach federal AGI
+○ Educator expenses
+○ Health savings account deduction or Archer MSA
+deduction
+○ Penalty on early withdrawal of savings
+○ Student loan interest deduction
+○ Repayment of supplemental unemployment
+benefits under the Trade Act of 1974
+• Enter the portion of a loss which occurred prior to
+July 1, 1962. Use one of the methods described below
+for Line 36, applying the method to the loss included in
+AGI, to determine the amount to report.
+• Enter federal NOL subtracted in determining AGI.
+PART 5: Subtractions from Income
+Line 30: Enter pension, annuity and other retirement
+benefits included in AGI. Do not deduct benefits
+distributed early.
+Line 31: Enter only the taxable portion of Social Security
+benefits included on your U.S. Form 1040. Do not include
+your total Social Security benefits.
+Line 32: Enter interest on obligations of the United States
+or subordinate units which were included in AGI.
+Line 33: You may subtract state and local income tax
+refunds and homestead property tax credit refunds that
+were included in AGI.
+Line 34: Enter unemployment benefits included in AGI.
+Line 35: If applicable, enter Renaissance Zone deduction,
+and include Renaissance Zone approval letter from the
+City of Detroit.
+Line 36: Enter any other subtractions from income listed
+below.
+• Ordinary, necessary, reasonable and unreimbursed
+expenses paid or incurred by an individual in
+connection with the performance by an individual of
+services as an employee may be deducted from gross
+income in determining income subject to the tax to the
+extent the expenses are applicable to income taxable
+under this ordinance. The expenses are limited to the
+following:
+○ Expenses of travel, meals and lodging while away
+from home.
+○ Expenses incurred as an outside salesman who
+works away from their employer’s place of
+business.
+○ Expenses of transportation.
+○ Expenses under a reimbursement or other expense
+allowance arrangement with your employer, where
+the reimbursement or allowance has been included
+in total compensation reported.
+Documentation that the activity was authorized by your
+employer and verification of expenses may be required.
+purposes.
+• Compensation received for service in the armed forces
+of the United States to the extent included in AGI.
+• Income from recoveries related to federal itemized
+deductions from prior tax years.
+• Net profits received from a financial institution or an
+insurance company should be included here.
+• You may deduct the portion of gain which occurred
+prior to July 1, 1962. To determine the amount
+excluded, use one of the following methods:
+1. The base may be the adjusted fair market value of
+the property on July 1, 1962 (July 2nd closing
+price for traded securities), or
+2. Divide the number of months the property has been
+held since June 30, 1962 by the total number of
+months the property was held, and apply this
+fraction to the total gain as reported on your federal
+income tax return.
+• The city net operating loss (NOL) carryover is limited
+for NOLs created in 2018 and future years. Enter the full
+amount of NOL carryovers from NOLs created before
+2018 (Group 1). For NOLs created in 2018 and future
+years (Group 2), enter the lesser of the Group 2 NOL
+carryover or 80% of the income subject to tax after
+deducting Group 1 NOLs. The calculation may be made
+using a worksheet found on the City Income Tax website
+at www.michigan.gov/citytax. Net operating losses may
+only be carried forward.
+• Enter income from an S-Corporation to the extent
+included in AGI
+AMENDED RETURN WORKSHEET
+Line 1: Overpayment from
+amended Form 5118, line 23. ........... $
+Line 2: Refund from original
+Form 5118, line 25............................ $
+Line 3: Amount credited to
+estimated tax from amended
+Form 5118, line 24. ........................... $
+Line 4: Subtract lines 2 and 3 from
+line 1. If greater than zero, enter
+amount to be refunded here and on
+amended Form 5118, line 25 ............ $
+Line 5: Subtract lines 2 and 3 from
+line 1. If less than zero, enter amount
+as tax due here and on Form 5118,
+line 22a ............................................... $
+PART 6: Amended Return
+IMPORTANT: If you are amending, you must place an
+“X” on page 1 of your amended return.
+Line 38: Enter the reason for amending your return.
+Complete the AMENDED RETURN WORKSHEET. Do
+not mail the amended return worksheet; retain for records.
+6
