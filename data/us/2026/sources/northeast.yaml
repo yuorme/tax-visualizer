@@ -514,3 +514,137 @@ p6c-ne-r1-irs-residence:
   vintage: "2025"
   retrievedOn: 2026-12-04
   publicationStatus: final
+
+p4-ne-fix-nj-anchor:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2025 benefit facts
+  url: https://www.nj.gov/treasury/taxation/anchor/calculated.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-care:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2021-2025 published table
+  url: https://www.nj.gov/treasury/taxation/depcarecred.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-caregiver:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2026 law/guidance in force
+  url: https://www.nj.gov/treasury/taxation/military/woundedwarrior.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-child-law-2026:
+  label: P.L. 2026, c.026 (S4531)
+  publisher: New Jersey Legislature
+  vintage: 2026 enacted June30
+  url: https://pub.njleg.state.nj.us/Bills/2026/PL26/26_.HTM
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-credits2026-report:
+  label: "Rising to the Mission:"
+  publisher: New Jersey Division of Taxation
+  vintage: 2027 tax expenditure report published2026-03-10
+  url: https://www.nj.gov/treasury/taxation/pdf/taxexpenditurereport2027.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-freeze:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2025 benefit paid2026
+  url: https://www.nj.gov/treasury/taxation/ptr/eligibility.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-local-payroll-law:
+  label: P.L. 2018, c.068 A4163 1R
+  publisher: New Jersey Legislature
+  vintage: 2018 enacted, current authorization
+  url: https://pub.njleg.state.nj.us/Bills/2018/PL18/68_.HTM
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-staynj:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2026/2027 payment-year guidance
+  url: https://www.nj.gov/treasury/taxation/staynj/index.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-acs-2025:
+  label: ACS1 2025 New Jersey housing E001
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-cafeteria:
+  label: Cafeteria Plans
+  publisher: New Jersey Division of Taxation
+  vintage: 2003 bulletin, current
+  url: https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb39r.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-child:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/individuals/childtaxcredit.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-eitc-current:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Treasury
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/media/njeitc/index.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-estimated-2026:
+  label: 2026 NJ-1040-ES Instructions
+  publisher: New Jersey Division of Taxation
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/taxation/pdf/current/1040esi.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-payroll-2026:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Department of Labor
+  vintage: "2026"
+  url: https://www.nj.gov/labor/myleavebenefits/employer/index.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-payroll-base:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Department of Labor
+  vintage: current handbook
+  url: https://www.nj.gov/labor/ea/help/employer_handbook/taxes_wages.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-property-overview:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/njit35.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-sales-rate:
+  label: "1"
+  publisher: New Jersey Division of Taxation
+  vintage: 2022 rule in force
+  url: https://www.nj.gov/treasury/taxation/pdf/pubs/sales/su4.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-ui-2026:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Department of Labor
+  vintage: "2026"
+  url: https://www.nj.gov/labor/ea/employer-services/rate-info/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-wage-base:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/njit5.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final

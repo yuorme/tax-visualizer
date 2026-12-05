@@ -1,12 +1,17 @@
 {
   "commit": "d6f9e0bbd0a8decc6c670a737664cc1d5de655f5",
   "jurisdictions": [
-    "MA"
+    "MA",
+    "NJ"
   ],
   "files": [
     {
       "path": "data/us/2026/northeast/MA.yaml",
       "sha256": "a03f40ea91ee3074ce40bf2d9d662b594f7bf499d68b491019be04dc313d83b3"
+    },
+    {
+      "path": "data/us/2026/northeast/NJ.yaml",
+      "sha256": "9ada489e305a4b1cc9bd9c2b6ea4bb45910e5d9e4587c876dc5a2b50f295b687"
     },
     {
       "path": "docs/verification/2026/sources/p4-ne-eia-fuel-2026.txt",
@@ -47,6 +52,38 @@
     {
       "path": "docs/verification/2026/sources/p4-ne-fix-ma-senior-2026.txt",
       "sha256": "40871a601d6800b5c3f5cd88f4430214d684d3a8f037335216507c9401944946"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nj-anchor.txt",
+      "sha256": "6c251a5a290ab3676cecdd2dfd34e844a394ba214ad3dc46ca23a4df0a42d8f1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nj-care.txt",
+      "sha256": "8813b8837b63de01761137b5134cb8bf4d73dbac22c1c5afa4dd030b08db9db5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nj-caregiver.txt",
+      "sha256": "de2c1101db44185a3f548c196715fc4c5ec5ff1c8beb498f73a8516e54f70cc0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nj-child-law-2026.txt",
+      "sha256": "599a15e05b2168f99d7bc9dfa0a1f18e42bd083905d30d15a62f2580803a992b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nj-credits2026-report.txt",
+      "sha256": "0e8b73721adbbbc07a37dbcc33a44f35cb9292c9e4ce14758e1304a906e96e69"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nj-freeze.txt",
+      "sha256": "5cd7dcb3e6ad09bea6dff2f744e50411c6528d2a67a41f22d9137cc82dda52d5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nj-local-payroll-law.txt",
+      "sha256": "23734e969571300fa2a5bdc65a63eb27c011449cb776bbb5f6311094e683f384"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-nj-staynj.txt",
+      "sha256": "ac659dd1a5c7e79cb67ad6cdaab8ea7b54dc931e2915b18cd58871c4a66fe116"
     },
     {
       "path": "docs/verification/2026/sources/p4-ne-ma-acs-2025.txt",
@@ -113,6 +150,82 @@
       "sha256": "9bba2d0dcbb2bbbeb17d72f31480ee735543b5da83fc062ce498beff2b2d9f18"
     },
     {
+      "path": "docs/verification/2026/sources/p4-ne-nj-acs-2025.txt",
+      "sha256": "917a80001302f26de9cb82c79b4c81db17b8425965e4412b503fc1479d6fefe8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-anchor-appropriation-2026.txt",
+      "sha256": "8887f0fa92c924da21d9ed5f43857201baf6d4f35f9cceedc0e259f1fe2c7c61"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-anchor-budget-2026.txt",
+      "sha256": "a160b24720e099d08ce146e6af2480e33f7e751d4d0aeecc9617f9bf64d54585"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-anchor-current.txt",
+      "sha256": "8ff7641f59c28c4a14728f0466d0dd3120f9808b0a9f43e6483d944e187cf01b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-anchor-eligibility.txt",
+      "sha256": "78775dd7c0cc55fb60b455e791d59643fde52105b6c20fc51eb5fcae8e77c6fa"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-anchor-tenant.txt",
+      "sha256": "d01782ad29591649d09f41ccb6ae70960004ee7dcf496cbd61aec1e2f6a01665"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-cafeteria.txt",
+      "sha256": "5f42cfe0a0ab26b556066d71f442117f5f43021217533704c51361305f513ce3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-child.txt",
+      "sha256": "32eb0204c0c992da24be14cb5bad38cfe9d426fadda52d3cd4a53dcd384a8cad"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-eitc-current.txt",
+      "sha256": "dcb544abee7e85feff326aafcf914f2596acb0a28f8b8eba0d422a77689cb060"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-eitc.txt",
+      "sha256": "65bad4e71d0320ab3019e3174074b2c814d19bac9fdfc411f5cd6a1cf0be1dbe"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-estimated-2026.txt",
+      "sha256": "0512cd60fbd4507ea45d6945b243da964bb1d8c11915e536d4a0b4b457dbafe8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-exemptions.txt",
+      "sha256": "7d551f10532eff75972c67f9150c066ce527d870aede7ba079a1eba9ff243feb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-payroll-2026.txt",
+      "sha256": "7bbab64b9759dc1d4770fea9e73eabd4ace3449a9dd4718e5bd82b701171145d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-payroll-base.txt",
+      "sha256": "07f581c209de7e2b524c0f2411c5f80330fe547c0a789a69a9ddcd55c9085080"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-property-overview.txt",
+      "sha256": "8e7dc91b8df7d9a0c5b1da3662ac6afe629f783dc89d602c8a71e7a7102c59ff"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-resident-2025.txt",
+      "sha256": "88150445bda208191580c7bb1f7a055a185483b3f07e989eff2b86b815ff62e2"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-sales-rate.txt",
+      "sha256": "bb3f3aea48a32482139562df80176abe1d5037e9bbfaede16f87163a73f43dc1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-ui-2026.txt",
+      "sha256": "7d94df994c4ace425934137278c6221a1ac2f8056bc54a7b26d922f197c4c7f7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-nj-wage-base.txt",
+      "sha256": "81a52595644d43debf8e99696cd60f3b541b886d7cf7105bbf12a59a160e46af"
+    },
+    {
       "path": "docs/verification/2026/sources/p4-ne-sales-2026.txt",
       "sha256": "0919c47517dcd74f5237fa386d478edb41338a402855968f094a6b8a2f2b52f9"
     },
@@ -131,6 +244,22 @@
     {
       "path": "tests/us/p4-ne/packets/MA-local-income.json",
       "sha256": "21c9fd704f3dc248097557bf480130302b555dcaa4dee48a4bf0546ce50dad81"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/NJ-driving.json",
+      "sha256": "9bfbeeb2a9c68fa44ee2c2f933b75882eb6bad323b0474e0da6ddab3fda39018"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/NJ-housing.json",
+      "sha256": "88b9c59e3ed2c2159ea187da528348576d54e86f3f2d94b55b34c1742edcd1ad"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/NJ-irs-spending.json",
+      "sha256": "96aed4337d837db8f04815e278510e29f65826c25f505286a253e9ba270b93d0"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/NJ-local-income.json",
+      "sha256": "8f06bab851d04f46ab40ac6909e1a0faa6aa1ed944321bcc55fecd0465b4d603"
     }
   ]
 }
