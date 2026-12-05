@@ -1,0 +1,5553 @@
+# Tax year 2026 only. Program params are inputs for P6/P7, not implemented tax formulas.
+jurisdiction: US-IN
+name: Indiana
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: in-base
+        program: agi-less-personal-dependent-and-housing-deductions
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-in-withholding
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          starting-point: federal-adjusted-gross-income
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          itemized-allowed: false
+          personal-exemption:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a1
+          dependent-exemption:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a1
+          qualifying-child-additional-exemption:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a1
+          first-time-child-additional-exemption:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a1
+          first-time-child-assumption: Age-zero qualifying child establishes birth in the current tax year, so replace
+            ordinary $1,500 qualifying-child additional amount with first-year $3,000 amount, in addition to
+            basic $1,000 dependent exemption. For older children, do not infer first-time claiming or adoption
+            from age alone.
+          child-eligibility: Own child, stepchild, spouse's child on a joint return, foster child who lived with
+            the filer for the entire year, or child under the filer's legal guardianship. The child must be under 19
+            at year end or a full-time student under 24. The household contract uses the supplied student status and
+            requires 12 months in the home for foster children. It has no legal guardianship input.
+          renter-deduction-cap:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: &a2
+              sources:
+                - p4-mw-in-book
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Final 2025 resident instructions carried forward for nonindexed deductions and credits; 2026
+                withholding confirms unchanged personal/dependent allowances.
+          owner-tax-deduction-cap:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a2
+          separate-housing-cap-fraction:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a2
+          housing-eligibility: Indiana principal residence subject to property tax; lesser of qualifying annual payment
+            and cap. Owner deduction disallowed when claiming Lake County residential credit. Assume private
+            taxable rental; gross rent is an estimated qualifying-rent proxy.
+          first-year-child-total-exemption:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-in-deductions
+              vintage: "2026"
+              basis: published
+              estimated: false
+          newborn-age:
+            status: available
+            value: 0
+            unit: years
+            evidence:
+              sources:
+                - p4-mw-in-deductions
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Contract age at year end of zero identifies a child born during tax year 2026; requires otherwise
+                qualifying dependent.
+          student-status-required-from-age:
+            status: available
+            value: 19
+            unit: years
+            evidence: &student-ages
+              sources: [p600-r2-in-resident-exemptions-credits]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          student-status-required-through-age:
+            status: available
+            value: 23
+            unit: years
+            evidence: *student-ages
+  schedule:
+    status: available
+    programs:
+      - id: in-schedule
+        program: us-marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources: [p4-mw-in-withholding, p600-in-return-rounding]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0295
+                  unit: fraction
+                  evidence: *a1
+  credits:
+    status: available
+    programs:
+      - id: in-eitc
+        program: federal-eitc-match
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a2
+        params:
+          rate:
+            status: available
+            value: 0.1
+            unit: fraction
+            evidence: *a2
+          refundable: true
+          eligibility: Federal EITC; full-year Indiana resident.
+      - id: in-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-in-book
+            - p4-mw-r1-in-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a4
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+      - id: in-adoption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-r1-in-adoption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-credit-rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a5
+          per-child-maximum:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a5
+          refundable: true
+          eligibility: Indiana resident claiming federal adoption credit; include allowed federal refundable amount;
+            apply per-child lifetime accounting for federal carryovers.
+      - id: in-529-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-mw-r1-in-529
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a6
+          maximum:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a6
+          separate-maximum:
+            status: available
+            value: 750
+            unit: USD/year
+            evidence: *a6
+          refundable: false
+          eligibility: Qualifying contribution to Indiana529, with recapture for nonqualified withdrawals.
+      - id: in-elderly-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &elderly
+          sources: [p414-in-2026-return]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *elderly
+          refundable: true
+          income-through-exclusive:
+            - status: available
+              value: 1000
+              unit: USD/year
+              evidence: *elderly
+            - status: available
+              value: 3000
+              unit: USD/year
+              evidence: *elderly
+            - status: available
+              value: 10000
+              unit: USD/year
+              evidence: *elderly
+          joint-both-elderly:
+            - status: available
+              value: 140
+              unit: USD/year
+              evidence: *elderly
+            - status: available
+              value: 90
+              unit: USD/year
+              evidence: *elderly
+            - status: available
+              value: 80
+              unit: USD/year
+              evidence: *elderly
+          one-elderly:
+            - status: available
+              value: 100
+              unit: USD/year
+              evidence: *elderly
+            - status: available
+              value: 50
+              unit: USD/year
+              evidence: *elderly
+            - status: available
+              value: 40
+              unit: USD/year
+              evidence: *elderly
+          eligibility: At least one spouse or filer age 65 by year end, Indiana residence of at least six months,
+            federal AGI under the applicable limit, and fewer than 180 days incarcerated. Married filers who lived
+            together file jointly. Use the both-elderly table when both spouses meet the age and residency requirements.
+            An otherwise eligible dependent may claim the credit.
+      - id: in-able-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources: [p600-r2-in-resident-exemptions-credits, p600-r2-in-able]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a7
+          maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          eligibility: Qualifying Indiana ABLE contribution, subject to account and recapture rules.
+      - id: in-college-donation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &college-donation
+          sources: [p600-r2-in-cc40, p600-r2-in-college-credit-bulletin, p600-r2-in-resident-exemptions-credits]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *college-donation
+          single-maximum:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *college-donation
+          joint-maximum:
+            status: available
+            value: 200
+            unit: USD/year
+            evidence: *college-donation
+          liability-limit-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *college-donation
+          refundable: false
+          eligibility: Qualified Indiana college donation. Allow the least of half the gift, the filing cap, and
+            full IT-40 line 8 tax after the credits for taxes paid to other states, Twenty-first Century Scholars,
+            the unified elderly credit and the enterprise zone credit.
+      - id: in-lake-county-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &lake
+          sources: [p414-in-2026-return, p600-in-return-rounding]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          income-ceiling:
+            status: available
+            value: 18600
+            unit: USD/year
+            evidence: *lake
+          separate-income-ceiling:
+            status: available
+            value: 9300
+            unit: USD/year
+            evidence: *lake
+          phaseout-from:
+            status: available
+            value: 18000
+            unit: USD/year
+            evidence: *lake
+          separate-phaseout-from:
+            status: available
+            value: 9000
+            unit: USD/year
+            evidence: *lake
+          phaseout-headroom-fraction:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *lake
+          maximum:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *lake
+          separate-maximum:
+            status: available
+            value: 150
+            unit: USD/year
+            evidence: *lake
+          refundable: true
+          eligibility: Lake County principal-home property tax paid. Modified Indiana AGI is IT-40 line 7 plus any
+            homeowner property tax deduction. Income must be below the applicable ceiling. Remove the homeowner
+            deduction when claiming the credit.
+          calculation: Below the applicable phaseout start, take the smaller of tax paid and the credit maximum.
+            From the phaseout start through the last eligible dollar, take the smaller of tax paid and half the
+            income headroom below the ceiling, with the headroom calculation rounded to whole dollars.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: in-federal-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a2
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+employeePayroll:
+  status: available
+  programs:
+    - id: in-other-worker-payroll
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a8
+        sources:
+          - p4-mw-ui-financing
+          - p4-mw-ui-2026
+          - p4-mw-leave-inventory
+        vintage: 2025; 2026; undated
+        basis: carry-forward
+        estimated: true
+        derivation: DOL employee-UI inventory and CRS PFML/TDI inventory exclude Indiana. Carry leave inventory to
+          2026; employer UI and voluntary coverage are excluded.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a8
+housingCredits:
+  status: available
+  programs:
+    - id: in-separate-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: *a2
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a2
+localIncome:
+  basicEffectivePercentOfGross:
+    evidence: &inLocal1
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 6973333. At single-worker gross
+        75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100
+        by residents / state total. County and city each include their assigned district levies once; Basic is
+        their sum.
+      estimated: true
+      sources:
+        - p4-mw-county-2025
+        - p414-in-ct40
+      vintage: 2025; 2026
+    status: available
+    unit: percent
+    value: 1.7303350484863789
+  benchmark:
+    dependents: 0
+    filingStatus: single
+    grossAnnualWages:
+      evidence:
+        basis: derived
+        derivation: Selected single-worker benchmark; no dependents; same residence and workplace.
+        estimated: true
+        sources:
+          - p414-in-ct40
+        vintage: "2026"
+      status: available
+      unit: USD/year
+      value: 75000
+    residenceAndWork: same-locality
+  cityEffectivePercentOfGross:
+    evidence: *inLocal1
+    status: available
+    unit: percent
+    value: 0
+  countyEffectivePercentOfGross:
+    evidence: *inLocal1
+    status: available
+    unit: percent
+    value: 1.7303350484863789
+  population:
+    areas:
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 1184
+        id: in-area-001
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal2
+                basis: derived
+                derivation: CT-40 rate .016 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1184.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1184
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .016 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1184. Period
+                  liability 1184 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.5786666666666667
+            evidence: *inLocal2
+            id: in-county-001
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 36650
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 1177
+        id: in-area-003
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal3
+                basis: derived
+                derivation: CT-40 rate .0159 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1177.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1177
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0159 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1177. Period
+                  liability 1177 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.5693333333333332
+            evidence: *inLocal3
+            id: in-county-003
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 402329
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 1295
+        id: in-area-005
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal4
+                basis: derived
+                derivation: CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1295
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal47
+                basis: derived
+                derivation: CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295. Period
+                  liability 1295 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.7266666666666666
+            evidence: *inLocal4
+            id: in-county-005
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 85729
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 1325
+        id: in-area-007
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal5
+                basis: derived
+                derivation: CT-40 rate .0179 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1325.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1325
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0179 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1325. Period
+                  liability 1325 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.7666666666666668
+            evidence: *inLocal5
+            id: in-county-007
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 8883
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 1850
+        id: in-area-009
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal6
+                basis: derived
+                derivation: CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1850
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal40
+                basis: derived
+                derivation: CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850. Period
+                  liability 1850 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.466666666666667
+            evidence: *inLocal6
+            id: in-county-009
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 11730
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 1260
+        id: in-area-011
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal7
+                basis: derived
+                derivation: CT-40 rate .017025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1260.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1260
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .017025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1260. Period
+                  liability 1260 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.68
+            evidence: *inLocal7
+            id: in-county-011
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 80689
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 1867
+        id: in-area-013
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal8
+                basis: derived
+                derivation: CT-40 rate .025234 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1867.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1867
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .025234 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1867. Period
+                  liability 1867 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.489333333333333
+            evidence: *inLocal8
+            id: in-county-013
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 15777
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 1830
+        id: in-area-015
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal9
+                basis: derived
+                derivation: CT-40 rate .024733 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1830.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1830
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .024733 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1830. Period
+                  liability 1830 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.44
+            evidence: *inLocal9
+            id: in-county-015
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 20655
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 2183
+        id: in-area-017
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal10
+                basis: derived
+                derivation: CT-40 rate .0295 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2183.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2183
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0295 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2183. Period
+                  liability 2183 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9106666666666667
+            evidence: *inLocal10
+            id: in-county-017
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 37836
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 1480
+        id: in-area-019
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal11
+                basis: derived
+                derivation: CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1480
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal22
+                basis: derived
+                derivation: CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480. Period
+                  liability 1480 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.9733333333333332
+            evidence: *inLocal11
+            id: in-county-019
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 130451
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 1739
+        id: in-area-021
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal12
+                basis: derived
+                derivation: CT-40 rate .0235 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1739.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1739
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal31
+                basis: derived
+                derivation: CT-40 rate .0235 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1739. Period
+                  liability 1739 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.3186666666666667
+            evidence: *inLocal12
+            id: in-county-021
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 26410
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 1961
+        id: in-area-023
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal13
+                basis: derived
+                derivation: CT-40 rate .0265 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1961.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1961
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal54
+                basis: derived
+                derivation: CT-40 rate .0265 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1961. Period
+                  liability 1961 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.6146666666666665
+            evidence: *inLocal13
+            id: in-county-023
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal1
+          status: available
+          unit: count
+          value: 33322
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal1
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: &inLocal15
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include
+              verified untaxed areas. Area residents reconcile to county counts and state total 6973333. At
+              single-worker gross 75000, no dependents, same residence/work locality, weight each area's period
+              local dollars / gross × 100 by residents / state total. County and city each include their assigned
+              district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p414-in-ct40
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 1221
+        id: in-area-025
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal14
+                basis: derived
+                derivation: CT-40 rate .0165 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1221.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1221
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal45
+                basis: derived
+                derivation: CT-40 rate .0165 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1221. Period
+                  liability 1221 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.628
+            evidence: *inLocal14
+            id: in-county-025
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 10509
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 1110
+        id: in-area-027
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal16
+                basis: derived
+                derivation: CT-40 rate .015 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1110.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1110
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal20
+                basis: derived
+                derivation: CT-40 rate .015 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1110. Period
+                  liability 1110 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.48
+            evidence: *inLocal16
+            id: in-county-027
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 34209
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 1036
+        id: in-area-029
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal17
+                basis: derived
+                derivation: CT-40 rate .014 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1036.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1036
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal43
+                basis: derived
+                derivation: CT-40 rate .014 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1036. Period
+                  liability 1036 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.3813333333333333
+            evidence: *inLocal17
+            id: in-county-029
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 51609
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 1813
+        id: in-area-031
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal18
+                basis: derived
+                derivation: CT-40 rate .0245 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1813.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1813
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0245 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1813. Period
+                  liability 1813 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.4173333333333336
+            evidence: *inLocal18
+            id: in-county-031
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 26576
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 1576
+        id: in-area-033
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal19
+                basis: derived
+                derivation: CT-40 rate .0213 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1576.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1576
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0213 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1576. Period
+                  liability 1576 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.1013333333333333
+            evidence: *inLocal19
+            id: in-county-033
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 44535
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 1110
+        id: in-area-035
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal16
+              status: available
+              unit: USD/year
+              value: 1110
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal20
+              status: available
+              unit: percent
+              value: 1.48
+            evidence: *inLocal16
+            id: in-county-035
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 113106
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 888
+        id: in-area-037
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal21
+                basis: derived
+                derivation: CT-40 rate .012 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $888.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 888
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal56
+                basis: derived
+                derivation: CT-40 rate .012 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $888. Period
+                  liability 888 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.184
+            evidence: *inLocal21
+            id: in-county-037
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 44016
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 1480
+        id: in-area-039
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal11
+              status: available
+              unit: USD/year
+              value: 1480
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal22
+              status: available
+              unit: percent
+              value: 1.9733333333333332
+            evidence: *inLocal11
+            id: in-county-039
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 208774
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 2087
+        id: in-area-041
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal23
+                basis: derived
+                derivation: CT-40 rate .0282 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2087.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2087
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0282 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2087. Period
+                  liability 2087 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.7826666666666666
+            evidence: *inLocal23
+            id: in-county-041
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 23533
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 1399
+        id: in-area-043
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal24
+                basis: derived
+                derivation: CT-40 rate .0189 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1399.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1399
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0189 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1399. Period
+                  liability 1399 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.8653333333333335
+            evidence: *inLocal24
+            id: in-county-043
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 82153
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 1554
+        id: in-area-045
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal25
+                basis: derived
+                derivation: CT-40 rate .021 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1554.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1554
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal38
+                basis: derived
+                derivation: CT-40 rate .021 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1554. Period
+                  liability 1554 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.072
+            evidence: *inLocal25
+            id: in-county-045
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 17013
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 1258
+        id: in-area-047
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal26
+                basis: derived
+                derivation: CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1258
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal35
+                basis: derived
+                derivation: CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258. Period
+                  liability 1258 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.6773333333333333
+            evidence: *inLocal26
+            id: in-county-047
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 23286
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 2131
+        id: in-area-049
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal27
+                basis: derived
+                derivation: CT-40 rate .0288 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2131.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2131
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0288 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2131. Period
+                  liability 2131 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.841333333333333
+            evidence: *inLocal27
+            id: in-county-049
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal15
+          status: available
+          unit: count
+          value: 20091
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal15
+          status: available
+          unit: USD/year
+          value: 962
+        id: in-area-051
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal28
+                basis: derived
+                derivation: CT-40 rate .013 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $962.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 962
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .013 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $962. Period
+                  liability 962 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.2826666666666666
+            evidence: *inLocal28
+            id: in-county-051
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: &inLocal29
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include
+              verified untaxed areas. Area residents reconcile to county counts and state total 6973333. At
+              single-worker gross 75000, no dependents, same residence/work locality, weight each area's period
+              local dollars / gross × 100 by residents / state total. County and city each include their assigned
+              district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p414-in-ct40
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 33091
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 2035
+        id: in-area-053
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal30
+                basis: derived
+                derivation: CT-40 rate .0275 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2035.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2035
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal72
+                basis: derived
+                derivation: CT-40 rate .0275 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2035. Period
+                  liability 2035 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.7133333333333334
+            evidence: *inLocal30
+            id: in-county-053
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 66524
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 1739
+        id: in-area-055
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal12
+              status: available
+              unit: USD/year
+              value: 1739
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal31
+              status: available
+              unit: percent
+              value: 2.3186666666666667
+            evidence: *inLocal12
+            id: in-county-055
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 31165
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 814
+        id: in-area-057
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal32
+                basis: derived
+                derivation: CT-40 rate .011 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $814.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 814
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .011 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $814. Period
+                  liability 814 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.0853333333333333
+            evidence: *inLocal32
+            id: in-county-057
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 387036
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 1436
+        id: in-area-059
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal33
+                basis: derived
+                derivation: CT-40 rate .0194 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1436.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1436
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0194 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1436. Period
+                  liability 1436 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.9146666666666665
+            evidence: *inLocal33
+            id: in-county-059
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 90969
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 740
+        id: in-area-061
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal34
+                basis: derived
+                derivation: CT-40 rate .01 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $740.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 740
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal44
+                basis: derived
+                derivation: CT-40 rate .01 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $740. Period
+                  liability 740 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 0.9866666666666666
+            evidence: *inLocal34
+            id: in-county-061
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 40437
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 1258
+        id: in-area-063
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal26
+              status: available
+              unit: USD/year
+              value: 1258
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal35
+              status: available
+              unit: percent
+              value: 1.6773333333333333
+            evidence: *inLocal26
+            id: in-county-063
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 193510
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 1495
+        id: in-area-065
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal36
+                basis: derived
+                derivation: CT-40 rate .0202 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1495.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1495
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal49
+                basis: derived
+                derivation: CT-40 rate .0202 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1495. Period
+                  liability 1495 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.9933333333333334
+            evidence: *inLocal36
+            id: in-county-065
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 49137
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 1739
+        id: in-area-067
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal12
+              status: available
+              unit: USD/year
+              value: 1739
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal31
+              status: available
+              unit: percent
+              value: 2.3186666666666667
+            evidence: *inLocal12
+            id: in-county-067
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 83904
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 1443
+        id: in-area-069
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal37
+                basis: derived
+                derivation: CT-40 rate .0195 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1443.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1443
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0195 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1443. Period
+                  liability 1443 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.924
+            evidence: *inLocal37
+            id: in-county-069
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 37224
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 1554
+        id: in-area-071
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal25
+              status: available
+              unit: USD/year
+              value: 1554
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal38
+              status: available
+              unit: percent
+              value: 2.072
+            evidence: *inLocal25
+            id: in-county-071
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 47370
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 2119
+        id: in-area-073
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal39
+                basis: derived
+                derivation: CT-40 rate .02864 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2119.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2119
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .02864 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2119. Period
+                  liability 2119 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.825333333333333
+            evidence: *inLocal39
+            id: in-county-073
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 33894
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 1850
+        id: in-area-075
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal6
+              status: available
+              unit: USD/year
+              value: 1850
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal40
+              status: available
+              unit: percent
+              value: 2.466666666666667
+            evidence: *inLocal6
+            id: in-county-075
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 20118
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal29
+          status: available
+          unit: USD/year
+          value: 762
+        id: in-area-077
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal41
+                basis: derived
+                derivation: CT-40 rate .0103 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $762.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 762
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0103 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $762. Period
+                  liability 762 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.016
+            evidence: *inLocal41
+            id: in-county-077
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal29
+          status: available
+          unit: count
+          value: 33279
+      - cityAnnualTaxAtBenchmark:
+          evidence: &inLocal42
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include
+              verified untaxed areas. Area residents reconcile to county counts and state total 6973333. At
+              single-worker gross 75000, no dependents, same residence/work locality, weight each area's period
+              local dollars / gross × 100 by residents / state total. County and city each include their assigned
+              district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p414-in-ct40
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 1850
+        id: in-area-079
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal6
+              status: available
+              unit: USD/year
+              value: 1850
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal40
+              status: available
+              unit: percent
+              value: 2.466666666666667
+            evidence: *inLocal6
+            id: in-county-079
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 27622
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 1036
+        id: in-area-081
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal17
+              status: available
+              unit: USD/year
+              value: 1036
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal43
+              status: available
+              unit: percent
+              value: 1.3813333333333333
+            evidence: *inLocal17
+            id: in-county-081
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 174262
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 1258
+        id: in-area-083
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal26
+              status: available
+              unit: USD/year
+              value: 1258
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal35
+              status: available
+              unit: percent
+              value: 1.6773333333333333
+            evidence: *inLocal26
+            id: in-county-083
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 35652
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 740
+        id: in-area-085
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal34
+              status: available
+              unit: USD/year
+              value: 740
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal44
+              status: available
+              unit: percent
+              value: 0.9866666666666666
+            evidence: *inLocal34
+            id: in-county-085
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 80892
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 1221
+        id: in-area-087
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal14
+              status: available
+              unit: USD/year
+              value: 1221
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal45
+              status: available
+              unit: percent
+              value: 1.628
+            evidence: *inLocal14
+            id: in-county-087
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 41305
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 1110
+        id: in-area-089
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal16
+              status: available
+              unit: USD/year
+              value: 1110
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal20
+              status: available
+              unit: percent
+              value: 1.48
+            evidence: *inLocal16
+            id: in-county-089
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 504612
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 1073
+        id: in-area-091
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal46
+                basis: derived
+                derivation: CT-40 rate .0145 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1073.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1073
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal58
+                basis: derived
+                derivation: CT-40 rate .0145 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1073. Period
+                  liability 1073 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.4306666666666668
+            evidence: *inLocal46
+            id: in-county-091
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 111294
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 1295
+        id: in-area-093
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal4
+              status: available
+              unit: USD/year
+              value: 1295
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal47
+              status: available
+              unit: percent
+              value: 1.7266666666666666
+            evidence: *inLocal4
+            id: in-county-093
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 45568
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 1665
+        id: in-area-095
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal48
+                basis: derived
+                derivation: CT-40 rate .0225 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1665.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1665
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0225 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1665. Period
+                  liability 1665 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.22
+            evidence: *inLocal48
+            id: in-county-095
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 135088
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 1495
+        id: in-area-097
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal36
+              status: available
+              unit: USD/year
+              value: 1495
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal49
+              status: available
+              unit: percent
+              value: 1.9933333333333334
+            evidence: *inLocal36
+            id: in-county-097
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 992196
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 925
+        id: in-area-099
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal50
+                basis: derived
+                derivation: CT-40 rate .0125 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $925.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 925
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &inLocal73
+                basis: derived
+                derivation: CT-40 rate .0125 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $925. Period
+                  liability 925 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.2333333333333334
+            evidence: *inLocal50
+            id: in-county-099
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 46599
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 1850
+        id: in-area-101
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal6
+              status: available
+              unit: USD/year
+              value: 1850
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal40
+              status: available
+              unit: percent
+              value: 2.466666666666667
+            evidence: *inLocal6
+            id: in-county-101
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 9856
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 1880
+        id: in-area-103
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal51
+                basis: derived
+                derivation: CT-40 rate .0254 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1880.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1880
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0254 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1880. Period
+                  liability 1880 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.506666666666667
+            evidence: *inLocal51
+            id: in-county-103
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal42
+          status: available
+          unit: count
+          value: 34487
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal42
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: &inLocal53
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include
+              verified untaxed areas. Area residents reconcile to county counts and state total 6973333. At
+              single-worker gross 75000, no dependents, same residence/work locality, weight each area's period
+              local dollars / gross × 100 by residents / state total. County and city each include their assigned
+              district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p414-in-ct40
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 1584
+        id: in-area-105
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal52
+                basis: derived
+                derivation: CT-40 rate .0214 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1584.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1584
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0214 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1584. Period
+                  liability 1584 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.112
+            evidence: *inLocal52
+            id: in-county-105
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 143345
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 1961
+        id: in-area-107
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal13
+              status: available
+              unit: USD/year
+              value: 1961
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal54
+              status: available
+              unit: percent
+              value: 2.6146666666666665
+            evidence: *inLocal13
+            id: in-county-107
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 38954
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 2013
+        id: in-area-109
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal55
+                basis: derived
+                derivation: CT-40 rate .0272 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2013.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2013
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0272 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2013. Period
+                  liability 2013 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.6839999999999997
+            evidence: *inLocal55
+            id: in-county-109
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 74967
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 740
+        id: in-area-111
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal34
+              status: available
+              unit: USD/year
+              value: 740
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal44
+              status: available
+              unit: percent
+              value: 0.9866666666666666
+            evidence: *inLocal34
+            id: in-county-111
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 14188
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 1295
+        id: in-area-113
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal4
+              status: available
+              unit: USD/year
+              value: 1295
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal47
+              status: available
+              unit: percent
+              value: 1.7266666666666666
+            evidence: *inLocal4
+            id: in-county-113
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 47937
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 1480
+        id: in-area-115
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal11
+              status: available
+              unit: USD/year
+              value: 1480
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal22
+              status: available
+              unit: percent
+              value: 1.9733333333333332
+            evidence: *inLocal11
+            id: in-county-115
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 5994
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 1295
+        id: in-area-117
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal4
+              status: available
+              unit: USD/year
+              value: 1295
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal47
+              status: available
+              unit: percent
+              value: 1.7266666666666666
+            evidence: *inLocal4
+            id: in-county-117
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 19834
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 1850
+        id: in-area-119
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal6
+              status: available
+              unit: USD/year
+              value: 1850
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal40
+              status: available
+              unit: percent
+              value: 2.466666666666667
+            evidence: *inLocal6
+            id: in-county-119
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 21886
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 1961
+        id: in-area-121
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal13
+              status: available
+              unit: USD/year
+              value: 1961
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal54
+              status: available
+              unit: percent
+              value: 2.6146666666666665
+            evidence: *inLocal13
+            id: in-county-121
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 16642
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 1036
+        id: in-area-123
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal17
+              status: available
+              unit: USD/year
+              value: 1036
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal43
+              status: available
+              unit: percent
+              value: 1.3813333333333333
+            evidence: *inLocal17
+            id: in-county-123
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 19389
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 888
+        id: in-area-125
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal21
+              status: available
+              unit: USD/year
+              value: 888
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal56
+              status: available
+              unit: percent
+              value: 1.184
+            evidence: *inLocal21
+            id: in-county-125
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 12003
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 370
+        id: in-area-127
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal57
+                basis: derived
+                derivation: CT-40 rate .005 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $370.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 370
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .005 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $370. Period
+                  liability 370 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 0.4933333333333333
+            evidence: *inLocal57
+            id: in-county-127
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 176049
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 1073
+        id: in-area-129
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal46
+              status: available
+              unit: USD/year
+              value: 1073
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal58
+              status: available
+              unit: percent
+              value: 1.4306666666666668
+            evidence: *inLocal46
+            id: in-county-129
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal53
+          status: available
+          unit: count
+          value: 24988
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal53
+          status: available
+          unit: USD/year
+          value: 2109
+        id: in-area-131
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal59
+                basis: derived
+                derivation: CT-40 rate .0285 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2109.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2109
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0285 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2109. Period
+                  liability 2109 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.812
+            evidence: *inLocal59
+            id: in-county-131
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: &inLocal60
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include
+              verified untaxed areas. Area residents reconcile to county counts and state total 6973333. At
+              single-worker gross 75000, no dependents, same residence/work locality, weight each area's period
+              local dollars / gross × 100 by residents / state total. County and city each include their assigned
+              district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p414-in-ct40
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 12463
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 1702
+        id: in-area-133
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal61
+                basis: derived
+                derivation: CT-40 rate .023 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1702.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1702
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .023 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1702. Period
+                  liability 1702 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.2693333333333334
+            evidence: *inLocal61
+            id: in-county-133
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 37876
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 2220
+        id: in-area-135
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal62
+                basis: derived
+                derivation: CT-40 rate .03 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2220.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2220
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .03 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2220. Period
+                  liability 2220 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.96
+            evidence: *inLocal62
+            id: in-county-135
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 24438
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 1761
+        id: in-area-137
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal63
+                basis: derived
+                derivation: CT-40 rate .0238 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1761.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1761
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0238 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1761. Period
+                  liability 1761 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.348
+            evidence: *inLocal63
+            id: in-county-137
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 29434
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 1591
+        id: in-area-139
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal64
+                basis: derived
+                derivation: CT-40 rate .0215 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1591.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1591
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0215 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1591. Period
+                  liability 1591 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.1213333333333333
+            evidence: *inLocal64
+            id: in-county-139
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 16767
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 1295
+        id: in-area-141
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal4
+              status: available
+              unit: USD/year
+              value: 1295
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal47
+              status: available
+              unit: percent
+              value: 1.7266666666666666
+            evidence: *inLocal4
+            id: in-county-141
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 272861
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 1598
+        id: in-area-143
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal65
+                basis: derived
+                derivation: CT-40 rate .0216 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1598.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1598
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0216 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1598. Period
+                  liability 1598 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.130666666666667
+            evidence: *inLocal65
+            id: in-county-143
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 25053
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 1258
+        id: in-area-145
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal26
+              status: available
+              unit: USD/year
+              value: 1258
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal35
+              status: available
+              unit: percent
+              value: 1.6773333333333333
+            evidence: *inLocal26
+            id: in-county-145
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 45882
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 592
+        id: in-area-147
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal66
+                basis: derived
+                derivation: CT-40 rate .008 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $592.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 592
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .008 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $592. Period
+                  liability 592 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 0.7893333333333333
+            evidence: *inLocal66
+            id: in-county-147
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 20061
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 1265
+        id: in-area-149
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal67
+                basis: derived
+                derivation: CT-40 rate .0171 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1265.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1265
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0171 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1265. Period
+                  liability 1265 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.6866666666666665
+            evidence: *inLocal67
+            id: in-county-149
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 23425
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 1473
+        id: in-area-151
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal68
+                basis: derived
+                derivation: CT-40 rate .0199 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1473.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1473
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0199 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1473. Period
+                  liability 1473 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.9640000000000002
+            evidence: *inLocal68
+            id: in-county-151
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 34799
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 1258
+        id: in-area-153
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal26
+              status: available
+              unit: USD/year
+              value: 1258
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal35
+              status: available
+              unit: percent
+              value: 1.6773333333333333
+            evidence: *inLocal26
+            id: in-county-153
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 20831
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 1073
+        id: in-area-155
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal46
+              status: available
+              unit: USD/year
+              value: 1073
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal58
+              status: available
+              unit: percent
+              value: 1.4306666666666668
+            evidence: *inLocal46
+            id: in-county-155
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 10037
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal60
+          status: available
+          unit: USD/year
+          value: 947
+        id: in-area-157
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal69
+                basis: derived
+                derivation: CT-40 rate .0128 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $947.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 947
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0128 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $947. Period
+                  liability 947 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.2626666666666666
+            evidence: *inLocal69
+            id: in-county-157
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal60
+          status: available
+          unit: count
+          value: 190456
+      - cityAnnualTaxAtBenchmark:
+          evidence: &inLocal70
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include
+              verified untaxed areas. Area residents reconcile to county counts and state total 6973333. At
+              single-worker gross 75000, no dependents, same residence/work locality, weight each area's period
+              local dollars / gross × 100 by residents / state total. County and city each include their assigned
+              district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p414-in-ct40
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 1924
+        id: in-area-159
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal71
+                basis: derived
+                derivation: CT-40 rate .026 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1924.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1924
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .026 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1924. Period
+                  liability 1924 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.5653333333333332
+            evidence: *inLocal71
+            id: in-county-159
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 15319
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 2035
+        id: in-area-161
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal30
+              status: available
+              unit: USD/year
+              value: 2035
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal72
+              status: available
+              unit: percent
+              value: 2.7133333333333334
+            evidence: *inLocal30
+            id: in-county-161
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 6863
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 925
+        id: in-area-163
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal50
+              status: available
+              unit: USD/year
+              value: 925
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal73
+              status: available
+              unit: percent
+              value: 1.2333333333333334
+            evidence: *inLocal50
+            id: in-county-163
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 181995
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 1110
+        id: in-area-165
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal16
+              status: available
+              unit: USD/year
+              value: 1110
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal20
+              status: available
+              unit: percent
+              value: 1.48
+            evidence: *inLocal16
+            id: in-county-165
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 15488
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 1480
+        id: in-area-167
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal11
+              status: available
+              unit: USD/year
+              value: 1480
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal22
+              status: available
+              unit: percent
+              value: 1.9733333333333332
+            evidence: *inLocal11
+            id: in-county-167
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 106512
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 2146
+        id: in-area-169
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal74
+                basis: derived
+                derivation: CT-40 rate .029 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2146.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2146
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .029 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2146. Period
+                  liability 2146 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.8613333333333335
+            evidence: *inLocal74
+            id: in-county-169
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 30713
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 1569
+        id: in-area-171
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal75
+                basis: derived
+                derivation: CT-40 rate .0212 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1569.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1569
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0212 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1569. Period
+                  liability 1569 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.092
+            evidence: *inLocal75
+            id: in-county-171
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 8474
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 740
+        id: in-area-173
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal34
+              status: available
+              unit: USD/year
+              value: 740
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal44
+              status: available
+              unit: percent
+              value: 0.9866666666666666
+            evidence: *inLocal34
+            id: in-county-173
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 66803
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 1480
+        id: in-area-175
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal11
+              status: available
+              unit: USD/year
+              value: 1480
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal22
+              status: available
+              unit: percent
+              value: 1.9733333333333332
+            evidence: *inLocal11
+            id: in-county-175
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 28383
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 925
+        id: in-area-177
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal50
+              status: available
+              unit: USD/year
+              value: 925
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal73
+              status: available
+              unit: percent
+              value: 1.2333333333333334
+            evidence: *inLocal50
+            id: in-county-177
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 66169
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 1554
+        id: in-area-179
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *inLocal25
+              status: available
+              unit: USD/year
+              value: 1554
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *inLocal38
+              status: available
+              unit: percent
+              value: 2.072
+            evidence: *inLocal25
+            id: in-county-179
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 28883
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 1717
+        id: in-area-181
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal76
+                basis: derived
+                derivation: CT-40 rate .0232 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1717.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1717
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .0232 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1717. Period
+                  liability 1717 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.2893333333333334
+            evidence: *inLocal76
+            id: in-county-181
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 25164
+      - cityAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *inLocal70
+          status: available
+          unit: USD/year
+          value: 1245
+        id: in-area-183
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &inLocal77
+                basis: derived
+                derivation: CT-40 rate .016829 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1245.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1245
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: CT-40 rate .016829 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1245. Period
+                  liability 1245 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p414-in-ct40
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.66
+            evidence: *inLocal77
+            id: in-county-183
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Form IT-40 line 7 after deductions and exemptions.
+              kind: state-taxable-income
+        residents:
+          evidence: *inLocal70
+          status: available
+          unit: count
+          value: 35046
+    stateTotal:
+      evidence:
+        basis: survey-proxy
+        derivation: Census county/state resident estimates retained as the 2026 allocation denominators.
+        estimated: true
+        sources:
+          - p4-mw-county-2025
+        vintage: "2025"
+      status: available
+      unit: count
+      value: 6973333
+  status: available
+sales:
+  stateRate:
+    status: available
+    value: 7
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-in-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 0
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1, 2026 population-weighted local component, as printed; precision retained.
+  combinedRate:
+    status: available
+    value: 7
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
+        during 2026 are not reweighted. Published rounding can differ from state plus printed local.
+  spending:
+    evidence: &a87
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.07. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-mw-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence: *a87
+      status: available
+      unit: fraction
+      value: 0.07
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 408
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 475
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 520
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 555
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 584
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 625
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 564
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 655
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 716
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 764
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 804
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 860
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 640
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 743
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 812
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 867
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 912
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 976
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 704
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 817
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 894
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 953
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 1002
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 1072
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 759
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 880
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 964
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1028
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1082
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1157
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 807
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 937
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1026
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1094
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1151
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1231
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 852
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 989
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1082
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1154
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1214
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1298
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 893
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1037
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1133
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1210
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1271
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1360
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 930
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1081
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1181
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1260
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1325
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1418
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 980
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1137
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1244
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1327
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1395
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1493
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1044
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1212
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1324
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1413
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1486
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1589
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1102
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1279
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1398
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1491
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1568
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1677
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1155
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1340
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1465
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1563
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1643
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1757
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1204
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1397
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1527
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1629
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1713
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1832
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1255
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1455
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1591
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1697
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1785
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1909
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1308
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1518
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1659
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1770
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1862
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1991
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1359
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1576
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1723
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1837
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1933
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 2067
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1406
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1631
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1782
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1901
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 2000
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 2138
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1677
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1945
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2126
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2267
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2385
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2549
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence: &a88
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 4574359600
+  aggregateOwnerValue:
+    evidence: *a88
+    status: available
+    unit: USD
+    value: 596712828900
+  medianOwnerValue:
+    evidence: *a88
+    status: available
+    unit: USD
+    value: 255200
+  monthlyGrossRent:
+    evidence: *a88
+    status: available
+    unit: USD/month
+    value: 1187
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 4574359600 / 596712828900; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.007665931380145663
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 4815863
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 75898657600 miles/year."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 75898657600
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 75898657600 miles/year. Divide 75898657600 by 4815863
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 15760.136366005428
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-05-05
+        rate:
+          status: available
+          value: 0.37
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-mw-in-gas-notice
+              - p4-mw-in-gas-license
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 36-cent gasoline excise plus 1-cent oil inspection before excise suspension; general gasoline use
+              tax excluded.
+      - effective:
+          from: 2026-05-06
+          through: 2026-12-04
+        rate:
+          status: available
+          value: 0.01
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-mw-in-gas-notice
+              - p4-mw-in-gas-license
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Departmental Notice 45 November 2026 suspends gasoline excise May 6 through December 4. One-cent
+              oil inspection is expressly not suspended; general gasoline use tax excluded.
+      - effective:
+          from: 2026-12-05
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.38
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p600-in-gas-resumption
+              - p4-mw-in-gas-license
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: DOR confirmed December 5 resumption. Add 37-cent excise effective July 1 and 1-cent oil
+              inspection. General gasoline use tax excluded.

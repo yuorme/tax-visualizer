@@ -4,7 +4,9 @@
   "files": [
     {
       "path": "data/us/2026/northeast/CT.yaml",
-      "sha256": "0e754cdc976137978f098ab8c711296f4c3c697b407df7a12174d648a25f77a3"
+      "sha256": "0e754cdc976137978f098ab8c711296f4c3c697b407df7a12174d648a25f77a3",
+      "productionSha256": "3cdc48ea67234ff9fe811adacaa28c65dec292c699b15200b99674391ea0d319",
+      "change": "#598"
     },
     {
       "path": "data/us/2026/northeast/ME.yaml",

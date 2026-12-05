@@ -1,0 +1,988 @@
+Title: North Dakota Century Code t57c38
+URL: https://ndlegis.gov/cencode/t57c38.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 2429bef99ad1fccf9bc14f4e0d4cbb11948c3798fbadc3326677fd34c5e42979
+Publication date modified: 2025-12-31
+PDF pages: 1-17 of 69
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 69 ---
+
+CHAPTER 57-38
+INCOME TAX
+57-38-01. Definitions.
+As used in this chapter, unless the context or subject matter otherwise requires:
+1. "Chronically mentally ill" means a person who, as a result of a mental disorder, exhibits
+emotional or behavioral functioning which is so impaired as to interfere substantially
+with the person's capacity to remain in the community without verified supportive
+treatment or services of a long-term or indefinite duration. This mental disability must
+be severe and persistent, resulting in a long-term limitation of the person's functional
+capacities for primary activities of daily living such as interpersonal relationships,
+homemaking, self-care, employment, and recreation.
+2. "Corporation" includes associations, business trusts, joint stock companies, and
+insurance companies.
+3. "Developmental disability" has the same meaning as defined in section 25-01.2-01.
+4. "Domestic" when applied to a corporation means created or organized under the laws
+of North Dakota.
+5. "Federal Internal Revenue Code of 1954, as amended", "United States Internal
+Revenue Code of 1954, as amended", and "Internal Revenue Code of 1954, as
+amended", mean the United States Internal Revenue Code of 1986, as amended.
+Reference to the Internal Revenue Code of 1954, as amended, includes a reference to
+the United States Internal Revenue Code of 1986, as amended, and reference to the
+United States Internal Revenue Code of 1986, as amended, includes a reference to
+the provisions of law formerly known as the Internal Revenue Code of 1954, as
+amended.
+a. Except that the provisions of section 168(f)(8) of the Internal Revenue Code of
+1954, as amended, are not adopted in those instances when the minimum
+investment by the lessor is less than one hundred percent for the purpose of
+computing North Dakota taxable income for individuals, estates, trusts, and
+corporations for taxable years beginning on or after January 1, 1983. Therefore,
+federal taxable income must be increased, or decreased, as the case may be, to
+reflect the adoption or nonadoption of the provisions of section 168(f)(8) of the
+Internal Revenue Code of 1954, as amended, and such adjustments must be
+made before computing income subject to apportionment.
+b. Provided, that one-half of the amount not allowed as an accelerated cost
+recovery system depreciation deduction for the taxable year beginning after
+December 31, 1982, may be deducted from federal taxable income in each of the
+next two taxable years beginning after December 31, 1985, and one-half of the
+amount not allowed as an accelerated cost recovery system depreciation
+deduction for the taxable year beginning after December 31, 1983, may be
+deducted from federal taxable income in each of the next two years beginning
+after December 31, 1987, and one-half of the amount not allowed as an
+accelerated cost recovery system depreciation deduction for the taxable year
+beginning after December 31, 1984, may be deducted from federal taxable
+income in each of the next two taxable years beginning after December 31, 1989.
+All such adjustments must be made before computing income subject to
+apportionment.
+c. Provided, that the depreciation adjustments allowed in subdivision b shall be
+limited to those eligible assets acquired during taxable years beginning after
+December 31, 1982. Acquisitions made before taxable years beginning
+January 1, 1983, must be depreciated pursuant to the methods permissible under
+Internal Revenue Code provisions in effect prior to January 1, 1981.
+d. Except that for purposes of applying the Internal Revenue Code of 1954, as
+amended, with respect to actual distributions made after December 31, 1984, by
+a domestic international sales corporation, or former domestic international sales
+corporation, which was a domestic international sales corporation on
+Page No. 1
+
+--- PDF page 2 of 69 ---
+
+December 31, 1984, any accumulated domestic international sales corporation
+income of a domestic international sales corporation, or former domestic
+international sales corporation, which is derived before January 1, 1985, may not
+be treated as previously taxed income.
+6. "Foreign" when applied to a corporation means created or organized outside of North
+Dakota.
+7. "Mental disorder" means a substantial disorder of the person's emotional processes,
+thought, cognition, or memory. Mental disorder is distinguished from:
+a. Conditions which are primarily those of drug abuse, alcoholism, or intellectual
+disability, unless in addition to one or more of these conditions, the person has a
+mental disorder.
+b. The declining mental abilities that accompany impending death.
+c. Character and personality disorders characterized by lifelong and deeply
+ingrained antisocial behavior patterns, including sexual behaviors which are
+abnormal and prohibited by statute, unless the behavior results from a mental
+disorder.
+8. "Passthrough entity" means a corporation that for the applicable tax year is treated as
+an S corporation under the Internal Revenue Code, a limited liability company that for
+the applicable tax year is not taxed as a corporation for federal income tax purposes, a
+general partnership, limited partnership, limited liability partnership, limited liability
+limited partnership, trust, or a similar entity that passes its income, deductions, and
+credits through to its owners.
+9. "Person" includes individuals, fiduciaries, partnerships, corporations, and limited
+liability companies, and other entities recognized by the laws of this state.
+10. "Qualified investment fund" means any regulated investment company as defined
+under the Internal Revenue Code, which for the calendar year in which the distribution
+is paid:
+a. Has investments in interest-bearing obligations issued by or on behalf of this
+state, any political subdivision of this state, or the United States government; and
+b. Has provided the tax commissioner with a detailed schedule of the assets
+contained in its investment portfolio and a schedule of the income attributable to
+each asset in its investment portfolio for the calendar year.
+11. "Resident" applies only to natural persons and includes, for the purpose of determining
+liability for the tax imposed by this chapter upon or with reference to the income of any
+income year, any person domiciled in the state of North Dakota and any other person
+who maintains a permanent place of abode within the state and spends in the
+aggregate more than seven months of the income year within the state. A full-time
+active duty member of the armed forces assigned to a military installation in this state,
+or the member's spouse, is not a "resident" of this state for purposes of this chapter
+simply by reason of having voted in an election in this state.
+12. "Tax commissioner" means the state tax commissioner.
+13. "Taxable income" in the case of individuals, estates, trusts, and corporations means
+the taxable income as computed for an individual, estate, trust, or corporation for
+federal income tax purposes under the United States Internal Revenue Code of 1954,
+as amended, plus or minus the adjustments as may be provided by this chapter or
+other provisions of law. Except as otherwise expressly provided, "taxable income"
+does not include any amount computed for federal alternative minimum tax purposes.
+14. "Taxpayer" includes any individual, corporation, or fiduciary subject to a tax imposed
+by this chapter.
+15. Any term, as used in this code, as it pertains to the filing and reporting of income,
+deductions, or exemptions or the paying of North Dakota income tax, has the same
+meaning as when used in a comparable context in the laws of the United States
+relating to federal income taxes, unless a different meaning is clearly required or
+contemplated.
+Page No. 2
+
+--- PDF page 3 of 69 ---
+
+57-38-01.1. Declaration of legislative intent.
+It is the intent of the legislative assembly to simplify the state income tax laws and to
+demonstrate that federal legislation is not necessary to deal with certain interstate tax problems,
+by adopting the federal definition of taxable income as the starting point for the computation of
+state income tax by all taxpayers and providing the necessary adjustments thereto to
+substantially preserve and maintain existing exemptions and deductions. It is the further intent
+of the legislative assembly to eliminate double taxation of the earnings of small corporations by
+recognizing a subchapter S election when made for federal income tax purposes.
+57-38-01.2. Adjustments to taxable income for individuals and fiduciaries.
+Repealed by S.L. 2009, ch. 545, § 32.
+57-38-01.3. Adjustments to taxable income for corporations.
+1. The taxable income of a corporation as computed pursuant to the provisions of the
+Internal Revenue Code of 1954, as amended, must be:
+a. Reduced by any interest received from obligations of the United States that is
+included in taxable income or in the computation thereof on the federal return.
+b. Reduced by any other income included in the taxable income, or in the
+computation thereof, on the federal return which is exempt from taxation by this
+state because of the provisions of the Constitution of North Dakota or the
+Constitution of the United States.
+c. Increased by the amount of any income taxes, including income taxes of foreign
+countries, or franchise or privilege taxes measured by income, to the extent that
+such taxes were deducted to determine federal taxable income.
+d. Increased by the amount of any interest and dividends from foreign securities and
+from securities of state and their political subdivisions exempt from federal
+income tax, provided that interest upon obligations of the state of North Dakota or
+any of its political subdivisions may not be included.
+e. Reduced by the amount of net income not allocated and apportioned to this state
+under the provisions of chapter 57-38.1, but only to the extent that the amount of
+net income not allocated and apportioned to this state under the provisions of that
+chapter is not included in any adjustment made pursuant to the preceding
+subdivisions.
+f. Repealed by S.L. 2003, ch. 529, § 3.
+g. Increased by the amount of any special deductions and net operating loss
+deductions to the extent that these items were deducted in determining federal
+taxable income.
+h. Reduced by dividends paid, as defined in section 561 of the Internal Revenue
+Code of 1986, as amended, by a regulated investment company or a fund of a
+regulated investment company as defined in section 851(a) or 851(g) of the
+Internal Revenue Code of 1986, as amended, except that the deduction for
+dividends paid is not allowed with respect to dividends attributable to any income
+that is not subject to taxation under this chapter when earned by the regulated
+investment company. Sections 852(b)(7) and 855 of the Internal Revenue Code
+of 1986, as amended, apply for computing the deduction for dividends paid. A
+regulated investment company is not allowed a deduction for dividends received
+as defined in sections 243 through 245 of the Internal Revenue Code of 1986, as
+amended.
+i. Except for a cooperative described in this subsection, increased by the amount of
+the deduction allowable under section 199 of the Internal Revenue Code
+[26 U.S.C. 199], but only to the extent of the deduction taken to determine federal
+taxable income. For a cooperative that has elected to pass the deduction through
+to its patrons under section 199(d)(3), of the Internal Revenue Code [26 U.S.C.
+199(d)(3)], the increase under this subsection does not include the amount
+passed through to its patrons.
+Page No. 3
+
+--- PDF page 4 of 69 ---
+
+j. For taxable years 2005 and 2006, increased by the amount of extraterritorial
+income as defined in section 114 of the Internal Revenue Code [26 U.S.C. 114],
+that is excluded under sections 101(d), 101(e), and 101(f) of Pub. L. 108-357
+[118 Stat. 1418], but only to the extent the income was excluded in determining
+federal taxable income.
+k. Reduced, for an interest charge domestic international sales corporation without
+economic substance owned by individuals or passthrough entities, by the amount
+of actual or deemed distributions of the interest charge domestic international
+sales corporation to its owners. For purposes of this subsection, "without
+economic substance" means, in the case of an interest charge domestic
+international sales corporation subject to Internal Revenue Code section 992, that
+the interest charge domestic international sales corporation has elected to use
+intercompany pricing rules of Internal Revenue Code section 994, rather than the
+Internal Revenue Code section 482 method. For purposes of this subsection, a
+passthrough entity means an entity that for the applicable tax year is treated as
+an S corporation under this chapter or a cooperative, general partnership, limited
+partnership, limited liability partnership, trust, or limited liability company that for
+the applicable tax year is not taxed as a corporation under this chapter.
+l. Increased by the amount of the dividends paid deduction otherwise allowed under
+section 857 of the Internal Revenue Code of 1986, as amended, if the real estate
+investment trust is a captive real estate investment trust.
+(1) For purposes of this subdivision:
+(a) "Captive real estate trust" means a real estate investment trust the
+shares or beneficial interests of which are not regularly traded on an
+established securities market, and more than fifty percent of the voting
+power or value of the beneficial interests or shares of the real estate
+investment trust are owned or controlled, directly, indirectly, or
+constructively, by a single entity that is:
+[1] Treated as an association taxable as a corporation under the
+Internal Revenue Code of 1986, as amended; and
+[2] Not exempt from federal income taxation under section 501(a) of
+the Internal Revenue Code of 1986, as amended.
+(b) "Listed Australian property trust" means an Australian unit trust
+registered as a managed investment scheme under the Australian
+Corporations Act in which the principal class of units is listed on a
+recognized stock exchange in Australia, and is regularly traded on an
+established securities market, or an entity organized as a trust,
+provided that a listed Australian property trust owns or controls,
+directly or indirectly, seventy-five percent or more of the voting power
+or value of the beneficial interests or shares of such trust.
+(c) "Qualified foreign entity" means a corporation, trust, association, or
+partnership organized outside the laws of the United States, and
+which satisfies all of the following criteria:
+[1] At least seventy-five percent of the entity's total asset value at
+the close of its taxable year is represented by real estate assets
+as defined in section 856(c)(5)(B) of the Internal Revenue Code
+of 1986, as amended, including shares or certificates of
+beneficial interest in any real estate investment trust, cash and
+cash equivalents, and United States government securities;
+[2] The entity is not subject to tax on amounts distributed to its
+beneficial owners or is exempt from entity level taxation;
+[3] The entity distributes at least eighty-five percent of its taxable
+income, as computed in the jurisdiction in which it is organized,
+to the holders of its shares or certificates of beneficial interest on
+an annual basis;
+Page No. 4
+
+--- PDF page 5 of 69 ---
+
+[4] Not more than ten percent of the voting power or value in the
+entity is held directly or indirectly or constructively by a single
+entity or individual, or the shares or beneficial interests of such
+entity are regularly traded on an established securities market;
+and
+[5] The entity is organized in a country that has a tax treaty with the
+United States.
+(d) "Real estate investment trust" has the meaning ascribed in
+section 856 of the Internal Revenue Code of 1986, as amended.
+(2) For the purposes of applying subparagraph a of paragraph 1, the following
+entities are not considered an association taxable as a corporation:
+(a) A real estate investment trust other than a captive real estate
+investment trust;
+(b) A qualified real estate investment trust subsidiary under subsection i of
+section 856 of the Internal Revenue Code of 1986, as amended, other
+than a qualified real estate investment trust subsidiary of a captive real
+estate investment trust;
+(c) A listed Australian property trust; and
+(d) A qualified foreign entity.
+(3) A real estate investment trust that is intended to be regularly traded on an
+established securities market and that satisfies the requirements of
+sections 856(a)(5), 856(a)(6), and 856(h)(2) of the Internal Revenue Code of
+1986, as amended, shall not be deemed a captive real estate investment
+trust within the meaning of this subdivision.
+(4) A real estate investment trust that does not become regularly traded on an
+established securities market within one year of the date on which it first
+became a real estate investment trust shall be deemed not to have been
+regularly traded on an established securities market, retroactive to the date
+it first became a real estate investment trust, and shall file an amended
+return reflecting the retroactive designation for any tax year or part-year
+occurring during its initial year of status as a real estate investment trust. For
+purposes of this subdivision, a real estate investment trust becomes a real
+estate investment trust on the first day that it has both met the requirements
+of section 856 of the Internal Revenue Code of 1986, as amended, and has
+elected to be treated as a real estate investment trust under section 856(c)
+(1) of the Internal Revenue Code of 1986, as amended.
+(5) For purposes of this subdivision, the constructive ownership rules of
+section 318(a) of the Internal Revenue Code of 1986, as amended, as
+modified by section 856(d)(5) of the Internal Revenue Code of 1986, as
+amended, apply in determining the ownership of stock, assets, or net profits
+of any person.
+Provided, however, that each adjustment in the above subdivisions authorized under
+law is allowed only to the extent that the adjustment is allocated and apportioned to
+North Dakota income.
+2. The tax commissioner is hereby authorized to prescribe rules and regulations to
+prevent requiring income that had been previously taxed under this chapter from being
+taxed again because of the provisions of this chapter and to prescribe rules and
+regulations to prevent any income from becoming exempt from taxation because of the
+provisions of this chapter if it would otherwise have been subject to taxation under the
+provisions of this chapter.
+3. The sum calculated pursuant to subsection 1 must be reduced by the amount of any
+net operating loss that is attributable to North Dakota sources, including a net
+operating loss calculated under chapter 57-35.3 for tax years beginning before
+January 1, 2013. If the net operating loss that is attributable to North Dakota sources
+exceeds the sum calculated pursuant to subsection 1, the excess may be carried
+forward for the same time period that an identical federal net operating loss may be
+Page No. 5
+
+--- PDF page 6 of 69 ---
+
+carried forward. If a corporation uses an apportionment formula to determine the
+amount of income that is attributable to North Dakota, the corporation must use the
+same formula to determine the amount of net operating loss that is attributable to
+North Dakota. In addition, no deduction may be taken for a carryforward when
+determining the amount of net operating loss that is attributable to North Dakota
+sources.
+57-38-01.4. Recognition of subchapter S election.
+1. For the purposes of this chapter, any person as defined in section 57-38-01 and
+required to file a North Dakota income tax return who makes an election under
+subchapter S of the Internal Revenue Code of 1954, as amended, for federal income
+tax purposes shall have such status recognized and such person's taxable income
+must be computed as provided in subchapter S of the Internal Revenue Code of 1954,
+as amended, with the adjustments allowed by this chapter or other provisions of law.
+Income of a subchapter S corporation subject to tax for federal income tax purposes is
+also subject to state income tax at the corporate income tax rates imposed by section
+57-38-30.
+2. The distributed and undistributed taxable income of an electing small business
+corporation for federal and state income tax purposes derived from or connected with
+sources in this state does constitute income derived from sources within this state for a
+nonresident person who is a shareholder of such a corporation, and a net operating
+loss of such corporation derived from or connected with sources in this state does
+constitute a loss or deduction connected with sources in this state for such a
+nonresident individual.
+57-38-01.5. Crop insurance proceeds - Option to postpone for income tax purposes.
+Repealed by S.L. 1983, ch. 630, § 2.
+57-38-01.6. Deduction for contributions to retirement plans.
+Repealed by S.L. 1983, ch. 630, § 2.
+57-38-01.7. Income tax credit for charitable contributions - Limitation.
+1. At the election of the taxpayer, there must be allowed, subject to the applicable
+limitations provided in this subsection, as a nonrefundable credit against the income
+tax liability under section 57-38-30 or 57-38-30.3 for the taxable year, an amount equal
+to fifty percent of the aggregate amount of charitable contributions made by the
+taxpayer during the year to nonprofit private institutions of higher education located
+within the state or to the North Dakota independent college fund. The amount
+allowable as a credit under this subsection for any taxable year may not exceed fifty
+percent of the taxpayer's total income tax under this chapter for the year, or two
+thousand five hundred dollars, whichever is less.
+2. At the election of the taxpayer, there must be allowed, subject to the applicable
+limitations provided in this subsection, as a nonrefundable credit against the income
+tax liability under section 57-38-30 or 57-38-30.3 for the taxable year, an amount equal
+to fifty percent of the aggregate amount of charitable contributions made by the
+taxpayer during the year directly to nonprofit private institutions of secondary
+education, located within the state. The amount allowable as a credit under this
+subsection for any taxable year may not exceed fifty percent of the taxpayer's total
+income tax under this chapter for the year, or two thousand five hundred dollars,
+whichever is less.
+3. At the election of the taxpayer, there must be allowed, subject to the applicable
+limitations provided in this subsection, as a nonrefundable credit against the income
+tax liability under section 57-38-30 or 57-38-30.3 for the taxable year, an amount equal
+to fifty percent of the aggregate amount of charitable contributions made by the
+taxpayer during the year directly to nonprofit private institutions of primary education,
+Page No. 6
+
+--- PDF page 7 of 69 ---
+
+located within the state. The amount allowable as a credit under this subsection for
+any taxable year may not exceed fifty percent of the taxpayer's total income tax under
+this chapter for the year, or two thousand five hundred dollars, whichever is less.
+4. A passthrough entity entitled to a credit under this section must be considered to be
+the taxpayer for purposes of this section and the amount of the credit allowed must be
+determined at the passthrough entity level. The amount of the total credit determined
+at the entity level must be passed through to the partners, shareholders, or members
+in proportion to their respective interests in the passthrough entity.
+5. For purposes of this section, the term "nonprofit private institution of higher education"
+means only a nonprofit private educational institution located in the state of North
+Dakota which normally maintains a regular faculty and curriculum, which normally has
+a regularly organized body of students in attendance at the place where its educational
+activities are carried on, and which regularly offers education at a level above the
+twelfth grade. The term "nonprofit private institution of secondary education" means
+only a nonprofit private educational institution located in North Dakota which normally
+maintains a regular faculty and curriculum approved by the state department of public
+instruction, which normally has a regularly organized body of students in attendance at
+the place where its educational activities are carried on, and which regularly offers
+education to students in the ninth through the twelfth grades. The term "nonprofit
+private institution of primary education" means only a nonprofit private educational
+institution located in North Dakota which normally maintains a regular faculty and
+curriculum approved by the state department of public instruction, which normally has
+a regularly organized body of students in attendance at the place where its educational
+activities are carried on, and which regularly offers education to students in
+kindergarten through eighth grade.
+6. For purposes of this section, a taxpayer may elect to treat a contribution as made in
+the preceding taxable year if the contribution and election are made not later than the
+time prescribed in section 57-38-34 for filing the return for that taxable year, including
+extensions granted by the commissioner.
+57-38-01.8. Income tax credit for installation of geothermal, solar, wind, or biomass
+energy devices.
+1. A taxpayer filing a North Dakota income tax return pursuant to the provisions of this
+chapter may claim a credit against the tax liability under section 57-38-30 for the cost
+of a geothermal, solar, or biomass energy device installed before January 1, 2015, in a
+building or on property owned or leased by the taxpayer in North Dakota. A wind
+energy device on which construction was commenced before January 1, 2015, and
+which is installed before January 1, 2017, is eligible for the credit provided in this
+section. The credit for a device installed before January 1, 2001, must be in an amount
+equal to five percent per year for three years, and for a device installed after
+December 31, 2000, must be in an amount equal to three percent per year for five
+years of the actual cost of acquisition and installation of the geothermal, solar, wind, or
+biomass energy device and must be subtracted from any income tax liability of the
+taxpayer as determined pursuant to the provisions of this chapter.
+2. For the purposes of this section:
+a. "Biomass energy device" means a system using agricultural crops, wastes, or
+residues; wood or wood wastes or residues; animal wastes; landfill gas; or other
+biological sources to produce fuel or electricity.
+b. "Geothermal energy device" means a system or mechanism or series of
+mechanisms designed to provide heating or cooling or to produce electrical or
+mechanical power, or any combination of these, by a method which extracts or
+converts the energy naturally occurring beneath the earth's surface in rock
+structures, water, or steam.
+c. "Solar or wind energy device" means a system or mechanism or series of
+mechanisms designed to provide heating or cooling or to produce electrical or
+Page No. 7
+
+--- PDF page 8 of 69 ---
+
+mechanical power, or any combination of these, or to store any of these, by a
+method which converts the natural energy of the sun or wind.
+3. If a geothermal, solar, wind, or biomass energy device is a part of a system which uses
+other means of energy, only that portion of the total system directly attributable to the
+cost of the geothermal, solar, wind, or biomass energy device may be included in
+determining the amount of the credit. The costs of installation may not include costs of
+redesigning, remodeling, or otherwise altering the structure of a building in which a
+geothermal, solar, wind, or biomass energy device is installed.
+4. A partnership, subchapter S corporation, limited partnership, limited liability company,
+or any other passthrough entity that installs a geothermal, solar, wind, or biomass
+energy device in a building or on property owned or leased by the passthrough entity
+must be considered to be the taxpayer for purposes of this section, and the amount of
+the credit allowed with respect to the entity's investments must be determined at the
+passthrough entity level. The amount of the total credit determined at the entity level
+must be passed through to the corporate partners, shareholders, or members in
+proportion to their respective interests in the passthrough entity.
+5. If a taxpayer entitled to the credit provided by this section is a member of a group of
+corporations filing a North Dakota consolidated tax return using the combined
+reporting method, the credit may be claimed against the aggregate North Dakota tax
+liability of all of the corporations included in the North Dakota consolidated return.
+6. a. The credit allowed under this section may not exceed the liability for tax under
+this chapter. If the amount of credit determined under this section exceeds the
+liability for tax under this chapter, the excess may be used as a credit carryover to
+each of the five succeeding taxable years.
+b. Any excess tax credits earned for wind energy devices installed after
+September 30, 2008, and before January 1, 2012, may be used as a credit
+carryover to each of the thirty succeeding taxable years.
+c. For any tax credits for geothermal, solar, or biomass energy devices installed
+after September 30, 2008, and wind energy devices installed after December 31,
+2011, the excess may be used as a credit carryover to each of the ten
+succeeding taxable years.
+7. For geothermal, solar, wind, or biomass energy devices installed after December 31,
+2006, if ownership of a device is transferred at the time installation is complete and the
+device is fully operational, the purchaser of the device is eligible for the tax credit
+under this section. Subsequent purchasers of the device are not eligible for the tax
+credit.
+8. An individual taxpayer filing a North Dakota return pursuant to the provisions of this
+chapter may claim a credit against the tax liability under section 57-38-30.3 for the cost
+of a geothermal energy device installed after December 31, 2008, and before
+January 1, 2015, in a building or on property owned or leased by the taxpayer in North
+Dakota. The credit must be in an amount equal to three percent per year for five years
+of the actual cost of acquisition and installation of the geothermal energy device.
+57-38-01.9. Deduction of contributions to individual retirement account.
+Repealed by S.L. 1983, ch. 630, § 2.
+57-38-01.10. Deferral of crop disaster payments and proceeds of livestock sold on
+account of drought.
+Repealed by S.L. 1983, ch. 630, § 2.
+57-38-01.11. Reporting net operating loss.
+Repealed by S.L. 1983, ch. 630, § 2.
+57-38-01.12. Reporting of investment credit carryback for prior taxable years.
+Repealed by S.L. 1983, ch. 628, § 2.
+Page No. 8
+
+--- PDF page 9 of 69 ---
+
+57-38-01.13. Taxation of the gain or loss resulting from the sale of a principal
+residence.
+Any gain or loss resulting from the sale or exchange of a principal residence in this state by
+a taxpayer who reinvests in another principal residence outside of this state must be treated in
+the same way for state income tax purposes as it is treated for federal income tax purposes.
+57-38-01.14. No gain recognized on property subject to eminent domain sale or
+transfer.
+If any private property, through the exercise of eminent domain, is involuntarily converted
+into property of either like or unlike kind, no gain, either ordinary or capital, may be recognized
+for corporate income tax purposes.
+57-38-01.15. Proration and itemization of deductions and exemptions.
+Repealed by S.L. 1989, ch. 710, § 4.
+57-38-01.16. Income tax credit for employment of individuals with developmental
+disabilities or severe mental illness.
+1. A taxpayer filing an income tax return under this chapter may claim a credit against the
+tax liability imposed under section 57-38-30 or section 57-38-30.3 for a portion of the
+wages paid to an employee with a developmental disability or a severe mental illness.
+2. The credit allowed under this section equals twenty-five percent of up to six thousand
+dollars in wages paid annually by the taxpayer for each employee with a
+developmental disability or severe mental illness, if the department of health and
+human services' vocational rehabilitation division determines the individual has a most
+significant disability, is eligible for services, and requires customized employment or
+supported employment to obtain competitive integrated employment.
+3. Only wages actually paid during the taxpayer's taxable year may be considered for
+purposes of this section. An employee of a subcontractor is considered an employee
+of the contractor to the extent of any wages paid under the contract.
+4. The total of credits allowed under this section may not exceed fifty percent of the
+taxpayer's liability under this chapter.
+5. A taxpayer shall apply, on a form and in the manner prescribed by the department of
+health and human services' vocational rehabilitation division, for a determination of
+whether an employee meets the requirements under subsection 2. If an employee
+meets the requirements, a letter of certification containing the names of the taxpayer
+and the qualifying employee must be issued to the taxpayer.
+6. A taxpayer claiming a credit under this section shall include a copy of the certification
+letter received from the department of health and human services' vocational
+rehabilitation division with the taxpayer's return filed under this chapter for each
+taxable year the credit is claimed.
+7. A passthrough entity entitled to the credit under this section must be considered to be
+the taxpayer for purposes of calculating the credit. The amount of the allowable credit
+must be determined at the passthrough entity level. The total credit determined at the
+entity level must be passed through to the partners, shareholders, or members in
+proportion to their respective interests in the passthrough entity. An individual taxpayer
+may take the credit passed through under this section against the individual's state
+income tax liability under section 57-38-30.3.
+57-38-01.17. Credit for investments in development corporations.
+Repealed by S.L. 2017, ch. 85, § 2.
+57-38-01.18. Gain on stock sale or transfer when corporation has relocated to this
+state.
+Repealed by S.L. 2009, ch. 545, § 32.
+Page No. 9
+
+--- PDF page 10 of 69 ---
+
+57-38-01.19. Income tax credit for alternative fuel motor vehicle conversion
+equipment.
+Expired under S.L. 1993, ch. 555, § 3.
+57-38-01.20. Credit for expenses of caring for certain family members.
+1. An individual is entitled to a credit against the tax imposed under section 57-38-30.3 in
+the amount of qualified care expenses under this section paid by the individual for the
+care of a qualifying family member during the taxable year.
+2. A qualifying family member is an individual who has taxable income of twenty
+thousand dollars or less or a married individual with taxable income of thirty-five
+thousand dollars or less, including that of the individual's spouse, for the taxable year.
+A qualifying family member must be related to the taxpayer by blood or marriage and
+either sixty-five years of age or older or is disabled as defined under title XVI of the
+federal Social Security Act.
+3. a. Qualified care expenses include payments by the taxpayer for home health
+agency services, companionship services, personal care attendant services,
+homemaker services, adult day care, respite care, and other expenses that are
+deductible medical expenses under the Internal Revenue Code. A qualified care
+expense must be:
+(1) Provided to or for the benefit of the qualifying family member or to assist the
+taxpayer in caring for the qualifying family member;
+(2) Provided by an organization or individual not related to the taxpayer or the
+qualifying family member; and
+(3) Not compensated for by insurance or federal or state assistance programs.
+b. For purposes of this subsection, "companionship services" means services that
+provide fellowship, care, and protection for individuals who, because of advanced
+age or physical or mental disabilities, cannot care for their own needs. Those
+services may include household work related to the care of the aged or disabled
+person, including meal preparation, bed making, washing of clothes, and other
+similar services, and may include the performance of general household work if
+that work does not exceed twenty percent of the total weekly hours worked.
+"Companionship services" does not include services relating to the care and
+protection of the aged or disabled which require and are performed by trained
+personnel, including a registered or practical nurse, and does not include services
+of individuals who provide care and protection for infants and young children who
+are not physically or mentally disabled.
+4. The percentage amount of credit allowable under this section is:
+a. For a taxpayer whose taxable income does not exceed twenty-five thousand
+dollars, or thirty-five thousand dollars for a joint return, thirty percent of qualified
+elderly care expenses; or
+b. For a taxpayer whose taxable income exceeds twenty-five thousand dollars, or
+thirty-five thousand dollars for a joint return, the greater of:
+(1) Twenty percent of qualified elderly care expenses; or
+(2) Thirty percent of qualified elderly care expenses, minus one percent of
+those expenses for each two thousand dollars or fraction of two thousand
+dollars by which the taxable income of the taxpayer for the taxable year
+exceeds twenty-five thousand dollars, or thirty-five thousand dollars for a
+joint return.
+5. The dollar amount of credit allowable under this section is:
+a. Reduced by one dollar for each dollar of the taxable income over fifty thousand
+dollars for a taxpayer whose taxable income exceeds fifty thousand dollars, or for
+a joint return, reduced by one dollar for each dollar of the taxable income over
+seventy thousand dollars for taxpayers whose taxable income exceeds seventy
+thousand dollars; and
+Page No. 10
+
+--- PDF page 11 of 69 ---
+
+b. Limited to two thousand dollars per qualifying family member in a taxable year
+and to four thousand dollars total for two or more qualifying family members in a
+taxable year.
+6. A deduction or credit is not allowed under any other provision of this chapter with
+respect to any amount for which a credit is allowed under this section. The credit
+allowed under this section may not be claimed as a carryback or carryforward and may
+not be refunded if the taxpayer has no tax liability.
+7. In the case of a married individual filing a separate return, the percentage amount of
+credit under subsection 4 and the dollar amount of credit under subsection 5 are
+limited to one-half of the amounts indicated in those subsections.
+57-38-01.21. Charitable gifts, planned gifts, and qualified endowments credit -
+Definitions.
+1. For purposes of this section:
+a. "Permanent, irrevocable fund" means a fund comprising cash, securities, mutual
+funds, or other investment assets established for a specific charitable, religious,
+educational, or eleemosynary purpose and invested for the production or growth
+of income, or both, which may either be added to principal or expended.
+b. "Planned gift" means an irrevocable charitable gift to a North Dakota qualified
+nonprofit organization or qualified endowment held by or for a North Dakota
+qualified nonprofit organization, when the charitable gift uses any of the following
+techniques that are authorized under the Internal Revenue Code:
+(1) Charitable remainder unitrusts, as defined by 26 U.S.C. 664;
+(2) Charitable remainder annuity trusts, as defined by 26 U.S.C. 664;
+(3) Pooled income fund trusts, as defined by 26 U.S.C. 642(c)(5);
+(4) Charitable lead unitrusts qualifying under 26 U.S.C. 170(f)(2)(B);
+(5) Charitable lead annuity trusts qualifying under 26 U.S.C. 170(f)(2)(B);
+(6) Charitable gift annuities undertaken pursuant to 26 U.S.C. 1011(b);
+(7) Deferred charitable gift annuities undertaken pursuant to 26 U.S.C. 1011(b);
+(8) Charitable life estate agreements qualifying under 26 U.S.C. 170(f)(3)(B); or
+(9) Paid-up life insurance policies meeting the requirements of 26 U.S.C. 170.
+"Planned gift" does not include a charitable gift using a charitable remainder
+unitrust or charitable remainder annuity trust unless the agreement provides that
+the trust may not terminate and beneficiaries' interest in the trust may not be
+assigned or contributed to the qualified nonprofit organization or qualified
+endowment sooner than the earlier of the date of death of the beneficiaries or five
+years from the date of the planned gift.
+"Planned gift" does not include a deferred charitable gift annuity unless the
+payment of the annuity is required to begin within the life expectancy of the
+annuitant or of the joint life expectancies of the annuitants, if more than one
+annuitant, as determined using the actuarial tables used by the internal revenue
+service in determining federal charitable income tax deductions on the date of the
+planned gift.
+"Planned gift" does not include a charitable gift annuity or deferred charitable
+gift annuity unless the annuity agreement provides that the interest of the
+annuitant or annuitants in the gift annuity may not be assigned to the qualified
+nonprofit organization or qualified endowment sooner than the earlier of the date
+of death of the annuitant or annuitants or five years after the date of the planned
+gift.
+"Planned gift" does not include a charitable gift annuity or deferred charitable
+gift annuity unless the annuity is a qualified charitable gift annuity for federal
+income tax purposes.
+c. "Qualified endowment" means a permanent, irrevocable fund held by:
+(1) A North Dakota incorporated or established organization that is:
+(a) A qualified nonprofit organization; or
+Page No. 11
+
+--- PDF page 12 of 69 ---
+
+(b) A bank or trust company holding the fund on behalf of a qualified
+nonprofit organization; or
+(2) An organization incorporated or established in a state bordering North
+Dakota that is:
+(a) A tax-exempt organization under 26 U.S.C. 501(c) to which
+contributions qualify for federal charitable income tax deductions
+which was incorporated or established for the support and benefit of a
+hospital, nursing home, or medical center, or a facility providing any
+combination of those services, which is located outside North Dakota
+but within five miles of a North Dakota city of five thousand or more
+population in which there is no hospital; or
+(b) A bank or trust company holding the fund on behalf of an organization
+that meets the conditions of subparagraph a.
+d. "Qualified nonprofit organization" means a North Dakota incorporated or
+established tax-exempt organization under 26 U.S.C. 501(c) to which
+contributions qualify for federal charitable income tax deductions with an
+established business presence or situs in North Dakota.
+2. a. An individual is allowed a tax credit against the tax imposed by section
+57-38-30.3 in an amount equal to forty percent of the present value of the
+aggregate amount of the charitable gift portion of planned gifts made by the
+taxpayer during the taxable year to a qualified nonprofit organization or qualified
+endowment. The maximum credit that may be claimed under this subsection for
+planned gifts made in a taxable year is ten thousand dollars for an individual, or
+twenty thousand dollars for married individuals filing a joint return. The credit
+allowed under this section may not exceed the taxpayer's income tax liability.
+b. An individual is allowed a tax credit against the tax imposed by section
+57-38-30.3 for making a charitable gift to a qualified endowment. The credit is
+equal to forty percent of the charitable gift. If an individual makes a single
+charitable gift to a qualified endowment, the charitable gift must be five thousand
+dollars or more to qualify for the credit. If an individual makes more than one
+charitable gift to the same qualified endowment, the aggregate amount of the
+charitable gifts made to that qualified endowment must be five thousand dollars
+or more to qualify for the credit. The maximum credit that may be claimed under
+this subsection for charitable gifts made in a taxable year is ten thousand dollars
+for an individual or twenty thousand dollars for married individuals filing a joint
+return. The tax credit allowed under this section may not exceed the taxpayer's
+income tax liability.
+3. A corporation is allowed a tax credit against the tax imposed by section 57-38-30 in an
+amount equal to forty percent of a charitable gift to a qualified endowment. The
+maximum credit that may be claimed by a corporation under this subsection for
+charitable gifts made in a taxable year is ten thousand dollars. The credit allowed
+under this section may not exceed the corporate taxpayer's income tax liability.
+4. An estate or trust is allowed a tax credit in an amount equal to forty percent of a
+charitable gift to a qualified endowment. The maximum credit that may be claimed
+under this subsection for charitable gifts made in a taxable year is ten thousand
+dollars. The allowable credit must be apportioned to the estate or trust and to its
+beneficiaries on the basis of the income of the estate or trust allocable to each, and
+the beneficiaries may claim their share of the credit against the tax imposed by section
+57-38-30 or 57-38-30.3. A beneficiary may claim the credit only in the beneficiary's
+taxable year in which the taxable year of the estate or trust ends. Subsections 6 and 7
+apply to the estate or trust and its beneficiaries with respect to their respective shares
+of the apportioned credit.
+5. A passthrough entity is entitled to a credit in an amount equal to forty percent of a
+charitable gift to a qualified endowment by the entity during the taxable year. The
+maximum credit that may be claimed by the entity under this subsection for charitable
+gifts made in a taxable year is ten thousand dollars. The credit determined at the entity
+Page No. 12
+
+--- PDF page 13 of 69 ---
+
+level must be passed through to the partners, shareholders, or members in the same
+proportion that the charitable contributions attributable to the charitable gifts under this
+section are distributed to the partners, shareholders, or members. The partner,
+shareholder, or member may claim the credit only in the partner's, shareholder's, or
+member's taxable year in which the taxable year of the passthrough entity ends.
+Subsections 6 and 7 apply to the partner, shareholder, or member.
+6. The amount of the charitable gift upon which an allowable credit is computed must be
+added to federal taxable income in computing North Dakota taxable income in any
+taxable year in which the charitable gift reduces federal taxable income, but only to the
+extent that the charitable gift reduced federal taxable income.
+7. The unused portion of a credit under this section may be carried forward for up to
+three taxable years.
+8. If a charitable gift for which a credit was claimed is recovered by the taxpayer, an
+amount equal to the credit claimed in all taxable years must be added to the tax due
+on the income tax return filed for the taxable year in which the recovery occurs. For
+purposes of subsection 4, this subsection applies if the estate or trust recovers the
+charitable gift and the estate or trust and its beneficiaries are liable for the additional
+tax due with respect to their respective shares of the apportioned credit. For purposes
+of subsection 5, this subsection applies if the partnership, subchapter S corporation, or
+limited liability company recovers the charitable gift, and the partner, shareholder, or
+member is liable for the additional tax due.
+9. A charitable gift used as the basis for a credit claimed under this section may not be
+used as the basis for the claim of a credit under any other provision of this chapter.
+57-38-01.22. Income tax credit for blending of biodiesel fuel or green diesel fuel.
+A fuel supplier licensed pursuant to section 57-43.2-05 who blends biodiesel fuel or green
+diesel fuel in this state is entitled to a credit against tax liability determined under section
+57-38-30 or 57-38-30.3 in the amount of five cents per gallon [3.79 liters] of biodiesel fuel or
+green diesel fuel of at least five percent blend, otherwise known as B5. For purposes of this
+section, "biodiesel" and "green diesel" mean fuel as defined in section 57-43.2-01. The credit
+under this section may not exceed the taxpayer's liability as determined under this chapter for
+the taxable year and each year's unused credit amount may be carried forward for up to five
+taxable years.
+A passthrough entity entitled to the credit under this section must be considered to be the
+taxpayer for purposes of this section, and the amount of the credit allowed must be determined
+at the passthrough entity level. The amount of the total credit determined at the entity level must
+be passed through to the partners, shareholders, or members in proportion to their respective
+interests in the passthrough entity.
+57-38-01.23. Income tax credit for biodiesel or green diesel sales equipment costs.
+A seller of biodiesel fuel or green diesel fuel is entitled to a credit against tax liability
+determined under section 57-38-30 or 57-38-30.3 in the amount of ten percent per year for five
+years of the biodiesel or green diesel fuel seller's direct costs incurred to adapt or add
+equipment to a facility, licensed under section 57-43.2-05, to enable the facility to sell diesel fuel
+containing at least two percent biodiesel fuel or green diesel fuel by volume. For purposes of
+this section, "biodiesel fuel" and "green diesel fuel" mean fuel as defined in section 57-43.2-01.
+The credit under this section may not exceed a taxpayer's liability as determined under this
+chapter for the taxable year and each year's unused credit amount may be carried forward for
+up to five taxable years. A biodiesel or green diesel fuel seller is limited to fifty thousand dollars
+in the cumulative amount of credits under this section for all taxable years. A biodiesel or green
+diesel fuel seller may not claim a credit under this section for any taxable year before the
+taxable year in which the facility begins selling biodiesel or green diesel fuel containing at least
+two percent biodiesel or green diesel fuel by volume, but eligible costs incurred before the
+taxable year sales begin may be claimed for purposes of the credit under this section for taxable
+years on or after the taxable year sales of biodiesel or green diesel fuel begin.
+Page No. 13
+
+--- PDF page 14 of 69 ---
+
+A passthrough entity entitled to the credit under this section must be considered to be the
+taxpayer for purposes of this section, and the amount of the credit allowed must be determined
+at the passthrough entity level. The amount of the total credit determined at the entity level must
+be passed through to the partners, shareholders, or members in proportion to their respective
+interests in the passthrough entity.
+57-38-01.24. Internship employment tax credit.
+1. A taxpayer that is an employer within this state is entitled to a credit as determined
+under this section against state income tax liability under section 57-38-30 or
+57-38-30.3 for qualified compensation paid to an intern employed in this state by the
+taxpayer. To qualify for the credit under this section, the internship program must meet
+the following qualifications:
+a. The intern must be an enrolled student in an institution of higher education or
+vocational technical education program who is seeking a degree or a certification
+of completion in a major field of study closely related to the work experience
+performed for the taxpayer;
+b. The internship must be taken for academic credit or count toward the completion
+of a vocational technical education program;
+c. The intern must be supervised and evaluated by the taxpayer; and
+d. The internship position must be located in this state.
+2. The amount of the credit to which a taxpayer is entitled is ten percent of the stipend or
+salary paid to a college intern employed by the taxpayer. A taxpayer may not receive
+more than three thousand dollars in total credits under this section for all taxable years
+combined.
+a. The tax credit under this section applies to a stipend or salary for not more than
+five interns employed at the same time.
+b. A passthrough entity that is entitled to the credit under this section must be
+considered to be the taxpayer for purposes of calculating the credit. The amount
+of the allowable credit must be determined at the passthrough entity level. The
+total credit determined at the entity level must be passed through to the partners,
+shareholders, or members in proportion to their respective interests in the
+passthrough entity.
+57-38-01.25. Workforce recruitment credit for hard-to-fill employment positions.
+A taxpayer that is an employer in this state is entitled to a credit as determined under this
+section against state income tax liability under section 57-38-30 or 57-38-30.3 for costs the
+taxpayer incurred during the tax year to recruit and hire employees for hard-to-fill employment
+positions within this state for which the annual salary for the position meets or exceeds the state
+average wage.
+1. The amount of the credit to which a taxpayer is entitled is five percent of the salary
+paid for the first twelve consecutive months to the employee hired for the hard-to-fill
+employment position. To qualify for the credit under this section, the employee must be
+employed by the taxpayer in the hard-to-fill employment position for twelve
+consecutive months.
+2. For purposes of this section:
+a. "Extraordinary recruitment methods" means using all of the following:
+(1) A person with the exclusive business purpose of recruiting employees and
+for which a fee is charged by that recruiter.
+(2) An advertisement in a professional trade journal, magazine, or other
+publication, the main emphasis of which is providing information to a
+particular trade or profession.
+(3) A website, the sole purpose of which is to recruit employees and for which a
+fee is charged by the website.
+(4) Payment of a signing bonus, moving expenses, or nontypical fringe benefits.
+b. "Hard-to-fill employment position" means a job that requires the employer to use
+extraordinary recruitment methods and for which the employer's recruitment
+Page No. 14
+
+--- PDF page 15 of 69 ---
+
+efforts for the specific position have been unsuccessful for six consecutive
+calendar months.
+c. "State average wage" means one hundred twenty-five percent of the state
+average wage published annually by job service North Dakota and which is in
+effect at the time the employee is hired.
+3. The taxpayer may claim the credit in the first tax year beginning after the employee
+hired for the hard-to-fill position has completed the employee's first twelve consecutive
+months of employment in the hard-to-fill position with the taxpayer.
+4. The credit under this section may not exceed a taxpayer's liability for the taxable year
+as determined under this chapter. Any amount of unused credit may be carried forward
+for up to four taxable years after the taxable year in which the credit could initially be
+claimed.
+5. A passthrough entity that is entitled to the credit under this section must be considered
+to be the taxpayer for purposes of this section and the amount of the credit allowed
+must be determined at the passthrough entity level. The amount of the total credit
+determined at the passthrough entity level must be allowed to the partners,
+shareholders, or members in proportion to their respective interests in the passthrough
+entity.
+57-38-01.26. Angel investor tax credit.
+1. For investments made after June 30, 2017, an angel investor is entitled to a credit
+against the income tax liability under section 57-38-30.3 for investments made by a
+certified angel fund into an in-state qualified business or an out-of-state qualified
+business. The credit is equal to thirty-five percent of the amount invested by the angel
+fund on behalf of the angel investor in an in-state qualified business during the taxable
+year and twenty-five percent of the amount invested by the angel fund on behalf of the
+angel investor in an out-of-state qualified business during the taxable year.
+a. The aggregate amount of credits allowed to an angel investor in a taxable year is
+limited to forty-five thousand dollars. The aggregate amount of credits allowed to
+an angel investor for investments made in all taxable years is five hundred
+thousand dollars. The limitation under this subdivision does not apply to the angel
+fund but applies to each angel investor.
+b. The credit must be claimed in the taxable year in which the investment is made in
+an in-state qualified business or an out-of-state qualified business. The credit
+allowed may not exceed the liability for tax under this chapter. If the amount of the
+credit determined under this section exceeds the liability for tax under this
+chapter, the excess may be carried forward to each of the five succeeding taxable
+years.
+c. The investment used to calculate the credit under this section may not be used to
+calculate any other income tax deduction or credit allowed by law.
+d. Angel investors may not receive more than five million dollars in aggregate
+credits under this section during the life of an angel fund but this provision may
+not be interpreted to limit additional investments in that angel fund.
+e. Investments placed in escrow do not qualify for the credit.
+f. A passthrough entity entitled to the credit under this section must be considered
+to be the taxpayer for purposes of calculating the credit. The amount of the
+allowable credit must be determined at the passthrough entity level. The total
+credit determined at the entity level must be passed through to the partners,
+shareholders, or members in proportion to their respective interests in the
+passthrough entity. An individual taxpayer may take the credit passed through
+under this section against the individual's state income tax liability under section
+57-38-30.3.
+2. For purposes of this section:
+a. "Early-stage entity" means an entity with annual revenues of up to two million
+dollars.
+Page No. 15
+
+--- PDF page 16 of 69 ---
+
+b. "In-state qualified business" means an early-stage or mid-stage private,
+nonpublicly traded enterprise that:
+(1) Is created, or its satellite operation is created, as a for-profit entity under the
+laws of this state.
+(2) Has its principal office in this state and has the majority of its business
+activity performed in this state, except sales activity, or has a significant
+operation in this state that has or is projected to have more than ten
+employees in this state.
+(3) Relies on research or the development of new products and processes in its
+plans for growth and profitability.
+(4) Is in compliance with state and federal securities laws.
+(5) Is not an entity or enterprise which is engaged in real estate development, is
+a real estate holding company, derives income from the selling or leasing of
+residential or commercial real estate, or carries on operations in the hotel,
+restaurant, convention, or hospitality industries, or makes any other similar
+use of real estate.
+(6) Is certified as an in-state qualified business that meets the requirements of
+this section by the department of commerce.
+c. "Investment" means a cash investment in an in-state qualified business or
+out-of-state qualified business that is made in exchange for common stock, a
+partnership or membership interest, preferred stock, debt with a mandatory
+conversion to equity, or an equivalent ownership interest as determined by the tax
+commissioner.
+d. "Mid-stage entity" means an entity with annual revenues over two million dollars
+not to exceed ten million dollars.
+e. "Out-of-state qualified business" means an early-stage or mid-stage private,
+nonpublicly traded enterprise that:
+(1) Is created as a for-profit entity.
+(2) Relies on research or the development of new products and processes in its
+plans for growth and profitability.
+(3) Is in compliance with state and federal securities laws.
+(4) Is not an entity or enterprise engaged in real estate development, is a real
+estate holding company, derives income from the selling or leasing of
+residential or commercial real estate, or carries on operations in the hotel,
+restaurant, convention, or hospitality industries, or makes any other similar
+use of real estate.
+(5) Is certified as an out-of-state qualified business that meets the requirements
+of this section by the department of commerce.
+3. An angel fund must:
+a. Be a passthrough entity organized after June 30, 2017, as a domestic for-profit
+entity under the laws of this state, and have its headquarters in this state.
+b. Not have invested, or intend on investing during its certification period, in real
+estate or real estate activities as described under subdivision e of subsection 2.
+c. Consist of at least six accredited investors as defined in regulation D, rule 501 of
+the federal Securities Act of 1933.
+d. Not have more than twenty-five percent of its capitalized investment assets
+owned by any one investor.
+e. Have at least five hundred thousand dollars in commitments from accredited
+investors which are subject to call to be invested over an unspecified number of
+years to build a portfolio of investments in enterprises.
+f. Be member-managed or a manager-managed limited liability company and the
+investor members or a designated board that includes investor members must
+make decisions as a group on which enterprises are worthy of investments.
+g. Be certified as an angel fund that meets the requirements of this subsection by
+the department of commerce.
+Page No. 16
+
+--- PDF page 17 of 69 ---
+
+h. Be in, and remain in, compliance with state and federal securities laws, and
+invest only in in-state qualified businesses or an out-of-state qualified business
+that are issuing securities in compliance with state and federal securities laws.
+4. On or before December 31, 2019, and every two calendar years thereafter, a minimum
+of fifty percent of an angel fund's investments, as defined under subdivision c of
+subsection 2, must be invested into an in-state qualified business.
+5. An angel fund shall hold the investment in an in-state qualified business or an
+out-of-state qualified business for at least three years from the date of investment. The
+three-year period does not apply if, before the end of the three-year period:
+a. The investment becomes worthless;
+b. Eighty percent or more of the assets of the in-state qualified business or
+out-of-state qualified business are sold;
+c. The in-state qualified business or out-of-state qualified business is sold;
+d. The common stock of the in-state qualified business or out-of-state qualified
+business begins trading on a public exchange; or
+e. A partner, shareholder, or member of the angel fund dies, in which case the
+exception to the three-year holding period only applies to the deceased
+individual's portion of the investment and related credit.
+6. Within thirty days after the date on which an angel fund makes an investment in an
+in-state qualified business or an out-of-state qualified business, the angel fund shall
+report the investment to the tax commissioner on forms and in the manner prescribed
+by the tax commissioner. The report must contain:
+a. The name, address, and federal employer identification number of the angel fund;
+b. The total amount of the investment from all angel investors investing in the
+in-state qualified business or out-of-state qualified business;
+c. The name, address, and social security or federal identification number of each
+angel investor investing in the in-state qualified business or out-of-state qualified
+business;
+d. The amount invested by each angel investor in the in-state qualified business or
+out-of-state qualified business;
+e. The type of security received by the angel fund in exchange for the investment;
+f. The name, address, and federal employer identification number of the in-state
+qualified business or out-of-state qualified business;
+g. The type of industry in which the in-state qualified business or out-of-state
+qualified business is engaged; and
+h. Any other information the tax commissioner determines is necessary for
+administration of this section.
+7. An angel fund is subject to a penalty of one thousand dollars per month for each
+month, or fraction thereof, the report under subsection 6 is not filed. The tax
+commissioner, for good cause shown, may waive all or part of the penalty imposed
+under this subsection.
+8. By January thirty-first of each year, the angel fund shall file with the tax commissioner
+a report showing:
+a. The name and address of each in-state qualified business or out-of-state qualified
+business in which the angel fund has made an investment;
+b. The principal place of business for each in-state qualified business or out-of-state
+qualified business reported under subdivision a;
+c. The total amount invested in each in-state qualified business or out-of-state
+qualified business; and
+d. Any other information the tax commissioner determines is necessary for
+administration of this section.
+9. For an angel fund certified before July 1, 2017, within thirty days after the end of each
+calendar year, the angel fund shall file with the tax commissioner a report showing the
+name and principal place of business of each enterprise in which the angel fund has
+an investment and the amount of the investment.
+Page No. 17

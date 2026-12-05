@@ -1,0 +1,24 @@
+Title: Title
+URL: https://legislature.vermont.gov/Documents/2026/Workgroups/Senate%20Finance/Bills/S.104/Drafts%2C%20Amendments%20and%20Legal%20Documents/S.104~Patrick%20Titterton~Principles%20and%20Big%20Questions~4-10-2025.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 6c7dd3a7acca3e9c5cd80f2d362f1420a34d935629a81a2ea7bcfd43100f5c6f
+Publication date modified: 2025-04-10
+PDF pages: 25 of 35
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 25 of 35 ---
+
+Economic Competitiveness: Responsiveness
+• Income tax system may be more responsive to a changing world.
+• There are no local income taxes in Vermont.
+• Majority of states have income taxes to develop best practices for
+structure, compliance, cooperation, comparisons, etc…
+• But: changes to income tax require Legislative approval
+• Year to year changes to the property tax rate are “par for the course”
+• Vermont’s current statewide property tax system is decentralized and
+operated at the town level.
+• Changes in assessment practices may take longer and may not be applied
+uniformly.
+• Any change to the funding mechanism involves many stakeholders.
+25

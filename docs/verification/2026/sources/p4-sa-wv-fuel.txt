@@ -1,0 +1,8 @@
+Title: Fuel Tax
+URL: https://tax.wv.gov/Business/MotorFuel/Pages/MotorFuelTax.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: 9d87b0d228394326eb99cc5ff29be4717e710955b46794bf249f2a7617f52b0e
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+You are about to open a link to the website of another organization. Would you like to continue?

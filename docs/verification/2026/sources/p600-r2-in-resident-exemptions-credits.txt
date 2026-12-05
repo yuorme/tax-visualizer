@@ -1,0 +1,307 @@
+Title: 2026 Indiana IT-40 resident instructions, exemptions and credits
+URL: https://forms.in.gov/Download.aspx?id=17336
+Fetched: 2026-12-05
+SHA-256 of the original: dc24c64d7f104f616dcb6db72ca04f9c14a45da4b8fd2867810bad52e2a91a12
+Publication date modified: 2026-10-26
+PDF pages: 26,37,39 of 56
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 26 of 56 ---
+
+IT-40 Booklet 2026Page 26
+Box Dependent’s First Name Box Dependent’s Last Name
+1A Tatum 1B Doe
+Box Dependent’s SSN Box Dependent’s DOB
+1C 123 45 6789 1D 06 01 2012
+Question 2. Did you answer “No” to STEP 3, question 4 above? If so,
+you are eligible to claim the qualifying relative as a dependent.
+For each qualified relative, enter his or her:
+• First and last name in Box A and Box B.
+• 9-digit SSN in Box C.
+• Date of birth in Box D.
+Example 2. Cooper and Grace Doe (see Example 1 above) are also
+eligible to claim Grace’s grandmother, Irene Smith, who lives with
+them, as a dependent. Here is how they will complete line 2:
+Box Dependent’s First Name Box Dependent’s Last Name
+2A Irene 2B Smith
+Box Dependent’s SSN Box Dependent’s DOB
+2C 987 65 4321 2D 10 15 1940
+Line 5
+Add the qualified dependents listed on lines 1 through 4, and enter the
+total in Box 5. Then, enter this amount in the box on Schedule 3, line 2.
+Additional Dependent Exemptions
+Read below to see if you are eligible to claim an additional dependent
+exemption for a dependent child (children) listed on lines 1 through 4.
+An additional $1,500 exemption is allowed for certain dependent
+children. Carefully read the following Dependent child definition below
+to see if you are eligible for this additional exemption(s).
+If a taxpayer is claiming a child as a dependent for the first taxable
+year in which the additional dependent exemption is allowable for that
+child, the taxpayer is permitted to claim an amount of $3,000 instead
+of $1,500 for one tax year. This exemption is not permitted if the child
+could have been claimed for the $1,500 exemption in any previous
+year, regardless of whether the child had been claimed.
+Dependent child definition. According to state statute, to be eligible
+for this exemption a dependent child must be a son, stepson, daughter,
+stepdaughter, foster child*, child for whom you are a legal guardian,
+and/or your spouse’s child, if filing a joint return. He/she must be
+either under the age of 19 by the end of the tax year, or be a full-time
+student who is under the age of 24 by the end of the tax year.
+*The foster child must have lived with you the entire year in order to
+meet eligibility requirements for purposes of claiming the additional
+dependent exemption.
+If any dependent included in Box 5 on this schedule also meets the
+Dependent child definition above, place an “X” in Box E on the line
+where the dependent is listed (see following example).
+In addition, if the dependent is eligible to be claimed for the additional
+child exemption for the first time, place an “X” in Box F where the
+dependent is listed. Add the number of Box E’s and Box F’s containing
+an “X”. Enter that number in Box 6, which is located at the bottom of
+the schedule.
+Example 3. Cooper and Grace Doe (see Example 1 above) are eligible
+to claim the additional dependent exemption for their daughter
+Tatum. They should enter an “X” on Line 1E.
+Box Dependent’s First Name Box Dependent’s Last Name Box
+1A Tatum 1B Doe
+Box Dependent’s SSN Box Dependent’s DOB Box
+1C 123 45 6789 1D 06 01 2012
+1E Additional dependent child exemption 1E X
+Note. Not all dependent children are eligible for this additional
+exemption. For instance, you may have included a grandson as a
+dependent in Box 5. However, if he doesn’t meet the qualification of
+being a foster child or a child for whom you are a legal guardian, you
+will not be able to claim the additional exemption for him on Box 6.
+Line 6
+Add the number of any additional dependent child exemptions located
+in Boxes 1E and 1F through 4E and 4F. Enter the total in Box 6. Then,
+enter this amount in the box on Schedule 3, line 3.
+Claiming More than Four Dependents
+If you are claiming more than four dependents, include an additional
+Schedule IN-DEP. Remember to add the additional information to the
+totals on the first schedule, Boxes 5 and 6, where applicable.
+Example 4. June has five dependents. She entered information for her
+fifth dependent on line 1 on a second Schedule IN-DEP. She added
+the dependent claimed on the second schedule to the four claimed
+on the first schedule, and entered “5” on the first Schedule IN-DEP,
+Box 5. She made sure to include the second schedule with her filing.
+Likewise, she would include the fifth dependent in the total listed in
+Box 6 if the child listed on the second Schedule IN-DEP qualified for
+the additional dependent child exemption.
+Schedule I N-DEP-A Instructions
+You must complete and include Schedule IN-DEP-A if you are claiming
+any additional exemption for adopted children. These children are also
+required to be listed on Schedule IN-DEP.
+To claim this exemption for an adopted child, the adoption of the child
+must be finalized before the end of the taxable year.
+Lines 1 through 5
+For each adopted dependent, enter his or her:
+• First and last name in Box A and Box B
+• 9-digit SSN in Box C
+Schedule I N-DEP-A Instructions
+
+--- PDF page 37 of 56 ---
+
+IT-40 Booklet 2026Page 37
+revitalization enhancement district credit, enterprise zone investment
+cost credit before its expiration, Hoosier business investment credit,
+industrial recovery credit, and the venture capital investment credit.
+For more information see Income Tax Information Bulletin #59 at
+www.in.gov/dor/files/reference/ib59.pdf.
+Apply this restriction first when figuring your credits. Then apply the
+Combined Limitation.
+Combined Limitation
+There is one final limitation if you claim more than one credit on lines
+1 through 3 of Schedule 6. These credits, when combined, cannot be
+greater than the county tax shown on Form IT-40 line 9; if they are,
+adjust the amounts before you enter them. See the following Order of
+Application and example for guidance.
+Order of Application
+First, use the credits which cannot be carried over and applied
+against your county tax in another year. This means apply any credit
+for local taxes paid outside Indiana first, then apply any community
+revitalization enhancement district credit.
+How to Adjust the Amount of Credit to be Entered
+(Example)
+Example. Megan is eligible to claim a $100 credit for local taxes paid
+outside Indiana plus a $200 Community Revitalization Enhancement
+District credit (CRED), for a $300 total amount in offset credits. Her
+county tax due (IT-40, line 9) is $160. Since her combined credits are
+more than her county tax due, she should reduce the last entry (the
+$200 CRED credit) by the $140 difference to $60. She will enter the
+full $100 credit for local taxes paid outside Indiana on Schedule 6, line
+1, and the $60 limited CRED credit on line 3a.
+Note. Megan may use the $140 remaining CRED credit to offset any
+state AGIT due on this year’s tax return (IT-40, line 8). See additional
+instructions for the CRED credit on page 40.
+Line 4 – College Credit
+If you donated money or property to an Indiana college or university,
+you may be able to take a credit of up to $100 on a single return or $200
+on a joint return. To claim this credit you must complete and include
+Schedule CC-40. For additional information, see Schedule CC-40
+at www.in.gov/dor/tax-forms/individual/current and Income Tax
+Information Bulletin #14 at www.in.gov/dor/files/reference/ib14.pdf.
+Important. You must keep documentation of your contributions.
+DOR can require you to provide this information at a later date.
+Note. Tuition paid to a college or university is not a contribution, and
+does not qualify for this credit.
+See the Combined Limitation on page 47.
+Line 5 – Credit for Taxes Paid to Other States
+If you received income from another state while you were an Indiana
+resident, you must report that income on your Indiana Income Tax
+return. You may be able to take a credit for taxes paid to another state.
+If you had income from another state, and had to pay taxes to that
+state, read the following instructions carefully.
+If you were an Indiana resident during the tax year and had income
+from any of the states listed in Group A below, you should first find out
+what the other state’s rules are concerning the taxation of your income.
+Group A
+No Agreement (Credit taken on resident return)
+Alabama Louisiana North Carolina
+Arkansas Maine North Dakota
+California Maryland Oklahoma
+Colorado Massachusetts Rhode Island
+Connecticut Minnesota South Carolina
+Delaware Mississippi Utah
+Georgia Missouri Vermont
+Hawaii Montana Virginia
+Idaho Nebraska Washington*
+Illinois New Jersey West Virginia
+Iowa New Mexico
+Kansas New York
+Any foreign countries or U.S. possessions
+* Capital gains only.
+If you are personally subject to the District of Columbia Unincorporated
+Business Franchise Tax (D-30) on income that you received while you
+are an Indiana resident, you may claim a credit against your Indiana
+AGIT for those taxes. Do not claim a credit for taxes paid to the District
+of Columbia from Form D-40.
+Note. If:
+• You are an owner or beneficiary of a partnership, S corporation,
+estate, trust, or similar pass-through entity;
+• The entity is subject to another state’s pass-through entity tax
+enacted after 2017; and
+• The pass-through entity tax is substantially similar to Indiana’s PTET;
+you are eligible to claim a credit for that other state’s pass-through
+entity tax as if you paid the tax directly. In addition, if you have
+composite or withholding taxes paid by a pass-through entity on
+your behalf, you are eligible for credit for those taxes as well. If you
+are claiming a credit for qualified tips and/or qualified overtime
+compensation taxed by a locality in another state, you must reduce the
+amount on Line B by the Indiana deductions claimed for those tips
+(Code 649) or overtime compensation (Code 647).
+Group A Worksheet
+A. Enter the amount of tax paid to the other
+state. (This does not mean the tax withheld
+from your wages, but the actual tax figured
+on the other state’s return)..................................... A _________
+B. Multiply the amount of income from the
+other state (that is subject to Indiana tax)
+by 2.95% (.0295) ......................................................B _________
+C. Enter the amount of Indiana state income
+tax shown on Form IT-40 line 8 .......................... C _________
+Schedule 6: Offset Credits Continued
+
+--- PDF page 39 of 56 ---
+
+IT-40 Booklet 2026Page 39
+this credit. These states do not have an income tax. You must file an
+Indiana resident return and pay Indiana tax on all your income.
+See the Combined Limitation on page 47.
+Line 6 – Other Credits
+Each of the following credits has been assigned a 3-digit code number.
+When claiming the credit on Schedule 6 under line 6, enter the name
+of the credit, the 3-digit code number and the amount claimed.
+ABLE 529A Account Credit 872
+You may be eligible for a credit for contributions made to InvestABLE
+Indiana plan. While there are many 529 college savings plans available
+both in Indiana and nationwide, only contributions made to this
+specific Indiana plan are eligible for this credit. You may make a
+contribution before the regular due date of your 2026 tax return
+(April 15, 2027) and claim the credit for the contribution. However, if
+you claim a credit in 2026 for a 2027 contribution, you cannot claim a
+credit for that contribution on your 2027 return.
+This plan is administered through the Indiana ABLE Authority. More
+information can be obtained online at savewithable.com/in/home.html.
+See Schedule IN-ABLE at www.in.gov/dor/tax-forms/individual/current
+to figure your credit. This schedule must be included when claiming
+the credit. Enter code 872 under line 6 if claiming this credit. See the
+Combined Limitation on page 47.
+Affordable and Workforce Housing Credit 871
+A taxpayer is eligible to claim a credit for the construction of a
+qualified low income building located in Indiana. The qualified low
+income building must be a building for which a federal affordable
+housing tax credit was awarded using a 30% present value of the
+qualified basis for the building and is financed by tax exempt bonds
+subject to federal private activity bond volume cap.
+The amount of the credit is determined by the Indiana Housing and
+Community Development Authority (IHCDA). The credit determined
+by IHCDA is a 5-year credit, with 20% of the credit first allowable each
+year for five years (e.g., a credit of $1 million for a building placed in
+service in 2026 will be $200,000 first claimable in each year from 2026
+to 2030). Any unused credit may be carried forward for nine years
+following the first year of the credit period. In other words, for a credit
+related to a project placed in service in 2026 to be claimed for 2026
+through 2030, the credits for all years expire in 2035.
+The credit can be assigned. Any assignment of the credit must be in
+writing. If you are assigning a credit, complete Form IN-ASSIGN,
+available on INTIME at intime.dor.in.gov. Assignees will be provided
+necessary project identification numbers by the assignor. Visit
+www.in.gov/dor/tax-forms/other-forms/tax-credit-assignment-form
+for more information.
+Enter Code 871 on Part A of Schedule IN-OCC for the year in which
+you are claiming the credit. Include the certification/project number
+provided by IHCDA for the project (or relevant portion of the project)
+or if you received the credit by assignment, the project identification
+number from the acknowledgment letter provided by the credit
+assignor when you claim the credit. If necessary, complete Part B
+of Schedule IN-OCC to report credits claimed from a carryover or
+credits to be carried over.
+Airport Development Zone Credits
+The following credits have been repealed:
+Airport Development Zone Employment Expense Credit 800
+Airport Development Zone Investment Cost Credit 801
+Airport Development Zone Loan Interest Credit 802
+However, any previously approved yet unused credit is available to be
+claimed.
+Enter the appropriate 3-digit code under line 6 if claiming any of these
+credits. See the Combined Limitation on page 47.
+Attainable Homeownership Tax Credit 875
+A credit is available for contributions of cash and other property
+made to Habitat for Humanity of Indiana. The credit is for 50% of any
+allowable contributions up to a maximum credit of $10,000 per taxable
+year. The total amount of credits per state fiscal year is limited to $4
+million.
+Note. Certification for this credit must be obtained from Habitat for
+Humanity of Indiana. Contact Habitat for Humanity at
+taxcredit@habitatindiana.org or at Habitat for Humanity of Indiana,
+Inc., 101 W. Ohio St, Suite 2000, Indianapolis, IN 46204.
+The approved credit must be reported on Schedule IN-OCC, at
+www.in.gov/dor/tax-forms/individual/current. Remember to include
+this schedule with your tax filing.
+Benefit Corporation Employment of Individuals with
+Disability Tax Credit 881
+A credit is available for employers that hire individuals referred to the
+employer for employment through a vocational rehabilitation services
+program for individuals with a disability. If all the following criteria
+are met, you are eligible for the credit:
+• You are a benefit corporation as defined in IC 23-1.3-2-3
+• You are an employer that did not have more than 50 employees at
+any time during the taxable year;
+• You hire an individual referred to the employer for employment
+through a vocational rehabilitation services program for
+individuals with a disability (the “credit-eligible employee”);
+• The credit-eligible employee was first hired by the employer after
+Dec. 31, 2023;
+• The credit-eligible employee works at least an average of 20 hours
+per week for the employer and at a similar compensation rate as
+other employees performing the same or similar tasks; and
+• The credit-eligible employee is not hired to replace an employee
+who was terminated unless the terminated employee was
+terminated for misconduct, or the terminated employee
+voluntarily left their position.
+The credit is equal to 30% of the credit-eligible employee’s wages
+for the first year for which the credit-eligible employee’s wages are
+allowable for purposes of the credit. The credit increases to 40% of
+wages for the second year and 50% for the third and subsequent years.
+Schedule 6: Offset Credits Continued

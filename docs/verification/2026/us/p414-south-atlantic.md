@@ -189,6 +189,276 @@ returning a coverage gap. [Credits][de-credits]
 - Sales defaults are the Tax Foundation combined rates and ACS, FHWA and IRS proxies stay estimated, as in the
   [collector note][collector-note].
 
+## Batch 2 · Maryland, South Carolina, Virginia and West Virginia
+
+The four columns, 14 default-input packets (Maryland's and West Virginia's include local income), their 14 derived
+outputs and 56 publisher extracts come from the same collector commit.
+`tests/us/p414-south-atlantic/imports-batch2.json` pins all 88 SHA-256 hashes, with a production hash for each of the
+four changed columns. The columns and packets cite 68
+sources: 12 were registered by batch 1, so `data/us/2026/sources.yaml` appends the other 56 collector records in
+collector order, four supplement sources and three Maryland statutes for the review findings. `INDEX.md` records
+the cached extracts. Batch 1 merged before the review fix round. DC comes in batch 3.
+
+### Batch 2 reviewed changes
+
+- **Federal subtraction program (all four).** As in batch 1, `md-`, `sc-`, `va-` and `wv-no-federal-tax-subtraction-v1`
+  are not engine programs and made every household a coverage gap. Each is now `program: verified-zero`; the id,
+  evidence and zero are unchanged.
+- **South Carolina under-six cutoff (SC only).** The SC base rule reads `additional-dependent-age-exclusive`, which the
+  P6a-sa fixture added for #445. The SC1040 instructions allow the extra deduction for each dependent "who had not
+  reached the age of 6 by December 31". Base programs cannot take a supplement file, so the column gains the field
+  with the collector's existing SC1040 evidence. [SC1040 instructions][sc-instructions]
+- **Combined sales defaults.** South Carolina uses 6% + 1.49%, Virginia 5.30% + 0.47% and West Virginia 6% + 0.59%.
+  Virginia's 5.30% includes its mandatory 1% local levy. The local components are January 1 population-weighted
+  averages carried through the year, so the combined rates are marked derived and estimated. The rates and
+  household totals stay the same. [January rate table][sales-defaults]
+- The import test derives the four reviewed paths from actual bytes compared with the collector hashes. A mutation
+  to the South Carolina driving output fails with just a production hash and also fails with both review fields.
+
+### Batch 2 supplements
+
+`data/us/2026/credit-parameters/MD.yaml` and `WV.yaml` add the credit fields the P6c-sa fixture added for #445, with
+the same values, re-sourced from newly cached publications:
+
+- **Maryland homeowners' credit.** `minimum-credit` $1: Tax-Property §9-104(j)(2) grants no credit below $1.
+  [§9-104][md-owner]
+- **Maryland renters' credit.** The 2026 RTC-1 application tests age 60 by December 31, 2025, or a dependent under 18,
+  and at least six months of 2025 rent, so ages look back one year. Chart 2 lists 2025 income limits of $21,150 for two
+  persons rising $5,500 per person through nine; the $15,650 one-person intercept and $5,500 increment are marked
+  derived estimates. §9-102(h) sets the income contribution at 0% of the first $4,000, 2.5% of the next $4,000 and 5.5%
+  above $8,000; §9-102(i)(4) grants no credit below $1. [RTC-1][md-rtc1] · [§9-102][md-renter]
+- **West Virginia.** §11-21-22a sets the married-separate family credit threshold at 50% of the poverty guideline
+  plus $1,350, as illustrated by FTC-1 Table 2. §11-21-23(b) does not refund excess homestead credit below $10.
+  [§11-21-22a][wv-family-definitions] · [IT-140][wv-instructions] · [§11-21-23][wv-heptc]
+
+### Batch 2 rules checked against the publications
+
+- **Maryland.** 2%, 3% and 4% on the first $3,000, 4.75% to $100,000 single ($150,000 joint), then 5% to 6.5%, with
+  6.25% and 6.5% above $500,000 and $1,000,000 single ($600,000 and $1,200,000 joint); the 2025 schedule gives $27,135
+  at $500,000. Below $100,000 of taxable income the table taxes each $50 row's midpoint, except the printed $0 for
+  $0–$50.
+  The 2026 MW507 gives a $3,400 standard deduction; the $6,850 joint and head-of-household amount is the collector's
+  chained-CPI estimate. Exemptions are $3,200 per person up to $100,000 single ($150,000 joint) of federal AGI, then
+  $1,600, $800 and nothing. The two-income subtraction is the lesser spouse's income up to $1,200. Itemizers remove
+  income taxes and lose 7.5% of federal AGI above $200,000. The child credit is $500 per child under six, less $50 per
+  started $1,000 of AGI above $15,000. The EITC is 50% nonrefundable with a 45% refundable threshold, or 100% for an
+  unmarried filer without a qualifying child. Renters receive 15% of rent less the income contribution, up to $1,000.
+  FAMLI contributions start in 2027. County and Baltimore City tax is the statewide resident-weighted 2.5636% and
+  0.2655% of gross at the $75,000 benchmark (collector derivation, estimated). Gasoline is 46.21¢ to June and 46.81¢
+  from July. [Booklet][md-return] · [MW507][md-allowances] · [Child credit][md-child] · [Renters][md-renter-page]
+- **South Carolina.** Information Letter 26-23 applies 1.99% to taxable income below $30,000 and 5.21% less $966 from
+  $30,000, with the SC1040TT table below $100,000. The SCIAD is $15,000 single, $22,500 head of household and $30,000
+  joint, reduced by its share of AGI between $40,000 and $95,000 ($60,000–$142,500; $80,000–$190,000), the reduction
+  floored to $10. Dependents get $5,040, and $5,040 more before age six. The two-wage-earner credit is 0.7% of the
+  lower earner's income up to $50,000 ($350); the EITC is 125% of federal up to $200, nonrefundable. Gasoline is 28.75¢.
+  [IL 26-23][sc-changes] · [SC1040 instructions][sc-instructions] · [SC1040TT][sc-table]
+- **Virginia.** 2%, 3%, 5% and 5.75% from $0, $3,000, $5,000 and $17,000. The standard deduction stays $8,750 and
+  $17,500 for 2026; exemptions are $930; the filing threshold is $11,950 ($23,900 joint). The spouse tax adjustment is
+  capped at $259; the instructions' example ($47,000 joint taxable, $12,000 for one spouse: $2,445 less $220)
+  reproduces.
+  Itemizers follow the federal choice, remove income taxes, deduct property tax without the SALT cap, and above
+  $340,750 single lose the lesser of 3% of the excess and 80% of the limited items, with the income-tax modification
+  reduced by the same ratio to three decimals. The low-income credit is $300 per person; the EITC is 20% refundable.
+  Gasoline is 41.6¢ to June and 42.4¢ from July. [Instructions][va-resident] · [Schedule A][va-schedule-a] ·
+  [Worksheet][va-a-form]
+- **West Virginia.** 2.11%, 2.81%, 3.16%, 4.22% and 4.58% from $0, $10,000, $25,000, $40,000 and $60,000 ($975.25 on
+  $30,000 separately). The 2026 table is the collector's projection: the 2025 bins at 2026 rates, midpoint rounded,
+  estimated. Exemptions are $2,000 each, and earned income is excluded when federal AGI is $10,000 or less ($5,000
+  separate). The family tax credit is 100% up to the poverty line, falling 10 points per $300 to 10% at poverty plus
+  $2,700 (upper bounds inclusive). The homestead excess credit is property tax above 4% of income, up to $1,000, for
+  AGI up to 300% of poverty. Municipal service fees are flat per-worker charges, averaged statewide as 0.0257% of gross
+  and not deducted as income tax. Gasoline is 35.7¢. [Code][wv-law] · [IT-140][wv-instructions] · [HEPTC][wv-heptc]
+
+### Batch 2 household calculations
+
+Federal lines, gallons and FICA follow batch 1. Property is ACS B25090 ÷ B25082 × $400,000.
+
+**Maryland owner.** County and city tax are 2.5636376% and 0.2655047% of $101,000: $2,589.273928 and $268.159774.
+Property is $3,649.730779. Federal Schedule A takes $18,000, $3,518 state tax, the local $2,857.433702 and property:
+$28,025.16. Maryland removes $6,375 of income taxes from the rounded $28,025, leaving $21,650; with the $3,200
+exemption, taxable income is $75,150 and the $75,150–$75,200 row gives **$3,518** (midpoint $90 + 4.75% × $72,175).
+Federal taxable income is $71,974.835519 and the $71,950 row gives $10,547. Sales are $1,200 and gasoline at 46.512466¢
+(day-weighted) is $158.195857, for **$29,642.94**.
+
+**Maryland renting family.** The lesser spouse's $40,000 allows the full $1,200 subtraction: $95,000 − $1,200 − $6,850 −
+3 × $3,200 = $77,350, and the row gives **$3,623**. The child is eight (no child credit), there is no federal EITC and
+the household is far above the renters' income limit. Local tax on $104,000 is $2,942.31 and sales $720, for
+**$19,778.31**.
+
+**South Carolina owner.** AGI reaches the $95,000 end, so there is no SCIAD and $100,000 uses the schedule:
+5.21% × $100,000 − $966 = **$4,244**. Federal itemizing takes $18,000 + $4,244 + $1,797.480483, leaving
+$75,958.519517 and $11,427. Sales at 7.49% are $1,498 and gasoline $97.783053, for **$26,776.84**. The renting family's
+SCIAD is $30,000 − $4,090 ($4,090.91 floored), $25,910; with one $5,040 dependent, $64,050 is in the $64,000–$64,100
+row, $2,371, less the 0.7% × $40,000 = $280 two-wage-earner credit: **$2,091** and **$15,482.80**.
+
+**Virginia owner.** Virginia Schedule A takes $18,000 + $4,230 + $3,025.873907, rounded $25,256, less the $4,230 of
+income tax: $21,026. With the $930 exemption, $78,044 gives $720 + 5.75% × $61,044 = **$4,230**. Federal taxable income
+is $74,744.126093 and $11,152. Sales at 5.77% are $1,154 and gasoline at 42.003288¢ is $142.859468, for **$27,417.31**.
+
+**Virginia renting family (engine gap).** Jointly, $95,000 − $17,500 − 3 × $930 = $74,710 gives $4,038. On the spouse
+tax adjustment worksheet the smaller share, $40,000 − $930 = $39,070, exceeds $17,000 and taxable income exceeds
+$34,000, so the adjustment is $259: **$3,779**, and the yearly total should be **$16,964.40**. Two status-3 returns
+would cost $3,780 or $3,781 depending on who claims the child. The engine's separate-return candidate stops at the
+unallocated dependent and the whole household returns a coverage gap; see below.
+
+**West Virginia owner.** $98,000 is in the $98,000–$98,050 row: **$3,692**. The homestead credit is zero (4% of income
+exceeds the bill, and AGI exceeds 300% of poverty). The 0.0256966% municipal fee, $25.953596, is not a deductible income
+tax, so federal Schedule A takes $18,000 + $3,692 + $1,873.977522, leaving $76,434.022478 and $11,526. Sales are
+$1,318 and gasoline $121.421043, for **$26,269.93**. The renting family's $89,000 row gives **$3,280**; $95,000 is far
+above the $30,020 family-credit limit. Fees are $26.724495 and sales $790.80, for **$16,590.52**.
+
+| 2026 yearly tax | MD | SC | VA | WV |
+| --- | ---: | ---: | ---: | ---: |
+| NY owner | $29,642.94 | $26,776.84 | $27,417.31 | $26,269.93 |
+| TX renting family | $19,778.31 | $15,482.80 | $16,964.40 (engine gap) | $16,590.52 |
+
+The [goldens][goldens-2] pin the same fields as batch 1, and an independent script reproduced every value from the
+column parameters without the engine.
+
+### Batch 2 edge-case probes
+
+Probes use whole-dollar wages with no premiums, deferrals, spending or miles. Each pins taxable income, schedule tax,
+the named credits and state tax, local lines as the default shares of gross, and the yearly total.
+
+- **Maryland.** Single $100,000 keeps the $3,200 exemption: $93,400, **$4,385**; $100,001 gets $1,600: $95,001,
+  **$4,461**. $104,999 uses the last row, **$4,696**; $105,000 reaches $100,000 and the schedule, $4,697.50, **$4,698**.
+  Joint $50,000/$30,000 subtracts the capped $1,200, **$3,062**; $50,000/$900 subtracts $900, **$1,694**.
+  A $250,000 owner with $30,000 interest and a $10,000 bill removes $17,839 of income taxes and loses $3,750:
+  $213,750, **$10,766**. The four refund-only cases and the senior-dependent boundary are detailed below.
+  At taxable income of $500,000, $500,007 and $500,008, the schedule gives $27,135, $27,135.4375 and $27,135.50,
+  rounding to **$27,135**, **$27,135** and **$27,136**. At $49,999 and $50,000 taxable, the state rows give $2,321 and
+  $2,324 and the published Anne Arundel single-filer rows show **$1,349** and **$1,351**. The probe checks the default
+  local charge against gross, then enters each published county bill as an effective-gross override and checks its
+  inclusion in federal SALT. [Maryland tax tables][md-tables]
+- **South Carolina.** Joint $59,999 and $60,000 leave $29,999 and $30,000 taxable, in rows **$596** and **$600**.
+  Single $40,036 reduces SCIAD
+  by $9.82, floored to $0: $25,036; $40,037 by $10.09, floored to $10: $25,047, both **$498**. $94,999 keeps $10 of
+  SCIAD, **$3,981**; $95,000 none, **$3,986**; $99,999 uses the last row, **$4,241**. Joint $60,000/$20,000 with a
+  five-year-old deducts $10,080, $1,115 less $140, **$975**; with a six-year-old $5,040, **$1,236**. Joint
+  $60,000/$60,000 keeps $19,100 of SCIAD: $100,900 on the schedule, $4,291 less the capped $350, **$3,941**.
+- **Virginia.** Single $11,949 is below the $11,950 threshold, so 20% of the $583 federal EITC is refunded: **−$117**;
+  at $11,950 the $45 tax less $116: **−$71**. At $15,000 the $300 low-income credit clears $136: **$0**. A head of
+  household at $20,000 with a child owes $340; the 20% refundable EITC ($885) beats the $600 low-income credit:
+  **−$545**. Joint $50,000/$50,000 owes $4,379 less the $259 adjustment, **$4,120**. A $100,000 owner with $10,000
+  interest deducts the whole $45,000 bill although federal SALT stops at $40,400: $44,070, **$2,277**. A $600,000
+  owner with $20,000 interest and a $30,000 bill: the federal cap falls to $11,900; Virginia's limited items are
+  $61,900, the limitation is 3% × $259,250 = $7,778 (ratio 0.126), and the income-tax modification is $10,401:
+  $555,349, **$31,675**.
+  A single 24-year-old without children qualifies for the low-income credit at $15,960, clearing **$184**, and
+  owes the full **$184** at $15,961. The Form 760 age worksheet for a single eligible filer gives $12,000 at
+  $50,000 AFAGI, $11,999 at $50,001, $1 at $61,999 and zero at $62,000. The January 1 birthday case is detailed below.
+  [Form 760 instructions][va-resident]
+- **West Virginia.** $10,000 single excludes all earned income: **$0**; $10,001 is $8,001 taxable, $170, cleared by the
+  family tax credit. $101,999 uses the last row, **$3,781**; $102,000 the schedule, $3,782.50, **$3,783**. A $40,000
+  owner owes $1,043; a $2,500 bill gives $900 of homestead credit, **$143**, and $3,000 the $1,000 cap, **$43**. At
+  $47,880 (300% of poverty) the credit stays, **$354**; at $47,881 it is lost, **$1,354**. A $12,000 owner's tax is
+  cleared by the family credit, so a $1,500 bill refunds $1,000 (**−$1,000**), $489 leaves $9 unrefunded (**$0**) and
+  $490 refunds **$10**. A joint family of three at $27,620 gets 90%, $538 − $484 = **$54**; at $30,020, 10%, **$545**;
+  at $30,021 nothing, **$606**.
+  The bins on either side of the $10,000, $25,000, $40,000 and $60,000 bracket boundaries give $210/$212,
+  $631/$633, $1,106/$1,108 and $1,949/$1,952 using the projected 2026 table. The $24,900–$25,000 row uses its actual
+  $24,950 midpoint, which gives $211 + 2.81% × $14,950 = $631.095.
+
+### Batch 2 federal SALT row checks
+
+Each homeowner earns $80,000, pays $18,000 of mortgage interest and itemizes income tax. At each listed property bill
+the state calculation puts federal taxable income exactly at $55,000. One more dollar of property tax leaves
+$54,999. The two federal rows use midpoints of $55,025 and $54,975. The single-filer schedule is $1,240 + $4,560
+plus 22% over $50,400 and gives federal tax of **$6,818** and **$6,807** after rounding. [2026 federal rates][irs-2026]
+
+| State | Property bill | State taxable | Published method and payment into federal SALT |
+| --- | ---: | ---: | --- |
+| MD | $1,953 | $56,847 | $56,800 row gives $2,647. The 3% county override adds $2,400, for $5,047. |
+| SC | $4,009 | $75,900 | $75,900 row gives $2,991. The rate formula at $75,900 would give $2,988.39. |
+| VA | $3,975 | $57,095 | $720 + 5.75% × $40,095 = $3,025.4625, rounded to $3,025. |
+| WV | $4,224 | $78,000 | Projected $78,000 row gives $2,776. The municipal service fee stays out of SALT. |
+
+For Maryland and Virginia the extra dollar also lowers state taxable income by $1. Maryland stays in its table row
+and Virginia stays at the same rounded tax. The federal checks use the actual preliminary payment, taxable income,
+and regular tax. [Maryland tables][md-tables] · [SC1040TT][sc-table] · [Form 760][va-resident] ·
+[IT-140][wv-instructions]
+
+### Batch 2 mutation checks
+
+Eight tests change one loaded parameter at a time and verify that the named assertion rejects the result.
+The rounded federal SALT payment assertion rejects $1 increases in the Maryland $56,800, South Carolina $75,900 and
+West Virginia $78,000 rows and 5.76% in Virginia's top bracket. Four other assertions reject a Maryland county gross
+rate of 2.5%, a South Carolina $20 SCIAD rounding increment, a Virginia one-person poverty threshold of $15,959 and
+a West Virginia $11 HEPTC refund floor. The mutations run on copies of the production columns.
+
+### Batch 2 known engine gaps
+
+**Maryland refund-only filers.** §10-805 applies the federal filing requirement to these ordinary-wage households.
+Gross wages are below the 2026 thresholds of $16,100 single and $24,150 head of household. §10-809 exempts them from
+income tax and allows them to file for refundable credits. The Maryland base rule never signals
+`belowFilingThreshold`, so the engine runs the schedule and subtracts its tax from refundable EITC. With zero
+liability, worksheet 18A.1 gives the childless filer the full $575 federal EITC. Worksheet 21A gives each parent
+45% × $4,427, rounded to $1,992. The parents retain the $1,000 renters' credit and their $500, $450 or zero child
+credit. The rent calculation is 15% of $21,864 less the household contribution, capped at $1,000.
+[§10-805][md-filing-law] · [§10-809][md-no-liability] · [IRS filing thresholds][irs-filing] · [Form 502][md-return]
+
+| Refund-only household | Engine schedule tax | Engine refund → return refund |
+| --- | ---: | ---: |
+| Single, $12,000 | $205 | $370 → $575 |
+| Head of household, $15,000, age-five child | $43 | $3,449 → $3,492 |
+| Head of household, $16,000, age-five child | $81 | $3,361 → $3,442 |
+| Head of household, $16,000, age-six child | $81 | $2,911 → $2,992 |
+
+**Maryland local liability.** The $15,000 parent has $384.545633 county and $39.825709 city tax from the current
+$75,000 benchmark rates. Their combined **$424.37** includes rounding once at the total. The refund-only return has
+**$0** net local liability. Even applying Form 502's local formula to the engine's $1,750 taxable base, the local
+EITC clears the bill. At a representative 3.2%, the tentative local tax is $56 and worksheet 19B gives
+$4,427 × 0.32 = $1,416.64 of nonrefundable credit. A statewide rate change would affect all wages. The model needs
+the filing gate and locality-specific taxable-income methods and credits. [§10-809][md-no-liability] ·
+[Local worksheet][md-return]
+
+**Maryland senior dependent.** At $80,000 of head-of-household wages, two $3,200 exemptions and the $6,850 standard
+deduction leave $66,750. The table midpoint $66,775 gives $90 + 4.75% × $63,775 = $3,119.3125, or **$3,119**.
+§10-211(b)(2) doubles the exemption for a qualifying dependent age 65 or older, subject to the same AGI bands
+under §10-211(c). At age 65 another $3,200 leaves $63,550. Its midpoint $63,575 gives **$2,967**, down $152.
+The Maryland base rule counts the dependent once at both ages. [§10-211][md-dependent-law] · [Tax tables][md-tables]
+
+**Virginia Schedule A line 5a.** A single homeowner on $548,001 with $18,000 interest and a $4,444 property bill
+has a federal SALT cap of $40,400 − 30% × ($548,001 − $505,000) = $27,499.70. Virginia rounds line 5a to $27,500
+before summing $49,944 on worksheet line 10. The $6,218 limitation divided by that total rounds to 0.124.
+Lines 13–15 remove $27,500 − $3,410 = $24,090, leaving a $19,636 deduction and $527,435 taxable after the
+$930 exemption. The schedule rounds to **$30,070**. The engine carries $27,499.70 into the denominator,
+rounds the ratio to 0.125, deducts $19,663 and charges **$30,068** on $527,408. The engine needs to round the
+capped line 5a before both worksheet uses. [Schedule A instructions][va-schedule-a] · [Worksheet][va-a-form]
+
+**Virginia January 1 birthday.** At $50,000 of wages the age-only input at 64 gives $40,320 taxable and **$2,061**.
+A filer born January 1, 1962 has calendar age 64 on December 31, 2026 and qualifies for both the $12,000 age
+deduction and $800 age exemption. With the $8,750 standard deduction and $930 personal exemption, the taxable
+amount is $27,520 and tax is **$1,325**. The age-only input cannot distinguish that birthday from later birthdays
+in 1962. [Form 760 instructions, Exemptions and line 4][va-resident]
+
+**Virginia spouse allocation.** The two separate-return candidates surface coverage gaps that also suppress
+the joint results.
+
+- The renting family triggers `virginia.dependentAllocation`. The joint state return is **$3,779** after the
+  $259 spouse tax adjustment and the hand-calculated yearly total is **$16,964.40**. Assigning the whole dependent
+  exemption to either spouse produces arithmetic alternatives of $3,780 or $3,781. Form 760 generally requires
+  the spouse claiming a dependent to report at least half the joint federal AGI.
+- The childless owner couple with $70,000/$30,000 wages, $40,000 interest and a $3,000 property bill triggers
+  `virginia.itemizedAllocation`. The joint return deducts the full $43,000 and two $930 exemptions, leaving
+  $55,140 taxable. Tax is $2,913 less the $259 spouse adjustment, or **$2,654**. Separate returns need each
+  spouse's allowable expenses or confirmation the expenses cannot be accounted for separately, which permits
+  allocation in proportion to joint federal AGI.
+
+Both remain unranked. The engine issue needs to preserve the computable joint result when the alternative cannot be
+allocated, or implement the documented allocation rules given the required inputs. [Form 760 instructions][va-resident]
+
+### Batch 2 open questions and limits
+
+- Maryland's $6,850 joint and head-of-household standard deduction is an indexed estimate; the 2026 MW507 prints only
+  $3,400.
+- Maryland's renters' credit uses the ACS gross rent default and assumes unsubsidized housing, as P6c-sa decided.
+- West Virginia's 2026 table and its municipal fees (52 weeks per worker) are collector estimates; Virginia's 2026
+  Schedule A and Form 760 instructions are draft early releases.
+- Age-based items (Maryland's senior credit, South Carolina's 65+ deduction, Virginia's age deduction, West Virginia's
+  senior modifications) stay outside the contract, whose adults are capped at 64. Dependent-care credits and the other
+  narrow credits are stored unmodelled, as the collector note lists.
+
 [collector]: https://github.com/yuorme/tax-visualizer/pull/445
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/e5c15f62c23d13b2a32b29edd7386f59c5392011/docs/verification/2026/us/p4-sa.md
 [p6a-sa]: p6a-sa.md
@@ -214,3 +484,27 @@ returning a coverage gap. [Credits][de-credits]
 [nc-child]: ../sources/p4-sa-nc-child.txt
 [nc-suspension]: ../sources/p4-sa-nc-suspension.txt
 [sales-defaults]: ../sources/p4-sa-sales-defaults.txt
+[goldens-2]: ../../../../tests/us/p414-south-atlantic/golden-batch2.json
+[md-return]: ../sources/p4-sa-md-return.txt
+[md-filing-law]: ../sources/p606-md-filing-requirement.txt
+[md-no-liability]: ../sources/p606-md-no-liability.txt
+[md-dependent-law]: ../sources/p606-md-dependent-exemption.txt
+[irs-filing]: ../sources/p4-sc-irs-filing-chart-a.txt
+[md-tables]: ../sources/p4-sa-fix-md-complete-tables.txt
+[md-allowances]: ../sources/p4-sa-md-allowances.txt
+[md-child]: ../sources/p4-sa-fix-md-child-law.txt
+[md-renter-page]: ../sources/p4-sa-md-renter-credit.txt
+[md-rtc1]: ../sources/p414-md-renter-application.txt
+[md-renter]: ../sources/p414-md-renter-statute.txt
+[md-owner]: ../sources/p414-md-owner-statute.txt
+[sc-changes]: ../sources/p4-sa-sc-changes.txt
+[sc-instructions]: ../sources/p4-sa-fix-sc-instructions.txt
+[sc-table]: ../sources/p4-sa-fix-sc-table.txt
+[va-resident]: ../sources/p4-sa-fix-va-resident.txt
+[va-schedule-a]: ../sources/p4-sa-fix-va-schedule-a.txt
+[va-a-form]: ../sources/p4-sa-fix-va-a-form.txt
+[wv-law]: ../sources/p4-sa-wv-law.txt
+[wv-family-definitions]: ../sources/p4-sa-wv-family-definitions.txt
+[wv-instructions]: ../sources/p4-sa-fix-wv-instructions.txt
+[wv-heptc]: ../sources/p414-wv-heptc-law.txt
+[irs-2026]: https://www.irs.gov/irb/2025-45_IRB#REV-PROC-2025-32

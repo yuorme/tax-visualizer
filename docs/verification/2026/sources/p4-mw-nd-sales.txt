@@ -1,0 +1,263 @@
+Title: Sales and Use Tax
+URL: https://www.tax.nd.gov/sales-and-use-tax
+Fetched: 2026-12-02
+SHA-256 of the original: c1e923a336986e102d4530cb3d0cee59e5daad26c014081fa634ca7cbacdfacf
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Sales and Use Tax
+
+## Sales Tax
+
+North Dakota imposes a sales tax on retail sales. The sales tax is paid by the purchaser and collected by the seller.
+
+North Dakota sales tax is comprised of 2 parts:
+
+###### State Sales Tax – The North Dakota sales tax rate is 5% for most retail sales.
+
+- Gross receipts tax is applied to sales of:
+
+- Alcohol at 7%
+- New farm machinery used exclusively for agriculture production at 3%
+- New mobile homes at 3%
+
+###### Local Taxes – City or County Taxes – Cities and counties may levy sales and use taxes, as well as special taxes such as lodging taxes, lodging and restaurant taxes, and motor vehicle rental taxes. These taxes are typically administered by the Office of State Tax Commissioner on behalf of the city or county.
+
+## Use Tax
+
+Use tax is the counterpart to sales tax. All individuals, including businesses operating in the state, must pay use tax if sales tax was not collected by the seller on tangible personal property brought or shipped into North Dakota for storage, use, or consumption. Tangible personal property includes items that can be moved or touched, like home goods, clothing, shop supplies, equipment, and building materials. Use tax applies to the purchase price, which is calculated by using the same basis as sales tax.
+
+In addition, tangible personal property not originally purchased for use in North Dakota is subject to use tax plus applicable local taxes based on its fair market value at the time it was brought into the state. A purchaser owes North Dakota use tax if the sales and use tax paid in another state was not at a rate equal to or greater than the North Dakota’s sales tax rate plus applicable local taxes.
+
+## How to File
+
+Sales and use, lodging and restaurant, and prepaid wireless 911 fee tax returns can be filed using our online portal, ND TAP.
+
+File on ND Tap
+
+Sellers that sell taxable tangible personal property, admissions to recreational activities, and the rental of lodging accommodations must obtain a sales tax permit. You should apply for a permit 30 days prior to opening for business. If you purchase an existing business, you must apply for a new sales tax permit, as permits are not transferable.
+
+The application for a Sales and Use Tax Permit is available in ND TAP.
+
+Apply for a Sales and Use Tax Permit
+
+Copy Link
+
+###### Filing a Return and Paying Tax
+
+Depending how often your sales occur, you may be required to file and pay sales tax on a monthly, quarterly, or annual basis. This will be determined at the time you apply for your permit. You may contact our office if you need to change your filing frequency.
+
+For information regarding Sales Tax Return XML Upload, see E-Filing for Businesses.
+
+Sales tax returns and payments are made through ND TAP.
+
+File and Pay Sales and Use Tax
+
+###### Amending a Return
+
+Sales, use, and gross receipts tax returns may be amended to report additional tax due or to request a refund of tax paid in error. Amendments are made through ND TAP.
+
+For instructions on obtaining and completing an amended sales tax return by mail, contact our office at 701-328-1246.
+
+If you receive a calculation worksheet for a currently filed return, the correction should be made on the worksheet provided and returned to our office at the address indicated.
+
+Amend a Return
+
+###### Failure to File or Pay Taxes
+
+If you do not file returns or pay taxes due, North Dakota law requires:
+
+- Late Filing Penalty – For the first month that a return is not filed, penalty of 5% or $5 (whichever is greater) will be assessed. Each additional month the return is not filed, an additional 5% will be added to the penalty up to a 25% maximum penalty of the tax due.
+- Late Payment Penalty – There is a 5% penalty on any tax that is not paid by the deadline or $5 (whichever is greater). North Dakota charges interest at the rate of 12% per year. It is computed from the filing deadline to the date when all tax, interest and penalties are fully paid. Interest is not collected for the first month a return is filed late.
+
+The Office of State Tax Commissioner may also take the following actions for continued failure to file or pay your sales and use taxes:
+
+- Issue an assessment of the estimated tax, penalty, or interest.
+- Place a lien on your personal property.
+
+- A lien is a legal claim against your property that may prevent you from selling or buying current or future property without a clear title.
+- A lien is a public record and may be picked up by credit reporting agencies which could adversely affect your credit score.
+
+- Revoke your business sales and use tax permit if you are delinquent in reporting sales. You will be notified if a revocation hearing is scheduled, and you may attend to discuss your situation.
+
+Copy Link
+
+Cities and counties may levy sales and use taxes, as well as special taxes such as lodging taxes, lodging and restaurant taxes, and motor vehicle rental taxes.
+
+Local Taxes by City and County
+
+Copy Link
+
+###### Who is Exempt from Sales Tax?
+
+North Dakota law specifically exempts government entities and certain organizations from sales tax on purchases they make. North Dakota law does not exempt religious, charitable, or non-profit organizations. Purchases made by churches are subject to tax; however, bibles, prayer books, hymnals and religious textbooks purchased by churches are exempt by state statute.
+
+Learn more about organizations who qualify in the Guideline - Exempt Organizations.
+
+Exempt organizations include:
+
+- Government entities
+- Federal chartered corporations (American National Red Cross, Big Brothers – Big Sisters of America)
+- Public and private non-profit schools
+- Hospitals, nursing homes, intermediate care, basic care, assisted living facilities, residential end-of-life facilities, and emergency medical providers licensed by the North Dakota Department of Health and Human Services (on qualifying purchases)
+- Qualifying voluntary health organizations
+- Qualifying senior citizen organizations
+
+A charge for hotel and motel accommodations or meals to an employee on official government or qualifying school business is exempt from North Dakota sales tax if the purchase is made by credit card and regarded as centrally billed charges. For more information, see the Exemption Certificate for Government and Qualifying School Lodging Accommodations.
+
+###### Business or Contractor Purchases that are Exempt
+
+Businesses or contractors may also buy certain items without tax if they present one of the below certificates upon purchase:
+
+- Certificate of Processing – items purchased to manufacture, fabricate or compound other tangible personal property to be sold in the future by another seller
+- Certificate of Resale – items purchased by a seller for resale
+- Contractor's Certificate – items purchased by a contractor
+- Streamlined Sales Tax Certificate of Exemption
+- Multistate Tax Commission Uniform Sales & Use Tax Resale Certificate Multijurisdiction Form
+
+Organizations who are exempt from North Dakota sales and use tax in law should apply for a sales tax exemption: Application for Sales Tax Exemption Certificate
+
+###### Montana Sales Tax Exemption
+
+Sale of tangible personal property to a person from Montana is exempt provided they are:
+
+- Making a specific purchase in the state of North Dakota
+- Making a purchase that is 50 dollars or more
+- Removing the purchase from the state of North Dakota for use exclusively outside this state
+
+A person from Montana means a natural person, corporation, and other business entity when the owners, partners, or members are individual residents or domestic business entities from Montana.
+
+If you apply for the Montana sales tax exemption, complete the Certificate of Purchase – Exempt Sales to a Person from Montana form.
+
+Copy Link
+
+Audits are a routine review of business and any taxpayer documents and processes to determine if sales and use taxes were correctly reported and paid. Any business may be selected for audit.
+
+Records you should keep include general ledger, chart of accounts, sales journal, sales invoices and receipts, check register, accounts payable invoices and receipts, job cost details, depreciation schedule, exemption certificates, supporting information to the sales and use tax returns and any other information pertinent to the business. Records should be retained for a period of three (3) years and three (3) months under North Dakota law.
+
+If selected for an audit, a sales tax auditor will work with you to determine how the audit will be the least disruptive to your business. Prior to the audit, the auditor will request a time to review your business records. Auditors use these records to confirm the accuracy of your returns and if the appropriate sales or use tax is paid on purchases. If it is determined that in a single reporting period a 25% discrepancy has occurred and it is past the 3 year statute of limitations, audit assessments can be made in the period the discrepancy occurred up to 6 years from the date the return was due or filed, whichever period expires later.
+
+Once the audit is complete, the auditor will make a determination that may include tax, penalty and interest. If taxes were overpaid, you will be issued a refund. If taxes are underpaid, you will be assessed the additional amount due. You will have an opportunity to review the determination and discuss it with the auditor before any assessment is issued.
+
+Copy Link
+
+A marketplace facilitator is required to collect North Dakota sales and use taxes, as well as local taxes, on North Dakota sales made on its marketplace.
+
+Marketplace Facilitator
+
+Copy Link
+
+A remote seller is someone who makes retail sales of tangible personal property, services, or specified digital products into North Dakota, but does not have a physical presence in the state. A remote seller may make sales into North Dakota through a variety of ways including by phone, catalog, or internet.
+
+Remote sellers and remote marketplace facilitators that exceed a certain sales revenue level must charge North Dakota sales tax, including local option sales tax, the same as sellers with a physical presence. This law became effective on June 21, 2018, when the United States Supreme Court ruled in South Dakota v. Wayfair that sellers can be required to collect sales taxes in states where the sellers do not have physical presence.
+
+###### Small Seller Exception
+
+Remote sellers with no physical presence in North Dakota are required to collect state and local sales tax on taxable sales made into North Dakota unless they qualify for the small seller exception. North Dakota law includes an exception for small sellers that requires sales tax collection by remote sellers ONLY IF their taxable sales into the state exceed $100,000 in the current or previous calendar year. Once the taxable sales exceed $100,000, a remote seller must obtain a permit and begin collecting tax on sales delivered during the following calendar year or beginning 60 days after the threshold is met, whichever is earlier.
+
+To register to collect and remit applicable sales and use tax in North Dakota ONLY, complete the online application on ND TAP.
+
+Apply for a North Dakota Sales & Use Tax Permit
+
+To register to collect sales tax in multiple states, use the Streamline Sales Tax Registration. Register to collect and remit applicable sales and use tax in the Streamlined member states in which you make sales, including North Dakota.
+
+Register to Collect Sales Tax in Multiple States with Streamlined Sales Tax Registration
+
+Copy Link
+
+Special events are defined as entertainment, amusement, recreation, or marketing events occurring at a single location on a recurring or irregular basis.
+
+Special Events include activities like:
+
+- Auto shows
+- Boat shows
+- Gun shows
+- Sports shows
+- Trade shows
+- Art or craft shows
+- Flea markets
+- Carnivals
+- Bazaars
+
+Special events do not include events organized for the exclusive benefit of a nonprofit organization where all the net proceeds benefit the nonprofit organization.
+
+###### Requirements for Special Event Organizers
+
+Any individual or organization who promotes or organizes an event with vendors is an event organizer. Event organizers of a special event that will have 25 or more vendors is required to submit a list of vendors to the Office of State Tax Commissioner within 20 days of the event.
+
+For reporting purposes, a vendor includes anyone attending an event with the intent of selling, displaying, or marketing.
+
+- Special Event Vendor Reporting Form (Excel Spreadsheet) – This is the preferred method for reporting. Download and complete the Excel Spreadsheet. Once completed, it can be emailed as an attachment to salestax@nd.gov.
+- Special Event Vendor Reporting Form (PDF Format) – If you do not have Excel, download and complete the PDF form. Once completed, it can be emailed as an attachment to salestax@nd.gov.
+
+Copy Link
+
+North Dakota has special taxes that extend beyond sales and use.
+
+- Aircraft Excise Tax
+- Provider Assessment for Intermediate Care
+- Motor Vehicle Excise Tax
+- Music And Dramatico-Musical Composition Performing Rights Tax
+
+Special Taxes
+
+Copy Link
+
+North Dakota is a member of the Streamlined Sales Tax Governing Board, a multi-state effort to simplify sales tax administration and encourage businesses to collect and remit sales tax in every state in which they make taxable sales.
+
+Businesses can use the Streamlined Sales Tax Registration System as a single point to register for sales tax purposes with states that are members of the Streamlined Sales Tax Governing Board. For information regarding the registration for Streamlined Sales Tax, visit the Streamlined Sales Tax Registration System.
+
+As a reference, links to North Dakota's Taxability Matrix and North Dakota's recertification documents are available from the Streamlined Sales Tax Governing Board and can be found linked below.
+
+- Annual Recertification Letter
+- Certificate of Compliance
+- Taxability Matrix Library of Definitions
+- Taxability Matrix Tax Administration Practices
+
+Copy Link
+
+###### One Time Remittance Form and Watercraft Use Tax Return
+
+If you have a North Dakota Sales Tax Permit, please use ND TAP to submit any sales and use tax you owe when you file your return. The One Time Remittance form is for one-time sales and use tax remittance only.
+
+Who should use this form:
+
+- North Dakota residents to pay use tax on goods purchased tax free from out-of-state sellers.
+- Out-of-state sellers without a physical presence in North Dakota to report a one-time sale that meets sales thresholds.
+- Out-of-state business that brought materials or equipment into North Dakota for a one-time job and owe additional use tax on those items.
+
+Watercraft owners are required to register their vessels with North Dakota Game & Fish before operation. To register a watercraft, proof of tax payment to the boat dealer or to the Office of State Tax Commissioner is required.
+
+Pay Watercraft Use Tax (Your original bill of sale/invoice is required.)
+
+- If you're not able to use ND TAP to pay for your watercraft tax, the One-Time Sales and Use Tax Return form can be used.
+
+###### Sales and Use Permit Inquiry
+
+Use this tool to verify a permit number and business name identified on completed Certificate of Resale.
+
+Sales and Use Permit Inquiry Tool
+
+###### Contact Responsible for Filing Returns
+
+To update the individual responsible for filing the sales and use and withholding returns, visit ND TAP.
+
+Declaration of Managers, Members, Governor's, Partners and Corporate Officers
+
+Copy Link
+
+Forms
+
+Find Sales and Use Tax Forms
+
+Guidelines
+
+Sales and Use Tax Guidelines
+
+Watercraft Use Tax Return
+
+Complete Your Tax Payment
+
+Tax Deadlines
+
+Find Important Deadlines

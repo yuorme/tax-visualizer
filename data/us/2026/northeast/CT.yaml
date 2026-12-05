@@ -13885,18 +13885,20 @@ driving:
           through: 2026-12-31
         rate:
           status: available
-          value: 0.5143
+          value: 0.4609
           unit: USD/US-gallon
           evidence:
             sources:
               - p4-ne-eia-fuel-2026
               - p4-ne-ct-petroleum-2026
               - p4-ne-ct-petroleum-cap-2026
-            vintage: 2026 January and July; 2026
+              - p414-ct-ny-harbor-spot-2026
+            vintage: 2026 fuel taxes; November 2026 wholesale price
             basis: derived
             estimated: true
-            derivation: Conservative annual upper-bound proxy:25-cent excise plus3-dollar wholesale cap times rounded
-              effective PPGET8.81% =51.43 cents per gallon. Effective8.81% is8.1%/(1-8.1%) rounded, because
-              separately invoiced PPGET is included in first-sale gross earnings. Apply current2026 capped
-              rule all year; actual lower wholesale prices can reduce PPGET. General retail sales tax and
-              federal fuel tax excluded.
+            derivation: Use the latest complete EIA monthly New York Harbor regular gasoline spot price,
+              $2.393 per gallon in November 2026, as a regional first-sale wholesale proxy for this annual
+              scenario. The proxy is below Connecticut's $3.00 cap. Add $0.25 excise to $2.393 times
+              0.081/(1 - 0.081) for the separately invoiced tax included in first-sale gross earnings.
+              The result is $0.460917 per gallon, rounded to $0.4609. Actual first-sale prices vary.
+              General retail sales tax and federal fuel tax are excluded.

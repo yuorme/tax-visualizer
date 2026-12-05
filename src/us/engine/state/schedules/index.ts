@@ -220,19 +220,28 @@ function calculate(input: ScheduleInput): StateScheduleTax {
               rate(p.params["surcharge-rate"]),
           );
           break;
+        case "vt-resident-schedule-v1":
         case "vt-schedule-single":
         case "vt-schedule-head-of-household":
         case "vt-schedule-married-filing-jointly":
-        case "vt-schedule-married-filing-separately":
-          result.scheduleTax = bracketTax(p.params.brackets, input.base.taxableIncome);
-          {
-            const federalAgi = returnLine(input.base.returnLines, "federalAdjustedGrossIncome");
-            result.surcharges =
-              federalAgi > number(p.params["minimum-tax-agi-over"])
-                ? Math.max(0, federalAgi * rate(p.params["minimum-rate"]) - result.scheduleTax)
-                : 0;
+        case "vt-schedule-married-filing-separately": {
+          const federalAgi = returnLine(input.base.returnLines, "federalAdjustedGrossIncome");
+          const minimumApplies = federalAgi > number(p.params["minimum-tax-agi-over"]);
+          const residentReturn = p.program === "vt-resident-schedule-v1";
+          let taxable = input.base.taxableIncome;
+          // IN-111 line 8 compares against the rate schedule when the minimum tax applies.
+          if (residentReturn && !minimumApplies && taxable < number(p.params["table-below"])) {
+            taxable =
+              taxable < number(p.params["zero-tax-below"]) ? 0 : midpoint(taxable, number(p.params["table-bin"]));
+          }
+          const regularTax = bracketTax(p.params.brackets, taxable);
+          result.scheduleTax = residentReturn ? round(regularTax) : regularTax;
+          if (minimumApplies) {
+            const minimum = federalAgi * rate(p.params["minimum-rate"]);
+            result.surcharges = Math.max(0, (residentReturn ? round(minimum) : minimum) - result.scheduleTax);
           }
           break;
+        }
         default: {
           const amount = primaryTax(p, input, m1Return);
           if (amount === undefined) continue;

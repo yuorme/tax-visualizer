@@ -1,0 +1,142 @@
+Title: 2026 Legislative Highlights
+URL: https://tax.vermont.gov/sites/tax/files/documents/2026%20Legislative%20Highlights.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: b53c6f4c995d6aa7b989dbfb43ccda09941e46c7437323fdc9ce06efd3a402f4
+Publication date modified: 2026-08-18
+PDF pages: 7-10 of 20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 20 ---
+
+Page 7 of 20
+• Sellers who round cash transactions must post their practices conspicuously.
+• All taxes and fees must be calculated and remitted based on the pre-rounding
+amount.
+• Effective June 8, 2026.
+Personal Income Tax
+Credit for Taxes Paid to Other States or Provinces allowed for S
+Corporations
+Act 164 (H.933), Sec. 1
+• Repeals denial of OSCR tax credit for S Corporations to restore equity with
+treatment of other types of passthroughs like partnerships and LLCs.
+• Effective retroactively on January 1, 2025, and applies to taxable years beginning
+on and after January 1, 2025.
+Addback of Federal Qualified Small Business Stock Sales Exclusion
+Act 164 (H.933), Sec. 55a
+• Requires Vermont individuals, estates, and trusts to add back an amount equal
+to the federal exclusion for qualified small business stock (QSBS) sales.
+Vermont's 40% capital gains exclusion (up to $350,000) is generally available to
+this income.
+• Effective retroactively on January 1, 2026, and applies to taxable years beginning
+on and after January 1, 2026.
+Adjustment to Vermont Income
+Act 164 (H.933), Secs. 56 and 57
+• Clarifies that apportionment of tax for resident and part-year resident individuals,
+estates, and trusts with Vermont and non-Vermont income will use a modified
+version of the Vermont taxable income definition (not allowing personal
+exemptions, the standard deduction, or the medical expenses deduction for
+individuals) instead of adjusted gross income. The same modified version of the
+Vermont taxable income definition will be used to determine the Vermont income
+of nonresident individuals, estates, and trusts.
+• Effective retroactively on January 1, 2026, and applies to taxable years beginning
+on and after January 1, 2025.
+
+--- PDF page 8 of 20 ---
+
+Page 8 of 20
+Increased Research and Development Credit
+Act 164 (H.933), Sec. 58
+• Increases Vermont’s Research and Development Credit for eligible expenditures
+made in Vermont to 75% of the federal credit (currently 27%).
+• Effective January 1, 2027, and applies to taxable years beginning on and after
+January 1, 2027.
+PILOT Special Fund
+Allocation of Surplus Revenues
+Act 144 (H.951), Sec. E.915
+• Allocates three-quarters of any surplus left in the State’s PILOT Fund to a Local
+Option Municipal Transportation Special Fund to support municipal transportation
+maintenance needs.
+• Effective June 16, 2026.
+Payments in Fiscal Years 2026 and 2027
+Act 144 (H.951), Secs. B.139 and E.139.1; Act 74 (H.790), Secs. 6 and 80
+• Annual reappraisal and listing per parcel payments, equalization study per parcel
+payments, and lister education, totaling $3.41 million, will be paid from PILOT
+Special Fund in Fiscal Years 2026 2027 instead of from General Fund.
+• Effective March 5, 2026 (FY26) and July 1, 2026 (FY27)
+Property Tax Credit and Renter Credit
+Property Tax Credit for Divorcing or Separating Claimants
+Act 164 (H.933), Sec. 15
+• Changes the Property Tax Credit calculation so that a divorcing or separating
+spouse living in the jointly owned homestead may claim all of the property tax
+paid and get a larger credit, even if the divorce or legal separation is not final.
+• Effective June 18, 2026 and applies to Property Tax Credit claims
+filed starting in 2026
+
+--- PDF page 9 of 20 ---
+
+Page 9 of 20
+Household Income Deduction for Cannabis Business Owners Claiming a
+Property Tax credit
+Act 146 (S.278), Sec. 24
+• Allows cannabis business owners to deduct cannabis business expenses from
+their household income for the purposes of their Property Tax Credit filing.
+• Effective retroactively on January 1, 2025, for household income received
+beginning in the 2025 calendar year, and applies to Property Tax Credit claims
+filed on and after January 1, 2026
+Circuit Breaker Increase
+Act 169, Secs. 10 and 11
+• Increases all $47,000 household income limits to $50,000, affecting Household
+Income percentage and housesite value exclusion.
+• Increases maximum credit amount
+o $2,400 increased to $2,600 for the municipal credit
+o $5,600 increased to $6,000 for all State Property Tax Credits
+• Effective July 1, 2027, and applies to fiscal year 2028 and after, for claims filed
+beginning in 2028.
+Renter Credit One-Time Increase
+Act 169, Secs. 8 and 9
+• One-time increase of the Renter Credit 25% that only applies for one year, to
+claims filed in 2027.
+• Increases credit percentage from 10% to 12.5%.
+• Increases credit max from $2,500 to $3,250.
+• Effective July 1, 2026, and applies to claim year 2027 only.
+Current Use
+Land Use Change Tax for Withdrawn Portions of Land
+Act 164 (H.933), Secs. 3 and 4
+• Requires the Department of Taxes to take on valuation responsibilities if a town
+is unable to meet the 30-day deadline for determining fair market
+
+--- PDF page 10 of 20 ---
+
+Page 10 of 20
+value of the withdrawn land. If the Department does the valuation, the town will
+forfeit compensation from any Land Use Change Tax paid by the property owner.
+• Increases the period for a property owner to appeal the value of withdrawn land
+to the town from 14 days to 30 days. Also deems an appeal of value to the
+Department that should have gone to the town as timely filed and authorizes the
+Department to forward it to the relevant town. This will help property owners
+navigate a complex appeal process without losing their appeal rights.
+• Effective October 1, 2026.
+Forest Management Activity Reports (FMAR) for Current Use
+Act 164 (H.933), Sec. 4a
+• Change statutory signature requirements for filing FMARs to allow only one
+owner or a forester working on behalf of an owner to sign.
+• Effective June 18, 2026.
+Current Use for Cannabis Farmers
+Act 146 (S.278), Sec. 25
+• To qualify for Current Use, cannabis cultivators must grow outdoors, which
+means growing in a manner that does not use artificial lighting. This treatment
+follows the Cannabis Control Board’s definition of outdoor cultivation.
+• Effective July 1, 2026.
+Parcel Information
+Contiguous Parcel Definition
+Act 164 (H.933), Secs. 4c and 20; Act 170 (H.955), Sec. 61
+• Repeal of Act 73, Sec. 60 that changed the definition of parcel with a contingent
+effective date.
+• New split definition of parcel: For taxation, valuation, and Current Use purposes,
+contiguously owned parcels will continue to be treated as one combined parcel,
+which is the same as current practice. For mapping and per-parcel-payment
+purposes, however, contiguously owned parcels will each be treated as separate,
+sellable lots.
+• Effective dates:
+o Repeal effective June 18, 2026
