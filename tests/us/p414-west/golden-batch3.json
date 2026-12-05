@@ -111,11 +111,11 @@
         "federal": "itemized-income-tax",
         "state": "itemized"
       },
-      "payment": 3358.694,
-      "federalTaxable": 76247.73503088423,
-      "stateTaxable": 79607.0,
-      "score": 14840.743,
-      "netYearlyTax": 26554.09182267147,
+      "payment": 3361,
+      "federalTaxable": 76245.42903088423,
+      "stateTaxable": 79606,
+      "score": 14843,
+      "netYearlyTax": 26556.34882267147,
       "lines": {
         "sales": 1534,
         "county-income": 0,
@@ -128,7 +128,7 @@
         "federal-additional-medicare": 0,
         "nm-workers-compensation-assessment": 9,
         "federal-income": 11482.0,
-        "state-income": 3358.743
+        "state-income": 3361
       }
     },
     "tx-renting-family": {
@@ -136,11 +136,11 @@
         "federal": "standard",
         "state": "standard"
       },
-      "payment": 2231.6,
+      "payment": 2229,
       "federalTaxable": 62800,
       "stateTaxable": 62800,
-      "score": 7074.6,
-      "netYearlyTax": 15663.0,
+      "score": 7072,
+      "netYearlyTax": 15660.4,
       "lines": {
         "sales": 920.4,
         "county-income": 0,
@@ -153,7 +153,7 @@
         "federal-additional-medicare": 0,
         "nm-workers-compensation-assessment": 18,
         "federal-income": 4843,
-        "state-income": 2231.6
+        "state-income": 2229
       }
     }
   },

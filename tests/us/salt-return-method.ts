@@ -88,7 +88,7 @@ export function residentScheduleTax(
       case "co-flat-income-tax":
       case "pa-flat-wages":
         return [Math.round(income * rate(p.rate))];
-      case "ut-flat-income-tax":
+      case "ut-resident-schedule-v1":
         return [returnPrecision(income * rate(p.rate), p["tax-decimal-places"])];
       case "id-flat-income-tax":
         return [Math.round(Math.max(0, income - amount(fields(p["zero-tax-band"])[status])) * rate(p.rate))];
@@ -169,9 +169,16 @@ export function residentScheduleTax(
             ? Math.round(brackets(p.brackets, midpoint(income, p["table-band-width"])))
             : ordinary(),
         ];
-      case "mt-schedule-single":
-      case "nm-schedule-single":
+      case "mt-resident-schedule-v1":
         return [returnPrecision(ordinary(), p["tax-decimal-places"])];
+      case "nm-resident-schedule-v1": {
+        if (income <= amount(p["zero-tax-through"])) return [0];
+        if (income > amount(p["table-through"])) {
+          return [returnPrecision(brackets(p["worksheet-brackets"], income), p["tax-decimal-places"])];
+        }
+        // PIT-TRT includes the upper dollar. Subtract one before finding the containing hundred.
+        return [Math.round(brackets(p.brackets, midpoint(income - 1, p["table-bin"])))];
+      }
       case "ct-schedule-addback-recapture": {
         const agi = base.adjustedGrossIncome;
         const steps = Math.ceil(Math.max(0, agi - amount(p["addback-agi-over"])) / amount(p["addback-step"]));

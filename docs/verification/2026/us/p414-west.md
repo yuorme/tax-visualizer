@@ -1,5 +1,8 @@
 # 2026 West production integration
 
+The [resident-return correction](p624-resident-schedules.md) updates the Montana, New Mexico and Utah
+household figures from batches 1–3 below.
+
 ## Batch 1 · Arizona, Idaho, Nevada and Utah
 
 The four jurisdiction columns, 16 default-input packets and 57 newly needed publisher extracts came from

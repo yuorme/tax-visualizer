@@ -39,6 +39,8 @@ function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number
     case "co-flat-income-tax":
     case "pa-flat-wages":
       return round(income * rate(params.rate));
+    case "ut-resident-schedule-v1":
+      return round(income * rate(params.rate), number(params["tax-decimal-places"], "count"));
     case "ut-flat-income-tax":
       return income * rate(params.rate);
     case "id-flat-income-tax":
@@ -96,6 +98,19 @@ function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number
       return income < number(params["table-below"])
         ? requiredTable(params.rows, income, input.base.filingStatus)
         : undefined;
+    case "mt-resident-schedule-v1":
+      return round(bracketTax(params.brackets, income), number(params["tax-decimal-places"], "count"));
+    case "nm-resident-schedule-v1": {
+      const places = number(params["tax-decimal-places"], "count");
+      if (income > number(params["table-through"]))
+        return round(bracketTax(params["worksheet-brackets"], income), places);
+      if (income <= number(params["zero-tax-through"])) return 0;
+      // PIT-TRT labels its bands “more than … but not over”. Each upper dollar stays in its row.
+      const width = number(params["table-bin"]);
+      if (width <= 0) throw new ScheduleGap("Tax-table band width must be positive");
+      const rowMidpoint = (Math.ceil(income / width) - 0.5) * width;
+      return round(bracketTax(params.brackets, rowMidpoint), places);
+    }
     case "mt-schedule-single":
     case "mt-schedule-head-of-household":
     case "mt-schedule-married-filing-jointly":

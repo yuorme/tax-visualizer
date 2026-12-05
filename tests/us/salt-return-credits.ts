@@ -40,7 +40,7 @@ export function incomeTaxCredits(
             return credits + Math.max(0, maximum - Math.round(maximum * reduction));
           }
           case "ut-taxpayer-credit": {
-            // TC-40 lines 15 and 17 are rounded separately. The preliminary Schedule A has only the
+            // TC-40 lines 14 and 17 are rounded separately. The preliminary Schedule A has only the
             // property bill and mortgage interest, with no state or local income tax carried to line 12.
             const initial = Math.round((property + mortgage) * rate(p["credit-rate"]));
             const excess = Math.max(0, base.taxableIncome - amount(fields(p["phaseout-start"])[status]));

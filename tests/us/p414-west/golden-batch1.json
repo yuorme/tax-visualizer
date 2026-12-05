@@ -186,14 +186,14 @@
         "federal": "standard",
         "state": "standard"
       },
-      "payment": 2914.5,
+      "payment": 2915,
       "federalTaxable": 62800,
       "stateTaxable": 95000,
-      "score": 7757.5,
-      "netYearlyTax": 16297.9,
+      "score": 7758,
+      "netYearlyTax": 16298.4,
       "lines": {
         "federal-income": 4843,
-        "state-income": 2914.5,
+        "state-income": 2915,
         "county-income": 0,
         "city-income": 0,
         "federal-social-security": 6200,
