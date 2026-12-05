@@ -15,11 +15,11 @@ function readJson(path) {
   }
 }
 
-function windowUsage(percentage, reset, now = Date.now()) {
+function windowUsage(percentage, reset) {
   if (!Number.isFinite(percentage) || !Number.isFinite(reset) || Number.isNaN(new Date(reset * 1000).getTime())) {
     return null;
   }
-  return { used_percentage: reset * 1000 <= now ? 0 : percentage, resets_at: reset };
+  return { used_percentage: percentage, resets_at: reset };
 }
 
 function timestampAge(timestamp, now) {
@@ -37,8 +37,8 @@ export function claudeLimits() {
   let fileReason;
   if (data === null) fileReason = "rate-limits.json is missing or unreadable";
   else if (updatedAge === null) fileReason = "updated timestamp is missing or invalid";
-  else if (sourceAge === null) fileReason = "source_at timestamp is missing or invalid";
   else if (updatedAge > maxClaudeAgeMs) fileReason = "status file is stale";
+  else if (sourceAge === null) fileReason = "source_at timestamp is missing or invalid";
   else if (sourceAge > maxClaudeAgeMs) fileReason = "source reading is stale";
 
   const result = {
@@ -49,12 +49,18 @@ export function claudeLimits() {
   };
   for (const key of ["five_hour", "seven_day"]) {
     const window = data?.[key];
-    const usage = fileReason ? null : windowUsage(window?.used_percentage, window?.resets_at, now);
-    result[key] = usage;
-    if (!usage) {
-      result.unknown_reasons[key] =
-        fileReason ?? (Object.hasOwn(data, key) ? `${key} window is invalid` : `${key} window is missing`);
+    const age = timestampAge(window?.source_at, now);
+    const usage = windowUsage(window?.used_percentage, window?.resets_at);
+    let reason = fileReason;
+    if (!reason) {
+      if (window == null) reason = `${key} window is missing`;
+      else if (age === null) reason = `${key} source_at is missing or invalid`;
+      else if (age > maxClaudeAgeMs) reason = `${key} reading is stale`;
+      else if (!usage) reason = `${key} window is invalid`;
+      else if (usage.resets_at * 1000 <= now) reason = `${key} reading is stale after reset`;
     }
+    if (reason) result.unknown_reasons[key] = reason;
+    else result[key] = usage;
   }
   return result;
 }
@@ -84,7 +90,10 @@ async function codexWeekly() {
         continue; // The session may still be writing its last record.
       }
       const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === 10080);
-      if (w) weekly = windowUsage(w.used_percent, w.resets_at);
+      if (w) {
+        weekly = windowUsage(w.used_percent, w.resets_at);
+        if (weekly && weekly.resets_at * 1000 <= Date.now()) weekly.used_percentage = 0;
+      }
     }
   } catch {
     return null;
