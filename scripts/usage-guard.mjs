@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { claudeRefreshResult, claudeRefreshState } from "./limits.mjs";
-import { recordClaudeAgents, startClaudeRefresh } from "./refresh-limits.mjs";
+import { recordClaudeAgents, refreshReservedClaudeLimits, reserveClaudeRefresh } from "./refresh-limits.mjs";
 
 // Read literal shell words only. Quoted operators stay in the word that contains them.
 function shellCommands(input) {
@@ -133,10 +133,18 @@ try {
 
 const agent = event?.tool_name === "Agent";
 if (agent || (event?.tool_name === "Bash" && matchesCodexExec(event.tool_input?.command))) {
-  const state = claudeRefreshState();
-  // The hook has a five-second deadline. Refresh for subsequent calls while
-  // this decision uses the latest cached reading.
-  const refreshReason = state.dueInMs === 0 ? startClaudeRefresh(state.intervalMs) : null;
+  let state = claudeRefreshState();
+  let refreshReason;
+  if (state.dueInMs === 0) {
+    const reservation = reserveClaudeRefresh(state.intervalMs);
+    if (reservation.claim) {
+      // Leave time to record the outcome and respond before the five-second hook deadline.
+      refreshReason = await refreshReservedClaudeLimits(reservation, AbortSignal.timeout(3_500));
+    } else {
+      refreshReason = reservation.error ?? reservation.reason;
+    }
+    state = claudeRefreshState();
+  }
   const limits = claudeRefreshResult(state, refreshReason);
   const window = limits.five_hour;
   const hookSpecificOutput = { hookEventName: "PreToolUse" };

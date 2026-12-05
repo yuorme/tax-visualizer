@@ -9,8 +9,10 @@ import {
   claudeLimitsPath,
   claudeProbeInterval,
   claudeWindowKeys,
+  idleClaudeProbeIntervalMs,
   maxClaudeAgeMs,
   minuteMs,
+  readClaudeProbeLog,
   readClaudeProbeReadings,
   recordClaudeAgents,
   refreshReservedClaudeLimits,
@@ -85,6 +87,7 @@ function readClaudeLimits() {
   const status = readJson(claudeLimitsPath);
   const readings = readClaudeProbeReadings();
   const unreadable = readings.includes(null);
+  const probeEnabled = canProbeClaude();
   const now = Date.now();
   const windows = assessClaudeReading(status, now);
   for (const reading of readings) {
@@ -112,7 +115,10 @@ function readClaudeLimits() {
   for (const key of claudeWindowKeys) {
     const window = windows[key];
     if (unreadable) claude.unknown_reasons[key] = "a Claude probe observation is unreadable";
-    else if (window.reason) claude.unknown_reasons[key] = window.reason;
+    else if (probeEnabled && window.rank === Infinity) {
+      claude.unknown_reasons[key] =
+        `no Claude probe reading in the last ${idleClaudeProbeIntervalMs / minuteMs} minutes`;
+    } else if (window.reason) claude.unknown_reasons[key] = window.reason;
     else claude[key] = window.usage;
   }
   return { claude, windows, now };
@@ -130,8 +136,9 @@ export function claudeRefreshState() {
   const dueInMs = Math.min(
     ...claudeWindowKeys.map(key => {
       if (!claude[key]) return 0;
-      const remainingMs = intervalMs - windows[key].readingAge + (count ? 0 : 1);
-      if (remainingMs <= 0) overdue.push(key);
+      const remainingMs = intervalMs - windows[key].readingAge;
+      // Idle readings remain usable up to the age limit even when a refresh is due.
+      if (count && remainingMs <= 0) overdue.push(key);
       return Math.max(0, Math.min(remainingMs, claude[key].resets_at * 1000 - now));
     }),
   );
@@ -231,7 +238,11 @@ async function showLimits(args) {
       : (reservation.error ?? reservation.reason);
     state = claudeRefreshState();
   }
-  await printLimits(args.includes("--json"), claudeRefreshResult(state, reason));
+  const json = args.includes("--json");
+  await printLimits(json, claudeRefreshResult(state, reason));
+  if (!json) {
+    for (const outcome of readClaudeProbeLog()) console.log(`Claude probe: ${outcome}`);
+  }
 }
 
 async function watchLimits() {
