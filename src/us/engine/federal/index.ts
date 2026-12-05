@@ -60,7 +60,8 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     const taxableIncome = Math.max(0, agi - deduction.deduction);
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
     const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
-    const amti = agi - deduction.amtDeduction;
+    // Form 6251 line 2b removes the taxable property-tax recovery included in regular AGI, leaving wages.
+    const amti = wages - deduction.amtDeduction;
     const amtExemption = Math.max(
       0,
       byStatus(amt, "exemption", filingUnit.filingStatus) -

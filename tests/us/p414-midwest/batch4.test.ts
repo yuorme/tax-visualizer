@@ -935,6 +935,29 @@ test("MN prior-bill tax-benefit recovery adds only the taxable portion to AGI an
   assert.throws(() => run(721), /cannot exceed the refund/);
 });
 
+test("Form 6251 line 2b removes the taxable Minnesota property-tax recovery from AMTI", () => {
+  const expected = golden.probes.MN.recoveryAmt;
+  for (const amountReceived of [720, 900]) {
+    const value = result("US-MN", {
+      status: head,
+      wages: [240000],
+      dependents: [child(18)],
+      tenure: "owner",
+      overrides: {
+        annualPropertyBill: 30000,
+        mnPriorYearPropertyTaxRefund: { amountReceived, federallyTaxableAmount: 720 },
+      },
+    });
+    const federal = value.income.federal;
+    assert.equal(federal.allowedSalt, 40400);
+    assert.equal(federal.taxableIncome, expected.regularTaxable);
+    near(federal.regularIncomeTax, expected.regularTax, "regular income tax includes the recovery");
+    assert.equal(federal.additionalLines.alternativeMinimumTaxableIncome, expected.amti);
+    near(federal.alternativeMinimumTax, expected.amt, "additional AMT");
+    near(value.tax("federal-income"), expected.federalTax, "AMT determines federal tax");
+  }
+});
+
 test("MN filed special-only election skips the regular refund and accepts an omitted line 13", () => {
   for (const priorYearHouseholdIncome of [100000, undefined]) {
     const value = mnOwner({

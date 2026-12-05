@@ -59,6 +59,14 @@ A separate partial-recovery case has $5,000 wages and $300 taxable out of $720. 
 is $5,000, and one child's refundable earned-income route gives 15% × ($5,000 − $2,500) = $375.
 [M1 table][m1] · [IRS recovery rule][salt]
 
+For a head of household with one 18-year-old dependent, $240,000 wages, $30,000 property tax and a fully taxable
+$720 prior-bill refund, regular AGI is $240,720. The $40,400 SALT cap leaves $200,320 taxable. Regular tax is
+$16,155 + 24% × ($200,320 − $105,700) = $38,863.80. Form 6251 adds back $40,400 on line 2a and subtracts $720
+on line 2b, giving $240,000 of AMTI. After the $90,100 exemption, tentative minimum tax is $149,900 × 26% =
+$38,974. The additional AMT falls from $297.40 to $110.20, and federal tax falls from $39,161.20 to **$38,974**.
+A $900 receipt with the same $720 taxable portion gives the same line 2b adjustment and federal tax.
+[2026 draft Form 6251, lines 2a–2b][amt] · [Revenue Procedure 2025-32, sections 4.01 and 4.10][rates]
+
 ### Special-only filing and mobile homes
 
 A filer claiming just the special refund skips the income and regular-refund lines. For the $4,000 and $2,500
@@ -125,3 +133,5 @@ All four original moved-household goldens keep their inputs and expected values.
 
 [prior]: ../sources/p627-mn-prior-m1pr.txt
 [pickup]: ../sources/p627-mn-employer-pickup.txt
+[amt]: ../sources/p627-irs-6251.txt
+[rates]: ../sources/p4-fed-irs-inflation.txt
