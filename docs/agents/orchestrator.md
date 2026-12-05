@@ -45,6 +45,10 @@ Reading results:
   fixes (wrapping, citations, wording, index rows) always go to a fresh session at `medium` (Milestone 10 retro).
 - Scope re-reviews to the fix delta and what it touches. File new test gaps elsewhere as follow-ups unless they
   hide a wrong value. Keep fix rounds on the PR's validation path. Defer or drop unrelated nits on Markdown PRs.
+- **Pre-launch US (until #640).** For [US pull requests](reviewer.md#pre-launch-us-until-640), merge once no
+  blocking finding remains. File should-fix and minor findings in one follow-up issue per pull request and assign
+  it to a milestone. Limit each pull request to two review rounds. If a wrong value remains after round two,
+  have it fixed and check the delta yourself.
 - Watch fix-round CI in the background with `gh run watch <id> --exit-status` under `timeout`.
   Send failures back to the coder.
 - Log each dispatch's agent, model, effort, tokens and round. Auto-compaction comes without warning. After each
@@ -80,11 +84,17 @@ See [Milestone retros](retros.md#milestone-retros) when writing a milestone retr
 
 See the [golden-test requirements](../../AGENTS.md#rules-that-keep-the-numbers-trustworthy).
 
-Once the pull request is final (reviewer approved, no open should-fix findings, no more commits planned), check
-[AGENTS.md's human-merge conditions](../../AGENTS.md#merging). If any apply, add `needs-human`, run `gh pr ready N`,
-and tell the user. A Complex pull request needs a Claude and a Codex approval on the current head (independent
-reviews, no verdict shown until both post); you merge it yourself, never `--auto` or update-branch, only if no
-human-merge condition applies. Any other pull request: say it is final and queue it with `gh pr merge N --auto --merge`.
+Once the pull request is final (reviewer approved or approved by the pre-launch US delta check below, no open
+should-fix findings except under the pre-launch US rule, no more commits planned), check
+[AGENTS.md's human-merge conditions](../../AGENTS.md#merging).
+If any apply, add `needs-human`, run `gh pr ready N`, and tell the user. A Complex pull request needs a Claude
+and a Codex approval on the current head (independent reviews, no verdict shown until both post); you merge it
+yourself, never `--auto` or update-branch, only if no human-merge condition applies. Any other pull request: say
+it is final and queue it with `gh pr merge N --auto --merge`.
+
+Under the pre-launch US rule, record the corrected head and the result of your round-two fix delta check on the
+pull request. If it passes and no blocking findings remain, it counts as final approval for the merge queue,
+including for Complex pull requests.
 
 GitHub merges a queued pull request once CI passes (at once if it already has) and the repo deletes the branch.
 Engine and rule changes follow this path once the reviewer verifies the golden-test requirements above. The
