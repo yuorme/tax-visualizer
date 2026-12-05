@@ -1,0 +1,71 @@
+Title: Fuel Tax Rates
+URL: https://revenue.nebraska.gov/motor-fuels/fuel-tax-rates
+Fetched: 2026-12-02
+SHA-256 of the original: 3fe1892f54e6ed4ba71364052fbac471f2df3c6492a92c742ad83fba72f104db
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Fuel Tax Rates
+
+## Current Fuel Tax Rates
+
+- Gasoline, Gasohol, Ethanol, Undyed Diesel Products, and Compressed Fuels
+
+- 31.8 cents per gallon 07/01/2026 through 12/31/2026
+- 31.8 cents per gallon 01/01/2026 through 06/30/2026
+
+- Dyed Diesel and Dyed Diesel Blends
+
+- 0.25 cents per gallon effective 10/1/2026
+
+- Aviation Gasoline
+
+- 5 cents per gallon
+
+- Jet Fuel
+
+- ​3 cents per gallon
+
+## Commissions Through June 30, 2026
+
+- Gasoline, gasohol, ethanol, and aviation fuels
+
+- 5.0% of the first $5,000 tax
+- 2.5% of the tax in excess of $5,000
+
+- Diesel, biodiesel, biodiesel blends, compressed fuels
+
+- 2.0% of the first $5,000 tax
+- 0.5% of the tax in excess of $5,000
+
+## Commissions Beginning July 1, 2026
+
+- Gasoline, gasohol, ethanol, aviation fuels
+
+- 4.75% of the first $5,000 tax
+- 2.25% of the tax in excess of $5,000
+
+- Diesel, biodiesel, biodiesel blends, compressed fuels
+
+- 1.75% of the first $5,000 tax
+- 0.25% of the tax in excess of $5,000
+
+## Petroleum Release Remedial Action Fee (PRF)*
+
+- Gasoline, Gasohol, Ethanol, and Aviation Gasoline
+
+- 0.9 cents per gallon
+
+- Diesel, Jet Fuel, and All Other Petroleum Products
+
+- 0.3 cents per gallon through 9/30/2026
+- 0.6 cents per gallons effective 10/1/2026
+
+*Notes:
+
+- PRF does not apply to Compressed Fuels
+- Effective 10/1/2026, PRF does not apply to dyed diesel and dyed diesel blends.
+
+Refund Rate Table for Form 84 and Form 84AG
+
+## Historical Fuel Tax Rates
