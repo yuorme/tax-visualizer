@@ -197,14 +197,15 @@ function arcadiaOwner(column: JurisdictionData): Owner {
 assert.ok(year.jurisdictions.length > 0, "No production jurisdictions loaded");
 for (const column of year.jurisdictions) {
   test(`${column.jurisdiction} resident payment reaches Schedule A at the federal table edge`, () => {
-    // PA's local default is pending #421. Supply zero local payments to isolate state return rounding.
-    let owner = column.jurisdiction === "US-PA" ? { ...singleOwner, countyPercent: 0 } : singleOwner;
+    let owner = singleOwner;
     if (column.jurisdiction === "US-OH" && column.localIncome.status === "missing") {
       // #420 owns the district default. Enter Arcadia's filed SDIT as an effective gross rate.
       owner = arcadiaOwner(column);
     }
     const gap = paymentGaps[column.jurisdiction];
     for (const [side, result] of straddle(column, owner, edge).entries()) {
+      // PA-40 rounds to $2,456. Add the weighted EIT at $80,013 and exclude the $41.91 of LST.
+      if (column.jurisdiction === "US-PA") near(result.expectedPayment, 3686.285287584387, "PA income tax payment");
       assertReturn(result, owner, side === 0 ? lowerTax : upperTax, gap?.payment[side], gap?.federalTax[side]);
     }
   });
@@ -215,6 +216,23 @@ function jurisdiction(home: JurisdictionData["jurisdiction"]) {
   assert.ok(column, home);
   return column;
 }
+
+test("PA rounds each EIT return before weighting and preserves the homeowner's federal row", () => {
+  const scenario = household("US-PA", {
+    wages: [80060],
+    tenure: "owner",
+    entries: { homeValue: 400000, annualMortgageInterest: 19315 },
+    overrides: { annualPropertyBill: 2000, propertyReliefAlreadyIncluded: true },
+  });
+  const {
+    results: [bar],
+  } = calculateHousehold(scenario, { ...year, jurisdictions: [jurisdiction("US-PA")] });
+  const income = complete(bar.incomeTax);
+  assert.equal(income.federal.regularIncomeTax, lowerTax);
+  assert.equal(income.elections.federal, "itemized-income-tax");
+  near(income.estimatedStateLocalIncomeTaxPaid.value, 3745.049962756127, "PA-40, employee UC and weighted EIT");
+  near(income.federal.taxableIncome, 54999.95003724387, "federal taxable income");
+});
 
 test("OH Athens SD 100 rounding gap moves the federal tax table by one row (#633)", () => {
   const wages = 100003;
@@ -269,6 +287,10 @@ test("WI rounds the Form 1 worksheet before the payment reaches the $75,000 fede
   assert.equal(upper.expectedPayment, 3442);
   assert.equal(upper.publishedFederalTaxable, 75000);
   assertReturn(upper, owner, 11218);
+
+  const lower = priceOwner(column, interest + 2, owner);
+  assert.equal(lower.publishedFederalTaxable, 74999);
+  assertReturn(lower, owner, 11207);
 
   const unrounded = structuredClone(column);
   assert.equal(unrounded.incomeTax.schedule.status, "available");
@@ -365,7 +387,7 @@ test("IN Clark County proxy overpays by 1.95¢ and lowers federal tax by $11", (
 
 // https://github.com/yuorme/tax-visualizer/issues/612
 // This separate high-income worksheet case is above the federal table ceiling.
-test("VA unrounded Schedule A line 5a understates state tax by $2 after the itemized worksheet", () => {
+test("VA Schedule A rounds line 5a before the itemized worksheet", () => {
   const bar = calculateHome(
     household("US-VA", {
       wages: [548001],
@@ -376,8 +398,8 @@ test("VA unrounded Schedule A line 5a understates state tax by $2 after the item
   );
   const income = complete(bar.incomeTax);
   assert.equal(income.federal.additionalLines.saltCap, 27499.7);
-  assert.equal(income.stateReturn.bases[0].returnLines.itemizedReductionRatio, 0.125);
-  assert.equal(income.stateTaxes[0].taxBeforeCredits - 30070, -2);
+  assert.equal(income.stateReturn.bases[0].returnLines.itemizedReductionRatio, 0.124);
+  assert.equal(income.stateTaxes[0].taxBeforeCredits, 30070);
 });
 
 // https://github.com/yuorme/tax-visualizer/issues/619

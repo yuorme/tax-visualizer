@@ -24,6 +24,7 @@ import {
 } from "../state/base/index.ts";
 import { coloradoDeductibleLocalTax as apportionLocalIncomeTax } from "../state/base/regions/w/taxable.ts";
 import { createStateCreditCalculator, propertyTaxForDeductions } from "../state/credits/index.ts";
+import { marylandLocalTaxes } from "../state/credits/regions/sa/maryland-local.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
@@ -77,7 +78,11 @@ function stateTaxes(
   for (const unit of selectedUnits) {
     const tax = credits({ ...input, ...unit });
     if (tax.status === "incomplete") return tax;
-    taxes.push(tax.value);
+    if (input.data.jurisdiction === "US-MD") {
+      const local = covered(() => marylandLocalTaxes({ ...input, ...unit }, federalData, tax.value));
+      if (local.status === "incomplete") return local;
+      taxes.push(local.value);
+    } else taxes.push(tax.value);
   }
   return { status: "complete", value: taxes };
 }
@@ -263,9 +268,10 @@ function estimatedPayment(
   inputs: ElectionInputs,
   first: FirstPass,
   stateTax: number,
+  localPayment: number,
 ): Covered<EstimatedPayment["value"]> {
   return covered(() => {
-    let value = decimalSum(Math.max(0, stateTax), inputs.deductibleLocalTax);
+    let value = decimalSum(Math.max(0, stateTax), localPayment);
     let evidence = inputs.paymentEvidence;
     const required = deductibleStatePlans[first.data.jurisdiction];
     if (first.elections.federal === "itemized-income-tax" && required) {
@@ -292,11 +298,13 @@ function estimatedPayment(
           filingUnit: first.filingUnit,
           workers: first.workers,
           federal: inputs.federalData,
+          mnPaidLeaveWithheld: inputs.jurisdictionInputs.mnPaidLeaveWithheld,
           jurisdiction: { ...first.data, employeePayroll: { ...set, programs } },
         });
         for (const line of lines) {
           if (line.status === "missing") throw new CoverageError(line.id, line.reason);
-          value = decimalSum(value, line.amount ?? 0);
+          const pickup = line.id === "mn-paid-leave" ? inputs.jurisdictionInputs.mnPaidLeaveEmployerPickup : undefined;
+          value = decimalSum(value, line.amount ?? 0, pickup ?? 0);
           evidence = [...evidence, ...line.evidence];
         }
       }
@@ -309,6 +317,11 @@ function estimatedPayment(
       evidence,
     };
   });
+}
+
+function localTotal(taxes: readonly StateIncomeTax[], fallback: number) {
+  const lines = taxes[0].returnLines;
+  return lines.countyIncomeTax === undefined ? fallback : lines.countyIncomeTax + lines.cityIncomeTax;
 }
 
 function priceRoute(
@@ -328,7 +341,12 @@ function priceRoute(
     const incomeTax = unit.returnLines.incomeTaxAfterCredits;
     return sum + (candidate.filing === "independent-returns" ? Math.max(0, incomeTax) : incomeTax);
   }, 0);
-  const payment = estimatedPayment(inputs, first, statePayment);
+  const payment = estimatedPayment(
+    inputs,
+    first,
+    statePayment,
+    localTotal(preliminary.value, inputs.deductibleLocalTax),
+  );
   if (payment.status === "incomplete") return payment;
   const federal = calculateFederal({
     scenario,
@@ -338,6 +356,7 @@ function priceRoute(
     candidate: {
       elections: first.elections,
       eligibleGeneralSalesTax,
+      taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
       deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
       estimatedStateLocalIncomeTaxPaid: payment,
       priorYearPropertyTaxRefund: preliminary.value.reduce(
@@ -412,7 +431,11 @@ function* finishRoute(
         stateTaxes: taxes.value,
         federal,
         estimatedStateLocalIncomeTaxPaid: payment.value,
-        score: federal.netIncomeTax + stateNet + localIncomeTax,
+        score:
+          federal.netIncomeTax +
+          stateNet +
+          localTotal(taxes.value, localIncomeTax) -
+          (taxes.value[0].localSupplement?.amount ?? 0),
       },
     };
   }
@@ -446,6 +469,7 @@ function* scorePair(
       candidate: {
         elections,
         eligibleGeneralSalesTax,
+        taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
         deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
       },
     });
@@ -503,7 +527,10 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
     inputs.localIncomeTax > 0 &&
     local.status === "available" &&
     local.population?.areas.some(area => area.levies.some(levy => levy.statutoryBase.kind === "per-worker"));
-  const deductibleLocalTax = covered(() => (hasFlatLevy ? apportionLocalIncomeTax(inputs) : inputs.localIncomeTax));
+  const hasEnteredSplit = inputs.jurisdictionInputs.paCityIncomeTaxPercentOfGross !== undefined;
+  const deductibleLocalTax = covered(() =>
+    hasFlatLevy || hasEnteredSplit ? apportionLocalIncomeTax(inputs) : inputs.localIncomeTax,
+  );
   if (deductibleLocalTax.status === "incomplete") return deductibleLocalTax;
   const electionInputs = {
     ...inputs,

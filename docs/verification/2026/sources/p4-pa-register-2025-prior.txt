@@ -1,0 +1,17 @@
+Title: DCED 2025 register: prior schedules for 2026 midyear changes and DuBois consolidation
+URL: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=O;2025
+Fetched: 2026-12-02
+SHA-256 of the original: b718ac7e591be3b7804541f91aea4c7467bb4c2f3c524dd778f2cfca283af564
+Extraction: xlrd 2.0.2; exact selected prior rows/columns, no recomputed rates. Used only until the explicit 2026 effective date, or to verify identical pre-consolidation rates.
+================================================================================
+
+Reporting Year,County,Municipality ID,Municipality,School District ID,School District Name,Municipal Nonresident EIT (percent),Municipal Nonresident EIT Effective Date,Municipal Resident EIT (percent),Municipal Resident EIT Effective Date,School District EIT (percent),School District EIT Effective Date,School District PIT (percent),Total Resident Income Tax (percent),Municipal EIT LIE (dollars),School District EIT LIE (dollars),Municipal LST (dollars),Municipal LST Effective Date,School District LST (dollars),School District LST Effective Date,Total LST (dollars),Municipal LST LIE (dollars),School District LST LIE (dollars),PSD Code,Tax Collection District Name
+2025,DELAWARE,230303,COLLINGDALE BORO,238402,SOUTHEAST DELCO S D,0.0,,0.0,,0.0,,0.0,0.0,0.0,0.0,0.0,,0.0,,0.0,0.0,0.0,231101,DELAWARE TAX COLLECTION DISTRICT
+2025,ALLEGHENY,020873,DRAVOSBURG BORO,026002,MCKEESPORT AREA S D,0.0,,0.5,,0.5,,0.0,1.0,0.0,0.0,47.0,01/01/2005,5.0,01/01/2008,52.0,12000.0,0.0,720401,ALLEGHENY SOUTHEAST TAX COLLECTION DISTRICT
+2025,CLEARFIELD,170572,DUBOIS CITY,172003,DUBOIS AREA S D,1.0,01/01/2004,0.5,01/01/2004,0.5,,0.0,1.0,0.0,0.0,47.0,01/01/2008,5.0,01/01/2008,52.0,12000.0,12000.0,170303,CLEARFIELD TAX COLLECTION DISTRICT
+2025,SUSQUEHANNA,580785,LIBERTY TWP,584503,MONTROSE AREA S D,0.0,,0.0,,0.0,,0.0,0.0,0.0,0.0,0.0,,0.0,,0.0,0.0,0.0,580408,SUSQUEHANNA TAX COLLECTION DISTRICT
+2025,ALLEGHENY,022042,MCKEESPORT CITY,026002,MCKEESPORT AREA S D,1.0,,1.2,,0.5,,0.0,1.7,0.0,0.0,47.0,01/01/2006,5.0,01/01/2008,52.0,12000.0,0.0,720402,ALLEGHENY SOUTHEAST TAX COLLECTION DISTRICT
+2025,ALLEGHENY,023154,SOUTH VERSAILLES TWP,026002,MCKEESPORT AREA S D,0.5,01/01/2012,0.5,,0.5,,0.0,1.0,0.0,0.0,0.0,,5.0,01/01/2008,5.0,0.0,0.0,720403,ALLEGHENY SOUTHEAST TAX COLLECTION DISTRICT
+2025,DELAWARE,231204,SPRINGFIELD TWP,238502,SPRINGFIELD S D,0.0,,0.0,,0.0,,0.0,0.0,0.0,0.0,52.0,01/01/2008,0.0,,52.0,12000.0,0.0,231202,DELAWARE TAX COLLECTION DISTRICT
+2025,ALLEGHENY,023453,VERSAILLES BORO,026002,MCKEESPORT AREA S D,0.0,,0.5,,0.5,,0.0,1.0,0.0,0.0,47.0,01/01/2008,5.0,01/01/2008,52.0,12000.0,0.0,720404,ALLEGHENY SOUTHEAST TAX COLLECTION DISTRICT
+2025,ALLEGHENY,023693,WHITE OAK BORO,026002,MCKEESPORT AREA S D,1.0,01/01/2012,0.5,01/01/2012,0.5,,0.0,1.0,0.0,0.0,47.0,01/01/2025,5.0,01/01/2008,52.0,12000.0,0.0,720405,ALLEGHENY SOUTHEAST TAX COLLECTION DISTRICT

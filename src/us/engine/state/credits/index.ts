@@ -34,7 +34,7 @@ export const stateCreditCoverage = {
     "CA renters occupy ordinary taxable property and claim no homeowner exemption or possessory-interest tax.",
     "Owners occupy one principal home all year; qualifying rental months concern one principal residence. No other household members, separately owned property, special assessments or tax-exempt residences.",
     "NY qualifying rent is the out-of-pocket adjusted rent from the common housing inputs; ACS gross rent remains an estimated proxy. Owner taxes are already net of STAR; no additional STAR award is manufactured.",
-    "DC requires full-year ownership or tenancy; partial qualifying rent months leave tenure history incomplete. Rental supplements cannot be inferred from subsidy status; unknown or subsidized rent reports a coverage gap. The collected full-year child-credit default is an estimated zero pending final forms.",
+    "DC Schedule H requires full-year ownership or tenancy. DC tenants who moved can enter prior rental months. Subsidized tenants need a taxable private rental and their annual supplement. The general child-credit default is an estimated zero pending final forms.",
   ],
   excluded:
     "Dependent-care and narrow-population credits are not computed at launch; explicitly disabled program entries remain inventory only.",

@@ -464,6 +464,8 @@ a West Virginia $11 HEPTC refund floor. The mutations run on copies of the produ
 
 ### Batch 2 known engine gaps
 
+[Maryland and Virginia return corrections and recalculations (#612)](p612-md-va-gaps.md)
+
 **Maryland refund-only filers.** §10-805 applies the federal filing requirement to these ordinary-wage households.
 Gross wages are below the 2026 thresholds of $16,100 single and $24,150 head of household. §10-809 exempts them from
 income tax and allows them to file for refundable credits. The Maryland base rule never signals

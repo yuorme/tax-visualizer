@@ -45,14 +45,21 @@ export interface SharedHouseholdQuantities {
 }
 
 export interface JurisdictionInputs {
+  dcScheduleH?: NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"];
+  marylandLocality?: NonNullable<UsScenario["homeOverrides"]>["marylandLocality"];
   miFarmland?: NonNullable<UsScenario["homeOverrides"]>["miFarmland"];
   miHomesteadTaxableValueExcludingFarmland?: number;
   miHomeHeating?: NonNullable<UsScenario["homeOverrides"]>["miHomeHeating"];
   ctVehiclePropertyTaxPaid?: NonNullable<UsScenario["homeOverrides"]>["ctVehiclePropertyTaxPaid"];
+  mnPaidLeaveWithheld?: number;
+  mnPaidLeaveEmployerPickup?: number;
+  mnPriorYearPropertyTaxRefund?: NonNullable<UsScenario["homeOverrides"]>["mnPriorYearPropertyTaxRefund"];
+  mnHomesteadRefundReceived?: NonNullable<UsScenario["homeOverrides"]>["mnHomesteadRefundReceived"];
   nhHomesteadRelief?: NonNullable<UsScenario["homeOverrides"]>["nhHomesteadRelief"];
   combinedSalesPercent: ResolvedInput<"percent">;
   countyEffectivePercentOfGross: ResolvedInput<"percent">;
   cityEffectivePercentOfGross: ResolvedInput<"percent">;
+  paCityIncomeTaxPercentOfGross?: number;
   annualOwnerTax: ResolvedInput<"USD/year">;
   propertyReliefAlreadyIncluded: boolean;
   annualQualifyingRent: ResolvedInput<"USD/year">;
@@ -67,6 +74,7 @@ export interface ElectionPair {
 
 /** P8b fixes these for one candidate. Shopper tax is NOT automatically eligible Schedule A sales tax. */
 export interface DeductionCandidate {
+  taxablePropertyTaxRecovery?: number;
   elections: ElectionPair;
   estimatedStateLocalIncomeTaxPaid: Covered<{
     value: number;
@@ -162,6 +170,8 @@ export interface StateIncomeTax {
   taxBeforeCredits: number;
   nonrefundableCredits: readonly AppliedCredit[];
   refundableCredits: readonly AppliedCredit[];
+  /** Separately funded local payment, excluded from state liability and deductible local tax. */
+  localSupplement?: AppliedCredit;
   netIncomeTax: number; // signed annual USD, with credits already reconciled
   returnLines: Readonly<Record<string, number>>;
 }
@@ -209,6 +219,7 @@ export type JurisdictionInputsResolver = (input: {
   data: JurisdictionData;
 }) => JurisdictionInputs;
 export type EmployeePayrollCalculator = (input: {
+  mnPaidLeaveWithheld?: number;
   filingUnit: FilingUnit;
   workers: readonly WorkerWageBases[];
   federal: FederalData;

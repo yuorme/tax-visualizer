@@ -1,5 +1,5 @@
 import type { FederalCalculator, FederalProvisionalCalculator } from "../../contracts/stages.ts";
-import { totalIncomeWages } from "../wage-arithmetic.ts";
+import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
 import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
@@ -55,8 +55,9 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     }
     validateWorkerIds(filingUnit, workers);
     const wages = totalIncomeWages(workers);
-    const proxy = deductions(scenario, candidate, wages, data, filingUnit.filingStatus, workers);
-    const agi = wages + proxy.propertyTaxRecovery;
+    const baseAgi = candidate.taxablePropertyTaxRecovery ? decimalSum(wages, candidate.taxablePropertyTaxRecovery) : wages;
+    const proxy = deductions(scenario, candidate, baseAgi, data, filingUnit.filingStatus, workers);
+    const agi = proxy.propertyTaxRecovery ? decimalSum(baseAgi, proxy.propertyTaxRecovery) : baseAgi;
     const deduction = proxy.propertyTaxRecovery
       ? deductions(
           scenario,
@@ -70,7 +71,8 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     const taxableIncome = Math.max(0, agi - deduction.deduction);
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
     const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
-    const amti = agi - deduction.amtDeduction;
+    // Form 6251 line 2b removes the taxable property-tax recovery included in regular AGI, leaving wages.
+    const amti = wages - deduction.amtDeduction;
     const amtExemption = Math.max(
       0,
       byStatus(amt, "exemption", filingUnit.filingStatus) -
@@ -106,6 +108,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       earned,
       employeeFica,
       data,
+      wages,
     );
     const nonrefundableCredits = educationCredit + credits.saversCredit + credits.childTaxCredit;
     const refundableAmericanOpportunityCredit = filingUnit.refundableAmericanOpportunityCredit ?? 0;
