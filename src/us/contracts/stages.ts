@@ -48,6 +48,11 @@ export interface JurisdictionInputs {
   vtHomestead?: NonNullable<UsScenario["homeOverrides"]>["vtHomestead"];
   vtAnnualUnitNetRent?: number;
   dcScheduleH?: NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"];
+  inLakeResidentialCreditClaimed?: boolean;
+  inCountyTax?: {
+    tax: ResolvedInput<"USD/year">;
+    liabilities: readonly { tax: number; residents: number }[];
+  };
   marylandLocality?: NonNullable<UsScenario["homeOverrides"]>["marylandLocality"];
   miFarmland?: NonNullable<UsScenario["homeOverrides"]>["miFarmland"];
   miHomesteadTaxableValueExcludingFarmland?: number;

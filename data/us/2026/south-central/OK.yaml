@@ -344,7 +344,7 @@ incomeTax:
             unit: percent
             evidence: *a2
       - id: ok-eitc
-        program: ok-frozen-federal-eitc
+        program: ok-form-511-eic
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -357,13 +357,13 @@ incomeTax:
         evidence: &a5
           sources:
             - p4-sc-ok-return-2026
+            - p591-ok-511-eic
             - p4-sc-eitc-2020
           vintage: 2020; 2026
           basis: derived
           estimated: true
-          derivation: Oklahoma law freezes federal EITC eligibility and amounts at tax year 2020; these are enacted
-            frozen parameters, not inflation projections. Rates implement IRC 32 statutory calculation.
-            Formula dollars approximate the IRS 2020 $50-band table; do not substitute the 2026 federal EITC.
+          derivation: Use the published Form 511-EIC current-year column for modeled wages.
+            Prior-year earnings and AGI for the optional lookback are unavailable.
         params:
           federal-percent:
             status: available
@@ -380,156 +380,24 @@ incomeTax:
             status: available
             value: 25
             unit: count
-            evidence: *a5
+            evidence: &ok-eic-age
+              sources: [p591-ok-511-eic, p591-ok-2020-eic-rule-11]
+              vintage: 2020; 2026
+              basis: published
+              estimated: false
           childless-maximum-age:
             status: available
             value: 64
             unit: count
-            evidence: *a5
+            evidence: *ok-eic-age
           investment-income-maximum:
             status: available
             value: 3650
             unit: USD/year
             evidence: *a5
-          rows:
-            - fields:
-                children:
-                  status: available
-                  value: 0
-                  unit: count
-                  evidence: *a5
-                phase-in-rate:
-                  status: available
-                  value: 7.65
-                  unit: percent
-                  evidence: *a5
-                maximum:
-                  status: available
-                  value: 538
-                  unit: USD/year
-                  evidence: *a5
-                phase-out-start:
-                  status: available
-                  value: 8790
-                  unit: USD/year
-                  evidence: *a5
-                joint-phase-out-start:
-                  status: available
-                  value: 14680
-                  unit: USD/year
-                  evidence: *a5
-                phase-out-rate:
-                  status: available
-                  value: 7.65
-                  unit: percent
-                  evidence: *a5
-            - fields:
-                children:
-                  status: available
-                  value: 1
-                  unit: count
-                  evidence: *a5
-                phase-in-rate:
-                  status: available
-                  value: 34
-                  unit: percent
-                  evidence: *a5
-                maximum:
-                  status: available
-                  value: 3584
-                  unit: USD/year
-                  evidence: *a5
-                phase-out-start:
-                  status: available
-                  value: 19330
-                  unit: USD/year
-                  evidence: *a5
-                joint-phase-out-start:
-                  status: available
-                  value: 25220
-                  unit: USD/year
-                  evidence: *a5
-                phase-out-rate:
-                  status: available
-                  value: 15.98
-                  unit: percent
-                  evidence: *a5
-            - fields:
-                children:
-                  status: available
-                  value: 2
-                  unit: count
-                  evidence: *a5
-                phase-in-rate:
-                  status: available
-                  value: 40
-                  unit: percent
-                  evidence: *a5
-                maximum:
-                  status: available
-                  value: 5920
-                  unit: USD/year
-                  evidence: *a5
-                phase-out-start:
-                  status: available
-                  value: 19330
-                  unit: USD/year
-                  evidence: &a6
-                    sources:
-                      - p4-sc-ok-return-2026
-                      - p4-sc-eitc-2020
-                    vintage: 2020; 2026
-                    basis: derived
-                    estimated: true
-                    derivation: Oklahoma law freezes federal EITC eligibility and amounts at tax year 2020; these are enacted
-                      frozen parameters, not inflation projections. Rates implement IRC 32 statutory
-                      calculation. Formula dollars approximate the IRS 2020 $50-band table; do not substitute
-                      the 2026 federal EITC.
-                joint-phase-out-start:
-                  status: available
-                  value: 25220
-                  unit: USD/year
-                  evidence: *a6
-                phase-out-rate:
-                  status: available
-                  value: 21.06
-                  unit: percent
-                  evidence: *a6
-            - fields:
-                children:
-                  status: available
-                  value: 3
-                  unit: count
-                  evidence: *a6
-                phase-in-rate:
-                  status: available
-                  value: 45
-                  unit: percent
-                  evidence: *a6
-                maximum:
-                  status: available
-                  value: 6660
-                  unit: USD/year
-                  evidence: *a6
-                phase-out-start:
-                  status: available
-                  value: 19330
-                  unit: USD/year
-                  evidence: *a6
-                joint-phase-out-start:
-                  status: available
-                  value: 25220
-                  unit: USD/year
-                  evidence: *a6
-                phase-out-rate:
-                  status: available
-                  value: 21.06
-                  unit: percent
-                  evidence: *a6
           married-filing-separately-eligible: false
-          phase-out-base: greater-of-federal-agi-and-earned-income
       - id: ok-sales-relief
-        program: ok-sales-tax-relief
+        program: ok-sales-tax-relief-511-eic
         stage: state-credit
         effective:
           from: 2026-01-01
