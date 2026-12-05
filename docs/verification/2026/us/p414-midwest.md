@@ -2,11 +2,11 @@
 
 ## Batch 1 · Illinois, Kansas and South Dakota
 
-Collector [PR #452][collector] pins commit `efff0289f6e0ef995427ae7349f2783f4ba0cbca`. The three column files,
-nine default-input packets and their publisher extracts retain their bytes. The [import manifest][imports]
-records the collector paths for the packets and SHA-256 for all 54 imported files. The packet outputs, embedded
-in the columns, are regenerated in the production tests. The Midwest source registry supplies the collector IDs
-and the four additional publication records. The P6a and P6c test fixtures already resolve their frozen inputs.
+Collector [PR #452][collector] pins commit `efff0289f6e0ef995427ae7349f2783f4ba0cbca`. The [import manifest][imports]
+records the collector paths for the packets and SHA-256 for all 54 imported files. The nine default-input packets
+and 42 extracts retain their bytes. The three column files have both digests and the `#596 review` change label.
+The packet outputs, embedded in the columns, are regenerated in the production tests. The P6a and P6c test fixtures
+already resolve their frozen inputs. [PR #596 review][review]
 
 ### Moved P8b households
 
@@ -19,16 +19,17 @@ federal table row less $2,200 CTC gives $4,843. Each owner's property bill multi
 ACS B25090 aggregate taxes to B25082 aggregate value. [Shared inputs and federal calculation][p8b]
 · [ACS housing source][acs]
 
-**Illinois owner.** $100,000 less $2,925 gives $97,075. At 4.95% that is $4,805.2125 before the $354 property
-credit (5% of $7,079.772724, rounded). The $4,451.2125 net Illinois liability beats $1,792 sales on Schedule A.
-Federal taxable income is $100,000 − $18,000 − $7,079.772724 − $4,451.2125 = $70,469.014776. The $70,450 federal
-row's midpoint of $70,475 gives $5,800 + 22% × $20,075, or $10,217 rounded. Fuel at 49.4¢ gives $168.016793.
-The yearly total is **$31,420.58**. The Illinois return rounds line 14 to whole dollars.
+**Illinois owner.** $100,000 less $2,925 gives $97,075. At 4.95% that is $4,805.2125, rounded to $4,805 on
+line 14. Subtract the $354 property credit (5% of $7,079.772724, rounded). The $4,451 Illinois payment beats
+$1,792 sales on Schedule A. Federal taxable income is $100,000 − $18,000 − $7,079.772724 − $4,451 =
+$70,469.227276. The $70,450 federal row midpoint gives $5,800 + 22% × $20,075, or $10,217 rounded.
+Fuel at 49.4¢ gives $168.016793. The whole-dollar adjustment moves yearly tax from $31,420.58 to **$31,420.37**.
 [Illinois exemption][il-exemption] · [IL-1040 instructions][il-return] · [Property credit][il-property]
 
-**Illinois renting family.** $95,000 less three $2,925 exemptions gives $86,225 taxable and $4,268.1375 tax.
-Income is above the federal EITC range, so both Illinois refundable credits are zero. Sales are $1,075.20.
-The yearly total is **$17,836.34**. [Illinois exemption][il-exemption] · [Illinois EITC][il-eitc]
+**Illinois renting family.** $95,000 less three $2,925 exemptions gives $86,225 taxable. The $4,268.1375 tax
+rounds to $4,268. Income is above the federal EITC range, so both Illinois refundable credits are zero.
+Sales are $1,075.20. The whole-dollar adjustment moves yearly tax from $17,836.34 to **$17,836.20**.
+[Illinois exemption][il-exemption] · [Illinois EITC][il-eitc]
 
 **Kansas owner.** The ACS property bill is $4,929.041553. Kansas itemizes $18,000 plus $4,929 of property tax,
 exempts $9,160, and taxes $67,911. The $67,901–$67,950 nonjoint K-40 row gives $3,703. That exceeds $1,738 of
@@ -51,23 +52,30 @@ The yearly total is **$13,226.20**. [SD sales and use guide][sd-guide]
 
 | 2026 yearly tax | IL | KS | SD |
 | --- | ---: | ---: | ---: |
-| NY owner | $31,420.58 | $29,022.75 | $24,624.72 |
-| TX renting family | $17,836.34 | $17,050.80 | $13,226.20 |
+| NY owner | $31,420.37 | $29,022.75 | $24,624.72 |
+| TX renting family | $17,836.20 | $17,050.80 | $13,226.20 |
 
 The [new household goldens][goldens] pin both elections, preliminary state payment, taxable incomes, combined
 income tax, individual ledger lines, net and known yearly totals, ranking eligibility and separate health cost.
 
 ### Illinois probes and supplements
 
-- At wages $2,924, $2,925 and $2,926, subtract $2,925 and floor taxable income at $0, $0 and $1. The computed tax
-  is $0, $0 and $0.0495. A 17-year-old has no childless EITC in these probes.
+- At wages $2,924, $2,925 and $2,926, subtract $2,925 and floor taxable income at $0, $0 and $1. Line 14 is
+  $0 in all three cases. At $2,935 and $2,936 wages, $10 and $11 taxable give $0.495 and $0.5445 before rounding,
+  so line 14 steps from $0 to $1. A 17-year-old has no childless EITC in these probes. [IL-1040][il-return]
 - At $250,000 single, one exemption leaves $247,075 × 4.95% = $12,230.2125. A head of household with one child
   has $244,150 taxable and $12,085.425. At $500,000 joint with one child, $491,225 × 4.95% = $24,315.6375.
-  The $2,000 home bill gives a $100 credit at the respective caps. One more dollar removes the full allowance
+  Line 14 rounds these amounts to $12,230, $12,085 and $24,316. The $2,000 bill gives a $100 credit at the caps.
+  One more dollar removes the full allowance
   and credit. Married separate has the same $250,000 ceiling in data. The household contract offers single,
   head of household and joint filing statuses.
-- A $3,000 owner bill gives $150 of potential credit on $102.7125 of liability at $5,000 single, so the credit
+- A $3,000 owner bill gives $150 of potential credit on $103 of rounded liability at $5,000 single, so the credit
   reduces state liability to zero. A renter has no property credit.
+- The review owner earns $100,000 and pays $18,295 interest and $2,000 property tax. Round $97,075 × 4.95%
+  to $4,805, then subtract $100 property credit. Schedule A takes the $4,705 payment, yielding $75,000
+  federally taxable. The $75,025 midpoint gives $11,218 federal tax and $25,573 yearly. Before rounding, the
+  $4,705.2125 payment left $74,999.7875 taxable and the $74,975 midpoint gave $11,207 federal tax. That put
+  yearly tax $10.7875 low. The IL schedule now uses the engine's generic whole-dollar calculation. [IL-1040][il-return]
 - At $10,000, the federal childless maximum is $664. It gives $133 in Illinois for ages 18 and 24 under the
   expansion, and at 25 through the ordinary federal match. Age 17 gives zero. At $20,000 with one qualifying
   child the federal maximum is $4,427. Illinois rounds 20% to $885, then 40% to $354 for a child aged 11.
@@ -90,7 +98,7 @@ income tax, individual ledger lines, net and known yearly totals, ranking eligib
   $1,195/$1,195/$1,197. The joint rows at $45,999/$46,000/$46,001 give $2,391/$2,391/$2,393.
   At $100,000 the last table row gives $5,491 nonjoint and $5,404 joint. At $100,001 the brackets give
   $5,492.6558 and $5,405.2558. K-40's worksheet subtracts printed amounts of $87 and $175 from
-  5.58% of taxable income, which yields a rounding-only difference. The K-40ES nonjoint computation
+  5.58% of taxable income, then rounds. The K-40ES nonjoint computation
   on $100,050 gives 5.2% × $23,000 + 5.58% × $77,050 = $5,495.39. [K-40 booklet][ks-return] · [K-40ES][ks-estimated]
 - The schedule supplement transcribes 2,000 rows from final 2025 K-40 pages 27–34, estimated while the 2026
   resident return is pending. The 2026 K-40ES brackets are unchanged. The published table starts at $26,
@@ -111,6 +119,29 @@ income tax, individual ledger lines, net and known yearly totals, ranking eligib
 - Notice 25-08 sunsets the K-40 food sales tax credit after 2024. The old $30,615 AGI ceiling is historical.
   A head of household with one child at $30,614, $30,615 or $30,616 gets $553 of gross tax from the
   $10,601–$10,650 row and $570 of Kansas EITC, for −$17 with zero food credit in each case. [Notice 25-08][ks-food]
+- The deferred K-40SVR refund uses a $59,436 household KAGI limit and $350,000 base-year homestead value limit.
+  It pays claim-year property tax minus base-year property tax, rounded to the nearest dollar. The program covers
+  qualifying seniors, disabled veterans and surviving spouses and is exclusive with K-40H and SAFESR.
+  [2026 KDOR presentation][ks-presentation] · [K-40SVR][ks-svr] · [K.S.A. 79-4508a][ks-svr-law]
+
+#### Kansas engine follow-up · K-40 above $100,000
+
+The generic marginal schedule can select the published table, but above the cutoff it returns unrounded statutory
+bracket arithmetic. The K-40 annual worksheet uses 5.58% less $87 nonjoint or $175 joint, then rounds to a whole
+dollar. At $100,010 nonjoint, $5,580.558 − $87 = $5,493.558, or **$5,494**. The current schedule derives a
+$87.40 subtraction and returns **$5,493.158**. Rounding the current result yields $5,493. The engine needs a rule
+shape that combines the published table through $100,000 with the rounded, printed worksheet above it.
+[K-40 worksheet][ks-return]
+
+The review owner earns $150,000 and pays $36,276 interest, a $4,000 property bill and $6,000 county tax from an
+explicit 4% override. Kansas itemizes $40,276 and exempts $9,160, leaving $100,564. The published worksheet is
+$100,564 × 5.58% − $87 = $5,524.4712, rounded to **$5,524**. The $11,524 combined state and county payment
+leaves **$98,200** federally taxable. The $98,225 federal row midpoint gives $16,322 federal tax. Adding state
+and county tax, $11,475 FICA and $4,000 property gives **$43,321** yearly.
+
+The engine returns $5,524.0712 Kansas tax, $11,524.0712 payment and $98,199.9288 federally taxable. That selects
+the $98,175 midpoint and **$16,311** federal tax. Yearly tax is **$43,310.0712**, $10.9288 low. The tests pin both
+results. The moved P8b households use published table rows below this cutoff.
 
 ### South Dakota probes
 
@@ -122,10 +153,10 @@ income tax, individual ledger lines, net and known yearly totals, ranking eligib
   Entered bills of $0, $1 and $2,000 each take precedence over the estimate. Renters carry zero direct property
   tax. The 2026 assessment changes affect 2027 bills, and SB 96 and SB 245 likewise start affecting collections
   in 2027. [ACS housing source][acs] · [SD property tax changes][sd-property]
-- The senior and disabled refund is deferred. The collector projects the official limits for prior-year 2025
-  taxes, $17,215 single and $23,265 multiple-person, by 321.943 ÷ 313.689 to $17,668 and $23,877.
-  The age-65 test or disability and further conditions apply. The estimates remain flagged and no benefit is
-  included in either return. [SD refund program][sd-relief] · [CPI extract][sd-cpi]
+- The deferred senior and disabled retail sales and service tax refund uses the enacted $17,215 single-person and
+  $23,265 multiperson limits. The former CPI projections were $17,668 and $23,877. The prorated refund caps are $500
+  and $1,000. SB 21 also repealed the separate 10-18A real property tax refund. [SDCL 10-45A][sd-codified]
+  · [SB 21][sd-act]
 
 ### Isolated mutations
 
@@ -140,15 +171,15 @@ baseline household is complete, then checks the precise assertion or coverage ga
 
 ### Scope and estimates
 
-The ordinary wage-household paths have a complete ledger. Illinois's cents-based flat calculation and Kansas's
-above-table calculation differ from the whole-dollar returns by less than $2. Kansas's estimated $0–$25 first
-band differs from direct rate arithmetic by at most $1.30. These cases are pinned in the probes.
+The ordinary wage-household paths have a complete ledger. The Kansas worksheet gap remains visible in both
+above-table regression probes. Its estimated $0–$25 first band differs from direct rate arithmetic by at most $1.30.
 The imported deferred credits keep their amounts and eligibility for future modeling. Illinois dependent care,
 education and volunteer credit inventory, Kansas care, adoption, stillbirth, disabled veteran and housing refunds,
 and South Dakota's senior and disability refund remain in the collector columns. IRS spending cells, ACS housing,
 FHWA driving and population-weighted sales are estimates in each state. [Collector note][collector-note]
 
 [collector]: https://github.com/yuorme/tax-visualizer/pull/452
+[review]: https://github.com/yuorme/tax-visualizer/pull/596#issuecomment-7432297801
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/efff0289f6e0ef995427ae7349f2783f4ba0cbca/docs/verification/2026/us/p4-mw.md
 [imports]: ../../../../tests/us/p414-midwest/imports-batch1.json
 [goldens]: ../../../../tests/us/p414-midwest/golden-batch1.json
@@ -168,8 +199,11 @@ FHWA driving and population-weighted sales are estimates in each state. [Collect
 [ks-exemptions]: ../sources/p4-mw-ks-exemption.txt
 [ks-faq]: ../sources/p4-mw-r1-ks-faq.txt
 [ks-food]: ../sources/p414-ks-food-credit-sunset.txt
+[ks-presentation]: ../sources/p4-mw-r1-ks-2026-presentation.txt
+[ks-svr]: ../sources/p596-ks-svr-form.txt
+[ks-svr-law]: https://www.kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_045_0000_article/079_045_0008a_section/079_045_0008a_k/
 [sd-guide]: ../sources/p4-mw-sd-guide.txt
 [sales]: ../sources/p4-mw-sales-2026.txt
 [sd-property]: ../sources/p414-sd-property-2027.txt
-[sd-relief]: ../sources/p4-mw-r1-sd-relief.txt
-[sd-cpi]: ../sources/p4-mw-mi-cpi.txt
+[sd-codified]: ../sources/p596-sdcl-10-45a.txt
+[sd-act]: ../sources/p596-sd-sb21.txt

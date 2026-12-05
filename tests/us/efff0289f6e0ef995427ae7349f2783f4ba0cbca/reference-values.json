@@ -22,6 +22,7 @@
     "scheduleCalculation": { "taxable": 100050, "tax": 5495.39 },
     "residentTableSource": "p4-mw-ks-instructions",
     "residentTableThrough": 100000,
+    "residentWorksheet": { "rate": 0.0558, "nonjointSubtraction": 87, "jointSubtraction": 175 },
     "residentTableRows": [
       [26, 50, 2, 2],
       [51, 100, 4, 4],
@@ -34,6 +35,12 @@
       [67901, 67950, 3703, 3615],
       [99951, 100000, 5491, 5404]
     ],
+    "propertyTaxRelief": {
+      "source": "p4-mw-r1-ks-2026-presentation",
+      "incomeCeiling": 59436,
+      "baseYearPropertyValueCeiling": 350000,
+      "minimumAge": 65
+    },
     "foodSalesTaxCredit": {
       "source": "p414-ks-food-credit-sunset",
       "lastEligibleYear": 2024,
@@ -50,12 +57,12 @@
     "combinedSalesRatePercent": 6.11,
     "ownerProperty": { "taxAggregate": 872352000, "valueAggregate": 87561302100 },
     "deferredRelief": {
-      "source": "p4-mw-r1-sd-relief",
+      "source": "p596-sdcl-10-45a",
       "minimumAge": 65,
-      "baseSingleLimit": 17215,
-      "baseMultipleLimit": 23265,
-      "baseCpi": 313.689,
-      "projectedCpi": 321.943
+      "singleIncomeLimit": 17215,
+      "multipleIncomeLimit": 23265,
+      "singleRefundCap": 500,
+      "multipleRefundCap": 1000
     }
   }
 }

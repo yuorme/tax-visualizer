@@ -72,7 +72,7 @@ incomeTax:
     status: available
     programs:
       - id: il-schedule
-        program: marginal-brackets
+        program: us-marginal-brackets
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -82,12 +82,14 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a2
+        evidence:
           sources:
             - p4-mw-il-withholding
+            - p4-mw-il-schedule-2026
           vintage: "2026"
           basis: published
-          estimated: false
+          estimated: true
+          derivation: Final 2026 rate from IL-700-T. The 2026 IL-1040 vendor draft rounds return lines to whole dollars.
         params:
           brackets:
             - fields:
@@ -95,7 +97,12 @@ incomeTax:
                   status: available
                   value: 0
                   unit: USD/year
-                  evidence: *a2
+                  evidence: &a2
+                    sources:
+                      - p4-mw-il-withholding
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
                 rate:
                   status: available
                   value: 0.0495

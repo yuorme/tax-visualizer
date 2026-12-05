@@ -606,6 +606,48 @@ housingCredits:
         refundable: true
         eligibility: DOR 2026 conference published ceiling; timely paid principal-home property tax; full-year
           resident; mutually exclusive with homestead refund.
+    - id: ks-svr-deferred
+      program: deferred-credit-parameters
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &svr
+        sources:
+          - p4-mw-r1-ks-2026-presentation
+          - p596-ks-svr-form
+        vintage: 2026; 2025
+        basis: published
+        estimated: false
+      params:
+        not-yet-modelled: true
+        launch-treatment: Excluded from launch estimate; requires claimant eligibility and base-year property facts.
+        income-ceiling:
+          status: available
+          value: 59436
+          unit: USD/year
+          evidence: *svr
+        base-year-property-value-ceiling:
+          status: available
+          value: 350000
+          unit: USD
+          evidence: *svr
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *svr
+        refundable: true
+        household-income: Total Kansas adjusted gross income of all household members during household membership.
+        refund-calculation: Claim-year homestead ad valorem tax minus base-year homestead ad valorem tax,
+          rounded to the nearest dollar. The base year is the first year of eligibility, with 2021 as the earliest.
+        eligibility: Full-year Kansas homeowner who is a senior, disabled veteran or qualifying surviving spouse.
+          Mutually exclusive with the K-40H homestead refund and K-40PT SAFESR refund for the same property and year.
 localIncome:
   status: available
   countyEffectivePercentOfGross:

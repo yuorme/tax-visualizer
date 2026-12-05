@@ -41,7 +41,7 @@ function brackets(schedule: ReturnType<typeof program>) {
   return entries.map(pilotFields).map(row => [pilotAmount(row.from), pilotAmount(row.rate)]);
 }
 
-test("Midwest batch 1 import hashes match the collector files", () => {
+test("Midwest batch 1 import hashes match with only the #596 reviewed changes", () => {
   assert.equal(imports.commit, "efff0289f6e0ef995427ae7349f2783f4ba0cbca");
   assert.equal(imports.files.length, 54);
   assert.deepEqual(imports.jurisdictions, ["IL", "KS", "SD"]);
@@ -51,9 +51,15 @@ test("Midwest batch 1 import hashes match the collector files", () => {
       .update(fs.readFileSync(path.join(root, file.path)))
       .digest("hex");
     assert.equal(actual, "productionSha256" in file ? file.productionSha256 : file.sha256, file.path);
-    if (actual !== file.sha256) changed.push(file.path);
+    if (actual !== file.sha256) {
+      assert.equal("change" in file ? file.change : undefined, "#596 review", file.path);
+      changed.push(file.path);
+    }
   }
-  assert.deepEqual(changed, []);
+  assert.deepEqual(
+    changed,
+    ["IL", "KS", "SD"].map(code => `data/us/2026/midwest/${code}.yaml`),
+  );
 });
 
 registerHouseholdTests("US-IL", golden.IL);
@@ -106,12 +112,12 @@ function assertIllinoisIncome(
 }
 
 for (const [filing, wages, exemption, taxable, grossTax, property] of [
-  [status.single, [250000], 2925, 247075, 12230.2125, 100],
-  [status.single, [250001], 0, 250001, 12375.0495, 0],
-  [status.head, [250000], 5850, 244150, 12085.425, 100],
-  [status.head, [250001], 0, 250001, 12375.0495, 0],
-  [status.joint, [250000, 250000], 8775, 491225, 24315.6375, 100],
-  [status.joint, [250001, 250000], 0, 500001, 24750.0495, 0],
+  [status.single, [250000], 2925, 247075, 12230, 100],
+  [status.single, [250001], 0, 250001, 12375, 0],
+  [status.head, [250000], 5850, 244150, 12085, 100],
+  [status.head, [250001], 0, 250001, 12375, 0],
+  [status.joint, [250000, 250000], 8775, 491225, 24316, 100],
+  [status.joint, [250001, 250000], 0, 500001, 24750, 0],
 ] as const) {
   test(`IL ${filing} exemption and property-credit AGI ceilings at $${wages.join(" + ")}`, () => {
     assertIllinoisIncome(
@@ -131,9 +137,11 @@ for (const [filing, wages, exemption, taxable, grossTax, property] of [
 for (const [wages, taxable, grossTax] of [
   [2924, 0, 0],
   [2925, 0, 0],
-  [2926, 1, 0.0495],
+  [2926, 1, 0],
+  [2935, 10, 0],
+  [2936, 11, 1],
 ]) {
-  test(`IL flat tax starts above the $2,925 exemption at $${wages}`, () => {
+  test(`IL flat tax applies the $2,925 exemption and whole-dollar rounding at $${wages}`, () => {
     assertIllinoisIncome(
       { wages: [wages], adultAge: 17 },
       { exemption: 2925, taxable, grossTax, property: 0, netTax: grossTax },
@@ -152,9 +160,26 @@ test("IL owner property credit is limited to tax while a renter gets zero", () =
     }),
   );
   near(owner.line("credit:il-property-credit:entitlement"), 150, "5% of property tax");
-  near(owner.credit("il-property-credit"), 102.7125, "tax liability cap");
+  assert.equal(owner.credit("il-property-credit"), 103, "tax liability cap");
   assert.equal(owner.tax("state-income"), 0);
   assert.equal(stateResult(household("US-IL", { wages: [75000] })).credit("il-property-credit"), 0);
+});
+
+test("IL whole-dollar line 14 keeps the owner's federal tax in the $75,000 row", () => {
+  const scenario = household("US-IL", {
+    wages: [100000],
+    tenure: "owner",
+    entries: { annualMortgageInterest: 18295 },
+    overrides: { annualPropertyBill: 2000 },
+  });
+  const il = stateResult(scenario);
+  assert.equal(il.base.taxableIncome, 97075);
+  assert.equal(il.line("il-schedule"), 4805);
+  assert.equal(il.credit("il-property-credit"), 100);
+  assert.equal(il.income.estimatedStateLocalIncomeTaxPaid.value, 4705);
+  assert.equal(il.income.federal.taxableIncome, 75000);
+  assert.equal(il.tax("federal-income"), 11218);
+  assert.equal(il.bar.tax.netYearlyTax, 25573);
 });
 
 function assertIllinoisCredits(
@@ -398,6 +423,58 @@ test("KS food sales tax credit stays zero on both sides of the repealed $30,615 
   }
 });
 
+test("KS gap above the K-40 table understates the owner's federal tax by $11", () => {
+  const worksheet = references.KS.residentWorksheet;
+  const ks = stateResult(
+    household("US-KS", {
+      wages: [150000],
+      tenure: "owner",
+      entries: { annualMortgageInterest: 36276 },
+      overrides: { annualPropertyBill: 4000, countyEffectivePercentOfGross: 4 },
+    }),
+  );
+  assert.equal(ks.base.taxableIncome, 100564);
+  near(ks.tax("state-income"), 5524.0712, "current estimated schedule");
+  assert.equal(ks.tax("county-income"), 6000);
+  near(ks.income.estimatedStateLocalIncomeTaxPaid.value, 11524.0712, "current Schedule A payment");
+  near(ks.income.federal.taxableIncome, 98199.9288, "current federal taxable income");
+  assert.equal(ks.tax("federal-income"), 16311);
+  near(ks.bar.tax.netYearlyTax, 43310.0712, "current yearly total");
+
+  const publishedStateTax = Math.round(100564 * worksheet.rate - worksheet.nonjointSubtraction);
+  assert.equal(publishedStateTax, 5524);
+  assert.equal(150000 - 36276 - 4000 - 6000 - publishedStateTax, 98200);
+  const federalTaxFromPublishedRow = 16322;
+  assert.equal(federalTaxFromPublishedRow - 16311, 11);
+  const publishedYearly = federalTaxFromPublishedRow + publishedStateTax + 6000 + 4000 + 11475;
+  assert.equal(publishedYearly, 43321);
+  near(publishedYearly - 43310.0712, 10.9288, "yearly understatement");
+});
+
+test("KS gap at $100,010 requires the published worksheet subtraction as well as rounding", () => {
+  const worksheet = references.KS.residentWorksheet;
+  const current = assertKansasIncome(
+    { wages: [112775] },
+    { deduction: 3605, exemptions: 9160, taxable: 100010, grossTax: 5493.158 },
+  );
+  const publishedTax = Math.round(100010 * worksheet.rate - worksheet.nonjointSubtraction);
+  assert.equal(publishedTax, 5494);
+  assert.equal(Math.round(current.line("ks-schedule-single")), 5493);
+  near(publishedTax - current.line("ks-schedule-single"), 0.842, "worksheet difference");
+  assert.equal(Math.round(100001 * worksheet.rate - worksheet.jointSubtraction), 5405);
+});
+
+test("KS preserves the published 2026 K-40SVR limits in the deferred inventory", () => {
+  const reference = references.KS.propertyTaxRelief;
+  const relief = program(column("US-KS").housingCredits, "ks-svr-deferred");
+  assert.equal(relief.program, "deferred-credit-parameters");
+  assert.equal(relief.params["not-yet-modelled"], true);
+  assert.ok(relief.evidence.sources.includes(reference.source));
+  assert.equal(pilotAmount(relief.params["income-ceiling"]), reference.incomeCeiling);
+  assert.equal(pilotAmount(relief.params["base-year-property-value-ceiling"]), reference.baseYearPropertyValueCeiling);
+  assert.equal(pilotAmount(relief.params["minimum-age"]), reference.minimumAge);
+});
+
 function assertSouthDakotaRates(data = year) {
   const reference = references.SD;
   const sd = column("US-SD", data);
@@ -469,20 +546,19 @@ test("SD homeowner bill override takes precedence and a renter owes no direct pr
   );
 });
 
-test("SD keeps the senior and disability relief thresholds as deferred projections", () => {
+test("SD records enacted sales and service tax refund limits in the deferred inventory", () => {
   const reference = references.SD.deferredRelief;
   const relief = program(column("US-SD").housingCredits, "sd-elder-disabled-refund-deferred");
   assert.equal(relief.program, "deferred-credit-parameters");
   assert.equal(relief.params["not-yet-modelled"], true);
-  assert.equal(relief.evidence.estimated, true);
+  assert.equal(relief.evidence.estimated, false);
   assert.ok(relief.evidence.sources.includes(reference.source));
   assert.equal(pilotAmount(relief.params["minimum-age"]), reference.minimumAge);
-  const factor = reference.projectedCpi / reference.baseCpi;
-  assert.equal(pilotAmount(relief.params["single-income-ceiling"]), Math.round(reference.baseSingleLimit * factor));
-  assert.equal(
-    pilotAmount(relief.params["multi-person-income-ceiling"]),
-    Math.round(reference.baseMultipleLimit * factor),
-  );
+  assert.equal(pilotAmount(relief.params["single-income-ceiling"]), reference.singleIncomeLimit);
+  assert.equal(pilotAmount(relief.params["multi-person-income-ceiling"]), reference.multipleIncomeLimit);
+  assert.equal(pilotAmount(relief.params["single-refund-cap"]), reference.singleRefundCap);
+  assert.equal(pilotAmount(relief.params["multi-person-refund-cap"]), reference.multipleRefundCap);
+  assert.equal(relief.params["eligible-tax"], "retail-sales-and-service-tax");
 });
 
 function isolated(home: State) {
@@ -551,7 +627,7 @@ function mutateBracket(set: ProgramSet, id: string, index: number, key: "from" |
 const ilCap = (data: typeof year) =>
   assertIllinoisIncome(
     { wages: [250000], tenure: "owner", entries: { homeValue: 400000 }, overrides: { annualPropertyBill: 2000 } },
-    { exemption: 2925, taxable: 247075, grossTax: 12230.2125, property: 100, netTax: 12130.2125 },
+    { exemption: 2925, taxable: 247075, grossTax: 12230, property: 100, netTax: 12130 },
     data,
   );
 const ilYoung = (data: typeof year) =>
@@ -605,7 +681,7 @@ mutation(
   data => {
     assertIllinoisIncome(
       { wages: [250000], status: status.head, dependents: [child(8)] },
-      { exemption: 5850, taxable: 244150, grossTax: 12085.425, property: 0, netTax: 12085.425 },
+      { exemption: 5850, taxable: 244150, grossTax: 12085, property: 0, netTax: 12085 },
       data,
     );
   },
