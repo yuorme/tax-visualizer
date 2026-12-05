@@ -1,0 +1,95 @@
+Title: 2025 IL-1040 Form Instructions
+URL: https://tax.illinois.gov/forms/incometax/currentyear/individual/il-1040-instr.html
+Fetched: 2026-12-02
+SHA-256 of the original: 3ba8b5f69f743aefeb635aeff80eb17ae4af7cbcdfd30330dfdab1cd83746096
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Illinois.gov]
+
+- Agencies
+- Services
+
+[image: Revenue]
+Employment Sign Up for Updates
+
+# 2025 IL-1040 Form Instructions
+
+## Mailing your income tax return:
+
+If no payment is enclosed, mail your return to:
+
+ILLINOIS DEPARTMENT OF REVENUE
+PO BOX 19041
+SPRINGFIELD IL 62794-9041
+
+If a payment is enclosed, mail your return to:
+
+ILLINOIS DEPARTMENT OF REVENUE
+PO BOX 19027
+SPRINGFIELD IL 62794-9027
+
+## Index
+
+- What’s New for 2025?
+- Tips To Speed Up the Processing of Your Return
+- General Information
+- Step 1 Personal Information
+- Step 2 Income
+- Step 3 Base Income
+- Step 4 Exemptions
+- Step 5 Net Income and Tax
+- Step 6 Tax After Nonrefundable Credits
+- Step 7 Other Taxes
+- Step 8 Payments and Refundable Credit
+- Step 9 Total
+- Step 10 Underpayment of Estimated Tax Penalty and Donations
+- Step 11 Refund or amount you owe
+- Step 12 Health Insurance Checkbox and Signature
+- Allocation Worksheet
+- Comptroller Report
+- For Tax Assistance
+
+Printable PDF
+
+## Footer
+
+### About IDOR
+
+- Contact Us
+- Employment
+- Press Releases
+- Legal Notices
+- Procurements
+- What We Do
+- Webmaster
+
+### Quick Links
+
+- Taxpayer Answer Center
+- Make a Payment
+- MyTax Illinois
+- MyDec
+- Business Incentives Reporting
+- Lien Registry
+- Tax Rate Database
+
+### Related Sites
+
+- IDOR Tax Archive Library
+- State of Illinois
+- Illinois Business Portal
+- Illinois Liquor Control Commission
+- Illinois Independent Tax Tribunal
+- Federation of Tax Administrators
+- Internal Revenue Service (IRS)
+- Additional Related Sites
+
+- Web Accessibility
+- Missing & Exploited Children
+- Amber Alerts
+- Illinois Privacy Info
+
+- Governor JB Pritzker
+- © 2026
+- State of Illinois

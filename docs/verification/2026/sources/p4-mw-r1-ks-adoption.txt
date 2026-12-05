@@ -1,0 +1,48 @@
+Title: Notice 24-20 Adoption Credit
+URL: https://www.ksrevenue.gov/taxnotices/notice24-20.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 4e365b719365b8c5d494b99bfbe53a2ddbbcbe2e1a85abb20e0409fa88770693
+Publication date modified: 2025-07-24
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Policy and Research
+109 SW 9th Street
+PO Box 3506
+Topeka KS 66601-3506
+Phone: 785-368-8222
+Fax: 785-296-1279
+www.ksrevenue.gov
+Mark A. Burghart, Secretary Laura Kelly, Governor
+NOTICE 24-20
+ADOPTION CREDIT
+(NOVEMBER 20, 2024)
+During the 2024 Legislative Session House Bill 2465 was passed and signed into law.
+Section 10 of the Bill amends the income tax credit for adoption.
+Section 10 amends K.S.A. 79-32,202a, dividing subsection (a) into newly labeled parts (a)(1)
+and (a)(2). Subsection (a)(1) limits the current adoption credit provisions to tax years 2014 through
+2023. New subsection (a)(2) provides, commencing in tax year 2024, an adoption credit, in an
+amount equal to 100% of the amount of the credit allowed against such taxpayer’s federal income
+tax liability pursuant to section 23 of the federal internal revenue code, determined without regard
+to subsection (c) of such section, for the taxable year in which such credit was claimed against the
+taxpayer’s federal income tax liability. The credit is available to Kansas residents only.
+K.S.A. 79-32,202a(b) provides an additional credit of $1,500 for the adoption of a child in
+the custody of the Secretary for Children and Families or a child with special needs. This credit is
+retained in the law and is in addition to the credit allowed in K.S.A. 79-202a(a)(1) and (2).
+The credit will be claimed by filing a Schedule K-47 with the Kansas income tax return. The
+Schedule K-47 will be available through the Department’s website at: www.ksrevenue.gov at the
+end of the year; sometime in mid-December.
+TAXPAYER ASSISTANCE
+Additional copies of this notice, forms or publications are available from our web site,
+www.ksrevenue.gov. If you have questions about this Notice, please contact:
+Taxpayer Assistance Center
+Kansas Department of Revenue
+Scott Office Building, 1st Floor
+120 SE 10th Ave
+P. O. Box 3506
+Topeka, KS 66601-3506
+Phone: 785-368-8222
+Fax: 785-291-3614
