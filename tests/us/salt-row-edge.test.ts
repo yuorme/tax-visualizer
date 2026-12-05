@@ -357,7 +357,7 @@ test("IN Clark County proxy overpays by 1.95¢ and lowers federal tax by $11", (
 
 // https://github.com/yuorme/tax-visualizer/issues/612
 // This separate high-income worksheet case is above the federal table ceiling.
-test("VA unrounded Schedule A line 5a understates state tax by $2 after the itemized worksheet", () => {
+test("VA Schedule A rounds line 5a before the itemized worksheet", () => {
   const bar = calculateHome(
     household("US-VA", {
       wages: [548001],
@@ -368,13 +368,12 @@ test("VA unrounded Schedule A line 5a understates state tax by $2 after the item
   );
   const income = complete(bar.incomeTax);
   assert.equal(income.federal.additionalLines.saltCap, 27499.7);
-  assert.equal(income.stateReturn.bases[0].returnLines.itemizedReductionRatio, 0.125);
-  assert.equal(income.stateTaxes[0].taxBeforeCredits - 30070, -2);
+  assert.equal(income.stateReturn.bases[0].returnLines.itemizedReductionRatio, 0.124);
+  assert.equal(income.stateTaxes[0].taxBeforeCredits, 30070);
 });
 
 // https://github.com/yuorme/tax-visualizer/issues/619
-// The detailed Midwest batch 3 probes also pin MO line 29 ($150 deduction, about $7 state tax).
-test("MO joint credit leaves the $445 pre-credit return unpriced instead of reducing it to $0", () => {
+test("MO joint credit offsets both spouse liabilities and the household ranks", () => {
   const bar = calculateHome(
     household("US-MO", {
       status: "married-filing-jointly",
@@ -382,9 +381,14 @@ test("MO joint credit leaves the $445 pre-credit return unpriced instead of redu
       dependents: [child(8), child(10)],
     }),
   );
-  assert.equal(bar.incomeTax.status, "incomplete");
+  const income = complete(bar.incomeTax);
   assert.deepEqual(
-    bar.incomeTax.gaps.map(gap => gap.path),
-    ["mo-working-family"],
+    income.stateTaxes.map(unit => unit.taxBeforeCredits),
+    [439, 6],
   );
+  assert.deepEqual(
+    income.stateTaxes.map(unit => unit.netIncomeTax),
+    [0, 0],
+  );
+  assert.equal(bar.tax.eligibleForRanking, true);
 });

@@ -182,15 +182,13 @@
       }
     }
   },
-  "gaps": {
+  "returns": {
     "MD senior dependent": {
       "wages": 80000,
       "age64": { "taxable": 66750, "state": 3119 },
-      "age65Engine": { "taxable": 66750, "state": 3119 },
       "age65Return": { "taxable": 63550, "state": 2967 }
     },
     "VA itemizing couple": {
-      "engineGap": "virginia.itemizedAllocation",
       "wages": [70000, 30000],
       "interest": 40000,
       "property": 3000,
@@ -205,19 +203,16 @@
       "property": 4444,
       "federalSaltCap": 27499.7,
       "worksheetLimitation": 6218,
-      "engine": { "ratio": 0.125, "deduction": 19663, "taxable": 527408, "state": 30068 },
       "return": { "ratio": 0.124, "deduction": 19636, "taxable": 527435, "state": 30070 }
     },
     "VA January 1 birthday": {
       "birthDate": "1962-01-01",
       "ageAtYearEnd": 64,
       "wages": 50000,
-      "engine": { "taxable": 40320, "state": 2061 },
+      "laterBirthday": { "taxable": 40320, "state": 2061 },
       "return": { "taxable": 27520, "state": 1325 }
     },
     "VA tx-renting-family": {
-      "reason": "Virginia's separate-return candidate (two Forms 760, status 3) needs each spouse's dependent claim; with a dependent the engine reports a coverage gap instead of the cheaper joint return.",
-      "engineGap": "virginia.dependentAllocation",
       "expected": {
         "elections": {
           "federal": "standard",
@@ -306,8 +301,8 @@
       "wages": [15000],
       "children": [5],
       "taxable": [1750],
-      "schedule": [43],
-      "state": -3449,
+      "schedule": [0],
+      "state": -3492,
       "credits": {
         "md-eitc-reconciliation": 1992,
         "md-child-credit": 500,
@@ -317,7 +312,7 @@
       "refundOnly": {
         "refundableEitc": 1992,
         "netStateTax": -3492,
-        "local": { "county": 384.55, "city": 39.83, "engineTotal": 424.37, "netLiability": 0 }
+        "local": { "county": 0, "city": 0, "netLiability": 0 }
       }
     },
     {
@@ -327,8 +322,8 @@
       "wages": [16000],
       "children": [5],
       "taxable": [2750],
-      "schedule": [81],
-      "state": -3361,
+      "schedule": [0],
+      "state": -3442,
       "credits": {
         "md-eitc-reconciliation": 1992,
         "md-child-credit": 450,
@@ -344,8 +339,8 @@
       "wages": [16000],
       "children": [6],
       "taxable": [2750],
-      "schedule": [81],
-      "state": -2911,
+      "schedule": [0],
+      "state": -2992,
       "credits": {
         "md-eitc-reconciliation": 1992,
         "md-child-credit": 0,
@@ -359,8 +354,8 @@
       "name": "single $12,000: childless EITC at 100%, refundable beyond tax",
       "wages": [12000],
       "taxable": [5400],
-      "schedule": [205],
-      "state": -370,
+      "schedule": [0],
+      "state": -575,
       "credits": {
         "md-eitc-reconciliation": 575,
         "md-renters-credit": 0

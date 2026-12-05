@@ -85,9 +85,20 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
         return sum + line.amount;
       }, 0);
     };
-    const credits = federalCredits(filingUnit, workers, agi, taxBeforeCredits, earned, employeeFica, data);
-    const nonrefundableCredits = credits.saversCredit + credits.childTaxCredit;
-    const refundableCredits = earned + credits.additionalChildTaxCredit;
+    // Schedule 3 line 3 reduces the liability available to Form 8880 and Schedule 8812 in each election.
+    const educationCredit = Math.min(taxBeforeCredits, filingUnit.nonrefundableEducationCredit ?? 0);
+    const credits = federalCredits(
+      filingUnit,
+      workers,
+      agi,
+      taxBeforeCredits - educationCredit,
+      earned,
+      employeeFica,
+      data,
+    );
+    const nonrefundableCredits = educationCredit + credits.saversCredit + credits.childTaxCredit;
+    const refundableAmericanOpportunityCredit = filingUnit.refundableAmericanOpportunityCredit ?? 0;
+    const refundableCredits = earned + credits.additionalChildTaxCredit + refundableAmericanOpportunityCredit;
     return {
       adjustedGrossIncome: agi,
       modifiedAdjustedGrossIncome: agi,
@@ -101,9 +112,11 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       earnedIncomeCredit: earned,
       childTaxCredit: credits.childTaxCredit,
       additionalChildTaxCredit: credits.additionalChildTaxCredit,
-      otherRefundableCredits: 0,
+      otherRefundableCredits: refundableAmericanOpportunityCredit,
       netIncomeTax: taxBeforeCredits - nonrefundableCredits - refundableCredits,
       additionalLines: {
+        ...(educationCredit && { nonrefundableEducationCredit: educationCredit }),
+        ...(refundableAmericanOpportunityCredit && { refundableAmericanOpportunityCredit }),
         federalIncomeWages: agi,
         earnedIncome: agi,
         saltCap: deduction.saltCap,
