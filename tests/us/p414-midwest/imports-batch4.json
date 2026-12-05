@@ -5,14 +5,14 @@
     {
       "path": "data/us/2026/midwest/MN.yaml",
       "sha256": "99258e807f93f205c0ce0c4aa1748c49b7533dab45f408901e9ccf543e90742c",
-      "productionSha256": "ef397189b518d3ac2dd5c21315e663f9ead29e672065aa1b0f1a091df8fa71f6",
-      "change": "Production review: Record M1's $90,000 table boundary and printed schedule bases, collect the M1PR homeowner refund and cite its special worksheet floor, cite the federal treatment of employee Paid Leave, and restore seven exact M1RENT worksheet decimals."
+      "productionSha256": "e80f0dddd20218630cd0f364a2fa6434935deafc98a252aea7ae0ad6caa07b68",
+      "change": "Production review: Record M1's $90,000 table boundary and printed schedule bases, model current- and prior-bill M1PR receipts, cite the federal treatment of employee Paid Leave and employer pickup, and restore seven exact M1RENT worksheet decimals."
     },
     {
       "path": "data/us/2026/midwest/WI.yaml",
       "sha256": "1ace5844d1cef47839710da6942d969db6fcc0a702d2d554d2f5b3f9875ecaec",
-      "productionSha256": "f5cd049f813e29aae12098c6c23ede7abd949b49553322929634e981ba875ce6",
-      "change": "Production review: Use Form 1's printed worksheet subtraction amounts as equivalent bracket bases and select the existing whole-dollar worksheet schedule for all filing statuses."
+      "productionSha256": "085f073d522401c20ae3c922570c5af9c190d9aa80c34b09b85b29b151df4646",
+      "change": "Production review: Use the Form 1 table and printed worksheet subtractions with whole-dollar line 12 rounding for all filing statuses."
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-b25064-2025.txt",

@@ -1,3 +1,4 @@
+import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { byStatus, dependentExemptions, excess, federalLines, group, number, requireElection } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
 import {
@@ -54,11 +55,14 @@ export const minnesota: StateBaseFormula = context => {
     deduction = limited(byStatus(p, "standard-deduction", input.filingUnit.filingStatus));
   } else {
     const item = group(p.itemized, "itemized");
+    const priorRefund = input.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.amountReceived ?? 0;
+    const propertyPaid = propertyTax(input);
+    const property = Math.round(priorRefund ? Math.max(0, decimalSum(propertyPaid, -priorRefund)) : propertyPaid);
     const medical = medicalDeduction(input, agi, number(item, "medical-agi-floor", "fraction"));
     deduction = limited(
       medical +
         mortgage(input) +
-        Math.min(Math.round(propertyTax(input)), number(item, "property-tax-cap", "USD/year")) +
+        Math.min(property, number(item, "property-tax-cap", "USD/year")) +
         excess(cashGifts(context, false), Math.round(agi * number(item, "charity-agi-floor", "fraction"))),
       medical,
     );

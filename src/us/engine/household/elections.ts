@@ -298,11 +298,13 @@ function estimatedPayment(
           filingUnit: first.filingUnit,
           workers: first.workers,
           federal: inputs.federalData,
+          mnPaidLeaveWithheld: inputs.jurisdictionInputs.mnPaidLeaveWithheld,
           jurisdiction: { ...first.data, employeePayroll: { ...set, programs } },
         });
         for (const line of lines) {
           if (line.status === "missing") throw new CoverageError(line.id, line.reason);
-          value = decimalSum(value, line.amount ?? 0);
+          const pickup = line.id === "mn-paid-leave" ? inputs.jurisdictionInputs.mnPaidLeaveEmployerPickup : undefined;
+          value = decimalSum(value, line.amount ?? 0, pickup ?? 0);
           evidence = [...evidence, ...line.evidence];
         }
       }
@@ -354,6 +356,7 @@ function priceRoute(
     candidate: {
       elections: first.elections,
       eligibleGeneralSalesTax,
+      taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
       deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
       estimatedStateLocalIncomeTaxPaid: payment,
     },
@@ -462,6 +465,7 @@ function* scorePair(
       candidate: {
         elections,
         eligibleGeneralSalesTax,
+        taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
         deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
       },
     });
@@ -519,7 +523,10 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
     inputs.localIncomeTax > 0 &&
     local.status === "available" &&
     local.population?.areas.some(area => area.levies.some(levy => levy.statutoryBase.kind === "per-worker"));
-  const deductibleLocalTax = covered(() => (hasFlatLevy ? apportionLocalIncomeTax(inputs) : inputs.localIncomeTax));
+  const hasEnteredSplit = inputs.jurisdictionInputs.paCityIncomeTaxPercentOfGross !== undefined;
+  const deductibleLocalTax = covered(() =>
+    hasFlatLevy || hasEnteredSplit ? apportionLocalIncomeTax(inputs) : inputs.localIncomeTax,
+  );
   if (deductibleLocalTax.status === "incomplete") return deductibleLocalTax;
   const electionInputs = {
     ...inputs,

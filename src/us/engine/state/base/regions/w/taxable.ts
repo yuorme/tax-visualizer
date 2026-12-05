@@ -46,8 +46,8 @@ export const montana: StateBaseFormula = context => {
   ];
 };
 
-/** Schedule A line 5a and the DR 0104 addback both exclude flat occupational privilege taxes.
- * County/city overrides set the effective rate. The levy inventory identifies what that rate pays for. */
+/** Schedule A line 5a excludes flat occupational privilege taxes.
+ * The levy inventory supplies the default split for mixed income taxes and fees. */
 export function coloradoDeductibleLocalTax({
   data,
   workers,
@@ -55,13 +55,25 @@ export function coloradoDeductibleLocalTax({
   localIncomeTax: billed,
 }: Pick<StateContext, "data" | "workers" | "jurisdictionInputs"> & { localIncomeTax: number }): number {
   const local = data.localIncome;
-  if (!billed || local.status !== "available" || !local.population) return billed;
+  const areas = local.status === "available" ? (local.population?.areas ?? []) : [];
+  const paCityIncomeTax = jurisdictionInputs.paCityIncomeTaxPercentOfGross;
+  if (!billed || (!areas.length && paCityIncomeTax === undefined)) return billed;
   const gross = decimalSum(...workers.map(w => w.grossAnnualWages));
   const components = [];
   for (const component of ["city", "county"] as const) {
     const rate = jurisdictionInputs[`${component}EffectivePercentOfGross`];
     if (rate.status === "inapplicable" || (rate.status === "available" && rate.value === 0)) continue;
-    const levies = local.population.areas.flatMap(area =>
+    // A PA city entry represents the filed income tax unless the household supplies the split.
+    if (
+      component === "city" &&
+      data.jurisdiction === "US-PA" &&
+      rate.status === "available" &&
+      rate.origin === "User-entered"
+    ) {
+      components.push(decimalProduct(gross, paCityIncomeTax ?? rate.value, 0.01));
+      continue;
+    }
+    const levies = areas.flatMap(area =>
       area.levies.filter(levy => levy.component === component).map(levy => ({ levy, residents: area.residents })),
     );
     const isOccupational = ({ levy }: (typeof levies)[number]) => levy.statutoryBase.kind === "per-worker";
