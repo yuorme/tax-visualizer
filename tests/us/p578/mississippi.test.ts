@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/state/base/index.ts";
 import { complete, data, inputFor } from "../p6a-sc/helpers.ts";
+import { child, complete as completeHousehold, household, incomplete, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
 
 function federalHead(parentMonthsInHome: number, ...childSupport: (boolean | undefined)[]) {
@@ -50,5 +51,40 @@ test("Mississippi still needs marital status if another child could have a relea
       result.gaps.map(gap => gap.path),
       ["filingUnit.mississippiMaritalStatus"],
     );
+  }
+});
+
+function siblingHousehold(parentMonths: number, siblingMonths: number) {
+  return household("US-MS", {
+    status: "head-of-household",
+    wages: [50000],
+    dependents: [
+      child(70, { relationship: "other", monthsInHome: parentMonths }),
+      child(35, { relationship: "sibling", monthsInHome: siblingMonths }),
+      child(17, { monthsInHome: 7, providedOverHalfOwnSupport: true, otherDependentCreditEligible: false }),
+    ],
+  });
+}
+
+test("Mississippi needs shared-home upkeep when a federal head can qualify through a separately housed parent", () => {
+  for (const months of [0, 11]) {
+    const gaps = incomplete(siblingHousehold(months, 12), year);
+    assert.deepEqual(
+      gaps.map(gap => gap.path),
+      ["filingUnit.headOfFamilyMaintenance"],
+    );
+  }
+});
+
+test("Mississippi resolves both filing statuses when residence settles shared-home eligibility", () => {
+  for (const [parentMonths, siblingMonths, status, taxable, tax] of [
+    [12, 0, "head-of-household", 35600, 1024],
+    [0, 11, "single", 38700, 1148],
+  ] as const) {
+    const ms = completeHousehold(siblingHousehold(parentMonths, siblingMonths));
+    const [base] = ms.income.stateReturn.bases;
+    assert.equal(base.filingStatus, status);
+    assert.equal(base.taxableIncome, taxable);
+    assert.equal(ms.tax("state-income"), tax);
   }
 });

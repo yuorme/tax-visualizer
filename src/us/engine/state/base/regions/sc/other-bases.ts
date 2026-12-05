@@ -122,16 +122,25 @@ function mississippiAmounts(context: BaseRuleContext) {
       "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year",
     );
   }
-  if (input.filingUnit.filingStatus === "single" && residentDependent) {
+  if (federalStatus === "single" && residentDependent) {
     throw new CoverageError(
       "filingUnit.headOfFamilyMaintenance",
       "Mississippi Head of Family may apply to this federal single unit; household maintenance is unknown",
     );
   }
-  const filingStatus =
-    input.filingUnit.filingStatus === "head-of-household" && !residentDependent
-      ? "single"
-      : input.filingUnit.filingStatus;
+  // Pub. 501 allows a federal head to maintain a dependent parent's separate home.
+  // "other" includes parents, so that election need not establish upkeep of the shared home.
+  if (
+    federalStatus === "head-of-household" &&
+    residentDependent &&
+    dependents.some(d => d.relationship === "other" && d.otherDependentCreditEligible && d.monthsInHome < 12)
+  ) {
+    throw new CoverageError(
+      "filingUnit.headOfFamilyMaintenance",
+      "Mississippi needs to know whether the taxpayer maintains the home shared with the full-year dependent",
+    );
+  }
+  const filingStatus = federalStatus === "head-of-household" && !residentDependent ? "single" : federalStatus;
   const itemized = components
     ? highIncomeItemized(context, components.medical + components.charity + components.property + components.mortgage)
     : undefined;

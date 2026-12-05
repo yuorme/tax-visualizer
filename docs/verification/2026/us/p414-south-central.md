@@ -169,9 +169,10 @@ Each of 27 isolated data mutations failed its targeted household or probe assert
 The batch goldens avoid these two cases.
 
 **Kentucky self-supporting student (#572).** A single parent earns $20,000 with a 22-year-old full-time student
-at home all year. The student pays over half their own support, so no federal claim flag is set.
+at home all year. The student pays over half their own support, which rules out a federal dependency claim.
 KRS 141.066 uses §152(c), whose support test excludes this student. The family is one, and $20,000 is 125.3% of $15,960.
-The credit is 30% of $582, or $175, so state tax is **$407**. The yearly total is **$2,659.13**.
+The credit is 30% of $582, or $175, so state tax is **$407**. Both yearly totals separately assume the student
+is outside the federal EITC calculation. With that assumption, the corrected yearly total is **$2,659.13**.
 Before #572, Kentucky counted the student, awarded $582 and returned $2,252.13.
 [#572 resolved the gap](p572.md#hand-calculations) using the same support fact as Oregon's Kids Credit.
 [Oregon follow-up][or-support]
