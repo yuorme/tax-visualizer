@@ -6,14 +6,14 @@ p4-ne-ct-acs-2025:
   retrievedOn: 2026-12-02
   publicationStatus: final
 p4-ne-ct-amt-2025:
-  label: Page 1 of 8
+  label: Form CT-6251 Connecticut Alternative Minimum Tax Return — Individuals
   publisher: Connecticut Department of Revenue Services
   vintage: "2025"
   url: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-6251_1225.pdf
   retrievedOn: 2026-12-02
   publicationStatus: final
 p4-ne-ct-estimated-2026:
-  label: DCompleting the Payment Coupon
+  label: Form CT-1040ES Estimated Connecticut Income Tax Payment
   publisher: Connecticut Department of Revenue Services
   vintage: "2026"
   url: https://portal.ct.gov/-/media/drs/forms/2025/income/ct1040es-flat0126.pdf
@@ -27,7 +27,7 @@ p4-ne-ct-local-zero:
   retrievedOn: 2026-12-02
   publicationStatus: final
 p4-ne-ct-petroleum-2026:
-  label: OP-161_0726 20260630 r2.indd
+  label: Form OP-161 Petroleum Products Gross Earnings Tax Return
   publisher: Connecticut Department of Revenue Services
   vintage: "2026"
   url: https://portal.ct.gov/-/media/drs/forms/2026/excise/op-161_0726.pdf
@@ -984,4 +984,11 @@ p4-ne-vt-withholding-2026:
   vintage: "current publication"
   url: https://tax.vermont.gov/sites/tax/files/documents/GB-1210-2026.pdf
   retrievedOn: 2026-12-02
+  publicationStatus: final
+p414-ct-ny-harbor-spot-2026:
+  label: EIA monthly New York Harbor conventional regular gasoline spot price FOB
+  publisher: US Energy Information Administration
+  vintage: November 2026, released December 2, 2026
+  url: https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=EER_EPMRU_PF4_Y35NY_DPG
+  retrievedOn: 2026-12-04
   publicationStatus: final
