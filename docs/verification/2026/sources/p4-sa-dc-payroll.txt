@@ -1,0 +1,283 @@
+Title: PFL Tax Rate Change FAQ and Preparation Guidance
+URL: https://dcpaidfamilyleave.dc.gov/employer-information/
+Fetched: 2026-12-02
+SHA-256 of the original: b08d8b953cd152c4a4fede7894c01df404f11b5b5bcc7a8197496518507336f1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Paid Family Leave program changes are now in effect.
+
+As of October 1, 2026: Maximum leave durations have changed for Medical and Family leave claims. The Maximum Weekly Benefit Amount for all claim types is now $1,100. For more information, please visit the PFL program updates page. Learn more
+
+[image: dc paid family leave]
+
+# PFL Tax Rate Change FAQ and Preparation Guidance
+
+Download this information in the following languages:
+
+Spanish | Español
+Amharic | lአማርኛ
+French | Français
+Chinese (Simplified) | 简体中文
+Vietnamese | Tiếng Việt
+Korean | 한국인
+
+The Office of Paid Family Leave (OPFL) published this FAQ to inform businesses of an important update regarding the Paid Family Leave (PFL) program in the District of Columbia.
+
+On July 1, 2024, the Paid Family Leave (PFL) tax rate increased from 0.26% (0.0026) to 0.75% (0.0075) of the wage paid to each covered employee pursuant to section 12(a) of the Fiscal Year 2024 Revised Local Budget Emergency Act of 2024, effective July 8, 2024 (D.C. Act 25-499; D.C. Code § 32-541.03). The first payment at the 0.75% (0.0075) rate is due October 31, 2024 for wages reported during Quarter 3, 2024 (July 1, 2024 through September 30, 2024).
+
+The tables below set forth the tax rate for each quarter, the beginning and end dates of the quarter and the due dates for payment.
+
+## PFL Tax Rate Table (Calendar Year 2026)
+
+Quarter | Tax Rate | Quarter Dates | PFL Tax Due Date
+Quarter 1 | 0.75%, 0.0075 | 1/1/2026-3/31/2026 | 4/30/2026
+Quarter 2 | 0.75%, 0.0075 | 4/1/2026-6/30/2026 | 7/31/2026
+Quarter 3 | 0.75%, 0.0075 | 7/1/2026-9/30/2026 | 10/31/2026
+Quarter 4 | 0.75%, 0.0075 | 10/1/2026-12/31/2026 | 1/31/2027
+
+## Frequently Asked Questions (FAQ):
+
+Q: Why did the PFL tax rate increase?
+
+A: The PFL tax rate increase from 0.26% to 0.75% of the wages paid to each covered employee is required pursuant to section 12(a) of Fiscal Year 2024 Revised Local Budget Emergency Act of 2024, effective July 8, 2024 (D.C. Act 25-499; D.C. Code § 32-541.03).
+
+Q: Are benefits affected by the PFL tax rate increase?
+
+A: No. The District will continue to provide benefits for up to six (6) weeks for family leave, ten (10) weeks for medical leave, twelve (12) weeks for parental leave, and two (2) weeks for prenatal leave.
+
+Q: Will I have to pay taxes on paid family leave benefits?
+
+A: If the District of Columbia and the Internal Revenue Service determine that paid-leave benefits are subject to taxation, an applicant may elect to have income tax withheld from the applicant’s payments of paid-leave benefits.
+
+Q: What if my business closed and I need to report this change to the Office of Unemployment Compensation (OUC) and the Office of Paid Family Leave (OPFL)?
+
+A: If a business or trade is no longer doing business in the District of Columbia, it needs to close its DC Employer Self-Service account. Businesses may request account closure in a letter to DOES. The letter should address each of the numbered questions below and it should be prepared by either the Employer or Agent requesting account deactivation. Additionally, the letter should be signed by the business owner.
+
+The letter should be addressed to The Office of Unemployment Compensation and The Office of Paid Family Leave and should be submitted via email to [email protected]. The OPFL will assist in processing the deactivation request.
+
+1. Business Name
+
+2. Business Address (Or Business Header)
+
+3. Unemployment Insurance/Paid Family Leave Account Number
+
+4. FEIN
+
+5. Indicate the reason for account closure:
+
+- Out of Business without transfer of ownership.
+- Partial transfer of ownership (indicate % transferred)
+- Total transfer of ownership (100% transferred)
+- Change in legal entity type or FEIN.
+- The last Payroll Date (dd/mm/yyyy) when you stopped paying D.C. employees
+- Owner Signature
+
+Q: When can a Self-Employed Individual (SEI) change their election status by opting into or out of the Paid Family Leave Program?
+
+A: The SEI open enrollment period runs from November through December each year. SEIs may opt-in or opt-out of the PFL program during the open enrollment period.
+
+A SEI who chooses to join the program will be required to make PFL tax contributions in exchange for Paid Family Leave benefits. Alternatively, any SEI who wants to leave the program and not pay further contributions, may do so by opting out during the open enrollment period.
+
+SEIs should be aware of the opt-out limitations. SEIs who did not opt-in when they were first eligible for the PFL program, cannot opt-out for three (3) years after joining. SEIs can email OPFL ([email protected]) to ask if the account is subject to this three-year limitation.
+
+Finally, SEIs may request removal from the PFL program at any time (even outside of the open enrollment period), if any of the circumstances below apply:
+
+- The SEI’s primary place of business is moved outside of DC and there is no intention to earn self-employment income in DC within the next fifty-two (52) weeks;
+- The individual accepted employment from an employer (covered or non-covered) and has no intention to earn self-employment income within the next fifty-two (52) weeks;
+- The individual has no intention to earn income from work performed more than 50% of the time in DC; or
+- The individual has no intention of earning any income within the next fifty-two (52) weeks. 7 DCMR 3402.3(b)
+
+## How Should Businesses Prepare:
+
+## Employers that file on a quarterly basis
+
+ESSP Instructions:
+
+Employers that utilize The Employer Self-Service Portal (ESSP) to file wage reports with the Office of Unemployment Compensation and the Office of Paid Family Leave do not need to take any action to prepare for the PFL tax rate change. The ESSP platform will automatically accommodate the tax rate change, so employers should continue to report wages through ESSP as usual. PFL tax rate history and other helpful information can be found below.
+
+PFL-30 Instructions:
+
+While all employers should use The Employer Self-Service Portal (ESSP), employers that have less than 6 employees are permitted to report wages and pay the PFL tax using a paper worksheet.
+
+- Employers should start by submitting a wage report to the Office of Unemployment Compensation (OUC) and paying the Unemployment Insurance Tax. The relevant worksheet is called Form UC30 (Quarterly Contribution Wage Report).
+- After completing the Form UC30, download the “PFL-30”, located at https://dcpaidfamilyleave.dc.gov/employers/employer-forms/. The PFL-30 is a worksheet used to calculate the amount of PFL taxes owed. Instructions on how to submit the PFL tax payment can be found on the PFL-30.
+- Employers do not need to mail the PFL-30 along with a check payment, as wage information from UI is shared with PFL.
+
+## Third Party Administrators (TPAs)
+
+Instructions:
+
+TPAs that utilize The Employer Self-Service Portal (ESSP) to file wage reports with the Office of Unemployment Compensation and the Office of Paid Family Leave do not need to take any action to prepare for the PFL tax rate change. The ESSP platform will automatically accommodate the tax rate change, so TPAs should continue to report wages through ESSP as usual.
+
+- TPAs may submit wage reports utilizing the ESSP platform’s manual wage entry feature, or
+- TPAs may upload a wage file on behalf of businesses whom they represent.
+
+Both wage filing methods will result in an automatic tax liability calculation at the new 0.75% (0.0075) rate.
+
+## Self-Employed Individuals (SEIs)
+
+ESSP Instructions:
+
+Self-Employed Individuals (SEIs) who have opted-in to the PFL program may continue to report gross self-employment income through The Employer Self-Service Portal (ESSP). The ESSP platform will automatically calculate the amount of PFL tax owed at the new 0.75% (0.0075) rate.
+
+PFL-30S Instructions:
+
+SEIs who report gross self-employment income and pay the PFL tax payment using the PFL-30S may continue to do so. SEI’s can visit https://dcpaidfamilyleave.dc.gov/employer-forms/ to obtain a copy of the PFL-30S.
+
+- SEIs should mail the completed PFL-30S to DOES using the address listed on the form. Separately, mail the tax payment (check or money order) to the payment lockbox address listed on the PFL-30S form.
+
+SEIs should use the table above in conjunction with the PFL-30S to calculate the appropriate PFL tax payment amount.
+
+## Employers (Annual Wage Filing)
+
+Employers that report wages to the Office of Unemployment Compensation (OUC) on an annual basis are also permitted to pay the PFL tax on an annual basis. The next wage report and tax payment is due to OUC and PFL prior to April 15, each year.
+
+ESSP Instructions:
+
+Annual Filers that utilize The Employer Self-Service Portal (ESSP) do not need to prepare for the tax rate change. The amount of PFL tax due is calculated automatically by ESSP after a wage report is submitted, so employers should continue to report wages and pay the PFL tax through ESSP as usual. Employers that utilize the PFL-30H must submit a wage report to the Office of Unemployment Compensation (OUC), prior to April 15, 2025.
+
+PFL-30H Instructions:
+
+Annual Filers that do not utilize ESSP may fulfill their wage filing and tax payment responsibilities by following these steps:
+
+File a 2024 wage report with The Office of Unemployment Compensation (OUC) and pay the Unemployment Insurance tax. The report should be filed using the Form UC30-H (Employers Annual Contribution Wage Report).
+
+The Office of Paid Family Leave will utilize the wage report submitted to OUC (in step 1) for PFL purposes. Employers are not required to submit a separate wage report to PFL. To pay the PFL Tax, download the PFL-30H tax calculation worksheet located at: https://dcpaidfamilyleave.dc.gov/employer-forms/. The worksheet includes instructions on how to calculate the amount of PFL Tax owed and how to pay by check or money order.
+
+Important Notes:
+
+- The table below lists the PFL tax rate for each quarter of 2024. Annual Filers should use this table in conjunction with the PFL-30H, to calculate the PFL tax payment amount for 2024.
+- Annual Filers should only mail their check or money order payment, not the PFL-30H, as wage information from UI is shared with PFL.
+
+PFL Tax Rate Table for Annual Filers (Calendar Year 2024)
+
+Quarter | Tax Rate | Quarter Dates
+Q1 | 0.26%, 0.0026 | 1/1/2024-3/31/2024
+Q2 | 0.26%, 0.0026 | 4/1/2024-6/30/2024
+Q3 | 0.75%, 0.0075 | 7/1/2024-9/30/2024
+Q4 | 0.75%, 0.0075 | 10/1/2024-12/31/2024
+
+Note: The due date for 2024 UI and PFL wage reports and tax payment is April 15th, 2025.
+
+PFL Tax Rate Table for Annual Filers (Calendar Year 2025)
+
+Quarter | Tax Rate | Quarter Dates
+Q1 | 0.75%, 0.0075 | 1/1/2025-3/31/2025
+Q2 | 0.75%, 0.0075 | 4/1/2025-6/30/2025
+Q3 | 0.75%, 0.0075 | 7/1/2025-9/30/2025
+Q4 | 0.75%, 0.0075 | 10/1/2025-12/31/2026
+
+Note: The due date for 2025 UI and PFL wage reports and tax payment is April 15th, 2026.
+
+## Historical PFL Tax Rate Information
+
+- 2019
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+- 2025
+- 2026
+
+Year | Quarter | Tax Rate %
+2019 | Quarter 2 | 0.62%
+2019 | Quarter 3 | 0.62%
+2019 | Quarter 4 | 0.62%
+
+Year | Quarter | Tax Rate %
+2020 | Quarter 1 | 0.62%
+2020 | Quarter 2 | 0.62%
+2020 | Quarter 3 | 0.62%
+2020 | Quarter 4 | 0.62%
+
+Year | Quarter | Tax Rate %
+2021 | Quarter 1 | 0.62%
+2021 | Quarter 2 | 0.62%
+2021 | Quarter 3 | 0.62%
+2021 | Quarter 4 | 0.62%
+
+Year | Quarter | Tax Rate %
+2022 | Quarter 1 | 0.62%
+2022 | Quarter 2 | 0.62%
+2022 | Quarter 3 | 0.26%
+2022 | Quarter 4 | 0.26%
+
+Year | Quarter | Tax Rate %
+2023 | Quarter 1 | 0.26%
+2023 | Quarter 2 | 0.26%
+2023 | Quarter 3 | 0.26%
+2023 | Quarter 4 | 0.26%
+
+Year | Quarter | Tax Rate %
+2024 | Quarter 1 | 0.26%
+2024 | Quarter 2 | 0.26%
+2024 | Quarter 3 | 0.75%
+2024 | Quarter 4 | 0.75%
+
+Year | Quarter | Tax Rate %
+2025 | Quarter 1 | 0.75%
+2025 | Quarter 2 | 0.75%
+2025 | Quarter 3 | 0.75%
+2025 | Quarter 4 | 0.75%
+
+Year | Quarter | Tax Rate %
+2026 | Quarter 1 | 0.75%
+2026 | Quarter 2 | 0.75%
+2026 | Quarter 3 | 0.75%
+2026 | Quarter 4 | 0.75%
+
+## Office of Paid Family Leave
+
+4058 Minnesota Avenue
+NE Washington, DC 20019
+
+E. [email protected]
+P. 202-899-3700
+
+Individuals that require assistance due to hearing impairment, please call 711 to access TTY services.
+
+## Follow Us
+
+## Links
+
+## Subscribe to our mailing list
+
+- About OPFL
+- Careers
+- Contact
+
+© 2026 DC Paid Family Leave | Privacy Policy
+
+[ Placeholder content for popup link ] WordPress Download Manager - Best Download Management Plugin
+
+## Eligibility Questionnaire
+
+Not sure where to begin? Take this questionnaire to learn about the benefits you may be eligible to receive.
+
+Translate This Page
+
+Translation options for this website are available from the drop down menu at the top right corner of this page. Please select your language and the page will automatically translate for you.
+
+Traduzca esta pagina
+
+Las opciones de traducción para este sitio web están disponibles en el menú desplegable en la esquina superior derecha de esta página. Seleccione su idioma y la página se traducirá automáticamente.
+
+ይህን ገጽ ተርጉም። የዚህ ድህረ ገጽ የትርጉም አማራጮች በዚህ ገጽ ላይኛው ቀኝ ጥግ ላይ ካለው ተቆልቋይ ምናሌ ይገኛሉ። እባክዎ ቋንቋዎን ይምረጡ እና ገጹ በራስ-ሰር ይተረጎማል።
+
+翻译此页
+
+本网站的翻译选项可从此页面右上角的下拉菜单中找到。请选择您的语言，页面将自动为您翻译。
+
+翻譯此頁 本網站的翻譯選項可從此頁面右上角的下拉式選單中找到。請選擇您的語言， 頁面將自動為您翻譯。
+
+Traduire cette page
+
+Les options de traduction pour ce site Web sont disponibles dans le menu déroulant dans le coin supérieur droit de cette page. Veuillez sélectionner votre langue et la page sera automatiquement traduite pour vous.
+
+이 페이지 번역 이 웹사이트의 번역 옵션은 이 페이지 오른쪽 상단에 있는 드롭다운 메뉴에서 사용할 수 있습니다. 언어를 선택하면 페이지가 자동으로 번역됩니다.
+
+Dịch trang này
+
+Các tùy chọn dịch cho trang web này có sẵn từ menu thả xuống ở góc trên bên phải của trang này. Vui lòng chọn ngôn ngữ của bạn và trang sẽ tự động dịch cho bạn.

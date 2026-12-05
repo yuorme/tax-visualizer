@@ -1,0 +1,108 @@
+{
+  "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+  "jurisdictions": ["DC"],
+  "files": [
+    {
+      "path": "data/us/2026/south-atlantic/DC.yaml",
+      "sha256": "e45179d1ec0bbc4bebd4834cad35209118d93b04102e571ae474bd61df5bca49",
+      "productionSha256": "2ea877462eeec09d2cb9dd1b91c038260f5e4ce870ef2c779a5bc0ef0697b4c6",
+      "change": "Register verified-zero federal subtraction, cite the Schedule N statute, clarify Schedule H eligibility and subsidy order, qualify the combined sales default, cite OTR fuel evidence, and state the employer and employee PFL amounts supported by the cache."
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-bls-dc-cpi-window.txt",
+      "sha256": "797bec6a5c3e912f37521cf88d4686f1bcf818884ba234b0e677f8255b9177b0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-dc-child-credit.txt",
+      "sha256": "9f68a57805b2ca9d1f0290a8b43fe410fd72ecc3db2ad2eacfe58dbf45d3ce8f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-dc-credit-law.txt",
+      "sha256": "dda018df5fcec45313b9aea5a5e5d209d376d4489474e88f0b468ee93033a6d8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-dc-disapproval.txt",
+      "sha256": "a6ba59cdf82fc206397a5d4ea0a0a9ebc49bb49b06467935610b9e3ada2a6ed6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-dc-estimates.txt",
+      "sha256": "c22bfb9b7d0ef7d56bb0c187c98e3825406fb6e2bb96a172878ceeeb69f6caa3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-dc-housing-law.txt",
+      "sha256": "3a20dd2c62e53edcba18094825702557be93e0eafbfb02831ec7b9ebbd5a5b94"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-dc-income-law.txt",
+      "sha256": "1358e4e288f25d8a1b53ce42c2f447585e0de768c214fb1419aa5f5cd5578675"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-dc-leave-law.txt",
+      "sha256": "d3ade1e1b041137af20d757fb8e0ec122c374eb14aeebd0728d5b5f4a2ee5c47"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-dc-notice.txt",
+      "sha256": "9e163295290dbd17c2ce28cbd2be6fd7b8dba6ec5bab8565bca58e2b6c25a6e2"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-dc-payroll.txt",
+      "sha256": "6f4e6573a1b5ce1bad4fbb629889ab009b5fe5afa1b01d3fdfe70dd59fbca4f3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-dc-return.txt",
+      "sha256": "d1f24d26148e92566f0c6fea38207c188fa5059d091bc9b977a4de5f5c8e325d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-dc-tax-table.txt",
+      "sha256": "fc966977067ad4e60d7ac2e4126d81e5d917838c5dd29da1d6ecdede0b145523"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-dc-alternative-fuel.txt",
+      "sha256": "1458e5fa6db5c6178c674ab6ab9d0dbdbb5074ed6006525655fd9d07c4da6d3e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-dc-care-dates.txt",
+      "sha256": "310182afc193d9ea690c085209ea7b883fbb465eed8b9af0796e3e9979ab4088"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-dc-care.txt",
+      "sha256": "dda018df5fcec45313b9aea5a5e5d209d376d4489474e88f0b468ee93033a6d8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-dc-repeal.txt",
+      "sha256": "442388bc4acfc4aa2b1d014b1d64884c6660f3e60d9661965b08a694f8540b89"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-dc-schedule-s.txt",
+      "sha256": "887b3e2a26b80ec9b4925618be69a33bf6d50d5fe47ddc667a3a81f3598d158e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sa-fix-dc-temporary.txt",
+      "sha256": "6df854895d591b219d2eac0437bd580c0a90c09a35faf422c597fcb79025a0b4"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/DC-driving.json",
+      "sha256": "74d970cc4434762d5299279e7be49a2d3eedb72c95ef697723bc026399791a82"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/DC-housing.json",
+      "sha256": "cf8df4ac293a4f22c6348f6a060ad05ebdd352590a495681ebb5d2871e8295ed"
+    },
+    {
+      "path": "tests/us/p4-sa/derived/DC-irs-spending.json",
+      "sha256": "814566c27d254148d1201c02136c92fade7b00e0946f70f3250d15f20286c075"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/DC-driving.json",
+      "sha256": "12f1f29c771803a479e1eec6ac735977bdf1ff5e2207018529f890eb1b2daf26"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/DC-housing.json",
+      "sha256": "975753a5bf37e5f4487f69723e2196889c60648aeca93e0e3af8cb257c59f827"
+    },
+    {
+      "path": "tests/us/p4-sa/inputs/derive/DC-irs-spending.json",
+      "sha256": "5b2b484bffea43578dcf19f2ef48fc7604b8b440e11f380b2761e78a33a7aeda"
+    }
+  ]
+}
