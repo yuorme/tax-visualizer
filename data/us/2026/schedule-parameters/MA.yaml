@@ -1,0 +1,13 @@
+ma-wage-schedule:
+  table-through:
+    status: available
+    value: 24000
+    unit: USD/year
+    evidence: &table
+      sources: [p6b-ma-form-1-table]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Use the 2025 Form 1 line 22 table bands with the 2026 wage rate pending final 2026 instructions.
+  table-band-width: { status: available, value: 50, unit: USD/year, evidence: *table }
+  zero-tax-below: { status: available, value: 10, unit: USD/year, evidence: *table }

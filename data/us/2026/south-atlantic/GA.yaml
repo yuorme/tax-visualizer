@@ -15,6 +15,7 @@ incomeTax:
           through: 2026-12-31
         evidence: &a1
           sources:
+            - p586-ga-hb-463
             - p4-sa-ga-2026
             - p4-sa-ga-deductions
           vintage: "2026"
@@ -158,6 +159,26 @@ incomeTax:
   credits:
     status: available
     programs:
+      - id: ga-eligible-itemizer
+        program: ga-eligible-itemizer-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &itemizer
+          sources:
+            - p6c-sa-ga-itemizer-law
+            - p4-sa-ga-return
+          vintage: "2024 onward"
+          basis: published
+          estimated: false
+        filingStatuses: *a4
+        params:
+          refundable: false
+          carryforward-allowed: false
+          per-taxpayer:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *itemizer
       - id: ga-low-income-credit
         program: ga-low-income-credit-v1
         stage: state-credit
@@ -304,10 +325,15 @@ incomeTax:
             value: 6
             unit: years
             evidence: *a8
+          custody-months-must-exceed:
+            status: available
+            value: 6
+            unit: months
+            evidence: *a8
           refundable: false
           carryforward-allowed: false
-          qualifying-child: Federal IRC24(c) qualifying child under6 at year end; one claimant per child; resident
-            taxpayer; effective2026.
+          qualifying-child: Federal IRC §24(c) qualifying child under six at year end, one resident claimant per child.
+            For nonjoint filers the modeled claimant must have custody for more than six months.
       - id: ga-qualified-caregiving-credit
         program: ga-qualified-caregiving-credit-v1
         stage: state-credit
@@ -1203,8 +1229,10 @@ sales:
       sources:
         - p4-sa-sales-defaults
       vintage: "2026"
-      basis: published
-      estimated: false
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation's January 1, 2026 combined rate adds the state rate and population-weighted local
+        rates. Use this snapshot for the full year as a statewide default.
   spending:
     evidence:
       basis: carry-forward

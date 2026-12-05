@@ -483,6 +483,9 @@ These are proposed repo-relative paths. Each issue also owns `tests/us/<issue>/`
 and `docs/verification/2026/us/<issue>.md` for its verification note. Use the lowercase issue ID for `<issue>`.
 P4 collectors own disjoint source extracts under `docs/verification/2026/sources/`, prefixed by their issue ID.
 In the table, data paths beginning with `2026/` are relative to `data/us/`.
+New regional batches add source records to their own `2026/sources/` file and cite existing ids in place.
+The loader combines those files with `2026/sources.yaml` and rejects duplicate ids. Batches already in flight
+can finish using `2026/sources.yaml`. The extracts index remains shared.
 
 | Issue | Owned implementation or data paths |
 | --- | --- |
@@ -491,13 +494,13 @@ In the table, data paths beginning with `2026/` are relative to `data/us/`.
 | P3 | `src/us/data/` (schema and loader), `src/us/contracts/` |
 | P3a | `scripts/us/derive/` |
 | P4-fed · federal and integration | `2026/federal.yaml`, `2026/sources.yaml`, `tests/reference/us/2026.test.ts` |
-| P4-ne · Northeast | `2026/northeast/` |
-| P4-mw · Midwest | `2026/midwest/` |
-| P4-sa · South Atlantic incl. DC | `2026/south-atlantic/` |
-| P4-sc · South Central | `2026/south-central/` |
-| P4-w · West | `2026/west/` |
-| P4-oh · Ohio local income | `2026/local/oh/` |
-| P4-pa · Pennsylvania local income | `2026/local/pa/` |
+| P4-ne · Northeast | `2026/northeast/`, `2026/sources/northeast.yaml` |
+| P4-mw · Midwest | `2026/midwest/`, `2026/sources/midwest.yaml` |
+| P4-sa · South Atlantic incl. DC | `2026/south-atlantic/`, `2026/sources/south-atlantic.yaml` |
+| P4-sc · South Central | `2026/south-central/`, `2026/sources/south-central.yaml` |
+| P4-w · West | `2026/west/`, `2026/sources/west.yaml` |
+| P4-oh · Ohio local income | `2026/local/oh/`, `2026/sources/local-oh.yaml` |
+| P4-pa · Pennsylvania local income | `2026/local/pa/`, `2026/sources/local-pa.yaml` |
 | P5 | `src/us/engine/federal/` |
 | P6a | `src/us/engine/state/base/` |
 | P6b | `src/us/engine/state/schedules/` |

@@ -538,8 +538,10 @@ employeePayroll:
             sources:
               - p4-sa-de-leave
             vintage: "2026"
-            basis: published
-            estimated: false
+            basis: derived
+            estimated: true
+            derivation: Assume the employer withholds the 50% ceiling under 19 Del. C. §3705(d)–(f).
+              Employers may cover some or all of the employee share.
         employer-size-at-least:
           status: available
           value: 25

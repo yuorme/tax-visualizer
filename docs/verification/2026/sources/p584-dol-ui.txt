@@ -1,0 +1,78 @@
+Title: CY 2025 UI Tax Measures Report, employee contributions
+URL: https://oui.doleta.gov/unemploy/pdf/sigmeasures/sigmeasuitaxsys25.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: 2d62571842c00085a8b16a8bce594f86903a78f430eaf81f0f081576e0e40c34
+Publication date modified: 2026-11-30
+PDF pages: 1,6 of 70
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 70 ---
+
+N AT I O N A L T R E N D · 2 0 1 0 – 2 0 2 5
+$100
+$200
+$300
+$400
+$500
+$600
+0.2%
+0.4%
+0.6%
+0.8%
+1%
+1.2%
+2010 2015 2020 2025
+COST PER COVERED EMPLOYEE
+bars · left axis · U.S. dollars
+AVG. TAX RATE ON TOTAL WAGES
+right axis · percentage
+State Unemployment Insurance
+Tax Measures Report
+CY 2025
+Released November 2026
+U N I T E D S TAT E S
+D E PA R T M E N T O F L A B O R
+Office of Unemployment Insurance
+Division of Fiscal and Actuarial Services
+
+--- PDF page 6 of 70 ---
+
+Report User Guide
+The 4)taxable wage base is the maximum amount of an employee's yearly total wages that can be taxed for
+Unemployment Insurance purposes in the state. The 5)average tax rate is calculated by dividing the total
+contributions of taxable employers by taxable or total wages. It represents the average rate an employer
+would face in the state. Using the tax schedule in effect, the 7)statutory minimum rate is the tax rate on
+taxable wages that is assigned to those employers with the best experience rate, those laying off the fewest
+employees; the 7)maximum rate is the rate on taxable wages that is assigned to the employers laying off the
+most employees. The 6)new employer rate applies to firms that have only been in existence from one to
+three years and the specifics of each state rate can be found in the appendix. For all states this is a flat rate
+applied to all new employers.
+II. C O N T R I B U T I O N L E V E L S
+Every state varies the level of its yearly tax rates based on its UI trust fund balance and the application of
+experience rated reductions and increases. The average tax rate is one measure of the overall level of
+contributions. The 9)contribution per covered employee translates the average tax rate into a dollar figure
+to give a nominal view of this rate. Likewise, the 9)employer contribution for every $100 of wages paid
+shows the portion of wages that employers are paying in UI taxes, with most all states below one dollar. This
+amount signifies, on average, how much each taxable employer is paying yearly in taxes for each job. States
+with higher average contribution levels are collecting higher amounts, but they also may be paying higher
+levels of benefits or may have lower solvency levels, which can also be compared in this report. Three states
+require payment of UI taxes by employees (Alaska, New Jersey, and Pennsylvania). Employee contributions
+are deducted by the employer from the employee's pay and forwarded with the employer's taxes to the state
+agency.
+Just comparing the minimum and maximum statutory tax rates in effect across states is not a clear
+indication of the applicable ranges in effect because each state may have a different taxable wage base. The
+10)employer contributions per employee at the tax base identifies the amount an employer assigned the
+minimum rate would pay for an employee earning at least the taxable wage base. A few states may have a
+zero value if the rates in effect for that year have a zero tax rate for the lowest rate applicable. Likewise,
+contributions at the maximum rate provide the amount an employer would pay for each employee earning at
+least the taxable wage base if they are assigned the maximum tax rate. For comparison between states it
+must be remembered that a significant number of employees, especially in high wage base states, would
+not be earning at the level of the wage base, so the tax amount would be less.
+States are continually paying UI benefits and receiving UI contributions, with the difference between these
+monies being deposited or withdrawn from the UI trust fund. One way to compare the incoming and
+outgoing flows is to reduce the yearly totals to per-dollar values by computing the ratio of benefits to
+contributions. For the 11)amount going to pay benefits in the previous computation year, a value greater
+than one dollar means that benefits were greater than contributions and the difference is being taken from
+the UI trust fund.
+TA B L E O F C O N T E N T S 6 S TAT E PAG E

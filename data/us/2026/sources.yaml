@@ -3642,6 +3642,55 @@ p581-dol-ui-inventory:
   vintage: "2026"
   retrievedOn: "2026-12-04"
   publicationStatus: final
+p581-irs-withholding:
+  label: 2026 IRS Publication 15, pp. 29–30, employee FICA and Additional Medicare withholding
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p15--2026.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-ar-annual-brackets:
+  label: Arkansas indexed tax brackets and annual midpoint examples
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_TaxBrackets.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-dol-ui:
+  label: CY 2025 UI Tax Measures Report, employee contributions
+  publisher: U.S. Department of Labor
+  url: https://oui.doleta.gov/unemploy/pdf/sigmeasures/sigmeasuitaxsys25.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-ar-ui-handbook:
+  label: Arkansas employer handbook, financing unemployment insurance
+  publisher: Arkansas Division of Workforce Services
+  url: https://reemployment.arkansas.gov/wp-content/uploads/2026/08/Employer_Handbook_20220811.pdf
+  vintage: "2023"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-ar-sales-rates:
+  label: Arkansas state sales and use tax rates
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-use-tax-rates/state-sales-use-tax-rates/
+  vintage: "2026"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-ar-act307:
+  label: Arkansas Act 307 of 2021, property tax payment year
+  publisher: Arkansas General Assembly
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2021R%2FPublic%2FACT307.pdf
+  vintage: "2021"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-ar-forms:
+  label: Arkansas individual income tax forms by tax year
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/individual-income-tax/forms/
+  vintage: "2026"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
 p4-sa-acs-housing:
   label: ACS 2025 one-year housing totals, median values and gross rent
   publisher: US Census Bureau
@@ -4158,6 +4207,20 @@ p414-ga-salt-addback:
   publisher: Georgia General Assembly
   url: https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t48-ch7-8-(v37)-2024-pdf.pdf
   vintage: "2024"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p6c-sa-ga-itemizer-law:
+  label: Georgia signed SB 56 §2-5, eligible itemizer credit (O.C.G.A. §48-7-27.1)
+  publisher: State of Georgia
+  url: https://gov.georgia.gov/document/2023-signed-legislation/sb-56/download
+  vintage: "2023"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p586-ga-hb-463:
+  label: Georgia signed HB 463 §§2-1–2-3 and 5-1, 2026 income tax rate and deductions
+  publisher: State of Georgia
+  url: https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download
+  vintage: "2026"
   retrievedOn: 2026-12-04
   publicationStatus: final
 p4-sa-bls-chained-cpi:

@@ -6,26 +6,26 @@
     {
       "path": "data/us/2026/south-atlantic/DE.yaml",
       "sha256": "9dcd81abfaeedb20c2fb499b81c61ed03b0404557a2350534fa467700331cafb",
-      "productionSha256": "39afbbf1c0a9f9fcc42156e4647402b17367605dade0c52adba70010cb7b7cf3",
-      "change": "PR review: federal subtraction program verified-zero (engine has no de-no-federal-tax-subtraction-v1)"
+      "productionSha256": "5cbb5f53ae66a0252334722a7234274cbf4d13eef027007392cc39883227ecd3",
+      "change": "#586 review"
     },
     {
       "path": "data/us/2026/south-atlantic/FL.yaml",
       "sha256": "b1bf9155097851e4aab6e09b8f5119e04681ae2eb308c98b92bdb1412701d73e",
-      "productionSha256": "eb0879a54a016f7d360f54ddd2e4e683a803c2e6efe5d2e649aa0d692cc26944",
-      "change": "PR review: federal subtraction program verified-zero (engine has no fl-no-federal-tax-subtraction-v1)"
+      "productionSha256": "3d1c9eb7e33a6ed854ad76c58f262045f4af48792c9cc46a204ba36789c7934a",
+      "change": "#586 review"
     },
     {
       "path": "data/us/2026/south-atlantic/GA.yaml",
       "sha256": "46047da8d5b2a5f553d4f48b396727e02e1cec8ca36d173ebacc26db31f2dd48",
-      "productionSha256": "b5a913c76313614342a5b544719ea6a24bc5cd9cf96b59fef2fe93c5dabd13c3",
-      "change": "PR review: federal subtraction program verified-zero; P6a-sa Georgia SALT cap and election text in the base"
+      "productionSha256": "7f857a6b85e81d23eee015e8e3596c13e185879a54676fe2276a03641d3b7f42",
+      "change": "#586 review"
     },
     {
       "path": "data/us/2026/south-atlantic/NC.yaml",
       "sha256": "501920e68ea2939178701dab64d6046d12d38e897380d8e15ea730e314ee9112",
-      "productionSha256": "94a892f24c852008bdbdeb2a09bcfa5b067c0e1b198e3682c405d7f97ce114e2",
-      "change": "PR review: federal subtraction program verified-zero (engine has no nc-no-federal-tax-subtraction-v1)"
+      "productionSha256": "fc4fba41609ddaaa526fc7a0fb77852065d699885f10397e95c0021e0ebc89aa",
+      "change": "#586 review"
     },
     {
       "path": "tests/us/p4-sa/inputs/derive/DE-driving.json",

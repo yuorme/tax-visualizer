@@ -1,0 +1,64 @@
+Title: UNEMPLOYMENT TDI/TCI
+URL: https://dlt.ri.gov/sites/g/files/xkgbur571/files/2025-12/FINAL%202026%20Quick%20Reference.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: c4ab20b343f2ba5b799fb733b941a6757150f1ead669c79a876d9670cd966cf3
+Publication date modified: 2025-12-31
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+UNEMPLOYMENT TDI/TCI
+INSURANCE INSURANCE
+TAXABLE WAGE BASE $30,800 $100,000
+For Employers at the highest tax rate $32,300
+TAX SCHEDULES/ Schedule F: 1.1%
+TAX RATES 0.90% to 9.40% Deducted from
+Employment Security 0.69% to 9.19% Employee's Wages
+Job Development Assessment (JDA) 0.21%
+NEW EMPLOYER RATE 1.00% (not including 0.21% JDA) None (Employee Tax)
+EMPLOYEE WAGE DEDUCTION NONE (employer payroll tax) 1.1% of first $100,000 earned
+7 days - beginning on a Sunday
+Based on a Minimum Wage of $16.00/hour.
+ELIGIBILITY - NONMONETARY Worked for a subject employer Worked for a subject employer and
+and unemployed through no fault. meet all other eligibility requirements.
+WEEKLY BENEFIT RATE 4.62% of total high quarter wages
+in base period.
+MIN. WEEKLY BENEFIT AMOUNT
+Based on minimum wage of $16.00/hour
+MAX. WEEKLY BENEFIT AMOUNT
+Based on 2024 average weekly wage of $1,297.06
+Greater of $15 or 5% of weekly Greater of $20 or 7% of weekly
+benefit rate (up to 5 deps.) benefit rate (up to 5 deps.)
+MAX. WEEKLY BENEFIT AMOUNT
+WITH MAX. 5 DEPENDENTS
+MAXIMUM DURATION 26 weeks TDI 30 wks / TCI 8 wks
+Quit without good cause; fired for No certification; insufficient
+misconduct; refusal of suitable work; earnings in the base period. Receipt
+OF BENEFITS labor dispute (except lock-out); of unemployment or workers'
+insufficient earnings in base period. compensation benefits.
+BENEFIT APPLICATIONS Call (401) 415-6772 to file. Call (401) 462-8420 for application
+Provided by : Rhode island Department of Labor & Training, Labor Market Information Division
+R.I. DEPARTMENT OF LABOR AND TRAINING
+2026 UI AND TDI QUICK REFERENCE
+(Effective January 1, 2026)
+No waiting period as of 7/1/12, but must
+have been unemployed for at least 7
+days.
+3.85% of average of 2 highest
+quarter wages in base period.
+earnings ($4,800), and total base period earnings of at least $6,400
+WAITING PERIOD
+BASE PERIOD
+ELIGIBILITY - MONETARY
+last 4 completed quarters if needed to meet minimum earnings requirement.
+$19,200 in base period wages;
+and total base period wages of at least 1.5 times the highest quarter
+The first four of the last five completed calendar quarters prior to claim; or
+or one quarter of base period wages of at least $3,200
+$931 per week $1,489 per week
+REASONS FOR DENIAL
+$82 per week $148 per week
+$745 per week $1,103 per week
+DEPENDENT'S ALLOWANCE

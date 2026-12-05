@@ -1,0 +1,1892 @@
+# Tax year 2026 only. 2026 parameters and review corrections; unmodelled programs are flagged, estimates retain derivations.
+jurisdiction: US-RI
+name: Rhode Island
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ri-federal-agi-base
+        program: ri-federal-agi-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ri-resident-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Use draft2026 ordinary wage-base description, corroborated by current law and final inflation
+            advisory. Recheck final return instructions.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-point: Federal AGI with RI ScheduleM modifications. Ordinary qualifying125 health and traditional401k
+            exclusions follow federal wage treatment. State itemized deductions not permitted.
+          standard-single-separate:
+            status: available
+            value: 11200
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-head:
+            status: available
+            value: 16800
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-joint:
+            status: available
+            value: 22400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-dependent-exemption:
+            status: available
+            value: 5250
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-agi-start:
+            status: available
+            value: 261000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-step:
+            status: available
+            value: 7450
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-step-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ri-es
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-end:
+            status: available
+            value: 290800
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout: Both standard deduction and total exemptions retain100/80/60/40/20 percent for0/1/2/3/4 ceiling
+            steps. At exactly290800 retain20%; strictly above290800 both zero. Modified federal AGI, ceiling
+            excess/7450.
+  schedule:
+    status: available
+    programs:
+      - id: ri-uniform-schedule
+        program: ri-uniform-schedule
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ri-rates-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Apply published2026 uniform schedule; schedule fallback below tax-table cutoff is estimated until
+            final2026 table retained. Published bracket figures themselves are not projections.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-ri-rates-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-ri-rates-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 3.75
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-ri-rates-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 82050
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-ri-rates-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                tax-at-floor:
+                  status: available
+                  value: 3076.88
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-ri-rates-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 4.75
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-ri-rates-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 186450
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-ri-rates-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                tax-at-floor:
+                  status: available
+                  value: 8035.88
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-ri-rates-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 5.99
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-ri-rates-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+          top-wage-rate:
+            status: available
+            value: 5.99
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          table-rule: Published uniform schedule applies to all filing statuses; estimated schedule use below tax-table
+            cutoff until final2026 tax table retained.
+          future-surtax: The enacted high-income surtax begins tax year2027, excluded from2026.
+  credits:
+    status: available
+    programs:
+      - id: ri-earned-income
+        program: ri-earned-income
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ri-income-law
+          vintage: current statute
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent:
+            status: available
+            value: 16
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ri-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Entitled to federal EITC; use current statutory refundable credit, not pre2015 rates.
+      - id: ri-child-dependent-care
+        program: ri-child-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ri-income-law
+          vintage: current statute
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ri-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          refundable: false
+          eligibility: Allowed federal child/dependent-care credit, limited by RI regular tax; no expense assumed when
+            household supplies no childcare input.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: ri-no-federal-tax-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ri-resident-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Use draft2026 ordinary wage-base description, corroborated by current law and final inflation
+            advisory. Recheck final return instructions.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          rate:
+            status: available
+            value: 0
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ri-resident-2026
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Use draft2026 ordinary wage-base description, corroborated by current law and final inflation
+                advisory. Recheck final return instructions.
+          reason: No federal income-tax subtraction in ordinary modified-federal-AGI wage base.
+employeePayroll:
+  status: available
+  programs:
+    - id: ri-tdi-tci
+      program: ri-tdi-tci
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ri-payroll-2026
+          - p4-ne-fix-ri-wages
+        vintage: 2026; Current guidance, updated 2025-07-15
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 1.1
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ri-payroll-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        annual-wage-cap:
+          status: available
+          value: 100000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ri-payroll-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        annual-premium-cap:
+          status: available
+          value: 1100
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ri-payroll-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 1.1% times100000 =1100 per worker.
+        wage-base: Exclude employee Section125 medical premiums and traditional401k contributions BEFORE
+          applying100000 annual taxable wage cap, per DLT employer FAQ. Per covered employee.
+        exclude-section-125: true
+        exclude-traditional-401k: true
+    - id: ri-ui-worker-zero
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ri-payroll-2026
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 0
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ri-payroll-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        reason: Quick reference explicitly says no employee wage deduction for unemployment; employer payroll tax
+          excluded.
+housingCredits:
+  status: available
+  programs:
+    - id: ri-elderly-disabled-property
+      program: ri-elderly-disabled-property
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ri-housing-2026
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+          estimates pending final form.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-ri-housing-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+              estimates pending final form.
+        disability-alternative: true
+        income-limit:
+          status: available
+          value: 41425
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ri-housing-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+              estimates pending final form.
+        credit-cap:
+          status: available
+          value: 715
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ri-housing-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+              estimates pending final form.
+        rent-tax-equivalent:
+          status: available
+          value: 20
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ri-housing-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+              estimates pending final form.
+        income-share-through:
+          - fields:
+              income-through:
+                status: available
+                value: 7105
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              one-person:
+                status: available
+                value: 3
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              two-plus-persons:
+                status: available
+                value: 3
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+          - fields:
+              income-through:
+                status: available
+                value: 10655
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              one-person:
+                status: available
+                value: 4
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              two-plus-persons:
+                status: available
+                value: 4
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+          - fields:
+              income-through:
+                status: available
+                value: 14205
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              one-person:
+                status: available
+                value: 5
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              two-plus-persons:
+                status: available
+                value: 5
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+          - fields:
+              income-through:
+                status: available
+                value: 17755
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              one-person:
+                status: available
+                value: 6
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              two-plus-persons:
+                status: available
+                value: 5
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+          - fields:
+              income-through:
+                status: available
+                value: 41425
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              one-person:
+                status: available
+                value: 6
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              two-plus-persons:
+                status: available
+                value: 6
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+        refundable: true
+        eligibility: Full-year domiciliary, property taxable and rent/tax current, taxpayer/spouse65+ or receiving
+          qualifyingSocialSecurity disability. Household income includes nontaxable resources; credit positive
+          owner tax or20% rent less income-share, cap715; owner and renter awards are alternatives.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+    - id: ri-residential-lead-credit
+      program: ri-residential-lead-credit
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-ri-lead-draft2026
+        vintage: 2026 draft posted2026-11-06
+        basis: carry-forward
+        estimated: true
+        derivation: 2026 RI6238 visibly draft posted2026-11-06; collect stated2026 parameters provisionally pending
+          final form.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        mitigation-per-unit-cap:
+          status: available
+          value: 1500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ri-lead-draft2026
+            vintage: 2026 draft posted2026-11-06
+            basis: carry-forward
+            estimated: true
+            derivation: 2026 RI6238 visibly draft posted2026-11-06; collect stated2026 parameters provisionally pending
+              final form.
+        abatement-per-unit-cap:
+          status: available
+          value: 5000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ri-lead-draft2026
+            vintage: 2026 draft posted2026-11-06
+            basis: carry-forward
+            estimated: true
+            derivation: 2026 RI6238 visibly draft posted2026-11-06; collect stated2026 parameters provisionally pending
+              final form.
+        household-income-priority-limit:
+          status: available
+          value: 60350
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ri-lead-draft2026
+            vintage: 2026 draft posted2026-11-06
+            basis: carry-forward
+            estimated: true
+            derivation: 2026 RI6238 visibly draft posted2026-11-06; collect stated2026 parameters provisionally pending
+              final form.
+        refundable: true
+        eligibility: Certified qualifying residential unit, actual paid lead removal/mitigation net aid; owner/tenant
+          categories and household-income ordering under RI6238.60350 is priority income threshold, not
+          universal disqualification. State appropriations/payments may prioritize low-income owner/tenant
+          claims; no launch improvement facts.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+localIncome:
+  basicEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 1114521. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-ne-fix-county-pop2025
+        - p4-ne-fix-ri-local-zero
+      vintage: 2025; 2026 local aid report
+    status: available
+    unit: percent
+    value: 0
+  benchmark:
+    dependents: 0
+    filingStatus: single
+    grossAnnualWages:
+      evidence:
+        basis: derived
+        derivation: Selected single-worker benchmark; no dependents; same residence and workplace.
+        estimated: true
+        sources:
+          - p4-ne-fix-ri-local-zero
+        vintage: 2026 local aid report
+      status: available
+      unit: USD/year
+      value: 75000
+    residenceAndWork: same-locality
+  cityEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 1114521. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-ne-fix-county-pop2025
+        - p4-ne-fix-ri-local-zero
+      vintage: 2025; 2026 local aid report
+    status: available
+    unit: percent
+    value: 0
+  countyEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 1114521. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-ne-fix-county-pop2025
+        - p4-ne-fix-ri-local-zero
+      vintage: 2025; 2026 local aid report
+    status: available
+    unit: percent
+    value: 0
+  population:
+    areas:
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: USD/year
+          value: 0
+        id: ri-untaxed-001
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: count
+          value: 50001
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: USD/year
+          value: 0
+        id: ri-untaxed-003
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: count
+          value: 173495
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: USD/year
+          value: 0
+        id: ri-untaxed-005
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: count
+          value: 83051
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: USD/year
+          value: 0
+        id: ri-untaxed-007
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: count
+          value: 678179
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: USD/year
+          value: 0
+        id: ri-untaxed-009
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1114521. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-county-pop2025
+              - p4-ne-fix-ri-local-zero
+            vintage: 2025; 2026 local aid report
+          status: available
+          unit: count
+          value: 129795
+    stateTotal:
+      evidence:
+        basis: survey-proxy
+        derivation: Census county/state resident estimates retained as the 2026 allocation denominators.
+        estimated: true
+        sources:
+          - p4-ne-fix-county-pop2025
+        vintage: "2025"
+      status: available
+      unit: count
+      value: 1114521
+  status: available
+sales:
+  stateRate:
+    status: available
+    value: 7
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-ri-sales-rate
+      vintage: current statutory general rate
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 0
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-sales-2026
+      vintage: 2026-01-01
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 2026 population-weighted local component and combined state average.
+  combinedRate:
+    status: available
+    value: 7
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-sales-2026
+      vintage: 2026-01-01
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 2026 population-weighted local component and combined state average.
+  spending:
+    evidence:
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.07. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-ne-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence:
+        basis: carry-forward
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.07. No current combined-rate substitution.
+        estimated: true
+        sources:
+          - p4-ne-irs-2025
+        vintage: "2025"
+      status: available
+      unit: fraction
+      value: 0.07
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 370
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 423
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 460
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 487
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 511
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 543
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 507
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 581
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 630
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 668
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 699
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 743
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 575
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 657
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 713
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 756
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 791
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 841
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 631
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 721
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 782
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 830
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 868
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 922
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 678
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 777
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 842
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 893
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 935
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 993
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 722
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 826
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 896
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 950
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 994
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1056
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 761
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 870
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 943
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1000
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1047
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1113
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 796
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 911
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 988
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1047
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1096
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1165
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 830
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 949
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1029
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1091
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1142
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1213
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 872
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 998
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1083
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1148
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1200
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1276
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 928
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1061
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1151
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1220
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1277
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1357
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 979
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1119
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1214
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1286
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1347
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1430
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1025
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1172
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1270
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1347
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1410
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1497
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1067
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1221
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1323
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1403
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1469
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1560
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1112
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1271
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1378
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1460
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1528
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1624
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1159
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1324
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1436
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1521
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1592
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1692
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1201
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1374
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1489
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1578
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1651
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1755
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1243
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1421
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1540
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1632
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1708
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1814
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1478
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1689
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1830
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1939
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2029
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2155
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-ri-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 1575809300
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-ri-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 171314046700
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-ri-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 478700
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-ri-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1531
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 1575809300 / 171314046700; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-ne-ri-acs-2025
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.009198365985478761
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 770502
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 7143144300 miles/year."
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+        - p4-ne-fhwa-vm2-2024
+        - p4-ne-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 7143144300
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 7143144300 miles/year. Divide 7143144300 by 770502 licensed
+        drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+        - p4-ne-fhwa-vm2-2024
+        - p4-ne-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 9270.766720917012
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-06-30
+        rate:
+          status: available
+          value: 0.4112
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-ne-eia-fuel-2026
+            vintage: 2026 January and July
+            basis: derived
+            estimated: true
+            derivation: Includes .40 excise + .01 environmental fee + .0012 oil response fee. Carry January and July 2026
+              snapshots to their respective half-years, pending complete dated state reconciliation. General
+              sales taxes excluded; uniform annual driving. This is a stated snapshot-timing estimate.
+      - effective:
+          from: 2026-07-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.4112
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-ne-eia-fuel-2026
+            vintage: 2026 January and July
+            basis: derived
+            estimated: true
+            derivation: Includes .40 excise + .01 environmental fee + .0012 oil response fee. Carry January and July 2026
+              snapshots to their respective half-years, pending complete dated state reconciliation. General
+              sales taxes excluded; uniform annual driving. This is a stated snapshot-timing estimate.

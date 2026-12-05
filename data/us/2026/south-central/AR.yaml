@@ -95,15 +95,15 @@ incomeTax:
         evidence:
           sources:
             - p4-sc-ar-act2
-            - p4-sc-ar-withholding
+            - p584-ar-annual-brackets
+            - p584-ar-forms
             - p4-sc-ar-return
             - p4-sc-ar-low-withholding
           vintage: 2025; 2026
           basis: derived
           estimated: true
-          derivation: Enacted ordinary schedules exact; use published withholding $100 midpoint convention as an
-            estimated annual-table approximation pending final 2026 annual tax table. Carried low-income table
-            separately flagged estimated.
+          derivation: Apply Act 2 rates to the 2025 annual return's band midpoints, then round the tax to whole
+            dollars. DFA lists only the estimated-payment voucher for 2026. Low-income rows also carry from 2025.
         params:
           top-rate-percent:
             status: available
@@ -697,13 +697,15 @@ incomeTax:
             unit: USD/year
             evidence: &a9
               sources:
-                - p4-sc-ar-withholding
-              vintage: "2026"
-              basis: published
-              estimated: false
-          annual-table-exact-above:
+                - p584-ar-annual-brackets
+                - p4-sc-ar-return
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Project the 2025 annual table's $100 bands and first exact-tax dollar into 2026.
+          annual-table-exact-from:
             status: available
-            value: 100000
+            value: 100001
             unit: USD/year
             evidence: *a9
           low-income-tables:
@@ -5173,13 +5175,15 @@ employeePayroll:
         - married-filing-separately
       evidence: &a48
         sources:
-          - p4-sc-ui-inventory
+          - p584-dol-ui
+          - p584-ar-ui-handbook
           - p4-sc-leave-inventory
-        vintage: 2023; 2026
+        vintage: 2023; 2025; 2026
         basis: derived
         estimated: true
-        derivation: DOL 2023 identifies employee UI contributions only in AK NJ PA, carried forward; CRS September
-          2026 identifies no mandatory SDI/PFML program in Arkansas. Ordinary private-sector employment has no
+        derivation: The Arkansas employer handbook confirms employers fund UI. DOL CY 2025 identifies employee
+          contributions only in AK, NJ and PA. CRS September 2026 identifies no mandatory SDI/PFML program
+          in Arkansas. Ordinary private-sector employment has no
           identified employee transit/long-term-care levy; employer contributions and voluntary insurance
           excluded.
       params:
@@ -5227,7 +5231,12 @@ housingCredits:
           status: available
           value: 2027
           unit: count
-          evidence: *a49
+          evidence:
+            sources: [p4-sc-ar-homestead, p584-ar-act307]
+            vintage: 2021; 2026
+            basis: derived
+            estimated: true
+            derivation: Apply Act 307 section 2's following-year payment rule to the 2026 homestead assessment.
         do-not-subtract-again-from-acs: true
 localIncome:
   status: available
@@ -5258,7 +5267,7 @@ sales:
     unit: percent
     evidence:
       sources:
-        - p4-sc-ar-sales
+        - p584-ar-sales-rates
       vintage: "2026"
       basis: published
       estimated: false

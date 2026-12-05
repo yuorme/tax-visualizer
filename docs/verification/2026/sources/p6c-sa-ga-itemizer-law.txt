@@ -1,0 +1,70 @@
+Title: Georgia signed SB 56 §2-5, eligible itemizer credit (O.C.G.A. §48-7-27.1)
+URL: https://gov.georgia.gov/document/2023-signed-legislation/sb-56/download
+Fetched: 2026-12-04
+SHA-256 of the original: 55ab5a725b5931033c20a1125ec8625e6f4f2bd6179e81e47064647d846b4a8e
+Publication date modified: 2023-04-05
+PDF pages: 9-10 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 9 of 15 ---
+
+23 SB 56/AP
+S. B. 56
+- 9 -
+"(b) Each taxpayer shall be allowed as a deduction in computing his or her Georgia taxable198
+income a personal exemption in the amount of $3,000.00 for each dependent of such199
+taxpayer an amount as follows:200
+(1) For each married couple filing a joint return:201
+(A) For taxable years beginning on or after January 1, 2024, $18,500.00;202
+(B) For taxable years beginning on or after January 1, 2026, $20,000.00;203
+(C) For taxable years beginning on or after January 1, 2028, $22,000.00; or204
+(D) For taxable years beginning on or after January 1, 2030, $24,000.00;205
+(2) For each married taxpayer filing a separate return, one-half of the amount of the206
+personal exemption allowed under paragraph (1) of this subsection for the given year;207
+(3) For each single taxpayer or head of household, $12,000.00; and208
+(4) For each dependent of a taxpayer, $3,000.00."209
+SECTION 2-4.210
+Said title is further amended in Code Section 48-7-27, relating to computation of state211
+taxable net income, as in effect on January 1, 2024, by revising paragraph (1) of subsection212
+(a) as follows:213
+"(1) At the taxpayer's election, either:214
+(A) The sum of all itemized nonbusiness deductions used in computing such taxpayer's215
+federal taxable income; or216
+(B) A standard deduction in an amount as follows:217
+(i) In the case of a married couple filing a joint return, $24,000.00; or218
+(ii) In the case of a single taxpayer, head of household, or married taxpayer filing a219
+separate return, $12,000.00;"220
+SECTION 2-5.221
+Said title is further amended by adding a new Code section to read as follows:222
+
+--- PDF page 10 of 15 ---
+
+23 SB 56/AP
+S. B. 56
+- 10 -
+"48-7-27.1.223
+(a) As used in this Code section, the term 'eligible itemizer' means any resident taxpayer224
+who files an individual income tax return for a taxable year and makes the election under225
+subparagraph (a)(1)(A) of Code Section 48-7-27 to deduct the itemized nonbusiness226
+deductions used in computing such taxpayer's federal taxable income.227
+(b) For taxable years beginning on or after January 1, 2024, each eligible itemizer shall be228
+entitled to a credit in the amount of $300.00 per taxpayer against the tax imposed by Code229
+Section 48-7-20.230
+(c) The tax credit claimed allowed by this Code section shall be deducted from such231
+taxpayer's individual income tax liability, if any, for the tax year in which it is properly232
+claimed; provided, however, that in no event shall:233
+(1) The total amount of the tax credit under this Code section for a taxable year exceed234
+such taxpayer's income tax liability; or235
+(2) Such credit amount be allowed to be carried forward to the taxpayer's succeeding236
+years' tax liability or applied against prior years' tax liability."237
+SECTION 2-6.238
+Said title is further amended by revising subsection (h) of Code Section 48-7-29.22, relating239
+to tax credits for certain medical preceptor rotations, as follows:240
+"(h) This Code section shall stand repealed by operation of law at the last moment of241
+December 31, 2023 2026."242
+SECTION 2-7.243
+Said title is further amended by revising paragraph (3) of subsection (a) of Code Section244
+48-7-40.24, relating to tax credits for jobs associated with large-scale projects, as follows:245
+"(3) 'Force majeure' means any:246
+(A) Explosions, implosions, fires, conflagrations, accidents, or contamination;247

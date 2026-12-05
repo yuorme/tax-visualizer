@@ -1,0 +1,156 @@
+Title: Official Site of The State of New Jersey
+URL: https://www.nj.gov/treasury/taxation/military/woundedwarrior.shtml
+Fetched: 2026-12-02
+SHA-256 of the original: 27448bde1473ca4bf9ab8e68e8b479419328d12eadf0170b5c771057505c9c9c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### Wounded Warrior Caregivers Credit
+
+[image: Wounded Warrior]
+
+The Wounded Warrior Caregivers Relief Act provides a tax credit to qualified family caregivers who take care of a military service member who has a disability arising out of service in any war or conflict on or after September 11th, 2001.
+
+The credit is equal to 100% of the federal veteran disability compensation, or $675, whichever is less.
+
+You are eligible for this credit if you provided care for a relative who is a qualifying armed services member and your gross income was $100,000 or less (married, filing joint; head of household; qualifying widow(er)) or $50,000 or less (single; married, filing separate).
+
+- Spouse
+- Niece
+- Uncle
+- Grandparent
+- Child
+- Great-grandchild
+- Nephew
+
+- Aunt
+- Sister
+- Parent
+- Great-grandparent
+- First Cousin
+- Grandchild
+- Brother
+
+The above relationships by marriage (e.g., stepchild, mother-in-law, etc.)
+
+Complete Schedule NJ-WWC to calculate the credit, and enter the amount on Line 60. If two or more people care for the same person, the credit is apportioned based on the share of total care expenses for the year.
+
+If you are not required to file a New Jersey Income Tax return, you can claim this credit by completing the State of New Jersey, Property Tax Credit Application, Wounded Warrior Caregivers Credit Application (Form NJ-1040-HW).
+
+Last Updated: Tuesday, 04/08/25
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Division of Taxation
+
+##### Filing and Payments
+
+- File, Pay, and Manage Your Taxes
+- New Jersey Tax Portal
+- Forms and Instructions
+
+##### I am a(n)
+
+- Individual
+- Business
+- Nonprofit
+- Estate or Executor/Administrator
+- Tax Professional
+- U.S. Military Personnel/Veteran
+
+##### I Need To
+
+- Manage My Taxes
+- Check Refund Status
+- Respond to a Notice
+- Update My Information
+- Request a Payment Plan
+- Upload Requested Documents
+- Get a Copy of My Tax Return
+- Request an Inheritance Tax Waiver
+- Get Help and Support
+- Frequently Asked Questions
+- Office of the Taxpayer Advocate
+- Tax Resources
+- Events and Community Relations
+- Schedule an Appointment
+- Publications and Guidance
+- Audits and Collections
+- Explore Tax Information
+- Latest News and Updates
+- Property Tax Relief Programs
+- Disaster Relief
+- Tax Laws and Regulations
+- NJ Tax Alert
+- Fraud Prevention
+- Public Auctions
+
+##### Tax Types
+
+- Individual Income Tax
+- Sales and Use Tax
+- Corporation Business Tax
+- Partnerships
+- Employer Withholding (Payroll) Taxes
+- Pass-Through Business Alternative Income Tax (PTE/BAIT)
+- Inheritance and Estate Tax
+- Local Property Tax Administration
+- More Tax Types
+
+##### About Us
+
+##### Contact Us
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996- Department of the Treasury
+Division of Taxation
+PO Box 281
+Trenton, NJ 08695-0281
+Site Maintained by Division of Revenue and Enterprise Services

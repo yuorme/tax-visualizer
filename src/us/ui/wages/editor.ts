@@ -2,12 +2,15 @@ import regions from "virtual:us/regions";
 import workerSource from "virtual:us/worker";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
-import { $, must } from "../../../ui/dom.ts";
+import { $ } from "../../../ui/dom.ts";
 import { changeHome, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
+import { regionChart, regionLabel, regionOf } from "../regions/chart.ts";
+import { topicEditor } from "../topics/editor.ts";
+import type { EstimateRequest, TopicEstimate } from "../topics/estimate.ts";
+import type { Region } from "../topics/view.ts";
 import { type WageDraft, wageHash, wholeDollarScenario } from "./draft.ts";
-import type { WageEstimate } from "./estimate.ts";
-import { field, input, maxDependents, numberField, readFilingUnit, showPeople } from "./fields.ts";
+import { field, input, maxDependents, numberField, readFilingUnit, showPeople, wageDollars } from "./fields.ts";
 import { showEstimate } from "./result.ts";
 import css from "./wages.css" with { type: "text" };
 
@@ -17,6 +20,7 @@ function info(name: string, text: string) {
 
 export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: string) => void) {
   root.innerHTML = `<style>${css}</style><div class="us-workspace">
+    <section class="us-card" id="us-region-chart" aria-labelledby="us-chart-title"></section>
     <section class="us-card"><div class="lbl-row"><h2>Wage household</h2>
     ${info("About US tax estimates", "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner.")}</div>
     <form id="us-form" novalidate>
@@ -30,10 +34,12 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
     )}</div>
     <div id="us-adults"></div>
     ${numberField("count", "Number of dependents", maxDependents)}
-    <div id="us-dependents"></div></form></section>
-    <section class="us-card us-result" aria-label="Home jurisdiction estimate">
+    <div id="us-dependents"></div></form><section id="us-topics" aria-label="Household assumptions editor"></section></section>
+    <section class="us-card us-result" aria-label="Jurisdiction estimates">
       <p id="us-region"></p><h2 id="us-result-home"></h2>
-      <div id="us-estimate" role="status"></div></section></div>`;
+      <div id="us-estimate" role="status"></div>
+      <label class="us-destination">Compare with <select id="us-destination"></select></label>
+      <div id="us-comparison" role="status"></div></section></div>`;
   const form = $<HTMLFormElement>("us-form");
   const errorMessage = document.createElement("p");
   errorMessage.id = "us-form-error";
@@ -42,62 +48,95 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
   for (const code of jurisdictionSchema.options) home.add(new Option(jurisdictionNames[code], code));
   const results = $("us-estimate");
   const copy = $<HTMLButtonElement>("copy-link");
-  const calculator = new CalculationClient<UsScenario, WageEstimate>(workerSource);
+  const calculator = new CalculationClient<EstimateRequest, TopicEstimate>(workerSource);
+  const topics = topicEditor($("us-topics"), update);
+  const chart = regionChart($("us-region-chart"), region => {
+    topics.view.region = region;
+    update();
+  });
   let base: UsScenario;
   let defaults: Set<string>;
   let generation = 0;
 
-  async function calculate(scenario: UsScenario, current: number) {
+  async function calculate(scenario: UsScenario, region: Region, current: number) {
     results.textContent = "Calculating…";
+    chart.clear("Calculating…");
     try {
-      const answer = await calculator.calculate(scenario);
-      if (answer && current === generation) showEstimate(results, answer, jurisdictionNames[scenario.home]);
+      const { destination } = topics.view;
+      const comparison = $("us-comparison");
+      comparison.replaceChildren();
+      const answer = await calculator.calculate({ scenario, destination, chartMembers: regions[region] });
+      if (answer && current === generation) {
+        chart.render(answer.chart, scenario.home, destination);
+        topics.render(scenario, answer);
+        showEstimate(results, answer.home, jurisdictionNames[scenario.home], answer.sources);
+        if (destination) {
+          showEstimate(comparison, answer.destination, jurisdictionNames[destination], answer.sources);
+          const heading = document.createElement("h2");
+          heading.textContent = jurisdictionNames[destination];
+          comparison.prepend(heading);
+        }
+      }
     } catch {
-      if (current === generation) results.textContent = "The estimate could not be calculated for this household.";
+      if (current === generation) {
+        results.textContent = "The estimate could not be calculated for this household.";
+        chart.clear(results.textContent);
+      }
     }
   }
 
   function update() {
     const current = ++generation;
-    base = changeHome(base, jurisdictionSchema.parse(home.value));
-    const [region] = must(
-      Object.entries(regions).find(([, codes]) => codes.some(code => code === base.home)),
-      "US region",
-    );
-    $("us-region").textContent = `${region
-      .split("-")
-      .map(word => word[0].toUpperCase() + word.slice(1))
-      .join(" ")} · ${base.year} · USD`;
+    const selectedHome = jurisdictionSchema.parse(home.value);
+    if (base.home !== selectedHome) {
+      base = changeHome(base, selectedHome);
+      delete topics.view.region;
+    }
+    topics.setHome(base);
+    const homeRegion = regionOf(base.home);
+    const selectedRegion = topics.view.region ?? homeRegion;
+    chart.select(selectedRegion, base.year);
+    $("us-region").textContent = `${regionLabel(homeRegion)} · ${base.year} · USD`;
     $("us-result-home").textContent = jurisdictionNames[base.home];
     showPeople(base.filingUnit, defaults);
     const controls = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[name]");
     errorMessage.remove();
+    for (const el of root.querySelectorAll('[aria-invalid="true"]')) el.removeAttribute("aria-invalid");
     for (const control of controls) {
-      control.removeAttribute("aria-invalid");
       const origin = $(`us-origin-${control.name}`);
       control.setAttribute("aria-describedby", origin.id);
       origin.textContent = control.value === "" ? "" : defaults.has(control.name) ? "Default" : "User-entered";
     }
     try {
-      const scenario = { ...base, filingUnit: readFilingUnit(base.filingUnit) };
-      const draft = { scenario, defaults: Array.from(controls, el => el.name).filter(key => defaults.has(key)) };
+      const scenario = topics.read({ ...structuredClone(base), filingUnit: readFilingUnit(base.filingUnit) });
+      const seeded = Array.from(controls, el => el.name).filter(key => defaults.has(key));
+      if (topics.defaultTenure) seeded.push("tenure");
+      const view = topics.view;
+      const hasView =
+        view.region || view.destination || view.topic !== "Household" || view.units !== "us" || view.advanced.length;
+      const draft = { scenario, defaults: seeded, ...(hasView && { view: structuredClone(view) }) };
       const hash = wageHash(draft);
       base = scenario;
       commit(draft, hash);
+      topics.setInvalid(false);
+      topics.accept(scenario);
       copy.disabled = false;
-      void calculate(scenario, current);
+      void calculate(scenario, selectedRegion, current);
     } catch (error) {
       calculator.cancel();
+      topics.setInvalid(true);
+      $("us-comparison").replaceChildren();
       copy.disabled = true;
       $("share-fallback").hidden = true;
       $("share-status").textContent = "";
-      const invalid = form.querySelector<HTMLInputElement>('[aria-invalid="true"]');
+      const invalid = root.querySelector<HTMLInputElement>('[aria-invalid="true"]');
       errorMessage.textContent = error instanceof Error ? error.message : "Check the household entries.";
       if (invalid) {
         invalid.after(errorMessage);
         invalid.setAttribute("aria-describedby", errorMessage.id);
       } else form.append(errorMessage);
       results.textContent = "Complete the household entries to see your estimate.";
+      chart.clear(results.textContent);
     }
   }
 
@@ -114,15 +153,16 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
       el instanceof HTMLInputElement &&
       el.hasAttribute("data-money") &&
       el.validity.valid &&
-      Number.isSafeInteger(Math.round(el.valueAsNumber))
+      Number.isSafeInteger(wageDollars(el.value))
     )
-      el.value = String(Math.round(el.valueAsNumber));
+      el.value = wageDollars(el.value).toLocaleString("en-US");
   });
 
   return {
     restore(draft: WageDraft) {
       base = wholeDollarScenario(draft.scenario);
       defaults = new Set(draft.defaults);
+      topics.restore(draft.view, defaults.has("tenure"));
       home.value = base.home;
       $<HTMLSelectElement>("us-filing").value = base.filingUnit.filingStatus;
       input("count").value = String(base.filingUnit.dependents.length);

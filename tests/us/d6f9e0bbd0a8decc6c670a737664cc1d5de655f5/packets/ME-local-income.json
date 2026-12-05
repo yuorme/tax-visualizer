@@ -1,0 +1,235 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-ME",
+  "sources": {
+    "p4-ne-fix-county-pop2025": {
+      "label": "Census2025 Northeast state/county population selected columns",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-fix-me-local-zero": {
+      "label": "Feb 15 2022  9:00AM",
+      "publisher": "Maine Legislature, Office of Policy and Legal Analysis",
+      "vintage": "2022 legislative legal analysis",
+      "url": "https://legislature.maine.gov/testimony/resources/JUD20220215%40OPLA132907307239128030.pdf",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-fix-county-pop2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-county-pop2025.txt",
+      "sha256": "11b93d31ec4eb53d3b8e30831453a6678cc0404ba1355b51dc194602144a4baa"
+    },
+    {
+      "source": "p4-ne-fix-me-local-zero",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-me-local-zero.txt",
+      "sha256": "f468824924f7c4266c8270522c663a1ae66e91a6122603d44ce34ec9f3b38abc"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-ne-fix-me-local-zero"
+  },
+  "populationSource": "p4-ne-fix-county-pop2025",
+  "statePopulation": 1414874,
+  "counties": [
+    {
+      "id": "me-county-001",
+      "residents": 116487,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-003",
+      "residents": 66609,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-005",
+      "residents": 317222,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-007",
+      "residents": 30824,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-009",
+      "residents": 57171,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-011",
+      "residents": 129067,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-013",
+      "residents": 41117,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-015",
+      "residents": 36595,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-017",
+      "residents": 60346,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-019",
+      "residents": 157967,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-021",
+      "residents": 17409,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-023",
+      "residents": 37979,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-025",
+      "residents": 51620,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-027",
+      "residents": 40693,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-029",
+      "residents": 31334,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-029",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "me-county-031",
+      "residents": 222434,
+      "places": [],
+      "areas": [
+        {
+          "id": "me-untaxed-031",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-me-local-zero"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}

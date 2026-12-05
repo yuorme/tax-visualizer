@@ -4,9 +4,9 @@
 
 The four columns, 13 default-input packets, their 13 derived outputs and 73 publisher extracts come from collector
 commit `e5c15f62c23d13b2a32b29edd7386f59c5392011` ([#445][collector], [collector note][collector-note]).
-`tests/us/p414-south-atlantic/imports-batch1.json` pins all 103 SHA-256 hashes. The four columns each carry one
-reviewed change, pinned separately as a production hash (below). The columns and packets cite 73 sources; none was in
-production yet, so `data/us/2026/sources.yaml` appends all 73 collector records in collector order. The collector's
+`tests/us/p414-south-atlantic/imports-batch1.json` preserves all 103 collector SHA-256 hashes and pins a separate
+production hash for each reviewed column. `data/us/2026/sources.yaml` appends all 73 collector records in collector
+order, followed by sources added during production review. The collector's
 `INDEX.md` holds 3 of these rows, so all 73 rows are built from the extract headers (assumption records and the
 combined ACS extract say so in the hash column). Maryland, South Carolina, Virginia, West Virginia and DC come in later
 batches.
@@ -26,8 +26,14 @@ batches.
   remove state income taxes, now matches. The statute pages are cached as `p414-ga-salt-addback` and registered.
   [GA Code 48-7-27][ga-salt] · [2025 IT-511][ga-return]
 
-No supplement file is needed. Every other parameter the engine reads is in the pinned columns, and the P6a/P6c fixtures
-were cut from the same commit.
+- **Georgia child custody and eligible itemizers.** Imported the P6c parameters into the production column. Nonjoint
+  custodial claimants need more than six months of custody for the $250 under-six credit. Eligible resident itemizers
+  get a nonrefundable $300 per taxpayer with no carryforward, starting in 2024. The custody guidance is already cached.
+  Signed SB 56 §2-5 and signed HB 463 §§2-1–2-3 and 5-1 are now cached and registered.
+  [P6c verification][p6c-sa] · [Child credit][ga-child] · [Signed SB 56][ga-itemizer] · [Signed HB 463][ga-2026]
+- **Sales defaults (FL, GA and NC).** Each combined rate adds the state rate and the population-weighted local rate.
+  Using Tax Foundation's January 1, 2026 snapshot for the full year makes the combined rate an estimated statewide
+  default. [January rate table][sales-defaults]
 
 ### Rules checked against the publications
 
@@ -37,21 +43,19 @@ were cut from the same commit.
   $27,555 → $1,144, $75,000 → $3,934, $80,106 → $4,271) reproduce, and $60,000 gives $2,944. Standard deductions are
   $3,250 and $6,500 joint; the personal credit is $110 per federal exemption plus $110 at age 60, nonrefundable
   (§1110). The EITC election is 20% nonrefundable or 4.5% refundable of the federal credit. Paid leave is 0.32%
-  parental, 0.40% medical and 0.08% family care for 2025 and 2026, half deductible from wages, on wages up to the
-  $184,500 Social Security base; the collector's 25-employee, full-coverage, maximum-share assumption is estimated.
+  parental, 0.40% medical and 0.08% family care for 2025 and 2026 on each worker's wages up to the $184,500 Social
+  Security base. Employers may withhold up to 50% under §3705(d)–(f). The default estimates full coverage at an
+  employer with at least 25 employees and assumes the employer withholds the full 50%, for a 0.4% employee rate.
   Wilmington's 1.25% wage tax is the only local income tax; weighted by residents it is 0.0866926% of gross.
   [Rates][de-rates] · [Examples][de-examples] · [Credits][de-credits] · [Paid leave][de-leave]
 - **Florida.** No personal income tax; the schedule, base and credits are verified zeros. Sales are 6.98% (Tax
   Foundation combined default, estimated) and gasoline 40.096¢ (EIA minimum local levy). [DOR][fl-no-income]
-- **Georgia.** HB 463 sets 4.99% from January 1, 2026, $15,000 single, head of household and separate and $30,000
-  joint standard deductions, and a $5,000 dependent deduction. The figures come from the governor's release and the
-  Employees' Retirement System notice, both Georgia government publications; no 2026 DOR form is out. Itemizing must
-  follow the federal election. Wages of $5,000 per person aged 62 or more are excluded. The qualifying-child credit is
-  $250 for a child who has not turned six. The low-income credit is $26, $20, $14, $8 or $5 per person below $6,000,
-  $8,000, $10,000, $15,000 and $20,000 of federal AGI (2024 table, carried forward). Gasoline is 34.05¢ except
-  March 20–June 2 and September 29–December 30, when only the 0.75¢ fee applies.
-  [HB 463][ga-2026] · [Deductions][ga-deductions] · [Child credit][ga-child] · [Low-income table][ga-low] ·
-  [Suspension][ga-suspension]
+- **Georgia.** Signed HB 463 sets the 4.99% rate from January 1, 2026, the $15,000 single, head-of-household and
+  separate standard deduction, the $30,000 joint standard deduction and the $5,000 dependent deduction. Itemizing
+  must follow the federal election. Wages of up to $5,000 per person aged 62 or more are excluded. The low-income
+  credit is $26, $20, $14, $8 or $5 per person below $6,000, $8,000, $10,000, $15,000 and $20,000 of federal AGI
+  (2024 table, carried forward). Gasoline is 34.05¢ except March 20–June 2 and September 29–December 30, when only
+  the 0.75¢ fee applies. [Signed HB 463][ga-2026] · [Low-income table][ga-low] · [Suspension][ga-suspension]
 - **North Carolina.** 3.99% for years after 2025. Standard deductions are $12,750, $19,125 head of household and
   $25,500 joint. Itemized mortgage interest and property tax together are capped at $20,000. The child deduction is
   $3,000 per child stepping down by $500 per $10,000 (single), $15,000 (head of household) or $20,000 (joint) of AGI.
@@ -84,12 +88,19 @@ return. The test pins today's joint answer and the $683 difference; see the gap 
 income is $77,477.003938 and the $77,450 row gives $11,757. Gasoline at 40.096¢ is $136.372497 and the yearly total is
 **$24,128.95**. The renting family pays $837.60 sales, for **$13,330.60**.
 
-**Georgia owner.** Federal and Georgia both itemize. Georgia tax paid during the year is the liability before its own
-deduction: $100,000 − $21,118 = $78,882 at 4.99%, $3,936. Federal Schedule A takes $18,000 + $3,936 + $3,118.171141 =
-$25,054.17, under the $10,000 cap, so Georgia deducts $25,054 and taxes $74,946: **$3,740**. Federal taxable income
-is $74,945.828859 and the $74,900 row gives $11,196. Sales at 7.49% are $1,498 and gasoline $63.679306, for
-**$27,328.43**. The renting family takes $30,000 and $5,000: $60,000 at 4.99% is **$2,994** and the yearly total
-**$16,385.80**. The child is eight, so there is no under-six credit.
+**Georgia owner.** Federal and Georgia both itemize. Before deducting Georgia income tax itself, $100,000 − $21,118
+in mortgage interest and property tax leaves $78,882. At 4.99% the preliminary tax rounds to $3,936. Subtract
+the $300 itemizer credit to get $3,636 of Georgia tax paid. Federal Schedule A takes
+$18,000 + $3,636 + $3,118.171141 = $24,754.171141. The two tax amounts sum to $6,754.171141, under Georgia's $10,000
+SALT cap. Georgia deducts the rounded $24,754, leaving $75,246. At 4.99% the tax rounds to $3,755, less $300 for
+**$3,455**. Federal taxable income is $75,245.828859. The $75,200–$75,250 row taxes its $75,225 midpoint at
+$5,800 + 22% × ($75,225 − $50,400) = $11,261.50, rounded to $11,262. Total income tax is $14,717. Compared with
+the original calculation, state tax falls $285 and federal tax rises $66. Adding $7,650 FICA, $1,498 sales,
+$3,118.171141 property and $126.260459 fuel gives **$27,109.43**, down $219 from $27,328.43.
+[Signed SB 56][ga-itemizer] · [Signed HB 463][ga-2026] · [SALT add-back][ga-salt] · [Federal table method][sc-1]
+
+**Georgia renting family.** The $30,000 standard and $5,000 dependent deductions leave $60,000, which at 4.99% is
+**$2,994**. Yearly tax is **$16,385.80**. The child is eight.
 
 **North Carolina owner.** $18,000 interest and $2,538.294019 property exceed the $20,000 cap, which beats $12,750.
 $80,000 at 3.99% is **$3,192**. Federal itemizing takes $23,730.294019, leaving $76,269.705981 and $11,493. Sales are
@@ -99,7 +110,7 @@ $25,500 and a $1,500 child deduction (joint AGI over $80,000 up to $100,000): $6
 
 | 2026 yearly tax | DE | FL | GA | NC |
 | --- | ---: | ---: | ---: | ---: |
-| NY owner | $25,700.21 | $24,128.95 | $27,328.43 | $26,456.31 |
+| NY owner | $25,700.21 | $24,128.95 | $27,109.43 | $26,456.31 |
 | TX renting family | $16,795.16 (engine $17,478.16) | $13,330.60 | $16,385.80 | $16,046.00 |
 
 The [goldens][goldens] pin the same fields as South Central. `tests/us/p414-south-atlantic/batch1.test.ts` reuses the
@@ -117,15 +128,22 @@ any entered property bill.
   gives $1 of tax, which absorbs $1 of credit; the $404 federal EITC then pays 4.5% = $18 refundable (20% = $81 has no
   tax to offset): **−$18**. At $50,000 the 60-year-old keeps two credits, **$1,990**, against **$2,100** at 59. A
   childless joint couple at $70,000/$30,000 owes $3,389 + $1,100 − $220 = **$4,269** separately against $4,935 jointly.
-  At $200,000 paid leave stops at **$738** and tax is **$11,859**. A head of household at $15,000 with two children has
+  At $200,000 paid leave stops at **$738** and tax is **$11,859**. The payroll expectation caps each worker at
+  $184,500 before adding their wages. A head of household at $15,000 with two children has
   $346 of tax and $330 of credits; the $6,010 federal EITC gives 4.5% = $270 refundable against a $16 offset:
   **−$254**.
 - **Florida.** A $500,000 single earner and a joint family with a child both owe **$0** state income tax.
 - **Georgia.** $15,000 single is fully deducted. $19,999 leaves $4,999 at 4.99%, $249, less the $5 low-income credit:
   **$244**. $20,000 leaves $5,000 and **$250** with no credit. A joint $60,000 couple with a five-year-old owes $1,248
   less $250, **$998**; with a six-year-old **$1,248**. A 62-year-old with $40,000 excludes $5,000, **$998**, against
-  **$1,248** at 61. A $200,000 owner with $20,000 interest and a $15,000 property bill deducts $30,000 under the
-  $10,000 cap, **$8,483**.
+  **$1,248** at 61.
+  - A head of household on $60,000 with a federally qualifying five-year-old deducts $15,000 and $5,000.
+    The $40,000 balance at 4.99% gives **$1,996** at six months of custody. Seven months and a full year each
+    qualify for $250 and owe **$1,746**. The missing threshold had left the qualifying case incomplete.
+    [Georgia DOR custody guidance][ga-child] · [Signed HB 463][ga-2026]
+  - A $200,000 owner with $20,000 interest and $15,000 property tax deducts $30,000 under the $10,000 SALT cap.
+    The $170,000 balance at 4.99% gives $8,483 before credits. The $300 itemizer credit leaves **$8,183**.
+    [Signed SB 56][ga-itemizer] · [Signed HB 463][ga-2026] · [SALT add-back][ga-salt]
 - **North Carolina.** $12,750 single is fully deducted; $12,762 gives $0.48, **$0**, and $12,763 $0.52, **$1**. A joint
   $40,000 earner with a child deducts $3,000, **$459**; at $40,001 $2,500, **$479**. A head of household deducts $2,500
   at $45,000, **$933**, and $2,000 at $45,001, **$953**. A $100,000 owner with $25,000 interest and $5,000 property
@@ -156,12 +174,15 @@ returning a coverage gap. [Credits][de-credits]
 
 ### Open questions and limits
 
-- Georgia's 2026 amounts rest on the governor's HB 463 release and the ERS notice; a 2026 IT-511 or HB 463's enrolled
-  text would make them primary. The SALT cap and the 2024 low-income table are carry-forward estimates.
+- Signed HB 463 confirms Georgia's 2026 rate and deduction amounts. The SALT cap and the 2024 low-income table are
+  carry-forward estimates.
 - Delaware's paid-leave line assumes a covered employer that withholds the maximum 50% share; the Wilmington share is a
   statewide average; the table limit is carried from the 2025 table.
-- Delaware's §1106(b)(2) age and disability subtraction and Georgia's retirement exclusion for non-wage income stay
-  outside the contract (adults are capped at 64).
+- Delaware's §1106(b)(2) low-income subtraction is unmodeled. Its age provision overlaps the contract. For example,
+  a 62-year-old single adult with $2,400 in wages meets the age, earned-income and AGI limits for the $2,000
+  subtraction. The $3,250 standard deduction already reduces taxable income to zero in that case.
+  [Delaware Code §1106(b)(2)][de-base]
+- Georgia's non-wage retirement income is outside the wage-only contract.
 - Florida's homestead, senior, veteran and responder exemptions and North Carolina's homestead exclusions and circuit
   breaker are stored as unmodelled housing programs. Delaware's and Georgia's dependent-care credits, North Carolina's
   repealed one and the other narrow credits are stored unmodelled, as the collector note lists.
@@ -355,17 +376,19 @@ calculation. [Form 760 instructions, STA][va-resident]
 [collector]: https://github.com/yuorme/tax-visualizer/pull/445
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/e5c15f62c23d13b2a32b29edd7386f59c5392011/docs/verification/2026/us/p4-sa.md
 [p6a-sa]: p6a-sa.md
+[p6c-sa]: p6c-sa.md
 [p8b]: p8b.md
 [sc-1]: p414-south-central.md#independent-household-calculations
 [goldens]: ../../../../tests/us/p414-south-atlantic/golden-batch1.json
 [ga-salt]: ../sources/p414-ga-salt-addback.txt
 [ga-return]: ../sources/p4-sa-ga-return.txt
-[ga-2026]: ../sources/p4-sa-ga-2026.txt
-[ga-deductions]: ../sources/p4-sa-ga-deductions.txt
+[ga-2026]: https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download
+[ga-itemizer]: ../sources/p6c-sa-ga-itemizer-law.txt
 [ga-child]: ../sources/p4-sa-fix-ga-child-credit.txt
 [ga-low]: ../sources/p4-sa-ga-low-table.txt
 [ga-suspension]: ../sources/p4-sa-ga-suspension.txt
 [de-rates]: ../sources/p4-sa-de-law-rates.txt
+[de-base]: ../sources/p4-sa-de-law-base.txt
 [de-examples]: ../sources/p4-sa-de-tax-rates.txt
 [de-credits]: ../sources/p4-sa-fix-de-personal-credit.txt
 [de-leave]: ../sources/p4-sa-de-leave.txt
@@ -374,6 +397,7 @@ calculation. [Form 760 instructions, STA][va-resident]
 [nc-deductions]: ../sources/p4-sa-nc-deductions.txt
 [nc-child]: ../sources/p4-sa-nc-child.txt
 [nc-suspension]: ../sources/p4-sa-nc-suspension.txt
+[sales-defaults]: ../sources/p4-sa-sales-defaults.txt
 [goldens-2]: ../../../../tests/us/p414-south-atlantic/golden-batch2.json
 [md-return]: ../sources/p4-sa-md-return.txt
 [md-allowances]: ../sources/p4-sa-md-allowances.txt
