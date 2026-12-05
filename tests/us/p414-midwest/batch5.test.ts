@@ -181,7 +181,11 @@ function exemptionProbes(data = ohio) {
 
 test("Ohio personal exemptions use Ohio MAGI and the exemption credit uses MAGI less exemptions", () => {
   exemptionProbes();
-  assert.ok(program(ohio.incomeTax.base, "oh-base").evidence.sources.includes(ref.exemptionSource));
+  const evidence = program(ohio.incomeTax.base, "oh-base").evidence;
+  assert.ok(evidence.sources.includes(ref.exemptionSource));
+  assert.ok(evidence.sources.includes("p4-mw-oh-book"));
+  assert.equal(evidence.basis, "published");
+  assert.equal(evidence.estimated, false);
 });
 
 function firstJointTier(data = ohio) {
@@ -313,6 +317,36 @@ test("Ohio deferred senior and retirement credit parameters match section 5747.0
     const award = age >= seniorAge && magiLessExemptions < incomeBelow ? seniorCredit : 0;
     assert.equal(award, expected);
   }
+});
+
+test("Ohio verifies both 2026 district rates used in the shared Schedule A test", () => {
+  const { source, arcadia, athens } = ref.sditDistricts;
+  const extract = fs.readFileSync(path.join(root, "docs/verification/2026/sources", `${source}.txt`), "utf8");
+  const csvRows = extract
+    .split("\n")
+    .filter(line => /^\d{8},/.test(line))
+    .map(line => line.split(","));
+  for (const district of [arcadia, athens]) {
+    const entry = csvRows.find(
+      ([from, through, , id]) => id === district.id && from <= "20260101" && through >= "20261231",
+    );
+    assert.ok(entry, district.id);
+    assert.ok(entry[4].endsWith(`(${district.type})`), district.id);
+    assert.equal(Number(entry[5]), district.rate, district.id);
+  }
+});
+
+test("Ohio's $100 dependent-care worksheet entitlement applies $0 when there is no liability", () => {
+  const { params } = program(ohio.incomeTax.credits, "oh-dependent-care-deferred");
+  const magi = 25000;
+  const state = result({ wages: [magi], dependents: [child(4)] }).income.stateTaxes[0];
+  assert.ok(magi >= pilotAmount(params["full-rate-income-through-exclusive"]));
+  assert.ok(magi < pilotAmount(params["income-through-exclusive"]));
+  assert.equal(params.refundable, false);
+  const entitlement = 400 * pilotAmount(params["middle-income-federal-allowed-rate"]);
+  assert.equal(entitlement, 100);
+  assert.equal(state.taxBeforeCredits, 0);
+  assert.equal(Math.min(entitlement, state.taxBeforeCredits), 0);
 });
 
 test("Ohio preserves the #420 local default gap and verifies both published SD 100 bases", () => {

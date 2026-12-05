@@ -1749,3 +1749,17 @@ p414-oh-return-method:
   vintage: "2026"
   retrievedOn: 2026-12-05
   publicationStatus: draft
+p414-oh-hb96-exemptions:
+  label: Ohio H.B. 96 as enacted, personal exemption indexing freeze
+  publisher: Ohio Legislative Service Commission
+  url: https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-tax-comparison-document-as-enacted-136th-general-assembly.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p414-oh-sdit-rates:
+  label: Ohio Finder 2026 school district income tax rates
+  publisher: Ohio Department of Taxation
+  url: https://thefinder.tax.ohio.gov/api/file-downloads/content?target=SD%2FOHSDRateTable.csv
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final

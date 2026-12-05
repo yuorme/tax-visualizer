@@ -20,12 +20,13 @@ incomeTax:
         evidence: &a1
           sources:
             - p4-mw-oh-exemption-law
-            - p4-mw-oh-draft
-          vintage: "2026"
-          basis: derived
-          estimated: true
-          derivation: 2026 draft resident instructions publish the indexed exemption amounts; enacted law disallows the
-            allowance at MAGI of $500,000 or more. Draft table marked estimated.
+            - p414-oh-hb96-exemptions
+            - p4-mw-oh-book
+          vintage: "2025; 2026"
+          basis: published
+          estimated: false
+          derivation: Enacted H.B. 96 suspends exemption indexing in 2025 and 2026. The final 2025 amounts apply
+            in 2026, with the separate statutory disallowance at MAGI of $500,000 or more.
         params:
           starting-point: federal-adjusted-gross-income
           section125: follows-federal-w2

@@ -1,0 +1,11 @@
+Title: Ohio Finder 2026 school district income tax rates
+URL: https://thefinder.tax.ohio.gov/api/file-downloads/content?target=SD%2FOHSDRateTable.csv
+Fetched: 2026-12-05
+SHA-256 of the original: dea82592d7d8d01f995e55189c386447daeff187229c789df2646a775c60b396
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Rows active in 2026 for the two districts used in the return probes.
+
+20150101,20281231,043521,0502,ATHENS CSD (EARNED INCOME),.0100
+20150101,20291231,047415,3201,ARCADIA LSD (TRADITIONAL),.0100

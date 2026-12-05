@@ -207,7 +207,7 @@
     "baseTax": 332,
     "scheduleCalculation": { "taxable": 100000, "tax": 2366 },
     "publishedMitchellExample": { "taxable": 68050, "tax": 1487 },
-    "exemptionSource": "p4-mw-oh-draft",
+    "exemptionSource": "p414-oh-hb96-exemptions",
     "exemptionTiers": [[40000, 2400], [80000, 2150], [499999, 1900]],
     "jointCreditSource": "p4-mw-oh-joint-credit",
     "jointTiers": [[25000, 0.2], [50000, 0.15], [75000, 0.1], [499999, 0.05]],
@@ -220,6 +220,11 @@
     "seniorAge": 65,
     "retirementAndSeniorMagiLessExemptionsBelow": 100000,
     "sditSource": "p414-oh-sdit-law",
+    "sditDistricts": {
+      "source": "p414-oh-sdit-rates",
+      "arcadia": { "id": "3201", "type": "TRADITIONAL", "rate": 0.01 },
+      "athens": { "id": "0502", "type": "EARNED INCOME", "rate": 0.01 }
+    },
     "sditTraditionalPublishedExample": { "magiLessExemptions": 65000, "residency": 0.3342, "base": 21723 },
     "sditEarnedPublishedExample": {
       "wages": 58000,

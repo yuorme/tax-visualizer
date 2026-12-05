@@ -994,12 +994,13 @@ and reviewed hashes. Its packets reproduce the ACS housing, FHWA driving and IRS
   The existing table and worksheet program gives $0 at $26,050, $332 at $26,051 and $338 on $337.50 at $26,250.
   The published $68,050 example gives $1,487. At $100,000, $2,365.625 rounds to $2,366, and the 2.75% rate
   continues above that point. [Rate law][oh-rate] · [2026 draft][oh-return] · [Final 2025 instructions][oh-book]
-- The indexed draft exemption is $2,400 through $40,000 MAGI, $2,150 through $80,000 and $1,900 below the
-  enacted $500,000 cutoff. The draft amounts remain estimated pending the final booklet. Three exemptions
-  drop from $7,200 to $6,450 to $5,700 to zero. At $41,000 of wages, $4,075 of medical expense less the
+- Enacted H.B. 96 suspends exemption indexing in 2025 and 2026. The final 2025 amounts therefore apply in 2026,
+  at $2,400 through $40,000 MAGI, $2,150 through $80,000 and $1,900 below the separate $500,000 cutoff.
+  Three exemptions drop from $7,200 to $6,450 to $5,700 to zero. At $41,000 of wages, $4,075 of medical expense less the
   $3,075 floor leaves $40,000 of Ohio MAGI and a $2,400 exemption. The $20-per-exemption credit ends at
   $30,000 of MAGI less exemptions. Single wages of $32,399 and $32,400 give credits of $20 and $0.
-  [Exemption law][oh-exemption-law] · [Exemption table][oh-draft] · [Exemption credit law][oh-exemption-credit]
+  [H.B. 96 as enacted][oh-exemption-freeze] · [Final 2025 table][oh-book] · [Exemption law][oh-exemption-law] ·
+  [Exemption credit law][oh-exemption-credit]
 - Joint filers need $500 of qualifying income each, and the credit stops at $500,000 MAGI. Rates of 20%,
   15%, 10% and 5% apply to remaining liability, with tiers at $25,000, $50,000 and $75,000 of MAGI less
   exemptions and a $650 cap. At $33,000 wages, $391 of tax less two $20 exemption credits leaves $351.
@@ -1022,8 +1023,8 @@ and reviewed hashes. Its packets reproduce the ACS housing, FHWA driving and IRS
 ### Local income, sales and gasoline
 
 The collector leaves both municipal and school-district income defaults missing under [#420][oh-local-issue].
-The P8b goldens enter two explicit zero local payments. The positive-payment probes use illustrative rates
-and enter the rounded return amounts as equivalent percentages of gross wages.
+The P8b goldens enter two explicit zero local payments. The batch probes enter whole-dollar payments as
+equivalent percentages of gross wages. The shared test also probes an actual district rate directly.
 
 - SD 100 lines 23–29 use resident-period Ohio MAGI less exemptions for the traditional base. The published
   example gives $65,000 × 0.3342 = $21,723. Lines 30–39 use resident-period compensation and net self-employment
@@ -1038,7 +1039,19 @@ and enter the rounded return amounts as equivalent percentages of gross wages.
   bill and mortgage interest of $18,209 or $18,190 respectively, federal taxable income is $75,000 and tax
   is $11,218. Another dollar of interest gives $74,999 and $11,207. Using the unrounded $2,313.4575 state tax
   also drops the upper case to that lower federal row. [Ohio return precision][oh-return] · [Batch probes][oh-tests]
-  The shared test uses a $981 traditional SDIT payment while the #420 default is missing.
+- The shared row-edge test calculates Arcadia LSD's filed traditional payment as 1% × ($100,000 − $1,900) =
+  $981. It reads the exemption from the Ohio column and checks the payment separately from the rate entered
+  in the override. A $1,000 payment fails the Schedule A assertion. [District rates][oh-district-rates] ·
+  [Shared row-edge test][oh-shared-edge]
+- The Athens CSD owner has $100,003 of wages, zero municipal tax, a $2,000 property bill and $19,690 of
+  mortgage interest. With no other income or adjustments, the district's 1% earned-income rate applies to
+  all $100,003, giving $1,000.03 and a filed payment of $1,000. Add the filed $2,313 state tax to get
+  $3,313 on Schedule A line 5a, $75,000 of federal taxable income and $11,218 of federal tax. The direct
+  rate override passes $3,313.03, giving $74,999.97 taxable and $11,207 of federal tax. The override
+  multiplies gross wages by the entered rate and passes the result to Schedule A without any return
+  precision parameter. Ohio data cannot change the handling of this user-entered rate.
+  [District rates][oh-district-rates] · [SD 100][oh-return] · [Shared row-edge test][oh-shared-edge] ·
+  [Gross-rate calculation][oh-local-calculation] · [Engine follow-up #633][oh-engine-issue]
 - The statutory state sales rate is 5.75%. Hamilton County's October worksheet lists 7.80% combined, an
   additional 2.05 percentage points. January's population-weighted local rate is 1.54%, giving a 7.29% Basic
   estimate held constant across quarter-specific rate changes. The 2025 IRS spending cells and their 5.75%
@@ -1093,22 +1106,30 @@ earnings floor, cap, MAGI cutoff, four joint rates, EITC share, weighted sales a
   exemption facts. The two 1% owner examples differ by $19, and the $50 SDIT senior credit requires age
   and district eligibility. Using the two illustrative earned and municipal percentages directly produces
   $1,000.03 and $1,500.045 and would move the upper example $0.075 below the federal table edge.
-  [Local data issue][oh-local-issue] · [SDIT statute][oh-sdit] · [Draft SD 100][oh-return]
+  [Local data issue #420][oh-local-issue] · [Engine follow-up #633][oh-engine-issue] ·
+  [SDIT statute][oh-sdit] · [Draft SD 100][oh-return]
 - **State exemptions and health premiums.** The engine counts each filer and has no fact for a filer claimable
-  by someone else. At $41,000 wages the ordinary exemption gives $684 of tax, and withdrawing it gives $743.
+  by someone else. A claimable filer loses their personal exemption and the associated $20 credit
+  where the exemption credit would otherwise apply. At $41,000 wages the ordinary exemption gives
+  $684 of tax, and withdrawing it gives $743.
   The medical worksheet deducts qualifying lines 1 and 2 premiums outside the 7.5% floor. At the same wages,
   $1,000 of qualifying line 1 premiums gives $40,000 Ohio AGI and $650 tax. The engine instead puts all after-tax
   premiums under the floor and gives $684. Handling both cases needs an exemption eligibility fact and a way to
-  distinguish the worksheet's premium categories. [Exemption law][oh-exemption-law] · [Draft worksheet][oh-return]
+  distinguish the worksheet's premium categories. [Exemption law][oh-exemption-law] ·
+  [Exemption credit law][oh-exemption-credit] · [Draft worksheet][oh-return] · [Engine follow-up #633][oh-engine-issue]
 - **State senior and retirement.** A 65-year-old with $99,999 MAGI less exemptions and $8,001 of qualifying
-  retirement income has $50 and $200 of entitlements before other limits. The registry skips both deferred
-  entries. The retirement credits need qualifying distribution and prior-election facts. Ohio's joint credit
-  can also count qualifying retirement income toward the $500 threshold, which the engine checks using wages.
-  [Retirement statute][oh-retirement] · [Joint credit statute][oh-joint] · [Deferred credit handling][oh-deferred]
+  retirement income has $50 and $200 of entitlements before other limits. The contract caps adult ages at 64
+  and the registry skips both deferred entries. The retirement credits need qualifying distribution and
+  prior-election facts. Ohio's joint credit can also count qualifying retirement income toward the $500
+  threshold, which the engine checks using wages.
+  [Retirement statute][oh-retirement] · [Joint credit statute][oh-joint] · [Deferred credit handling][oh-deferred] ·
+  [Engine follow-up #633][oh-engine-issue]
 - **Other deferred credits.** The training, home education, scholarship and nonchartered tuition credits
   require separate household facts and registered formulas. The care credit likewise needs Form 2441.
-  At $25,000 MAGI and $400 of allowed Form 2441 credit, Ohio gives $100. [Draft credit instructions][oh-credits] ·
-  [Draft worksheets][oh-credit-tables] · [Deferred credit handling][oh-deferred]
+  At $25,000 MAGI and $400 of allowed Form 2441 credit, the worksheet entitlement is $100. A wage filer at that
+  income has $0 of Ohio tax before credits, so $0 applies. [Draft credit instructions][oh-credits] ·
+  [Draft worksheets][oh-credit-tables] · [Deferred credit handling][oh-deferred] ·
+  [Engine follow-up #633][oh-engine-issue]
 
 [oh-imports]: ../../../../tests/us/p414-midwest/imports-batch5.json
 [oh-tests]: ../../../../tests/us/p414-midwest/batch5.test.ts
@@ -1116,7 +1137,7 @@ earnings floor, cap, MAGI cutoff, four joint rates, EITC share, weighted sales a
 [oh-rate]: ../sources/p4-mw-oh-law.txt
 [oh-return]: ../sources/p414-oh-return-method.txt
 [oh-book]: ../sources/p4-mw-oh-book.txt
-[oh-draft]: ../sources/p4-mw-oh-draft.txt
+[oh-exemption-freeze]: ../sources/p414-oh-hb96-exemptions.txt
 [oh-exemption-law]: ../sources/p4-mw-oh-exemption-law.txt
 [oh-exemption-credit]: ../sources/p4-mw-oh-credit-law.txt
 [oh-joint]: ../sources/p4-mw-oh-joint-credit.txt
@@ -1125,9 +1146,13 @@ earnings floor, cap, MAGI cutoff, four joint rates, EITC share, weighted sales a
 [oh-credits]: ../sources/p4-mw-r1-oh-credits.txt
 [oh-credit-tables]: ../sources/p4-mw-r1-oh-credit-tables.txt
 [oh-sdit]: ../sources/p414-oh-sdit-law.txt
+[oh-district-rates]: ../sources/p414-oh-sdit-rates.txt
 [oh-sales]: ../sources/p4-mw-oh-sales.txt
 [oh-sales-weighted]: ../sources/p4-mw-sales-2026.txt
 [oh-gas]: ../sources/p4-mw-oh-gas-holiday.txt
 [oh-housing]: ../../../../tests/us/p4-mw/inputs/OH-housing.json
 [oh-local-issue]: https://github.com/yuorme/tax-visualizer/issues/420
+[oh-engine-issue]: https://github.com/yuorme/tax-visualizer/issues/633
 [oh-deferred]: ../../../../src/us/engine/state/credits/shared.ts
+[oh-local-calculation]: ../../../../src/us/engine/defaults/taxes.ts#L121-L137
+[oh-shared-edge]: ../../../../tests/us/salt-row-edge.test.ts
