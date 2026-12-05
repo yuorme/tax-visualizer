@@ -62,11 +62,8 @@ export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
   const { input, program, options } = context;
   const itemized = input.elections.state === "itemized" ? federalItemized(context) : undefined;
   if (options.filing === "separate-on-one-return") {
-    if (input.filingUnit.filingStatus !== "married-filing-jointly" || input.filingUnit.dependents.length) {
-      throw new CoverageError(
-        "filing",
-        "Delaware combined-separate currently covers childless federal joint households",
-      );
+    if (input.filingUnit.filingStatus !== "married-filing-jointly") {
+      throw new CoverageError("filing", "Delaware combined-separate requires a federal joint household");
     }
     const incomes = input.filingUnit.adults.map(adult =>
       Math.round(input.workers.find(w => w.workerId === adult.id)?.federalIncomeWages ?? 0),
@@ -142,18 +139,30 @@ export const delawareRule: StateBaseRuleWithCandidates = {
   calculate: delaware,
   candidates(context) {
     const joint = { filing: "federal-unit" as const, bases: delaware(context) };
-    if (
-      context.input.filingUnit.filingStatus !== "married-filing-jointly" ||
-      context.input.filingUnit.dependents.length
-    )
-      return [joint];
-    return [
-      joint,
-      {
-        filing: "separate-on-one-return",
-        bases: delaware({ ...context, options: { ...context.options, filing: "separate-on-one-return" } }),
+    if (context.input.filingUnit.filingStatus !== "married-filing-jointly") return [joint];
+    const filing = "separate-on-one-return" as const;
+    const bases = delaware({ ...context, options: { ...context.options, filing } });
+    const count = dependentExemptions(context.input, 1);
+    if (!count) return [joint, { filing, bases }];
+    // PIT-RES line 27a allows any split in whole exemptions. Preserve each choice across both SALT passes.
+    return {
+      *[Symbol.iterator]() {
+        yield joint;
+        for (let first = count; first >= 0; first--) {
+          yield {
+            filing,
+            bases: bases.map((base, i) => {
+              const dependentCount = i === 0 ? first : count - first;
+              return {
+                ...base,
+                unitId: `${base.unitId}:dependents-${dependentCount}`,
+                returnLines: { ...base.returnLines, dependentCount },
+              };
+            }),
+          };
+        }
       },
-    ];
+    };
   },
 };
 
