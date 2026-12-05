@@ -1,0 +1,108 @@
+{
+  "commit": "efff0289f6e0ef995427ae7349f2783f4ba0cbca",
+  "jurisdictions": ["OH"],
+  "files": [
+    {
+      "path": "data/us/2026/midwest/OH.yaml",
+      "sha256": "ce6d6d3f478e1f2353755d3129d59a414b9b46233c2758e17c7bd63003494e07",
+      "productionSha256": "6e210efe14605acf0ecea16e6d7c330bdb668b0ca0def683e52ba433e9eff5a0",
+      "change": "Production review: Use the existing whole-dollar table and worksheet schedule, update the evidence for exemption indexing, medical, enacted retirement and published gasoline rates, and clarify claimant and deferred credit eligibility."
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",
+      "sha256": "6c7b2480d62a50c6c08ec2235ee2265e7ac53d0a9a53eee16e691c2cb3efdb43"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-drivers-2024.txt",
+      "sha256": "0d838308bebe5ed2ac2560a22152e13c651aeaef6cf3651f3a3396d264372150"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-vm2-2024.txt",
+      "sha256": "f7f4aa5f63bf3c271c6831176d1d54d61304598c1e778bb4478c2a001d4587bc"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-vm4-2024.txt",
+      "sha256": "067713113859bb3b7d7f93d1ac0d6b93c4bd707fbbedebdb048eb4a979d0608c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-irs-2025.txt",
+      "sha256": "183dbdf74d6a45064e2bc3c761fc997903877d2b2ac92dc36e228c586bca3bd7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-leave-inventory.txt",
+      "sha256": "fecbcbc280c855b944b29e40ce0d14b4cfb455284930cf888cd845534e20c26d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-oh-book.txt",
+      "sha256": "2a5288b4bd3516a1c942d3404f4dc7a2bd9c2742c0da514dacc21d0e550d5949"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-oh-credit-law.txt",
+      "sha256": "a920975bc8c261ba7879ba85b28b56035e8076ff0cb5d7c5a18eed5eb458fc72"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-oh-draft.txt",
+      "sha256": "5b051cdd36c8f905cd9ac6e1e9bc127afa11bbe805ccd20c6dca4792c9c09f7f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-oh-eitc.txt",
+      "sha256": "741500c91c987eec3b902bafc6d6841a18a3ede87c433464dabc3a5622f93c5c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-oh-exemption-law.txt",
+      "sha256": "0264bf890bd4d1a852cce5b3466a683c32234d38e078fb7748fa2017c084dd2a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-oh-gas-holiday.txt",
+      "sha256": "7412233603582b4b0c6c24a9b2b3029e688d1e49e9d0d964cc6c137c5dd3c33c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-oh-gas-release.txt",
+      "sha256": "11b5fe9b8a7fbca0e3bc75729478c42d743b9aff0d4a06d68f76a8385e79c3d6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-oh-joint-credit.txt",
+      "sha256": "cf2f142d1ca77f81199b341c499ef4fb879d54323faa7097dba4ef52f9e7c144"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-oh-law.txt",
+      "sha256": "62ba0268498c6dc7220c05248d4aef8e974d3311ebc608f093ec006a6477690c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-oh-sales.txt",
+      "sha256": "774d3473d375727487b26d163480d7980f30541c77753e190e5a5154ee45971b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-oh-credit-tables.txt",
+      "sha256": "dd777faf583c98e1ad5198827c7492034aac17a17c30dc689f464c6f7840e671"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-oh-credits.txt",
+      "sha256": "dd3e527ef0be9b511e2ac12678ed4f8ff1febee8261982355ada7667f2ae89c0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-sales-2026.txt",
+      "sha256": "5565b8033abebd8cd56fd79ac53e33d0f82d984bee0096d669b18ba1586363d4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ui-2026.txt",
+      "sha256": "cfafad4d9162967f5c00e6b1e1301f5ff8ee409854424106778c8f56f18e9af8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ui-financing.txt",
+      "sha256": "e6855a15d1b4c131255dc7c4f2212e65841b6af24206afeb62c7d50a043ebebd"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/OH-driving.json",
+      "sha256": "5fabbfc1147fed09d7a01939e107cd68a4bce0b81f88184c131160eeefbc058f"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/OH-housing.json",
+      "sha256": "f61861c4cd144459d7027bc63ad8f27feab1311948960967245d30724ad770d8"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/OH-irs-spending.json",
+      "sha256": "c89e62087a2e3d11afb0be9b0b6529bd45854c273c2c666508977c53a75994ce"
+    }
+  ]
+}

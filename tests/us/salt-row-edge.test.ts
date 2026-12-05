@@ -179,7 +179,11 @@ assert.ok(year.jurisdictions.length > 0, "No production jurisdictions loaded");
 for (const column of year.jurisdictions) {
   test(`${column.jurisdiction} resident payment reaches Schedule A at the federal table edge`, () => {
     // PA's local default is pending #421. Supply zero local payments to isolate state return rounding.
-    const owner = column.jurisdiction === "US-PA" ? { ...singleOwner, countyPercent: 0 } : singleOwner;
+    let owner = column.jurisdiction === "US-PA" ? { ...singleOwner, countyPercent: 0 } : singleOwner;
+    if (column.jurisdiction === "US-OH" && column.localIncome.status === "missing") {
+      // #420 owns the district default. A 1% traditional SDIT on $98,100 is a $981 filed payment.
+      owner = { ...singleOwner, wages: [100000], countyPercent: 0.981 };
+    }
     const gap = paymentGaps[column.jurisdiction];
     for (const [side, result] of straddle(column, owner, edge).entries()) {
       assertReturn(result, owner, side === 0 ? lowerTax : upperTax, gap?.payment[side], gap?.federalTax[side]);

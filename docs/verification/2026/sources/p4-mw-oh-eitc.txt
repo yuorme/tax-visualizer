@@ -1,0 +1,39 @@
+Title: Section 5747.71 | Earned income tax credit.
+URL: https://codes.ohio.gov/ohio-revised-code/section-5747.71
+Fetched: 2026-12-02
+SHA-256 of the original: 27ec3293109345b3f72d7845bce447e2cebcb66609f5e343978cd14ece9ee9d9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+The Legislative Service Commission staff updates the Revised Code on an ongoing basis, as it completes its act review of enacted legislation. Updates may be slower during some times of the year, depending on the volume of enacted legislation.
+
+# Section 5747.71 | Earned income tax credit.
+
+Ohio Revised Code
+/
+Title 57 Taxation
+/
+Chapter 5747 Income Tax
+[image: Previous]
+[image: Next]
+
+Effective:
+July 3, 2019
+Latest Legislation:
+House Bill 62 - 133rd General Assembly
+PDF:
+Download Authenticated PDF
+
+There is hereby allowed a nonrefundable credit against a taxpayer's aggregate tax liability under section 5747.02 of the Revised Code for a taxpayer who is an "eligible individual" as defined in section 32 of the Internal Revenue Code. The credit shall equal thirty per cent of the federal credit allowed for the taxable year. The credit shall not exceed the aggregate amount of tax otherwise due under section 5747.02 of the Revised Code after deducting any other nonrefundable credits that precede the credit allowed under this section in the order prescribed by section 5747.98 of the Revised Code.
+
+The credit shall be claimed in the order prescribed by section 5747.98 of the Revised Code.
+
+## Available Versions of this Section
+
+- September 15, 2014 – House Bill 483 - 130th General Assembly [ View September 15, 2014 Version ]
+- September 29, 2015 – House Bill 64 - 131st General Assembly [ View September 29, 2015 Version ]
+- February 15, 2016 – Senate Bill 208 - 131st General Assembly [ View February 15, 2016 Version ]
+- July 3, 2019 – Amended by House Bill 62 - 133rd General Assembly [ View July 3, 2019 Version ]
+
+[image: Previous]
+[image: Next]
