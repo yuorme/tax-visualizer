@@ -142,7 +142,7 @@ test("Montana includes the state EITC in Schedule 2EC income for the expense add
   assert.equal(best.stateTaxes[0].returnLines["credit:mt-earned-income-credit:applied"], 434);
   assert.equal(best.stateTaxes[0].returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 0);
   assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 0);
-  near(bar.tax.netYearlyTax, 2462.67, "yearly tax");
+  near(bar.tax.netYearlyTax, 2463, "yearly tax");
 });
 
 test("Montana retains fractional cents below the Schedule 2EC half-dollar boundary", () => {
@@ -155,19 +155,19 @@ test("Montana retains fractional cents below the Schedule 2EC half-dollar bounda
 test("Montana preliminary Schedule A uses the bill after PTAP", () => {
   const bar = owner("MT", 28000, 300000, 13190, 3800);
   const best = complete(bar.incomeTax);
-  near(best.estimatedStateLocalIncomeTaxPaid.value, 571.52, "Schedule A line 5a");
+  near(best.estimatedStateLocalIncomeTaxPaid.value, 572, "Schedule A line 5a");
   assert.equal(best.stateReturn.bases[0].returnLines.stateIncomeTaxAddback, 312);
-  near(bar.tax.netYearlyTax, 6509.3, "yearly tax");
+  near(bar.tax.netYearlyTax, 6509, "yearly tax");
 });
 
 test("Montana preliminary credits calculate PTAP and 2EC from the original bill", () => {
   const bar = owner("MT", 28000, 300000, 15000, 1500, { age: 64 });
   const best = complete(bar.incomeTax);
-  near(best.estimatedStateLocalIncomeTaxPaid.value, 283.3, "payment after the $276 credit");
+  near(best.estimatedStateLocalIncomeTaxPaid.value, 283, "payment after the $276 credit");
   assert.equal(best.elections.federal, "standard");
   assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 0);
   assert.equal(best.stateTaxes[0].returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 276);
-  near(bar.tax.netYearlyTax, 4664.352631578948, "yearly tax");
+  near(bar.tax.netYearlyTax, 4664.052631578948, "yearly tax");
 });
 
 test("New York IT-196 line 6 subtracts IT-214 and federal Schedule A keeps the full bill", () => {

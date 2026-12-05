@@ -67,6 +67,33 @@ $95,000 of federal wages and claim the $32,200 joint standard deduction.
   $2,915 and yearly tax moves $16,297.90 → **$16,298.40**. The owner's line 8 already equals $4,450.
   [TC-40][ut-form]
 
+## Earlier property-relief and credit regressions
+
+Eight Montana owner scenarios from #549 and one New Mexico renter from #554 also used the original
+unrounded schedule or exact-income formula. Shared goldens cover both ways of entering a property bill.
+
+- **Montana gross and net bills.** The $28,000 earner pays $2,650 net property tax and $15,000 interest.
+  Form 2 gives $10,350 × 4.7% = $486.45 → $486. SALT is $3,136.45 → $3,136 and federal taxable income is
+  $9,863.55 → $9,864. Adding $988 federal tax and $2,142 FICA gives $6,266.45 → **$6,266** yearly.
+  [Property relief calculation][property]
+- **Montana half-dollar property expense.** Two gross bills and a net entry give the same $773.50 bill,
+  $774 Schedule I expense addback and $1 Schedule 2EC credit. The preliminary $12,061 × 4.7% rounds to $567,
+  leaving a $566 payment. The combined $1,339.50 SALT rounds to $1,340 on Worksheet B. Subtracting $774
+  leaves $566 to add back. The final base moves $12,060 → $12,061 ($10,721 + $566 + $774).
+  Yearly tax is $1,073 federal + $566 state + $2,146.59 FICA + $773.50 property, or $4,558.91 → **$4,559.09**.
+  [PTAP, Worksheet B and Schedule 2EC][property]
+- **Montana credit and preliminary-payment probes.** The $38,000 head of household's $8,610 × 4.7% rounds
+  from $404.67 to $405 before the $434 state EITC. The $0 preliminary payment holds and yearly tax moves
+  $2,462.67 → **$2,463**. At $28,000 wages and $13,190 interest, preliminary tax on $12,160 moves
+  $571.52 → $572. The $312 deduction addback gives $11,900 of final taxable income, or $559.30 → $559
+  of tax and $6,509.30 → **$6,509** yearly. The age-64 standard filer with the $1,500 gross property bill
+  also owes $559 before credits. The $276 credit leaves $283.30 → $283, bringing yearly tax from $4,664.35
+  to **$4,664.05**. [Property relief and EITC calculations][property]
+- **New Mexico student household.** The $20,000 earner has $1,400 taxable after the $16,100 deduction and
+  $2,500 exemption. The single row over $1,300 through $1,400 gives $20, previously $21. Federal net
+  tax of −$4,034, state credits of $1,107 and $94, $1,530 FICA and $9 payroll yield −$3,675 → **−$3,676**.
+  [PIT-TRT p. T-1][nm-table] · [Credit calculations](p554.md)
+
 ## Boundary and mutation checks
 
 The schedule probes cover Montana's filing-status thresholds and a half-dollar at $47,500, Utah's exact
@@ -85,3 +112,4 @@ band width to one dollar. Each breaks the Schedule A line 5a assertion.
 [ut-law]: ../sources/p4-w-ut-rate-law.txt
 [fed-rate]: ../sources/p4-fed-irs-inflation.txt
 [fed-table]: ../sources/p4-fed-irs-draft-tables.txt
+[property]: p549.md

@@ -6,12 +6,12 @@
     "bill": 3800,
     "relief": 1150,
     "netBill": 2650,
-    "incomeTaxPaid": 486.45,
-    "allowedSalt": 3136.45,
-    "federalTaxable": 9863.55,
+    "incomeTaxPaid": 486,
+    "allowedSalt": 3136,
+    "federalTaxable": 9864,
     "federalTax": 988,
     "stateTaxable": 10350,
-    "yearlyTax": 6266.45
+    "yearlyTax": 6266
   },
   "MT2EC": {
     "wages": 28060,
@@ -20,8 +20,8 @@
     "netBill": 773.5,
     "addback": 774,
     "credit": 1,
-    "stateTaxable": 12060,
-    "yearlyTax": 4558.91,
+    "stateTaxable": 12061,
+    "yearlyTax": 4559.09,
     "grossEntries": [
       { "homeValue": 132040, "bill": 1109.42, "relief": 335.92 },
       { "homeValue": 112170, "bill": 1107.6, "relief": 334.1 }
