@@ -129,11 +129,19 @@ function mississippiAmounts(context: BaseRuleContext) {
     );
   }
   // Pub. 501 allows a federal head to maintain a dependent parent's separate home.
-  // "other" includes parents, so that election need not establish upkeep of the shared home.
+  // "other" includes parents and nephews. Use age and qualifying-child facts to rule out a parent.
   if (
     federalStatus === "head-of-household" &&
     residentDependent &&
-    dependents.some(d => d.relationship === "other" && d.otherDependentCreditEligible && d.monthsInHome < 12)
+    dependents.some(
+      d =>
+        d.relationship === "other" &&
+        d.monthsInHome < 12 &&
+        d.otherDependentCreditEligible &&
+        d.age > input.filingUnit.adults[0].age &&
+        !d.eitcQualifyingChild &&
+        !d.childTaxCreditQualifyingChild,
+    )
   ) {
     throw new CoverageError(
       "filingUnit.headOfFamilyMaintenance",

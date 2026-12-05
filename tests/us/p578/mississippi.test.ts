@@ -4,6 +4,7 @@ import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/
 import { complete, data, inputFor } from "../p6a-sc/helpers.ts";
 import { child, complete as completeHousehold, household, incomplete, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
+import nephewGolden from "./nephew.json" with { type: "json" };
 
 function federalHead(parentMonthsInHome: number, ...childSupport: (boolean | undefined)[]) {
   return inputFor({
@@ -66,7 +67,8 @@ function siblingHousehold(parentMonths: number, siblingMonths: number) {
   });
 }
 
-test("Mississippi needs shared-home upkeep when a federal head can qualify through a separately housed parent", () => {
+// The missing upkeep input is tracked at https://github.com/yuorme/tax-visualizer/issues/648.
+test("Mississippi needs shared-home upkeep for the separately housed parent case (#648)", () => {
   for (const months of [0, 11]) {
     const gaps = incomplete(siblingHousehold(months, 12), year);
     assert.deepEqual(
@@ -75,6 +77,27 @@ test("Mississippi needs shared-home upkeep when a federal head can qualify throu
     );
   }
 });
+
+for (const [description, nephew] of [
+  ["a 17-year-old EITC qualifying nephew", child(17)],
+  ["a younger adult nephew", child(30)],
+  ["an older EITC qualifying nephew", child(45, { permanentlyDisabled: true, eitcQualifyingChild: true })],
+] as const) {
+  test(`Mississippi gives Head of Family for a full-year dependent sibling and ${description}`, () => {
+    const ms = completeHousehold(
+      household("US-MS", {
+        wages: [50000],
+        status: "head-of-household",
+        dependents: [child(35, { relationship: "sibling" }), { ...nephew, relationship: "other", monthsInHome: 7 }],
+      }),
+    );
+    const [{ filingStatus, deduction, exemptions, taxableIncome }] = ms.income.stateReturn.bases;
+    assert.deepEqual(
+      { filingStatus, deduction, exemptions, taxableIncome, stateTax: ms.tax("state-income") },
+      nephewGolden,
+    );
+  });
+}
 
 test("Mississippi resolves both filing statuses when residence settles shared-home eligibility", () => {
   for (const [parentMonths, siblingMonths, status, taxable, tax] of [
