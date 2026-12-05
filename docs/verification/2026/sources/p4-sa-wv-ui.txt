@@ -1,0 +1,40 @@
+Title: Businesses
+URL: https://workforcewv.org/employers/
+Fetched: 2026-12-02
+SHA-256 of the original: c359f8b287d87afdbc54dfc93f409359c20e591ef6591da02c1eb2ed65ad1aff
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Home | Businesses
+
+[image: An illustrated graphic of a human figure in business attire]
+
+# Businesses
+
+WorkForce West Virginia serves as a trusted partner for businesses seeking effective workforce solutions. Recognizing the pivotal role of skilled employees in driving business success, WorkForce West Virginia offers a range of tailored services to address the diverse needs of companies statewide. Businesses collaborating with WorkForce West Virginia gain access to a comprehensive array of resources and support. From recruitment assistance to workforce training programs, WorkForce West Virginia is committed to facilitating the seamless acquisition, development, and retention of top talent.
+
+## Employer Services Hub
+
+#### Hire an Employee
+
+Find the right employees with services that simplify and streamline the hiring process for your business.
+
+#### Businesses: Specialized Services
+
+Unlock your business potential with tailored services that support workforce development across the state.
+
+#### Businesses: Workforce Development
+
+Drive growth and innovation in your business with programs such as apprenticeships and on-the-job training.
+
+#### Unemployment Tax Information
+
+Get guidance and resources to navigate UI tax requirements and manage your financial obligations effectively.
+
+[image: An illustrated graphic of two smiling business professionals against a cityscape background. The “raising hands” emoji is shown in the center of the illustration.]
+
+## Layoffs and Downsizing
+
+Navigating a layoff or downsizing? Find support and guidance to navigate this transition and reclaim your career.
+
+Learn More

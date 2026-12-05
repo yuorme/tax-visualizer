@@ -1,0 +1,55 @@
+Title: Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session
+URL: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 55c38bf15260bd5c86fbe4e8ebabaf57c84d91e31c6c54bd980de73fe63bc5c0
+Publication date modified: 2025-12-22
+PDF pages: 3 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 5 ---
+
+Maryland Tax Alert I Changes to Standardized and Itemized Deductions and to State and Local Income Tax Rate
+from 2025 Legislative Session 3
+D. Impact on withholding on sale of real property by nonresidents
+When a nonresident individual or entity transfers Maryland real property, unless exempt, the
+person responsible for closing must withhold tax at a rate of:
+• 8.75 percent for nonresident individuals or fiduciaries, and
+• 8.25 percent for nonresident entities.
+See Tax-General Article, § 10-912.
+E. Impact on gambling withholding
+Maryland withholding rate on gambling winnings is:
+• 9.5 percent for residents, and
+• 8.75 percent for nonresidents.
+See Tax-General Article, § 10-908.
+IV. Changes to standard and itemized deductions
+A. Standard deduction
+At the State level, the Act increases the standard deduction, eliminates the income-based
+phase-in, and indexes future increases to cost-of-living adjustments. For the tax year beginning
+after December 31, 2024, the standard deduction amounts are:
+• $3,350 for Single, Married Filing Separately, or Dependent filers, and
+• $6,700 for Married Filing Jointly, Head of Household or Qualifying Surviving
+Spouse filers.
+B. Itemized deduction phase-out
+Beginning in tax year 2025, taxpayers with FAGI in excess of $200,000 (or $100,000 if married
+filing separately) must reduce the amount of their otherwise allowable itemized deductions by
+an amount equal to 7.5 percent of FAGI in excess of $200,000 ($100,000 if married filing
+separately).
+In practical terms, when a taxpayer’s FAGI is above the threshold for triggering the itemized
+deduction phase out, the “breakeven” point is the amount of itemized deductions at which the
+phase-out reduction pushes the net itemized amount to or below the standard deduction.
+The following charts show how Maryland itemized deductions would be reduced for
+taxpayers at various FAGI thresholds along with the corresponding breakeven point for each
+filing status.
+FAGI
+Reduction
+Married Filing
+Separately
+“Breakeven”
+Amount
+Married Filing
+Separately
+$100,000 $0 N/A
+$200,000 $7,500 $10,850
+$250,000 $11,250 $14,600
+$275,000 $13,125 $16,475

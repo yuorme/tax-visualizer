@@ -1,0 +1,30 @@
+Title: West Virginia Code
+URL: https://code.wvlegislature.gov/11-21-26/
+Fetched: 2026-12-02
+SHA-256 of the original: 6092b4283bcb119cf1754a1bcd943b1b9e0f068643cc99322cd7ad4f1ce815e9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+### CHAPTER 11. TAXATION.
+
+Article 20
+All Articles
+Article 21A
+ARTICLE 21. PERSONAL INCOME TAX.
+
+#### §11-21-26 – Child and dependent care credit.
+
+For tax years beginning on and after January 1, 2024, a person who is allowed a federal tax credit for child and dependent care pursuant to 26 U.S.C. § 21 is also allowed a nonrefundable credit against the tax imposed by §11-21-1 et seq of this code. The amount of the credit allowed to the person claiming the credit under this section is 50 percent of the federal child and dependent care tax credit allowed to the person under the provisions of 26 U.S.C. § 21. This section shall have retrospective effect to apply to taxable years beginning on and after January 1, 2024.
+
+Previous§11-21-25. Nonrefundable credit for matching contribution to employee’s Jumpstart Savings Account.
+§11-21-26 – Child and dependent care credit.
+Next§11-21-27. Reserved for future use.
+
+### Loading Articles
+
+0.09832501411438
+
+## Bill History For §11-21-26
+
+2024 Second Special Session
+SB2026
