@@ -1,0 +1,52 @@
+Title: Education Tax Rate Calculations | Frequently Asked Questions
+URL: https://tax.vermont.gov/property/education-property-tax-rates/faqs
+Fetched: 2026-12-05
+SHA-256 of the original: e61554cf0f87932b2734a0faeb59ee5c74ec49f897ea9015c82f718bcdc8a10e
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Individuals
+- Businesses
+- Property
+
+- Forms & Instructions
+- How to File
+- Assessment
+- Property Tax Bill Overview
+- Property Tax Exemptions
+- Homestead Declaration
+- Property Tax Credit
+- Landlord Certificates
+- Property Transfer Tax
+- Land Gains Tax
+- Commissioner's Certificate
+- Real Estate Withholding
+- Utility Valuation
+- Communications Property Valuation
+- Uniform Capacity Tax and Solar Plants
+- Act 250 Disclosure Statement
+- Land Use Change Tax
+- Current Use
+- Nonprofit Organizations
+- Education Tax Rate Forecast
+
+- Education Tax Rate FAQs
+
+- Tax Professionals
+- Municipal Officials
+- Forms and Publications
+- Tax Law and Guidance
+- Data and Statistics
+- Help
+
+myVTax Upgrade December 2026
+
+myVTax will be unavailable Dec. 9, 2026, at 3 p.m. through Dec. 14, 2026, at 7:45 a.m. for a Scheduled Upgrade
+
+The Vermont Department of Taxes is upgrading myVTax, Vermont’s secure, online taxpayer portal. The upgrade includes security enhancements and a more streamlined user experience for taxpayers. Learn more: myVTax Upgrade December 2026.
+
+# Education Tax Rate Calculations | Frequently Asked Questions
+
+
+Income eligible households in this town will receive a credit on their FY28 bill (2027-2028 property tax year) for the amount that their education property taxes in FY27 exceeded 2.31% percent of their 2026 household income (with certain limitations). This credit will show up on the “education taxes” portion of the FY28 bill with the label “education state payment.”

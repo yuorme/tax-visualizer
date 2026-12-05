@@ -7,7 +7,7 @@ import type { StateBaseInput } from "../../src/us/contracts/stages.ts";
 import type { Covered } from "../../src/us/contracts/values.ts";
 import type { JurisdictionData } from "../../src/us/data/schema.ts";
 import { calculateFederalProvisional } from "../../src/us/engine/federal/index.ts";
-import { calculateHousehold } from "../../src/us/engine/household.ts";
+import { calculateHousehold, type HouseholdJurisdictionResult } from "../../src/us/engine/household.ts";
 import { stateBaseCandidates } from "../../src/us/engine/state/base/index.ts";
 import references from "./p4-mw/reference-values.json" with { type: "json" };
 import { child, household, year } from "./p414-midwest/production.ts";
@@ -278,13 +278,32 @@ test("VT homestead credit on the following bill preserves both current-year Sche
       },
     },
   });
-  const [bar] = calculateHousehold(scenario, { ...year, jurisdictions: [jurisdiction("US-VT")] }).results;
-  const income = complete(bar.incomeTax);
-  assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 4076);
-  assert.equal(income.federal.allowedSalt, 11576);
-  assert.equal(income.federal.taxableIncome, 68424);
-  assert.equal(bar.tax.lines.find(line => line.id === "state-income")?.amount, 1884.75);
-  assert.equal(bar.tax.lines.find(line => line.id === "property")?.amount, 7500);
+  const overrides = scenario.homeOverrides;
+  assert.ok(overrides);
+  for (const [paid, allowedSalt, taxable] of [
+    [7500, 11576, 68424],
+    [5309, 9385, 70615],
+  ]) {
+    const homeOverrides: typeof scenario.homeOverrides = {
+      ...overrides,
+      annualPropertyBill: paid,
+      propertyReliefAlreadyIncluded: paid === 5309,
+    };
+    const bar: HouseholdJurisdictionResult = calculateHousehold(
+      { ...scenario, homeOverrides },
+      { ...year, jurisdictions: [jurisdiction("US-VT")] },
+    ).results[0];
+    const income = complete(bar.incomeTax);
+    const claim = income.stateTaxes[0].returnLines;
+    assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 4076);
+    assert.equal(income.federal.allowedSalt, allowedSalt);
+    assert.equal(income.federal.taxableIncome, taxable);
+    assert.equal(bar.tax.lines.find(line => line.id === "state-income")?.amount, 4076);
+    assert.equal(bar.tax.lines.find(line => line.id === "property")?.amount, paid);
+    assert.equal(claim["credit:vt-owner-property-credit:entitlement"], 2191.25);
+    assert.equal(claim["credit:vt-owner-property-credit:propertyBillFiscalYear"], 2028);
+    assert.equal(claim["credit:vt-owner-property-credit:applied"], 0);
+  }
 });
 
 test("WI rounds the Form 1 worksheet before the payment reaches the $75,000 federal row", () => {

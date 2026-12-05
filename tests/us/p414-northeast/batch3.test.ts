@@ -145,7 +145,7 @@ test("VT moved P8b homeowner with the review's town facts completes the income e
     },
   });
   const expected = golden.nyOwnerWithTownInputs;
-  assert.equal(result.credit(ownerCredit), expected.award);
+  assert.equal(result.line(`credit:${ownerCredit}:entitlement`), expected.award);
   assert.equal(result.tax("state-income"), expected.stateTax);
   assert.equal(result.tax("federal-income"), expected.federalTax);
   near(result.bar.tax.netYearlyTax, expected.netYearlyTax, "ranked total");
@@ -153,7 +153,7 @@ test("VT moved P8b homeowner with the review's town facts completes the income e
 
 for (const c of golden.homesteadClaims) {
   test(`VT homestead claim: ${c.case}`, () => {
-    assert.equal(stateResult(ownerClaim(c)).credit(ownerCredit), c.award);
+    assert.equal(stateResult(ownerClaim(c)).line(`credit:${ownerCredit}:entitlement`), c.award);
   });
 }
 
@@ -161,12 +161,73 @@ for (const c of golden.subsidizedClaims) {
   test(`VT tenant-paid annual rent: ${c.case}`, () => {
     const renter = household(home, {
       wages: [c.wages],
+      dependents: c.shared
+        ? [
+            child(25, {
+              eitcQualifyingChild: false,
+              childTaxCreditQualifyingChild: false,
+              otherDependentCreditEligible: false,
+            }),
+          ]
+        : [],
       entries: { qualifyingRentMonths: c.months },
-      overrides: { vtAnnualTenantPaidRent: c.rent },
+      overrides: { vtAnnualUnitNetRent: c.rent },
     });
     near(stateResult({ ...renter, housingSubsidyStatus: "subsidized" }).credit(renterCredit), c.award, c.case);
   });
 }
+
+test("VT HI-144 line z includes the co-resident's income and accepts a confirmed zero contribution", () => {
+  const scenario = ownerClaim(golden.homesteadClaims[0]);
+  const overrides = scenario.homeOverrides;
+  assert.ok(overrides?.vtHomestead);
+  const member = child(25, {
+    eitcQualifyingChild: false,
+    childTaxCreditQualifyingChild: false,
+    otherDependentCreditEligible: false,
+  });
+  const owner = { ...scenario, filingUnit: { ...scenario.filingUnit, dependents: [member] } };
+  assert.ok(incomplete(owner, data).some(gap => gap.path === "vtHomestead.householdIncomeLineZ"));
+  for (const { householdIncomeLineZ, award } of golden.ownerWithCoResident) {
+    const homeOverrides: UsScenario["homeOverrides"] = {
+      ...overrides,
+      vtHomestead: { ...overrides.vtHomestead, householdIncomeLineZ },
+    };
+    assert.equal(stateResult({ ...owner, homeOverrides }).line(`credit:${ownerCredit}:entitlement`), award);
+  }
+  const absent = { ...member, monthsInHome: 0 };
+  assert.equal(
+    stateResult({ ...owner, filingUnit: { ...owner.filingUnit, dependents: [absent] } }).line(
+      `credit:${ownerCredit}:entitlement`,
+    ),
+    2191.25,
+  );
+});
+
+test("VT HI-144 line p excludes FICA on traditional 401(k) deferrals", () => {
+  const { wages, traditional401k, award } = golden.ownerWithDeferral;
+  const owner = household(home, {
+    tenure: "owner",
+    wages: [wages],
+    traditional401k,
+    overrides: ownerClaim(golden.homesteadClaims[0]).homeOverrides,
+  });
+  assert.equal(stateResult(owner).line(`credit:${ownerCredit}:entitlement`), award);
+});
+
+test("VT rejects a spending adjustment below the section 5401 floor", () => {
+  const owner = ownerClaim(golden.homesteadClaims[0]);
+  const overrides = owner.homeOverrides;
+  assert.ok(overrides?.vtHomestead);
+  for (const incomeSpendingAdjustment of [0.5, 0.9999]) {
+    assert.throws(() =>
+      parseScenario({
+        ...owner,
+        homeOverrides: { ...overrides, vtHomestead: { ...overrides.vtHomestead, incomeSpendingAdjustment } },
+      }),
+    );
+  }
+});
 
 test("VT home and year overrides preserve the gaps for absent and partial facts", () => {
   const owner = ownerClaim(golden.homesteadClaims[0]);
@@ -185,15 +246,17 @@ test("VT home and year overrides preserve the gaps for absent and partial facts"
     );
   }
   assert.equal(
-    stateResult({ ...owner, homeOverrides: { ...overrides, propertyReliefAlreadyIncluded: true } }).credit(ownerCredit),
-    0,
+    stateResult({ ...owner, homeOverrides: { ...overrides, propertyReliefAlreadyIncluded: true } }).line(
+      `credit:${ownerCredit}:entitlement`,
+    ),
+    golden.homesteadClaims[0].award,
   );
   assert.equal(changeHome(changeHome(owner, "US-NH"), home).homeOverrides, undefined);
   for (const invalid of [
     { ...overrides, year: 2025 },
     { ...overrides, vtHomestead: { commonLevelOfAppraisal: 0 } },
     { ...overrides, vtHomestead: { municipalRatePercent: -1 } },
-    { ...overrides, vtAnnualTenantPaidRent: -1 },
+    { ...overrides, vtAnnualUnitNetRent: -1 },
   ])
     assert.throws(() => parseScenario({ ...owner, homeOverrides: invalid }));
   assert.throws(() => parseScenario({ ...owner, home: "US-NH", homeOverrides: { ...overrides, home: "US-NH" } }));
@@ -202,7 +265,7 @@ test("VT home and year overrides preserve the gaps for absent and partial facts"
   const legacy = { ...renter, household: { ...renter.household, monthlyQualifyingRent: 500 } };
   assert.equal(stateResult(legacy).credit(renterCredit), 750);
   assert.equal(
-    stateResult({ ...legacy, homeOverrides: { home, year: 2026, vtAnnualTenantPaidRent: 0 } }).credit(renterCredit),
+    stateResult({ ...legacy, homeOverrides: { home, year: 2026, vtAnnualUnitNetRent: 0 } }).credit(renterCredit),
     0,
   );
 });
@@ -217,7 +280,7 @@ test("VT household income boundaries select education alternatives and municipal
     overrides: ownerClaim(parcel).homeOverrides,
   });
   // HI-144 p: $1,054 + $246.50 -> $1,301, even when binary payroll arithmetic sums just below the tie.
-  assert.equal(stateResult(joint).credit(ownerCredit), 1293.55);
+  assert.equal(stateResult(joint).line(`credit:${ownerCredit}:entitlement`), 1293.55);
   for (const [wages, expected] of [
     [10827, 1800.02],
     [10828, 1550],
@@ -227,18 +290,29 @@ test("VT household income boundaries select education alternatives and municipal
     [27072, 749.95],
     [50892, 150],
     [50893, 150],
-    [50894, 0],
+    [50894, 150],
+    [54141, 150],
+    [54142, 150],
+    [54143, 0],
   ])
-    assert.equal(stateResult(ownerClaim({ ...parcel, wages })).credit(ownerCredit), expected, String(wages));
+    assert.equal(
+      stateResult(ownerClaim({ ...parcel, wages })).line(`credit:${ownerCredit}:entitlement`),
+      expected,
+      String(wages),
+    );
   const large = { ...parcel, listed: 450000, education: 2 };
   for (const [wages, expected] of [
-    [97454, 5600],
+    [97454, 5750.03],
     [97455, 2250],
     [97456, 2249.98],
     [118138, 1772.5],
     [118139, 0],
   ]) {
-    assert.equal(stateResult(ownerClaim({ ...large, wages })).credit(ownerCredit), expected, String(wages));
+    assert.equal(
+      stateResult(ownerClaim({ ...large, wages })).line(`credit:${ownerCredit}:entitlement`),
+      expected,
+      String(wages),
+    );
   }
 });
 
@@ -735,7 +809,7 @@ test("VT homestead parameters reproduce statutory examples on both sides of the 
     return Math.min(amount(p["education-credit-cap"]), Math.max(incomeRoute, lowIncomeRoute));
   };
   for (const [income, value, taxRate, expected] of [
-    [89999, 500000, 0.02, 5600],
+    [89999, 500000, 0.02, 5750.025],
     [90000, 500000, 0.02, 2250],
     [90001, 500000, 0.02, 2249.975],
     [90000, 224999, 0.02, 2249.98],
@@ -746,7 +820,10 @@ test("VT homestead parameters reproduce statutory examples on both sides of the 
     [80000, 400001, 0.015, 4000],
     [46999, 50000, 0.02, 300],
     [47000, 50000, 0.02, 300],
-    [47001, 50000, 0.02, 0],
+    [47001, 50000, 0.02, 300],
+    [49999, 50000, 0.02, 300],
+    [50000, 50000, 0.02, 300],
+    [50001, 50000, 0.02, 0],
   ]) {
     near(modeledEducationRelief(income, value, taxRate), expected, `education adjustment at ${income}/${value}`);
   }

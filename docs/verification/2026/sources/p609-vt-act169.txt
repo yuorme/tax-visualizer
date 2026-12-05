@@ -1,0 +1,170 @@
+Title: Act 169 as enacted, sections 10, 11 and 16
+URL: https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT169/ACT169%20As%20Enacted.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 883ac714e3716259fe5857871f1972c2ed445a1e616ca7ac6180012b3536e3b6
+Publication date modified: 2026-06-19
+PDF pages: 11-15,18 of 18
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 11 of 18 ---
+
+No. 169 Page 11 of 18
+2026
+VT LEG #390262 v.1
+homestead exemption or credit with respect to property taxes assessed by
+another state for the taxable year shall not be entitled to receive a credit under
+this chapter. No taxpayer shall receive a renter credit under subsection 6066(b)
+of this title in excess of $2,500.00 $3,250.00. No taxpayer shall receive a
+property tax credit under subdivision 6066(a)(3) of this title greater than
+$2,400.00 or cumulative credit under subdivisions 6066(a)(1)-(2) 6066(a)(1),
+(2), and (4) of this title greater than $5,600.00.
+* * * Circuit Breaker Expansion Fiscal Year 2028 * * *
+Sec. 10. 32 V.S.A. § 6066 is amended to read:
+§ 6066. COMPUTATION OF PROPERTY TAX CREDIT AND RENTER
+CREDIT
+(a) An eligible claimant who owned the homestead on April 1 of the year in
+which the claim is filed shall be entitled to a credit for the prior year’s
+homestead property tax liability amount determined as follows:
+(1)(A) For a claimant with household income of $90,000.00 or more:
+* * *
+(B) For a claimant with household income of less than $90,000.00
+but more than $47,000.00 $50,000.00, the statewide education tax rate,
+multiplied by the equalized value of the housesite in the taxable year, minus (if
+less) the sum of:
+* * *
+
+--- PDF page 12 of 18 ---
+
+No. 169 Page 12 of 18
+2026
+VT LEG #390262 v.1
+(C) For a claimant whose household income does not exceed
+$47,000.00 $50,000.00, the statewide education tax rate, multiplied by the
+equalized value of the housesite in the taxable year, minus the lesser of:
+* * *
+(3) A claimant whose household income does not exceed $47,000.00
+$50,000.00 shall also be entitled to an additional credit amount from the
+claimant’s municipal taxes for the upcoming fiscal year that is equal to the
+amount by which the municipal property taxes for the municipal fiscal year
+that began in the taxable year upon the claimant’s housesite exceeds a
+percentage of the claimant’s household income for the taxable year as follows:
+If household income (rounded to then the taxpayer is entitled to
+the nearest dollar) is: credit for the reduced property tax in
+excess of this percent of that income:
+$0.00 – 9,999.00 1.50
+$10,000.00 – 47,000.00 50,000.00 3.00
+(4) A claimant whose household income does not exceed $47,000.00
+$50,000.00 shall also be entitled to an additional credit amount from the
+claimant’s statewide education tax for the upcoming fiscal year that is equal to
+the amount by which the education property tax for the municipal fiscal year
+that began in the taxable year upon the claimant’s housesite, reduced by the
+credit amount determined under subdivisions (1) and (2) of this subsection,
+
+--- PDF page 13 of 18 ---
+
+No. 169 Page 13 of 18
+2026
+VT LEG #390262 v.1
+exceeds a percentage of the claimant’s household income for the taxable year
+as follows:
+If household income (rounded to then the taxpayer is entitled to
+the nearest dollar) is: credit for the reduced property tax in
+excess of this percent of that income:
+$0.00 – 9,999.00 0.5
+$10,000.00 – 24,999.00 1.5
+$25,000.00 – 47,000.00 50,000.00 2.0
+* * *
+(b)(1) An eligible claimant who rented the homestead shall be entitled to a
+credit for the taxable year in an amount not to exceed $3,250.00 $2,500.00, to
+be calculated as follows:
+(A) If the claimant’s income is less than or equal to the extremely
+low-income limit, the claimant shall be entitled to a credit in the amount of
+12.5 10 percent of fair market rent.
+(B) If the claimant’s income is greater than the extremely low-
+income limit but less than or equal to the very low-income limit, the claimant
+shall be entitled to a percentage of the credit that is proportional to the
+claimant’s income that is less than the very low-income limit, determined by:
+(i) subtracting the claimant’s income from the very low-income
+limit;
+
+--- PDF page 14 of 18 ---
+
+No. 169 Page 14 of 18
+2026
+VT LEG #390262 v.1
+(ii) dividing the value under subdivision (i) of this subdivision
+(1)(B) by the difference between the extremely low-income limit and the very
+low-income limit; and
+(iii) multiplying the value under subdivision (ii) of this
+subdivision (1)(B) by 12.5 10 percent of fair market rent.
+(C) If the claimant’s income is greater than the very low-income
+limit, the claimant shall not be entitled to a renter credit.
+(D) A claimant who is eligible for a renter credit, including pursuant
+to this subsection (b), and who receives a rental subsidy shall be entitled to a
+credit in the amount of 12.5 10 percent of gross rent paid.
+(E) A renter credit shall be prorated by the number of calendar
+months in the taxable year during which the claimant rented the homestead,
+except for a credit based on gross rent paid under subdivision (D) of this
+subdivision (b)(1), and by the portion of the principal dwelling used for
+business purposes, if the portion used for business purposes includes more than
+25 percent of the floor space of the dwelling.
+(2) The Commissioner shall calculate the credit under subdivision (1) of
+this subsection (b) using the fair market rent corresponding to a number of
+bedrooms equal to the number of personal exemptions allowed under
+subdivision 5811(21)(C) of this title for the taxable year, provided that for
+claimants who resided with any person who was neither the claimant’s
+
+--- PDF page 15 of 18 ---
+
+No. 169 Page 15 of 18
+2026
+VT LEG #390262 v.1
+dependent nor jointly filing spouse at any time during the taxable year, the
+Commissioner shall reduce the credit by 50 percent.
+* * *
+Sec. 11. 32 V.S.A. § 6067 is amended to read:
+§ 6067. CREDIT LIMITATIONS
+Only one individual per household per taxable year shall be entitled to a
+property tax credit under this chapter. An individual who received a
+homestead exemption or credit with respect to property taxes assessed by
+another state for the taxable year shall not be entitled to receive a credit under
+this chapter. No taxpayer shall receive a renter credit under subsection 6066(b)
+of this title in excess of $3,250.00 $2,500.00. No taxpayer shall receive a
+property tax credit under subdivision 6066(a)(3) of this title greater than
+$2,400.00 $2,600.00 or cumulative credit under subdivisions 6066(a)(1), (2),
+and (4) of this title greater than $5,600.00 $6,000.00.
+* * * Conforming Changes for Foundation Formula Fiscal Year 2030 * * *
+Sec. 12. 32 V.S.A. § 5401 is amended to read:
+§ 5401. DEFINITIONS
+As used in this chapter:
+* * *
+(18) “Excess spending base” means the statewide average district per
+pupil education spending for fiscal year 2025, as adjusted for inflation. The
+excess spending base shall be adjusted for inflation by adjusting the excess
+
+--- PDF page 18 of 18 ---
+
+No. 169 Page 18 of 18
+2026
+VT LEG #390262 v.1
+* * * Effective Dates * * *
+Sec. 16. EFFECTIVE DATES
+(a) This section, Sec. 1 (yields), Sec. 3 (statewide adjustment correction),
+Sec. 4 (Barre TIF overpayment refund), and Sec. 5 (census grant inflator) shall
+take effect on July 1, 2026.
+(b) Secs. 8 and 9 (one-year renter credit expansion) shall take effect on July
+1, 2026, and apply to claim year 2027.
+(c) Sec. 2 (excess spending exemption) shall take effect on July 1, 2027,
+and apply to fiscal year 2028 and after.
+(d) Secs. 6 and 7 (excess spending penalty transition) shall take effect on
+July 1, 2027, and apply to fiscal year 2028 and after.
+(e) Secs. 10 and 11 (circuit breaker expansion) shall take effect on July 1,
+2027, and apply to fiscal year 2028 and after, except that amendments to the
+renter credit shall apply to claim year 2028 and after.
+(f) Sec. 15 (tuition for fiscal years 2028–2032) shall take effect on July 1,
+2027, and apply to fiscal years 2028–2032.
+(g) Sec. 12 (excess spending repeal) shall take effect on June 30, 2029.
+(h) Secs. 13 and 14 (conforming changes for foundation formula) shall take
+effect on July 2, 2029.
+Date Governor signed bill: June 18, 2026

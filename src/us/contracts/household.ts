@@ -88,11 +88,13 @@ export const homeOverridesSchema = z
         educationRatePercent: percentSchema,
         municipalRatePercent: percentSchema,
         commonLevelOfAppraisal: z.number().positive(), // Listed / equalized value, expressed as a ratio.
-        incomeSpendingAdjustment: z.number().positive(), // Town multiplier for the income-based tax.
+        incomeSpendingAdjustment: z.number().min(1), // §5401(13)(B): the greater of unity and the town ratio.
+        householdIncomeLineZ: nonnegativeSchema.int(), // Confirmed HI-144 total including other household members.
       })
       .partial()
       .optional(),
-    vtAnnualTenantPaidRent: nonnegativeSchema.optional(),
+    // LRC-140 total net rent for the apartment, including all subsidized tenants' payments.
+    vtAnnualUnitNetRent: nonnegativeSchema.optional(),
     nhHomesteadRelief: z
       .strictObject({
         assessedValueAfterExemptions: nonnegativeSchema,
@@ -107,7 +109,7 @@ export const homeOverridesSchema = z
     cityEffectivePercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
-    if (o.home !== "US-VT" && (o.vtHomestead !== undefined || o.vtAnnualTenantPaidRent !== undefined))
+    if (o.home !== "US-VT" && (o.vtHomestead !== undefined || o.vtAnnualUnitNetRent !== undefined))
       ctx.addIssue({ code: "custom", message: "Vermont housing credit inputs require a Vermont home" });
     if (o.ctVehiclePropertyTaxPaid !== undefined && o.home !== "US-CT")
       ctx.addIssue({ code: "custom", path: ["ctVehiclePropertyTaxPaid"], message: "Requires a Connecticut home" });

@@ -20,6 +20,8 @@ export interface CreditEnvironment {
 }
 export interface CreditResult {
   amount: number;
+  /** Entitlement payable on a later property bill, outside the current year's tax and SALT ledgers. */
+  deferredPropertyBillFiscalYear?: number;
   evidence?: readonly Evidence[];
   /** Nonrefundable credits may be barred from offsetting AMT or a surcharge. */
   liabilityLimit?: number;

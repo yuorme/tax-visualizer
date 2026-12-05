@@ -1368,15 +1368,16 @@ housingCredits:
       evidence:
         sources:
           - p4-ne-vt-housing-law
-          - p4-ne-vt-legislation-pdf-2026
+          - p609-vt-act169
           - p4-ne-vt-symposium-2026
           - p4-ne-vt-renter-definitions
           - p609-vt-hs122
+          - p609-vt-bill-year
+          - p609-vt-spending
         vintage: current statute; 2026
         basis: derived
         estimated: true
-        derivation: Attribute 2027 relief to 2026 household income and use same-year household facts as the proxy.
-          A potentially eligible owner with a positive gross bill and missing town or bill details has an incomplete result.
+        derivation: Use 2026 household income and housesite taxes to estimate relief on the FY 2028 bill.
       filingStatuses:
         - single
         - head-of-household
@@ -1390,13 +1391,12 @@ housingCredits:
           evidence:
             sources:
               - p4-ne-vt-housing-law
-              - p4-ne-vt-legislation-pdf-2026
+              - p609-vt-legislative-highlights
               - p4-ne-vt-symposium-2026
             vintage: current statute; 2026
             basis: derived
             estimated: true
-            derivation: Attribute 2027 relief to 2026 household income and use same-year household facts as the proxy.
-              A potentially eligible owner with a positive gross bill and missing town or bill details has an incomplete result.
+            derivation: Use 2026 household income and housesite taxes to estimate relief on the FY 2028 bill.
         income-limit:
           status: available
           value: 109100
@@ -1407,26 +1407,25 @@ housingCredits:
             vintage: "2026"
             basis: published
             estimated: false
+        bill-fiscal-year:
+          status: available
+          value: 2028
+          unit: count
+          evidence: &fy2028
+            sources: [p609-vt-act169, p609-vt-legislative-highlights, p609-vt-billing-example]
+            vintage: Act 169 sections 10, 11 and 16(e), FY 2028
+            basis: published
+            estimated: false
         education-credit-cap:
           status: available
-          value: 5600
+          value: 6000
           unit: USD/year
-          evidence:
-            sources:
-              - p4-ne-vt-property
-            vintage: current publication
-            basis: published
-            estimated: false
+          evidence: *fy2028
         municipal-credit-cap:
           status: available
-          value: 2400
+          value: 2600
           unit: USD/year
-          evidence:
-            sources:
-              - p4-ne-vt-property
-            vintage: current publication
-            basis: published
-            estimated: false
+          evidence: *fy2028
         higher-income-value-limit:
           status: available
           value: 225000
@@ -1470,7 +1469,7 @@ housingCredits:
         rule: "Education credit: education tax on equalized housesite less applicable income-percentage tax and tax on
           value above225000 if income>=90000, otherwise400000. Low-income alternative subtracts tax on
           housesite less15000. Apply statutory lesser-tax route, caps and additional municipal/education
-          circuit breakers; no double credit on a net bill."
+          circuit breakers. The entitlement applies to the following property bill."
         income-percentage-base:
           status: available
           value: 2
@@ -1591,16 +1590,9 @@ housingCredits:
                   estimated: false
         low-income-ceiling:
           status: available
-          value: 47000
+          value: 50000
           unit: USD/year
-          evidence:
-            sources:
-              - p4-ne-vt-housing-law
-            vintage: current statute
-            basis: derived
-            estimated: true
-            derivation: Retain47000 for claims filed2027. Department2026 legislative highlights says50000 starts
-              claims2028; statutory effectiveJuly2027 is fiscal-year timing.
+          evidence: *fy2028
         town-data: Local education and municipal bill rates apply to the listed housesite. Divide its
           listed value by the common level of appraisal for the statutory equalized-value limits.
     - id: vt-renter-credit
@@ -1618,6 +1610,7 @@ housingCredits:
           - p4-ne-fix-vt-renter-awards
           - p4-ne-fix-vt-county-pop
           - p609-vt-rcc146
+          - p609-vt-lrc140
         vintage: FY 2026 HUD; 2025 Census and Vermont bedroom convention
         basis: derived
         estimated: true

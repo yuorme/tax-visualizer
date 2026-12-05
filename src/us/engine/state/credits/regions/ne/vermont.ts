@@ -65,22 +65,35 @@ function incomeShare(params: Fields, key: string, income: number) {
 
 function homesteadCredit(environment: CreditEnvironment, params: Fields): number {
   const { quantities, jurisdictionInputs } = environment.input;
-  if (quantities.tenure !== "owner" || jurisdictionInputs.propertyReliefAlreadyIncluded) return 0;
+  if (quantities.tenure !== "owner") return 0;
   const bill = jurisdictionInputs.annualOwnerTax;
-  if (bill.status === "available" && bill.value === 0) return 0;
+  const parcel = jurisdictionInputs.vtHomestead;
+  // A net bill alone makes no new claim. Its paid amount never offsets an independently specified future claim.
+  if (
+    !parcel &&
+    (jurisdictionInputs.propertyReliefAlreadyIncluded || (bill.status === "available" && bill.value === 0))
+  )
+    return 0;
   const limit = number(params, "income-limit", "USD/year");
   // Without a parcel, wages below the limit establish the town-facts gap even without federal payroll data.
   const wages = Math.round(earnedIncome(environment.input));
-  const income = !jurisdictionInputs.vtHomestead && wages <= limit ? wages : ownerHouseholdIncome(environment);
+  const income =
+    parcel?.householdIncomeLineZ ?? (!parcel && wages <= limit ? wages : ownerHouseholdIncome(environment));
   if (income > limit) return 0;
-  if (bill.status !== "available") throw new CoverageError("jurisdictionInputs.annualOwnerTax", bill.reason);
+  if (!parcel && bill.status !== "available") throw new CoverageError("jurisdictionInputs.annualOwnerTax", bill.reason);
+  const { filingUnit } = environment.input;
+  if (parcel?.householdIncomeLineZ === undefined && filingUnit.dependents.some(member => member.monthsInHome > 0))
+    throw new CoverageError(
+      "vtHomestead.householdIncomeLineZ",
+      "Confirm HI-144 line z including income from other household members",
+    );
   const {
     listedHousesiteValue,
     commonLevelOfAppraisal,
     educationRatePercent,
     municipalRatePercent,
     incomeSpendingAdjustment,
-  } = jurisdictionInputs.vtHomestead ?? {};
+  } = parcel ?? {};
   if (
     listedHousesiteValue === undefined ||
     commonLevelOfAppraisal === undefined ||
@@ -206,7 +219,12 @@ export const vermontCredits: CreditRegistry = {
     order: 130,
     scope: "filing-unit",
     refundability: () => true,
-    calculate: (environment, { params }) => ({ amount: homesteadCredit(environment, params) }),
+    calculate: (environment, { params }) => {
+      const amount = homesteadCredit(environment, params);
+      return amount > 0
+        ? { amount, deferredPropertyBillFiscalYear: number(params, "bill-fiscal-year", "count") }
+        : { amount };
+    },
   },
   "vt-renter-credit": {
     order: 140,
@@ -228,14 +246,14 @@ export const vermontCredits: CreditRegistry = {
         if (income > upper) continue;
         let award: number;
         if (input.quantities.housingSubsidyStatus === "subsidized") {
-          const tenantPaid = input.jurisdictionInputs.vtAnnualTenantPaidRent;
-          if (tenantPaid === undefined && input.quantities.rentBasis === "acs-gross-rent-proxy")
+          const unitNetRent = input.jurisdictionInputs.vtAnnualUnitNetRent;
+          if (unitNetRent === undefined && input.quantities.rentBasis === "acs-gross-rent-proxy")
             throw new CoverageError(
               "jurisdictionInputs.annualQualifyingRent",
-              "Subsidized Vermont renters need tenant-paid rent",
+              "Subsidized Vermont renters need the apartment's total net rent after subsidies",
             );
           const rent =
-            tenantPaid ??
+            unitNetRent ??
             amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent");
           award = Math.min(cap, rent * rate);
         } else {

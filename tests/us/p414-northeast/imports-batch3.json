@@ -5,7 +5,7 @@
     {
       "path": "data/us/2026/northeast/VT.yaml",
       "sha256": "b1f9f15515affe5f28dec0abf5fa05166c2b80652b90c700dde1b20a1f09de60",
-      "productionSha256": "d094c4e4233414b3eed220465e66819c6cdb8e54c309a56d459ce32c69016928",
+      "productionSha256": "7f4af80ef54ec5cac62fe980d71e301efe1111e6ffda4bd169115f5e889b6177",
       "change": "#602 review and #609 Vermont housing inputs and instructions"
     },
     {

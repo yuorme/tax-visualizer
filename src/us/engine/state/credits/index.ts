@@ -191,12 +191,15 @@ export function createStateCreditCalculator(
         )
           throw new CoverageError(program.id, "Credit formula returned an invalid amount or liability limit");
         const liability = Math.min(input.schedule.taxBeforeCredits, result.liabilityLimit ?? Infinity);
-        const amount = refundable ? result.amount : Math.min(result.amount, Math.max(0, liability - usedNonrefundable));
+        const awardThisYear = result.deferredPropertyBillFiscalYear === undefined ? result.amount : 0;
+        const amount = refundable ? awardThisYear : Math.min(awardThisYear, Math.max(0, liability - usedNonrefundable));
         // Earlier offsets are evidence dependencies only when they reduce this award below its own cap.
-        if (!refundable && amount < Math.min(result.amount, Math.max(0, liability)))
+        if (!refundable && amount < Math.min(awardThisYear, Math.max(0, liability)))
           for (const prior of offsetEvidence) used.add(prior);
         const key = id ? `${program.program}:${id}` : program.program;
         const programId = id ? `${program.id}:${id}` : program.id;
+        if (result.deferredPropertyBillFiscalYear !== undefined)
+          returnLines[`credit:${programId}:propertyBillFiscalYear`] = result.deferredPropertyBillFiscalYear;
         const evidence = combineEvidence([...used, ...(result.evidence ?? [])]);
         entitlements.set(key, result.amount);
         applied.set(key, amount);
@@ -216,12 +219,11 @@ export function createStateCreditCalculator(
         if (refundable) {
           refundableCredits.push(credit);
           usedRefundable += amount;
-          // DP-8 and ANCHOR pay separately. The Vermont homestead claim reduces the following property bill.
+          // DP-8 and ANCHOR pay separately from the income return.
           if (
             !component.propertyBillRelief &&
             program.program !== "nj-anchor-prior-year-proxy" &&
-            program.program !== "nh-low-moderate-property-relief" &&
-            program.program !== "vt-owner-property-credit"
+            program.program !== "nh-low-moderate-property-relief"
           )
             refundableIncomeTaxCredits += amount;
         } else {
