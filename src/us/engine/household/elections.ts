@@ -523,7 +523,10 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
     inputs.localIncomeTax > 0 &&
     local.status === "available" &&
     local.population?.areas.some(area => area.levies.some(levy => levy.statutoryBase.kind === "per-worker"));
-  const deductibleLocalTax = covered(() => (hasFlatLevy ? apportionLocalIncomeTax(inputs) : inputs.localIncomeTax));
+  const hasEnteredSplit = inputs.jurisdictionInputs.paCityIncomeTaxPercentOfGross !== undefined;
+  const deductibleLocalTax = covered(() =>
+    hasFlatLevy || hasEnteredSplit ? apportionLocalIncomeTax(inputs) : inputs.localIncomeTax,
+  );
   if (deductibleLocalTax.status === "incomplete") return deductibleLocalTax;
   const electionInputs = {
     ...inputs,

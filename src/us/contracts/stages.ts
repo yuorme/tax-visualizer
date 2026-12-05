@@ -58,6 +58,7 @@ export interface JurisdictionInputs {
   combinedSalesPercent: ResolvedInput<"percent">;
   countyEffectivePercentOfGross: ResolvedInput<"percent">;
   cityEffectivePercentOfGross: ResolvedInput<"percent">;
+  paCityIncomeTaxPercentOfGross?: number;
   annualOwnerTax: ResolvedInput<"USD/year">;
   propertyReliefAlreadyIncluded: boolean;
   annualQualifyingRent: ResolvedInput<"USD/year">;

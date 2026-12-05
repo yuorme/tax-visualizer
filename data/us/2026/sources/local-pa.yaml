@@ -1,0 +1,116 @@
+p4-pa-register-2026-1:
+  label: DCED official 2026 EIT/PIT/LST register, data rows 1–900
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=O;2026
+  vintage: "2026"
+  publishedOn: 2026-06-15
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-register-2026-2:
+  label: DCED official 2026 EIT/PIT/LST register, data rows 901–1800
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=O;2026
+  vintage: "2026"
+  publishedOn: 2026-06-15
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-register-2026-3:
+  label: DCED official 2026 EIT/PIT/LST register, data rows 1801–2627
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=O;2026
+  vintage: "2026"
+  publishedOn: 2026-06-15
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-register-2025-prior:
+  label: "DCED 2025 register: prior schedules for 2026 midyear changes and DuBois consolidation"
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=O;2025
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-census-population:
+  label: Census Vintage 2025 Pennsylvania state, county, MCD and county-place population estimates
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_42.csv
+  vintage: "2025"
+  publishedOn: 2026-05-14
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-act32-faq:
+  label: "FAQ: Act 32, Earned Income Tax Collection Reform"
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://dced.pa.gov/local-government/local-income-tax-information/act32-faq/
+  vintage: 2026 current law
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-lst:
+  label: Local Services Tax (LST)
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://dced.pa.gov/local-government/local-income-tax-information/local-services-tax/
+  vintage: 2026 current law
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-philadelphia-rate-history:
+  label: City of Philadelphia
+  publisher: City of Philadelphia Department of Revenue
+  url: https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-lancaster-lst:
+  label: Tax & Fees FAQ
+  publisher: City of Lancaster
+  url: https://www.cityoflancasterpa.gov/tax-fees-faq/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-benchmark:
+  label: "US scope: single-worker $75,000 local-tax benchmark"
+  publisher: Provincial Tax Compare scope contract (methodology, not a tax publication)
+  url: https://github.com/yuorme/tax-visualizer/blob/dd38a0ffa9050a2278d4ef1a03af281308177574/docs/us-scoping.md#what-the-us-estimate-includes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-register-realtime:
+  label: "DCED real-time register checked December 2, 2026: material numeric/date changes"
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=R;2026
+  vintage: 2026; enacted 2027 schedules excluded
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-pennsbury-resident-code:
+  label: Pennsbury Code §146-14 resident and nonresident tax subjects
+  publisher: Pennsbury Township
+  url: https://ecode360.com/13082912
+  vintage: 2026 current ordinance
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-pennsbury-newsletter:
+  label: "Pennsbury Township newsletter: resident EIT 0.312%"
+  publisher: Pennsbury Township
+  url: https://pennsbury.pa.us/wp-content/uploads/bsk-pdf-manager/2025/04/PENNSBURY-TOWNSHIP-FALL-NEWSLETTER-1024-Web-Links.pdf
+  vintage: Fall 2024; unchanged in official 2026 register
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-dubois-sandy-guidance:
+  label: DuBois/Sandy PSD 170303 reporting switch January 1, 2026
+  publisher: Keystone Collections Group, designated tax collector
+  url: https://keystonecollects.com/faq/dubois-city-and-sandy-township-are-consolidating-how-does-that-affect-local-earned-income-tax-filing/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-census-psd-weights:
+  label: Pennsylvania Basic Census population allocation to political subdivision codes
+  publisher: Provincial Tax Compare, using U.S. Census Bureau counts and published taxing boundaries
+  url: https://github.com/yuorme/tax-visualizer/blob/3f72e1eb2631f6a670c5b023e9d92e8e2d113460/data/us/2026/local/pa/local-input.json
+  vintage: 2020 blocks, Vintage 2025 population estimates, 2026 tax districts
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p4-pa-act32-rounding:
+  label: Pennsylvania Local Tax Enabling Act §502(c)(1), annual earned income tax return
+  publisher: Pennsylvania General Assembly
+  url: https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/1965/0/0511..PDF#page=32
+  vintage: 2026 current law
+  retrievedOn: 2026-12-05
+  publicationStatus: final

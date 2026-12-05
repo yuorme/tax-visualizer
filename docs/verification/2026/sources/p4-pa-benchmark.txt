@@ -1,0 +1,11 @@
+Title: US local-income $75,000 benchmark: pinned scope excerpt
+URL: https://github.com/yuorme/tax-visualizer/blob/dd38a0ffa9050a2278d4ef1a03af281308177574/docs/us-scoping.md#what-the-us-estimate-includes
+Fetched: 2026-12-02
+Extraction: Only the benchmark paragraph is retained. This is a project methodology assumption, not a statutory tax parameter. Unrelated edits to the live scoping document do not affect this pin.
+================================================================================
+
+For flat wage levies, weight each area's net rate by its population share. Where bases differ, calculate local
+  liability first for a documented benchmark (single worker, $75,000 gross, no dependents, lives and works in the
+  same locality). Apply the actual state-tax base for surtaxes, local brackets, fixed fees and overlapping credits.
+  Divide local dollars by benchmark gross wages, then weight. The engine applies the resulting average to household
+  gross pay. Show the benchmark and flag levies that apply only above its income.
