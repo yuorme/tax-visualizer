@@ -27,8 +27,9 @@ Send review fixes to the same session from inside the worktree: `codex exec resu
 and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (no `--approve-for-me`
 or `-C`). Codex reviews start a fresh session with `docs/agents/reviewer.md` in one persistent detached review
 worktree, checking out each head so `node_modules` survives; Claude reviews get no pre-made worktree, since the
-harness gives the reviewer agent its own. A UI review must run the browser steps itself. Don't use the plugin's `task` command (approvals off) for issue work or
-reviews; `/codex:rescue` is for an ad-hoc second opinion in the current checkout.
+harness gives the reviewer agent its own. A UI review must run the browser steps itself.
+Don't use the plugin's `task` command (approvals off) for issue work or reviews;
+`/codex:rescue` is for an ad-hoc second opinion in the current checkout.
 
 When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash call so its exit wakes the session.
 

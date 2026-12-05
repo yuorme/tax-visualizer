@@ -96,7 +96,9 @@ reviews. Sol and Astra are distinct models. Consider Opus `high` only below both
 90% seven-day). From the remaining models, choose Opus `high` first, then Sol `max`, then Astra `high`. Wait if none
 qualifies. Every review is adversarial: the reviewer assumes the change is wrong. A Complex task (the Complex
 rows above) gets two reviewers, one Claude and one Codex, each picked by this order and excluding the branch's
-authors; every other class gets one. Reserve Opus for reviews and outage fallbacks. Effort defaults to `high` and is capped there except where listed above.
+authors; every other class gets one.
+Reserve Opus for reviews and outage fallbacks. Effort defaults to `high` and is capped there except where listed
+above.
 Use `medium` only for Markdown or mechanical work. Pick the higher class if unsure.
 Retros report class, model and effort per issue.
 
