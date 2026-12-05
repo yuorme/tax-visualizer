@@ -57,7 +57,7 @@ Worktrees: lock each worktree you create while its agent is active (`git worktre
 and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
 checkouts (never the persistent Codex review worktree `.claude/worktrees/rev-codex`) and PRs awaiting `needs-human`
 merge. Keep unfinished work; recreate a checkout for follow-ups. At session start, clean only confirmed finished
-leftovers. See README.md's Worktree lifecycle for safeguards, paused work and preview cleanup. Merging follows AGENTS.md.
+leftovers. See README.md's Worktree lifecycle for safeguards, paused work and preview cleanup. Merging: AGENTS.md.
 
 Report to the user per issue: outcome, pull request, open blockers, anything waiting on them; keep it short.
 
