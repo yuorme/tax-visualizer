@@ -1,3 +1,4 @@
+import { attainedAge } from "../../../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { rows } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
@@ -226,7 +227,24 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
     agi,
     "per-person",
   );
-  const exemptions = dependentExemptions(input, perPerson, perPerson);
+  const olderDependents = p["minimum-dependent-age-for-extra-exemption"]
+    ? input.filingUnit.dependents.filter(
+        d =>
+          (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) &&
+          d.age >= number(p, "minimum-dependent-age-for-extra-exemption", "years"),
+      ).length
+    : 0;
+  const exemptions = dependentExemptions(input, perPerson, perPerson) + olderDependents * perPerson;
+  let filingLines = {};
+  if (p["filing-threshold"]) {
+    const olderAdults = input.filingUnit.adults.filter(
+      a => attainedAge(a) >= number(p, "filing-threshold-age", "years"),
+    );
+    const threshold =
+      byStatus(p, "filing-threshold", status) +
+      olderAdults.length * byStatus(p, "aged-filing-threshold-increment", status);
+    filingLines = { filingThreshold: threshold, belowFilingThreshold: agi < threshold ? 1 : 0 };
+  }
   let deduction = byStatus(p, "standard-deduction", status);
   let lines = {};
   if (input.elections.state === "itemized") {
@@ -249,7 +267,7 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
         deduction,
         exemptions,
       },
-      { ...lines, twoIncomeSubtraction: subtraction },
+      { ...lines, ...filingLines, twoIncomeSubtraction: subtraction },
     ),
   ];
 }
@@ -341,7 +359,7 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
   ];
 }
 
-export function virginia(context: BaseRuleContext): readonly StateTaxBase[] {
+export function virginia(context: BaseRuleContext, claimAge = true): readonly StateTaxBase[] {
   const income = ordinary(context, true);
   const { input, program } = context;
   const p = program.params;
@@ -357,8 +375,9 @@ export function virginia(context: BaseRuleContext): readonly StateTaxBase[] {
     const payment = taxPayment(context);
     const limited = agi > threshold;
     const sales = input.elections.federal === "itemized-sales-tax";
-    const tax =
+    const cappedTax =
       limited || sales ? Math.min(payment, saltCap(context), byStatus(p, "sales-income-salt-cap", status)) : payment;
+    const tax = p["whole-dollar-line-5a"] ? Math.round(cappedTax) : cappedTax;
     const total = c.medical + c.charity + c.mortgage + c.property + tax;
     const result = limitedItemized(
       total,
@@ -382,16 +401,50 @@ export function virginia(context: BaseRuleContext): readonly StateTaxBase[] {
     };
   }
   const perPerson = number(p, "per-person-exemption", "USD/year");
+  const ageLines: Record<string, number> = {};
+  let ageDeduction = 0;
+  let ageExemptions = 0;
+  if (claimAge && p["age-deduction"]) {
+    const age = group(p["age-deduction"], "age-deduction");
+    const eligible = input.filingUnit.adults.filter(a => attainedAge(a) >= number(age, "minimum-age", "years"));
+    if (eligible.length) {
+      const start = number(age, status === "married-filing-jointly" ? "married-start" : "unmarried-start", "USD/year");
+      ageDeduction = Math.max(
+        0,
+        eligible.length * number(age, "maximum", "USD/year") - excess(income.adjustedGrossIncome, start),
+      );
+      const exemption = number(age, "exemption", "USD/year");
+      ageExemptions = eligible.length * exemption;
+      // Line 15 splits the combined award equally. Reconcile the two whole-dollar entries.
+      const first = Math.round(ageDeduction / eligible.length);
+      eligible.forEach((adult, index) => {
+        ageLines[`ageDeduction:${adult.id}`] = index === 0 ? first : ageDeduction - first;
+        ageLines[`ageExemption:${adult.id}`] = exemption;
+      });
+    }
+  }
+  const adjustedGrossIncome = income.adjustedGrossIncome - ageDeduction;
+  const threshold = byStatus(p, "filing-threshold", status);
+  const base = makeBase(
+    input,
+    {
+      ...income,
+      adjustedGrossIncome,
+      subtractions: income.subtractions + ageDeduction,
+      deduction,
+      exemptions: dependentExemptions(input, perPerson, perPerson) + ageExemptions,
+    },
+    {
+      ...lines,
+      ...ageLines,
+      filingThreshold: threshold,
+      belowFilingThreshold: adjustedGrossIncome < threshold ? 1 : 0,
+    },
+  );
   return [
-    makeBase(
-      input,
-      { ...income, deduction, exemptions: dependentExemptions(input, perPerson, perPerson) },
-      {
-        ...lines,
-        filingThreshold: byStatus(p, "filing-threshold", status),
-        belowFilingThreshold: income.adjustedGrossIncome < byStatus(p, "filing-threshold", status) ? 1 : 0,
-      },
-    ),
+    ageExemptions
+      ? { ...base, unitId: `${base.unitId}:age`, returnLines: { ...base.returnLines, claimsAge: 1 } }
+      : base,
   ];
 }
 

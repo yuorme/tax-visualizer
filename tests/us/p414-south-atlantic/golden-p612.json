@@ -1,0 +1,24 @@
+{
+  "marylandLocal": [
+    { "locality": "baltimore-city", "wages": 18000, "taxable": 11400, "county": 0, "city": 328 },
+    { "locality": "allegany", "wages": 18000, "taxable": 11400, "county": 328, "city": 0 },
+    { "locality": "frederick", "wages": 36800, "taxable": 30200, "county": 831, "city": 0 },
+    { "locality": "frederick", "wages": 56600, "taxable": 50000, "county": 1375, "city": 0 },
+    { "locality": "frederick", "wages": 56601, "taxable": 50001, "county": 1480, "city": 0 },
+    { "locality": "anne-arundel", "wages": 56599, "taxable": 49999, "county": 1349, "city": 0 },
+    { "locality": "anne-arundel", "wages": 56600, "taxable": 50000, "county": 1351, "city": 0 },
+    { "locality": "anne-arundel", "wages": 105000, "taxable": 100000, "county": 2820, "city": 0 }
+  ],
+  "marylandSeniorDependent": [
+    { "wages": 150000, "exemptions": 9600 },
+    { "wages": 150001, "exemptions": 4800 },
+    { "wages": 175001, "exemptions": 2400 },
+    { "wages": 200001, "exemptions": 0 }
+  ],
+  "virginiaAge": [
+    { "wages": [50001], "deduction": 11999, "taxable": 27522 },
+    { "wages": [61999], "deduction": 1, "taxable": 51518 },
+    { "wages": [62000], "deduction": 0, "taxable": 51520 },
+    { "wages": [50000, 30000], "deduction": 19000, "taxable": 40040 }
+  ]
+}

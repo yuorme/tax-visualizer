@@ -169,6 +169,17 @@ incomeTax:
                 value: 20200
                 unit: USD/year
                 evidence: *a3
+          whole-dollar-line-5a: true # Schedule A worksheet lines 1 and 13, p4-sa-fix-va-a-form.
+          joint-when-allocation-unknown: true # Form 760 filing statuses 2 and 3, p4-sa-fix-va-resident.
+          age-deduction:
+            fields:
+              minimum-age: { status: available, value: 65, unit: years, evidence: &age760 {
+                sources: [p4-sa-fix-va-resident], vintage: "2026 draft", basis: carry-forward, estimated: true,
+                derivation: November draft Form 760 exemptions and line 4 pending the final resident instructions. } }
+              maximum: { status: available, value: 12000, unit: USD/year, evidence: *age760 }
+              exemption: { status: available, value: 800, unit: USD/year, evidence: *age760 }
+              unmarried-start: { status: available, value: 50000, unit: USD/year, evidence: *age760 }
+              married-start: { status: available, value: 75000, unit: USD/year, evidence: *age760 }
           salt-cap-rule: Use shared federal2026 MAGI-based SALT cap reduction to determine applicable cap for ScheduleA
             line5a (sales taxes, or income taxes in the limited-deduction worksheet); never cap actual
             property taxes.

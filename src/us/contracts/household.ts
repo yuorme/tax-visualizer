@@ -4,6 +4,8 @@ import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchem
 const workerSchema = z.strictObject({
   id: z.string().min(1),
   age: nonnegativeSchema.int().max(64),
+  // Calendar age on December 31. Omitted on existing saves and ordinary UI entries.
+  januaryFirstBirthday: z.boolean().optional(),
   eligibleSsn: z.boolean(),
   grossAnnualWages: nonnegativeSchema,
   // Omitted means default. Explicit zero is an entry, even when the default is zero too.
@@ -12,6 +14,9 @@ const workerSchema = z.strictObject({
   traditional401kAnnual: nonnegativeSchema.optional(),
   roth401kAnnual: nonnegativeSchema.optional(),
 });
+
+export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean }) =>
+  adult.age + (adult.januaryFirstBirthday ? 1 : 0);
 
 export const filingUnitSchema = z
   .strictObject({
@@ -24,6 +29,7 @@ export const filingUnitSchema = z
       z
         .strictObject({
           id: z.string().min(1),
+          // Calendar age on the last day of the year, including adult dependents.
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
           monthsInHome: nonnegativeSchema.int().max(12),
@@ -90,11 +96,50 @@ export const homeOverridesSchema = z
         stateEducationTaxPerThousand: nonnegativeSchema,
       })
       .optional(),
+    marylandLocality: z
+      .enum([
+        "allegany",
+        "anne-arundel",
+        "baltimore-county",
+        "calvert",
+        "caroline",
+        "carroll",
+        "cecil",
+        "charles",
+        "dorchester",
+        "frederick",
+        "garrett",
+        "harford",
+        "howard",
+        "kent",
+        "montgomery",
+        "prince-georges",
+        "queen-annes",
+        "st-marys",
+        "somerset",
+        "talbot",
+        "washington",
+        "wicomico",
+        "worcester",
+        "baltimore-city",
+      ])
+      .optional(),
     combinedSalesPercent: percentSchema.optional(),
     countyEffectivePercentOfGross: percentSchema.optional(),
     cityEffectivePercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if (
+      o.marylandLocality &&
+      (o.home !== "US-MD" ||
+        o.countyEffectivePercentOfGross !== undefined ||
+        o.cityEffectivePercentOfGross !== undefined)
+    )
+      ctx.addIssue({
+        code: "custom",
+        path: ["marylandLocality"],
+        message: "Choose a Maryland locality or enter effective local rates for the home",
+      });
     if (o.ctVehiclePropertyTaxPaid !== undefined && o.home !== "US-CT")
       ctx.addIssue({ code: "custom", path: ["ctVehiclePropertyTaxPaid"], message: "Requires a Connecticut home" });
     if (o.nhHomesteadRelief !== undefined && o.home !== "US-NH")

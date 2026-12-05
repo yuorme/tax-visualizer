@@ -151,6 +151,24 @@ function calculateBar(
   }
   if (incomeTax.status === "complete") {
     const best = incomeTax.value;
+    const localReturn = best.stateTaxes[0].returnLines;
+    if (localReturn.countyIncomeTax !== undefined) {
+      for (const [id, amount] of [
+        ["county-income", localReturn.countyIncomeTax],
+        ["city-income", localReturn.cityIncomeTax],
+      ] as const) {
+        const index = lines.findIndex(line => line.id === id);
+        lines[index] = {
+          kind: "tax",
+          category: "local-income",
+          id,
+          jurisdiction,
+          amount,
+          status: stateEvidence.some(e => e.estimated) ? "estimated" : "calculated",
+          evidence: stateEvidence,
+        };
+      }
+    }
     const federalEvidence = programEvidence([federalData.incomeTax]);
     const salesEstimated =
       eligibleGeneralSalesTax.status === "available" && eligibleGeneralSalesTax.origin === "Default";

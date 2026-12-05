@@ -1,5 +1,94 @@
 # Maryland property-tax credit parameters the engine reads that the hash-pinned regional column lacks. The values
 # match the P6c-sa fixture (tests/us/p6c-sa/inputs/imports.json supplements), re-sourced from cached publications.
+md-eitc-reconciliation:
+  local-credit-rate-multiplier:
+    status: available
+    value: 10
+    unit: multiplier
+    evidence: &worksheet
+      sources: [p4-sa-md-return]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Form 502 worksheet 19B carried forward pending the 2026 resident return.
+  local-rates:
+    fields:
+      allegany: { status: available, value: 3.2, unit: percent, evidence: &rates { sources: [p4-sa-md-withholding], vintage: "2026", basis: published, estimated: false } }
+      baltimore-county: { status: available, value: 3.2, unit: percent, evidence: *rates }
+      calvert: { status: available, value: 3.2, unit: percent, evidence: *rates }
+      caroline: { status: available, value: 3.2, unit: percent, evidence: *rates }
+      carroll: { status: available, value: 3.03, unit: percent, evidence: *rates }
+      cecil: { status: available, value: 2.74, unit: percent, evidence: *rates }
+      charles: { status: available, value: 3.03, unit: percent, evidence: *rates }
+      dorchester: { status: available, value: 3.3, unit: percent, evidence: *rates }
+      garrett: { status: available, value: 2.65, unit: percent, evidence: *rates }
+      harford: { status: available, value: 3.06, unit: percent, evidence: *rates }
+      howard: { status: available, value: 3.2, unit: percent, evidence: *rates }
+      kent: { status: available, value: 3.3, unit: percent, evidence: *rates }
+      montgomery: { status: available, value: 3.2, unit: percent, evidence: *rates }
+      prince-georges: { status: available, value: 3.2, unit: percent, evidence: *rates }
+      queen-annes: { status: available, value: 3.2, unit: percent, evidence: *rates }
+      st-marys: { status: available, value: 3.2, unit: percent, evidence: *rates }
+      somerset: { status: available, value: 3.2, unit: percent, evidence: *rates }
+      talbot: { status: available, value: 2.4, unit: percent, evidence: *rates }
+      washington: { status: available, value: 2.95, unit: percent, evidence: *rates }
+      wicomico: { status: available, value: 3.2, unit: percent, evidence: *rates }
+      worcester: { status: available, value: 2.25, unit: percent, evidence: *rates }
+      baltimore-city: { status: available, value: 3.2, unit: percent, evidence: *rates }
+  # Anne Arundel uses marginal bands, Frederick a single rate on the whole taxable income.
+  anne-arundel-single:
+    - fields:
+        above: { status: available, value: 0, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 2.7, unit: percent, evidence: *rates }
+    - fields:
+        above: { status: available, value: 50000, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 2.94, unit: percent, evidence: *rates }
+    - fields:
+        above: { status: available, value: 400000, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 3.2, unit: percent, evidence: *rates }
+  anne-arundel-joint-and-head:
+    - fields:
+        above: { status: available, value: 0, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 2.7, unit: percent, evidence: *rates }
+    - fields:
+        above: { status: available, value: 75000, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 2.94, unit: percent, evidence: *rates }
+    - fields:
+        above: { status: available, value: 480000, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 3.2, unit: percent, evidence: *rates }
+  frederick-single:
+    - fields:
+        above: { status: available, value: 0, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 2.25, unit: percent, evidence: *rates }
+    - fields:
+        above: { status: available, value: 25000, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 2.75, unit: percent, evidence: *rates }
+    - fields:
+        above: { status: available, value: 50000, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 2.96, unit: percent, evidence: *rates }
+    - fields:
+        above: { status: available, value: 150000, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 3.2, unit: percent, evidence: *rates }
+  frederick-joint-and-head:
+    - fields:
+        above: { status: available, value: 0, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 2.25, unit: percent, evidence: *rates }
+    - fields:
+        above: { status: available, value: 25000, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 2.75, unit: percent, evidence: *rates }
+    - fields:
+        above: { status: available, value: 100000, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 2.96, unit: percent, evidence: *rates }
+    - fields:
+        above: { status: available, value: 250000, unit: USD/year, evidence: *rates }
+        rate: { status: available, value: 3.2, unit: percent, evidence: *rates }
+  anne-arundel-table:
+    fields:
+      below: { status: available, value: 100000, unit: USD/year, evidence: &table { sources: [p4-sa-fix-md-complete-tables], vintage: "2025", basis: carry-forward, estimated: true, derivation: Carried resident table rows at unchanged 2026 marginal rates. } }
+      row-width: { status: available, value: 50, unit: USD/year, evidence: *table }
+      short-rows-from: { status: available, value: 50, unit: USD/year, evidence: *table }
+      short-rows-below: { status: available, value: 100, unit: USD/year, evidence: *table }
+      short-row-width: { status: available, value: 25, unit: USD/year, evidence: *table }
 md-homeowners-credit:
   # Tax-Property §9-104(j)(2): no credit is granted below $1 in any year.
   minimum-credit:
