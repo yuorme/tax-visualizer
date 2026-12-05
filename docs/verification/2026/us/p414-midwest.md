@@ -855,7 +855,8 @@ $686.40. Yearly tax is **$15,842.40**. [Form 1 and school credit tables][mw4-wi]
   property-tax pairs $259/$260, $499/$500 and $749/$750 give $204/$212, $396/$404 and $596/$604.
   At $24,679 income with a $1,600 bill, the $1,460 eligible maximum less the $1,457 contribution
   leaves $3 and a $10 award. At $24,680 the award is zero. With a $500 bill, age 18 is the first eligible
-  age for a wage earner. A claimant with no earned income qualifies from age 62 under the ordinary facts. [Schedule H instructions][mw4-wi-h]
+  age for a wage earner. A claimant with no earned income qualifies from age 62 under the ordinary facts.
+  [Schedule H instructions][mw4-wi-h]
 - Form 1 line 17b gives $11 at $99 paid and $14 at $100. The last row gives $299 through $2,499,
   then $300 from $2,500. The heat-included renter column gives $143 at $5,999, $145 at $6,000
   and $300 from $12,500. On the $15,000 wage owner, only $12 of the $300 school entitlement
