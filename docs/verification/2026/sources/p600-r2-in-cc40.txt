@@ -1,0 +1,157 @@
+Title: 2026 Indiana Schedule CC-40, College Credit
+URL: https://forms.in.gov/Download.aspx?id=17277
+Fetched: 2026-12-05
+SHA-256 of the original: aab535765d771912f28ba152565153d6dfdba0281cd8c81e2fd50c1efeb49ade
+Publication date modified: 2026-07-20
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Name of Eligible Indiana College or
+University
+4-Digit Code
+Number
+Date of
+Contribution
+(MM/DD/YYYY)
+Amount of
+Contribution
+Type of Return
+Filed by the
+Contributor
+1. 00 Individual
+Corporate
+Fiduciary
+2. 00
+3. 00
+4. 00
+5. 00
+PART 2 – Individual and Fiduciary Computation of Credit
+1. Enter the total contributions to Indiana colleges and
+universities listed above ____________________________ 1 .00 1 .00
+2. Enter 50% of line 1 _________________________________ 2 .00 2 .00
+3. Limitation ($100 single return or $200 joint return)_________ 3 100.00 3 200.00
+4. Enter the lesser of line 2 or line 3 ______________________ 4 .00 4 .00
+5. Enter Indiana adjusted gross income tax from line 8 of IT-40
+or IT-40PNR, or line 10 of IT-41 ______________________ 5 .00 5 .00
+6. Allowable College Credit: Enter amount from line 4 or line 5,
+whichever is less. Enter here and on IT-40 Schedule 6, line 4;
+on IT-40PNR Schedule G, line 4; or on IT-41, line 14 ______ 6 .00 6 .00
+Indiana Department of Revenue
+Indiana College Credit
+This schedule is used to compute credit for contributions to colleges and
+universities located in Indiana. This schedule, or a statement showing the
+same information, must be filed with the contributor’s income tax return.
+Enclosure
+Sequence No. 21
+2026
+Schedule CC-40
+State Form 20152
+(R22 / 9-26)
+Column A
+Single or Married
+but Filing Separately
+Column B
+Married Filing
+a Joint Return
+PART 3 – Corporation’s Computation of Credit
+1. Enter the total contributions to Indiana colleges and universities (listed above) _______________ 1 .00
+2. Enter 50% of line 1, or $1,000, whichever is less ______________________________________ 2 .00
+3. Enter the adjusted gross income tax from the appropriate line on IT-20, IT-20S, or IT-20NP _____ 3 .00
+4. Multiply line 3 by 10% (.10) _______________________________________________________ 4 .00
+5. CREDIT: Enter line 2 or line 4, whichever is less. Enter here and on appropriate line of the
+corporate or nonprofit tax return ___________________________________________________ 5 .00
+PART 1 – Itemized Contributions to Eligible Institutions (See reverse side for list and 4-digit code number.)
+Name shown on IT-20/IT-20S/IT-20NP/IT-41 Federal Employer Identification Number
+Name(s) shown on Form IT-40/IT-40PNR Your Social Security Number
+*24100000000*24100000000
+
+--- PDF page 2 of 2 ---
+
+Code
+# Institution
+Indiana
+Location
+5000 Ancilla College .......................................... Donaldson
+4800 Anderson University ................................. Anderson
+2000 Associated Mennonite Biblical Seminary.. Elkhart
+1800 Ball State University Foundation .............. Muncie
+1801 Ball State University ................................. Muncie
+7100 Bethel College .......................................... Mishawaka
+8900 Bethany Theological Seminary ................. Richmond
+4900 Butler University ....................................... Indianapolis
+4500 Calumet College of Saint Joseph ............. Whiting
+4901 Christian Theological Seminary ................ Indianapolis
+0200 Concordia Theological Seminary.............. Fort Wayne
+6700 DePauw University ................................... Greencastle
+8901 Earlham College ....................................... Richmond
+4100 Franklin College of Indiana ....................... Franklin
+2001 Goshen College ........................................ Goshen
+4301 Grace College and Seminary ................... Winona Lake
+3900 Hanover College ....................................... Hanover
+7101 Holy Cross College ................................... Notre Dame
+3500 Huntington University ............................... Huntington
+4902 Independent Colleges of Indiana .............. Indianapolis
+0201 Indiana Tech ............................................. Fort Wayne
+8400 Indiana State University............................ Terre Haute
+8401 Indiana State University Foundation......... Terre Haute
+0202 Indiana-Purdue Foundation at Fort Wayne . Fort Wayne
+5300 Indiana University Foundation .................. Bloomington
+5301 Indiana University ..................................... Bloomington
+and regional
+campuses
+5302 Indiana University Alumni Association ...... Bloomington
+4903 Indiana University - Purdue University ..... Indianapolis
+0203 Indiana University - Purdue University ..... Fort Wayne
+2700 Indiana Wesleyan University .................... Marion
+4904 IvyTech Foundation .................................. Indianapolis
+Code
+# Institution
+Indiana
+Location
+4905 IvyTech Community College of Indiana .... Indianapolis
+and campuses
+statewide
+8500 Manchester University .............................. North Manchester
+4906 Martin University ....................................... Indianapolis
+4907 Marian University ...................................... Indianapolis
+4501 Mid-America Reformed Seminary ............ Dyer
+2600 Oakland City University ............................ Oakland City
+7901 Purdue Agricultural Alumni Association .... West Lafayette
+7902 Purdue Alumni Association ....................... West Lafayette
+7904 Purdue Foundation ................................... West Lafayette
+7905 Purdue Research Foundation................... West Lafayette
+7907 Purdue University ..................................... West Lafayette
+and regional
+campuses
+8402 Rose-Hulman Institute of Technology ....... Terre Haute
+7908 Ross-Ade Foundation ............................... West Lafayette
+3700 Saint Joseph’s College ............................. Rensselaer
+8403 Saint Mary-of-the-Woods College ............ Terre Haute
+7102 Saint Mary’s College................................. Notre Dame
+7400 Saint Meinrad School of Theology............ St. Meinrad
+2701 Taylor University ....................................... Upland
+7600 Trine University ......................................... Angola
+8200 University of Evansville............................. Evansville
+4908 University of Indianapolis.......................... Indianapolis
+7103 University of Notre Dame ......................... Notre Dame
+0205 University of Saint Francis ........................ Fort Wayne
+8201 University of Southern Indiana Foundation Evansville
+8202 University of Southern Indiana ................. Evansville
+8203 U S I-New Harmony Foundation ................ Evansville
+6400 Valparaiso University ................................ Valparaiso
+4200 Vincennes University Foundation ............. Vincennes
+4201 Vincennes University ................................ Vincennes
+5400 Wabash College ....................................... Crawfordsville
+Eligible Institutions with Code Numbers
+General Information. Indiana taxpayers are allowed a credit against their Indiana state adjusted gross income tax liability for
+contributions to eligible colleges and universities or to corporations and foundations organized and operated exclusively for the benefit
+of any eligible colleges or universities. Note: The payment of tuitions, fees, or room and board are not charitable contributions and do
+not qualify for this credit.
+An individual or fiduciary is allowed a credit of 50% of the contribution, $100 (on a single or fiduciary return) or $200 (on a jointly filed
+return), or the taxpayer’s adjusted gross income tax liability, whichever is least.The corporation’s credit is equal to 50% of the total
+amount given during the tax year. However, the credit may not exceed the lesser of: a) 10% of the corporation’s adjusted gross income
+tax liability, or b) $1,000. See Income Tax Information Bulletin #14 at www.in.gov/dor/files/ib14.pdf for more information.
+*24100000000*24100000000

@@ -1,0 +1,19 @@
+Title: Retirement Income Tax Guidance
+URL: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/retirement-income-tax-guidance
+Fetched: 2026-12-04
+SHA-256 of the original: 1008aad144bcac1b5ce49fd907c05467255f0a56d904fb946fb2d6e63ff8ebc4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Retirement Income Tax Guidance
+
+Thursday, March 13, 2025
+
+## Topics:
+
+Individual Income Tax
+Withholding Tax
+
+On March 1, 2022, Governor Kim Reynolds signed House File 2317. Division VI of that legislation excludes retirement income from Iowa taxable income for eligible taxpayers for tax years beginning on or after January 1, 2023. This guidance describes some of those changes. The Iowa Department of Revenue (Department) will update this guidance and administrative rules in the near future to implement these changes.
+
+## List items for Retirement Income Tax Guidance

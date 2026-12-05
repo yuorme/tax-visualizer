@@ -1,0 +1,684 @@
+Title: North Dakota Century Code t57c38
+URL: https://ndlegis.gov/cencode/t57c38.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 2429bef99ad1fccf9bc14f4e0d4cbb11948c3798fbadc3326677fd34c5e42979
+Publication date modified: 2025-12-31
+PDF pages: 17-28 of 69
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 17 of 69 ---
+
+h. Be in, and remain in, compliance with state and federal securities laws, and
+invest only in in-state qualified businesses or an out-of-state qualified business
+that are issuing securities in compliance with state and federal securities laws.
+4. On or before December 31, 2019, and every two calendar years thereafter, a minimum
+of fifty percent of an angel fund's investments, as defined under subdivision c of
+subsection 2, must be invested into an in-state qualified business.
+5. An angel fund shall hold the investment in an in-state qualified business or an
+out-of-state qualified business for at least three years from the date of investment. The
+three-year period does not apply if, before the end of the three-year period:
+a. The investment becomes worthless;
+b. Eighty percent or more of the assets of the in-state qualified business or
+out-of-state qualified business are sold;
+c. The in-state qualified business or out-of-state qualified business is sold;
+d. The common stock of the in-state qualified business or out-of-state qualified
+business begins trading on a public exchange; or
+e. A partner, shareholder, or member of the angel fund dies, in which case the
+exception to the three-year holding period only applies to the deceased
+individual's portion of the investment and related credit.
+6. Within thirty days after the date on which an angel fund makes an investment in an
+in-state qualified business or an out-of-state qualified business, the angel fund shall
+report the investment to the tax commissioner on forms and in the manner prescribed
+by the tax commissioner. The report must contain:
+a. The name, address, and federal employer identification number of the angel fund;
+b. The total amount of the investment from all angel investors investing in the
+in-state qualified business or out-of-state qualified business;
+c. The name, address, and social security or federal identification number of each
+angel investor investing in the in-state qualified business or out-of-state qualified
+business;
+d. The amount invested by each angel investor in the in-state qualified business or
+out-of-state qualified business;
+e. The type of security received by the angel fund in exchange for the investment;
+f. The name, address, and federal employer identification number of the in-state
+qualified business or out-of-state qualified business;
+g. The type of industry in which the in-state qualified business or out-of-state
+qualified business is engaged; and
+h. Any other information the tax commissioner determines is necessary for
+administration of this section.
+7. An angel fund is subject to a penalty of one thousand dollars per month for each
+month, or fraction thereof, the report under subsection 6 is not filed. The tax
+commissioner, for good cause shown, may waive all or part of the penalty imposed
+under this subsection.
+8. By January thirty-first of each year, the angel fund shall file with the tax commissioner
+a report showing:
+a. The name and address of each in-state qualified business or out-of-state qualified
+business in which the angel fund has made an investment;
+b. The principal place of business for each in-state qualified business or out-of-state
+qualified business reported under subdivision a;
+c. The total amount invested in each in-state qualified business or out-of-state
+qualified business; and
+d. Any other information the tax commissioner determines is necessary for
+administration of this section.
+9. For an angel fund certified before July 1, 2017, within thirty days after the end of each
+calendar year, the angel fund shall file with the tax commissioner a report showing the
+name and principal place of business of each enterprise in which the angel fund has
+an investment and the amount of the investment.
+Page No. 17
+
+--- PDF page 18 of 69 ---
+
+10. Upon receipt of a written request from the chairman of the legislative management or
+the chairman of a standing committee of the legislative assembly, the tax
+commissioner shall disclose any information described under subsections 6, 8, and 9.
+This subsection does not authorize disclosure of the angel investor's name, social
+security number or federal employer identification number, address, or any other
+information prohibited from disclosure under this chapter.
+11. Angel investors may be actively involved in the in-state qualified businesses or
+out-of-state qualified businesses in which the angel fund invests but the angel fund
+may not invest in any in-state qualified business or out-of-state qualified business if
+any one angel investor owns directly or indirectly more than forty-nine percent of the
+ownership interests in the in-state qualified business or out-of-state qualified business.
+The angel fund may not invest in an in-state qualified business or an out-of-state
+qualified business if any one angel investor is a partner, shareholder, or member of
+another passthrough entity that directly or indirectly owns more than forty-nine percent
+of the ownership interests in the in-state qualified business or out-of-state qualified
+business.
+12. Failure to comply with any provision of this section is cause to revoke the certification
+of an angel fund or an in-state qualified business or an out-of-state qualified business,
+or disallow the credit attributable to the noncompliance.
+a. Notice of the revocation of the angel fund or an in-state qualified business's or
+out-of-state qualified business's certification must be provided to the angel fund
+or the in-state qualified business or out-of-state qualified business by the tax
+commissioner, department of commerce, or securities commissioner. Within thirty
+days of receipt of the notice, the angel fund shall provide a copy of the notice to
+each of its angel investors.
+b. The angel fund's investors shall file an amended return for each taxable year in
+which the disallowed credit reduced the investor's income tax liability and pay the
+amount due. The amended return, if required, must be filed within ninety days
+after the date of the written notice given to the angel fund.
+c. If the amended return is not timely filed, the tax commissioner shall disallow the
+credit and assess any tax due. An assessment of tax made under this subsection
+is final and irrevocably fixed.
+d. If an amended return is filed as required under subdivision b, the tax
+commissioner has two years after the amended return is filed in which to audit
+and assess any tax due attributable to the revocation of the credit, even though
+other time periods for assessment under this chapter have expired. This
+subdivision does not limit or restrict any other time period for assessment under
+this chapter that has not expired.
+13. An angel fund or a representative of the fund that knowingly makes, or causes to be
+made, any material false statement or representation in any application, report, or
+other document required to be filed under any provision of this section, or omits to
+state any material statement or fact in any such application, report, or other document
+required to be filed under any provision of this section, or fails to file the report required
+in subsection 8 or 9, and after thirty days' notice to file is given by the tax
+commissioner, is subject to a penalty of ten thousand dollars.
+14. Notwithstanding any other provision of law, the tax commissioner, securities
+commissioner, and the department of commerce may exchange any information
+obtained under this section to the extent necessary to administer this section.
+57-38-01.27. Microbusiness income tax credit.
+Repealed by S.L. 2017, ch. 389, § 3.
+57-38-01.28. Marriage penalty credit.
+1. A married couple filing a joint return under section 57-38-30.3 is allowed a credit of not
+to exceed three hundred dollars per couple as determined under this section. The tax
+commissioner shall adjust the maximum amount of the credit under this subsection
+Page No. 18
+
+--- PDF page 19 of 69 ---
+
+each taxable year at the time and rate adjustments are made to rate schedules under
+subdivision g of subsection 1 of section 57-38-30.3.
+2. The credit under this section is the difference between the tax on the couple's joint
+North Dakota taxable income under the rates and income levels in subdivision b of
+subsection 1 of section 57-38-30.3 and the sum of the tax under the rates and income
+levels of subdivision a of subsection 1 of section 57-38-30.3 on the qualified income of
+the lesser-earning spouse, and the tax under the rates and income levels of
+subdivision a of subsection 1 of section 57-38-30.3 on the couple's joint North Dakota
+taxable income, minus the qualified income of the lesser-earning spouse.
+3. For a nonresident or part-year resident, the credit under this section must be adjusted
+based on the percentage calculated under subdivision f of subsection 1 of section
+57-38-30.3.
+4. For purposes of this section:
+a. "Qualifying income" means the sum of the following, to the extent included in
+North Dakota taxable income:
+(1) Earned income as defined in section 32(c)(2) of the Internal Revenue Code;
+and
+(2) Income received from a retirement pension, profit-sharing, stock bonus, or
+annuity plan.
+b. "Qualifying income of the lesser-earning spouse" means the qualifying income of
+the spouse with the lesser amount of qualifying income for the taxable year minus
+the sum of:
+(1) The amount for one exemption under section 151(d) of the Internal Revenue
+Code; and
+(2) One-half of the amount of the standard deduction under section 63(c)(2)(A)
+(4) of the Internal Revenue Code.
+57-38-01.29. Homestead income tax credit - Rules.
+Repealed by S.L. 2017, ch. 57, § 20.
+57-38-01.30. Commercial property income tax credit - Rules.
+Repealed by S.L. 2017, ch. 57, § 20.
+57-38-01.31. Employer tax credit for salary and related retirement plan contributions
+for mobilized employees.
+1. A taxpayer who is an employer in this state is entitled to a credit against tax liability as
+determined under sections 57-38-30 and 57-38-30.3 equal to twenty-five percent of
+the reduction in compensation that the taxpayer continues to pay during the taxable
+year to, or on behalf of, each employee of the taxpayer during the period that the
+employee is mobilized under title 10 of the United States Code as a member of a
+reserve or national guard component of the armed forces of the United States. The
+maximum credit allowed for each eligible employee is one thousand dollars. The
+amount of the tax credit may not exceed the amount of the taxpayer's state tax liability
+for the tax year and an excess credit may be carried forward for up to five taxable
+years. For the purposes of this subsection:
+a. "Reduction in compensation" means the amount by which the pay received
+during the taxable year by the employee for service under title 10 of the United
+States Code is less than the total amount of salary and related retirement plan
+contributions that would have been paid by the taxpayer to the employee for the
+same time period had the employee not been mobilized.
+b. "Related retirement plan contributions" means the portion of voluntary or
+matching contributions paid by the taxpayer into a defined contribution plan
+maintained by the taxpayer for the employee.
+2. A passthrough entity that is an employer in this state must be considered to be a
+taxpayer for purposes of this section. The amount of the credit determined at the
+Page No. 19
+
+--- PDF page 20 of 69 ---
+
+passthrough entity level must be passed through to the partners, shareholders, or
+members in proportion to their respective interests in the passthrough entity.
+57-38-01.32. Housing incentive fund tax credit.
+Expired by S.L. 2015, ch. 14, § 20.
+57-38-01.33. Income tax credit for purchases of manufacturing machinery and
+equipment for the purpose of automating manufacturing processes.
+Expired by S. L. 2015, ch. 445, §1.
+57-38-01.34. Corporate credit for contributions to rural leadership North Dakota.
+There is allowed a credit against the tax imposed by section 57-38-30 in an amount equal to
+fifty percent of the aggregate amount of contributions made by the taxpayer during the taxable
+year for tuition scholarships for participation in rural leadership North Dakota conducted through
+the North Dakota state university extension service. Contributions by a taxpayer may be
+earmarked for use by a designated recipient.
+57-38-01.35. Financial institutions - Net operating losses - Credit carryovers.
+1. A subchapter S corporation that was a financial institution under chapter 57-35.3 may
+elect to be treated as a taxable corporation under chapter 57-38. If an election is made
+under this section, the election:
+a. Must be made in the form and manner prescribed by the tax commissioner on the
+return filed for the tax year beginning on January 1, 2013, or the return filed for
+the short period required under subsection 8 of section 57-38-34; and
+b. Is binding until the earlier of:
+(1) The end of the tax year for which the taxpayer reports a tax liability after tax
+credits; or
+(2) The beginning of the tax year for which the taxpayer elects to be recognized
+as a subchapter S corporation under section 57-38-01.4.
+2. If an election is made under this section, the following apply:
+a. A subchapter S corporation may not file a consolidated return.
+b. Any unused credit carryovers earned by a financial institution under chapter
+57-35.3 for tax years beginning before January 1, 2013, may be carried forward
+for the same number of years the financial institution would have been entitled
+under chapter 57-35.3.
+c. Any unused net operating losses incurred by a financial institution under chapter
+57-35.3 for tax years beginning before January 1, 2013, may be carried forward
+for the same number of years the financial institution would have been entitled
+under chapter 57-35.3.
+57-38-01.36. Twenty-first century manufacturing workforce incentive.
+Expired under S.L. 2019, ch. 437, § 3.
+57-38-01.37. Individual income tax credit.
+Expired under S.L. 2021, ch. 565, § 3.
+57-38-01.38. Adoption tax credit.
+1. A taxpayer is entitled to a credit against the income tax liability under section
+57-38-30.3 for adoption expenses.
+2. The credit is equal to ten percent of the federal adoption credit allowed under
+section 23 of the Internal Revenue Code [26 U.S.C. 23] claimed by the taxpayer in the
+current taxable year.
+3. The credit allowed under this section may not exceed fifty percent of the taxpayer's
+liability for tax under this chapter. Any credit amount exceeding fifty percent of the
+Page No. 20
+
+--- PDF page 21 of 69 ---
+
+taxpayer's liability for the taxable year may be carried forward to each of the three
+succeeding taxable years, subject to the limitation in this subsection.
+57-38-01.39. Tax credit for contributions to a maternity home, child-placing agency, or
+pregnancy help center.
+1. A taxpayer is entitled to a credit against the income tax liability under section 57-38-30
+or 57-38-30.3 for contributions made to a maternity home, child-placing agency, or
+pregnancy help center.
+2. Subject to the limitations in subsection 3, the credit is equal to the aggregate amount
+of charitable contributions made by the taxpayer during the taxable year to a maternity
+home, child-placing agency, or pregnancy help center.
+3. The credit allowed under this section may not exceed fifty percent of the taxpayer's
+liability for tax under this chapter or two thousand five hundred dollars, whichever is
+less. Any credit amount exceeding the limitation in this subsection for the taxable year
+may not be claimed as a carryback or carryforward.
+4. A passthrough entity entitled to the credit under this section must be considered to be
+the taxpayer for purposes of this section and the amount of the credit allowed must be
+determined at the passthrough entity level. The amount of the total credit determined
+at the passthrough entity level must be allowed to the partners, shareholders, or
+members in proportion to their respective interests in the passthrough entity.
+5. For purposes of this subsection:
+a. "Child-placing agency" means a child-placing agency under chapter 50-12.
+b. "Maternity home" means a nonprofit facility operating for the purpose of providing
+shelter and care to a pregnant woman or parent of a child twelve months of age
+or younger.
+c. "Pregnancy help center" means a nongovernmental entity eligible for
+disbursements pursuant to section 50-06-26.
+57-38-01.40. Apprenticeship tax credit.
+1. A taxpayer is entitled to a credit as determined under this section against the income
+tax liability under section 57-38-30 or 57-38-30.3 for qualified compensation paid to an
+individual who is an apprentice in an apprenticeship program as provided in title 29,
+Code of Federal Regulations, subtitle a, part 29 or an apprentice electrician registered
+under chapter 43-09 and is employed in this state by the taxpayer.
+2. To qualify for the credit under this section, a taxpayer shall:
+a. Directly employ, supervise, and evaluate a qualified apprentice in an
+apprenticeship position located in this state.
+b. For a taxpayer that employs an individual who is an apprentice in an
+apprenticeship program as provided in title 29, Code of Federal Regulations,
+subtitle a, part 29, obtain a certification from the United States department of
+labor, bureau of apprenticeship and training, stating the taxpayer has met all the
+requirements and qualifications of the apprenticeship program as provided in
+title 29, Code of Federal Regulations, subtitle a, part 29 and submit to the tax
+commissioner proof of the certification.
+c. Submit any other information prescribed by the tax commissioner.
+3. Subject to the limitations provided in this subsection, the amount of the credit to which
+a taxpayer is entitled is ten percent of the stipend or salary paid to a qualified
+apprentice employed by the taxpayer.
+a. The aggregate amount of credits allowed to a taxpayer under this section may not
+exceed three thousand dollars in total credits for all taxable years combined.
+b. The tax credit under this section applies to a stipend or salary for not more than
+five apprentices employed by the taxpayer at the same time.
+c. The credit allowed under this section may not exceed a taxpayer's liability for tax
+under this chapter. Any credit amount exceeding a taxpayer's liability for the
+taxable year may not be claimed as a carryback or carryforward.
+Page No. 21
+
+--- PDF page 22 of 69 ---
+
+4. A passthrough entity entitled to the credit under this section must be considered to be
+the taxpayer for purposes of this section and the amount of the credit allowed must be
+determined at the passthrough entity level. The amount of the total credit determined
+at the passthrough entity level must be allowed to the partners, shareholders, or
+members in proportion to their respective interests in the passthrough entity.
+5. The tax commissioner shall prescribe, design, and make available all forms necessary
+to effectuate this section.
+57-38-01.41. Twenty-first century manufacturing and animal agricultural workforce
+incentive.
+1. A taxpayer that is a primary sector business is allowed a nonrefundable credit against
+the tax imposed under section 57-38-30 or 57-38-30.3 for purchases of qualifying
+machinery and equipment in this state to improve job quality or increase productivity.
+The amount of the credit under this section is fifteen percent of the cost of the
+qualifying machinery and equipment purchased in the taxable year. Qualified
+expenditures under this section may not be used in the calculation of any other income
+tax deduction or credit allowed under this chapter.
+2. For purposes of this section:
+a. "Animal agricultural machinery and equipment" means new or used automation
+and robotic equipment used to upgrade or advance an animal agricultural
+process. The term does not include replacement automation and robotic
+equipment that does not upgrade or advance an animal agricultural process.
+b. "Animal agricultural process" means the breeding, raising, harvesting, or
+processing of animals for producing meat, dairy, or eggs, or meat, dairy, or egg
+products. For purposes of this subdivision, "animal" means beef or dairy cattle,
+swine, sheep, goats, bison, farmed elk, or poultry.
+c. "First-time claimant" means a taxpayer that has not previously claimed a credit
+against the tax imposed under section 57-38-30 or 57-38-30.3 for purchases of
+animal agricultural machinery and equipment or manufacturing machinery and
+equipment for the purpose of automating manufacturing or animal agricultural
+processes.
+d. "Improved job quality" means a five percent increase in average wages or a five
+percent improvement in workplace safety as documented through participation in
+workforce safety and insurance safety incentive programs.
+e. "Increased productivity" means no less than a five percent increase in output or a
+five percent increase in the number of units produced per automated line per time
+period.
+f. "Manufacturing machinery and equipment" means new or used automation and
+robotic equipment used to upgrade or advance a manufacturing process. The
+term does not include replacement automation and robotic equipment that does
+not upgrade or advance a manufacturing process.
+g. "Primary sector business" has the meaning provided in section 1-01-49.
+h. "Purchase" includes qualifying machinery and equipment acquired under a capital
+lease only for the taxable year in which the lease is executed. A capital lease is a
+lease which meets generally accepted accounting principles. The qualifying costs
+of the equipment acquired under a capital lease is the fair market value of the
+equipment at the inception of the lease.
+i. "Qualifying machinery and equipment" means animal agricultural machinery and
+equipment and manufacturing machinery and equipment for the purpose of
+automating manufacturing or animal agricultural processes.
+3. The taxpayer shall claim the total credit amount for the taxable year in which the
+qualifying machinery and equipment are purchased. The credit under this section may
+not exceed the taxpayer's liability as determined under this chapter for any taxable
+year.
+Page No. 22
+
+--- PDF page 23 of 69 ---
+
+4. If the amount of the credit determined under this section exceeds the liability for tax
+under this chapter, the excess may be carried forward to each of the next five
+succeeding taxable years.
+5. a. The aggregate amount of credits allowed each calendar year under this section
+may not exceed three million dollars.
+(1) From the aggregate credit limit in this subdivision, the tax commissioner
+shall designate:
+(a) Five hundred thousand dollars for credits claimed by first-time
+claimants for animal agricultural machinery and equipment for the
+purpose of automating animal agricultural processes; and
+(b) Five hundred thousand dollars for credits claimed by first-time
+claimants for manufacturing machinery and equipment for the purpose
+of automating manufacturing processes.
+(2) If the portion of the aggregate limit which is designated for first-time
+claimants in paragraph 1 is greater than the amount of credits claimed by
+the corresponding first-time claimants, the remaining portion of the
+aggregate limit which is designated for the first-time claimants in
+paragraph 1 must be included in the amount available to claimants that are
+not first-time claimants.
+(3) If the portion of the aggregate limit which is not designated for first-time
+claimants in paragraph 1 is greater than the amount of credits claimed by
+claimants that are not first-time claimants, the remaining portion of the
+aggregate limit which is not designated for first-time claimants in
+paragraph 1 must be included in the amount available to first-time claimants
+to the extent necessary to satisfy all first-time claims.
+(4) If the sum of the portion of the aggregate limit which is designated for the
+corresponding first-time claimants in paragraph 1 and any amount available
+to the first-time claimants under paragraph 3 is less than the amount of
+credits claimed by the first-time claimants, the tax commissioner shall
+prorate the credits among the first-time claimants.
+b. If the maximum amount of allowed credits are not claimed in any calendar year,
+any remaining unclaimed credits may be carried forward and made available in
+the next succeeding calendar year.
+c. After determining the credits claimed by the first-time claimants as provided in
+subdivision a, if the aggregate amount of credits claimed under this section by
+claimants that are not first-time claimants exceeds the amount available to
+claimants that are not first-time claimants in a calendar year, the tax
+commissioner shall prorate the credits among the claimants that are not first-time
+claimants.
+6. If a taxpayer entitled to the credit provided by this section is a member of a group of
+corporations filing a North Dakota consolidated tax return using the combined
+reporting method, the credit may be claimed against the aggregate North Dakota tax
+liability of all the corporations included in the North Dakota consolidated return.
+7. A passthrough entity entitled to the credit under this section must be considered to be
+the taxpayer for purposes of calculating the credit. The amount of the allowable credit
+must be determined at the passthrough entity level. The total credit determined at the
+entity level must be passed through to the partners, shareholders, or members in
+proportion to their respective interests in the passthrough entity. An individual taxpayer
+may take the credit passed through under this subsection against the individual's state
+income tax liability under section 57-38-30.3.
+8. The department of commerce shall provide the tax commissioner the name, address,
+and federal identification number or social security number of the taxpayer approved
+as qualifying for the credit under this section, and a list of those items approved as a
+qualified expenditure by the department. The taxpayer claiming the credit shall file with
+the taxpayer's return, on forms prescribed by the tax commissioner, the following
+information:
+Page No. 23
+
+--- PDF page 24 of 69 ---
+
+a. The name, address, and federal identification number or social security number
+of the taxpayer that made the purchase; and
+b. An itemization of:
+(1) Each item of machinery or equipment purchased for automation, including a
+description of the equipment or system being upgraded or advanced, and an
+explanation of how the upgrade or advancement will improve job quality or
+increase productivity;
+(2) The amount paid for each item of machinery or equipment if the amount
+paid for the machinery or equipment is being used as a basis for calculating
+the credit; and
+(3) The date on which payment for the purchase was made.
+9. Within one year after claiming a tax credit under this section, a taxpayer shall file with
+the tax commissioner a report that documents the improved job quality or increased
+productivity required under this section and any other information the tax
+commissioner determines is necessary for administration of this section. Failure to
+document the improved job quality or increased productivity requirements is cause to
+disallow the credit attributable to the noncompliance. The tax commissioner shall
+provide notice of the disallowed credit to the taxpayer. Within ninety days after the date
+of the notice, the taxpayer shall file an amended return for each taxable year in which
+the disallowed credit reduced the taxpayer's tax liability and pay the amount due. If an
+amended return is not filed timely, the tax commissioner shall disallow the credit and
+assess any tax due. An assessment of tax made under this subsection is final and
+irrevocably fixed.
+10. Notwithstanding the time limitations contained in section 57-38-38, this section does
+not prohibit the tax commissioner from conducting an examination of the credit claimed
+and assessing additional tax due under section 57-38-38.
+57-38-01.42. Child care contribution credit.
+1. A taxpayer that is a qualified employer is entitled to a credit against the income tax
+liability under section 57-38-30 or 57-38-30.3 as provided in this section. The total
+credit available with respect to each qualified employer is equal to fifty percent of the
+taxpayer's aggregate child care contributions paid during the taxable year. The credit
+must be claimed for the taxable year in which the child care contributions are made.
+2. The credit allowed under this section may not exceed the liability for tax under this
+chapter. Any credit amount exceeding a taxpayer's liability for the taxable year may not
+be claimed as a carryback or carryforward.
+3. A passthrough entity entitled to the credit under this section must be considered to be
+the taxpayer for purposes of this section and the amount of the credit allowed must be
+determined at the passthrough entity level. The amount of the total credit determined
+at the passthrough entity level must be allowed to the partners, shareholders, or
+members in proportion to their respective interests in the passthrough entity.
+4. To receive the tax credit provided under this section, a taxpayer shall claim the credit
+in the form and manner prescribed by the tax commissioner. The tax commissioner
+shall prescribe, design, and make available all forms necessary to effectuate this
+section.
+5. For purposes of this section:
+a. "Aggregate child care contributions" means the total amount of child care
+contributions made by a qualified employer to all qualified employees during the
+taxable year, limited to the first one thousand dollars in child care contributions
+per qualified employee.
+b. "Child care contribution" means a payment made to a child care provider by a
+qualified employer to subsidize a qualified employee's child care costs and a
+payment made to a qualified employee's child care costs.
+c. "Child care costs" means costs incurred by an employee for early childhood
+services rendered by a child care provider, which are incurred to enable the
+employee to be gainfully employed by an employer.
+Page No. 24
+
+--- PDF page 25 of 69 ---
+
+d. "Child care provider" means an early childhood services provider licensed under
+chapter 50-11.1 or a substantially similar provider that is licensed by another state
+and provides early childhood services within ten miles of this state.
+e. "Early childhood services" has the same meaning as in section 50-11.1-02.
+f. "Qualified employee" means an individual employed by the qualified employer
+claiming the credit under this section.
+g. "Qualified employer" means an employer that, in the taxable year:
+(1) Made a child care contribution; and
+(2) Provided an equal opportunity to all employees that have child care costs to
+receive an equal child care contribution from the employer during the
+taxable year.
+57-38-02. Annual tax on individuals.
+Repealed by S.L. 2009, ch. 545, § 32.
+57-38-03. Imposition of tax against nonresidents.
+The tax imposed by this chapter must be levied, collected, and paid annually upon and with
+respect to income derived from all property owned, from all gaming activity carried on in this
+state, and from every business, trade, profession, or occupation carried on in this state by
+natural persons not residents of the state at the rates specified with respect to net income of a
+resident of North Dakota.
+57-38-04. Allocation and apportionment of gross income of individuals.
+The gross income of individuals must be allocated and apportioned as follows:
+1. a. Income from personal or professional services performed in this state by
+individuals must be assigned to this state regardless of the residence of the
+recipients of such income, except that income from such services performed
+within this state by an individual who resides and has the individual's place of
+abode in another state to which place of abode the individual customarily returns
+at least once a month must be excluded from the individual's income for the
+purposes of this chapter if such income is subject to an income tax imposed by
+the state in which the individual resides, provided that the state in which the
+individual resides allows a similar exclusion for income received from similar
+services performed in that state by residents of North Dakota.
+b. Notwithstanding any other provision of this chapter, the compensation received
+from services performed within this state by an individual, who performs services
+for a common carrier engaged in interstate transportation and who resides and
+has the individual's place of abode to which the individual customarily returns at
+least once a month in another state, must be excluded from income to the extent
+that the income is subject to an income tax imposed by the state of the
+individual's residence; provided, that the state allows a similar exclusion of the
+compensation received by residents of North Dakota for similar services
+performed therein, or a credit against the tax imposed on the income of residents
+of this state that is substantially similar in effect. For purposes of this subdivision,
+the term an individual who performs services for a common carrier engaged in
+interstate transportation is limited to an individual who performs the services for a
+common carrier only during the course of making regular runs into North Dakota
+or from within North Dakota to outside North Dakota, or both, on the
+transportation system of the common carrier.
+2. Income received from personal or professional services performed by residents of this
+state, regardless of where such services are performed, and income received by
+residents of this state from intangible personal property must be assigned to this state.
+3. Income and gains received from tangible property not employed in the business and
+from tangible property employed in the business of the taxpayer, if such business
+consists principally of the holding of such property and collection of income and gains
+Page No. 25
+
+--- PDF page 26 of 69 ---
+
+therefrom, must be assigned to this state without regard to the residence of the
+recipient if such property has a situs within this state.
+4. Income derived from business activity carried on by an individual as a sole
+proprietorship, or through a partnership, subchapter S corporation, or other
+passthrough entity, must be assigned to this state without regard to the residence of
+the individual if the business activity is conducted wholly within this state. Income
+derived from gaming activity carried on in this state by an individual must be assigned
+to this state without regard to the residence of the individual.
+5. Whenever business activity is carried on partly within and partly without this state by a
+nonresident of this state as a sole proprietorship, or through a partnership,
+subchapter S corporation, or other passthrough entity, the entire income therefrom
+must be allocated to this state and to other states, according to the provisions of
+chapter 57-38.1 but only according to the apportionment method provided under
+subsection 1 of section 57-38.1-09, providing for allocation and apportionment of
+income of corporations doing business within and without this state.
+6. a. Income and gains received by a resident of this state from tangible property not
+employed in the business and from tangible property employed in the business of
+the taxpayer, if the business consists principally of the holding of the property and
+the collection of income and gains from the business, must be assigned to this
+state without regard to the situs of the property.
+b. Income derived from business activity carried on by residents of this state,
+whether the business activity is conducted as a sole proprietorship, or through a
+partnership, subchapter S corporation, or other passthrough entity, must be
+assigned to this state without regard to where the business activity is conducted,
+and the provisions of chapter 57-38.1 do not apply. If the taxpayer believes the
+operation of this subdivision with respect to the taxpayer's income is unjust, the
+taxpayer may petition the tax commissioner who may allow use of another
+method of reporting income, including separate accounting.
+7. All other items of gross income must be assigned to the taxpayer's domicile.
+8. The privileges granted nonresidents apply only when other states grant to the
+residents of North Dakota the same privilege.
+57-38-05. Certain income of nonresidents not taxed.
+Unless the income, gains, or both, arise from transactions in the regular course of the
+taxpayer's trade or business carried on in this state, or unless the acquisition, management, and
+disposition of intangible personal property constitutes a trade or business carried on in this
+state, or unless the income, gains, or both, arise from gaming activity carried on in this state,
+income of nonresidents derived from land contracts, mortgages, stocks, bonds, or other
+intangible personal property, or from the sale of intangible personal property, may not be taxed.
+57-38-06. General provisions applicable to nonresidents.
+The provisions of law applicable to the assessment, levy, and collection of income taxes
+from resident individuals, as to income, taxable income, adjustments to taxable income, and the
+allocation or proration of any such items, and all other provisions not inconsistent with the
+provisions of this chapter especially made applicable to nonresidents, govern the levy and
+collection of income taxes from nonresident individuals.
+57-38-06.1. Exemptions for nonresident individual.
+Repealed by S.L. 2009, ch. 545, § 32.
+57-38-07. Tax imposed on fiduciaries - Charge against estate or trust.
+The tax imposed by this chapter applies to and becomes a charge against estates and
+trusts with respect to their taxable income as defined in this chapter and the rates must be the
+same as those applicable to individuals. The fiduciary is responsible for making the return of
+income for the estate or trust for which the fiduciary acts, whether such income is taxable to the
+Page No. 26
+
+--- PDF page 27 of 69 ---
+
+estate or trust or to the beneficiaries thereof. Fiduciaries required to make returns are subject to
+all of the provisions of this chapter which apply to individuals.
+57-38-07.1. Taxation of two or more member limited liability companies.
+For purposes of this chapter, a limited liability company having two or more members that is
+formed under either the laws of this state or under similar laws of another state, and that is
+considered to be a partnership for federal income tax purposes, is considered to be a
+partnership and the members must be considered to be partners. A limited liability company
+having two or more members that is not treated as a partnership for federal income tax
+purposes must be treated as a corporation for state tax purposes.
+57-38-07.2. Taxation of single-member limited liability companies.
+For purposes of this chapter, a limited liability company having a single member which is
+formed under either the laws of this state or under similar laws of another state and that is
+considered to be a corporation for federal income tax purposes is considered to be a
+corporation for state tax purposes. A limited liability company having a single member which is
+not treated as a corporation for federal income tax purposes is disregarded as an entity
+separate from its owner for state tax purposes.
+57-38-08. Partnerships not subject to tax.
+Partnerships are not subject to tax under this chapter. Persons carrying on a business as
+partners are taxable on their respective shares of the partnership's income, gain, loss, and
+deduction included in the partner's federal taxable income, as provided under
+section 57-38-08.1.
+57-38-08.1. Allocation and apportionment of partnership income - Taxation of
+partners.
+1. A partnership that carries on its business activity entirely within this state shall report
+all of its income or loss to this state. A partnership that carries on its business activity
+within and without this state shall allocate and apportion its income or loss to this state
+in the same manner as the income or loss of a corporation is allocated and
+apportioned to the state under chapter 57-38.1.
+2. Resident partners, limited to individuals, estates, and trusts, must report their entire
+distributive share to this state as provided in subdivision b of subsection 6 of
+section 57-38-04, and may claim a credit for taxes paid to another state on that portion
+of their distributive share attributable to and taxed by another state.
+3. a. In determining the gross income of a nonresident partner, limited to individuals,
+estates, and trusts, there must be included only that part derived from or
+connected with sources in this state of the partner's distributive share of items of
+partnership income, gain, loss and deduction, or item thereof, entering into the
+federal taxable income of the partner, as determined under section 57-38-04.
+Except as otherwise provided in this subdivision, guaranteed payments paid to
+nonresident partners of a partnership that has business activity in this state are
+treated as a distributive share of partnership income for state tax purposes. In the
+case of a professional service partnership, the portion of a guaranteed payment
+paid to a nonresident partner attributable to a reasonable salary may not be
+treated as a distributive share. The portion of the guaranteed payment not treated
+as a distributive share that is for services performed in this state must be
+assigned as provided under subsection 1 of section 57-38-04. For purposes of
+this subdivision, "professional service partnership" means a partnership that
+engages in the practice of law, accounting, medicine, and any other profession in
+which neither capital nor the services of employees are a material
+income-producing factor.
+b. In determining the sources of a nonresident partner's income, no effect shall be
+given to a provision in the partnership agreement which:
+Page No. 27
+
+--- PDF page 28 of 69 ---
+
+(1) Characterizes payments to the partners as being for services or for the use
+of capital or allocates to the partner, as income or gain from sources outside
+this state, a greater proportion of the partner's distributive share of
+partnership income or gain than the ratio of partnership income or gain from
+sources outside this state to partnership income or gain from all sources,
+except as authorized in subdivision d; or
+(2) Allocates to the partner a greater proportion of a partnership item of loss or
+deduction connected with sources in this state than the proportionate share
+of the partner, for federal income tax purposes, of partnership loss or
+deduction generally, except as authorized in subdivision d.
+c. Any modification to federal taxable income described in this chapter that relates
+to an item of partnership income, gain, loss, or deduction, or item thereof, must
+be made in accordance with the partner's distributive share, for federal income
+tax purposes, of the item to which the modification relates, but limited to the
+partner's portion of the item derived from or connected with sources in this state.
+d. On application, the commissioner may authorize the use of other methods of
+determining a nonresident partner's portion of partnership items derived from or
+connected with sources in this state, and the related modifications, as may be
+appropriate and equitable, on the terms and conditions as it may require.
+57-38-09. Exempt organizations.
+1. A person or organization exempt from federal income taxation under the provisions of
+the Internal Revenue Code of 1954, as amended, is also exempt from the tax imposed
+by this chapter in each year such person or organization satisfies the requirements of
+the Internal Revenue Code of 1954, as amended, for exemption from federal income
+taxation. If the exemption applicable to any person or organization under the
+provisions of the Internal Revenue Code of 1954, as amended, is limited or qualified in
+any manner, the exemption from taxes imposed by this section must be limited or
+qualified in a similar manner.
+2. Notwithstanding the provisions of subsection 1, the unrelated business taxable
+income, as computed under the provisions of the Internal Revenue Code of 1954, as
+amended, of any person or organization otherwise exempt from the tax imposed by
+this chapter and subject to the tax imposed on unrelated business income by the
+Internal Revenue Code of 1954, as amended, is subject to the tax which would have
+been imposed by this chapter but for the provisions of subsection 1.
+3. In addition to the persons or organizations exempt from federal income taxation under
+the provisions of the Internal Revenue Code of 1954, as amended, there shall also be
+exempt from the tax imposed by this chapter insurance companies doing business in
+the state and paying a tax upon the gross amount of premiums received in the state.
+57-38-09.1. Organizations exempt from income tax - File return.
+Any organization exempt from taxation pursuant to section 57-38-09 must provide the tax
+commissioner, in such form and manner as may be prescribed by the tax commissioner,
+information as is necessary to enable the tax commissioner to determine the exempt status of
+the organization.
+57-38-10. Allocation and apportionment of partnership income.
+Repealed by S.L. 2001, ch. 525, § 4.
+57-38-11. Annual tax on corporations.
+The tax imposed by this chapter must be levied, collected, and paid annually with respect to
+its North Dakota income, as hereinafter defined, received by every corporation doing business
+in this state.
+Page No. 28
