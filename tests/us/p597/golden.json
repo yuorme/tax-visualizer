@@ -1,0 +1,68 @@
+{
+  "ct": [
+    { "id": "renter-one-vehicle", "wages": [40000], "vehicles": [300], "credit": 300 },
+    {
+      "id": "owner-property-lines-and-phaseout",
+      "wages": [49501],
+      "bill": 100.5,
+      "vehicles": [15, 168.5],
+      "credit": 229
+    },
+    { "id": "joint-best-two", "wages": [40000, 31000], "vehicles": [60, 90, 100], "credit": 161 },
+    { "id": "liability-after-personal-credit", "wages": [21000], "vehicles": [300], "credit": 60 },
+    { "id": "combined-maximum", "wages": [49501], "bill": 150, "vehicles": [240], "credit": 255 }
+  ],
+  "ctCeilings": [
+    { "status": "single", "income": 109500, "at": 30, "above": 0 },
+    { "status": "married-filing-jointly", "income": 130500, "at": 30, "above": 0 },
+    { "status": "head-of-household", "income": 114500, "at": 30, "above": 0 }
+  ],
+  "nh": [
+    {
+      "id": "dp8-hooksett",
+      "wages": [15200, 6500],
+      "assessment": 220000,
+      "share": 100,
+      "ratio": 0.851,
+      "rate": 1.15,
+      "credit": 215.3
+    },
+    {
+      "id": "partial-homestead-line-15-cents",
+      "wages": [23100],
+      "assessment": 200100,
+      "share": 50,
+      "ratio": 0.851,
+      "rate": 1.15,
+      "credit": 69.04
+    },
+    {
+      "id": "line-15-half-cent",
+      "wages": [20000],
+      "assessment": 100500,
+      "share": 100,
+      "ratio": 1,
+      "rate": 1.15,
+      "credit": 115.58
+    },
+    {
+      "id": "above-par-equalization",
+      "wages": [32400],
+      "assessment": 300000,
+      "share": 100,
+      "ratio": 1.1,
+      "rate": 1.5,
+      "credit": 72.6
+    },
+    {
+      "id": "salem-zero-net-bill",
+      "wages": [20000],
+      "bill": 0,
+      "assessment": 50000,
+      "share": 100,
+      "ratio": 1,
+      "rate": 1,
+      "credit": 50
+    }
+  ]
+}

@@ -992,3 +992,11 @@ p414-ct-ny-harbor-spot-2026:
   url: https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=EER_EPMRU_PF4_Y35NY_DPG
   retrievedOn: 2026-12-04
   publicationStatus: final
+
+p597-ct-schedule3:
+  label: Form CT-1040 Schedule 3, lines 60–68
+  publisher: Connecticut Department of Revenue Services
+  vintage: "2025"
+  url: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040_1225.pdf
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
