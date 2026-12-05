@@ -1,0 +1,12 @@
+[
+  { "taxable": 49, "singleSeparate": 0, "jointHead": 0 },
+  { "taxable": 50, "singleSeparate": 1, "jointHead": 1 },
+  { "taxable": 70100, "singleSeparate": 2382, "jointHead": 1299 },
+  { "taxable": 75449, "singleSeparate": 2678, "jointHead": 1485 },
+  { "taxable": 75450, "singleSeparate": 2682, "jointHead": 1487 },
+  { "taxable": 75499, "singleSeparate": 2682, "jointHead": 1487 },
+  { "taxable": 75500, "singleSeparate": 2685, "jointHead": 1488 },
+  { "taxable": 99999, "singleSeparate": 4242, "jointHead": 2749 },
+  { "taxable": 100000, "singleSeparate": 4243.75, "jointHead": 2750 },
+  { "taxable": 100001, "singleSeparate": 4243.8137, "jointHead": 2750.05525 }
+]

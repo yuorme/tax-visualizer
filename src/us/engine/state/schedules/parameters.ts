@@ -53,7 +53,7 @@ export const round = (value: number, places = 0): number => {
 export function bracketTax(
   value: Parameter | undefined,
   income: number,
-  rounding?: "cents-on-base" | "cents-on-excess",
+  method?: "cents-on-base" | "cents-on-excess" | "marginal-rates",
 ): number {
   const brackets = rows(value);
   let tax = 0;
@@ -78,10 +78,11 @@ export function bracketTax(
     if (income <= through && income >= from) {
       const base = bracket["base-tax"] ?? bracket["tax-at-floor"];
       const excess = (income - from) * bracketRate;
+      if (method === "marginal-rates") return tax + excess;
       const baseTax = base === undefined ? tax : number(base);
       return (
-        (rounding === "cents-on-base" ? round(baseTax, 2) : baseTax) +
-        (rounding === "cents-on-excess" ? round(excess, 2) : excess)
+        (method === "cents-on-base" ? round(baseTax, 2) : baseTax) +
+        (method === "cents-on-excess" ? round(excess, 2) : excess)
       );
     }
     tax += Math.max(0, through - from) * bracketRate;

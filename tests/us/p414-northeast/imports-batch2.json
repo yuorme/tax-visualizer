@@ -9,8 +9,8 @@
     {
       "path": "data/us/2026/northeast/NJ.yaml",
       "sha256": "9ada489e305a4b1cc9bd9c2b6ea4bb45910e5d9e4587c876dc5a2b50f295b687",
-      "productionSha256": "1b02e497e302b4e4a2026f273872481b95b004039222256308951c26e1cfe2db",
-      "change": "#599 review"
+      "productionSha256": "7122b1c7e1bd81ea02253f3f7997db6995e6a832b4cf4120e86e6a22d3a1c855",
+      "change": "#599 review and #601 resident table"
     },
     {
       "path": "data/us/2026/northeast/RI.yaml",

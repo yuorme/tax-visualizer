@@ -113,7 +113,7 @@ incomeTax:
     status: available
     programs:
       - id: nj-schedule-a
-        program: nj-schedule-a
+        program: nj-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -121,11 +121,11 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-nj-estimated-2026
-          vintage: "2026"
-          basis: derived
-          estimated: true
-          derivation: Use2026 estimated-payment schedules; below100000 final resident table lookup may differ by
-            rounding, so schedule fallback is estimated. Numeric published thresholds/rates are retained.
+            - p601-nj-tax-table
+            - p601-nj-table-years
+          vintage: 2018 and later resident table and 2026 rate schedules
+          basis: published
+          estimated: false
         filingStatuses:
           - single
           - married-filing-separately
@@ -380,7 +380,7 @@ incomeTax:
               basis: published
               estimated: false
       - id: nj-schedule-b
-        program: nj-schedule-b
+        program: nj-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -388,11 +388,11 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-nj-estimated-2026
-          vintage: "2026"
-          basis: derived
-          estimated: true
-          derivation: Use2026 estimated-payment schedules; below100000 final resident table lookup may differ by
-            rounding, so schedule fallback is estimated. Numeric published thresholds/rates are retained.
+            - p601-nj-tax-table
+            - p601-nj-table-years
+          vintage: 2018 and later resident table and 2026 rate schedules
+          basis: published
+          estimated: false
         filingStatuses:
           - head-of-household
           - married-filing-jointly
