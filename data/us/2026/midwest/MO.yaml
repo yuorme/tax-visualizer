@@ -239,7 +239,7 @@ incomeTax:
     status: available
     programs:
       - id: mo-working-family
-        program: federal-eitc-match
+        program: mo-combined-working-family-credit
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -251,6 +251,7 @@ incomeTax:
         evidence:
           sources:
             - p4-mw-mo-eitc
+            - p4-mw-mo-book
           vintage: "2026"
           basis: derived
           estimated: true
@@ -267,6 +268,7 @@ incomeTax:
               basis: published
               estimated: false
           refundable: false
+          uses-federal-filing-status: true
           ordering: After miscellaneous and property-tax credits; limited to remaining liability, no carryforward.
             Married filing separately ineligible.
           investment-income-assumption: Zero investment income under wage-only scope; 2026 indexed investment-income
@@ -631,6 +633,7 @@ incomeTax:
             value: 10000
             unit: USD/year
             evidence: *a2
+          deduct-refundable-aotc: true
           federal-liability: For federal Form 1040, start with line 22 and subtract line 27a (EITC), line 29
             (refundable American Opportunity Credit), Schedule 2 Part I line 3, and Schedule 3 Part II line 9.
             Add eligible other federal taxes per MO-1040 line 10 and floor at zero. Exclude FICA.
