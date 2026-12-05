@@ -1,0 +1,144 @@
+{
+  "commit": "efff0289f6e0ef995427ae7349f2783f4ba0cbca",
+  "jurisdictions": [
+    "MI"
+  ],
+  "files": [
+    {
+      "path": "data/us/2026/midwest/MI.yaml",
+      "sha256": "20e8192088738e1dd91a65a9586c87ceaa5b5fb8e87166b0e1ddf6bba6440c02"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",
+      "sha256": "6c7b2480d62a50c6c08ec2235ee2265e7ac53d0a9a53eee16e691c2cb3efdb43"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-county-2025.txt",
+      "sha256": "c89fbc7c4f9de88df643a8bb885ef29a0641374a03e255cf587f8e74080d914f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-eia-2026-1.txt",
+      "sha256": "d232ecbe60e35392196850da0075bd9f7031a6d25eba1eb9c44bea6a56c20851"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-eia-2026-2.txt",
+      "sha256": "67d569c3d4bc03d9f09b651c0375a54f462eda01efad055f377509b39171b655"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-drivers-2024.txt",
+      "sha256": "0d838308bebe5ed2ac2560a22152e13c651aeaef6cf3651f3a3396d264372150"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-vm2-2024.txt",
+      "sha256": "f7f4aa5f63bf3c271c6831176d1d54d61304598c1e778bb4478c2a001d4587bc"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-fhwa-vm4-2024.txt",
+      "sha256": "067713113859bb3b7d7f93d1ac0d6b93c4bd707fbbedebdb048eb4a979d0608c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-irs-2025.txt",
+      "sha256": "183dbdf74d6a45064e2bc3c761fc997903877d2b2ac92dc36e228c586bca3bd7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-leave-inventory.txt",
+      "sha256": "fecbcbc280c855b944b29e40ce0d14b4cfb455284930cf888cd845534e20c26d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-city-battle-creek.txt",
+      "sha256": "f9e9356ba88e2bb5efc2bf2d5bbe3d75daf27fc37d26a87561c305dcc172acd9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-city-comparison.txt",
+      "sha256": "9b56c7ccf41bf9d7e384a57ec2fc93b986f74cd2b7f6b314d543ca7782db186e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-city-east-lansing.txt",
+      "sha256": "45aa4acfe66d126c0e0d90257fdc6b9dc0397d4ddd6c3943da0b0ed6bc704638"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-city-ionia.txt",
+      "sha256": "a005120b6b4cceda42d1de94907af1a814949a8af47680e60ef30940cbf8e2ab"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-city-saginaw.txt",
+      "sha256": "8feb38702135fac93d28fdac76076366151060d3c138035467e7ee40e0a947b7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-cpi.txt",
+      "sha256": "98463b24c48a3e3cfc195667abf6a4cd69e639b9e8e611ea1e83f5be4460530a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-fuel-law.txt",
+      "sha256": "7e33031c3c445d588b28e00aeacae276982224ddd6234761a8e37d7401c022b6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-guide.txt",
+      "sha256": "32ae413b836313bc628f3b47350762e799b0230a60b7b21b2ec93f58c4e9e5bd"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-homestead-formula.txt",
+      "sha256": "4f81328769c633dba4d08c81d9c758e8ca4859553d396765107c8c60995dd379"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-homestead-law.txt",
+      "sha256": "5a2acaa8606c5cebaa965bada3ac2a6ba69a6ceb8113d27e90f1dc83d30b3c6c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-resource-definition.txt",
+      "sha256": "8b6cc4ecdf1e99a13f30bd6d8bf7f7944bc70bfb153429b92882bb369e2529cf"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-resource-law.txt",
+      "sha256": "092b834f7989708c858da69b50fa19f77859b596d7e7d600f83fc6aa7ad49363"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-usda.txt",
+      "sha256": "784adaf3d7f1fec0cf4554e0b39281b29fd57fe781f364c91a10c3a08151e566"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-value.txt",
+      "sha256": "e251b8172fe318e5a9574bb3ae1f759a2eff151317cc57fe1c0ce1a916f3d1bb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-mi-withholding.txt",
+      "sha256": "e78ce3542b6657c9f9aa0470129599fff467d96b797d4254bc1969e41d3e0101"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-place-2025.txt",
+      "sha256": "fdbe7a3576ed38949206df02cfbf0e3865dfa2ceaf0259f600d6593e6b2479e0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-mi-sales.txt",
+      "sha256": "5b0e25dba42c1017b2e13afafccf568e2fe1337ac686d7664d34f15607c05222"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-sales-2026.txt",
+      "sha256": "5565b8033abebd8cd56fd79ac53e33d0f82d984bee0096d669b18ba1586363d4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ui-2026.txt",
+      "sha256": "cfafad4d9162967f5c00e6b1e1301f5ff8ee409854424106778c8f56f18e9af8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-ui-financing.txt",
+      "sha256": "e6855a15d1b4c131255dc7c4f2212e65841b6af24206afeb62c7d50a043ebebd"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/MI-driving.json",
+      "sha256": "35f9c000019d45a55806cef09018400386e95db5d7fc766a245e65e168c32882"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/MI-housing.json",
+      "sha256": "3f3cb2a77ec86ecd848bfb752589f5505fa8e9fb40becf8209d4278bb1942f2d"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/MI-irs-spending.json",
+      "sha256": "0fc3cd949b9c76fb7be5baa44cbf64eebc7f56af46beb4117386b4d1c164e9b3"
+    },
+    {
+      "path": "tests/us/p4-mw/inputs/MI-local-income.json",
+      "sha256": "5700aaee005e143208a838d4b6e2dad84d0b8aef6f43ddb6a69c0d493be4ab0a"
+    }
+  ]
+}
