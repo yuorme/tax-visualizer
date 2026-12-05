@@ -1,0 +1,478 @@
+Title: 2026 Tax Expenditure Report
+URL: https://nebraskalegislature.gov/FloorDocs/109/PDF/Agencies/Revenue__Department_of/151_20261015-064317.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: ed22c71bc593d7fd8b4e46b388f8bcab7f2a27b63429d4c40536ec510854f37a
+Publication date modified: 2026-10-06
+PDF pages: 33-42 of 88
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 33 of 88 ---
+
+Subtraction for Foreign Income Taxed in Excess of Maximum Federal Tax Rate
+Statutory citation: 77-2716(6)
+Description: A subtraction is allowed from federal taxable income for any portion of income subject to tax by
+a foreign country that is higher than the maximum federal tax rate.
+Estimate: Indeterminable
+Net Operating Losses
+Statutory citation: 77-2716(2)
+Description: A subtraction is allowed to a resident individual, estate, or trust for a federal net operating loss
+(NOL), which is adjusted for the modifications to federal AGI in the statutes. A nonresident or
+partial-year resident individual, estate, or trust is allowed a subtraction for a federal NOL adjusted
+by the modifications in the statutes. Any carryovers or carrybacks are limited to the portion of
+the loss derived from Nebraska sources.
+Estimate: $19,113,000
+State Income Tax Refund
+Statutory citation: 77-2716(3)
+Description: A subtraction is allowed for any state income tax refund included in federal AGI.
+Estimate: $2,339,000
+Foreign Dividend Subtraction
+Statutory citation: 77-2716(5)
+Description: A subtraction is allowed from taxable income for any dividends received for a foreign corporation
+not subject to the Internal Revenue Code.
+Estimate: $15,035,000
+IRC § 1341(A)(5) Exclusion
+Statutory citation: 77-2716(7)
+Description: Federal AGI is reduced by any amount repaid by the taxpayer under the federal claim of right
+principle.
+Estimate: Not available
+Contributions to the Nebraska Educational Savings Plan
+Trust Statutory citation: 77-2716(8)(b)
+Description: A subtraction is allowed from AGI (for individuals), and from taxable income (for corporations
+and fiduciaries), for any contribution as a participant in the Nebraska educational savings plan
+trust. The subtraction cannot exceed $5,000 for a married, filing separately return, or $10,000
+for any other return.
+Estimate: $4,811,000
+Nebraska Standard Deduction
+Statutory citation: 77-2716.01(3)
+Description: An individual taxpayer not itemizing deductions is allowed a standard deduction equal to the
+smaller of the federal standard deduction or the Nebraska standard deduction amounts in Neb.
+Rev. Stat.§ 77-2716.01(3)(b). Additional standard deduction amounts are allowed to elderly and
+blind taxpayers.
+Assumption: No standard deduction and no itemized deduction.
+Estimate: $523,000,000
+2026 Nebraska Tax Expenditure Report Section B, 3
+
+--- PDF page 34 of 88 ---
+
+Nebraska Itemized Deductions
+Statutory citation: 77-2716.01(3)
+Description: An individual taxpayer itemizing deductions for federal purposes is allowed the greater of either
+the Nebraska standard deduction or the federal itemized deduction, except for the amount
+deducted on the federal return for state and local income taxes paid.
+Estimate: $88,000,000
+Deduction for Firefighter Cancer Benefits
+Statutory citation: 77-2716 (17)
+Description: For taxable years beginning on or after January 1, 2022, federal adjusted gross income is
+reduced by the amount received by or on behalf of a firefighter for cancer benefits under the
+Firefighter Cancer Benefits Act to the extent included in federal adjusted gross income.
+Estimate: Minimal
+Teach in Nebraska Today Act
+Statutory citation: 77-2716 (18)
+Description: An income tax deduction from the federal AGI for any amount received by the individual as
+student loan repayment assistance under the Act, to the extent included in federal AGI.
+Estimate: Minimal
+Deduction for health insurance premiums paid by retired law enforcement officers.
+Statutory citation: 77-2716 (19)
+Description: An income tax deduction to federal AGI for the amount of health insurance premiums paid by a
+retired law enforcement officer to the extent the premiums were not previously deducted in
+determining the retiree’s federal AGI.
+Estimate: $50,000
+Corporation Non-apportionable Income
+Statutory citation: 77-2734.06
+Description: Corporate taxpayers are allowed to deduct non-apportionable income, less related expenses
+from the income subject to apportionment.
+Estimate: Not available
+Corporation NOL and Capital Loss
+Statutory citation: 77-2734.07
+Description: Corporate taxpayers are required to add to federal taxable income any federal deduction due to
+a carryforward of an NOL or capital loss. Corporate taxpayers are allowed an NOL carryforward
+(if connected with operations in Nebraska). An NOL and a capital loss incurred in tax years
+beginning before January 1, 2014, may be carried forward for five taxable years following the
+year of the loss, and an NOL incurred in tax years beginning on and after January 1, 2014, may
+be carried forward for 20 tax years following the year of the loss. Corporate taxpayers are
+allowed a capital loss carryforward (if connected with operations in Nebraska) for five taxable
+years following the year of the loss. No carrybacks are allowed for either NOLs or capital losses.
+Estimate: $23,800,000
+Relocation Assistance Act Awards
+Statutory citation: 76-1235
+Description: Awards to displaced persons under the Relocation Assistance Act can be deducted if included
+in federal AGI.
+Estimate: Not available
+2026 Nebraska Tax Expenditure Report Section B, 4
+
+--- PDF page 35 of 88 ---
+
+Exclusions
+Dividends and Capital Gains Deduction
+Statutory citation: 77-2715.09
+Description: Resident individuals or trusts may elect to subtract from federal AGI or from taxable income,
+respectively, the extraordinary dividends paid on, and the capital gain from the sale or exchange
+of, capital stock of a corporation acquired by the individual (i) on account of employment by the
+corporation, or (ii) while employed by the corporation.
+Estimate: $24,000,000
+Non-Nebraska S Corporation and LLC Income/Loss Exclusion
+Statutory citation: 77-2716(4)
+Description: An exclusion is allowed from federal AGI (or for a fiduciary, federal taxable income) for the
+portion of the income or loss received from an S corporation or from a limited liability company
+(LLC), that is not connected with Nebraska sources as determined in § 77-2734.01.
+Estimate: $32,000,000
+Income Tax Exemption for Military Retirement Income
+Statutory citation: 77-2716(15)(b)
+Description: A taxpayer may exclude 100% of the military retirement benefit income received by such
+individual to the extent included in federal adjusted gross income beginning with tax year on or
+after January 1, 2022.
+Estimate: $15,987,000
+Income Tax Exemption for Social Security Income
+Statutory citation: 77-2716(14)
+Description: A taxpayer may subtract one hundred percent of Social Security income included in federal
+adjusted gross income for taxable years beginning or deemed to begin on or after January 2024.
+Estimate: $157,000,000
+Achieving a Better Life Experience (ABLE) Account
+Statutory citation: 77-2716(8)(b)
+Description: Individuals, corporations, or fiduciaries that make a contribution to an account as a participant
+under this Act and IRC § 529A to pay qualified expenses of a disabled person, may exclude
+from federal adjusted gross income or federal taxable income contributions to the account up to
+$5,000 for a married, filing separately return or $10,000 for any other return. The owner of the
+account may exclude any income earned by the account.
+Estimate: Minimal
+Civil Service Retirement Annuities Received for Being Employed by Federal Government
+Statutory citation: 77-2716(20)
+Description: A taxpayer may subtract from federal adjusted gross income the amount received as annuities
+under the Civil Service Retirement System to the extent included in the Federal AGI.
+Estimate: $2,241,000
+Interest and Principal Balance of Medical Debt Discharged under the Medical Debt Relief Act
+Statutory citation: 77-2716(22)(a)
+Description: A taxpayer may subtract the interest and principal balance of medical debt discharged under the
+Medical Debt Relief Act to the extent included in federal gross income.
+Estimate: Minimal
+2026 Nebraska Tax Expenditure Report Section B, 5
+
+--- PDF page 36 of 88 ---
+
+Contributions made to the Medical Debt Relief Fund
+Statutory citation: 77-2716(22)(b)
+Description: A taxpayer may subtract the total amount of monetary donations made to the Medical Debt Relief
+Fund to the extent included in federal adjusted gross income or federal taxable income for
+corporations and fiduciaries.
+Estimate: Minimal
+Credits4
+Credit for Elderly and Disabled
+Statutory citation: 77-2715.07(1)(a)
+Description: A nonrefundable credit for qualified residents is allowed in an amount equal to 100% of the
+federal credit for the elderly and the disabled.
+Estimate: Minimal
+Credits for Child/Dependent Care
+Statutory citation: 77-2715.07(2)
+Description: A nonrefundable credit for qualified residents is allowed in an amount equal to 25% of the federal
+credit. For returns reporting federal AGI of $29,000 or less, a refundable credit equal to a
+percentage of the federal credit under IRC § 21 is allowed, whether or not the federal credit was
+limited by the federal tax liability. The percentage of the federal credit varies for incomes between
+$22,000 and $29,000.
+Estimate: $8,434,000
+Credit for Income Taxes Paid to another State
+Statutory citation: 77-2715.07(1)(b), 77-2730
+Description: A resident individual and a resident estate or trust are allowed a credit against income tax for
+some or all of any income tax imposed on them for the taxable year by another state, political
+subdivision, or the District of Columbia on income derived from sources therein, which is also
+subject to Nebraska income tax.
+Estimate: $56,768,000
+School Readiness Income Tax Credit
+Statutory citation: 77-3606
+Description: A nonrefundable income tax credit to persons who own or operate an eligible childcare and
+education program that serves children who participate in the childcare subsidy program
+established in Neb. Rev. Stat. § 68-1202. A refundable income tax credit to staff members who
+are both employed with an eligible program for at least six months during the taxable year and
+are classified in the Nebraska Early Childhood Professional Record System. The DOR may
+approve tax credits under the School Readiness Tax Credit Act each taxable year until the total
+amount of credits approved for the taxable year reaches seven million five hundred thousand
+dollars.
+Estimate: $6,199,000
+Stillborn Child Refundable Tax Credit
+Statutory citation: 77-2715.07 (9)
+Description: For taxable years beginning on or after January 1, 2022, a $2,000 refundable tax credit to the
+parent of a stillborn child in the year the stillbirth occurred.
+Estimate: Minimal
+4 The estimates are for tax year 2026 and are based on actual 2024 tax year data.
+2026 Nebraska Tax Expenditure Report Section B, 6
+
+--- PDF page 37 of 88 ---
+
+Nonrefundable credit for employers paying wages to certain employees convicted of a felony
+Statutory citation: 77-27,240
+Description: A nonrefundable credit for employers that employ an individual who has been convicted of a
+felony in Nebraska or any other state.
+Estimate: Minimal
+Volunteer Emergency Responders Income Tax Credit
+Statutory citation: 77-3105
+Description: An income tax credit for qualified active volunteer emergency responders, rescue squad
+members, and firefighters.
+Estimate: $694,000
+Purchase of a Residence in Extremely Blighted Area Tax Credit
+Statutory citation: 77-2715.07(7)
+Description: For taxable years beginning or deemed to begin on or after January 1, 2020, and before January
+1, 2032, an individual can claim a $5,000 nonrefundable income tax credit for the purchase of a
+residence in an extremely blighted area. The credit may be carried forward to subsequent tax
+years until fully utilized.
+Estimate: $540,000
+Beginning Farmer Tax Credit
+Statutory citation: 77-2715.07(2)(c), 77-5701 through 5715
+Description: Individuals, estates, trusts, and corporations are allowed a refundable credit under the Beginning
+Farmer Tax Credit Act.
+Estimate: $1,433,000
+Community Development Tax Credit
+Statutory citation: 77-2715.07(3)(b), 77-2715.07(4)(b), 77-2734.03(2), 77-2913 through 77-2920
+Description: Individuals, estates, trusts, and corporations are allowed a credit for contributions to certified
+community betterment programs.
+Estimate: $199,000
+Credits for Franchise Tax Paid by Financial Institution
+Statutory citation: 77-2715.07(5)(b)
+Description: A nonrefundable credit for partners, S corporation shareholders, LLC members, or beneficiaries
+of an estate or trust who have ownership in a financial institution is allowed against an individual’s
+income tax liability for 100% of the individual’s share of the franchise taxes paid by the financial
+institution.
+Estimate: $6,732,000
+Refundable Earned Income Credits
+Statutory citation: 77-2715.07(2)
+Description: A refundable credit is allowed to resident individuals equal to 10% of the federal earned income
+credit.
+Estimate: $34,206,000
+Nebraska Personal Exemption Credit
+Statutory citation: 77-2716.01
+Description: A nonrefundable credit of $176 for 2026 is allowed to resident individuals for every personal
+exemption.
+Estimate: $284,139,000
+2026 Nebraska Tax Expenditure Report Section B, 7
+
+--- PDF page 38 of 88 ---
+
+Resident of Two States
+Statutory citation: 77-2731
+Description: An individual considered to be a resident of Nebraska and of another state (dual state resident),
+is allowed a reduction of tax on the portion of income subject to tax in both jurisdictions, provided
+the other taxing jurisdiction allows a similar reduction.
+Estimate: Minimal
+Child Care Tax Credit for Parent or Legal Guardian
+Statutory citation: 77-7201
+Description: Parents or legal guardians of children 5 years old or younger may receive a refundable tax credit
+if a child is enrolled in a licensed childcare program.
+Estimate: $13,066,000
+Child Care Tax Credit for Contributors
+Statutory citation: 77-7204
+Description: A nonrefundable tax credit for taxpayers who make qualifying contributions to eligible Nebraska
+child care providers. The credit equals 75% or 100% of the qualifying contribution, not to exceed
+$100,000 for any single year.
+Estimate: $1,412,000
+Relocation Incentives Act Credit
+Statutory citation: 77-3107
+Description: An employer that pays relocation expenses for a qualified employee may receive a refundable
+credit. A qualified employee may make a one-time election to exclude his or her Nebraska source
+wages within two calendar years of becoming a Nebraska resident.
+Estimate: $200,000
+Cast and Crew Nebraska Act Credit
+Statutory citation: 77-3121
+Description: For taxable years beginning or deemed to begin on or after January 1, 2025, a production
+company shall be eligible to receive tax credits under the Cast and Crew Nebraska Act for
+qualifying expenditures incurred by the production company in Nebraska directly attributable to
+a qualified production activity.
+Estimate: $350,000
+Nebraska Shortline Rail Modernization Act Credit
+Statutory citation: 77-3134
+Description: A nonrefundable tax credit for qualified maintenance expenditures incurred by a Class III
+railroad. The credit is 50% of the qualified shortline railroad maintenance expenditures incurred
+during the tax year.
+Estimate: $350,000
+Nebraska Pregnancy Help Act Credit
+Statutory citation: 77-3144
+Description: Nonrefundable tax credits to taxpayers who make cash contributions to eligible charitable
+pregnancy help organizations in Nebraska.
+Estimate: $ 700,000
+Intellectual and Development Disability Direct Support Act Tax Credit
+Statutory citation: 77-3154
+Description: For taxable years beginning or deemed to begin on or after January 1, 2025, an employer that
+employs one or more direct support professionals is eligible for nonrefundable credit. Direct
+support professionals are eligible for a $500 refundable tax credit.
+Estimate: $1,050,000
+2026 Nebraska Tax Expenditure Report Section B, 8
+
+--- PDF page 39 of 88 ---
+
+Family Caregiver Tax Credit
+Statutory citation: 77-3163
+Description: A nonrefundable tax credit for family caregivers who provide care and support to an eligible
+family member for tax years beginning on or after January 1, 2025.
+Estimate: Minimal
+Reverse Osmosis System Tax Credit
+Statutory citation: 77-3167
+Description: A one-time refundable income tax credit for the installation of a reverse osmosis system at a
+primary residence of a taxpayer. The credit equals 50% of the cost incurred by the taxpayer for
+installing the reverse osmosis system during the tax year, up to a maximum credit of $1,000.
+Estimate: Minimal
+Nebraska Biodiesel Tax Credit Act
+Statutory citation: 77-7009
+Description: Taxpayers who are retail dealers and who sold and dispensed biodiesel on a retail basis during
+the prior calendar year through a motor fuel pump located at the taxpayer’s retail motor fuel site
+are eligible to receive refundable tax credits.
+Estimate: Minimal
+Nebraska Higher Blend Tax Credit
+Statutory citation: 77-7001
+Description: Taxpayers who are retail dealers and who sold and dispensed biodiesel on a retail basis during
+the prior calendar year through a motor fuel pump located at the taxpayer’s retail motor fuel site
+are eligible to receive refundable tax credits.
+Estimate: Minimal
+Credit for In-lieu-of Intangible Tax Paid
+Statutory citation: 77-2734.03, 77-908, 81-523, 44-4233
+Description: A credit is allowed to insurers, for premium taxes paid.
+Estimate: $27,635,000
+Nebraska Property Tax Incentive
+Statutory citation: 77-6702
+Description: Provides a refundable income tax credit or credit against franchise tax for any taxpayer who
+pays community college taxes paid.
+Estimate: $40,000,000
+Employment and Investment Growth Act (LB 775) Tax Incentive
+Credits Statutory citation: 77-4101
+Description: A taxpayer’s business may be eligible for tax incentives under LB 775 if the business is in a
+qualified activity and the plans result in (a) the investment in qualified property of at least $3
+million and the hiring of at least 30 new employees, or (b) the investment in qualified property of
+at least $10 million and the hiring of at least 100 new employees. New applications are no longer
+being accepted.
+Estimate: See Section U.
+Nebraska Advantage Act Credits
+Statutory citation: 77-5701
+Description: Businesses may qualify for benefits by meeting specified employment and/or investment
+requirements.
+Estimate: See Section U.
+2026 Nebraska Tax Expenditure Report Section B, 9
+
+--- PDF page 40 of 88 ---
+
+Nebraska Advantage Research and Development Act Credits
+Statutory citation: 77-5801
+Description: Businesses which make investments in research and experimental activities in Nebraska are
+allowed a research tax credit equal to 15% of any federal credit allowed under IRC § 41 of 1986,
+as amended. If the investment in research and experimental activities takes place on the campus
+of a college or university in Nebraska, or at a facility in Nebraska owned by a college or university,
+the credit is increased to 35%. The credit may be used to obtain a refund of sales and use taxes
+paid, or as a refundable income tax credit.
+Estimate: See Section U.
+Nebraska Advantage Act Microenterprise Tax
+Credit Act Statutory citation: 77-5901
+Description: Businesses creating or expanding microbusinesses (five or fewer FTEs) are entitled to
+refundable tax credits equal to 20% of new investment or employment.
+Estimate: See Section U.
+Nebraska Advantage Rural Development Act Credits
+Statutory citation: 77-27,188
+Description: Income tax credits are available to businesses that make investment in new property and/or add
+employees. There are separate required levels of employment and investment for counties with
+populations of less than 25,000 and for those with less than 15,000.
+Estimate: See Section U.
+Renewable Energy Tax Credit
+Statutory citation: 77-27,235
+Description: Income tax credits or sales tax refunds are available to producers of electricity generated by a
+new zero emission facility based on kilowatt-hours generated.
+Estimate: Minimal
+Note: It is repealed after July 1, 2026.
+New Markets Tax Credit
+Statutory citation: 77-1113
+Description: A person or entity that acquires a qualified equity investment earns a nonrefundable tax credit
+that may be used to offset the corporate income tax, the franchise tax imposed on a financial
+institution, or the premium tax imposed on an insurance company. The credit is equal to 39% of
+the qualified equity investment over five tax years.
+Estimate: $8,672,000
+Nebraska Job Creation Mainstreet Revitalization Act
+Statutory citation: 77-2911
+Description: The Act provides that no more than $15 million in Nebraska Historic Tax Credits (NHTCs) may
+be allocated annually, beginning January 1, 2015 and ending December 31, 2035. NHTCs are
+equal to 25% of eligible expenditures incurred for improvements to qualifying historically
+significant real property for projects located in counties with a city of metropolitan or primary
+class, and 30% of qualified expenditures in all other countries, limited to a $2 million tax credit
+per project. NHTCs may be used against income tax, the premium tax imposed on insurance
+companies, or the franchise tax imposed on financial institutions.
+Estimate: $3,057,000
+2026 Nebraska Tax Expenditure Report Section B, 10
+
+--- PDF page 41 of 88 ---
+
+Affordable Housing Tax Credit Act
+Statutory citation: 77-2501
+Description: The Affordable Housing Tax Credit Act created a Nebraska state tax credit (AHTC) for
+developing affordable housing modeled after the federal low-income housing tax credit (LIHTC)
+provided in Section 42 of the Internal Revenue Code (IRC). The AHTC Act allows individuals,
+corporations, financial institutions, and insurance companies to claim nonrefundable tax credits.
+A qualified taxpayer may use the credits to offset income tax, the premium and related retaliatory
+tax imposed on insurance companies, and the franchise tax imposed on financial institutions.
+Estimate: $19,404,000
+Preferential Tax Rates5
+Individual and Fiduciary Income Tax Rates
+Statutory citation: 77-2715.02
+Description: The preferential rate is the difference between the top rate, 4.55%, and the lowest rate, 2.46%.
+Estimate: $326,000,000
+Insurance Company Tax Rates
+Statutory citation: 77-2734.02(2)
+Description: Insurance companies are subject to the lesser of the rates set under Neb. Rev. Stat.§ 77-
+2734.02(1) or the rate of tax imposed in the state or country in which the insurance company is
+domiciled, if the state or country of domicile imposes a retaliatory tax on Nebraska insurance
+companies, which includes the Nebraska corporate income tax.
+Estimate: Not available
+Financial Institution Tax
+Exemptions
+Federal Credit Unions & Mutual Fund Companies
+Statutory citation: 77-3802(1), 77-3801(4)(a)
+Description: The franchise tax is not imposed on federal credit unions and mutual fund companies.
+Estimate: $1,855,000
+Credits
+Community Development Assistance Act Tax Credit
+Statutory citation: 77-2913 through 77-2920
+Description: Financial institutions are allowed a credit for contributions to certified community betterment
+programs.
+Estimate: Included in New Market Tax Credits, Nebraska Historic Tax Credits, and Affordable Housing
+Tax Credits.
+5 The estimates are for tax year 2026 and are based on actual 2024 tax year data.
+2026 Nebraska Tax Expenditure Report Section B, 11
+
+--- PDF page 42 of 88 ---
+
+Section C — Property Assessment
+Basic Provisions and Tax Base
+All property in the State of Nebraska is subject to property tax unless an exemption is mandated or permitted by the
+Nebraska Constitution art. VIII and enabling legislation is adopted by the Legislature. Federal law may supersede
+the Nebraska Constitution with regard to taxation of property owned by the federal government or its agencies or
+instrumentalities. All property in the State of Nebraska, which is subject to taxation, must be valued as of January
+1, 12:01 a.m. of each year, unless property is determined to be damaged real property pursuant to Neb. Rev. Stat.
+§§77-1307 to 77-1309.
+The county assessor is responsible for valuing all real and personal property with the exception of railroads, public
+service entities, and specific personal property of air carrier and rail car line companies, which are assessed by the
+Property Tax Administrator. The valuation of real property is determined according to professionally accepted mass
+appraisal techniques, including but not limited to the following: (1) sales comparison approach; (2) income approach;
+and (3) cost approach. The valuation of personal property is determined using a statutory method of depreciated
+values similar to the federal Modified Accelerated Cost Recovery System and 150% declining balance depreciation
+schedules.
+All real property is assessed at or near 100% of actual value, except agricultural and horticultural land which is
+assessed at or near 75% of actual value, except that for school district taxes levied to pay the principal and interest
+on bonds that are approved by a vote of the people on or after January 1, 2022, such land has a 50% level of
+assessment. Agricultural and horticultural land receiving special valuation pursuant to Neb. Rev. Stat. § 77-1344 is
+assessed at or near 75% of its special value, which is the value of the land for agricultural and horticultural purposes
+uninfluenced by other uses, except that for school district taxes levied to pay the principal and interest on bonds
+that are approved by a vote of the people on or after January 1, 2022, such land has a 50% level of assessment.
+Personal property is assessed at 100% of the net book taxable value as determined by the statutory method.
+There are different types of property exemptions. Permissive exemptions are allowed for certain educational,
+religious, charitable, and cemetery organizations; and for agricultural and horticultural societies pursuant to Neb.
+Rev. Stat. § 77-202. An organization must file an application for exemption of real and/or personal property. The
+county assessor will recommend approval or denial to the county board of equalization which will meet to make the
+final decision regarding the application for exemption.
+There are exemptions for business and agricultural inventory, and for certain business personal property belonging
+to qualifying companies under the Nebraska Advantage Act or the ImagiNE Nebraska Act. In addition, any tangible
+personal property purchased by a person operating a data center located in Nebraska, which is then incorporated
+into other tangible personal property for subsequent use outside the state by the same person operating a data
+center in this state, is exempt from the personal property tax.
+Regarding renewable energy production, an exemption exists in Neb. Rev. Stat. § 77-6203 for any depreciable
+tangible personal property used directly in generating electricity using wind, solar, biomass, or landfill gas as the
+fuel source, if such depreciable tangible personal property was installed on or after January 1, 2016, and has a
+nameplate capacity of one hundred kilowatts or more. These renewable energy generation facilities instead pay a
+nameplate capacity tax in place of the personal property tax and the real property is assessed locally by the county
+assessor.
+The personal property tax of broadband equipment is exempt under Neb. Rev. Stat. § 77-202(12) if the property is
+deployed in an area funded in whole or part by the Broadband Equity, Access, and Deployment program or in a
+qualified census tract located within the corporate boundaries of a city of the metropolitan class and being utilized
+to provide end-users with access to internet at speeds of at least one hundred megabits per second.
+2026 Nebraska Tax Expenditure Report Section C, 1

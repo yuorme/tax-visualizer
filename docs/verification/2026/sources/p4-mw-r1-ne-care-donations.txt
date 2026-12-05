@@ -1,0 +1,51 @@
+Title: Child Care Nonrefundable Tax Credit
+URL: https://revenue.nebraska.gov/tax-credits/child-care-tax-credit-act/child-care-nonrefundable-tax-credit
+Fetched: 2026-12-02
+SHA-256 of the original: 8ec752bcb16d2d28da145f58dc346d1e5f150d64b12fcabd4a6bc4d641f23f9c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Child Care Nonrefundable Tax Credit
+
+Neb. Rev. Stat. §§ 77-7201 to 77-7205 Child Care Tax Credit Act (Act)
+
+This Act provides nonrefundable tax credits to taxpayers who make qualifying contributions during the tax year and submit an application to DOR. Under this Act, taxpayer means any person subject to the income tax imposed by the Nebraska Revenue Act of 1967. The term includes resident and nonresident individuals, estates, trusts, corporations, insurance companies subject to the premium and retaliatory taxes, and financial institutions subject to the franchise tax. The credit can be distributed to beneficiaries. Partnerships and S corporations electing to be subject to Nebraska income tax may also claim the credit. The nonrefundable tax credit for contributors to be used to offset any premium and related retaliatory taxes due under Neb. Rev. Stat. §§ 44-150, 77-908, or 81- 523; or any franchise taxes due under Neb. Rev. Stat. §§ 77-3801 to 77-3807.
+
+An eligible program means a program that is licensed as a family child care home I, family child care home II, child care center, or preschool and operates as a for-profit child care business or is a nonprofit organization under the Internal Revenue Code of 1986, as amended.
+The credit will equal 75% or 100% of the qualifying contribution, not to exceed $100,000 for any single year. A qualifying contribution means a contribution in the form of cash, check, cash equivalent, agricultural commodity, livestock, or publicly traded security that is made:
+
+- For the establishment or operation of an eligible program;
+- For the establishment of a grant or loan program for parents requiring financial assistance for an eligible program;
+- To an early childhood collaborative or another intermediary to provide training, technical assistance, or mentorship to child care providers;
+- For the establishment or ongoing costs of an information dissemination program that assists parents with information and referral services for child care;
+- To a for-profit child care business, including family home providers. The for-profit child care business must use the proceeds of a qualifying contribution for:
+
+- The acquisition or improvement of child care facilities,
+- The acquisition of equipment,
+- Providing services, or
+- Employee retention; or
+
+- To an intermediary for the establishment or operation of an eligible program or for the establishment of a grant or loan program for parents requiring financial assistance for an eligible program.
+
+A contribution will not qualify for a credit if the contribution is made to a child care provider in which the taxpayer or a person related to the taxpayer has a financial interest, unless the contribution is part of a bona fide arm's length transaction.
+For the nonrefundable tax credit to equal 100% of the contribution, the taxpayer must make a qualifying contribution to:
+
+- An eligible program with a physical presence in an opportunity zone in Nebraska designated pursuant to the federal Tax Cuts and Jobs Act, Public Law 115-97; or
+- An eligible program with at least one child enrolled in the child care subsidy program established pursuant to Neb. Rev. Stat. §§ 68-1202 and 68-1206, and the child care provider is actively caring and billing for the child.
+
+If the above is not met, the nonrefundable tax credit will equal 75% of the contribution. Any unused credit may be carried forward for the next five years after the credit was first granted but must be used in the earliest year possible. A taxpayer may only claim a credit on the portion of the contribution that was not claimed as a charitable contribution on their federal return.
+
+Statutory Limitation
+See Tax Credit Authorization Table
+DOR will process the applications in the order received until the amount of the certified credits reaches the annual limit of $2.5 million. Applications received on the day the statutory limit is exceeded will be prorated among all applications received that day.
+
+Instructions to Apply for the Nonrefundable Tax Credit
+The taxpayer is required to apply for the credit by submitting the Child Care Tax Credit Contribution Application, CCTC-A, along with the Child Care Tax Credit Contribution Receipt, CCTC-R, to DOR with documentation supporting that a qualifying contribution was made.
+
+- Child Care Tax Credit Contribution Application, Form CCTC-A
+- Child Care Tax Credit Contribution Receipt, Form CCTC-R
+
+Upload Both Forms CCTC-A and CCTC-R
+Instructions to Upload Forms
+After you submit the Forms CCTC-A and CCTC-R you will receive an e-mail confirmation from noreply@sf-notifications.com to the email address entered on the Form CCTC-A that shows the upload was successful. If you do not see an email in your inbox, please check your spam/trash/junk folder. The email confirmation will display the name of the uploaded file(s). Please verify that the correct file(s) are included in the list. If the correct file(s) aren’t uploaded, please upload the correct documentation on the DOR website using the same link you used to upload the Forms CCTC-A and CCTC-R. DOR will also receive notification that the files were uploaded.
+DOR will review your submission and contact you if additional information is needed. The e-mail confirmation lets you know that DOR received your filing, please do not contact DOR for a status update as all files will be reviewed in the order received. If the Forms CCTC-A and CCTC-R was properly completed, please allow 90 days for DOR to complete the review of your Forms CCTC-A and CCTC-R.

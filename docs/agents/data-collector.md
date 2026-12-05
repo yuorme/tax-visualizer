@@ -7,6 +7,8 @@ Before you start:
   Don't touch `src/` or the schema. If one value or fact doesn't fit, use the common-case assumption or closest
   conservative estimate, mark it `estimated: true`, list it in your report and continue. Stop and report only when a
   whole rule (a schedule, payroll program or default) can't be expressed (Milestone 10 retro).
+- Pin an engine gap only with evidence that correct data can't fix it and a linked issue. A data error can't be
+  pinned; fix the data.
 - For your assigned year and jurisdictions, also collect official parameters for dependent-care and
   narrow-population credits the engine doesn't model yet, flagged as such, so they need no back-fill later.
 - Run `npm ci`: a new worktree has no `node_modules`.
