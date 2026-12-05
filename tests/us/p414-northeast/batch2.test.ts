@@ -17,6 +17,7 @@ import references from "../p4-ne/reference-values.json" with { type: "json" };
 import { inputFor as baseInput, complete as covered } from "../p6a-ne/helpers.ts";
 import { type Fixture as CreditFixture, input as creditInput } from "../p6c-ne/helpers.ts";
 import golden from "./golden-batch2.json" with { type: "json" };
+import njResidentTable from "./golden-nj-resident-table.json" with { type: "json" };
 import imports from "./imports-batch2.json" with { type: "json" };
 import {
   child,
@@ -60,7 +61,7 @@ test("Northeast batch 2 pins every collector import and the exact reviewed-chang
       .digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
     if (actual !== file.sha256) {
-      assert.equal(file.change, "#599 review", file.path);
+      assert.equal(file.change, "#599 review and #601 resident table", file.path);
       changed.push(file.path);
     }
     paths.add(file.path);
@@ -265,12 +266,40 @@ test("MA senior circuit breaker age, income, assessment, tax share and cap are r
   );
 });
 
+test("NJ resident midpoint tax matches both published columns in every row", () => {
+  const source = readFileSync(new URL("docs/verification/2026/sources/p601-nj-tax-table.txt", root), "utf8");
+  const floors = new Set<number>();
+  for (const line of source.split("\n")) {
+    // Each printed line contains four groups of (at least, less than, single/separate tax, joint/head tax).
+    if (!/^[\d,]+(?: [\d,]+){15}$/.test(line)) continue;
+    const cells = line.replaceAll(",", "").split(" ").map(Number);
+    for (let i = 0; i < cells.length; i += 4) {
+      const [from, below, single, joint] = cells.slice(i, i + 4);
+      assert.equal(below, from + 50);
+      assert.equal(schedule("US-NJ", "single", from).scheduleTax, single, `single at ${from}`);
+      assert.equal(schedule("US-NJ", "married-filing-jointly", from).scheduleTax, joint, `joint at ${from}`);
+      floors.add(from);
+    }
+  }
+  assert.equal(floors.size, 2000);
+});
+
 for (const status of statuses) {
+  test(`NJ resident table row edges and rate-schedule handoff, ${status}`, () => {
+    const useA = status === "single" || status === "married-filing-separately";
+    for (const { taxable, singleSeparate, jointHead } of njResidentTable) {
+      near(schedule("US-NJ", status, taxable).scheduleTax, useA ? singleSeparate : jointHead, `NJ ${taxable}`);
+    }
+  });
+
   test(`NJ 1040-ES and RI published brackets, ${status}`, () => {
     const useA = status === "single" || status === "married-filing-separately";
     const njProgram = useA ? "nj-schedule-a" : "nj-schedule-b";
     const njRows = useA ? nj.scheduleA : nj.scheduleB;
     const njParams = scheduleParams("US-NJ", njProgram);
+    // The collector examples exercise the estimated-payment rate schedules even below the resident-table cutoff.
+    const rateSchedules = structuredClone(forState("US-NJ"));
+    setAmount(scheduleParams("US-NJ", njProgram, rateSchedules)["table-below"], 0);
     const riParams = scheduleParams("US-RI", "ri-uniform-schedule");
     checkSources(nj.scheduleSource, ri.scheduleSource, ...nj.topWageRate.sources, ...ri.topWageRate.sources);
     assert.equal(amount(njParams["top-wage-rate"]), nj.topWageRate.ratePercent);
@@ -286,7 +315,11 @@ for (const status of statuses) {
     for (const [floor] of njRows) {
       for (const taxable of adjacent(floor)) {
         const [, rate, subtraction] = njRows.findLast(([from]) => taxable > from) ?? njRows[0];
-        near(schedule("US-NJ", status, taxable).scheduleTax, (taxable * rate) / 100 - subtraction, `NJ ${taxable}`);
+        near(
+          schedule("US-NJ", status, taxable, taxable, rateSchedules).scheduleTax,
+          (taxable * rate) / 100 - subtraction,
+          `NJ ${taxable}`,
+        );
       }
     }
     for (const [floor] of ri.brackets) {
@@ -308,6 +341,8 @@ for (const status of statuses) {
         example.jurisdiction === "US-NJ" ? "US-NJ" : "US-RI",
         status,
         example.taxableIncome,
+        example.taxableIncome,
+        example.jurisdiction === "US-NJ" ? rateSchedules : year,
       ).scheduleTax;
       assert.equal(Math.round((actual + 1e-9) * 100), example.initialTaxCents, example.program);
     }
@@ -685,15 +720,29 @@ mutation(
 
 mutation(
   "US-NJ",
+  "resident table band width",
+  2682,
+  data => schedule("US-NJ", "single", 75450, 75450, data).scheduleTax,
+  data => setAmount(scheduleParams("US-NJ", "nj-schedule-a", data)["table-band-width"], 100),
+);
+mutation(
+  "US-NJ",
+  "resident table cutoff",
+  2749,
+  data => schedule("US-NJ", "head-of-household", 99999, 99999, data).scheduleTax,
+  data => setAmount(scheduleParams("US-NJ", "nj-schedule-b", data)["table-below"], 99999),
+);
+mutation(
+  "US-NJ",
   "schedule A middle rate",
-  577.5,
+  578,
   data => schedule("US-NJ", "single", 36000, 36000, data).scheduleTax,
   data => setAmount(rows(scheduleParams("US-NJ", "nj-schedule-a", data).brackets)[2].rate, 3),
 );
 mutation(
   "US-NJ",
   "schedule B middle rate",
-  1050,
+  1051,
   data => schedule("US-NJ", "married-filing-jointly", 60000, 60000, data).scheduleTax,
   data => setAmount(rows(scheduleParams("US-NJ", "nj-schedule-b", data).brackets)[2].rate, 2),
 );

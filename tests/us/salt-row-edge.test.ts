@@ -30,11 +30,10 @@ const upperTax = 6818;
 const precision = 1e-8;
 
 // Engine minus published method, one value on each side of the federal edge.
-// NJ and RI table approximations are documented in docs/verification/2026/us/p414-northeast.md.
+// The RI table approximation is documented in docs/verification/2026/us/p414-northeast.md.
 const paymentGaps: Partial<
   Record<JurisdictionData["jurisdiction"], { payment: [number, number]; federalTax: [number, number] }>
 > = {
-  "US-NJ": { payment: [-0.5219, -0.5219], federalTax: [0, 0] }, // NJ-1040 table row $77,000–$77,049.
   "US-RI": { payment: [-0.3875, -0.3875], federalTax: [0, 0] }, // Draft RI-1040 table row $63,550–$63,599.
 };
 
@@ -300,6 +299,15 @@ test("UT rounds the TC-40 line 17 credit phase-out before passing the payment to
   const owner = { wages: [80019], property: 2000 };
   const result = priceOwner(jurisdiction("US-UT"), 19980, owner);
   assert.equal(result.expectedPayment, 3039);
+  assert.equal(result.publishedFederalTaxable, edge);
+  assertReturn(result, owner, upperTax);
+});
+
+test("NJ's $2,780 resident table payment keeps federal taxable income on the $55,000 row", () => {
+  const owner = { wages: [80034], property: 2000 };
+  const result = priceOwner(jurisdiction("US-NJ"), 20254, owner);
+  assert.equal(result.stateTaxable, 77034);
+  assert.equal(result.expectedPayment, 2780);
   assert.equal(result.publishedFederalTaxable, edge);
   assertReturn(result, owner, upperTax);
 });
