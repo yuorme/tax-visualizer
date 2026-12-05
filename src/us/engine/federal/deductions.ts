@@ -2,6 +2,7 @@ import type { UsScenario } from "../../contracts/household.ts";
 import type { DeductionCandidate, WorkerWageBases } from "../../contracts/stages.ts";
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
+import { decimalSum } from "../wage-arithmetic.ts";
 import { amount, byStatus, CoverageError, group, number, positive, program, resolve } from "./parameters.ts";
 
 export function deductions(
@@ -101,7 +102,8 @@ export function deductions(
       "USD/year",
     );
     const refund = Math.min(candidate.priorYearPropertyTaxRefund, propertyTax);
-    propertyTaxRecovery = Math.max(0, Math.min(refund - (totalSalt - allowedSalt), deduction - standard));
+    const refundAfterSaltCap = decimalSum(refund, -totalSalt, allowedSalt);
+    propertyTaxRecovery = Math.max(0, Math.min(refundAfterSaltCap, decimalSum(deduction, -standard)));
   }
   return {
     deduction,

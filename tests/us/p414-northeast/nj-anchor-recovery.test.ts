@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { calculate, candidate } from "../p5/helpers.ts";
+import edges from "./golden-nj-anchor-federal.json" with { type: "json" };
 import golden from "./golden-nj-anchor-recovery.json" with { type: "json" };
 import { child, household, near, stateResult, year } from "./production.ts";
 
@@ -26,6 +27,53 @@ for (const fixture of golden) {
     assert.equal(federal.regularIncomeTax, fixture.federalTax);
   });
 }
+
+test("Form 6251 line 2b removes the head of household's ANCHOR recovery from AMTI", () => {
+  const f = edges.amt;
+  const { income } = stateResult(
+    household("US-NJ", {
+      status: "head-of-household",
+      wages: [f.wages],
+      dependents: [child(f.dependentAge)],
+      tenure: "owner",
+      overrides: { annualPropertyBill: f.property, propertyReliefAlreadyIncluded: false },
+    }),
+  );
+  const federal = income.federal;
+  assert.equal(income.elections.federal, "itemized-income-tax");
+  assert.equal(federal.additionalLines.schedule1Line8z, f.recovery);
+  near(federal.taxableIncome, f.taxable, "regular taxable income");
+  assert.equal(federal.additionalLines.alternativeMinimumTaxableIncome, f.amti);
+  assert.equal(federal.additionalLines.tentativeMinimumTax, f.tentativeMinimumTax);
+  assert.equal(federal.alternativeMinimumTax, f.alternativeMinimumTax);
+  near(federal.netIncomeTax, f.netFederalTax, "net federal tax");
+});
+
+test("NJ itemized recovery lands exactly on the $16,450 table row and ties the standard election", () => {
+  const f = edges.tableBoundary;
+  const scenario = household("US-NJ", {
+    wages: [f.wages],
+    tenure: "owner",
+    entries: { annualMortgageInterest: f.interest },
+    overrides: { annualPropertyBill: f.property, propertyReliefAlreadyIncluded: false },
+  });
+  const { income, credit } = stateResult(scenario);
+  const itemized = calculate(
+    scenario,
+    {
+      ...candidate("itemized-income-tax", f.itemizedStateTaxPaid, 0, f.property),
+      priorYearPropertyTaxRefund: credit("nj-anchor-prior-year-proxy"),
+    },
+    year.federal,
+  );
+  assert.equal(itemized.taxableIncome, f.taxable);
+  assert.equal(itemized.regularIncomeTax, f.federalTax);
+  assert.equal(itemized.deduction, f.itemizedDeduction);
+  assert.equal(itemized.additionalLines.schedule1Line8z, f.itemizedRecovery);
+  assert.equal(itemized.adjustedGrossIncome, f.itemizedAgi);
+  assert.equal(income.elections.federal, f.election);
+  assert.equal(income.federal.netIncomeTax, f.federalTax);
+});
 
 test("Worksheet 2 limits a sales-tax itemizer to the excess over the standard deduction before recovery", () => {
   const scenario = household("US-NJ", {

@@ -55,7 +55,9 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     }
     validateWorkerIds(filingUnit, workers);
     const wages = totalIncomeWages(workers);
-    const baseAgi = candidate.taxablePropertyTaxRecovery ? decimalSum(wages, candidate.taxablePropertyTaxRecovery) : wages;
+    const baseAgi = candidate.taxablePropertyTaxRecovery
+      ? decimalSum(wages, candidate.taxablePropertyTaxRecovery)
+      : wages;
     const proxy = deductions(scenario, candidate, baseAgi, data, filingUnit.filingStatus, workers);
     const agi = proxy.propertyTaxRecovery ? decimalSum(baseAgi, proxy.propertyTaxRecovery) : baseAgi;
     const deduction = proxy.propertyTaxRecovery
@@ -68,7 +70,13 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
           workers,
         )
       : proxy;
-    const taxableIncome = Math.max(0, agi - deduction.deduction);
+    // Keep fractional cents through the recovery and its offsetting deduction at tax-table boundaries.
+    const taxableIncome = Math.max(
+      0,
+      proxy.propertyTaxRecovery
+        ? decimalSum(baseAgi, proxy.propertyTaxRecovery, -deduction.deduction)
+        : agi - deduction.deduction,
+    );
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
     const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
     // Form 6251 line 2b removes the taxable property-tax recovery included in regular AGI, leaving wages.
