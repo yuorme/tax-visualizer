@@ -159,3 +159,17 @@ p587-de-pit-res-instructions:
   vintage: "2025"
   retrievedOn: "2026-12-05"
   publicationStatus: "final"
+p622-dc-filing-faq:
+  label: "OTR individual filings FAQ, Keep Child Care Affordable"
+  publisher: "DC Office of Tax and Revenue"
+  url: "https://otr.cfo.dc.gov/page/individual-filings-faqs"
+  vintage: "2025"
+  retrievedOn: "2026-12-05"
+  publicationStatus: "final"
+p622-dc-schedule-elc:
+  label: "2025 Schedule ELC, Keep Child Care Affordable Tax Credit"
+  publisher: "DC Office of Tax and Revenue"
+  url: "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_ELC_021226.pdf"
+  vintage: "2025"
+  retrievedOn: "2026-12-05"
+  publicationStatus: "final"

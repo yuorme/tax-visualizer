@@ -1,0 +1,222 @@
+Title: 2025 Schedule ELC, Keep Child Care Affordable Tax Credit
+URL: https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_ELC_021226.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: bbaf5961e8313eb02b540dab3d13039b19c19fa797de78b7fe6209672c4ac661
+Publication date modified: 2026-02-11
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+53
+z
+zz
+Child 1 Child 2 Child 3Eligible Child Information
+1a Is this child a recipient of
+the District's subsidized
+child care program?
+5 Child's relationship to you
+6 Name of Child Development
+Facility
+7a Child Development Facility
+8 Child Development Facility
+taxpayer identification number
+10 Amount paid. See instructions
+The maximum credit you can
+receive for each eligible
+child is $1,200
+12 Enter the lesser of Line 10 or
+Line 11 for each eligible child here
+and on Schedule U, Part 1b, Line 2.
+OFFICIAL USE ONLY Vendor ID# 000ä
+«iÌiÊ>`Ê>ÌÌ>VÊÌÊÀÊ {äÊÞÊvÊÞÕÊ>ÛiÊ>Êi}LiÊV`°
+>i ÊÃÜÊÊÀiÌÕÀÊ
+9ÕÀÊvÀÃÌÊ>iÊ °ÊÊÊÊ>ÃÌÊ>i
+ivÀiÊÞÕÊLi}\
+v-iiÊÃÌÀÕVÌÃÊÊthe L>VÊvÊÌÃÊvÀÊÌÊ>iÊÃÕÀiÊÌ>ÌÊ1) ÞÕÊV>ÊÌ>iÊÌiÊii«Ê `Ê >ÀiÊvvÀ`>LiÊ/>ÝÊ Ài`ÌÊ>`Ê2) ÞÕÊ>ÛiÊ>Êi}Li V`°
+v iÊÃÕÀiÊÌiÊV`½ÃÊ>iÊÊiÊÓÊ>`Êthe Ì>ÝÊ`iÌvV>ÌÊÕLiÀÊ/ ®ÊÊiÊÎÊ>ÌVÊÜÌÊÌiÊi}LiÊV`½ÃÊÃV>ÊÃiVÕÀÌÞÊV>À`°Ê"ÌiÀÜÃi]Ê>Ì
+ÌiÊÌiÊÜiÊ«ÀViÃÃÊÞÕÀÊÀiÌÕÀ]ÊÜiÊ>ÞÊÀi`ÕViÊÀÊ`Ã>ÜÊÞÕÀÊ  ÊvÊÌiÊ>iÊÀÊ/ Ê`ÊÌÊ>ÌVÊÌiÊÃV>ÊÃiVÕÀÌÞÊV>À`°Ê >ÊÌiÊ-V>
+-iVÕÀÌÞÊ`ÃÌÀ>ÌÊ>ÌÊ£nääÇÇÓ£Ó£Î
+Yes. ÊÌÊiÊÓ°
+No. STOP, your child is
+not eligible for this credit.
+Yes. STOP, ÞÕÀÊV`ÊÃÊÊÊÊ
+ÌÊi}LiÊvÀÊÌÃÊVÀi`Ì°Ê
+No. ÊÌÊiÊ£L°
+$ .00ÊfÊ .00 $ .00
+$ .00$ .00$ .00 $ .00$ .00$ .00 $ .00$ .00$ .00
+9 For payment purposes, was the
+/>Ý«>ÞiÀÊ`iÌvV>ÌÊ ÕLiÀÊ/ ®
+1b Was the child under age 4
+as of 09/30/2025?
+Yes. ÊÌÊiÊÓ°
+No. STOP, your child is
+not eligible for this credit.
+Yes. STOP, ÞÕÀÊV`ÊÃÊÊÊÊ
+ÌÊi}LiÊvÀÊÌÃÊVÀi`Ì°Ê
+No. ÊÌÊiÊ£L°
+Yes. ÊÌÊiÊÓ°
+No. STOP, your child is
+not eligible for this credit.
+Yes. STOP, ÞÕÀÊV`ÊÃÊÊÊÊ
+ÌÊi}LiÊvÀÊÌÃÊVÀi`Ì°Ê
+No. ÊÌÊiÊ£L°
+(MMDDYYYY)
+2 Child's name
+3 Child's taxpayer identification
+number
+4 Child's Date of Birth
+ÀÃÌÊ>i
+/DVWQDPH
+ÀÃÌÊ>i
+/DVWQDPH
+ÀÃÌÊ>i
+/DVWQDPH
+(MMDDYYYY) (MMDDYYYY)
+Yes°ÊVÕ`iÊ«>ÞiÌÃÊ>`iÊÊ
+vÀÊV>ÀiÊvÀÊÊä£Éä£ÉÓäÓ5Ê
+ÌÀÕ}Ê£ÓÉÎ£ÉÓäÓ5
+No. VÕ`iÊ«>ÞiÌÃÊ>`iÊÊ
+vÀÊV>ÀiÊvÀÊä£Éä£ÉÓäÓ5Ê
+ÌÀÕ}ÊnÉÎ£ÉÓäÓ5
+ÊÊYes.ÊVÕ`iÊ«>ÞiÌÃÊ>`iÊ
+vÀÊV>ÀiÊvÀÊÊä£Éä£ÉÓäÓ5Ê
+ÌÀÕ}Ê£ÓÉÎ£ÉÓäÓ5
+No°ÊVÕ`iÊ«>ÞiÌÃÊ>`iÊÊ
+vÀÊV>ÀiÊvÀÊä£Éä£ÉÓäÓ5Ê
+ÌÀÕ}ÊÊnÉÎ£ÉÓäÓ5
+Yes.ÊVÕ`iÊ«>ÞiÌÃÊ>`iÊÊ
+vÀÊV>ÀiÊvÀÊÊä£Éä£ÉÓäÓ5Ê
+ÌÀÕ}Ê£ÓÉÎ£ÉÓäÓ5
+No.ÊVÕ`iÊ«>ÞiÌÃÊ>`iÊ
+ÊÊvÀÊV>ÀiÊvÀÊä£Éä£ÉÓäÓ5
+ÌÀÕ}ÊnÉÎ£ÉÓäÓ5
+Is the child development
+facility operated by the federal
+government or by a private
+provider on federal property?
+-Vi`ÕiÊ  Ê
+ii«Ê `Ê >ÀiÊvvÀ`>LiÊ
+/>ÝÊ Ài`Ì
+Yes.
+No.
+Yes.
+No.
+Yes.
+No.
+License Number
+11
+7b
+$$$$$$ 11 2 0 0 ..0000 $$$ 01 2 0 .002 0 0 .00
+Revised 05/2025
+ÛiÀiÌÊvÊÌi
+ÃÌÀVÌÊvÊ ÕL>
+*25ELC0010000*
+child under age 3 as of
+09/30/2025?
+$$$$$$ 1
+ÓäÓ5
+
+--- PDF page 2 of 2 ---
+
+,QVWUXFWLRQVIRU.HHS&KLOG&DUH$IIRUGDEOH7D[&UHGLW 6FKHGXOH(/&
+You are not eligible to receive this credit if:
+£°Ê9ÕÊ`ÊÌÊV>ÊÌiÊi}LiÊV`Ê>ÃÊ>Ê`i«i`iÌÊÊÞÕÀ
+vi`iÀ>ÊÀÊ ÃÌÀVÌÊViÊÌ>ÝÊÀiÌÕÀÊvÀÊÌe relevantÊÌ>Ý>LiÊÞi>ÀÆ
+Ó°ÊÊ«iÀÃÊÌiÀÊÌ>ÊyouÊV>i`ÊÌiÊi}LiÊV`Ê>ÃÊ
+>Ê`i«i`iÌÊÊtheirÊvi`iÀ>Ê>`Ê ÃÌÀVÌÊViÊÌ>ÝÊÀiÌÕÀÃÊÊ
+vÀÊÌeÊÌ>Ý>LiÊÞi>ÀÆ
+Î°Ê/iÊV`ÊÜ>ÃÊi}LiÊvÀÊ>`ÊÀiViÛi`Ê
+ÃiÀÛViÃÊ«ÕÀÃÕ>ÌÊÌÊ >«ÌiÀÊ{]Ê/ÌiÊ{ÊvÊÊ
+`ÕÀ}ÊÌiÊÌ>Ý>LiÊÞi>ÀÆ
+{°Ê Ê«iÀÃÊÌiÀÊÌ>ÊÌiÊÌ>Ý«>ÞiÀÊÀiViÛi`Ê>ÊVÀi`ÌÊÕ`iÀÊ Ê
+`iÊ{Ç£näÈ°£xÊvÀÊÌiÊÃ>iÊÌ>Ý>LiÊÞi>ÀÊvÀÊÌiÊÃ>iÊ
+i}LiÊV`Æ
+x°Ê/iÊ«>ÞiÌÃÊvÀÊV`ÊV>ÀiÊÃiÀÛViÃÊvÀÊÜVÊÞÕÊÃiiÊ>ÊÌ>ÝÊ
+VÀi`ÌÊÜiÀiÊ«>`ÊÌÊ>ÊiÌÌÞÊÌÊViÃi`ÊLÞÊÌiÊ ÃÌÀVÌÊÌÊÊ
+«iÀ>ÌiÊ>ÊV`Ê`iÛi«iÌÊv>VÌÞ(VOMFTTPQFSBUFECZUIF
+GFEFSBMHPWFSONFOUPSCZBQSJWBUFQSPWJEFSPOGFEFSBMQSPQFSUZ)Ê
+PS
+È°ÊYourÊ ÃÌÀVÌÊÌ>Ý>LiÊViÊvÀÊÌiÊÌ>Ý>LiÊÞi>À
+iÝVii`ÃÊÌiÊ>ÕÌÃÊvÀÊÌ>Ý>LiÊÞi>ÀÊÓäÓ5\
+>°ÊÊ-}iÊ>`Êi>`ÊvÊÕÃi`\ÊÊf80]1ääÆ
+L°
+V°
+`°
+Eligible Expenses
+Married/Registered Domestic Partners
+Filing Jointly: $180,100;
+Married/Registered Domestic Partners
+Filing Separately on the same return: $180,100;
+Married/Registered Domestic Partners
+Filing Separately: $90,000
+ÊDefinitions
+£° º }LiÊV`»Êi>ÃÊ>Ê`i«i`iÌ who is V>i`ÊLÞÊ>
+Ì>Ý«>ÞiÀÊand who has not reached the age of 4 years by September
+ÎäÌÊvÊÌiÊÌ>Ý>LiÊÞi>À°
+Ó° º }LiÊV`ÊV>ÀiÊiÝ«iÃiÃ»Êi>ÃÊ«>ÞiÌÃÊ>`i
+LÞÊ>ÊÌ>Ý«>ÞiÀÊÌÊ>ÊViÃi`ÊV`Ê`iÛi«iÌÊv>VÌÞÊvÀÊV`Ê
+V>ÀiÊÃiÀÛViÃÊvÊ>Êi}LiÊV`Ê`ÕÀ}ÊÌiÊÌ>Ý>LiÊÞi>À.ÊItÊ`iÃÊ
+ÌÊVÕ`iÊ>ÞÊ«>ÞiÌÃÊvÀÊV`ÊV>ÀiÊÃiÀÛViÃÊ«ÀÛ`i`Ê>vÌiÀÊÊ
+Õ}ÕÃÌÊÎ£ÃÌÊvÊÌiÊÌ>Ý>LiÊÞi>ÀÊvÊ>Êi}LiÊV`ÊÜÊiiÌÃÊÊ
+ÌiÊ>}iÊÀiμÕÀiiÌÃÊvÀÊiÀiÌÊvÀÊ*Ài°
+Î° º `Ê`iÛi«iÌÊv>VÌÞ»Êi>ÃÊ>ÊViÌiÀ]Êi]ÊÀ
+ÌiÀÊÃÌÀÕVÌÕÀiÊÌ>ÌÊ«ÀÛ`iÃÊV>ÀiÊ>`ÊÌiÀÊÃiÀÛViÃ]Ê
+ÃÕ«iÀÛÃ]Ê>`Ê}Õ`>ViÊvÀÊV`Ài]Êv>ÌÃ]Ê>`ÊÌ``iÀÃÊ
+>ÊÀi}Õ>ÀÊL>ÃÃ. It must be �������� t� operate as a childcare
+development �������� �� ��� �����i�� ������ �������� �� ��� �������
+government �� �� � ������� �������� �� ������� ���������ÊÊ" `Ê
+development v>VÌÞ"Ê`iÃÊÌÊVÕ`iÊ>Ê«ÕLVÊÀÊ«ÀÛ>ÌiÊiiiÌ>ÀÞÊ
+«ÕÀÃÕ>ÌÊÌÊÌiÊ*ÀiÊVÌÊvÊÓään°
+{° />Ý«>ÞiÀÊ`iÌvV>ÌÊ ÕLiÀÊ/ ®Êi>ÃÊ>ÊÛ>`
+vi`iÀ>Êi«ÞiÀÊ`iÌvV>ÌÊÕLiÀÊ  ® , an individual taxpayer
+identification number (ITIN) ÃÃÕi`ÊLÞÊÌiÊ,-ÆÊor a valid social
+siVÕÀÌÞÊÕLiÀÊÃÃÕi`ÊLÞÊÌiÊ-V>Ê-iVÕÀÌÞÊ `ÃÌÀ>Ì°
+ÃÕLÃ`âi`ÊV`ÊV>ÀiÊ
+ÌiÊ ° °Ê `i]Ê
+1. Eligible expenses are limited to the amounts paid to a licensed
+child development facility for child care services of the eligible
+child.
+2. Child support payments are not qualified expenses, even if
+intended to be used to pay for child care services.
+3. Child care expenses that are paid for upfront by a taxpayer but
+then reimbursed by a state social service agency are not eligible
+expenses.
+4. Expenses do not include food, lodging, clothing or
+entertainment, even if provided for eligible child.
+Line by Line Instructions for Child 1, 2 and 3:
+Line 1a: Is the eligible child a recipient of the District’s
+subsidized child care program? If yes, your child does not qualify
+for the credit. If no, continue to Line 1b.
+Line 1b: The child must be under the age of 4 as of 9/30/25. If
+under age 4, continue to Line 2. If age 4 or over, your child does
+not qualify for this credit.
+Line 2: Enter your eligible child’s first and last name.
+Line 3: Enter your eligible child’s tax identification number.
+Ensure the name and tax identification number entered match the
+eligible child’s social security card.
+Line 4: Enter your eligible child’s date of birth in MMDDYYYY
+format.
+Line 5: Enter the eligible child’s relationship to you. For example:
+son, daughter, grandchild, niece, nephew, eligible foster child.
+Line 6: Enter the name of the Child Development Facility.
+Line 7a: Enter the Child Development Facility License Number.
+Line 7b: Check the applicable box.
+Line 8: Enter the TIN of the Child Development Facility.
+Line 9: Enter the date range of the payments made during the
+taxable year. This date cannot be a date after August 31st of
+the taxable year if eligible child meets age requirements for
+enrollment in Pre-K according to DC Code § 38-273.02(a). For
+more information visit dcps.dc.gov/ece.
+Line 10: Enter the total amount actually paid in 2025 but do not
+include any payments for child care services provided after
+August 31, 2025 of the taxable year if your eligible child meets
+the age requirements for enrollment in Pre-K according to DC
+Code § 38-273.02(a).
+Line 11: The maximum credit amount that can be claimed per
+child is $1,200.
+Line 12: Enter the lesser of Line 10 or Line 11 and enter here
+and on Schedule U, Part 1B, Line 2.
+or ÃiV`>ÀÞÊÃVÊi}>}i`ÊÊi}>ÞÊÀiμÕÀi`Êi`ÕV>Ì>Ê>`ÊÀi-
+l>Ìi`ÊvÕVÌÃÊÀÊ>Ê«Ài`iÀ}>ÀÌiÊi`ÕV>ÌÊ«À}À>ÊViÃi`
