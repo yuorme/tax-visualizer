@@ -491,9 +491,21 @@ test(`${label} repealed and disapproved child credits stay inactive at the tempo
   }
 });
 
-test(`${label} Keep Child Care Affordable has an inclusive taxable-income limit and lacks paid-care inputs`, () => {
-  // https://github.com/yuorme/tax-visualizer/issues/622 — §47-1806.15 requires paid care and provider
-  // and subsidy facts that the household cannot enter. See dc-care-dates in the batch-3 note.
+type Care = NonNullable<UsScenario["filingUnit"]["dependents"][number]["dcChildCare"]>;
+
+function careChild(yearEndAge = 3, facts: Partial<Care> = {}) {
+  return child(yearEndAge, {
+    dcChildCare: {
+      birthMonth: 9,
+      receivedDistrictSubsidy: false,
+      claimedByAnotherTaxpayer: false,
+      payments: [{ qualifiedDcFacility: true, serviceMonth: 8, amountPaid: 2000 }],
+      ...facts,
+    },
+  });
+}
+
+test(`${label} Schedule ELC uses inclusive D-40 line 19 and caps the refundable award per child`, () => {
   const rule = params(column.incomeTax.credits, careId);
   const expected = reference.keepingChildCareAffordable;
   assert.equal(pilotAmount(rule["keeping-care-maximum"]), expected.perChild);
@@ -501,18 +513,63 @@ test(`${label} Keep Child Care Affordable has an inclusive taxable-income limit 
   assert.equal(rule["age-test-date"], expected.ageTestDate);
   assert.equal(rule["pre-k-eligible-expenses-through"], expected.preKExpensesThrough);
   assert.deepEqual(amounts(pilotFields(rule["keeping-care-income-limit"])), expected.incomeLimits);
-  assert.equal(rule["modelled-at-launch"], false);
-  for (const [taxable, eligible] of [
+  for (const [taxable, award] of [
     [184299, 1225],
-    [184300, 1225],
-    [184301, 0],
+    [184300, golden.childCare.atLimit],
+    [184301, golden.childCare.aboveLimit],
   ]) {
-    const result = dc(owner(taxable + 15000, 0, { dependents: [child(3)] }));
+    const result = dc(owner(taxable + 15000, 0, { dependents: [careChild()] }));
     assert.equal(result.income.stateReturn.bases[0].taxableIncome, taxable);
-    assert.equal(result.credit(careId), golden.gaps.keepingChildCareAffordable.engineCredit);
-    assert.equal(taxable <= expected.incomeLimits.single ? Math.min(2000, expected.perChild) : 0, eligible);
+    assert.equal(result.credit(careId), award);
+    assert.equal(result.tax("state-income"), result.line(scheduleId) - award);
   }
-  assert.equal(golden.gaps.keepingChildCareAffordable.eligibleReturnCredit, expected.perChild);
+  // Calculation J is separate on one return. Both columns share the same D-40 line 19 and claim only once.
+  for (const [secondWage, expectedCredit] of [
+    [100300, 1225],
+    [100301, 0],
+  ]) {
+    const result = dc(
+      owner(0, 0, { wages: [114000, secondWage], status: "married-filing-jointly", dependents: [careChild()] }),
+    );
+    assert.equal(result.income.stateReturn.filing, "separate-on-one-return");
+    assert.equal(result.credit(careId), expectedCredit);
+  }
+});
+
+test(`${label} Schedule ELC tests the September birthday, August services, provider, subsidy and claimant`, () => {
+  const payments = [
+    { qualifiedDcFacility: true, serviceMonth: 8, amountPaid: 450 },
+    { qualifiedDcFacility: true, serviceMonth: 8, amountPaid: 600 },
+    { qualifiedDcFacility: true, serviceMonth: 9, amountPaid: 300 },
+    { qualifiedDcFacility: false, serviceMonth: 7, amountPaid: 900 },
+  ];
+  const credit = (...dependents: ReturnType<typeof child>[]) => dc(owner(15000, 0, { dependents })).credit(careId);
+  assert.equal(credit(careChild(4, { birthMonth: 10, payments })), golden.childCare.twoProvidersOneChild);
+  assert.equal(credit(careChild(4, { birthMonth: 9, payments })), 0);
+  assert.equal(credit(careChild(3, { birthMonth: 9, payments })), 1050);
+  assert.equal(credit(careChild(3, { birthMonth: 10, payments })), 1225);
+  assert.equal(credit(careChild(2, { receivedDistrictSubsidy: true })), 0);
+  assert.equal(credit(careChild(2, { claimedByAnotherTaxpayer: true })), 0);
+  assert.equal(
+    credit(
+      careChild(2, {
+        payments: [
+          { qualifiedDcFacility: true, serviceMonth: 1, amountPaid: 24.25 },
+          { qualifiedDcFacility: true, serviceMonth: 2, amountPaid: 24.25 },
+        ],
+      }),
+    ),
+    49,
+  );
+  assert.equal(credit({ ...careChild(), childTaxCreditQualifyingChild: false }), 0);
+  assert.equal(credit(child(2)), 0);
+  const baby = careChild(0, { birthMonth: 9, payments });
+  assert.equal(credit(careChild(), baby), golden.childCare.twoChildren);
+  assert.equal(credit(baby, careChild(2, { receivedDistrictSubsidy: true })), 300);
+  assert.equal(
+    credit({ ...baby, eligibleSsn: false, childTaxCreditQualifyingChild: false, otherDependentCreditEligible: true }),
+    300,
+  );
 });
 
 function age(input: UsScenario, adultAge: number) {
@@ -532,67 +589,133 @@ test(`${label} childless EITC age boundary needs the January 1 birthday`, () => 
   assert.equal(dc(parseScenario(age(input, 25))).credit(childlessEitcId), expected.returnCreditAtTaxAge25);
 });
 
-test(`${label} Schedule N age, court-order duration and payment tests remain outside the household inputs`, () => {
-  // https://github.com/yuorme/tax-visualizer/issues/622 — §47-1806.04(g) requires custody, order and payment
-  // facts outside the household contract. The 183 days and 85% multiplier are projections from that statute.
-  const rule = params(column.incomeTax.credits, noncustodialId);
-  const expected = reference.eitc.noncustodial;
-  const min = pilotAmount(rule["minimum-age"]);
-  const max = pilotAmount(rule["maximum-age"]);
-  const days = pilotAmount(rule["projected-minimum-order-days"]);
-  const paid = pilotAmount(rule["minimum-current-support-percent-paid"]);
+type Support = NonNullable<UsScenario["filingUnit"]["dcScheduleN"]>;
+
+function supportClaim(adultAge = 24, facts: Partial<Support> = {}, wages = 15000) {
+  const input = age(owner(wages), adultAge);
+  return parseScenario({
+    ...input,
+    filingUnit: {
+      ...input.filingUnit,
+      dcScheduleN: {
+        claimantId: input.filingUnit.adults[0].id,
+        minorChildrenLivingApartUnderOrder: 1,
+        courtOrderDays: 183,
+        governmentCollection: true,
+        currentSupportDue: 2000,
+        supportPaidByYearEnd: 2000,
+        ...facts,
+      },
+    },
+  });
+}
+
+test(`${label} Schedule N uses line 4 and the child table only for an eligible noncustodial claimant`, () => {
+  const p = params(column.incomeTax.credits, noncustodialId);
+  const ref = reference.eitc.noncustodial;
   assert.deepEqual(
-    [min, max, days, paid],
-    [expected.minimumAge, expected.maximumAge, 183, expected.currentSupportPaidPercent],
+    [
+      pilotAmount(p["minimum-age"]),
+      pilotAmount(p["maximum-age"]),
+      pilotAmount(p["projected-minimum-order-days"]),
+      pilotAmount(p["minimum-current-support-percent-paid"]),
+    ],
+    [ref.minimumAge, ref.maximumAge, Math.ceil(365 * ref.minimumOrderYearShare), ref.currentSupportPaidPercent],
   );
-  assert.equal(pilotAmount(rule["court-order-minimum-year-share"]), expected.minimumOrderYearShare);
-  assert.equal(days, Math.ceil(365 * expected.minimumOrderYearShare));
-  assert.equal(rule["government-collection-required"], true);
-  assert.equal(rule["modelled-at-launch"], false);
-  for (const [adultAge, orderDays, percentPaid, eligible] of [
-    [17, 183, 100, false],
-    [18, 183, 100, true],
-    [30, 183, 100, true],
-    [31, 183, 100, false],
-    [24, 182, 100, false],
-    [24, 183, 99, false],
-    [24, 183, 100, true],
-  ] as const)
-    assert.equal(adultAge >= min && adultAge <= max && orderDays >= days && percentPaid >= paid, eligible);
-  const result = dc(parseScenario(age(owner(15000), 24)));
+  assert.equal(pilotAmount(p["court-order-minimum-year-share"]), ref.minimumOrderYearShare);
+  assert.equal(p["government-collection-required"], true);
+  const result = dc(supportClaim());
   assert.equal(result.income.federal.earnedIncomeCredit, 0);
   assert.equal(result.credit(childlessEitcId), 0);
-  assert.equal(result.credit(noncustodialId), golden.gaps.noncustodialParent.engineCredit);
+  assert.equal(result.credit(noncustodialId), golden.scheduleN.oneChild);
+  assert.equal(result.tax("state-income"), -golden.scheduleN.oneChild);
+  for (const facts of [
+    { minorChildrenLivingApartUnderOrder: 0 },
+    { courtOrderDays: 182 },
+    { governmentCollection: false },
+    { supportPaidByYearEnd: 1999 },
+    { currentSupportDue: 0 },
+  ])
+    assert.equal(dc(supportClaim(24, facts)).credit(noncustodialId), golden.scheduleN.ineligible);
+  assert.equal(dc(supportClaim(17)).credit(noncustodialId), 0);
+  assert.equal(dc(supportClaim(18)).credit(noncustodialId), 3763);
+  assert.equal(dc(supportClaim(30, {}, 34000)).credit(noncustodialId), golden.scheduleN.phaseoutAtAge30);
+  assert.equal(dc(supportClaim(31, {}, 34000)).credit(noncustodialId), 0);
   assert.equal(
-    Math.round(4427 * (pilotAmount(rule["projected-federal-credit-percent"]) / 100)),
-    golden.gaps.noncustodialParent.projectedReturnCredit,
+    dc(supportClaim(24, { minorChildrenLivingApartUnderOrder: 2 })).credit(noncustodialId),
+    golden.scheduleN.twoChildren,
   );
+  assert.equal(dc(supportClaim(24, {}, 51593)).credit(noncustodialId), 0);
+  const ordinary = dc(supportClaim(25, {}, 22000));
+  assert.equal(ordinary.income.federal.earnedIncomeCredit, 0);
+  assert.equal(ordinary.credit(childlessEitcId), 664);
+  assert.equal(ordinary.credit(noncustodialId), 0);
+  const withChild = supportClaim();
+  withChild.filingUnit.dependents = [child(6)];
+  assert.equal(dc(withChild).credit(noncustodialId), 0);
+  assert.throws(() => supportClaim(24, { claimantId: "absent" }), /filing adult/);
 });
 
-test(`${label} Schedule H gaps preserve partial tenancy, subsidy and senior eligibility limits`, () => {
-  for (const [input, gap] of [
-    // https://github.com/yuorme/tax-visualizer/issues/622 — Schedule H allows annualizing the last DC lease.
-    // The household cannot supply prior leases to establish full-year eligibility.
-    [renter(50000, 1500, 11), golden.gaps.partialRentYear],
-    // https://github.com/yuorme/tax-visualizer/issues/622 — §47-1806.06 deducts the known rental supplement.
-    // The household stores subsidy status without the amount.
-    [renter(50000, 1500, 12, "subsidized"), golden.gaps.subsidizedRent],
+type Housing = NonNullable<NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"]>;
+function scheduleH(input: UsScenario, facts: Housing) {
+  return parseScenario({
+    ...input,
+    homeOverrides: { ...input.homeOverrides, home, year: input.year, dcScheduleH: facts },
+  });
+}
+
+test(`${label} Schedule H senior claimant contribution and inclusive income cap`, () => {
+  const g = golden.scheduleH;
+  assertScheduleH(parseScenario(age(owner(80000, 4000), 64)), g.age64);
+  for (const [claimantAge, income, bill, credit] of [
+    [69, 80000, 4000, 0],
+    [70, 80000, 4000, g.age70],
+    [71, 92100, 4000, g.seniorIncomeCeiling],
+    [70, 92101, 4000, 0],
+    [70, 80050, 2550, g.contributionHalfDollar],
+  ])
+    assertScheduleH(scheduleH(owner(income, bill), { claimantAge }), credit);
+});
+
+test(`${label} Schedule H annualizes the last DC lease and subtracts supplements after the cap`, () => {
+  const g = golden.scheduleH;
+  const partial = renter(50000, 1500, 11);
+  const subsidized = renter(50000, 1500, 12, "subsidized");
+  assertScheduleH(scheduleH(partial, { priorDcRentalMonths: 1 }), g.lastLeaseAnnualized);
+  assertScheduleH(scheduleH(partial, { priorDcRentalMonths: 0 }), g.ineligible);
+  assertScheduleH(scheduleH(renter(50000, 1200, 7), { priorDcRentalMonths: 5 }), 880);
+  assertScheduleH(
+    scheduleH(subsidized, { taxablePrivateRental: true, annualRentalSupplement: 800 }),
+    g.knownSupplement,
+  );
+  assertScheduleH(scheduleH(subsidized, { taxablePrivateRental: true, annualRentalSupplement: 1476 }), 0);
+  assertScheduleH(scheduleH(subsidized, { taxablePrivateRental: true, annualRentalSupplement: 0 }), 1475);
+  assertScheduleH(scheduleH(subsidized, { taxablePrivateRental: false }), 0);
+  const missingRent = scheduleH(subsidized, { taxablePrivateRental: true, annualRentalSupplement: 800 });
+  delete missingRent.household.monthlyQualifyingRent;
+  assert.deepEqual(
+    incomplete(missingRent, dcYear).map(gap => gap.path),
+    ["quantities.monthlyQualifyingRent"],
+  );
+  assertScheduleH(
+    scheduleH(renter(50000, 1500, 11, "subsidized"), {
+      priorDcRentalMonths: 1,
+      taxablePrivateRental: true,
+      annualRentalSupplement: 800,
+    }),
+    675,
+  );
+  for (const [input, path] of [
+    [partial, "quantities.qualifyingRentMonths"],
+    [subsidized, "quantities.housingSubsidyStatus"],
+    [scheduleH(subsidized, { annualRentalSupplement: 800 }), "quantities.housingSubsidyStatus"],
+    [scheduleH(subsidized, { taxablePrivateRental: true }), "quantities.housingSubsidyStatus"],
   ] as const)
     assert.deepEqual(
-      incomplete(input, dcYear).map(item => item.path),
-      [gap.path],
+      incomplete(input, dcYear).map(gap => gap.path),
+      [path],
     );
-  assert.equal(Math.min(1475, 12 * 1500 * 0.2 - 50000 * 0.04), golden.gaps.partialRentYear.creditIfAnnualized);
-  assert.equal(
-    golden.gaps.partialRentYear.creditIfAnnualized - 800,
-    golden.gaps.subsidizedRent.creditWithKnownSupplement,
-  );
-  // https://github.com/yuorme/tax-visualizer/issues/622 — §47-1806.06 and OTR provide an age-70 route.
-  // The household rejects adult ages over 64.
-  const senior = owner(80000, 4000);
-  assert.throws(() => parseScenario(age(senior, 70)), /<=64/);
-  assertScheduleH(parseScenario(age(senior, 64)), golden.gaps.seniorScheduleH.engineCreditAtAge64);
-  assert.equal(Math.min(1475, 4000 - 80000 * 0.03), golden.gaps.seniorScheduleH.returnCreditAtAge70);
+  assert.throws(() => scheduleH(partial, { priorDcRentalMonths: 2 }), /exceed the year/);
 });
 
 function mutated(edit: (data: JurisdictionData) => void) {
