@@ -174,6 +174,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
           "combinedSalesPercent",
           "countyEffectivePercentOfGross",
           "cityEffectivePercentOfGross",
+          "paCityIncomeTaxPercentOfGross",
         ])
           pending.delete(id);
         typing = "";

@@ -1,7 +1,7 @@
 # Pennsylvania statewide local tax, 2026
 
 The $75,000 Basic benchmark is one full-year employee with no dependents, working where they live. The
-statewide estimate is **1.5899154186411348% of gross wages**, or **$1,192.44** at the benchmark. City contains
+statewide estimate is **1.5899796493390326% of gross wages**, or **$1,192.48** at the benchmark. City contains
 resident municipal and school earned income tax (EIT), Philadelphia Wage Tax and the Local Services Tax (LST).
 County is zero. Schedule A uses the earned-income portion.
 [US scope](../../../us-scoping.md#what-the-us-estimate-includes)
@@ -53,6 +53,13 @@ begin January 1, 2027. [Prior register](../sources/p4-pa-register-2025-prior.txt
 [Real-time register](../sources/p4-pa-register-realtime.txt) ·
 [Philadelphia rates](../sources/p4-pa-philadelphia-rate-history.txt)
 
+Section 502(c)(1) requires each Act 32 annual return to report whole dollars. Sum the municipal and school
+income tax across the effective periods, round the combined annual liability to the nearest dollar, then
+weight it using the district's residents. For Penn Hills, $75,000 × (1.25% + 0.50%) is $1,312.50 and files as
+$1,313. Philadelphia continues to use its separate Wage Tax schedule.
+[Act 32 annual return](../sources/p4-pa-act32-rounding.txt) ·
+[Penn Hills register](../sources/p4-pa-register-2026-2.txt#L819)
+
 | Reference locality | Wage-tax calculation at $75,000 | LST | Total |
 | --- | --- | ---: | ---: |
 | Philadelphia | $75,000 × (3.74% × 181 + 3.735% × 184) ÷ 365 = $2,803.109589… | $0 | $2,803.109589… |
@@ -62,21 +69,20 @@ begin January 1, 2027. [Prior register](../sources/p4-pa-register-2025-prior.txt
 | Yardley | $0 | $0 | $0 |
 
 Philadelphia's nonresident check gives $75,000 × (3.43% × 181 + 3.425% × 184) ÷ 365 = $2,570.609589…
-of Wage Tax. The statewide EIT numerator is 73,289,926,642,425 resident-days of ten-thousandths of a
-percentage point. The LST numerator is 512,970,254 resident-dollars. Multiply the EIT numerator by $750
-and divide by 10,000, 365 and 13,059,432 to get dollars. Divide each weighted dollar amount by $750 to
-get the corresponding percentage of benchmark wages.
+of Wage Tax. The sum of filed Act 32 liabilities multiplied by residents is 10,647,320,913 resident-dollars.
+Philadelphia contributes 1,574,281 × (204627 ÷ 73) = 322140398187 ÷ 73 resident-dollars. Add those amounts
+and divide by 13,059,432 for the statewide EIT and Wage Tax estimate. For LST, separately divide 512,970,254
+resident-dollars by 13,059,432. Divide each weighted dollar amount by $750 to get percentage points of gross.
 
 | Component | Exact benchmark dollars | Benchmark dollars | Effective percent |
 | --- | ---: | ---: | ---: |
-| Resident EIT and Philadelphia Wage Tax | 977199021899 / 847412032 | $1,153.1568882645 | 1.537542517686% |
+| Resident EIT and Philadelphia Wage Tax | 91616235403 / 79444878 | $1,153.2050612879 | 1.537606748384% |
 | LST | 256485127 / 6529716 | $39.2796757164 | 0.052372900955% |
-| Basic | 9094365825427 / 7626708288 | $1,192.4365639809 | 1.589915418641% |
+| Basic | 568420826689 / 476669268 | $1,192.4847370043 | 1.589979649339% |
 
 The statewide estimate uses resident population as a proxy for workers and applies the combined effective
 percentage to gross wages. LST therefore scales with wages in Basic. Actual fees depend on individual
-workers, worksite, exemptions and payroll frequency. The same benchmark income-tax share is used for the
-Schedule A estimate when a city effective-rate override is supplied. The collector documents further
+workers, worksite, exemptions and payroll frequency. The collector documents further
 uncertainty from older blocks, parcels and boundaries, including zero-weight assumptions and the eight-person
 Jenkins discrepancy. [Collector limitations](https://github.com/yuorme/tax-visualizer/blob/3f72e1eb2631f6a670c5b023e9d92e8e2d113460/docs/verification/2026/us/p4-pa.md#estimates-and-unresolved-portions)
 
@@ -91,23 +97,41 @@ contributions when itemizing income tax. The gross-wage city bill also includes 
 [Northeast PA calculations](p414-northeast.md#northeast-production-batch-4--pennsylvania) ·
 [2026 federal rates and deductions](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) · [Schedule A](https://www.irs.gov/instructions/i1040sca)
 
-- **NY owner.** Gross wages are $101,000 and federal AGI is $100,000. The city bill is $1,605.814573, including
-  $52.896630 of LST. Schedule A line 5a is $3,070 + $1,552.917943 + $70.70 of employee UC = $4,693.617943.
-  Adding the ACS property estimate of $4,473.549186 gives total SALT of $9,167.167129. With $18,000 of
-  mortgage interest, the deduction is $27,167.167129 and federal taxable income is $72,832.832871.
+- **NY owner.** Gross wages are $101,000 and federal AGI is $100,000. The city bill is $1,605.879446, including
+  $52.896630 of LST. Schedule A line 5a is $3,070 + $1,552.982816 + $70.70 of employee UC = $4,693.682816.
+  Adding the ACS property estimate of $4,473.549186 gives total SALT of $9,167.232002. With $18,000 of
+  mortgage interest, the deduction is $27,167.232002 and federal taxable income is $72,832.767998.
   Income-tax itemization wins over the $16,100 standard deduction and sales-tax itemization. At the $72,825
   tax-table midpoint, the 10%, 12% and 22% brackets give $1,240 + $4,560 + $4,933.50, rounded to $10,734.
-  Adding state and city tax plus the independently verified $13,724.477825 of other taxes gives **$29,134.29**.
+  Adding state and city tax plus the independently verified $13,724.477825 of other taxes gives **$29,134.36**.
 - **TX renting family.** Gross wages are $104,000 and AGI is $95,000 after $4,000 Section 125 premiums and a
-  $5,000 traditional deferral. The city bill is $1,653.512035, including $54.467817 of LST. The estimated
-  deductible payment is $3,070 + $1,599.044218 = $4,669.044218. With no owner deductions, the $32,200
+  $5,000 traditional deferral. The city bill is $1,653.578835, including $54.467817 of LST. The estimated
+  deductible payment is $3,070 + $1,599.111018 = $4,669.111018. With no owner deductions, the $32,200
   joint standard deduction wins, leaving $62,800 taxable and $0 allowed SALT. At the $62,825 midpoint,
   $2,480 + $4,563 = $7,043 before the $2,200 child tax credit, leaving $4,843. Adding state and city tax
-  plus $8,483.60 of other taxes gives **$18,050.11**.
+  plus $8,483.60 of other taxes gives **$18,050.18**.
 
-The shared Schedule A test adds the independent $1,230.233895 of PA local income tax on $80,013 to the
+The shared Schedule A test adds the independent $1,230.285288 of PA local income tax on $80,013 to the
 rounded $2,456 state tax. It excludes $41.905129 in LST. With a $2,000 property bill, $19,327 and $19,326
 of interest straddle $55,000 of federal taxable income and give $6,807 and $6,818 of federal tax.
 
-The new household goldens also check explicit zero, clearing a city override while keeping a county
-override, and moving home. The incomplete fixture retains the earlier known subtotals and unranked status.
+The single owner earning $80,060 bills $1,272.937707 of Basic local tax. Schedule A line 5a adds the
+rounded PA-40 tax of $2,458, employee UC of $56.042, and weighted EIT and Wage Tax of $1,231.007963.
+From $80,060 AGI, subtract $3,745.049963 on line 5a, $2,000 in property tax and $19,315 in interest.
+Taxable income falls from $55,000.001460 under the fractional-return benchmark to $54,999.950037 after
+the rounding correction. The midpoints of the applicable federal rows give $6,818 and $6,807 respectively.
+
+## Home city override
+
+An entered PA city rate represents income tax by default. If the total includes LST, the separate city
+income-tax rate supplies the deductible portion and the total still determines the city tax bill.
+Abbott Township has 1% combined EIT and zero LST. With $100,000 wages, the 1% city override puts the
+full $1,000 of EIT on Schedule A. State tax of $3,070 and employee UC of $70 bring line 5a to $4,140.
+With $5,000 property tax and $35,861 mortgage interest, taxable income is $54,999 and federal tax is
+$6,807. Applying the Basic EIT share to the override would reduce line 5a to $4,107.06 and move the
+owner to the $6,818 row. [Abbott register](../sources/p4-pa-register-2026-1.txt#L9) ·
+[Schedule A](https://www.irs.gov/instructions/i1040sca)
+
+The override tests cover a total of $2,272.50 with $2,020 of EIT, a fee-only total with zero EIT,
+clearing a city override while retaining a county override, and moving home. The incomplete fixture
+retains the earlier known subtotals and unranked status.

@@ -20,6 +20,7 @@ localIncome:
         - p4-pa-register-2025-prior
         - p4-pa-register-realtime
         - p4-pa-act32-faq
+        - p4-pa-act32-rounding
         - p4-pa-dubois-sandy-guidance
         - p4-pa-lancaster-lst
         - p4-pa-lst
@@ -29,18 +30,19 @@ localIncome:
       basis: derived
       estimated: true
       derivation: >
-        Weight each taxing district's annual liabilities at $75,000 by its share of all 13,059,432 residents,
-        including districts with zero liability. Allocate midyear wage levies by days in effect. Put municipal and
-        school EIT, Philadelphia Wage Tax and the per-worker LST benchmark once in city. Divide the combined
+        Allocate midyear wage levies by days in effect. Round each district's combined municipal and school EIT
+        to whole dollars on the Act 32 annual return before weighting. Use the separate Philadelphia Wage Tax
+        calculation. Weight liabilities at $75,000 by each district's share of all 13,059,432 residents, including
+        districts with zero liability. Put the income taxes and the per-worker LST benchmark once in city. Divide the combined
         benchmark dollars by $75,000 and multiply by 100 to get the Basic percent of gross wages.
   cityEffectivePercentOfGross:
     status: available
-    value: 1.5899154186411348
+    value: 1.5899796493390326
     unit: percent
     evidence: *weighted
   basicEffectivePercentOfGross:
     status: available
-    value: 1.5899154186411348
+    value: 1.5899796493390326
     unit: percent
     evidence: *weighted
   benchmark:
@@ -78,7 +80,7 @@ localIncome:
           evidence: *weighted
         cityAnnualTaxAtBenchmark:
           status: available
-          value: 1192.4365639808511
+          value: 1192.4847370042744
           unit: USD/year
           evidence: *weighted
         levies:
@@ -92,12 +94,12 @@ localIncome:
             evidence: *weighted
             annualTaxAtBenchmark:
               status: available
-              value: 1153.1568882644801
+              value: 1153.2050612879034
               unit: USD/year
               evidence: *weighted
             effectivePercentOfGross:
               status: available
-              value: 1.5375425176859734
+              value: 1.5376067483838711
               unit: percent
               evidence: *weighted
           - id: pa-weighted-local-services-tax

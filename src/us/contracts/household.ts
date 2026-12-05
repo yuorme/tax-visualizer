@@ -118,6 +118,7 @@ export const homeOverridesSchema = z
     combinedSalesPercent: percentSchema.optional(),
     countyEffectivePercentOfGross: percentSchema.optional(),
     cityEffectivePercentOfGross: percentSchema.optional(),
+    paCityIncomeTaxPercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
     if (
@@ -137,6 +138,18 @@ export const homeOverridesSchema = z
     }
     if (o.propertyReliefAlreadyIncluded !== undefined && o.annualPropertyBill === undefined) {
       ctx.addIssue({ code: "custom", message: "property relief flag requires an actual bill" });
+    }
+    if (
+      o.paCityIncomeTaxPercentOfGross !== undefined &&
+      (o.home !== "US-PA" ||
+        o.cityEffectivePercentOfGross === undefined ||
+        o.paCityIncomeTaxPercentOfGross > o.cityEffectivePercentOfGross)
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["paCityIncomeTaxPercentOfGross"],
+        message: "The PA city income-tax portion requires a PA city override and must be at most the total rate",
+      });
     }
   });
 

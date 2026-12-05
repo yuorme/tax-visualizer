@@ -10,6 +10,11 @@
       "extractSha256": "535763fecde8837f8ff5caae59d99b451ba058eeff12fea1f527ff1c33ccc135"
     },
     {
+      "id": "p4-pa-act32-rounding",
+      "originalSha256": "69ea7f19b9ce9418f2387b8fc95ea2b52a42b723ffabd29dee4e458c2252a897",
+      "extractSha256": "94d3fbaf5915686f7aea2cf0e637819104b4a0bbfaaf05fe544add53d65f6cd9"
+    },
+    {
       "id": "p4-pa-benchmark",
       "originalSha256": null,
       "extractSha256": "2fe6f439ca6af4586545ad4d80dec55b9b210c2673d5945f8aa6cff6b886eff4"

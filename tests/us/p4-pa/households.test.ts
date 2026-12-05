@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { changeHome, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import type { JurisdictionData } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import incompleteGolden from "../p414-northeast/golden-batch4.json" with { type: "json" };
@@ -87,7 +87,21 @@ test("PA county and city overrides are home-only and accept explicit zero and cl
   assert.equal(overridden.inputs.cityEffectivePercentOfGross.status, "available");
   assert.equal(overridden.inputs.countyEffectivePercentOfGross.origin, "User-entered");
   assert.equal(overridden.inputs.cityEffectivePercentOfGross.origin, "User-entered");
+  assert.equal(overridden.incomeTax.status, "complete");
+  near(overridden.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value, 5918.2, "full entered income tax");
   assert.deepEqual(result(entered, year, comparison), comparisonBaseline);
+
+  const withFee = { ...entered, homeOverrides: { ...overrides, paCityIncomeTaxPercentOfGross: 2 } };
+  const split = result(withFee, year);
+  near(line(split, "city-income")?.amount, 2272.5, "city bill with the separately identified LST");
+  assert.equal(split.incomeTax.status, "complete");
+  near(split.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value, 5665.7, "deductible city EIT is $2,020");
+  assert.deepEqual(result(withFee, year, comparison), comparisonBaseline);
+
+  const feeOnly = result({ ...entered, homeOverrides: { ...overrides, paCityIncomeTaxPercentOfGross: 0 } });
+  near(line(feeOnly, "city-income")?.amount, 2272.5, "fee-only city bill remains payable");
+  assert.equal(feeOnly.incomeTax.status, "complete");
+  near(feeOnly.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value, 3645.7, "zero EIT still deducts county");
 
   const zeroed = result({
     ...entered,
@@ -104,10 +118,23 @@ test("PA county and city overrides are home-only and accept explicit zero and cl
   near(line(cleared, "city-income")?.amount, golden["ny-owner"].lines["city-income"], "restored city estimate");
   near(line(cleared, "county-income")?.amount, 505, "county entry remains");
 
-  const movedAway = changeHome(entered, comparison);
+  const movedAway = changeHome(withFee, comparison);
   const away = result(movedAway, year);
   for (const id of ["county-income", "city-income"]) assert.deepEqual(line(away, id), line(baseline, id));
   assert.deepEqual(result(changeHome(movedAway, home), year), baseline);
+});
+
+test("PA's deductible city rate requires an entered city total and cannot exceed it", () => {
+  const scenario = moved("ny-owner", home);
+  const split = { home, year: 2026, paCityIncomeTaxPercentOfGross: 1 } as const;
+  assert.throws(() => parseScenario({ ...scenario, homeOverrides: split }), /requires a PA city override/);
+  assert.throws(
+    () => parseScenario({ ...scenario, homeOverrides: { ...split, cityEffectivePercentOfGross: 0.999 } }),
+    /must be at most the total rate/,
+  );
+  assert.doesNotThrow(() =>
+    parseScenario({ ...scenario, homeOverrides: { ...split, cityEffectivePercentOfGross: 1 } }),
+  );
 });
 
 test("classifying the PA worker fee as an income levy fails the Schedule A golden", () => {

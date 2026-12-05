@@ -415,8 +415,7 @@ test("PA employee UC uses the uncapped wage base including employee-financed ben
 });
 
 function checkFederalEdge(fixture = data) {
-  // The override supplies a filed EIT payment in full. The Basic estimate includes a share of LST.
-  const withoutDefault = withoutPaLocalIncome(fixture);
+  assert.equal(column(home, fixture).localIncome.status, "available");
   const gross = 100000;
   const premium = 90;
   const localPayment = Math.round(((gross - premium) * pa.localEdge.ratePercent) / 100);
@@ -433,7 +432,7 @@ function checkFederalEdge(fixture = data) {
       entries: { annualMortgageInterest: expected.mortgageInterest },
     });
     scenario.filingUnit.adults[0].annualHealthPremium = premium;
-    const { bar, income, tax } = stateResult(scenario, withoutDefault);
+    const { bar, income, tax } = stateResult(scenario, fixture);
     assert.deepEqual(bar.selectedElections, {
       status: "complete",
       value: { federal: "itemized-income-tax", state: "no-deduction" },
@@ -452,6 +451,23 @@ function checkFederalEdge(fixture = data) {
 test("PA homeowner Schedule A passes the rounded state and supplied local payment across adjacent federal rows", () => {
   checkSources(...pa.localEdge.sources);
   checkFederalEdge();
+});
+
+test("Abbott Township's $1,000 EIT override keeps the PA homeowner in the $6,807 federal row", () => {
+  assert.equal(column(home, data).localIncome.status, "available");
+  const scenario = household(home, {
+    wages: [100000],
+    tenure: "owner",
+    overrides: { annualPropertyBill: 5000, cityEffectivePercentOfGross: 1 },
+    entries: { annualMortgageInterest: 35861 },
+  });
+  const { income, tax } = stateResult(scenario, data);
+  assert.equal(tax("federal-income"), 6807);
+  assert.equal(tax("city-income"), 1000);
+  assert.equal(income.elections.federal, "itemized-income-tax");
+  assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 4140);
+  assert.equal(income.federal.allowedSalt, 9140);
+  assert.equal(income.federal.taxableIncome, 54999);
 });
 
 function setAmount(parameter: Parameter | undefined, value: number) {

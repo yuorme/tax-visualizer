@@ -8,6 +8,7 @@ import imports from "./imports.json" with { type: "json" };
 
 const benchmark = 75000;
 const fullYear = 365;
+const philadelphiaPsd = "510101";
 const workbookHash = "cbdeec52fdd9c7c35ae1ac85be792007609619d07a3005a4fb8efe56a5390e10";
 const registerParts = ["p4-pa-register-2026-1", "p4-pa-register-2026-2", "p4-pa-register-2026-3"];
 const weightsText = readFileSync(new URL("population-weights.csv", import.meta.url), "utf8");
@@ -62,7 +63,7 @@ function required<T>(map: ReadonlyMap<string, T>, id: string): T {
   return item;
 }
 
-// Keep integer ten-thousandths of percentage points through the weighted day sum.
+// Keep integer ten-thousandths of percentage points through the annual rate calculation.
 function rateDays(first: number, second = first) {
   return Math.round(first * 10000) * firstHalf + Math.round(second * 10000) * secondHalf;
 }
@@ -70,7 +71,7 @@ function rateDays(first: number, second = first) {
 function annual(psd: string) {
   const row = required(schedules, psd);
   const earlier = row.municipalFrom === july || row.schoolFrom === july ? required(prior, psd) : row;
-  const current = psd === "510101" ? required(realtime, psd) : row;
+  const current = psd === philadelphiaPsd ? required(realtime, psd) : row;
   return {
     eitRateDays: rateDays(earlier.municipal, current.municipal) + rateDays(earlier.school, current.school),
     nonresidentRateDays: rateDays(earlier.nonresident, current.nonresident),
@@ -78,8 +79,8 @@ function annual(psd: string) {
   };
 }
 
-const asPercent = (rateDayTotal: number, population = 1) => rateDayTotal / (10000 * fullYear * population);
-const asDollars = (rateDayTotal: number) => (asPercent(rateDayTotal) * benchmark) / 100;
+const asDollars = (rateDayTotal: number) => (rateDayTotal * benchmark) / (10000 * fullYear * 100);
+const filedEit = (rateDayTotal: number) => Math.round(asDollars(rateDayTotal));
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 
 test("PA source imports pin the original DCED workbook and the exact cached extracts", () => {
@@ -97,13 +98,13 @@ test("PA source imports pin the original DCED workbook and the exact cached extr
 });
 
 test("Philadelphia July 1 Wage Tax transition, resident and nonresident", () => {
-  const current = required(realtime, "510101");
+  const current = required(realtime, philadelphiaPsd);
   assert.equal(current.municipalFrom, july);
   assert.deepEqual([firstHalf, secondHalf], [181, 184]);
   const history = source("p4-pa-philadelphia-rate-history").split("### Wage Tax and Earnings Tax")[1];
   assert.match(history, /July 1, 2025 through June 30, 2026 \| 3\.74000%.*3\.43000%/);
   assert.match(history, /July 1, 2026 through June 30, 2027 \| 3\.73500%.*3\.42500%/);
-  const tax = annual("510101");
+  const tax = annual(philadelphiaPsd);
   near(asDollars(tax.eitRateDays), 204627 / 73, "resident wages");
   near(asDollars(tax.nonresidentRateDays), 375309 / 146, "nonresident Philadelphia wages");
   assert.equal(tax.lst, 0);
@@ -117,16 +118,25 @@ for (const [psd, name, eit, lst, total] of [
 ] as const) {
   test(`${name} resident benchmark matches the published municipal and school levies`, () => {
     const tax = annual(psd);
-    near(asDollars(tax.eitRateDays), eit, name);
+    assert.equal(filedEit(tax.eitRateDays), eit, name);
     assert.equal(tax.lst, lst);
-    near(asDollars(tax.eitRateDays) + tax.lst, total, name);
+    assert.equal(filedEit(tax.eitRateDays) + tax.lst, total, name);
     if (psd === "151104") assert.equal(asDollars(tax.nonresidentRateDays), 750);
   });
 }
 
+test("Penn Hills rounds the combined annual EIT of $1,312.50 to $1,313 before weighting", () => {
+  assert.match(source("p4-pa-act32-rounding"), /rounded to the nearest whole dollar/);
+  const tax = annual("720501");
+  assert.equal(asDollars(tax.eitRateDays), 1312.5);
+  assert.equal(filedEit(tax.eitRateDays), 1313);
+});
+
 function statewide(text: string) {
   const countyWeights = new Map<string, number>();
   let eitRateDays = 0;
+  let act32Dollars = 0;
+  let philadelphiaDollars = 0;
   let lstDollars = 0;
   let untaxedResidents = 0;
   const [, ...records] = text.trimEnd().split("\n");
@@ -140,6 +150,8 @@ function statewide(text: string) {
     const tax = annual(psd);
     countyWeights.set(county, (countyWeights.get(county) ?? 0) + residents);
     eitRateDays += residents * tax.eitRateDays;
+    if (psd === philadelphiaPsd) philadelphiaDollars += residents * asDollars(tax.eitRateDays);
+    else act32Dollars += residents * filedEit(tax.eitRateDays);
     lstDollars += residents * tax.lst;
     if (tax.eitRateDays === 0 && tax.lst === 0) untaxedResidents += residents;
   }
@@ -153,8 +165,13 @@ function statewide(text: string) {
   assert.equal(residents, 13059432);
   assert.equal(untaxedResidents, 94667);
   assert.equal(eitRateDays, 73289926642425);
+  assert.equal(act32Dollars, 10647320913);
   assert.equal(lstDollars, 512970254);
-  return { residents, eitPercent: asPercent(eitRateDays, residents), lstDollars: lstDollars / residents };
+  return {
+    residents,
+    eitDollars: (act32Dollars + philadelphiaDollars) / residents,
+    lstDollars: lstDollars / residents,
+  };
 }
 
 function amount(datum: { status: string; value?: number }) {
@@ -180,13 +197,12 @@ function checkSupplement(local: JurisdictionData["localIncome"], text = weightsT
   assert.equal(eit.statutoryBase.kind, "local-taxable-income");
   assert.equal(lst.statutoryBase.kind, "per-worker");
   assert.ok(area.levies.every(levy => levy.component === "city" && levy.evidence.estimated));
-  const eitDollars = (weighted.eitPercent * benchmark) / 100;
-  near(amount(eit.annualTaxAtBenchmark), eitDollars, "weighted EIT");
-  near(amount(eit.effectivePercentOfGross), weighted.eitPercent, "weighted EIT rate");
+  near(amount(eit.annualTaxAtBenchmark), weighted.eitDollars, "weighted EIT");
+  near(amount(eit.effectivePercentOfGross), (weighted.eitDollars * 100) / benchmark, "weighted EIT rate");
   near(amount(lst.annualTaxAtBenchmark), weighted.lstDollars, "weighted LST");
   near(amount(lst.effectivePercentOfGross), (weighted.lstDollars * 100) / benchmark, "weighted LST rate");
-  near(amount(area.cityAnnualTaxAtBenchmark), eitDollars + weighted.lstDollars, "statewide benchmark dollars");
-  const totalPercent = 9094365825427 / 5720031216000;
+  near(amount(area.cityAnnualTaxAtBenchmark), weighted.eitDollars + weighted.lstDollars, "statewide benchmark dollars");
+  const totalPercent = 568420826689 / 357501951000;
   near(amount(local.cityEffectivePercentOfGross), totalPercent, "city default");
   near(amount(local.basicEffectivePercentOfGross), totalPercent, "Basic default");
   assert.ok(

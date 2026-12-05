@@ -117,6 +117,7 @@ export function fieldsFor(
       | "combinedSalesPercent"
       | "countyEffectivePercentOfGross"
       | "cityEffectivePercentOfGross"
+      | "paCityIncomeTaxPercentOfGross"
       | "annualPropertyBill",
     label: string,
     resolved?: ResolvedInput,
@@ -136,6 +137,8 @@ export function fieldsFor(
           delete s.homeOverrides[key];
           if (key === "annualPropertyBill") delete s.homeOverrides.propertyReliefAlreadyIncluded;
         }
+        if (key === "cityEffectivePercentOfGross" && !n && s.homeOverrides)
+          delete s.homeOverrides.paCityIncomeTaxPercentOfGross;
       },
       hint,
     );
@@ -170,6 +173,14 @@ export function fieldsFor(
         inputs?.cityEffectivePercentOfGross,
         localHelp,
       );
+      if (s.home === "US-PA" && s.homeOverrides?.cityEffectivePercentOfGross !== undefined) {
+        scoped(
+          "paCityIncomeTaxPercentOfGross",
+          "City income tax only (% of gross wages)",
+          inputs?.cityEffectivePercentOfGross,
+          "Enter the income-tax portion if the city override includes Local Services Tax. Leave this blank if the entire override is income tax.",
+        );
+      }
     }
     const tier = workers[0]?.healthPremiumTier;
     fields.push({

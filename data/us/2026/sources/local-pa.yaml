@@ -107,3 +107,10 @@ p4-pa-census-psd-weights:
   vintage: 2020 blocks, Vintage 2025 population estimates, 2026 tax districts
   retrievedOn: 2026-12-05
   publicationStatus: final
+p4-pa-act32-rounding:
+  label: Pennsylvania Local Tax Enabling Act §502(c)(1), annual earned income tax return
+  publisher: Pennsylvania General Assembly
+  url: https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/1965/0/0511..PDF#page=32
+  vintage: 2026 current law
+  retrievedOn: 2026-12-05
+  publicationStatus: final

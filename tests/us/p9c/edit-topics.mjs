@@ -202,6 +202,17 @@ async function exercise(page) {
   await page.waitForFunction(() => !document.querySelector("#us-topic-cityEffectivePercentOfGross"));
   assert.equal(await field("countyEffectivePercentOfGross").count(), 0);
 
+  await page.selectOption("#us-home", "US-PA");
+  await settled();
+  assert.equal(await field("paCityIncomeTaxPercentOfGross").count(), 0);
+  await fill("cityEffectivePercentOfGross", 1.052);
+  await fill("paCityIncomeTaxPercentOfGross", 1);
+  assert.equal((await share()).homeOverrides.paCityIncomeTaxPercentOfGross, 1);
+  await clear("city effective % of gross wages");
+  assert.equal(await field("paCityIncomeTaxPercentOfGross").count(), 0);
+  assert.equal(draft().homeOverrides, undefined);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "Default");
+
   await open(link(family));
   await away("US-CA");
   await level("Advanced");
