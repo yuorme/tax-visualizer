@@ -1651,3 +1651,122 @@ p414-mn-m1pr-special:
   vintage: "2025"
   retrievedOn: 2026-12-05
   publicationStatus: final
+p4-mw-oh-book:
+  label: "Instructions for Filing Original and Amended:"
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/it1040-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-credit-law:
+  label: Section 5747.022 | Tax credits for exemptions.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.022
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-draft:
+  label: Tax Year 2026
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-oh-eitc:
+  label: Section 5747.71 | Earned income tax credit.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.71
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-exemption-law:
+  label: Section 5747.025 | Personal exemptions.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.025
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-gas-holiday:
+  label: "Ohio Motor Fuel Tax Holiday: Information for Consumers & Businesses"
+  publisher: Ohio Department of Taxation
+  url: https://tax.ohio.gov/business/motor-fuel-tax/motor-fuel-tax-holiday
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-gas-release:
+  label: Ohio Department of Taxation Issues Guidance for 90-Day Motor Fuel Tax Holiday in Ohio
+  publisher: Ohio Department of Taxation
+  url: https://content.govdelivery.com/accounts/OHTAX/bulletins/42d9a3d
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-joint-credit:
+  label: Section 5747.05 | Tax credits.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.05
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-law:
+  label: Section 5747.02 | Tax rates.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.02/9-30-2025
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-sales:
+  label: Section 5739.02 | Levy of sales tax - purpose - rate - exemptions.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5739.02
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-oh-credit-tables:
+  label: Tax Year 2026
+  publisher: Ohio Department of Taxation
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-oh-credits:
+  label: Tax Year 2026
+  publisher: Ohio Department of Taxation
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p414-oh-retirement-law:
+  label: "Section 5747.055 | Tax credit for retirement income."
+  publisher: Ohio Laws
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.055
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p414-oh-sdit-law:
+  label: "Section 5748.01 | School district income tax definitions."
+  publisher: Ohio Laws
+  url: https://codes.ohio.gov/ohio-revised-code/section-5748.01
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p414-oh-return-method:
+  label: "Ohio 2026 draft IT 1040 and SD 100 return methods"
+  publisher: Ohio Department of Taxation
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: draft
+p414-oh-hb96-exemptions:
+  label: Ohio H.B. 96 as enacted, personal exemption indexing freeze
+  publisher: Ohio Legislative Service Commission
+  url: https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-tax-comparison-document-as-enacted-136th-general-assembly.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p414-oh-sdit-rates:
+  label: Ohio Finder 2026 school district income tax rates
+  publisher: Ohio Department of Taxation
+  url: https://thefinder.tax.ohio.gov/api/file-downloads/content?target=SD%2FOHSDRateTable.csv
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
