@@ -483,3 +483,82 @@ p4-mw-r1-ia-school-law:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+
+p4-mw-in-book:
+  label: IT-40 Full Year Resident Individual Income Tax Booklet
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=16915
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-county-january:
+  label: State Budget Agency - 2026 Certified Local Income Tax Report
+  publisher: Indiana State Budget Agency
+  url: https://www.in.gov/dlgf/files/2026-reports/251125-STATE-BUDGET-AGENCY-2026-Certified-Local-Income-Tax-Report.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-deductions:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/i-am-a/individual/deductions/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-gas:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-gas-license:
+  label: Rates for the Gasoline License Tax and Special Fuel License Tax
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/dn43.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-gas-notice:
+  label: Suspension of the Gasoline Use Tax Effective from April 8, 2026, through December 4, 2026, and
+    Suspension of the Gasoline Excise Tax from May 6, 2026, through December 4, 2026
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/reference/dn45.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-sales:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/i-am-a/business-corp/sales-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-withholding:
+  label: How to Compute Withholding for State and County Income Tax
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/dn01.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-in-529:
+  label: Indiana 529 Savings Plan Credit
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/reference/ib98.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-in-adoption:
+  label: Income Tax Credit for Eligible Adoptions
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/ib111.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-in-credits:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/i-am-a/individual/tax-credits/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
