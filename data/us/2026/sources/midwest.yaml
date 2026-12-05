@@ -96,6 +96,34 @@ p4-mw-irs-2025:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-acs-b25077-2025:
+  label: ACS 2025 one-year B25077 state rows
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-acs-b25090-2025:
+  label: ACS 2025 one-year B25090 state rows
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-acs-b25082-2025:
+  label: ACS 2025 one-year B25082 state rows
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25082.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-acs-b25064-2025:
+  label: ACS 2025 one-year B25064 state rows
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
 p4-mw-acs-housing-2025:
   label: ACS 2025 one-year housing; four tables
   publisher: U.S. Census Bureau
@@ -138,6 +166,13 @@ p4-mw-ui-financing:
   vintage: undated
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-sd-guide:
+  label: July 2026 • South Dakota Department of Revenue
+  publisher: South Dakota Department of Revenue
+  url: https://dor.sd.gov/media/avyep2sr/2026-7_sales-use-tax-guide.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
 p4-mw-ks-estimated:
   label: Kansas 2026 Individual Estimated Tax - K-40ES - Revised 8-26-25
   publisher: Kansas Department of Revenue
@@ -163,6 +198,13 @@ p4-mw-ks-exemption:
   label: Notice 25-07 Changes to Individual Income Tax Personal Exemptions
   publisher: Kansas Department of Revenue
   url: https://www.ksrevenue.gov/taxnotices/notice25-07.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-cpi:
+  label: BLS Consumer Expenditures 2025, CPI technical note
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cesan_10292026.htm
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
@@ -223,6 +265,13 @@ p4-mw-r1-ks-refunds:
   vintage: 2026; 2025
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-r1-sd-relief:
+  label: Tax Refund Program Open to Senior Citizens and Citizens with Disabilities
+  publisher: South Dakota Department of Revenue
+  url: https://dor.sd.gov/newsroom/tax-refund-program-open-to-senior-citizens-and-citizens-with-disabilities/
+  vintage: 2025; 2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
 p4-mw-il-instructions:
   label: 2025 IL-1040 Form Instructions
   publisher: Illinois Department of Revenue
@@ -242,7 +291,7 @@ p6c-mw-il-child-credit:
   publisher: Illinois Department of Revenue
   url: https://tax.illinois.gov/individuals/credits/childtaxcredit.html
   vintage: "2025"
-  retrievedOn: 2026-12-02
+  retrievedOn: 2026-12-04
   publicationStatus: final
 p6c-mw-child-birth:
   label: IRS Publication 501, qualifying-child residence in the birth year
@@ -256,5 +305,12 @@ p414-ks-food-credit-sunset:
   publisher: Kansas Department of Revenue
   url: https://www.ksrevenue.gov/taxnotices/notice25-08.pdf
   vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-sd-property-2027:
+  label: South Dakota DOR 2026 property tax reduction programs
+  publisher: South Dakota Department of Revenue
+  url: https://dor.sd.gov/media/pzopolsk/2026-pt-tax-reduction-programs.pdf
+  vintage: "2026"
   retrievedOn: 2026-12-04
   publicationStatus: final

@@ -4,12 +4,13 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
-import type { JurisdictionData, ProgramSet } from "../../../src/us/data/schema.ts";
+import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import references from "../efff0289f6e0ef995427ae7349f2783f4ba0cbca/reference-values.json" with { type: "json" };
 import { pilotAmount, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import golden from "./golden-batch1.json" with { type: "json" };
 import imports from "./imports-batch1.json" with { type: "json" };
-import { child, complete, household, near, registerHouseholdTests, year } from "./production.ts";
+import { child, complete, household, moved, near, registerHouseholdTests, year } from "./production.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
 const status = {
@@ -42,8 +43,8 @@ function brackets(schedule: ReturnType<typeof program>) {
 
 test("Midwest batch 1 import hashes match the collector files", () => {
   assert.equal(imports.commit, "efff0289f6e0ef995427ae7349f2783f4ba0cbca");
-  assert.equal(imports.files.length, 43);
-  assert.deepEqual(imports.jurisdictions, ["IL", "KS"]);
+  assert.equal(imports.files.length, 54);
+  assert.deepEqual(imports.jurisdictions, ["IL", "KS", "SD"]);
   const changed: string[] = [];
   for (const file of imports.files) {
     const actual = createHash("sha256")
@@ -57,6 +58,7 @@ test("Midwest batch 1 import hashes match the collector files", () => {
 
 registerHouseholdTests("US-IL", golden.IL);
 registerHouseholdTests("US-KS", golden.KS);
+registerHouseholdTests("US-SD", golden.SD);
 
 function stateResult(scenario: UsScenario, data = year) {
   const result = complete(scenario, data);
@@ -173,10 +175,37 @@ for (const [adultAge, federal, eitc] of [
   [24, 0, 133],
   [25, 664, 133],
 ]) {
-  test(`IL childless EITC for a ${adultAge}-year-old`, () => {
+  test(`IL childless EITC at age ${adultAge}`, () => {
     assertIllinoisCredits({ wages: [10000], adultAge }, [federal, eitc, 0]);
   });
 }
+
+test("IL child credit is awarded once for two children under 12", () => {
+  assertIllinoisCredits({ wages: [20000], dependents: [child(10), child(11)] }, [7316, 1463, 585]);
+});
+
+test("IL nondependent qualifying child needs more than six months of residence", () => {
+  for (const [monthsInHome, eitc, ctc] of [
+    [6, 0, 0],
+    [7, 885, 354],
+  ] as const) {
+    const dependent = child(11, { monthsInHome, childTaxCreditQualifyingChild: false });
+    assertIllinoisCredits({ wages: [20000], dependents: [dependent] }, [4427, eitc, ctc]);
+  }
+});
+
+test("IL EITC age tests include children under 19 and full-time students under 24", () => {
+  for (const [age, fullTimeStudent, eitc] of [
+    [18, false, 885],
+    [19, false, 0],
+    [23, true, 885],
+    [24, true, 0],
+  ] as const) {
+    const dependent = child(age, { fullTimeStudent, eitcQualifyingChild: true });
+    // The federal eligibility flag is held fixed to isolate Illinois's own age checks.
+    assertIllinoisCredits({ wages: [20000], dependents: [dependent] }, [4427, eitc, 0]);
+  }
+});
 
 for (const [name, dependent, federal, eitc, ctc] of [
   ["age 11", child(11), 4427, 885, 354],
@@ -367,4 +396,414 @@ test("KS food sales tax credit stays zero on both sides of the repealed $30,615 
     );
     assert.equal(ks.tax("state-income"), 553 - 570 - credit.applicableCredit);
   }
+});
+
+function assertSouthDakotaRates(data = year) {
+  const reference = references.SD;
+  const sd = column("US-SD", data);
+  const schedule = program(sd.incomeTax.schedule, "sd-wage-tax");
+  assert.ok(schedule.evidence.sources.includes(reference.source));
+  assert.deepEqual([...schedule.filingStatuses].sort(), [...statuses].sort());
+  assert.equal(schedule.program, "verified-zero");
+  assert.equal(pilotAmount(schedule.params.amount), reference.topWageRatePercent);
+  assert.equal(pilotAmount(sd.sales.stateRate), reference.stateSalesRatePercent, "South Dakota state sales rate");
+  assert.equal(
+    pilotAmount(sd.sales.weightedLocalRate),
+    reference.weightedLocalSalesRatePercent,
+    "South Dakota local sales rate",
+  );
+  assert.equal(
+    pilotAmount(sd.sales.combinedRate),
+    reference.combinedSalesRatePercent,
+    "South Dakota combined sales rate",
+  );
+}
+
+test("SD DOR reports no income tax and 4.2% state sales tax", () => {
+  assertSouthDakotaRates();
+  const example = references.SD.scheduleCalculation;
+  assertSouthDakota({ wages: [example.taxable] }, { stateTax: example.tax, sales: 0, property: 0 });
+});
+
+function assertSouthDakota(
+  options: TestHousehold,
+  expected: { stateTax: number; sales: number; property: number },
+  data = year,
+) {
+  const sd = stateResult(household("US-SD", options), data);
+  assert.equal(sd.base.taxableIncome, 0);
+  assert.equal(sd.income.estimatedStateLocalIncomeTaxPaid.value, 0);
+  assert.equal(sd.tax("state-income"), expected.stateTax, "South Dakota state tax");
+  assert.equal(sd.tax("county-income"), 0);
+  assert.equal(sd.tax("city-income"), 0);
+  near(sd.tax("sales"), expected.sales, "South Dakota sales tax");
+  near(sd.tax("property"), expected.property, "South Dakota property tax");
+}
+
+const sdProperty = references.SD.ownerProperty;
+const sdOwnerBill = (homeValue: number) => (homeValue * sdProperty.taxAggregate) / sdProperty.valueAggregate;
+
+for (const [spending, sales, homeValue] of [
+  [0, 0, 399999],
+  [1, 0.0611, 400000],
+  [10000, 611, 400001],
+]) {
+  test(`SD owner pays sales on $${spending} and ACS proxy on $${homeValue} with zero income tax`, () => {
+    assertSouthDakota(
+      { wages: [500001], tenure: "owner", entries: { annualTaxableSpending: spending, homeValue } },
+      { stateTax: 0, sales, property: sdOwnerBill(homeValue) },
+    );
+  });
+}
+
+test("SD homeowner bill override takes precedence and a renter owes no direct property tax", () => {
+  for (const annualPropertyBill of [0, 1, 2000]) {
+    assertSouthDakota(
+      { wages: [75000], tenure: "owner", entries: { homeValue: 400000 }, overrides: { annualPropertyBill } },
+      { stateTax: 0, sales: 0, property: annualPropertyBill },
+    );
+  }
+  assertSouthDakota(
+    { status: status.joint, wages: [125000, 75000], entries: { homeValue: 400000, annualTaxableSpending: 10000 } },
+    { stateTax: 0, sales: 611, property: 0 },
+  );
+});
+
+test("SD keeps the senior and disability relief thresholds as deferred projections", () => {
+  const reference = references.SD.deferredRelief;
+  const relief = program(column("US-SD").housingCredits, "sd-elder-disabled-refund-deferred");
+  assert.equal(relief.program, "deferred-credit-parameters");
+  assert.equal(relief.params["not-yet-modelled"], true);
+  assert.equal(relief.evidence.estimated, true);
+  assert.ok(relief.evidence.sources.includes(reference.source));
+  assert.equal(pilotAmount(relief.params["minimum-age"]), reference.minimumAge);
+  const factor = reference.projectedCpi / reference.baseCpi;
+  assert.equal(pilotAmount(relief.params["single-income-ceiling"]), Math.round(reference.baseSingleLimit * factor));
+  assert.equal(
+    pilotAmount(relief.params["multi-person-income-ceiling"]),
+    Math.round(reference.baseMultipleLimit * factor),
+  );
+});
+
+function isolated(home: State) {
+  const state = structuredClone(column(home));
+  return { ...year, jurisdictions: [state] };
+}
+
+function assertGap(scenario: UsScenario, data: typeof year, pattern: RegExp) {
+  const found = calculateHousehold(scenario, data).results.find(result => result.jurisdiction === scenario.home);
+  assert.ok(found);
+  assert.equal(found.tax.eligibleForRanking, false);
+  assert.equal(found.tax.netYearlyTax, null);
+  assert.equal(found.incomeTax.status, "incomplete");
+  assert.match(JSON.stringify(found.incomeTax.gaps), pattern);
+}
+
+// Each Illinois supplement key is reached independently, including the EITC-only nondependent child branch.
+const nondependentChild = child(11, { childTaxCreditQualifyingChild: false });
+const newborn = child(0, { monthsInHome: 1, childTaxCreditQualifyingChild: false });
+for (const [id, key, dependent] of [
+  ["il-eitc", "child-age-before-student", child(11)],
+  ["il-eitc", "student-age-under", child(23, { fullTimeStudent: true, eitcQualifyingChild: true })],
+  ["il-eitc", "child-residence-months-over", child(11)],
+  ["il-eitc", "newborn-age", newborn],
+  ["il-child-credit", "child-residence-months-over", nondependentChild],
+  ["il-child-credit", "newborn-age", newborn],
+] as const) {
+  test(`IL missing ${id}.${key} makes its consuming household unrankable`, () => {
+    const scenario = household("US-IL", { wages: [20000], dependents: [dependent] });
+    assert.equal(complete(scenario).credit("il-eitc"), 885);
+    const data = isolated("US-IL");
+    const params = program(column("US-IL", data).incomeTax.credits, id).params;
+    assert.ok(Object.hasOwn(params, key));
+    delete params[key];
+    assertGap(scenario, data, new RegExp(key));
+  });
+}
+
+function setValue(amount: Parameter | undefined, value: number) {
+  assert.ok(amount && typeof amount === "object" && "status" in amount && amount.status === "available");
+  assert.notEqual(amount.value, value);
+  amount.value = value;
+}
+
+function mutation(
+  name: string,
+  home: State,
+  change: (col: JurisdictionData) => void,
+  verify: (data: typeof year) => void,
+  failure: RegExp,
+) {
+  test(`${home} isolated ${name} mutation fails its tax assertion`, () => {
+    const data = isolated(home);
+    verify(data);
+    change(data.jurisdictions[0]);
+    assert.throws(() => verify(data), failure);
+  });
+}
+
+function mutateBracket(set: ProgramSet, id: string, index: number, key: "from" | "rate", value: number) {
+  const rows = program(set, id).params.brackets;
+  assert.ok(Array.isArray(rows));
+  setValue(pilotFields(rows[index])[key], value);
+}
+
+const ilCap = (data: typeof year) =>
+  assertIllinoisIncome(
+    { wages: [250000], tenure: "owner", entries: { homeValue: 400000 }, overrides: { annualPropertyBill: 2000 } },
+    { exemption: 2925, taxable: 247075, grossTax: 12230.2125, property: 100, netTax: 12130.2125 },
+    data,
+  );
+const ilYoung = (data: typeof year) =>
+  assertIllinoisCredits({ wages: [20000], dependents: [child(11)] }, [4427, 885, 354], data);
+
+mutation(
+  "flat rate",
+  "US-IL",
+  c => mutateBracket(c.incomeTax.schedule, "il-schedule", 0, "rate", 0.05),
+  ilCap,
+  /Illinois gross tax/,
+);
+mutation(
+  "personal allowance",
+  "US-IL",
+  c => setValue(program(c.incomeTax.base, "il-base").params["personal-exemption"], 2926),
+  ilCap,
+  /Illinois exemptions/,
+);
+mutation(
+  "allowance AGI cap",
+  "US-IL",
+  c => {
+    const params = program(c.incomeTax.base, "il-base").params;
+    setValue(pilotFields(params["exemption-disallow-above"]).single, 249999);
+  },
+  ilCap,
+  /Illinois exemptions/,
+);
+mutation(
+  "property credit rate",
+  "US-IL",
+  c => setValue(program(c.housingCredits, "il-property-credit").params.rate, 0.06),
+  ilCap,
+  /Illinois property tax credit/,
+);
+mutation(
+  "property credit AGI cap",
+  "US-IL",
+  c => {
+    const params = program(c.housingCredits, "il-property-credit").params;
+    setValue(pilotFields(params["maximum-agi"]).single, 249999);
+  },
+  ilCap,
+  /Illinois property tax credit/,
+);
+mutation(
+  "dependent allowance",
+  "US-IL",
+  c => setValue(program(c.incomeTax.base, "il-base").params["dependent-exemption"], 2926),
+  data => {
+    assertIllinoisIncome(
+      { wages: [250000], status: status.head, dependents: [child(8)] },
+      { exemption: 5850, taxable: 244150, grossTax: 12085.425, property: 0, netTax: 12085.425 },
+      data,
+    );
+  },
+  /Illinois exemptions/,
+);
+mutation(
+  "EITC match",
+  "US-IL",
+  c => setValue(program(c.incomeTax.credits, "il-eitc").params["federal-match"], 0.19),
+  ilYoung,
+  /Illinois EITC/,
+);
+mutation(
+  "child credit match",
+  "US-IL",
+  c => setValue(program(c.incomeTax.credits, "il-child-credit").params["state-eitc-match"], 0.39),
+  ilYoung,
+  /Illinois child credit/,
+);
+mutation(
+  "child credit age cap",
+  "US-IL",
+  c => setValue(program(c.incomeTax.credits, "il-child-credit").params["child-age-exclusive"], 11),
+  ilYoung,
+  /Illinois child credit/,
+);
+mutation(
+  "childless EITC age",
+  "US-IL",
+  c => setValue(program(c.incomeTax.credits, "il-eitc").params["childless-minimum-age"], 19),
+  data => {
+    assertIllinoisCredits({ wages: [10000], adultAge: 18 }, [0, 133, 0], data);
+  },
+  /Illinois EITC/,
+);
+
+const ksSingle = "ks-schedule-single";
+const ksAtTableLimit = (data: typeof year) =>
+  assertKansasIncome({ wages: [112765] }, { deduction: 3605, exemptions: 9160, taxable: 100000, grossTax: 5491 }, data);
+const ksAboveTableLimit = (data: typeof year) =>
+  assertKansasIncome(
+    { wages: [112766] },
+    { deduction: 3605, exemptions: 9160, taxable: 100001, grossTax: 5492.6558 },
+    data,
+  );
+const ksNewborn = (data: typeof year) =>
+  assertKansasIncome(
+    { status: status.head, wages: [80000], dependents: [child(0)] },
+    { deduction: 6180, exemptions: 16120, taxable: 57700, grossTax: 3131 },
+    data,
+  );
+const ksEitc = (eligibleSsn: boolean, data: typeof year) =>
+  assertKansasIncome(
+    { status: status.head, wages: [20000], dependents: [child(8), child(20, { eligibleSsn })] },
+    { deduction: 6180, exemptions: 16120, taxable: 0, grossTax: 0, eitc: eligibleSsn ? 753 : 0 },
+    data,
+  );
+
+mutation(
+  "single standard deduction",
+  "US-KS",
+  c => {
+    setValue(pilotFields(program(c.incomeTax.base, "ks-base").params["standard-deduction"]).single, 3606);
+  },
+  ksAtTableLimit,
+  /Kansas deduction/,
+);
+mutation(
+  "single personal exemption",
+  "US-KS",
+  c => {
+    setValue(pilotFields(program(c.incomeTax.base, "ks-base").params["personal-exemption"]).single, 9159);
+  },
+  ksAtTableLimit,
+  /Kansas exemptions/,
+);
+mutation(
+  "dependent exemption",
+  "US-KS",
+  c => setValue(program(c.incomeTax.base, "ks-base").params["dependent-exemption"], 2319),
+  ksNewborn,
+  /Kansas exemptions/,
+);
+mutation(
+  "newborn exemption",
+  "US-KS",
+  c => setValue(program(c.incomeTax.base, "ks-base").params["newborn-additional-exemption"], 2319),
+  ksNewborn,
+  /Kansas exemptions/,
+);
+mutation(
+  "medical floor",
+  "US-KS",
+  c => setValue(program(c.incomeTax.base, "ks-base").params["medical-floor"], 0.074),
+  data => {
+    assertKansasIncome(
+      {
+        wages: [80000],
+        tenure: "owner",
+        entries: { annualMortgageInterest: 4000, annualUnreimbursedMedical: 6001 },
+        overrides: { annualPropertyBill: 0 },
+      },
+      { deduction: 4001, exemptions: 9160, taxable: 66839, grossTax: 3641 },
+      data,
+    );
+  },
+  /Kansas deduction/,
+);
+mutation(
+  "lower rate",
+  "US-KS",
+  c => mutateBracket(c.incomeTax.schedule, ksSingle, 0, "rate", 0.051),
+  ksAboveTableLimit,
+  /Kansas gross tax/,
+);
+mutation(
+  "top rate",
+  "US-KS",
+  c => mutateBracket(c.incomeTax.schedule, ksSingle, 1, "rate", 0.055),
+  ksAboveTableLimit,
+  /Kansas gross tax/,
+);
+mutation(
+  "bracket boundary",
+  "US-KS",
+  c => mutateBracket(c.incomeTax.schedule, ksSingle, 1, "from", 23001),
+  ksAboveTableLimit,
+  /Kansas gross tax/,
+);
+mutation(
+  "table cutoff",
+  "US-KS",
+  c => setValue(program(c.incomeTax.schedule, ksSingle).params["table-below"], 100000),
+  ksAtTableLimit,
+  /Kansas gross tax/,
+);
+mutation(
+  "last table amount",
+  "US-KS",
+  c => {
+    const rows = program(c.incomeTax.schedule, ksSingle).params["tax-table-rows"];
+    assert.ok(Array.isArray(rows));
+    setValue(pilotFields(rows.at(-1)).single, 5490);
+  },
+  ksAtTableLimit,
+  /Kansas gross tax/,
+);
+mutation(
+  "EITC rate",
+  "US-KS",
+  c => setValue(program(c.incomeTax.credits, "ks-eitc").params.rate, 0.16),
+  data => ksEitc(true, data),
+  /Kansas EITC/,
+);
+mutation(
+  "EITC SSN requirement",
+  "US-KS",
+  c => {
+    program(c.incomeTax.credits, "ks-eitc").params["all-listed-persons-require-eligible-ssn"] = false;
+  },
+  data => ksEitc(false, data),
+  /Kansas EITC/,
+);
+
+const sdOwner = (data: typeof year) => {
+  const result = complete(moved("ny-owner", "US-SD"), data);
+  for (const id of ["sales", "property", "state-gasoline"])
+    near(result.tax(id), golden.SD["ny-owner"].lines[id as "sales" | "property" | "state-gasoline"], id);
+};
+mutation(
+  "state sales rate",
+  "US-SD",
+  c => setValue(c.sales.stateRate, 4.5),
+  assertSouthDakotaRates,
+  /South Dakota state sales rate/,
+);
+mutation(
+  "local sales rate",
+  "US-SD",
+  c => setValue(c.sales.weightedLocalRate, 2),
+  assertSouthDakotaRates,
+  /South Dakota local sales rate/,
+);
+mutation("combined sales rate", "US-SD", c => setValue(c.sales.combinedRate, 6.2), sdOwner, /sales:/);
+mutation("owner property rate", "US-SD", c => setValue(c.housing.ownerEffectiveRate, 0.01), sdOwner, /property:/);
+mutation(
+  "per-gallon gasoline excise",
+  "US-SD",
+  c => {
+    assert.equal(c.driving.gasoline.status, "available");
+    setValue(c.driving.gasoline.periods[0].rate, 0.29);
+  },
+  sdOwner,
+  /state-gasoline:/,
+);
+
+test("SD replacing verified zero with missing wage-tax coverage makes the household unrankable", () => {
+  const data = isolated("US-SD");
+  column("US-SD", data).incomeTax.schedule = { status: "missing", reason: "Missing South Dakota schedule" };
+  assertGap(moved("ny-owner", "US-SD"), data, /US-SD.incomeTax.schedule/);
 });

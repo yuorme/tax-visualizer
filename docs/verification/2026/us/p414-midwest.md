@@ -4,8 +4,9 @@
 
 Collector [PR #452][collector] pins commit `efff0289f6e0ef995427ae7349f2783f4ba0cbca`. The three column files,
 nine default-input packets and their publisher extracts retain their bytes. The [import manifest][imports]
-records the collector paths for the packets and SHA-256 for each imported file. The packet outputs, embedded in
-the columns, are regenerated in the production tests. The Midwest source registry supplies the collector IDs.
+records the collector paths for the packets and SHA-256 for all 54 imported files. The packet outputs, embedded
+in the columns, are regenerated in the production tests. The Midwest source registry supplies the collector IDs
+and the four additional publication records. The P6a and P6c test fixtures already resolve their frozen inputs.
 
 ### Moved P8b households
 
@@ -33,12 +34,28 @@ The yearly total is **$17,836.34**. [Illinois exemption][il-exemption] · [Illin
 exempts $9,160, and taxes $67,911. The $67,901–$67,950 nonjoint K-40 row gives $3,703. That exceeds $1,738 of
 sales for federal Schedule A. Federal taxable income is $100,000 − $18,000 − $4,929.041553 − $3,703 =
 $73,367.958447. The $73,350 federal row midpoint gives $5,800 + 22% × $22,975 = $10,854.50, rounded to $10,855.
-Fuel at 25.03¢ gives $85.130777. The yearly total is **$29,022.75**. [Kansas K-40 booklet][ks-return]
+Fuel at 25.03¢ gives $85.130776. The yearly total is **$29,022.75**. [Kansas K-40 booklet][ks-return]
 
 **Kansas renting family.** The $8,240 joint standard deduction and $20,640 of exemptions ($18,320 plus $2,320)
 leave $66,120. The $66,101–$66,150 joint K-40 row gives $3,515, and neither the EITC nor the former food credit
 reduces it. Sales are $1,042.80, for a yearly total of **$17,050.80**. [Kansas K-40ES][ks-estimated]
 · [Kansas K-40 booklet][ks-return] · [Food credit sunset][ks-food]
+
+**South Dakota owner.** The verified zero wage tax leaves $0 state payment. Schedule A takes $1,222 sales on
+$20,000 at 6.11% and $3,985.102912 property. With $18,000 interest, $76,792.897088 is federally taxable.
+The $76,750 row midpoint gives $5,800 + 22% × $26,375 = $11,602.50, rounded to $11,603. State fuel at 30¢ is
+$102.034490. The yearly total is **$24,624.72**. [SD sales and use guide][sd-guide] · [ACS housing source][acs]
+
+**South Dakota renting family.** State income and direct property tax are $0. Sales at 6.11% are $733.20.
+The yearly total is **$13,226.20**. [SD sales and use guide][sd-guide]
+
+| 2026 yearly tax | IL | KS | SD |
+| --- | ---: | ---: | ---: |
+| NY owner | $31,420.58 | $29,022.75 | $24,624.72 |
+| TX renting family | $17,836.34 | $17,050.80 | $13,226.20 |
+
+The [new household goldens][goldens] pin both elections, preliminary state payment, taxable incomes, combined
+income tax, individual ledger lines, net and known yearly totals, ranking eligibility and separate health cost.
 
 ### Illinois probes and supplements
 
@@ -55,7 +72,10 @@ reduces it. Sales are $1,042.80, for a yearly total of **$17,050.80**. [Kansas K
   expansion, and at 25 through the ordinary federal match. Age 17 gives zero. At $20,000 with one qualifying
   child the federal maximum is $4,427. Illinois rounds 20% to $885, then 40% to $354 for a child aged 11.
   A child aged 12 gives $0 child credit. A qualifying 11-year-old with an ITIN still gives both Illinois credits
-  while federal EITC is zero. [Illinois EITC][il-eitc] · [2026 IRS parameters][irs]
+  while federal EITC is zero. For two children under 12 the federal maximum is $7,316, giving $1,463 Illinois
+  EITC and one $585 child credit. Tests hold the supplied federal qualification flag fixed to isolate Illinois's
+  separate residence (six versus seven months) and age tests (18/19 and student 23/24).
+  [Illinois EITC][il-eitc] · [2026 IRS parameters][irs]
 - The credit supplement carries P6c's child age under 19, student age under 24 and residence over six months.
   It also supplies the six-month test for a nondependent qualifying child for the child credit. For both credits,
   age zero invokes the birth-year residence assumption. The six quantities are flagged estimated for 2026.
@@ -85,15 +105,53 @@ reduces it. Sales are $1,042.80, for a yearly total of **$17,050.80**. [Kansas K
   leave $60,020 with $3,262 tax. A qualifying newborn adds $2,320 of exemptions, leaving $57,700 with $3,131
   tax. Separate deductions and exemptions remain present in the published data. [Kansas K-40 booklet][ks-return]
   · [Kansas exemptions][ks-exemptions]
-- An $8-year-old SSN child gives a parent earning $20,000 a $4,427 federal EITC. Kansas rounds 17% to $753
+- An eight-year-old SSN child gives a parent earning $20,000 a $4,427 federal EITC. Kansas rounds 17% to $753
   with an SSN for every listed person. An additional listed 20-year-old dependent with an ITIN leaves the
   federal EITC at $4,427 and disqualifies the entire Kansas match. [Kansas FAQ][ks-faq]
 - Notice 25-08 sunsets the K-40 food sales tax credit after 2024. The old $30,615 AGI ceiling is historical.
   A head of household with one child at $30,614, $30,615 or $30,616 gets $553 of gross tax from the
   $10,601–$10,650 row and $570 of Kansas EITC, for −$17 with zero food credit in each case. [Notice 25-08][ks-food]
 
+### South Dakota probes
+
+- South Dakota's guide establishes zero personal income tax and a 4.2% state sales tax. The January 1 weighted
+  local component is 1.91%, so taxable purchases of $0, $1 and $10,000 at 6.11% give $0, $0.0611 and $611.
+  Wages of $500,001 still give zero state and local income taxes. [SD sales and use guide][sd-guide]
+  · [Combined-rate snapshot][sales]
+- The default owner bill is home value × $872,352,000 ÷ $87,561,302,100 at $399,999/$400,000/$400,001.
+  Entered bills of $0, $1 and $2,000 each take precedence over the estimate. Renters carry zero direct property
+  tax. The 2026 assessment changes affect 2027 bills, and SB 96 and SB 245 likewise start affecting collections
+  in 2027. [ACS housing source][acs] · [SD property tax changes][sd-property]
+- The senior and disabled refund is deferred. The collector projects the official limits for prior-year 2025
+  taxes, $17,215 single and $23,265 multiple-person, by 321.943 ÷ 313.689 to $17,668 and $23,877.
+  The age-65 test or disability and further conditions apply. The estimates remain flagged and no benefit is
+  included in either return. [SD refund program][sd-relief] · [CPI extract][sd-cpi]
+
+### Isolated mutations
+
+Each mutation starts from a fresh copy. The test first runs a passing production assertion or verifies that the
+baseline household is complete, then checks the precise assertion or coverage gap after changing one input.
+
+| State | Changes checked |
+| --- | --- |
+| IL | Flat rate, personal and dependent allowances, exemption AGI cap, property rate and AGI cap, EITC and child credit match rates, child credit age limit, childless EITC age. Remove each of the six supplement keys individually. |
+| KS | Single standard deduction and personal exemption, dependent and newborn exemptions, medical floor, both rates and the marginal threshold, table cutoff and last nonjoint value, EITC rate and whole-return SSN requirement. |
+| SD | State, weighted local and combined sales rates, owner effective rate, gasoline excise, and missing wage schedule in place of a verified zero. |
+
+### Scope and estimates
+
+The ordinary wage-household paths have a complete ledger. Illinois's cents-based flat calculation and Kansas's
+above-table calculation differ from the whole-dollar returns by less than $2. Kansas's estimated $0–$25 first
+band differs from direct rate arithmetic by at most $1.30. These cases are pinned in the probes.
+The imported deferred credits keep their amounts and eligibility for future modeling. Illinois dependent care,
+education and volunteer credit inventory, Kansas care, adoption, stillbirth, disabled veteran and housing refunds,
+and South Dakota's senior and disability refund remain in the collector columns. IRS spending cells, ACS housing,
+FHWA driving and population-weighted sales are estimates in each state. [Collector note][collector-note]
+
 [collector]: https://github.com/yuorme/tax-visualizer/pull/452
+[collector-note]: https://github.com/yuorme/tax-visualizer/blob/efff0289f6e0ef995427ae7349f2783f4ba0cbca/docs/verification/2026/us/p4-mw.md
 [imports]: ../../../../tests/us/p414-midwest/imports-batch1.json
+[goldens]: ../../../../tests/us/p414-midwest/golden-batch1.json
 [p8b]: p8b.md
 [p6c]: p6c-mw.md
 [acs]: ../sources/p4-mw-acs-housing-2025.txt
@@ -110,3 +168,8 @@ reduces it. Sales are $1,042.80, for a yearly total of **$17,050.80**. [Kansas K
 [ks-exemptions]: ../sources/p4-mw-ks-exemption.txt
 [ks-faq]: ../sources/p4-mw-r1-ks-faq.txt
 [ks-food]: ../sources/p414-ks-food-credit-sunset.txt
+[sd-guide]: ../sources/p4-mw-sd-guide.txt
+[sales]: ../sources/p4-mw-sales-2026.txt
+[sd-property]: ../sources/p414-sd-property-2027.txt
+[sd-relief]: ../sources/p4-mw-r1-sd-relief.txt
+[sd-cpi]: ../sources/p4-mw-mi-cpi.txt

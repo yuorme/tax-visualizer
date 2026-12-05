@@ -40,5 +40,22 @@
       "formerAgiThrough": 30615,
       "applicableCredit": 0
     }
+  },
+  "SD": {
+    "source": "p4-mw-sd-guide",
+    "topWageRatePercent": 0,
+    "scheduleCalculation": { "taxable": 100000, "tax": 0 },
+    "stateSalesRatePercent": 4.2,
+    "weightedLocalSalesRatePercent": 1.91,
+    "combinedSalesRatePercent": 6.11,
+    "ownerProperty": { "taxAggregate": 872352000, "valueAggregate": 87561302100 },
+    "deferredRelief": {
+      "source": "p4-mw-r1-sd-relief",
+      "minimumAge": 65,
+      "baseSingleLimit": 17215,
+      "baseMultipleLimit": 23265,
+      "baseCpi": 313.689,
+      "projectedCpi": 321.943
+    }
   }
 }
