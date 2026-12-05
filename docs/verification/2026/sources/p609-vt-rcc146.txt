@@ -1,0 +1,102 @@
+Title: 2025 Form RCC-146 Instructions
+URL: https://tax.vermont.gov/sites/tax/files/documents/RCC-146-Instr-2025.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: b94882fc2e1d5ab30e93c481ac4ca32b2955b454ac6c8cef4a8a3894bd130209
+Publication date modified: 2025-10-29
+PDF pages: 2-3 of 6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 6 ---
+
+2025 Form RCC-146 Instructions
+tax.vermont.gov Page 2 of 6
+2025 FORM RCC-146 Renter Credit Claim
+General Instructions
+The Renter Credit Program refunds eligible renters a portion of their rent paid based on HUD fair market rent guidelines.
+Eligibility for Renter Credit: You must meet all the following eligibility requirements:
+1. You were domiciled in Vermont for the entire calendar year 2025
+2. You were not claimed in 2025 as a dependent of another taxpayer
+3. You rented in Vermont for at least 6 months in 2025
+You are no longer required to obtain a landlord certificate from your landlord in order to apply for a Renter Credit.
+However, your landlord is required to file a certificate with the Department in order for your application to be
+honored. You will need to know the SPAN for the unit you are filing on. If you didn’t file a federal income tax return
+in 2025, please use the instructions below. Only include items of income that would be included on the federal return
+if you filed one. For more information on what’s included on the federal return, see the federal income tax forms and
+instructions at www.irs.gov.
+Missing Information or Incomplete Filing: Claims that are incomplete or are missing key information will be considered UNFILED.
+Deceased Renter: A claim cannot be filed on behalf of a deceased person. The right to file a Renter Credit Claim is personal to the
+claimant and does not survive the claimant’s death, regardless if they had rented six months or more.
+Lot Rent: Do NOT file a renter credit if the rent you paid was for lot rent for your mobile home. See instructions for Form HS-122,
+Homestead Declaration and Property Tax Credit Claim.
+E-file your Renter Credit Claim for quicker processing at myVTax.vermont.gov.
+Due Date: Your application must be filed no later than the Oct. 15 filing deadline. Returns received after this date cannot be accepted.
+Injured Spouse Claims: To make an “injured spouse” claim, send the following information prior to filing your claim:
+1. Copy of federal Form 8379, Injured Spouse Allocation (if you filed one with the IRS)
+2. Your signed letter of request
+3. A copy of your current lease
+Mail to: ATTN: Injured Spouse Unit, Vermont Department of Taxes, PO Box 1645, Montpelier, VT 05601-1645.
+The Department will notify you if the renter credit is taken to pay a bill. You have 30 days from the date on the notice
+to submit the injured spouse claim to the Department.
+2025 Partial Credit Income Limits by County
+FAMILY SIZE
+COUNTY 1 2 3 4 5 6 7 8
+ADDISON $52,850 $60,390 $67,930 $75,470 $81,510 $87,560 $93,600 $99,650
+BENNINGTON $49,530 $56,620 $63,700 $70,790 $76,440 $82,100 $87,820 $93,470
+CALEDONIA $47,190 $53,950 $60,650 $67,410 $72,800 $78,200 $83,590 $88,990
+CHITTENDEN $59,090 $67,540 $75,990 $84,370 $91,130 $97,890 $104,650 $111,410
+ESSEX $47,190 $53,950 $60,650 $67,410 $72,800 $78,200 $83,590 $88,990
+FRANKLIN $49,340 $56,390 $63,410 $70,460 $76,100 $81,740 $87,390 $93,030
+GRAND ISLE $49,340 $56,390 $63,410 $70,460 $76,100 $81,740 $87,390 $93,030
+LAMOILLE $47,190 $53,950 $60,650 $67,410 $72,800 $78,200 $83,590 $88,990
+ORANGE $47,190 $53,950 $60,650 $67,410 $72,800 $78,200 $83,590 $88,990
+ORLEANS $47,190 $53,950 $60,650 $67,410 $72,800 $78,200 $83,590 $88,990
+RUTLAND $47,190 $53,950 $60,650 $67,410 $72,800 $78,200 $83,590 $88,990
+WASHINGTON $50,250 $57,460 $64,610 $71,760 $77,550 $83270 $88,880 $94,770
+WINDHAM $47,190 $53,950 $60,650 $67,410 $72,800 $78,200 $83,590 $88,990
+WINDSOR $49,920 $57,070 $64,220 $71,310 $77,030 $82,750 $88,470 $94,190
+
+--- PDF page 3 of 6 ---
+
+2025 Form RCC-146 Instructions
+tax.vermont.gov Page 3 of 6
+2025 Full Credit Income Limits by County
+FAMILY SIZE
+COUNTY 1 2 3 4 5 6 7 8
+ADDISON $24,400 $27,900 $31,400 $34,850 $37,650 $43,150 $48,650 $54,150
+BENNINGTON $22,900 $26,150 $29,400 $32,650 $37,650 $43,150 $48,650 $54,150
+CALEDONIA $21,800 $24,900 $28,000 $32,150 $37,650 $43,150 $48,650 $54,150
+CHITTENDEN $27,300 $31,200 $35,100 $38,950 $42,100 $45,200 $48,650 $54,150
+ESSEX $21,800 $24,900 $28,000 $32,150 $37,650 $43,150 $48,650 $54,150
+FRANKLIN $22,790 $26,030 $29,280 $33,130 $38,020 $43,320 $48,650 $54,150
+GRAND ISLE $22,790 $26,030 $29,280 $33,130 $38,020 $43,320 $48,650 $54,150
+LAMOILLE $21,800 $24,900 $28,000 $32,150 $37,650 $43,150 $48,650 $54,150
+ORANGE $21,800 $24,900 $28,000 $32,150 $37,650 $43,150 $48,650 $54,150
+ORLEANS $21,800 $24,900 $28,000 $32,150 $37,650 $43,150 $48,650 $54,150
+RUTLAND $21,800 $24,900 $28,000 $32,150 $37,650 $43,150 $48,650 $54,150
+WASHINGTON $23,200 $26,500 $29,800 $33,100 $37,650 $43,150 $48,650 $54,150
+WINDHAM $21,800 $24,900 $28,000 $32,150 $37,650 $43,150 $48,650 $54,150
+WINDSOR $23,050 $26,350 $29,650 $32,900 $37,650 $43,150 $48,650 $54,150
+Line-by-Line Instructions
+Claimant Information Enter your name, your spouse/civil union partner’s name if filing a joint return, your Social Security
+Number(s), and your date of birth.
+Vermont School District Code School district codes are published in the instructions, or you may find them on our website at
+tax.vermont.gov/forms-and-publications/school-codes. Select the three-digit school district code for the town
+where you lived on Dec. 31, 2025, or the last rental unit for the year.
+Mailing Address Use the address where you receive mail from the United States Post Office. If the mailing address on your return
+is incorrect and the Department requires additional information, this will delay the processing of your return and
+your credit until we receive a valid mailing address. If you move after you submit your renter credit claim, please
+change your address with the Department as soon as possible. See our website to learn how to change your mailing
+address with Form IN-110, Change of Name and/or Address for Personal Income and/or Rental Credit Claim at
+tax.vermont.gov/document/2022-form-110
+Physical Address Enter your physical rental unit as of Dec. 31, 2025, or the last rental place you occupied. Your physical residence
+is where you lived and may be different from your mailing address.
+County Enter the county of the last rental unit you lived in during 2025.
+Federal Filing Status Check the appropriate box for the filing status used on your 2025 federal income tax return. If you are not
+required to file a federal income tax return, leave the boxes blank.
+Line 1 Enter the SPAN for the place you rented on Dec. 31, 2025, or the last place you rented if you were not renting on
+Dec. 31, 2025. You can look it up on our website at tax.vermont.gov/span-finder or your landlord can provide it.
+Lines 2 through 6 ALL questions must be answered or the claim cannot be processed. Check the appropriate “Yes” or “No” box for
+Lines 2 through 4 to determine your eligibility. Check the appropriate “Yes” or “No” box for Lines 5 and 6.
+Line 6a Indicate the total number of months your rent was subsidized.
+Line 7 Indicate the total number of months you rented in 2025.

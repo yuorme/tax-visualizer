@@ -2,8 +2,7 @@
   "VT": {
     "ny-owner": {
       "gap": "vt-owner-property-credit",
-      "missingLine": "income-election",
-      "knownTaxSubtotal": 14744.55504240395,
+      "netYearlyTax": 29455.55504240395,
       "lines": {
         "sales": 1278,
         "county-income": 0,
@@ -14,7 +13,9 @@
         "federal-social-security": 6200,
         "federal-medicare": 1450,
         "federal-additional-medicare": 0,
-        "vt-child-care-contribution": 110
+        "vt-child-care-contribution": 110,
+        "federal-income": 10635,
+        "state-income": 4076
       }
     },
     "tx-renting-family": {
@@ -43,6 +44,140 @@
       }
     }
   },
+  "homesteadClaims": [
+    {
+      "case": "review worked example",
+      "wages": 100000,
+      "listed": 250000,
+      "cla": 1,
+      "education": 2,
+      "municipal": 1,
+      "adjustment": 1.25,
+      "award": 2191.25
+    },
+    {
+      "case": "both caps",
+      "wages": 0,
+      "listed": 400000,
+      "cla": 1,
+      "education": 2,
+      "municipal": 1,
+      "adjustment": 1,
+      "award": 8600
+    },
+    {
+      "case": "education cap alone",
+      "wages": 0,
+      "listed": 400000,
+      "cla": 1,
+      "education": 2,
+      "municipal": 0.25,
+      "adjustment": 1,
+      "award": 7000
+    },
+    {
+      "case": "municipal cap alone",
+      "wages": 0,
+      "listed": 400000,
+      "cla": 1,
+      "education": 0.5,
+      "municipal": 1,
+      "adjustment": 1,
+      "award": 4600
+    },
+    {
+      "case": "education circuit limited to equalized value",
+      "wages": 27071,
+      "listed": 360000,
+      "cla": 0.8,
+      "education": 1.25,
+      "municipal": 0.75,
+      "adjustment": 1.5,
+      "award": 5450
+    },
+    {
+      "case": "minimum education relief",
+      "wages": 50893,
+      "listed": 25000,
+      "cla": 0.8,
+      "education": 2,
+      "municipal": 1,
+      "adjustment": 1.25,
+      "award": 240
+    },
+    {
+      "case": "spending adjustment floor",
+      "wages": 10828,
+      "listed": 100000,
+      "cla": 1,
+      "education": 1,
+      "municipal": 1,
+      "adjustment": 1,
+      "award": 1550
+    },
+    {
+      "case": "higher income value limit",
+      "wages": 97455,
+      "listed": 245000,
+      "cla": 0.8,
+      "education": 2,
+      "municipal": 1,
+      "adjustment": 1.25,
+      "award": 1350
+    },
+    {
+      "case": "middle income value limit",
+      "wages": 86627,
+      "listed": 330000,
+      "cla": 0.8,
+      "education": 1.5,
+      "municipal": 1,
+      "adjustment": 1.25,
+      "award": 2800
+    }
+  ],
+  "ownerWithCoResident": [
+    { "householdIncomeLineZ": 92350, "award": 2191.25 },
+    { "householdIncomeLineZ": 116361, "award": 0 }
+  ],
+  "ownerWithDeferral": { "wages": 120000, "traditional401k": 20000, "award": 2191.25 },
+  "municipalCutoff": [{ "householdIncomeLineZ": 50000, "award": 1650 }, { "householdIncomeLineZ": 50001, "award": 0 }],
+  "sharedMonthlyRent": {
+    "monthlyQualifyingRent": 250,
+    "unitRentGap": "jurisdictionInputs.vtAnnualUnitNetRent",
+    "annualUnitNetRent": 6000,
+    "award": 375
+  },
+  "nyOwnerWithTownInputs": {
+    "award": 2191.25,
+    "stateTax": 4076,
+    "federalTax": 10635,
+    "netYearlyTax": 29455.55504240395
+  },
+  "subsidizedClaims": [
+    { "case": "six months paid", "wages": 10000, "months": 6, "rent": 6000, "award": 750 },
+    {
+      "case": "two subsidized adults share unit rent",
+      "wages": 10000,
+      "months": 12,
+      "rent": 6000,
+      "shared": true,
+      "award": 375
+    },
+    {
+      "case": "half of a 375 dollar unit award",
+      "wages": 10000,
+      "months": 12,
+      "rent": 3000,
+      "shared": true,
+      "award": 187.5
+    },
+    { "case": "annual cap", "wages": 10000, "months": 12, "rent": 30000, "award": 3250 },
+    { "case": "no tenant payment", "wages": 10000, "months": 12, "rent": 0, "award": 0 },
+    { "case": "five months", "wages": 10000, "months": 5, "rent": 6000, "award": 0 },
+    { "case": "last eligible county", "wages": 56745, "months": 12, "rent": 6000, "award": 196.74814593050942 },
+    { "case": "no eligible county", "wages": 56746, "months": 12, "rent": 6000, "award": 0 }
+  ],
   "reviewOwners": {
     "single": {
       "income": {

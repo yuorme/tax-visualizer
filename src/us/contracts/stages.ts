@@ -45,6 +45,8 @@ export interface SharedHouseholdQuantities {
 }
 
 export interface JurisdictionInputs {
+  vtHomestead?: NonNullable<UsScenario["homeOverrides"]>["vtHomestead"];
+  vtAnnualUnitNetRent?: number;
   marylandLocality?: NonNullable<UsScenario["homeOverrides"]>["marylandLocality"];
   miFarmland?: NonNullable<UsScenario["homeOverrides"]>["miFarmland"];
   miHomesteadTaxableValueExcludingFarmland?: number;
@@ -161,6 +163,8 @@ export interface AppliedCredit {
   refundable: boolean;
   amount: number;
   evidence: Evidence;
+  /** Relief on another year's property bill, independent of the amount applied to this return. */
+  deferredPropertyBill?: { fiscalYear: number; entitlement: Covered<number> };
 }
 export interface StateIncomeTax {
   unitId: string;
