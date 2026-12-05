@@ -38,7 +38,7 @@ export const midwestCreditCoverage = {
     "Kansas assumes an eligible adult SSN was valid throughout the tax year. A false eligible-SSN flag represents a timely ITIN where Illinois/Minnesota accept it. Minnesota child eligibility uses supplied age, relationship, student, disability and residence facts independently of federal credit flags; no disqualifying child joint return or self-support is assumed.",
     "A newborn is assumed to have lived with the claimant throughout the time alive; birth date and lifetime residence are not supplied, so the birth-year exception permits fewer calendar residence months.",
     "Housing payments concern ordinary private taxable principal housing without special assessments or other occupants. Subsidized private renters need actual tenant-paid qualifying rent. Unknown subsidy status assumes ordinary private rent.",
-    "Owner bills are steady-state qualifying paid-tax proxies. Michigan taxable value is the collected conservative market-value fraction; a long-term owner's capped taxable value can be lower, excluding the entire projected homestead credit.",
+    "Owner bills are steady-state qualifying paid-tax proxies. For Michigan's value limit, enter the actual taxable value excluding eligible unoccupied farmland. Omission uses the market-value proxy, which can exceed a longtime owner's capped assessment.",
     "Nebraska's community-college share defaults to the collected estimated zero because the total bill does not identify eligible levies; this is not a statutory zero credit.",
     "Charitable gifts are eligible current-year cash gifts, with no carryovers or special limitations.",
     "Wisconsin renters are assumed to have heat included. At $6,000 tenant-paid rent the school credit is $145 with heat included and $182 with heat billed separately. Schedule H uses the same heat assumption.",
@@ -47,8 +47,7 @@ export const midwestCreditCoverage = {
   limits: [
     "Dependent-care and explicitly deferred narrow-population entries remain inventory only under #425.",
     "Wisconsin Schedule I uses projected indexed Pease thresholds and the prior Wisconsin allocation worksheet pending publication of the 2026 supplemental instructions.",
-    "Minnesota M1PR requires an eligible same-year receipt and prior-year line 13 household income. For a gross entered bill, set propertyReliefAlreadyIncluded to false. Schedule M1PR-SR additionally requires same-home history.",
-    "Missouri joint returns with positive federal EITC report a WFTC coverage gap pending combined-liability settlement in #485.",
+    "Minnesota M1PR uses the filed claim on the current bill and actual receipts on earlier bills. Regular claims require prior-year line 13 household income. Special claims require same-home tax history. Set propertyReliefAlreadyIncluded to false when entering a gross bill.",
     "Federal married-separate filing and spouse separation/household histories are outside the launch household contract.",
   ],
 } as const;

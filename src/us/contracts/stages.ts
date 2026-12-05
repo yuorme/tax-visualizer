@@ -45,6 +45,9 @@ export interface SharedHouseholdQuantities {
 }
 
 export interface JurisdictionInputs {
+  miFarmland?: NonNullable<UsScenario["homeOverrides"]>["miFarmland"];
+  miHomesteadTaxableValueExcludingFarmland?: number;
+  miHomeHeating?: NonNullable<UsScenario["homeOverrides"]>["miHomeHeating"];
   ctVehiclePropertyTaxPaid?: NonNullable<UsScenario["homeOverrides"]>["ctVehiclePropertyTaxPaid"];
   mnPaidLeaveWithheld?: number;
   mnPaidLeaveEmployerPickup?: number;
