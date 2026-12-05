@@ -365,6 +365,64 @@ test("weekly-only refreshes retain a future five-hour observation through cleanu
   assert.ok(!existsSync(futureProbe));
 });
 
+test("an unreadable probe observation keeps both Claude windows unknown through refresh and reporting", t => {
+  const f = fixture(t);
+  const clock = f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`);
+  const updated = f.now - 601;
+  const future = f.now + 30;
+  f.claude(16, f.reset, f.now - 60);
+  const observation = f.write(
+    `.claude/rate-limits-readings/${updated * 1000}-a.json`,
+    JSON.stringify({
+      updated,
+      source_at: future,
+      five_hour: { used_percentage: 97, resets_at: f.reset, source_at: future },
+    }),
+  );
+  const event = rateLimitEvent({ seven_day: { utilization: 0.7, resetsAt: f.reset } });
+  f.mockClaude(`console.log(${JSON.stringify(event)});`);
+  const readError = f.write(
+    "unreadable-observation.cjs",
+    `
+    const assert = require("node:assert/strict");
+    const fs = require("node:fs");
+    const read = fs.readFileSync;
+    let failures = 0;
+    fs.readFileSync = (path, ...args) => {
+      if (path === ${JSON.stringify(observation)}) {
+        failures++;
+        throw Object.assign(new Error("simulated observation read failure"), { code: "EIO" });
+      }
+      return read(path, ...args);
+    };
+    process.on("exit", () => assert.ok(failures >= (process.argv.includes("--refresh") ? 3 : 1)));
+    require("node:module").syncBuiltinESMExports();
+    `,
+  );
+  const unreadableArgs = ["--require", clock, "--require", readError];
+  const reason = /probe observation is unreadable/;
+  for (const args of [["--refresh", "--json"], ["--json"]]) {
+    const { claude } = JSON.parse(f.run("limits", args, "", unreadableArgs));
+    assert.equal(claude.five_hour, null);
+    assert.equal(claude.seven_day, null);
+    assert.match(claude.unknown_reasons.five_hour, reason);
+    assert.match(claude.unknown_reasons.seven_day, reason);
+    assert.ok(existsSync(observation));
+  }
+  const agent = JSON.stringify({ tool_name: "Agent" });
+  assertGuardWarning(f.run("usage-guard", [], agent, unreadableArgs), reason);
+  assert.equal(f.calls().length, 1);
+
+  const nodeArgs = ["--require", clock];
+  assert.match(
+    f.run("limits", [], "", nodeArgs),
+    /^Claude five-hour: unknown .*reading is from the future.*\nClaude seven-day: 70%/,
+  );
+  rmSync(observation);
+  assert.match(f.run("limits", [], "", nodeArgs), /^Claude five-hour: 16% .*\nClaude seven-day: 70%/);
+  assert.equal(f.run("usage-guard", [], agent, nodeArgs), "");
+});
+
 test("any future status timestamp masks a valid probe for the same Claude window", t => {
   const f = fixture(t);
   const nodeArgs = ["--require", f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`)];

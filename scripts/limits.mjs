@@ -84,9 +84,11 @@ function assessClaudeReading(data, now) {
 function readClaudeLimits() {
   const status = readJson(claudeLimitsPath);
   const readings = readClaudeProbeReadings();
+  const unreadable = readings.includes(null);
   const now = Date.now();
   const windows = assessClaudeReading(status, now);
   for (const reading of readings) {
+    if (reading === null) continue;
     const candidates = assessClaudeReading(reading, now);
     for (const key of claudeWindowKeys) {
       if (!reading[key]) continue;
@@ -109,7 +111,8 @@ function readClaudeLimits() {
   };
   for (const key of claudeWindowKeys) {
     const window = windows[key];
-    if (window.reason) claude.unknown_reasons[key] = window.reason;
+    if (unreadable) claude.unknown_reasons[key] = "a Claude probe observation is unreadable";
+    else if (window.reason) claude.unknown_reasons[key] = window.reason;
     else claude[key] = window.usage;
   }
   return { claude, windows, now };

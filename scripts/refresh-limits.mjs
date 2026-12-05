@@ -2,6 +2,7 @@ import { execFile, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import {
   linkSync,
+  lstatSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -39,10 +40,18 @@ export function readClaudeProbeReadings() {
   try {
     return readdirSync(readingsDir)
       .filter(name => readingName.test(name))
-      .map(name => readJson(join(readingsDir, name)))
-      .filter(Boolean);
-  } catch {
-    return [];
+      .flatMap(name => {
+        const path = join(readingsDir, name);
+        try {
+          return [JSON.parse(readFileSync(path, "utf8"))];
+        } catch (error) {
+          // Cleanup can remove an observation after the directory was listed.
+          if (error.code === "ENOENT" && !lstatSync(path, { throwIfNoEntry: false })) return [];
+          return [null];
+        }
+      });
+  } catch (error) {
+    return error.code === "ENOENT" ? [] : [null];
   }
 }
 
