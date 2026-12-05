@@ -1,10 +1,6 @@
 {
   "commit": "efff0289f6e0ef995427ae7349f2783f4ba0cbca",
-  "jurisdictions": [
-    "IA",
-    "IN",
-    "ND"
-  ],
+  "jurisdictions": ["IA", "IN", "ND"],
   "files": [
     {
       "path": "data/us/2026/midwest/IA.yaml",
@@ -115,6 +111,18 @@
       "sha256": "7740119408063cd461239db7fada00b27f2064b7814e496fb82ca8967f7d43df"
     },
     {
+      "path": "docs/verification/2026/sources/p4-mw-in-forms.txt",
+      "sha256": "d031e5fb86b0a620d769a2950d9100b1f99c4a2161dcbb6adb0d4dfda8762e72"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-in-gas-current.txt",
+      "sha256": "5ec4f4db48c109a83e6e0a892d47e206e388eab871562c801da5d68a4edb5ff1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-in-gas-holiday.txt",
+      "sha256": "ce8268a57f4de565656303052a6aeaf87f6a302a2fb78ff094d4e222213b6c67"
+    },
+    {
       "path": "docs/verification/2026/sources/p4-mw-in-gas-license.txt",
       "sha256": "b19d14017ca60ca4691e0fff623f7ff4c28711633f369546b36584de7056d6b7"
     },
@@ -163,6 +171,10 @@
       "sha256": "2b1fd89e011857f6ae4a6cb4e3707c26709fc9e998cac7491cdf60b04ef82abb"
     },
     {
+      "path": "docs/verification/2026/sources/p4-mw-nd-marriage-law.txt",
+      "sha256": "172bb6eac07f1e3da806df2b09b8ed9c5b693788fed88148f9b26fc281e6f153"
+    },
+    {
       "path": "docs/verification/2026/sources/p4-mw-nd-sales.txt",
       "sha256": "36d385a257996e0290e68160ab6ffc07f77c31774c54f8c908d5a489c213f1d7"
     },
@@ -191,12 +203,20 @@
       "sha256": "54f0b085d8899f7849957d267d484811d78daaf1c8884d444f834fe2e614ce35"
     },
     {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ia-dissolution.txt",
+      "sha256": "2ac2032dcd627311de5b0668718cf5b40e6f287092c827e3c21bc7cbfe44232d"
+    },
+    {
       "path": "docs/verification/2026/sources/p4-mw-r1-ia-health-law.txt",
       "sha256": "ac8303452446fb8a28275cb1eeb21f0b6f274e8945687b4975b1b1731f5dbc28"
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-r1-ia-school-law.txt",
       "sha256": "f905055c6e79d5c6603d2cfd6afb16255f44682517020a742660a88419422f0c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-mw-r1-ia-school-page.txt",
+      "sha256": "67cfcf4e8a0de516b983eae2370888fcc6dc132ec62302f180b31ae73119a4fa"
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-r1-in-529.txt",

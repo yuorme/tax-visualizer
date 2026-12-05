@@ -1,0 +1,156 @@
+Title: School Resources
+URL: https://dom.iowa.gov/local-government/school-resources
+Fetched: 2026-12-02
+SHA-256 of the original: 41bb8fcac3a423164ad949204ae7f81412b5df68859a8a91047f4ce7cb1fab76
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# School Resources
+
+## On this page...
+
+- Budget Submission
+- Reference & Resource Files
+- School Data
+
+- Adopted Budgets
+- Frequently Asked Questions
+
+This page provides information and resources for school districts for submitting and amending their budgets, and providing other financial reports as required.
+
+Back to top
+
+## Budget Submission
+
+School Budget Submission
+
+## Local Government Valuation & Finance System
+
+The system facilitates the submission of school district budgets.
+
+Access the budget system
+
+Back to top
+
+## Reference & Resource Files
+
+Section provides reference and resources to assist school districts prepare and submit their budgets. Click links to view or download the file.
+
+### Levy Expiration Report, ISL and VPPEL
+
+View the report that presents the fiscal year that the ISL and the VPPEL expire.
+
+### Publication Calculator
+
+View and Download a Publication Calculator
+
+### Debt Database Instructions
+
+Instructions for the new Debt Database and pulling the information into the School Budget.
+
+### FY 2027 School Budget Instructions
+
+FY 2027 School Budget Instructions
+
+### FY 2027 School Budget Timeline
+
+Example Timeline for the FY 2027 School Budget
+
+### School Budget Filing Requirements
+
+Outlines the filing requirements for the FY 2027 School Budget.
+
+### Options For Levies During Budget Intervals
+
+Explains what levies and inputs on the school budget form can be adjusted during the budget season.
+
+### FY 2027 Two-Tier Payment
+
+Two-Tier Payment amounts by fund.
+
+Back to top
+
+## School Data
+
+### School Property Valuation Files
+
+Access fiscal year reports providing property valuations for each school district.
+
+### School Property Tax Rate Files
+
+Access fiscal year reports providing property tax rate information for each school district.
+
+### AEA Enrollment & Costs Files
+
+Access fiscal year reports providing AEA enrollment and cost data.
+
+### Unspent Authorized Budget Report
+
+Download the report providing each school district's maximum and unspent authorized budget for several fiscal years.
+
+### Aid and Levy, Tax Certification, & Program Summary
+
+Access fiscal year reports providing Aid and Levy, Tax Certifications, and Program Summaries for each school district.
+
+### All School District Data and Reports
+
+Access all reports produced for school districts by fiscal year.
+
+### Outstanding Property Tax Levies and Max Levy Limit
+
+Access fiscal year reports providing Property Tax Levy information and limits for each school district.
+
+### Tax Certifications by County
+
+Access fiscal year reports for school Tax Certifications summarized by County.
+
+### Cash Reserve Levies
+
+Access fiscal year reports for school district Cash Reserve Levies.
+
+### Adjusted Additional Property Tax Aid
+
+Access fiscal year reports for school district Adjusted Additional Property Tax Levy Aid Amounts.
+
+### At-Risk Formula Supplementary Weight
+
+Access fiscal year reports for school district At-Risk Formula Supplementary Weighting Amounts.
+
+### Line 3.9 - Sup Weighting Additional Detail
+
+Access fiscal year reports for school Supplementary Weighting Amounts found on Line 3.9 of the Aid and Levy.
+
+### TIF Implications
+
+Access fiscal year reports for TIF Implications by school district.
+
+### State Aid Payment Summary
+
+Access fiscal year reports for State Aid Payment Summaries.
+
+Back to top
+
+## Adopted Budgets
+
+### Prior Year Adopted School Budgets
+
+Adopted School Budgets and Tax Certifications for prior years are available using the following link. No login is necessary. Use the filter boxes at the top of the page to filter by budget type.
+
+Adopted School Budgets
+
+Back to top
+
+## Frequently Asked Questions
+
+## List items for School FAQs
+
+Answers to frequently asked questions regarding school budgets.
+
+Back to top
+
+## John Parker
+
+Email Address
+[email protected]
+Phone(s)
+515-281-8485

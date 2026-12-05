@@ -1,0 +1,19 @@
+# Schedule 1 line 7 evidence for a future retirement-income input. The wage calculation does not read these fields.
+ia-schedule:
+  retirement-exclusion-minimum-age:
+    status: available
+    value: 55
+    unit: years
+    evidence: &retirement
+      sources: [p414-ia-retirement, p414-ia-schedule1]
+      vintage: "2025"
+      basis: published
+      estimated: false
+  retirement-exclusion-share:
+    status: available
+    value: 1
+    unit: fraction
+    evidence: *retirement
+  retirement-exclusion-eligibility: Qualifying federally taxable distributions for taxpayers age 55 by year end,
+    disabled taxpayers, and eligible survivors. Iowa also excludes covered public-safety survivor pensions,
+    and railroad retirement regardless of age or disability. Nonqualified plans and annuities do not qualify.

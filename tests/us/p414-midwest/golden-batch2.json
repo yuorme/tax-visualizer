@@ -1,0 +1,158 @@
+{
+  "IA": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 2987.403923285652,
+      "federalTaxable": 74103.45025535747,
+      "stateTaxable": [74103],
+      "score": 13893.859923285652,
+      "netYearlyTax": 28005.621388159532,
+      "lines": {
+        "federal-income": 11020.0,
+        "state-income": 2775.914,
+        "federal-social-security": 6200.0,
+        "federal-medicare": 1450.0,
+        "federal-additional-medicare": 0.0,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 102.03448978326529,
+        "sales": 1388.0,
+        "property": 4909.14582135688,
+        "county-income": 0.5788237350755175,
+        "city-income": 97.36709955057664,
+        "ia-other-worker-payroll": 0.0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2367.255208135721,
+      "federalTaxable": 62800.0,
+      "stateTaxable": [62800],
+      "score": 7210.255208135721,
+      "netYearlyTax": 15693.055208135722,
+      "lines": {
+        "federal-income": 4843.0,
+        "state-income": 2266.4,
+        "federal-social-security": 6200.0,
+        "federal-medicare": 1450.0,
+        "federal-additional-medicare": 0.0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0,
+        "sales": 832.8,
+        "property": 0.0,
+        "county-income": 0.5960165192856814,
+        "city-income": 100.25919161643536,
+        "ia-other-worker-payroll": 0.0
+      }
+    }
+  },
+  "IN": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "no-deduction"
+      },
+      "payment": 4594.302057555368,
+      "federalTaxable": 74339.32539038637,
+      "stateTaxable": [96500],
+      "score": 15658.30205755537,
+      "netYearlyTax": 27891.897795136327,
+      "lines": {
+        "federal-income": 11064.0,
+        "state-income": 2846.75,
+        "federal-social-security": 6200.0,
+        "federal-medicare": 1450.0,
+        "federal-additional-medicare": 0.0,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 54.64203178895595,
+        "sales": 1400.0,
+        "property": 3066.3725520582652,
+        "county-income": 1747.5520575553685,
+        "city-income": 0.0,
+        "in-other-worker-payroll": 0.0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 4380.709544413449,
+      "federalTaxable": 62800.0,
+      "stateTaxable": [87500],
+      "score": 9223.709544413448,
+      "netYearlyTax": 17713.70954441345,
+      "lines": {
+        "federal-income": 4843.0,
+        "state-income": 2581.25,
+        "federal-social-security": 6200.0,
+        "federal-medicare": 1450.0,
+        "federal-additional-medicare": 0.0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0,
+        "sales": 840.0,
+        "property": 0.0,
+        "county-income": 1799.4595444134488,
+        "city-income": 0.0,
+        "in-other-worker-payroll": 0.0
+      }
+    }
+  },
+  "ND": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-sales-tax",
+        "state": "itemized"
+      },
+      "payment": 536.055,
+      "federalTaxable": 77065.22004020137,
+      "stateTaxable": [77065],
+      "score": 12205.055,
+      "netYearlyTax": 24930.727584441025,
+      "lines": {
+        "federal-income": 11669.0,
+        "state-income": 536.055,
+        "federal-social-security": 6200.0,
+        "federal-medicare": 1450.0,
+        "federal-additional-medicare": 0.0,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 78.3114709086561,
+        "sales": 1418.0,
+        "property": 3516.7799597986314,
+        "county-income": 0.0,
+        "city-income": 0.0,
+        "nd-other-worker-payroll": 0.0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 0.0,
+      "federalTaxable": 62800.0,
+      "stateTaxable": [62800],
+      "score": 4843.0,
+      "netYearlyTax": 13343.8,
+      "lines": {
+        "federal-income": 4843.0,
+        "state-income": 0.0,
+        "federal-social-security": 6200.0,
+        "federal-medicare": 1450.0,
+        "federal-additional-medicare": 0.0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0,
+        "sales": 850.8,
+        "property": 0.0,
+        "county-income": 0.0,
+        "city-income": 0.0,
+        "nd-other-worker-payroll": 0.0
+      }
+    }
+  }
+}
