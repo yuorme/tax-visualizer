@@ -1,0 +1,15 @@
+mt-schedule-single:
+  tax-decimal-places: &whole-dollars
+    status: available
+    value: 0
+    unit: count
+    evidence:
+      sources: [p616-mt-form-2]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry Form 2 page 2 line 12 with its preprinted 00 cents forward to 2026.
+mt-schedule-head-of-household:
+  tax-decimal-places: *whole-dollars
+mt-schedule-married-filing-jointly:
+  tax-decimal-places: *whole-dollars
