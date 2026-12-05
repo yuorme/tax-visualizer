@@ -1,0 +1,163 @@
+Title: Pregnancy Resource Tax Credit
+URL: https://dor.sc.gov/tax-credits/pregnancy-resource-tax-credit
+Fetched: 2026-12-02
+SHA-256 of the original: aaf54695b0cc0b4e7749437e3a205c8df8bec197d83b3838ee4f7acde48334ec
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+##### The Application for Pregnancy Resource Tax Credit (TC-68A) is open for tax years 2025 and 2026.
+
+Submit your application to PregnancyResourceTaxCredit@dor.sc.gov. The application is available until the cap has been met.
+
+Taxpayers who make voluntary cash contributions to eligible charitable organizations that support child and maternal care and victims of human trafficking can claim a nonrefundable Income Tax Credit for tax years 2025-30.
+
+For detailed information about the Pregnancy Resource Tax Credit and eligible charitable organizations, see Information Letter #26-14.
+
+### Need help?
+
+Email: PregnancyResourceTaxCredit@dor.sc.gov
+
+## Eligible charitable organizations
+
+To be certified by the SCDOR as an eligible charitable organization for this tax credit, an organization must:
+
+- Be a pregnancy resource center, crisis pregnancy center, residential home for human trafficking victims, or a maternity home,
+and
+- Provide services for at least one of the following:
+
+- Prevention and diversion of children from custody of the Department of Social Services
+- Safety, care, and well-being of children in custody of the Department of Social Services
+- Express purpose of creating permanency for children through adoption
+- Prevention of abuse, neglect, abandonment, exploitation, or trafficking of children
+- Assistance related to carrying a pregnancy to term, preventing abortion, and promoting healthy childbirth
+
+A full list of eligibility requirements for charitable organizations can be found on this page under Frequently asked questions.
+
+The SCDOR provides a list of eligible charitable organizations for each calendar year.
+
+#### Apply for certification
+
+Organizations must apply annually to be certified as an eligible charitable organization. Applications are currently closed.
+
+This list was last updated on August 11, 2026.
+
+Organization name | Address | Phone | 2025 | 2026
+ABC Crisis Pregnancy Center Inc | 516 S. Coit St. Florence, SC | (843) 669-4673
+Anderson Pregnancy Care | 1303 N. Murray Ave., PO Box 16161 Anderson, SC | (864) 231-0077
+Beaufort Women's Center | PO Box 1483 Beaufort, SC | (843) 525-1483
+Birthright Of Greenville Inc | 721 Lowndes Hill Rd., Suite A Greenville, SC | (864) 281-7677
+Coastline Women's Center | 3926 Wesley St., Suite 204 Myrtle Beach, SC | (864) 982-5655
+Crossroads Women's Center | 428 Grace St. Greenwood, SC | (864) 223-1147
+Daybreak Inc | 1601 St. Julian Pl. Columbia, SC | (803) 771-6634
+Doors to Freedom | 1605 Central Ave., Suite 6 #315 Summerville, SC | (843) 879-3924
+Florence Crittenton Programs of South Carolina | PO Box 60447 North Charleston, SC | (843) 722-7526
+Foothills Care Center Inc. | 207 Main St. Seneca, SC | (864) 882-8796
+Hope for Life Pregnancy Center | 631 W. Dekalb St. Camden, SC | (803) 900-1739
+Hope Women's Center Inc. | PO Box 225 Easley, SC | (864) 855-8500
+LaVie Pregnancy Care Center | 1271 Calks Ferry Rd. Lexington, SC | (803) 996-4673
+Lifeline Children's Services Inc. | 200 Missionary Ridge Birmingham, AL | (205) 967-0811
+Lowcountry Pregnancy Center | 7481 Northside Dr., Suites B & C North Charleston, SC | (843) 553-3505
+Piedmont Women's Center | 1143 Grove Rd. Greenville, SC | (864) 233-3823
+Pregnancy Center and Clinic of the Low Country | 201 Merchant St. Hilton Head Island, SC | (843) 689-2222
+St. Clare's Home | 901 Orange Grove Rd. Charleston, SC | (843) 259-1108
+Sumter Pregnancy Center | 21 Barnette Dr. Sumter, SC | (803) 773-8858
+
+## Claiming the Pregnancy Resource Tax Credit
+
+Donors must apply and be approved to claim this credit on their Income Tax returns.
+
+To apply: Submit a completed Application for Pregnancy Resource Tax Credit (TC-68A) to PregnancyResourceTaxCredit@dor.sc.gov. The TC-68A for tax years 2025 and 2026 is now available.
+
+Submit a separate TC-68A for each eligible charitable organization that you made, or plan to make, contributions to in the calendar year.
+
+- You do not have to submit proof of your contributions with your initial application email.
+- Credits are awarded on a first-come, first-served basis until the credit cap has been met.
+
+If your application is approved, the SCDOR will send you a tentative credit approval notice.
+
+- You have 60 days from the date of the tentative credit approval notice to make any contributions and submit proof of all contributions to the SCDOR.
+- After reviewing your documentation, the SCDOR will issue a credit approval notice with the final credit amount earned.
+- Once approved, use the Pregnancy Resource Tax Credit (TC-68) to claim the credit on your Income Tax return.
+
+If you have not received a credit approval notice and use the TC-68 to claim the credit on your Income Tax return, your return will be adjusted.
+
+If your application is denied, we will send you a credit denial notice explaining the reason for denial.
+
+## Credit cap amount
+
+The maximum amount of tax credits that may be allocated by the SCDOR in a calendar year cannot exceed $3.5 million. Starting in 2027, no more than 25% of the $3.5 million can be allocated to a single certified charitable organization in a calendar year.
+
+After the credit cap is met, the SCDOR will not approve any additional credit applications.
+
+Frequently asked questions
+
+What are the eligibility requirements for organizations applying for certification?
+
+The term "eligible charitable organization" is defined on this page under eligible charitable organizations.
+
+Organizations must:
+
+- be exempt from federal taxation under Internal Revenue Code (IRC) Section 501(c)(3);
+and
+- file their publicly available Internal Revenue Service filings annually with the Secretary of State.
+
+Organizations must also certify that they:
+
+- meet the requirements to be a qualified charitable organization under IRC Section 501(c)(3) and Section 12-6-3383 of the South Carolina Code;
+- will spend no more than 20% of the credit contributions on administrative purposes;
+and
+- do not provide, pay for, or provide coverage of abortions and do not financially support any entity that provides, pays for, or provides coverage of abortions.
+
+Can I apply for the credit if I made contributions to an organization that is not on the SCDOR’s list of eligible organizations for the calendar year?
+
+No. The organization must be certified by the SCDOR as an eligible charitable organization for the calendar year of your donation.
+
+Can I submit multiple applications?
+
+Yes. Submit a separate application for each eligible charitable organization that you made contributions to in the calendar year.
+
+Do not submit duplicate submissions for the same contribution.
+
+What if an organization I made contributions to has reached their 25% limit?
+
+Once an organization has reached its 25% limit based on tentative credit approvals, we will hold applications for that organization.
+
+After we have finalized the initial credit approvals, if the organization has not reached its 25% limit, we will continue to review applications until all credits have been allocated and will notify applicants if their application has been tentatively approved.
+
+Am I required to provide the SCDOR with proof of my contributions?
+
+Yes. If your contributions have already been made, you must submit confirmation within 60 days of the date of the tentative credit approval notice you were issued by the SCDOR.
+
+If your contributions have not yet been made and are promised or anticipated, you must make all contributions to the qualified care organization and submit confirmation within 60 days of the date of the tentative credit approval notice you were issued by the SCDOR.
+
+What if the SCDOR doesn’t receive my proof of contributions within the required 60 days?
+
+If the SCDOR does not receive all required documentation within 60 days of the date of the tentative credit approval notice, your application will be denied and the credit may be reallocated in accordance with the program’s procedures.
+
+How will I know if my application is approved?
+
+If you're receiving letters through MyDORWAY's Go Green initiative, the SCDOR will send a notice of approval or denial through MyDORWAY. You will receive an email notification when the notice is available.
+
+If you're not receiving letters through Go Green, you will receive your notice by mail.
+
+When can I expect to receive my credit approval notice?
+
+The SCDOR will issue your tentative credit approval notice within 30 days of filing your application.
+
+The SCDOR will issue your final credit approval notice within 30 days of receiving proof of the contribution.
+
+How do I claim the non-refundable Pregnancy Resource Tax Credit?
+
+Use the TC-68 to calculate your allowable non-refundable credit. Claim the credit on your Income Tax return.
+
+The tax credit is subject to review and audit regardless of the approved credit reported on the credit approval notice.
+
+What if I receive the credit from a pass-through entity?
+
+Include the name and FEIN of the pass-through entity on your TC-68.
+
+I was approved for and claimed this credit on my Income Tax return. Why was the credit adjusted on my return?
+
+The SCDOR approves the credit based solely upon the information reported on the Application for Pregnancy Resource Tax Credit and the documentation submitted.
+
+However, all tax credits are subject to audit and review. Once we review the information included on your return, we may need to adjust your credit amount.

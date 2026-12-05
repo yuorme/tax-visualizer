@@ -1,0 +1,80 @@
+# Maryland property-tax credit parameters the engine reads that the hash-pinned regional column lacks. The values
+# match the P6c-sa fixture (tests/us/p6c-sa/inputs/imports.json supplements), re-sourced from cached publications.
+md-homeowners-credit:
+  # Tax-Property §9-104(j)(2): no credit is granted below $1 in any year.
+  minimum-credit:
+    status: available
+    value: 1
+    unit: USD/year
+    evidence:
+      sources: [p414-md-owner-statute]
+      vintage: "2026"
+      basis: published
+      estimated: false
+md-renters-credit:
+  # 2026 RTC-1 eligibility: age 60 by December 31, 2025, or under 60 with a dependent under 18; at least six months
+  # of rent in 2025. The 2026 award tests the prior year's age, so ages look back one year.
+  minimum-age:
+    status: available
+    value: 60
+    unit: years
+    evidence: &md-rtc1
+      sources: [p414-md-renter-application, p4-sa-md-renter-credit]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  dependent-age-under:
+    status: available
+    value: 18
+    unit: years
+    evidence: *md-rtc1
+  minimum-rental-months:
+    status: available
+    value: 6
+    unit: months
+    evidence: *md-rtc1
+  eligibility-age-lookback:
+    status: available
+    value: 1
+    unit: years
+    evidence: *md-rtc1
+  # Chart 2 lists 2025 income limits of $21,150 for two persons rising by $5,500 per person through nine.
+  income-first-person:
+    status: available
+    value: 15650
+    unit: USD/year
+    evidence:
+      sources: [p414-md-renter-application, p4-sa-md-renter-credit]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Chart 2 two-person limit $21,150 minus the $5,500 increment = $15,650; a linear intercept, not a
+        published one-person limit.
+  income-additional-person:
+    status: available
+    value: 5500
+    unit: USD/year
+    evidence:
+      sources: [p414-md-renter-application, p4-sa-md-renter-credit]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Chart 2 three-person limit $26,650 minus two-person limit $21,150 = $5,500; the same increment
+        reproduces every published household size through nine.
+  # Tax-Property §9-102(h)(2): 0% of the first $4,000 of combined income, 2.5% of the second $4,000, 5.5% above $8,000.
+  income-contribution-bands:
+    - fields:
+        from: { status: available, value: 0, unit: USD/year, evidence: &md-9102 { sources: [p414-md-renter-statute], vintage: "2026", basis: published, estimated: false } }
+        rate: { status: available, value: 0, unit: percent, evidence: *md-9102 }
+    - fields:
+        from: { status: available, value: 4000, unit: USD/year, evidence: *md-9102 }
+        rate: { status: available, value: 2.5, unit: percent, evidence: *md-9102 }
+    - fields:
+        from: { status: available, value: 8000, unit: USD/year, evidence: *md-9102 }
+        rate: { status: available, value: 5.5, unit: percent, evidence: *md-9102 }
+  # Tax-Property §9-102(i)(4): no credit is granted below $1 in any year.
+  minimum-credit:
+    status: available
+    value: 1
+    unit: USD/year
+    evidence: *md-9102

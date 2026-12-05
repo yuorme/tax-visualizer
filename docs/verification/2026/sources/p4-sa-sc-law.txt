@@ -1,0 +1,162 @@
+Title: South Carolina Code, selected income tax sections
+URL: https://www.scstatehouse.gov/code/t12c006.php
+Fetched: 2026-12-02
+SHA-256 of the original: 26aed0cc93a60eb4069a84c66dc55cf5cad7e237bf6d08428b46a247a105cb8a
+Extraction: fetch-source exceeded its 250 KB limit. Its htmlToText converter was applied unchanged and only sections 12-6-520, 1140, 1160, 3330, 3380 and 3632 selected.
+
+SECTION 12-6-520. Annual adjustments to individual state income tax brackets; inflation adjustments.
+Beginning on December 15, 2018, and each December fifteenth thereafter, the department shall cumulatively adjust the brackets in Section 12-6-510 using the Chained Consumer Price Index for All Consumers, as published by the Bureau of Labor and Statistics of the Department of Labor, pursuant to Internal Revenue Code Section (1)(f). However, the adjustment may not exceed four percent a year, and notwithstanding the rounding amount provided in (1)(f)(7), the rounding amount is ten dollars. The brackets, as adjusted, apply instead of those provided in Section 12-6-510 for taxable years beginning in the succeeding calendar year. Inflation adjustments must be made cumulatively to the income tax brackets.
+HISTORY: 1995 Act No. 76, SECTION 1; 2018 Act No. 266 (H.5341), SECTION 4.A, eff October 3, 2018.
+Editor's Note
+2018 Act No. 266, SECTIONS 1, 4.B, 7, 8, and 9, provide as follows:
+"SECTION 1. This act may be referred to as the 'South Carolina Taxpayer Protection and Relief Act'."
+"[4.]B. This SECTION takes effect upon approval by the Governor and first applies to the adjustment made for tax year 2019, with the 2018 income tax brackets being used first as the base year upon which adjustments made pursuant to Section 12-6-520, as amended by this act, are made."
+"SECTION 7. The Department of Revenue shall take actions necessary to implement the provisions of this act and take the appropriate actions to educate taxpayers of the amendments contained within this act, especially those, if any, that impact filing requirements or determination of taxable income.
+"SECTION 8. By January 15, 2025, the Department of Revenue, in coordination with the Revenue and Fiscal Affairs Office, shall deliver a report to the General Assembly that specifies the many provisions of the Tax Cuts and Jobs Act of 2017 that expire after tax year 2025.
+"SECTION 9. Except where specified otherwise, this act takes effect upon approval by the Governor and first applies to tax years beginning after 2017."
+Effect of Amendment
+2018 Act No. 266, SECTION 4.A, rewrote the section, deleting a provision that limited the inflation rate and providing for the use of the Chained Consumer Price Index to make adjustments.
+
+
+SECTION 12-6-1140. Deductions from individual taxable income.
+There is allowed as a deduction in computing South Carolina taxable income of an individual the following:
+(1) a net gain deduction as provided in Section 12-6-1150;
+(2) an additional deduction for dependents under six years of age as provided in Section 12-6-1160;
+(3) a deduction as provided in Section 12-6-1170;
+(4) amounts included in South Carolina gross income received for disability retirement due to permanent and total disability by a person who could qualify for the homestead exemption under Section 12-37-250 by reason of being classified as totally and permanently disabled;
+(5) expenses incurred by taxpayers as provided in Internal Revenue Code Section 162(h) without regard to limitations in Section 162(h)(4);
+(6) a subsistence allowance of sixteen dollars a day for federal, state, and local law enforcement officers paid by a political subdivision of this State, the government of this State, or the federal government, for each regular work day in a taxable year and full-time firefighters and emergency medical service personnel may deduct as a subsistence allowance sixteen dollars a day for each regular work day in a taxable year;
+(7)(a) Two thousand dollars for each adopted special needs child who is:
+(i) dependent upon and receiving chief support from the taxpayer;
+(ii) under the age of twenty-one; and
+(iii) enrolled in an accredited school or college or is incapable of self-support because of mental or physical defects.
+(b) For purposes of this item, a special needs child is a person who is:
+(i) under eighteen at the time of adoption;
+(ii) the dependent of a public or private nonprofit adoption agency prior to the adoption;
+(iii) legally free for adoption; and
+(iv) unlikely to be adopted without assistance as determined by the South Carolina Department of Social Services because of conditions such as ethnic minority status, age, sibling group membership, medical condition, or physical, mental, or emotional handicaps.
+(c) The entire deduction is allowed for a taxable year even if the special needs child survives for only part of the taxable year.
+(8) RESERVED.
+(9) DELETED.
+(10)(a) A deduction calculated as provided in this item for a volunteer firefighter, rescue squad member, volunteer member of a Hazardous Materials (HAZMAT) Response Team, reserve police officer, Department of Natural Resources deputy enforcement officer, a member of the State Guard, or a volunteer state constable appointed pursuant to Section 23-1-60 for the purpose of assisting named law enforcement agencies and who has been designated by the State Law Enforcement Division as a state constable not otherwise eligible for this exemption.
+(b) An individual may receive only one deduction pursuant to this item. The Revenue and Fiscal Affairs Office annually shall estimate a maximum deduction that may be permitted under this section for a taxable year based on an individual income tax revenue loss of three million one hundred thousand dollars attributable to this deduction and shall certify that maximum deduction to the Department of Revenue and for the applicable taxable year, the maximum deduction amount must not exceed the lesser of the certified estimate or six thousand dollars.
+(c)(i) Only a volunteer earning a minimum number of points pursuant to Section 23-9-190 is eligible for this deduction unless otherwise provided in this item.
+(ii) In the case of a reserve police officer and in lieu of minimum points determining eligibility, this deduction is allowed only if the reserve police officer's coordinator-supervisor certifies in writing to the officer that the officer met all requirements of Chapter 28, Title 23 applicable to a reserve police officer for the entire taxable year.
+(iii) In the case of a Department of Natural Resources deputy enforcement officer and in lieu of minimum points determining eligibility, this deduction is allowed only if the deputy enforcement officer's supervisor certifies in writing to the officer that the officer met all requirements of Section 50-3-315 for the entire taxable year.
+(iv) In the case of a member of the State Guard and in lieu of minimum points determining eligibility, this deduction is allowed only if the State Guard member completes a minimum of sixteen hours of training or drill each month, equating to one hundred ninety-two hours a year, and the member's commanding officer certifies in writing to the member that the member met these requirements.
+(v) In the case of a volunteer state constable and in lieu of minimum points determining eligibility, this deduction is allowed only if the volunteer state constable completes a minimum logged service time of two hundred forty hours per year and has been designated by the State Law Enforcement Division as a state constable before the taxable year for which the deduction is first claimed and if the volunteer state constable is current with the required SLED approved annual training for constables for the most recently completed fiscal year as evidenced by a copy of the documentation provided to SLED of this annual training filed with the volunteer state constable's state income tax return.
+(d) These certifications from supervisors of taxpayers claiming the deduction must be on a form approved by the department. The department may require a copy of the certification be attached to the taxpayer's income tax return or otherwise be made available to the department.
+(11) contributions to the South Carolina Tuition Prepayment Program to the extent provided in Section 59-4-100 and to the South Carolina College Investment Program to the extent provided in Section 59-2-80.
+(12)(a) Contributions made to each investment trust account created pursuant to Article 3, Chapter 5, Title 11, or a qualified account under Section 529A located in another state, by a resident of this State or a nonresident required to file a State of South Carolina income tax return up to the limit of maximum contributions allowed to such accounts under Section 529A of the federal Internal Revenue Code of 1986, as amended, including funds transferred to an investment trust account from another qualified plan, as allowable under Section 529A of the federal Internal Revenue Code of 1986, as amended.
+(b) Any interest, dividends, gains, property, or income accruing on the payments made to an investment trust agreement pursuant to Article 3, Chapter 5, Title 11, or on any account in the Palmetto ABLE Savings Expense Fund or a qualified fund under Section 529A located in another state, must be excluded from the gross income of any such account owner, contributor, or beneficiary for purposes of South Carolina income taxes, to the extent the amounts remain on deposit in the Palmetto ABLE Savings Expense Fund or are withdrawn pursuant to a qualified withdrawal.
+(c) The earnings portion of any withdrawals from an account that are not qualified withdrawals must be included in the gross income of the resident recipient of the withdrawal for purposes of South Carolina income taxes in the year of the withdrawal. Withdrawals of the principal amount of contributions that are not qualified withdrawals must be recaptured into South Carolina income subject to tax to the extent the contributions were previously deducted from South Carolina taxable income.
+(13) a South Carolina dependent exemption equal to four thousand one hundred ten dollars for each eligible dependent of the taxpayer, including both qualifying children and qualifying relatives. To qualify for the deduction allowed by this item, each dependent must meet the eligibility requirements of Section 151 and 152, as applicable, mutatis mutandis, as those sections applied on January 1, 2017. Notwithstanding the deduction amount set forth in this item, each December fifteenth, the department shall cumulatively adjust the deduction amount using the Chained Consumer Price Index for All Consumers, as published by the Bureau of Labor and Statistics of the Department of Labor, pursuant to Internal Revenue Code Section (1)(f), except that the rounding amount is ten dollars.
+Text of (14) effective until January 1, 2030.
+(14)(a) amounts earned pursuant to Section 12-6-3800(E) for each clinical rotation a physician serves as the preceptor for a medical school-required clinical rotation, advanced practice nursing program-required clinical rotation, and physician assistant program-required clinical rotation; or
+(b) amounts earned pursuant to Section 12-6-3800(E) for each clinical rotation an advanced practice registered nurse or physician assistant serves as the preceptor for an advanced practice nursing or physician assistant-required clinical rotation.
+(15)(a) Subject to subitem (b), a South Carolina Income Adjusted Deduction (SCIAD) equal to:
+(i) fifteen thousand dollars for taxpayers who file as single or married filing separately;
+(ii) twenty-two thousand five hundred dollars for taxpayers who file as head of household; and
+(iii) thirty thousand dollars for taxpayers who file as married filing jointly or as a surviving spouse.
+(b)(i) The deduction set forth in subitem (a)(i) is subject to being reduced by a fraction whereby the numerator is the amount the taxpayer's federal adjusted gross income exceeds forty thousand dollars and the denominator is fifty-five thousand.
+(ii) The deduction set forth in subitem (a)(ii) is subject to being reduced by a fraction whereby the numerator is the amount the taxpayer's federal adjusted gross income exceeds sixty thousand dollars and the denominator is eighty-two thousand five hundred.
+(iii) The deduction set forth in subitem (a)(iii) is subject to being reduced by a fraction whereby the numerator is the amount the taxpayer's federal adjusted gross income exceeds eighty thousand dollars and the denominator is one hundred ten thousand.
+(iv) If the fraction calculated by this subitem is equal to or exceeds one, then the deduction is not allowed. If the fraction is zero, then the deduction is not subject to being reduced. If the fraction is between zero and one, then the deduction must be reduced by the corresponding fraction.
+(c) Any reduction amount which is not a multiplier of ten dollars must be rounded to the next lowest ten dollars.
+HISTORY: 1995 Act No. 76, SECTION 1; 1997 Act No. 70, SECTION 5(A); 1997 Act No. 155, Part II, SECTION 2A; 1998 Act No. 419, Part II, SECTION 49A; 1999 Act No. 100, Part II, SECTION 23; 2001 Act No. 72, SECTION 5, eff July 20, 2001; 2002 Act No. 334, SECTION 19E, eff June 24, 2002, applicable for taxable years beginning after 2002; 2002 Act No. 363, SECTION 3A, eff August 2, 2002, applicable for taxable years beginning after 2002; 2004 Act No. 278, SECTION 1, eff July 16, 2004, applicable for taxable years beginning after 2003; 2005 Act No. 145, SECTION 11, eff June 7, 2005; 2006 Act No. 242, SECTION 1, eff March 20, 2006, applicable to taxable years beginning after 2005; 2007 Act No. 110, SECTION 11.A, eff June 21, 2007, applicable for taxable years beginning after 2005; 2007 Act No. 116, SECTION 17.A, eff June 28, 2007, applicable for taxable years beginning after 2005; 2008 Act No. 353, SECTION 2, Pt 12C.1, eff July 1, 2008; 2014 Act No. 134 (H.3089), SECTIONS 1.A, 1.B, eff March 13, 2014; 2016 Act No. 165 (H.3768), SECTION 2, eff April 29, 2016; 2018 Act No. 266 (H.5341), SECTION 5.A, eff October 3, 2018; 2019 Act No. 45 (S.314), SECTION 2, eff May 16, 2019; 2019 Act No. 88 (H.3986), SECTION 2, eff May 24, 2019; 2024 Act No. 217 (S.969), SECTIONS 1, 2, eff July 2, 2024; 2026 Act No. 110 (H.4216), SECTION 3, eff March 30, 2026.
+Repeal
+2019 Act No. 45, SECTION 4, as amended by 2024 Act No. 217, SECTION 3.B, provides that (14) is repealed effective January 1, 2030.
+Code Commissioner's Note
+At the direction of the Code Commissioner, references in this section to the offices of the former State Budget and Control Board, Office of the Governor, or other agencies, were changed to reflect the transfer of them to the Department of Administration or other entities, pursuant to the directive of the South Carolina Restructuring Act, 2014 Act No. 121, SECTION 5(D)(1).
+Editor's Note
+2014 Act No. 134, SECTION 2, provides as follows:
+"SECTION 2. This act takes effect upon approval by the Governor and applies for taxable years beginning after 2013."
+2016 Act No. 165, SECTION 4, provides as follows:
+"SECTION 4. This act takes effect upon approval by the Governor and applies for tax years beginning after 2015."
+2018 Act No. 266, SECTIONS 1, 5.B, 7, 8, and 9, provide as follows:
+"SECTION 1. This act may be referred to as the 'South Carolina Taxpayer Protection and Relief Act'."
+"[5.]B. Notwithstanding Section 12-6-1140(13), as added by this SECTION, the Department of Revenue shall not adjust the deduction set forth in Section 12-6-1140(13) for tax year 2018."
+"SECTION 7. The Department of Revenue shall take actions necessary to implement the provisions of this act and take the appropriate actions to educate taxpayers of the amendments contained within this act, especially those, if any, that impact filing requirements or determination of taxable income.
+"SECTION 8. By January 15, 2025, the Department of Revenue, in coordination with the Revenue and Fiscal Affairs Office, shall deliver a report to the General Assembly that specifies the many provisions of the Tax Cuts and Jobs Act of 2017 that expire after tax year 2025.
+"SECTION 9. Except where specified otherwise, this act takes effect upon approval by the Governor and first applies to tax years beginning after 2017."
+2019 Act No. 45, preamble, and SECTIONS 3 and 4, as amended by 2024 Act No. 217, SECTION 3.B, provide as follows:
+"Whereas, the pipeline for primary care medical, advanced practice nursing, and physician assistant providers in South Carolina is vital to the State; and
+"Whereas, South Carolina is a largely rural state with a population of 4.8 million and is ranked forty-second nationally in overall health rankings; and
+"Whereas, South Carolina is ranked thirty-ninth nationally regarding patient access to health care services and forty-third for its total supply of primary care practicing physicians; and
+"Whereas, such health statistics, along with the shortage and maldistribution of health care professionals, are alarming, resulting in a grade of "F" in health care according to the South Carolina Department of Health and Environmental Control; and
+"Whereas, according to the South Carolina Department of Health and Environmental Control, all forty-six South Carolina counties are federally designated as being total or partial Medically Underserved Areas/Populations, forty-three counties as Health Professional Shortage Areas (HPSA), with twenty-nine categorized as low income HPSAs and fifteen fulfilling the criteria as geographic HPSAs, the designation used for the most underserved counties. Now, therefore, [Text of Act]."
+"SECTION 3. (A) Notwithstanding the credit amount for each rotation served and the annual credit limit set forth in Section 12-6-3800, as added by this act, the credit amounts and credit limits must be phased-in over five years in equal and cumulative installments. The first year of implementation is tax year 2020.
+"(B) In accordance with subsection (A), the amount of the deduction allowed for rotations served pursuant to Section 12-6-3800(E) and the item added to Section 12-6-1140 in this act, is subject to the phase-in and is equal to the amount the credit would have equaled in that particular tax year.
+"SECTION 4. This act takes effect upon approval by the Governor and shall apply to Tax Years 2020 through 2029. Section 12-6-3800 and Section 12-6-1140(14) are repealed January 1, 2030."
+2024 Act No. 217, SECTION 5, provides as follows:
+"SECTION 5. This act takes effect upon approval by the Governor and applies to tax years beginning after 2023."
+2026 Act No. 110, SECTIONS 6, 8, provide as follows:
+"SECTION 6. Pursuant to the powers granted to the Department of Revenue in Chapter 8, Title 12 of the SC Code, the department, in consultation with the Revenue and Fiscal Affairs Office, and in accordance with fiscal responsibility, shall adjust the withholding tables to reflect the amendments made in this act."
+"SECTION 8. This act takes effect upon approval by the Governor and first applies to tax years beginning after 2025."
+Effect of Amendment
+2014 Act No. 134, SECTION 1.A, 1.B, in subsection (10)(a), added text related to volunteer state constables; and added subsection (10)(c)(v), relating to volunteer state constables.
+2016 Act No. 165, SECTION 2, added (12).
+2018 Act No. 266, SECTION 5.A, added (13), providing a South Carolina dependent exemption and adjusting the amount of the exemption each year for inflation.
+2019 Act No. 45, SECTION 2, added (14), allowing a deduction for certain clinical rotations for which no income tax credit is available.
+2019 Act No. 88, SECTION 2, in (12)(b), substituted "Palmetto ABLE Savings Expense Fund" for "South Carolina ABLE Savings Expense Fund" in two places.
+2024 Act No. 217, SECTION 1, in (6), substituted "sixteen dollars" for "eight dollars" in two places.
+2024 Act No. 217, SECTION 2, in (10)(b), in the second sentence, substituted "six thousand dollars" for "three thousand dollars".
+2026 Act No. 110, SECTION 3, added (15).
+
+
+SECTION 12-6-1160. Dependent deduction for resident individual.
+A resident individual taxpayer is allowed an additional deduction for each dependent eligible for the South Carolina dependent exemption pursuant to Section 12-6-1140 who has not yet attained the age of six years during the applicable tax year. The deduction allowed by this section is an amount equal to the South Carolina dependent exemption allowed pursuant to Section 12-6-1140.
+HISTORY: 1995 Act No. 76, SECTION 1; 2018 Act No. 266 (H.5341), SECTION 6, eff October 3, 2018.
+Editor's Note
+2018 Act No. 266, SECTIONS 1, 7, 8, and 9, provide as follows:
+"SECTION 1. This act may be referred to as the 'South Carolina Taxpayer Protection and Relief Act'."
+"SECTION 7. The Department of Revenue shall take actions necessary to implement the provisions of this act and take the appropriate actions to educate taxpayers of the amendments contained within this act, especially those, if any, that impact filing requirements or determination of taxable income.
+"SECTION 8. By January 15, 2025, the Department of Revenue, in coordination with the Revenue and Fiscal Affairs Office, shall deliver a report to the General Assembly that specifies the many provisions of the Tax Cuts and Jobs Act of 2017 that expire after tax year 2025.
+"SECTION 9. Except where specified otherwise, this act takes effect upon approval by the Governor and first applies to tax years beginning after 2017."
+Effect of Amendment
+2018 Act No. 266, SECTION 6, rewrote the section, providing that the amount of the dependent exemption is equal to the amount of the South Carolina dependent exemption.
+
+
+SECTION 12-6-3330. Two wage earner credit for married individuals filing joint return; computation; definitions; when not allowed.
+(A) Married individuals are allowed a two wage earner credit against South Carolina income tax if both spouses have South Carolina earned income and a joint return is filed under the provisions of Section 12-6-5000.
+(B) The credit is limited to seven-tenths of one percent multiplied by the lesser of:
+(1) fifty thousand dollars; or
+(2) the South Carolina qualified earned income of the spouse with the lower South Carolina qualified earned income for the taxable year.
+(C)(1) South Carolina qualified earned income is computed as follows:
+(a) South Carolina earned income of the spouse for the taxable year as defined in subsection (C)(2); less
+(b) the sum of the deductions described in Internal Revenue Code Section 62 (a) paragraphs (1) (Trade and Business Deductions), (2) (Certain Trade and Business Deductions of Employees), (6) (Pension, Profit-Sharing and Annuity Plans of Self-Employed Individuals), (7) (Retirement Savings), and (12)(Certain Required Repayments of Supplemental Unemployment Compensation Benefits) to the extent the deductions are properly allocable to or chargeable against South Carolina earned income.
+(2) The term "South Carolina earned income" means income that is earned income within the meaning of Internal Revenue Code Section 911( d)(2) or 401(c)(2) and is taxable in this State, except that:
+(a) it does not include an amount:
+(i) received from a retirement plan or an annuity;
+(ii) paid or distributed from an individual retirement plan as defined in Internal Revenue Code Section 7701(a)(37);
+(iii) received as deferred compensation; or
+(iv) received for services performed by an individual employed by his spouse within the meaning of Internal Revenue Code Section 3121(b)(3)(B); and
+(b) Internal Revenue Code Section 911(d)(2)(B) must be applied without regard to the phrase "not in excess of thirty percent of his share of net profits of such trade or business".
+(D) No credit is allowed under this section for a taxable year if either spouse claims the benefits of Internal Revenue Code Sections 911 (Citizens or Residents of the United States Living Abroad) or 931 (Income for Sources within Guam, America Samoa, or the Northern Mariana Islands) for the taxable year.
+HISTORY: 1995 Act No. 76, SECTION 1; 2001 Act No. 89, SECTION 9, eff July 20, 2001, applicable to taxable years beginning after December 31, 2000; 2017 Act No. 40 (H.3516), SECTION 17.A, eff May 10, 2017.
+Editor's Note
+2017 Act No. 40, SECTIONS 17.B, 17.C, provide as follows:
+"B. Notwithstanding the increased multiplier of fifty thousand dollars in Section 12-6-3330(B)(1) as amended in this SECTION, the increase must be phased-in in six equal installments of three thousand three hundred thirty-three dollars each tax year until it is fully phased-in in tax year 2023, with the first increase occurring in tax year 2018.
+"C. This SECTION takes effect upon approval by the Governor and applies to tax years beginning after 2017."
+Effect of Amendment
+2017 Act No. 40, SECTION 17.A, in (B)(1), substituted "fifty thousand dollars" for "thirty thousand dollars".
+
+
+SECTION 12-6-3380. Tax credit for child and dependent care expenses.
+An individual may claim an income tax credit for child and dependent care expenses. The credit is computed as provided in Internal Revenue Code Section 21, except that the term "applicable percentage" means seven percent and is not reduced, and only expenses that are directly attributable to items of South Carolina gross income qualify for the credit.
+If a nonresident taxpayer is a resident of a state which does not allow a resident of this State credit for child and dependent care expenses, the nonresident taxpayer is not allowed credit on the South Carolina income tax return for child and dependent care expenses.
+HISTORY: 1995 Act No. 76, SECTION 1.
+
+
+SECTION 12-6-3632. Earned income tax credit.
+There is allowed as a nonrefundable credit against the tax imposed pursuant to Section 12-6-510 on a full-year resident individual taxpayer an amount equal to one hundred twenty-five percent of the federal earned income tax credit (EITC) allowed the taxpayer pursuant to Internal Revenue Code Section 32, but not to exceed two hundred dollars.
+HISTORY: 2017 Act No. 40 (H.3516), SECTION 16.A, eff May 10, 2017; 2026 Act No. 110 (H.4216), SECTION 7, eff March 30, 2026.
+Editor's Note
+2017 Act No. 40, SECTIONS 16.B, 16.C, provide as follows:
+"B. Notwithstanding Section 12-6-3632, as added by this SECTION, the percentage of the federal earned income tax credit, for which the credit allowed by Section 12-6-3632 is based, must be phased-in in six equal installments of twenty and eighty-three hundredths percent each tax year until it is fully phased-in in tax year 2023, with the twenty and eighty-three hundredths percent applying in tax year 2018.
+"C. This SECTION takes effect upon approval by the Governor and applies to tax years beginning after 2017."
+2026 Act No. 110, SECTIONS 6, 8, provide as follows:
+"SECTION 6. Pursuant to the powers granted to the Department of Revenue in Chapter 8, Title 12 of the SC Code, the department, in consultation with the Revenue and Fiscal Affairs Office, and in accordance with fiscal responsibility, shall adjust the withholding tables to reflect the amendments made in this act."
+"SECTION 8. This act takes effect upon approval by the Governor and first applies to tax years beginning after 2025."
+Effect of Amendment
+2026 Act No. 110, SECTION 7, inserted ", but not to exceed two hundred dollars" at the end.

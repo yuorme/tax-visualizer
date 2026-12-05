@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
-import { claudeLimits } from "./limits.mjs";
+import { claudeRefreshResult, claudeRefreshState } from "./limits.mjs";
+import { recordClaudeAgents, startClaudeRefresh } from "./refresh-limits.mjs";
 
 // Read literal shell words only. Quoted operators stay in the word that contains them.
 function shellCommands(input) {
@@ -120,25 +121,34 @@ const flagOptions = new Set(
 
 let event;
 try {
+  recordClaudeAgents(process.argv.slice(2));
+} catch {
+  // Keep using the last recorded count if the update is invalid or unwritable.
+}
+try {
   event = JSON.parse(readFileSync(0, "utf8"));
 } catch {
   // Leave the normal permission flow in place for unreadable input.
 }
 
-const { five_hour: window, unknown_reasons } = claudeLimits();
 const agent = event?.tool_name === "Agent";
-const threshold = agent ? 95 : 100;
-if (
-  (!window || window.used_percentage >= threshold) &&
-  (agent || (event?.tool_name === "Bash" && matchesCodexExec(event.tool_input?.command)))
-) {
+if (agent || (event?.tool_name === "Bash" && matchesCodexExec(event.tool_input?.command))) {
+  const state = claudeRefreshState();
+  // The hook has a five-second deadline. Refresh for subsequent calls while
+  // this decision uses the latest cached reading.
+  const refreshReason = state.dueInMs === 0 ? startClaudeRefresh(state.intervalMs) : null;
+  const limits = claudeRefreshResult(state, refreshReason);
+  const window = limits.five_hour;
   const hookSpecificOutput = { hookEventName: "PreToolUse" };
-  if (window) {
+  if (!window) {
+    const reason = limits.unknown_reasons.five_hour;
+    hookSpecificOutput.additionalContext = `Warning: Claude five-hour usage is unknown (${reason}). Ask the user for current Claude usage.`;
+  } else if (window.used_percentage >= (agent ? 95 : 100)) {
     const reset = new Date(window.resets_at * 1000).toISOString();
     hookSpecificOutput.permissionDecision = "deny";
     hookSpecificOutput.permissionDecisionReason = `Claude five-hour usage is ${window.used_percentage}%. It resets at ${reset}.`;
-  } else {
-    hookSpecificOutput.additionalContext = `Warning: Claude five-hour usage is unknown (${unknown_reasons.five_hour}). Ask the user for current Claude usage.`;
   }
-  console.log(JSON.stringify({ hookSpecificOutput }));
+  if (hookSpecificOutput.additionalContext || hookSpecificOutput.permissionDecision) {
+    console.log(JSON.stringify({ hookSpecificOutput }));
+  }
 }
