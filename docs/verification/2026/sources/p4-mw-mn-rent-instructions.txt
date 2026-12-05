@@ -1,0 +1,273 @@
+Title: 2026 Minnesota Individual Income Tax Return (M1) Instructions
+URL: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 00ca8eced1d640cd8363b4ab717d3555179cc8409997f8c1272e95eadccf878e
+Publication date modified: 2026-11-12
+PDF pages: 24-28 of 40
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 24 of 40 ---
+
+24
+Other Information
+Separation of Liability
+You may be eligible for the Separation of Liability Program if you filed a joint return, are no longer married, and still owe part of the
+joint liability. For information, write to:
+Minnesota Department of Revenue
+Attn: Separation of Liability Program
+Mail Station 7701
+600 N. Robert St.
+St. Paul, MN 55146-7701
+Filing on Behalf of a Deceased Person
+If a person died before filing a 2026 tax return and had income that meets the minimum filing requirement for 2026 or claimed
+advance payments of their 2026 child tax credit when they filed their 2025 return, the spouse or personal representative must file a
+Minnesota income tax return for the deceased person (decedent). The return must have the same filing status used to file the decedent’s
+federal return. To file a Minnesota income tax return for a decedent, enter the decedent’s name and your name on the return and print
+“DECD” and the date of death after the decedent’s last name. For more information, see Income Tax Fact Sheet 9, Filing on Behalf of
+a Deceased Taxpayer.
+Claiming a Refund on Behalf of a Deceased Person
+If you are the decedent’s spouse and you are using the joint filing method, we will send you the refund.
+If you are the personal representative, you must include a copy of the court document appointing you as personal representative with
+the decedent’s return. You will receive the decedent’s refund on behalf of the estate.
+If no personal representative has been appointed for the decedent and there is no spouse, complete Form M23, Claim for a Refund for
+a Deceased Taxpayer, and include it with the decedent’s Minnesota income tax return.
+Amending your Return and Reporting Federal Changes
+Generally, you have 3 ½ years from the return due date to amend an original return to claim a refund. Complete Minnesota Form
+M1X, Amended Minnesota Income Tax, and include an updated version of Form M1 and all applicable schedules.
+You have 180 days to amend your Minnesota return from either of these dates:
+• The date the IRS notifies you of a change they made to your federal return
+• The date you amend your federal return and it affects your Minnesota return
+If the IRS changes your return and the changes do not affect your Minnesota return, you have 180 days to send us a letter of
+explanation. We will charge a 10% penalty on any additional tax and have six more years to audit your return if you fail to report
+federal changes within 180 days.
+Send your letter and a complete copy of your federal amended return or the IRS correction notice to:
+Minnesota Department of Revenue
+Mail Station 0010
+600 N. Robert St.
+St. Paul, MN 55146-0010
+
+--- PDF page 25 of 40 ---
+
+25
+Return Authorization Checkbox
+Check this box to authorize Revenue to discuss this return with the preparer or the third-party designee indicated on your federal
+return. This authority allows us to discuss with your preparer these items from this return:
+• Line item details
+• Tax due on original and adjustments made during processing; penalty or interest due
+• Documents received or sent like a tax order or bill
+• Dates and amounts of payments, credits, or refunds
+The authority also allows your preparer to cancel direct deposit or debit payments and submit an abatement request.
+The authority granted by a marked return checkbox is valid for either of these:
+• One year after the due date for current original returns
+• One year from the date the form was submitted for amended and noncurrent original returns
+Checking the box does not give your preparer or third-party designee the authority to:
+• Sign any tax documents on your behalf
+• Represent you at any audit or appeals conference
+• Discuss abatement progress
+For these types of authorities, file Form REV184i, Individual or Sole Proprietor Power of Attorney, with Revenue.
+Authorization to share information with MNsure
+When filing your individual income tax return, you may elect to authorize the Minnesota Department of Revenue to share necessary
+return information with MNsure, Minnesota's official health insurance marketplace. This lets MNsure contact you about free or low-
+cost health insurance.
+The information that will be shared includes:
+• Name and spouse’s name if filing a joint return
+• Number of people in the household
+• Dependent’s date of birth
+• Address
+• Adjusted gross income
+• Email
+• Telephone number
+• County of residence
+Taxpayer Rights Advocate
+If you have tax problems and have not been able to resolve them through normal channels, contact the Taxpayer Rights Advocate.
+Call: 651-556-6013
+Email: dor.tra@state.mn.us
+Webpage: revenue.state.mn.us/contact-tra
+Write to: Minnesota Department of Revenue
+Taxpayer Rights Advocate
+Mail Station 7102
+600 N. Robert St.
+St. Paul, MN 55146
+Other Information (cont.)
+
+--- PDF page 26 of 40 ---
+
+26
+Did you serve in a combat zone at any time between 2023 and 2027?
+You are eligible for a credit of $120 for each month you served in a combat zone or hazardous duty area if Minnesota was your
+state of legal residence (domicile) during your deployment. You can claim this credit for months served in years 2023, 2024, 2025,
+2026, and 2027. Complete Form M99, Credit for Military Service in a Combat Zone, and mail it to the department with the required
+information listed on Form M99.
+You may also file Form M99 electronically. Go to www.revenue.state.mn.us and enter M99 into the Search box.
+Am I a Minnesota resident?
+If you are a resident when you enlist, you remain a Minnesota resident until you establish domicile somewhere else. Do not complete
+Schedule M1NR, Nonresidents/Part-Year Residents, unless you (or your spouse) are a part-year resident of Minnesota or are a
+nonresident.
+Military personnel who are part-year residents or nonresidents: When determining if you are required to file a Minnesota return
+using the steps on page 7, do not include:
+• Active-duty military pay for service outside Minnesota in step 1
+• Active-duty military pay for service in Minnesota in step 2
+Resident military spouses: If you are the spouse of an active-duty military member who is stationed outside of Minnesota, all income
+you earned in another state is assignable to Minnesota.
+Nonresident military spouses: You may be exempt from Minnesota tax on personal service income from services performed in
+Minnesota if you meet all of these requirements:
+• Your spouse was present in Minnesota in compliance with military orders
+• Your spouse was domiciled in a state other than Minnesota
+• You were in Minnesota solely to be with your spouse
+For more information, see Income Tax Fact Sheet 5, Military Personnel - Residency.
+Subtractions
+Minnesota residents who are in the military can take a subtraction for military pay if they included it in adjusted gross income,
+including Active Guard Reserve (AGR) Program pay earned under U.S. Code, Title 32. Use Schedule M1M to claim these
+subtractions.
+Civilian employees of the military or state military employees cannot take this subtraction regardless of where they earned this
+income.
+If another state taxed your nonmilitary income while you were a Minnesota resident, you may qualify for a credit for taxes paid
+to another state (see Schedule M1CR, Credit for Income Tax Paid to Another State, or Schedule M1RCR, Credit for Taxes Paid to
+Wisconsin).
+Military Pensions
+You may subtract from taxable income certain types of military pensions or other military retirement pay. To claim this subtraction,
+you must have included the qualifying income in your federal adjusted gross income. Report this subtraction on line 27 of Schedule
+M1M. If you claim this subtraction, you cannot claim the Credit for Past Military Service.
+Extensions
+If you are active-duty military in a presidentially designated combat zone or contingency operation, you may file and pay your
+Minnesota income taxes up to 180 days after the last day you are in the combat zone or the last day of any continuous hospitalization
+for injuries sustained while serving in the combat zone. When you file your Minnesota income tax return, enclose a separate sheet
+stating that you were serving in a combat zone.
+If you are stationed outside the United States but not involved in combat zone operations, you have until October 15 to file your return.
+You must still pay any tax you owe by April 15.
+For additional military information, go to www.revenue.state.mn.us or see Income Tax Fact Sheet 5, Military Personnel - Residency
+and Fact Sheet 5a, Military Personnel - Subtractions, Credits, and Extensions.
+Military Personnel
+
+--- PDF page 27 of 40 ---
+
+27
+If Schedule M1RENT,
+line 10 is
+and line 12 is at least
+$ 0 25 50 75 100 125 150 175 200 225 250 275 300 325 350
+but less than
+$25 50 75 100 125 150 175 200 225 250 275 300 325 350 375
+At least: But less than: your credit is:
+0 2,260 1 25 49 72 96 120 144 167 191 215 239 262 286 310 334
+2,260 4,540 0 3 27 51 75 98 122 146 170 193 217 241 265 288 312
+4,540 6,820 0 0 5 29 53 77 100 124 148 172 195 219 243 267 290
+6,820 9,060 0 0 0 7 30 52 75 97 120 142 165 187 210 232 255
+9,060 11,320 0 0 0 0 0 23 45 68 90 113 135 158 180 203 225
+11,320 13,600 0 0 0 0 0 0 12 34 57 79 102 124 147 169 192
+13,600 15,880 0 0 0 0 0 0 0 10 32 55 77 100 122 145 167
+15,880 18,130 0 0 0 0 0 0 0 0 0 14 35 56 78 99 120
+18,130 20,410 0 0 0 0 0 0 0 0 0 0 10 31 53 74 95
+20,410 22,670 0 0 0 0 0 0 0 0 0 0 0 0 9 31 52
+22,670 24,920 0 0 0 0 0 0 0 0 0 0 0 0 0 3 23
+24,920 and up 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+If Schedule M1RENT,
+line 10 is
+and line 12 is at least:
+$375 400 425 450 475 500 525 550 575 600 625 650 675 700
+but less than:
+$400 425 450 475 500 525 550 575 600 625 650 675 700 725
+At least: But less than: your credit is:
+0 2,260 357 381 405 429 452 476 500 524 547 571 595 619 642 666
+2,260 4,540 336 360 383 407 431 455 478 502 526 550 573 597 621 645
+4,540 6,820 314 338 362 385 409 433 457 480 504 528 552 575 599 623
+6,820 9,060 277 300 322 345 367 390 412 435 457 480 502 525 547 570
+9,060 11,320 248 270 293 315 338 360 383 405 428 450 473 495 518 540
+11,320 13,600 214 237 259 282 304 327 349 372 394 417 439 462 484 507
+13,600 15,880 190 212 235 257 280 302 325 347 370 392 415 437 460 482
+15,880 18,130 141 163 184 205 226 248 269 290 311 333 354 375 396 418
+18,130 20,410 116 138 159 180 201 223 244 265 286 308 329 350 371 393
+20,410 22,670 73 94 116 137 158 179 201 222 243 264 286 307 328 349
+22,670 24,920 43 63 83 103 123 143 163 183 203 223 243 263 283 303
+24,920 27,200 0 17 37 57 77 97 117 137 157 177 197 217 237 257
+27,200 29,470 0 0 10 30 50 70 90 110 130 150 170 190 210 230
+29,470 31,740 0 0 0 0 0 18 38 58 78 98 118 138 158 178
+31,740 34,000 0 0 0 0 0 0 0 3 22 40 59 78 97 115
+34,000 36,260 0 0 0 0 0 0 0 0 0 0 4 23 41 60
+36,260 38,540 0 0 0 0 0 0 0 0 0 0 0 0 11 29
+38,540 and up 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+If Schedule M1RENT,
+line 10 is
+and line 12 is at least:
+$725 750 775 800 825 850 875 900 925 950 975 1,000 1,025 1,050
+but less than:
+$750 775 800 825 850 875 900 925 950 975 1,000 1,025 1,050 1,075
+At least: But less than: your credit is:
+0 2,260 690 714 737 761 785 809 832 856 880 904 927 951 975 999
+2,260 4,540 668 692 716 740 763 787 811 835 858 882 906 930 953 977
+4,540 6,820 647 670 694 718 742 765 789 813 837 860 884 908 932 955
+6,820 9,060 592 615 637 660 682 705 727 750 772 795 817 840 862 885
+9,060 11,320 563 585 608 630 653 675 698 720 743 765 788 810 833 855
+11,320 13,600 529 552 574 597 619 642 664 687 709 732 754 777 799 822
+13,600 15,880 505 527 550 572 595 617 640 662 685 707 730 752 775 797
+15,880 18,130 439 460 481 503 524 545 566 588 609 630 651 673 694 715
+18,130 20,410 414 435 456 478 499 520 541 563 584 605 626 648 669 690
+20,410 22,670 371 392 413 434 456 477 498 519 541 562 583 604 626 647
+22,670 24,920 323 343 363 383 403 423 443 463 483 503 523 543 563 583
+24,920 27,200 277 297 317 337 357 377 397 417 437 457 477 497 517 537
+27,200 29,470 250 270 290 310 330 350 370 390 410 430 450 470 490 510
+Renter's Credit Table
+Continued
+
+--- PDF page 28 of 40 ---
+
+28
+If Schedule M1RENT,
+line 10 is
+and line 12 is at least:
+$725 750 775 800 825 850 875 900 925 950 975 1,000 1,025 1,050
+but less than:
+$750 775 800 825 850 875 900 925 950 975 1,000 1,025 1,050 1,075
+At least: But less than: your credit is:
+29,470 31,740 198 218 238 258 278 298 318 338 358 378 398 418 438 458
+31,740 34,000 134 153 172 190 209 228 247 265 284 303 322 340 359 378
+34,000 36,260 79 98 116 135 154 173 191 210 229 248 266 285 304 323
+36,260 38,540 48 67 86 104 123 142 161 179 198 217 236 254 273 292
+38,540 40,800 0 6 24 41 59 76 94 111 129 146 164 181 199 216
+40,800 43,070 0 0 0 0 0 17 34 52 69 87 104 122 139 157
+43,070 45,330 0 0 0 0 0 0 2 20 37 55 72 90 107 125
+45,330 47,590 0 0 0 0 0 0 0 0 6 23 41 58 76 93
+47,590 49,870 0 0 0 0 0 0 0 0 0 0 8 25 41 57
+49,870 52,130 0 0 0 0 0 0 0 0 0 0 0 0 11 28
+52,130 and up 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+If Schedule M1RENT,
+line 10 is
+and line 12 is at least:
+$1,075 1,100 1,125 1,150 1,175 1,200 1,225 1,250 1,275 1,300 1,325 1,350 1,375 1,400
+but less than:
+$1,100 1,125 1,150 1,175 1,200 1,225 1,250 1,275 1,300 1,325 1,350 1,375 1,400 1,425
+At least: But less than: your credit is:
+0 2,260 1,022 1,046 1,070 1,094 1,117 1,141 1,165 1,189 1,212 1,236 1,260 1,284 1,307 1,331
+2,260 4,540 1,001 1,025 1,048 1,072 1,096 1,120 1,143 1,167 1,191 1,215 1,238 1,262 1,286 1,310
+4,540 6,820 979 1,003 1,027 1,050 1,074 1,098 1,122 1,145 1,169 1,193 1,217 1,240 1,264 1,288
+6,820 9,060 907 930 952 975 997 1,020 1,042 1,065 1,087 1,110 1,132 1,155 1,177 1,200
+9,060 11,320 878 900 923 945 968 990 1,013 1,035 1,058 1,080 1,103 1,125 1,148 1,170
+11,320 13,600 844 867 889 912 934 957 979 1,002 1,024 1,047 1,069 1,092 1,114 1,137
+13,600 15,880 820 842 865 887 910 932 955 977 1,000 1,022 1,045 1,067 1,090 1,112
+15,880 18,130 736 758 779 800 821 843 864 885 906 928 949 970 991 1,013
+18,130 20,410 711 733 754 775 796 818 839 860 881 903 924 945 966 988
+20,410 22,670 668 689 711 732 753 774 796 817 838 859 881 902 923 944
+22,670 24,920 603 623 643 663 683 703 723 743 763 783 803 823 843 863
+24,920 27,200 557 577 597 617 637 657 677 697 717 737 757 777 797 817
+27,200 29,470 530 550 570 590 610 630 650 670 690 710 730 750 770 790
+29,470 31,740 478 498 518 538 558 578 598 618 638 658 678 698 718 738
+31,740 34,000 397 415 434 453 472 490 509 528 547 565 584 603 622 640
+34,000 36,260 341 360 379 398 416 435 454 473 491 510 529 548 566 585
+36,260 38,540 311 329 348 367 386 404 423 442 461 479 498 517 536 554
+38,540 40,800 234 251 269 286 304 321 339 356 374 391 409 426 444 461
+40,800 43,070 174 192 209 227 244 262 279 297 314 332 349 367 384 402
+43,070 45,330 142 160 177 195 212 230 247 265 282 300 317 335 352 370
+45,330 47,590 111 128 146 163 181 198 216 233 251 268 286 303 321 338
+47,590 49,870 73 90 106 122 138 155 171 187 203 220 236 252 268 285
+49,870 52,130 44 60 76 93 109 125 141 158 174 190 206 223 239 255
+52,130 54,390 14 31 47 63 79 96 112 128 144 161 177 193 209 226
+54,390 56,660 0 1 16 31 46 61 76 91 106 121 136 151 166 181
+56,660 58,930 0 0 0 4 19 34 49 64 79 94 109 124 139 154
+58,930 61,200 0 0 0 0 0 7 22 37 52 67 82 97 112 127
+61,200 63,470 0 0 0 0 0 0 0 9 24 39 54 69 84 99
+63,470 65,720 0 0 0 0 0 0 0 0 0 11 25 39 53 66
+65,720 68,000 0 0 0 0 0 0 0 0 0 0 0 14 28 41
+68,000 70,280 0 0 0 0 0 0 0 0 0 0 0 0 3 16
+70,280 and up 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Renter's Credit Table

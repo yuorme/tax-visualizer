@@ -1,0 +1,153 @@
+Title: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
+URL: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: ddb2e5b03180967c308e1d46d2f477ae28762ee41355567784746a788f85c3c5
+Publication date modified: 2026-11-24
+PDF pages: 27-29 of 46
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 27 of 46 ---
+
+27Line Instructions
+Step 3 Fill in the percentage rate which applies to you.
+Number of qualifying Children Fill in this
+(see Step 1) percentage rate
+1 4%
+2 11%
+3 or more 34%
+Step 4 Multiply the amount of your federal credit (Step 2) by the percentage determined in Step 3. Fill in the result on line 30.
+This is your Wisconsin earned income credit.
+What to Include With Your Return You must include a copy of your completed federal Schedule EIC with Form 1. If you
+used a paid preparer to complete your federal return, also include federal Form 8867. Failure to provide this information
+may delay your refund.
+ If the IRS is computing your federal earned income credit and you want the department to compute your Wisconsin
+earned income credit for you, fill in the number of your qualifying children in the space provided on line 31. Write “EIC” in
+the space to the right of line 31. Complete your return through line 36 of Form 1. Include a copy of your federal return (Form
+1040 or 1040‑SR) with your Form 1.
+Line 32 Farmland Preservation Credit
+If you are claiming farmland preservation credit, include a completed Schedule FC or FC-A with your Form 1. Fill in on
+line 32a of Form 1 the amount from line 17 of your Schedule FC. Fill in on line 32b of Form 1 the amount from line 13 of
+Schedule FC-A.
+Note: For a description of the farmland preservation credit program, see the Special Instructions on page 10. You cannot
+claim farmland preservation credit if you (or your spouse, if married) claim the veterans and surviving spouses property
+tax credit or homestead credit.
+Caution: If you recklessly or fraudulently claim a false credit, you may be ineligible to claim this credit and any other re-
+fundable credit for up to 10 years and could also owe a penalty.
+Line 33 Repayment Credit
+If you had to repay during 2026 an amount that you had included in income in an earlier year because at that time you
+thought you had an unrestricted right to it, you may be able to claim a credit based on the amount repaid. To qualify for the
+credit, the amount repaid must be over $3,000 and the amount repaid cannot have been subtracted in computing Wisconsin
+adjusted gross income.
+Use the following steps to compute your credit:
+(1) Refigure your tax from the earlier year without including in income the amount you repaid in 2026.
+(2) Subtract the tax in (1) from the tax shown on your return for the earlier year. The difference is your credit.
+Fill in the amount of your credit on line 33 of Form 1. Include a statement showing how you computed your credit.
+Line 34 Homestead Credit
+If you are claiming homestead credit, attach Schedule H or H‑EZ to your Form 1. Fill in on line 34 the amount from line 19
+of your Schedule H or line 14 of Schedule H‑EZ.
+ To see if you qualify for homestead credit, refer to the Special Instructions on page 9. You cannot claim homestead
+credit if you (or your spouse, if married) claim the veterans and surviving spouses property tax credit or farmland preservation
+credit.
+Caution: If you recklessly or fraudulently claim a false credit, you may be ineligible to claim this credit and any other re-
+fundable credit for up to 10 years and could also owe a penalty.
+Line 31 Earned Income Credit – continued
+
+--- PDF page 28 of 46 ---
+
+28Line Instructions
+Line 35 Eligible Veterans and Surviving Spouses Property Tax Credit
+Who May Claim the Credit An eligible unremarried surviving spouse or an eligible veteran may claim the veterans and
+surviving spouses property tax credit. (Note: If you claim the veterans and surviving spouses property tax credit, you or
+your spouse may not claim the school property tax credit, homestead credit, or farmland preservation credit.)
+Caution: If you recklessly or fraudulently claim a false credit, you may be ineligible to claim this credit and any other refund-
+able credit for up to 10 years and could also owe a penalty.
+An “eligible unremarried surviving spouse” means an unremarried surviving spouse, as certified by the Wisconsin Depart-
+ment of Veteran Affairs (WDVA), of an individual who meets all of the following requirements:
+• Served on active duty in the U.S. Armed Forces or in forces incorporated as part of the U.S. Armed Forces or in the Na-
+tional Guard or a reserve component of the U.S. Armed Forces
+• Was a resident of Wisconsin at the time of entry into active service or who had been a resident of Wisconsin for any
+consecutive 5-year period after entry into that active duty service
+• Met one of the following conditions:
+1. Died while on active duty and while a resident of Wisconsin
+2. Was a resident of Wisconsin at the time of their death and had either a service-connected disability rating of 100%
+under 38 USC 1114 or 1134 or a 100% disability rating based on individual unemployability
+3. In the case of an individual who served in the National Guard or a reserve component, while a resident of Wisconsin
+died in the line of duty while on active or inactive duty for training
+4. Was a resident of Wisconsin at the time of their death and following the individual’s death, their spouse began to
+receive, and continues to receive, dependency and indemnity compensation, as defined in 38 USC 101(14)
+“Eligible veteran” means an individual who is certified by the WDVA as meeting all of the following conditions:
+• Served on active duty under honorable conditions in the U.S. Armed Forces or in forces incorporated in the U.S. Armed
+Forces
+• Was a resident of Wisconsin at the time of entry into active service or who had been a resident of Wisconsin for any
+consecutive 5-year period after entry into that active duty service
+• Is currently a resident of Wisconsin for purposes of receiving veterans benefits under ch. 45, Wis. Stats.
+• Has a service‑connected disability rating of 100% under 38 USC 1114 or 1134 or a 100% disability rating based on individual
+unemployability.
+Computing the Credit The credit is equal to the property taxes paid by the claimant during the year on the claimant’s prin-
+cipal dwelling in Wisconsin. The credit is based on property taxes, exclusive of special assessments, delinquent interest,
+and charges for service. Do not include any property taxes that are properly includable as a trade or business expense.
+“Principal dwelling” means any dwelling and the land surrounding it that is reasonably necessary for use of the dwelling as
+a primary dwelling, but not more than one acre. It may include a part of a multidwelling or multipurpose building and a part
+of the land upon which it is built that is used as the primary dwelling.
+Note: The date the property taxes are paid is the date the property taxes are received by the municipality, regardless of
+when the payment was sent by you or a third party.
+Example: Taxpayer received a property tax bill on the house they owned in the amount of $3,000 for the 2026 tax year
+on December 22, 2026. Taxpayer did not pay any of their 2025 property tax bill in 2026. Taxpayer paid their 2026 property
+tax bill in 2 installments:
+• $1,500 on December 28, 2026
+• $1,500 on April 11, 2027
+The amount allowed for purposes of computing the veterans and surviving spouses property tax credit for 2026 is $1,500,
+which is the amount they paid on December 28, 2026. The remaining amount paid on April 11, 2027, of $1,500 may be
+claimed on the 2027 Wisconsin income tax return if the taxpayer is still eligible for the credit.
+
+--- PDF page 29 of 46 ---
+
+29Line Instructions
+Line 35 Eligible Veterans and Surviving Spouses Property Tax Credit – continued
+Complete Worksheet 1 below if your principal dwelling is located on more than one acre of land.
+If your property contains land assessed as a type other than residential, complete Worksheet 2 below. You may have to con-
+tact your municipality to find the value of land which contains multiple classifications (agricultural, undeveloped, other, etc.).
+Note: If your property contains structures in addition to the primary dwelling, provide a copy of the assessor's report with
+the return.
+If the principal dwelling on which the taxes were paid is owned by two or more persons or entities as joint tenants or tenants
+in common, use only that part of property taxes paid that reflects the ownership percentage of the claimant.
+Exceptions
+• Married filing a joint return If property is owned by an eligible veteran and spouse as joint tenants, tenants in common, or
+as marital property, the credit is based on 100% of their combined share of property taxes paid on the principal dwelling
+(subject to the 1-acre limitation).
+• Married filing a separate return If property is owned by an eligible veteran and spouse as joint tenants, tenants in common,
+or as marital property, each spouse may claim the credit based on their respective ownership interest in the eligible
+veteran’s principal dwelling (subject to the 1-acre limitation).
+If the principal dwelling is sold during the taxable year, the property taxes for the seller and buyer shall be the amount of
+the tax prorated to each in the closing agreement pertaining to the sale. If not provided for in the closing agreement, the tax
+shall be prorated between the seller and buyer in proportion to months of ownership.
+Worksheet 1 - Property Tax Bill Shows More Than 1 Acre of Land
+1. Assessed value of land (from tax bill) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+2. Number of acres of land . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+3. Divide line 1 by line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+4. Assessed value of principal dwelling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+5. Add line 3 and line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+6. Total assessed value of all land and improvements (from tax bill) . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+7. Divide line 5 by line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7. .
+8. Net property taxes paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+9. Multiply line 8 by line 7. This is the amount of property tax allowed for the credit . . . . . . . . . . . . . . 9.
+Worksheet 2 – Property Tax Bill Contains Non-residential Land
+Part I
+1. Value of land from property tax bill, residential . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+2. Value of land from property tax bill, other . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+3. Value of land from property tax bill, undeveloped . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+4. Value of land from property tax bill, agricultural . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+5. Value of land from property tax bill, agricultural forest . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+6. Value of land from property tax bill, forest . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+7. Total value of land (add lines 1 through 6) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+1. Total value of residential land (from Part I, line 1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+2. Number of acres of residential land (not less than 1.0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+3. Divide line 1 by line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+4. Value of improvements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+5. Add lines 3 and 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+6. Total value of all land (Part 1, line 7) and improvements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+7. Divide line 5 by line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7. .
+8. Net property taxes paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+9. Multiply line 8 by line 7. This is the amount of property tax allowed for the credit . . . . . . . . . . . . . . 9.
+Part II

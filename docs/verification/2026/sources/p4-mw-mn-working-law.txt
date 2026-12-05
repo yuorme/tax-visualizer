@@ -1,0 +1,167 @@
+Title: Office of the Revisor of Statutes
+URL: https://www.revisor.mn.gov/statutes/cite/290.0671
+Fetched: 2026-12-02
+SHA-256 of the original: 01366b81adadf8943c51e3af3ba358e1f8f168c36919424817c431a549f71e6a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- 2026 Minnesota Statutes
+- VARIOUS STATE TAXES AND PROGRAMS
+- Chapter 290
+- Section 290.0671
+
+290.067 290.0672
+
+# 2026 Minnesota Statutes
+
+- Authenticate
+- PDF
+
+### Resources
+
+- Search Minnesota Statutes
+- About Minnesota Statutes
+- 2026 Statutes New, Amended or Repealed
+- 2026 Table of Chapters
+- 2026 Statutes Topics (Index)
+
+## Chapter 290
+
+- Table of Sections
+- Full Chapter Text
+- Version List
+
+## Section 290.0671
+
+- Version List
+
+## Recent History
+
+- 2023 290.0671 Amended 2023 c 64 art 1 s 36
+- 2023 Subd. 1 Amended 2023 c 25 s 156
+- 2023 Subd. 1a Amended 2023 c 1 s 16
+- 2021 Subd. 1 Amended 2021 c 14 art 1 s 10
+- 2019 Subd. 1 Amended 2019 c 6 art 2 s 17
+- 2019 Subd. 6 Amended 2019 c 6 art 2 s 18
+- 2019 Subd. 6a Repealed 2019 c 6 art 2 s 27
+- 2019 Subd. 7 Amended 2019 c 6 art 1 s 39
+- 2017 Subd. 1 Amended 2017 c 1 art 1 s 20
+- 2017 Subd. 1 Amended 2017 c 1 s 6
+- 2016 Subd. 1 Amended 2016 c 158 art 3 s 15
+- 2015 Subd. 1 Amended 2015 c 3 art 11 s 1
+- 2015 Subd. 6a Amended 2015 c 3 art 11 s 2
+- 2014 Subd. 1 Amended 2014 c 150 art 1 s 18
+- 2014 Subd. 7 Amended 2014 c 150 art 1 s 19
+- 2012 Subd. 1 Amended 2012 c 294 art 2 s 13
+- 2011 Subd. 1 Amended 2011 c 7 art 2 s 6
+- 2010 Subd. 1 Amended 2010 c 389 art 3 s 14
+- 2009 Subd. 1 Amended 2009 c 88 art 7 s 8
+- 2008 Subd. 7 Amended 2008 c 154 art 11 s 15
+- 2005 Subd. 1 Amended 2005 c 3 art 10 s 7
+- 2005 Subd. 1 Amended 2005 c 3 art 4 s 13
+- 2005 Subd. 1 Amended 2005 c 3 art 3 s 9
+- 2005 Subd. 1a Amended 2005 c 151 art 6 s 16
+- 2003 Subd. 1 Amended 2003 c 21 art 1 s 8
+- 2003 Subd. 1 Amended 2003 c 127 art 3 s 11
+- 2003 Subd. 3 Repealed 2003 c 127 art 3 s 24
+- 2001 Subd. 1 Amended 2001 c 5 art 10 s 7
+- 2001 Subd. 1 Amended 2001 c 5 art 7 s 38
+- 2001 Subd. 1a Amended 2001 c 5 art 10 s 8
+- 2001 Subd. 7 Amended 2001 c 5 art 7 s 39
+- 2000 Subd. 1 Amended 2000 c 490 art 4 s 17
+- 2000 Subd. 6 Amended 2000 c 490 art 4 s 18
+- 2000 Subd. 6a New 2000 c 490 art 4 s 19
+- 1999 Subd. 1 Amended 1999 c 243 art 2 s 12
+- 1998 Subd. 1 Amended 1998 c 389 art 6 s 7
+- 1998 Subd. 1a New 1998 c 389 art 6 s 8
+- 1998 Subd. 7 New 1998 c 389 art 6 s 9
+- 1997 Subd. 1 Amended 1997 c 4 art 13 s 2
+
+# 290.0671 MINNESOTA WORKING FAMILY CREDIT.
+
+§
+
+## Subdivision 1.Credit allowed.
+
+(a) An individual who is a resident of Minnesota is allowed a credit against the tax imposed by this chapter equal to a percentage of earned income. To receive a credit, a taxpayer must be eligible for a credit under section 32 of the Internal Revenue Code, except that:
+
+(1) a taxpayer with no qualifying children who has attained the age of 19, but not attained age 65 before the close of the taxable year and is otherwise eligible for a credit under section 32 of the Internal Revenue Code may also receive a credit;
+
+(2) a taxpayer who is otherwise eligible for a credit under section 32 of the Internal Revenue Code remains eligible for the credit even if the taxpayer's earned income or adjusted gross income exceeds the income limitation under section 32 of the Internal Revenue Code; and
+
+(3) section 32(m) of the Internal Revenue Code does not apply.
+
+(b) A taxpayer's working family credit equals four percent of the first $8,750 of earned income.
+
+(c) The credit under this section is increased by:
+
+(1) $925 for a taxpayer with one qualifying older child;
+
+(2) $2,100 for a taxpayer with two qualifying older children; or
+
+(3) $2,500 for a taxpayer with three or more qualifying older children.
+
+(d) The credit under this section is phased out jointly with the credit under section 290.0661, subdivision 4. For a taxpayer with one or more qualifying older children who did not qualify for the credit under section 290.0661, the phaseout rate equals nine percent.
+
+(e) For a person who was a resident for the entire tax year and has earned income not subject to tax under this chapter, the credit must be allocated based on the ratio of federal adjusted gross income reduced by the earned income not subject to tax under this chapter over federal adjusted gross income. For purposes of this paragraph, the following clauses are not considered "earned income not subject to tax under this chapter":
+
+(1) the subtractions for military pay under section 290.0132, subdivisions 11 and 12;
+
+(2) the exclusion of combat pay under section 112 of the Internal Revenue Code; and
+
+(3) income derived from an Indian reservation by an enrolled member of the reservation while living on the reservation.
+
+§
+
+## Subd. 1a.Definitions.
+
+For purposes of this section, "qualifying older child" means a qualifying child, as defined in section 32(c) of the Internal Revenue Code, that attained at least the age of 18 in the taxable year. For the purposes of determining a qualifying older child, section 32(m) of the Internal Revenue Code does not apply.
+
+§
+
+## Subd. 2.Credit name.
+
+The credit allowed by this section shall be known as the "Minnesota working family credit."
+
+§
+
+## Subd. 3.
+
+MS 2002 [Repealed, 2003 c 127 art 3 s 24]
+
+§
+
+## Subd. 4.Credit refundable.
+
+If the amount of credit which the claimant is eligible to receive under this section exceeds the claimant's tax liability under this chapter, the commissioner shall refund the excess to the claimant.
+
+§
+
+## Subd. 5.
+
+MS 2022 [Repealed by amendment, 2023 c 64 art 1 s 36]
+
+§
+
+## Subd. 6.Appropriation.
+
+An amount sufficient to pay the refunds required by this section is appropriated to the commissioner from the general fund.
+
+§
+
+## Subd. 6a.
+
+MS 2018 [Repealed, 1Sp2019 c 6 art 2 s 27]
+
+§
+
+## Subd. 7.Inflation adjustment.
+
+The commissioner shall annually adjust the earned income amounts used to calculate the credit and the qualifying older child amounts in subdivision 1 as provided in section 270C.22. The statutory year is taxable year 2023.
+
+## History:
+
+1991 c 291 art 6 s 27; 1992 c 511 art 6 s 19; art 7 s 14; 1993 c 375 art 8 s 9,14; 1994 c 587 art 1 s 24; 1Sp1997 c 4 art 13 s 2; 1998 c 389 art 6 s 7-9; 1999 c 243 art 2 s 12; 2000 c 490 art 4 s 17-19; 1Sp2001 c 5 art 7 s 38,39; art 10 s 7,8; 2003 c 127 art 3 s 11; 1Sp2003 c 21 art 1 s 8; 2005 c 151 art 6 s 16; 1Sp2005 c 3 art 3 s 9; art 4 s 13; art 10 s 7; 2008 c 154 art 11 s 15; 2009 c 88 art 7 s 8; 2010 c 389 art 3 s 14; 1Sp2011 c 7 art 2 s 6; 2012 c 294 art 2 s 13; 2014 c 150 art 1 s 18,19; 1Sp2015 c 3 art 11 s 1,2; 2016 c 158 art 3 s 15; 2017 c 1 s 6; 1Sp2017 c 1 art 1 s 20; 1Sp2019 c 6 art 1 s 39; art 2 s 17,18; 1Sp2021 c 14 art 1 s 10; 2023 c 1 s 16; 2023 c 25 s 156; 2023 c 64 art 1 s 36
+
+Official Publication of the State of Minnesota
+Revisor of Statutes
