@@ -94,10 +94,11 @@ compared numerically (6.10 > 6.9). Record the exact ID used.
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
 reviews. Sol and Astra are distinct models. Consider Opus `high` only below both Claude usage cutoffs (95% five-hour,
 90% seven-day). From the remaining models, choose Opus `high` first, then Sol `max`, then Astra `high`. Wait if none
-qualifies. Once per milestone, pair Opus and Sol on a Complex head that neither authored while usage permits both.
-Reserve Opus for reviews and outage fallbacks. Effort defaults to `high` and is capped there except where listed above.
-Use `medium` only for Markdown or mechanical work. Pick the higher class if unsure.
-Retros report class, model and effort per issue.
+qualifies. Every review is adversarial. A Complex task gets two reviewers, a Claude and a Codex slot, each picked by
+this order excluding the branch's authors; each slot falls back only within its own family or waits, and a paused
+usage limit makes that slot wait; merge needs both. Other classes get one. Reserve Opus for reviews and outage
+fallbacks. Effort defaults to `high` and is capped there except where listed above. Use `medium` only for Markdown or
+mechanical work. Pick the higher class if unsure. Retros report class, model and effort per issue.
 
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
@@ -105,17 +106,16 @@ needed. If a limit resets within a few hours and nothing is waiting on the work,
 after selecting an eligible model by class or usage. Stay on the same agent where possible and record the fallback:
 - Standard work, including Standard reviews, moves up to Strong;
 - coding may step down from Strong to Standard;
-- if the selected Strong reviewer is out, use another eligible Strong reviewer or wait. Selecting Sol at the Claude
-  usage cutoff is the normal assignment.
+- if the selected Strong reviewer is out, use another eligible Strong reviewer or wait (Sol at the Claude cutoff is
+  the normal assignment).
 
 ## Running agents
 The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents
 on the same file at once, counting every session's open pull requests (`gh pr list`). `tests/golden/*.json` count as one
 file across provinces, so only one open pull request changes existing goldens. Exception: new fields or program entries
 in `src/data/schema.ts` need no exclusive ownership (editing existing ones does). Each agent, whatever the tool, works
-in its own git worktree under `.claude/worktrees/` (ignored by git), branched from `origin/main`, never in the main
-checkout another session may be using. Every branch gets a reviewer pass before it merges; give the reviewer the pull
-request number from the agent's report.
+in its own git worktree under `.claude/worktrees/`, branched from `origin/main`, never in the main checkout another
+session may be using. Every branch gets a reviewer pass before it merges; give it the PR number from the coder's report.
 
 See [Running agents](docs/agents/orchestrator.md#running-agents) for worktrees, stacked branches, and data splits.
 
