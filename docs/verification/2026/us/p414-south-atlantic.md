@@ -515,7 +515,8 @@ allocated, or implement the documented allocation rules given the required input
 `e5c15f62c23d13b2a32b29edd7386f59c5392011`. The [manifest][dc-imports] pins the column, six packet files and
 18 extracts. The 24 unchanged files match the collector byte for byte. The column uses the engine's
 `verified-zero` federal tax subtraction, cites the noncustodial EITC statute, describes Schedule H's
-eligibility and subsidy calculation, marks the combined sales rate estimated, and cites OTR for the fuel rates.
+eligibility and subsidy calculation, marks the combined sales rate estimated, cites OTR for the fuel rates, and
+states the employer and employee PFL amounts supported by the cache.
 The separate credit and payroll supplements add parameters absent from the collector column. The regional
 source file adds the 18 collector records and three supplemental extracts. Shared regional sources already
 resolve through the existing registry.
@@ -536,20 +537,25 @@ resolve through the existing registry.
   Multiplying the 2025 threshold of $23,288 by their ratio gives $23,839.3705, floored to whole dollars as a
   projection. Section 47-1806.04(g) requires a resident parent age 18–30 with a minor child living elsewhere,
   a support order in force for at least half the year, and payment of all current support through a government
-  collection unit. Claimants must be ineligible for the ordinary DC childless and federal EITCs. The 2025
-  Schedule N checks 183 days and uses the federal table with the noncustodial child count. The final 2026
-  Schedule N multiplier is pending. [Credit law][dc-eitc] · [D-40 worksheet][dc-d40] · [CPI][dc-cpi]
+  collection unit. Claimants must be ineligible for the ordinary DC childless and federal EITCs. The font-garbled
+  2025 Schedule N cache cannot verify the printed day count or multiplier. The probe uses an estimated 183 days,
+  rounding up half of 365 days under §47-1806.04(g). Its estimated 85% multiplier comes from that subsection's
+  reference to the 2026 credit in subsection (f). The final 2026 Schedule N is pending.
+  [Credit law][dc-eitc] · [D-40 worksheet][dc-d40] · [CPI][dc-cpi]
   · [Schedule N][dc-schedule-n] · [Federal 2026 parameters][irs-2026]
 - **Child credits.** Keep Child Care Affordable refunds eligible payments up to $1,225 per child. DC taxable
   income can be at most $184,300 for single, head and joint or $92,100 for separate returns. A $1 increase over
   the applicable ceiling ends eligibility. The child is under four on September 30. August 31 ends qualifying
   services for a child who meets the pre-K enrollment age. Other eligible children can use later services.
-  Law 26-55 repealed the general credit, originally $420 per child under six, up to three children, with a
-  $20 reduction per $1,000 or part above the threshold. Temporary Law 26-89 attempted a $1,000 credit
+  The live DC Code page for §47-1806.17 still displays the $420 credit for up to three children under six and its
+  $20 reduction per $1,000 or part above the threshold. The page has no repeal marker. Law 26-55 (Act 26-148,
+  effective December 6, 2025) repealed the section, with the repeal applicable as of October 1, 2024. Temporary
+  Law 26-89 attempted to restore a $1,000 credit
   per child under 18, down $50 for every $1,000 or part above $55,000 single/head, $70,000 joint/combined, or
-  $35,000 separate. Its sunset and Public Law 119-78's disapproval support the estimated $0 full-year return
-  amount pending the final D-40. The historical phase-out stays in the deferred supplement.
-  [Child care law][dc-care-dates] · [OTR notice][dc-notice] · [Original credit][dc-child-credit]
+  $35,000 separate. Public Law 119-78 disapproved the temporary restoration. The full-year default remains an
+  estimated $0 pending the final D-40. The historical phase-out stays in the deferred supplement.
+  [Child care law][dc-care-dates] · [OTR notice][dc-notice] · [Live DC Code][dc-child-credit-live]
+  · [Cached original credit][dc-child-credit]
   · [Repeal][dc-repeal] · [Temporary law][dc-temporary]
   · [Disapproval][dc-disapproval]
 - **Schedule H.** Subtract 3%, 4% or 5% of the entire federal AGI for the bands beginning at $0, $25,000 and
@@ -560,7 +566,7 @@ resolve through the existing registry.
   · [2025 Schedule H][dc-h-form] · [OTR limits][dc-notice]
 - **Sales, payroll and gasoline.** The general sales rate is 6% throughout 2026. The January combined default
   adds a population-weighted local component of 0% and remains estimated. DC has no separate local income tax.
-  DOES lists a 0.75% employer PFL charge for all four quarters. §32-541.03 prohibits passing it to employees.
+  DOES lists a 0.75% employer PFL contribution for all four 2026 quarters. The employee contribution is $0.
   OTR confirms 35.7¢ per gallon through September, including a 12.2¢ indexed surcharge above the 10.3¢ statutory
   base. From October the published 23.5¢ excise plus 12.4¢ surcharge gives the derived 35.9¢ rate. The day-weighted
   calendar-year rate is 35.75041096¢ and gasoline is excluded from the general-sales line. The government fuel page
@@ -611,24 +617,36 @@ drives zero miles. Premiums of $1,000 and $4,000 remain household health costs i
   the lower federal row. Legacy wages of $82,749.49/$82,749.50 with a $3,000 bill round to DC taxable
   $61,749/$61,750. The preliminary payment moves from $3,646 to $3,650 before federal SALT is computed.
   [D-40 rounding and Calculation F][dc-d40] · [Published table][dc-table]
-- Eight isolated mutations are rejected by their targeted assertion: standard deduction, 8.5% bracket, the
-  SALT table cell, child EITC share, childless phase-out start, the inactive child credit's annual default,
-  Schedule H income limit and the 20% rent factor. Two audit mutations give a changed packet a production
-  hash, first alone and then with a review description. Both fail. [Batch 3 tests][dc-tests] · [Goldens][dc-golden]
+- **Single itemizer.** On $220,000 wages with $5,000 mortgage interest and no real property tax, Calculation F
+  removes federal SALT and leaves $5,000 before the limitation. The reduction is 5% × ($220,000 − $200,000) =
+  $1,000. DC deducts $4,000 and taxes $216,000 at $3,500 + 8.5% × ($216,000 − $60,000) = **$16,760**. Changing
+  the rate to 4% gives an $800 reduction. Changing the threshold to $210,000 gives a $500 reduction.
+  [D-40 Calculations F and I][dc-d40]
+- **Separate DC filers on one return.** A federal joint couple earns $135,000 and $70,000 and pays $35,000 in
+  mortgage interest. Calculation F uses combined $205,000 AGI and the $100,000 separate-filer threshold. The
+  reduction is 5% × ($205,000 − $100,000) = $5,250. Calculation J allocates the remaining **$29,750**. Total DC
+  taxable income across both spouses is $175,250. Even with the entire deduction, the higher earner has at
+  least $135,000 − $29,750 = $105,250 taxable. Moving the threshold to $150,000 cuts the reduction to $2,750.
+  [D-40 Calculation F][dc-d40] · [Schedule S Calculation J][dc-schedule-s]
+- **Childless filer at age 64.** Age 64 qualifies under the carried worksheet's under-65 rule. On $15,000
+  wages, 7.65% × $15,000 = $1,147.50 before the $664 maximum. Income is below the projected $23,839 phase-out,
+  so the return refunds **$664**. Changing the exclusive age ceiling to 64 makes the credit $0.
+  [D-40 childless worksheet][dc-d40] · [Credit law][dc-eitc] · [Federal 2026 parameters][irs-2026]
+- Twelve isolated mutations fail their targeted assertions, including both single Calculation F inputs,
+  the separate-filer threshold and the childless age ceiling. Two audit mutations give a changed packet a
+  production hash, first alone and then with a review description. Both fail. [Batch 3 tests][dc-tests]
+  · [Goldens][dc-golden]
 
 ### Batch 3 known engine gaps
 
-| Case | Current result | Filed-return calculation or projection |
-| --- | --- | --- |
-| Schedule N, age 24, $15,000, one minor child living apart, 183-day order and all support paid | $0 DC EITC | Projected $3,763 using $4,427 × 85% under the §47-1806.04(f) cross-reference. Confirm the final multiplier. |
-| Childless filer, calendar age 24, $15,000 and January 1, 2002 birth date | $0 DC EITC when entered as 24 | Projected $664 at tax age 25 under the carried D-40 worksheet. The age-only household cannot infer that birthday. |
-| Keep Child Care Affordable, $184,300 DC taxable income, one eligible child and $2,000 eligible care | $0 | $1,225. At $184,301 the entitlement is $0. The household cannot enter the provider, subsidy and paid-care facts. |
-| Senior Schedule H, age 70, $80,000 AGI and $4,000 bill | Inputs end at age 64, where credit is $0 | $1,475. The senior contribution is $2,400, leaving $1,600 before the cap. |
-| Schedule H with 11 months at $1,500, $50,000 AGI | Coverage gap at qualifying rent months | $1,475 if full-year DC residency is established and this is the last lease in a year with more than one DC home. |
-| Schedule H, $1,500 monthly private rent, $50,000 AGI and $800 known rental supplement | Coverage gap at housing subsidy status | $675. Subtract $800 from the capped $1,475. A tax-exempt home would yield $0. |
-
-[EITC law][dc-eitc] · [D-40 childless worksheet][dc-d40] · [Schedule N][dc-schedule-n] · [Child care law][dc-care-dates]
-· [Schedule H statute][dc-h-law] · [Schedule H instructions][dc-h-form] · [Published 2026 limits][dc-notice]
+| Case | Current result | Filed-return calculation or projection | Evidence and issue |
+| --- | --- | --- | --- |
+| Schedule N, age 24, $15,000, one minor child living apart, order for half the year and all support paid | $0 DC EITC. Custody, court-order and payment inputs are absent. | Projected $3,763 using $4,427 × 85% under the §47-1806.04(f) cross-reference. Confirm the final multiplier. | [EITC law][dc-eitc] · [#622][dc-engine-gaps] |
+| Childless filer, calendar age 24, $15,000 and January 1, 2002 birth date | $0 DC EITC when entered as 24. The age-only household cannot infer that birthday. | Projected $664 at tax age 25 under the carried worksheet. | [D-40 childless worksheet][dc-d40] · [#622][dc-engine-gaps] |
+| Keep Child Care Affordable, $184,300 DC taxable income, one eligible child and $2,000 eligible care | $0. The household cannot enter the provider, subsidy and paid-care facts. | $1,225. At $184,301 the entitlement is $0. | [Child care law][dc-care-dates] · [OTR limits][dc-notice] · [#622][dc-engine-gaps] |
+| Senior Schedule H, age 70, $80,000 AGI and $4,000 bill | Inputs end at age 64, where credit is $0. | $1,475. The senior contribution is $2,400, leaving $1,600 before the cap. | [Schedule H statute][dc-h-law] · [OTR limits][dc-notice] · [#622][dc-engine-gaps] |
+| Schedule H with 11 months at $1,500, $50,000 AGI | Coverage gap at qualifying rent months. The household cannot enter earlier leases. | $1,475 if full-year DC residency is established and this is the last lease in a year with more than one DC home. | [Schedule H instructions][dc-h-form] · [#622][dc-engine-gaps] |
+| Schedule H, $1,500 monthly private rent, $50,000 AGI and $800 known rental supplement | Coverage gap at housing subsidy status. The household has no field for the supplement amount. | $675. Subtract $800 from the capped $1,475. A tax-exempt home would yield $0. | [Schedule H statute][dc-h-law] · [#622][dc-engine-gaps] |
 
 Other inventory-only routes include the District dependent-care credit (32% of the federal credit before its
 liability limit, for example $320 on $1,000 with sufficient DC tax) and the alternative fuel infrastructure credit
@@ -655,6 +673,7 @@ child-credit default when OTR issues the final 2026 return and schedules.
 [dc-care-dates]: ../sources/p4-sa-fix-dc-care-dates.txt
 [dc-care]: ../sources/p4-sa-fix-dc-care.txt
 [dc-child-credit]: ../sources/p4-sa-dc-child-credit.txt
+[dc-child-credit-live]: https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.17
 [dc-repeal]: ../sources/p4-sa-fix-dc-repeal.txt
 [dc-temporary]: ../sources/p4-sa-fix-dc-temporary.txt
 [dc-disapproval]: ../sources/p4-sa-dc-disapproval.txt
@@ -664,3 +683,4 @@ child-credit default when OTR issues the final 2026 return and schedules.
 [dc-does]: ../sources/p4-sa-dc-payroll.txt
 [dc-leave]: ../sources/p4-sa-dc-leave-law.txt
 [dc-fuel]: ../sources/p414-dc-motor-fuel.txt
+[dc-engine-gaps]: https://github.com/yuorme/tax-visualizer/issues/622

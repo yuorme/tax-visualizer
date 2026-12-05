@@ -48647,8 +48647,7 @@ employeePayroll:
           value: 0
           unit: USD/year
           evidence: *a2015
-        explanation: DC law requires employer to pay the entire PFL contribution and prohibits deduction from employee
-          wages; verified employee zero.
+        explanation: DOES lists a 0.75% employer PFL contribution for all four 2026 quarters. Employee contribution is $0.
 housingCredits:
   status: available
   programs:

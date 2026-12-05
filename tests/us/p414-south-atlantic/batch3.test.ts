@@ -274,6 +274,55 @@ function assertSalt(data = dcYear) {
   }
 }
 
+function assertSingleItemizedPhaseout(data = dcYear) {
+  const result = dc(owner(220000, 0, { entries: { annualMortgageInterest: 5000 } }), data);
+  const [base] = result.income.stateReturn.bases;
+  assert.equal(base.election, "itemized");
+  assert.equal(base.returnLines.itemizedBeforeLimitation, 5000);
+  assert.equal(base.returnLines.itemizedReduction, 1000, "Single Calculation F reduction");
+  assert.equal(base.deduction, 4000);
+  assert.equal(base.taxableIncome, 216000);
+  assert.equal(result.tax("state-income"), 16760);
+}
+
+test(`${label} Calculation F partially phases out the single itemized deduction`, () => assertSingleItemizedPhaseout());
+
+function assertSeparateItemizedPhaseout(data = dcYear) {
+  const result = dc(
+    household(home, {
+      status: "married-filing-jointly",
+      wages: [135000, 70000],
+      tenure: "owner",
+      entries: { annualMortgageInterest: 35000 },
+      overrides: { annualPropertyBill: 0 },
+    }),
+    data,
+  );
+  const { filing, bases } = result.income.stateReturn;
+  assert.equal(filing, "separate-on-one-return");
+  assert.deepEqual(
+    bases.map(base => base.filingStatus),
+    ["married-filing-separately", "married-filing-separately"],
+  );
+  for (const base of bases) {
+    assert.equal(base.election, "itemized");
+    assert.equal(base.returnLines.itemizedBeforeLimitation, 35000);
+    assert.equal(base.returnLines.itemizedReduction, 5250, "Separate Calculation F reduction");
+  }
+  assert.equal(
+    bases.reduce((total, base) => total + base.deduction, 0),
+    29750,
+  );
+  assert.equal(
+    bases.reduce((total, base) => total + base.taxableIncome, 0),
+    175250,
+  );
+  assert.ok(bases[0].taxableIncome > 100000);
+}
+
+test(`${label} Calculation J applies the separate itemized threshold to combined AGI`, () =>
+  assertSeparateItemizedPhaseout());
+
 test(`${label} rounded DC table payment precedes the federal tax-table row edge`, () => assertSalt());
 
 test(`${label} legacy cents round on D-40 before looking up the table`, () => {
@@ -309,11 +358,14 @@ test(`${label} with-child EITC uses 85%, including federal phase-out rows`, () =
   }
 });
 
-function assertChildlessEitc(wages: number, expected: number, data = dcYear) {
-  const result = dc(owner(wages), data);
+function assertChildlessEitc(wages: number, expected: number, data = dcYear, adultAge = 40) {
+  const result = dc(parseScenario(age(owner(wages), adultAge)), data);
   assert.equal(result.credit(childlessEitcId), expected, "DC refundable childless EITC");
   assert.equal(result.tax("state-income"), (result.line(scheduleId) ?? 0) - expected);
 }
+
+test(`${label} a childless filer aged 64 still receives $664 at $15,000`, () =>
+  assertChildlessEitc(15000, 664, dcYear, 64));
 
 test(`${label} estimated childless EITC phase-in, plateau, phase-out and last refundable dollar`, () => {
   const rule = params(column.incomeTax.credits, childlessEitcId);
@@ -440,6 +492,8 @@ test(`${label} repealed and disapproved child credits stay inactive at the tempo
 });
 
 test(`${label} Keep Child Care Affordable has an inclusive taxable-income limit and lacks paid-care inputs`, () => {
+  // https://github.com/yuorme/tax-visualizer/issues/622 — §47-1806.15 requires paid care and provider
+  // and subsidy facts that the household cannot enter. See dc-care-dates in the batch-3 note.
   const rule = params(column.incomeTax.credits, careId);
   const expected = reference.keepingChildCareAffordable;
   assert.equal(pilotAmount(rule["keeping-care-maximum"]), expected.perChild);
@@ -469,6 +523,8 @@ function age(input: UsScenario, adultAge: number) {
 }
 
 test(`${label} childless EITC age boundary needs the January 1 birthday`, () => {
+  // https://github.com/yuorme/tax-visualizer/issues/622 — the carried D-40 worksheet (dc-d40 in the note)
+  // includes the following January 1. The household stores an age without a birth date.
   const expected = golden.gaps.childlessEitcJanuaryBirthday;
   const input = owner(15000);
   assert.equal(dc(parseScenario(age(input, 24))).credit(childlessEitcId), expected.engineCreditAtCalendarAge24);
@@ -477,17 +533,20 @@ test(`${label} childless EITC age boundary needs the January 1 birthday`, () => 
 });
 
 test(`${label} Schedule N age, court-order duration and payment tests remain outside the household inputs`, () => {
+  // https://github.com/yuorme/tax-visualizer/issues/622 — §47-1806.04(g) requires custody, order and payment
+  // facts outside the household contract. The 183 days and 85% multiplier are projections from that statute.
   const rule = params(column.incomeTax.credits, noncustodialId);
   const expected = reference.eitc.noncustodial;
   const min = pilotAmount(rule["minimum-age"]);
   const max = pilotAmount(rule["maximum-age"]);
-  const days = Math.ceil(365 * pilotAmount(rule["court-order-minimum-year-share"]));
+  const days = pilotAmount(rule["projected-minimum-order-days"]);
   const paid = pilotAmount(rule["minimum-current-support-percent-paid"]);
   assert.deepEqual(
     [min, max, days, paid],
     [expected.minimumAge, expected.maximumAge, 183, expected.currentSupportPaidPercent],
   );
   assert.equal(pilotAmount(rule["court-order-minimum-year-share"]), expected.minimumOrderYearShare);
+  assert.equal(days, Math.ceil(365 * expected.minimumOrderYearShare));
   assert.equal(rule["government-collection-required"], true);
   assert.equal(rule["modelled-at-launch"], false);
   for (const [adultAge, orderDays, percentPaid, eligible] of [
@@ -504,12 +563,19 @@ test(`${label} Schedule N age, court-order duration and payment tests remain out
   assert.equal(result.income.federal.earnedIncomeCredit, 0);
   assert.equal(result.credit(childlessEitcId), 0);
   assert.equal(result.credit(noncustodialId), golden.gaps.noncustodialParent.engineCredit);
-  assert.equal(Math.round(4427 * 0.85), golden.gaps.noncustodialParent.projectedReturnCredit);
+  assert.equal(
+    Math.round(4427 * (pilotAmount(rule["projected-federal-credit-percent"]) / 100)),
+    golden.gaps.noncustodialParent.projectedReturnCredit,
+  );
 });
 
 test(`${label} Schedule H gaps preserve partial tenancy, subsidy and senior eligibility limits`, () => {
   for (const [input, gap] of [
+    // https://github.com/yuorme/tax-visualizer/issues/622 — Schedule H allows annualizing the last DC lease.
+    // The household cannot supply prior leases to establish full-year eligibility.
     [renter(50000, 1500, 11), golden.gaps.partialRentYear],
+    // https://github.com/yuorme/tax-visualizer/issues/622 — §47-1806.06 deducts the known rental supplement.
+    // The household stores subsidy status without the amount.
     [renter(50000, 1500, 12, "subsidized"), golden.gaps.subsidizedRent],
   ] as const)
     assert.deepEqual(
@@ -521,6 +587,8 @@ test(`${label} Schedule H gaps preserve partial tenancy, subsidy and senior elig
     golden.gaps.partialRentYear.creditIfAnnualized - 800,
     golden.gaps.subsidizedRent.creditWithKnownSupplement,
   );
+  // https://github.com/yuorme/tax-visualizer/issues/622 — §47-1806.06 and OTR provide an age-70 route.
+  // The household rejects adult ages over 64.
   const senior = owner(80000, 4000);
   assert.throws(() => parseScenario(age(senior, 70)), /<=64/);
   assertScheduleH(parseScenario(age(senior, 64)), golden.gaps.seniorScheduleH.engineCreditAtAge64);
@@ -543,6 +611,26 @@ test(`${label} isolated parameter mutations fail their targeted production asser
     setAmount(pilotFields(params(j.incomeTax.base, "dc-resident-base-2026")["standard-deduction"]).single, 15001),
   );
   assert.throws(() => assertSchedule(40000, 2202, deduction), /D-40 line 19/);
+  const itemizedRate = mutated(j =>
+    setAmount(params(j.incomeTax.base, "dc-resident-base-2026")["itemized-phaseout-rate"], 4),
+  );
+  assert.throws(() => assertSingleItemizedPhaseout(itemizedRate), /Single Calculation F reduction/);
+  const singleItemizedThreshold = mutated(j =>
+    setAmount(
+      pilotFields(params(j.incomeTax.base, "dc-resident-base-2026")["itemized-phaseout-threshold"]).single,
+      210000,
+    ),
+  );
+  assert.throws(() => assertSingleItemizedPhaseout(singleItemizedThreshold), /Single Calculation F reduction/);
+  const separateItemizedThreshold = mutated(j =>
+    setAmount(
+      pilotFields(params(j.incomeTax.base, "dc-resident-base-2026")["itemized-phaseout-threshold"])[
+        "married-filing-separately"
+      ],
+      150000,
+    ),
+  );
+  assert.throws(() => assertSeparateItemizedPhaseout(separateItemizedThreshold), /Separate Calculation F reduction/);
   const bracket = mutated(j => setAmount(rows(params(j.incomeTax.schedule, scheduleId).brackets)[3].rate, 8.6));
   assert.throws(() => assertSchedule(100001, 6900, bracket), /D-40 line 20/);
   const table = mutated(j =>
@@ -553,6 +641,8 @@ test(`${label} isolated parameter mutations fail their targeted production asser
   assert.throws(() => assertChildEitc(23899, 4427, 3763, creditShare), /DC refundable child EITC/);
   const childlessStart = mutated(j => setAmount(params(j.incomeTax.credits, childlessEitcId)["phaseout-start"], 23840));
   assert.throws(() => assertChildlessEitc(23845, 663, childlessStart), /DC refundable childless EITC/);
+  const childlessAge = mutated(j => setAmount(params(j.incomeTax.credits, childlessEitcId)["age-under"], 64));
+  assert.throws(() => assertChildlessEitc(15000, 664, childlessAge, 64), /DC refundable childless EITC/);
   const childCredit = mutated(j => setAmount(params(j.incomeTax.credits, childCreditId)["annual-default"], 1000));
   assert.throws(() => assertInactiveChildCredit(55001, childCredit), /DC full-year child credit default/);
   const housingLimit = mutated(j => setAmount(params(j.housingCredits, housingId)["non-senior-income-cap"], 67599));

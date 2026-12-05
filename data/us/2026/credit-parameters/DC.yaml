@@ -1,14 +1,35 @@
 dc-noncustodial-parent-eitc:
-  # DC Code §47-1806.04(g). The 2025 Schedule N checklist uses 183 days in a 365-day year.
+  # DC Code §47-1806.04(g) requires an order in force for at least half the taxable year.
   court-order-minimum-year-share:
     status: available
     value: 0.5
     unit: fraction
     evidence: &noncustodial
-      sources: [p4-sa-dc-credit-law, p414-dc-schedule-n]
+      sources: [p4-sa-dc-credit-law]
       vintage: "2026"
       basis: published
       estimated: false
+  projected-minimum-order-days:
+    status: available
+    value: 183
+    unit: days
+    evidence:
+      sources: [p4-sa-dc-credit-law]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Half of 365 days is 182.5, rounded up for the probe. The cached 2025 Schedule N is font-garbled.
+  projected-federal-credit-percent:
+    status: available
+    value: 85
+    unit: percent
+    evidence:
+      sources: [p4-sa-dc-credit-law]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Apply the 2026 with-child rate under the §47-1806.04(g) cross-reference to subsection (f).
+        The cached 2025 Schedule N multiplier is unreadable and the 2026 form is pending.
   minimum-current-support-percent-paid:
     status: available
     value: 100
