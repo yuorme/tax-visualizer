@@ -202,6 +202,42 @@ async function exercise(page) {
   await page.waitForFunction(() => !document.querySelector("#us-topic-cityEffectivePercentOfGross"));
   assert.equal(await field("countyEffectivePercentOfGross").count(), 0);
 
+  await page.selectOption("#us-home", "US-PA");
+  await settled();
+  assert.equal(await field("paCityIncomeTaxPercentOfGross").count(), 0);
+  await fill("cityEffectivePercentOfGross", 1.052);
+  await fill("paCityIncomeTaxPercentOfGross", 1);
+  assert.equal((await share()).homeOverrides.paCityIncomeTaxPercentOfGross, 1);
+  await clear("city effective % of gross wages");
+  assert.equal(await field("paCityIncomeTaxPercentOfGross").count(), 0);
+  assert.equal(draft().homeOverrides, undefined);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "Default");
+
+  const bristolOwner = {
+    ...owner,
+    home: "US-PA",
+    household: { ...owner.household, annualTaxableSpending: 0, annualMortgageInterest: 36810 },
+    homeOverrides: {
+      home: "US-PA",
+      year: 2026,
+      annualPropertyBill: 5000,
+      cityEffectivePercentOfGross: 0.052,
+      paCityIncomeTaxPercentOfGross: 0,
+    },
+  };
+  await open(link(bristolOwner));
+  await level("Advanced");
+  assert.equal(await total(), "$22,671");
+  const bristolCityRate = field("cityEffectivePercentOfGross");
+  await bristolCityRate.press("ControlOrMeta+a");
+  await bristolCityRate.pressSequentially("0.052");
+  await settled();
+  assert.equal(await total(), "$22,671");
+  assert.match(await page.locator('#us-estimate [data-line="city-income"]').textContent(), /^\$52 at /);
+  const bristolOverrides = draft().homeOverrides;
+  assert.equal(bristolOverrides.cityEffectivePercentOfGross, 0.052);
+  assert.equal(bristolOverrides.paCityIncomeTaxPercentOfGross, 0);
+
   await open(link(family));
   await away("US-CA");
   await level("Advanced");

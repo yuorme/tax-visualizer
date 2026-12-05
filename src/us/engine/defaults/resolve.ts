@@ -261,6 +261,9 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     combinedSalesPercent: resolveInput(data.sales.combinedRate, overrides?.combinedSalesPercent),
     countyEffectivePercentOfGross: component("countyEffectivePercentOfGross"),
     cityEffectivePercentOfGross: component("cityEffectivePercentOfGross"),
+    ...(overrides?.paCityIncomeTaxPercentOfGross !== undefined && {
+      paCityIncomeTaxPercentOfGross: overrides.paCityIncomeTaxPercentOfGross,
+    }),
     annualOwnerTax:
       quantities.tenure === "renter"
         ? assumptionInput(

@@ -1,0 +1,11 @@
+Title: Pennsbury Township Code §146-14: resident versus nonresident EIT
+URL: https://ecode360.com/13082912
+Fetched: 2026-12-02
+Extraction: Paraphrased official-code clauses retrieved through the web search index. Direct fetch-source returned HTTP 403. Rates are also retained verbatim in the separately cached DCED register; this extract establishes which taxpayer each schedule covers.
+================================================================================
+
+Section 146-14(A) imposes 0.312% on individual township residents' earned income and net profits.
+Section 146-14(B) imposes 1% on income from township work or business earned by individuals who are not township residents.
+Section 146-14(D) states that the combined municipal and school rate applicable to township residents is 0.312%.
+
+For the collection's same-residence/work resident benchmark, $75,000 × 0.312% = $234 EIT. The separately published $52 LST gives $286. The 1% nonresident schedule remains available in schedules.json; it is not an additional resident levy.

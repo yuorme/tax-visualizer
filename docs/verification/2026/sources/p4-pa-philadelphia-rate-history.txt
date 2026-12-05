@@ -1,0 +1,488 @@
+Title: City of Philadelphia
+URL: https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history/
+Fetched: 2026-12-02
+SHA-256 of the original: 2cb3028c68faecdcadb91df024b2c7bbe2a5b8db28898ddaf04205dbad7e826b
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to main content
+
+# City of Philadelphia
+
+- An official website of the City of Philadelphia government
+- Here's how you know
+- An official website
+
+- English
+- Español
+- 中文
+
+- English
+- Español
+- 中文
+- عربي
+- Ayisyen
+- Français
+- Kiswahili
+- Português
+- Pyccкий
+- Tiếng Việt
+
+- Feedback and support
+
+https://
+The https:// in the address bar means your information is encrypted and can not be accessed by anyone else
+.gov
+Only government entities in the U.S. can end in .gov
+[image: City of Philadelphia logo] Mayor Cherelle L. Parker
+
+### Translate
+
+It looks like your device language is set to . Would you like to translate this page?
+
+# Department of Revenue
+
+- Home
+- Department of Revenue
+- Forms and documents
+- Regulations and rulings
+- Tax Rate History
+
+## Tax Rate History
+
+A summary schedule of City of Philadelphia tax rates since 1952.
+
+### City and School District of Philadelphia (Revised June 11, 2026)
+
+### Amusement Tax
+
+Years | Rates
+July 1, 1989 and subsequent years | 5.00% of admission charges
+July 1, 1988 | 7.33% of admission charges
+1957 – June 30, 1988 | 5.00% of admission charges
+1952 – 1956 | 10.00% of admission charges
+
+More +
+
+### Bowling Alley Tax
+
+Years | Rates
+1993 and subsequent years | Repealed
+1952 – 1992 | Annual tax of $25 for each alley
+
+### Business Income and Receipts Tax
+
+Years | Rates
+2038 and subsequent years | 0 mills on gross receipts and 2.80% on taxable net income
+2037 | 0.080 mills on gross receipts and 3.20% on taxable net income
+2036 | 0.255 mills on gross receipts and 3.55% on taxable net income
+2035 | 0.530 mills on gross receipts and 3.90% on taxable net income
+2034 | 0.605 mills on gross receipts and 4.25% on taxable net income
+2033 | 0.780 mills on gross receipts and 4.60% on taxable net income
+2032 | 0.955 mills on gross receipts and 4.95% on taxable net income
+2031 | 1.130 mills on gross receipts and 5.30% on taxable net income
+2030 | 1.255 mills on gross receipts and 5.45% on taxable net income
+2029 | 1.380 mills on gross receipts and 5.50% on taxable net income
+2028 | 1.385 mills on gross receipts and 5.55% on taxable net income
+2027 | 1.390 mills on gross receipts and 5.60% on taxable net income
+2026 | 1.395 mills on gross receipts and 5.65% on taxable net income
+2025 | 1.410 mills on gross receipts and 5.71% on taxable net income
+2023 – 2024 | 1.415 mills on gross receipts and 5.81% on taxable net income
+2022 | 1.415 mills on gross receipts and 5.99% on taxable net income
+2020 – 2021 | 1.415 mills on gross receipts and 6.20% on taxable net income
+2019 | 1.415 mills on gross receipts and 6.25% on taxable net income
+2018 | 1.415 mills on gross receipts and 6.30% on taxable net income
+2017 | 1.415 mills on gross receipts and 6.35% on taxable net income
+2016 | 1.415 mills on gross receipts and 6.39% on taxable net income
+2015 | 1.415 mills on gross receipts and 6.41% on taxable net income
+2014 | 1.415 mills on gross receipts and 6.43% on taxable net income
+2008 – 2013 | 1.415 mills on gross receipts and 6.45% on taxable net income
+2007 | 1.54 mills on gross receipts and 6.50% on taxable net income
+2006 | 1.665 mills on gross receipts and 6.50% on taxable net income
+2005 | 1.900 mills on gross receipts and 6.50% on taxable net income
+2004 | 2.100 mills on gross receipts and 6.50% on taxable net income
+2003 | 2.300 mills on gross receipts and 6.50% on taxable net income
+2002 | 2.400 mills on gross receipts and 6.50% on taxable net income
+2001 | 2.525 mills on gross receipts and 6.50% on taxable net income
+2000 | 2.650 mills on gross receipts and 6.50% on taxable net income
+1999 | 2.775 mills on gross receipts and 6.50% on taxable net income
+1998 | 2.875 mills on gross receipts and 6.50% on taxable net income
+1997 | 2.950 mills on gross receipts and 6.50% on taxable net income
+1996 | 3.00 mills on gross receipts and 6.5% on taxable net income
+1989 – 1995 | 3.250 mills on gross receipts and 6.50% on taxable net income
+1986 – 1988 | 3.900 mills on gross receipts and 4.35% on taxable net income
+1985 | 3.050 mills on gross receipts and 3.70% on taxable net income
+
+More +
+
+### Commercial Activity License
+
+Years | Rates
+2014 and subsequent years | Free of charge
+2009 – 2013 | $300.00 one-time fee/or $50 per year (as of 7/1/08)
+2003 – 2008 | $250.00 one time fee/or $50 per year (as of 7/1/08)
+1991 – 2002 | $200.00 one time fee
+1985 – 1990 | $ 20.00 per year
+
+More +
+
+### Condominium Conversion Privilege Tax
+
+Declared unconstitutional by Common Pleas Court April 1989
+
+### Earnings Tax
+
+See Wage Tax
+
+### General Business Tax (School District)
+
+Years | Rates
+1985 and subsequent years | Repealed
+1968 – 1984 | 2 mills on gross receipts or 2% or net income, whichever is lower
+1952 – 1967 | 1 mill on gross receipts
+
+### Hotel Room Rental Tax
+
+Years | Rates
+July 1, 2013 and subsequent years | 8.5% on amount received for rental of rooms
+Jan. 1, 2009 – June 30, 2013 | 8.2% on amount received for rental of rooms
+July 1, 1999 – Dec. 31, 2008 | 7.00% on amount received for rental of rooms
+July 15, 1993 – June 30, 1999 | 6.00% on amount received for rental of rooms
+Nov. 1, 1986 – July 15, 1993 | 5.00% on amount received for rental of rooms
+Dec. 1, 1982 – Oct. 31, 1986 | 3.00% on amount received for rental of rooms
+
+More +
+
+### Liquor Sales Tax
+
+Years | Rates
+1995 and subsequent years | 10.00% on every retail sale of liquor or malt and brewed beverage which is not subject to the Pennsylvania Sales Use and Hotel Occupancy Tax
+
+### Mechanical Amusement Device Tax
+
+Years | Rates
+1983 and subsequent years | Annual tax of $100 per device
+1952 – 1982 | Annual tax of $25 per device
+
+### Mercantile License Tax
+
+Years | Rates
+1985 and subsequent years | Repealed
+1984 | 4 mills on gross receipts
+1983 | 5 mills on gross receipts
+1977 – 1982 | 4 mills on gross receipts
+1953 – 1976 | 3 mills on gross receipts
+
+More +
+
+### Net Profit Tax
+
+Years | Resident Rate | Non-Resident Rate
+2029 and subsequent years | 3.70% of net profits | 3.39% of net profits
+2028 | 3.72% of net profits | 3.41% of net profits
+2027 | 3.73% of net profits | 3.42% of net profits
+2026 | 3.735% of net profits | 3.425% of net profits
+2025 | 3.74% of net profits | 3.43% of net profits
+2023 – 2024 | 3.75% of net profits | 3.44% of net profits
+2022 | 3.79% of net profits | 3.44% of net profits
+2021 | 3.8398% of net profits | 3.4481% of net profits
+2020 | 3.8712% of net profits | 3.5019 of net profits
+2019 | 3.8712% of net profits | 3.4481% of net profits
+2018 | 3.8809% of net profits | 3.4567% of net profits
+2017 | 3.8907% of net profits | 3.4654% of net profits
+2016 | 3.9004% of net profits | 3.4741% of net profits
+2015 | 3.9102% of net profits | 3.4828% of net profits
+2014 | 3.920% of net profits | 3.4915% of net profits
+2013 | 3.924% of net profits | 3.4950% of net profits
+2010 – 2012 | 3.928% of net profits | 3.4985% of net profits
+2009 | 3.9296% of net profits | 3.4997% of net profits
+July 1, 2008 through Dec 31, 2008 | 3.98% of net profits | 3.5392% of net profits
+Jan 1, 2008 through June 30, 2008 | 4.219% of net profits | 3.7242% of net profits
+2007 | 4.260% of net profits | 3.7557% of net profits
+2006 | 4.301% of net profits | 3.7716% of net profits
+2005 | 4.331% of net profits | 3.8197% of net profits
+2003 – 2004 | 4.4625% of net profits | 3.8801% of net profits
+2002 | 4.5000% of net profits | 3.9127% of net profits
+2001 | 4.5385% of net profits | 3.9462% of net profits
+2000 | 4.5635% of net profits | 3.9672% of net profits
+1999 | 4.6135% of net profits | 4.0112 of net profits
+1998 | 4.6869% of net profits | 4.0750% of net profits
+1997 | 4.7900% of net profits | 4.1647% of net profits
+1996 | 4.8400% of net profits | 4.2082% of net profits
+July 1, 1991 – Dec. 31, 1995 | 4.9600% of net profits | 4.3125% of net profits
+1983 – June 30, 1991 | 4.96% | 4.96%
+1976 – 1982 | 4.31% | 4.31%
+1971 – 1975 | 3.31% | 3.31%
+1969 – 1970 | 3.00% | 3.00%
+1965 – 1968 | 2.00% | 2.00%
+1960 – 1964 | 1.63% | 1.625%
+1956 – 1959 | 1.50% | 1.50%
+1949 – 1955 | 1.25% | 1.25%
+
+More +
+
+### Outdoor Advertising Tax
+
+Years | Rates
+July 1, 2005 and subsequent years | 7% of the purchase price
+
+### Pari-Mutual Tax
+
+Years | Rates
+1982 and subsequent years | No tax on harness racing or flat racing
+1975 – 1982 | No flat racing in Philadelphia
+1969 – 1974 | 2.00% on flat racing wagers
+1975 – 1981 | 4.00% on harness racing wagers
+1963 – 1974 | 2.00% on harness racing wagers
+
+More +
+
+### Parking Tax
+
+Years | Rates
+July 1, 2021 and subsequent years | 22.5% of gross receipts from all parking transactions
+July 1, 2020 through June 30, 2021 | 25% of gross receipts from all parking transactions
+July 1, 2015 through June 30, 2020 | 22.50% of gross receipts from all parking transactions
+July 1, 2015 and subsequent years | 22.50% of gross receipts from all parking transactions
+July 1, 2008 – June 30, 2015 | 20.00% of gross receipts from all parking transactions
+July 1, 1987 – June 30, 2008 | 15.00% of gross receipts from all parking transactions
+July 1, 1986 – June 30, 1987 | 17.50% of gross receipts from all parking transactions
+July 1, 1985 – June 30, 1986 | 20.00% of gross receipts from all parking transactions
+1952 – June 30, 1985 | 10.00% of gross receipts from all parking transactions
+
+More +
+
+### Personal Property Tax (City)
+
+Years | Rates
+1997 and subsequent years | Suspended
+1952 – 1996 | 4 mills on taxable intangible items
+
+### Personal Property Tax (School District)
+
+Years | Rates
+1968 and subsequent years | Repealed
+1952 – 1967 | 4 mills on taxable intangible items
+
+### Real Estate Tax
+
+Years | City Rate | School Rate | Total
+2030 and subsequent years | 0.6089% | 0.7909% | 1.3998%
+2025 – 2029 | 0.6159% | 0.7839% | 1.3998%
+2016 – 2024 | 0.6317% | 0.7681% | 1.3998%
+2014 and 2015 | 0.6018% | 0.7382% | 1.340%
+2013 | 4.462% | 5.309% | 9.771%
+2012 | 4.123% | 5.309% | 9.432%
+2011 | 4.123% | 4.959% | 9.082%
+2008 – 2010 | 3.305% | 4.959% | 8.264%
+2003 – 2007 | 3.474% | 4.790% | 8.264%
+1990 – 2002 | 3.745% | 4..519% | 8.264%
+1989 | 3.745% | 4.120% | 7.865%
+1985 – 1988 | 3.505% | 3.970% | 7.865%
+1984 | 3.900% | 3.575% | 7.475%
+1983 | 3.900% | 3.275% | 7.175%
+1981 – 1982 | 3.475% | 3.275% | 6.750%
+1977 – 1980 | 3.275% | 2.900% | 6.175%
+1975 – 1976 | 1.975% | 2.800% | 4.775%
+1966 – 1974 | 1.975% | 2.800% | 4.775%
+1964 – 1965 | 2.375% | 2.100% | 4.475%
+1961 – 1963 | 2.200% | 1.800% | 4.000%
+1960 | 2.200% | 1.600% | 3.800%
+1958 – 1959 | 2.060% | 1.600% | 3.660%
+1957 | 2.060% | 1.400% | 3.460%
+1952 – 1956 | 2.060% | 1.325% | 3.385%
+
+More +
+
+### Real Estate Tax Non-Utilization Tax
+
+Years | Rates
+1981 – 2000 | 5.00% of assessed value of vacant real estate
+1981 – 2000 | 10.00% of assessed value of vacant real estate
+
+### Real Estate Transfer Tax
+
+Years | Rates
+July. 1, 2025 and subsequent years | 3.578% of value of real estate transferred
+July 1, 2018 – June 30, 2025 | 3.278% of value of real estate transferred
+Jan. 1, 2017 – June 30, 2018 | 3.10% of value of real estate transferred
+July 1, 1994 – Dec. 31, 2016 | 3.00% of value of real estate transferred
+July 1, 1993 – June 30, 1994 | 3.23% of value of real estate transferred
+July 1, 1992 – June 30, 1993 | 3.46% of value of real estate transferred
+July 1, 1991 – June 30, 1992 | 3.69% of value of real estate transferred
+July 1, 1990 – June 30, 1991 | 3.92% of value of real estate transferred
+July 1, 1988 – June 30, 1990 | 4.07% of value of real estate transferred
+July 1, 1983 – June 30, 1988 | 2.50% of value of real estate transferred
+July 1, 1981 – June 30, 1983 | 2.00% of value of real estate transferred
+Jan. 1, 1953 – June 30, 1981 | 1.00% of value of real estate transferred
+
+More +
+
+### Sales and Use and Hotel Occupancy
+
+Years | Rates
+Oct. 1, 1991 and subsequent years | 1.00% an excise tax on the rent of the room(s) in a hotel in the City
+Oct. 8, 2009 and subsequent years | 2.00% on the retail sale or use of tangible personal property and services
+Oct. 1, 1991 – Oct. 7, 2009 | 1.00% on the retail sale or use of tangible personal property and services
+
+### School Income Tax (School District)
+
+Years | Rates
+2029 and subsequent years | 3.70% on unearned income
+2028 | 3.72% on unearned income
+2027 | 3.73% on unearned income
+2026 | 3.735% on unearned income
+2025 | 3.74% on unearned income
+2023 – 2024 | 3.75% on unearned income
+2022 | 3.79% on unearned income
+2021 | 3.8398% on unearned income
+2019 – 2020 | 3.8712% on unearned income
+2018 | 3.8809% on unearned income
+2017 | 3.8907% on unearned income
+2016 | 3.9004% on unearned income
+2015 | 3.9102% on unearned income
+2014 | 3.92% on unearned income
+2013 | 3.924% on unearned income
+2010 – 2012 | 3.928% on unearned income
+2009 | 3.9296% on unearned income
+2008 | 3.98% on unearned income
+2007 | 4.26% on unearned income
+2006 | 4.301% on unearned income
+2005 | 4.331% on unearned income
+2003 – 2004 | 4.4625% on unearned income
+2002 | 4.5000% on unearned income
+2001 | 4.5385% on unearned income
+2000 | 4.5635% on unearned income
+1999 | 4.6135% on unearned income
+1998 | 4.6869% on unearned income
+1997 | 4.79% on unearned income
+1996 | 4.84% on unearned income
+1983 – 1995 | 4.96% on unearned income
+1976 – 1982 | 4.3125% on unearned income
+1967 – 1975 | 2.00% on unearned income
+
+More +
+
+### Sound Production Tax
+
+Years | Rates
+1993 and subsequent years | Repealed
+1952 – 1992 | 5.000% on gross income
+
+### Sugar-Sweetened Beverage Tax
+
+Years | Rates
+2017 and subsequent years | $0.015 per fluid ounce
+
+### Tobacco and Tobacco Related Tax
+
+Years | Rates
+July 1, 2010 and subsequent years | $0.036 for individually rolled items, like cigars
+July 1, 2010 and subsequent years | $0.36 per pack of rolling papers
+July 1, 2010 and subsequent years | $0.36 per ounce of all other tobacco and tobacco-related items
+
+### Use and Occupancy Tax (School District)
+
+Years | Rates
+July 1, 2015 and subsequent years | $1.21 per annum per $100 of assessed value (less exemption amount)
+July 1, 2013 – June 30, 2015 | $1.13 per annum per $100 of assessed value (less exemption amount)
+July 1, 2012 – June 30, 2013 | $5.51 per annum per $100 of assessed value
+July 1, 1990 – June 30, 2012 | $4.62 per annum per $100 of assessed value
+July 1, 1988 – June 30, 1990 | $3.85 per annum per $100 of assessed value
+July 1, 1982 – June 30, 1988 | $3.25 per annum per $100 of assessed value
+July 1, 1980 – June 30, 1982 | $2.50 per annum per $100 of assessed value
+July 1, 1970 – June 30, 1980 | $1.25 per annum per $100 of assessed value
+
+More +
+
+### Vending Machine Tax
+
+Years | Rates
+1990 and subsequent years | Repealed
+July 1, 1988 – Dec. 31, 1989 | $100 per vending machine (newspapers exempt)
+
+### Vehicle Rental Tax
+
+Years | Rates
+July 1, 2000 and subsequent years | 2.00% on amount received for renting a vehicle
+
+### Wage Tax and Earnings Tax
+
+Years | Resident Rates | Non-Resident Rate
+July 1, 2029 and subsequent years | 3.70000% on gross wages | 3.39000% on gross wages
+July 1, 2028 through June 30, 2029 | 3.72000% on gross wages | 3.41000% on gross wages
+July 1, 2027 through June 30, 2028 | 3.73000% on gross wages | 3.42000% on gross wages
+July 1, 2026 through June 30, 2027 | 3.73500% on gross wages | 3.42500% on gross wages
+July 1, 2025 through June 30, 2026 | 3.74000% on gross wages | 3.43000% on gross wages
+July 1, 2023 through June 30, 2025 | 3.75000% on gross wages | 3.44000% on gross wages
+July 1, 2022 through June 30, 2023 | 3.79000% on gross wages | 3.44000% on gross wages
+July 1, 2021 through June 30, 2022 | 3.83980% on gross wages | 3.44810% on gross wages
+July 1, 2020 through June 30, 2021 | 3.8712% on gross wages | 3.50190% on gross wages
+July 1, 2019 through June 30, 2020 | 3.8712% on gross wages | 3.4481% on gross wages
+July 1, 2018 through June 30, 2019 | 3.8809% on gross wages | 3.4567% on gross wages
+July 1, 2017 through June 30, 2018 | 3.8907% on gross wages | 3.4654% on gross wages
+July 1, 2016 through June 30, 2017 | 3.9004% on gross wages | 3.4741% on gross wages
+July 1, 2015 through June 30, 2016 | 3.9102% on gross wages | 3.4828% on gross wages
+July 1, 2014 through June 30, 2015 | 3.9200% on gross wages | 3.4915% on gross wages
+July 1, 2013 through June 30, 2014 | 3.9240% on gross wages | 3.4950% on gross wages
+July 1, 2010 through June 30, 2013 | 3.9280% on gross wages | 3.4985% on gross wages
+July 1, 2009 through June 30, 2010 | 3.9296% on gross wages | 3.4997% on gross wages
+January 1, 2009 through June 30, 2009 | 3.9300% on gross wages | 3.5000% on gross wages
+July 1, 2008 through December 31, 2008 | 3.9800% on gross wages | 3.5392% on gross wages
+January 1, 2008 through June 30, 2008 | 4.2190% on gross wages | 3.7242% on gross wages
+January 1, 2007 through December 31, 2007 | 4.2600% on gross wages | 3.7557% on gross wages
+January 1, 2006 through December 31, 2006 | 4.3010% on gross wages | 3.7716% on gross wages
+January 1, 2005 through December 31, 2005 | 4.3310% on gross wages | 3.8197% on gross wages
+July 1, 2003 through December 31, 2004 | 4.4625% on gross wages | 3.8801% on gross wages
+July 1, 2002 through June 30, 2003 | 4.5000% on gross wages | 3.9127% on gross wages
+July 1, 2001 through June 30, 2002 | 4.5385% on gross wages | 3.9462% on gross wages
+July 1, 2000 through June 30, 2001 | 4.5635% on gross wages | 3.9672% on gross wages
+July 1, 1999 through June 30, 2000 | 4.6135% on gross wages | 4.0112% on gross wages
+July 1, 1998 through June 30, 1999 | 4.6869% on gross wages | 4.0750% on gross wages
+July 1, 1997 through June 30, 1998 | 4.7900% on gross wages | 4.1647% on gross wages
+July 1, 1996 through June 30, 1997 | 4.8400% on gross wages | 4.2082% on gross wages
+January 1, 1996 through June 30, 1996 | 4.8600% on gross wages | 4.2256% on gross wages
+July 1, 1991 through December 31, 1995 | 4.9600% on gross wages | 4.3125% on gross wages
+July 1, 1983 through June 30, 1991 | 4.9600% on gross wages | 4.3125% on gross wages
+July 1, 1976 through June 30, 1983 | 4.3125% on gross wages | 4.3125% on gross wages
+July 1, 1971 through June 30, 1976 | 3.3125% on gross wages | 3.3125% on gross wages
+July 1, 1969 through June 30, 1971 | 3.0000% on gross wages | 3.0000% on gross wages
+January 1, 1966 through June 30, 1968 | 2.0000% on gross wages | 2.0000% on gross wages
+January 1, 1961 through December 31, 1965 | 1.6250% on gross wages | 1.6250% on gross wages
+January 1, 1957 through December 31, 1960 | 1.5000% on gross wages | 1.5000% on gross wages
+January 1, 1950 through December 31, 1956 | 1.2500% on gross wages | 1.2500% on gross wages
+
+More +
+
+Top
+Birth, marriage & life events
+Business & self-employment
+Cars, parking & transportation
+Crime, law & justice
+Culture & recreation
+Diversity, inclusion, accessibility & immigration
+Education & learning
+Ethics & transparency
+Mental & physical health
+Payments, assistance & taxes
+Permits, violations & licenses
+Property, lots & housing
+Safety & emergency preparedness
+Streets, sidewalks & alleys
+Trash, recycling & city upkeep
+Trees, parks & the environment
+Water, gas & utilities
+Working & jobs
+Zoning, planning & development
+Service directory
+
+[image: Department of Revenue logo]
+This content was last updated by Department of Revenue.
+We’re always working to improve phila.gov. How can we make this page better?
+Close
+
+## Elected officials
+
+## Open government
+
+## Explore Philadelphia
