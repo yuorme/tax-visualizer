@@ -1,0 +1,247 @@
+Title: Tax Year 2026
+URL: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 44cd225a94dda4c0482ce3bd180bf9cf6e2a47601eab5475bdef842310922089
+Publication date modified: 2026-11-12
+PDF pages: 52-54 of 72
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 52 of 72 ---
+
+Lump Sum Retirement Credit Worksheet (Ohio Schedule of Credits, Line 3)
+Line 1: "Retirement income" means retirement
+benefits, annuities, or distributions that are made
+from or pursuant to a pension, retirement, or profit-
+sharing plan. Additionally, these amounts must have
+been received on account of retirement and must be
+included in your Ohio adjusted gross income.
+Do not include any of the following:
+● Rollovers from one retirement plan into another that
+are not included in your federal adjusted gross income;
+● Amounts deducted on lines 19, 20, 37, 45, or 46 of
+the Ohio Schedule of Adjustments; OR
+● Any Social Security benefits.
+Line 2: Use the recipient’s age as of the last day of the
+tax year (generally, December 31).
+Lines 8-10: If your lump sum retirement credit
+is greater than your tax liability, complete lines 8
+through 10 to calculate your lump sum retirement
+credit for future tax years.
+Line 9: Subtract 1 from the amount you entered on
+line 2 of this worksheet. For example, if your multiple
+on line 2 was 19.2, you would enter 18.2 (19.2 - 1) on
+this line. Do not round.
+Line 10: Report this amount in each subsequent tax
+year as your lump sum retirement credit.
+If filing jointly and only one taxpayer qualifies for this credit, use Column A. If each taxpayer qualifies
+for this credit, use both Columns A and B.
+1. Enter the lump sum recipient's total income received
+on account of retirement and included in Ohio AGI
+(Ohio IT 1040, line 3) ..........................................................1.
+2. Using Table 1 on page 53, enter the multiple
+corresponding to the lump sum recipient’s age ...............2.
+3. Divide line 1 by line 2 ......................................................... 3.
+4. Using Table 2 on page 53, enter the retirement income
+credit based on the amount on line 3 ............................... 4.
+5. Line 2 times line 4. This is your lump sum retirement
+credit ...................................................................................5.
+6. Add the amounts on line 5, Columns A and B. Enter on the Ohio Schedule of
+Credits, line 3 ...............................................................................................................6.
+7. Ohio Schedule of Credits, line 1 minus Ohio Schedule of Credits, line 2 .................7.
+If line 6 is greater than line 7, continue to lines 8-10. Otherwise, stop here.
+8. Line 6 minus line 7 ...................................................................................................... 8.
+9. Subtract 1 from the amount on line 2 ....................................................................... 9.
+10. Divide line 8 by line 9. This is your lump sum retirement credit for future
+tax years .................................................................................................................... 10.
+(B)(A)
+2026 Ohio Schedule of Credits Worksheets52DRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027
+
+--- PDF page 53 of 72 ---
+
+Line 1: Use the recipient’s age as of the last day of the tax year (generally, December 31). Remember, this
+credit is not available to individuals younger than 65.
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+Table 1
+Lump Sum Distribution Credit Worksheet (Ohio Schedule of Credits, Line 5)
+If filing jointly and only one taxpayer qualifies for this credit, use Column A. If each taxpayer qualifies
+for this credit, use both Columns A and B.
+1. Using Table 1 below, enter the multiple corresponding to
+the lump sum recipient’s age .............................................. 1.
+2. Line 1 times $50. This is your lump sum distribution credit..2.
+3. Add the amounts on line 2, Columns A and B. Enter on the Ohio Schedule of
+Credits, line 5 ............................................................................................................... 3.
+(A)
+Table 2
+Retirement income included in
+Ohio adjusted gross income
+Retirement
+income credit
+0 – $ 500
+$ 501 – $1,500
+$1,501 – $3,000
+$3,001 – $5,000
+$5,001 – $8,000
+$8,001 or more
+0
+$ 25
+$ 50
+$ 80
+$130
+$200
+36.8
+35.9
+34.9
+34.0
+33.1
+32.2
+31.3
+30.4
+29.5
+28.6
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+27.7
+26.8
+25.9
+25.0
+24.2
+23.3
+22.5
+21.6
+20.8
+20.0
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+19.2
+18.4
+17.6
+16.8
+16.0
+15.3
+14.6
+13.9
+13.2
+12.5
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+11.9
+11.2
+10.6
+10.0
+9.5
+8.9
+8.4
+7.9
+7.4
+6.9
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+6.5
+6.1
+5.7
+5.3
+5.0
+4.7
+4.4
+4.1
+3.9
+3.7
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+Age Multiple Age Multiple Age Multiple Age Multiple Age Multiple Age Multiple
+3.4
+3.2
+3.0
+2.8
+2.7
+2.5
+2.3
+2.1
+1.9
+1.8
+(B)
+2026 Ohio Schedule of Credits Worksheets 53DRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027
+
+--- PDF page 54 of 72 ---
+
+Displaced Worker Training Credit Worksheet (Ohio Schedule of Credits, Line 7)
+If filing jointly and only one taxpayer qualifies for this credit, use Column A. If each taxpayer
+qualifies for this credit, use both Columns A and B.
+1. Enter the amount you paid for job training during the
+12-month period after you became a displaced worker ...... 1.
+2. Line 1 times 50% (0.50) .......................................................... 2.
+3. Enter the lesser of line 2 or $500 ............................................ 3.
+4. Enter the displaced worker training credit, if any, claimed
+on last year’s Ohio Schedule of Credits ................................. 4.
+5. Line 3 minus line 4. If less than zero, enter zero ................... 5.
+6. Add the amounts on line 5, Columns A and B. Enter on the Ohio Schedule of
+Credits, line 7 ................................................................................................................. 6.
+Note: Do not include any amounts that were refunded, reimbursed, or paid on your behalf by another
+person. Include amounts you paid with your personal funds or loan amounts (such as a student loan).
+(A)
+Child and Dependent Care Credit Worksheet (Ohio Schedule of Credits, Line 6)
+1. Enter your modified adjusted gross income (see line 3 of the worksheet on page 9)
+If line 1 is $40,000 or more, STOP. You do not qualify for this credit .................. 1.
+2. Enter the amount on your federal form 2441, line 9c ................................................ 2.
+3. Enter 25% of the amount on your federal form 2441, line 11.................................... 3 .
+4. If line 1 of this worksheet is less than $20,000, enter the amount from line 2.
+If line 1 is equal to or greater than $20,000 but less than $40,000, enter the amount
+from line 3. This is your credit. Enter on the Ohio Schedule of Credits, line 6 .........4 .
+(B)
+2026 Ohio Schedule of Credits Worksheets54DRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027
