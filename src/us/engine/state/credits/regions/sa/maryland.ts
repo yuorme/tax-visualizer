@@ -17,7 +17,7 @@ import type { CreditDefinition, CreditEnvironment } from "../../types.ts";
 import { assumption, dependents, familySize, poverty } from "./common.ts";
 import { contribution, decimal, housingAward, housingIncome } from "./maryland-housing.ts";
 
-function federalReference({ input, federalData }: CreditEnvironment): number {
+export function federalReference({ input, federalData }: Pick<CreditEnvironment, "input" | "federalData">): number {
   const childless = !qualifyingChildren(input).length;
   const itin = input.filingUnit.adults.some(a => !a.eligibleSsn) || qualifyingChildren(input).some(c => !c.eligibleSsn);
   // A federal credit of zero can reflect Maryland's waived minimum age, so inspect national eligibility data.
