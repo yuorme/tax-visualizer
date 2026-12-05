@@ -1,0 +1,106 @@
+import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
+import { roundProduct } from "../../../federal-deduction/rounding.ts";
+import { amount, CoverageError, federalLines, number, positive, rows } from "../../shared.ts";
+import type { CreditInput, CreditRegistry } from "../../types.ts";
+import { roundedPercentOf } from "./common.ts";
+
+function qualifyingPayment(input: CreditInput): number {
+  const { pa1000, annualOwnerTax, annualQualifyingRent } = input.jurisdictionInputs;
+  if (pa1000?.qualifyingPayment !== undefined) return pa1000.qualifyingPayment;
+  if (
+    input.quantities.tenure === "owner" &&
+    annualOwnerTax.status === "available" &&
+    annualOwnerTax.origin === "User-entered"
+  )
+    return annualOwnerTax.value;
+  if (input.quantities.tenure === "renter" && input.quantities.rentBasis === "actual-qualifying-rent")
+    return amount(annualQualifyingRent, "annualQualifyingRent");
+  throw new CoverageError("pa1000.qualifyingPayment", "Enter eligible property taxes or rent actually paid");
+}
+
+export const pennsylvaniaCredits: CreditRegistry = {
+  "pa-property-tax-rent-rebate": {
+    order: 130,
+    scope: "filing-unit",
+    calculate: ({ input }, { params }) => {
+      const claim = input.jurisdictionInputs.pa1000;
+      const [applicant, spouse] = input.filingUnit.adults;
+      const age = claim?.claimantAge ?? applicant.age;
+      const spouseAge = claim?.coResidentSpouseAge ?? spouse?.age;
+      const senior = number(params, "ordinary-minimum-age", "years");
+      const eligible =
+        age >= senior ||
+        (spouseAge !== undefined && spouseAge >= senior) ||
+        (claim?.widowedDuringYear && age >= number(params, "widow-widower-minimum-age", "years")) ||
+        (claim?.permanentlyDisabledUnableToWork && age >= number(params, "disabled-minimum-age", "years"));
+      const renter = input.quantities.tenure === "renter";
+      if (!eligible || (renter && claim?.landlordPaidTaxOrPilt === false)) return { amount: 0 };
+      const income = claim?.householdIncomeLine13;
+      if (income === undefined)
+        throw new CoverageError(
+          "pa1000.householdIncomeLine13",
+          "Enter PA-1000 line 13 including the co-resident spouse's income",
+        );
+      const band = rows(params["income-bands-through"], "income-bands-through").find(
+        row => income <= number(row, "income-through", "USD/year"),
+      );
+      if (!band) return { amount: 0 };
+      const payment = qualifyingPayment(input);
+      const maximum = number(band, "rebate", "USD/year");
+      if (renter) {
+        const equivalent = roundProduct(payment, number(params, "rent-as-property-tax-percent", "percent")) / 100;
+        if (equivalent > 0 && claim?.landlordPaidTaxOrPilt === undefined)
+          throw new CoverageError("pa1000.landlordPaidTaxOrPilt", "Confirm landlord property tax or payment in lieu");
+        return { amount: Math.min(maximum, equivalent) };
+      }
+      const base = Math.min(payment, maximum);
+      if (base === payment || income > number(params, "supplement-income-cap", "USD/year")) return { amount: base };
+      const highBurden =
+        decimalProduct(payment, 100) >
+        decimalProduct(income, number(params, "supplement-tax-burden-percent", "percent"));
+      if (!highBurden && claim?.supplementalCityResident === undefined)
+        throw new CoverageError(
+          "pa1000.supplementalCityResident",
+          "Confirm residence in Philadelphia, Pittsburgh or Scranton",
+        );
+      const supplement =
+        highBurden || claim?.supplementalCityResident
+          ? roundProduct(base, number(params, "supplement-base-credit-percent", "percent")) / 100
+          : 0;
+      return { amount: Math.min(payment, decimalSum(base, supplement)) };
+    },
+  },
+  "pa-child-dependent-care": {
+    order: 100,
+    scope: "filing-unit",
+    calculate: ({ input }, { params }) => {
+      const care = input.filingUnit.paScheduleDC;
+      const federal = federalLines(input);
+      if (!care?.receivedFederalCredit || Math.round(federal.taxBeforeCredits) === 0) return { amount: 0 };
+      const expenses = decimalSum(...care.qualifyingExpenses);
+      const cap = number(
+        params,
+        care.qualifyingExpenses.length === 1 ? "expense-cap-one" : "expense-cap-two-plus",
+        "USD/year",
+      );
+      const earnings = care.earnedIncomeLimit ?? Math.min(...input.workers.map(w => Math.round(w.federalIncomeWages)));
+      const basis = Math.min(
+        Math.round(expenses),
+        earnings,
+        Math.max(0, cap - (care.excludedDependentCareBenefits ?? 0)),
+      );
+      const excess = Math.max(
+        0,
+        Math.round(federal.adjustedGrossIncome) - number(params, "federal-full-rate-agi-through", "USD/year"),
+      );
+      const steps = Math.ceil(excess / positive(params, "federal-rate-agi-step", "USD/year"));
+      const rate = Math.max(
+        number(params, "federal-minimum-applicable-percent", "percent"),
+        number(params, "federal-maximum-applicable-percent", "percent") -
+          steps * number(params, "federal-rate-reduction-points", "percent"),
+      );
+      const line9a = roundedPercentOf(basis, rate);
+      return { amount: roundedPercentOf(line9a, number(params, "federal-credit-percent", "percent")) };
+    },
+  },
+};

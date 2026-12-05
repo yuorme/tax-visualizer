@@ -1,12 +1,18 @@
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
+import { pennsylvaniaCredits } from "./pennsylvania.ts";
 import { vermontCredits } from "./vermont.ts";
 
 export { newJerseyPropertyCredit } from "./housing.ts";
 
 /** NY pilot formulas are registered separately. */
-export const credits: CreditRegistry = { ...incomeCredits, ...housingCredits, ...vermontCredits };
+export const credits: CreditRegistry = {
+  ...incomeCredits,
+  ...housingCredits,
+  ...pennsylvaniaCredits,
+  ...vermontCredits,
+};
 
 /** NH and VT owner relief require town facts for potentially eligible homeowners. */
 export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [

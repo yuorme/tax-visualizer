@@ -622,25 +622,11 @@ Pennsylvanians share, both rebate ceilings, the combined sales rate, the gasolin
 - **Local income taxes.** The collector has no EIT or Philadelphia default. Supplying rounded household
   payments lets the existing engine price the row-edge test. The default P8b moves require local coverage.
   [#421](https://github.com/yuorme/tax-visualizer/issues/421)
-- **Schedule SP relationships.** PA-40 page 37 counts federally claimed natural, adopted, step and foster
-  children and grandchildren. The household contract uses `descendant` for both a grandchild and a
-  great-grandchild. The credit formula counts that value without reading a relationship parameter, so changing
-  data cannot distinguish the two cases. At age 64 and $16,000 of wages, PA-40 line 12 is $491. A federally
-  claimed grandchild qualifies for 100% forgiveness through $16,000. With a great-grandchild alone, the
-  zero-child row ends at $8,750 and forgiveness is $0. Both cases have a separate $443 Working Pennsylvanians
-  credit. The return would show −$443 for the grandchild and $48 for the great-grandchild. The current
-  engine shows −$443 for either input, understating the latter by $491.
-  [PA-40 instructions, p. 37](../sources/p414-pa-40in.txt) · [Shared relationship contract](p6a-sc.md) ·
-  [#628](https://github.com/yuorme/tax-visualizer/issues/628)
-- **PA-1000 rebate.** An applicant can qualify at age 65 or through a co-resident spouse aged 65 or older.
-  Widowhood at age 50 or older and permanent disability at age 18 or older have separate eligibility routes.
-  Renters need a landlord who paid property taxes or agreed to pay in lieu of taxes. The current household
-  contract caps adult age at 64 and lacks the widowhood, adult disability and landlord eligibility facts.
-  [PA-1000, p. 3](../sources/p414-pa-1000.txt) · [#628](https://github.com/yuorme/tax-visualizer/issues/628)
-- **Schedule DC dependent-care credit.** The household inputs cannot distinguish $0 and $3,000 of qualifying
-  expenses. Pennsylvania recomputes the credit with the 2022 Form 2441 percentages. Before the federal
-  tax-liability limit, the ceilings are $3,000 × 35% = $1,050 for one eligible person and $6,000 × 35% =
-  $2,100 for two or more.
-  [PA care conformity](../sources/p4-ne-r2-pa-care-conformity.txt) ·
-  [2022 Form 2441](../sources/p4-ne-r2-irs-care-percentages-2022.txt) ·
-  [#628](https://github.com/yuorme/tax-visualizer/issues/628)
+- **Schedule SP relationships.** The qualifying relationship list and optional descendant detail distinguish the
+  $48 great-grandchild return from the −$443 grandchild return. An ambiguous saved dependent needs detail only
+  when it changes forgiveness. [Calculations and regression tests](p628-pa.md#schedule-sp)
+- **PA-1000 rebate.** Claimant and resident-spouse ages, widowhood, disability, household income and actual
+  payments support the 2026 claim. Missing landlord or city eligibility can leave the award unknown.
+  [Rebate amounts, assumptions and limits](p628-pa.md#pa-1000)
+- **Schedule DC dependent-care credit.** Qualifying expenses from Form 2441 feed the PA computation at the frozen
+  2022 percentages. Omitted expenses give zero credit. [Worksheet and evidence](p628-pa.md#schedule-dc)

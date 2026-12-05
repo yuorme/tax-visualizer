@@ -250,6 +250,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
   return {
+    ...(overrides?.pa1000 && { pa1000: overrides.pa1000 }),
     ...(overrides?.miFarmland && { miFarmland: overrides.miFarmland }),
     ...(overrides?.miHomesteadTaxableValueExcludingFarmland !== undefined && {
       miHomesteadTaxableValueExcludingFarmland: overrides.miHomesteadTaxableValueExcludingFarmland,
