@@ -1,0 +1,87 @@
+Title: 2025 Montana Form 2, line 12 ordinary income tax
+URL: https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/2025_Montana_Individual_Income_Tax_Return_Form_2.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 4671aef667749732670c07fd51cbeed6bc824dc6466cfe19597787b3d6ba2b37
+Publication date modified: 2025-12-22
+PDF pages: 2 of 10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 10 ---
+
+*25CE0201*
+*25CE0201*
+M M D D Y Y Y Y M M D D Y Y Y Y
+M M D D Y Y Y YM M D D Y Y Y Y
+M M D D Y Y Y Y
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+Form 2 – Page 2 – 2025
+Name Social Security Number
+Montana Individual Income Tax
+Nonresidents, part-year residents, and Montana residents with nonresident or part-year resident spouses, enter line 11 on
+Schedule II, line 23; line 12 on Schedule II, line 18; and leave line 13 below blank.
+1 Enter your total Montana taxable income from page 1, line 7. If you do not have a net long-term
+capital gains, skip lines 2 through 10 and enter 0 (zero) on line 11. 1
+2 Enter your net long-term capital gains (See instructions) 2
+3 Enter the lesser of line 1 or line 2 3
+4 Subtract line 3 from line 1 4
+5 Enter the amount for your federal filing status:
+$21,100 if single or married filing separately
+$42,200 if married filing jointly or qualifying surviving spouse
+$31,700 if head of household 5
+6 Subtract line 4 from line 5. If zero or less, enter 0 (zero) 6
+7 Enter the lesser of line 3 or line 6 7
+8 Multiply line 7 by 3% (0.03) 8
+9 Subtract line 6 from line 3. If zero or less, enter 0 (zero) 9
+10 Multiply line 9 by 4.1% (0.041) 10
+11 Add lines 8 and 10. This is your Montana net long-term capital gains tax. 11
+12 If you do not have a net long-term capital gain, figure your tax on the amount on line 1 using the
+Montana Ordinary Income Tax Table. If you have a net long-term capital gain, figure your tax on
+the amount on line 4 using the Montana Ordinary Income Tax Table.
+This is your Montana ordinary income tax. 12
+13 Residents add lines 11 and 12, and enter this amount on page 1, line 8.
+This is your Montana resident tax. 13
+If you are filing a return in Montana for the first time, direct deposit is not available. Stop here and sign your return below.
+If the direct deposit option is available and you wish to use it, provide your bank account information, and sign your return below.
+Direct Deposit Your Refund Complete 1, 2, and 3. (See instructions)
+1 Routing Number
+3
+Account Number Checking Savings2
+529/529A Account Deposit Information (See instructions)
+4 Account Type
+Mark this box if this refund is going to an account that is located outside of the United States or its territories.
+529 Qualified Tuition Program 529A Achieving a Better Life Experience
+529/529A deposit amount
+RTN# ACCT#
+5 Account Type 529 Qualified Tuition Program 529A Achieving a Better Life Experience
+RTN# ACCT#
+REQUIRED – Signature, Paid Preparer, and Third-Party Designee
+Under penalties of false swearing, I declare that I have examined this return, including accompanying schedules and
+statements, and to the best of my knowledge and belief, it is true, correct, and complete.
+Taxpayer
+Signature x Date Date of Birth
+Phone
+Spouse
+Signature Date Date of Birth
+Phone
+x
+Tax Preparer
+Signature Date Signed
+Print Name Phone
+PTINMark this box if you allow the DOR to discuss this tax return with your tax preparer.
+Mark this box if you allow the DOR to discuss this tax return with someone other than your tax preparer.
+Name Phone
