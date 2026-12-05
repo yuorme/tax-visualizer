@@ -56,7 +56,7 @@ test("Northeast batch 1 pins every collector import and the exact reviewed-chang
       .digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
     if (actual !== file.sha256) {
-      assert.equal(file.change, "#598", file.path);
+      assert.equal(file.change, "#598, #597 (Schedule 3 vehicle tax credit description)", file.path);
       changed.push(file.path);
     }
     if (file.collectorPath) {
