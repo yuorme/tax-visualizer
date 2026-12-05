@@ -398,6 +398,28 @@ reweighting adds about $0.086 and $0.089 in county tax. The North Dakota owner's
 $0.055 of state tax and the renter stays in the zero band. The federal tax amounts and election pairs in
 the six moved households stay the same.
 
+### Review round 2 · deferred college credits
+
+- Indiana Schedule CC-40 gives a single filer with a $200 qualifying gift and $80 of IT-40 line 8 tax
+  `min($200 × 50%, $100, $80) = $80`. The previous data applied 50% to the tax as well and gave $40.
+  If $30 of credits specified in Bulletin 14 apply first, $50 remains and the college credit is $50.
+  The $100 single/separate and $200 joint caps apply to the gift match. Final Schedule IN-ABLE confirms the
+  separate ABLE credit's 20% rate and $500 cap. [CC-40][in-cc40] · [Bulletin 14][in-bulletin14] · [IN-ABLE][in-able]
+- North Dakota's credit is the least of 50% of the gift, 50% of income tax before credits and the $2,500
+  individual cap. A $5,000 qualified gift and $5,000 of pre-credit tax give `min($2,500, $2,500, $2,500) = $2,500`,
+  up from the recorded $2,000. At $6,000 for both inputs, the same cap constrains both $3,000 half amounts.
+  [NDCC §57-38-01.7(1)][nd-credit-law] · [North Dakota credit guidance][nd-school-contribution]
+- Indiana's final booklet p. 26 confirms the under-19 and full-time student under-24 age tests and the full-year
+  foster-child residence requirement. At 11 months the joint household probe gets two $1,000 personal exemptions
+  and the $1,000 dependent exemption. At 12 months it also gets the $1,500 additional exemption, for $4,500 total.
+  Legal guardianship qualifies in law but is absent from the household inputs. At $70,000 of wages with no housing
+  deduction, a single filer with one otherwise eligible dependent pays `round($68,000 × 2.95%) = $2,006` in the
+  engine. A legal guardian who qualifies for the extra $1,500 would pay `round($66,500 × 2.95%) = $1,962`.
+  [2026 IT-40 p. 26][in-exemptions-credits]
+
+The donation credits remain deferred. The six household goldens and federal rounding probes keep their round-one
+values. [Round-two review][batch2-review-r2]
+
 ### Scope and estimates
 
 The wage households have complete ledgers. Iowa's district and EMS gross-wage proxies, Indiana's county proxy
@@ -436,3 +458,10 @@ estimates. [Collector evidence][collector-note]
 [in-rounding]: ../sources/p600-in-return-rounding.txt
 [nd-table]: ../sources/p600-nd-resident-table.txt
 [nd-rounding]: ../sources/p600-nd-return-rounding.txt
+[batch2-review-r2]: https://github.com/yuorme/tax-visualizer/pull/600#issuecomment-7434270480
+[in-cc40]: ../sources/p600-r2-in-cc40.txt
+[in-bulletin14]: ../sources/p600-r2-in-college-credit-bulletin.txt
+[in-able]: ../sources/p600-r2-in-able.txt
+[in-exemptions-credits]: ../sources/p600-r2-in-resident-exemptions-credits.txt
+[nd-credit-law]: ../sources/p4-mw-r1-nd-personal-law.txt
+[nd-school-contribution]: ../sources/p600-r2-nd-school-contribution.txt

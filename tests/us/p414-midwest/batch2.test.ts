@@ -71,25 +71,26 @@ test("Midwest batch 2 import hashes match the collector files", () => {
   assert.deepEqual(imports.jurisdictions, states);
   assert.equal(imports.files.length, 74);
   assert.equal(new Set(imports.files.map(file => file.path)).size, imports.files.length);
-  const changed: string[] = [];
+  const changed: { path: string; reviewRound: number }[] = [];
   for (const file of imports.files) {
     const actual = createHash("sha256")
       .update(fs.readFileSync(path.join(root, file.path)))
       .digest("hex");
     if ("productionSha256" in file) {
       assert.ok(typeof file.change === "string", file.path);
-      assert.match(file.change, /^#600 review:/, file.path);
+      assert.match(file.change, /^#600 review(?: r2)?:/, file.path);
       assert.equal(actual, file.productionSha256, file.path);
+      assert.notEqual(actual, file.sha256, file.path);
+      changed.push({ path: file.path, reviewRound: file.change.startsWith("#600 review r2:") ? 2 : 1 });
     } else {
       assert.equal(actual, file.sha256, file.path);
     }
-    if (actual !== file.sha256) changed.push(file.path);
   }
   assert.deepEqual(changed, [
-    "data/us/2026/midwest/IA.yaml",
-    "data/us/2026/midwest/IN.yaml",
-    "data/us/2026/midwest/ND.yaml",
-    "tests/us/p4-mw/inputs/IN-local-income.json",
+    { path: "data/us/2026/midwest/IA.yaml", reviewRound: 1 },
+    { path: "data/us/2026/midwest/IN.yaml", reviewRound: 2 },
+    { path: "data/us/2026/midwest/ND.yaml", reviewRound: 2 },
+    { path: "tests/us/p4-mw/inputs/IN-local-income.json", reviewRound: 1 },
   ]);
 });
 
@@ -365,6 +366,16 @@ test("IN ordinary and first-year child exemptions honor the student age boundari
     );
     assert.equal(result.base.exemptions, exemptions, "IN family exemptions");
   }
+  for (const [monthsInHome, exemptions] of [
+    [11, 3000],
+    [12, 4500],
+  ]) {
+    const foster = child(8, { relationship: "foster-child", monthsInHome });
+    const result = stateResult(
+      household("US-IN", { status: filing.joint, wages: [35000, 35000], dependents: [foster] }),
+    );
+    assert.equal(result.base.exemptions, exemptions, "IN foster-child full-year residence");
+  }
   const result = stateResult(household("US-IN", { wages: [20000], dependents: [child(8)] }));
   assert.equal(result.income.federal.earnedIncomeCredit, 4427);
   assert.equal(result.credit("in-eitc"), 443);
@@ -422,6 +433,25 @@ test("IN all 92 county benchmark liabilities round on the annual CT-40 rates", (
     }),
   );
   near(hamilton.tax("county-income"), 770, "Entering Hamilton's 1.1% as a gross rate overstates CT-40 by $44");
+});
+
+test("IN deferred Schedule CC-40 credit uses the full available tax after other credits", () => {
+  const { params } = program(column("US-IN").incomeTax.credits, "in-college-donation-deferred");
+  assert.equal(params["not-yet-modelled"], true);
+  assert.equal(params.refundable, false);
+  for (const [joint, gift, tax, otherCredits, expected] of [
+    [false, 200, 80, 0, 80],
+    [false, 200, 80, 30, 50],
+    [false, 200, 80, 80, 0],
+    [false, 200, 160, 0, 100],
+    [true, 400, 300, 0, 200],
+    [true, 120, 300, 0, 60],
+  ] as const) {
+    const maximum = pilotAmount(params[joint ? "joint-maximum" : "single-maximum"]);
+    const giftMatch = gift * pilotAmount(params.rate);
+    const available = Math.max(0, tax - otherCredits) * pilotAmount(params["liability-limit-rate"]);
+    assert.equal(Math.min(giftMatch, maximum, available), expected);
+  }
 });
 
 test("IN deferred Lake County Worksheets A–D limit the credit to paid tax and half the phaseout headroom", () => {
@@ -659,6 +689,22 @@ function ndRenterRefund(age: number, income: number, rent: number, data = year) 
         Math.min(pilotAmount(p["renter-refund-maximum"]), excess),
       );
 }
+
+test("ND deferred college contribution credit has a $2,500 individual cap", () => {
+  const { params } = program(column("US-ND").incomeTax.credits, "nd-higher-education-donation-deferred");
+  assert.equal(params["not-yet-modelled"], true);
+  assert.equal(params.refundable, false);
+  for (const [gift, preCreditTax, expected] of [
+    [5000, 5000, 2500],
+    [6000, 6000, 2500],
+    [4000, 6000, 2000],
+    [6000, 4000, 2000],
+  ]) {
+    const giftMatch = gift * pilotAmount(params.rate);
+    const taxLimit = preCreditTax * pilotAmount(params["liability-limit-rate"]);
+    assert.equal(Math.min(giftMatch, taxLimit, pilotAmount(params["individual-maximum"])), expected);
+  }
+});
 
 test("ND property relief parameters reproduce the owner cap and the separate renter refund", () => {
   const p = ndProperty();
