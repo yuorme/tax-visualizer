@@ -1,6 +1,8 @@
 import { type Fields, program as federalProgram } from "../../../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
+import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { cashGiftDeduction } from "../../../base/regions/w/common.ts";
+import { round } from "../../../schedules/parameters.ts";
 import {
   amount,
   CoverageError,
@@ -15,7 +17,6 @@ import {
 } from "../../shared.ts";
 import type { CreditEnvironment, CreditInput, CreditRegistry } from "../../types.ts";
 import { claimed, extendedEitc, roundedPercentOf } from "./common.ts";
-import residence from "./data/years/2026/vermont-residence.json" with { type: "json" };
 
 const monthsPerYear = 12;
 
@@ -37,10 +38,9 @@ function qualifyingChild(
   );
 }
 
-function aboveOwnerIncomeLimit({ input, federalData }: CreditEnvironment, limit: number): boolean {
+function ownerHouseholdIncome({ input, federalData }: CreditEnvironment): number {
   // HI-144 line d uses Box 1 for each worker. Line p deducts employee FICA only on wages included on d.
   const wages = earnedIncome(input);
-  if (Math.round(wages) <= limit) return false;
   if (!federalData) throw new CoverageError("federalData", "HI-144 requires employee payroll parameters");
   const workers = input.workers.map(w => ({
     ...w,
@@ -54,7 +54,74 @@ function aboveOwnerIncomeLimit({ input, federalData }: CreditEnvironment, limit:
       throw new CoverageError(line.id, "HI-144 requires employee FICA on reported wages");
     withheld += line.amount;
   }
-  return Math.round(wages) - Math.round(withheld) > limit;
+  return Math.max(0, Math.round(wages) - round(withheld));
+}
+
+function incomeShare(params: Fields, key: string, income: number) {
+  const band = rows(params[key], key).findLast(row => income >= number(row, "from", "USD/year"));
+  if (!band) throw new CoverageError(key, "Missing Vermont circuit-breaker income band");
+  return decimalProduct(income, number(band, "rate", "percent"), 0.01);
+}
+
+function homesteadCredit(environment: CreditEnvironment, params: Fields): number {
+  const { quantities, jurisdictionInputs } = environment.input;
+  if (quantities.tenure !== "owner" || jurisdictionInputs.propertyReliefAlreadyIncluded) return 0;
+  const bill = jurisdictionInputs.annualOwnerTax;
+  if (bill.status === "available" && bill.value === 0) return 0;
+  const limit = number(params, "income-limit", "USD/year");
+  // Without a parcel, wages below the limit establish the town-facts gap even without federal payroll data.
+  const wages = Math.round(earnedIncome(environment.input));
+  const income = !jurisdictionInputs.vtHomestead && wages <= limit ? wages : ownerHouseholdIncome(environment);
+  if (income > limit) return 0;
+  if (bill.status !== "available") throw new CoverageError("jurisdictionInputs.annualOwnerTax", bill.reason);
+  const {
+    listedHousesiteValue,
+    commonLevelOfAppraisal,
+    educationRatePercent,
+    municipalRatePercent,
+    incomeSpendingAdjustment,
+  } = jurisdictionInputs.vtHomestead ?? {};
+  if (
+    listedHousesiteValue === undefined ||
+    commonLevelOfAppraisal === undefined ||
+    educationRatePercent === undefined ||
+    municipalRatePercent === undefined ||
+    incomeSpendingAdjustment === undefined
+  )
+    throw new CoverageError(
+      "vt-owner-property-credit",
+      "Owner relief requires the listed housesite value, both bill rates, common level of appraisal and town income spending adjustment",
+    );
+
+  // Convert each statutory equalized-value limit to listed dollars before applying the local bill rate.
+  const educationTax = (limit: string) =>
+    decimalProduct(
+      Math.min(listedHousesiteValue, decimalProduct(number(params, limit, "USD"), commonLevelOfAppraisal)),
+      educationRatePercent,
+      0.01,
+    );
+  const higher = income >= number(params, "higher-income-start", "USD/year");
+  const eligibleTax = educationTax(higher ? "higher-income-value-limit" : "other-value-limit");
+  const incomeTax = decimalProduct(income, percentage(params, "income-percentage-base"), incomeSpendingAdjustment);
+  let education = Math.max(0, decimalSum(eligibleTax, -incomeTax));
+  let municipal = 0;
+  if (income <= number(params, "low-income-ceiling", "USD/year")) {
+    // §6066(a)(4) credits only the excess remaining after the basic credit, so take the larger total.
+    education = Math.max(
+      education,
+      educationTax("low-income-value-reduction"),
+      decimalSum(eligibleTax, -incomeShare(params, "education-circuit-bands", income)),
+    );
+    const municipalTax = decimalProduct(listedHousesiteValue, municipalRatePercent, 0.01);
+    municipal = Math.max(0, decimalSum(municipalTax, -incomeShare(params, "municipal-income-bands", income)));
+  }
+  return round(
+    decimalSum(
+      Math.min(education, number(params, "education-credit-cap", "USD/year")),
+      Math.min(municipal, number(params, "municipal-credit-cap", "USD/year")),
+    ),
+    2,
+  );
 }
 
 function familyColumn(row: Fields, key: string, family: number, unit: "USD/month" | "USD/year") {
@@ -139,19 +206,7 @@ export const vermontCredits: CreditRegistry = {
     order: 130,
     scope: "filing-unit",
     refundability: () => true,
-    calculate: (environment, { params }) => {
-      const { input } = environment;
-      if (input.quantities.tenure !== "owner" || input.jurisdictionInputs.propertyReliefAlreadyIncluded)
-        return { amount: 0 };
-      const bill = input.jurisdictionInputs.annualOwnerTax;
-      if (bill.status === "available" && bill.value === 0) return { amount: 0 };
-      if (aboveOwnerIncomeLimit(environment, number(params, "income-limit", "USD/year"))) return { amount: 0 };
-      if (bill.status !== "available") throw new CoverageError("jurisdictionInputs.annualOwnerTax", bill.reason);
-      throw new CoverageError(
-        "vt-owner-property-credit",
-        "Owner relief requires the education and municipal bill amounts, town spending adjustment and equalized housesite value",
-      );
-    },
+    calculate: (environment, { params }) => ({ amount: homesteadCredit(environment, params) }),
   },
   "vt-renter-credit": {
     order: 140,
@@ -160,7 +215,7 @@ export const vermontCredits: CreditRegistry = {
     calculate: ({ input }, { params }) => {
       if (input.quantities.tenure !== "renter") return { amount: 0 };
       const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
-      if (months < residence.minimumRentalMonths.value) return { amount: 0 };
+      if (months < number(params, "minimum-rental-months", "months")) return { amount: 0 };
       const income = Math.round(federalLines(input).adjustedGrossIncome);
       const family = input.filingUnit.adults.length + input.filingUnit.dependents.filter(claimed).length;
       const cap = number(params, "credit-cap", "USD/year");
@@ -171,17 +226,21 @@ export const vermontCredits: CreditRegistry = {
       for (const county of rows(params["county-schedule"], "county-schedule")) {
         const upper = familyColumn(county, "partial-credit-income-limits", family, "USD/year");
         if (income > upper) continue;
-        const rent = amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent");
-        if (!rent) continue;
         let award: number;
         if (input.quantities.housingSubsidyStatus === "subsidized") {
-          if (input.quantities.rentBasis === "acs-gross-rent-proxy")
+          const tenantPaid = input.jurisdictionInputs.vtAnnualTenantPaidRent;
+          if (tenantPaid === undefined && input.quantities.rentBasis === "acs-gross-rent-proxy")
             throw new CoverageError(
               "jurisdictionInputs.annualQualifyingRent",
               "Subsidized Vermont renters need tenant-paid rent",
             );
+          const rent =
+            tenantPaid ??
+            amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent");
           award = Math.min(cap, rent * rate);
         } else {
+          if (!amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"))
+            continue;
           // Ordinary tenancy when subsidy status is unspecified. RCC-146 prorates the annual county credit.
           const lower = familyColumn(county, "full-credit-income-limits", family, "USD/year");
           const monthlyRent = familyColumn(county, "monthly-fair-market-rents", family, "USD/month");

@@ -81,6 +81,18 @@ export const homeOverridesSchema = z
     propertyReliefAlreadyIncluded: z.boolean().optional(),
     // One entry per eligible vehicle, combining qualifying payments on that vehicle for the year.
     ctVehiclePropertyTaxPaid: z.array(nonnegativeSchema).optional(),
+    vtHomestead: z
+      .strictObject({
+        // Claimant's housesite on the grand list. Both local bill rates are per $100 of listed value.
+        listedHousesiteValue: nonnegativeSchema,
+        educationRatePercent: percentSchema,
+        municipalRatePercent: percentSchema,
+        commonLevelOfAppraisal: z.number().positive(), // Listed / equalized value, expressed as a ratio.
+        incomeSpendingAdjustment: z.number().positive(), // Town multiplier for the income-based tax.
+      })
+      .partial()
+      .optional(),
+    vtAnnualTenantPaidRent: nonnegativeSchema.optional(),
     nhHomesteadRelief: z
       .strictObject({
         assessedValueAfterExemptions: nonnegativeSchema,
@@ -95,6 +107,8 @@ export const homeOverridesSchema = z
     cityEffectivePercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if (o.home !== "US-VT" && (o.vtHomestead !== undefined || o.vtAnnualTenantPaidRent !== undefined))
+      ctx.addIssue({ code: "custom", message: "Vermont housing credit inputs require a Vermont home" });
     if (o.ctVehiclePropertyTaxPaid !== undefined && o.home !== "US-CT")
       ctx.addIssue({ code: "custom", path: ["ctVehiclePropertyTaxPaid"], message: "Requires a Connecticut home" });
     if (o.nhHomesteadRelief !== undefined && o.home !== "US-NH")

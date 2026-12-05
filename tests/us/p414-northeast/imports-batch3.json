@@ -5,8 +5,8 @@
     {
       "path": "data/us/2026/northeast/VT.yaml",
       "sha256": "b1f9f15515affe5f28dec0abf5fa05166c2b80652b90c700dde1b20a1f09de60",
-      "productionSha256": "8010873ed3e3ffe524eabcf5891c8fdccaa6416cf9e395511ac73db4baba296a",
-      "change": "#602 review"
+      "productionSha256": "d094c4e4233414b3eed220465e66819c6cdb8e54c309a56d459ce32c69016928",
+      "change": "#602 review and #609 Vermont housing inputs and instructions"
     },
     {
       "path": "docs/verification/2026/sources/p4-ne-eia-fuel-2026.txt",

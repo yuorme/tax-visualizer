@@ -216,11 +216,12 @@ export function createStateCreditCalculator(
         if (refundable) {
           refundableCredits.push(credit);
           usedRefundable += amount;
-          // DP-8 and ANCHOR pay separately from the income return. DP-8 is claimed after the final bill year.
+          // DP-8 and ANCHOR pay separately. The Vermont homestead claim reduces the following property bill.
           if (
             !component.propertyBillRelief &&
             program.program !== "nj-anchor-prior-year-proxy" &&
-            program.program !== "nh-low-moderate-property-relief"
+            program.program !== "nh-low-moderate-property-relief" &&
+            program.program !== "vt-owner-property-credit"
           )
             refundableIncomeTaxCredits += amount;
         } else {

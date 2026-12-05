@@ -43,6 +43,112 @@
       }
     }
   },
+  "homesteadClaims": [
+    {
+      "case": "review worked example",
+      "wages": 100000,
+      "listed": 250000,
+      "cla": 1,
+      "education": 2,
+      "municipal": 1,
+      "adjustment": 1.25,
+      "award": 2191.25
+    },
+    {
+      "case": "both caps",
+      "wages": 0,
+      "listed": 400000,
+      "cla": 1,
+      "education": 2,
+      "municipal": 1,
+      "adjustment": 1,
+      "award": 8000
+    },
+    {
+      "case": "education cap alone",
+      "wages": 0,
+      "listed": 400000,
+      "cla": 1,
+      "education": 2,
+      "municipal": 0.25,
+      "adjustment": 1,
+      "award": 6600
+    },
+    {
+      "case": "municipal cap alone",
+      "wages": 0,
+      "listed": 400000,
+      "cla": 1,
+      "education": 0.5,
+      "municipal": 1,
+      "adjustment": 1,
+      "award": 4400
+    },
+    {
+      "case": "education circuit limited to equalized value",
+      "wages": 27071,
+      "listed": 360000,
+      "cla": 0.8,
+      "education": 1.25,
+      "municipal": 0.75,
+      "adjustment": 1.5,
+      "award": 5450
+    },
+    {
+      "case": "minimum education relief",
+      "wages": 50893,
+      "listed": 25000,
+      "cla": 0.8,
+      "education": 2,
+      "municipal": 1,
+      "adjustment": 1.25,
+      "award": 240
+    },
+    {
+      "case": "income route exceeds circuit",
+      "wages": 10828,
+      "listed": 100000,
+      "cla": 1,
+      "education": 1,
+      "municipal": 1,
+      "adjustment": 0.5,
+      "award": 1600
+    },
+    {
+      "case": "higher income value limit",
+      "wages": 97455,
+      "listed": 245000,
+      "cla": 0.8,
+      "education": 2,
+      "municipal": 1,
+      "adjustment": 1.25,
+      "award": 1350
+    },
+    {
+      "case": "middle income value limit",
+      "wages": 86627,
+      "listed": 330000,
+      "cla": 0.8,
+      "education": 1.5,
+      "municipal": 1,
+      "adjustment": 1.25,
+      "award": 2800
+    }
+  ],
+  "nyOwnerWithTownInputs": {
+    "award": 2191.25,
+    "stateTax": 1884.75,
+    "federalTax": 10635,
+    "netYearlyTax": 27264.30504240395
+  },
+  "subsidizedClaims": [
+    { "case": "six months paid", "wages": 10000, "months": 6, "rent": 6000, "award": 750 },
+    { "case": "annual cap", "wages": 10000, "months": 12, "rent": 30000, "award": 3250 },
+    { "case": "no tenant payment", "wages": 10000, "months": 12, "rent": 0, "award": 0 },
+    { "case": "five months", "wages": 10000, "months": 5, "rent": 6000, "award": 0 },
+    { "case": "last eligible county", "wages": 56745, "months": 12, "rent": 6000, "award": 196.74814593050942 },
+    { "case": "no eligible county", "wages": 56746, "months": 12, "rent": 6000, "award": 0 }
+  ],
   "reviewOwners": {
     "single": {
       "income": {

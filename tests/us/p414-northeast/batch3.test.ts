@@ -8,6 +8,7 @@ import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
 import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
+import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import type { Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
@@ -24,6 +25,7 @@ import {
   column,
   forState,
   household,
+  incomplete,
   near,
   schedule,
   stateResult,
@@ -65,7 +67,7 @@ test("Northeast batch 3 pins every Vermont collector import and the exact review
       .digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
     if (actual !== file.sha256) {
-      assert.equal(file.change, "#602 review", file.path);
+      assert.equal(file.change, "#602 review and #609 Vermont housing inputs and instructions", file.path);
       changed.push(file.path);
     }
     paths.add(file.path);
@@ -106,6 +108,138 @@ test("VT moved P8b owner pins the known subtotal and the gross homestead bill ga
     near(result.tax.lines.find(line => line.id === id)?.amount, value, id);
   }
   near(result.tax.knownTaxSubtotal, expected.knownTaxSubtotal, "VT owner known subtotal");
+});
+
+function ownerClaim(c: (typeof golden.homesteadClaims)[number]) {
+  return household(home, {
+    tenure: "owner",
+    wages: [c.wages],
+    overrides: {
+      annualPropertyBill: (c.listed * (c.education + c.municipal)) / 100,
+      propertyReliefAlreadyIncluded: false,
+      vtHomestead: {
+        listedHousesiteValue: c.listed,
+        commonLevelOfAppraisal: c.cla,
+        educationRatePercent: c.education,
+        municipalRatePercent: c.municipal,
+        incomeSpendingAdjustment: c.adjustment,
+      },
+    },
+  });
+}
+
+test("VT moved P8b homeowner with the review's town facts completes the income election", () => {
+  const owner = moved("ny-owner", home);
+  const result = stateResult({
+    ...owner,
+    homeOverrides: {
+      home,
+      year: owner.year,
+      vtHomestead: {
+        listedHousesiteValue: 225000,
+        commonLevelOfAppraisal: 1,
+        educationRatePercent: 2,
+        municipalRatePercent: 0.4,
+        incomeSpendingAdjustment: 1.25,
+      },
+    },
+  });
+  const expected = golden.nyOwnerWithTownInputs;
+  assert.equal(result.credit(ownerCredit), expected.award);
+  assert.equal(result.tax("state-income"), expected.stateTax);
+  assert.equal(result.tax("federal-income"), expected.federalTax);
+  near(result.bar.tax.netYearlyTax, expected.netYearlyTax, "ranked total");
+});
+
+for (const c of golden.homesteadClaims) {
+  test(`VT homestead claim: ${c.case}`, () => {
+    assert.equal(stateResult(ownerClaim(c)).credit(ownerCredit), c.award);
+  });
+}
+
+for (const c of golden.subsidizedClaims) {
+  test(`VT tenant-paid annual rent: ${c.case}`, () => {
+    const renter = household(home, {
+      wages: [c.wages],
+      entries: { qualifyingRentMonths: c.months },
+      overrides: { vtAnnualTenantPaidRent: c.rent },
+    });
+    near(stateResult({ ...renter, housingSubsidyStatus: "subsidized" }).credit(renterCredit), c.award, c.case);
+  });
+}
+
+test("VT home and year overrides preserve the gaps for absent and partial facts", () => {
+  const owner = ownerClaim(golden.homesteadClaims[0]);
+  const overrides = owner.homeOverrides;
+  assert.ok(overrides?.vtHomestead);
+  for (const key of Object.keys(overrides.vtHomestead)) {
+    const partial: NonNullable<UsScenario["homeOverrides"]>["vtHomestead"] = {
+      ...overrides.vtHomestead,
+      [key]: undefined,
+    };
+    assert.ok(
+      incomplete({ ...owner, homeOverrides: { ...overrides, vtHomestead: partial } }, data).some(
+        gap => gap.path === ownerCredit,
+      ),
+      key,
+    );
+  }
+  assert.equal(
+    stateResult({ ...owner, homeOverrides: { ...overrides, propertyReliefAlreadyIncluded: true } }).credit(ownerCredit),
+    0,
+  );
+  assert.equal(changeHome(changeHome(owner, "US-NH"), home).homeOverrides, undefined);
+  for (const invalid of [
+    { ...overrides, year: 2025 },
+    { ...overrides, vtHomestead: { commonLevelOfAppraisal: 0 } },
+    { ...overrides, vtHomestead: { municipalRatePercent: -1 } },
+    { ...overrides, vtAnnualTenantPaidRent: -1 },
+  ])
+    assert.throws(() => parseScenario({ ...owner, homeOverrides: invalid }));
+  assert.throws(() => parseScenario({ ...owner, home: "US-NH", homeOverrides: { ...overrides, home: "US-NH" } }));
+  const renter = { ...household(home, { wages: [10000] }), housingSubsidyStatus: "subsidized" as const };
+  assert.ok(incomplete(renter, data).some(gap => gap.path === "jurisdictionInputs.annualQualifyingRent"));
+  const legacy = { ...renter, household: { ...renter.household, monthlyQualifyingRent: 500 } };
+  assert.equal(stateResult(legacy).credit(renterCredit), 750);
+  assert.equal(
+    stateResult({ ...legacy, homeOverrides: { home, year: 2026, vtAnnualTenantPaidRent: 0 } }).credit(renterCredit),
+    0,
+  );
+});
+
+test("VT household income boundaries select education alternatives and municipal bands", () => {
+  // $100,000 housesite at 1% for each levy, with a 1.25 spending adjustment.
+  const parcel = { ...golden.homesteadClaims[0], listed: 100000, education: 1, municipal: 1 };
+  const joint = household(home, {
+    tenure: "owner",
+    wages: [10, 16990],
+    status: "married-filing-jointly",
+    overrides: ownerClaim(parcel).homeOverrides,
+  });
+  // HI-144 p: $1,054 + $246.50 -> $1,301, even when binary payroll arithmetic sums just below the tie.
+  assert.equal(stateResult(joint).credit(ownerCredit), 1293.55);
+  for (const [wages, expected] of [
+    [10827, 1800.02],
+    [10828, 1550],
+    [10829, 1549.96],
+    [27070, 875.05],
+    [27071, 750],
+    [27072, 749.95],
+    [50892, 150],
+    [50893, 150],
+    [50894, 0],
+  ])
+    assert.equal(stateResult(ownerClaim({ ...parcel, wages })).credit(ownerCredit), expected, String(wages));
+  const large = { ...parcel, listed: 450000, education: 2 };
+  for (const [wages, expected] of [
+    [97454, 5600],
+    [97455, 2250],
+    [97456, 2249.98],
+    [118138, 1772.5],
+    [118139, 0],
+  ]) {
+    assert.equal(stateResult(ownerClaim({ ...large, wages })).credit(ownerCredit), expected, String(wages));
+  }
 });
 
 for (const [status, wages, dependents, annualMortgageInterest] of [
@@ -586,7 +720,7 @@ test("VT retains the statutory homestead and municipal and education circuit-bre
 });
 
 test("VT homestead parameters reproduce statutory examples on both sides of the value and income cutoffs", () => {
-  // Synthetic town inputs isolate §6066(a). The public engine only has the aggregate property bill.
+  // Isolate the statutory components before combining them in the household credit.
   const p = housingParams(ownerCredit);
   const modeledEducationRelief = (income: number, housesite: number, taxRate: number) => {
     const valueLimit = amount(

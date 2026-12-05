@@ -261,6 +261,32 @@ test("VT joint itemizer uses the worksheet above $75,000 of Vermont taxable inco
   assertReturn(lower, owner, 10241);
 });
 
+test("VT homestead credit on the following bill preserves both current-year Schedule A payments", () => {
+  const scenario = household("US-VT", {
+    tenure: "owner",
+    wages: [100000],
+    entries: { annualMortgageInterest: 20000 },
+    overrides: {
+      annualPropertyBill: 7500,
+      propertyReliefAlreadyIncluded: false,
+      vtHomestead: {
+        listedHousesiteValue: 250000,
+        commonLevelOfAppraisal: 1,
+        educationRatePercent: 2,
+        municipalRatePercent: 1,
+        incomeSpendingAdjustment: 1.25,
+      },
+    },
+  });
+  const [bar] = calculateHousehold(scenario, { ...year, jurisdictions: [jurisdiction("US-VT")] }).results;
+  const income = complete(bar.incomeTax);
+  assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 4076);
+  assert.equal(income.federal.allowedSalt, 11576);
+  assert.equal(income.federal.taxableIncome, 68424);
+  assert.equal(bar.tax.lines.find(line => line.id === "state-income")?.amount, 1884.75);
+  assert.equal(bar.tax.lines.find(line => line.id === "property")?.amount, 7500);
+});
+
 test("WI rounds the Form 1 worksheet before the payment reaches the $75,000 federal row", () => {
   const column = jurisdiction("US-WI");
   const owner = { wages: [104515], property: 2000 };

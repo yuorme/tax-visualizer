@@ -161,6 +161,7 @@ housingCredits:
             basis: published
             estimated: false
         credit-cap: { status: available, value: 3250, unit: USD/year, evidence: *a4 }
+        minimum-rental-months: { status: available, value: 6, unit: months, evidence: *a4 }
         co-resident-credit-percent: { status: available, value: 50, unit: percent, evidence: *a4 }
         population-total:
           status: available

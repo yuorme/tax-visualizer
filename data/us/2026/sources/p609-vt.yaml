@@ -1,0 +1,14 @@
+p609-vt-hs122:
+  label: HS-122 Homestead Declaration and Property Tax Credit Claim and HI-144 instructions
+  publisher: Vermont Department of Taxes
+  vintage: 2026 claim on 2025 income
+  url: https://tax.vermont.gov/sites/tax/files/documents/HS-122-Instr-2025.pdf
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p609-vt-rcc146:
+  label: RCC-146 Renter Credit Claim instructions
+  publisher: Vermont Department of Taxes
+  vintage: 2025 income
+  url: https://tax.vermont.gov/sites/tax/files/documents/RCC-146-Instr-2025.pdf
+  retrievedOn: 2026-12-05
+  publicationStatus: final

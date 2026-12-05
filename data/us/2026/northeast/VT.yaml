@@ -1370,6 +1370,8 @@ housingCredits:
           - p4-ne-vt-housing-law
           - p4-ne-vt-legislation-pdf-2026
           - p4-ne-vt-symposium-2026
+          - p4-ne-vt-renter-definitions
+          - p609-vt-hs122
         vintage: current statute; 2026
         basis: derived
         estimated: true
@@ -1599,11 +1601,8 @@ housingCredits:
             estimated: true
             derivation: Retain47000 for claims filed2027. Department2026 legislative highlights says50000 starts
               claims2028; statutory effectiveJuly2027 is fiscal-year timing.
-        required-town-data:
-          status: missing
-          unit: fraction
-          reason: An eligible gross-bill calculation requires the education and municipal bill split, equalized
-            housesite value and town spending adjustment. The ACS aggregate rate cannot supply them.
+        town-data: Local education and municipal bill rates apply to the listed housesite. Divide its
+          listed value by the common level of appraisal for the statutory equalized-value limits.
     - id: vt-renter-credit
       program: vt-renter-credit
       stage: housing-credit
@@ -1618,6 +1617,7 @@ housingCredits:
           - p4-ne-vt-housing-law
           - p4-ne-fix-vt-renter-awards
           - p4-ne-fix-vt-county-pop
+          - p609-vt-rcc146
         vintage: FY 2026 HUD; 2025 Census and Vermont bedroom convention
         basis: derived
         estimated: true
@@ -1630,6 +1630,15 @@ housingCredits:
         - married-filing-jointly
         - married-filing-separately
       params:
+        minimum-rental-months:
+          status: available
+          value: 6
+          unit: months
+          evidence:
+            sources: [p4-ne-vt-housing-law, p609-vt-rcc146]
+            vintage: current statute
+            basis: published
+            estimated: false
         credit-fmr-percent:
           status: available
           value: 12.5
