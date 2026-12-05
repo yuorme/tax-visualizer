@@ -357,7 +357,7 @@ test("IN Clark County proxy overpays by 1.95¢ and lowers federal tax by $11", (
 
 // https://github.com/yuorme/tax-visualizer/issues/612
 // This separate high-income worksheet case is above the federal table ceiling.
-test("VA unrounded Schedule A line 5a understates state tax by $2 after the itemized worksheet", () => {
+test("VA Schedule A rounds line 5a before the itemized worksheet", () => {
   const bar = calculateHome(
     household("US-VA", {
       wages: [548001],
@@ -368,8 +368,8 @@ test("VA unrounded Schedule A line 5a understates state tax by $2 after the item
   );
   const income = complete(bar.incomeTax);
   assert.equal(income.federal.additionalLines.saltCap, 27499.7);
-  assert.equal(income.stateReturn.bases[0].returnLines.itemizedReductionRatio, 0.125);
-  assert.equal(income.stateTaxes[0].taxBeforeCredits - 30070, -2);
+  assert.equal(income.stateReturn.bases[0].returnLines.itemizedReductionRatio, 0.124);
+  assert.equal(income.stateTaxes[0].taxBeforeCredits, 30070);
 });
 
 // https://github.com/yuorme/tax-visualizer/issues/619

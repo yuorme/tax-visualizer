@@ -102,7 +102,11 @@ export const virginiaSpouse: CreditDefinition = {
     const base = companion(input, "base", "va-resident-base-v1");
     const lower = Math.min(
       ...input.workers.map(
-        w => Math.round(w.federalIncomeWages) - number(base.params, "per-person-exemption", "USD/year"),
+        w =>
+          Math.round(w.federalIncomeWages) -
+          number(base.params, "per-person-exemption", "USD/year") -
+          (input.base.returnLines[`ageDeduction:${w.workerId}`] ?? 0) -
+          (input.base.returnLines[`ageExemption:${w.workerId}`] ?? 0),
       ),
     );
     if (lower <= 0) return { amount: 0 };
@@ -174,6 +178,7 @@ function independentVirginiaElection(environment: CreditEnvironment, params: Fie
 
 function virginiaElection(environment: CreditEnvironment, params: Fields) {
   const { input, applied } = environment;
+  if (input.base.returnLines.claimsAge) return { cli: 0, refundable: 0 };
   const unroundedCredit = decimalProduct(
     federalLines(input).earnedIncomeCredit,
     percentage(params, "federal-eitc-percent"),

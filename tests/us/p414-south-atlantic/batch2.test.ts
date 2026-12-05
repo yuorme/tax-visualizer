@@ -16,7 +16,7 @@ import type { JurisdictionData } from "../../../src/us/data/schema.ts";
 import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-sa/reference-values.json" with { type: "json" };
 import households from "../p8b/households.json" with { type: "json" };
-import { child, complete, household, incomplete, moved, near, year } from "../p414-south-central/production.ts";
+import { child, complete, household, moved, near, year } from "../p414-south-central/production.ts";
 import golden from "./golden-batch2.json" with { type: "json" };
 import imports from "./imports-batch2.json" with { type: "json" };
 
@@ -47,7 +47,11 @@ function assertImportHashes(files: ImportRecord[], digest = fileDigest) {
       continue;
     }
     assert.equal(file.productionSha256, actual, `Production hash for ${file.path}`);
-    assert.equal(file.change, "#606 review", `Review marker for ${file.path}`);
+    assert.equal(
+      file.change,
+      /\/(MD|VA)\.yaml$/.test(file.path) ? "#606 review and #612 return rules" : "#606 review",
+      `Review marker for ${file.path}`,
+    );
     changed.push(file.path);
   }
   assert.deepEqual(
@@ -127,16 +131,20 @@ for (const code of codes) {
   });
 }
 
-// Known engine gap, kept visible: Virginia's separate-return candidate (two Forms 760, status 3) cannot allocate a
-// dependent, so the whole household is incomplete even though the joint return with the spouse tax adjustment is
-// cheaper than either allocation. A fix fails this test and is then pinned to the hand-calculated joint result.
-test(`${label} VA renting family: dependent allocation gap blocks the cheaper joint return`, () => {
-  const gaps = incomplete(moved("tx-renting-family", "US-VA"), year);
+test(`${label} VA renting family ranks on its cheaper joint return`, () => {
+  const result = complete(moved("tx-renting-family", "US-VA"));
+  const expected = golden.returns["VA tx-renting-family"].expected;
+  assert.equal(result.income.stateReturn.filing, "federal-unit");
+  assert.deepEqual(result.income.elections, expected.elections);
   assert.deepEqual(
-    gaps.map(gap => gap.path),
-    [golden.gaps["VA tx-renting-family"].engineGap],
+    result.income.stateReturn.bases.map(b => b.taxableIncome),
+    expected.stateTaxable,
   );
-  const expected = golden.gaps["VA tx-renting-family"].expected;
+  near(result.income.federal.taxableIncome, expected.federalTaxable, "federal taxable income");
+  near(result.income.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "SALT payment");
+  near(result.income.score, expected.score, "combined income tax");
+  for (const [id, amount] of Object.entries(expected.lines)) near(result.tax(id), amount, id);
+  near(result.bar.tax.netYearlyTax, expected.netYearlyTax, "yearly tax");
   const tax = (taxable: number) => Math.round(scheduleTax(bracketRows("VA"), taxable));
   const exemption = references.VA.personalExemption;
   assert.equal(95000 - references.VA.standardDeductions["married-filing-jointly"] - 3 * exemption, 74710);
@@ -158,8 +166,8 @@ test(`${label} VA renting family: dependent allocation gap blocks the cheaper jo
   );
 });
 
-test(`${label} VA childless itemizing couple: expense allocation gap blocks the joint return`, () => {
-  const expected = golden.gaps["VA itemizing couple"];
+test(`${label} VA childless itemizing couple: ranks on the joint return with unallocated expenses`, () => {
+  const expected = golden.returns["VA itemizing couple"];
   const input = household("US-VA", {
     status: "married-filing-jointly",
     wages: expected.wages,
@@ -167,10 +175,10 @@ test(`${label} VA childless itemizing couple: expense allocation gap blocks the 
     entries: { annualMortgageInterest: expected.interest },
     overrides: { annualPropertyBill: expected.property },
   });
-  assert.deepEqual(
-    incomplete(input, year).map(gap => gap.path),
-    [expected.engineGap],
-  );
+  const result = complete(input);
+  assert.equal(result.income.stateReturn.filing, "federal-unit");
+  assert.equal(result.income.stateReturn.bases[0].taxableIncome, expected.jointTaxable);
+  assert.equal(result.tax("state-income"), expected.jointLiability);
   const { personalExemption, spouseTaxAdjustment } = references.VA;
   const gross = expected.wages.reduce((sum, wage) => sum + wage, 0);
   const taxable = gross - expected.interest - expected.property - 2 * personalExemption;
@@ -197,7 +205,7 @@ interface Probe {
   refundOnly?: {
     refundableEitc: number;
     netStateTax: number;
-    local?: { county: number; city: number; engineTotal: number; netLiability: number };
+    local?: { county: number; city: number; netLiability: number };
   };
 }
 
@@ -251,9 +259,9 @@ for (const expected of golden.probes as Probe[]) {
     near(result.tax(payrollLine[expected.home]), 0, "state payroll");
     const gross = expected.wages.reduce((a, b) => a + b, 0);
     const local = localPercent(expected.home);
-    near(result.tax("county-income"), (local.county / 100) * gross, "county income tax");
-    near(result.tax("city-income"), (local.city / 100) * gross, "city income tax");
-    if (expected.refundOnly) assertMarylandRefundOnlyGap(result, expected, gross);
+    near(result.tax("county-income"), expected.refundOnly ? 0 : (local.county / 100) * gross, "county income tax");
+    near(result.tax("city-income"), expected.refundOnly ? 0 : (local.city / 100) * gross, "city income tax");
+    if (expected.refundOnly) assertMarylandRefundOnly(result, expected, gross);
     // None of the four deducts federal income tax, so the yearly total is FICA, federal and state tax, the local
     // lines and any entered property bill.
     const others = result.bar.tax.lines
@@ -270,7 +278,7 @@ for (const expected of golden.probes as Probe[]) {
   });
 }
 
-function assertMarylandRefundOnlyGap(result: ReturnType<typeof complete>, expected: Probe, gross: number) {
+function assertMarylandRefundOnly(result: ReturnType<typeof complete>, expected: Probe, gross: number) {
   const { credits, federalEitc, refundOnly } = expected;
   assert.ok(refundOnly && credits && federalEitc !== undefined);
   const status = expected.status ?? "single";
@@ -278,14 +286,11 @@ function assertMarylandRefundOnlyGap(result: ReturnType<typeof complete>, expect
   assert.ok(gross < references.MD.ordinaryWageFilingThresholds[status]);
   const percent = status === "single" ? references.MD.eitc.childlessPercent : references.MD.eitc.refundablePercent;
   assert.equal(Math.round((percent * federalEitc) / 100), refundOnly.refundableEitc);
-  near(
-    result.credit("md-eitc-reconciliation:refundable"),
-    refundOnly.refundableEitc - expected.schedule[0],
-    "engine subtracts tax from refundable EITC",
-  );
+  near(result.credit("md-eitc-reconciliation:refundable"), refundOnly.refundableEitc, "refund-only EITC");
   const otherRefunds = (credits["md-child-credit"] ?? 0) + (credits["md-renters-credit"] ?? 0);
   assert.equal(-refundOnly.refundableEitc - otherRefunds, refundOnly.netStateTax);
-  assert.equal(expected.state - refundOnly.netStateTax, expected.schedule[0]);
+  assert.equal(expected.state, refundOnly.netStateTax);
+  assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, 0);
   if (refundOnly.local) {
     const county = result.tax("county-income");
     const city = result.tax("city-income");
@@ -293,18 +298,18 @@ function assertMarylandRefundOnlyGap(result: ReturnType<typeof complete>, expect
     const cents = (dollars: number) => Math.round(dollars * 100) / 100;
     assert.equal(cents(county), refundOnly.local.county);
     assert.equal(cents(city), refundOnly.local.city);
-    assert.equal(cents(county + city), refundOnly.local.engineTotal);
+    assert.equal(cents(county + city), refundOnly.local.netLiability);
     assert.equal(refundOnly.local.netLiability, 0);
   }
 }
 
 test(`${label} MD dependent age 65 qualifies for one more phased exemption`, () => {
-  const gap = golden.gaps["MD senior dependent"];
+  const gap = golden.returns["MD senior dependent"];
   const { additionalDependentExemption, exemptionBands } = references.MD;
   const { minimumAge, maximum } = additionalDependentExemption;
   for (const [age, expected] of [
     [minimumAge - 1, gap.age64],
-    [minimumAge, gap.age65Engine],
+    [minimumAge, gap.age65Return],
   ] as const) {
     const result = complete(
       household("US-MD", {
@@ -324,7 +329,7 @@ test(`${label} MD dependent age 65 qualifies for one more phased exemption`, () 
     Math.round(scheduleTax(references.MD.jointSchedule, gap.age65Return.taxable + 25)),
     gap.age65Return.state,
   );
-  assert.equal(gap.age65Engine.state - gap.age65Return.state, 152);
+  assert.equal(gap.age64.state - gap.age65Return.state, 152);
 });
 
 test(`${label} MD state and Anne Arundel tables at $50,000 taxable`, () => {
@@ -390,9 +395,9 @@ test(`${label} VA single low-income credit ends one dollar above the poverty gui
   assertVirginiaPovertyEdge(year, 15961, 0);
 });
 
-test(`${label} VA age deduction worksheet and the January 1 birthday gap`, () => {
+test(`${label} VA age deduction worksheet and the January 1 birthday`, () => {
   const { minimumAge, latestBirthDate, maximum, singlePhaseoutStart, additionalExemption } = references.VA.ageDeduction;
-  const gap = golden.gaps["VA January 1 birthday"];
+  const gap = golden.returns["VA January 1 birthday"];
   for (const [afagi, expected] of [
     [50000, 12000],
     [50001, 11999],
@@ -406,11 +411,20 @@ test(`${label} VA age deduction worksheet and the January 1 birthday gap`, () =>
     ...input,
     filingUnit: { ...input.filingUnit, adults: [{ ...input.filingUnit.adults[0], age }] },
   });
-  // The age-only contract conflates January 1 with later birthdays at calendar age 64.
+  // Omission keeps the ordinary December 31 calendar age.
   const result = complete(parseScenario(atAge(gap.ageAtYearEnd)));
-  assert.equal(result.income.stateReturn.bases[0].taxableIncome, gap.engine.taxable);
-  assert.deepEqual(scheduleAmounts(result, "VA"), [gap.engine.state]);
+  assert.equal(result.income.stateReturn.bases[0].taxableIncome, gap.laterBirthday.taxable);
+  assert.deepEqual(scheduleAmounts(result, "VA"), [gap.laterBirthday.state]);
   assert.throws(() => parseScenario(atAge(minimumAge)), /age/);
+  const january = atAge(gap.ageAtYearEnd);
+  const birthday = complete(
+    parseScenario({
+      ...january,
+      filingUnit: { ...january.filingUnit, adults: [{ ...january.filingUnit.adults[0], januaryFirstBirthday: true }] },
+    }),
+  );
+  assert.equal(birthday.income.stateReturn.bases[0].taxableIncome, gap.return.taxable);
+  assert.deepEqual(scheduleAmounts(birthday, "VA"), [gap.return.state]);
   assert.equal(gap.birthDate, latestBirthDate);
   const ageDeduction = Math.max(0, maximum - Math.max(0, gap.wages - singlePhaseoutStart));
   const taxable =
@@ -423,8 +437,8 @@ test(`${label} VA age deduction worksheet and the January 1 birthday gap`, () =>
   assert.equal(roundedVirginiaTax(taxable), gap.return.state);
 });
 
-test(`${label} VA Schedule A line 5a whole-dollar rounding gap`, () => {
-  const gap = golden.gaps["VA Schedule A line 5a"];
+test(`${label} VA Schedule A line 5a whole-dollar rounding`, () => {
+  const gap = golden.returns["VA Schedule A line 5a"];
   const result = complete(
     household("US-VA", {
       wages: [gap.wages],
@@ -438,13 +452,13 @@ test(`${label} VA Schedule A line 5a whole-dollar rounding gap`, () => {
   near(result.income.federal.additionalLines.saltCap, gap.federalSaltCap, "federal SALT cap");
   near(
     base.returnLines.itemizedBeforeLimitation,
-    gap.interest + gap.property + gap.federalSaltCap,
-    "engine worksheet total",
+    gap.interest + gap.property + Math.round(gap.federalSaltCap),
+    "whole-dollar worksheet total",
   );
-  assert.equal(base.returnLines.itemizedReductionRatio, gap.engine.ratio);
-  assert.equal(base.deduction, gap.engine.deduction);
-  assert.equal(base.taxableIncome, gap.engine.taxable);
-  assert.deepEqual(scheduleAmounts(result, "VA"), [gap.engine.state]);
+  assert.equal(base.returnLines.itemizedReductionRatio, gap.return.ratio);
+  assert.equal(base.deduction, gap.return.deduction);
+  assert.equal(base.taxableIncome, gap.return.taxable);
+  assert.deepEqual(scheduleAmounts(result, "VA"), [gap.return.state]);
 
   const line5a = Math.round(gap.federalSaltCap);
   const worksheetTotal = gap.interest + gap.property + line5a;
