@@ -21,20 +21,28 @@ function windowUsage(percentage, reset, now = Date.now()) {
   return { used_percentage: reset * 1000 <= now ? 0 : percentage, resets_at: reset };
 }
 
+function timestampAge(timestamp, now) {
+  if (!Number.isFinite(timestamp) || timestamp <= 0) return null;
+  const age = now - timestamp * 1000;
+  return age >= 0 ? age : null;
+}
+
 export function claudeLimits() {
   const data = readJson(join(home, ".claude/rate-limits.json"));
   const now = Date.now();
-  const updated = data?.updated;
-  const age = Number.isFinite(updated) && updated > 0 && updated * 1000 <= now ? now - updated * 1000 : null;
+  const updatedAge = timestampAge(data?.updated, now);
+  // The status line can rewrite an old reading without a new API response.
+  const sourceAge = timestampAge(data?.source_at, now);
   let fileReason;
   if (data === null) fileReason = "rate-limits.json is missing or unreadable";
-  else if (age === null) fileReason = "updated timestamp is missing or invalid";
-  else if (age > 10 * minuteMs) fileReason = "status file is stale";
+  else if (updatedAge === null) fileReason = "updated timestamp is missing or invalid";
+  else if (sourceAge === null) fileReason = "source_at timestamp is missing or invalid";
+  else if (sourceAge > 10 * minuteMs) fileReason = "source reading is stale";
 
   const result = {
     five_hour: null,
     seven_day: null,
-    updated_age_minutes: age === null ? null : Math.floor(age / minuteMs),
+    updated_age_minutes: updatedAge === null ? null : Math.floor(updatedAge / minuteMs),
     unknown_reasons: {},
   };
   for (const key of ["five_hour", "seven_day"]) {
