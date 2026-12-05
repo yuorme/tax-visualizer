@@ -38,11 +38,8 @@ export const personalExemptions: StateBaseFormula = context => {
   if (p["disability-cutoff-age"]) {
     const cutoff = number(p, "disability-cutoff-age", "years");
     for (const dependent of eligibleDependents(input)) {
-      if (!dependent.permanentlyDisabled || dependent.age > cutoff || dependent.miDisabilityExemptionClaimed === false)
-        continue;
-      if (dependent.age === cutoff && dependent.miDisabilityExemptionClaimed === undefined)
-        throw new CoverageError("miDisabilityExemptionClaimed", "Confirm eligibility on the Michigan age cutoff date");
-      exemptions += number(p, "special-personal-exemption", "USD/year");
+      if (dependent.miDisabilityExemptionClaimed && dependent.permanentlyDisabled && dependent.age <= cutoff)
+        exemptions += number(p, "special-personal-exemption", "USD/year");
     }
   }
   return [base(context, standard, exemptions)];

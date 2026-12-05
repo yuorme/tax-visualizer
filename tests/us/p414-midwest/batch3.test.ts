@@ -382,6 +382,46 @@ test("MI farmland worksheet limits the combined credits to the qualifying proper
   }
 });
 
+test("MI farmland worksheet excludes eligible unoccupied land from the homestead value screen", () => {
+  // Total taxable value $200,000, of which $100,000 is eligible unoccupied agricultural land.
+  const claim = (netAssessment: number) =>
+    stateResult(
+      household("US-MI", {
+        tenure: "owner",
+        wages: [10000],
+        entries: { homeValue: 400000 },
+        overrides: {
+          annualPropertyBill: 3000,
+          miFarmland: { agreementTax: 3000, otherEligibleTax: 0 },
+          miHomesteadTaxableValueExcludingFarmland: netAssessment,
+        },
+      }),
+    );
+  for (const value of [0, 100000, 169800]) {
+    const result = claim(value);
+    const { homestead, farmland, combined } = golden.ruleProbes.farmAssessment;
+    assert.equal(result.credit("mi-homestead-credit"), homestead);
+    assert.equal(result.credit("mi-farmland-preservation"), farmland);
+    assert.equal(result.credit("mi-homestead-credit") + result.credit("mi-farmland-preservation"), combined);
+  }
+  const above = claim(169801);
+  assert.equal(above.credit("mi-homestead-credit"), 0);
+  assert.equal(above.credit("mi-farmland-preservation"), 2650);
+});
+
+test("MI farmland worksheet rounds the half-dollar contribution on line 14", () => {
+  const result = stateResult(
+    household("US-MI", {
+      tenure: "owner",
+      wages: [10100],
+      entries: { homeValue: 100000 },
+      overrides: { annualPropertyBill: 3000, miFarmland: { agreementTax: 1600, otherEligibleTax: 1400 } },
+    }),
+  );
+  assert.equal(result.credit("mi-homestead-credit"), 1606);
+  assert.equal(result.credit("mi-farmland-preservation"), golden.ruleProbes.farmlandHalfDollar);
+});
+
 test("MI estimates home heating limits under the three statutory index rules", () => {
   const params = program(column("US-MI").incomeTax.credits, "mi-home-heating").params;
   const estimates = references.MI.homeHeating;
@@ -448,7 +488,11 @@ test("MI pins the state tax difference for a qualifying permanently disabled dep
   assert.equal(special, references.MI.specialDependentExemption);
   assert.match(source("p607-mi-special-exemption"), /totally and permanently disabled/);
   const actual = stateResult(
-    household("US-MI", { status: filing.head, wages: [75000], dependents: [child(8, { permanentlyDisabled: true })] }),
+    household("US-MI", {
+      status: filing.head,
+      wages: [75000],
+      dependents: [child(8, { permanentlyDisabled: true, miDisabilityExemptionClaimed: true })],
+    }),
   );
   assert.equal(actual.income.stateReturn.bases[0].taxableIncome, golden.ruleProbes.disabledDependent.taxable);
   assert.equal(actual.tax("state-income"), golden.ruleProbes.disabledDependent.tax);
@@ -460,20 +504,36 @@ test("MI pins the state tax difference for a qualifying permanently disabled dep
     wages: [75000],
     dependents: [child(66, { permanentlyDisabled: true })],
   });
-  const unresolved = calculateHousehold(older, { ...year, jurisdictions: [column("US-MI")] }).results[0].incomeTax;
-  assert.equal(unresolved.status, "incomplete");
-  assert.ok(unresolved.gaps.some(gap => gap.path === "miDisabilityExemptionClaimed"));
+  assert.equal(stateResult(older).line("mi-schedule"), 2686);
   const dependent = older.filingUnit.dependents[0];
   dependent.miDisabilityExemptionClaimed = true;
   assert.equal(stateResult(older).line("mi-schedule"), 2537);
   dependent.miDisabilityExemptionClaimed = false;
   assert.equal(stateResult(older).line("mi-schedule"), 2686);
   dependent.age++;
-  delete dependent.miDisabilityExemptionClaimed;
+  dependent.miDisabilityExemptionClaimed = true;
   assert.equal(stateResult(older).line("mi-schedule"), 2686);
   dependent.age = 8;
   dependent.otherDependentCreditEligible = false;
   assert.equal(stateResult(older).income.stateReturn.bases[0].exemptions, 5900);
+});
+
+test("MI dependent claiming line 9b on their own return leaves the parent's exemption unclaimed", () => {
+  const scenario = household("US-MI", {
+    status: filing.head,
+    wages: [75000],
+    dependents: [child(25, { permanentlyDisabled: true })],
+  });
+  const expected = golden.ruleProbes.disabledDependent;
+  for (const claimed of [undefined, false, true]) {
+    if (claimed !== undefined) scenario.filingUnit.dependents[0].miDisabilityExemptionClaimed = claimed;
+    const result = stateResult(scenario);
+    assert.equal(
+      result.income.stateReturn.bases[0].taxableIncome,
+      claimed ? expected.taxable : expected.unclaimedTaxable,
+    );
+    assert.equal(result.tax("state-income"), claimed ? expected.tax : expected.unclaimedTax);
+  }
 });
 
 test("MO publishes a spouse-specific chart with an inclusive upper bound on each band", () => {
@@ -614,6 +674,35 @@ test("MO deducts the refundable American Opportunity Credit on line 29 and exclu
     original.income.stateReturn.bases[0].federalTaxSubtraction - 150,
   );
   assert.equal(withCredit.tax("state-income"), Number(original.tax("state-income")) + 7);
+});
+
+test("MO Form 8863 nonrefundable and refundable amounts reach the correct federal lines", () => {
+  const scenario = household("US-MO", { wages: [75000] });
+  scenario.filingUnit.refundableAmericanOpportunityCredit = 1000;
+  scenario.filingUnit.nonrefundableEducationCredit = 1500;
+  const result = stateResult(scenario);
+  const federal = result.income.federal;
+  const expected = golden.ruleProbes.educationReturn;
+  assert.equal(federal.taxBeforeCredits - federal.nonrefundableCredits, expected.line22);
+  assert.equal(federal.otherRefundableCredits, 1000);
+  assert.equal(federal.netIncomeTax, expected.netFederal);
+  assert.equal(result.income.stateReturn.bases[0].federalTaxSubtraction, expected.deduction);
+  assert.equal(result.tax("state-income"), expected.stateTax);
+});
+
+test("MO Form 8863 consumes federal liability before the saver and child credits", () => {
+  const scenario = household("US-MO", { wages: [20000], dependents: [child(8)] });
+  scenario.filingUnit.adults[0].roth401kAnnual = 1000;
+  scenario.filingUnit.nonrefundableEducationCredit = 300;
+  const federal = stateResult(scenario).income.federal;
+  assert.equal(federal.taxBeforeCredits, 393);
+  assert.equal(federal.additionalLines.saversCredit, 93);
+  assert.equal(federal.childTaxCredit, 0);
+  assert.equal(federal.nonrefundableCredits, 393);
+  scenario.filingUnit.nonrefundableEducationCredit = 500;
+  const capped = stateResult(scenario).income.federal;
+  assert.equal(capped.additionalLines.saversCredit, 0);
+  assert.equal(capped.nonrefundableCredits, 393);
 });
 
 test("MO accessibility renovation credits expire for new expenses and adoption uses the preceding July", () => {
@@ -837,14 +926,33 @@ test("NE publishes all five 2026 School Readiness staff amounts", () => {
   assert.equal(stateResult(scenario).credit(staff.id), 0);
   for (const [i, amount] of expected.byLevel.entries()) {
     scenario.filingUnit.adults[1].neApprovedStaffLevel = i + 1;
+    scenario.filingUnit.adults[1].neCertifiedStaffCredit = amount;
     assert.equal(stateResult(scenario).credit(staff.id), amount);
   }
   scenario.filingUnit.adults[0].neApprovedStaffLevel = 1;
+  scenario.filingUnit.adults[0].neCertifiedStaffCredit = expected.byLevel[0];
   const result = stateResult(scenario);
   assert.equal(result.credit(staff.id), expected.twoStaff);
   assert.ok(
     result.income.stateTaxes[0].refundableCredits.some(c => c.programId === staff.id && c.amount === expected.twoStaff),
   );
+});
+
+test("NE School Readiness uses each staff member’s certified amount after proration", () => {
+  const scenario = household("US-NE", { status: filing.joint, wages: [10000, 10000] });
+  const [first, second] = scenario.filingUnit.adults;
+  first.neApprovedStaffLevel = 5;
+  first.neCertifiedStaffCredit = 2600;
+  const id = "ne-school-readiness-staff";
+  assert.equal(stateResult(scenario).credit(id), golden.ruleProbes.approvedStaff.prorated);
+  second.neCertifiedStaffCredit = 2436;
+  assert.equal(stateResult(scenario).credit(id), 5036);
+  first.neCertifiedStaffCredit = 0;
+  assert.equal(stateResult(scenario).credit(id), 2436);
+  delete first.neCertifiedStaffCredit;
+  const incomplete = calculateHousehold(scenario, { ...year, jurisdictions: [column("US-NE")] }).results[0].incomeTax;
+  assert.equal(incomplete.status, "incomplete");
+  assert.ok(incomplete.gaps.some(gap => gap.path.includes("neCertifiedStaffCredit")));
 });
 
 function neOwner(bill: number, data = year) {

@@ -106,10 +106,12 @@ export const housingCredits: CreditRegistry = {
       if (!remainingPercent) return { amount: 0 };
       let tax: number;
       if (input.quantities.tenure === "owner") {
-        const taxableValue = roundProduct(
-          amount(input.quantities.homeValue, "quantities.homeValue"),
-          number(params, "taxable-value-market-value-fraction", "fraction"),
-        );
+        const taxableValue =
+          input.jurisdictionInputs.miHomesteadTaxableValueExcludingFarmland ??
+          roundProduct(
+            amount(input.quantities.homeValue, "quantities.homeValue"),
+            number(params, "taxable-value-market-value-fraction", "fraction"),
+          );
         if (taxableValue > number(params, "owner-taxable-value-maximum", "USD")) return { amount: 0 };
         tax = ownerTax(input);
       } else tax = Math.round(rent(input) * number(params, "rent-tax-fraction", "fraction"));

@@ -251,6 +251,9 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
   return {
     ...(overrides?.miFarmland && { miFarmland: overrides.miFarmland }),
+    ...(overrides?.miHomesteadTaxableValueExcludingFarmland !== undefined && {
+      miHomesteadTaxableValueExcludingFarmland: overrides.miHomesteadTaxableValueExcludingFarmland,
+    }),
     ...(overrides?.miHomeHeating && { miHomeHeating: overrides.miHomeHeating }),
     ...(overrides?.ctVehiclePropertyTaxPaid && { ctVehiclePropertyTaxPaid: overrides.ctVehiclePropertyTaxPaid }),
     ...(overrides?.nhHomesteadRelief && { nhHomesteadRelief: overrides.nhHomesteadRelief }),

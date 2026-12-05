@@ -13,6 +13,8 @@ const workerSchema = z.strictObject({
   roth401kAnnual: nonnegativeSchema.optional(),
   // Level on this worker's approved Nebraska School Readiness staff certificate.
   neApprovedStaffLevel: z.int().min(1).max(5).optional(),
+  // Form 1040N line 49 takes the dollar amount certified by Nebraska after any proration.
+  neCertifiedStaffCredit: nonnegativeSchema.int().optional(),
 });
 
 export const filingUnitSchema = z
@@ -22,6 +24,8 @@ export const filingUnitSchema = z
     eligibleForFilingStatus: z.literal(true),
     // Filed federal Form 1040 line 29, after Form 8863 eligibility and limits.
     refundableAmericanOpportunityCredit: nonnegativeSchema.int().optional(),
+    // Filed Form 8863 line 19, carried to Schedule 3 line 3.
+    nonrefundableEducationCredit: nonnegativeSchema.int().optional(),
     defaultPremiumPayerId: z.string().min(1).optional(),
     adults: z.array(workerSchema).min(1).max(2),
     dependents: z.array(
@@ -87,6 +91,8 @@ export const homeOverridesSchema = z
     propertyReliefAlreadyIncluded: z.boolean().optional(),
     // MI-1040CR-5 lines 4 and 6 after parcel/agreement allocation.
     miFarmland: z.strictObject({ agreementTax: nonnegativeSchema, otherEligibleTax: nonnegativeSchema }).optional(),
+    // Actual taxable value for the MI-1040CR line 9 limit, excluding eligible unoccupied agricultural land.
+    miHomesteadTaxableValueExcludingFarmland: nonnegativeSchema.int().optional(),
     // Eligible full-year MI-1040CR-7 claim. Exemptions are line 15h and billed costs end in October.
     miHomeHeating: z
       .discriminatedUnion("billing", [
@@ -114,7 +120,10 @@ export const homeOverridesSchema = z
     cityEffectivePercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
-    if ((o.miHomeHeating || o.miFarmland) && o.home !== "US-MI")
+    if (
+      (o.miHomeHeating || o.miFarmland || o.miHomesteadTaxableValueExcludingFarmland !== undefined) &&
+      o.home !== "US-MI"
+    )
       ctx.addIssue({ code: "custom", message: "Michigan credit inputs require a Michigan home" });
     if (o.ctVehiclePropertyTaxPaid !== undefined && o.home !== "US-CT")
       ctx.addIssue({ code: "custom", path: ["ctVehiclePropertyTaxPaid"], message: "Requires a Connecticut home" });
@@ -145,6 +154,8 @@ export const scenarioSchema = z
     homeOverrides: homeOverridesSchema.optional(),
   })
   .superRefine((s, ctx) => {
+    if (s.tenure === "renter" && s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland !== undefined)
+      ctx.addIssue({ code: "custom", message: "A Michigan homestead assessment requires owner tenure" });
     if (s.tenure === "owner" && s.homeOverrides?.miHomeHeating?.billing === "included-in-rent")
       ctx.addIssue({ code: "custom", message: "Heat included in rent requires renter tenure" });
     if (s.homeOverrides && (s.homeOverrides.home !== s.home || s.homeOverrides.year !== s.year)) {

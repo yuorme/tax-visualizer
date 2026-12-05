@@ -47,8 +47,20 @@ export const incomeCredits: CreditRegistry = {
       if (!Array.isArray(levels))
         throw new CoverageError("per-classification", "Expected staff classification amounts");
       let award = 0;
-      for (const { neApprovedStaffLevel: level } of input.filingUnit.adults) {
-        if (level !== undefined) award += number({ level: levels[level - 1] }, "level", "USD/year");
+      for (const { id, neApprovedStaffLevel: level, neCertifiedStaffCredit: certified } of input.filingUnit.adults) {
+        if (level === undefined && certified === undefined) continue;
+        if (certified === undefined)
+          throw new CoverageError(
+            `${id}.neCertifiedStaffCredit`,
+            "Enter the dollar award on the Nebraska DOR certificate",
+          );
+        const maximum = number({ level: levels[(level ?? levels.length) - 1] }, "level", "USD/year");
+        if (certified > maximum)
+          throw new CoverageError(
+            `${id}.neCertifiedStaffCredit`,
+            "Certified amount exceeds the staff classification limit",
+          );
+        award += certified;
       }
       return { amount: award };
     },
