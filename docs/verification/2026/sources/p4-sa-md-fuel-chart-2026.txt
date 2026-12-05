@@ -1,0 +1,24 @@
+Title: Motor Fuel Tax Rates FY2027
+URL: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/motor-fuel/motor-fuel-rate-chart-fy2027.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: f36c45e270f94eadd84d3c0f4b20ac2cfd6b427aca3054416b321057d8137310
+Publication date modified: 2026-06-01
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Motor Fuel Tax Rates
+Combined Applicable Motor Fuel Tax Rates Per Gallon (Effective July 1, 2026)
+(Expressed in US Dollars)
+Gasoline Diesel Gasohol Propane LNG CNG Ethanol Methanol Biodiesel
+Aviation
+Gasoline Turbine Fuel E-85
+Combined Applicable Rate 0.4660$ 0.4745$ 0.4660$ 0.4660$ 0.4660$ 0.4660$ 0.4660$ 0.4660$ 0.4745$ 0.0700$ 0.0700$ 0.4660$
+Components:
+CPI Cumulative Effect 0.1040$ 0.1050$ 0.1040$ 0.1040$ 0.1040$ 0.1040$ 0.1040$ 0.1040$ 0.1050$ -$ -$ 0.1040$
+SUTE Rate 0.1270$ 0.1270$ 0.1270$ 0.1270$ 0.1270$ 0.1270$ 0.1270$ 0.1270$ 0.1270$ -$ -$ 0.1270$
+Motor Fuel Tax Rate June 30, 2013 0.2350$ 0.2425$ 0.2350$ 0.2350$ 0.2350$ 0.2350$ 0.2350$ 0.2350$ 0.2425$ 0.0700$ 0.0700$ 0.2350$
+For motor fuel tax legislation refer to Chapter 429 of the 2013 Maryland General Assembly at the following link
+http://mgaleg.maryland.gov/2013RS/chapters_noln/Ch_429_hb1515T.pdf

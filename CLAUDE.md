@@ -25,26 +25,44 @@ and browser commands, so its brief has it do its own git, pull request and verdi
 `grep -m1 'session id'` and `grep -A1 'tokens used'` on `<name>.log` give the rest (a running total once resumed).
 Send review fixes to the same session from inside the worktree: `codex exec resume <id>` with the same `-m`, `-c`
 and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (no `--approve-for-me`
-or `-C`). Codex reviews start a fresh session in a detached worktree with `docs/agents/reviewer.md`; a UI review must
-run the browser steps itself. Don't use the plugin's `task` command (approvals off) for issue work or reviews;
-`/codex:rescue` is for an ad-hoc second opinion in the current checkout.
+or `-C`). Codex reviews start a fresh session with `docs/agents/reviewer.md` in the persistent detached worktree
+`.claude/worktrees/rev-codex` (this session only, one at a time); any other Codex review uses a temporary detached
+worktree; Claude reviews use the harness's. A UI review runs the browser steps itself. Don't use the plugin's `task`
+command for issue work or reviews; `/codex:rescue` is for an ad-hoc second opinion in the current checkout.
 
 When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash call so its exit wakes the session.
 
 ## Usage limits
+At the start of each orchestration run, run `npm run limits`. Use `CronCreate` with `recurring: false` and local
+time to schedule a session check-in one minute after Claude's five-hour `resets_at`. When Codex weekly usage
+blocks work, also schedule a one-shot for one minute after its weekly reset. Before scheduling, use `CronList`
+and reuse any pending check-in for the same window and reset time.
+
+If Claude's reset is unknown or stale, refresh it with `npm run limits -- --refresh` once #610 merges. Until then,
+ask the user for the reset time. If the Codex weekly reset is unknown or stale, read the weekly `resets_at` from
+the most recently modified rollout file under `~/.codex/sessions`, as `npm run limits` does. If that yields no
+current reset time, ask the user.
+
+When any check-in fires, run `npm run limits` and apply Claude's usage ladder below before handling finished
+results or dispatching. While the run is active, re-arm the Claude one-shot for the next reset. Re-arm the Codex
+one-shot if weekly usage still blocks work.
+
+Use only reset-timed check-ins. Cron jobs are session-only and fire when the session is idle. Schedule them
+again at startup after a restart.
+
 Run `npm run limits` before each dispatch and fix round. Follow Claude's five-hour usage:
 
 - Below 95%, continue normally. Opus reviews also require seven-day usage below 90%.
-- From 95% to below 100%, handle merges and finished results only. Save the handoff and start one background
-  `npm run wait:limits`.
-- At 100% (extra-usage credits), pause all new tasks, including Codex dispatches and fix rounds. Run only the wait.
+- From 95% to below 100%, handle merges and finished results only. Save the handoff and wait for the reset.
+- At 100% (extra-usage credits), pause all new tasks, including Codex dispatches and fix rounds. Wait for the reset.
   Acknowledge notifications in one line and handle them after reset.
 
 Near the top, start only short jobs: a running subagent keeps going into credits.
 
-At 95% or higher Codex weekly usage, hold Codex dispatches and fix rounds. If the Claude wait is idle, start a
-background Bash call that sleeps until the Codex weekly reset plus 60 seconds, then runs `npm run limits`.
-Either wait replaces the hourly check-in. Recheck both windows on wake before resuming.
+At 95% or higher Codex weekly usage, hold Codex dispatches and fix rounds.
+
+For short Claude waits, use one background `npm run wait:limits` if the wake time fits Bash's two-hour cap.
+The cron one-shot covers longer waits. Recheck both windows on wake before resuming.
 
 ## Permissions
 `.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user rather

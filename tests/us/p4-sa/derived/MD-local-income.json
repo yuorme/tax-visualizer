@@ -1,0 +1,2541 @@
+{
+  "jurisdiction": "US-MD",
+  "localIncome": {
+    "basicEffectivePercentOfGross": {
+      "evidence": {
+        "basis": "derived",
+        "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+        "estimated": true,
+        "sources": [
+          "p4-sa-census-counties",
+          "p4-sa-fix-md-complete-tables",
+          "p4-sa-local-assumptions",
+          "p4-sa-md-withholding"
+        ],
+        "vintage": "2025; 2026"
+      },
+      "status": "available",
+      "unit": "percent",
+      "value": 2.8291422791256946
+    },
+    "benchmark": {
+      "dependents": 0,
+      "filingStatus": "single",
+      "grossAnnualWages": {
+        "evidence": {
+          "basis": "derived",
+          "derivation": "Selected single-worker benchmark; no dependents; same residence and workplace.",
+          "estimated": true,
+          "sources": ["p4-sa-local-assumptions"],
+          "vintage": "2026"
+        },
+        "status": "available",
+        "unit": "USD/year",
+        "value": 75000
+      },
+      "residenceAndWork": "same-locality"
+    },
+    "cityEffectivePercentOfGross": {
+      "evidence": {
+        "basis": "derived",
+        "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+        "estimated": true,
+        "sources": [
+          "p4-sa-census-counties",
+          "p4-sa-fix-md-complete-tables",
+          "p4-sa-local-assumptions",
+          "p4-sa-md-withholding"
+        ],
+        "vintage": "2025; 2026"
+      },
+      "status": "available",
+      "unit": "percent",
+      "value": 0.2655047270007551
+    },
+    "countyEffectivePercentOfGross": {
+      "evidence": {
+        "basis": "derived",
+        "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+        "estimated": true,
+        "sources": [
+          "p4-sa-census-counties",
+          "p4-sa-fix-md-complete-tables",
+          "p4-sa-local-assumptions",
+          "p4-sa-md-withholding"
+        ],
+        "vintage": "2025; 2026"
+      },
+      "status": "available",
+      "unit": "percent",
+      "value": 2.5636375521249395
+    },
+    "population": {
+      "areas": [
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "id": "md-001",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-001",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 66848
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 1892
+          },
+          "id": "md-003",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross75000 minus2026 standard3400 and exemption3200 gives68400 taxable. Carried2025 AnneArundel resident table68400-68450 single/MFS column gives1892 (2026 bands unchanged). Use table, not1890.96 continuous arithmetic. No benchmark credit.",
+                  "estimated": true,
+                  "sources": ["p4-sa-fix-md-complete-tables", "p4-sa-local-assumptions"],
+                  "vintage": "2025; 2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 1892
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross75000 minus2026 standard3400 and exemption3200 gives68400 taxable. Carried2025 AnneArundel resident table68400-68450 single/MFS column gives1892 (2026 bands unchanged). Use table, not1890.96 continuous arithmetic. No benchmark credit. Period liability 1892 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-fix-md-complete-tables", "p4-sa-local-assumptions"],
+                  "vintage": "2025; 2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.522666666666667
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross75000 minus2026 standard3400 and exemption3200 gives68400 taxable. Carried2025 AnneArundel resident table68400-68450 single/MFS column gives1892 (2026 bands unchanged). Use table, not1890.96 continuous arithmetic. No benchmark credit.",
+                "estimated": true,
+                "sources": ["p4-sa-fix-md-complete-tables", "p4-sa-local-assumptions"],
+                "vintage": "2025; 2026"
+              },
+              "id": "md-003",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 603380
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "id": "md-005",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-005",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 847650
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "id": "md-009",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-009",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 94484
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "id": "md-011",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-011",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 34116
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2072.52
+          },
+          "id": "md-013",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2072.52
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker. Period liability 2072.52 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.76336
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-013",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 176677
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 1874.16
+          },
+          "id": "md-015",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0274. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 1874.16
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0274. No benchmark credit; full-year resident worker. Period liability 1874.16 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.49888
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0274. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-015",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 107131
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2072.52
+          },
+          "id": "md-017",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2072.52
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker. Period liability 2072.52 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.76336
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-017",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 176593
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2257.2000000000003
+          },
+          "id": "md-019",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2257.2000000000003
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker. Period liability 2257.2000000000003 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 3.0096000000000003
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-019",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 33628
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2024.64
+          },
+          "id": "md-021",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. Frederick selects 2.96% of all taxable income at this income band, not marginal brackets: 68400*0.0296. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2024.64
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. Frederick selects 2.96% of all taxable income at this income band, not marginal brackets: 68400*0.0296. No benchmark credit; full-year resident worker. Period liability 2024.64 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.69952
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. Frederick selects 2.96% of all taxable income at this income band, not marginal brackets: 68400*0.0296. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-021",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 302883
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 1812.6
+          },
+          "id": "md-023",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0265. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 1812.6
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0265. No benchmark credit; full-year resident worker. Period liability 1812.6 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.4168
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0265. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-023",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 28370
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2093.04
+          },
+          "id": "md-025",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0306. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2093.04
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0306. No benchmark credit; full-year resident worker. Period liability 2093.04 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.79072
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0306. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-025",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 266446
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "id": "md-027",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-027",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 339183
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2257.2000000000003
+          },
+          "id": "md-029",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2257.2000000000003
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker. Period liability 2257.2000000000003 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 3.0096000000000003
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-029",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 19565
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "id": "md-031",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-031",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 1074582
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "id": "md-033",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-033",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 970374
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "id": "md-035",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-035",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 54448
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "id": "md-037",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-037",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 116692
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "id": "md-039",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-039",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 24973
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 1641.6000000000001
+          },
+          "id": "md-041",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.024. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 1641.6000000000001
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.024. No benchmark credit; full-year resident worker. Period liability 1641.6000000000001 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.1888
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.024. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-041",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 38238
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2017.8
+          },
+          "id": "md-043",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0295. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2017.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0295. No benchmark credit; full-year resident worker. Period liability 2017.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.6904
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0295. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-043",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 157731
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "id": "md-045",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-045",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 106899
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 1539
+          },
+          "id": "md-047",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0225. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 1539
+              },
+              "component": "county",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0225. No benchmark credit; full-year resident worker. Period liability 1539 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.052
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0225. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-047",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 54459
+          }
+        },
+        {
+          "cityAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 2188.8
+          },
+          "countyAnnualTaxAtBenchmark": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "USD/year",
+            "value": 0
+          },
+          "id": "md-510",
+          "levies": [
+            {
+              "annualTaxAtBenchmark": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "USD/year",
+                "value": 2188.8
+              },
+              "component": "city",
+              "effective": {
+                "from": "2026-01-01",
+                "through": "2026-12-31"
+              },
+              "effectivePercentOfGross": {
+                "evidence": {
+                  "basis": "derived",
+                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period liability 2188.8 / gross 75000 × 100.",
+                  "estimated": true,
+                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                  "vintage": "2026"
+                },
+                "status": "available",
+                "unit": "percent",
+                "value": 2.9184
+              },
+              "evidence": {
+                "basis": "derived",
+                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.",
+                "estimated": true,
+                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
+                "vintage": "2026"
+              },
+              "id": "md-510",
+              "onlyAboveBenchmark": false,
+              "statutoryBase": {
+                "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only.",
+                "kind": "state-taxable-income"
+              }
+            }
+          ],
+          "residents": {
+            "evidence": {
+              "basis": "derived",
+              "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
+              "estimated": true,
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
+              "vintage": "2025; 2026"
+            },
+            "status": "available",
+            "unit": "count",
+            "value": 569997
+          }
+        }
+      ],
+      "stateTotal": {
+        "evidence": {
+          "basis": "survey-proxy",
+          "derivation": "Census county/state resident estimates retained as the 2026 allocation denominators.",
+          "estimated": true,
+          "sources": ["p4-sa-census-counties"],
+          "vintage": "2025"
+        },
+        "status": "available",
+        "unit": "count",
+        "value": 6265347
+      }
+    },
+    "status": "available"
+  },
+  "sources": {
+    "p4-sa-census-counties": {
+      "label": "census-counties",
+      "publicationStatus": "final",
+      "publisher": "US Census Bureau",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025"
+    },
+    "p4-sa-fix-md-complete-tables": {
+      "label": "2025 Resident Instruction Booklet",
+      "publicationStatus": "final",
+      "publisher": "Maryland Comptroller",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf",
+      "vintage": "2025"
+    },
+    "p4-sa-local-assumptions": {
+      "label": "Authorized P4-SA collection assumptions and independently worked local benchmark",
+      "publicationStatus": "final",
+      "publisher": "Project collector; assumptions authorized by orchestrator",
+      "retrievedOn": "2026-12-02",
+      "url": "https://github.com/yuorme/tax-visualizer/issues/417",
+      "vintage": "2026"
+    },
+    "p4-sa-md-allowances": {
+      "label": "2026 Maryland Form MW507",
+      "publicationStatus": "final",
+      "publisher": "Comptroller of Maryland",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/mw507.pdf",
+      "vintage": "2026"
+    },
+    "p4-sa-md-return": {
+      "label": "2025 Resident Instruction Booklet",
+      "publicationStatus": "final",
+      "publisher": "Comptroller of Maryland",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf",
+      "vintage": "2025"
+    },
+    "p4-sa-md-withholding": {
+      "label": "Withholding Tax Facts January 2026 - December 2026",
+      "publicationStatus": "final",
+      "publisher": "Comptroller of Maryland",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/facts/withholding-tax-facts-2026.pdf",
+      "vintage": "2026"
+    }
+  },
+  "year": 2026
+}

@@ -1,0 +1,29 @@
+# The ordinary homestead path uses the parameters in the column. Special claimant facts are deferred.
+mi-homestead-credit:
+  special-claimants-not-yet-modelled: true
+  senior-alternate-rent-share:
+    status: available
+    value: 0.4
+    unit: fraction
+    evidence: &mcl
+      sources: [p4-mw-mi-homestead-law]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  service-charge-housing-rent-share:
+    status: available
+    value: 0.1
+    unit: fraction
+    evidence: *mcl
+  minimum-residency:
+    status: available
+    value: 6
+    unit: months
+    evidence:
+      sources: [p4-mw-mi-guide]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry forward the guide's six-month Michigan residency requirement for 2026.
+  senior-alternate-eligibility: Worksheet 5 compares the regular credit to eligible rent above 40 percent of
+    household resources. For two tax years after a move use the lower of current rent or annualized prior rent.

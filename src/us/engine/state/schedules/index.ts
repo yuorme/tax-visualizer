@@ -47,6 +47,15 @@ function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number
       );
     case "us-marginal-brackets":
       return annualMarginalTax(p, input);
+    case "ks-resident-schedule-v1": {
+      if (income < number(params["table-below"])) {
+        return requiredTable(params["tax-table-rows"], income, input.base.filingStatus);
+      }
+      // K-40 line 8 applies the upper rate to all of line 7, then subtracts the printed dollar amount.
+      const top = rows(params.brackets).at(-1);
+      const tax = income * rate(top?.rate) - number(params["worksheet-subtraction"]);
+      return round(tax, number(params["tax-decimal-places"], "count"));
+    }
     case "marginal-brackets": {
       // Some collectors retain only estimated-payment schedules, with the pending resident table noted in data.
       const cutoff =

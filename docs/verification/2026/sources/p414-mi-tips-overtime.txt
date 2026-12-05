@@ -1,0 +1,98 @@
+Title: Michigan Treasury September 2026 notice on qualified tips and overtime
+URL: https://www.michigan.gov/treasury/-/media/Project/Websites/treasury/Newsletters/Treasury-Update-Newsletter_Sept2026.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: 19572bbfe8e2e025bdb75af58459a4af3c22faf5eb3ea825c0e70eef53a633e1
+Publication date modified: 2026-09-30
+PDF pages: 1 of 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 7 ---
+
+UPDATE
+Michigan Department of
+TREASURY
+Published by the Bureau of Tax Policy of the Michigan Department of Treasury
+September 2026
+In This Issue
+Page 1-2
+Public Act 24 Couples Michigan Individual
+Income Tax with New Federal Tax
+Provisions Regarding Tips and Overtime
+Page 2
+Recently Issued Guidance from Treasury
+Page 2
+Tax Tribunal Upholds Treasury’s Denial of
+Utility’s Industrial Processing Refund Claim
+Page 3
+Sav-Time: For Exclusion from the Sales Tax
+Base, MCL 205.51(1)(D)(iii)(b) Requires
+Separate Itemization of the Labor Charge
+on the Invoice Provided to the Customer
+Page 4
+LaDouce Dental: Unpled Dental
+Prostheses Exemption Rejected and
+Resale Exemption Falls Short without
+Records to Back it Up, Says COA
+Page 5
+Governmental Tax Exemption Does Not
+Extend to Contractors
+Pages 6
+About Treasury Update
+Page 6
+Michigan Supreme Court Denies
+Treasury’s Application for Leave to
+Appeal in Nationwide Agribusiness
+Insurance
+Pages 7
+Michigan Court of Claims: No Unitary
+Relationship Where Documents
+Established Taxpayer’s Equal Ownership
+and Control of Partnership
+Pages 7
+Reporting Digital Assets Transactions
+Page 1
+continued on page 2
+Public Act 24 Couples Michigan Individual
+Income Tax with New Federal Tax
+Provisions Regarding Tips and Overtime
+2025 Public Act (PA) 24, signed on October 7, 2025, amends Parts 1,
+2, and 4 of the Income Tax Act of 1967 (MITA) in response to changes
+in federal tax law effectuated with the passage of Public Law 119-21,
+otherwise known as the One Big Beautiful Bill Act (OBBBA). While 2025 PA
+24 decouples in some ways from the OBBBA (which were addressed in the
+Department of Treasury’s December 2025 Update and can be found on
+the Treasury’s website), this article focuses how PA 24 couples Michigan
+tax law with some elements of the OBBBA.
+When the OBBBA was passed, it implemented numerous changes to the
+internal revenue code (IRC), including allowing deductions from adjusted
+gross income (AGI) for “qualified tips” at IRC 224 and “qualified overtime
+compensation” at IRC 225. However, because Michigan defines taxable
+income at MCL 206.30 as beginning with federal AGI, the OBBBA’s
+deductions for “qualified tips” and “qualified overtime compensation”
+would not have impacted Michigan returns. Accordingly, 2025 PA 24
+partially implemented these deductions by amending MCL 206.30 and the
+definition for Michigan taxable income. Specifically, 2025 PA 24 provides
+that for tax years beginning after December 31, 2025, and before January
+1, 2029, Michigan taxable income must be calculated by deducting, to
+the extent not deducted in determining AGI, an amount equal to the
+sum of the following deductions allowed to be claimed on the taxpayer’s
+federal income tax return for the same tax year:
+1. qualified tips under IRC 224; and
+2. qualified overtime compensation under IRC 225.
+Notably, although the OBBBA’s deductions for “qualified tips” and
+“qualified overtime compensation” begin at the federal level after
+December 31, 2024, 2025 PA 24 implements the deductions at the state
+level beginning after December 31, 2025. 2025 PA 24 also specifies that
+a taxpayer may only claim the deduction on Michigan taxable income
+in the same tax year that the deduction was claimed on federal taxable
+income. Therefore, if a taxpayer claims the deduction at the federal level
+for tax year 2025, the taxpayer still cannot claim the deduction on their
+Michigan tax year 2025 return.
+Further, 2025 PA 24 incorporates the definitions for “qualified tips”
+and “qualified overtime compensation” from IRC 224 and IRC 225.
+Accordingly, the allowable deduction against a taxpayer’s Michigan
+taxable income should generally mirror the deduction taken on the
+taxpayer’s federal return for that same year. Taxpayers should consult the
+Internal Revenue Service (IRS) for additional guidance on these OBBBA
+deductions (including the eligibility of “qualified tips” and “qualified

@@ -1,0 +1,1528 @@
+Title: 2025 Resident Instruction Booklet
+URL: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 17bc9f77e055c0570daee8840921e635b1b0952a39d54f28e33516699b9b6ba5
+Publication date modified: 2026-04-21
+PDF pages: 12-13,20-28 of 60
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 12 of 60 ---
+
+4
+EXEMPTION AMOUNT CHART (10A)
+The personal exemption is $3,200. This exemption is reduced once the taxpayer’s federal adjusted gross income exceeds $100,000 ($150,000
+if filing Joint, Head of Household, or Qualifying Surviving Spouse with Dependent Child). This reduction applies to the additional dependency
+exemptions as well; however, it does not apply to the taxpayer’s age or blindness exemption of $1,000. Use the chart to determine the
+allowable exemption amount based upon the filing status. NOTE: For certain taxpayers with interest from U.S. obligations see Instruction 13,
+Line 13, code hh for applicable exemption adjustment.
+If Your
+FEDERAL ADJUSTED GROSS INCOME
+is
+Single or Married Filing
+Separately
+Each Exemption is
+Joint, Head of Household,
+or Qualifying Surviving
+Spouse
+Each Exemption is
+Dependent Taxpayer (eligible
+to be claimed on another
+taxpayer’s return)
+Each Exemption is
+$100,000 or less $3,200 $3,200 $0
+Over But not over
+$100,000 $125,000 $1,600 $3,200 $0
+$125,000 $150,000 $800 $3,200 $0
+$150,000 $175,000 $0 $1,600 $0
+$175,000 $200,000 $0 $800 $0
+In excess of $200,000 $0 $0 $0
+Total the exemption amount on the top of page 2 Form 502 to determine the total exemption allowance to subtract on Line 19 of Form 502.
+porated boundaries of incorporated cities, towns, and
+taxing areas in your county.
+2. If you lived within the incorporated tax boundaries of one
+of the areas listed under your county as found in the LIST
+OF INCORPORATED CITIES, TOWNS AND TAXING AREAS
+IN MARYLAND, write the name of the city, town or taxing
+area on the MARYLAND POLITICAL SUBDIVISION line. If you
+did not live within the incorporated tax boundaries of one of
+the areas listed under your county as found in the LIST OF
+INCORPORATED CITIES, TOWNS AND TAXING AREAS IN
+MARYLAND, write the name of your county on the MARYLAND
+POLITICAL SUBDIVISION line. If you lived in Baltimore City,
+enter “Baltimore City” on the MARYLAND POLITICAL SUB-
+DIVISION line. For additional information on your Maryland
+political subdivision, contact your locality or the Maryland De-
+partment of Planning.
+3. Enter your street number and street name on MARY-
+LAND PHYSICAL ADDRESS LINE 1. DO NOT ENTER A
+PO BOX NUMBER.
+4. If applicable, enter the floor, suite or apartment number on
+MARYLAND PHYSICAL ADDRESS LINE 2. DO NOT ENTER A
+PO BOX NUMBER.
+5. Enter the city or town in which you resided on the CITY line.
+6. Enter the ZIP Code + 4 in which you resided on the
+ZIP Code + 4 line.
+7. Enter the name of your county on the MARYLAND COUN-
+TY line. If you lived in Baltimore City, leave the MARYLAND
+COUNTY line blank.
+7 FILING STATUS.
+Use the FILING STATUS chart below to determine your filing
+status. Check the correct FILING STATUS box on the return.
+8 SPECIAL INSTRUCTIONS FOR MARRIED PER-
+SONS FILING SEPARATELY.
+If you and your spouse file a joint federal return but are filing
+separate Maryland returns according to Instruction 7, follow the
+instructions below.
+If you and your spouse file a joint federal return but are filing
+separate Maryland returns according to Instruction 7, you should
+report the income you would have reported had you filed a sepa-
+rate federal return. The income from jointly held securities, prop-
+erty, etc., must be divided evenly between spouses.
+If you are: Check the box for: Additional Information
+SINGLE PERSON
+(Single on the last day of the
+tax year.)
+Any person who can be claimed as a
+dependent on their parent’s (or any other
+person’s) federal return
+Dependent
+taxpayer
+Filing Status 6
+Single Dependent taxpayers, regardless of whether income is earned or unearned,
+are not required to file a Maryland income tax return unless the gross income
+including Maryland additions and subtractions is $15,750 or more. See Instruction
+1 if you are due a refund. You do not get an exemption for yourself. Put a zero in
+Exemption Box A.
+Any person who filed as a head of
+household on their federal return
+Head of household
+Filing Status 4
+A qualifying surviving spouse with
+dependent child who filed a federal return
+with the qualifying surviving spouse status
+Qualifying surviving spouse
+with dependent child
+Filing Status 5
+All other single persons Single
+Filing Status 1
+If your spouse died during the year AND you filed a joint federal return with your
+deceased spouse, you may still file a joint Maryland return.
+MARRIED PERSONS
+(Married on the last day of the tax year.)
+Any person who can be claimed as a
+dependent on their parent’s (or any other
+person’s) federal return
+Dependent taxpayer
+Filing Status 6
+You do not get an exemption for yourself. Put a zero in Exemption Box A. You and
+your spouse must file separate returns.
+Any person who filed as a head of
+household on their federal return
+Head of household
+Filing Status 4
+Married couples who filed separate federal
+returns
+Married filing separately
+Filing Status 3
+Each taxpayer must show their spouse’s Social Security number in the blank next to the
+filing status box. If your spouse does not have and is not required to have a Social Security
+number or Individual Taxpayer Identification Number, enter “999-00-9999” in the space for
+your spouse’s Social Security Number (for the purpose of this form ONLY).
+Married couples who filed joint federal
+returns but had different tax periods
+Joint return
+Filing Status 2
+or Married filing separately
+Filing Status 3
+If you are not certain which filing status to use, figure your tax both ways to
+determine which status is best for you. See Instructions 8 and 26(g) through (p).
+Married couples who filed joint federal
+returns but were domiciled in different
+counties, cities, towns or taxing areas on
+the last day of the year
+Joint return
+Filing Status 2
+or Married filing separately
+Filing Status 3
+If you are filing separately, see Instruction 8. If you are filing a joint return see
+SPECIAL NOTE in Instruction 19.
+Married couples who filed joint federal
+returns but were domiciled in different
+states on the last day of the year
+If you are filing separately, see Instruction 8. If you are filing a joint return, you must
+attach a pro forma Form 505 and 505NR. See Technical Bulletin 1 & Administrative
+Release 3.
+All other married couples who filed joint
+federal returns
+Joint return
+Filing Status 2
+If your spouse does not have and is not required to have a Social Security number or
+Individual Taxpayer Identification Number enter “999-00-9999” in the space for your
+spouse’s Social Security number (for the purpose of this form ONLY).
+
+--- PDF page 13 of 60 ---
+
+5
+If you itemized your deductions on the joint federal return, one spouse
+may use the standard deduction and the other spouse may claim those
+deductions on the federal return that are “attributable exclusively” to
+that spouse, plus a prorated amount of the remaining deductions. If it
+is not possible to determine these deductions, the deduction must be
+allocated proportionately based on your share of the income.
+“Attributable exclusively” means that the individual is solely
+responsible for the payment of an expense claimed as an item-
+ized deduction, including compliance with a valid court order or
+separation agreement; or the individual jointly responsible for
+the payment of an expense claimed as an itemized deduction
+can demonstrate payment of the full amount of the deduction
+with funds that are not attributable in whole or in part, to the
+other jointly responsible individual.
+If both spouses choose to itemize on their separate Maryland
+returns, then each spouse must determine which deductions
+are attributable exclusively to each spouse and prorate the
+remaining deductions using the Maryland Income Factor. See
+Instruction 26k. If it is not possible to determine deductions
+in this manner, they must be allocated proportionately based
+on their respective shares of the income. The total amount of
+itemized deductions for both spouses cannot exceed the item-
+ized deductions on the federal return.
+If you choose to use the standard deduction method, your deduc-
+tion amount is $3,350. Each spouse must claim their own personal
+exemption. Each spouse may allocate the dependent exemptions in
+any manner they choose. A dependent may not be claimed twice.
+The total number of dependents claimed may not exceed the over-
+all number of dependents.
+Complete the remainder of the form using the instructions for
+each line. Each spouse should claim their own withholding and
+other credits. Joint estimated tax paid may be divided between
+the spouses in any manner provided the total claimed does not
+exceed the total estimated tax paid.
+9 PART-YEAR RESIDENTS.
+If you began or ended legal residence in Maryland in 2025 see
+Instruction 26.
+Military taxpayers: If you have non-Maryland military income,
+see Technical Bulletin 1.
+10 EXEMPTIONS.
+Determine what exemptions you are entitled to and complete the
+EXEMPTIONS area on Form 502. Form 502B must be completed
+and attached to Form 502 if you are claiming one or more
+dependents.
+EXEMPTIONS ALLOWED
+You are entitled to claim qualified exemptions on your Maryland
+return. The amount of your Maryland exemption may be limited
+by the amount of your federal adjusted gross income. See Ex-
+emption Amount Chart (10A).
+You and your spouse are permitted to claim additional exemptions
+if, on the last day of the taxable year, you or your spouse is age 65
+or older or blind. These additional exemptions are in the amount of
+$1,000 each. An individual who turns 65 or becomes blind after the
+last day of the taxable year, but before they file their return, does
+not qualify for the additional exemption. If any other dependent
+claimed is 65 or over, you also receive an additional exemption of
+up to $3,200. Make sure you check both boxes (4) and (5) of Form
+502B for each of your dependents who are age 65 or over. You must
+provide the date(s) of birth for all individuals listed on the 502B.
+Enter the number of exemptions in the appropriate boxes based
+upon your entries in Parts A, B and C of the exemption area of
+the form. Enter the total number of exemptions in Part D. The
+number of exemptions for Part C is from Total Dependent
+Exemptions, Line 3 of Form 502B.
+PART-YEAR RESIDENTS AND MILITARY
+You must prorate your exemptions based on the percentage
+of income subject to Maryland tax. See Instruction 26 and
+Technical Bulletin 1.
+11 INCOME.
+Line 1. Copy the figure for federal adjusted gross income from Line
+11a of your federal Form 1040/1040SR onto Line 1 of Form 502.
+Line 1a. Copy the total of your wages, salaries and tips
+from Line 1z of your federal Form 1040 onto Line 1a of
+Form 502. If you and your spouse file a joint federal return but
+are filing separate Maryland returns, see Instruction 8.
+Line 1b. Enter your earned income used to calculate your
+federal earned income credit (EIC), Maryland earned income
+credit, or poverty level credit (PLC). Earned income includes
+wages, salaries, tips, professional fees, and other compensation
+received for personal services you performed. It also includes any
+amount received as a scholarship that you included in your federal
+AGI.
+Line 1c. Enter on Line 1c the amount of net capital gain or loss
+reported as taxable income on Line 7a of the federal Form 1040.
+Line 1d. Enter on Line 1d the total amount of pensions, IRAs
+and annuities reported as income on Lines 4b and 5b of your
+federal Form 1040. Taxpayers with an entry on Line 1d
+must complete and attach Form 502R.
+Line 1e. Place a “Y” in the box if the amount of your investment
+income is more than $11,950. You DO NOT qualify for the earned
+income tax credit. Investment income generally includes, but is
+not limited to, interest, dividends, capital gains, and other types
+of distributions including mutual fund distributions.
+12 ADDITIONS TO INCOME.
+Determine which additions to income apply to you. Write the
+correct amounts on Lines 2-5 of Form 502. Instructions for each
+line:
+Line 2. TAX EXEMPT STATE OR LOCAL BOND INTEREST. Enter
+the interest from non-Maryland state or local bonds or other obli-
+gations (less related expenses). This includes interest from mutual
+funds that invest in non-Maryland state or local obligations. Inter-
+est earned on obligations of Maryland or any Maryland subdivision
+is exempt from Maryland tax and should not be entered on this line.
+Line 3. STATE RETIREMENT PICKUP. Contributions of a State
+retirement or pension system pickup amount will be stated sep-
+arately on your W-2 form (Box 14). The tax on this portion of
+your wages is deferred for federal but not for state purposes.
+Line 4. LUMP SUM DISTRIBUTION FROM A QUALIFIED
+RETIREMENT PLAN. If you received such a distribution, you
+will receive a Form 1099R showing the amounts distributed. You
+must report part of the lump sum distribution as an addition to
+income if you file federal Form 4972.
+Use the LUMP SUM DISTRIBUTION WORKSHEET (12A) to deter-
+mine the amount of your addition.
+LUMP SUM DISTRIBUTION WORKSHEET (12A)
+1. Ordinary income portion of distribution from
+Form 1099R reported on federal Form 4972
+(taxable amount less capital gain amount) . . . . . . $______________
+2. 40% of capital gain portion of distribution from
+Form 1099R . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $______________
+1. Add Lines 1 and 2. . . . . . . . . . . . . . . . . . . . . . . . . $______________
+2. Enter minimum distribution allowance from
+federal Form 4972 . . . . . . . . . . . . . . . . . . . . . . . . $______________
+3. Subtract Line 4 from Line 3. This is your addition
+to income for your lump sum distribution. Enter
+on Form 502, Line 4. If this amount is less than
+zero, enter zero . . . . . . . . . . . . . . . . . . . . . . . . . . $______________
+Note: If you were able to deduct the death benefit exclusion on
+federal Form 4972, allocate that exclusion between the ordinary and
+capital gain portions of your distribution in the same ratio before
+completing this schedule.
+
+--- PDF page 20 of 60 ---
+
+12
+pp. Any amount included in federal adjusted gross income for:
+1) the value of any medal given by the International Olympic
+Committee, the International Paralympic Committee, the
+Special Olympics International Committee, or the Interna-
+tional Committee of Sports for the Deaf; and 2) any prize
+money or honoraria received from the United States Olym-
+pic Committee from a performance at the Olympic Games,
+the Paralympic Games, the Special Olympic Games, or the
+Deaflympic Games.
+qq. Amount of qualified principal residence indebtedness included in
+federal adjusted gross income that was allowable as an exclu-
+sion under the Mortgage Forgiveness Debt Relief Act of 2007,
+as amended. The subtraction may not exceed $100,000 for
+taxpayers who file single or married filing separately, and may
+not exceed $200,000 for married filing joint, head of household,
+or qualifying surviving spouse. Qualified principal residence in-
+debtedness is debt used to buy, build, or substantially improve
+your principal residence, or to refinance debt incurred for those
+purposes but only if the debt is secured by the home.
+rr. Any amount included in federal adjusted gross income for
+the first $50,000 of compensation received by an individual
+during the taxable year in exchange for the sale of a perpetual
+conservation easement on real property located in the State
+of Maryland. If filing a joint return, each individual may claim
+up to the maximum amount allowed.
+ss. A living individual may deduct up to $10,000 of unreim-
+bursed travel expenses, lodging expenses, child or elder
+care expenses, medical expenses, or lost wages, paid or
+incurred, during the taxable year that are attributable to the
+donation of all or part of one or more of the individual’s liver,
+kidney, pancreas, intestine, lung, or bone marrow to another
+individual for organ transplant. If filing a joint return, each
+individual may claim up to the maximum amount allowed.
+tt. A full-time classroom teacher who teaches kindergarten to
+grade 12 in an elementary or secondary school in the State
+of Maryland for an academic year ending during the taxable
+year may subtract up to $250 of unreimbursed expenses
+paid or incurred during the taxable year for the purchase of
+classroom supplies used by: (1) students in the classroom; or
+(2) the teacher, to prepare for or during classroom teaching.
+An individual may not subtract any expense that is subtracted
+from federal adjusted gross income under §62 of the Internal
+Revenue Code. If filing a joint return, each individual may
+claim up to the maximum amount allowed.
+uu. Income related to the sale or redevelopment of race courses
+in Maryland. The subtraction includes the following: (1)
+the amount of gain recognized as a result of the (direct or
+indirect) sale of property within Pimlico Race Course in Bal-
+timore City and Bowie Race Course Training Center in Prince
+George’s County; and (2) the amount of income recognized
+as a result of any expenditure of funds (directly or indirectly)
+by the State of Maryland or Baltimore City with respect to
+the Pimlico site.
+vv. The value of a subsidy for rental expenses received by a
+resident of Howard County under the “Live Where You Work”
+program of the Downtown Columbia Plan. For more informa-
+tion, visit marylandcomptroller.gov.
+ww. A qualified individual may subtract up to $5,000 per year of
+the amount contributed to a designated First-Time Home-
+buyer Savings Account plus the earnings, including inter-
+est and other income on the principal, on such account.
+Enter the amount contributed during the taxable year to
+a designated First-Time Homebuyer Savings Account, up
+to $5,000, on Line ww1. Enter the amount of interest and
+other income earned during the taxable year on the prin-
+cipal of the designated First-Time Homebuyer Savings Ac-
+count on Line ww2. Enter the total of Lines ww1 and ww2
+on Line ww. The First-Time Homebuyer Savings Account
+must be opened for the sole purpose of paying or reimburs-
+ing eligible costs for the purchase of a home in the State.
+The subtraction may be claimed for a period not to exceed
+10 years, and total earnings may not exceed $50,000
+during that 10-year period. For more information, visit
+marylandcomptroller.gov.
+xx. Amount of donations of certain disposable diapers, certain
+hygiene products, and certain monetary gifts made by a tax-
+payer during the taxable year to certain qualified charitable
+entities that are registered with the Comptroller (the maximum
+subtraction amount is not to exceed $1,000 per taxable year).
+To qualify for this subtraction, you must enter the value of the
+donation and the name of each qualified charitable entity to
+which a donation was made. The Comptroller may verify the
+donation with the qualified charitable entity.
+ya. Income of resident individuals who are at least 100 years of
+age at the end of the taxable year. The maximum value of
+the subtraction modification is equal to $100,000 of income
+received by an individual during a taxable year.
+yb. Amount of ordinary and necessary expenses, including a
+reasonable allowance for salaries or compensation, paid or
+incurred during the taxable year in carrying on a trade or
+business as a State licensed or registered cannabis grower,
+processor, dispensary, or any other cannabis establishment
+licensed or registered by the State, only if the deduction
+for ordinary and necessary expenses is disallowed
+ITEMIZED DEDUCTION WORKSHEET (14A)
+1. Enter your federal adjusted gross income from
+Line 1 of Form 502. . . . . . . . . . . . . . . . . . . . . . . . 1.
+2. Itemized Deduction Phaseout Income Threshold . . . 2. $100,000
+3. Income in excess of threshold (subtract Line 2
+from Line 1, if less than 0 enter 0). . . . . . . . . . . . . 3.
+4. Itemized Deduction Phaseout Amount
+(multiply Line 3 by .075). . . . . . . . . . . . . . . . . . . . 4.
+1. Enter your federal adjusted gross income from
+Line 1 of Form 502. . . . . . . . . . . . . . . . . . . . . . . . 1.
+2. Itemized Deduction Phaseout Income Threshold. . . 2. $200,000
+3. Income in excess of threshold (subtract Line 2
+from Line 1, if less than 0 enter 0). . . . . . . . . . . . . 3.
+4. Itemized Deduction Phaseout Amount
+(multiply Line 3 by .075). . . . . . . . . . . . . . . . . . . . 4.
+IF YOUR FILING STATUS IS:
+Single, Married Filing Jointly, Head Of Household,
+Qualifying Surviving Spouse, or Dependent
+IF YOUR FILING STATUS IS:
+Married Filing Separately
+Enter the result on Line 17c of Form 502.
+
+--- PDF page 21 of 60 ---
+
+13
+under Section 280E of the Internal Revenue Code. You
+must include your Maryland Cannabis Administration business
+license or registration number on the line provided. If you are
+claiming the subtraction for expenses incurred under multiple
+license or registration numbers, only one number is required
+to be included. You are required to provide proof of Maryland
+Cannabis Administration business licenses or registrations
+and these expenses to the Comptroller upon request. For
+more information, visit marylandcomptroller.gov.
+yc. Union Dues. Enter the amount of dues you paid for union
+membership that is included in your federal adjusted gross
+income and that you would have been able to deduct on
+your federal return as an unreimbursed employee expense
+prior to tax year 2018. Do not include (1) the portion of any
+contributions that provide funds for the payment of sick,
+accident, or death benefits, (2) contributions to a pension
+fund even if the union requires you to make contributions,
+or (3) any amounts of the contribution that are related to
+certain lobbying and political activities. This includes any
+amounts the union uses to influence legislators or executive
+branch officials or to participate in any political campaign
+or other political activities. If your union engages in any of
+these activities, it should provide you with the percentage
+of your union dues that it uses to conduct these activities.
+Do not claim this subtraction if you are self-employed and
+you claimed your union dues as a business expense on
+your federal return. Retain all records of your payment of
+union dues, and make them available upon request by the
+Comptroller’s office.
+yd. Amount of the benefit payment provided to an individual or the
+family member of an individual as a result of the individual being
+injured or killed in the collapse of the Francis Scott Key Bridge.
+ye. Amount of tuition assistance provided to a student who is an
+eligible dependent or surviving spouse of a fallen transportation
+worker. A “fallen transportation worker” means an individual
+(1) whose occupation is in the construction, rehabilitation, or
+operation of a transportation facility or transportation facilities
+project in Maryland, and (2) who died, on or after January 1,
+2022, as a result of an accident occurring while the individual
+was performing any job duty necessary for the construction,
+maintenance, rehabilitation, or operation of a transportation
+facility or transportation facilities project in Maryland. Tuition
+assistance that qualifies for this subtraction is paid under the
+Fallen Transportation Workers Scholarship Program.
+yf. Amount of income included in federal adjusted gross
+income attributable to refunds or credits applied
+to your electricity bill as “Legislative Energy Relief
+Refunds.” Do not include any refund amounts that you did
+not report as income on your federal income tax return.
+Line 14. TWO-INCOME SUBTRACTION. You may subtract
+up to $1,200 if both spouses have income subject to Maryland
+tax and you file a joint return. To compute the subtraction,
+complete the TWO-INCOME MARRIED COUPLE SUBTRACTION
+WORKSHEET (13D).
+Line 15. TOTAL SUBTRACTIONS. Add Lines 8 through 14. Note:
+In the event of legislative changes (for example, emergency legisla-
+tion or a veto override of legislation from a prior legislative session)
+that retroactively affect tax year 2025, the Comptroller will provide
+additional instruction on the use of Form 502LU. The amount on
+Line 8 of Form 502LU is added to Line 15 Total subtractions.
+14 I TEMIZED DEDUCTIONS.
+If you figure your tax by the ITEMIZED DEDUCTION
+METHOD, complete Lines 17a, 17b, and 17c on Form 502.
+(See Instruction 16 to see if you will use the ITEMIZED
+DEDUCTION METHOD.)
+Copy the amount from federal Form 1040, Schedule A, Line 17,
+Total Itemized Deductions, on Line 17a of Form 502. Certain
+items of federal itemized deductions are not eligible for State
+purposes and must be subtracted from Line 17a. State and local
+income taxes used as a deduction for federal purposes must be
+entered on Line 17b (there are certain limitations on the deduc-
+tion amount of state and local tax. For more information, visit
+marylandcomptroller.gov). Also, any amounts deducted as
+contributions of Preservation or Conservation Easements for
+which a credit is claimed must be added to Line 17b.
+If your federal adjusted gross income exceeds $200,000
+($100,000 for married individuals filing separately), then
+your itemized deduction is subject to phaseout. Complete
+Worksheet 14A and input the phaseout amount on Line 17c.
+You are not required to itemize deductions on your Maryland
+return because you have itemized deductions on your federal
+return. Figure your tax each way to determine which method is
+best for you.
+If your unreimbursed business expenses include depreciation to
+which an adjustment is required for Maryland purposes, com-
+plete Form 500DM to calculate the addition modification “l” or
+subtraction modification “bb.”
+15 FIGURE YOUR MARYLAND ADJUSTED
+GROSS INCOME.
+Complete Lines 1–16 on Form 502. Line 16 is your Mary-
+land adjusted gross income.
+16 FIGURE YOUR MARYLAND TAXABLE NET
+INCOME.
+To find your taxable income you must subtract either the
+standard deduction from the worksheet or the itemized
+deductions you have entered on Line 17 of Form 502. The
+ITEMIZED DEDUCTION METHOD will lower your taxes if you
+have enough deductions. If you are not certain about which
+method to use, figure your tax both ways to determine
+which method is best for you. Check one of the deduction
+method boxes to indicate which method you will use.
+STANDARD DEDUCTION METHOD
+The STANDARD DEDUCTION METHOD gives you a standard de-
+duction based on your filing status without the need to item-
+ize deductions. If your filing status is single, dependent,
+or married filing separately, your standard deduction
+amount is $3,350. If your filing status is married fil-
+ing jointly, head of household, or qualifying surviving
+spouse, your standard deduction amount is $6,700. Write
+the amount on Line 17 of Form 502. Then follow the instructions
+for EXEMPTIONS.
+ITEMIZED DEDUCTION METHOD
+You may itemize your deductions only if you itemized
+deductions on your federal return. See Instruction 14 for
+completing Lines 17a, 17b, and 17c of Form 502. Enter the
+result on Line 17. You are not required to itemize deductions
+on your Maryland return simply because you itemized on your
+federal return. Figure your tax each way to determine which
+method is best for you.
+EXEMPTIONS
+After completing the EXEMPTIONS area on your return (page 2),
+enter the total exemption amount on Line 19 of Form 502.
+PART-YEAR RESIDENTS AND NONRESIDENT MILITARY
+TAXPAYERS
+You must adjust your standard or itemized deductions and ex-
+emptions. If you are a part-year resident, see Instruction 26. If
+you are a nonresident military member filing a joint return with
+your civilian spouse, see Technical Bulletin 1.
+Line 20a. NET CAPITAL GAIN INCOME SUBJECT
+TO ADDITIONAL TAX If you reported federal adjusted
+gross income of more than $350,000 on Line 1 and capital
+gain income on Line 1c, certain net capital gain income is sub-
+ject to additional tax. To find your net capital gain income sub-
+ject to the additional tax, complete and attach Maryland Form
+502CG to your individual Maryland income tax return. See Form
+502CG instructions for additional information.
+
+--- PDF page 22 of 60 ---
+
+14
+17 FIGURE YOUR MARYLAND TAX.
+You must use the tax tables if your taxable income is less
+than $100,000.
+The 2025 Maryland tax rate schedules are shown so you can see
+the tax rate that applies to all levels of income; however, do not
+use them to figure your tax. Instead, use the tax tables if your in-
+come is under $100,000; otherwise, use the appropriate row in the
+MARYLAND TAX COMPUTATION WORKSHEET SCHEDULES (17A)
+at the end of the tax tables to figure your tax. The tax tables and
+the MARYLAND TAX COMPUTATION WORKSHEET SCHEDULES I
+AND II have been based on these tax rate schedules.
+Find the income range in the tax table that applies to the amount
+on Line 20 of Form 502. Find the Maryland tax corresponding to
+your income range. Enter the tax amount on Line 21 of Form 502.
+If your taxable income is $100,000 or more, use the MARYLAND
+TAX COMPUTATION WORKSHEET SCHEDULES (17A) at the
+end of the tax table.
+MARYLAND TAX COMPUTATION WORKSHEET SCHEDULES
+Tax Rate Schedule I
+For taxpayers filing as Single, Married Filing Separately, or
+as Dependent Taxpayers. This rate is also used for taxpay-
+ers filing as Fiduciaries.
+If taxable net income is: Maryland Tax is:
+At least: but not over:
+$1 $1,000 2.00% of taxable net income
+$1,001 $2,000 $20.00 plus 3.00% of excess over $1,000
+$2,001 $3,000 $50.00 plus 4.00% of excess over $2,000
+$3,001 $100,000 $90.00 plus 4.75% of excess over $3,000
+$100,001 $125,000 $4,697.50 plus 5.00% of excess over $100,000
+$125,001 $150,000 $5,947.50 plus 5.25% of excess over $125,000
+$150,001 $250,000 $ 7,260.00 plus 5.50% of excess over $150,000
+$250,001 $500,000 $12,760.00 plus 5.75% of excess over $250,000
+$500,001 $1,000,000 $27,135.00 plus 6.25% of excess over $500,000
+$1,000,001 $58,385.00 plus 6.50% of excess over $1,000,000
+Tax Rate Schedule II
+For taxpayers filing as Married Filing Jointly, Head of
+Household, or for Qualifying Surviving Spouse.
+If taxable net income is: Maryland Tax is:
+At least: but not over:
+$1 $1,000 2.00% of taxable net income
+$1,001 $2,000 $20.00 plus 3.00% of excess over $1,000
+$2,001 $3,000 $50.00 plus 4.00% of excess over $2,000
+$3,001 $150,000 $90.00 plus 4.75% of excess over $3,000
+$150,001 $175,000 $7,072.50 plus 5.00% of excess over $150,000
+$175,001 $225,000 $8,322.50 plus 5.25% of excess over $175,000
+$225,001 $300,000 $10,947.50 plus 5.50% of excess over $225,000
+$300,001 $600,000 $15,072.50 plus 5.75% of excess over $300,000
+$600,001 $1,200,000 $32,322.50 plus 6.25% of excess over $600,000
+$1,200,001 $69,822.50 plus 6.50% of excess over $1,200,000
+Line 21a. Recaptured Credit Recaptured Credit from Part
+DD. Enter the amount of recaptured credit from Part DD, Line
+1 on the 502CR.
+Line 21b. Additional Tax on Net Capital Gain Income
+If you reported federal adjusted gross income of more
+than $350,000 on Line 1 and capital gain income on Line
+1c, certain net capital gain income is subject to additional tax.
+See Form 502CG instructions for additional information. Multiply
+the amount on Line 20a by .02.
+18 EARNED INCOME CREDIT, POVERTY
+LEVEL CREDIT, CREDITS FOR
+INDIVIDUALS AND BUSINESS TAX CREDITS.
+If you claim an earned income credit or poverty level credit, see
+Instruction 19 for your local credit calculation.
+Form 500CR Instructions are available online at
+marylandcomptroller.gov. You must file Form 500CR
+electronically to claim a business income tax credit.
+Line 22. EARNED INCOME CREDIT.
+If you claimed an earned income credit on your federal return or
+would otherwise have been eligible to claim an earned income
+credit on your federal return but for you or your spouse filing with
+an individual taxpayer identification number (ITIN), you are eli-
+gible for the Maryland earned income credit. If you are a married
+couple filing either a joint or separate Maryland return, or you
+have at least one qualifying child, then you may claim one-half
+(50%) of the federal credit on your Maryland return. Individuals
+filing as single, head of household, or qualifying surviving spouse
+without a qualifying child may claim 100% of the federal earned
+income credit, see Worksheet (18A.1) to calculate any refund-
+able earned income tax credit. If you are a part-year resident
+or a member of the military, see Instruction 26(o) before com-
+pleting this worksheet. If you do not meet the minimum age re-
+quirement under the federal credit and are otherwise eligible for
+the federal credit for those without a qualifying child, you may
+claim the state earned income credit (calculate federal earned
+income credit disregarding the minimum age requirement). If
+you or your spouse do not possess a valid SSN but are other-
+wise eligible for the federal credit and are filing your Maryland
+return using an ITIN, you may claim the state earned income
+credit by calculating the federal earned income credit disregard-
+ing the SSN requirement. If you filed a joint federal return but
+a separate Maryland return, you may claim a combined total
+of up to one-half the federal credit. For information on how to
+calculate the amount of the federal earned income credit, visit
+irs.gov/pub/irs-pdf/p596.pdf.
+• If you are a married couple filing either a joint or separate
+Maryland return or have at least one qualifying child, complete
+the STATE EARNED INCOME CREDIT WORKSHEET (18A) to cal-
+culate the amount to enter on Line 22 of Form 502.
+• If you are filing as single, head of household, or qualifying
+surviving spouse and DO NOT have a qualifying child, complete
+the STATE EARNED INCOME CREDIT/ REFUNDABLE EARNED IN-
+COME CREDIT WORKSHEET (18A.1) to calculate the amounts to
+enter on Line 22 and Line 44 of Form 502.
+STATE EARNED INCOME CREDIT WORKSHEET (18A) –
+INDIVIDUAL WITH QUALIFYING CHILD OR MARRIED
+COUPLE FILING SEPARATELY OR JOINTLY WITH OR
+WITHOUT QUALIFYING CHILD
+(Part-year residents see Instruction 26(o).)
+1. Maryland tax (the sum of Lines 21 through 21b from
+Form 502) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1. _____________
+2. Federal earned income credit x 50%
+(.50). Enter this amount here and on Line 22
+of Form 502 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2. _____________
+3. Subtract Line 2 from Line 1. If less than
+zero (0), enter zero (0).. . . . . . . . . . . . . . . . . . . . . 3. _____________
+If Line 3 is greater than zero (0), you may qualify for the Poverty
+Level Credit. See Instructions below.
+If Line 3 is zero (0), you may qualify for the Refundable Earned
+Income Credit. See Instruction 21.
+STATE EARNED INCOME CREDIT/REFUNDABLE EARNED
+INCOME CREDIT WORKSHEET (18A.1) – INDIVIDUAL
+WITHOUT QUALIFYING CHILD
+(Part-year residents see Instruction 26(o).)
+1. Maryland tax the (sum of Lines 21 through 21b of Form
+502) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1. _____________
+2. Enter your federal earned income credit, here and
+on Line 22 of Form 502 . . . . . . . . . . . . . . . . . . . . . 2. _____________
+3. If Line 1 is greater than or equal to Line 2,
+then subtract Line 2 from Line 1 and enter
+here . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3. _____________
+4. If Line 2 is greater than Line 1, then subtract
+Line 1 from Line 2 and enter the amount here
+and on Line 44 of Form 502. . . . . . . . . . . . . . . . . . 4. _____________
+If Line 3 is greater than or equal to zero (0), you may qualify for the
+Poverty Level Credit. See Line 23 Instructions below.
+
+--- PDF page 23 of 60 ---
+
+15
+Line 23. STATE POVERTY LEVEL CREDIT. If your earned in-
+come and federal adjusted gross income plus additions are below
+the poverty level income for the number of persons in family/house-
+hold on your federal tax return, you may be eligible for the poverty
+level credit. You are not eligible for this credit if you checked filing
+status 6 (dependent taxpayer) on your Maryland income tax return.
+Generally, if your Maryland state tax exceeds 50% of your fed-
+eral earned income credit and your earned income and federal
+adjusted gross income are below the poverty income guidelines
+from the STATE POVERTY LEVEL CREDIT WORKSHEET (18B),
+you may claim a credit of 5% of your earned income.
+Complete the STATE POVERTY LEVEL CREDIT WORKSHEET
+(18B) to calculate the amount to enter on Line 23 of Form 502.
+This is not a refundable credit.
+STATE POVERTY LEVEL CREDIT WORKSHEET (18B)
+If you checked filing status 6 on your Maryland return, you are not
+eligible for this credit.
+1. Enter the amount from Line 7 of Form 502.
+If you checked filing status 3 (married
+filing separately) and you filed a joint
+federal return, enter your joint federal
+adjusted gross income plus any Maryland
+additions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1. ____________
+2. Enter the total of your salary, wages, tips and
+other employee compensation and net profit from
+self-employment here, and on Line 1b of Form
+502, if Line 1b is currently blank. (Do not
+include a farm or business loss.) . . . . . . . . . . . . . . 2. ____________
+3. Find the number of persons in your family/
+household from the chart that is the same
+as the number of persons entered on your
+federal tax return. Enter the income level that
+corresponds to the number of persons . . . . . . . . . . 3. ____________
+4. Enter the amount from Line 1 or 2,
+whichever is larger. Compare Lines 3 and 4.
+If Line 4 is greater than or equal to Line 3,
+STOP HERE. You do not qualify for this
+credit. If Line 3 is greater than Line 4,
+continue to Line 5 . . . . . . . . . . . . . . . . . . . . . . . . . 4. ____________
+5. Multiply Line 2 by 5% (.05). This is your
+State Poverty Level Credit. Enter that
+amount here and on Line 23 of Form 502.
+(Part-year residents or members of the
+military, see Instruction 26(o)) . . . . . . . . . . . . . . . 5. ____________
+For families/households with more than 8 persons, add $5,500 for
+each additional person.
+Line 24. OTHER INCOME TAX CREDITS FOR INDIVIDU-
+ALS. Enter the total of your income tax credits as listed below.
+Complete and attach Form 502CR with Form 502.
+Note: In the event of legislative changes (for example, emer-
+gency legislation or a veto override of legislation from a prior
+legislative session) that retroactively affect tax year 2024, the
+Comptroller will provide additional instruction on the use of
+Form 502LU to claim nonrefundable credits and add that amount
+to Line 24.
+POVERTY INCOME GUIDELINES
+NUMBER OF PERSONS IN
+FAMILY/HOUSEHOLD INCOME LEVEL
+1 $15,650
+2 $21,150
+3 $26,650
+4 $32,150
+5 $37,650
+6 $43,150
+7 $48,650
+8 $54,150
+a. CREDITS FOR INCOME TAXES PAID TO OTHER STATES.
+If you have income subject to tax in Maryland and subject
+to tax in another state and/or another state’s locality, you
+may be eligible for a tax credit. Note: You must attach a
+copy of Form 502CR and required documentation. If this is
+not attached, no credit will be allowed. See Administrative
+Release 42 for required documentation.
+b. CREDIT FOR CHILD AND DEPENDENT CARE EXPENS-
+ES. **This credit is available to residents only. If you
+were eligible for a Child and Dependent Care Credit on your
+federal income tax return and your income is below certain
+thresholds, you are entitled to a tax credit equal to a percent-
+age of the federal credit. You may also be entitled to a
+refundable credit. See Form 502CR Instructions.
+c. QUALITY TEACHER INCENTIVE CREDIT. If you are a
+qualified teacher who paid tuition to take graduate level
+courses required to maintain certification, you may be eli-
+gible for a tax credit. See Form 502CR Instructions.
+d. CREDIT FOR AQUACULTURE OYSTER FLOATS. If you
+purchased a new aquaculture oyster float during the tax
+year, you may be entitled to a credit of up to $500 for the
+cost of the float. See Form 502CR Instructions.
+e. LONG-TERM CARE INSURANCE CREDIT. If you paid a
+premium for a long-term care insurance policy for yourself
+or certain Maryland resident family members, you may be
+eligible for a tax credit.
+f. CREDIT FOR PRESERVATION AND CONSERVATION
+EASEMENTS. Individuals may be eligible for a tax credit for
+an easement conveyed to the Maryland Environmental Trust,
+the Maryland Agricultural Land Preservation Foundation, or
+the Maryland Department of Natural Resources to preserve
+open space, natural resources, agriculture, forest land, wa-
+tersheds, significant ecosystems, view sheds or historic
+properties. Individuals who are eligible to claim the Credit for
+Preservation and Conservation Easements and who are not
+PTE members must claim this credit on Part F of the Form
+502CR. PTE members who are eligible for this credit must
+electronically claim the credit on Form 500CR.
+g. VENISON DONATION Individuals who hunt and harvest
+antlerless deer and then donate the processed meat to an
+organization exempt from taxation under § 501(c)(3) of
+the Internal Revenue Code may claim a credit against their
+State personal income tax. The credit amount is $75 per
+donated deer. The maximum credit amount is $300 unless
+the individual harvested the deer in accordance with a Deer
+Management Permit. No portion of the credit can be carried
+forward or exceed the amount incurred to butcher and pro-
+cess the donated deer. All individuals who claim the credit
+must comply with State hunting laws and regulations. The
+credit may be claimed on Part G of Form 502CR.
+h. COMMUNITY INVESTMENT TAX CREDIT. Businesses
+that contribute to approved Neighborhood and Communi-
+ty Assistance Programs may be eligible for a tax credit of
+50% of approved contributions with a maximum credit of
+$250,000 on Form 500CR (See Line 25 Instructions, let-
+ter code d). Individuals who make a nonbusiness contribu-
+tion may also be eligible for this tax credit, and may elect
+to claim this credit on Part H of Form 502CR instead of
+Form 500CR. The credit may not be claimed on both Form
+500CR and Form 502CR. PTE members may claim this cred-
+it on Form 500CR (See Line 25 Instructions, code letter d).
+i. ENDOW MARYLAND TAX CREDIT. Businesses and individu-
+als that donate $500 of cash or publicly traded securities to a
+qualified permanent endowment fund at an eligible community
+foundation may be eligible for a tax credit of 25% of the approved
+donation with a maximum credit of $50,000 on Form 500CR
+(See Line 25 instructions, code letter v). Individuals who make
+an approved donation may also be eligible for this tax credit,
+and may elect to claim this credit on Part I of Form 502CR in-
+stead of Form 500CR. The credit may not be claimed on both
+Form 500CR and Form 502CR. PTE members may claim this
+credit on Form 500CR (See Line 25 Instructions, code letter v).
+
+--- PDF page 24 of 60 ---
+
+16
+Note: If you claim the Endow Maryland tax credit, the
+amount of approved donations which qualify you for this
+credit is an addition to income and must be included on Line
+5. (See Instruction 12, code letter e).
+j. PRECEPTORS IN AREAS WITH HEALTH CARE WORK-
+FORCE SHORTAGES TAX CREDIT. If you are a qualified li-
+censed physician, a qualified physician assistant, or a quali-
+fied nurse practitioner who served without compensation as
+a preceptor, you may be eligible to claim a nonrefundable
+credit against your State tax liability.
+k. INDEPENDENT LIVING TAX CREDIT. An individu-
+al may claim a credit against their Maryland State in-
+come tax equal to 50% of the qualified expenses
+incurred during a taxable year to install accessibil-
+ity and universal visitability features to or within a home.
+The qualified expenses incurred must be certified by the
+Department of Housing and Community Development. See
+Form 502CR Instructions.
+l. ENDOWMENTS OF MARYLAND HISTORICALLY BLACK
+COLLEGES AND UNIVERSITIES TAX CREDIT. Taxpayers
+making donations to a qualified permanent fund held at an eli-
+gible institution of higher education (Bowie State University, Cop-
+pin State University, Morgan State University, or University of
+Maryland Eastern Shore), may be eligible for a credit of 25% of
+the amount of donations. Taxpayers who make an approved do-
+nation and certified as eligible for this tax credit may claim the
+credit on Part L of Form 502CR instead of Form 500CR. The credit
+should not be claimed on both Form 500CR and Form 502CR.
+m. SENIOR TAX CREDIT. SB405, Acts of 2022, creates a tax
+credit for Maryland residents who are at least age 65. If the
+taxpayer’s federal adjusted gross income does not exceed
+$100,000, the amount of the tax credit is equal to $1,000.
+For married filing jointly, qualifying surviving spouse, and
+head of household whose federal adjusted gross income does
+not exceed $150,000, the credit amount is $1,750 (reduced
+to $1,000 if only one spouse filing jointly is at least age 65).
+Note: Unless otherwise indicated, part-year residents are not
+required to prorate the credit amount.
+Line 25. BUSINESS TAX CREDITS. You must file your Form
+502 electronically to claim the following nonrefundable business
+tax credits from Form 500CR
+a. ENTERPRISE ZONE TAX CREDIT. Businesses located in
+an enterprise zone may be eligible for tax credits based
+upon wages paid to qualifying employees.
+b. MARYLAND DISABILITY EMPLOYMENT TAX CREDIT.
+Businesses employing persons with disabilities as certified by
+the State Department of Education or veterans with disabili-
+ties as certified by the Maryland Department of Labor may be
+eligible for tax credits based upon wages paid, child care, and
+transportation expenses paid on behalf of those employees.
+c. JOB CREATION TAX CREDIT. Certain businesses that
+create new qualified positions in Maryland may be eligible
+for a tax credit based on the number of qualified positions
+created or wages paid for these positions.
+d. COMMUNITY INVESTMENT TAX CREDIT. Businesses
+that contribute to approved Neighborhood and Communi-
+ty Assistance Programs may be eligible for a tax credit of
+50% of approved contributions with a maximum credit of
+$250,000. Individuals who make a nonbusiness contribu-
+tion may also be eligible for this tax credit, and may elect
+to claim this credit on Form 502CR instead of Form 500CR
+(See Line 24 Instructions, code letter h). The credit may
+not be claimed on both Form 500CR and Form 502CR. PTE
+members may claim this credit on Form 500CR.
+e. BUSINESSES THAT CREATE NEW JOBS TAX CREDIT. Cer-
+tain businesses located in Maryland that create new positions or
+establish or expand business facilities in the state may be entitled
+to an income tax credit if a property tax credit is granted by Bal-
+timore City or any county or municipal corporation of Maryland.
+f. EMPLOYER-PROVIDED LONG-TERM CARE INSURANCE
+TAX CREDIT. A credit may be claimed for costs incurred by
+an employer who provides long-term care insurance as part
+of an employee benefit package.
+g. SECURITY CLEARANCE COSTS TAX CREDIT. Businesses
+that incur costs certified by the Maryland Department of Com-
+merce to construct or renovate Sensitive Compartmented In-
+formation Facilities (SCIF) or for certain Security Clearance
+Administrative Costs may claim a credit for security costs. See
+instructions for Form 500CR, Part J, for additional information
+on how a business may claim this credit.
+h. FIRST YEAR LEASING COSTS TAX CREDIT FOR QUALI-
+FIED SMALL BUSINESSES. Certain small businesses per-
+forming security-based contracting that incur expenses for
+rental payments owed during the first year of a rental agree-
+ment costs for spaces leased in Maryland may claim a cred-
+it for leasing costs certified by the Maryland Department of
+Commerce. See instructions for Form 500CR, Part J, for ad-
+ditional information on how a business may claim this credit.
+i. RESEARCH AND DEVELOPMENT TAX CREDIT. Busi-
+nesses may claim a credit for certain qualified research and
+development expenses.
+j. COMMUTER TAX CREDIT. Businesses may claim a credit
+for the cost of providing qualifying commuter benefits to
+the business entities’ employees.
+k. RESERVED.
+l. ONE MARYLAND ECONOMIC DEVELOPMENT TAX
+CREDIT. Businesses may claim a credit against the project
+cost to establish, relocate, or expand a business in a Tier I
+county in Maryland.
+m. RESERVED
+n. RESERVED
+o. CYBERSECURITY INCENTIVE TAX CREDIT. A credit
+may be claimed by a buyer of cybersecurity technology or cy-
+bersecurity services, subject to certain maximum amounts.
+p. RESERVED.
+q. RESERVED.
+r. RESERVED.
+s. CREDIT FOR PRESERVATION AND CONSERVATION
+EASEMENTS. Members of a Pass-Through Entity (PTE)
+may be eligible for a tax credit for an easement conveyed to
+the Maryland Environmental Trust, the Maryland Agricultur-
+al Land Preservation Foundation, or the Maryland Depart-
+ment of Natural Resources to preserve open space, natural
+resources, agriculture, forest land, watersheds, significant
+ecosystems, view sheds, or historic properties. The credit
+may not be claimed on both Form 500CR and Form 502CR.
+PTE members may claim this credit on Form 500CR.
+t. APPRENTICE EMPLOYEE TAX CREDIT. Certain taxpay-
+ers may be eligible for an income tax credit for the first year
+of employment of eligible apprentices.
+u. QUALIFIED FARMS TAX CREDIT. Qualified farms that
+make an eligible food donation may be eligible for an in-
+come tax credit.
+v. ENDOW MARYLAND TAX CREDIT. Businesses that donate
+$500 of cash or publicly traded securities to a qualified per-
+manent endowment fund at an eligible community foundation
+may be eligible for a tax credit of 25% of the approved dona-
+tion with a maximum credit of $50,000.Individuals who make
+an approved donation may also be eligible for this tax credit,
+and may elect to claim this credit on Form 502CR instead of
+Form 500CR (see Line 24 Instructions, code letter i). The credit
+may not be claimed on both Form 500CR and Form 502CR.
+PTE members may claim this credit on Form 500CR.
+w. ENDOWMENTS OF MARYLAND HISTORICALLY BLACK
+COLLEGES AND UNIVERSITIES TAX CREDIT. Taxpay-
+ers making donations to a qualified permanent fund held at
+
+--- PDF page 25 of 60 ---
+
+17
+an eligible institution of higher education (Bowie State Uni-
+versity, Coppin State University, Morgan State University,
+or University of Maryland Eastern Shore), may be eligible
+for a credit of 25% of the amount of donations. Taxpayers
+who make an approved donation and certified as eligible
+for this tax credit may claim the credit on Part BB of Form
+500CR instead of Form 502CR. The credit should not be
+claimed on both Form 500CR and Form 502CR.
+x. WORK OPPORTUNITY TAX CREDIT. An employer may
+claim a nonrefundable credit against the State income tax
+for up to 50% of the federal Work Opportunity Tax Credit
+with respect to a qualified individual who is employed in the
+State. Any unused amount of the credit may not be carried
+forward to any other tax year.
+y. AUTOMATED EXTERNAL DEFIBRILLATOR TAX CREDIT
+FOR RESTAURANTS. An individual who owns a restau-
+rant in Maryland and purchases an automated external de-
+fibrillator for use at the restaurant may claim a credit. See
+Form 500CR, Part T or additional information.
+19 LOCAL INCOME TAX AND
+LOCAL CREDITS.
+Maryland counties and Baltimore City levy an income tax
+which is a percentage of Maryland taxable net income. Use
+the LOCAL TAX RATE CHART and the LOCAL TAX WORKSHEET
+(19A) to figure your local income tax. Use the county (or
+Baltimore City) you resided in on the last day of the tax year
+and which you showed in the box at the top of Form 502.
+Military taxpayers should refer to Instruction 29.
+2025 LOCAL TAX RATE CHART
+Subdivision Rate
+Baltimore City . . . . . . . . . . . . . . . . . . .0320
+Allegany County . . . . . . . . . . . . . . . . .0303
+Anne Arundel County. . . . . . . . . . . . See below*
+Baltimore County . . . . . . . . . . . . . . . .0320
+Calvert County . . . . . . . . . . . . . . . . . .0320
+Caroline County . . . . . . . . . . . . . . . . .0320
+Carroll County . . . . . . . . . . . . . . . . . .0303
+Cecil County . . . . . . . . . . . . . . . . . . . .0274
+Charles County . . . . . . . . . . . . . . . . . .0303
+Dorchester County . . . . . . . . . . . . . . .0330
+Frederick County. . . . . . . . . . . . . . . See below**
+Garrett County . . . . . . . . . . . . . . . . . .0265
+Harford County . . . . . . . . . . . . . . . . . .0306
+Howard County . . . . . . . . . . . . . . . . . .0320
+Kent County . . . . . . . . . . . . . . . . . . . .0320
+Montgomery County . . . . . . . . . . . . . .0320
+Prince George’s County . . . . . . . . . . . .0320
+Queen Anne’s County . . . . . . . . . . . . .0320
+St. Mary’s County . . . . . . . . . . . . . . . .0320
+Somerset County . . . . . . . . . . . . . . . .0320
+Talbot County . . . . . . . . . . . . . . . . . . .0240
+Washington County . . . . . . . . . . . . . . .0295
+Wicomico County . . . . . . . . . . . . . . . .0320
+Worcester County . . . . . . . . . . . . . . . .0225
+Nonresidents use. . . . . . . . . . . . . . .0225
+NOTE
+* Anne Arundel Co. The local tax rates for taxable year
+2025 are as follows:
+For taxpayers with filing status of Single, Married Filing
+Separately, or Dependent, their local tax rate is as follows:
+(1) For a filer with taxable net income of at least $1 but not over
+$50,000, 2.7% of the filer’s taxable net income;
+(2) For a filer with taxable net income of at least $50,001 but
+not over $400,000, $1,350 plus 2.94% of the filer’s taxable
+net income over $50,000; and
+(3) For a filer with taxable net income of at least $400,001,
+$11,640 plus 3.2% of the filer’s taxable net income over
+$400,000;
+For taxpayers with filing statuses of Married Filing Jointly, Head
+of Household, or Qualified Surviving Spouse, their local tax
+rate is as follows:
+(1) For a filer with taxable net income of at least $1 but not over
+$75,000, 2.7% of the filer’s taxable net income;
+(2) For a filer with taxable net income of at least $75,001 but
+not over $480,000, $2,025 plus 2.94% of the filer’s taxable
+net income over $75,000; and
+(3) For a filer with taxable net income of at least $480,001,
+$13,932 plus 3.2% of the filer’s taxable net income over
+$480,000;
+Find the income range in the Anne Arundel County tax table
+(at marylandcomptroller.gov) that applies to the amount
+on Line 20 of Form 502. If your taxable income is $100,000
+or more, use the Anne Arundel County Tax Computation
+Worksheet Schedule (19D) at the end of the tax table.
+** Frederick Co. The local tax rates for taxable year 2025 are
+as follows:
+For taxpayers with filing statuses of Single, Married Filing
+Separately, or Dependent, their local tax rate is as follows:
+(1) .0225 for taxpayers who have a taxable net income of at
+least $1 and not exceeding $25,000;
+(2) .0275 for taxpayers who have a taxable net income of at
+least $25,001 and not exceeding $50,000;
+(3) .0296 for taxpayers who have a taxable net income of at
+least $50,001 and not exceeding $150,000; or
+(4) .0320 for taxpayers who have a taxable net income of
+$150,001 or more;
+For taxpayers with filing statuses of Married Filing Jointly, Head
+of Household, or Qualified Surviving Spouse, their local tax rate
+is as follows:
+(1) .0225 for taxpayers who have a taxable net income of at
+least $1 and not exceeding $25,000;
+(2) .0275 for taxpayers who have a taxable net income of at
+least $25,001 and not exceeding $100,000;
+(3) .0296 for taxpayers who have a taxable net income of at
+least $100,001 and not exceeding $250,000; or
+(4) .0320 for taxpayers who have a taxable net income of
+$250,001 or more.
+LOCAL TAX WORKSHEET (19A)
+Multiply the taxable net income by your local tax rate from the LOCAL
+TAX R ATE CHART for the county in which you were a resident on
+the last day of the tax year. Enter the result on Line 28 of Form 502.
+This is your local income tax. (Anne Arundel County residents use
+the Anne Arundel County tax table (beginning on p. 34)).
+1. TAXABLE net income from Line 20 of Form
+502. . . . . . . . . . . . . . . . . . . . . . . . . . . . 1. $ ___________
+2. LOCAL tax rate from the 2025 Local Tax
+Rate Chart. . . . . . . . . . . . . . . . . . . . . . . 2.
+3. LOCAL income tax (Multiply Line 1 by Line 2.)
+Enter this amount on Line 28 of Form 502
+rounded to the nearest cent or whole
+dollar. . . . . . . . . . . . . . . . . . . . . . . . . . . 3. $ ___________
+SPECIAL NOTE: If you and your spouse were domiciled in dif-
+ferent taxing jurisdictions, you should file separate Maryland re-
+turns even though you filed a joint federal return. (See Instruc-
+tion 7.) However, if you choose to file a joint Maryland return,
+use the following instructions. Enter both counties and/or local
+jurisdictions in the county, city, town, or special taxing area box
+of your return. If the local tax rates are the same, complete the
+worksheets as instructed and attach a schedule showing the lo-
+cal tax for each jurisdiction based on the ratio of each spouse’s
+income to the total income. Also note the words “separate juris-
+dictions” on Line 28 of Form 502. If the local tax rates are dif-
+ferent, calculate a ratio of each spouse’s income to total income.
+Then apply this ratio to the taxable net income and calculate the
+local tax for each spouse separately using the appropriate local
+tax rates. Enter the combined local tax on Line 28 of Form 502
+and write the words “separate jurisdictions” on that line. Attach
+a schedule showing your calculations.
+
+--- PDF page 26 of 60 ---
+
+18
+Local Earned Income Credit.
+If you entered an earned income credit on Line 22 of Form 502,
+complete the LOCAL EARNED INCOME CREDIT WORKSHEET (19B).
+If you do not meet the minimum age requirement under the fed-
+eral earned income credit and are otherwise eligible for the federal
+credit for those without a qualifying child, you may claim the state
+earned income credit (calculate federal earned income credit dis-
+regarding the minimum age requirement). If you or your spouse
+do not possess a valid SSN but are otherwise eligible for the fed-
+eral credit and are filing your Maryland return using an ITIN, you
+may claim the state earned income credit by calculating the federal
+earned income credit disregarding the SSN requirement).
+LOCAL EARNED INCOME CREDIT WORKSHEET (19B)
+(Part-year residents see Instruction 26(o).)
+1. Enter federal earned income credit from
+your federal return . . . . . . . . . . . . . . . . . 1. _____________
+2. Enter your local tax rate from Line 2 of
+the Local Tax Worksheet (Anne Arundel
+County residents use .0270) . . . . . . . . . . 2.
+3. Multiply Line 2 by 10 and enter on Line 4.
+Example: . . . . . . . . . . . . . . . . . . . . . . . . .0320
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . x 10
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .320
+4. Local earned income credit rate . . . . . . . . . 4. .
+5. Multiply Line 1 by Line 4. Enter here and
+on Line 29 of Form 502 . . . . . . . . . . . . . . 5. ____________
+Note: In lieu of multiplying by 10, you may simply move the
+decimal point one place to the right and enter on Line 4.
+Local poverty level credit. If you entered a poverty level
+credit on Line 23 of Form 502, complete the LOCAL POVERTY
+LEVEL CREDIT WORKSHEET (19C).
+LOCAL POVERTY LEVEL CREDIT WORKSHEET (19C)
+(Part-year residents see Instruction 26(o).)
+Refer to the STATE POVERTY LEVEL CREDIT
+WORKSHEET (18B) in Instruction 18. If the
+amount on Line 3 is greater than the amount
+on Line 4, you are eligible to claim the local
+poverty level credit. Complete this worksheet
+to calculate the amount of your credit.
+A. ENTER the amount from Line 2 of the
+STATE POVERTY LEVEL CREDIT
+WORKSHEET (18B) . . . . . . . . . . . . . . . . . . . A. ________
+B. ENTER your local tax rate from Line 2 of
+the LOCAL TAX WORKSHEET (19A) (Anne
+Arundel County residents use .0270) . . . . . . B.
+C. MULTIPLY Line A by Line B. Enter the
+amount here and on Line 30 of Form 502 . . . C. ________
+20 TOTAL MARYLAND TAX, LOCAL TAX AND
+CONTRIBUTIONS.
+Add your Maryland tax from Line 27 of Form 502 and your
+local tax from Line 33 of Form 502. Enter the result on
+Line 34 of Form 502. Add to your tax any contribution
+amounts and enter the total on Line 40 of Form 502.
+CHESAPEAKE BAY AND ENDANGERED SPECIES FUND
+You may contribute any amount you wish to this fund. The amount
+contributed will reduce your refund or increase your balance due.
+DEVELOPMENTAL DISABILITIES SERVICES AND SUP-
+PORT FUND You may contribute any amount you wish to this
+fund. The amount contributed will reduce your refund or increase
+your balance due.
+MARYLAND CANCER FUND You may contribute any amount
+you wish to this fund. The amount contributed will reduce your
+refund or increase your balance due.
+FAIR CAMPAIGN FINANCING FUND
+You may contribute any amount you wish to this fund. The
+amount contributed will reduce your refund or increase your
+balance due.
+MARYLAND VETERANS TRUST FUND
+You may contribute any amount you wish to this fund.
+The amount contributed will reduce your refund or increase your
+balance due.
+IMPORTANT: If there are not sufficient credits or other pay-
+ments to satisfy both your tax and the contribution you have
+designated, the contribution amount will be reduced. If you have
+entered amounts for contributions to multiple funds, any reduc-
+tion will be applied proportionately.
+21 TAXES PAID AND REFUNDABLE CREDITS.
+Enter your taxes paid and credits on Lines 41 through 45 of Form 502.
+INSTRUCTIONS FOR EACH LINE:
+Line 41. MARYLAND TAX WITHHELD. Enter the total Maryland
+and local tax withheld as shown on the wage and tax statements
+(Forms W-2, W-2G or 1099(s)) you have received. Add the amounts
+identified as Maryland and local tax withheld on each form and
+write the total on this line. Attach Forms W-2, W-2G and 1099(s) to
+your return if Maryland tax is withheld. You will not get credit
+for your withholding if you do not attach Forms 1099(s),
+W-2 or W-2G, substantiating Maryland withholding.
+IMPORTANT: Your wage and tax statements contain many
+numbers. Be sure you add only the amounts identified as Mary-
+land state and local tax withheld. Do not enter estimated tax
+paid on this line.
+Line 42. AMOUNT WITHHELD ON FORM MW506NRS.
+If you sold real property in Maryland while a nonresident,
+you are required to report the income tax withheld from
+the proceeds of the transaction on this line, and enter code 506
+on the code number line at the bottom of page 4 on Form 502.
+You must also attach the following documentation to the return:
+A copy of your federal return, including all schedules, state-
+ments; a copy of the Settlement Statement (HUD-1) for the
+sale; AND Form MW506NRS.
+Line 43. ESTIMATED TAX PAYMENTS. Enter on Line 43 the
+total of:
+a. Maryland estimated tax payments;
+b. Amount of overpayment applied from 2024 return;
+c. Payments made with a request for an automatic extension of
+time to file your 2025 return. See the instructions on Form
+PV found on the PAYMENT VOUCHER WORKSHEET FOR ESTI-
+MATED TAX AND EXTENSION PAYMENTS (PVW).
+NOTE: Estimated tax payments are required if you expect to re-
+ceive any income (like pensions, business income, capital gains,
+lottery, etc.) from which no tax or not enough Maryland tax will
+be withheld. Read the instructions for Form PV found on the
+PAYMENT VOUCHER WORKSHEET FOR ESTIMATED TAX and EX-
+TENSION PAYMENTS (PVW).
+Line 44. REFUNDABLE EARNED INCOME CREDIT. If your
+Maryland earned income credit is greater than your Maryland tax,
+you may also be eligible for a refundable earned income credit. If
+you are a married couple filing either a joint or separate Maryland
+return with or without qualifying child; or you have at least one
+qualifying child, this credit is the amount by which 45% of your
+federal earned income credit exceeds your Maryland tax liability.
+Complete the REFUNDABLE EARNED INCOME CREDIT WORK-
+SHEET (21A) and enter the result on this line.
+Individual without a qualifying child may refer to Worksheet (18A.1)
+to see if they qualify for the refundable earned income credit.
+
+--- PDF page 27 of 60 ---
+
+19
+REFUNDABLE EARNED INCOME CREDIT WORKSHEET (21A)
+– INDIVIDUAL WITH QUALIFYING CHILD OR MARRIED
+COUPLE FILING SEPARATELY OR JOINTLY WITH OR
+WITHOUT QUALIFYING CHILD
+TO CLAIM THIS CREDIT, YOU MUST:
+• Have an entry on Line 22 and Line 29 of Form 502, and
+• Have entered zero on Line 3 of the STATE EARNED INCOME
+CREDIT WORKSHEET (18A) in Instruction 18.
+1. ENTER your federal earned income credit
+_________ x 45% (.45) (Part- year
+residents see Instruction 26(o)) . . . . . . . . . . . . . . . 1. _____________
+2. ENTER your Maryland tax (the sum of Lines
+21 through 21b from Form 502). . . . . . . . . . . . . . . 2. _____________
+3. SUBTRACT Line 2 from Line 1. If less than
+zero (0) enter zero (0). This is your
+refundable earned income credit . . . . . . . . . . . . . . 3. _____________
+If Line 3 is greater than zero (0), enter the amount on Line 44 of Form 502.
+Line 45. REFUNDABLE INCOME TAX CREDITS. Enter the
+total of your income tax credits as listed below:
+1. STUDENT LOAN DEBT RELIEF TAX CREDIT. If you have incurred
+at least $20,000 in undergraduate or graduate student loan debt or
+both, you may qualify for this credit. See Form 502CR Instructions.
+2. MARYLAND HISTORIC REVITALIZATION TAX CREDIT. A
+credit is allowed for a certain percentage of qualified rehabilita-
+tion expenditures, as certified by the Maryland Historical Trust.
+Attach a copy of Form 502S and the certification.
+3. REFUNDABLE BUSINESS INCOME TAX CREDITS. One Mary-
+land Economic Development Tax Credit, More Jobs for Maryland-
+ers Tax Credit, Biotechnology Investment Incentive Tax Credit,
+Innovation Incentive Tax Credits (for Investors only), Film Produc-
+tion Activity Tax Credit, Theatrical Production Tax Credit, Small
+Business Research and Development Tax Credit, and Catalytic
+Revitalization Projects and Historic Revitalization Tax Credit. See
+Form 500CR instructions at marylandcomptroller.gov.
+4. IRC SECTION 1341 REPAYMENT CREDIT. If you repaid an
+amount this year reported as income on a prior year federal tax
+return that was greater than $3,000, you may be eligible for an
+IRC Section 1341 repayment credit. For additional information,
+see Administrative Release 40.
+5. CATALYTIC REVITALIZATION PROJECTS AND HISTORIC
+REVITALIZATION TAX CREDIT. If you are an individual, busi-
+ness entity or nonprofit organization, you may claim either: (1)
+for a project issued a single tax credit certificate on completion,
+a tax credit in an amount equal to 20% of the amount stated
+in the final tax credit certificate issued by the Department of
+Housing and Community Development (DHCD) for 5 consecu-
+tive taxable years beginning with the taxable year in which
+the Catalytic Revitalization Project is completed, or (2) for a
+phased project issued a tax credit certificate on comple-
+tion of a phase, a tax credit in an amount equal to the full
+amount stated in the final tax credit certificate for the
+taxable year in which the certificate was issued by DHCD
+for the completion of a phase of the Catalytic Revitaliza-
+tion Project. See Form 502CR instructions.
+6. RESERVED.
+7. CREDIT FOR CHILD AND DEPENDENT CARE EXPENSES.
+If your Maryland credit for child and dependent care expenses
+exceeds your Maryland Tax, you may qualify for this credit. See
+worksheet (21B).
+REFUNDABLE CHILD AND DEPENDENT CARE EXPENSES TAX
+CREDIT WORKSHEET (21B)
+1. Enter your Federal Adjusted Gross Income
+(FAGI) from Line 1 of Form 502. If you are filing Individual
+return and your FAGI is greater than $60,900* STOP you are
+not eligible for this refundable tax credit.
+If you are filing Joint return and your FAGI
+is greater than $91,400* STOP you are not
+eligible for this refundable tax credit. . . 1. ____________
+2. Enter your Child and Dependent Care
+Expenses tax credit from Part B, Line 4 of
+Form 502CR . . . . . . . . . . . . . . . . . . . . . . . 2. ____________
+3. Enter Maryland tax (the sum of Lines 21
+through 21b from Form 502). . . . . . . . . . . . 3. ____________
+4. Subtract Line 3 from Line 2. If this amount
+is negative or zero (0), enter zero (0). This is
+your Refundable Child and Dependent Care
+Expense Tax Credit. Enter this amount in
+Part CC, Line 7 of Form 502CR.. . . . . . . . . . 4. ____________
+* NOTE: The FAGI figures indicated have been adjusted for
+taxable year 2025. This credit is available to residents only.
+For more information, visit marylandcomptroller.gov
+8. MARYLAND CHILD TAX CREDIT. This credit is available to
+residents only. The Maryland Child Tax Credit may be claimed
+by certain individual and joint married filers with one or more
+qualifying children. Such filers with a federal adjusted gross
+income lower than the threshold amount of $15,000 may
+claim a credit for each qualifying child in the amount of $500.
+The amount of the credit is reduced by $50 for each $1,000,
+or fraction thereof, by which the taxpayer’s federal adjusted
+gross income exceeds the threshold amount. The calculated
+child tax credit should not be less than $0. There is no limit
+on the number of qualifying children for which the credit may
+be claimed, so long as they satisfy the requirements.
+A “qualified child” is (1) a dependent under the age of 6 on
+the last day of the tax year, or (2) a dependent over age 5
+and under age 17 who has a disability. A “child with a dis-
+ability” is a child who has been determined through appro-
+priate assessment as having autism, deaf-blindness, hearing
+impairment, including deafness, emotional disability, intel-
+lectual disability, multiple disabilities, orthopedic impair-
+ment, other health impairment, specific learning disability,
+speech or language impairment, traumatic brain injury, visu-
+al impairment, including blindness, and who because of that
+impairment needs special education and related services.
+Note: A copy of the appropriate assessment must be in-
+cluded with Form 502CR.
+REFUNDABLE CHILD TAX CREDIT WORKSHEET (21C)
+YOU MAY CLAIM THIS CREDIT IF:
+• YOUR federal adjusted gross income is $24,000 or less; and
+• YOUR qualified dependent must be: (1) a child under the age
+of 6 on the last day of the tax year, or (2) a child over age 5
+and under age 17 who has a disability.
+1. Enter your Federal Adjusted Gross Income
+from Line 1 of Form 502. . . . . . . . . . . . . 1 .
+If Line 1 is $15,000 or less, then go to Line 2. If
+Line 1 is between $15,001 and $24,000, then
+go to Line 3. If Line 1 is $24,001 or great-
+er, then STOP. YOU ARE NOT ELIGIBLE TO
+CLAIM THIS CREDIT.
+2. If Line 1 is $15,000 or less, then multiply $500
+by the number of qualified children included
+on Form 502B _____ X $500. This is your
+total child tax credit. Enter the amount here
+and on Part CC Line 8 of Form 502CR.. . . 2.
+3. If Line 1 is between $15,001 and $24,000,
+then subtract $15,000 from Line 1. . . . . . 3.
+4. Divide Line 3 by 1000. Round up to the next
+whole number (e.g., 1.1 rounds to 2) . . . . 4.
+5. Multiply Line 4 by 50. . . . . . . . . . . . . . . . 5.
+6. Subtract Line 5 from $500. This is the value
+of your reduced credit . . . . . . . . . . . . . 6.
+7. Multiply Line 6 by the number of qualified
+children included on Form 502B _____.
+This is your total child tax credit. Enter the
+amount here and on Part CC Line 8 of Form
+502CR. Do not enter less than $0 . . . . . 7.
+
+--- PDF page 28 of 60 ---
+
+20
+9. PTE TAX PAID ON MEMBERS’ DISTRIBUTIVE OR PRO
+RATA SHARES OF INCOME. Per Senate Bill 496 of 2021,
+if you are a member of a PTE (pass-through entity) or a
+beneficiary of a business trust which elected to pay the tax
+imposed with respect to members’ distributive or pro rata
+shares, you may be entitled to a credit for your share of that
+tax paid. See Form 502CR Instructions and attach Maryland
+Schedule K-1 (Form 510/511) issued to you. You must add
+back the amount of this credit.
+Line 45. Refundable income tax credits. Note: In the event
+of legislative changes (for example, emergency legislation or a
+veto override of legislation from a prior legislative session) that
+retroactively affect tax year 2025, the Comptroller will provide
+additional instruction on the use of Form 502LU to claim refund-
+able credits and add that amount to Line 45.
+22 OVERPAYMENT OR BALANCE DUE.
+Calculate the Balance Due (Line 47 of Form 502) or
+Overpayment (Line 48 of Form 502). Read instructions
+under UNDERPAYMENT OF ESTIMATED TAX and then go
+to BALANCE DUE or OVERPAYMENT.
+UNDERPAYMENT OF ESTIMATED TAX
+If you had income from which tax was not withheld or did not have
+enough tax withheld during the year, you may have owed an estimated
+tax. All taxpayers should refer to Form 502UP to determine if they owe
+interest because they underpaid estimated tax during the year.
+If you owe interest, complete Form 502UP, write the amount of
+interest (line 18 of Form 502UP) and check the box on Line 51 of
+Form 502. Attach Form 502UP.
+Generally, you do not owe interest if:
+a. you owe less than $500 tax on income that is not subject to
+Maryland withholding;
+b. each current year payment, made quarterly as required, is
+equal to or more than one-fourth of 110% of last year’s tax,
+that was developed; OR
+c. you made quarterly payments during the year that equal
+90% of this year’s tax.
+d. If 90% of your taxable income was taxable to another state
+or your income was received unevenly, see Instruction 23
+for more information.
+Special rules apply if your gross income from farming or fish-
+ing is at least two-thirds of your total estimated gross income.
+See Form 502UP for additional information and instructions for
+claiming this exemption from interest.
+INTEREST FOR LATE FILING
+Interest is due at the rate of 10.8133% annually or 0.9011% per
+month for any month or part of a month that a tax is paid after
+the original due date of the 2025 return but before January 1,
+2027. For assistance in calculating interest for tax paid on or af-
+ter January 1, 2027, visit marylandcomptroller.gov. Enter any
+interest due on the appropriate line of your tax return.
+- Penalty up to 10% may be assessed by the Comptroller of Mary-
+land for failing to pay any tax, or failing to file a tax return, when due.
+TOTAL INTEREST AND PENALTY
+Enter the total of interest for underpayment of estimated tax,
+and interest for late filing, on Line 51 of Form 502.
+HOMEBUYER WITHDRAWAL PENALTY
+Enter 10% of the amount of any addition modification attributed
+to code letter “s”, First Time Homebuyer Savings Account addi-
+tion, for funds withdrawn for an ineligible purpose on Line 51a.
+Note: Funds withdrawn from the account and deposited into a
+new First Time Homebuyer Savings Account or a disbursement
+of assets of a First Time Homebuyer Savings Account under an
+account holder’s bankruptcy filing are not subject to the penalty.
+BALANCE DUE
+If you have a balance due, add this amount to any amount on
+Line 51 and Line 51a. Enter the total on Line 52.
+Pay your balance due (unless it is less than $1.00). See Instruc-
+tions 23 and 24 regarding signatures, attachments, and mailing.
+OVERPAYMENT
+If you file Form 502 and have an overpayment on Line 48, the
+Revenue Administration Division will refund any amount of
+$1.00 or more. If you want part or all of your overpayment ap-
+plied to your 2026 estimated tax, then write the amount you
+want applied on Line 49. Overpayments may first be applied
+to previous years’ tax liabilities or other debts as required by
+federal or state law. If you must pay interest for underpayment
+of estimated tax, enter the amount of interest from Line 18 of
+Form 502UP on Line 51. Subtract Lines 49, 51, and 51a from
+your overpayment (Line 48). This is the amount of your refund.
+Write this amount on Line 50. No refunds of less than $1.00 will
+be sent. If the sum of Lines 51 and 51a is more than the over-
+payment on Line 48 of Form 502, enter zero (0) on Lines 49 and
+50. Then subtract Line 48 from the sum of Lines 51 and 51a and
+enter the result on Line 52. If you prefer, you may leave Lines
+51 and 51a blank and the Revenue Administration Division will
+calculate the interest charges and send you a bill. See Instruc-
+tions 23 and 24 regarding signatures, attachments, and mailing.
+The length of time you have for claiming a refund is limited.
+See Instruction 28 for more information.
+DIRECT DEPOSIT OF REFUND
+To comply with banking and National Automated Clearing
+House Association (NACHA) rules, we ask you to indicate by
+checking the appropriate box on your return if the state refund
+is going to an account outside the United States. If you indicate
+that this is the case, STOP! Do not enter your routing and ac-
+count numbers, as the direct deposit option is not available to
+you. We will send you a paper check.
+By choosing direct deposit of your refund and checking the ap-
+propriate box, you authorize the State of Maryland to disclose
+to your bank, to the State’s depository bank and their financial
+partners, and NACHA any tax return information necessary to
+make the deposit, such as your refund amount, your name, and
+the name(s) as it appears on the bank account. Complete Lines
+53a, b, c, and d of Form 502 if you want us to deposit your re-
+fund directly into your account at a bank or other financial insti-
+tution (such as a mutual fund, brokerage firm, or credit union)
+in the United States.
+Check with your financial institution to make sure your
+direct deposit will be accepted and to get the correct
+routing and account numbers. If you enter the
+incorrect account or omit any required informa-
+tion, the State of Maryland will not be responsi-
+ble for recovering that refund and/or for making the
+direct deposit payment electronically.
+Line 53a.
+Check the appropriate box to identify the type of account that
+will be used (checking or savings). You must check one box only
+or a refund check will be mailed.
+Line 53b.
+The routing number must be nine digits. If the first two digits
+are not 01 through 12 or 21 through 32, the direct deposit will
+be rejected and a check will be mailed.
+If you are not sure of the correct routing number or if your check
+states that it is payable through a financial institution different
+from the one at which you have your checking account, contact
+your financial institution for the correct routing number.
+Line 53c.
+The account number can be up to 17 characters (both numbers
+and letters). Omit spaces, hyphens, and special symbols. Enter
+the number from left to right. If we are notified by the finan-
+cial institution that the direct deposit is not successful, a refund
+check will be mailed to you. Have a bank statement for the de-
+posit account available if you contact us concerning the direct
+deposit of your refund.
+Line 53d.
+Indicate the name(s) as it appears on the bank account.

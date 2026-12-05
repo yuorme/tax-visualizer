@@ -7,7 +7,9 @@ output out of it. Prefer orchestrator effort `high` for multi-agent milestones.
 Access comes first:
 - Before the first dispatch, check that agents can reach what they need: `gh auth status`, `git ls-remote origin`,
   and each agent's CLI starts and is logged in (`codex login status`).
-- On an expected usage-guard denial, follow CLAUDE.md's usage ladder and start or reuse the background reset wait.
+- At startup, including after a restart, schedule reset-timed one-shots per
+  [Usage limits](../../CLAUDE.md#usage-limits).
+- On an expected usage-guard denial, follow the usage ladder and use its reset wait instructions.
 - For other permission denials, failed access checks or unavailable tools (`gh`, git, `npm`, network, browser or model),
   stop orchestrating. Keep the blocked steps with their assigned agent.
   Tell the user what is blocked, the exact error and the fix, then wait for their go-ahead. Outages follow AGENTS.md.
@@ -16,16 +18,21 @@ Access comes first:
   re-check after the reset, resume, and tell the user when.
 
 Dispatching:
-- Scope jurisdiction-specific engine rules to 1–3 jurisdictions per issue. Give a hard state its own issue.
-  Split out a stuck state and merge the reviewed remainder. Keep shared calculations together.
-- Before dispatching split integration work, name each child's files in the parent issue. Stack UI issues one new
-  interaction pattern per issue. Only one open pull request may change existing goldens at a time.
+- Scope jurisdiction-specific engine rules to 1–3 jurisdictions per issue; a hard state gets its own, and a stuck
+  state is split out so the reviewed remainder merges. Keep shared calculations together. Before dispatching split
+  integration work, name each child's files in the parent issue. Stack UI issues one new interaction pattern per
+  issue. Only one open pull request may change existing goldens at a time.
 - Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm its blockers have merged or
   closed. Run `npm run limits` to print the newest Sol and Astra slugs and select the model under AGENTS.md.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
   directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
+- Only this session uses `rev-codex`, one Codex review at a time; other sessions and concurrent reviews use a
+  temporary detached worktree.
+- Review briefs are adversarial: diff, issue, sources and (delta review) prior findings, never the author's fix
+  narrative. Tell the reviewer to assume the change is wrong and find a counterexample to the relevant requirement
+  (for numbers, a household or input with a wrong result).
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
 - Start every independent agent, then wait; don't poll, but run each so you're notified when it exits. Resume an
   agent stopped at its turn limit once if it committed or reported a finding since its last stop; else report it.
@@ -48,12 +55,11 @@ Reading results:
 
 Worktrees: lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
 and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
-checkouts and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for follow-ups. At session
-start, inspect leftover worktrees and clean only confirmed finished ones. See README.md's Worktree lifecycle for
-safeguards, paused work and preview cleanup. Merging follows AGENTS.md.
+checkouts (except `rev-codex`) and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for
+follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`).
+See README.md's Worktree lifecycle for safeguards, paused work and preview cleanup. Merging follows AGENTS.md.
 
-Report to the user per issue: outcome, pull request, open blockers and anything waiting on them. Keep it short; the
-pull requests hold the detail.
+Report to the user per issue: outcome, pull request, open blockers, anything waiting on them; keep it short.
 
 ## Running agents
 
@@ -76,7 +82,9 @@ See the [golden-test requirements](../../AGENTS.md#rules-that-keep-the-numbers-t
 
 Once the pull request is final (reviewer approved, no open should-fix findings, no more commits planned), check
 [AGENTS.md's human-merge conditions](../../AGENTS.md#merging). If any apply, add `needs-human`, run `gh pr ready N`,
-and tell the user. Otherwise, say the pull request is final and queue it with `gh pr merge N --auto --merge`.
+and tell the user. A Complex pull request needs a Claude and a Codex approval on the current head (independent
+reviews, no verdict shown until both post); you merge it yourself, never `--auto` or update-branch, only if no
+human-merge condition applies. Any other pull request: say it is final and queue it with `gh pr merge N --auto --merge`.
 
 GitHub merges a queued pull request once CI passes (at once if it already has) and the repo deletes the branch.
 Engine and rule changes follow this path once the reviewer verifies the golden-test requirements above. The

@@ -1,0 +1,248 @@
+Title: (1)
+URL: https://madisonwv.org/wp-content/uploads/2017/07/City-Service-Ordinance.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: e5bb6580c9fc4ee0eb4a4eb643e93e97076316b9450d7b21f3f584030441bb87
+Publication date modified: 2017-07-20
+PDF pages: all 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 7 ---
+
+(1)
+CHAPTER 8. FINANCE AND TAXATION
+ARTICLE I. — CITY SERVICE FEE
+§8-1 Findings.
+(a) The city council of the city of Madison finds that the city provides to all individuals
+within its borders certain services, whether they are residents employed within the city,
+or individuals living outside the city and employed within the corporate boundaries of
+the city.
+The city council of the city finds that such services include police protection and
+traffic and street maintenance.
+The city council of the city finds that such services are within the authority and are the
+responsibility of the Municipal Government of the city of Madison as provided under the
+general laws of the State of West Virginia.
+(d) The city council of the city finds that since such services are essential to the creation and
+maintenance of those jobs which provide livelihood to all individuals employed with the
+city, as well as to the property interests of residents and visitors to the city, it is therefore
+reasonable to derive a portion of the cost of providing and maintaining such services from
+said individuals.
+(e) The city council of the city finds that W.Va. Code §8-13-13 provides that every
+municipality has the plenary power and authority to provide by ordinance for the
+installation, continuance, maintenance, or improvement of such services, to make
+reasonable regulations with respect thereto, and to impose by ordinance upon the users of
+such services reasonable rates, fees and charges to be collected in the manner prescribed
+in the ordinance.
+The city council of the city finds that all of those individuals, who use, enjoy and
+benefit from these services, should bear an equitable share of the costs thereof.
+The city council of the city finds that the imposition of the city service fee established
+herein is a reasonable system of distributing the costs to all of the users that the city can
+reach through reasonable and prudent means and legislation.
+The city council of the city finds that the legislature of the State of West Virginia has
+conferred upon municipalities the plenary power to enact reasonable administrative
+provisions to ensure the efficient, orderly and equitable implementation and collection of
+the service fees from all users.
+The city council of the city finds that it is in the best interests of the citizens of the
+city and the users of city services to enact this article to impose a city service fee.
+
+--- PDF page 2 of 7 ---
+
+(j) The city council of the city finds that there are many individuals who benefit from
+municipal services who are not owners of property or residents of the city, but
+who are employed within the city.
+(k) The city council of the city finds that employers located within the city possess important
+employment information necessary to properly enforce certain aspects and provisions of
+this article and that, therefore, reasonable regulations concerning obtaining certain
+information from such employers shall be a necessary and important part of the
+administration of the city service fee.
+§8-2 Definitions
+For the purpose of this article:
+(a) City shall mean the City of Madison
+(b) City Recorder shall mean the City Recorder of the City of Madison and his
+or her designee.
+(c) Employee shall mean any individual who is employed at or physically reports to
+one or more locations within the city and is on the payroll of an employer, on a
+full-time or part-time basis, in exchange for salary, wages, or other compensation.
+(d) Employed shall include an employee working for an employer so as to be
+subject to any federal or state employment or wage withholding requirement
+and a self-employed individual working as a sole proprietor or member of a
+firm so as to be subject to self-employment tax. An employee shall be
+considered employed in a calendar week so long as the employee remains on
+the current payroll of an employer deriving compensation for such week and
+the employee has not been permanently assigned to an office or place of
+business outside the city. A self-employed individual shall be considered
+employed in a calendar week so long as such individual has not permanently
+discontinued employment within the city.
+(e) Employer shall mean any person, partnership, limited partnership, limited liability
+company, association (unincorporated or otherwise), corporation, institution, trust,
+governmental body or unit or agency, or any other entity (whether its principal
+activity is for-profit or not-for-profit) situated, doing business, or conducting its
+principal activity in the city and who employs an employee, as defined herein.
+(0 Fee shall mean the city service fee to be imposed by the provisions of this article
+
+--- PDF page 3 of 7 ---
+
+(g) Municipal service or municipal services shall mean any valuable service
+provided by the city, its departments, boards, commissions, and agents.
+(h) Self-employed individual shall mean an individual who regularly maintains an
+office or place of business for conducting any livelihood, job, trade,
+profession, occupation, business, or enterprise of any kind within the city's
+geographical boundaries over the course of four or more calendar weeks,
+which need not be consecutive, in any given calendar year.
+§8-3 Declaration as to conduct evidencing the use of a municipal service.
+The city council of the city declares that being employed within the city is legal and
+valid proof of the use of one or more municipal services sufficient to assess and
+collect a city service fee from the individual engaging in the activity stated.
+§8-4 Imposition of fee; rate; effective date
+There is hereby imposed a city service fee upon each employee and self-employed
+individual at the rate of $1.25 per calendar week of employment within the city.
+Beginning January 1, 2017 and continuing through December 31, 2019 the fee rate
+imposed shall be $1.25 per calendar week of employment within the city. Beginning
+January 1, 2020 and continuing thereafter, the fee rate imposed shall be $3.00 per
+calendar week of employment within the city. No individual shall pay the fee more than
+once for the same week of employment regardless of multiple employments. The fee
+imposed by this article is in addition to all other fees imposed by the city.
+§8-5 Administrative regulations.
+The city collector shall promulgate reasonable regulations for the collection of
+the fees imposed by this article:
+(a) Said regulations shall include, but not be limited to:
+1. Regulations setting due dates for all remittance of fees to be collected
+and paid hereunder;
+2. Regulations setting forth guidelines for the orderly collection and
+payment of the fees by employers and self-employed individuals;
+3. Regulations requiring an employer employing employees within the city to
+withhold, collect and remit fees relative to such employee and supply to the
+city recorder any and all information which may include the number of
+full-time/part-time employees, hire dates and termination dates for new
+
+--- PDF page 4 of 7 ---
+
+employees or those who have left employment, names, social
+security numbers and addresses; and
+4. Any needful regulations explaining and clarifying the provisions of
+this article.
+(b) Such regulations shall be reduced to writing and shall take effect upon being
+filed in the office of the city clerk.
+§8-6 Investigations; power to audit.
+For the purpose of ascertaining the correctness or adequacy of any remittance or
+information submitted to the city collector as required by this article:
+(1) The city collector shall have the power to examine or cause to be examined,
+any books, papers, records, memoranda, documents and other payroll
+data and information, and may take testimony and require material proof
+with power to administer oaths to any person or persons from whom
+testimony may be taken.
+(2) The city collector shall have the power to issue subpoenas and subpoenas
+duces tecum in the name of the city to compel the attendance of witnesses
+and the production of books, papers, records, memoranda, documents and
+testimony at the time and place specified.
+(3) The city collector shall have plenary power and authority to further
+enforce the provisions of this article by instituting the appropriate
+civil action in any court of competent jurisdiction pursuant to
+W.Va. Code § 81 3 - 1 5 .
+§8-7 Delinquent accounts; penalties; enforcement
+(a) The fee imposed by this article, if not paid when due, shall bear interest at
+the rate of eight percent per annum from the due date of the remittance
+until paid.
+(b) Payment of fees not received upon the due date shall be considered
+delinquent. The city recorder shall assess each delinquent account a
+penalty of five percent of the balance thereof. If the delinquency exceeds a
+month, an additional penalty of two percent shall be added to the total
+outstanding delinquent fee at the end of each additional month or part
+thereof. Without limiting the generality of the foregoing, the delinquency
+penalty may be assessed against any employer responsible for withholding
+and remitting the fee of any employee subject to the fee imposed in this
+
+--- PDF page 5 of 7 ---
+
+article. The city recorder may waive or abate the penalty hereunder
+for reasonable cause.
+(c) The city recorder is charged with administration and enforcement of this
+article and may, among other remedies, institute appropriate legal
+proceedings in the name of the city and against any self-employed
+individual or employer who fails to pay, collect or remit the fee
+imposed herein.
+§8-8 Protest; administrative decision; appeal.
+(a) Anyone who has paid the fee imposed by this article shall file a claim for
+refund no later than 30 days after the fee is paid over to the city by written
+notice of such claim with the city recorder setting forth with particularity
+all objections thereof. The burden of proof shall be upon the aggrieved
+party to show that the fee was paid and is incorrect and contrary by law, in
+whole or in part. The city recorder shall review the refund claim and
+provide for any necessary hearing, render a decision on the claim and
+forthwith either notify the protesting party of such decision in writing or
+direct that a refund be issued, all within a reasonable time. Said decision
+sha 1 be issued by certified mail, return receipt requested.
+(b) If aggrieved by the decision of the city recorder, the protesting party
+may
+appeal the decision of the city recorder to the Circuit Court of Boone
+County within 30 days after service of the city recorder's decision.
+(1) The appeal shall be taken by the filing of a petition and notice,
+which petition and notice shall be served upon or accepted by the
+city recorder as an original notice. When the petition and notice is
+so served it shall, with the return or acceptance thereon, be filed in
+the Office of the Clerk of the Boone County Circuit Court and
+docketed as other cases, with the aggrieved party as plaintiff and
+the city recorder as defendant.
+(2) The filing of the appeal shall not stay the collection of the fee unless
+the plaintiff shall file with such clerk a bond for the use of the
+defendant, with sureties approved by the Clerk of the Circuit Court
+of Boone County, the penalty of the bond to be no less than the total
+amount of the fee, and accumulated penalties to the date of the
+appeal, and conditioned that the plaintiff shall perform the orders of
+the Boone County Circuit Court; provided, that the judge of the
+Boone County Circuit Court may stay the collection of the fee, and
+accumulated penalties without the requirement of a bond,
+
+--- PDF page 6 of 7 ---
+
+upon a proper showing by the plaintiff that the properties of
+the plaintiff are sufficient to secure performance of the Boone
+County Circuit Court's orders or that the ends of justice will
+be served thereby.
+(3) The Boone County Circuit Court shall hear the appeal and
+determine anew all questions submitted to it on appeal from the
+decision of the city recorder. In such appeal a certified copy of
+the city recorder's fee assessment shall be admissible and shall
+constitute prima facie evidence of the fee due under the
+provisions of this article.
+(c) The administrative remedies set forth in this section are exclusive. Failure
+to timely file a refund claim in accordance with this section shall preclude
+any right to refund with respect to any fee paid to the city prior to the
+claim. If no appeal is taken pursuant to this section within 30 days after
+service of the city recorder's decision, said decision shall become final and
+conclusive and not subject to administrative or judicial review. The
+amount of the fee and accumulated penalties, if any, due the city under
+such decision shall be due and payable on the day following the date upon
+which such decision becomes final.
+§8-9 Withholding; reporting; payment.
+(a) Every employer shall deduct and withhold from any compensation or
+income paid to an employee in its employ an amount equal to the fee
+imposed herein upon said employee; provided, that an employer shall not
+deduct or withhold the fees as to any employee who executes and delivers a
+proper form prescribed by the city recorder evidencing prior payment of
+the fee either directly or by collection through another employer in the
+city; provided further, that the employer shall maintain adequate records
+concerning any such employees. Every Employer is deemed to be trustee
+for the city in collecting and holding the fee required to be withheld and the
+funds so collected by such withholding are deemed to be trust funds. The
+failure of any employer to deduct the fee shall not relieve the employee
+from the duty to pay the fee. Any employer who fails to deduct the fee as
+required by this section, or who fails to pay the trust funds to the city
+recorder pursuant to this section and the regulations promulgated
+pursuant thereto, shall be liable for such fee in full, along with any
+penalties or interest accrued thereon, as though the fee had originally
+been assessed against the employer notwithstanding any provisions
+herein to the contrary.
+
+--- PDF page 7 of 7 ---
+
+§8-10 Dedication of revenues; severability
+(a) All revenues generated by the city service fee imposed herein are hereby
+dedicated to and shall be exclusively utilized for police protection and street
+maintenance and public works projects related thereto, and any costs
+related to the imposition and processing of this fee.
+(b) If any section, subsection, subdivision, paragraph, provision, sentence,
+clause, or word in this article is for any reason held invalid or
+unconstitutional, such holding shall not affect the validity,
+constitutionality, legality, or application or any other portion of this
+article.

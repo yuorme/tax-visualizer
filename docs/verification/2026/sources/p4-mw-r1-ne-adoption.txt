@@ -1,0 +1,46 @@
+Title: NEBRASKA LEGISLATURE
+URL: https://nebraskalegislature.gov/laws/statutes.php?statute=77-3172
+Fetched: 2026-12-02
+SHA-256 of the original: e6f795fbbaea35322890c7c9ac0c9e17621b3585ad34b284e3c62c400aa6546f
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# NEBRASKA LEGISLATURE
+
+## The official site of the Nebraska Unicameral Legislature
+
+# Nebraska Revised Statute 77-3172
+
+- Revised Statutes
+
+- Chapter 77
+
+- 77-3172
+
+Print Friendly
+Chapter 77
+
+## 77-3172.
+
+### Tax credit; eligibility; amount.
+
+(1) For taxable years beginning or deemed to begin on or after January 1, 2026, under the Internal Revenue Code of 1986, as amended, there shall be allowed a credit against the income tax imposed by the Nebraska Revenue Act of 1967 for any taxpayer that is eligible for the federal adoption expenses tax credit provided in 26 U.S.C. 23.
+
+(2) The credit shall be a refundable credit equal to ten percent of the federal tax credit allowed to the taxpayer under 26 U.S.C. 23 in the same taxable year.
+
+## Source
+
+- Laws 2025, LB647, § 8.
+
+## Cross References
+
+- Nebraska Revenue Act of 1967, see section 77-2701.
+
+Frequent Questions
+Americans with Disabilities Act Notice
+Privacy Policy
+Glossary of Terms
+Contact Us
+Disclaimer
+OFFICIAL NEBRASKA GOVERNMENT WEBSITE
+Copyright © Nebraska Legislature, all rights reserved.

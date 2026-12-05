@@ -1,0 +1,22 @@
+Title: Article - Tax - General, Section 10-809
+URL: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-809.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 98ae732361baa82fab6c59e92a8a3e516740048595a0db34c4fdefc9ce71f332
+Publication date modified: 2025-12-20
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+- 1 -
+Article - Tax - General
+[Previous][Next]
+§10–809.
+If an individual is not required to file an income tax return under § 10-805, §
+10-806 or § 10-813 of this subtitle, the individual:
+(1) is not liable for income tax; and
+(2) may file an income tax return to claim a refund of the income tax
+withheld or estimated income tax paid or a refund under § 10-704, § 10-707, or § 10-
+714 of this title.
+[Previous][Next]

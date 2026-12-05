@@ -1,0 +1,167 @@
+Title: Miscellaneous Tax Credits
+URL: https://dor.mo.gov/tax-credits/
+Fetched: 2026-12-02
+SHA-256 of the original: 055e2b1e1d87bc22f5132f6e04590e847c910a5af30e8babf4bc5c6127bfe74a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Missouri Department of Revenue [image: Missouri Department of Revenue]
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+# Miscellaneous Tax Credits
+
+The miscellaneous tax credits offered by the state of Missouri, are administered by several government agencies including the Missouri Department of Revenue, and are listed below. If you are eligible for a tax credit, Form MO-TC must be completed and attached to your tax return. All supporting documentation or additionally required forms, schedules, certifications, etc. must be included with your Form MO-TC and your tax return. If you are filing an individual income tax return and you are claiming a tax credit, you must use Form MO-1040, Individual Income Tax Return.
+
+If you are filing a corporation income tax return, you must file Form MO-1120.
+
+In accordance with Section 135.815, RSMo, any applicant of a tax credit program who purposely and directly employs unauthorized aliens will forfeit all unused credits and must repay any credits redeemed during the period the unauthorized alien was employed by the applicant.
+
+In accordance with Section 285.530, RSMo, any business entity applicant of a tax credit program must participate in a federal work authorization program with respect to the employees working in connection with the contracted services.
+
+To obtain information about the tax credits, click on the links listed below.
+
+Note: The Missouri Department of Revenue provides these informational links as a service to taxpayers. You may be leaving the dor.mo.gov webspace. The Department cannot guarantee the accuracy of information on web pages that lie outside its webspace.
+
+Acronym | Name of Credit
+AHC | Affordable Housing Assistance Credit
+APU | Agricultural Product Utilization Contributor Credit
+ATC | Adoption Tax Credit (Section 135.325 - Section 135.339)
+BEC | Bond Enhancement Credit
+BFT | Bank Franchise Tax Credit
+BJI | Brownfield Jobs and Investment Credit
+BPT | Biodiesel Producer Tax Credit (Section 135.778)
+BRD | Biodiesel Retailer and Distributor Tax Credit (Section 135.775)
+BTC | Bank Tax Credit for S Corporation Shareholders (Section 143.471)
+BUC | Business Use Incentives for Large Scale Development (BUILD) Credit
+CBC | Community Bank Investment Credit
+CCA | Capitol Complex - Artifact Donation
+CCM | Capitol Complex - Monetary Donation
+CPC | Charcoal Producers Credit
+CFC | Champion for Children (Section 135.341)
+CIC | Children in Crisis Tax Credit
+MPT | Community-Based Faculty Preceptor Tax Credit
+DDC | Developmental Disability Care Provider Tax Credit
+DRC | Development Reserve Credit
+DPC | Development Tax Credit
+DBC | Diaper Bank Tax Credit
+DAC | Disabled Access Credit (Section 135.490)
+DAL | Distressed Areas Land Assemblage Tax
+DVC | Domestic Violence Tax Credit
+DFH | Dry Fire Hydrant Credit
+EFC | Export Finance Credit
+EIJ | Entertainment Industry Jobs
+ERD | Ethanol Retailer and Distributor Tax Credit (Section 135.772)
+EZC | Enterprise Zone Credit (sunset 01/01/2005)
+NEZ | Enhanced Enterprise Zone Credit
+FDA | Family Development Account Credit
+FFC | Family Farm Credit
+FPC | Show-Mo Act/Motion Media Tax Credit
+FPT | Food Pantry Tax Credit (Section 135.647)
+HDC | Homestead Disaster Tax Credit (Section 135.445)
+HPC | Historic Preservation Credit
+IAA | Intern and Apprentice Recruitment Tax Credit
+IDC | Tax Credit Contribution – MDFB
+LHC | Low Income Housing Credit
+MPF | Meat Processing Facility Investment Tax Credit
+MHC | Maternity Home Credit
+SCC | Missouri Business Modernization and Technology
+MES | Missouri Empowerment Scholarship Tax Credit
+MWC | Missouri Works Credit
+NAC | Neighborhood Assistance Credit
+NMC | New Markets Tax Credit
+NGC | New Generation Cooperative Incentive Credit
+BFC | New or Expanded Business Facility Credit (sunset 01/01/2005)
+PRC | Pregnancy Resource Center Tax Credit
+WEC | Processed Wood Energy Credit
+SSC | Public Safety Officer Surviving Spouse Tax Credit (Section 135.090)
+AFI | Qualified Alternative Refueling Credit
+QBC | Qualified Beef Tax Credit
+RAC | Refundable Adoption Tax Credit (Section 135.325 - Section 135.339)
+REC | Qualified Research Expense Tax Credit Program
+RCN | Rebuilding Communities and Neighborhood Preservation Act Credit
+RTC | Remediation Tax Credit
+DAT | Residential Dwelling Accessibility Tax Credit
+RTA | Residential Treatment Agency Tax Credit
+SAC | Specialty Agriculture Crops Loan
+SHC | Self-Employed Health Insurance Tax Credit (Section 143.119)
+SCT | Shared Care Tax Credit
+SBI | Small Business Incubator Credit
+SEC | Sporting Event Credit
+SPA | Salt Parity Credit Pass Through Entity
+SPC | Sporting Contribution Credit
+TDC | Transportation Development (sunset 01/01/2005)
+UFT | Urban Farms Tax Credit
+WGC | Wine and Grape Production Credit
+YOC | Youth Opportunities Credit
+
+Governor
+Mike Kehoe
+
+Mo.gov State of Missouri
+
+Click Here to Save a Life
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age
+
+Click Here to Save a Life [image: save a life]
+Mo.gov State of Missouri [image: mogov logo]
+
+Governor
+Mike Kehoe
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age
