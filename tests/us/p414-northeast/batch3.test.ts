@@ -9,8 +9,8 @@ import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import type { StateIncomeTax } from "../../../src/us/contracts/stages.ts";
 import type { Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
-import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { pilotAmount as amount, pilotPrograms as programs } from "../p4-fed/pilot-parameters.ts";
@@ -92,22 +92,28 @@ test("VT moved P8b renting family pins every tax line", () => {
   verifyHousehold(home, "tx-renting-family", golden.VT["tx-renting-family"]);
 });
 
-test("VT moved P8b owner pins the known subtotal and the gross homestead bill gap", () => {
-  const expected = golden.VT["ny-owner"];
-  const [result] = calculateHousehold(moved("ny-owner", home), data).results;
-  assert.equal(result.incomeTax.status, "incomplete");
-  assert.ok(result.incomeTax.gaps.some(gap => gap.path === expected.gap));
-  assert.equal(result.tax.netYearlyTax, null);
-  assert.equal(result.tax.eligibleForRanking, false);
+function assertDeferredGap(state: StateIncomeTax, path: string) {
+  const claim = state.refundableCredits.find(credit => credit.programId === ownerCredit)?.deferredPropertyBill;
+  assert.equal(claim?.fiscalYear, 2028);
+  assert.equal(claim.entitlement.status, "incomplete");
   assert.deepEqual(
-    result.tax.lines.map(line => line.id).sort(),
-    [...Object.keys(expected.lines), expected.missingLine].sort(),
+    claim.entitlement.gaps.map(gap => gap.path),
+    [path],
   );
-  assert.equal(result.tax.lines.find(line => line.id === expected.missingLine)?.status, "missing");
+  assert.equal(state.returnLines[`credit:${ownerCredit}:entitlement`], undefined);
+  assert.equal(state.returnLines[`credit:${ownerCredit}:applied`], 0);
+}
+
+test("VT moved P8b owner prices the current year with a gap on the following bill", () => {
+  const expected = golden.VT["ny-owner"];
+  const { bar, income } = stateResult(moved("ny-owner", home), data);
+  assertDeferredGap(income.stateTaxes[0], expected.gap);
+  assert.deepEqual(bar.tax.lines.map(line => line.id).sort(), Object.keys(expected.lines).sort());
   for (const [id, value] of Object.entries(expected.lines)) {
-    near(result.tax.lines.find(line => line.id === id)?.amount, value, id);
+    near(bar.tax.lines.find(line => line.id === id)?.amount, value, id);
   }
-  near(result.tax.knownTaxSubtotal, expected.knownTaxSubtotal, "VT owner known subtotal");
+  near(bar.tax.netYearlyTax, expected.netYearlyTax, "VT owner current-year total");
+  near(bar.tax.knownTaxSubtotal, expected.netYearlyTax, "VT owner known subtotal");
 });
 
 function ownerClaim(c: (typeof golden.homesteadClaims)[number]) {
@@ -177,6 +183,40 @@ for (const c of golden.subsidizedClaims) {
   });
 }
 
+test("VT shared subsidized tenant's monthly payment requires the LRC-140 unit total", () => {
+  const c = golden.sharedMonthlyRent;
+  const roommate = child(25, {
+    eitcQualifyingChild: false,
+    childTaxCreditQualifyingChild: false,
+    otherDependentCreditEligible: false,
+  });
+  const scenario = household(home, {
+    wages: [10000],
+    dependents: [roommate],
+    entries: { monthlyQualifyingRent: c.monthlyQualifyingRent, qualifyingRentMonths: 12 },
+  });
+  const renter = { ...scenario, housingSubsidyStatus: "subsidized" as const };
+  assert.deepEqual(
+    incomplete(renter, data).map(gap => gap.path),
+    [c.unitRentGap],
+  );
+  const homeOverrides = { home, year: renter.year, vtAnnualUnitNetRent: c.annualUnitNetRent } as const;
+  assert.equal(stateResult({ ...renter, homeOverrides }).credit(renterCredit), c.award);
+});
+
+test("VT municipal relief is positive through $50,000 of household income", () => {
+  const owner = ownerClaim({ ...golden.homesteadClaims[0], listed: 100000, education: 1, municipal: 3 });
+  const overrides = owner.homeOverrides;
+  assert.ok(overrides?.vtHomestead);
+  for (const { householdIncomeLineZ, award } of golden.municipalCutoff) {
+    const homeOverrides: UsScenario["homeOverrides"] = {
+      ...overrides,
+      vtHomestead: { ...overrides.vtHomestead, householdIncomeLineZ },
+    };
+    assert.equal(stateResult({ ...owner, homeOverrides }).line(`credit:${ownerCredit}:entitlement`), award);
+  }
+});
+
 test("VT HI-144 line z includes the co-resident's income and accepts a confirmed zero contribution", () => {
   const scenario = ownerClaim(golden.homesteadClaims[0]);
   const overrides = scenario.homeOverrides;
@@ -187,7 +227,7 @@ test("VT HI-144 line z includes the co-resident's income and accepts a confirmed
     otherDependentCreditEligible: false,
   });
   const owner = { ...scenario, filingUnit: { ...scenario.filingUnit, dependents: [member] } };
-  assert.ok(incomplete(owner, data).some(gap => gap.path === "vtHomestead.householdIncomeLineZ"));
+  assertDeferredGap(stateResult(owner, data).income.stateTaxes[0], "vtHomestead.householdIncomeLineZ");
   for (const { householdIncomeLineZ, award } of golden.ownerWithCoResident) {
     const homeOverrides: UsScenario["homeOverrides"] = {
       ...overrides,
@@ -238,12 +278,8 @@ test("VT home and year overrides preserve the gaps for absent and partial facts"
       ...overrides.vtHomestead,
       [key]: undefined,
     };
-    assert.ok(
-      incomplete({ ...owner, homeOverrides: { ...overrides, vtHomestead: partial } }, data).some(
-        gap => gap.path === ownerCredit,
-      ),
-      key,
-    );
+    const result = stateResult({ ...owner, homeOverrides: { ...overrides, vtHomestead: partial } }, data);
+    assertDeferredGap(result.income.stateTaxes[0], ownerCredit);
   }
   assert.equal(
     stateResult({ ...owner, homeOverrides: { ...overrides, propertyReliefAlreadyIncluded: true } }).line(
@@ -518,6 +554,7 @@ test("VT medical deduction requires federal itemization and subtracts the VT all
 
 type Quantities = ReturnType<typeof creditInput>["quantities"];
 type CreditFixture = CreditProbe & {
+  annualUnitNetRent?: number;
   rentBasis?: Quantities["rentBasis"];
   subsidy?: Quantities["housingSubsidyStatus"];
   reliefIncluded?: boolean;
@@ -530,6 +567,7 @@ function creditResult(id: string, options: CreditOptions, fixture = data, gifts 
   input.quantities.housingSubsidyStatus = options.subsidy ?? "unsubsidized";
   input.quantities.rentBasis = options.rentBasis ?? "actual-qualifying-rent";
   input.jurisdictionInputs.propertyReliefAlreadyIncluded = options.reliefIncluded ?? true;
+  input.jurisdictionInputs.vtAnnualUnitNetRent = options.annualUnitNetRent;
   return calculateCredit(input);
 }
 
@@ -732,7 +770,7 @@ function checkRenterMonths(fixture = data) {
   assert.equal(
     rent(
       10000,
-      { subsidy: "subsidized", annualRent: 6000, months: 6, childAges: [21], childrenQualify: false },
+      { subsidy: "subsidized", annualUnitNetRent: 6000, months: 6, childAges: [21], childrenQualify: false },
       fixture,
     ),
     375,
@@ -747,10 +785,11 @@ function checkOwnerGate(fixture = data) {
   for (const income of adjacent(118138)) {
     const result = creditResult(ownerCredit, { income, ownerTax: 4000, reliefIncluded: false }, fixture);
     if (income <= 118138) {
-      assert.equal(result.status, "incomplete", `HI-144 income from ${income} wages`);
-      assert.ok(result.gaps.some(gap => gap.path === ownerCredit));
+      assertDeferredGap(covered(result), ownerCredit);
     } else {
-      assert.equal(covered(result).returnLines[`credit:${ownerCredit}:applied`], 0);
+      const state = covered(result);
+      assert.equal(state.returnLines[`credit:${ownerCredit}:entitlement`], 0);
+      assert.equal(state.returnLines[`credit:${ownerCredit}:applied`], 0);
     }
   }
   assert.equal(credit(ownerCredit, { income: 105000, ownerTax: 4000 }, fixture), 0);

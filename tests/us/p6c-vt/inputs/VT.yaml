@@ -105,15 +105,23 @@ housingCredits:
         vintage: current statute; 2026
         basis: derived
         estimated: true
-        derivation: Attribute claim-year2027 relief to tax-year2026 household income; prior housing facts use same-year
-          household proxy. County/town and bill components unresolved, so conservative default award zero. One-time
-          renter expansion is enacted.
+        derivation: Use 2026 household income for the 2027 claim. Missing town facts leave the FY 2028 bill relief
+          unresolved.
       filingStatuses:
         - single
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
       params:
+        bill-fiscal-year:
+          status: available
+          value: 2028
+          unit: count
+          evidence:
+            sources: [p609-vt-act169]
+            vintage: Act 169 section 16(e)
+            basis: published
+            estimated: false
         income-limit:
           status: available
           value: 109100

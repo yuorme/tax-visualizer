@@ -1,4 +1,4 @@
-import type { StateCreditCalculator } from "../../../contracts/stages.ts";
+import type { AppliedCredit, StateCreditCalculator } from "../../../contracts/stages.ts";
 import type { Evidence } from "../../../contracts/values.ts";
 import type { FederalData } from "../../../data/schema.ts";
 import type { Program } from "../../federal/parameters.ts";
@@ -20,8 +20,7 @@ export interface CreditEnvironment {
 }
 export interface CreditResult {
   amount: number;
-  /** Entitlement payable on a later property bill, outside the current year's tax and SALT ledgers. */
-  deferredPropertyBillFiscalYear?: number;
+  deferredPropertyBill?: AppliedCredit["deferredPropertyBill"];
   evidence?: readonly Evidence[];
   /** Nonrefundable credits may be barred from offsetting AMT or a surcharge. */
   liabilityLimit?: number;

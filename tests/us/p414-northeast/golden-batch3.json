@@ -2,8 +2,7 @@
   "VT": {
     "ny-owner": {
       "gap": "vt-owner-property-credit",
-      "missingLine": "income-election",
-      "knownTaxSubtotal": 14744.55504240395,
+      "netYearlyTax": 29455.55504240395,
       "lines": {
         "sales": 1278,
         "county-income": 0,
@@ -14,7 +13,9 @@
         "federal-social-security": 6200,
         "federal-medicare": 1450,
         "federal-additional-medicare": 0,
-        "vt-child-care-contribution": 110
+        "vt-child-care-contribution": 110,
+        "federal-income": 10635,
+        "state-income": 4076
       }
     },
     "tx-renting-family": {
@@ -140,6 +141,13 @@
     { "householdIncomeLineZ": 116361, "award": 0 }
   ],
   "ownerWithDeferral": { "wages": 120000, "traditional401k": 20000, "award": 2191.25 },
+  "municipalCutoff": [{ "householdIncomeLineZ": 50000, "award": 1650 }, { "householdIncomeLineZ": 50001, "award": 0 }],
+  "sharedMonthlyRent": {
+    "monthlyQualifyingRent": 250,
+    "unitRentGap": "jurisdictionInputs.vtAnnualUnitNetRent",
+    "annualUnitNetRent": 6000,
+    "award": 375
+  },
   "nyOwnerWithTownInputs": {
     "award": 2191.25,
     "stateTax": 4076,

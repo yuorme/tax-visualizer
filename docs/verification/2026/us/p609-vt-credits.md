@@ -40,12 +40,17 @@ FY 2028 property bill. The return records a $2,191.25 entitlement for that fisca
 $4,076 as the income-tax payment and $5,537.232301 as the current property expense for Schedule A. With $18,000
 mortgage interest, the federal taxable amount falls in the $72,350–$72,400 row. At its $72,375 midpoint,
 $1,240 + $4,560 + 22% × $21,975 = $10,634.50, rounded to $10,635. Add $4,076 state tax and the
-previously verified $14,744.555042 subtotal for **$29,455.56**, up from $27,264.31. The original owner without inputs
-still has the same unranked subtotal. [HS-122, p. 4][hs] · [IN-114][rates] · [Batch 3 calculations][batch]
+previously verified $14,744.555042 subtotal for **$29,455.56**, up from $27,264.31. Without town inputs the
+original moved owner also has $29,455.56 of current-year tax, up from the $14,744.56 known subtotal. Only the
+FY 2028 entitlement is unknown. [HS-122, p. 4][hs] · [IN-114][rates] · [Batch 3 calculations][batch]
 
 For the separate Schedule A probe, $7,500 actually paid plus $4,076 state income tax gives $11,576 deductible
 SALT. If relief from an earlier claim reduced the payment to $5,309, SALT is $9,385. After $20,000 interest,
-federal taxable income is $68,424 or $70,615. Both owners earn the same $2,191.25 toward the later bill.
+federal taxable income is $68,424 or $70,615. Both owners earn the same $2,191.25 toward the later bill with
+complete town facts. With just the $5,309 net bill, or that bill plus the housesite value, the 2026 state tax
+remains $4,076 and SALT remains $9,385. The missing inputs are recorded on the FY 2028 claim.
+In the isolated owner fixtures, $0 applies to the $1,000 current tax. A missing housesite
+or rate on an otherwise eligible claim leaves the future entitlement unknown.
 [§6066a(a), (f)][timing] · [FY 2028 billing example][billing] · [Schedule A line 5b][irs]
 
 For income up to $50,000, compare the basic education relief with tax on the first $15,000 of equalized value
@@ -60,6 +65,9 @@ relief uses the full municipal housesite tax less its own income share. Both com
 - At $47,000 income, a $25,000 listed site at 0.80 CLA and 2% education qualifies for $240 on the
   $15,000 × 0.80 listed-value reduction. A $100,000 site at parity and 1% qualifies for $150 at $47,001
   and through $50,000, then zero at $50,001. The corresponding whole-dollar wages are $50,894, $54,142 and $54,143.
+- On that $100,000 site, raise the municipal levy to 3%. At $50,000 of HI-144 income, municipal relief is
+  $3,000 − 3% × $50,000 = $1,500. The $150 education alternative brings the award to **$1,650**. At $50,001
+  both low-income provisions expire, and $1,000 of education tax falls below 2% × 1.25 × $50,001, giving zero.
 - At zero income, a $400,000 site with $8,000 education and $4,000 municipal taxes pays $6,000 + $2,600 =
   **$8,600**, up from $8,000. Reducing only the municipal bill to $1,000 gives $7,000, up from $6,600.
   Reducing only the education bill to $2,000 gives $4,600, up from $4,400.
@@ -86,12 +94,17 @@ The prior RCC-146 supplies filing mechanics. Act 169 supplies the 2027 rate and 
 At $10,000 AGI all counties qualify. A tenant who paid $6,000 in six months receives **$750**. A tenant who
 paid $30,000 reaches **$3,250** on $3,750 before the cap. An explicit $0 payment or only five months produces
 zero. At $56,745 only Chittenden qualifies the single filer. The estimated state award is
-$750 × 169,115 / 644,663 = $196.74814593. At $56,746 it is zero. Entered qualifying monthly rent remains a
-source of actual rent when the annual override is absent. [County calculation and sources][batch] · [§6066(b)][law]
+$750 × 169,115 / 644,663 = $196.74814593. At $56,746 it is zero. A sole tenant's entered monthly qualifying
+rent supplies actual rent when the annual override is absent. [County calculation and sources][batch] · [§6066(b)][law]
 
 LRC-140 lists the apartment's full net rent next to each subsidized adult. The annual override takes that
-unit total. Two unrelated tenants each paying $3,000 enter $6,000, which yields $750 × 50% = **$375 each**.
+unit total. One tenant reporting $250 a month supplies only their $3,000 contribution. Until the unit total
+is known the claim has a coverage gap. With both tenants paying $250 a month, the annual unit total is
+($250 + $250) × 12 = $6,000, which yields $750 × 50% = **$375 each**.
 A unit total of $3,000 instead gives $375 × 50% = **$187.50 each**. [LRC-140, Total Rent Paid][landlord]
+
+The six-month shared-renter fixture previously treated $6,000 of entered qualifying rent as the whole unit
+and returned $375. That fixture now reports the missing unit total. Confirming $6,000 for the unit still gives $375.
 
 [review]: p414-northeast.md#vermont-coverage-and-publication-follow-ups
 [batch]: p414-northeast.md#moved-p8b-households

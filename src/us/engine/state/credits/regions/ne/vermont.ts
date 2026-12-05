@@ -1,4 +1,4 @@
-import { type Fields, program as federalProgram } from "../../../../federal/parameters.ts";
+import { covered, type Fields, program as federalProgram } from "../../../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { cashGiftDeduction } from "../../../base/regions/w/common.ts";
@@ -68,11 +68,8 @@ function homesteadCredit(environment: CreditEnvironment, params: Fields): number
   if (quantities.tenure !== "owner") return 0;
   const bill = jurisdictionInputs.annualOwnerTax;
   const parcel = jurisdictionInputs.vtHomestead;
-  // A net bill alone makes no new claim. Its paid amount never offsets an independently specified future claim.
-  if (
-    !parcel &&
-    (jurisdictionInputs.propertyReliefAlreadyIncluded || (bill.status === "available" && bill.value === 0))
-  )
+  // A zero gross levy establishes zero tax. A prior credit can pay any part of a net bill.
+  if (!parcel && !jurisdictionInputs.propertyReliefAlreadyIncluded && bill.status === "available" && bill.value === 0)
     return 0;
   const limit = number(params, "income-limit", "USD/year");
   // Without a parcel, wages below the limit establish the town-facts gap even without federal payroll data.
@@ -220,10 +217,12 @@ export const vermontCredits: CreditRegistry = {
     scope: "filing-unit",
     refundability: () => true,
     calculate: (environment, { params }) => {
-      const amount = homesteadCredit(environment, params);
-      return amount > 0
-        ? { amount, deferredPropertyBillFiscalYear: number(params, "bill-fiscal-year", "count") }
-        : { amount };
+      const entitlement = covered(() => homesteadCredit(environment, params));
+      if (entitlement.status === "complete" && entitlement.value === 0) return { amount: 0 };
+      return {
+        amount: 0,
+        deferredPropertyBill: { fiscalYear: number(params, "bill-fiscal-year", "count"), entitlement },
+      };
     },
   },
   "vt-renter-credit": {
@@ -247,6 +246,11 @@ export const vermontCredits: CreditRegistry = {
         let award: number;
         if (input.quantities.housingSubsidyStatus === "subsidized") {
           const unitNetRent = input.jurisdictionInputs.vtAnnualUnitNetRent;
+          if (unitNetRent === undefined && sharedHome)
+            throw new CoverageError(
+              "jurisdictionInputs.vtAnnualUnitNetRent",
+              "Shared subsidized housing requires the apartment's total annual net rent from LRC-140",
+            );
           if (unitNetRent === undefined && input.quantities.rentBasis === "acs-gross-rent-proxy")
             throw new CoverageError(
               "jurisdictionInputs.annualQualifyingRent",

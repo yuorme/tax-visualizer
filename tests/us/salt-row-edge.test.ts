@@ -280,12 +280,15 @@ test("VT homestead credit on the following bill preserves both current-year Sche
   });
   const overrides = scenario.homeOverrides;
   assert.ok(overrides);
-  for (const [paid, allowedSalt, taxable] of [
-    [7500, 11576, 68424],
-    [5309, 9385, 70615],
-  ]) {
+  for (const [paid, allowedSalt, taxable, vtHomestead] of [
+    [7500, 11576, 68424, overrides.vtHomestead],
+    [5309, 9385, 70615, overrides.vtHomestead],
+    [5309, 9385, 70615, undefined],
+    [5309, 9385, 70615, { listedHousesiteValue: 250000 }],
+  ] as const) {
     const homeOverrides: typeof scenario.homeOverrides = {
       ...overrides,
+      vtHomestead,
       annualPropertyBill: paid,
       propertyReliefAlreadyIncluded: paid === 5309,
     };
@@ -300,7 +303,20 @@ test("VT homestead credit on the following bill preserves both current-year Sche
     assert.equal(income.federal.taxableIncome, taxable);
     assert.equal(bar.tax.lines.find(line => line.id === "state-income")?.amount, 4076);
     assert.equal(bar.tax.lines.find(line => line.id === "property")?.amount, paid);
-    assert.equal(claim["credit:vt-owner-property-credit:entitlement"], 2191.25);
+    const credit = income.stateTaxes[0].refundableCredits.find(c => c.programId === "vt-owner-property-credit");
+    const bill = credit?.deferredPropertyBill;
+    assert.equal(bill?.fiscalYear, 2028);
+    if (vtHomestead && "educationRatePercent" in vtHomestead) {
+      assert.deepEqual(bill.entitlement, { status: "complete", value: 2191.25 });
+      assert.equal(claim["credit:vt-owner-property-credit:entitlement"], 2191.25);
+    } else {
+      assert.equal(bill.entitlement.status, "incomplete");
+      assert.deepEqual(
+        bill.entitlement.gaps.map(g => g.path),
+        ["vt-owner-property-credit"],
+      );
+      assert.equal(claim["credit:vt-owner-property-credit:entitlement"], undefined);
+    }
     assert.equal(claim["credit:vt-owner-property-credit:propertyBillFiscalYear"], 2028);
     assert.equal(claim["credit:vt-owner-property-credit:applied"], 0);
   }
