@@ -1,0 +1,138 @@
+Title: 2026 Indiana Schedule IN-ABLE, ABLE 529A Savings Plan Credit
+URL: https://forms.in.gov/Download.aspx?id=17325
+Fetched: 2026-12-05
+SHA-256 of the original: 5be126455e169faaac5b06e179f4e2725973e3219427fe20cff08e3e5a78db33
+Publication date modified: 2026-07-21
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Indiana Department of Revenue
+Indiana’s ABLE 529A
+Savings Plan Credit
+Schedule IN-ABLE
+Form IT-40/IT-40PNR
+State Form 57379
+(R2 / 9-26)
+Enclosure
+Sequence No. 11
+2026
+Column A Column B Column C Column D Column E
+Place “X” in box
+if you or your
+spouse do not
+own the account.
+Year of
+Contribution
+(YYYY)
+Tax Year
+Claimed
+(YYYY)
+Enter Account Number
+ABLE Contributions.
+Enter the amount contributed
+this year to the Indiana
+ABLE Savings Plan.
+1. 00
+2. 00
+3. 00
+4. 00
+5. 00
+6. 00
+7. 00
+8. 00
+9. 00
+10. Add lines 1E through 9E ........................................................................................................... 00
+11. Multiply line 10 by .20 ............................................................................................................... 00
+12. Enter the lesser of the amount on line 11, or 500 ..................................................................... 00
+13. Enter the amount from Form IT-40 or Form IT-40PNR, line 8 .................................................. 00
+14. Allowable credit. Enter the lesser of line 12 or line 13. Also enter under line 6 of Schedule 6
+(if filing Form IT-40), or under line 6 of Schedule G (if filing Form IT-40PNR) ...... Total Credit 00
+Enter information about contributions made by you and/or your spouse to Indiana’s ABLE 529A Savings Plan(s) during 2026.
+Name(s) shown on Form IT-40/Form IT-40PNR Your Social Security Number
+*18126111694*18126111694
+
+--- PDF page 2 of 2 ---
+
+Instructions for Schedule IN-ABLE
+You may be eligible for a credit if you and/or your spouse made a
+contribution to Indiana’s ABLE 529A Savings Plan Account. This
+plan is governed by the Indiana ABLE Authority. To determine if
+your contribution is to a plan that is eligible for this credit, visit
+their website at www.in.gov/tos/able. Include information for each
+Indiana ABLE account to which you made a contribution. Each
+account should be listed on a separate line.
+Column A
+Mark the box with an “X” for each account that you or your spouse
+did not own. If you or your spouse own the account, do not mark
+an “X” in the box.
+Column B
+Enter the calendar year in which you made the contribution. If
+you enter “2027”, the contribution is required to be made between
+January 1, 2027, and April 15, 2027, inclusive. In addition, the
+contribution is required to be made on or before the date on which
+you filed your return.
+An election to claim a 2027 contribution for the 2026 taxable year
+must be made by:
+• April 15, 2027, if you filed your original return on or before
+April 15, 2027.
+• The due date of your return, if you have an extension.
+An election cannot be made on a late-filed return or amended
+return filed after the due date.
+Note. If you claim a credit for a 2027 contribution as a credit on
+your 2026 tax return, the election is irrevocable. In addition, if
+you do not claim a 2027 contribution as a credit on your 2026
+tax return, you will be considered to have made an irrevocable
+election to not claim the credit on your 2026 tax return. A
+contribution made in 2027 can be claimed on both the 2026
+and 2027 tax return. However, the portion of the contribution
+designated for 2026 cannot also be claimed in 2027.
+Column C
+Enter the taxable year for which you will claim the credit. Listing a
+year later than 2026 may result in denial of the credit for the 2026
+taxable year.
+Column D
+Enter the account number(s) for the Indiana ABLE 529A
+account(s) for which you or your spouse made the contribution. If
+you and/or your spouse made multiple contributions to the same
+account during the same year, list the account once for that year.
+If you and/or your spouse made contributions during both 2026
+and 2027 for purposes of the 2026 credit, enter the account and
+contributions for each year on separate lines.
+Column E
+Enter the amount of contributions you and/or your spouse
+made to the Indiana ABLE 529A account and for which you
+are claiming a credit. This amount includes contributions made
+during the 2026 calendar year and contributions made between
+January 1, 2027, and April 15, 2027, for which you and/or your
+spouse have elected to claim the credit for the 2026 taxable
+year. If you and/or your spouse made contributions to multiple
+accounts, list the contributions for each account separately on
+the line for that account. In addition, if you and/or your spouse
+made multiple eligible contributions to an account, list the total
+of the contributions to that account in Column E. If you made
+contributions to an account in both 2026 and 2027, list the
+contributions made during each year on separate lines.
+Note. If you are making a 2027 contribution for purposes of
+claiming a 2026 credit, list only the portion of the contribution that
+you are using for the 2026 credit.
+The following amounts deposited into an Indiana ABLE 529A
+account are not eligible for this credit:
+• Money credited to an ABLE account as a result of bonus
+points or other forms of consideration earned by the taxpayer
+that result in a transfer of money to the ABLE account.
+• Money transferred from any qualified ABLE program under
+IRC section 529A or from any other similar plan.
+• Money transferred from any qualified tuition program under
+IRC section 529 or from any other similar plan.
+Line 14
+Enter the lesser of line 12 or line 13. Also enter this amount on
+line 6 of Schedule 6 of Form IT-40 or line 6 of Schedule G of Form
+IT-40PNR. However, if you have other Schedule 6 or Schedule G
+state income tax credits allowable only in the current taxable year,
+you may be required to report a lower amount because those tax
+credits cannot exceed your Indiana state income liability. See also
+instructions for Schedule IN-OCC, Part 2, for reporting this credit.
+*24100000000*24100000000

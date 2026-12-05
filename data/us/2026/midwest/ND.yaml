@@ -482,7 +482,11 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: *a5
+        evidence: &college-donation
+          sources: [p4-mw-r1-nd-personal-law, p600-r2-nd-school-contribution]
+          vintage: "2026"
+          basis: published
+          estimated: false
         params:
           not-yet-modelled: true
           launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
@@ -490,20 +494,21 @@ incomeTax:
             status: available
             value: 0.5
             unit: fraction
-            evidence: *a5
+            evidence: *college-donation
           individual-maximum:
             status: available
-            value: 2000
+            value: 2500
             unit: USD/year
-            evidence: *a5
+            evidence: *college-donation
           liability-limit-rate:
             status: available
             value: 0.5
             unit: fraction
-            evidence: *a5
+            evidence: *college-donation
           refundable: false
-          eligibility: Qualifying ND higher-education institution donation under 57-38-01.7(1); other institutional
-            subcategories are separate statutory authorizations.
+          eligibility: Qualifying contribution to a North Dakota nonprofit private college or the North Dakota
+            independent college fund under NDCC 57-38-01.7(1). The college credit is capped at half of income tax
+            before credits and the individual dollar maximum. Other school categories have separate authorizations.
       - id: nd-adoption-deferred
         program: deferred-credit-parameters
         stage: state-credit

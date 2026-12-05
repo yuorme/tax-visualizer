@@ -1,0 +1,841 @@
+{
+  "jurisdiction": "US-FL",
+  "sales": {
+    "spending": {
+      "evidence": {
+        "basis": "carry-forward",
+        "derivation": "IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending = cell / 0.06. No current combined-rate substitution.",
+        "estimated": true,
+        "sources": ["p4-sa-irs-cells"],
+        "vintage": "2025"
+      },
+      "familySizeUnit": "count",
+      "headingRate": {
+        "evidence": {
+          "basis": "carry-forward",
+          "derivation": "IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending = cell / 0.06. No current combined-rate substitution.",
+          "estimated": true,
+          "sources": ["p4-sa-irs-cells"],
+          "vintage": "2025"
+        },
+        "status": "available",
+        "unit": "fraction",
+        "value": 0.06
+      },
+      "incomeUnit": "USD/year",
+      "method": "irs-state-cell",
+      "rows": [
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 379
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 433
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 468
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 497
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 519
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "value": 550
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 524
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 599
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 649
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 688
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 719
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 20000,
+          "incomeThrough": 29999,
+          "value": 764
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 596
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 681
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 738
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 782
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 818
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 30000,
+          "incomeThrough": 39999,
+          "value": 868
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 656
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 751
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 812
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 861
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 901
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 40000,
+          "incomeThrough": 49999,
+          "value": 956
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 709
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 810
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 877
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 929
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 972
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 50000,
+          "incomeThrough": 59999,
+          "value": 1032
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 755
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 863
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 935
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 990
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 1036
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 60000,
+          "incomeThrough": 69999,
+          "value": 1100
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 797
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 911
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 987
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 1046
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 1094
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 70000,
+          "incomeThrough": 79999,
+          "value": 1162
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 836
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 956
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 1035
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 1097
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 1148
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 80000,
+          "incomeThrough": 89999,
+          "value": 1218
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 871
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 996
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 1080
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 1144
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 1196
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 90000,
+          "incomeThrough": 99999,
+          "value": 1270
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 918
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 1050
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 1137
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 1205
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 1261
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 100000,
+          "incomeThrough": 119999,
+          "value": 1339
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 979
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 1119
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 1213
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 1285
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 1344
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 120000,
+          "incomeThrough": 139999,
+          "value": 1427
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 1034
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 1182
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 1281
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 1357
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 1420
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 140000,
+          "incomeThrough": 159999,
+          "value": 1507
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 1084
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 1240
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 1344
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 1423
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 1489
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 160000,
+          "incomeThrough": 179999,
+          "value": 1581
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 1131
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 1294
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 1401
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 1485
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 1554
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 180000,
+          "incomeThrough": 199999,
+          "value": 1649
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 1179
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 1349
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 1461
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 1549
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 1620
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 200000,
+          "incomeThrough": 224999,
+          "value": 1720
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 1230
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 1408
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 1525
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 1616
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 1691
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 225000,
+          "incomeThrough": 249999,
+          "value": 1795
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 1278
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 1461
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 1584
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 1679
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 1756
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 250000,
+          "incomeThrough": 274999,
+          "value": 1865
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 1323
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 1513
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 1640
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 1738
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 1818
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 275000,
+          "incomeThrough": 299999,
+          "value": 1931
+        },
+        {
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 1582
+        },
+        {
+          "familySizeFrom": 2,
+          "familySizeThrough": 2,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 1810
+        },
+        {
+          "familySizeFrom": 3,
+          "familySizeThrough": 3,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 1961
+        },
+        {
+          "familySizeFrom": 4,
+          "familySizeThrough": 4,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 2078
+        },
+        {
+          "familySizeFrom": 5,
+          "familySizeThrough": 5,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 2174
+        },
+        {
+          "familySizeFrom": 6,
+          "familySizeThrough": null,
+          "incomeFrom": 300000,
+          "incomeThrough": null,
+          "value": 2309
+        }
+      ],
+      "valueUnit": "USD/year"
+    }
+  },
+  "sources": {
+    "p4-sa-irs-cells": {
+      "label": "Instructions for Schedule A (Form 1040) (2025)",
+      "publicationStatus": "final",
+      "publisher": "Internal Revenue Service",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.irs.gov/instructions/i1040sca",
+      "vintage": "2025"
+    }
+  },
+  "year": 2026
+}

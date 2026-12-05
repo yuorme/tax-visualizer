@@ -1,0 +1,20 @@
+Title: Adoption of a Foster Child Credit 2021
+URL: https://dor.georgia.gov/adoption-foster-child-credit-2021
+Fetched: 2026-12-02
+SHA-256 of the original: f28dc4d12a6a823cc8f476067925999d6cf5f646e3f1dc795fb3e9898efbba97
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Adoption of a Foster Child Credit 2021
+
+On this page find instructions and information on the Adoption of a Foster Child Credit for Adoptions Occurring in Taxable Years Beginning on or After January 1, 2021.
+
+- Tax Credit Code: 213
+
+## Summary
+
+O.C.G.A. §48-7-29.15 provides an income tax credit for the adoption of a qualified foster child. This credit applies to adoptions occurring in taxable years beginning on or after January 1, 2021. The amount of the credit is $6,000 per qualified foster child per taxable year, commencing with the year in which the adoption becomes final, for five taxable years and $2,000 per qualified foster child per taxable year thereafter, and ending in the year in which the adopted child attains the age of 18. This credit cannot be carried forward.
+
+## Relevant Links
+
+O.C.G.A. § 48-7-29.15

@@ -1,0 +1,166 @@
+Title: Tax Rate Changes
+URL: https://revenue.delaware.gov/software-developer/tax-rate-changes/
+Fetched: 2026-12-02
+SHA-256 of the original: 8bf317bf4201fff4244d1a8d9ad487d1599a4cd105316193a70b9a662d462851
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to main content
+VisitDelaware.gov
+
+- [image: Division of Revenue Home]
+- Payment
+- Refund
+- Forms
+- Services
+
+- Individual Taxpayers
+- Business Taxpayers
+- Delaware Business Licenses Search
+- Trade, Business and Fictitious Names Search
+
+- Info
+
+- Tax Season Updates
+- Voluntary Disclosure Agreement
+- Business Electronic Funds Transfer
+- Frequently Asked Questions
+
+- Enforcement
+- Contact
+
+- Contact Information
+- Office Locations
+
+Division of
+Revenue
+
+# Tax Rate Changes
+
+- Home
+- Software Developer
+- Tax Rate Changes
+
+Listen
+
+## For tax years 2014 and later.
+
+This page is intended for software developers. If you are filling out a tax form and need to look up the tax amount, please use the Income Tax Table link on our Personal Income Tax Forms page.
+
+Taxable income range | Base | Rate
+At least | But less than
+$0 | $2,000 | $0 | 0
+2,000 | 5,000 | 0 | .022
+5,000 | 10,000 | 66 | .039
+10,000 | 20,000 | 261 | .048
+20,000 | 25,000 | 741 | .052
+25,000 | 60,000 | 1,001 | .0555
+$60,000 | | $2943.50 | .066
+
+The basic tax calculation is Base + (Rate * (Income – Range start)
+
+For example, the tax on $12,345 is | 261 + (.048 * (12345-10000))
+= | 261 + (.048 * 2345)
+= | 261 + 112.56
+= | 373.56, which would be rounded to $374.
+
+However, $374 is not listed in the tax table.
+
+For taxable income up to $60,000, the amount listed in the tax table is calculated on the middle of a $50 range. For taxable income over $60,000, the tax amount is not listed in the table, and should be calculated on the exact income amount.
+
+If the calculated tax amount ends in .50 or higher, it is rounded up to the next whole dollar.
+
+## Examples
+
+Taxable income | Calculate tax on | Tax amount | Rounded tax amount
+12,345 | 12,325 | 261 + 111.6 | 373
+27,555 | 27,575 | 1001 + 142.9125 | 1144
+75,000 | 75,000 | 2943.50 + 990 | 3934
+80,106 | 80,106 | 2943.50 + 1327.00* | 4271
+
+*Note that the intermediate result, 20106 * 0.066 = 1326.996, is rounded to the penny first, then added to 2943.50. If this is not done, the result will not match our calculations, because 2943.50 + 1326.996 = 4270.496, which would round to 4270.
+
+Direct any questions to david.g.smith@delaware.gov.
+
+[image: Division of Revenue logo]
+
+- About Us
+- Revenue Departments
+- Tax Information
+- Delaware Taxpayer Portal
+- Frequently Asked Questions
+- Contact Information
+- Tax Appeal Board
+- Employment
+- Delaware Code
+- Informational Memos
+
+- Personal Income Tax Forms
+- Individual Taxpayers
+- Business Taxpayers
+- One Stop Registration
+- Tax Season Updates
+- For Tax Software Developers
+- For Tax Professionals
+- Business Electronic Funds Transfer
+
+- Gross Receipts Changes
+- Delinquent Taxpayers
+- Contract Announcements
+- Gallonage Reports
+- Fraud Hotline
+- Bankruptcy
+- Press and Media
+- FOIA Requests
+- Dept. of Finance
+
+Show state footer menu
+
+## Delaware's Government
+
+Delaware's Governor
+State Directory
+Elected Officials
+General Assembly
+Delaware Courts
+State Employees
+Cities & Towns
+Delaware State Code
+State Regulations
+Business First Steps
+
+Phone Directory
+Locations Directory
+Public Meetings
+Voting & Elections
+Transparency
+Choose Health DE
+Tax Center
+Personal Income Tax
+Privacy Policy
+Weather & Travel
+
+Contact Us
+Corporations
+Franchise Tax
+Gross Receipts Tax
+Withholding Tax
+Guides to Services
+Help Center
+Mobile Apps
+E-mail / Text Alerts
+Social Media
+
+[image: State Seal of Delaware]
+Facebook page for Delaware.gov (opens in a new window)
+X (formerly Twitter) page for Delaware.gov (opens in a new window)
+Flickr page for Delaware.gov (opens in a new window)
+YouTube page for Delaware.gov (opens in a new window)
+Instagram page for Delaware.gov (opens in a new window)
+Make Text Size Smaller Reset Text Size Make Text Size Bigger
+[image: Built by the Government Information Center (GIC)]
+
+Built by the Government Information Center
+©MMXXVI Delaware.gov
+
+Hide state footer menu

@@ -726,6 +726,41 @@ p600-nd-return-rounding:
   vintage: "2025"
   retrievedOn: 2026-12-04
   publicationStatus: final
+
+p600-r2-in-able:
+  label: 2026 Indiana Schedule IN-ABLE, ABLE 529A Savings Plan Credit
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17325
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-in-cc40:
+  label: 2026 Indiana Schedule CC-40, College Credit
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17277
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-in-college-credit-bulletin:
+  label: Indiana DOR Information Bulletin 14, Income Tax Credit for Donations to Colleges
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/reference/ib14.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-in-resident-exemptions-credits:
+  label: 2026 Indiana IT-40 resident instructions, exemptions and credits
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17336
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p600-r2-nd-school-contribution:
+  label: North Dakota Nonprofit Private School Contribution Credit
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/nonprofit-private-school-contribution-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-05
 p4-mw-mi-withholding:
   label: Michigan Treasury 2026 income withholding parameters
   publisher: Michigan Department of Treasury
