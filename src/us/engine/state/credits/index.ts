@@ -117,6 +117,7 @@ export function createStateCreditCalculator(
           if (
             input.data.jurisdiction === "US-MO" &&
             program.id === "mo-working-family" &&
+            program.program === "federal-eitc-match" &&
             input.filingUnit.filingStatus === "married-filing-jointly" &&
             input.base.filingStatus === "married-filing-separately" &&
             input.base.adultIds.length === 1 &&
@@ -125,7 +126,11 @@ export function createStateCreditCalculator(
             federalLines(input).earnedIncomeCredit > 0
           )
             throw new CoverageError(program.id, "Missouri joint WFTC requires combined spouse liabilities (#485)");
-          if (!program.filingStatuses.includes(input.base.filingStatus)) continue;
+          const status =
+            program.params["uses-federal-filing-status"] === true
+              ? input.filingUnit.filingStatus
+              : input.base.filingStatus;
+          if (!program.filingStatuses.includes(status)) continue;
           if (ids.has(program.id))
             throw new CoverageError(program.id, "Credit appears more than once across income and housing programs");
           ids.add(program.id);
@@ -219,9 +224,10 @@ export function createStateCreditCalculator(
         if (refundable) {
           refundableCredits.push(credit);
           usedRefundable += amount;
-          // DP-8 and ANCHOR pay separately from the income return.
+          // Separate payments count in household tax but do not reduce Schedule A income tax paid.
           if (
             !component.propertyBillRelief &&
+            program.params["paid-separately"] !== true &&
             program.program !== "nj-anchor-prior-year-proxy" &&
             program.program !== "nh-low-moderate-property-relief"
           )

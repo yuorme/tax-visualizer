@@ -418,8 +418,7 @@ test("VA unrounded Schedule A line 5a understates state tax by $2 after the item
 });
 
 // https://github.com/yuorme/tax-visualizer/issues/619
-// The detailed Midwest batch 3 probes also pin MO line 29 ($150 deduction, about $7 state tax).
-test("MO joint credit leaves the $445 pre-credit return unpriced instead of reducing it to $0", () => {
+test("MO joint credit offsets both spouse liabilities and the household ranks", () => {
   const bar = calculateHome(
     household("US-MO", {
       status: "married-filing-jointly",
@@ -427,9 +426,14 @@ test("MO joint credit leaves the $445 pre-credit return unpriced instead of redu
       dependents: [child(8), child(10)],
     }),
   );
-  assert.equal(bar.incomeTax.status, "incomplete");
+  const income = complete(bar.incomeTax);
   assert.deepEqual(
-    bar.incomeTax.gaps.map(gap => gap.path),
-    ["mo-working-family"],
+    income.stateTaxes.map(unit => unit.taxBeforeCredits),
+    [439, 6],
   );
+  assert.deepEqual(
+    income.stateTaxes.map(unit => unit.netIncomeTax),
+    [0, 0],
+  );
+  assert.equal(bar.tax.eligibleForRanking, true);
 });
