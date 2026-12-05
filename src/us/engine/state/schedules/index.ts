@@ -142,6 +142,10 @@ function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number
         : round(bracketTax(params.brackets, income));
     case "md-single-schedule-v1":
     case "md-joint-head-schedule-v1":
+      if (input.base.returnLines.belowFilingThreshold === 1) return 0;
+      return income < number(params["table-below"])
+        ? requiredTable(params["tax-table-rows"], income)
+        : round(bracketTax(params.brackets, income));
     case "sc-two-bracket-wage-tax-v1":
     case "wv-full-schedule-v1":
       return income < number(params["table-below"])

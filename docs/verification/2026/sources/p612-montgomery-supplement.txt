@@ -1,0 +1,48 @@
+Title: FY27 Council staff report on the Working Families Income Supplement
+URL: https://montgomerycountymd.granicus.com/MetaViewer.php?event_id=16845&meta_id=219066&view_id=169
+Fetched: 2026-12-05
+SHA-256 of the original: c5eaaf7972e2f15defd43612fcab74333c581276ffc89e1e0a06d1897e32f58b
+Publication date modified: 2026-04-24
+PDF pages: 8 of 20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 20 ---
+
+GO Committee #7, April 29, 2026
+8
+Working Families Income Supplement
+The WFIS supplements the State’s Refundable Earned Income Tax Credit (EITC) and is intended to
+benefit low-income working families in the County. The federal government authorizes the federal EITC
+for working people with low to moderate income. Several states, including Maryland, provide state tax
+credits to residents who receive the federal EITC. Maryland also provides refunds to eligible residents
+if their EITC exceeds their State tax liability. The County supplements the State’s refund by 56%. The
+State administers the County refund, so residents receive one refund that combines the State and
+County match to eligible residents.
+Table 7 below details the information about the 2024 Maryland tax returns and the EITC as published
+in the Comptroller of Maryland’s Income Tax Summary Report. As noted previously, the EITC is the
+basis for calculating the County’s match for the WFIS. The Summary Report does not provide this
+breakdown at the County-level.
+Table 7: Maryland Filers Receiving Refundable Earned Income Credit in 2024
+Maryland AGI Returns Filed Refundable Earned Income Credit
+Non-Taxable Returns 228,551 $251,879,042
+Less than $10,000 9,356 $4,265,652
+$10,000 to $19,999 14,847 $21,104,941
+$20,000 to $29,999 46,597 $77,125,244
+$30,000 to $39,999 47,655 $47,744,205
+$40,000 to $49,999 13,740 $7,588,874
+$50,000 to $89,999 1,119 $378,267
+Total 361,865 $410,086,225
+Source: Comptroller of Maryland’s Income Tax Summary Report, Council staff computations
+Below are some key highlights about Maryland filers in 2024.
+• 63.2% of the filers received the refundable earned income credit but reported no taxable
+income. This group received the largest amount of the refundable earned income credit, 61.4%
+of the total.
+• 32.7% received the refundable earned income credit and reported less than $30,000 in adjusted
+income.
+Below are some key highlights about the County’s WFIS recipients.
+• Finance notes that 54,929 residents received the WFIS in 2025, with the average benefit of
+$561. Based on the data in Table 2 on Page 3, only 24.2% of those who reported total taxable
+income less than $50,000 benefit from the WFIS.
+• Finance estimates that 57,293 residents will receive the WFIS in 2026, with the average benefit
+of $574.
