@@ -1,5 +1,5 @@
 import type { FederalCalculator, FederalProvisionalCalculator } from "../../contracts/stages.ts";
-import { totalIncomeWages } from "../wage-arithmetic.ts";
+import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
 import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
@@ -13,7 +13,7 @@ export { calculateWageBases } from "./wages.ts";
 export const federalCoverage = {
   assumptions: [
     "Every household member has a timely TIN; eligibleSsn means an employment-valid SSN issued before the deadline, otherwise a timely ITIN.",
-    "Adults are not full-time students or another taxpayer's dependents and took no qualifying saver-credit distributions.",
+    "Adults are not full-time students or another taxpayer's dependents and have no saver-credit distributions beyond any entered qualifying pension.",
     "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
     "Adults are US citizens or qualified aliens and elect to receive eligible refunded credits.",
     "Dependent qualification flags attest to relationship, support, residency, citizenship, student, disability and other unrepresented facts; CTC-qualified children and ODC-eligible dependents meet ODC's non-identification conditions.",
@@ -54,7 +54,8 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       }
     }
     validateWorkerIds(filingUnit, workers);
-    const agi = totalIncomeWages(workers);
+    const wages = totalIncomeWages(workers);
+    const agi = decimalSum(wages, ...filingUnit.adults.map(a => a.annualQualifyingPension ?? 0));
     const deduction = deductions(scenario, candidate, agi, data, filingUnit.filingStatus, workers);
     const taxableIncome = Math.max(0, agi - deduction.deduction);
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
@@ -73,7 +74,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       Math.max(0, amtTaxableExcess - amtRateBoundary) * number(amt, "upper-rate", "fraction");
     const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
     const taxBeforeCredits = regular + alternativeMinimumTax;
-    const earned = earnedIncomeCredit(filingUnit, agi, agi, data);
+    const earned = earnedIncomeCredit(filingUnit, wages, agi, data);
     const employeeFica = () => {
       const payroll = calculateFederalPayroll({ filingUnit, workers, data });
       // Schedule 8812 line 21 consumes only these employee taxes, not unrelated payroll programs.
@@ -117,8 +118,8 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       additionalLines: {
         ...(educationCredit && { nonrefundableEducationCredit: educationCredit }),
         ...(refundableAmericanOpportunityCredit && { refundableAmericanOpportunityCredit }),
-        federalIncomeWages: agi,
-        earnedIncome: agi,
+        federalIncomeWages: wages,
+        earnedIncome: wages,
         saltCap: deduction.saltCap,
         medicalDeduction: deduction.medicalDeduction,
         charityDeduction: deduction.charityDeduction,

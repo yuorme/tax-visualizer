@@ -29,6 +29,8 @@ import { calculateStateSchedule } from "../state/schedules/index.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { splitSchedule } from "./dc-schedule.ts";
 
+import { type IowaLocalTax, iowaSurtax } from "./iowa-surtax.ts";
+
 interface Inputs extends Omit<StateContext, "elections" | "filingUnit"> {
   scenario: UsScenario;
   federalData: FederalData;
@@ -38,6 +40,7 @@ interface Inputs extends Omit<StateContext, "elections" | "filingUnit"> {
 }
 
 interface ElectionInputs extends Inputs {
+  iowaLocal?: ReturnType<typeof iowaSurtax>;
   deductibleLocalTax: number;
   deductibleRealPropertyTax: DeductionCandidate["deductibleRealPropertyTax"];
 }
@@ -50,6 +53,7 @@ export interface ScoredElection {
   federal: FederalReturnLines;
   estimatedStateLocalIncomeTaxPaid: EstimatedPayment["value"];
   score: number;
+  iowaLocalTax?: IowaLocalTax;
 }
 
 type SelectedUnit = { base: StateTaxBase; schedule: StateScheduleTax };
@@ -328,7 +332,12 @@ function priceRoute(
     const incomeTax = unit.returnLines.incomeTaxAfterCredits;
     return sum + (candidate.filing === "independent-returns" ? Math.max(0, incomeTax) : incomeTax);
   }, 0);
-  const payment = estimatedPayment(inputs, first, statePayment);
+  const local = inputs.iowaLocal?.(preliminary.value);
+  const payment = estimatedPayment(
+    local ? { ...inputs, deductibleLocalTax: decimalSum(local["city-income"], local["county-income"]) } : inputs,
+    first,
+    statePayment,
+  );
   if (payment.status === "incomplete") return payment;
   const federal = calculateFederal({
     scenario,
@@ -399,6 +408,7 @@ function* finishRoute(
       yield taxes;
       continue;
     }
+    const iowaLocalTax = inputs.iowaLocal?.(taxes.value);
     const stateNet = taxes.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
     yield {
       status: "complete",
@@ -408,7 +418,11 @@ function* finishRoute(
         stateTaxes: taxes.value,
         federal,
         estimatedStateLocalIncomeTaxPaid: payment.value,
-        score: federal.netIncomeTax + stateNet + localIncomeTax,
+        ...(iowaLocalTax && { iowaLocalTax }),
+        score:
+          federal.netIncomeTax +
+          stateNet +
+          (iowaLocalTax ? decimalSum(iowaLocalTax["city-income"], iowaLocalTax["county-income"]) : localIncomeTax),
       },
     };
   }
@@ -501,7 +515,10 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
     local.population?.areas.some(area => area.levies.some(levy => levy.statutoryBase.kind === "per-worker"));
   const deductibleLocalTax = covered(() => (hasFlatLevy ? apportionLocalIncomeTax(inputs) : inputs.localIncomeTax));
   if (deductibleLocalTax.status === "incomplete") return deductibleLocalTax;
+  const iowa = covered(() => iowaSurtax(inputs));
+  if (iowa.status === "incomplete") return iowa;
   const electionInputs = {
+    iowaLocal: iowa.value,
     ...inputs,
     deductibleLocalTax: deductibleLocalTax.value,
     deductibleRealPropertyTax: property.value,

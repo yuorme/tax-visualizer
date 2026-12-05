@@ -90,6 +90,7 @@ function spending(
   workers: SharedHouseholdQuantities["workers"],
   familySize: number,
   grossAnnualWagesCents: bigint,
+  taxablePensionCents: bigint,
 ): ResolvedInput<"USD/year"> {
   const grid = home?.sales.spending;
   if (!grid || grid.method === "missing") return missing("USD/year", grid?.reason ?? "Home jurisdiction data missing");
@@ -99,7 +100,7 @@ function spending(
   // BLS uses income before taxes: gross household wages in the wage-only launch, without P5 reductions.
   // IRS grids use P5's accepted gross less accepted reductions, each rounded before integer-cent arithmetic.
   // No additional AGI adjustment or nontaxable income is modelled. P5's floating wage subtotal stays unchanged.
-  const incomeCents =
+  const wageCents =
     grid.method === "bls-alaska"
       ? grossAnnualWagesCents
       : workers.status === "complete"
@@ -112,6 +113,7 @@ function spending(
             0n,
           )
         : 0n;
+  const incomeCents = wageCents + taxablePensionCents;
   // A printed inclusive whole-dollar upper bound includes its cents up to the next whole dollar.
   const row = grid.rows.find(
     r =>
@@ -219,6 +221,7 @@ export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalc
               workers,
               filingUnit.adults.length + filingUnit.dependents.length,
               filingUnit.adults.reduce((sum, worker) => sum + moneyCents(worker.grossAnnualWages), 0n),
+              filingUnit.adults.reduce((sum, adult) => sum + moneyCents(adult.annualQualifyingPension ?? 0), 0n),
             )
           : entered(entries.annualTaxableSpending, "USD/year"),
       homeValue: resolveInput(
@@ -256,6 +259,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     }),
     ...(overrides?.miHomeHeating && { miHomeHeating: overrides.miHomeHeating }),
     ...(overrides?.ctVehiclePropertyTaxPaid && { ctVehiclePropertyTaxPaid: overrides.ctVehiclePropertyTaxPaid }),
+    ...(overrides?.ndPropertyRelief && { ndPropertyRelief: overrides.ndPropertyRelief }),
     ...(overrides?.nhHomesteadRelief && { nhHomesteadRelief: overrides.nhHomesteadRelief }),
     combinedSalesPercent: resolveInput(data.sales.combinedRate, overrides?.combinedSalesPercent),
     countyEffectivePercentOfGross: component("countyEffectivePercentOfGross"),

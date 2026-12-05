@@ -5,6 +5,8 @@ const workerSchema = z.strictObject({
   id: z.string().min(1),
   age: nonnegativeSchema.int().max(64),
   eligibleSsn: z.boolean(),
+  // Federally taxable periodic qualified-plan pension, with no early-distribution penalty.
+  annualQualifyingPension: nonnegativeSchema.optional(),
   grossAnnualWages: nonnegativeSchema,
   // Omitted means default. Explicit zero is an entry, even when the default is zero too.
   annualHealthPremium: nonnegativeSchema.optional(),
@@ -83,6 +85,21 @@ export const householdEntriesSchema = z.strictObject({
   annualUnreimbursedMedical: nonnegativeSchema.optional(),
 });
 
+// Facts on the separate ND property application, including the applicant's age in the claim year.
+const ndClaim = z.strictObject({
+  applicantAge: nonnegativeSchema.int(),
+  permanentlyTotallyDisabled: z.boolean(),
+  adjustedHouseholdIncome: nonnegativeSchema,
+});
+const ndRelief = z.discriminatedUnion("tenure", [
+  z.strictObject({
+    tenure: z.literal("owner"),
+    primaryResidenceApproved: z.boolean(),
+    homestead: ndClaim.extend({ taxableAssessedValue: nonnegativeSchema, millRate: nonnegativeSchema }).optional(),
+  }),
+  ndClaim.extend({ tenure: z.literal("renter"), annualEligibleRent: nonnegativeSchema }),
+]);
+
 export const homeOverridesSchema = z
   .strictObject({
     home: jurisdictionSchema,
@@ -106,6 +123,7 @@ export const homeOverridesSchema = z
       .optional(),
     // One entry per eligible vehicle, combining qualifying payments on that vehicle for the year.
     ctVehiclePropertyTaxPaid: z.array(nonnegativeSchema).optional(),
+    ndPropertyRelief: ndRelief.optional(),
     nhHomesteadRelief: z
       .strictObject({
         assessedValueAfterExemptions: nonnegativeSchema,
@@ -127,6 +145,14 @@ export const homeOverridesSchema = z
       ctx.addIssue({ code: "custom", message: "Michigan credit inputs require a Michigan home" });
     if (o.ctVehiclePropertyTaxPaid !== undefined && o.home !== "US-CT")
       ctx.addIssue({ code: "custom", path: ["ctVehiclePropertyTaxPaid"], message: "Requires a Connecticut home" });
+    if (o.ndPropertyRelief && o.home !== "US-ND")
+      ctx.addIssue({ code: "custom", path: ["ndPropertyRelief"], message: "Requires a North Dakota home" });
+    if (o.ndPropertyRelief?.tenure === "owner" && o.annualPropertyBill === undefined)
+      ctx.addIssue({
+        code: "custom",
+        path: ["annualPropertyBill"],
+        message: "ND owner relief requires an actual bill",
+      });
     if (o.nhHomesteadRelief !== undefined && o.home !== "US-NH")
       ctx.addIssue({ code: "custom", path: ["nhHomesteadRelief"], message: "Requires a New Hampshire home" });
     if (
@@ -165,6 +191,8 @@ export const scenarioSchema = z
         message: "overrides must match the saved home and year",
       });
     }
+    if (s.homeOverrides?.ndPropertyRelief && s.homeOverrides.ndPropertyRelief.tenure !== s.tenure)
+      ctx.addIssue({ code: "custom", path: ["homeOverrides", "ndPropertyRelief"], message: "Claim must match tenure" });
     if (s.tenure === "renter" && s.homeOverrides?.annualPropertyBill !== undefined) {
       ctx.addIssue({
         code: "custom",

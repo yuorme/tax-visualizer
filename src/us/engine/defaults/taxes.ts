@@ -7,6 +7,7 @@ import type {
 } from "../../contracts/stages.ts";
 import type { Evidence, ResolvedInput } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
+import { iowaResidentProgram } from "../household/iowa-surtax.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { product } from "./resolve.ts";
 
@@ -108,6 +109,13 @@ export function calculateDefaultTaxes({
     origin: "User-entered",
     estimated: false,
   };
+  const localTax = (
+    rate: typeof inputs.countyEffectivePercentOfGross,
+    derivation: string,
+  ): ResolvedInput<"USD/year"> =>
+    iowaResidentProgram(data) && !(rate.status === "available" && rate.origin === "User-entered")
+      ? { status: "missing", unit: "USD/year", reason: "Iowa surtax requires IA 1040 line 18" }
+      : product([wages, rate], "USD/year", 1 / 100, derivation);
   return [
     line(
       identity("sales", "sales"),
@@ -120,19 +128,15 @@ export function calculateDefaultTaxes({
     ),
     line(
       identity("county-income", "local-income"),
-      product(
-        [wages, inputs.countyEffectivePercentOfGross],
-        "USD/year",
-        1 / 100,
+      localTax(
+        inputs.countyEffectivePercentOfGross,
         "Household gross wages × county effective percent of gross / 100; not a statutory surtax base.",
       ),
     ),
     line(
       identity("city-income", "local-income"),
-      product(
-        [wages, inputs.cityEffectivePercentOfGross],
-        "USD/year",
-        1 / 100,
+      localTax(
+        inputs.cityEffectivePercentOfGross,
         "Household gross wages × city effective percent of gross / 100; district contributions occur once.",
       ),
     ),
