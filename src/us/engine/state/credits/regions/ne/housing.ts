@@ -1,5 +1,7 @@
 import type { Program } from "../../../../federal/parameters.ts";
-import { amount, CoverageError, federalLines, number, positive } from "../../shared.ts";
+import { decimalProduct } from "../../../../wage-arithmetic.ts";
+import { roundShare } from "../../../federal-deduction/rounding.ts";
+import { amount, CoverageError, federalLines, number, positive, rows } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { claimed, roundedPercentOf, statusSuffix } from "./common.ts";
 
@@ -55,7 +57,8 @@ export const housingCredits: CreditRegistry = {
     order: 20,
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
-      if (input.quantities.tenure !== "owner") return { amount: 0 };
+      const vehicles = input.jurisdictionInputs.ctVehiclePropertyTaxPaid ?? [];
+      if (!vehicles.length && input.quantities.tenure !== "owner") return { amount: 0 };
       const income = Math.round(input.base.adjustedGrossIncome);
       const steps = Math.ceil(
         Math.max(0, income - number(params, `phaseout-${statusSuffix(input)}-start`, "USD/year")) /
@@ -67,9 +70,21 @@ export const housingCredits: CreditRegistry = {
       );
       const reductionPercent = steps * number(params, "phaseout-per-step", "percent");
       if (reductionPercent >= 100) return { amount: 0 };
-      const tax = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
+      const maximum = number(params, "maximum-credit", "USD/year");
+      let paid = 0;
+      if (vehicles.length) {
+        const limit = input.base.filingStatus === "married-filing-jointly" ? "joint" : "other";
+        const count = number(params, `motor-vehicle-limit-${limit}`, "count");
+        // Lines 60–62 each take whole dollars. Choose the highest qualifying payments for this return.
+        paid = vehicles
+          .toSorted((a, b) => b - a)
+          .slice(0, count)
+          .reduce((sum, tax) => sum + Math.round(tax), 0);
+      }
+      if (input.quantities.tenure === "owner" && paid < maximum)
+        paid += Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
       // Schedule 3 reduces the smaller of tax paid and maximum; liability caps it AFTER phase-out.
-      const full = Math.min(tax, number(params, "maximum-credit", "USD/year"));
+      const full = Math.min(paid, maximum);
       return { amount: full - roundedPercentOf(full, reductionPercent) };
     },
   },
@@ -119,26 +134,34 @@ export const housingCredits: CreditRegistry = {
     calculate: ({ input }, { params }) => {
       if (input.quantities.tenure !== "owner" || input.jurisdictionInputs.propertyReliefAlreadyIncluded)
         return { amount: 0 };
-      const income = Math.round(federalLines(input).adjustedGrossIncome);
-      const cap = number(
-        params,
+      const income = federalLines(input).adjustedGrossIncome;
+      const table =
         input.filingUnit.filingStatus === "married-filing-jointly" ||
-          input.filingUnit.filingStatus === "head-of-household" ||
-          input.filingUnit.adults.filter(a => a.age >= number(params, "adult-age-from", "years")).length +
-            input.filingUnit.dependents.filter(
-              d => d.monthsInHome > 0 && d.age >= number(params, "adult-age-from", "years"),
-            ).length >=
-            number(params, "household-minimum-adults", "count")
-          ? "joint-head-income-cap"
-          : "single-income-cap",
-        "USD/year",
-      );
+        input.filingUnit.filingStatus === "head-of-household" ||
+        input.filingUnit.adults.filter(a => a.age >= number(params, "adult-age-from", "years")).length +
+          input.filingUnit.dependents.filter(
+            d => d.monthsInHome > 0 && d.age >= number(params, "adult-age-from", "years"),
+          ).length >=
+          number(params, "household-minimum-adults", "count")
+          ? "joint-head"
+          : "single";
+      const cap = number(params, `${table}-income-cap`, "USD/year");
       if (income > cap || amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax") === 0)
         return { amount: 0 };
-      throw new CoverageError(
-        "nh-low-moderate-property-relief",
-        "Owner relief requires the town's state-education tax rate and equalization ratio; the common total bill cannot supply them",
-      );
+      const parcel = input.jurisdictionInputs.nhHomesteadRelief;
+      if (!parcel)
+        throw new CoverageError(
+          "nh-low-moderate-property-relief",
+          "DP-8 requires the net assessment, qualifying homestead share, and the town's equalization ratio and state education tax rate",
+        );
+      const key = `${table}-bands`;
+      const band = rows(params[key], key).findLast(row => income >= number(row, "from", "USD/year"));
+      if (!band) throw new CoverageError(key, "Missing DP-8 household income band");
+      const homestead = decimalProduct(parcel.assessedValueAfterExemptions, parcel.qualifyingHomesteadPercent, 0.01);
+      const localCap = decimalProduct(number(params, "homestead-equalized-value-cap", "USD"), parcel.equalizationRatio);
+      // Lines 13–15: dollars per thousand × assessment, expressed in cents before applying the income factor.
+      const educationTaxCents = roundShare(Math.min(homestead, localCap), parcel.stateEducationTaxPerThousand, 10);
+      return { amount: roundedPercentOf(educationTaxCents, number(band, "rate", "percent")) / 100 };
     },
   },
   "nj-property-tax-election": njElection,

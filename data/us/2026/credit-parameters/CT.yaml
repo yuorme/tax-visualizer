@@ -5,7 +5,7 @@ ct-property-tax-credit:
     value: 2
     unit: count
     evidence: &motor
-      sources: [p4-ne-ct-resident-2025]
+      sources: [p4-ne-ct-resident-2025, p597-ct-schedule3]
       vintage: "2025"
       basis: carry-forward
       estimated: true

@@ -715,9 +715,11 @@ test("ME itemized cap adds federal medical above the floor to the $37,100 nonmed
   assert.equal(state.taxableIncome, 55100);
 });
 
-test("CT Schedule 3 retains the motor-vehicle limits outside the home-bill calculation", () => {
+test("CT Schedule 3 credits a renter's qualifying motor-vehicle payment", () => {
   const p = housing("US-CT", "ct-property-tax-credit", year);
   assert.equal(amount(p["motor-vehicle-limit-joint"]), 2);
   assert.equal(amount(p["motor-vehicle-limit-other"]), 1);
-  assert.equal(creditAmount("US-CT", "ct-property-tax-credit", { income: 40000, tenure: "renter" }), 0);
+  const renter = household("US-CT", { wages: [40000], overrides: { ctVehiclePropertyTaxPaid: [300] } });
+  // One eligible $300 payment, no phaseout at $40,000, and at least $300 of remaining income tax.
+  assert.equal(stateResult(renter).credit("ct-property-tax-credit"), 300);
 });
