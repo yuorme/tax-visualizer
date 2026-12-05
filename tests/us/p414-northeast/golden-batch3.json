@@ -22,11 +22,11 @@
         "federal": "standard",
         "state": "standard"
       },
-      "payment": 2113.85,
+      "payment": 2116,
       "federalTaxable": 62800,
       "stateTaxable": [63100],
-      "score": 6956.85,
-      "netYearlyTax": 15478.15,
+      "score": 6959,
+      "netYearlyTax": 15480.3,
       "lines": {
         "sales": 766.8,
         "county-income": 0,
@@ -39,8 +39,30 @@
         "federal-additional-medicare": 0,
         "vt-child-care-contribution": 104.5,
         "federal-income": 4843,
-        "state-income": 2113.85
+        "state-income": 2116
       }
+    }
+  },
+  "reviewOwners": {
+    "single": {
+      "income": {
+        "stateTaxable": [106752],
+        "payment": 5396,
+        "federalTaxable": 89500,
+        "federalTax": 14408,
+        "stateTax": 5396
+      },
+      "netYearlyTax": 34116.1552
+    },
+    "married-filing-jointly": {
+      "income": {
+        "stateTaxable": [63100],
+        "payment": 2116,
+        "federalTaxable": 59499,
+        "federalTax": 4441,
+        "stateTax": 2116
+      },
+      "netYearlyTax": 18929
     }
   }
 }

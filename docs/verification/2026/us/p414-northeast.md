@@ -361,20 +361,20 @@ household column, and the TDI/TCI wage cap.
 ## Northeast production batch 3 — Vermont
 
 The [batch 3 manifest](../../../../tests/us/p414-northeast/imports-batch3.json) pins 44 files from collector
-commit `d6f9e0bbd0a8decc6c670a737664cc1d5de655f5`. The Vermont column, four derivation packets,
-38 source extracts and the dedicated renter-source test match the collector bytes. This includes three reused
-shared extracts. The production tests replay the housing, driving, IRS spending and local income packets
-and use the corrected Vermont renter expectations from the collector head. The column already provides the
-inputs read by the Vermont engine. The existing renter residence parameter supplies the six-month minimum.
+commit `d6f9e0bbd0a8decc6c670a737664cc1d5de655f5`. The four derivation packets, 38 source extracts and
+dedicated renter-source test match the collector bytes. This includes three reused shared extracts. The manifest
+keeps both hashes for the Vermont column reviewed in #602. The production tests replay the four packets and retain
+the collector's corrected renter expectations. The existing renter residence parameter supplies the six-month minimum.
 
 ### Moved P8b households
 
 Both cases retain $100,000 of FICA wages, with $6,200 Social Security, $1,450 Medicare and zero additional
 Medicare. Vermont's state and weighted local sales rates total 6.39%. Local income tax is zero.
 
-- **NY owner.** $101,000 gross less $1,000 Section 125 leaves $100,000 in box 1. Form HI-144 household income
-  for the wage-only case is $100,000 − $7,650 = $92,350. This is within the $109,100 limit and above the
-  $90,000 higher-income threshold. The $400,000 home times $1,214,236,300 ÷ $87,714,311,700 gives
+- **NY owner.** $101,000 gross less $1,000 Section 125 leaves $100,000 in box 1. Section 6061(5)(B) deducts
+  employment taxes on included wages, so household income is $100,000 − $7,650 = $92,350. This is within the
+  $109,100 limit and above the $90,000 higher-income threshold. The $400,000 home times
+  $1,214,236,300 ÷ $87,714,311,700 gives
   $5,537.232301 as the ACS gross property estimate. The move drops the New York property override.
   Vermont requires the education/municipal split, equalized housesite value and town spending adjustment
   to compute the credit. The engine reports `vt-owner-property-credit` and a missing income-election line.
@@ -382,28 +382,56 @@ Medicare. Vermont's state and weighted local sales rates total 6.39%. Local inco
   Contribution (CCC) + $62.581154 federal fuel + $106.741588 Vermont fuel = **$14,744.56**.
   The fuel calculation uses 340.114966 US gallons and the Vermont rate
   `(181 × 0.3151 + 184 × 0.3126) ÷ 365`, reflecting the two effective periods. The owner remains unranked.
-  [HI-144 instructions](https://tax.vermont.gov/instructions/form-HI-144) ·
+  [§ 6061(5)(B)](../sources/p4-ne-vt-renter-definitions.txt) ·
   [2027 limit and 2026 exemptions](../sources/p4-ne-vt-symposium-2026.txt) ·
   [§ 6066 owner calculation](../sources/p4-ne-vt-housing-law.txt)
 - **TX renting family.** $104,000 wages less $4,000 Section 125 and $5,000 traditional deferral gives $95,000
   federal and state AGI. Federal standard deductions give $62,800 taxable. The $62,825 federal table midpoint
   gives $7,043 before the $2,200 federal child credit, leaving $4,843. Vermont deducts $15,700 plus three
-  $5,400 exemptions to leave $63,100. IN-114 gives $63,100 × 3.35% = $2,113.85 for preliminary payment and
-  state tax. Federal and state standard deductions win. The eight-year-old is over Vermont's age-six cutoff.
+  $5,400 exemptions to leave $63,100. The $63,100–$63,200 resident-table row uses the $63,150 midpoint.
+  At 3.35%, $2,115.525 rounds to $2,116 for both preliminary payment and state tax, up from $2,113.85.
+  Federal and state standard deductions win. The eight-year-old is over Vermont's age-six cutoff.
   AGI also exceeds the EITC and the highest three-person renter ceiling of $72,995. Income tax totals
-  $6,956.85. Sales are $766.80 and CCC is $95,000 × 0.11% = $104.50. With $7,650 FICA and zero direct
-  property and fuel tax, the ranked yearly total is **$15,478.15**.
-  [IN-114 preliminary schedules](../sources/p4-ne-vt-estimated-2026.txt) ·
+  $6,959.00, up from $6,956.85. Sales are $766.80 and CCC is $95,000 × 0.11% = $104.50. With $7,650 FICA
+  and zero direct property and fuel tax, the ranked yearly total moves from **$15,478.15 to $15,480.30**.
+  [2025 IN-111 table](../sources/p4-ne-vt-income-2025.txt) · [2026 IN-114](../sources/p4-ne-vt-estimated-2026.txt) ·
   [CCC guide](../sources/p4-ne-vt-ccc-pdf.txt) · [IRS table instructions][irs]
+
+### Schedule A review probes
+
+Vermont IN-111 requires nearest-whole-dollar entries. For 2026 the schedule supplement carries forward the
+prior resident-table cutoff and row widths. Applying the published 2025 bracket bases and rates at $100 row
+midpoints, rounding once and keeping the zero first row reproduces all 750 rows across four filing statuses.
+The estimate below uses that method with 2026 IN-114's preliminary rates and rounded bracket bases.
+[2025 IN-111 instructions](../sources/p4-ne-vt-income-2025.txt) ·
+[2026 IN-114 preliminary schedules](../sources/p4-ne-vt-estimated-2026.txt)
+
+- **Single owner.** $120,002 wages less $7,850 and $5,400 gives $106,752 Vermont taxable income. The schedule
+  gives $1,700 + 6.6% × ($106,752 − $50,750) = $5,396.132, rounded to $5,396. After $20,106 mortgage interest,
+  a $5,000 net property bill and the state payment, federal taxable income moves from $89,499.868 to $89,500.
+  The federal table midpoints of $89,475 and $89,525 give $14,397 and $14,408. With $7,440.124 Social Security,
+  $1,740.029 Medicare, $132.0022 CCC and $5,000 property tax, yearly tax moves from **$34,105.2872 to $34,116.1552**.
+  [2025 IN-111 line 8](../sources/p4-ne-vt-income-2025.txt) · [IRS table instructions][irs]
+- **Joint owner.** $95,000 wages less $15,700 and three $5,400 exemptions gives $63,100 Vermont taxable income.
+  The same row as the moved renting family raises the state payment from $2,113.85 to $2,116. With $28,385
+  mortgage interest and a $5,000 net property bill, federal taxable income moves from $59,501.15 to $59,499.
+  The federal table midpoints of $59,525 and $59,475 give $6,647 and $6,641. The $2,200 federal child credit
+  leaves federal tax of $4,447 and $4,441. Add each Vermont payment, $5,890 Social Security, $1,377.50 Medicare,
+  $104.50 CCC and $5,000 property tax. Yearly tax moves from **$18,932.85 to $18,929.00**.
+  [2025 IN-111 table](../sources/p4-ne-vt-income-2025.txt) · [IRS table instructions][irs]
 
 ### Whole-dollar Vermont probes
 
 - **Income tax.** IN-114 uses each lower bracket through its published upper endpoint and switches at the
   next dollar. Single at $50,749, $50,750 and $50,751 yields $1,700.0915, $1,700.125 and $1,700.066,
-  respectively, before return rounding. The small discontinuity is from the publisher's rounded base.
-  All twelve transitions and the 8.75% top rate are tested. The minimum tax uses 3% above $150,000 federal
-  AGI when it exceeds regular tax. With $10,000 taxable it changes from $335 at $150,000 AGI to $4,500.03
-  at $150,001. At $160,000 taxable and AGI the $9,282.40 regular amount wins.
+  respectively, before return rounding and $1,700 each afterward. The publisher's rounded base produces
+  the small discontinuity. The schedule probes cover all twelve transitions and the 8.75% top rate.
+  At $74,999 single taxable, the $74,950 midpoint gives $3,297.20, rounded to $3,297. At the $75,000
+  cutoff and one dollar above, the schedule gives $3,300.50 and $3,300.566, each rounded up to $3,301.
+  The minimum-tax comparison uses the schedule when federal AGI exceeds $150,000. With $10,000 taxable
+  and $150,000 AGI, the table midpoint of $10,050 gives $336.675, rounded to $337 (previously $335).
+  A dollar more AGI yields $4,500.03, rounded to $4,500. At $150,050 AGI, $4,501.50 rounds to $4,502.
+  At $160,000 taxable and AGI, the regular amount wins and rounds from $9,282.40 to $9,282.
   [§ 5822](../sources/p4-ne-vt-income-law.txt) · [2025 IN-111 line 8](../sources/p4-ne-vt-income-2025.txt)
 - **Allowances and medical.** The filing statuses map to $7,850 (single/separate), $11,800 (head) and
   $15,700 (joint). The $5,400 exemption applies separately to each filer, joint spouse and dependent.
@@ -454,8 +482,9 @@ Medicare. Vermont's state and weighted local sales rates total 6.39%. Local inco
   [2027 and 2028 claim dates](../sources/p4-ne-vt-legislation-pdf-2026.txt)
 
 Each isolated mutation must fail its original probe with an assertion. The suite varies all four regular
-schedules, the minimum-tax gate, allowances, the medical exemption offset, child age and phaseout, both EITC shares,
-charitable cap, renter FMR, thresholds, weights, cap and household share, owner eligibility and two
+schedules, the minimum-tax gate, the resident table width and cutoff, allowances, the medical exemption offset,
+child age and phaseout, both EITC shares, charitable cap, renter FMR, thresholds, weights, cap and household share,
+owner eligibility and two
 homestead parameters, and CCC.
 
 ### Vermont coverage and publication follow-ups
@@ -466,12 +495,11 @@ homestead parameters, and CCC.
   at $92,350 household income would receive $4,500 − ($92,350 × 2% × 1.25) = $2,191.25 in education
   relief at a 2% education rate and sufficient equalized value. The engine exposes the gap in the real case.
   Subsidized renters likewise need actual tenant-paid rent to use their separate route.
-  [§ 6066](../sources/p4-ne-vt-housing-law.txt) · [HI-144 instructions](https://tax.vermont.gov/instructions/form-HI-144)
+  [§ 6066](../sources/p4-ne-vt-housing-law.txt) · [§ 6061(5)(B)](../sources/p4-ne-vt-renter-definitions.txt)
 - **Resident tax table.** The final 2026 resident return tables and rate schedules remain open. The engine uses
-  the preliminary schedule even below the prior $75,000 tax-table cutoff. The last resident table gives
-  $672 at $20,000 single taxable and $2,116 at $63,100 joint taxable, compared with the engine's $670 and
-  $2,113.85. Recheck the $2.00 and $2.15 differences when Vermont publishes the 2026 table. Also reconcile
-  the final 2026 RCC-146 county schedules with the current June 2026 HUD and Census estimate.
+  the prior table's method with the preliminary 2026 schedules. This yields $672 at $20,000 single taxable
+  (previously $670) and $2,116 at $63,100 joint taxable (previously $2,113.85), matching those two rows in the
+  published 2025 table. Reconcile the final 2026 RCC-146 county schedules with the current HUD and Census estimate.
   [2025 IN-111 tax tables](../sources/p4-ne-vt-income-2025.txt) ·
   [IN-114 preliminary rates](../sources/p4-ne-vt-estimated-2026.txt)
 - **Narrow-population rules.** The collector inventories dependent care, elderly/disabled, veteran,

@@ -19,7 +19,17 @@ import { type Fixture as CreditProbe, input as creditInput, entry } from "../p6c
 import { moved } from "../p414-south-central/production.ts";
 import golden from "./golden-batch3.json" with { type: "json" };
 import imports from "./imports-batch3.json" with { type: "json" };
-import { column, forState, household, near, schedule, stateResult, verifyHousehold, year } from "./production.ts";
+import {
+  child,
+  column,
+  forState,
+  household,
+  near,
+  schedule,
+  stateResult,
+  verifyHousehold,
+  year,
+} from "./production.ts";
 
 const home = "US-VT";
 const vt = references.VT;
@@ -54,11 +64,13 @@ test("Northeast batch 3 pins every Vermont collector import and the exact review
       .update(readFileSync(new URL(file.path, root)))
       .digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
-    if (actual !== file.sha256) changed.push(file.path);
+    if (actual !== file.sha256) {
+      assert.equal(file.change, "#602 review", file.path);
+      changed.push(file.path);
+    }
     paths.add(file.path);
   }
-  assert.deepEqual(changed, []);
-  assert.ok(paths.has("data/us/2026/northeast/VT.yaml"));
+  assert.deepEqual(changed, ["data/us/2026/northeast/VT.yaml"]);
   assert.ok(paths.has("tests/us/p4-ne/VT-renter.test.ts"));
   for (const kind of packetKinds) assert.ok(paths.has(`tests/us/p4-ne/packets/VT-${kind}.json`));
 });
@@ -95,6 +107,39 @@ test("VT moved P8b owner pins the known subtotal and the gross homestead bill ga
   }
   near(result.tax.knownTaxSubtotal, expected.knownTaxSubtotal, "VT owner known subtotal");
 });
+
+for (const [status, wages, dependents, annualMortgageInterest] of [
+  ["single", [120002], [], 20106],
+  ["married-filing-jointly", [55000, 40000], [child(8)], 28385],
+] as const) {
+  test(`VT ${status} owner uses the whole-dollar state return in federal Schedule A`, () => {
+    const scenario = household(home, {
+      status,
+      wages: [...wages],
+      dependents: [...dependents],
+      tenure: "owner",
+      entries: { annualMortgageInterest },
+      overrides: { annualPropertyBill: 5000, propertyReliefAlreadyIncluded: true },
+    });
+    const { bar, income, tax } = stateResult(scenario);
+    assert.deepEqual(bar.selectedElections, {
+      status: "complete",
+      value: { federal: "itemized-income-tax", state: "standard" },
+    });
+    const expected = golden.reviewOwners[status];
+    assert.deepEqual(
+      {
+        stateTaxable: income.stateReturn.bases.map(base => base.taxableIncome),
+        payment: income.estimatedStateLocalIncomeTaxPaid.value,
+        federalTaxable: income.federal.taxableIncome,
+        federalTax: tax("federal-income"),
+        stateTax: tax("state-income"),
+      },
+      expected.income,
+    );
+    near(bar.tax.netYearlyTax, expected.netYearlyTax, "yearly tax");
+  });
+}
 
 function params(set: ProgramSet, id: string) {
   const program = programs(set).find(program => program.id === id);
@@ -143,16 +188,16 @@ function checkBrackets(status: Status, fixture = data) {
     const rate = vt.marginalRatePercent[index] / 100;
     const upper = bands[index + 1]?.[0] ?? 400000;
     for (const taxable of [floor + 1, upper - 1, upper]) {
-      near(
-        schedule(home, status, taxable, taxable, fixture).scheduleTax,
-        opening + (taxable - floor) * rate,
+      assert.equal(
+        schedule(home, status, taxable, Math.max(taxable, 160000), fixture).scheduleTax,
+        Math.round(opening + (taxable - floor) * rate),
         `${status} at ${taxable}`,
       );
     }
   }
 }
 
-test("VT preliminary IN-114 brackets hand off at the next whole dollar in all four filing statuses", () => {
+test("VT rounds all four IN-114 schedules and hands off at the next whole dollar", () => {
   checkSources(vt.scheduleSource, ...vt.topWageRate.sources);
   for (const status of statuses) {
     assert.equal(amount(scheduleParams(status)["top-wage-rate"]), vt.topWageRate.ratePercent);
@@ -163,13 +208,15 @@ test("VT preliminary IN-114 brackets hand off at the next whole dollar in all fo
 
 function checkMinimumTax(fixture = data) {
   for (const [agi, tax] of [
-    [149999, 335],
-    [150000, 335],
-    [150001, 4500.03],
+    [149999, 337],
+    [150000, 337],
+    [150001, 4500],
+    [150050, 4502],
   ]) {
-    near(schedule(home, "single", 10000, agi, fixture).taxBeforeCredits, tax, `minimum tax at ${agi}`);
+    assert.equal(schedule(home, "single", 10000, agi, fixture).taxBeforeCredits, tax, `minimum tax at ${agi}`);
   }
-  near(schedule(home, "single", 160000, 160000, fixture).taxBeforeCredits, 9282.4, "regular tax exceeds minimum");
+  assert.equal(schedule(home, "single", 74999, 150001, fixture).scheduleTax, 3300, "minimum compares to the schedule");
+  assert.equal(schedule(home, "single", 160000, 160000, fixture).taxBeforeCredits, 9282, "regular tax exceeds minimum");
 }
 
 test("VT minimum tax uses federal AGI above $150,000 and compares with the regular schedule", () => {
@@ -177,14 +224,37 @@ test("VT minimum tax uses federal AGI above $150,000 and compares with the regul
   checkMinimumTax();
 });
 
-test("VT pins the continuous schedule alongside the last published resident-table comparisons", () => {
-  // The 2025 resident table ends at $75,000. The 2026 engine uses the preliminary IN-114 schedule here.
-  near(schedule(home, "single", 20000).scheduleTax, 670, "2026 continuous tax");
-  near(672 - schedule(home, "single", 20000).scheduleTax, 2, "2025 row starts at $20,000");
-  near(2116 - schedule(home, "married-filing-jointly", 63100).scheduleTax, 2.15, "2025 row starts at $63,100");
-  for (const taxable of adjacent(75000)) {
-    near(schedule(home, "married-filing-jointly", taxable).scheduleTax, taxable * 0.0335, "table handoff");
+function checkResidentTable(fixture = data) {
+  for (const [taxable, expected] of [
+    [99, 0],
+    [100, 5],
+    [101, 5],
+    [199, 5],
+    [200, 8],
+    [20000, 672],
+    [50800, 1707],
+    [74999, 3297],
+    [75000, 3301],
+    [75001, 3301],
+  ]) {
+    assert.equal(schedule(home, "single", taxable, taxable, fixture).scheduleTax, expected, `single at ${taxable}`);
   }
+  for (const [taxable, expected] of [
+    [63099, 2112],
+    [63100, 2116],
+    [63101, 2116],
+  ]) {
+    assert.equal(
+      schedule(home, "married-filing-jointly", taxable, taxable, fixture).scheduleTax,
+      expected,
+      `joint at ${taxable}`,
+    );
+  }
+}
+
+test("VT resident table uses exclusive $100 rows below $75,000 and switches to the rounded schedule", () => {
+  checkSources(vt.formSource, vt.scheduleSource);
+  checkResidentTable();
 });
 
 function base(options: Omit<Parameters<typeof baseInput>[0], "jurisdiction">, fixture = data) {
@@ -594,6 +664,12 @@ for (const status of statuses) {
 }
 mutation("minimum tax gate", checkMinimumTax, fixture =>
   setAmount(scheduleParams("single", fixture)["minimum-tax-agi-over"], 150001),
+);
+mutation("resident table width", checkResidentTable, fixture =>
+  setAmount(scheduleParams("single", fixture)["table-bin"], 50),
+);
+mutation("resident table cutoff", checkResidentTable, fixture =>
+  setAmount(scheduleParams("single", fixture)["table-below"], 75001),
 );
 mutation("standard deduction", checkAllowances, fixture =>
   setAmount(baseParams("vt-federal-agi-base", fixture)["standard-joint"], 15699),

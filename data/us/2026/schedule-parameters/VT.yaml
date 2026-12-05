@@ -1,0 +1,17 @@
+vt-schedule-single: &resident-table
+  table-below:
+    status: available
+    value: 75000
+    unit: USD/year
+    evidence: &table-evidence
+      sources: [p4-ne-vt-income-2025, p4-ne-vt-estimated-2026]
+      vintage: 2025 resident method, 2026 preliminary rates
+      basis: carry-forward
+      estimated: true
+      derivation: Use the 2025 IN-111 table bands pending the final 2026 table. Keep the first row at zero.
+        For other rows, apply the preliminary 2026 rate schedule at each band midpoint and round to whole dollars.
+  table-bin: { status: available, value: 100, unit: USD/year, evidence: *table-evidence }
+  zero-tax-below: { status: available, value: 100, unit: USD/year, evidence: *table-evidence }
+vt-schedule-head-of-household: *resident-table
+vt-schedule-married-filing-jointly: *resident-table
+vt-schedule-married-filing-separately: *resident-table

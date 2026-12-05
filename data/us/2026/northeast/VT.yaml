@@ -101,7 +101,7 @@ incomeTax:
     status: available
     programs:
       - id: vt-schedule-single
-        program: vt-schedule-single
+        program: vt-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -113,8 +113,7 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-            schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table cutoff is
-            also a fallback.
+            schedule verified. Preserve published rounded tax-at-floor amounts.
         filingStatuses:
           - single
         params:
@@ -131,8 +130,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 0
@@ -144,8 +142,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 3.35
@@ -157,8 +154,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -171,8 +167,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 1700
@@ -184,8 +179,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 6.6
@@ -197,8 +191,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -211,8 +204,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 6459
@@ -224,8 +216,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 7.6
@@ -237,8 +228,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -251,8 +241,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 16601
@@ -264,8 +253,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 8.75
@@ -277,8 +265,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
           top-wage-rate:
             status: available
             value: 8.75
@@ -295,28 +282,24 @@ incomeTax:
             unit: USD/year
             evidence:
               sources:
-                - p4-ne-vt-income-2025
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
-                ordinary credits.
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
           minimum-rate:
             status: available
             value: 3
             unit: percent
             evidence:
               sources:
-                - p4-ne-vt-income-2025
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
-                ordinary credits.
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
           minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
             minimum tax if federal AGI strictly above threshold.
       - id: vt-schedule-head-of-household
-        program: vt-schedule-head-of-household
+        program: vt-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -328,8 +311,7 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-            schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table cutoff is
-            also a fallback.
+            schedule verified. Preserve published rounded tax-at-floor amounts.
         filingStatuses:
           - head-of-household
         params:
@@ -346,8 +328,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 0
@@ -359,8 +340,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 3.35
@@ -372,8 +352,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -386,8 +365,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 2278
@@ -399,8 +377,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 6.6
@@ -412,8 +389,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -426,8 +402,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 9373
@@ -439,8 +414,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 7.6
@@ -452,8 +426,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -466,8 +439,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 17630
@@ -479,8 +451,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 8.75
@@ -492,8 +463,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
           top-wage-rate:
             status: available
             value: 8.75
@@ -510,28 +480,24 @@ incomeTax:
             unit: USD/year
             evidence:
               sources:
-                - p4-ne-vt-income-2025
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
-                ordinary credits.
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
           minimum-rate:
             status: available
             value: 3
             unit: percent
             evidence:
               sources:
-                - p4-ne-vt-income-2025
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
-                ordinary credits.
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
           minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
             minimum tax if federal AGI strictly above threshold.
       - id: vt-schedule-married-filing-jointly
-        program: vt-schedule-married-filing-jointly
+        program: vt-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -543,8 +509,7 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-            schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table cutoff is
-            also a fallback.
+            schedule verified. Preserve published rounded tax-at-floor amounts.
         filingStatuses:
           - married-filing-jointly
         params:
@@ -561,8 +526,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 0
@@ -574,8 +538,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 3.35
@@ -587,8 +550,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -601,8 +563,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 2837
@@ -614,8 +575,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 6.6
@@ -627,8 +587,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -641,8 +600,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 10761
@@ -654,8 +612,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 7.6
@@ -667,8 +624,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -681,8 +637,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 18916
@@ -694,8 +649,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 8.75
@@ -707,8 +661,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
           top-wage-rate:
             status: available
             value: 8.75
@@ -725,28 +678,24 @@ incomeTax:
             unit: USD/year
             evidence:
               sources:
-                - p4-ne-vt-income-2025
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
-                ordinary credits.
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
           minimum-rate:
             status: available
             value: 3
             unit: percent
             evidence:
               sources:
-                - p4-ne-vt-income-2025
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
-                ordinary credits.
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
           minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
             minimum tax if federal AGI strictly above threshold.
       - id: vt-schedule-married-filing-separately
-        program: vt-schedule-married-filing-separately
+        program: vt-resident-schedule-v1
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -758,8 +707,7 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-            schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table cutoff is
-            also a fallback.
+            schedule verified. Preserve published rounded tax-at-floor amounts.
         filingStatuses:
           - married-filing-separately
         params:
@@ -776,8 +724,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 0
@@ -789,8 +736,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 3.35
@@ -802,8 +748,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -816,8 +761,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 1419
@@ -829,8 +773,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 6.6
@@ -842,8 +785,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -856,8 +798,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 5380
@@ -869,8 +810,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 7.6
@@ -882,8 +822,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
             - fields:
                 from:
                   status: available
@@ -896,8 +835,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 tax-at-floor:
                   status: available
                   value: 9458
@@ -909,8 +847,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
                 rate:
                   status: available
                   value: 8.75
@@ -922,8 +859,7 @@ incomeTax:
                     basis: derived
                     estimated: true
                     derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
-                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
-                      cutoff is also a fallback.
+                      schedule verified. Preserve published rounded tax-at-floor amounts.
           top-wage-rate:
             status: available
             value: 8.75
@@ -940,24 +876,20 @@ incomeTax:
             unit: USD/year
             evidence:
               sources:
-                - p4-ne-vt-income-2025
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
-                ordinary credits.
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
           minimum-rate:
             status: available
             value: 3
             unit: percent
             evidence:
               sources:
-                - p4-ne-vt-income-2025
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
-                ordinary credits.
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
           minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
             minimum tax if federal AGI strictly above threshold.
   credits:
@@ -1082,12 +1014,10 @@ incomeTax:
           through: 2026-12-31
         evidence:
           sources:
-            - p4-ne-vt-income-2025
-          vintage: "2025"
-          basis: carry-forward
-          estimated: true
-          derivation: Carry final2025 general charitable credit to2026; qualified charitable gifts independently of
-            federal itemization.
+            - p4-ne-vt-income-law
+          vintage: current statute
+          basis: published
+          estimated: false
         filingStatuses:
           - single
           - head-of-household
@@ -1100,24 +1030,20 @@ incomeTax:
             unit: percent
             evidence:
               sources:
-                - p4-ne-vt-income-2025
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 general charitable credit to2026; qualified charitable gifts independently of
-                federal itemization.
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
           eligible-gift-cap:
             status: available
             value: 20000
             unit: USD/year
             evidence:
               sources:
-                - p4-ne-vt-income-2025
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 general charitable credit to2026; qualified charitable gifts independently of
-                federal itemization.
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
           credit-cap:
             status: available
             value: 1000
@@ -1125,11 +1051,11 @@ incomeTax:
             evidence:
               sources:
                 - p4-ne-vt-income-2025
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry final2025 general charitable credit to2026; qualified charitable gifts independently of
-                federal itemization.
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
+              derivation: The cap on IN-111 line 13 is the 5% rate times the $20,000 gift ceiling in § 5822(d)(3).
           refundable: false
           eligible: Qualified charitable gifts as if federally itemized; applies after minimum-tax comparison.
       - id: vt-dependent-care
@@ -1447,9 +1373,8 @@ housingCredits:
         vintage: current statute; 2026
         basis: derived
         estimated: true
-        derivation: Attribute claim-year2027 relief to tax-year2026 household income; prior housing facts use
-          same-year household proxy. County/town and bill components unresolved, so conservative default award
-          zero. One-time renter expansion is enacted.
+        derivation: Attribute 2027 relief to 2026 household income and use same-year household facts as the proxy.
+          A potentially eligible owner with a positive gross bill and missing town or bill details has an incomplete result.
       filingStatuses:
         - single
         - head-of-household
@@ -1468,9 +1393,8 @@ housingCredits:
             vintage: current statute; 2026
             basis: derived
             estimated: true
-            derivation: Attribute claim-year2027 relief to tax-year2026 household income; prior housing facts use
-              same-year household proxy. County/town and bill components unresolved, so conservative default
-              award zero. One-time renter expansion is enacted.
+            derivation: Attribute 2027 relief to 2026 household income and use same-year household facts as the proxy.
+              A potentially eligible owner with a positive gross bill and missing town or bill details has an incomplete result.
         income-limit:
           status: available
           value: 109100
@@ -1487,8 +1411,8 @@ housingCredits:
           unit: USD/year
           evidence:
             sources:
-              - p4-ne-vt-housing-law
-            vintage: current statute
+              - p4-ne-vt-property
+            vintage: current publication
             basis: published
             estimated: false
         municipal-credit-cap:
@@ -1497,8 +1421,8 @@ housingCredits:
           unit: USD/year
           evidence:
             sources:
-              - p4-ne-vt-housing-law
-            vintage: current statute
+              - p4-ne-vt-property
+            vintage: current publication
             basis: published
             estimated: false
         higher-income-value-limit:
@@ -1678,23 +1602,8 @@ housingCredits:
         required-town-data:
           status: missing
           unit: fraction
-          reason: Education and municipal bill split, common level of appraisal and town spending adjustment missing;
-            ACS aggregate rate cannot supply these.
-        default-award:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence:
-            sources:
-              - p4-ne-vt-housing-law
-              - p4-ne-vt-legislation-pdf-2026
-              - p4-ne-vt-symposium-2026
-            vintage: current statute; 2026
-            basis: derived
-            estimated: true
-            derivation: Attribute claim-year2027 relief to tax-year2026 household income; prior housing facts use
-              same-year household proxy. County/town and bill components unresolved, so conservative default
-              award zero. One-time renter expansion is enacted.
+          reason: An eligible gross-bill calculation requires the education and municipal bill split, equalized
+            housesite value and town spending adjustment. The ACS aggregate rate cannot supply them.
     - id: vt-renter-credit
       program: vt-renter-credit
       stage: housing-credit
