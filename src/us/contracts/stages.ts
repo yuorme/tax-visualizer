@@ -47,6 +47,7 @@ export interface SharedHouseholdQuantities {
 export interface JurisdictionInputs {
   vtHomestead?: NonNullable<UsScenario["homeOverrides"]>["vtHomestead"];
   vtAnnualUnitNetRent?: number;
+  marylandLocality?: NonNullable<UsScenario["homeOverrides"]>["marylandLocality"];
   miFarmland?: NonNullable<UsScenario["homeOverrides"]>["miFarmland"];
   miHomesteadTaxableValueExcludingFarmland?: number;
   miHomeHeating?: NonNullable<UsScenario["homeOverrides"]>["miHomeHeating"];
@@ -164,6 +165,8 @@ export interface StateIncomeTax {
   taxBeforeCredits: number;
   nonrefundableCredits: readonly AppliedCredit[];
   refundableCredits: readonly AppliedCredit[];
+  /** Separately funded local payment, excluded from state liability and deductible local tax. */
+  localSupplement?: AppliedCredit;
   netIncomeTax: number; // signed annual USD, with credits already reconciled
   returnLines: Readonly<Record<string, number>>;
 }

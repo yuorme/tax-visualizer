@@ -256,6 +256,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     }),
     ...(overrides?.miHomeHeating && { miHomeHeating: overrides.miHomeHeating }),
     ...(overrides?.ctVehiclePropertyTaxPaid && { ctVehiclePropertyTaxPaid: overrides.ctVehiclePropertyTaxPaid }),
+    ...(overrides?.marylandLocality && { marylandLocality: overrides.marylandLocality }),
     ...(overrides?.nhHomesteadRelief && { nhHomesteadRelief: overrides.nhHomesteadRelief }),
     ...(overrides?.vtHomestead && { vtHomestead: overrides.vtHomestead }),
     ...(overrides?.vtAnnualUnitNetRent !== undefined && {

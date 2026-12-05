@@ -157,6 +157,24 @@ incomeTax:
                       value: 0
                       unit: USD/year
                       evidence: *a2
+          minimum-dependent-age-for-extra-exemption:
+            status: available
+            value: 65
+            unit: years
+            evidence: { sources: [p606-md-dependent-exemption], vintage: "2026", basis: published, estimated: false }
+          filing-threshold:
+            fields:
+              single: { status: available, value: 16100, unit: USD/year, evidence: &filing {
+                sources: [p606-md-filing-requirement, p606-md-no-liability, p612-md-filing, p4-sc-irs-filing-chart-a,
+                  p4-fed-irs-inflation], vintage: "2026", basis: published, estimated: false } }
+              head-of-household: { status: available, value: 24150, unit: USD/year, evidence: *filing }
+              married-filing-jointly: { status: available, value: 32200, unit: USD/year, evidence: *filing }
+          aged-filing-threshold-increment:
+            fields:
+              single: { status: available, value: 2050, unit: USD/year, evidence: *filing }
+              head-of-household: { status: available, value: 2050, unit: USD/year, evidence: *filing }
+              married-filing-jointly: { status: available, value: 1650, unit: USD/year, evidence: *filing }
+          filing-threshold-age: { status: available, value: 65, unit: years, evidence: *filing }
           two-income-subtraction-cap:
             status: available
             value: 1200
