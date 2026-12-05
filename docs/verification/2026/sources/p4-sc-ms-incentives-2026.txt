@@ -1,0 +1,581 @@
+Title: Mississippi Tax Commission
+URL: https://www.dor.ms.gov/sites/default/files/resources/Incentives%20and%20Credits/2026%20Incentive%20Booklet%20v1.2.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: c66695cfb777a8885a70e80db433839193fb204ca598e6036e7ba0ba4f4fcc52
+Publication date modified: 2026-03-10
+PDF pages: 68-82 of 190
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 68 of 190 ---
+
+MS Tax Incentives January 2026
+Page 68 of 190
+An income tax credit is available for voluntary cash contributions to a “qualifying charitable organization” (QCO) or a
+“qualifying foster care charitable organization” (QFCCO). The tax credit may be carried forward for five (5) years. The
+aggregate amount of the credits that may be awarded shall not exceed one million dollars ($1,000,000). The credit allowed
+by this section is in lieu of a deduction pursuant to Section 170 of the Internal Revenue Code and taken for state tax
+purposes.
+A.21. Qualifying Charitable Organizations Tax Credit
+Qualifying Foster Care Charitable Organizations Tax Credit
+An income tax credit is available for voluntary cash contributions from individuals made to a QCO. The amount of the credit
+is limited to the lesser of twelve hundred dollars ($1,200) or the amount of the contribution in any taxable year for a single
+individual or a head of household, and the lesser of twenty-four hundred dollars ($2,400) or the amount of the contribution
+in any taxable year for a married couple filing a joint return. A credit will also be allowed against ad valorem taxes and will
+be limited to an amount not to exceed fifty percent (50%) of the total ad valorem tax liability. Any credit claimed but not
+used may be carried forward for five (5) years.
+A separate credit is available for voluntary cash contributions during the taxable year made to a QFCCO. The amount of
+the credit is limited to the lesser of fifteen hundred dollars ($1,500) or the amount of the contribution in any taxable year
+for a single individual or a head of household, and the lesser of three thousand dollars ($3,000) or the amount of the
+contribution in any taxable year for a married couple filing a joint return. A credit will also be allowed against ad valorem
+taxes and will be limited to an amount not to exceed fifty percent (50%) of the total ad valorem tax liability. Any credit
+claimed but not used may be carried forward for five (5) years.
+A husband and wife who file separate returns for a taxable year in which they could have filed a joint return may each claim
+only one-half (1/2) of the tax credit that would have been allowed for a joint return.
+Contributions cannot be used for other state charitable contribution credits and cannot be used as a deduction for state
+income tax purposes.
+QUALIFYING CHARITABLE ORGANIZATIONS
+A QCO means a charitable organization that is exempt from federal income taxation under Section 501(c)(3) of the Internal
+Revenue Code or is a designated community action agency that receives community services block grant program monies
+pursuant to 42 USC 9901. The organization must spend at least fifty percent (50%) of its budget on services to residents
+of this state who receive temporary assistance for needy families benefits, low-income residents of this state and their
+households, or to children who have a chronic illness or physical, intellectual, developmental, or emotional disability who
+are residents of this state. “Low-income residents” are persons whose household income is less than one hundred fifty
+percent (150%) of the federal poverty level. “Services” means (1) cash assistance, medical care, child care, food, clothing,
+shelter, and job-placement services or any other assistance that is reasonably necessary to meet immediate basic needs
+and that is provided and used in this state; (2) job-training or education services or funding for parents, foster parents or
+guardians; or (3) job-training or education services or funding provided as part of a foster care independent living program.
+Taxpayers choosing to make donations through an umbrella charitable organization that collects donations on behalf of
+member charities must designate that the donation be directed to a member charitable organization that would qualify
+under this section on a stand-alone basis. A QCO does not include any entity that provides, pays for, or provides coverage
+of abortions or that financially supports any other entity that provides, pays for, or provides coverage of abortions.
+HOW TO QUALIFY AS A QCO
+To qualify as a QCO, the organization must submit a letter ruling request including the following:
+1. Contact information including phone number, email address, mailing address, and physical address if different
+from mailing address.
+2. A statement that the organization meets all criteria to be considered a QCO signed by an officer of the organization
+under penalties of perjury.
+
+--- PDF page 69 of 190 ---
+
+MS Tax Incentives January 2026
+Page 69 of 190
+3. A copy of the exemption letter from the IRS verifying the organization qualifies under Section 501(c)(3) of the
+Internal Revenue Code or verification that the organization is a designated community action agency under 42
+USC 9901.
+4. An operating budget for the prior year.
+5. A list of services provided by the organization.
+6. A detailed schedule of total expenses for the prior year with a breakout of amounts expended on services to
+residents of this state who:
+a. Receive temporary assistance for needy families benefits,
+b. Are low-income residents of this state, and/or
+c. Are children who have a chronic illness or physical, intellectual, developmental, or emotional disability.
+7. The total number of individuals who received services from the organization in the prior year.
+8. The total number of Mississippi residents who received services in the prior year and meet the criteria in number
+6 above.
+9. Copy of prior year’s federal income tax return and financial statements.
+10. A statement that the organization plans to continue spending at least fifty percent (50%) of its budget on services
+to individuals who meet the criteria in number 6 above.
+11. Charitable organizations that do not spend at least fifty percent (50%) of their overall budget in Mississippi may
+still qualify if they meet all other requirements for a QCO. These organizations must submit a statement that they
+spend at least fifty percent (50%) of their Mississippi budget on services to qualified individuals in Mississippi and
+that one hundred percent (100%) of the voluntary cash contributions they receive from Mississippi taxpayers will
+be spent on services to qualified individuals in Mississippi.
+12. A statement that the organization does not provide, pay for, or provide coverage of abortions and does not
+financially support any other entity that provides, pays for, or provides coverage of abortions.
+QUALIFYING FOSTER CARE CHARITABLE ORGANIZATION
+A QFCCO means a qualifying charitable organization that each year provides services to at least one hundred (100)
+qualified individuals in this state and spends at least fifty percent (50%) of its budget on services to qualified individuals in
+this state. A “qualified individual” means a child in a foster care placement program established by the Department of Child
+Protection Services, a child placed under the Safe Families for Children model, or a child at significant risk of entering a foster
+care placement program established by the Department of Child Protection Services.
+A charitable organization that meets all other requirements but does not spend at least fifty percent (50%) of its overall
+budget in Mississippi may still be a QFCCO. The charitable organization may still qualify if it spends at least fifty percent
+(50%) of its Mississippi budget on services to qualified individuals in Mississippi and it certifies to the MDOR that one
+hundred percent (100%) of the voluntary cash contributions from the taxpayer will be spent on services to qualified
+individuals in Mississippi.
+HOW TO QUALIFY AS A QFCCO
+To be considered as a QFCCO, the organization must submit a letter ruling request including the following:
+1. Contact information including phone number, email address, mailing address, and physical address if different from
+mailing address.
+2. A statement that the organization meets all criteria to be considered a QFCCO signed by an officer of the organization
+under penalties of perjury.
+3. A copy of the exemption letter from the IRS verifying the organization qualifies under Section 501(c)(3) of the Internal
+Revenue Code or verification that the organization is a designated community action agency under 42 USC 9901.
+4. An operating budget for the prior year.
+5. A list of services provided by the organization.
+6. A detailed schedule of total expenses for the prior year with a breakout of amounts expended on services to qualified
+individuals in Mississippi who:
+a. Are children in a foster care placement program established by the Department of Child Protection Services,
+b. Are children placed under the Safe Families for Children model, and/or
+c. Are children at significant risk of entering a foster care placement program established by the Department of
+Child Protection Services.
+7. The total number of individuals who received services from the organization in the prior year.
+
+--- PDF page 70 of 190 ---
+
+MS Tax Incentives January 2026
+Page 70 of 190
+8. The total number of qualified individuals who received services in the prior year and meet the criteria in number 6
+above.
+9. Copy of prior year’s federal income tax return and financial statements.
+10. Copy of prior year’s financial statements.
+11. A statement that the organization plans to continue spending at least fifty percent (50%) of its budget on services to
+individuals who meet the criteria in number 6 above.
+12. Charitable organizations that do not spend at least fifty percent (50%) of their overall budget in Mississippi may still
+qualify if they meet all other requirements for a QFCCO. These organizations must submit a statement that they
+spend at least fifty percent (50%) of their Mississippi budget on services to qualified individuals in Mississippi and
+that one hundred percent (100%) of the voluntary cash contributions they receive from Mississippi taxpayers will be
+spent on services to qualified individuals in Mississippi.
+13. A statement that each operating year it provides services to at least one hundred (100) qualified individuals in this
+state.
+14. A statement that the organization does not provide, pay for, or provide coverage of abortions and does not financially
+support any other entity that provides, pays for, or provides coverage of abortions.
+A letter acknowledging the approval or denial of the organization as a QCO or a QFCCO will be issued. Please see our
+webpage concerning letter rulings for more information at: https://www.dor.ms.gov/office-of-tax-policy.
+The MDOR maintains a webpage that lists all the approved QCOs and QFCCOs located at:
+https://www.dor.ms.gov/credits/QCO-QFCCO.
+The organization must notify the MDOR of any changes that may affect any of the qualifications above.
+HOW TO APPLY FOR THE CREDIT
+A taxpayer can apply to be pre-approved for an allocation of credits with the MDOR using the “Apply for a Charitable
+Contribution Credit” link located at https://tap.dor.ms.gov/_/. Once the application has been submitted, a confirmation
+number along with a summary of the application will be generated and emailed to the e-mail address provided. The
+donation deadline and details for providing proof of the donation are included in a letter sent to the donor within thirty (30)
+days of the application date. A donor must make their donation within sixty (60) days of the MDOR’s letter earmarking the
+requested allocation or by December 31st of the current year, whichever occurs first.
+A donor may upload proof of their donation using the “Upload Requested Documentation” link available on the TAP home
+page (https://tap.dor.ms.gov) under the Upload Documents section. A login is not required to upload the proof of
+donation. However, the Letter ID included on the Proof Requested letter sent by the MDOR is required to upload the proof
+of donation. Usually, within thirty (30) days of the MDOR receiving the donor’s proof of donation, the MDOR will mail the
+donor a letter confirming receipt of the proof of donation and credit status.
+All contributions must be received by the charitable organization during the calendar year to be claimed on the return.
+HOW TO CLAIM THE CREDIT
+When filing the state income tax return claiming the credit, the individual should attach the Mississippi Tax Credit Summary
+Schedule showing all credits taken and any credit carryforward and indicate the name of the qualified organization. The
+QCO tax code is 34 and the QFCCO tax code is 35.
+Pass-through entities awarded credits must provide the MDOR with a schedule of amounts allocated to its members by
+the end of the taxable year.
+Documentation must be maintained by the taxpayer and provided upon request.
+The Qualifying Charitable Organizations Tax Credit and the Qualifying Foster Care Charitable Organizations Tax Credit are authorized
+under Miss. Code Ann. Section 27-7-22.39.
+Revised June 1, 2025
+
+--- PDF page 71 of 190 ---
+
+MS Tax Incentives January 2026
+Page 71 of 190
+A tax credit is available for voluntary cash contributions to an eligible charitable organization (“ECO”). ECOs include
+educational services charitable organizations (“ESCO”). The amount of the credit is limited to fifty percent (50%) of the
+taxpayer’s total income tax liability, fifty percent (50%) of the taxpayer’s total insurance premium tax liability, fifty percent
+(50%) of the taxpayer’s total insurance premium retaliatory tax liability, and, in the case of taxpayers not operating as a
+corporation, fifty percent (50%) of the total real property ad valorem tax liability. The aggregate amount of the credits that
+may be awarded shall not exceed eighteen million dollars ($18,000,000). Nine million dollars ($9,000,000) is provided for
+both ECOs and ESCOs. The tax credit may be carried forward for five (5) years.
+A.22. Eligible Charitable Business Contribution Tax Credit
+The tax credit is only available to a taxpayer who is a business enterprise engaged in commercial, industrial, or professional
+activities and operating as a corporation, limited liability company, partnership, or sole proprietorship.
+Taxpayers may utilize the credit against income tax, insurance premium tax, and insurance premium retaliatory tax.
+Taxpayers, not operating as a corporation, may also utilize the credit against ad valorem taxes on real property.
+Contributions cannot be used for other state charitable contribution credits and cannot be used as a deduction for state
+income tax purposes.
+HOW TO QUALIFY AS AN ELIGIBLE CHARITABLE ORGANIZATION
+To qualify as an ECO, the organization must submit a letter ruling request to the MDOR including the following:
+1. Contact information including phone number, email address, mailing address, and physical address if different from
+mailing address.
+2. A copy of the exemption letter from the IRS verifying the organization qualifies under Section 501(c)(3) of the Internal
+Revenue Code.
+3. A statement, signed by an officer of the organization under penalties of perjury, that the organization meets all
+criteria to be considered an ECO.
+4. A statement that the organization does not provide, pay for, or provide coverage of abortions and does not financially
+support any other entity that provides, pays for, or provides coverage of abortions.
+5. A statement that the funds generated from the tax credit shall be used for educational resources, staff, and
+expenditures and/or other purposes described in Miss. Code Ann. Section 27-7-22.41.
+6. Documentation that the organization is:
+(i) Licensed by or under contract or agreement with the Department of Child Protection Services and provides
+services for the following:
+a. The prevention and diversion of children from custody with the Department of Child Protection Services:
+b. The safety, care, and well-being of children in custody with the Department of Child Protection Services; or
+c. The express purpose of creating permanency for children through adoption.
+OR
+(ii) An educational services organization that provides services to:
+a. Children in a foster care placement program established by the Department of Child Protection Services,
+children placed under the Safe Families for Children model, or children at significant risk of entering a foster
+care placement program established by the Department of Child Protections Services;
+b. Children who have a chronic illness or physical, intellectual, developmental, or emotional disability; or
+c. Children eligible for free or reduced-price meals programs under Miss. Code Ann. Section 37-11-7 or selected
+for participation in the Promise Neighborhoods Program sponsored by the U.S. Department of Education.
+HOW TO QUALIFY AS AN EDUCATIONAL SERVICES CHARITABLE ORGANIZATION
+Educating children must be the primary goal of an ESCO.
+An ESCO provides instruction, tutoring or training delivered by teachers or instructors that explain, tell, demonstrate,
+supervise, and direct to help students learn. They may provide opportunities for academic enrichment activities during non-
+school hours or periods when school is not in session, such as before and after school or during summer recess. Services
+
+--- PDF page 72 of 190 ---
+
+MS Tax Incentives January 2026
+Page 72 of 190
+can be provided through diverse means including internet or other electronic and distance learning methods as well as
+sign language.
+Providing scholarships, day-care, therapy, or treatment does not qualify as educational services.
+To qualify as an ESCO please submit the following:
+1. The information requested in numbers 1 through 5 under “How to Qualify as an Eligible Charitable Organization.”
+2. The number of students served in Mississippi in each category in 6(ii) a-c, above.
+3. The total number of students served in Mississippi.
+4. A list of services provided by the organization.
+5. Documentation that the organization is accredited by a regional accrediting organization (RAO). A RAO is an
+independent nongovernmental organization that offers institution wide academic accreditation to schools and/or
+charitable organizations offering education in Mississippi, ensuring that they meet acceptable levels of quality. The
+organization must offer accreditation as an ongoing process, the initial earning of accreditation cannot guarantee
+indefinite accredited status. An accrediting organization that is not limited to a specific region or regions may qualify
+as a RAO if it has different educational requirements for different regions including Mississippi. Examples include but
+are not limited to the Mid-South Association of Independent Schools or the Southern Association of Colleges and
+Schools.
+A letter acknowledging the approval or denial of the organization as an ECO will be issued. Please see our webpage
+concerning letter rulings for more information at https://www.dor.ms.gov/office-of-tax-policy.
+The MDOR maintains a webpage that lists all approved ECOs at: https://www.dor.ms.gov/credits/ECO-ESCO.
+The organization must notify the MDOR of any changes that may affect any of the qualifications above.
+HOW TO APPLY FOR THE CREDIT
+A taxpayer can apply to be pre-approved for an allocation of credits with the MDOR using the “Apply for a Charitable
+Contribution Credit’ link located at https://tap.dor.ms.gov/_/. Once the application has been submitted, a confirmation
+number along with a summary of the application will be generated and emailed to the e-mail address provided. The
+donation deadline and details for providing proof of the donation are included in a letter sent to the donor within thirty (30)
+days of the application date. A donor must make their donation within sixty (60) days of the MDOR’s letter earmarking the
+requested allocation or by December 31st of the current year, whichever occurs first.
+A donor may upload proof of their donation using the “Upload Requested Documentation” link available on the TAP home
+page (https://tap.dor.ms.gov) under the Upload Documents section. A login is not required to upload the proof of donation.
+However, the Letter ID included on the Proof Requested letter sent by the MDOR is required to upload the proof of donation.
+Usually, within thirty (30) days of the MDOR receiving the donor’s proof of donation, the MDOR will mail the donor a letter
+confirming receipt of the proof of donation and credit status.
+All contributions must be received by the charitable organization during the calendar year to be claimed on the return.
+HOW TO CLAIM THE CREDIT
+When filing the state income tax return claiming the income tax credit, the taxpayer must attach the Mississippi Tax Credit
+Summary Schedule showing all credits taken, any credit carryforward, and the name of the qualified ECO. The Eligible
+Charitable Business Contribution Tax Credit code is 36.
+Credits claimed on the Insurance Premium Tax Return, or the Insurance Premium Retaliatory Tax Return are to be reported
+on the appropriate line.
+Pass-through entities awarded credits must provide the MDOR with a schedule of amounts allocated to its members by
+the end of the taxable year.
+Documentation must be maintained by the taxpayer and provided upon request.
+
+--- PDF page 73 of 190 ---
+
+MS Tax Incentives January 2026
+Page 73 of 190
+The Eligible Charitable Organizations Tax Credit is authorized under Miss. Code Ann. Section 27-7-22.41.
+Revised June 1, 2025
+
+--- PDF page 74 of 190 ---
+
+MS Tax Incentives January 2026
+Page 74 of 190
+A tax credit is available for voluntary cash contributions made to pregnancy resource charitable organizations (PRCO).
+The amount of the credit is limited to fifty percent (50%) of the taxpayer’s total income tax liability, fifty percent (50%) of
+the taxpayer’s total insurance premium tax liability, fifty percent (50%) of the taxpayer’s total insurance premium retaliatory
+tax liability, and fifty percent (50%) of the total real property ad valorem tax liability. The aggregate amount of tax credits
+that may be allocated by the MDOR during a calendar year shall not exceed ten million dollars ($10,000,000). The tax
+credit may be carried forward for five (5) years.
+A.23. Pregnancy Resource Charitable Organization Contribution Tax Credit
+The tax credit is only available to a taxpayer who is a business enterprise engaged in commercial, industrial, or professional
+activities and operating as a corporation, partnership, limited liability company, or sole proprietorship.
+Taxpayers may utilize the credit against income tax, insurance premium tax, insurance premium retaliatory tax, and ad
+valorem taxes on real property. Contributions cannot be used for other state charitable contribution credits and cannot be
+used as a deduction for state income tax purposes.
+A PRCO is an organization that is exempt from federal income taxation under Section 501(c)(3) of the Internal Revenue
+Code and is a pregnancy resource center or crisis center.
+To qualify as a PRCO, the organization must submit a letter ruling request to the MDOR including the following:
+1. Contact information including phone number, email address, mailing address, and physical address if different from
+mailing address.
+2. A copy of the exemption letter from the IRS verifying the organization qualifies under Section 501(c)(3) of the Internal
+Revenue Code.
+3. A statement that no more than twenty percent (20%) of the contributions received from the tax credit will be spent
+on administrative purposes.
+4. A certification that the organization has annually filed the publicly available IRS filings with the Secretary of State.
+5. A statement that the organization does not provide, pay for, or provide coverage of abortions and does not financially
+support any other entity that provides, pays for, or provides coverage for abortions.
+6. A statement, signed by an officer of the organization under penalties of perjury, that the organization meets all
+criteria to be considered an PRCO.
+A letter acknowledging the approval or denial of the organization as an PRCO will be issued. Please see our webpage
+concerning letter rulings for more information at https://www.dor.ms.gov/office-of-tax-policy.
+The MDOR maintains a webpage that lists all approved PRCOs at: https://www.dor.ms.gov/credits/PRCO.
+The organization must notify the MDOR of any changes that may affect any of the qualifications above.
+HOW TO APPLY FOR THE CREDIT
+A taxpayer can apply to be pre-approved for an allocation of credits with the MDOR using the “Apply for a Charitable
+Contribution Credit” link located at https://tap.dor.ms.gov/_/. Once the application has been submitted, a confirmation
+number along with a summary of the application will be generated and emailed to the e-mail address provided. The
+donation deadline and details for providing proof of the donation are included in a letter sent to the donor within thirty (30)
+days of the application date. A donor must make their donation within sixty (60) days of the MDOR’s letter earmarking the
+requested allocation or by December 31st of the current year, whichever occurs first.
+A donor may upload proof of their donation using the “Upload Requested Documentation” link available on the TAP home
+page (https://tap.dor.ms.gov) under the Upload Documents section. A login is not required to upload the proof of
+donation. However, the Letter ID included on the Proof Requested letter sent by the MDOR is required to upload the proof
+of donation. Usually, within thirty (30) days of the MDOR receiving the donor’s proof of donation, the MDOR will mail the
+donor a letter confirming receipt of the proof of donation and credit status.
+
+--- PDF page 75 of 190 ---
+
+MS Tax Incentives January 2026
+Page 75 of 190
+All contributions must be received by the charitable organization during the calendar year to be claimed on the return.
+HOW TO CLAIM THE CREDIT
+When filing the state income tax return claiming the income tax credit, the taxpayer must attach the Mississippi Tax Credit
+Summary Schedule showing all credits taken, any credit carryforward, and the name of the qualified PRCO. The Pregnancy
+Resource Charitable Organizations Tax Credit code is 39.
+Credits claimed on the Insurance Premium Tax Return, or the Insurance Premium Retaliatory Tax Return are to be reported
+on the appropriate line.
+Pass-through entities awarded credits must provide the MDOR with a schedule of amounts allocated to its members by
+the end of the taxable year.
+Documentation must be maintained by the taxpayer and provided upon request.
+The Pregnancy Resource Charitable Organization Tax Credit is authorized under Miss. Code Ann. Section 27-7-22.43.
+Revised June 1, 2025
+
+--- PDF page 76 of 190 ---
+
+MS Tax Incentives January 2026
+Page 76 of 190
+A tax credit is available for voluntary cash contributions made to eligible transitional housing organizations (ETHO). This
+credit is available to both individual and business taxpayers. The amount of the credit is limited to fifty percent (50%) of the
+taxpayer’s total income tax liability, fifty percent (50%) of the taxpayer’s total insurance premium tax liability, fifty percent
+(50%) of the taxpayer’s total insurance premium retaliatory tax liability, and fifty percent (50%) of the total real property ad
+valorem tax liability. The aggregate amount of tax credits that may be allocated by the MDOR during a calendar year shall
+not exceed one million dollars ($1,000,000) for individual taxpayers and ten million ($10,000,000) for business taxpayers.
+The tax credit may be carried forward for five (5) years.
+A.24. Eligible Transitional Housing Organization Contribution Tax Credit
+The tax credit is available to an individual taxpayer and a taxpayer who is a business enterprise engaged in commercial,
+industrial, or professional activities and operating as a corporation, partnership, limited liability company, or sole
+proprietorship.
+Taxpayers may utilize the credit against income tax, insurance premium tax, insurance premium retaliatory tax, and ad
+valorem taxes on real property. Contributions cannot be used for other state charitable contribution credits and cannot be
+used as a deduction for state income tax purposes.
+An ETHO is an organization that is exempt from federal income taxation under Section 501(c)(3) of the Internal Revenue
+Code that provides transitional housing for homeless persons aged twenty-five (25) and under, homeless families and/or
+homeless and/or referred unwed pregnant women.
+To qualify as an ETHO, the organization must submit a letter ruling request to the MDOR including the following:
+1. Contact information including phone number, email address, mailing address, and physical address if different from
+mailing address.
+2. A copy of the exemption letter from the IRS verifying the organization qualifies under Section 501(c)(3) of the Internal
+Revenue Code.
+3. Information about the facilities that demonstrate the applicant’s ability to provide housing for homeless persons aged
+twenty-five (25) and under, homeless families, and/or homeless and/or referred unwed pregnant women. This
+includes but is not limited to the address, proof of utilities paid for the residence(s), and a listing of appliances
+included in the residence(s).
+4. Sufficient materials to document that the applicant has and runs a program that offers structure, supervision, support,
+life skills, education and training for each individual and/or family to achieve and/or maintain independence.
+5. A statement that the organization does not charge a fee for services or benefits provided in whole or in part by its
+transitional housing program.
+6. A statement that the organization does not provide, pay for, or provide coverage of abortions and does not financially
+support any other entity that provides, pays for, or provides coverage of abortions.
+7. A statement, signed by an officer of the organization under penalties of perjury, that the organization meets all
+criteria to be considered an ETHO.
+A letter acknowledging the approval or denial of the organization as an ETHO will be issued. Please see our webpage
+concerning letter rulings for more information at https://www.dor.ms.gov/office-of-tax-policy.
+The MDOR maintains a webpage that lists all approved ETHOs at: https://www.dor.ms.gov/credits/ETHO
+The organization must notify the MDOR of any changes that may affect any of the qualifications above.
+HOW TO APPLY FOR THE CREDIT
+A taxpayer can apply to be pre-approved for an allocation of credits with the MDOR using the “Apply for a Charitable
+Contribution Credit” link located at https://tap.dor.ms.gov/_/. Once the application has been submitted, a confirmation
+number along with a summary of the application will be generated and emailed to the e-mail address provided. The
+donation deadline and details for providing proof of the donation are included in a letter sent to the donor within thirty (30)
+days of the application date. A donor must make their donation within sixty (60) days of the MDOR’s letter earmarking the
+
+--- PDF page 77 of 190 ---
+
+MS Tax Incentives January 2026
+Page 77 of 190
+requested allocation or by December 31st of the current year, whichever occurs first.
+A donor may upload proof of their donation using the “Upload Requested Documentation” link available on the TAP home
+page (https://tap.dor.ms.gov/_/) under the Upload Documents section. A login is not required to upload the proof of
+donation. However, the Letter ID included on the Proof Requested letter sent by the MDOR is required to upload the proof
+of donation. Usually, within thirty (30) days of the MDOR receiving the donor’s proof of donation, the MDOR will mail the
+donor a letter confirming receipt of the proof of donation and credit status.
+All contributions must be received by the charitable organization during the calendar year to be claimed on the return.
+HOW TO CLAIM THE CREDIT
+When filing the state income tax return claiming the income tax credit, the taxpayer must attach the Mississippi Tax Credit
+Summary Schedule showing all credits taken, any credit carryforward, and the name of the qualified ETHO. The Eligible
+Transitional Housing Organizations Tax Credit code is 42.
+Credits claimed on the Insurance Premium Tax Return, or the Insurance Premium Retaliatory Tax Return are to be reported
+on the appropriate line.
+Pass-through entities awarded credits must provide the MDOR with a schedule of amounts allocated to its members by
+the end of the taxable year.
+Documentation must be maintained by the taxpayer and provided upon request.
+The Eligible Transitional Housing Organization Tax Credit is authorized under Miss. Code Ann. Section 27-7-22.47.
+Revised June 1, 2025
+
+--- PDF page 78 of 190 ---
+
+MS Tax Incentives January 2026
+Page 78 of 190
+A tax credit is available for voluntary cash contributions made to eligible health care organizations (EHCO) on or after
+January 1, 2023. This credit is available to both individual and business taxpayers. The amount of the credit is limited to
+fifty percent (50%) of the taxpayer’s total income tax liability, fifty percent (50%) of the taxpayer’s total insurance premium
+tax liability, fifty percent (50%) of the taxpayer’s total insurance premium retaliatory tax liability, and fifty percent (50%) of
+the total real property ad valorem tax liability. The aggregate amount of tax credits that may be allocated by the MDOR
+during a calendar year shall not exceed one million dollars ($1,000,000) for individual taxpayers and three million dollars
+($3,000,000) for business taxpayers. The tax credit may be carried forward for five (5) years.
+A.25. Eligible Health Care Organization Contribution Tax Credit
+The tax credit is available to an individual taxpayer and a taxpayer who is a business enterprise engaged in commercial,
+industrial, or professional activities and operating as a corporation, partnership, limited liability company, or sole
+proprietorship.
+Taxpayers may utilize the credit against income tax, insurance premium tax, insurance premium retaliatory tax, and ad
+valorem taxes on real property. Contributions cannot be used for other state charitable contribution credits and cannot be
+used as a deduction for state income tax purposes.
+An EHCO is an organization that is exempt from federal income taxation under Section 501(c)(3) of the Internal Revenue
+Code and spends at least fifty percent (50%) of its budget on contracting with physician and/or nurse practitioners to
+provide health care services to low-income residents of Mississippi.
+To qualify as an EHCO, the organization must submit a letter ruling request to the MDOR including the following:
+1. Contact information including phone number, email address, mailing address, and physical address if different from
+mailing address.
+2. A copy of the exemption letter from the IRS verifying the organization qualifies under Section 501(c)(3) of the Internal
+Revenue Code.
+3. A copy of prior year’s federal income tax return and financial statements.
+4. A statement that the organization spends fifty percent (50%) of its budget on contracting or making other agreements
+with physicians and/or nurse practitioners to provide health care services to low-income residents of this state
+including those who are mothers and to their households.
+5. A statement that the organization does not provide, pay for, or provide coverage of abortions and does not financially
+support any other entity that provides, pays for, or provides coverage of abortions.
+6. A statement, signed by an officer of the organization under penalties of perjury, that the organization meets all
+criteria to be considered an EHCO.
+A letter acknowledging the approval or denial of the organization as an EHCO will be issued. Please see our webpage
+concerning letter rulings for more information at https://www.dor.ms.gov/office-of-tax-policy.
+The MDOR maintains a webpage that lists all approved EHCOs at: https://www.dor.ms.gov/credits/EHCO.
+The organization must notify the MDOR of any changes that may affect any of the qualifications above.
+HOW TO APPLY FOR THE CREDIT
+A taxpayer can apply to be pre-approved for an allocation of credits with the MDOR using the “Apply for a Charitable
+Contribution Credit” link located at https://tap.dor.ms.gov/_/. Once the application has been submitted, a confirmation
+number along with a summary of the application will be generated and emailed to the e-mail address provided. The
+donation deadline and details for providing proof of the donation are included in a letter sent to the donor within thirty (30)
+days of the application date. A donor must make their donation within sixty (60) days of the MDOR’s letter earmarking the
+requested allocation or by December 31st of the current year, whichever occurs first.
+A donor may upload proof of their donation using the “Upload Requested Documentation” link available on the TAP home
+page (https://tap.dor.ms.gov/_/) under the Upload Documents section. A login is not required to upload the proof of
+
+--- PDF page 79 of 190 ---
+
+MS Tax Incentives January 2026
+Page 79 of 190
+donation. However, the Letter ID included on the Proof Requested letter sent by the MDOR is required to upload the proof
+of donation. Usually, within thirty (30) days of the MDOR receiving the donor’s proof of donation, the MDOR will mail the
+donor a letter confirming receipt of the proof of donation and credit status.
+All contributions must be received by the charitable organization during the calendar year to be claimed on the return.
+HOW TO CLAIM THE CREDIT
+When filing the state income tax return claiming the income tax credit, the taxpayer must attach the Mississippi Tax Credit
+Summary Schedule showing all credits taken, any credit carryforward, and the name of the qualified EHCO. The Eligible
+Health Care Organizations Tax Credit code is 43.
+Credits claimed on the Insurance Premium Tax Return, or the Insurance Premium Retaliatory Tax Return are to be reported
+on the appropriate line.
+Pass-through entities awarded credits must provide the MDOR with a schedule of amounts allocated to its members by
+the end of the taxable year.
+Documentation must be maintained by the taxpayer and provided upon request.
+The Eligible Health Care Organization Tax Credit is authorized under Miss. Code Ann. Section 27-7-22.48.
+Revised June 1, 2025
+
+--- PDF page 80 of 190 ---
+
+MS Tax Incentives January 2026
+Page 80 of 190
+A tax credit is available for voluntary cash contributions to food bank charitable organizations (FBCO) on or after July 1,
+2023. The amount of the credit is limited to fifty percent (50%) of the taxpayer’s total income tax liability, fifty percent (50%)
+of the taxpayer’s total insurance premium tax liability, fifty percent (50%) of the taxpayer’s total insurance premium
+retaliatory tax liability, and fifty percent (50%) of the total real property ad valorem tax liability. The aggregate amount of
+tax credits that may be allocated by the MDOR during a calendar year shall not exceed one million dollars ($1,000,000).
+The tax credit may be carried forward for five (5) years.
+A.26. Food Bank Charitable Organization Contribution Tax Credit
+The tax credit is only available to a taxpayer who is a business enterprise engaged in commercial, industrial, or professional
+activities and operating as a corporation, partnership, limited liability company, or sole proprietorship.
+Taxpayers may utilize the credit against income tax, insurance premium tax, insurance premium retaliatory tax, and ad
+valorem taxes on real property. Contributions cannot be used for other state charitable contribution credits and cannot be
+used as a deduction for state income tax purposes.
+A FBCO is an organization that is exempt from federal income taxation under Section 501(c)(3) of the Internal Revenue
+Code and purchases, warehouses, and delivers food directly to food pantries or soup kitchens in more than five (5)
+Mississippi counties on a monthly basis.
+To qualify as an FBCO, the organization must submit a letter ruling request to the MDOR including the following:
+1. Contact information including phone number, email address, mailing address, and physical address if different from
+mailing address.
+2. A copy of the exemption letter from the IRS verifying the organization qualifies under Section 501(c)(3) of the Internal
+Revenue Code.
+3. A list, including address and delivery schedule, of all Mississippi food pantries and soup kitchens that the
+organization delivers food to monthly.
+4. A statement that the organization will use the contribution only for the purchasing of food and will deliver the food to
+pantries and soup kitchens in the state.
+5. A statement, signed by an officer of the organization under penalties of perjury, that the organization meets all
+criteria to be considered an FBCO.
+A letter acknowledging the approval or denial of the organization as an FBCO will be issued. Please see our webpage
+concerning letter rulings for more information at https://www.dor.ms.gov/office-of-tax-policy.
+The MDOR maintains a webpage that lists all approved FBCOs at: https://www.dor.ms.gov/credits/FBCO.
+The organization must notify the MDOR of any changes that may affect any of the qualifications above.
+HOW TO APPLY FOR THE CREDIT
+A taxpayer can apply to be pre-approved for allocation credits with the MDOR using the “Apply for a Charitable Contribution
+Credit” link located at https://tap.dor.ms.gov/_/. Once the application has been submitted, a confirmation number along
+with a summary of the application will be generated and emailed to the e-mail address provided. The donation deadline
+and details for providing proof of the donation are included in a letter sent to the donor within thirty (30) days of the
+application date. A donor must make their donation within sixty (60) days of the MDOR’s letter earmarking the requested
+allocation or by December 31st of the current year, whichever occurs first.
+A donor may upload proof of their donation using the “Upload Requested Documentation” link available on the TAP home
+page (https://tap.dor.ms.gov/_/) under the Upload Documents section. A login is not required to upload the proof of
+donation. However, the Letter ID included on the Proof Requested letter sent by the MDOR is required to upload the proof
+of donation. Usually, within thirty (30) days of the MDOR receiving the donor’s proof of donation, the MDOR will mail the
+donor a letter confirming receipt of the proof of donation and credit status.
+
+--- PDF page 81 of 190 ---
+
+MS Tax Incentives January 2026
+Page 81 of 190
+All contributions must be received by the charitable organization during the calendar year to be claimed on the return.
+HOW TO CLAIM THE CREDIT
+When filing the state income tax return claiming the income tax credit, the taxpayer must attach the Mississippi Tax Credit
+Summary Schedule showing all credits taken, any credit carryforward, and the name of the qualified FBCO. The Food
+Bank Charitable Organizations Tax Credit code is 45.
+Credits claimed on the Insurance Premium Tax Return, or the Insurance Premium Retaliatory Tax Return are to be reported
+on the appropriate line.
+Pass-through entities awarded credits must provide the MDOR with a schedule of amounts allocated to its members by
+the end of the taxable year.
+Documentation must be maintained by the taxpayer and provided upon request.
+The Food Bank Charitable Organization Tax Credit is authorized under Miss Code Ann. Section 27-7-22.46.
+Revised June 1, 2025
+
+--- PDF page 82 of 190 ---
+
+MS Tax Incentives January 2026
+Page 82 of 190
+A tax credit is available for an eligible taxpayer making qualified railroad reconstruction, replacement, or new rail
+infrastructure for any railroad that is classified by the United States Surface Transportation Board as a Class II or Class III
+railroad expenditures after January 1, 2022.
+A.27. Railroad Reconstruction, Replacement, and New Rail Infrastructure Tax
+Credit
+The credit for expenditures incurred for maintenance, reconstruction or replacement of railroad infrastructure shall be the
+lesser of fifty percent (50%) of qualified expenditures for the taxable year or the product of five thousand dollars ($5,000)
+multiplied by the number of miles of railroad track owned or leased within the State of Mississippi as of the close of the
+taxable year. The credit for expenditures incurred for new construction shall be fifty percent (50%) of qualified expenditures
+for the taxable year, capped at one million dollars ($1,000,000) per new rail-served customer project.
+The aggregate amount of tax credits that may be allocated by the department during a calendar year shall not exceed
+eight million dollars ($8,000,000). The tax credit may be carried forward for five (5) years.
+The tax credit shall not exceed the amount of tax imposed upon the taxpayer for the taxable year reduced by the sum of
+all other credits allowable to the taxpayer under this chapter, except credit for tax payments made by or on behalf of the
+taxpayer.
+HOW TO APPLY FOR THE CREDIT
+To apply an eligible taxpayer may submit a request, on company letterhead, that includes (1) the taxpayer’s contact
+information, (2) the taxpayer’s FEIN, and (3) the six (6) items identified below to mstaxpolicy@dor.ms.gov or Office of Tax
+Policy, P.O. Box 22828, Jackson, MS 39225. The Department will review the information submitted and issue a written
+response within thirty (30) days. If preapproval is obtained, the taxpayer should include a copy of the approval letter with
+its return.
+HOW TO CLAIM/TRANSFER THE CREDIT
+To claim the credit, the taxpayer must use the Railroad Infrastructure Tax Credit code, 40, on Form 83-401, when filing its
+return.
+Additionally, the taxpayer should provide:
+• a description of the reconstruction, replacement, or new construction project, including beginning and ending
+dates;
+• a detailed listing of the qualifying expenditures along with documentation substantiating payment of the expenses;
+• identification of the relevant railroad mileposts;
+• the total number of miles of railroad track owned or leased by the taxpayer in Mississippi as of January 1, 2022;
+• if leased, the name of the owner of the leased railroad track miles; and
+• proof of classification by the United States Surface Transportation Board as a Class II or Class III railroad.
+An eligible taxpayer may transfer, by written agreement, any unused tax credit to any taxpayer having a liability under
+Chapter 27 of the Mississippi Code at any time during the year in which the credit is earned and the five (5) years following
+the taxable year in which the qualified expenditures are made. The eligible taxpayer and the eligible transferee must jointly
+file a copy of Form 83-451 Transfer of Railroad Infrastructure Tax Credits and the written transfer agreement with the
+MDOR within thirty (30) days of the transfer.
+The written agreement must contain the:
+• name, address, and taxpayer identification number of the parties to the transfer;
+• taxable year the eligible taxpayer incurred the qualified railroad reconstruction or replacement expenditures or
+the qualified new rail infrastructure expenditures;
+• amount of credit being transferred; and
+• taxable year or years for which the credit may be claimed by the eligible transferee.
