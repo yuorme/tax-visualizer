@@ -1,3 +1,6 @@
+// Scope: rounding and tax-table methods that affect the payment into federal Schedule A.
+// State rate and taxable-base coverage belongs to the per-state reference and batch tests,
+// including the Arizona production household cases in p414-west/batch1.test.ts.
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { StateBaseInput } from "../../src/us/contracts/stages.ts";
@@ -198,6 +201,13 @@ test("MI city worksheets round before weighting and preserve the $75,000 federal
   near(lower.expectedPayment, 4201.0144878399005, "rounded Michigan state and city payment");
   assertReturn(lower, owner, 11207);
   assertReturn(upper, owner, 11218);
+});
+
+test("NY rounds the Yonkers resident surcharge before weighting and preserves the federal row edge", () => {
+  const owner = { wages: [80159], property: 2000 };
+  const [lower, upper] = straddle(jurisdiction("US-NY"), owner, edge);
+  assertReturn(upper, owner, upperTax);
+  assertReturn(lower, owner, lowerTax);
 });
 
 test("VT joint itemizer uses the worksheet above $75,000 of Vermont taxable income", () => {
