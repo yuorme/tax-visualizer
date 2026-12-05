@@ -8,8 +8,10 @@ md-eitc-reconciliation:
     evidence:
       sources: [p612-montgomery-budget, p612-montgomery-supplement]
       vintage: "FY2027"
-      basis: published
-      estimated: false
+      # The budget sets a fiscal-year match. The rate for tax-year 2026 returns is unconfirmed.
+      basis: carry-forward
+      estimated: true
+      derivation: Carry the approved FY27 match forward for tax-year 2026 returns.
   local-credit-rate-multiplier:
     status: available
     value: 10

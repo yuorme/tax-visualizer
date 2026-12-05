@@ -61,8 +61,9 @@ $50,001 or $75,001 taxable. The joint cases have one earner, and the heads claim
 Frederick's joint/head rate at $50,001 is 2.75%, giving $1,375. Anne Arundel's $75,025 table midpoint
 gives $75,000 × 2.7% + $25 × 2.94% = $2,025.735, filed as $2,026. [Rate chart][rates] · [Tables][tables]
 
-Montgomery County's FY27 budget matches 56% of the refundable Maryland EITC. The state administers the
-county payment. For the $15,000 parent the benefit is round($1,992 × 56%) = $1,116, previously omitted.
+Montgomery County's FY27 budget matches 56% of the refundable Maryland EITC. The model carries that fiscal-year
+rate forward as an estimate for tax-year 2026. The state administers the county payment. For the $15,000 parent
+the estimated benefit is round($1,992 × 56%) = $1,116, previously omitted.
 The state refund stays $3,492 and the Form 502 local liability and SALT payment are both zero. The county
 payment reduces the household's election score and yearly tax by $1,116. At $42,100 the household above
 has a nonrefundable EITC and zero refundable EITC, giving a zero county match.
@@ -113,6 +114,12 @@ $3,000 × 2% + $490 × 3% = $75. The other spouse is below the $11,950 filing th
 The $4,427 federal EITC at 20% gives $885.40 before allocation. Multiply by each spouse's share of $26,000
 in wages and round each result to get $480 and $405. The two returns refund $480 + $405 − $75 = $810
 with either spouse listed first. [Form 760 lines 9–12 and Schedule ADJ][va-760]
+
+On $12,782/$12,730 with one qualifying child and one adult dependent, each spouse can claim one dependent.
+Each then deducts $8,750 and two $930 exemptions. Taxable incomes of $2,172 and $2,120 at 2% give $43 and $42.
+Allocate the $4,427 × 20% EITC by each spouse's share of $25,512 in wages and round separately to $444 and $442.
+The refund is $444 + $442 − $43 − $42 = $801. Assigning both dependents to either spouse raises combined tax
+to $87 and refunds $799. [§58.1-324(C)(5)][va-separate] · [Form 760 and Schedule ADJ][va-760]
 
 [poverty-law]: ../sources/p612-md-poverty-credit.txt
 [county-budget]: ../sources/p612-montgomery-budget.txt

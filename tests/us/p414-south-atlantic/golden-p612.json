@@ -23,6 +23,14 @@
     "stateTax": -810
   },
   "virginiaAgeAdjustment": { "wages": [60000, 21000], "taxable": 42040, "adjustment": 207, "stateTax": 1953 },
+  "virginiaSharedDependents": {
+    "wages": [12782, 12730],
+    "dependentAges": [5, 20],
+    "exemptions": [1860, 1860],
+    "schedule": [43, 42],
+    "refundableEitc": [444, 442],
+    "stateTax": -801
+  },
   "marylandSeniorDependent": [
     { "wages": 150000, "exemptions": 9600 },
     { "wages": 150001, "exemptions": 4800 },

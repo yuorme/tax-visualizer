@@ -261,6 +261,32 @@ test("Virginia prices whole dependent allocations with either spouse earning mor
   }
 });
 
+test("Virginia maximizes the refund when each spouse claims one of two dependents", () => {
+  const row = golden.virginiaSharedDependents;
+  const result = complete(
+    household("US-VA", {
+      status: "married-filing-jointly",
+      wages: row.wages,
+      dependents: row.dependentAges.map(age => child(age)),
+    }),
+    data,
+  );
+  assert.equal(result.tax("state-income"), row.stateTax);
+  assert.equal(result.income.stateReturn.filing, "independent-returns");
+  assert.deepEqual(
+    result.income.stateReturn.bases.map(base => base.exemptions),
+    row.exemptions,
+  );
+  assert.deepEqual(
+    result.income.stateTaxes.map(unit => unit.taxBeforeCredits),
+    row.schedule,
+  );
+  assert.deepEqual(
+    result.income.stateTaxes.map(unit => unit.returnLines["credit:va-low-income-credit-election:refundable:applied"]),
+    row.refundableEitc,
+  );
+});
+
 test("Virginia spouse adjustment uses each spouse's own age deduction and age exemption", () => {
   const row = golden.virginiaAgeAdjustment;
   const input = household("US-VA", { wages: row.wages, status: "married-filing-jointly" });
