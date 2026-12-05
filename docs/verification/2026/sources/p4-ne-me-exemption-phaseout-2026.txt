@@ -1,0 +1,37 @@
+Title: 2026 Estimated Tax Worksheet, Line 6b
+URL: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_1040es_pers_exempt_phaseout_wksht.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 529058bbee8a3b30af7757508d60f992ab3cf40aa94a447227b4d5a80b4d517d
+Publication date modified: 2026-01-14
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+2026 Estimated Tax Worksheet, Line 6b
+Phaseout of Personal Exemption Deduction Amount Worksheet
+36 M.R.S. 5126-A(2)
+TAXPAYER NAME: _____________________________________ SSN: ____________________
+You must use this Worksheet to calculate the reduction of your personal exemption deduction amount if your estimated
+Maine adjusted gross income for 2026 is greater than $341,000 if single; $375,050 if head of household; $409,150 if
+married filing jointly or qualifying surviving spouse; or $204,575 if married filing separately.
+1. Enter your estimated 2026 Maine adjusted gross income (2026 Estimated Tax
+Worksheet, line 5) ................................................................................................................. 1. _______________
+2. Enter $341,000 if single; $375,050 if head of household; $409,150 if married filing jointly
+or qualifying surviving spouse; or $204,575 if married filing separately ............................... 2. _______________
+3. Subtract line 2 from line 1. If zero or less, do not complete this worksheet - your
+personal exemption amount is not subject to the phaseout.................................................. 3. _______________
+4. Enter $125,000 if single or head of household or married filing jointly or
+qualifying surviving spouse; or $62,500 if married filing separately...................................... 4. _______________
+5. Divide line 3 by line 4. If one or more, enter 1.0000 ............................................................. 5. __ . __ __ __ __
+6. Enter the 2026 personal exemption amount ($5,300 if single, head of household,
+or married filing separately; $10,600 if married filing jointly or qualifying surviving spouse).
+Note: Enter $0 if you (or if married filing jointly, both you and your spouse) can be
+claimed as a dependent on another person’s return. If married filing jointly and only
+one spouse may be claimed on another person’s return, enter $5,300................................ 6. _______________
+7. Multiply line 6 by line 5.......................................................................................................... 7. _______________
+8. Estimated 2026 Maine personal exemption amount.
+Subtract line 7 from line 6. Enter this amount on your 2026 Estimated Tax
+Worksheet, line 6b ............................................................................................................... 8. _______________
+Revised: December 2025

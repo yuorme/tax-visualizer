@@ -1,0 +1,238 @@
+Title: 2024 - ACFR
+URL: https://www.gc.nh.gov/lba/Budget/FiscalItems/2025-04-18_Agenda_Items/SONH_FY24_ACFR_SECURED.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: ed4fae3498f46be75c87e4f15ed5e619193d3c7c2290485dabd3401d7f223937
+Publication date modified: 2025-03-20
+PDF pages: 9-12 of 180
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 9 of 180 ---
+
+STATE OF NEW HAMPSHIRE
+ORGANIZATION CHART
+Senate
+House of Representatives
+Legislative Services
+Legislative Budget Assistant
+Governor
+and
+Council
+Supreme Court
+Superior Court
+Circuit Court
+STATE AGENCIES AND COMPONENT UNITS (*)
+GENERAL GOVERNMENT ADMINISTRATION OF JUSTICE
+AND PUBLIC PROTECTION RESOURCE PROTECTION
+AND DEVELOPMENT
+Administrative Services
+Boxing & Wrestling Commission
+Community Development Finance
+Authority*
+Developmental Disabilities Council
+Executive Council
+Executive Department
+Information Technology Department
+Legislative Branch
+Professional Licensure & Certification
+Retirement System*
+Revenue Administration
+State Department
+Tax & Land Appeals Board
+Treasury Department
+Agriculture, Markets & Food
+Department
+Banking Department
+Corrections Department
+Employment Security
+Energy Department
+Human Rights Commission
+Insurance Department
+Judicial Branch
+Judicial Council
+Military Affairs & Veteran Services
+NH Judicial Retirement Plan*
+Justice Department
+Labor Department
+Liquor Commission
+Public Employee Labor Relations Board
+Safety Department
+Business & Economic Affairs
+Environmental Services Department
+Fish and Game Department
+Natural & Cultural Resources
+Business Finance Authority*
+Pease Development Authority*
+TRANSPORTATION HEALTH AND
+SOCIAL SERVICES EDUCATION
+Transportation
+Turnpike System Health and Human Services
+Veterans’ Home Community College System of NH*
+Education Department
+Lottery Commission
+Police Standards & Training Council
+University System of New Hampshire*
+NEW HAMPSHIRE l 3
+
+--- PDF page 10 of 180 ---
+
+State of New Hampshire
+DEPARTMENT OF ADMINISTRATIVE SERVICES
+OFFICE OF THE COMMISSIONER
+25 Capitol Street
+Concord, New Hampshire 03301
+CHARLES M. ARLINGHAUS
+Commissioner
+(603) 271-3201
+March 20, 2025
+To: The Citizens of New Hampshire,
+Her Excellency the Governor
+and the Honorable Council
+In accordance with the Revised Statutes Annotated (RSA) 21-I:8,II (a), it is a pleasure to submit the Annual Comprehensive Financial Report
+(ACFR), covering the fiscal year ended June 30, 2024. This report has been prepared by the State of New Hampshire, Department of Administrative
+Services (DAS) and responsibility for both the accuracy of the data presented and completeness and fairness of the presentation, including all
+disclosures, rests with the State. The basic financial statements, considered by management to present fairly and consistently the State’s financial
+position and results of operations, have been prepared in accordance with U.S. generally accepted accounting principles (GAAP) applicable to state
+and local governments, as promulgated by the Governmental Accounting Standards Board (GASB).
+GASB Statement No. 34 requires that management provide a narrative introduction, overview and analysis to accompany the basic financial
+statements in the form of a Management’s Discussion and Analysis (MD&A). This letter of transmittal is intended to complement the MD&A and
+should be read in conjunction with it. The MD&A can be found immediately following the independent auditors’ report.
+The financial reporting entity includes all funds of the State as legally defined, as well as all of its component units. Component units are legally
+separate entities for which the State is financially accountable. Note 1 to the Basic Financial Statements provides a more complete description of the
+State’s reporting entity. The State provides a full range of services including: the construction and maintenance of highways and infrastructure,
+education, health and social services, public safety, the development of parks and recreation facilities, conservation of natural resources, and
+economic development.
+State Profile
+New Hampshire, known as the Granite State, is located in the New England census region and is bordered by the states of Maine, Massachusetts and
+Vermont and the Province of Quebec, Canada. The State is 9,304 square miles in area and has 18 miles of general coastline on the Atlantic Ocean
+and 131 miles of tidal shoreline. The State’s population was 1,377,529 according to the 2020 U.S. Census. New Hampshire holds the first in the
+nation Presidential Primary.
+The State Constitution provides for three branches of government which include the Executive Branch, the Legislative Branch and the Judicial
+Branch:
+• The executive officers of the Executive Branch consist of the Governor, the State Treasurer, the Secretary of State and the five-member
+Executive Council (the “Council”). The Governor, who holds office for a two-year term, is responsible for the faithful execution of all
+laws enacted by the Legislature and the management of the executive departments of the State. The State Treasurer and the Secretary of
+State are elected by joint ballot of the House and Senate for two-year terms. The Council is elected by the people biennially, one Councilor
+for each of the five Councilor districts in the State. The Council’s chief function is to provide advice and consent to the Governor in the
+executive function of government. The Governor and Council can negate each other in nominations of and appointments to executive
+positions in the judicial and executive branches. The executive branch is organized into a number of departments, each headed by a
+Commissioner.
+• The legislative power of the State is vested in the General Court (the “Legislature”) consisting of the 400-member House of
+Representatives and the 24-member Senate, both meeting annually. Members of the House are elected biennially from districts
+apportioned among cities and towns of the State on the basis of population. Senate members are elected biennially from single-member
+Senate districts. Money bills originate in the House, but the Senate may propose or concur in amendments. Every bill which passes both
+houses of the Legislature is presented to the Governor for approval or veto. If a bill is vetoed by the Governor, that veto may be overridden
+by a vote of two-thirds of the members of each house of the Legislature. If the Governor fails to act within five days (except Sundays) on a
+bill presented for approval, the bill automatically becomes law unless the Legislature is not then in session.
+• The judicial branch of the government consists of an Administrative Office of the Courts and Trial Court Center, Supreme Court, Superior
+Court with 11 sites, and a Circuit Court with three divisions, probate, district, and family, with 34 sites. All justices and judges are
+appointed by the Governor and Council and may serve until seventy years of age.
+
+--- PDF page 11 of 180 ---
+
+State and Local Taxation
+The State finances its operations through a combination of specialized taxes, user charges, and revenues received from the State liquor sales and
+distribution system. Two of the more significant taxes are business taxes (the business profits and business enterprise taxes) and a meals and rooms
+tax. The State does not levy any personal earned income tax or general sales tax but does currently impose a tax on interest and dividends, until it is
+phased out in future years. The State believes its tax structure has played an important role in the State’s economic growth. New Hampshire has
+generally been among the highest states in local real estate property tax collections because local property taxes have been the principal source of
+funding for primary and secondary education.
+New Hampshire’s Economic Conditions & Outlook
+New Hampshire’s unemployment rate was 2.2 percent at the end of the fiscal year, significantly less than the national average of 4.1 percent. The
+effects of the housing crisis continued to fuel employer concerns about their ability to grow their businesses if unable to attract the talent they need.
+New Hampshire continued to earn high rankings in national surveys, including #1 State for Overall Child Well-Being (Annie E. Casey Foundation);
+#1 Economic Opportunity (U.S. News &World Report); #1 Best State to Relocate (Kiplinger); #2 Best State (U.S. News &World Report), and #5
+Best State to Live in (WalletHub).
+Through the InvestNH housing initiative created in 2022, a total of 1,353 housing units were constructed, of which 845 are affordable units.
+The Office of Broadband Initiatives has contracted with internet service providers to provide broadband access to 48,000 unserved and underserved
+addresses in the state through funding provided by the American Rescue Plan Act’s Coronavirus Capital Projects Fund. To date, access has been
+provided to over 15,000 addresses, while work continues to secure Infrastructure Investment and Jobs Act broadband funding: $196 million through
+Broadband Equity, Access and Deployment (BEAD) grants and $4.9 million through Digital Equity grants.
+New Hampshire continues to experience industrial, office, and retail growth within the state as well as expansions from other regions including New
+England, New York, the Midwest, and Southeast. Facilities growth in the state included medical device manufacturing, electronics, logistics and
+food, which resulted in about $650 million in new capital investment, $200 million in new payroll, 19 companies, and 1,700 projected new jobs.
+The value of New Hampshire goods exports reached a record $7.6 billion in 2023, up from the record set in 2022, illustrating the global demand for
+products made in the Granite State. Aircraft, spacecraft, and associated parts returned to its position as the state’s top export, increasing 28 percent
+from 2022, to $1.7 billion. The state’s top five export partners were Germany, Canada, Mexico, Japan, and China.
+New Hampshire visitation and visitor spending remains consistent over the same time period as last year. The state saw approximately 9.8 million
+visitors that generated $4.9 billion in visitor spending.
+In FY24, New Hampshire's outdoor recreation economy experienced steady growth and is a $3.9 billion industry, including activities such as RVing,
+snow activities, hunting, boating, fishing, camping, cycling and others. The outdoor recreation industry employs over 31,000 people.
+New Hampshire vendors (excluding subcontractors) were awarded over $3 billion in government contracts. Of that amount, $502 million was
+awarded directly to small businesses.
+Fiscal Year 2024 Operations
+During the current fiscal year, state agencies have been continuing to administer projects approved utilizing funds from the American Rescue Plan
+Act (ARPA). ARPA allocated funding for a variety of programs within the State. The largest component of funding is the Coronavirus State and
+Local Fiscal Recovery Funding (SFRF). The State received a total of $994.6 million to be used to respond to the public health emergency, support
+essential workers, replace lost revenue for the provision of government services, and to invest in specified types of infrastructure specifically limited
+to water, sewer, or broadband infrastructure. The US Treasury requires that these funds be obligated by December 31, 2024, and expended by
+December 31, 2026. Through June 30, 2024, substantially all of the state fiscal recovery funds have been allocated to address various initiatives.
+Cumulative through June 30, 2024, expenditures of these projects totaled $432.8 million. The State has also received additional federal funds through
+ARPA including Coronavirus Capital Projects Funds and Emergency Rental Assistance Funds, as well as Federal Emergency Management Agency
+(FEMA) Disaster Public Assistance Funds. Those funds continue to be expended in accordance with the timeframe requirements of those programs.
+Information on federal funding can be found in the State’s Governmental Funds’ statements presented on page 35 and 37.
+The discussion below pertains to unrestricted General and Education Trust funds.
+General and Education Trust Fund
+The fiscal year 2024-2025 budget was signed into law by the Governor on June 20, 2023, known as Chapters 106 (HB 1) and 79 (HB 2), Laws of
+2023. The fiscal year 2024 original enacted budget for general and education trust funds totaled $3,053.0 million. In addition, appropriations
+approved as part of the budget companion bill, HB 2, as well as a number of legislative bills passed in both the June 2022 and June 2024 special
+sessions, net with required appropriation reductions, brought total appropriations for fiscal year 2024 to $3,159.9 million. The Legislature
+appropriated additional funds for multiple items in the 2024-2025 biennium including: $67.5 million to the Department of Health and Human
+Services for Medicaid rate increases, $38.7 million for state employee pay raises, and $60.0 million for the YDC claims fund. Fiscal year 2024
+appropriations were further increased through legislative specials and Fiscal Committee actions, resulting in a cumulative total of $3,279.9 million
+appropriated for fiscal year 2024. In addition to the impact of appropriations and transfers out were unfavorable lapses of combined General Fund
+and Education Fund appropriations. The fiscal year 2024 original budget anticipated spending lapses of $76.0 million. Actual fiscal year 2024 lapses
+totaled $53.5 million, for a difference of $22.5 million, resulting in a draw on undesignated surplus.
+NEW HAMPSHIRE l 5
+
+--- PDF page 12 of 180 ---
+
+Unrestricted revenue for the General and Education Trust Funds received during fiscal year 2024 totaled $3,332.0 million which was above the fiscal
+year 2024 Plan of $3,194.0 million by $138.0 million, or 4.3%. While unrestricted revenue ended the year ahead of Plan, the amount of excess
+revenue significantly decreased as compared to fiscal year 2023 when revenues were $528.2 million, or 15.6% above Plan. This is the fourth year of
+favorable revenue results beyond the budgeted revenue plan, however, this year it was not Business Taxes driving the favorable results. Other
+Revenue saw the most favorable results and in total was ahead of Plan by $82.1 million (47.9%), primarily as a result of interest earned on surplus
+funds. In addition, transfers from the Lottery Commission were above Plan by $47.8 million (29.9%) and Insurance Taxes were above Plan by $23.3
+million (16.6%). Net unrestricted Meals and Rentals Taxes were above Plan by only $9.2 million (2.9%). The dedicated portion (30%) of the Meals
+and Rentals Tax totaled $130.9 million for fiscal year 2024, up from $121.0 million for fiscal year 2023, and was transferred to the local
+municipalities. The other revenue source experiencing favorable results in fiscal year 2024 was the Interest and Dividends tax, which exceeded plan
+by $61.8 million (50.3%). In developing the budgeted revenue Plan for the 2024-2025 biennium, the Legislature took into consideration the changes
+adopted to RSA 77:1, Rate of Taxation of Incomes, including a steady reduction in the tax rate on earned interest and dividends, leading up to the
+ultimate repeal of the tax, effective January 1, 2025. Despite an overall revenue surplus, fiscal year 2024 was the first year in recent years that the
+State experienced a decrease in Business Taxes which were down $21.3 million or 1.7%. In addition, Tobacco Taxes continued to experience a
+shortfall of $24.9 million (11.6%), Real Estate Transfer Taxes were down $26.2 million (12.5%), and Transfers from the Liquor Commission
+experienced a shortfall of $20.2 million (15.6%) below Plan.
+General Fund & Education Trust Fund FY 2022, 2023 & 2024
+($ in millions)
+FY 2022 FY 2023 FY 2024 FY 2024
+Combined
+Revenue Category Total General Education Total General Education Total Plan
+Business Profits Tax $ 889.1 $ 768.7 $ 190.1 $ 958.8 $ 586.1 $ 431.5 $ 1,017.6 $ 872.9
+Business Enterprise Tax 334.9 3.5 296.6 300.1 196.0 12.1 208.1 374.1
+Subtotal 1,224.0 772.2 486.7 1,258.9 782.1 443.6 1,225.7 1,247.0
+Meals & Rentals Tax 307.2 310.0 10.4 320.4 320.3 9.5 329.8 320.6
+Tobacco Tax 231.9 136.4 81.4 217.8 121.2 68.3 189.5 214.4
+Liquor Sales and Distribution 140.4 133.3 133.3 109.6 109.6 129.8
+Interest & Dividends Tax 157.5 147.3 147.3 184.6 184.6 122.8
+Insurance Tax 154.9 156.8 156.8 163.3 163.3 140.0
+Communications Tax 29.9 28.1 28.1 30.6 30.6 30.0
+Real Estate Transfer Tax 232.6 137.0 68.5 205.5 122.5 61.3 183.8 210.0
+Transfers from Lottery Commission 146.6 189.5 189.5 207.9 207.9 160.0
+Tobacco Settlement 49.0 4.6 40.0 44.6 39.8 39.8 40.0
+Utility Property Tax 43.3 42.9 42.9 46.8 46.8 42.0
+Property Tax Retained Locally 363.3 263.1 263.1 363.8 363.8 363.1
+Other 150.4 203.3 2.5 205.8 249.2 4.1 253.3 171.3
+Subtotal Traditional Taxes 3,231.0 2,029.0 1,185.0 3,214.0 2,083.4 1,245.1 3,328.5 3,191.0
+DHHS Recoveries 3.4 4.5 4.5 3.5 3.5 3.0
+Total Receipts $ 3,234.4 $ 2,033.5 $ 1,185.0 $ 3,218.5 $ 2,086.9 $ 1,245.1 $ 3,332.0 $ 3,194.0
+Also impacting undesignated fund balance are GAAP and other accrual adjustments. Combined unfavorable closing adjustments made in accordance
+with GAAP to bring the budgetary accounting basis to the modified accrual accounting basis for fiscal year 2024 totaled $31.8 million. This reflects
+the reversal of the prior year budgetary basis adjustments, offset by increases in net accrued liabilities, the majority of which relates to the annual
+impact of the credit carryover liability for business tax overpayments, as well as a higher liability for Medicaid claims incurred. In addition, a portion
+of the draw on education trust funds includes $10.6 million towards funding of certain programs accounted for as part of the general fund.
+At the close of the fiscal 2022-2023 biennium, $132.6 million in remaining surplus funds were transferred to the Rainy Day fund. As a result, fiscal
+year 2024 began with an undesignated fund balance of $0 in the General Fund and $161.6 million in the Education Trust Fund. During fiscal year
+2024, as a result of unrestricted General and Education Trust Fund revenue ahead of plan by $138.0 million, offset by the impact of the additional
+appropriations, a shortfall in lapsed appropriations and other accrual adjustments noted above, the ending undesignated fund balance as of June 30,
+2024 totaled $73.9 million in the General Fund and $136.2 million in the Education Trust Fund, for a total of $210.1 million.
+6 • NEW HAMPSHIRE

@@ -1,0 +1,162 @@
+Title: Official Site of The State of New Jersey
+URL: https://www.nj.gov/treasury/taxation/anchor/calculated.shtml
+Fetched: 2026-12-02
+SHA-256 of the original: b3dbb4094c9a74e3a98879264474ea8320d72ba64858870e087523cd34f67de8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### How ANCHOR Benefits Are Calculated
+
+#### Homeowner
+
+The benefit is calculated using income on line 29 of your 2025 NJ-1040 and varies depending on your age and income amount. If your income on line 29 exceeded $250,000, you are not eligible.
+
+2025 Gross Income (NJ-1040 Line 29) | Benefit Amount
+$150,000 or less | $1,500
+$150,001 - $250,000 | $1,000
+
+Property Tax Credit
+If you are 65 or older and either do not need to file a tax return or did not claim a $50 Property Tax Credit, that credit will be added to your ANCHOR benefit payment.
+
+Cap on Benefits
+The total amount of all property tax relief benefits you receive cannot be more than the property taxes paid on your principal residence (main home) for the same year (ANCHOR, Senior Freeze, Stay NJ, Property Tax Deduction for senior citizens/disabled persons, and Property Tax Deduction for veterans).
+
+Payment Information
+Payments will begin on a rolling basis, starting September 15, usually within 90 days of filing. Applicants who file by paper will have a paper check option only. Online applicants will have the option to receive a paper check or direct deposit.
+
+#### Renter
+
+The benefit is calculated using income on line 29 of your 2025 NJ-1040 and varies depending on your age and income amount. If your income on line 29 exceeded $150,000, you are not eligible.
+
+Benefit Amount
+
+For 2025, applicants who were age 65 or older by December 31, 2025, will receive an additional $250.
+
+Age in 2025 | 64 or younger | 65 or older
+Benefit Amount | $450 | $700
+
+Property Tax Credit
+
+New Jersey renters, age 65 and over, who are not required to file a New Jersey Gross Income Tax return (NJ-1040), are eligible for a Property Tax Credit of up to $50. If you were a renter, over 65, in New Jersey on October 1, 2025, and did not claim a $50 Property Tax Credit on the NJ-1040, the credit will be included in your ANCHOR benefit payment.
+
+Benefit Payment
+
+Payments will begin on a rolling basis, starting September 15, usually within 90 days of filing. Applicants who file by paper will have a paper check option only. Online applicants will have the option to receive paper check or direct deposit.
+
+Last Updated: Thursday, 07/16/26
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Division of Taxation
+
+##### Filing and Payments
+
+- File, Pay, and Manage Your Taxes
+- New Jersey Tax Portal
+- Forms and Instructions
+
+##### I am a(n)
+
+- Individual
+- Business
+- Nonprofit
+- Estate or Executor/Administrator
+- Tax Professional
+- U.S. Military Personnel/Veteran
+
+##### I Need To
+
+- Manage My Taxes
+- Check Refund Status
+- Respond to a Notice
+- Update My Information
+- Request a Payment Plan
+- Upload Requested Documents
+- Get a Copy of My Tax Return
+- Request an Inheritance Tax Waiver
+- Get Help and Support
+- Frequently Asked Questions
+- Office of the Taxpayer Advocate
+- Tax Resources
+- Events and Community Relations
+- Schedule an Appointment
+- Publications and Guidance
+- Audits and Collections
+- Explore Tax Information
+- Latest News and Updates
+- Property Tax Relief Programs
+- Disaster Relief
+- Tax Laws and Regulations
+- NJ Tax Alert
+- Fraud Prevention
+- Public Auctions
+
+##### Tax Types
+
+- Individual Income Tax
+- Sales and Use Tax
+- Corporation Business Tax
+- Partnerships
+- Employer Withholding (Payroll) Taxes
+- Pass-Through Business Alternative Income Tax (PTE/BAIT)
+- Inheritance and Estate Tax
+- Local Property Tax Administration
+- More Tax Types
+
+##### About Us
+
+##### Contact Us
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996- Department of the Treasury
+Division of Taxation
+PO Box 281
+Trenton, NJ 08695-0281
+Site Maintained by Division of Revenue and Enterprise Services

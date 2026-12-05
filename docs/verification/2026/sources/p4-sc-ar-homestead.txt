@@ -1,0 +1,91 @@
+Title: Stricken language would be deleted from and underlined language would be added to present law.
+URL: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026F%2FPublic%2FACT174.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 91634b4dc9a331072c0475916ef43e2fbb7675aff3a035b5a3cfae5a88a58d2f
+Publication date modified: 2026-05-07
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Stricken language would be deleted from and underlined language would be added to present law.
+Act 174 of the Fiscal Session
+*JLL423* 04/21/2026 4:20:27 PM JLL423
+State of Arkansas1
+95th General Assembly A Bill2
+Fiscal Session, 2026 HOUSE BILL 11033
+4
+By: Representatives Schulz, Hawk, J. Moore, Painter, Wooldridge, Pearce, Steimel, Walker, R. Scott5
+Richardson, Achor, Barnett, Beaty Jr., Beck, Bentley, Breaux, Brooks, A. Brown, M. Brown, Joey Carr,6
+Cavenaugh, Childress, Clowney, C. Cooper, Cozart, Dalby, Duffield, Duke, Eaves, Eubanks, Evans,7
+Gazaway, Gonzales, Gonzales Worthen, Gramlich, Henley, Holladay, Hudson, L. Johnson, Ladyman,8
+Long, Lynch, Maddox, Magie, J. Mayberry, McAlindon, McClure, McCullough, McGrew, B. McKenzie,9
+McNair, S. Meeks, K. Moore, Perry, Pilkington, Puryear, Ray, J. Richardson, Richmond, Rose, Rye, M.10
+Shepherd, Springer, Steele, Vaught, Wardlaw, D. Whitaker, Womack, Wooten11
+By: Senators Crowell, J. Boyd, J. Bryant, Caldwell, A. Clark, B. Davis, Dees, J. Dismang, J. English,12
+Flippo, S. Flowers, Gilmore, K. Hammer, Hester, Hickey, Hill, Irvin, B. Johnson, M. Johnson, B. King,13
+G. Leding, F. Love, M. McKee, R. Murdock, J. Payton, C. Penzo, J. Petty, Rice, J. Scott, Simon, Stone,14
+D. Sullivan, C. Tucker, D. Wallace15
+16
+For An Act To Be Entitled17
+AN ACT TO INCREASE THE HOMESTEAD PROPERTY TAX CREDIT;18
+AND FOR OTHER PURPOSES.19
+20
+21
+Subtitle22
+TO INCREASE THE HOMESTEAD PROPERTY TAX23
+CREDIT.24
+25
+26
+BE IT ENACTED BY THE GENERAL ASSEMBLY OF THE STATE OF ARKANSAS:27
+28
+SECTION 1. Arkansas Code § 26-26-1118(a)(1)(A), concerning the29
+homestead property tax credit, is amended to read as follows:30
+(a)(1)(A) There is established a homestead property tax credit for31
+each assessment year that reduces the amount of real property taxes assessed32
+on the homestead of each property owner by six hundred dollars ($600) six33
+hundred seventy-five dollars ($675).34
+35
+SECTION 2. EFFECTIVE DATE. Section 1 of this act is effective for36
+
+--- PDF page 2 of 2 ---
+
+HB1103
+2 04/21/2026 4:20:27 PM JLL423
+assessment years beginning on or after January 1, 2026.1
+2
+3
+APPROVED: 5/1/264
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36

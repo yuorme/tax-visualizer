@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-RI",
+  "sources": {
+    "p4-ne-ri-acs-2025": {
+      "label": "ACS1 2025 Rhode Island housing E001",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-ri-acs-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-ri-acs-2025.txt",
+      "sha256": "efea71630dbea0b36e943d483e2383bbac1476614682744c2ba419751fd4b013"
+    }
+  ],
+  "acs": {
+    "source": "p4-ne-ri-acs-2025",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 478700,
+    "B25090_001E": 1575809300,
+    "B25082_001E": 171314046700,
+    "B25064_001E": 1531
+  }
+}

@@ -1,0 +1,122 @@
+Title: 1
+URL: https://www.nj.gov/treasury/taxation/pdf/pubs/sales/su4.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 8e82576bc1c3323da5c473bc338b3b3a3ba28526dd69641fe48c92b979745a04
+Publication date modified: 2023-01-26
+PDF pages: 4-6 of 31
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 31 ---
+
+New Jersey Sales Tax Guide
+4
+Rev. 07/22
+Salem County Reduced Sales Tax
+Certain sales made by businesses located in Salem County are subject to Sales Tax at half of
+the regular rate. Although there are certain exceptions, the reduced rate applies solely to retail
+sales of tangible personal property. The following are not eligible for the reduced rate:
+• Motor vehicles;
+• Alcoholic beverages;
+• Cigarettes;
+• Mail-order, catalog, or internet sales;
+• Sales of services (e.g., maintenance and/or repairs);
+• Prepared food, meals, and beverages;
+• Telephone and electronically communicated sales;
+• Sales made from locations outside the county;
+• Charges for admissions or amusements;
+• Charges for room occupancy, including hotels and transient accommodations such as
+short-term rentals of rooms, homes, or other lodging;
+• Cannabis.
+To qualify for the reduced rate, the sale must be made in person from a place of business
+regularly operated by the seller for the purpose of making retail sales. In addition, the
+purchaser must accept delivery at the seller’s place of business in Salem County, or the seller
+must deliver the property to the purchaser from the seller’s location in Salem County.
+Transient Accommodations
+New Jersey taxes occupancies of certain types of real property, such as hotels and motels.
+Current law extends similar tax treatment to transient accommodations.
+Transient accommodations are short-term rentals such as:
+• Vacation rentals;
+• Houses;
+• Rooms;
+• Similar lodging for guests on a transient basis.
+New Jersey property owners who provide transient accommodations are now required to
+collect and remit New Jersey Sales Tax, the State Occupancy Fee, the Municipal Occupancy
+
+--- PDF page 5 of 31 ---
+
+New Jersey Sales Tax Guide
+5
+Rev. 07/22
+Fee (if applicable), and in some cases, other municipal taxes, fees, and assessments. They must
+be registered with the State to collect and remit these taxes and fees.
+Certain transient accommodations are exempt from tax. See Taxes Imposed on Charges for
+the Rental of Transient Accommodations for exclusions.
+Use Tax
+Use Tax is due when taxable tangible personal property, specified digital products, or services
+are purchased for use in New Jersey but Sales Tax is not collected, or is collected at a rate less
+than New Jersey’s rate. This commonly happens when purchases are made online, by phone
+or mail order, or outside the State. If the items are delivered to a New Jersey address, the
+purchaser must pay Use Tax based on the purchase price, including any delivery/shipping
+charges. The Use Tax rate is the same as the Sales Tax rate, which is 6.625%.
+No Sales Tax Paid. If no Sales Tax is paid on a taxable item or service, the purchaser owes
+6.625% Use Tax to New Jersey.Example: A New Jersey resident buys a pool table for $3,000 plus $50 for shipping from a
+company based in another state. The pool table is delivered to the purchaser’s home. The
+seller does not charge Sales Tax. The purchaser owes Use Tax of $202.06 ($3,050 X .06625 =
+$202.06).
+Sales Tax Paid to Another State at a Rate Less Than New Jersey’s Rate. If
+Sales Tax is paid to another state (including Sales Tax paid to a city, county, or other
+jurisdiction within a state) at a total rate less than 6.625% on a purchase that would have been
+taxed in New Jersey, the purchaser owes Use Tax on the difference between the two rates. No
+credit is allowed for Sales Tax paid to a foreign country.Example: On a trip to Maine, Judy Chang buys an antique desk for her office for $4,000 and
+pays Maine Sales Tax at the rate of 5.5%. The difference, $45 (1.125% of the purchase price),
+is due to New Jersey as Use Tax.
+For more information, see Use Tax in New Jersey.
+Grocery, Drug, and Household Items
+Beginning on page 5 is a list of items commonly found in a retail store, with an indication of
+whether the item is taxable (T) or exempt (E) from Sales Tax
+when sold to an individual
+consumer.
+Most items of food and drink purchased in a food store (supermarket, grocery store, produce
+market, bakery, etc.) are not subject to Sales Tax. Some items found on the list may become
+taxable if sold as prepared food. See the definition of prepared food. For more information,
+see the Notice regarding food and food products. Food and beverages that can be purchased
+
+--- PDF page 6 of 31 ---
+
+New Jersey Sales Tax Guide
+6
+Rev. 07/22
+with government benefits from the Supplemental Nutrition Assistance program (SNAP) are
+exempt from Sales Tax. Thus, taxable items such as candy and soft drinks are not subject to
+tax when purchased with SNAP benefits.
+Sales of disposable paper products, such as towels, napkins, toilet tissue, paper plates, and
+paper cups, are exempt from Sales Tax when purchased “for household use.” This exemption
+does
+not apply to the sale of disposable paper products for industrial, commercial, or other
+business use.Food and food ingredients (exempt) means substances, whether in liquid, concentrated, solid,
+frozen, dried, or dehydrated form, that are sold for ingestion or chewing by humans and are
+consumed for their taste or nutritional value. This term does not include tobacco and nicotine
+products, alcoholic beverages, candy, or soft drinks.Dietary supplements (exempt) are any products required by the federal government to be
+labeled as a dietary supplement that are identifiable by the “Supplement Facts” box on the
+label. Many items that are commonly marketed as health supplements, energy bars, or meal
+replacement bars do not fall within the definition of “dietary supplements.” These items could
+be taxable as candy if they meet the definition below.Candy (taxable) means a preparation of sugar, honey, or other natural or artificial sweeteners
+in combination with chocolate, fruits, nuts, or other ingredients or flavorings in the form of
+bars, drops, or pieces. Any preparation containing flour or requiring refrigeration is not
+considered “candy.”Soft drinks (taxable) are nonalcoholic beverages in liquid form that contain natural or artificial
+sweeteners. Beverages that contain milk or milk products; soy, rice, or similar milk substitutes;
+or more than 50% fruit or vegetable juice are not considered “soft drinks” and are not subject
+to Sales Tax.Prescription drugs and over-the-counter (OTC) drugs (for human use) also are exempt from
+Sales Tax if there is a label identifying the product as a drug, such as a “Drug Facts” panel or
+a statement of active ingredients. The OTC drug exemption does not apply to any
+grooming
+and hygiene product, which means a soap or cleaning solution, shampoo, toothpaste,
+mouthwash, antiperspirant, suntan lotion, or sunscreen.Diabetic supplies, prosthetic devices, and durable medical equipment for home use are
+exempt from Sales Tax.
+Mobility enhancing equipment also is exempt when sold pursuant to
+a doctor’s prescription. Repair and replacement parts for the exempt devices and equipment
+also are not subject to Sales Tax.
+Examples of
+prosthetic devices include:
+Artificial Limbs Hearing Aids
