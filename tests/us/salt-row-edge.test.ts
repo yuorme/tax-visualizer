@@ -9,15 +9,17 @@ import type { JurisdictionData } from "../../src/us/data/schema.ts";
 import { calculateFederalProvisional } from "../../src/us/engine/federal/index.ts";
 import { calculateHousehold } from "../../src/us/engine/household.ts";
 import { stateBaseCandidates } from "../../src/us/engine/state/base/index.ts";
+import references from "./p4-mw/reference-values.json" with { type: "json" };
 import { child, household, year } from "./p414-midwest/production.ts";
 import { localIncomePayment } from "./salt-local-payment.ts";
 import { incomeTaxCredits } from "./salt-return-credits.ts";
-import { residentScheduleTax } from "./salt-return-method.ts";
+import { amount, residentScheduleTax, rows } from "./salt-return-method.ts";
 
 interface Owner {
   wages: number[];
   property: number;
   countyPercent?: number;
+  filedCountyPayment?: number;
 }
 
 const singleOwner: Owner = { wages: [80013], property: 2000 };
@@ -84,7 +86,8 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
   const income = complete(bar.incomeTax);
   assert.equal(income.elections.federal, "itemized-income-tax");
   const localPayment =
-    owner.countyPercent === undefined ? localIncomePayment(data, wages) : (wages * owner.countyPercent) / 100;
+    owner.filedCountyPayment ??
+    (owner.countyPercent === undefined ? localIncomePayment(data, wages) : (wages * owner.countyPercent) / 100);
   const annualOwnerTax = bar.inputs.annualOwnerTax;
   assert.equal(annualOwnerTax.status, "available");
   const workers = complete(quantities.workers);
@@ -175,11 +178,32 @@ function assertReturn(
   assert.equal(income.federal.regularIncomeTax - federalTax, federalTaxDelta, "federal tax difference");
 }
 
+function arcadiaOwner(column: JurisdictionData): Owner {
+  const wages = 100000;
+  const base = column.incomeTax.base;
+  assert.equal(base.status, "available");
+  const program = base.programs.find(program => program.id === "oh-base");
+  assert.ok(program);
+  const exemption = rows(program.params["exemption-tiers"]).find(tier =>
+    tier["income-through"] ? wages <= amount(tier["income-through"]) : wages < amount(tier["income-below"]),
+  );
+  assert.ok(exemption);
+  const filedCountyPayment = Math.round(
+    (wages - amount(exemption["per-person"])) * references.OH.sditDistricts.arcadia.rate,
+  );
+  assert.equal(filedCountyPayment, 981, "Arcadia filed SD 100 payment");
+  return { ...singleOwner, wages: [wages], countyPercent: (filedCountyPayment * 100) / wages, filedCountyPayment };
+}
+
 assert.ok(year.jurisdictions.length > 0, "No production jurisdictions loaded");
 for (const column of year.jurisdictions) {
   test(`${column.jurisdiction} resident payment reaches Schedule A at the federal table edge`, () => {
     // PA's local default is pending #421. Supply zero local payments to isolate state return rounding.
-    const owner = column.jurisdiction === "US-PA" ? { ...singleOwner, countyPercent: 0 } : singleOwner;
+    let owner = column.jurisdiction === "US-PA" ? { ...singleOwner, countyPercent: 0 } : singleOwner;
+    if (column.jurisdiction === "US-OH" && column.localIncome.status === "missing") {
+      // #420 owns the district default. Enter Arcadia's filed SDIT as an effective gross rate.
+      owner = arcadiaOwner(column);
+    }
     const gap = paymentGaps[column.jurisdiction];
     for (const [side, result] of straddle(column, owner, edge).entries()) {
       assertReturn(result, owner, side === 0 ? lowerTax : upperTax, gap?.payment[side], gap?.federalTax[side]);
@@ -192,6 +216,24 @@ function jurisdiction(home: JurisdictionData["jurisdiction"]) {
   assert.ok(column, home);
   return column;
 }
+
+test("OH Athens SD 100 rounding gap moves the federal tax table by one row (#633)", () => {
+  const wages = 100003;
+  const rate = references.OH.sditDistricts.athens.rate;
+  const owner = {
+    wages: [wages],
+    property: 2000,
+    countyPercent: rate * 100,
+    filedCountyPayment: Math.round(wages * rate),
+  };
+  assert.equal(owner.filedCountyPayment, 1000, "Athens filed SD 100 payment");
+  const result = priceOwner(jurisdiction("US-OH"), 19690, owner);
+  assert.equal(result.stateTaxable, 98103);
+  assert.equal(result.expectedPayment, 3313);
+  assert.equal(result.publishedFederalTaxable, 75000);
+  // The gross-rate override has no rounding parameter. It sends $1,000.03 instead of the filed $1,000.
+  assertReturn(result, owner, 11218, 0.03, -11);
+});
 
 test("MI city worksheets round before weighting and preserve the $75,000 federal row edge", () => {
   const owner = { wages: [99012], property: 2000 };
@@ -331,8 +373,7 @@ test("VA unrounded Schedule A line 5a understates state tax by $2 after the item
 });
 
 // https://github.com/yuorme/tax-visualizer/issues/619
-// The detailed Midwest batch 3 probes also pin MO line 29 ($150 deduction, about $7 state tax).
-test("MO joint credit leaves the $445 pre-credit return unpriced instead of reducing it to $0", () => {
+test("MO joint credit offsets both spouse liabilities and the household ranks", () => {
   const bar = calculateHome(
     household("US-MO", {
       status: "married-filing-jointly",
@@ -340,9 +381,14 @@ test("MO joint credit leaves the $445 pre-credit return unpriced instead of redu
       dependents: [child(8), child(10)],
     }),
   );
-  assert.equal(bar.incomeTax.status, "incomplete");
+  const income = complete(bar.incomeTax);
   assert.deepEqual(
-    bar.incomeTax.gaps.map(gap => gap.path),
-    ["mo-working-family"],
+    income.stateTaxes.map(unit => unit.taxBeforeCredits),
+    [439, 6],
   );
+  assert.deepEqual(
+    income.stateTaxes.map(unit => unit.netIncomeTax),
+    [0, 0],
+  );
+  assert.equal(bar.tax.eligibleForRanking, true);
 });

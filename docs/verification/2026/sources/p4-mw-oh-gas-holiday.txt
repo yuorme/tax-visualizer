@@ -1,0 +1,12 @@
+Title: Ohio Motor Fuel Tax Holiday: Information for Consumers & Businesses
+URL: https://tax.ohio.gov/business/motor-fuel-tax/motor-fuel-tax-holiday
+Fetched: 2026-12-02
+Extraction: collector paraphrase of the indexed official department page. Both canonical and campaign-query URLs
+returned HTTP 404 to fetch-source; the indexed publisher page was readable with web search. Original bytes were
+unavailable, so no original-download hash is claimed. The companion GovDelivery announcement was fetched normally.
+
+The department identifies October 4, 2026 through January 2, 2027 as the holiday period. It specifies the temporary
+gasoline and diesel rate as one-hundredth of a cent, or USD 0.0001 per gallon. The ordinary gasoline rate is
+38.5 cents per gallon. Retailers must pass the reduction to consumers. The department page's explicit dollar
+conversion resolves the companion October 2 release's erroneous 0.0001-cent unit; the legislative analysis for
+enacted HB 519, https://www.legislature.ohio.gov/download?key=28885, likewise states 0.01 cent per gallon.
