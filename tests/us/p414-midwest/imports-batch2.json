@@ -4,15 +4,21 @@
   "files": [
     {
       "path": "data/us/2026/midwest/IA.yaml",
-      "sha256": "55765e37f31dabbf84253e3b4e7e7f6c2b85423e5bece9a9aacc69d3f8fed91b"
+      "sha256": "55765e37f31dabbf84253e3b4e7e7f6c2b85423e5bece9a9aacc69d3f8fed91b",
+      "productionSha256": "7a0d36c8474332a14a666c6e05352921f290b3e88e8160e5f381bf2bc6e995f4",
+      "change": "#600 review: whole-dollar IA 1040 schedule and both separate-filer exemption limits."
     },
     {
       "path": "data/us/2026/midwest/IN.yaml",
-      "sha256": "1a3522a1bdf3968bfd91b3d5b57d377875a30c94fca75eccd7bb792544f9fada"
+      "sha256": "1a3522a1bdf3968bfd91b3d5b57d377875a30c94fca75eccd7bb792544f9fada",
+      "productionSha256": "134887604cda36b76baf7b51437e93cfa6d456936c4c554a88828a6b8fb8bc3c",
+      "change": "#600 review: whole-dollar IT-40, annual CT-40 benchmark, deferred credit and fuel evidence corrections."
     },
     {
       "path": "data/us/2026/midwest/ND.yaml",
-      "sha256": "30837a2b67479cd79682bf7bffce6a624b21732f0cb2283cfbe90358870cac5d"
+      "sha256": "30837a2b67479cd79682bf7bffce6a624b21732f0cb2283cfbe90358870cac5d",
+      "productionSha256": "24af6066f5d02e3735eb43781a1501d4164ab9c57cdb656e0dc27a9b52324cbf",
+      "change": "#600 review: resident-table projection and whole-dollar return schedule using published bracket bases."
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",
@@ -284,7 +290,9 @@
     },
     {
       "path": "tests/us/p4-mw/inputs/IN-local-income.json",
-      "sha256": "1af796cefca56f9cf682c9a78649df16e92db4f47a854a9ab851271225c68f34"
+      "sha256": "1af796cefca56f9cf682c9a78649df16e92db4f47a854a9ab851271225c68f34",
+      "productionSha256": "a78c5f4d9faa93dce5ce8f8ce1041a7a4b814cc7507a55d700bbf070d32395a3",
+      "change": "#600 review: use annual CT-40 rates and round each county benchmark liability before weighting."
     },
     {
       "path": "tests/us/p4-mw/inputs/ND-driving.json",

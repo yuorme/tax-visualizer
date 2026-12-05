@@ -690,3 +690,39 @@ p414-nd-primary-residence:
   vintage: "2026"
   retrievedOn: 2026-12-04
   publicationStatus: final
+
+p600-ia-taxable-income:
+  label: Iowa IA 1040 line 4 taxable income
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/iowa-taxable-income
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-in-gas-resumption:
+  label: Indiana DOR gasoline tax resumption December 5, 2026
+  publisher: Indiana Department of Revenue
+  url: https://secure.in.gov/dor/i-am-a/business-corp/gasoline-use-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-in-return-rounding:
+  label: 2026 Indiana IT-40 return rounding
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17336
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-nd-resident-table:
+  label: 2025 North Dakota ND-1 resident table and tax rate schedules
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p600-nd-return-rounding:
+  label: North Dakota ND-1 tax return specifications
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/software-developer/2025-2d-barcode-specifications.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final

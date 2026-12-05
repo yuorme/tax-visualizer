@@ -1,0 +1,235 @@
+Title: Indiana DOR gasoline tax resumption December 5, 2026
+URL: https://secure.in.gov/dor/i-am-a/business-corp/gasoline-use-tax/
+Fetched: 2026-12-04
+SHA-256 of the original: 2434000dd744dfef81544bddee274a954f20e5250273d5fb03653b88093be62f
+Publication date modified: 2026-12-04T13:47:16-05:00
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Gasoline Use Tax
+
+## Gas Tax Holiday
+
+December 4, 2026, is the last day the Gasoline Use Tax and Gasoline Excise Tax collection will be suspended under Governor Mike Braun's energy emergency declaration. This means the Indiana Department of Revenue will resume collection of both taxes on December 5, 2026.
+
+NOTE: The expiration of the energy emergency declaration also means the suspension of special fuel restrictions for dyed diesel will end December 4, 2026.
+
+## For Distributors:
+
+- No Gas Use Tax should be collected from retailers April 8 through December 4, 2026.
+
+- Due to the dates, this will impact your GT-103 filings for May through January. You will need to include this information in the Section 3, Line 2 "Total exempt gallons of gasoline and gasohol sold for period" box on your GT-103.
+
+- No Gasoline Excise Tax should be accrued on your gallons received May 6 through December 4, 2026.
+
+- Due to the dates, this will impact your MF-360 filings for June through January. You will need to include this information in the Section B, Line 9A “Miscellaneous deduction - off road, other” box on your MF-360.
+
+- There is additional information on how to fill out the forms in the INTIME messages you received from DOR.
+
+## What is Gasoline Use Tax?
+
+The Gasoline Use Tax on gasoline and gasohol fuels is considered the equivalent of the 7% sales tax that would be collected by a retail merchant and replaces the obligation of the retail merchant to collect the sales tax on the sale of gasoline.
+
+Indiana Code (IC) 6-2.5-3.5 provides for the collection of a Gasoline Use Tax effective for gasoline purchases on or after July 1, 2014. The gross retail tax otherwise imposed under IC 6-2.5 is not imposed on gasoline sales. Exemptions available to taxpayers under IC 6-2.5-5 (other than the sale for resale exemption under IC 6-2.5-5-8) are also available to taxpayers for Gasoline Use Tax.
+
+The Gasoline Use Tax does not affect Form MF-360, and licensed gasoline distributors will need to continue to report and file the gasoline tax return. In addition, the tax does not affect collecting, remitting, or reporting Indiana’s per-gallon gasoline excise tax and per-gallon oil inspection fee.
+
+DOR will determine the Gasoline Use Tax rate by calculating monthly the statewide average retail price per gallon of gasoline from the 16th day of the previous month to the 15th day of the current month (excluding tax), multiplied by 7%. Due to the calculation process, the gasoline use tax rate may change on a monthly basis depending on the average Indiana retail price of gasoline.
+
+DOR publishes the Gasoline Use Tax rate monthly in Departmental Notice #2, which will be published before the 22nd of the month. Subscribe to Departmental Notices to receive an email or text notification each time the Gasoline Use Tax notice is updated. To subscribe, click on the "Subscribe for Email Updates" button at the top on the webpage and enter your information.
+
+The Gasoline Use Tax will be collected when a qualified distributor sells gasoline to a nonqualified distributor. The tax will not be collected when a qualified distributor sells to a qualified distributor or exports the gasoline to another state. The qualified distributor must collect and remit the tax from the nonqualified distributor to the Indiana Department of Revenue (DOR).
+
+Retail stations should include the gasoline use tax in the pump price of gasoline. Retail stations are reimbursed for the gasoline use tax in the same way they are reimbursed for gasoline or special fuel taxes included in the pump price.
+
+See Sales Tax Information Bulletin #83: Gasoline Use Tax
+
+- Gasoline Use Tax Permit
+- Filing Requirements
+- Filing Methods
+- Exemptions
+- Refunds
+- Definitions
+- Contact Us
+
+## Filing Requirements
+
+Qualified gasoline distributors must report and remit the Gasoline Use Tax due using INTIME. Customers submitting files larger than 10 MB must upload via Bulk SFTP (Secure File Transfer Protocol).
+
+- Bulk Filing Methods & Options
+
+### Filing Methods
+
+#### INTIME
+
+Customers can file and pay Gasoline Use Tax via INTIME. INTIME will accept file sizes under 10 MB or data can be manually entered.
+
+#### Bulk File via SFTP
+
+Customers and gasoline distributors have the option of using DOR’s bulk secure file transfer protocol (SFTP) to submit files containing large numbers within a transaction.
+
+Gasoline distribution files, such as the GT-103DR and GT-103, that are larger than 10 MB must be uploaded via Bulk SFTP. There is no file size limitation to file using SFTP Bulk Upload Guide.
+
+### GT-103
+
+Starting January 1, 2026, GT-103 will take the place of the monthly filing GT-103DR.
+
+Form GT-103 must be filed monthly to remit the Gasoline Use Tax. The form is due on the 20th of the following month. For example, transactions occurring from September 1 through September 30 are required to be reported on form GT-103 on or before October 20th.
+
+#### GT-103 Bulk Filing Resources
+
+- GT-103 Electronic Filing Technical Requirements
+- XML GT-103 Schema
+- GT-103 Schema Definitions
+- GT-103 Business Rules
+- GT-103 Sample File with payment
+- GT-103 Sample File without payment
+
+### GT-103DR
+
+GT-103DR may no longer be filed for periods after December 31, 2025. Beginning January 1, 2026, you will be required to file a GT-103 monthly.
+
+For periods prior to Jan. 1, 2026, Form GT-103DR, Recap of Gasoline Use Tax by Distributors, must be filed before the end of each month for the taxes owed and the gallons of gasoline sold or shipped during the preceding month.
+
+The form must include:
+
+- The number of gallons of gasoline purchased and received during the preceding month, identifying each supplier
+- The amount of tax paid to each supplier
+- The number of gallons of gasoline sold or shipped during the preceding month (from the first day to the last day of the month), identifying each purchaser or receiver
+- The amount of tax paid by each purchaser or recipient
+- Any other information reasonably required by DO
+
+#### GT-103DR Bulk Filing Resources
+
+- GT-103DR Electronic Filing Technical Requirements
+- XML GT-103DR Schema and Business Rules
+
+## Gasoline Use Tax Permit
+
+Distributors, refiners, and terminal operators that want to receive gas in Indiana without paying Gasoline Use Tax and distributors importing gasoline into Indiana must have a valid permit from DOR to collect Gasoline Use Tax payments from purchasers and recipients of gasoline.
+
+Registered gasoline distributors still need to complete Form FT-1 (Fuel Tax License Application) and register for a Gasoline Use Tax permit.
+
+To register for the Gasoline Use Tax permit, visit DOR’s e-services portal, INTIME, locate the “Registration” panel, and select “New tax registration.” During the registration process, you will be required to submit the following:
+
+- $100 application fee
+- Bond in the minimum amount of $2,000 or three-month gasoline use tax liability, whichever is greater
+- Current financial statements
+
+The option to manually complete Form FT-1 (Fuel Tax License Application) remains available.
+
+Estimate your average gallons of gasoline for three months and multiply the total by the average Gasoline Use Tax rate for the most recent three months available in Departmental Notice #2.
+
+A new gasoline use tax bond may not be required for established distributors who are current and compliant with all fuel and listed taxes and who have had their Gasoline Distributor’s bonds requirement released due to good standing with DOR.
+
+Resources for Bulk Filing
+
+You will need to report product codes for all gasoline and gasoline blends:
+
+Product codes 061 and 065 will be combined and reported as gasoline.
+
+Product codes E00–E99 and M00–M99 will be combined and reported as gasohol. This includes E85 which is a taxable gasoline blend as defined in the Indiana gasoline tax code 6-6-1.1-103.
+
+No. Although the schedule information required on Form GT-103 and GT-103DR looks like the schedule information on Forms MF-360 and SF-401, the information is different. Form GT-103 and GT-103DR schedules report whether the transactions are subject to or exempt from the gasoline use tax. The transactions reported on Form MF-360 are specific to the per gallon state excise tax and oil inspection fee. Form SF-401 provides information about where the fuel was received and delivered, not about tax collection.
+
+## Exemptions
+
+The exemptions provided in IC 6-2.5-5 apply to the Gasoline Use Tax. Transactions exempt from Gasoline Use Tax include:
+
+- The sale of gasoline from a refiner or terminal operator to a qualified distributor
+- The sale of gasoline from a qualified distributor to another qualified distributor
+- A shipment of gasoline from Indiana to a location outside of Indiana (exported gasoline)
+- The sale of gasoline that meets the sales tax exemption criteria as set forth in IC 6-2.5-5, other than the sale for resale exemption under IC 6-2.5-5-8.
+
+Purchasers who want to claim an exemption must use Form GT-105, the Gasoline Use Tax Exemption Certificate. Form ST-105 is no longer used to claim Gasoline Use Tax exemptions. If an exemption or purchaser is not listed on Form GT-105, the purchaser must remit Gasoline Use Tax and request a refund.
+
+In addition, a qualified distributor shall be allowed to make an adjustment on Form GT-103 to reflect any Gasoline Use Tax imposed on purchases by the qualified distributor when the qualified distributor purchases gasoline from another distributor that has previously paid Gasoline Use Tax on the gallons sold to the qualified distributor. Any information related to the payment of the Gasoline Use Tax on gasoline purchased by the qualified distributor must be provided to DOR.
+
+If a gasoline sale is exempt from Gasoline Use Tax, the purchaser who pays the tax to a retail merchant may request a refund via INTIME or file Form GA-110L.
+
+## Refunds
+
+- A distributor that has paid Gasoline Use Tax and has not been reimbursed because the gasoline is sold to an exempt purchaser may file a claim for refund.
+- If a gasoline sale is exempt from gasoline use tax, the purchaser who pays the tax to a retail merchant may file a claim for refund.
+
+Qualified taxpayers can request a refund via INTIME or submit Form GA-110L, Claim for Refund. Supporting documentation must be uploaded via INTIME—or must accompany Form GA-110L—to show gasoline use taxes have been paid. Begin by selecting the “Submit refund request” hyperlink in the “Refund for tax on purchases” panel on the INTIME landing page (no login required).
+
+More information on requesting a refund for tax on purchases is available in the INTIME User Guide for Business Customers.
+
+## Definitions
+
+“Gasoline” means all products commonly or commercially known or sold as gasoline, including casinghead and absorption or natural gasoline, regardless of their classifications or uses. Gasoline also means any liquid, which when subjected to distillation of gasoline, naphtha, kerosene, and similar petroleum products with American Society for Testing Materials Designation D-86, shows not less than 10% distilled (recovered) below 347 degrees Fahrenheit or 175 degrees Celsius, and not less than 95% distilled (recovered) below 464 degrees Fahrenheit or 240 degrees Celsius.
+
+However, the term "gasoline" does not include liquefied gases which would not exist as liquids at a temperature of 60 degrees Fahrenheit or 16 degrees Celsius, and a pressure of 14.7 pounds per square inch absolute, or denatured, wood, or ethyl alcohol, ether, turpentine, or acetates, unless such product is used as an additive in the manufacture, compounding, or blending of a liquid described in the preceding sentence or is otherwise blended with a liquid described in the preceding sentence (including ethanol used in E85), in which event only the quantity so used is considered gasoline. In addition, "gasoline" does not include those liquids which meet these specifications, but which are especially designated for use other than as a fuel for internal combustion engines.
+
+A distributor is the first purchaser of gasoline from a refiner, terminal operator, or supplier regardless of the purchase location.
+
+A refiner manufactures or produces gasoline by any process involving substantially more than the blending of gasoline.
+
+A terminal operator stores gasoline in tanks and equipment used in receiving and storing gasoline from pipelines pending bulk wholesale reshipment. A terminal operator may store gasoline at a boat terminal transfer that is a dock, a tank, or equipment contiguous to a dock or tank, including equipment used in unloading gasoline from a ship or barge, transferring the gasoline to a tank pending wholesale bulk reshipment.
+
+A qualified distributor is licensed under Indiana Code (IC) 6-6-1.1 and holds a valid Gasoline Use Tax permit issued under the Gasoline Use Tax code IC 6-2.5-3.5-17.
+
+## Contact Us
+
+For more information about Gasoline Use Tax, contact DOR by email or by phone at 317-615-2630.
+
+For file-specific questions, file errors or upload issues, contact DOR’s Electronic Services Team via INTIME’s secure messaging so that we can assist you more efficiently. Select “bulk filer” in the message options and provide details of your issue.
+
+You may also contact DOR’s Electronic Services team by email.
+
+[image: Indiana Department of Revenue]
+
+Indiana Department of Revenue
+
+## I Want To
+
+Find Indiana tax forms.
+
+Know when I will receive my tax refund.
+
+File my taxes as an Indiana resident while I am in the military, but my spouse is not an Indiana resident.
+
+Take the renter's deduction.
+
+Pay my tax bill in installments.
+
+How are my state income taxes spent?
+
+Social Media
+
+- Facebook
+- Twitter
+- Instagram
+- LinkedIn
+- Email
+
+## Find Information
+
+- State Information Center Live Chat
+- Email State Information Center
+- Find an Agency
+- Call: 1-800-457-8283
+- Text: 1-888-311-1846
+
+## Quick Information
+
+- IN.gov User Survey
+- Advanced Search
+- Policies
+- Sitemap
+- IN.gov FAQs
+- State Employee Resources
+
+## State Information
+
+- Maps & Information
+- IN.gov News & Events
+- Email Updates
+- Indiana Code
+- Indiana Administrative Code
+- Awards
+
+- Report Accessibility Issues
+
+Copyright © 2026 State of Indiana - All rights reserved.

@@ -77,14 +77,20 @@ test("Midwest batch 2 import hashes match the collector files", () => {
       .update(fs.readFileSync(path.join(root, file.path)))
       .digest("hex");
     if ("productionSha256" in file) {
-      assert.ok("change" in file && file.change, file.path);
+      assert.ok(typeof file.change === "string", file.path);
+      assert.match(file.change, /^#600 review:/, file.path);
       assert.equal(actual, file.productionSha256, file.path);
     } else {
       assert.equal(actual, file.sha256, file.path);
     }
     if (actual !== file.sha256) changed.push(file.path);
   }
-  assert.deepEqual(changed, []);
+  assert.deepEqual(changed, [
+    "data/us/2026/midwest/IA.yaml",
+    "data/us/2026/midwest/IN.yaml",
+    "data/us/2026/midwest/ND.yaml",
+    "tests/us/p4-mw/inputs/IN-local-income.json",
+  ]);
 });
 
 for (const state of states) {
@@ -148,10 +154,12 @@ test("IA flat schedule, federal deduction and credit liability floor", () => {
   for (const [wages, taxable, schedule, personal, net] of [
     [16099, 0, 0, 0, 0],
     [16100, 0, 0, 0, 0],
-    [16101, 1, 0.038, 0.038, 0],
-    [17152, 1052, 39.976, 39.976, 0],
-    [17153, 1053, 40.014, 40, 0.014],
-    [75000, 58900, 2238.2, 40, 2198.2],
+    [16101, 1, 0, 0, 0],
+    [16113, 13, 0, 0, 0],
+    [16114, 14, 1, 1, 0],
+    [17165, 1065, 40, 40, 0],
+    [17166, 1066, 41, 40, 1],
+    [75000, 58900, 2238, 40, 2198],
   ]) {
     const ia = iaSingle(wages);
     assert.equal(ia.base.taxableIncome, taxable);
@@ -181,7 +189,7 @@ test("IA dependent credit and 15% refundable match remain separate", () => {
   const ia = stateResult(household("US-IA", { wages: [20000], dependents: [child(8)] }));
   assert.equal(ia.income.federal.earnedIncomeCredit, 4427);
   assert.equal(ia.credit("ia-eitc"), 664);
-  near(ia.tax("state-income"), -595.8, "IA EITC refund");
+  assert.equal(ia.tax("state-income"), -596, "IA EITC refund");
   assert.equal(stateResult(household("US-IA", { wages: [75000], dependents: [child(8)] })).credit("ia-eitc"), 0);
 });
 
@@ -205,21 +213,44 @@ test("IA low-income worksheets preserve the carried $9,000 and $13,500 boundarie
   }
 });
 
+test("IA married-separate exemption requires both inclusive income ceilings", () => {
+  const params = program(column("US-IA").incomeTax.base, "ia-base").params;
+  const individual = pilotAmount(pilotFields(params["low-income-threshold"])[filing.separate]);
+  const combined = pilotAmount(params["separate-filers-combined-low-income-threshold"]);
+  assert.equal(individual, 9000);
+  assert.equal(combined, 13500);
+  const single = household("US-IA", { wages: [9000] });
+  assert.throws(
+    () => parseScenario({ ...single, filingUnit: { ...single.filingUnit, filingStatus: filing.separate } }),
+    /filingStatus/,
+  );
+
+  for (const [income, spouse, dependent, exempt] of [
+    [8999, 4500, false, true],
+    [9000, 4500, false, true],
+    [9001, 4499, false, false],
+    [9000, 4501, false, false],
+    [9000, 4500, true, false],
+  ] as const) {
+    assert.equal(income <= individual && income + spouse <= combined && !dependent, exempt);
+  }
+});
+
 function iaRetirement(wages: number, age: number, pension: number, data = year) {
   const params = program(column("US-IA", data).incomeTax.schedule, "ia-schedule").params;
   const excluded =
     age >= pilotAmount(params["retirement-exclusion-minimum-age"])
       ? pension * pilotAmount(params["retirement-exclusion-share"])
       : 0;
-  return Math.max(0, wages + pension - 16100 - excluded) * 0.038 - 40;
+  return Math.round(Math.max(0, wages + pension - 16100 - excluded) * 0.038) - 40;
 }
 
 test("IA retirement exclusion starts at age 55 and the wage contract cannot report pension income", () => {
-  near(iaRetirement(50000, 54, 10000), 1628.2, "IA age 54 retirement worksheet");
-  near(iaRetirement(50000, 55, 10000), 1248.2, "IA retirement worksheet");
-  near(iaRetirement(50000, 56, 10000), 1248.2, "IA age 56 retirement worksheet");
+  near(iaRetirement(50000, 54, 10000), 1628, "IA age 54 retirement worksheet");
+  near(iaRetirement(50000, 55, 10000), 1248, "IA retirement worksheet");
+  near(iaRetirement(50000, 56, 10000), 1248, "IA age 56 retirement worksheet");
   const sameWages = household("US-IA", { wages: [50000], adultAge: 55 });
-  near(complete(sameWages).tax("state-income"), 1248.2, "IA applies ordinary wage rules at 55");
+  assert.equal(complete(sameWages).tax("state-income"), 1248, "IA applies ordinary wage rules at 55");
   assert.throws(
     () => parseScenario({ ...sameWages, household: { ...sameWages.household, annualRetirementIncome: 10000 } }),
     /annualRetirementIncome/,
@@ -288,7 +319,9 @@ test("IN annual duties use the personal exemption, deductible rent and owner pro
   for (const [wages, taxable, expected] of [
     [999, 0, 0],
     [1000, 0, 0],
-    [1001, 1, 0.0295],
+    [1001, 1, 0],
+    [1016, 16, 0],
+    [1017, 17, 1],
   ]) {
     const indiana = inSingle(wages, 0);
     assert.equal(indiana.base.exemptions, 1000);
@@ -296,7 +329,7 @@ test("IN annual duties use the personal exemption, deductible rent and owner pro
     near(indiana.tax("state-income"), expected, "IN state tax");
   }
   for (const [rent, deduction, stateTax] of [
-    [2999, 2999, 1947.0295],
+    [2999, 2999, 1947],
     [3000, 3000, 1947],
     [3001, 3000, 1947],
   ]) {
@@ -341,47 +374,38 @@ test("IN ordinary and first-year child exemptions honor the student age boundari
   );
 });
 
-test("IN all 92 county rates reconcile to CT-40, apart from Boone withholding proration", () => {
+test("IN all 92 county benchmark liabilities round on the annual CT-40 rates", () => {
   const ref = references.IN;
-  const published = new Map(
-    [...source(ref.countySource).matchAll(/^(\d{2}) .+? (\.\d+)\*?$/gm)].map(([, id, rate]) => [
-      Number(id),
-      Number(rate),
-    ]),
-  );
+  const published = [...source(ref.countySource).matchAll(/^(\d{2}) .+? (\.\d+)\*?$/gm)];
   const input = localInput.parse(packet("IN", "local-income.json"));
-  assert.equal(published.size, ref.counties);
+  assert.equal(published.length, ref.counties);
   assert.equal(input.counties.length, ref.counties);
+  assert.equal(input.levies.length, ref.counties);
   const byCounty = new Map(input.levies.map(levy => [levy.key, levy]));
-  assert.equal(input.levies.length, 93);
-  for (let county = 1; county <= ref.counties; county++) {
-    const countyData = input.counties[county - 1];
-    assert.equal(countyData.areas.length, 1);
-    const levies = countyData.areas[0].levyKeys.map(key => byCounty.get(key));
-    const rates = levies.map(levy => {
-      assert.ok(levy?.calculation.kind === "schedule");
-      assert.equal(levy.component, "county");
-      assert.equal(levy.calculation.baseAtBenchmark, 74000);
-      return levy.calculation.brackets[0].rateFraction;
-    });
-    if (county === 6) {
-      assert.deepEqual(rates, [ref.boone.january, ref.boone.october]);
-      assert.deepEqual(
-        levies.map(levy => levy?.effective),
-        [
-          { from: "2026-01-01", through: "2026-09-30" },
-          { from: "2026-10-01", through: "2026-12-31" },
-        ],
-      );
-      assert.equal(published.get(county), ref.boone.residentReturn);
-    } else {
-      assert.deepEqual(rates, [published.get(county)], countyData.id);
-    }
+  let weightedDollars = 0;
+  for (const [index, [, code, printedRate]] of published.entries()) {
+    assert.equal(Number(code), index + 1);
+    const county = input.counties[index];
+    assert.equal(county.areas.length, 1);
+    const levy = byCounty.get(county.areas[0].levyKeys[0]);
+    assert.ok(levy?.calculation.kind === "worksheet");
+    assert.equal(levy.source, ref.countySource);
+    assert.equal(levy.component, "county");
+    assert.deepEqual(levy.effective, { from: "2026-01-01", through: "2026-12-31" });
+    const benchmarkTax = Math.round(Number(printedRate) * 74000);
+    assert.equal(levy.calculation.taxForEffectivePeriod, benchmarkTax, county.id);
+    assert.ok(levy.calculation.derivation.includes(`rate ${printedRate} on`), county.id);
+    weightedDollars += benchmarkTax * county.residents;
   }
+  const average = weightedDollars / input.statePopulation;
+  near(average, 1297.7512863647842, "population-weighted county liability");
+  assert.equal(Number(published[5][2]), ref.boone.residentReturn);
+  assert.equal(Math.round(1674 * ref.boone.residentReturn), 28);
+  assert.equal(Math.round((1674 * (273 * ref.boone.january + 92 * ref.boone.october)) / 365), 29);
   assert.deepEqual(deriveLocalIncome(input).localIncome, column("US-IN").localIncome);
 
   const indiana = inSingle(70000, 3000);
-  near(indiana.tax("county-income"), 1211.174693355206, "IN statewide county proxy");
+  near(indiana.tax("county-income"), (70000 * average) / 75000, "IN statewide county proxy");
   assert.equal(indiana.tax("city-income"), 0);
   for (const [rate, statutory] of [
     [0.011, 726],
@@ -398,6 +422,43 @@ test("IN all 92 county rates reconcile to CT-40, apart from Boone withholding pr
     }),
   );
   near(hamilton.tax("county-income"), 770, "Entering Hamilton's 1.1% as a gross rate overstates CT-40 by $44");
+});
+
+test("IN deferred Lake County Worksheets A–D limit the credit to paid tax and half the phaseout headroom", () => {
+  const params = program(column("US-IN").incomeTax.credits, "in-lake-county-deferred").params;
+  assert.equal(params["not-yet-modelled"], true);
+  assert.equal(params.refundable, true);
+  assert.equal(pilotAmount(params["phaseout-headroom-fraction"]), 0.5);
+  for (const [separate, income, bill, expected] of [
+    [false, 17999, 400, 300],
+    [false, 18000, 400, 300],
+    [false, 18001, 400, 300],
+    [false, 18300, 300, 150],
+    [false, 18300, 100, 100],
+    [false, 18599, 400, 1],
+    [false, 18600, 400, 0],
+    [true, 8999, 400, 150],
+    [true, 9000, 400, 150],
+    [true, 9001, 400, 150],
+    [true, 9150, 400, 75],
+    [true, 9299, 400, 1],
+    [true, 9300, 400, 0],
+  ] as const) {
+    const prefix = separate ? "separate-" : "";
+    const phaseout = pilotAmount(params[`${prefix}phaseout-from`]);
+    const ceiling = pilotAmount(params[`${prefix}income-ceiling`]);
+    const maximum = pilotAmount(params[`${prefix}maximum`]);
+    const headroom = Math.round(Math.max(0, ceiling - income) * pilotAmount(params["phaseout-headroom-fraction"]));
+    assert.equal(Math.min(bill, income < phaseout ? maximum : headroom), expected);
+  }
+  const current = stateResult(
+    household("US-IN", {
+      wages: [19300],
+      tenure: "owner",
+      overrides: { annualPropertyBill: 300 },
+    }),
+  );
+  assert.equal(current.credit("in-lake-county-deferred"), 0, "county-specific credit remains deferred");
 });
 
 function indianaElderly(wages: number, ages: number[], data = year) {
@@ -439,6 +500,8 @@ test("IN unified elderly credit uses IT-40 income tiers and distinct SC-40 filin
     assert.equal(indianaElderly(wages, [65, 66]), both);
   }
   assert.equal(indianaElderly(999, [64]), 0);
+  assert.match(String(params.eligibility), /otherwise eligible dependent may claim/);
+  assert.equal(indianaElderly(900, [65]), 100, "otherwise eligible dependent at age 65");
   const age64 = household("US-IN", {
     wages: [999],
     adultAge: 64,
@@ -460,6 +523,10 @@ test("IN fuel holidays use three inclusive periods and retain the inspection fee
       ["2026-12-05", "2026-12-31", 0.38],
     ],
   );
+  const december = fuel.periods[2].rate;
+  assert.equal(december.status, "available");
+  assert.ok(december.evidence.sources.includes("p600-in-gas-resumption"));
+  assert.match(source("p600-in-gas-resumption"), /will resume collection of both taxes on December 5, 2026/);
   const owner = complete(moved("ny-owner", "US-IN"));
   const federalFuel = owner.tax("federal-gasoline");
   assert.ok(typeof federalFuel === "number");
@@ -496,36 +563,57 @@ function ndTaxable(
   );
 }
 
-test("ND brackets and resident-table approximation at whole-dollar edges", () => {
-  for (const [status, zero, top, atTop] of [
-    [filing.single, 49575, 250400, 3916.0875],
-    [filing.head, 66400, 277600, 4118.4],
-    [filing.joint, 82800, 304850, 4329.975],
+test("ND prior-year resident table agrees with midpoint brackets for every published $50 band", () => {
+  const sourceText = source("p600-nd-resident-table");
+  const starts = new Set<number>();
+  for (const line of sourceText.split("\n")) {
+    if (!/^\d[\d,]*(?: \d[\d,]*)+$/.test(line)) continue;
+    const values = line.replaceAll(",", "").split(" ").map(Number);
+    if (values.length % 6 !== 0) continue;
+    for (let index = 0; index < values.length; index += 6) {
+      const [from, below, ...published] = values.slice(index, index + 6);
+      if (below - from !== 50 || from < 40000 || below > 100000) continue;
+      const zeroBands = [48475, 80975, 40475, 64950];
+      const calculated = zeroBands.map(zero => Math.floor((Math.max(0, from + 25 - zero) * 195 + 5000) / 10000));
+      assert.deepEqual(calculated, published, `2025 row $${from} to $${below}`);
+      starts.add(from);
+    }
+  }
+  assert.ok(starts.size >= 1195);
+  assert.ok(starts.has(99950));
+});
+
+test("ND projected resident table and whole-dollar schedules meet at $100,000", () => {
+  for (const [status, zero, firstNonzeroRow, top, atTop, aboveTop] of [
+    [filing.single, 49575, 49600, 250400, 3916, 3917],
+    [filing.head, 66400, 66450, 277600, 4118, 4120],
+    [filing.joint, 82800, 82850, 304850, 4330, 4331],
   ] as const) {
     for (const [taxable, tax] of [
       [zero - 1, 0],
       [zero, 0],
-      [zero + 1, 0.0195],
-      [top - 1, atTop - 0.0195],
+      [zero + 1, 0],
+      [firstNonzeroRow - 1, 0],
+      [firstNonzeroRow, 1],
+      [firstNonzeroRow + 1, 1],
+      [top - 1, atTop],
       [top, atTop],
-      [top + 1, atTop + 0.025],
+      [top + 1, atTop],
+      [top + 50, aboveTop],
     ]) {
       const nd = ndTaxable(status, taxable);
       assert.equal(nd.base.taxableIncome, taxable);
-      near(nd.tax("state-income"), tax, "ND schedule from published brackets");
+      assert.equal(nd.tax("state-income"), tax, `ND ${status} tax at $${taxable}`);
     }
   }
-  for (const [taxable, engine, projectedReturn] of [
-    [49599, 0.468, 0],
-    [49600, 0.4875, 1],
-    [99999, 983.268, 983],
-    [100000, 983.2875, 983],
-    [100001, 983.307, 983],
+  for (const [taxable, tax] of [
+    [74638, 488],
+    [99999, 983],
+    [100000, 983],
+    [100001, 983],
+    [100447, 992],
   ]) {
-    const nd = ndTaxable(filing.single, taxable);
-    near(nd.tax("state-income"), engine, "ND below-table schedule estimate");
-    const basis = taxable < 100000 ? Math.floor(taxable / 50) * 50 + 25 : taxable;
-    assert.equal(Math.round(Math.max(0, (basis - 49575) * 0.0195)), projectedReturn);
+    assert.equal(ndTaxable(filing.single, taxable).tax("state-income"), tax, `ND cutoff tax on $${taxable}`);
   }
 });
 
@@ -695,7 +783,7 @@ mutation(
     assert.ok(Array.isArray(params.brackets));
     changeAmount(pilotFields(params.brackets[0]).rate, 0.04);
   },
-  data => near(iaSingle(75000, data).line("ia-schedule"), 2238.2, "flat rate"),
+  data => near(iaSingle(75000, data).line("ia-schedule"), 2238, "flat rate"),
 );
 mutation(
   "US-IA",
@@ -741,7 +829,7 @@ mutation(
   "ia-schedule",
   "retirement age",
   params => changeAmount(params["retirement-exclusion-minimum-age"], 56),
-  data => near(iaRetirement(50000, 55, 10000, data), 1248.2, "retirement age"),
+  data => near(iaRetirement(50000, 55, 10000, data), 1248, "retirement age"),
 );
 
 test("IA requires the P6c refundability supplement for its single low-income cap", () => {
@@ -815,16 +903,16 @@ test("IN Boone county-rate mutation changes the county-only Basic derivation", (
   const verify = () =>
     assert.deepEqual(deriveLocalIncome(input).localIncome, column("US-IN").localIncome, "county-only derivation");
   verify();
-  const boone = input.levies.find(levy => levy.effective.from === "2026-10-01");
-  assert.ok(boone?.calculation.kind === "schedule");
-  boone.calculation.brackets[0].rateFraction = 0.017;
+  const boone = input.levies.find(levy => levy.key === "in-county-011");
+  assert.ok(boone?.calculation.kind === "worksheet");
+  boone.calculation.taxForEffectivePeriod = 1259;
   assert.throws(verify, /county-only derivation/);
 });
 
 for (const [index, key, value, taxable, expected] of [
-  [1, "from", 49576, 49576, 0.0195],
-  [1, "rate", 0.02, 50575, 19.5],
-  [2, "rate", 0.026, 251400, 3941.0875],
+  [1, "from", 49625, 49600, 1],
+  [1, "rate", 0.02, 52000, 48],
+  [2, "rate", 0.026, 251400, 3941],
 ] as const) {
   mutation(
     "US-ND",
@@ -867,3 +955,29 @@ mutation(
   params => changeAmount(params["renter-refund-maximum"], 599),
   data => assert.equal(ndRenterRefund(65, 35000, 10000, data), 600, "renter refund cap"),
 );
+
+for (const [state, wages, interest, bill, countyRate, payment, taxable, federalTax, stateTax] of [
+  ["IA", 105000, 20921, 2000, 0, 3079, 79000, 12098, 2962],
+  ["IN", 100000, 18674, 1500, 1.95, 4826, 75000, 11218, 2876],
+  ["ND", 100000, 23362, 2000, 0, 488, 74150, 11031, 480],
+  ["ND", 150000, 45553, 4000, 1.07, 2597, 97850, 16245, 942],
+] as const) {
+  test(`${state} annual return precision preserves federal tax-table row at $${taxable}`, () => {
+    const owner = stateResult(
+      household(`US-${state}`, {
+        wages: [wages],
+        tenure: "owner",
+        entries: { annualMortgageInterest: interest },
+        overrides: {
+          annualPropertyBill: bill,
+          countyEffectivePercentOfGross: countyRate,
+          cityEffectivePercentOfGross: 0,
+        },
+      }),
+    );
+    assert.equal(owner.tax("federal-income"), federalTax, "federal table tax");
+    assert.equal(owner.tax("state-income"), stateTax, "final state-return tax");
+    near(owner.income.federal.taxableIncome, taxable, "federal taxable income");
+    near(owner.income.estimatedStateLocalIncomeTaxPaid.value, payment, "return payment before federal SALT");
+  });
+}

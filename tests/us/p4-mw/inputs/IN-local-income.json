@@ -2,12 +2,12 @@
   "year": 2026,
   "jurisdiction": "US-IN",
   "sources": {
-    "p4-mw-in-withholding": {
-      "label": "How to Compute Withholding for State and County Income Tax",
+    "p414-in-ct40": {
+      "label": "2026 Indiana CT-40 county tax schedule",
       "publisher": "Indiana Department of Revenue",
-      "url": "https://www.in.gov/dor/files/dn01.pdf",
+      "url": "https://forms.in.gov/Download.aspx?id=17279",
       "vintage": "2026",
-      "retrievedOn": "2026-12-02",
+      "retrievedOn": "2026-12-04",
       "publicationStatus": "final"
     },
     "p4-mw-county-2025": {
@@ -17,36 +17,23 @@
       "vintage": "2025",
       "retrievedOn": "2026-12-02",
       "publicationStatus": "final"
-    },
-    "p4-mw-in-county-january": {
-      "label": "State Budget Agency - 2026 Certified Local Income Tax Report",
-      "publisher": "Indiana State Budget Agency",
-      "url": "https://www.in.gov/dlgf/files/2026-reports/251125-STATE-BUDGET-AGENCY-2026-Certified-Local-Income-Tax-Report.pdf",
-      "vintage": "2026",
-      "retrievedOn": "2026-12-02",
-      "publicationStatus": "final"
     }
   },
   "pins": [
     {
-      "source": "p4-mw-in-withholding",
-      "path": "../../../../docs/verification/2026/sources/p4-mw-in-withholding.txt",
-      "sha256": "bea3c9452fedbe9a29dee22c4a96bb9a57af642e66012b03a582bae73e657a68"
+      "source": "p414-in-ct40",
+      "path": "../../../../docs/verification/2026/sources/p414-in-ct40.txt",
+      "sha256": "ca33a931d2a30034df43532e1d2435f79460d98df63785ada890ad21482ba306"
     },
     {
       "source": "p4-mw-county-2025",
       "path": "../../../../docs/verification/2026/sources/p4-mw-county-2025.txt",
       "sha256": "c89fbc7c4f9de88df643a8bb885ef29a0641374a03e255cf587f8e74080d914f"
-    },
-    {
-      "source": "p4-mw-in-county-january",
-      "path": "../../../../docs/verification/2026/sources/p4-mw-in-county-january.txt",
-      "sha256": "7b30084f3bda5a737dfe7e650a08d8c6773662cd061701c8a593239cac831402"
     }
   ],
   "benchmark": {
     "grossAnnualWages": 75000,
-    "source": "p4-mw-in-withholding"
+    "source": "p414-in-ct40"
   },
   "populationSource": "p4-mw-county-2025",
   "statePopulation": 6973333,
@@ -113,7 +100,7 @@
       "areas": [
         {
           "id": "in-area-011",
-          "levyKeys": ["in-county-011", "in-county-011-october"]
+          "levyKeys": ["in-county-011"]
         }
       ]
     },
@@ -1069,2697 +1056,1840 @@
       "key": "in-county-001",
       "id": "in-county-001",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.016
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1184,
+        "derivation": "CT-40 rate .016 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1184."
       }
     },
     {
       "key": "in-county-003",
       "id": "in-county-003",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0159
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1177,
+        "derivation": "CT-40 rate .0159 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1177."
       }
     },
     {
       "key": "in-county-005",
       "id": "in-county-005",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0175
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1295,
+        "derivation": "CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295."
       }
     },
     {
       "key": "in-county-007",
       "id": "in-county-007",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0179
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1325,
+        "derivation": "CT-40 rate .0179 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1325."
       }
     },
     {
       "key": "in-county-009",
       "id": "in-county-009",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.025
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1850,
+        "derivation": "CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850."
       }
     },
     {
       "key": "in-county-011",
       "id": "in-county-011",
       "component": "county",
-      "source": "p4-mw-in-county-january",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
-        "through": "2026-09-30"
+        "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single wage worker $75,000 gross minus $1,000 ordinary personal exemption. Official State Budget Agency CY2026 certified local-income report confirms Boone 1.7000 percent before October 1; DOR October notice marks only Boone changed. Uniform wages prorated for period.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.017
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1260,
+        "derivation": "CT-40 rate .017025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1260."
       }
     },
     {
       "key": "in-county-013",
       "id": "in-county-013",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.025234
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1867,
+        "derivation": "CT-40 rate .025234 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1867."
       }
     },
     {
       "key": "in-county-015",
       "id": "in-county-015",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.024733
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1830,
+        "derivation": "CT-40 rate .024733 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1830."
       }
     },
     {
       "key": "in-county-017",
       "id": "in-county-017",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0295
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2183,
+        "derivation": "CT-40 rate .0295 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2183."
       }
     },
     {
       "key": "in-county-019",
       "id": "in-county-019",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.02
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1480,
+        "derivation": "CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480."
       }
     },
     {
       "key": "in-county-021",
       "id": "in-county-021",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0235
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1739,
+        "derivation": "CT-40 rate .0235 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1739."
       }
     },
     {
       "key": "in-county-023",
       "id": "in-county-023",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0265
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1961,
+        "derivation": "CT-40 rate .0265 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1961."
       }
     },
     {
       "key": "in-county-025",
       "id": "in-county-025",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0165
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1221,
+        "derivation": "CT-40 rate .0165 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1221."
       }
     },
     {
       "key": "in-county-027",
       "id": "in-county-027",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.015
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1110,
+        "derivation": "CT-40 rate .015 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1110."
       }
     },
     {
       "key": "in-county-029",
       "id": "in-county-029",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.014
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1036,
+        "derivation": "CT-40 rate .014 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1036."
       }
     },
     {
       "key": "in-county-031",
       "id": "in-county-031",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0245
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1813,
+        "derivation": "CT-40 rate .0245 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1813."
       }
     },
     {
       "key": "in-county-033",
       "id": "in-county-033",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0213
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1576,
+        "derivation": "CT-40 rate .0213 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1576."
       }
     },
     {
       "key": "in-county-035",
       "id": "in-county-035",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.015
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1110,
+        "derivation": "CT-40 rate .015 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1110."
       }
     },
     {
       "key": "in-county-037",
       "id": "in-county-037",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.012
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 888,
+        "derivation": "CT-40 rate .012 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $888."
       }
     },
     {
       "key": "in-county-039",
       "id": "in-county-039",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.02
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1480,
+        "derivation": "CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480."
       }
     },
     {
       "key": "in-county-041",
       "id": "in-county-041",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0282
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2087,
+        "derivation": "CT-40 rate .0282 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2087."
       }
     },
     {
       "key": "in-county-043",
       "id": "in-county-043",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0189
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1399,
+        "derivation": "CT-40 rate .0189 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1399."
       }
     },
     {
       "key": "in-county-045",
       "id": "in-county-045",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.021
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1554,
+        "derivation": "CT-40 rate .021 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1554."
       }
     },
     {
       "key": "in-county-047",
       "id": "in-county-047",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.017
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1258,
+        "derivation": "CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258."
       }
     },
     {
       "key": "in-county-049",
       "id": "in-county-049",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0288
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2131,
+        "derivation": "CT-40 rate .0288 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2131."
       }
     },
     {
       "key": "in-county-051",
       "id": "in-county-051",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.013
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 962,
+        "derivation": "CT-40 rate .013 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $962."
       }
     },
     {
       "key": "in-county-053",
       "id": "in-county-053",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0275
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2035,
+        "derivation": "CT-40 rate .0275 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2035."
       }
     },
     {
       "key": "in-county-055",
       "id": "in-county-055",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0235
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1739,
+        "derivation": "CT-40 rate .0235 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1739."
       }
     },
     {
       "key": "in-county-057",
       "id": "in-county-057",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.011
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 814,
+        "derivation": "CT-40 rate .011 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $814."
       }
     },
     {
       "key": "in-county-059",
       "id": "in-county-059",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0194
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1436,
+        "derivation": "CT-40 rate .0194 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1436."
       }
     },
     {
       "key": "in-county-061",
       "id": "in-county-061",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.01
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 740,
+        "derivation": "CT-40 rate .01 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $740."
       }
     },
     {
       "key": "in-county-063",
       "id": "in-county-063",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.017
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1258,
+        "derivation": "CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258."
       }
     },
     {
       "key": "in-county-065",
       "id": "in-county-065",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0202
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1495,
+        "derivation": "CT-40 rate .0202 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1495."
       }
     },
     {
       "key": "in-county-067",
       "id": "in-county-067",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0235
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1739,
+        "derivation": "CT-40 rate .0235 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1739."
       }
     },
     {
       "key": "in-county-069",
       "id": "in-county-069",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0195
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1443,
+        "derivation": "CT-40 rate .0195 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1443."
       }
     },
     {
       "key": "in-county-071",
       "id": "in-county-071",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.021
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1554,
+        "derivation": "CT-40 rate .021 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1554."
       }
     },
     {
       "key": "in-county-073",
       "id": "in-county-073",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.02864
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2119,
+        "derivation": "CT-40 rate .02864 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2119."
       }
     },
     {
       "key": "in-county-075",
       "id": "in-county-075",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.025
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1850,
+        "derivation": "CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850."
       }
     },
     {
       "key": "in-county-077",
       "id": "in-county-077",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0103
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 762,
+        "derivation": "CT-40 rate .0103 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $762."
       }
     },
     {
       "key": "in-county-079",
       "id": "in-county-079",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.025
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1850,
+        "derivation": "CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850."
       }
     },
     {
       "key": "in-county-081",
       "id": "in-county-081",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.014
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1036,
+        "derivation": "CT-40 rate .014 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1036."
       }
     },
     {
       "key": "in-county-083",
       "id": "in-county-083",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.017
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1258,
+        "derivation": "CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258."
       }
     },
     {
       "key": "in-county-085",
       "id": "in-county-085",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.01
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 740,
+        "derivation": "CT-40 rate .01 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $740."
       }
     },
     {
       "key": "in-county-087",
       "id": "in-county-087",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0165
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1221,
+        "derivation": "CT-40 rate .0165 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1221."
       }
     },
     {
       "key": "in-county-089",
       "id": "in-county-089",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.015
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1110,
+        "derivation": "CT-40 rate .015 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1110."
       }
     },
     {
       "key": "in-county-091",
       "id": "in-county-091",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0145
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1073,
+        "derivation": "CT-40 rate .0145 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1073."
       }
     },
     {
       "key": "in-county-093",
       "id": "in-county-093",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0175
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1295,
+        "derivation": "CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295."
       }
     },
     {
       "key": "in-county-095",
       "id": "in-county-095",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0225
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1665,
+        "derivation": "CT-40 rate .0225 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1665."
       }
     },
     {
       "key": "in-county-097",
       "id": "in-county-097",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0202
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1495,
+        "derivation": "CT-40 rate .0202 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1495."
       }
     },
     {
       "key": "in-county-099",
       "id": "in-county-099",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0125
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 925,
+        "derivation": "CT-40 rate .0125 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $925."
       }
     },
     {
       "key": "in-county-101",
       "id": "in-county-101",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.025
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1850,
+        "derivation": "CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850."
       }
     },
     {
       "key": "in-county-103",
       "id": "in-county-103",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0254
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1880,
+        "derivation": "CT-40 rate .0254 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1880."
       }
     },
     {
       "key": "in-county-105",
       "id": "in-county-105",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0214
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1584,
+        "derivation": "CT-40 rate .0214 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1584."
       }
     },
     {
       "key": "in-county-107",
       "id": "in-county-107",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0265
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1961,
+        "derivation": "CT-40 rate .0265 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1961."
       }
     },
     {
       "key": "in-county-109",
       "id": "in-county-109",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0272
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2013,
+        "derivation": "CT-40 rate .0272 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2013."
       }
     },
     {
       "key": "in-county-111",
       "id": "in-county-111",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.01
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 740,
+        "derivation": "CT-40 rate .01 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $740."
       }
     },
     {
       "key": "in-county-113",
       "id": "in-county-113",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0175
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1295,
+        "derivation": "CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295."
       }
     },
     {
       "key": "in-county-115",
       "id": "in-county-115",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.02
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1480,
+        "derivation": "CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480."
       }
     },
     {
       "key": "in-county-117",
       "id": "in-county-117",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0175
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1295,
+        "derivation": "CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295."
       }
     },
     {
       "key": "in-county-119",
       "id": "in-county-119",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.025
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1850,
+        "derivation": "CT-40 rate .025 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1850."
       }
     },
     {
       "key": "in-county-121",
       "id": "in-county-121",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0265
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1961,
+        "derivation": "CT-40 rate .0265 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1961."
       }
     },
     {
       "key": "in-county-123",
       "id": "in-county-123",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.014
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1036,
+        "derivation": "CT-40 rate .014 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1036."
       }
     },
     {
       "key": "in-county-125",
       "id": "in-county-125",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.012
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 888,
+        "derivation": "CT-40 rate .012 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $888."
       }
     },
     {
       "key": "in-county-127",
       "id": "in-county-127",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.005
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 370,
+        "derivation": "CT-40 rate .005 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $370."
       }
     },
     {
       "key": "in-county-129",
       "id": "in-county-129",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0145
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1073,
+        "derivation": "CT-40 rate .0145 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1073."
       }
     },
     {
       "key": "in-county-131",
       "id": "in-county-131",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0285
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2109,
+        "derivation": "CT-40 rate .0285 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2109."
       }
     },
     {
       "key": "in-county-133",
       "id": "in-county-133",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.023
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1702,
+        "derivation": "CT-40 rate .023 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1702."
       }
     },
     {
       "key": "in-county-135",
       "id": "in-county-135",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.03
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2220,
+        "derivation": "CT-40 rate .03 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2220."
       }
     },
     {
       "key": "in-county-137",
       "id": "in-county-137",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0238
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1761,
+        "derivation": "CT-40 rate .0238 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1761."
       }
     },
     {
       "key": "in-county-139",
       "id": "in-county-139",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0215
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1591,
+        "derivation": "CT-40 rate .0215 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1591."
       }
     },
     {
       "key": "in-county-141",
       "id": "in-county-141",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0175
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1295,
+        "derivation": "CT-40 rate .0175 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1295."
       }
     },
     {
       "key": "in-county-143",
       "id": "in-county-143",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0216
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1598,
+        "derivation": "CT-40 rate .0216 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1598."
       }
     },
     {
       "key": "in-county-145",
       "id": "in-county-145",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.017
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1258,
+        "derivation": "CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258."
       }
     },
     {
       "key": "in-county-147",
       "id": "in-county-147",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.008
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 592,
+        "derivation": "CT-40 rate .008 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $592."
       }
     },
     {
       "key": "in-county-149",
       "id": "in-county-149",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0171
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1265,
+        "derivation": "CT-40 rate .0171 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1265."
       }
     },
     {
       "key": "in-county-151",
       "id": "in-county-151",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0199
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1473,
+        "derivation": "CT-40 rate .0199 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1473."
       }
     },
     {
       "key": "in-county-153",
       "id": "in-county-153",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.017
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1258,
+        "derivation": "CT-40 rate .017 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1258."
       }
     },
     {
       "key": "in-county-155",
       "id": "in-county-155",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0145
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1073,
+        "derivation": "CT-40 rate .0145 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1073."
       }
     },
     {
       "key": "in-county-157",
       "id": "in-county-157",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0128
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 947,
+        "derivation": "CT-40 rate .0128 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $947."
       }
     },
     {
       "key": "in-county-159",
       "id": "in-county-159",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.026
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1924,
+        "derivation": "CT-40 rate .026 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1924."
       }
     },
     {
       "key": "in-county-161",
       "id": "in-county-161",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0275
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2035,
+        "derivation": "CT-40 rate .0275 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2035."
       }
     },
     {
       "key": "in-county-163",
       "id": "in-county-163",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0125
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 925,
+        "derivation": "CT-40 rate .0125 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $925."
       }
     },
     {
       "key": "in-county-165",
       "id": "in-county-165",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.015
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1110,
+        "derivation": "CT-40 rate .015 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1110."
       }
     },
     {
       "key": "in-county-167",
       "id": "in-county-167",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.02
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1480,
+        "derivation": "CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480."
       }
     },
     {
       "key": "in-county-169",
       "id": "in-county-169",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.029
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2146,
+        "derivation": "CT-40 rate .029 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $2146."
       }
     },
     {
       "key": "in-county-171",
       "id": "in-county-171",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0212
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1569,
+        "derivation": "CT-40 rate .0212 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1569."
       }
     },
     {
       "key": "in-county-173",
       "id": "in-county-173",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.01
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 740,
+        "derivation": "CT-40 rate .01 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $740."
       }
     },
     {
       "key": "in-county-175",
       "id": "in-county-175",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.02
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1480,
+        "derivation": "CT-40 rate .02 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1480."
       }
     },
     {
       "key": "in-county-177",
       "id": "in-county-177",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0125
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 925,
+        "derivation": "CT-40 rate .0125 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $925."
       }
     },
     {
       "key": "in-county-179",
       "id": "in-county-179",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.021
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1554,
+        "derivation": "CT-40 rate .021 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1554."
       }
     },
     {
       "key": "in-county-181",
       "id": "in-county-181",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0232
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1717,
+        "derivation": "CT-40 rate .0232 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1717."
       }
     },
     {
       "key": "in-county-183",
       "id": "in-county-183",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p414-in-ct40",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+        "definition": "Form IT-40 line 7 after deductions and exemptions."
       },
       "effective": {
         "from": "2026-01-01",
         "through": "2026-12-31"
       },
       "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.016829
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
-      }
-    },
-    {
-      "key": "in-county-011-october",
-      "id": "in-county-011",
-      "component": "county",
-      "source": "p4-mw-in-withholding",
-      "onlyAboveBenchmark": false,
-      "statutoryBase": {
-        "kind": "state-taxable-income",
-        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
-      },
-      "effective": {
-        "from": "2026-10-01",
-        "through": "2026-12-31"
-      },
-      "calculation": {
-        "kind": "schedule",
-        "baseAtBenchmark": 74000,
-        "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single wage worker $75,000 gross minus $1,000 personal exemption. DOR October 2026 rate 1.71 percent applies October 1 through December 31. Uniform wages prorated for period.",
-        "brackets": [
-          {
-            "from": 0,
-            "rateFraction": 0.0171
-          }
-        ],
-        "fixedAnnualAmount": 0,
-        "nonrefundableCredit": 0
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1245,
+        "derivation": "CT-40 rate .016829 on $74,000 ($75,000 gross less $1,000 personal exemption), rounded to $1245."
       }
     }
   ]

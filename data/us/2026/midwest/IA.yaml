@@ -58,13 +58,24 @@ incomeTax:
                 evidence: *a1
               married-filing-separately:
                 status: available
-                value: 13500
+                value: 9000
                 unit: USD/year
-                evidence: *a1
+                evidence: &separateExemption
+                  sources: [p600-ia-taxable-income]
+                  vintage: "2025"
+                  basis: carry-forward
+                  estimated: true
+                  derivation: Carry the two inclusive filing-status 3 limits from the final IA 1040 line 4 instructions.
+          separate-filers-combined-low-income-threshold:
+            status: available
+            value: 13500
+            unit: USD/year
+            evidence: *separateExemption
           low-income-base: Iowa taxable income plus federal deductions actually included, personal exemption, QBI and
             relevant NOL/lump-sum additions. For ordinary wages this is net income before the federal
-            standard/itemized deduction. Married separately tests both spouses combined. Low-income exemption
-            does not block refundable EITC.
+            standard/itemized deduction. Married separately requires the filer to meet the individual limit and both
+            spouses to meet the combined limit, with the filer unclaimed as a dependent. Low-income exemption does not
+            block refundable EITC.
           additional-health-deduction-minimum-age:
             status: available
             value: 65
@@ -79,7 +90,7 @@ incomeTax:
     status: available
     programs:
       - id: ia-schedule
-        program: marginal-brackets
+        program: us-marginal-brackets
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -89,12 +100,12 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a2
-          sources:
-            - p4-mw-ia-rate
-          vintage: "2026"
-          basis: published
-          estimated: false
+        evidence:
+          sources: [p4-mw-ia-rate, p4-mw-ia-book]
+          vintage: "2025; 2026"
+          basis: derived
+          estimated: true
+          derivation: Enacted 2026 rate with the whole-dollar filing election carried from final 2025 IA 1040 instructions.
         params:
           brackets:
             - fields:
@@ -102,7 +113,11 @@ incomeTax:
                   status: available
                   value: 0
                   unit: USD/year
-                  evidence: *a2
+                  evidence: &a2
+                    sources: [p4-mw-ia-rate]
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
                 rate:
                   status: available
                   value: 0.038

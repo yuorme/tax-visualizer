@@ -39,19 +39,20 @@ incomeTax:
     status: available
     programs:
       - id: nd-schedule-single
-        program: marginal-brackets
+        program: us-marginal-brackets
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - single
-        evidence: &a2
-          sources:
-            - p4-mw-nd-estimated
-          vintage: "2026"
-          basis: published
-          estimated: false
+        evidence: &residentSchedule
+          sources: [p4-mw-nd-estimated, p600-nd-resident-table, p600-nd-return-rounding]
+          vintage: "2025; 2026"
+          basis: derived
+          estimated: true
+          derivation: Carry the prior-year resident table layout and whole-dollar return precision to the published
+            2026 brackets. The final 2026 resident table is pending.
         params:
           brackets:
             - fields:
@@ -59,7 +60,11 @@ incomeTax:
                   status: available
                   value: 0
                   unit: USD/year
-                  evidence: *a2
+                  evidence: &a2
+                    sources: [p4-mw-nd-estimated]
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
                 rate:
                   status: available
                   value: 0
@@ -87,17 +92,20 @@ incomeTax:
                   value: 0.025
                   unit: fraction
                   evidence: *a2
-          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
-            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+                base-tax:
+                  status: available
+                  value: 3916.09
+                  unit: USD/year
+                  evidence: *a2
       - id: nd-schedule-head-of-household
-        program: marginal-brackets
+        program: us-marginal-brackets
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - head-of-household
-        evidence: *a2
+        evidence: *residentSchedule
         params:
           brackets:
             - fields:
@@ -133,17 +141,20 @@ incomeTax:
                   value: 0.025
                   unit: fraction
                   evidence: *a2
-          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
-            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+                base-tax:
+                  status: available
+                  value: 4118.40
+                  unit: USD/year
+                  evidence: *a2
       - id: nd-schedule-married-filing-jointly
-        program: marginal-brackets
+        program: us-marginal-brackets
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - married-filing-jointly
-        evidence: *a2
+        evidence: *residentSchedule
         params:
           brackets:
             - fields:
@@ -179,17 +190,20 @@ incomeTax:
                   value: 0.025
                   unit: fraction
                   evidence: *a2
-          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
-            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+                base-tax:
+                  status: available
+                  value: 4329.98
+                  unit: USD/year
+                  evidence: *a2
       - id: nd-schedule-married-filing-separately
-        program: marginal-brackets
+        program: us-marginal-brackets
         stage: state-schedule
         effective:
           from: 2026-01-01
           through: 2026-12-31
         filingStatuses:
           - married-filing-separately
-        evidence: *a2
+        evidence: *residentSchedule
         params:
           brackets:
             - fields:
@@ -225,8 +239,11 @@ incomeTax:
                   value: 0.025
                   unit: fraction
                   evidence: *a2
-          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
-            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+                base-tax:
+                  status: available
+                  value: 2164.99
+                  unit: USD/year
+                  evidence: *a2
   credits:
     status: available
     programs:
