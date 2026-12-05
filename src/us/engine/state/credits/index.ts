@@ -240,6 +240,11 @@ export function createStateCreditCalculator(
         if (refundable) {
           refundableCredits.push(credit);
           usedRefundable += amount;
+          if (
+            program.params["federal-treatment"] === "prior-year-property-tax-recovery" &&
+            input.quantities.tenure === "owner"
+          )
+            returnLines.priorYearPropertyTaxRefund = (returnLines.priorYearPropertyTaxRefund ?? 0) + amount;
           // Separate payments count in household tax but do not reduce Schedule A income tax paid.
           if (
             !component.propertyBillRelief &&

@@ -174,12 +174,16 @@ export function residentScheduleTax(
         const taxable = income < amount(p["table-below"]) ? midpoint(income, p["table-band-width"]) : income;
         return [Math.round(brackets(p.brackets, taxable))];
       }
-      case "nj-schedule-a":
-        return [
-          income < amount(p["table-below"])
-            ? Math.round(brackets(p.brackets, midpoint(income, p["table-band-width"])))
-            : ordinary(),
-        ];
+      case "nj-resident-schedule-v1": {
+        if (income >= amount(p["table-below"])) return [ordinary()];
+        const taxable = midpoint(income, p["table-band-width"]);
+        const bands = rows(p.brackets);
+        const tax = bands.reduce((sum, band, i) => {
+          const end = bands[i + 1] ? Math.min(taxable, amount(bands[i + 1].from)) : taxable;
+          return sum + Math.max(0, end - amount(band.from)) * rate(band.rate);
+        }, 0);
+        return [Math.round(tax)];
+      }
       case "mt-resident-schedule-v1":
         return [returnPrecision(ordinary(), p["tax-decimal-places"])];
       case "nm-resident-schedule-v1": {

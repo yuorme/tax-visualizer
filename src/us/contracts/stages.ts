@@ -88,6 +88,8 @@ export interface DeductionCandidate {
   }>;
   eligibleGeneralSalesTax: ResolvedInput<"USD/year">;
   deductibleRealPropertyTax: ResolvedInput<"USD/year">;
+  /** Gross refund of a prior property-tax payment, before the federal tax-benefit limits. */
+  priorYearPropertyTaxRefund?: number;
 }
 
 /** Named federal lines needed by conformity, credit and federal-subtraction rules. Amounts are annual USD. */

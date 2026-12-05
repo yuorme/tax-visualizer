@@ -56,9 +56,26 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     validateWorkerIds(filingUnit, workers);
     const wages = totalIncomeWages(workers);
     const wagesAndPensions = decimalSum(wages, ...filingUnit.adults.map(a => a.annualQualifyingPension ?? 0));
-    const agi = decimalSum(wagesAndPensions, candidate.taxablePropertyTaxRecovery ?? 0);
-    const deduction = deductions(scenario, candidate, agi, data, filingUnit.filingStatus, workers);
-    const taxableIncome = Math.max(0, agi - deduction.deduction);
+    const baseAgi = decimalSum(wagesAndPensions, candidate.taxablePropertyTaxRecovery ?? 0);
+    const proxy = deductions(scenario, candidate, baseAgi, data, filingUnit.filingStatus, workers);
+    const agi = proxy.propertyTaxRecovery ? decimalSum(baseAgi, proxy.propertyTaxRecovery) : baseAgi;
+    const deduction = proxy.propertyTaxRecovery
+      ? deductions(
+          scenario,
+          { ...candidate, priorYearPropertyTaxRefund: 0 },
+          agi,
+          data,
+          filingUnit.filingStatus,
+          workers,
+        )
+      : proxy;
+    // Keep fractional cents through the recovery and its offsetting deduction at tax-table boundaries.
+    const taxableIncome = Math.max(
+      0,
+      proxy.propertyTaxRecovery
+        ? decimalSum(baseAgi, proxy.propertyTaxRecovery, -deduction.deduction)
+        : agi - deduction.deduction,
+    );
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
     const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
     // Form 6251 line 2b removes the taxable property-tax recovery included in regular AGI, leaving wages and pension income.
@@ -121,6 +138,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       additionalLines: {
         ...(educationCredit && { nonrefundableEducationCredit: educationCredit }),
         ...(refundableAmericanOpportunityCredit && { refundableAmericanOpportunityCredit }),
+        ...(candidate.priorYearPropertyTaxRefund && { schedule1Line8z: proxy.propertyTaxRecovery }),
         federalIncomeWages: wages,
         earnedIncome: wages,
         saltCap: deduction.saltCap,

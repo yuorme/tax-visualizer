@@ -1,0 +1,25 @@
+{
+  "amt": {
+    "wages": 240000,
+    "dependentAge": 18,
+    "property": 28200,
+    "recovery": 1000,
+    "taxable": 201779.27,
+    "amti": 240000,
+    "tentativeMinimumTax": 38974,
+    "alternativeMinimumTax": 0,
+    "netFederalTax": 39216.3664
+  },
+  "tableBoundary": {
+    "wages": 32550,
+    "property": 4000,
+    "interest": 11926,
+    "itemizedStateTaxPaid": 674.21375,
+    "itemizedDeduction": 16600.21375,
+    "itemizedRecovery": 500.21375,
+    "itemizedAgi": 33050.21375,
+    "taxable": 16450,
+    "federalTax": 1729,
+    "election": "standard"
+  }
+}
