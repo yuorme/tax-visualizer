@@ -1,4 +1,82 @@
 {
+  "DC": {
+    "sources": [
+      "p4-sa-dc-income-law",
+      "p4-sa-dc-notice",
+      "p4-sa-dc-return",
+      "p4-sa-dc-tax-table",
+      "p4-sa-dc-credit-law",
+      "p4-sa-bls-dc-cpi-window",
+      "p414-dc-schedule-n",
+      "p4-sa-fix-dc-care-dates",
+      "p4-sa-fix-dc-temporary",
+      "p4-sa-fix-dc-repeal",
+      "p4-sa-dc-disapproval",
+      "p4-sa-dc-housing-law",
+      "p414-dc-schedule-h",
+      "p4-sa-dc-leave-law",
+      "p4-sa-dc-payroll",
+      "p414-dc-motor-fuel"
+    ],
+    "topWageRatePercent": 10.75,
+    "schedule": [[0, 4], [10000, 6], [40000, 6.5], [60000, 8.5], [250000, 9.25], [500000, 9.75], [1000000, 10.75]],
+    "tableThrough": 100000,
+    "tableBin": 50,
+    "standardDeductions": {
+      "single": 15000,
+      "head-of-household": 22500,
+      "married-filing-jointly": 30000,
+      "married-filing-separately": 15000
+    },
+    "eitc": {
+      "federalCreditPercentWithChildren": 85,
+      "childless": { "phaseInPercent": 7.65, "phaseoutStart": 23839, "phaseoutPercent": 8.48, "minimumAge": 25 },
+      "noncustodial": {
+        "minimumAge": 18,
+        "maximumAge": 30,
+        "minimumOrderYearShare": 0.5,
+        "currentSupportPaidPercent": 100
+      }
+    },
+    "keepingChildCareAffordable": {
+      "perChild": 1225,
+      "ageUnder": 4,
+      "ageTestDate": "2026-09-30",
+      "preKExpensesThrough": "2026-08-31",
+      "incomeLimits": {
+        "single": 184300,
+        "head-of-household": 184300,
+        "married-filing-jointly": 184300,
+        "married-filing-separately": 92100
+      }
+    },
+    "childCredit": {
+      "fullYearDefault": 0,
+      "temporaryPerChild": 1000,
+      "temporaryAgeUnder": 18,
+      "temporaryThresholds": {
+        "single": 55000,
+        "head-of-household": 55000,
+        "married-filing-jointly": 70000,
+        "married-filing-separately": 35000
+      },
+      "temporaryPhaseoutReduction": 50,
+      "temporaryPhaseoutIncrement": 1000
+    },
+    "scheduleH": {
+      "maximum": 1475,
+      "nonSeniorIncomeCap": 67600,
+      "seniorIncomeCap": 92100,
+      "seniorMinimumAge": 70,
+      "seniorContributionPercent": 3,
+      "rentPropertyTaxPercent": 20,
+      "incomeContributionBands": [[0, 3], [25000, 4], [52000, 5]]
+    },
+    "salesRatePercent": 6,
+    "employeePaidLeave": 0,
+    "employerPaidLeavePercent": 0.75,
+    "gasoline": [["2026-01-01", "2026-09-30", 0.357], ["2026-10-01", "2026-12-31", 0.359]]
+  },
   "DE": {
     "sources": [
       "p4-sa-de-law-rates",
