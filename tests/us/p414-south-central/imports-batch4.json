@@ -1,0 +1,55 @@
+{
+  "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+  "branch": "feat/418-us-data-south-central",
+  "jurisdictions": ["MS"],
+  "files": [
+    {
+      "path": "data/us/2026/south-central/MS.yaml",
+      "sha256": "db00c5340a9650aec258b4fe06bf10eab55bfee6a03849e08c7bd2d6b9c08a7f"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/MS-driving.json",
+      "sha256": "3c93f9a95a0fee4ba1e8bd24a6fbb1fbad2929420f0512aab52025de37f58e0e"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/MS-housing.json",
+      "sha256": "70e8743ca1bc75e6708faa1781fdece285d99c11d8c18617cd88c0f64990c034"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/MS-spending.json",
+      "sha256": "6cd3483bedd0273ebcdd80addb3c18ba6f6bfab8d30adbfc8d6742a0fb139e27"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ms-faq.txt",
+      "sha256": "be1047c80a79f39aedcda2d41adc02a37bc9d2412c3bbba83fdbf0f255adcdb5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ms-gas.txt",
+      "sha256": "386b44b6cd7861010020432427adca2678d435d8cfb3905fce625f24f6cc335a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ms-general.txt",
+      "sha256": "ec75c21f36b15d5fade57430edfa81d47a6aaffba8a82c4480a65899b15a2215"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ms-guide.txt",
+      "sha256": "09e6ea43a9af0872588b40c04d2dac24f27db7b3fa8e79e65a2a182fef3336dd"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ms-incentives-2026.txt",
+      "sha256": "6aa36eccf47956953b8df19b68439005ef89f98522d5cb81cec47e66b4a42ce0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ms-pregnancy-law.txt",
+      "sha256": "ae068b8a5e9322e8cb84c1d438d0e5ca93a976a7ae90b6248229abe281bc9f0a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ms-return.txt",
+      "sha256": "fec5a7cd3f0211013816722bfc1b89e497f1de8f2640326818daab68ca627692"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ms-sales.txt",
+      "sha256": "c793a3f82c3497b87f15a6a6b009eec48912770166fb0ca1573e36b6d6742336"
+    }
+  ]
+}

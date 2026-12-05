@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-NJ",
+  "sources": {
+    "p4-ne-nj-acs-2025": {
+      "label": "ACS1 2025 New Jersey housing E001",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-nj-acs-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-nj-acs-2025.txt",
+      "sha256": "917a80001302f26de9cb82c79b4c81db17b8425965e4412b503fc1479d6fefe8"
+    }
+  ],
+  "acs": {
+    "source": "p4-ne-nj-acs-2025",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 530800,
+    "B25090_001E": 23015962900,
+    "B25082_001E": 1436187203700,
+    "B25064_001E": 1885
+  }
+}

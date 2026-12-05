@@ -1,0 +1,25 @@
+Title: Official Site of The State of New Jersey
+URL: https://www.nj.gov/treasury/taxation/anchor/tenant-faq.shtml
+Fetched: 2026-12-02
+SHA-256 of the original: a064dc8737865a3ed9dd3a473b7fd87740c525c0fcea7718578c18702155ca10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### Frequently Asked Questions (FAQs)

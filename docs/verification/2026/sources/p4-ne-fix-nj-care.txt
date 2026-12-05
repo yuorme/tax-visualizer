@@ -1,0 +1,172 @@
+Title: Official Site of The State of New Jersey
+URL: https://www.nj.gov/treasury/taxation/depcarecred.shtml
+Fetched: 2026-12-02
+SHA-256 of the original: 37a2791b8dd82ea96e04f56399cf453446fbf20d1f89c267ef188968a694cc23
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### Child and Dependent Care Credit
+
+We understand the enormous financial strain child care costs can place on working families. The Child and Dependent Care Credit provides relief for such costs.
+
+Eligible resident taxpayers who are allowed a federal credit for expenses they incur for the care of one or more qualifying individuals are eligible for a credit against their New Jersey Gross Income Tax. A qualifying individual can be a child under age 13 or a spouse or dependent who lived with the taxpayer for more than half the year and is physically or mentally incapable of self-care.
+
+Beginning with Tax Year 2021, amendments to the law were made to help benefit even more New Jerseyans. The taxable income threshold has increased to $150,000, there is no longer a maximum credit limitation, the credit percentage increased for thousands of taxpayers, and eligible claimants can receive a refund of the credit after any tax is paid.
+
+Information on how to claim the 2025 Child and Dependent Care Credit can be found on page 44 of the NJ-1040 Instructions .
+
+The credit will reduce the amount of New Jersey Gross Income Tax a taxpayer owes, and may result in a refund if no taxes are owed. Taxpayers may be able to claim the New Jersey Child and Dependent Care Credit if they:
+
+- Paid expenses for the care of one or more qualifying individuals so that they are able to work or actively look for work;
+- Are allowed the federal child and dependent care credit; and
+- Have New Jersey taxable income of $150,000 or less.
+
+The amount of the New Jersey credit is a percentage of the taxpayer's federal child and dependent care credit and varies according to the amount of the taxpayer's New Jersey taxable income.
+
+Tax Year 2021-2025
+If NJ taxable income is: | Amount of the NJ credit is:
+Not over $30,000 | 50% of federal credit
+over $30,000 but not over $60,000 | 40% of federal credit
+over $60,000 but not over $90,000 | 30% of federal credit
+over $90,000 but not over $120,000 | 20% of federal credit
+over $120,000 but not over $150,000 | 10% of federal credit
+
+Tax Year 2020
+
+Information on how to claim the 2020 Child and Dependent Care Credit can be found on page 34 of the 2020 NJ-1040 Instructions.
+
+The credit will reduce the amount of New Jersey Gross Income Tax a taxpayer owes, but won't result in a refund if no taxes are owed. Taxpayers may be able to claim the New Jersey Child and Dependent Care Credit if they:
+
+- Paid expenses for the care of one or more qualifying individuals so that they are able to work or actively look for work;
+- Are allowed the federal child and dependent care credit; and
+- Have New Jersey taxable income of $60,000 or less.
+
+The amount of the New Jersey credit is a percentage of the taxpayer's federal child and dependent care credit and varies according to the amount of the taxpayer's New Jersey taxable income.
+
+Tax Year 2020
+If NJ taxable income is: | Amount of the NJ credit is:
+Not over $20,000 | 50% of federal credit
+over $20,000 but not over $30,000 | 40% of federal credit
+over $30,000 but not over $40,000 | 30% of federal credit
+over $40,000 but not over $50,000 | 20% of federal credit
+over $50,000 but not over $60,000 | 10% of federal credit
+
+The maximum New Jersey credit cannot exceed $500 for one qualifying individual or $1,000 for two or more qualifying individuals.
+
+Last Updated: Wednesday, 12/03/25
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Division of Taxation
+
+##### Filing and Payments
+
+- File, Pay, and Manage Your Taxes
+- New Jersey Tax Portal
+- Forms and Instructions
+
+##### I am a(n)
+
+- Individual
+- Business
+- Nonprofit
+- Estate or Executor/Administrator
+- Tax Professional
+- U.S. Military Personnel/Veteran
+
+##### I Need To
+
+- Manage My Taxes
+- Check Refund Status
+- Respond to a Notice
+- Update My Information
+- Request a Payment Plan
+- Upload Requested Documents
+- Get a Copy of My Tax Return
+- Request an Inheritance Tax Waiver
+- Get Help and Support
+- Frequently Asked Questions
+- Office of the Taxpayer Advocate
+- Tax Resources
+- Events and Community Relations
+- Schedule an Appointment
+- Publications and Guidance
+- Audits and Collections
+- Explore Tax Information
+- Latest News and Updates
+- Property Tax Relief Programs
+- Disaster Relief
+- Tax Laws and Regulations
+- NJ Tax Alert
+- Fraud Prevention
+- Public Auctions
+
+##### Tax Types
+
+- Individual Income Tax
+- Sales and Use Tax
+- Corporation Business Tax
+- Partnerships
+- Employer Withholding (Payroll) Taxes
+- Pass-Through Business Alternative Income Tax (PTE/BAIT)
+- Inheritance and Estate Tax
+- Local Property Tax Administration
+- More Tax Types
+
+##### About Us
+
+##### Contact Us
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996- Department of the Treasury
+Division of Taxation
+PO Box 281
+Trenton, NJ 08695-0281
+Site Maintained by Division of Revenue and Enterprise Services

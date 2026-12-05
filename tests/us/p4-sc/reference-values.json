@@ -292,5 +292,83 @@
         [27601, null, 0]
       ]
     }
+  },
+  "MS": {
+    "topWageRatePercent": 4,
+    "sources": ["p4-sc-ms-general"],
+    "irsFirstCell": 611,
+    "irsHeadingRate": 0.07,
+    "irs75000SingleCell": 1191,
+    "impliedSpending75000Single": 17014.285714285714,
+    "licensedDrivers": 2081880,
+    "medianOwnerValue": 192700,
+    "monthlyGrossRent": 1033,
+    "aggregateOwnerTaxes": 1101790400,
+    "aggregateOwnerValue": 210343587700,
+    "combinedSalesPercent": 7.06,
+    "gasolinePerGallon": 0.214,
+    "collectorWorkedCase": {
+      "source": "p4-sc-ms-general",
+      "kind": "published-2025-examples-adapted-to-enacted-2026-rate",
+      "taxableIncomeJohn": 23000,
+      "taxableIncomeMary": 40000,
+      "published2025JohnTax": 572,
+      "published2025CombinedTax": 1892,
+      "independent2026JohnTax": 520,
+      "independent2026CombinedTax": 1720
+    },
+    "scheduleReference": {
+      "sources": ["p4-sc-ms-general"],
+      "schedules": [
+        {
+          "id": "ms-schedule",
+          "parameter": "brackets",
+          "rows": [[0, 0], [10000, 4]]
+        }
+      ]
+    },
+    "publishedRates": {
+      "sources": ["p4-sc-ms-general", "p4-sc-ms-guide", "p4-sc-ms-return"],
+      "kind": "published-2025-2027-rate-table",
+      "zeroBandThrough": 10000,
+      "excessRatePercentByYear": {
+        "2025": 4.4,
+        "2026": 4,
+        "2027": 3.75
+      }
+    },
+    "exemptionsAndDeductions": {
+      "sources": ["p4-sc-ms-general", "p4-sc-ms-guide", "p4-sc-ms-return"],
+      "kind": "published-statutory-amounts",
+      "exemptions": {
+        "single": 6000,
+        "head-of-household": 8000,
+        "married-filing-jointly": 12000,
+        "married-filing-separately": 6000
+      },
+      "dependentExemption": 1500,
+      "headOfFamilyWithRequiredDependent": 9500,
+      "standardDeductions": {
+        "single": 2300,
+        "head-of-household": 3400,
+        "married-filing-jointly": 4600,
+        "married-filing-separately": 2300
+      },
+      "medicalFloorPercent": 7.5
+    },
+    "filingThresholds": {
+      "source": "p4-sc-ms-general",
+      "single": 8300,
+      "married": 16600,
+      "perDependent": 1500
+    },
+    "gasolinePerGallonFromJuly": 0.244,
+    "dependentCareCredit": {
+      "source": "p4-sc-ms-faq",
+      "kind": "published-faq-unmodelled",
+      "federalCreditPercent": 25,
+      "federalAgiMaximum": 50000,
+      "formCode": "44"
+    }
   }
 }

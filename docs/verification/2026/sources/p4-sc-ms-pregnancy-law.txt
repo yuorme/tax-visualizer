@@ -1,0 +1,219 @@
+Title: S. B. No. 3124 *SS36/R1305SG* ~ OFFICIAL ~ R3/5
+URL: https://billstatus.ls.state.ms.us/documents/2026/pdf/SB/3100-3199/SB3124SG.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 7a1d14ff1584bf388066a21a44537831ec4236cb5c9667816a70982003507af9
+Publication date modified: 2026-04-02
+PDF pages: all 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 7 ---
+
+S. B. No. 3124 *SS36/R1305SG* ~ OFFICIAL ~ R3/5
+26/SS36/R1305SG
+PAGE 1
+To: Finance
+MISSISSIPPI LEGISLATURE REGULAR SESSION 2026
+By: Senator(s) Harkins, England, Hill
+SENATE BILL NO. 3124
+(As Sent to Governor)
+AN ACT TO AMEND SECTION 27-7-22.43, MISSISSIPPI CODE OF 1972,1 TO REVISE THE DEFINITION OF "ELIGIBLE CHARITABLE ORGANIZATION"2 UNDER THE PREGNANCY RESOURCE ACT; TO MAKE THE STATE INCOME TAX3 CREDIT UNDER THE ACT AVAILABLE TO TAXPAYERS THAT ARE NOT BUSINESS4 ENTERPRISES; TO REVISE THE REQUIREMENTS OF AN ELIGIBLE CHARITABLE5 ORGANIZATION'S WRITTEN CERTIFICATION; AND FOR RELATED PURPOSES.6
+BE IT ENACTED BY THE LEGISLATURE OF THE STATE OF MISSISSIPPI:7
+SECTION 1. Section 27-7-22.43, Mississippi Code of 1972, is8
+amended as follows:9
+27-7-22.43. (1) This section shall be known and may be10
+cited as the "Pregnancy Resource Act."11
+(2) For the purposes of this section, the following words12
+and phrases shall have the meanings ascribed in this section13
+unless the context clearly indicates otherwise:14
+(a) "Department" means the Department of Revenue.15
+(b) "Eligible charitable organization" means an16
+organization that is exempt from federal income taxation under17
+Section 501(c)(3) of the Internal Revenue Code and is a pregnancy18
+resource center or crisis pregnancy center. To be considered an19
+
+--- PDF page 2 of 7 ---
+
+S. B. No. 3124 *SS36/R1305SG* ~ OFFICIAL ~
+26/SS36/R1305SG
+PAGE 2
+"eligible charitable organization" a pregnancy resource center or20
+crisis pregnancy center must meet the following criteria:21
+(i) Certify that no more than twenty percent (20%)22
+of the contributions received under this section will be spent on23
+administrative purposes;24
+(ii) File annually with the Secretary of State the25
+organization's publicly available Internal Revenue Service26
+filings * * *;27
+(iii) Maintain in this state a physical office,28
+clinic, or maternity home and regularly answer a dedicated phone29
+line;30
+(iv) Exclusively offer services or direct31
+financial assistance, with the express purposes of providing32
+assistance to carry a pregnancy to term or to encourage parenting,33
+marriage, or adoption as an alternative to abortion; and34
+(v) Not make referrals or facilitate in any way35
+any abortion as defined by Section 41-41-45(1) or refer for or36
+facilitate use of any abortion inducing drug as defined by Section37
+41-41-105.38
+(3) (a) For calendar years through 2025, the tax credit39
+authorized in this section shall be available only to a taxpayer40
+who is a business enterprise engaged in commercial, industrial or41
+professional activities and operating as a corporation, limited42
+liability company, partnership or sole proprietorship; thereafter,43
+the tax credit authorized in this section shall also be available44
+
+--- PDF page 3 of 7 ---
+
+S. B. No. 3124 *SS36/R1305SG* ~ OFFICIAL ~
+26/SS36/R1305SG
+PAGE 3
+to taxpayers that are not business enterprises. Except as45
+otherwise provided in this section, a credit is allowed against46
+the taxes imposed by Sections 27-7-5, 27-15-103, 27-15-109 and47
+27-15-123, for voluntary cash contributions made by a taxpayer48
+during the taxable year to an eligible charitable organization.49
+For calendar year 2022, for a taxpayer that is not operating as a50
+corporation, a credit is also allowed against ad valorem taxes51
+assessed and levied on real property for voluntary cash52
+contributions made by the taxpayer during the taxable year to an53
+eligible charitable organization. From and after January 1, 2023,54
+a credit is also allowed against ad valorem taxes assessed and55
+levied on real property for voluntary cash contributions made by a56
+taxpayer during the taxable year to an eligible charitable57
+organization. The amount of credit that may be utilized by a58
+taxpayer in a taxable year shall be limited to (i) an amount not59
+to exceed fifty percent (50%) of the total tax liability of the60
+taxpayer for the taxes imposed by such sections of law and (ii) an61
+amount not to exceed fifty percent (50%) of the total tax62
+liability of the taxpayer for ad valorem taxes assessed and levied63
+on real property. Any tax credit claimed under this section but64
+not used in any taxable year may be carried forward for five (5)65
+consecutive years from the close of the tax year in which the66
+credits were earned.67
+
+--- PDF page 4 of 7 ---
+
+S. B. No. 3124 *SS36/R1305SG* ~ OFFICIAL ~
+26/SS36/R1305SG
+PAGE 4
+(b) A contribution for which a credit is claimed under68
+this section may not be used as a deduction by the taxpayer for69
+state income tax purposes.70
+(4) Taxpayers taking a credit authorized by this section71
+shall provide the name of the eligible charitable organization and72
+the amount of the contribution to the department on forms provided73
+by the department.74
+(5) An eligible charitable organization shall provide the75
+department with a written certification that it meets all criteria76
+to be considered an eligible charitable organization. The77
+organization shall also notify the department of any changes that78
+may affect eligibility under this section.79
+(6) The eligible charitable organization's written80
+certification must be signed by an officer of the organization81
+under penalty of perjury. The written certification shall include82
+the following:83
+(a) Verification of the organization's status under84
+Section 501(c)(3) of the Internal Revenue Code;85
+(b) A statement that the organization does not provide,86
+pay for, prescribe, distribute, refer for, promote or provide87
+coverage of * * * any abortion as defined by Section 41-41-45(1)88
+or any abortion-inducing drug as defined by Section 41-41-105, and89
+does not financially support or affiliate with any other entity90
+that provides, pays for, prescribes, distributes, refers for,91
+promotes or provides coverage of * * * any abortion;92
+
+--- PDF page 5 of 7 ---
+
+S. B. No. 3124 *SS36/R1305SG* ~ OFFICIAL ~
+26/SS36/R1305SG
+PAGE 5
+(c) A statement that the organization:93
+(i) Does not receive more than fifty percent (50%)94
+of its total annual revenue from a federal, state, or local95
+governmental agency, either directly or as a contractor of such an96
+agency, and does not receive funding under 42 USC Section 300 et97
+seq., or 42 USC Sections 701 through 709, and 711 through 713; and98
+(ii) Serves clients who are full-time or part-time99
+residents of this state; and100
+( * * *d) Any other information that the department101
+requires to administer this section.102
+(7) The department shall review each written certification103
+and determine whether the organization meets all the criteria to104
+be considered an eligible charitable organization and notify the105
+organization of its determination. The department may also106
+periodically request recertification from the organization. The107
+department shall compile and make available to the public a list108
+of eligible charitable organizations.109
+(8) Tax credits authorized by this section that are earned110
+by a partnership, limited liability company, S corporation or111
+other similar pass-through entity, shall be allocated among all112
+partners, members or shareholders, respectively, either in113
+proportion to their ownership interest in such entity or as the114
+partners, members or shareholders mutually agree as provided in an115
+executed document.116
+
+--- PDF page 6 of 7 ---
+
+S. B. No. 3124 *SS36/R1305SG* ~ OFFICIAL ~
+26/SS36/R1305SG
+PAGE 6
+(9) (a) A taxpayer shall apply for credits with the117
+department on forms prescribed by the department. In the118
+application the taxpayer shall certify to the department the119
+dollar amount of the contributions made or to be made during the120
+calendar year. Within thirty (30) days after the receipt of an121
+application, the department shall allocate credits based on the122
+dollar amount of contributions as certified in the application.123
+However, if the department cannot allocate the full amount of124
+credits certified in the application due to the limit on the125
+aggregate amount of credits that may be awarded under this section126
+in a calendar year, the department shall so notify the applicant127
+within thirty (30) days with the amount of credits, if any, that128
+may be allocated to the applicant in the calendar year. Once the129
+department has allocated credits to a taxpayer, if the130
+contribution for which a credit is allocated has not been made as131
+of the date of the allocation, then the contribution must be made132
+not later than sixty (60) days from the date of the allocation.133
+If the contribution is not made within such time period, the134
+allocation shall be cancelled and returned to the department for135
+reallocation. Upon final documentation of the contributions, if136
+the actual dollar amount of the contributions is lower than the137
+amount estimated, the department shall adjust the tax credit138
+allowed under this section.139
+(b) For the purposes of using a tax credit against ad140
+valorem taxes assessed and levied on real property, a taxpayer141
+
+--- PDF page 7 of 7 ---
+
+S. B. No. 3124 *SS36/R1305SG* ~ OFFICIAL ~
+26/SS36/R1305SG
+PAGE 7
+ST: Pregnancy Resource Act; revise tax credits
+authorized for contributions to certain
+charitable organizations.
+shall present to the appropriate tax collector the tax credit142
+documentation provided to the taxpayer by the Department of143
+Revenue, and the tax collector shall apply the tax credit against144
+such ad valorem taxes. The tax collector shall forward the tax145
+credit documentation to the Department of Revenue along with the146
+amount of the tax credit applied against ad valorem taxes, and the147
+department shall disburse funds to the tax collector for the148
+amount of the tax credit applied against ad valorem taxes. Such149
+payments by the Department of Revenue shall be made from current150
+tax collections.151
+(10) The aggregate amount of tax credits that may be152
+allocated by the department under this section during a calendar153
+year shall not exceed Three Million Five Hundred Thousand Dollars154
+($3,500,000.00). However, for calendar year 2023, and for each155
+calendar year thereafter, the aggregate amount of tax credits that156
+may be allocated by the department under this section during a157
+calendar year shall not exceed Ten Million Dollars158
+($10,000,000.00). For credits allocated during a calendar year159
+for contributions to eligible charitable organizations, no more160
+than twenty-five percent (25%) of such credits may be allocated161
+for contributions to a single eligible charitable organization;162
+however, credits not allocated before June 1, may be allocated163
+without regard to such restriction for the same calendar year.164
+SECTION 2. This act shall take effect and be in force from165
+and after January 1, 2026.166
