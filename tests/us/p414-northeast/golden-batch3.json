@@ -1,0 +1,68 @@
+{
+  "VT": {
+    "ny-owner": {
+      "gap": "vt-owner-property-credit",
+      "missingLine": "income-election",
+      "knownTaxSubtotal": 14744.55504240395,
+      "lines": {
+        "sales": 1278,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 5537.232300940464,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 106.74158772975083,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "vt-child-care-contribution": 110
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2116,
+      "federalTaxable": 62800,
+      "stateTaxable": [63100],
+      "score": 6959,
+      "netYearlyTax": 15480.3,
+      "lines": {
+        "sales": 766.8,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "vt-child-care-contribution": 104.5,
+        "federal-income": 4843,
+        "state-income": 2116
+      }
+    }
+  },
+  "reviewOwners": {
+    "single": {
+      "income": {
+        "stateTaxable": [106752],
+        "payment": 5396,
+        "federalTaxable": 89500,
+        "federalTax": 14408,
+        "stateTax": 5396
+      },
+      "netYearlyTax": 34116.1552
+    },
+    "married-filing-jointly": {
+      "income": {
+        "stateTaxable": [63100],
+        "payment": 2116,
+        "federalTaxable": 59499,
+        "federalTax": 4441,
+        "stateTax": 2116
+      },
+      "netYearlyTax": 18929
+    }
+  }
+}

@@ -1,0 +1,151 @@
+Title: Personal Income Tax
+URL: https://tax.vermont.gov/personal-income-tax
+Fetched: 2026-12-02
+SHA-256 of the original: 78c193d3933ef34c3f4ce4ef3059c68b80355d1cf14d3aeeff8df6a3fe40bce7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Individuals
+
+- Forms and Instructions
+- Refund Status
+- Who Should File
+- How to File
+- Filing Season FAQs
+- Free Tax Preparation Assistance
+- File an Extension
+- Paying Tax Owed
+- Amend a Return
+- Property Tax Credit
+- Personal Income Tax
+
+- Tax Rate Schedules and Tables
+- Filing Status
+- Form 1099-G
+- Tax Credits and Adjustments
+- Benefit Programs
+- Voluntary Charitable Contributions
+- Injured Spouse Claims
+- What is Taxable and Exempt
+
+- Renter Credit
+- Information for Landlords
+- Estimated Income Tax
+- Income Tax Withholding
+- Use Tax
+- Estate Tax
+- Fiduciary Tax
+- Determine Household Income
+- Homestead Declaration
+- Free File
+
+- Businesses
+- Property
+- Tax Professionals
+- Municipal Officials
+- Forms and Publications
+- Tax Law and Guidance
+- Data and Statistics
+- Help
+
+myVTax Upgrade December 2026
+
+myVTax will be unavailable Dec. 9, 2026, at 3 p.m. through Dec. 14, 2026, at 7:45 a.m. for a Scheduled Upgrade
+
+The Vermont Department of Taxes is upgrading myVTax, Vermont’s secure, online taxpayer portal. The upgrade includes security enhancements and a more streamlined user experience for taxpayers. Learn more: myVTax Upgrade December 2026.
+
+2026 Filing Season
+
+Free File has ended for the 2025 tax year. This year, nearly 11,000 Vermonters filed their income tax returns for free using one of the Free File service providers. Well done, Vermont!
+
+# Personal Income Tax
+
+Personal income tax is collected from individuals or entities. When you file your tax return annually on or before the April filing deadline, you are reconciling the amount of taxes you have paid along with any additions, credits, and deductions. Personal income tax is generally paid throughout the year based on earnings and employment status. Your employer withholds taxes from each paycheck and sends it to the Department of Taxes. If you are self-employed, you must pay your own tax to the Department, usually quarterly.
+
+## How to File
+
+### Federal Income Tax Return
+
+To file your Vermont Income Tax Return, you will need to enter your
+
+adjusted gross income and
+
+taxable income from your federal income tax return, found on Form 1040.
+
+You may need additional information from your federal return to complete Form IN-111.
+
+### Statement Showing Income
+
+When you file a Vermont income tax return, you will need a statement from your employer showing earnings. If you are self-employed, you do not have to file any specific documents to show earnings, but the Department may request proof of earnings if you claim a tax credit, such as the Earned Income Tax Credit. You also will need statements showing income from investments and other sources. These statements may include one or more of the following:
+
+Form W-2(s), Wage and Tax Statement, from your employer
+
+Form 1099(s)
+
+### Identification
+
+The State of Vermont is requesting additional information this filing season in an effort to combat stolen-identity tax fraud and ensure that your hard-earned tax refund goes to you. Please provide the requested information from your driver's license or state-issued identification card. Providing the information could help process your return more quickly. Your return will not be rejected if you do not have a driver's license or state-issued identification.
+
+Review the Vermont Income Tax Return filing checklist to make sure you have everything you need.
+
+## Personal Income Tax Forms and Guidance
+
+### myVTax Instructions
+
+Title | Revised
+How to Check the Status of a Return or Refund | 2025
+How to File a Homestead Declaration or Homestead Declaration and Property Tax Credit Claim | 2025
+How to Complete the Renter Credit Claim | 2025
+How to Make a Payment in myVTax (Business or Individual, Login or Non-login) | 2025
+
+### Tax Forms and Instructions
+
+Form Number | Instructions | Title | Revised
+2025 Income Tax Return Booklet | Included with form | Tax Year 2025 Vermont Income Tax Return Booklet (Includes forms and instructions for: IN-111, IN-112, IN-113, IN-116, HS-122, RCC-146, HI-144) | 2025
+2210 (irs.gov) | Instructions (irs.gov) | Underpayment of Estimated Tax by Individuals, Estates, and Trusts | 2025
+Domicile Statement | Included with form | Domicile Statement | 2019
+HS-122, HI-144 | Instructions for HS-122, HI-144 | Vermont Homestead Declaration AND Property Tax Credit Claim | 2025
+HS-122 Calculator (xlsx) | Included with calculator | 2026 Property Tax Credit Calculator | 2025
+HS-122W | Included with HS-122W | Vermont Homestead Declaration and/or Property Tax Credit Withdrawal | 2025
+HSD-315 | Included with HSD-315 | Request for Lister’s Certificate of Housesite Value | 2025
+HSD-316 | Included with HSD-316 | Request for Lister’s Certificate of Housesite Value for a Subdivided Parcel | 2025
+IN-110 | Included with IN-110 | Change of Name and/or Address for Personal Income and/or Renter Credit Claim | 2025
+IN-111 | Instructions for IN-111 | Vermont Income Tax Return | 2025
+IN-112 | Instructions for IN-112 | Vermont Tax Adjustments and Credits | 2025
+IN-113 | Instructions for IN-113 | Income Adjustment Calculations | 2023
+IN-114 | Instructions for IN-114 | 2026 Individual Income Estimated Tax Payment Voucher | 2023
+IN-116 | Included with IN-116 | Income Tax Payment Voucher | 2024
+IN-117 | Instructions for IN-117 | Vermont Credit for Income Tax Paid to Other State or Canadian Province | 2024
+IN-119 | Instructions for IN-119 | Vermont Tax Adjustments and Nonrefundable Credits | 2024
+IN-151 | Included with IN-151 | Application for Extension of Time to File Form IN-111 Vermont Individual Income Tax Return | 2024
+IN-152 | Included with IN-152 | Underpayment of 2025 Estimated Individual Income Tax | 2024
+IN-152A | Included with IN-152A | Annualized Income Installment Method for Underpayment of 2025 Estimated Tax by Individuals, Estates, and Trusts | 2024
+IN-153 | Instructions for IN-153 | Capital Gains Exclusion Calculation | 2024
+RCC-146 | Instructions for RCC-146 | Vermont Renter Credit Claim | 2024
+W-4VT | Included with W-4VT | Employee’s Withholding Allowance Certificate | 2018
+
+### Rate Schedules and Tax Tables
+
+Title | Effective
+Tax Year 2025 Vermont Tax Rate Schedules | 2025
+Tax Year 2024 Vermont Tax Tables | 2024
+Vermont School District Codes | 2020
+
+### Fact Sheets and Guidance
+
+Title | Revised
+Tax Credits for Vermonters | 2025
+Check the Status of Your Refund | 2025
+Free File | 2025
+Free Tax Preparation Assistance Resources | 2025
+How to Determine Household Income | 2025
+Vermont Use Tax for Individuals | 2025
+Vermont Tax Guide for Military and National Services (update pending) | 2024
+Notice of Intent to Assess (NOIA) | 2024
+Unclaimed Refunds | 2024
+
+### Filing Due Dates
+
+Due Date | Final Date Accepted
+April 15, 2026 | October 15, 2026

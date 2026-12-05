@@ -1,0 +1,223 @@
+Title: PowerPoint Presentation
+URL: https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: d15024dfcd22115e7173608c33f85b2c089cddc9751facecdd3d718cf961ffdf
+Publication date modified: 2026-10-21
+PDF pages: 127-145 of 147
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 127 of 147 ---
+
+127
+Federal Developments – MEDICAL CANNABIS
+Impact of DEA Registration
+• interstate commerce of medical cannabis?
+• required for 280E relief?
+• Rorbacher-Farr implications?
+• business transactions with non-registrants?
+• federal bankruptcy protection?
+• fee for buy-sell requirement?
+• mandatory reporting of state violations?
+
+--- PDF page 128 of 147 ---
+
+128
+Federal Developments – MEDICAL CANNABIS
+Regional Variability
+• Timing
+• Engagement by field offices
+• Facility inspections
+• Criminal history records
+
+--- PDF page 129 of 147 ---
+
+129
+Federal Developments – NON-MEDICAL CANNABIS
+
+--- PDF page 130 of 147 ---
+
+130
+Federal Developments – HEMP
+FY2026 Agriculture, Rural Development, Food and Drug Administration, and Related Agencies
+Appropriations Act
+Total THC Limit: The 0.3% THC threshold now applies to the total THC concentration, which includes
+delta-9 THC, delta-8 THC, tetrahydrocannabinolic acid (THCA), and any other cannabinoids determined
+by the Secretary of Health and Human Services to have similar effects to THC.
+Per Container Limit: Final consumer products are limited to a maximum of 0.4 milligrams of
+combined total THC per container, a threshold that industry experts argue would eliminate
+approximately 99% of currently available products, including many non-intoxicating CBD items that
+contain trace amounts of THC.
+Synthetic and Manufactured Cannabinoids: The law explicitly excludes cannabinoids that are
+synthesized or manufactured outside the Cannabis sativa plant, directly targeting products like delta-8
+and delta-10 THC that grew in popularity under the 2018 Farm Bill framework.
+Effective date: November 12, 2026 (all but the ban on synthetics extended to Dec. 11, 2026)
+
+--- PDF page 131 of 147 ---
+
+What Preparers Need to
+Know for 2027 Filing Season
+Sharon Asay, Director of Finance
+October 22, 2026
+
+--- PDF page 132 of 147 ---
+
+2026 Personal Income Tax – Form IN-111
+
+--- PDF page 133 of 147 ---
+
+2026 Personal Income Tax – Form IN-111
+Filing Status Deduction Amount
+Single & Married Filing
+Separately
+$7,850
+Head of Household $11,800
+Married Filing Jointly &
+Qualifying Widow(er)
+$15,700
+Additional Standard Deduction $1,300
+
+--- PDF page 134 of 147 ---
+
+2026 Personal Income Tax – Form IN-111
+ Healthcare Coverage Box is replaced with a line.
+ Line 2 now flows from Schedule IN-112, Line 20.
+ Line 5e - Vermont Personal Exemption has
+increased to $5,400 for 2026.
+ Line 17 now flows from Schedule IN-117, Line 26.
+
+--- PDF page 135 of 147 ---
+
+2026 Personal Income Tax – Schedule IN-112
+Student Loan Interest Deduction
+ Vermont resident taxpayers can deduct student loan interest that
+was not already deducted from adjusted gross income on their
+federal income tax return.
+ Deduction is available to Vermont resident taxpayers with AGIs of
+$120,000 or less for single filers, or AGIs of $200,000 or less for
+joint filers.
+ For 2026 returns, this deduction is calculated on Schedule IN-112,
+Part I, Lines 17 (a) – (c).
+
+--- PDF page 136 of 147 ---
+
+2026 Personal Income Tax – Schedule IN-112
+
+--- PDF page 137 of 147 ---
+
+The due date for 2027
+Homestead Declarations
+will be April 15, 2027.
+There are no extensions
+of time available to file
+Homestead Declarations.
+Household Income
+Eligibility for 2027 is
+$109,100.
+2027 Homestead Declaration & Household Income Changes
+
+--- PDF page 138 of 147 ---
+
+ If you are filing an extension for a client who will be later filing a Property
+Tax Credit Claim, complete Section A of Form HS-122 by April 15th. You
+do not need to complete Section B until you are filing the final return.
+The $15 late file penalty has been eliminated.
+ Property Tax Credit Claims received after April 15th but before October 15th
+will be sent directly to the town.
+ Taxpayers who file their Homestead Declaration by the extended due date
+of October 15th will now have until March 15th to apply for a property tax
+credit. However, a late filing penalty of $150 will be deducted from the
+payment which will be sent directly to the taxpayer.
+Homestead Declaration & Property Tax Credit Claim
+
+--- PDF page 139 of 147 ---
+
+ Local Option Tax is based on where a buyer takes possession of a
+purchase or receives a service. Businesses must collect the
+additional 1% Local Option Tax on taxable purchases made within or
+delivered to a LOT town.
+ Please encourage business owners to review the Local Option Tax
+Guidance for on our website.
+ LOT jurisdictions in Vermont fall along municipal boundaries, but
+USPS town names and ZIP codes do not necessarily do the same.
+Two Vermont municipalities may share a zip code and/or USPS Town
+name. Businesses should use the Local Option Tax Finder Tool or
+other tools to verify addresses where towns share zip codes or USPS
+town names.
+Local Option Tax Update
+
+--- PDF page 140 of 147 ---
+
+ Marlboro (Sales, Meals & Alcohol and
+Rooms.)
+ Mendon (Sales, Meals & Alcohol and Rooms.)
+ Bolton (Meals & Alcohol and Rooms.)
+ Pittsfield (Meals & Alcohol and Rooms.)
+ Morristown (Sales, Meals & Alcohol and
+Rooms.)
+ Pomfret (Sales, Meals & Alcohol and Rooms.)
+ Swanton (Sales, Meals & Alcohol and Rooms.)
+ Vergennes (Sales, Meals & Alcohol and
+Rooms.)
+Local Option Tax Update- Effective July 1, 2026
+LOT rate finder tool
+tax.vermont.gov/business/local-
+option-tax
+
+--- PDF page 141 of 147 ---
+
+ Waitsfield (Sales, Meals & Alcohol and Rooms.)
+ Bristol (Sales, Meals & Alcohol and Rooms.)
+ Fair Haven (Sales, Meals & Alcohol and Rooms.)
+ Peru (Rooms only – July 1, 2026)
+ Peru (Added Sales and Meals & Alcohol – October
+1, 2026)
+ West Windsor (Meals & Alcohol and Rooms.)
+ Westmore (Added Meals & Alcohol )
+Local Option Tax Update- Effective July 1, 2026
+LOT rate finder tool
+tax.vermont.gov/business/local-
+option-tax
+
+--- PDF page 142 of 147 ---
+
+For tax year 2026, we have received 40 requests
+to participate in our filing program from software
+vendors.
+We have received 17 new vendor inquiries as of last
+week. These are mostly AI companies. We certified
+one AI vendor last year.
+Software Vendor Update
+
+--- PDF page 143 of 147 ---
+
+NACTP and software vendors request that any problem
+that is discovered within the software be reported directly
+to them first.
+If you have contacted your software vendor and you
+have not had any resolution, please contact the MeF
+coordination team:
+tax.vendorsupport@vermont.gov
+Reporting Software Vendor Issues
+
+--- PDF page 144 of 147 ---
+
+Our new scanner increased our processing efficiency and
+greatly reduced the need to sort and separate our mail. As
+a result, we have decreased the number of mailboxes we
+need to maintain.
+Please send all general Income Tax correspondence to:
+133 State Street
+Montpelier, VT 05633-1401
+Mailing Address Reminder
+
+--- PDF page 145 of 147 ---
+
+Finance Division Update
+The annual interest rate for the
+overpayment and underpayment
+of tax for 2027 will be 7.00%.
+This rate is effective beginning
+January 1, 2027, and will apply
+to interest that accrues in
+calendar year 2027.
