@@ -7,10 +7,10 @@ Steps:
    head (`gh pr view N --json headRefOid,baseRefName`); a plain `git checkout <branch>` fails because the author's
    worktree holds the branch. Read AGENTS.md (the branch's copy), the task, and `git diff origin/<base>...HEAD`
    (never a local branch, which may be stale). Flag a data pull request whose sources aren't cached.
-2. Assume the change is wrong and look for a household or input where the number is wrong. If GitHub's `check`
-   passed on the same head, don't rerun the full `check:auto`: cite the head's CI result and run targeted tests
-   for the changed area plus your own mutation tests. Otherwise follow AGENTS.md's Validation section and run
-   `npm run check:auto -- origin/<base> HEAD`. A failure blocks.
+2. Assume the change is wrong and look for a household or input where the number is wrong. If CI is pending,
+   wait for it (poll up to 15 minutes). If `check` passed on this head, cite it and run only the touched test files
+   and their directories (`tests/<scope>/`) plus your own mutation tests. If it failed, run
+   `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's Validation. A failure blocks.
    On re-review, diff the last reviewed head against the fix and check what it touches.
    File new test gaps elsewhere as follow-up issues unless they hide a wrong value. Post without waiting for CI.
 3. Check the rules in AGENTS.md:
@@ -25,8 +25,8 @@ Steps:
    - Every new/changed engine rule path has golden coverage in this PR, with independently checked expectations
      and material boundaries; passing old fixtures or capturing engine output alone does not establish coverage.
    - New data years have reference tests from outside sources.
-   - A pinned engine gap needs evidence that correct data can't fix it, plus a linked issue. A data error can't
-     be pinned: it blocks.
+   - A pin without evidence that correct data can't fix the gap, or without a linked issue, blocks. A data error
+     can't be pinned.
    - List findings in data the engine doesn't use yet (flagged not modelled) as deferred, unless a value is plainly
      wrong. Deferred findings don't block approval; the pull request that first uses that data must resolve them
      (Milestone 10 retro).
