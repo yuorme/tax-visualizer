@@ -1,0 +1,48 @@
+Title: 12 CSR 10-2.740 adoption tax credit
+URL: https://dor.mo.gov/resources/official-final-rules/documents/12_CSR_10-2_740_Adoption_Tax_Credit.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: de5f86b42ca88499280ea87b3e26a9d30f932bebf20ccae183104e80e3265e46
+Publication date modified: 2026-02-12
+PDF pages: 1 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 8 ---
+
+TITLE 12—DEPARTMENT OF REVENUE
+Division 10—Director of Revenue
+Chapter 2—Income Tax
+12 CSR 10-2.740 Adoption Tax Credit
+PURPOSE: Section 135.327, RSMo, provides a tax credit for nonrecurring adoption expenses
+incurred in the adoption of a child. This rule, among other things, interprets section 135.327,
+RSMo, and other sections related to this credit; specifies how the credit shall be applied for or
+assigned, sold, or transferred; sets forth some aspects of the handling of Pre-2024 Credits and
+Post2024 Credits; and establishes the order under which a reduction in the credit shall occur
+pursuant to section 135.335, RSMo.
+(1) As used in this rule, the following terms shall have the following meanings:
+(A) “Adoption Tax Credit Limit” means ten thousand dollars ($10,000) or, for each tax
+year beginning on or after January 1, 2024, ten thousand dollars ($10,000) adjusted
+annually for the increase in cost-of-living, if any, as of the preceding July over the level
+of July of the immediately preceding year of the Consumer Price Index for All Urban
+Consumers;
+(B) “Pre-2024 Credit” means an Adoption Tax Credit issued for a tax year beginning on
+or before December 31, 2023; and
+(C) “Post-2024 Credit” means an Adoption Tax Credit issued for a tax year beginning on
+or after January 1, 2024.
+(2) An individual residing in this state who proceeds in good faith to adopt a child may be
+eligible for an Adoption Tax Credit. A business entity providing funds to an employee to enable
+that employee to proceed in good faith with the adoption of a child may be eligible for an
+Adoption Tax Credit. The tax credit is limited to the lesser of the Adoption Tax Credit Limit or
+the actual amount of nonrecurring adoption expenses incurred in the adoption of the child.
+(A) Example—Taxpayer Moving to Another State: A taxpayer residing in Missouri
+proceeds in good faith to adopt a child, and the child is placed in the taxpayer’s home in
+2023. The taxpayer incurred $8,000 of nonrecurring adoption expenses in 2023, and the
+taxpayer has Missouri income tax of $6,000 for the 2023 tax year. The taxpayer may
+apply for an Adoption Tax Credit in the amount of $4,000 for the 2023 tax year. In 2025,
+the taxpayer is not a resident of Missouri because the taxpayer moves to and becomes a
+resident of Oklahoma. The adoption is also finalized in 2025. The taxpayer has Missouri
+income tax of $3,000 for the 2025 tax year. The taxpayer is ineligible to apply for an
+Adoption Tax Credit for the 2025 tax year.
+(3) The lesser of one-half (1/2) of the actual amount of nonrecurring adoption expenses, or one-
+half (1/2) of the Adoption Tax Credit Limit for the tax year in which the child is placed in the
+adoptive parent’s home, may be used to reduce the income tax on the adoptive parent’s

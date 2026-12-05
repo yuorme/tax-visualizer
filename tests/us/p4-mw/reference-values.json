@@ -40,6 +40,83 @@
       "sc40ThroughExclusive": [2500, 3500, 5000]
     }
   },
+  "MI": {
+    "source": "p4-mw-mi-withholding",
+    "topWageRatePercent": 4.25,
+    "brackets": [[0, 0.0425]],
+    "scheduleCalculation": { "taxable": 100000, "tax": 4250 },
+    "personalExemption": 5900,
+    "specialDependentExemption": 3500,
+    "homeHeating": {
+      "allowances": [615, 834, 1053, 1272, 1490, 1709],
+      "standardCeilings": [17557, 23814, 30071, 36329, 42557, 48814],
+      "alternativeCeilings": [19201, 25837, 32479, 35348],
+      "heatingCap": 4005
+    },
+    "eitcShare": 0.3,
+    "cityRatesAndExemptions": {
+      "albion": [0.01, 600],
+      "battle-creek": [0.01, 750],
+      "benton-harbor": [0.01, 750],
+      "big-rapids": [0.01, 600],
+      "detroit": [0.024, 600],
+      "east-lansing": [0.01, 600],
+      "flint": [0.01, 600],
+      "grand-rapids": [0.015, 600],
+      "grayling": [0.01, 3000],
+      "hamtramck": [0.01, 600],
+      "highland-park": [0.02, 600],
+      "hudson": [0.01, 1000],
+      "ionia": [0.01, 700],
+      "jackson": [0.01, 600],
+      "lansing": [0.01, 600],
+      "lapeer": [0.01, 600],
+      "muskegon": [0.01, 600],
+      "muskegon-heights": [0.01, 600],
+      "pontiac": [0.01, 600],
+      "port-huron": [0.01, 600],
+      "portland": [0.01, 1000],
+      "saginaw": [0.015, 750],
+      "springfield": [0.01, 750],
+      "walker": [0.01, 600]
+    }
+  },
+  "MO": {
+    "source": "p4-mw-mo-estimated",
+    "topWageRatePercent": 4.7,
+    "brackets": [
+      [0, 0, 0],
+      [1348, 0.02, 0],
+      [2696, 0.025, 27],
+      [4044, 0.03, 61],
+      [5392, 0.035, 101],
+      [6740, 0.04, 148],
+      [8088, 0.045, 202],
+      [9436, 0.047, 263]
+    ],
+    "scheduleCalculations": [{ "taxable": 4000, "tax": 60 }, { "taxable": 12300, "tax": 398 }],
+    "standardDeductions": {
+      "single": 16100,
+      "head-of-household": 24150,
+      "married-filing-jointly": 32200,
+      "married-filing-separately": 16100
+    },
+    "headOfHouseholdExemption": 1400,
+    "cityRates": { "kansas-city": 0.01, "st-louis": 0.01 },
+    "propertyCredit": {
+      "ownerMaximum": 1550,
+      "renterMaximum": 1055,
+      "ownerSingleThrough": 42200,
+      "renterSingleThrough": 38200,
+      "ownerJointThrough": 48000,
+      "renterJointThrough": 41000,
+      "minimumBase": 14300,
+      "incomeStep": 495,
+      "taxStep": 25,
+      "stepRate": 0.000625,
+      "maximumRate": 0.02
+    }
+  },
   "ND": {
     "source": "p4-mw-nd-estimated",
     "topWageRatePercent": 2.5,
@@ -64,5 +141,36 @@
       "renterMaximum": 600,
       "publishedExample": { "annualRent": 9600, "income": 35000, "refund": 520 }
     }
+  },
+  "NE": {
+    "source": "p4-mw-ne-schedule",
+    "topWageRatePercent": 4.55,
+    "schoolReadinessStaff": [2436, 2754, 3072, 3389, 3707],
+    "brackets": {
+      "single": [[0, 0.0246, 0], [4130, 0.0351, 101.6], [24760, 0.0455, 825.71], [39900, 0.0455, 1514.58]],
+      "head-of-household": [[0, 0.0246, 0], [7700, 0.0351, 189.42], [39620, 0.0455, 1309.81], [59160, 0.0455, 2198.88]],
+      "married-filing-jointly": [
+        [0, 0.0246, 0],
+        [8250, 0.0351, 202.95],
+        [49530, 0.0455, 1651.88],
+        [79800, 0.0455, 3029.16]
+      ],
+      "married-filing-separately": [
+        [0, 0.0246, 0],
+        [4130, 0.0351, 101.6],
+        [24760, 0.0455, 825.71],
+        [39900, 0.0455, 1514.58]
+      ]
+    },
+    "standardDeductions": {
+      "single": 8850,
+      "head-of-household": 12950,
+      "married-filing-jointly": 17700,
+      "married-filing-separately": 8850
+    },
+    "personalCredit": 176,
+    "eitcShare": 0.1,
+    "paperTable": { "top": 79860, "width": 100, "topRowSingleTax": 3330, "singleOverflowBaseTax": 3333 },
+    "propertyCredit": { "rate": 1, "exampleEligibleTax": [259, 275, 119, 247], "exampleRefund": 900 }
   }
 }

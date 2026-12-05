@@ -1,0 +1,163 @@
+Title: Springfield SF-1040 resident return and whole-dollar instruction
+URL: https://cms8.revize.com/revize/springfieldmi/2022%20Tax%20Booklet%20Fillable.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: daf45b449f7fdf8041373c86e94bda2d3abdecbccabce107971a78cfbd2248ee
+Publication date modified: 2023-01-18
+PDF pages: 7 of 11
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 11 ---
+
+17.
+ATTACH
+W-2
+FORMS
+HERE
+ATTACH
+COPY OF
+PAGE 1
+& 2 OF
+FEDERAL
+RETURN
+ENCLOSE
+CHECK
+OR
+MONEY
+ORDER
+23. Tax rate
+26. Amount you owe (Add lines 23b and 25c, and subtract line 24) MAKE CHECK OR MONEY ORDER
+PAYABLE TO: CITY OF SPRINGFIELD, OR TO PAY WITH A DIRECT WITHDRAWAL mark (X) pay
+tax due, line 31b, and complete lines 31c, d & e (please allow approx. 8 weeks to process)
+Last nameTaxpayer's first name and initialTaxpayer's SSN
+Last nameIf Joint return, spouse's first name and initialSpouse's SSN
+Mark (X) box if deceased Present home address (Number and street) Apt. no.
+Enter date of death on page 2, right
+side of the signature area
+Address line 2 (P.O. Box address for mailing use only) Single Married filing jointly
+FILING STATUS
+Resident Nonresident
+RESIDENCE STATUS Part- year
+resident
+Part-year resident - dates of residency (mm/dd/yyyy)
+From
+To
+SpouseTaxpayer
+Spouse's full name if married filing separately
+Foreign country name Foreign province/county Foreign postal code
+Mark box (X) below if form attached City, town or post office State Zip code Married filing separately. Enter spouse's SSN in
+Spouse's SSN box and Spouse's full name here.
+Column C
+Taxable Income
+Column B
+Exclusions/Adjustments
+Column A
+Federal Return Data
+INCOME ROUND ALL FIGURES TO NEAREST DOLLAR
+(Drop amounts under $0.50 and increase
+amounts from $0.50 to $0.99 to next dollar)
+1. Wages, salaries, tips, etc. (W-2 forms must be attached) 1.
+2.2. Taxable interest
+NOT TAXABLE4. Taxable refunds, credits or offsets of state and local income taxes
+5.
+6. Business income or (loss) (Attach copy of federal Schedule C) 6.
+5. Alimony received
+Capital gain or (loss)
+(Attach copy of fed. Sch. D)
+8. Other gains or (losses) (Attach copy of federal Form 4797) 8.
+7.
+Mark if federal
+Sch. D not required
+7a.
+10. Taxable pensions and annuities (Attach copy of Form(s) 1099-R)
+9.9. Taxable IRA distributions (Attach copy of Form(s) 1099-R)
+Rental real estate, royalties, partnerships, S corporations,
+trusts, etc. (Attach copy of federal Schedule E
+NOT APPLICABLE12.12. Subchapter S corporation distributions (Attach federal Sch K-1)
+11.
+14. Unemployment compensation
+15. Social security benefits
+14.
+15. NOT TAXABLE
+NOT TAXABLE
+13.13. Farm income or (loss) (Attach copy of federal Schedule F)
+20.
+19.
+16.
+18.
+17. Total additions (Add lines 2 through 16)
+18. Total income (Add lines 1 through 16)
+20. Total income after deductions (Subtract line 19 from line 18)
+16. Other income (Attach statement listing type and amount)
+19. Total deductions (Subtractions) (Total from page 2, Deductions schedule, line 7)
+22. Total income subject to tax (Subtract line 21b from line 20) 22.
+21b.21a
+(Enter the total exemptions, from Form SF-1040, page 2, box 1h, in line 21a and multiply this
+number by $750 and enter on line 21b)
+21. Exemptions
+(Multiply line 22 by Springfield resident tax rate of 1% (0.01) or nonresident tax rate of 0.5%
+(0.005) and enter tax on line 23b, or if using Schedule TC to compute tax, check box 23a and enter
+tax from Schedule TC, line 23d) 23a. 23b.
+24.
+Credit for tax paid to another citySpringfield tax withheld Other tax payments (est, ext, cr fwd,
+partnership & taxoption corp)
+24d.24c.24b.24a.
+Payments
+and credits
+25c.
+Penalty
+25b.25a.
+Interest and penalty for: failure to make
+25. estimated tax payments, underpayment
+of estimated tax, or late payment of tax
+TAX DUE PAY WITH
+RETURN
+26.
+27. Tax overpayment (Subtract lines 23b and 25c from line 24d; choose overpayment options on lines 28 - 30) 27.OVERPAYMENT
+28. Donation
+28c.28b.28a.
+Total
+donation 28d.
+Amount of credit to 2023 >> 29.
+Refund amount >> 30.
+29. Amount of overpayment credited forward to 2022
+Amount of overpayment refunded (Line 27 less lines 28d and 29) (For refund to be directly deposited to
+your bank account mark refund box, line 31a, and complete line 31c, d & e)
+30.
+SavingsChecking31e. Account Type:
+Routing
+number
+31c.
+Account
+number
+31d.
+Pay tax due
+(direct withdrawal)
+31b.
+Refund
+(direct deposit)Direct deposit refund or
+direct withdrawal payment
+31. (Mark (X) appropriate box
+31a or 31b and complete
+lines 31c, 31d, and 31e)
+Federal Form 1310
+Itemized deductions on your
+Federal tax return for 2022
+7.
+11.
+Round all
+figures to
+the
+nearest
+dollar
+4.
+10.
+31a.
+Interest
+City Operations N/A N/A
+3. Ordinary dividends 3.
+MAIL RETURNS & PAYMENTS TO: CITY OF SPRINGFIELD INCOME TAX DEPT, 601 AVENUE A, SPRINGFIELD, MI 49037
+OR
+SCAN AND UPLOAD COMPLETED RETURNS AND SUPPORTING DOCUMENTS ON OUR WEBSITE AT WWW.SPRINGFIELDMICH.COM
+SF-1040 2022SPRINGFIELD
+INDIVIDUAL RETURN DUE May 01, 20237

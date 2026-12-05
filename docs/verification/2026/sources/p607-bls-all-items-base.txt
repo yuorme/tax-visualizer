@@ -1,0 +1,20 @@
+Title: All-items CPI-U, Michigan 1998–99 fiscal-year base
+URL: https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1998&endyear=1999
+Fetched: 2026-12-05
+SHA-256 of the original: 644f2c219cf253b02837dacac904ae59e04ad69f08b241d463292c9bc0458a4c
+Selected monthly observations from the public BLS series response.
+================================================================================
+
+Month | Index
+1998-10 | 164.0
+1998-11 | 164.0
+1998-12 | 163.9
+1999-01 | 164.3
+1999-02 | 164.5
+1999-03 | 165.0
+1999-04 | 166.2
+1999-05 | 166.2
+1999-06 | 166.2
+1999-07 | 166.7
+1999-08 | 167.1
+1999-09 | 167.9

@@ -1,0 +1,14 @@
+Title: BLS CPI-U August 2025 all-items annual indexing inputs
+URL: https://www.bls.gov/news.release/archives/cpi_09112025.htm
+Retrieved: 2026-12-02
+Extraction: Official publisher search-index transcription of Table 1. Direct fetch-source requests to the HTML
+and PDF both returned HTTP 403; no original-download hash is asserted. The two CPI-U index levels below are
+used only to derive projected Nebraska school-readiness staff credits under the statutory August index rule.
+
+Series: CPI-U, U.S. city average, all items, not seasonally adjusted, 1982-84=100
+August 2024: 314.796
+August 2025: 323.976
+Published twelve-month percentage change: 2.9%
+Derived unrounded multiplier: 323.976 / 314.796 = 1.029161739661238
+Publication: September 11, 2025 CPI news release, Table 1; the rounded percent and unrounded ratio differ in
+precision. Projections retain the index-level ratio and round each resulting dollar amount, not the ratio.

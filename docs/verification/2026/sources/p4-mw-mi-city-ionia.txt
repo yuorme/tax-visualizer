@@ -1,0 +1,588 @@
+Title: 2011 Tax Book.pmd
+URL: https://ci.ionia.mi.us/DocumentCenter/View/2311/Employer-Withholding-Tax-Forms-and-Instructions-2026-PDF
+Fetched: 2026-12-02
+SHA-256 of the original: 34ad1c1332c7f9c3619224da03993292c6645b31f09534b9c78026755f30835d
+Publication date modified: 2025-12-15
+PDF pages: all 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 9 ---
+
+2026 CITY OF IONIA 2026
+EMPLOYER’S WITHHOLDING TAX FORMS AND INSTRUCTIONS
+WHEN PREPARING W-2 FORMS, CLEARLY IDENTIFY THE LOCALITY IN BOX
+20 OF THE FORM AS MI-ION. THIS WILL HELP AVOID CONFUSION WITH
+OTHER MICHIGAN CITIES WITH AN INCOME TAX.
+WHO IS REQUIRED TO WITHHOLD?
+Every employer who:
+1. Has a location in the City of Ionia; or
+2. Is doing business in the City of Ionia.
+WITHHOLDING RATES:
+Use 1% (.01) for:
+1. Residents of the City of Ionia working in Ionia.
+2. Residents of the City of Ionia working outside of Ionia who are not subject to withholding for the city where they work.
+Use 1/2% (.005) for residents of Ionia working in the following cities that also have a city income tax:
+ALBION
+BATTLE CREEK
+BIG RAPIDS
+DETROIT
+FLINT
+GRAND RAPIDS
+GRAYLING
+HAMTRAMCK
+Use 1/2% (.005) for:
+Nonresidents of the City of Ionia working in Ionia.
+Access www.cityofionia.org/229/City-Income-Tax for a list of the addresses located within the City of Ionia.
+QUESTIONS?
+CALL: (616) 523-0142
+Or visit:
+www.cityofionia.org/229/City-Income-Tax
+RETURN TO:
+IONIA CITY INCOME TAX
+P.O. BOX 512
+IONIA, MICHIGAN 48846
+ADDRESS SERVICE REQUESTED
+HIGHLAND PARK
+HUDSON
+JACKSON
+LANSING
+LAPEER
+MUSKEGON
+MUSKEGON HEIGHTS
+PONTIAC
+PORT HURON
+PORTLAND
+SAGINAW
+SPRINGFIELD
+WALKER
+BENTON HARBOR
+EAST LANSING
+
+--- PDF page 2 of 9 ---
+
+CITY OF IONIA
+INCOME TAX DIVISION
+YEAR 2026 INCOME TAX WITHHOLDING FORMS AND INSTRUCTIONS
+THIS BOOKLET CONTAINS THE FOLLOWING FORMS AND INSTRUCTIONS:
+NOTICE OF CHANGE OR DISCONTINUANCE
+EMPLOYER’S MONTHLY DEPOSIT OF INCOME TAX WITHHELD, FORM I-501 (USED FOR
+MAKING DEPOSIT OF TAX WITHHELD DURING FIRST OR SECOND MONTH OF A QUARTER).
+EMPLOYER’S QUARTERLY RETURN OF INCOME TAX WITHHELD, FORM I-941 (USED FOR
+REPORTING QUARTERLY INCOME TAX WITHHELD).
+EMPLOYER’S ANNUAL RECONCILIATION OF INCOME TAX WITHHELD, FORM IW-3.
+THIS FORM MUST BE FILED ON OR BEFORE FEBRUARY 28, 2026.
+INSTRUCTIONS FOR EMPLOYER’S MONTHLY DEPOSIT OF INCOME TAX WITHHELD, FORM
+I-501, AND EMPLOYER’S QUARTERLY RETURN OF INCOME TAX WITHELD, FORM I-941
+QUARTERLY RETURNS, FORM I-941, ARE DUE AS FOLLOWS:
+QUARTER QUARTER
+FIRST THIRD
+SECOND
+DUE
+DATE
+04/30/2026
+07/31/2026
+FOURTH
+DUE
+DATE
+10/31/2026
+01/31/2027
+IN ADDITION, FOR MONTHLY DEPOSITS, FORM I-501, ARE DUE AS FOLLOWS:
+MONTH DUE DATE MONTH
+JANUARY
+FEBRUARY
+APRIL
+MAY
+02/28/2026
+03/31/2026
+05/31/2026
+06/30/2026
+JULY
+AUGUST
+OCTOBER
+NOVEMBER
+DUE DATE
+08/31/2026
+09/30/2026
+11/30/2026
+12/31/2026
+If the necessary forms are not included in this booklet, contact the Income Tax Division at (616)
+523-0142, or e-mail us at incometax@ci.ionia.mi.us.
+PREPARING W-2 FORMS – IF BOX 20 OF THE W2 FORM IS LEFT BLANK OR
+DOES NOT CLEARLY IDENTIFY THE LOCALITY AS MI-ION, YOUR
+EMPLOYEES WILL EXPERIENCE A DELAY IN THE PROCESSING OF THEIR
+RETURNS.
+
+--- PDF page 3 of 9 ---
+
+CITY OF IONIA
+INCOME TAX DIVISION
+NOTICE OF CHANGE OR DISCONTINUANCE
+ACCOUNT NUMBER (FEIN) CHANGES EFFECTIVE ON (Date)
+CURRENT LEGAL NAME CHANGE LEGAL NAME TO
+DBA CHANGE DBA TO
+CURRENT LEGAL BUSINESS ADDRESS CHANGE LEGAL BUSINESS ADDRESS TO
+MAILING ADDRESS CHANGE MAILING ADDRESS TO
+Instructions: Place an “X” in all boxes that apply. Complete all information for that change.
+Write any comments or explanations on back of form.
+ 1. The Internal Revenue Service assigned us Federal Employer Identification Number: ____________________________________
+ 2. Our Federal Employer Identification Number is wrong. The correct number is: __________________________________
+ 3. We have incorporated. Our corporate name is: __________________________________________________________________
+ 4. Our new corporate Federal Employer Identification Number is: ________________________________________
+ 5. Discontinue our withholding tax registration:
+ We no longer have any business activity in the City of Ionia.
+ We closed our business on: _____________________________
+ We sold our entire business on: __________________________ We sold our business to:
+________________________________________________
+________________________________________________
+________________________________________________
+ We sold part of our business on: _________________________ Their FEIN is: _____________________________________
+ 6. Address and phone number where we may be reached following discontinuance of business:
+______________________ _____________________ _____________ ____ _________ _____________
+CONTACT PERSON STREET ADDRESS CITY STATE ZIP CODE PHONE
+ 7. Change in ownership. (Please explain on back)
+ 8. Effective _________________, we changed our fiscal year ending from __________ to __________
+MONTH/YEAR MONTH MONTH
+ 9. Other changes. (Please explain on back)
+SIGNATURE OF PREPARER PRINTED NAME OF PREPARER DATE PREPARED PREPARER’S PHONE NUMBER
+( ) -
+MAIL THIS NOTICE AND ANY CORRESPONDENCE TO: IONIA INCOME TAX DIVISION, P.O. BOX 512, IONIA, MI 48846
+
+--- PDF page 4 of 9 ---
+
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S MONTHLY DEPOSIT OF INCOME TAX WITHHELD
+I-501 I-501
+1. IDENTIFICATION NUMBER 2. DEPOSIT PERIOD 3. 4. WITHHOLDING TAX DEPOSIT
+IMPORTANT
+5. IF DEPOSIT IS FOR A
+PERIOD OTHER THAN
+BOX 2, ENTER THE
+CORRECT PERIOD.
+MONTH YEAR
+JANUARY 2026
+DUE ON OR BEFORE
+02/28/2026
+SIGNATURE
+PRINTED NAME OF SIGNER
+TITLE DATE
+MAKE REMITTANCE PAYABLE TO:
+CITY OF IONIA
+MAIL THIS FORM AND PAYMENT TO:
+CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+TAXPAYER NAME AND ADDRESS
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S MONTHLY DEPOSIT OF INCOME TAX WITHHELD
+I-501 I-501
+DO NOT
+WRITE IN
+SPACE BELOW
+1. IDENTIFICATION NUMBER 2. DEPOSIT PERIOD 3. 4. WITHHOLDING TAX DEPOSIT
+IMPORTANT
+5. IF DEPOSIT IS FOR A
+PERIOD OTHER THAN
+BOX 2, ENTER THE
+CORRECT PERIOD.
+MONTH YEAR
+FEBRUARY 2026
+SIGNATURE
+PRINTED NAME OF SIGNER
+TITLE DATE
+MAKE REMITTANCE PAYABLE TO:
+CITY OF IONIA
+MAIL THIS FORM AND PAYMENT TO:
+CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+TAXPAYER NAME AND ADDRESS
+DO NOT
+WRITE IN
+SPACE BELOW
+1. IDENTIFICATION NUMBER 2. 3. DUE ON OR BEFORE 4. TAX WITHHELD THIS QUARTERDEPOSIT PERIOD
+1ST QUARTER 2026 04/30/2026
+SIGNATURE TITLE DATE
+TAXPAYER NAME AND ADDRESS
+5. ADJUSTMENTS
+6. ADJUSTED TAX WITHHELD
+7a. TAX PAID FIRST MONTH OF QUARTER
+7b. TAX PAID SECOND MONTH OF QUARTER
+8. AMOUNT DUE (Line 6 less line 7a and 7b)
+PAY THIS AMOUNT ➧
+PRINTED NAME OF SIGNER
+PAY TO: CITY OF IONIA
+MAIL TO: CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+❑ If final return, check here and complete Notice
+of Change or Discontinuance in return booklet.
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S QUARTERLY DEPOSIT OF INCOME TAX WITHHELD
+I-941 I-941
+DUE ON OR BEFORE
+03/31/2026
+2026 941 1M
+2026 941 2M
+2026 941 1Q
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+--- PDF page 5 of 9 ---
+
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S MONTHLY DEPOSIT OF INCOME TAX WITHHELD
+I-501 I-501
+DO NOT
+WRITE IN
+SPACE BELOW
+MONTHLY DEPOSIT OF INCOME TAX
+IS REQUIRED IF TAX WITHHELD IN FIRST
+OR SECOND MONTH OF A QUARTER
+EXCEEDS $100.
+1. IDENTIFICATION NUMBER 2. DEPOSIT PERIOD 3. DUE ON OR BEFORE 4. WITHHOLDING TAX DEPOSIT
+IMPORTANT
+5. IF DEPOSIT IS FOR A
+PERIOD OTHER THAN
+BOX 2, ENTER THE
+CORRECT PERIOD.
+MONTH YEAR
+APRIL 2026 05/31/2026
+SIGNATURE
+PRINTED NAME OF SIGNER
+TITLE DATE
+MAKE REMITTANCE PAYABLE TO:
+CITY OF IONIA
+MAIL THIS FORM AND PAYMENT TO:
+CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+TAXPAYER NAME AND ADDRESS
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S MONTHLY DEPOSIT OF INCOME TAX WITHHELD
+I-501 I-501
+DO NOT
+WRITE IN
+SPACE BELOW
+MONTHLY DEPOSIT OF INCOME TAX
+IS REQUIRED IF TAX WITHHELD IN FIRST
+OR SECOND MONTH OF A QUARTER
+EXCEEDS $100.
+1. IDENTIFICATION NUMBER 2. DEPOSIT PERIOD 3. DUE ON OR BEFORE 4. WITHHOLDING TAX DEPOSIT
+IMPORTANT
+5. IF DEPOSIT IS FOR A
+PERIOD OTHER THAN
+BOX 2, ENTER THE
+CORRECT PERIOD.
+MONTH YEAR
+MAY 2026 06/30/2026
+SIGNATURE
+PRINTED NAME OF SIGNER
+TITLE DATE
+MAKE REMITTANCE PAYABLE TO:
+CITY OF IONIA
+MAIL THIS FORM AND PAYMENT TO:
+CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+TAXPAYER NAME AND ADDRESS
+DO NOT
+WRITE IN
+SPACE BELOW
+1. IDENTIFICATION NUMBER 2. 3. DUE ON OR BEFORE 4. TAX WITHHELD THIS QUARTERDEPOSIT PERIOD
+2ND QUARTER 2026 07/31/2026
+SIGNATURE TITLE DATE
+TAXPAYER NAME AND ADDRESS 5. ADJUSTMENTS
+6. ADJUSTED TAX WITHHELD
+7a. TAX PAID FIRST MONTH OF QUARTER
+7b. TAX PAID SECOND MONTH OF QUARTER
+8. AMOUNT DUE (Line 6 less line 7a and 7b)
+PAY THIS AMOUNT ➧
+PRINTED NAME OF SIGNER
+PAY TO: CITY OF IONIA
+MAIL TO: CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+❑ If final return, check here and complete Notice
+of Change or Discontinuance in return booklet.
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S QUARTERLY RETURN OF INCOME TAX WITHHELD
+I-941 I-941
+2026 941 4M
+2026 941 5M
+2026 941 2Q
+
+--- PDF page 6 of 9 ---
+
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S MONTHLY DEPOSIT OF INCOME TAX WITHHELD
+I-501 I-501
+DO NOT
+WRITE IN
+SPACE BELOW
+MONTHLY DEPOSIT OF INCOME TAX
+IS REQUIRED IF TAX WITHHELD IN FIRST
+OR SECOND MONTH OF A QUARTER
+EXCEEDS $100.
+1. IDENTIFICATION NUMBER 2. DEPOSIT PERIOD 3. DUE ON OR BEFORE 4. WITHHOLDING TAX DEPOSIT
+IMPORTANT
+5. IF DEPOSIT IS FOR A
+PERIOD OTHER THAN
+BOX 2, ENTER THE
+CORRECT PERIOD.
+MONTH YEAR
+JULY 2026 08/31/2026
+SIGNATURE
+PRINTED NAME OF SIGNER
+TITLE DATE
+MAKE REMITTANCE PAYABLE TO:
+CITY OF IONIA
+MAIL THIS FORM AND PAYMENT TO:
+CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+TAXPAYER NAME AND ADDRESS
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S MONTHLY DEPOSIT OF INCOME TAX WITHHELD
+I-501 I-501
+DO NOT
+WRITE IN
+SPACE BELOW
+MONTHLY DEPOSIT OF INCOME TAX
+IS REQUIRED IF TAX WITHHELD IN FIRST
+OR SECOND MONTH OF A QUARTER
+EXCEEDS $100.
+1. IDENTIFICATION NUMBER 2. DEPOSIT PERIOD 3. DUE ON OR BEFORE 4. WITHHOLDING TAX DEPOSIT
+IMPORTANT
+5. IF DEPOSIT IS FOR A
+PERIOD OTHER THAN
+BOX 2, ENTER THE
+CORRECT PERIOD.
+MONTH YEAR
+AUGUST 2026 09/30/2026
+SIGNATURE
+PRINTED NAME OF SIGNER
+TITLE DATE
+MAKE REMITTANCE PAYABLE TO:
+CITY OF IONIA
+MAIL THIS FORM AND PAYMENT TO:
+CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+TAXPAYER NAME AND ADDRESS
+DO NOT
+WRITE IN
+SPACE BELOW
+1. IDENTIFICATION NUMBER 2. 3. 4. TAX WITHHELD THIS QUARTERDEPOSIT PERIOD
+3RD QUARTER 2026
+DUE ON OR BEFORE
+10/31/2026
+SIGNATURE TITLE DATE
+TAXPAYER NAME AND ADDRESS 5. ADJUSTMENTS
+6. ADJUSTED TAX WITHHELD
+7a. TAX PAID FIRST MONTH OF QUARTER
+7b. TAX PAID SECOND MONTH OF QUARTER
+8. AMOUNT DUE (Line 6 less line 7a and 7b)
+PAY THIS AMOUNT ➧
+PRINTED NAME OF SIGNER
+PAY TO: CITY OF IONIA
+MAIL TO: CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+❑ If final return, check here and complete Notice
+of Change or Discontinuance in return booklet.
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S QUARTERLY RETURN OF INCOME TAX WITHHELD
+I-941 I-941
+2026 941 7M
+2026 941 8M
+2026 941 3Q
+
+--- PDF page 7 of 9 ---
+
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S MONTHLY DEPOSIT OF INCOME TAX WITHHELD
+I-501 I-501
+D
+W
+P
+MONTHLY DEPOSIT OF INCOME TAX
+IS REQUIRED IF TAX WITHHELD IN FIRST
+OR SECOND MONTH OF A QUARTER
+EXCEEDS $100.
+1. IDENTIFICATION NUMBER 2. DEPOSIT PERIOD 3. 4. WITHHOLDING TAX DEPOSIT
+IMPORTANT
+5. IF DEPOSIT IS FOR A
+PERIOD OTHER THAN
+BOX 2, ENTER THE
+CORRECT PERIOD.
+MONTH YEAR
+OCTOBER 2026
+DUE ON OR BEFORE
+11/30/2026
+SIGNATURE
+PRINTED NAME OF SIGNER
+TITLE DATE
+MAKE REMITTANCE PAYABLE TO:
+CITY OF IONIA
+MAIL THIS FORM AND PAYMENT TO:
+CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+TAXPAYER NAME AND ADDRESS
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S MONTHLY DEPOSIT OF INCOME TAX WITHHELD
+I-501 I-501
+D
+R
+S
+MONTHLY DEPOSIT OF INCOME TAX
+IS REQUIRED IF TAX WITHHELD IN FIRST
+OR SECOND MONTH OF A QUARTER
+EXCEEDS $100.
+1. IDENTIFICATION NUMBER 2. DEPOSIT PERIOD 3. 4. WITHHOLDING TAX DEPOSIT
+IMPORTANT
+5. IF DEPOSIT IS FOR A
+PERIOD OTHER THAN
+BOX 2, ENTER THE
+CORRECT PERIOD.
+MONTH YEAR
+NOVEMBER 2026
+DUE ON OR BEFORE
+12/31/2026
+SIGNATURE
+PRINTED NAME OF SIGNER
+TITLE DATE
+MAKE REMITTANCE PAYABLE TO:
+CITY OF IONIA
+MAIL THIS FORM AND PAYMENT TO:
+CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+TAXPAYER NAME AND ADDRESS
+1. IDENTIFICATION NUMBER 2. DEPOSIT PERIOD 3. 4. TAX WITHHELD THIS QUARTER
+4TH QUARTER 2026
+SIGNATURE TITLE DATE
+TAXPAYER NAME AND ADDRESS 5. ADJUSTMENTS
+6. ADJUSTED TAX WITHHELD
+7a. TAX PAID FIRST MONTH OF QUARTER
+7b. TAX PAID SECOND MONTH OF QUARTER
+8. AMOUNT DUE (Line 6 less line 7a and 7b)
+PAY THIS AMOUNT ➧
+PRINTED NAME OF SIGNER
+PAY TO: CITY OF IONIA
+MAIL TO: CITY OF IONIA INCOME TAX DIVISION
+P.O. BOX 512
+IONIA, MI 48846
+❑ If final return, check here and complete Notice
+of Change or Discontinuance in return booklet.
+CITY OF IONIA INCOME TAX DIVISION
+EMPLOYER’S QUARTERLY RETURN OF INCOME TAX WITHHELD
+I-941 I-941
+DUE ON OR BEFORE
+01/31/2027
+2026 941 10M
+2026 941 11M
+2026 941 4Q
+
+--- PDF page 8 of 9 ---
+
+CITY OF IONIA
+EMPLOYER’S ANNUAL RECONCILIATION OF INCOME TAX WITHHELD
+2026 IW-3 IW-3 2026
+INSTRUCTIONS FOR EMPLOYER’S ANNUAL RECONCILIATION OF INCOME TAX WITHHELD
+• Enter the employer's name and address in Box 1 and the employer's FEIN in Box 2.
+• Enter tax withheld and tax payment information in the Summary of Withholding Tax Paid section.
+• Enter the total withholding tax paid in Box 3.
+• Enter the number of W-2 forms attached in Box 4.
+• Enter the amount of tax withheld per the W-2 forms attached in Box 5. Include copies of the computer generated summary W-2 forms.
+• If the withholding tax paid (Box 3) is less than the tax withheld per the W-2 forms (Box 5), enter the balance due in Box 6. The balance due must be paid in
+full with this IW-3 form. Make remittance payable to: CITY OF IONIA
+• If the withholding tax paid (Box 3) is greater than the tax withheld per the W-2 forms (Box 5), enter the overpayment in Box 7.
+• If the withholding tax paid (Box 3) equals the tax withheld per the W-2 forms (Box 5), enter a zero (0) in Boxes 6 and 7.
+• Sign the return in Box 8; Print your name and title in Box 9; and Enter the date signed in Box 10.
+• Attach the required copies of the W-2 forms or a CD with W-2’s in federal format (see electronic filing instructions on our website www.cityofionia.org)
+and payment for any balance due to the completed IW-3 form and mail to: IONIA INCOME TAX DIVISION PO BOX 512, IONIA, MI 48846.
+1. EMPLOYER 2. FEDERAL EMPLOYER IDENTIFICATION NUMBER
+DUE ON OR BEFORE
+February 28, 2026
+SUMMARY OF WITHHOLDING TAX PAID
+MONTH/QUARTER
+January
+February
+March
+FIRST QUARTER TOTAL
+April
+May
+June
+SECOND QUARTER TOTAL
+July
+August
+September
+THIRD QUARTER TOTAL
+October
+November
+December
+FOURTH QUARTER TOTAL
+TAX WITHHELD WITHHOLDING TAX PAID
+TOTAL WITHHOLDING TAX PAID 3.
+4.
+5.
+6.
+7.
+NUMBER OF W-2 FORMS ATTACHED
+TOTAL TAX WITHHELD PER W-2(S)
+BALANCE DUE
+OVERPAYMENT -
+ATTACH EXPLANATION*
+8.SIGNATURE 9. NAME AND TITLE
+(Please Print) 10. DATE
+*SUBMIT A LETTER EXPLAINING THE OVERPAYMENT AND REQUESTING A REFUND.
+CONTACT PHONE NUMBER
+TOTAL GROSS WAGES (W-2 BOX 1)
+
+--- PDF page 9 of 9 ---
+
+CITY OF IONIA
+INCOME TAX DIVISION
+INSTRUCTIONS FOR FORM I-501, EMPLOYER’S MONTHLY DEPOSIT OF INCOME TAX WITHHELD,
+AND FORM I-941, EMPLOYER’S QUARTERLY RETURN OF INCOME TAX WITHHELD
+A. MONTHLY DEPOSITS AND QUARTERLY RETURNS
+1. Monthly deposits are made using Form I-501. Remittance in full payable to the City of Ionia is required.
+Monthly deposits are due on the last day of the month following the month withheld. Example: The monthly
+deposit, Form I-501, for May is due June 30.
+2. Quarterly returns of Ionia Income Tax withheld are filed using Form I-941. Remittance in full payable to City of Ionia
+is required. Quarterly returns and payments are due on the last day of the month following the end of
+the quarter. The quarterly return, Form I-941, for the first quarter is due April 30.
+3. Mail monthly deposits, Form I-501, and quarterly returns, Form I-941, to the Ionia Income Tax Division, P.O. Box
+512, Ionia, MI 48846.
+4. A quarterly return, Form I-941, is required even though no tax was withheld during a quarter. Under such
+circumstances, a quarterly return, Form I-941, must be filed showing zero tax withheld.
+5. If the payment of wages has been temporarily discontinued for any reason, such as the seasonal nature of the
+business, the employer must continue to file returns.
+B. INITIAL RETURNS
+1. Withholding forms and an employer’s registration packet can be found on our website www.cityofionia.org. We
+can also mail forms upon request.
+2. If you cannot wait for forms to timely file your first return, include a letter with your withholding tax payment
+providing (FEIN), d.b.a., address, mailing address and period covered.
+3. If you have applied for, but not yet received, an FEIN, write “FEIN Pending” in place of the FEIN. A temporary
+number will be assigned. Notify the Income Tax Division as soon as you receive your FEIN.
+4. If a business is sold or transferred at any point during a reporting period, both the old and new employer must file
+returns for the period. Neither employer should report tax withheld by the other, both employers should use their
+own FEIN numbers. Also see instructions for Final Returns.
+C. FINAL RETURNS – NOTICE OF CHANGE OR DISCONTINUANCE
+1. If no wages are to be paid in the future, complete and file a Notice of Change or Discontinuance.
+2. If the business has been sold or transferred, provide the name of the new owner(s), the date transferred and their
+FEIN. Also, provide the name, address and telephone number of the person who will have custody of the books
+and records of the discontinued business.
+3. When discontinuing a business, the Employer’s Annual reconciliation of Income Tax Withheld, Form IW-3, and a
+W-2 form for each employee must be filed. These forms are due by the end of the month following the end of the
+quarter of discontinuance.
+D. ALL EMPLOYERS
+1. Forms should be used in filing returns. Forms can be found on our website www.cityofionia.org or mailed to
+you upon request.
+2. If your name, address or FEIN has changed during the year a Notice of Change or Discontinuance should be
+completed and filed.
+3. Form I-941 provides a space for adjustments to correct mistakes made on prior returns from the current calendar
+year. When an adjustment is reported it must be accompanied by a statement explaining the adjustment. DO NOT
+TAKE CREDIT FOR A PRIOR YEAR’S OVERPAYMENT. You must file a claim for refund of any prior year’s
+overpayment.

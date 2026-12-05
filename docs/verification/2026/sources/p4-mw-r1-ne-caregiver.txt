@@ -1,0 +1,249 @@
+Title: Tax Year of Application:
+URL: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/taxcredits/f_3165.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 6c0d4c44bd242d68ff741e7acc95a4ceb3bc3d304ce988951a1b850c8e5687f1
+Publication date modified: 2025-08-11
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+Tax Year of Application:
+Part I - Family Caregiver
+First Name and Middle Initial Last Name Social Security Number
+Spouse’s First Name and Middle Initial (If Married, Filing
+Jointly Return)
+Spouse’s Last Name (If Married, Filing Jointly Return) Spouse's Social Security Number (If Married, Filing Jointly Return)
+Current Residential Address (Number and Street)
+City State ZIP Code
+Caregiver Federal Adjusted Gross Income (AGI) $ (Enter amount from line 5, Form 1040N. See instructions.)
+Part II - Eligible Family Member(s)
+(1)
+First Name and Middle Initial Last Name Social Security Number
+Primary Residential Address (Number and Street)
+City State ZIP Code
+Is Eligible Family Member a U.S. veteran?
+ Yes
+ No
+Is Eligible Family Member diagnosed with dementia?
+ Yes
+ No
+Relationship to Family Caregiver:
+ Dependent
+ Spouse
+ Parent
+ Related by blood, specify:
+ Related by marriage, specify:
+Check this box if more than one Family Caregiver will be claiming the tax credit for this eligible family member 
+(2)
+First Name and Middle Initial Last Name Social Security Number
+Primary Residential Address (Number and Street)
+City State ZIP Code
+Is Eligible Family Member a U.S. veteran?
+ Yes
+ No
+Is Eligible Family Member diagnosed with dementia?
+ Yes
+ No
+Relationship to Family Caregiver:
+ Dependent
+ Spouse
+ Parent
+ Related by blood, specify:
+ Related by marriage, specify:
+Check this box if more than one Family Caregiver will be claiming the tax credit for this eligible family member 
+(3)
+First Name and Middle Initial Last Name Social Security Number
+Primary Residential Address (Number and Street)
+City State ZIP Code
+Is Eligible Family Member a U.S. veteran?
+ Yes
+ No
+Is Eligible Family Member diagnosed with dementia?
+ Yes
+ No
+Relationship to Family Caregiver:
+ Dependent
+ Spouse
+ Parent
+ Related by blood, specify:
+ Related by marriage, specify:
+Check this box if more than one Family Caregiver will be claiming the tax credit for this eligible family member 
+Page 1 of 2.
+Family Caregiver Tax Credit Application FORM
+3165
+
+--- PDF page 2 of 4 ---
+
+8-906-2025
+Approved Comments:
+Approved in Part
+Denied Authorized Signature Date
+For Department of Revenue Use Only
+Certificate #
+$
+Amount of certified credit
+Submit this application via the Nebraska Department of Revenue’s secure file sharing system here.
+Retain a copy for your records.
+sign
+here
+Under penalties of law, I declare that I have examined this application, and to the best of my knowledge and belief, it is correct and complete.
+Signature of Family Caregiver Date
+Phone Number Email Address
+Part IV - Credit Computation
+(A)
+Total Eligible Expenditures from Part III, Column (E)
+(B)
+Multiply Part IV, Column (A) by 50% (.50)
+(C)
+Credit Requested *
+* In column C, enter the lesser of column B amount or $2,000. If one or more Eligible Family Members is a veteran or diagnosed with
+dementia, enter the lesser of column B or, $3,000.
+ By checking this box and signing this application, I declare that I am authorized to share the above medical and personal
+information on behalf of Eligible Family Member for the sole purpose of applying for tax credits under the Caregiver Tax Credit Act.
+Authorization for the Nebraska Department of Revenue (DOR) to Send Notices by Secure Electronic Means. By submitting this
+application electronically the applicant authorizes the DOR to deliver any notice by electronic means in a secure manner to the email address
+entered if the notice is required to be mailed by DOR.
+Page 2Form 3165
+Part III - Eligible Expenditures
+(Review the instructions before completing the below table)
+(A)
+Type of Expenditure
+(B)
+Vendor Name
+(C)
+Description of Eligible Expenditure
+(D)
+Date
+(E)
+Amount
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+Total:
+
+--- PDF page 3 of 4 ---
+
+Who May File. Any eligible Family Caregiver applying for the nonrefundable tax credit allowed under the Caregiver Tax Credit Act, Neb.
+Rev. Stat. §§ 77-3163 to 77-3166 (Act) must complete and file the Family Caregiver Tax Credit Application, Form 3165, and all required
+documentation with the Nebraska Department of Revenue (DOR).
+What to File. The Family Caregiver must submit the following completed forms and documentation:
+• A completed and signed Form 3165;
+• Proof of each Eligible Family Member’s veteran status or dementia diagnosis, if applicable;
+• Supporting documentation for eligible expenditures claimed; and
+• A completed and signed Licensed Health Care Provider Certification for the Family Caregiver Tax Credit Application, Form 3165C,
+for each Eligible Family Member.
+When to File. For taxable years beginning on or after January 1, 2025, the Form 3165 must be completed along with the Form 3165C after
+the Family Caregiver personally incurred eligible expenditures during the tax year. The credit must be approved by DOR before claiming the
+nonrefundable credit on the Family Caregiver’s individual income tax return. Multiple applications may be filed for the same caregiver each
+year, as expenses are incurred. The total amount of credit awarded shall not exceed the limit regardless of the amount of applications filed.
+Processing Procedure. DOR will process Forms 3165 in the order received and will approve tax credits until the annual limit is reached. The
+annual limit is set by the Legislature and is measured by state fiscal year. To see the remaining amount of credit, visit the DOR website.
+Notification of Certified Credits. Once an application is approved, DOR will notify the Family Caregiver of the amount of the certified credit.
+The credit equals 50% of the eligible expenditures incurred by the Family Caregiver for the care and support of the Eligible Family Member, up to
+a maximum allowable credit. The maximum allowable credit is $2,000; or, if the Eligible Family Member is a veteran or is diagnosed with dementia,
+$3,000. If two or more Family Caregivers claim the credit for the same Eligible Family Member, the maximum allowable credit will be allocated
+equally between each Family Caregiver. If additional Family Caregivers apply for the credit, the amount of the certified credit may be reduced.
+Claiming the Credit. The certified credit may be claimed on the Family Caregiver's Nebraska Individual Income Tax Return, Form 1040N,
+filed for the year the uncompensated expenses were incurred. Any unused credit cannot be carried forward.
+Records. Family Caregivers must retain records supporting this application for at least three years after filing the tax return claiming the credit.
+Specific Instructions
+Tax Year of Application. Enter the tax year in which the Family Caregiver incurred eligible expenditures in caring and supporting the Eligible
+Family Member.
+Part I - Family Caregiver
+Federal Adjusted Gross Income (AGI). Enter the federal AGI from line 5, Form 1040N, for the tax year for which the credit will be claimed.
+If the Form 1040N has not been completed, enter the estimated federal AGI that will be entered on line 5, Form 1040N, for the applicable tax
+year. To qualify for the credit, federal AGI must be less than $100,000 for married filing jointly returns or less than $50,000 for all other returns.
+The approved credit will be disallowed if the actual federal AGI reported on the Form 1040N exceeds the statutory limits.
+Part II - Eligible Family Member
+Complete a separate section for each eligible Family Member.
+Primary Residential Address. Enter the residential address of the Eligible Family Members. Family Members who live in an assisted living
+center, nursing facility, or residential care home are not eligible under the Act.
+U.S. Veteran Status. If box “Yes” is checked, attach proof of the Eligible Family Member’s veteran status. Acceptable proof includes a copy
+of the Eligible Family Member’s DD 214, driver’s license or state identification card with VETERAN endorsement, Honorable Discharge
+Certificate, NGB form 22, reserve separation orders, Veterans Health Identification Card, or Veteran Identification Card.
+Dementia Diagnosis. Check “Yes,” if the Eligible Family Member is diagnosed with dementia at any time before or during the tax year of
+application. Maintain proof of Eligible Family Member’s dementia diagnosis in your tax records.
+Relationship to Family Caregiver. Check the box that best describes the Eligible Family Member’s relationship to the Family Caregiver:
+dependent, spouse, parent, related by blood, or related by marriage. If “Related by Blood” or “Related by Marriage” is checked, enter a
+description of the relationship to the Family Caregiver.
+Dependent. Dependent includes any person claimed as a dependent on the Family Caregiver’s federal income tax return for the tax
+year of application.
+Parent. Parent includes the mother, father, or step-parent of the Family Caregiver.
+Related by Blood. Related by blood includes the following other relationships by blood to the Family Caregiver: grandparents, aunt,
+uncle, sister, brother, child, niece, nephew, or grandchild. Step-persons bearing these relationships are included. If the Eligible Family
+Member is claimed as a “Dependent” on the Family Caregiver’s federal income tax return, check the “Dependent” box.
+Related by Marriage. Related by marriage means any other relation by marriage of the Family Caregiver which includes any person
+who bears any of the above other relations by blood to the spouse and parent or step-parent of the spouse of the Family Caregiver.
+Number of Family Caregivers claiming the tax credit for Eligible Family Member. Enter the number of Family Caregivers applying for
+tax credits under the Act for the same Eligible Family Member during the tax year. Any change to the number of Family Caregivers applying for
+credits will impact the credit amounts allowed for each Family Caregiver and may delay approval of the applications and/or decrease the amount
+of credit, even if a credit has been certified.
+Part III - Eligible Expenditures
+Eligible expenditures are personally incurred uncompensated expenses directly related to assisting the Family Caregiver in providing care and
+support to the Eligible Family Member. Expenses that are not paid directly by the Family Caregiver are not eligible for the credit. Family
+Caregivers should retain proof of payment, such as bank statements or receipts. Eligible expenditures include:
+Instructions
+
+--- PDF page 4 of 4 ---
+
+1. Improvement or alteration of Eligible Family Member’s or Family Caregiver’s primary residence which permitted the Eligible Family
+Member to live in the residence and remain mobile, safe, and independent.
+2. The purchase or lease of equipment (including durable medical equipment) needed to assist the Eligible Family Member in carrying
+out one or more activities of daily living as defined on Form 3165C.
+• ambulating,
+• feeding,
+• dressing,
+• personal hygiene,
+• continence,
+• toileting
+3. One or more of the following expenses paid or incurred that assisted in providing care to the Eligible Family Member:
+• Hiring a home care aide
+• Respite care
+• Adult day care
+• Personal care attendant
+• Health care equipment
+• Technology. Supporting documentation must indicate how purchase directly related to assisting the Family Caregiver in caring
+for the Eligible Family Member.
+4. Other expense directly related to assisting the Family Caregiver in providing care to the Eligible Family Member.
+This is includes any mileage for driving the Eligible Family Member(s) to and from medical appointments. Calculate your estimated mileage
+at the IRS Standard rate for medical and dental expenses for the applicable tax year. For 2025, this rate is .21 cents per mile. Current IRS
+rates available on the IRS website.
+Ineligible expenditures that do not qualify for tax credits include expenses for the carrying out of general household maintenance activities
+such as painting, plumbing, electrical repairs, or exterior maintenance. In addition, any expenses that are paid for by insurance, government
+assistance, or any other payment assistance are ineligible for tax credits under the Act. Do not include ineligible expenditures in Columns (A)
+through (E).
+Enter eligible expenditures:
+Column (A): Enter the number 1, 2, or 3 from the Eligible Expenditures descriptions above to indicate the type of the eligible expenditure
+claimed.
+Column (B): Enter the Vendor name for the eligible expenditure claimed.
+Column (C): Enter a description of the eligible expenditure claimed.
+Column (D): Enter the date that the eligible expenditure was incurred by Family Caregiver.
+Column (E): Enter the eligible expenditure amount.
+Total: Enter the total of the amount(s) entered in Part III, Column (E) and in Part IV, Column (A).
+If you are claiming more than 10 eligible expenditures, please use the Part III Eligible Expenditure template to complete Part III and attach the
+completed spreadsheet to your application.
+Attach Supporting Documentation. Attach supporting documentation (e.g. receipts) for each eligible expenditure claimed. Failure to provide
+supporting documentation for each eligible expenditure will delay your application.
+Part IV - Credit Computation
+Column (A): Enter the total amount of eligible expenditures entered in Part III, Column (E).
+Column (B): Multiply the Part IV, Column (A) amount by 50%.
+Column (C): Enter the lesser of the Part IV, Column (B) amount or the maximum credit amount of $2,000 or, if one or more Eligible Family
+Member is a veteran or diagnosed with dementia, $3,000.
+Email. By entering an email address, the Family Caregiver acknowledges that DOR may contact them by email. The taxpayer accepts any risk
+to confidentiality associated with this method of communication. DOR will send all confidential information by secure email or the State of
+Nebraska’s ShareFile system. A valid email address is required for all applications submitted electronically.
+Authorization for DOR to Send Notices by Secure Electronic Means. By submitting the application electronically, you have authorized
+the DOR to deliver any notice by electronic means in a secure manner to the email address entered, and you accept any risk to confidentiality
+associated with this method of communication. The DOR will send all confidential information by secure email.
+Protest. The amount of approved credit is a final action of the Tax Commissioner and may be appealed in accordance with the Administrative
+Procedure Act.
+The appeal must be filed with the District Court of Lancaster County within 30 days after the date of the Tax Commissioner's final determination.

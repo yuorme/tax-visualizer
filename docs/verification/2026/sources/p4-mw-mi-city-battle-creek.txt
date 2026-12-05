@@ -1,0 +1,1184 @@
+Title: TAX RATES AND
+URL: https://www.battlecreekmi.gov/DocumentCenter/View/18605/2025-Battle-Creek-1040-Part-2-Attachments-PDF
+Fetched: 2026-12-02
+SHA-256 of the original: 7bd8912537464692a80748d511f0687437846dd5649e0b7085b9ae7878d99f48
+Publication date modified: 2026-01-15
+PDF pages: all 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 12 ---
+
+TAX RATES AND
+EXEMPTIONS
+PAYMENT OF TAX
+DUE
+FILING YOUR
+RETURN
+CONTACT US
+MAILING
+ADDRESSES
+Refund, credit forward and no tax due returns: Battle Creek City Income Tax, PO Box 1657, Battle Creek, MI 49016-1657
+Tax Due Returns: Battle Creek City Income Tax, PO Box 1657, Battle Creek, MI 49016-1657
+Payments: CF-1040 Vouchers, Estimated Vouchers and Extension of Time Vouchers: Battle Creek City Income Tax,
+PO Box 1657, Battle Creek, MI 49016-1657
+Amended & Prior-year Returns: Battle Creek City Income Tax, PO Box 1657, Battle Creek, MI 49016-1657
+Resident: 1%
+Nonresident: 0.5%
+Exemption value: $750
+Tax due of one dollar ($1.00) or more must be paid with your return.
+NOTE: If you are paying $100.00 or more with your 2025 return, you may need to make estimated income tax
+payments for 2026. See page 1 of instructions.
+Make check or money order payable to: CITY OF BATTLE CREEK
+Mail tax due return and payment to: Battle Creek City Income Tax, PO Box 1657, Battle Creek, MI 49016-1657
+We accept paper and electronically filed returns. Go to the Battle Creek website, WWW.BATTLECREEKMI.GOV, for e-file
+information. Only preparers using city-approved software can file electronic returns. Tax returns are due April 30, 2026.
+For assistance find us online at WWW.BATTLECREEKMI.GOV or call (269) 966-3345.
+The Battle Creek Income Tax Office is located at City Hall, 10 Division St N, Room 114, Battle Creek, Michigan.
+Mail all tax correspondence to: Battle Creek City Income Tax, PO Box 1657, Battle Creek, MI 49016-1657.
+Attach all W2's, 1099R's, copies of the 1st page of your Federal 1040 & appropriate schedules.
+Failure to attach documentation or attaching incorrect or incomplete documentation will
+delay processing of the return or result in corrections being made to the return.
+ALL PERSONS HAVING BATTLE CREEK TAXABLE INCOME IN 2025 MUST FILE A RETURN
+TAX RETURNS ARE DUE April 30, 2026
+Form BC-1040
+2025 BATTLE CREEK
+INDIVIDUAL INCOME TAX
+FORMS AND INSTRUCTIONS
+For use by individual residents,
+part-year residents and nonresidents
+
+--- PDF page 2 of 12 ---
+
+FAILURE TO ATTACH ALL FORMS W-2 OR PROPERLY COMPLETE AND ATTACH THIS SCHEDULE WILL DELAY PROCESSING OF RETURN.
+Use this form to provide details for all Forms W-2 and all other wage income reported on federal Forms 1040 (line 1z) such as: wages received as a household employee for which you did not receive a
+W-2; tips reported on federal Form 4137; taxable dependent care benefits; employer-provided adoption benefits; scholarship and fellowship grants not reported on Form W-2; disability pensions shown
+on Form 1099-R if the taxpayer has not reached the minimum retirement age set by the employer; corrective distributions from a retirement plan shown on Form 1099-R from excess salary deferrals
+and/or excess contributions (plus earnings); wages from Form 8919, line 6; and other wage items not included in a Form W-2. Use this form to calculate excludable (nontaxable) wages included in total
+wages reported on your federal tax return (Form 1040, line 1z). Excludable wages for each employer are also reported on Form BC-1040, page 2, Excluded Wages and Tax Withheld Schedule and the
+total amount of excludable wages is reported on Form BC-1040, page 1, line 1, column B .
+For use by nonresidents or part-year residents who worked both in and outside of the Battle Creek for the employer while a nonresident. Part- year residents working both in and out while
+a nonresident must use the wage allocation to determine wages earned in Battle Creek while a nonresident (use only wages and days worked while a nonresident for computations)
+Nonresidents working all of their work time for an employer in Battle Creek should skip this Nonresident Wage Allocation section for that employer as all of their wages are taxable.
+Taxpayer's name Taxpayer's SSN
+2025 BATTLE CREEK
+WAGES AND EXCLUDABLE WAGES SCHEDULE - BC-1040, PAGE 1, LINE 1, COLUMN B
+All W-2 forms must be attached to page 1 and a letter from your employer must be included on the return.
+Attachment 2
+Employer (or source) 4Employer (or source) 3Employer (or source) 2Employer (or source) 1WAGES, ETC.
+Employer's ID number (W-2, box b)
+or source's ID number if available
+1.
+Employer (or source) 4Employer (or source) 3Employer (or source) 2Employer (or source) 1
+2. Employer's name (Form W-2,
+box c) or source's name
+3. SSN from Form W-2, box a
+Enter T for taxpayer or S for spouse4.
+5. Dates of employment during tax year
+6. Mark (X) box If you work at multiple
+locations in and out of Battle Creek
+7.
+Address of work station (Where you
+actually work, not address on Form
+W-2 unless you work there: include
+street number and street name, city,
+state and ZIP code; if line 6 is
+checked enter primary work location
+Wages, tips, other compensation
+(Form W-2, box 1)
+Wages not included in Form W-2,
+box 1 (See instructions)
+Code for wage type reported on line 9
+8.
+9.
+10.
+NONRESIDENT WAGE ALLOCATION
+% % % %
+Actual number of days or hours
+worked (Line 11 less line 12)
+Enter nonresident excludable
+wages (Total of lines 8 and 9 less
+line 16)
+11.
+12.
+13.
+14.
+15.
+16.
+17.
+19.
+20.
+21.
+22.
+23.
+24.
+18.
+EXCLUDABLE WAGES
+Enter actual number of days or hours
+on job for employer during period (Do
+not include weekends you didn't work)
+Vacation, holiday and sick days or
+hours included in line 11, only if work
+performed in & outside Battle Creek
+Enter actual number of days or
+hours worked in Battle Creek
+Percentage of days or hours worked
+in Battle Creek (Line 14 divided by
+line 13, default is 100%; extend 3
+places; e.g. 88.725%)
+Wages earned in Battle Creek (Total
+of lines 8 & 9 multiplied by line 15;
+part-year res use only the portion of
+wages earned while a nonres)
+Enter resident excludable wages
+Enter reason excludable wages
+reported on lines 17 and/or 18 are
+not taxable by Battle Creek
+Total excludable wages (Line 17 plus
+line 18; Enter here and on BC-1040,
+page 2 Excluded Wages schedule)
+Total taxable wages (Line 8 plus
+line 9 less line 20)
+Total wages (Add lines 8 and 9 for all employers and other sources; must
+equal amount reported on Form BC-1040, page 1, line 1, column A; Part-year
+residents must equal amount reported on Schedule TC, line 1, column A)
+Total excludable wages from all employers and other sources (Add line 20 for all columns; enter here and also on
+Form BC-1040, page 1, line 1, column B; Part-year residents enter here and on Schedule TC, line 1, column B)
+Total taxable wages from all employers and other sources (Line 22 less line 23); enter here and also on Form BC-1040, page 1, line 1, column C; part-year
+residents enter here and allocate on Schedule TC, line 1, between columns C and D)
+Employer (or source) 4Employer (or source) 3Employer (or source) 2Employer (or source) 1
+From To ToFrom ToFrom ToFrom
+
+--- PDF page 3 of 12 ---
+
+Nonresidents and part-year residents use this schedule to compute excludable business income reported on federal
+Schedule C that is from business activity outside of Battle Creek while a nonresident
+Attach a copy of each Federal Schedule C. Attach a separate Business Allocation Formula calculation for each separate federal Schedule C if
+allocating income of a business.
+Note: In determining the average percentage, if a factor does not exist, you must divide the total of the percentages by the number of factors used.
+Note: If you are authorized to use a special formula, attach a copy of the administrator's approval letter and attach a schedule detailing calculation.
+Note: Net operating loss from prior year is reported on Line 16, Other income.
+EXCLUDABLE DIVIDEND INCOME - BC-1040, PAGE 1, LINE 3, COLUMN B
+EXCLUDABLE INTEREST INCOME - BC-1040, PAGE 1, LINE 2, COLUMN B
+Taxpayer's name Taxpayer's SSN
+2025 BATTLE CREEK
+Attachment 3
+Nonbusiness interest income of a nonresident individual is totally excluded
+1. Interest from federal obligations
+2. Interest from Subchapter S corporations (Attach Schedule K-1)
+3. Other excludable interest income (Attach detailed explanation)
+4. Excludable interest income (Add lines 1, 2 and 3; enter total here and on page 1, line 2, column B; part-year residents see line 5)
+5. Part-year residents enter total from line 4 plus total interest received while a nonresident on Schedule TC, line 2, column B (Lines 1, 2 and 3 should report only interest received while a resident)
+.00
+.00
+.00
+.00
+Attachment 4
+.00
+.00
+.00
+.00
+Dividend income of a nonresident individual is totally excluded
+1. Dividends from federal obligations
+2. Dividends from Subchapter S corporations (Attach Schedule K-1)
+3. Other excludable dividend income (Attach detailed explanation)
+4. Excludable dividend income (Add lines 1, 2 and 3; enter total here and on page 1, line 3, column B; part-year residents see line 5)
+5. Part-year residents enter total from line 4 plus total dividends received while a nonresident on Schedule TC, line 3, col. B (Lines 1, 2 and 3 should report only dividends received while a resident)
+EXCLUSIONS AND ADJUSTMENTS TO BUSINESS INCOME OR (LOSS) - BC-1040, PAGE1, LINE 4, COLUMN B Attachment 5
+BUSINESS INCOME BUSINESS #1
+4. Excludable net profit (loss) (For each column, subtract line 3 from line 1)
+3. Allocated net profit (loss) (For each column, multiply line 1 by line 2)
+1. Net profit (or loss) from business or profession
+Business allocation percentage (For each separate business compute the business allocation percentage using the Business
+allocation Formula below and enter it here)
+Total excludable net profit (loss) (Add amounts on line 4 of each column; enter here and on Form BC-1040, page 1, line 4, column B, or for part-year residents, on
+Schedule TC, line 4, column B)
+2.
+5.
+BUSINESS #2
+.00 .00
+.00.00
+.00 .00
+%%
+.00
+BUSINESS #1 DBA:
+BUSINESS ALLOCATION FORMULA WORKSHEET
+1. Average net book value of real and tangible personal property
+3. Total property
+4. Total wages, salaries and other compensation of all employees
+6. Total percentages (Add the percentages computed in column 3)
+7. Business allocation percentage (Divide line 6 by the number of apportionment factors used)
+5. Gross receipts from sales made or services rendered
+2. Gross rents paid on real property multiplied by 8
+COLUMN 1
+EVERYWHERE
+COLUMN 2
+IN BATTLE CREEK COLUMN 3
+PERCENTAGE
+(Column 2 divided
+by column 1)
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+%
+%
+%
+%
+%
+BUSINESS #2 DBA:
+BUSINESS ALLOCATION FORMULA WORKSHEET
+1. Average net book value of real and tangible personal property
+2. Gross rents paid on real property multiplied by 8
+3. Total property
+4. Total wages, salaries and other compensation of all employees
+6. Total percentages (Add the percentages computed in column 3)
+7. Business allocation percentage (Divide line 6 by the number of apportionment factors used)
+5. Gross receipts from sales made or services rendered
+COLUMN 3
+PERCENTAGE
+(Column 2 divided
+by column 1)
+COLUMN 2
+IN BATTLE CREEK
+COLUMN 1
+EVERYWHERE
+%
+%
+%
+%
+%
+.00
+.00
+.00
+.00
+.00 .00
+.00
+.00
+.00
+.00
+
+--- PDF page 4 of 12 ---
+
+.00
+Residents, nonresidents and part-year residents use this schedule to report exclusions
+and adjustments to capital gains or (losses)
+Enter T for
+taxpayer or
+S for spouse
+Payer's Federal ID
+Number
+Enter T for
+taxpayer or
+S for spouse
+Kind of pension
+distribution
+(employer's
+pension plan,
+401k plan, 457
+plan, etc.)
+Federally taxable
+pension distributions
+Distribution
+Code (Form
+1099-R,
+box 7)
+EXCLUDABLE ON LINE 1
+Taxpayer's name Taxpayer's SSN
+2025 BATTLE CREEK
+EXCLUSIONS AND ADJUSTMENTS TO CAPITAL GAIN OR (LOSS) - BC-1040, PAGE 1, LINE 5, COLUMN B Attachment 6
+RESIDENT
+COLUMN
+NONRESIDENT
+COLUMN
+1. Capital gain or (loss) on property located outside of Battle Creek
+4. Capital gain or (loss) from Sub. S corporations (See instructions; attach schedule.)
+7. Adjustment to limit capital loss to $3,000 for tax year
+2. Capital gain or (loss) on securities issued by U.S. Government
+2.
+3.
+5.
+6.
+8.
+Portion of capital gain or (loss) from property owned prior to Ordinance inception (For residents on all such property; for
+nonresidents only on property located in Battle Creek) (Attach a schedule that identifies and shows the calculation for each)
+Adjustment for capital loss carryover from period prior to residency (A resident is not allowed to claim a capital loss
+carryover from property sold prior to their date of residency)
+Adjustment for difference between federal and Battle Creek capital loss carryover from prior year (The Battle Creek's capital loss
+carryover is usually different from the amount reported on federal return; an adjustment must be made for this difference)
+Total exclusions and adjustments to capital gains or (losses) (Enter total here and on Form BC-1040, page 1, line 5, column B, or
+for part-year residents, enter on Schedule TC, line 5, column B)
+Attach copy of federal Schedule D and all supporting schedules to return. Deferred gains from sales of property located in Battle Creek or property sold while a resident of Battle Creek are taxable
+when reported on federal return.
+NOT EXCLUDABLE
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+NO ADJUSTMENT
+ALLOWED
+.00
+.00
+.00
+.00
+.00
+.00
+Attachment 7EXCLUSIONS AND ADJUSTMENTS TO OTHER GAINS OR (LOSSES) - BC-1040, PAGE 1, LINE 6, COLUMN B
+Residents, nonresidents and part-year residents use this schedule to report exclusions
+and adjustments to other gains or (losses)
+NONRESIDENT
+COLUMN
+RESIDENT
+COLUMN
+1. Other gains or (losses) on property located outside of Battle Creek
+3. Other gains or (losses) from Subchapter S corporations (See instructions)
+NOT EXCLUDABLE
+4.
+Deferred gains from sales of property located in Battle Creek or property sold while a resident of Battle Creek are taxable when reported on federal return. Attach a copy of federal Form 4797 and all
+supporting schedules to return to explain
+Portion of other gains or (losses) from property owned prior to effective date of tax for Battle Creek (For residents on all such
+property; for nonresidents only on property located in Battle Creek) (Attach a schedule that identifies and shows the calculation
+for each)
+Total excludable other gains and losses (Enter total here and on Form BC-1040, page 1, line 6, column B, or for part-year
+residents, enter on Schedule TC, line 6, column B)
+.00
+.00.00
+.00 .00
+.00.00
+EXCLUSIONS AND ADJUSTMENTS TO IRA DISTRIBUTIONS - BC-1040, PAGE 1, LINE 7, COLUMN B Attachment 8
+1.
+2.
+3.
+4.
+List all IRA distributions reported as taxable on federal return
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+Payer's name Federally taxable IRA
+distributions
+Distribution Code
+(Form 1099-R,
+box 7)
+Excludable IRA
+distributions
+Total federally taxable IRA distributions (Add lines1 through 4 above for this column; amount should
+5. equal the amount reported on Form BC-1040, page 1, line 7, column A)
+6. Total excludable IRA distributions (Add lines above for this column; enter here and on Form BC-1040 (for part-year residents, Schedule TC), page 1, line 7, col. B)
+EXCLUSIONS AND ADJUSTMENTS TO PENSIONS AND ANNUITIES - BC-1040, PAGE 1, LINE 8, COLUMN B Attachment 9
+List all pension distributions reported as taxable on federal return
+Payer's Federal ID
+Number Payer's name Excludable pension
+distributions
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+5.
+4.
+3.
+2.
+1.
+Total federally taxable pension distributions (Add lines 1 through 4 above for this column; amount should equal
+the amount reported on Form BC-1040, page 1, line , column A)
+Total excludible pension distributions (Add lines above for this column; enter here and also on Form BC-1040 (for part-year residents, Schedule TC), page 1, line 8,
+6. column B)
+
+--- PDF page 5 of 12 ---
+
+2025 BATTLE CREEK
+Residents, nonresidents and part-year residents use this schedule to report exclusions
+and adjustments to income from rental real estate, royalties, partnerships, S corporations,
+estates, trusts, REMIC's and farm rentals.
+Attach a schedule detailing the complete address of each piece of rental real estate.
+Attach a schedule detailing name and ID number of each partnership and amount of adjustment.
+Attach a schedule detailing name and ID number of each Subchapter S Corporation and amount of adjustment.
+Attach copy of federal Schedule E.
+Note: In determining the average percentage, if a factor does not exist, you must divide the total of the percentages by the number of factors used
+Note: If you are authorized to use a special formula, attach a copy of the administrator's approval letter and attach a schedule detailing
+calculation Note: Net operating loss from prior year is reported on Form BC-1040, page 2 Schedule A - Other Income, line 5.
+Taxpayer's name Taxpayer's SSN
+Attachment 10EXCLUSIONS AND ADJUSTMENTS TO INCOME FROM RENTAL REAL ESTATE, ROYALTIES,
+PARTNERSHIPS, S CORPORATIONS, TRUSTS, ETC. - BC-1040, PAGE 1, LINE 9 & 10, COLUMN B
+NONRESIDENT
+COLUMN
+RESIDENT
+COLUMN
+NOT EXCLUDABLE ON
+RESIDENT RETURN
+NOT EXCLUDABLE ON
+RESIDENT RETURN
+NOT EXCLUDABLE ON
+RESIDENT RETURN
+NOT EXCLUDABLE ON
+RESIDENT RETURN
+NOT EXCLUDABLE ON
+RESIDENT RETURN
+1. Rental income (loss) from real estate located outside Battle Creek
+2. Royalties
+3. Partnership income (loss) from partnership business activity outside Battle Creek
+4. Subchapter S corporation income (loss) (See instructions)
+5. Estate or trust income or loss (Enter the total amount from federal Schedule E, line 37)
+Real estate mortgage investment conduits (REMIC's) income or loss and net farm rental income or loss from property
+located outside the city
+Total adjustments to income from rental real estate, royalties, partnerships, trusts, etc. (Enter here and on From BC-1040, page
+1, line 9 or 10, column B, or for part-year residents enter total of res and nonres columns on Schedule TC, line 9 or 10, column B)
+6.
+7.
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+ADJUSTMENTS FOR TAX OPTION CORPORATION (LIKE SUBCHAPTER S CORPORATION) DISTRIBUTIONS
+- BC-1040, PAGE 2, SCHEDULE A - OTHER INCOME, LINE 2, COLUMN B
+Attachment 11
+Residents use this schedule to report distributions from tax option corporations (like Subchapter S Corporations) taxable under the
+City Income Tax Ordinance, part-year residents report only distributions received while a resident
+DISTRIBUTION
+RECEIVED
+FEDERAL I.D. #CORPORATION NAME AND DBA
+2.
+3.
+4.
+1.
+.00
+.00
+.00
+.00
+.00
+Total tax option (Subchapter S) corporation distributions (Add lines 1 through 4; enter here and on Form BC-1040, page 2, line 2, column B, or for part-year
+5. residents enter on Schedule TC, line 10, column B)
+Complete above schedule or attach a separate schedule listing the name, federal ID number and amount of distribution from each tax option (Sub. S) corporation listed on federal Schedule E, page 2
+Attach a copy of each Schedule K-1 (1120-S) pages 1 and 2 to return
+Attachment 12EXCLUSIONS AND ADJUSTMENTS TO FARM INCOME OR (LOSS) - BC-1040, PAGE 2, LINE 3, COLUMN B
+Nonresidents use this schedule to exclude farm income from outside Battle Creek
+Farm Address
+.00
+%
+.00
+.00
+FARMFARM INCOME
+1. Net profit (or loss) from farm
+2. Farm allocation percentage
+3. Allocated net profit (or loss), multiply line 1 by line 2
+4. Excludable net profit (or loss) ( subtract line 3 from line 1; enter here and on Form BC-1040, page 2 Schedule A - Other Income, line 3, column B)
+%
+%
+%
+%
+%
+FARM ALLOCATION FORMULA COLUMN 1
+EVERYWHERE
+COLUMN 2
+IN CITY
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+1. Average net book value of real and tangible personal property
+2. Gross rents paid on real property multiplied by 8
+3. Total property
+4. Total wages, salaries and other compensation of all employees
+5. Gross receipts from sales made or services rendered
+6. Total percentages (Add the percentages computed in column 3)
+7. Business allocation percentage (Divide line 6 by the number of apportionment factors used)
+COLUMN 3
+PERCENTAGE
+(Column 2 divided
+by column 1)
+
+--- PDF page 6 of 12 ---
+
+Attachment 14
+Total adjustments and exclusions to other income (Add lines 1 through 3 and enter totals here and on Form BC-1040, page 2,
+Schedule A - Other Income, line 5, column B. Part-year residents enter totals on Schedule TC, line 11, column B)
+Attach an explanation of and calculation for any reported federal and Battle Creek Net Operating Loss deduction.
+Attach an explanation for each item reported and excluded on the Other Income line.
+Add lines as needed.
+RESIDENT: Claim 100% of the federal IRA deduction unless taxpayer or spouse has nontaxable earned income (military pay, etc.). If the taxpayer or spouse
+has nontaxable earned income, compute IRA deduction in the same manner as a nonresident using worksheet below.
+NONRESIDENT: Use worksheet below to compute the Battle Creek IRA deduction.
+PART-YEAR RESIDENT: Compute the resident portion of the IRA deduction following the resident instructions and using the amount of earned income
+received while a resident and the portion of the federal IRA deductible contributions made while a resident; compute nonresident portion of the IRA deduction
+using the amount of earned income received while a nonresident and the portion of the federal IRA deductible contributions made while a nonresident; list
+amounts separately on worksheet and enter the resident and nonresident IRA deduction on Schedule TC, Deductions schedule, line 1.
+Nonresidents and part-year residents claiming a Battle Creek IRA deduction must attach this completed worksheet to their Battle Creek return.
+Attachment 13
+2025 BATTLE CREEK
+Taxpayer's SSNTaxpayer's name
+EXCLUSIONS AND ADJUSTMENTS TO OTHER INCOME - BC-1040, PAGE 2, LINE 5, COLUMN B
+Residents and nonresidents use this schedule to report exclusions and adjustments to other income
+FEDERAL I.D. #
+1.
+2.
+3.
+4.
+SOURCE OF INCOME NATURE OF INCOME RESIDENT
+COLUMN
+NONRESIDENT
+COLUMN
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+IRA DEDUCTION WORKSHEET - BC-1040, PAGE 2, DEDUCTIONS SCHEDULE - LINE 1
+TAXPAYER SPOUSE
+COLUMN A
+EARNED INCOME
+TAXABLE BY
+BATTLE CREEK
+COLUMN B
+EARNED INCOME
+NOT TAXABLE BY
+BATTLE CREEK
+COLUMN C
+EARNED INCOME
+TAXABLE BY
+BATTLE CREEK
+COLUMN D
+EARNED INCOME
+NOT TAXABLE BY
+BATTLE CREEK
+COLUMN E
+TOTALS
+.00
+.00
+.00
+%
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+SPOUSETAXPAYER
+.00
+.00
+.00
+.00
+%
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+1. Earned income
+2a. Federal IRA deduction
+If part-year resident, enter por-
+tion of federal IRA deduction
+contributed while a resident
+INSTRUCTIONS
+Battle Creek's IRA deduction
+2b.
+3.
+4.
+5.
+6.
+7.
+8.
+9.
+10.
+Percentage that the
+individual's earned income
+taxable in Battle Creek is to
+the individual's total earned
+income
+Battle Creek IRA deduction
+based upon individual's
+earned income
+Amount individual's fed. IRA
+ded. exceeds individual's
+earned income taxable to BC
+Amount spouse's earned
+income exceeds spouse's
+federal IRA deduction
+(excess earned income)
+Battle Creek IRA deduction
+based upon spouse's earned
+income
+Divide individual's earned income taxable by Battle Creek
+(line 1, column A) by individual's total earned income (the
+sum of line 1, column A plus column B).
+Taxpayer's or spouse's federal IRA deduction (line 2a)
+multiplied by Battle Creek earned income percentage (line 3).
+Taxpayer's or spouse's federal IRA deduction (line 2a) less
+the individual's earned income taxable by Battle Creek (line 1).
+Column A equals spouse's earned income taxable by Battle
+Creek (line 1 of spouse's column C) less spouse's federal IRA
+deduction (line 2a of spouse's column C). column C equals
+taxpayer's earned income taxable by Battle Creek (line 1 of
+taxpayer's column A) less taxpayer's federal IRA deduction
+(line 2a of taxpayer's column A).
+If individual's (taxpayer or spouse) federal IRA deduction
+exceeds individual's earned income and spouse's earned
+income exceeds spouse's federal IRA deduction, (line 5),
+enter the lesser of the individual's excess IRA (line 5) or
+spouse's excess earned income multiplied by spouse's Battle
+Creek earned income percentage (line 6), else enter zero.
+Add individual's (taxpayer or spouse) Battle Creek IRA
+deduction based upon their own Battle Creek earned income
+(line 4) and their Battle Creek IRA deduction based upon their
+spouse's earned income (line 7).
+PART-YEAR RESIDENT: Enter total federal IRA deduction on
+Schedule TC, Deductions schedule, line 1, column A; enter the
+resident Battle Creek IRA deduction in column C; enter the
+nonresident Battle Creek IRA deduction in column D; and
+enter in column B the difference of the amount in column a
+less the amounts in column C and D.NONRESIDENT: total Battle Creek nonresident IRA deduction (Enter total of the taxpayer's (line
+8, column A) and spouse's (line 8, column C) Battle Creek IRA deduction here and on Form BC-
+1040, page 2, Deductions schedule, line 1) PART-YEAR RESIDENT: See instruction on the right.
+RESIDENT OR PART-YEAR RESIDENT: Enter total resident IRA deduction here. Normally
+this is the total of the taxpayer's and spouse's Battle Creek IRA deduction, line 2a of columns
+A and C. If a part-year resident, normally this is the total of the taxpayer's and spouse's Battle
+Creek IRA deduction, line 2b of columns A and C. If either the taxpayer or spouse has
+nontaxable earned income while a resident, separately compute the resident IRA deduction
+in the same manner as a nonresident.
+
+--- PDF page 7 of 12 ---
+
+2025 BATTLE CREEK
+R
+OR
+N
+Form 2106 requirements: The changes made at the federal level do not apply to the City for the 2106. In order to show proof of these expenses, a detailed list may be required. Contact the City to
+determine what is required as proof.
+Outside salesperson: An “outside salesperson” is one who solicits business while working away from the employer’s place of business as a full-time salesperson. If the individual is required to spend a
+stated period of time selling at the employer’s place of business as part of their job, the individual is not an outside salesperson. If the individual only performs incidental activities there, such as writing up
+and handing in orders, the individual qualifies for the expense deduction. A salesperson whose principal activity is service and delivery is not an “outside salesperson.” An inside salesperson who makes
+incidental outside calls and sales is not an “outside salesperson.”
+Line 7 instructions: Business expenses reported on line 4 of federal Form 2106 are allowed as an expense on the Battle Creek's return only when the individual employee qualifies as an outside
+salesperson when the expenses were incurred.
+Meal expenses: Under the Uniform City Income Tax Ordinance meal expenses are allowed only when incurred while away from home. No deduction is allowed for entertainment unless incurred by an
+outside salesperson.
+.00
+.00
+.00
+.00
+.00
+Taxpayer's name Taxpayer's SSN
+Attachment 15SELF-EMPLOYED, SEP, SIMPLE AND QUALIFIED PLANS DEDUCTION WORKSHEET - BC-1040, PAGE 2,
+DEDUCTIONS SCHEDULE, LINE 2
+RESIDENT: No schedule required; a full year resident deducts amount reported on federal Form 1040, Schedule 1, line 20.
+NONRESIDENT: Nonresidents use the nonresident deduction column of this worksheet to calculate their deduction. A nonresident is required to attach a copy
+of this deduction schedule to their Battle Creek return.
+PART-YEAR RESIDENT: Part-year residents use a separate line to report the amount of deduction by related source of income as a resident or while a
+nonresident and indicate resident (R) or nonresident(N) relationship in front of the deduction by related source of income. The resident portion of the deduction
+is 100% of the related deduction. The nonresident deduction is related to the income earned in Battle Creek while a nonresident and is computed be entering
+the percentage the related income is taxable in the Percentage Related Income Is Taxable column and entering the product of multiplying the related deduction
+times the percentage and entering it in the Nonresident Deduction column.
+NONRESIDENT
+DEDUCTION
+RESIDENT DEDUCTION
+FOR A PART-YEAR
+RESIDENT
+PERCENTAGE
+RELATED INCOME
+IS TAXABLE
+FEDERAL DEDUCTION
+BY RELATED SOURCE
+OF INCOME
+FEIN (OR SSN) OF
+RELATED SOURCE
+OF INCOME
+RELATED SOURCE OF INCOME
+.00
+.00
+.00
+.00
+.00
+%
+%
+%
+%
+.00
+.00
+.00
+.00
+.00
+1.
+2.
+3.
+4.
+Add lines 1 through 4 of each dollar column (Federal Deduction
+column should total amount reported on federal Form 1040,
+Schedule 1, line 20
+Nonresidents enter total from nonresident deduction column on Form BC-1040, page 2, Deductions schedule, line 2. Part-year residents enter total from the part-year resident column on
+Schedule TC, Deductions schedule, line 2, column C and enter total from the nonresident deduction column on Schedule TC, Deductions schedule, line 2, column D
+5.
+6.
+EMPLOYEE BUSINESS EXPENSE DEDUCTION WORKSHEET - BC-1040, PAGE 2, DEDUCTIONS SCHEDULE,
+LINE 3 FORM BC-2106
+Attachment 16
+Column 5
+Employer 4
+Column 4
+Employer 3
+Column 3
+Employer 2
+Column 2
+Employer 1
+Column 1
+As reported on
+federal Form 2106
+1. Employer's identification number (FEIN)
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+%
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+%
+.00 .00
+%
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+%
+.00
+.00
+2. Occupation (List for each employer)
+3. Vehicle expenses
+Parking, fees, tolls and local transportation, including train, bus,
+etc. (Commuting expenses are not deductible)
+Travel expenses while away from home overnight,
+including lodging, airfare, car rental, etc. Do not include
+meals and entertainment
+Were you an outside salesperson? (Answer yes or no in
+the column for each employer, see definition of outside
+salesperson below
+Business expenses not included on lines 3, 4 or 5. Do not
+include meals and entertainment (Enter these expenses
+only if an outside salesperson; see instructions below)
+8. Meals (See meal expenses instruction below)
+9. Total business expenses (Add lines 3, 4, 5, 7 and 8)
+Enter reimbursements received from your employer for
+expenses included in line 9 that were not reported to you
+in box 1 of Form W-2
+11. Business expense deduction (Line 9 less line 10)
+Percentage deductible (Same percentage related wages
+are taxable)
+Allowable business expense deduction (Line 11 times
+line 12)
+Total business expense deduction (Enter the total of line 13,
+columns 2 through 5 here and also on Form BC-1040, page 2,
+Deductions schedule, line 3)
+4.
+5.
+6.
+7.
+10.
+12.
+13.
+14.
+
+--- PDF page 8 of 12 ---
+
+RESIDENT: Full-year residents claim the entire amount of alimony reported on federal Form 1040, Schedule 1, line 31a. A full-year resident is not required to
+attach this deduction schedule to their Battle Creek income tax return.
+NONRESIDENT: Nonresidents use the nonresident column of this worksheet to calculate their Battle Creek alimony deduction.
+PART-YEAR RESIDENT: A part-year resident may need to use both the resident and nonresident columns of this worksheet to calculate their alimony
+deduction. For each line of the worksheet, compute the amount to enter into the resident and/or nonresident columns and follow the line by line instructions.
+A part-year resident with no Battle Creek income while a nonresident ignores the nonresident column of this form.
+Taxpayer's name Taxpayer's SSN
+2025 BATTLE CREEK
+MOVING EXPENSE DEDUCTION WORKSHEET - BC-1040, PAGE 2, DEDUCTIONS SCHEDULE, LINE 4
+BC-3903 No deduction is allowed when moving away from Battle Creek
+Attachment 17
+RESIDENT: A resident individual who moved into the Battle Creek may claim the deduction as claimed on federal Form 3903.
+NONRESIDENT: A nonresident individual who moved into the area of Battle Creek may claim a portion or all of the deduction as claimed on federal Form
+3903 based upon the percentage the income after moving to the area is taxable by Battle Creek.
+PART-YEAR RESIDENT: An individual who moved to the area of Battle Creek and was temporarily a nonresident working in Battle Creek and then
+became a resident during the tax year may be entitled to a portion of the deduction as a nonresident and as a resident of Battle Creek.
+1. Cost of transportation and storage of household goods and personal effects (See instructions for federal Form 3903) 1.
+2.
+.00
+.00
+.003.
+2. Cost of travel (including lodging) from your old home to your new home. (See instructions for federal Form 3903) (Do not include the cost of meals.)
+3. Add lines 1 and 2
+Enter the amount your employer paid you for the expenses listed on lines 1 and 2 that is not included in box 1 of your Form W-2 (wages) (This amount should
+be shown in box 12 of your Form W-2 with a code P) .004. 4.
+5. Is line 3 more
+than line 4?
+You cannot deduct your moving expenses. (If line 3 is less than line 4, subtract line 3 from
+line 4 and include the result on Form BC-1040, page 1, line 1, column A and report
+exclusion of this income on the excluded wages schedule)
+No 5a.
+Yes Subtract line 4 from line 3 5b. .00
+6. Enter percentage of income earned as a resident after moving into area
+7. Enter percentage of income earned as a nonresident in Battle Creek after moving into area
+6.
+7.
+%
+%
+.00
+8.
+9.
+Multiply line 5b by the percentage on line 6 (Moving expense deduction allowed while a resident; enter here and on
+Form BC-1040, page 2, Deductions schedule, line 4) 8. .00
+Multiply line 5b by the percentage on line 7 (Moving expense deduction allowed while a nonresident; enter here and on Form BC-1040, page 2,
+Deductions schedule, line 4) (If a part-year resident, add amounts on lines 8 and 9 and enter on Schedule TC, Deductions schedule, line 4) 9. .00
+Attachment 18ALIMONY PAID DEDUCTION WORKSHEET - BC-1040, PAGE 2, DEDUCTIONS SCHEDULE, LINE 5
+Nonresidents and part-year residents use this worksheet to compute the alimony paid deduction RESIDENT
+COLUMN
+NONRESIDENT
+COLUMN
+.00.001.
+.00.00
+Enter resident portion of federal adjusted gross income (federal Form 1040, line 11) in resident column and/or nonresident portion
+in nonresident column
+Enter resident portion of federal alimony paid (federal Form 1040 Schedule 1, line 19a) while a resident in the resident column
+and/or nonresident portion of the alimony paid while a nonresident in the nonresident column (Actual amount paid while a resident
+of Battle Creek and while nonresident)
+.00
+2.
+.003. Federal income for alimony deduction computation (Line 1 plus line 2 of column)
+4. .00 .00
+.00
+.00.00
+.00
+Enter resident portion of total income for Battle Creek (Form BC-1040, page 1, line 18) in resident column and/or nonresident
+portion in nonresident column. Part-year residents enter total income for Battle Creek as a resident and/or nonresident as
+reported on Schedule TC, line 18 columns C (resident) and D (nonresident)
+100
+6. Taxable income for Battle Creek prior to alimony deduction (Line 4 less line 5)
+5. Enter resident portion of total deductions for Battle Creek other than alimony deduction (Add lines 1, 2, 3, 4 & 6 on Form BC-1040,
+page 2, Deductions schedule) in resident column and/or nonresident portion in nonresident column
+7. Resident column: Enter 100%
+Nonresident column: Enter alimony deduction percentage (Line 6 divided by line 3)
+Alimony deduction (Line 2 multiplied by line 7) (Residents and nonresidents enter amount from respective column on Form
+BC-1040, page 2, deductions schedule, line 5. Part-year residents enter amount from each column on Schedule TC,
+Deductions schedule, line 5, column C and D)
+% %
+.00 .008.
+
+--- PDF page 9 of 12 ---
+
+If domicile is continuous for at least 183 days, taxpayer is qualified on this date.
+NONRESIDENT
+COLUMN
+RESIDENT
+COLUMN
+Taxpayer's name Taxpayer's SSN
+2025 BATTLE CREEK
+Attachment 19RENAISSANCE ZONE DEDUCTION, SCH RZ - FORM BC-1040, PAGE 2, DEDUCTIONS SCHEDULE, LINE 6
+FOR USE BY A RESIDENT DOMICILED IN A RENAISSANCE ZONE, AN INDIVIDUAL WITH INCOME FROM RENTAL REAL ESTATE LOCATED IN A
+RENAISSANCE ZONE OR AN INDIVIDUAL PROPRIETORSHIP, PROFESSION OR PARTNERSHIP LOCATED AND CONDUCTING BUSINESS IN A
+RENAISSANCE ZONE TO COMPUTE THE RENAISSANCE ZONE DEDUCTION
+DISQUALIFICATION CRITERIA
+AN INDIVIDUAL IS NOT QUALIFIED TO CLAIM THE RENAISSANCE ZONE DEDUCTION IF ANY OF THE FOLLOWING TAXES ARE DELINQUENT:
+City Income Tax
+Michigan Income Tax
+General Property Tax
+Personal Property Tax
+Michigan Single Business Tax
+Industrial Facilities Tax (IFT)
+Commercial Facilities Tax (GRT)
+Enterprise Zone Tax Neighborhood
+Enterprise Zone Tax
+City (Detroit) Utilities Users Tax
+Technology Park Development Tax
+Commercial Forest Tax
+DEDUCTION ALLOWANCE FACTOR
+The Renaissance Zone deduction is phased out during the final three years of a Renaissance Zone’s designation. The Deduction Allowance Factor is: 75% for
+the tax year that is 2 years before the final year of designation; 50% for the tax year immediately preceding the final year of designation; 25% for the final year
+of designation; and 100% for all other years of designation. The Renaissance Zone designation will expire on December 30, 2024.
+RESIDENT DOMICILED IN A RENAISSANCE ZONE
+Complete this section if you were a resident of Battle Creek domiciled in a Renaissance Zone
+A 183 day residence requirement must be completed before qualifying to claim the Renaissance Zone Deduction
+1. Address of domicile in Renaissance Zone
+2. Date domicile established at this residence
+3. Dates of domicile this year: Starting date DaysTotal number of daysEnding date
+4. Percentage of year as a qualified resident of a Renaissance Zone (Line 3 divided by 365) 4. %
+.005.5. Gross income from Form BC-1040, page 1, line 18, column C
+6. .006. Capital gains reported on Form BC-1040, page 1, line 7, column C
+.00
+.00
+7.
+8.
+7. Lottery winnings included in income reported on Form BC-1040, page 1, lines 1 or 16, column C
+8. Total deductions related to income included in line 5 (Add amounts reported on BC-1040, pg. 2, Deductions Sch., Lines 1 - 5)
+.00
+.00
+.00
+.00
+.00
+.00
+9. Base income for Renaissance Zone deduction (Line 5 less lines 6, 7 and 8)
+10. Total qualified ordinary income (Line 9 multiplied by line 4)
+9.
+10.
+11.
+12.
+11. Portion of capital gains from sale or exchange of property occurring after qualification date
+12. Lottery winnings from an instant lottery game or an online game won after becoming a qualified taxpayer
+13.13. Renaissance Zone deduction base (Add lines 10, 11 and 12)
+Enter Deduction Allowance Factor on line 14a, 100%, 75%, 50% or 25%; multiply line 13 by 14a;
+enter deduction on line 14b and on Form BC-1040, page 2, Deduction schedule, line 6) 14a. % 14b.
+OTHER INDIVIDUALS WITH INCOME FROM RENTAL REAL ESTATE, BUSINESS, PROFESSION OR PARTNERSHIP LOCATED AND DOING BUSINESS IN A
+RENAISSANCE ZONE
+Complete this section if you are a resident or nonresident individual with income from rental real estate, a business, profession or partnership with business activity in a
+Renaissance Zone
+15. Business name (D.B.A.) and address of each location in a Renaissance Zone
+16. Business and farming income reported on Form BC-1040, page 1, line 6 or 13, column C 16. .00 .00
+.00.0017.17. Net operating loss deduction claimed on Form BC-1040, page 1, line 16, column C
+.00 .00
+.00 .00
+18. Retirement plan deduction claimed on Form BC-1040, page 2, Deductions schedule, line 2,
+related to income reported online 17, column C 18.
+19. Base for Renaissance Zone deduction (Line 16 less lines 17 and 18) 19.
+20. Renaissance Zone Apportionment Percentage COLUMN 1:
+IN BATTLE CREEK
+COLUMN 2:
+IN REN. ZONE COLUMN 3
+PERCENTAGE
+(COLUMN 2 DIVIDED
+BY COLUMN 1)
+%
+%
+%
+20a. Average net book value of real & personal property
+20b. Gross rents paid on real property multiplied by 8
+20c. Total property (Add line 20a and 20b)
+20d. Total wages, salaries and other compensation
+20e. Total percentages (Add column 3, line 20c and 20d)
+20f. Renaissance Zone deduction percentage (Line 20e divided by 2) 20a. % %
+21. Renaissance Zone deduction for business (Line 19 multiplied by line 20f) 21. .00 .00
+22. Renaissance Zone deduction from partnership return; enter
+Partnership FEIN on line 22a and deduction amount on line 21b 22a. 22b. .00 .00
+23. Address of each parcel of rental real
+estate located in a Renaissance Zone
+24. Income from rental real estate located within a Renaissance Zone 24. .00 .00
+25. Renaissance Zone deduction base (Add lines 21, 22b and 24) 25. .00 .00
+.00.0026b.%26a.
+Enter Deduction Allowance Factor on line 26a, 100%, 75%, 50% or 25%;
+multiply line 25 by 26a; enter result on line 26b and on BC-1040, page 2,
+Deduction schedule, line 6)
+14.
+26.
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+
+--- PDF page 10 of 12 ---
+
+3. Total credit for tax paid to another Michigan city (Add lines 1 and 2; enter here and on BC-1040, page 1, Payments and Credits schedule, line 19c)
+Credit for tax paid to another Michigan city may be claimed by a resident who paid tax on the same income to another Michigan city. Part-year
+residents may claim the credit for tax paid to another Michigan city based on income as a resident that is also taxable by another Michigan city.
+2025 BATTLE CREEK
+Other City
+Resident City
+Battle Creek
+OTHER TAX PAYMENTS: BC-1040, PAGE 1, LINE 24b, PAYMENTS AND CREDITS (ESTIMATED TAX
+PAYMENTS, EXTENSION PAYMENTS, CREDIT FORWARD AND TAX PAID BY A PARTNERSHIP)
+5. Credit allowed for tax paid to another city (Enter the smaller of Battle Creek or other city's tax from line 4)
+4. Tax for credit purposes at each city's nonresident tax rate
+3. Taxable income for credit
+1. Income taxable in the nonresident city that is also taxable in Battle Creek (Same amount for both cities)
+2. Exemptions amount per city's return
+Resident City
+Battle Creek Other City
+CALCULATION OF CREDIT FOR TAX PAID TO ANOTHER MICHIGAN CITY
+Use a separate calculation worksheet for each city (Residents only)
+5. Credit allowed for tax paid to another city (Enter the smaller of Battle Creek or other city's tax from line 4)
+4. Tax for credit purposes at each city's nonresident tax rate
+3. Taxable income for credit
+1. Income taxable in the nonresident city that is also taxable in Battle Creek (Same amount for both cities)
+2. Exemptions amount per city's return
+1. Tax paid to another Michigan city
+2. Tax paid to another Michigan city
+Other City's Name Tax Credit
+CREDIT FOR TAX PAID TO ANOTHER CITY - BC-1040, PAGE 1, PAYMENTS AND CREDITS SCHEDULE, LINE 24c Attachment 21
+Attachment 20
+Taxpayer's name
+OTHER TAX PAYMENTS OTHER TAX
+PAYMENTS
+1. Estimated tax payments
+2. Tax paid with an extension
+3. Credit forward from last tax year
+4. Tax paid by a partnership Partnership FEIN
+5. Tax paid by a partnership
+6. Tax paid by a partnership
+7. Tax paid by a partnership Partnership FEIN
+Partnership FEIN
+Partnership FEIN
+Partnership name
+Partnership name
+Partnership name
+Partnership name
+Total credit for estimated tax, extension and partnership tax payments and credit forward (Add lines 1 through 7; enter here and on BC-1040, Page1, Payments and
+Credits schedule, line 19b)
+Taxpayer's SSN
+8.
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+CALCULATION OF CREDIT FOR TAX PAID TO ANOTHER MICHIGAN CITY
+Use a separate calculation worksheet for each city (Residents only)
+.00
+.00
+.00
+.00.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00.00
+.00
+.00
+.00
+.00
+.00
+
+--- PDF page 11 of 12 ---
+
+SUPPORTING NOTES AND STATEMENTS Attachment 22
+2025 BATTLE CREEK
+Taxpayer's name Taxpayer's SSN
+
+--- PDF page 12 of 12 ---
+
+BC-2848 CITY OF BATTLE CREEK INCOME TAX DEPARTMENT
+Power of Attorney Authorization
+Issued under Authority of the Uniform City Income Tax Ordinance (MCL 141.601 et seq.) Filing is voluntary. Complete this form if you wish to appoint someone
+to represent you to the Income Tax Department on income tax matters, or if you wish to revoke or change your current power of attorney authorization. Read the
+instructions on page 2 before completing this form.
+* If no Ending Authorization date is provided, the above-named representative will be authorized to represent you until you notify the Income Tax Department
+in writing that this Power of Attorney is revoked.
+PART 1: TAXPAYER INFORMATION
+Taxpayer's (first name, initial, last name or business name) Taxpayer SSN/FEIN
+Spouse SSNIf joint return spouse's first name, initial, last name
+Current address (number and street) Apt./Ste. no. If a business, enter DBA, trade or assumed name
+Fax numberTelephone number
+E-mail address
+Address line 2
+City, town or post office State Zip code
+Foreign country name, province/county, postal code
+PART 2: REPRESENTATIVE INFORMATION AND AUTHORIZATION DATES
+Representative's name Contact's name (if applicable) Contact's name (if applicable)
+E-mail address E-mail address
+Telephone number Telephone number
+Fax numberFax number
+Beginning authorization date (MM/DD/YY) Ending authorization date (MM/DD/YY)*Zip code
+Firm name
+Address (number and street) Apt./Ste. no.
+Address line 2
+City, town or post office
+Foreign country name, province/county, postal code
+State
+PART 3: TYPE OF AUTHORIZATION
+GENERAL AUTHORIZATION
+Authorizes my representative to: (1) inspect of receive confidential information; (2) represent me and make oral or written presentations of fact and
+argument; (3) sign returns; (4) enter into agreements; (5) receive mail including forms, billings and payment notices. This authorization applies to all
+tax matters for all years or periods.
+Only as
+Specified
+Below
+All Tax
+Matters
+LIMITED AUTHORIZATION Select the type of authorization by
+checking the appropriate boxes.
+1. Inspect or receive confidential information
+2. Represent me and make oral or written presentations of fact and argument
+3. Sign returns
+4. Enter into agreements
+5. Receive mail (includes forms, billings and payment notices)
+Type of Income Tax Tax Form or Assessment Number Tax Year(s) or Period(s)
+PART 4: CHANGE IN POWER OF ATTORNEY REPRESENTATION OR REVOCATION
+REVOKE PREVIOUS AUTHORIZATION: I revoke all Powers of Attorney submitted and will represent myself in all tax matters. Attach copies of all Powers of
+Attorney that remain in effect concurrent with this new authorization.
+CHANGE IN POWER OF ATTORNEY REPRESENTATION: This form replaces all earlier powers of attorney, except those attached, on file for the same tax matters
+and years or periods covered by this Power of Attorney
+PART 5: TAXPAYER SIGNATURE(S)
+If signed by a corporate officer, partner or fiduciary on behalf of the taxpayer, I certify that I have the authority to execute this Power of Attorney.
+Spouse's signature
+Name or title typed or printed
+Name or title typed or printed Date
+DateSignature

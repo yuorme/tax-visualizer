@@ -1,0 +1,105 @@
+Title: MCL 206.527a home heating credit
+URL: https://www.legislature.mi.gov/documents/mcl/pdf/mcl-206-527a.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: ebc23b3ffdb063660db6b4c21a31a8c8a667fd221e8e23e180b7db7d1ebfcad6
+PDF pages: 1-2 of 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 7 ---
+
+INCOME TAX ACT OF 1967 (EXCERPT)
+Act 281 of 1967
+206.527a Credit for heating fuel costs for homestead; home weatherization assistance;
+study; rules; direct vendor payments by department of health and human services;
+federal appropriation; methods of improving processing of claims; reporting
+requirements; definitions.
+Sec. 527a.
+(1) Subject to subsections (18) and (19), a claimant may claim a credit for heating fuel costs
+for the claimant's homestead in this state. An adult foster care home, nursing home, home for
+the aged, or substance abuse center is not a homestead for purposes of this section. The credit
+must be determined in the following manner:
+(a) Subject to subsections (18) and (19), the following table must be used for the
+computation of a credit as computed under subdivision (c):
+Exemptions 0 or 1 2 3 4 5 6 or more
+Credit $272 $326 $379 $450 $525 $601 + $76 for each
+exemption over 6
+(b) The amounts in the table in subdivision (a) must be adjusted each year as necessary by the
+department so that a claimant with total household resources of less than 110% of the federal
+poverty income standards as defined and determined annually by the United States Office of
+Management and Budget is not denied a credit.
+(c) A claimant must receive the greater of the credit amount as determined in subparagraph
+(i) or (ii):
+(i) Subtract 3.5% of the claimant's total household resources from the amount specified in
+subdivision (a) that corresponds with the number of exemptions claimed in the return filed
+under this part, except that the number of exemptions for purposes of this subdivision must not
+exceed the actual number of individuals living in the household plus the additional personal
+exemptions allowed under section 30, and any dependency exemptions for individuals living
+in the household under a custodial arrangement, even if the exemptions may not be claimed
+for other income tax purposes. For a claimant whose heating costs are included in the
+claimant's rent, multiply the result of the preceding calculation by 50%.
+(ii) Subject to subsection (2), for a claimant whose total household resources do not exceed
+the maximum specified in the following table, as adjusted, that corresponds with the number
+of exemptions claimed in the return filed under this part, subtract 11% of claimant's total
+household resources from the total cost incurred by a claimant for heating fuel from a heating
+fuel provider during the 12 consecutive monthly billing periods ending in October of the tax
+year, and multiply the resulting amount by 70%:
+Exemptions 0 or 1 2 3 4 5 For each
+exemption
+over 5,
+add
+$2,441.00
+to the
+Rendered Monday, November 23, 2026 Page 1 of 7 Michigan Compiled Laws Complete Through PA 114 of 2026
+Courtesy of legislature.mi.gov
+
+--- PDF page 2 of 7 ---
+
+maximum
+total
+household
+resources
+Maximum
+Total
+Household
+Resources $7,060 $9,501 $11,943 $14,382 $16,824
+(d) The maximum cost incurred by a claimant for heating fuel during a tax year must be
+adjusted by multiplying the maximum cost for the immediately preceding tax year by the
+percentage by which the average United States Consumer Price Index for household energy
+for the 12 months ending August 31 of the tax year for which the credit is claimed exceeds that
+index's average for the 12 months ending on August 31 of the previous tax year, but not more
+than 10%. That product must be added to the maximum cost of the immediately preceding tax
+year and then rounded to the nearest whole dollar. That dollar amount is the new maximum
+cost for the current tax year. If the claimant received any credits to the claimant's heating bill
+during the tax year, as provided for in subsection (6), the credits are treated as costs incurred
+by the claimant.
+(e) The maximum total household resources specified in subdivision (c)(ii) must be adjusted
+by multiplying the respective maximum total household resources for the immediately
+preceding tax year by the percentage by which the average United States Consumer Price
+Index for all items for the 12 months ending August 31 of the tax year for which the credit is
+claimed exceeds that index's average for the 12 months ending on August 31 of the
+immediately preceding tax year, but not more than 10%. That product must be added to the
+immediately preceding tax year's respective maximum total household resources and then
+rounded to the nearest whole dollar. That dollar amount is the new maximum level for total
+household resources for the then current tax year.
+(2) An enrolled heating fuel provider shall notify each of its customers, not later than
+December 15 of each year, of the availability, upon request, of the information necessary for
+determining the credit under this section. For a claimant for whom, at the time of filing, the
+department of health and human services is making direct vendor payments to an enrolled
+heating fuel provider, the enrolled heating fuel provider that accepts the direct payments shall
+provide the information necessary to determine the credit before February 1 of each year. If an
+enrolled heating fuel provider refuses or fails to provide to a customer the information
+required to determine the credit, or if the claimant is not a customer of an enrolled heating fuel
+provider, a claimant may determine the credit provided in subsection (1)(c)(ii) based on the
+claimant's own records.
+(3) A credit claimed on a return that covers a period of less than 12 months must be
+calculated based on subsection (1)(c)(i) and reduced proportionately.
+(4) The allowable amount of the credit under this section must be remitted to the claimant,
+other than a claimant whose heating costs are included in the claimant's rent, in the form of an
+energy draft that states the name of the claimant and is issued by the department. For a
+claimant for whom, at the time of filing, the department of health and human services has
+identified the enrolled heating fuel provider or is making direct vendor payments to an
+enrolled heating fuel provider, the department shall send the energy draft directly to the
+claimant's enrolled heating fuel provider, as identified by the claimant. If the department
+Rendered Monday, November 23, 2026 Page 2 of 7 Michigan Compiled Laws Complete Through PA 114 of 2026
+Courtesy of legislature.mi.gov
