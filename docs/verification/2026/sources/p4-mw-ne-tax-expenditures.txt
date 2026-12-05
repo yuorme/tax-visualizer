@@ -1,0 +1,235 @@
+Title: 2026 Tax Expenditure Report
+URL: https://revenue.nebraska.gov/sites/default/files/doc/research/tax-expenditure/2026_Tax_Expenditure_Report.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 1129f7a8a8633d41aa4850f5f1c2de06f10785da3526962d7acc36e73866e899
+Publication date modified: 2026-11-19
+PDF pages: 31-35 of 88
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 31 of 88 ---
+
+Section B — Income Tax:
+Individual, Fiduciary, Corporation, and
+Financial Institution Tax
+Basic Provisions and Tax Base
+All estimates are independent of each other and cannot be summed.
+Individual Income Tax1
+Nebraska individual income tax is imposed for each taxable year on the entire income of every resident individual.
+Nonresident and partial-year resident individuals are taxed on income derived from Nebraska sources. For tax
+year 2026, the rates are 2.46%, 3.51%, and 4.55% of Nebraska taxable income. Brackets for each filing status
+are outlined in Neb. Rev. Stat. § 77-2715.03. A personal exemption credit is allowed against the tax computed
+for every Nebraska personal exemption of the taxpayer. For tax year 2026, the credit is $176.
+The tax is calculated as a percentage of Nebraska taxable income. Additional taxes are computed on premature
+and lump-sum distributions from qualified retirement plans at a rate equal to 29.6% of the federal tax liability.
+Nebraska taxable income starts with federal adjusted gross income (AGI), adds interest from non-Nebraska state
+and local government obligations, and subtracts U.S. government obligations and other adjustments increasing
+and decreasing income. Nebraska taxable income is further reduced by either federal itemized deductions less
+state and local income taxes; or a standard deduction equal to the smaller of the federal standard deduction or
+the Nebraska standard deduction amounts specified in Neb. Rev. Stat.§ 77-2716.01(3). Additional standard
+deduction amounts are allowed to elderly and blind taxpayers. The standard deduction, including the additional
+standard deduction amounts, are adjusted for inflation.
+Fiduciary Income Tax1
+Nebraska income tax is imposed for each taxable year on the federal taxable income of a resident estate or trust
+after the adjustments contained in Neb. Rev. Stat. § 77-2716. Nonresident estates and trusts have the Nebraska
+income tax imposed for each taxable year on the portion of their income derived from sources within Nebraska.
+In both cases, the tax is calculated as a percentage of Nebraska taxable income. The rates are 2.46%, 3.51%,
+and 4.55%. The brackets are established in Neb. Rev. Stat. § 77-2715.03. Additional tax is imposed on premature
+and lump-sum distributions from qualified retirement plans at a rate equal to 29.6% of the federal tax liability.
+Corporation Income Tax1
+Nebraska corporation income tax is imposed upon any corporation or any other entity taxed as a corporation not
+including a corporation with a valid federal subchapter S election or any financial institution defined in Neb. Rev.
+Stat. § 77-3801 that is doing business in Nebraska. For a corporate taxpayer subject to tax in another state, the
+entire federal taxable income of the unitary business, after the adjustments in Neb. Rev. Stat. § 77-2716 and 77-
+2734.07(1), is apportioned according to the statutory formula to determine the portion attributable to sources
+within Nebraska. For a corporate taxpayer not subject to tax in another state, the entire taxable income is subject
+to tax in Nebraska. Each corporate taxpayer is required to file a single, combined unitary tax return for each
+taxable year. The corporation income tax rate for 2026 is 4.55% for all taxable income. See Neb. Rev. Stat. §
+77-2734.02(1).
+1The taxes collected are deposited to the State General Fund for these tax programs.
+2026 Nebraska Tax Expenditure Report Section B, 1
+
+--- PDF page 32 of 88 ---
+
+Financial Institution Tax2
+Every financial institution which is chartered or qualified to do business in Nebraska, or that maintains a
+permanent place of business in Nebraska and actively solicits deposits from residents of Nebraska, must file a
+Nebraska Financial Institution Tax Return, Form 1120NF. This franchise tax is based on the average deposits of
+the financial institution. The rate of tax on deposits is 12.3 times the limitation rate. The limitation rate is 48.8%
+of the maximum corporation income tax rate in effect for the taxable year. The maximum corporation income tax
+rate in effect for the 2026 taxable year is 4.55% so the limitation rate is equal to 2.22%. The franchise tax imposed
+cannot exceed the limitation amount. The limitation amount is the product of the net financial income of the
+financial institution multiplied by the limitation rate. Financial institutions pay a franchise tax of 27 cents per
+$1,000 of average deposits (12.3 times the limitation rate), limited by the institution’s net financial income
+multiplied by 2.22%. Each financial institution is required to file a separate franchise tax return.
+The tax imposed is based on the amount of average deposits connected with the financial institution’s operations
+in Nebraska. These deposits are deposits which are accepted at the financial institution’s offices located in
+Nebraska, plus deposits solicited from residents in Nebraska even if accepted at an office of the financial
+institution outside of Nebraska.
+Individual, Fiduciary, and Corporation Income Taxes3
+Exemptions
+Nebraska utilizes the federal calculation of taxable income for corporations as a base for computing taxpayers’
+Nebraska liability. Federal AGI, plus and minus certain adjustments, is used to determine Nebraska taxable
+income for individuals. Income tax for fiduciaries is based on taxable income. Nebraska tax tables, rates, tax rate
+schedules, and credits are used to determine tax liability. Some deductions (Nebraska corporation income tax)
+and adjustments to income (Nebraska individual, fiduciary, and corporation income tax) adopted under the
+Internal Revenue Code and federal regulations are recognized by Nebraska due to the linkage between the two
+systems. Federal tax credits are not recognized unless specifically approved by the Legislature. Any federal
+taxable income that is exempt from state taxation pursuant to federal law is not taxed by Nebraska.
+Nebraska income tax liability after nonrefundable credits not greater than federal income tax liability
+before credits.
+Statutory citation: 77-2715
+Description: An individual taxpayer with less than $5,000 in adjustments increasing income will not have a
+Nebraska tax larger than their federal tax.
+Estimate: $6,812,000
+Deductions
+Interest and Dividends on U.S. Obligations
+Statutory citation: 77-2716(1)(a) and (b)
+Description: A subtraction from the tax base is allowed for interest or dividend income derived from federal
+obligations. This applies to federal taxable income for corporations and fiduciaries and to AGI
+for individuals.
+Estimate: $18,314,000 (State taxation is prohibited by federal law)
+2 The taxes collected are deposited to the State General Fund for these tax programs.
+3 Estimates are for tax year 2026.
+2026 Nebraska Tax Expenditure Report Section B, 2
+
+--- PDF page 33 of 88 ---
+
+Subtraction for Foreign Income Taxed in Excess of Maximum Federal Tax Rate
+Statutory citation: 77-2716(6)
+Description: A subtraction is allowed from federal taxable income for any portion of income subject to tax by
+a foreign country that is higher than the maximum federal tax rate.
+Estimate: Indeterminable
+Net Operating Losses
+Statutory citation: 77-2716(2)
+Description: A subtraction is allowed to a resident individual, estate, or trust for a federal net operating loss
+(NOL), which is adjusted for the modifications to federal AGI in the statutes. A nonresident or
+partial-year resident individual, estate, or trust is allowed a subtraction for a federal NOL adjusted
+by the modifications in the statutes. Any carryovers or carrybacks are limited to the portion of
+the loss derived from Nebraska sources.
+Estimate: $19,113,000
+State Income Tax Refund
+Statutory citation: 77-2716(3)
+Description: A subtraction is allowed for any state income tax refund included in federal AGI.
+Estimate: $2,339,000
+Foreign Dividend Subtraction
+Statutory citation: 77-2716(5)
+Description: A subtraction is allowed from taxable income for any dividends received for a foreign corporation
+not subject to the Internal Revenue Code.
+Estimate: $15,035,000
+IRC § 1341(A)(5) Exclusion
+Statutory citation: 77-2716(7)
+Description: Federal AGI is reduced by any amount repaid by the taxpayer under the federal claim of right
+principle.
+Estimate: Not available
+Contributions to the Nebraska Educational Savings Plan
+Trust Statutory citation: 77-2716(8)(b)
+Description: A subtraction is allowed from AGI (for individuals), and from taxable income (for corporations
+and fiduciaries), for any contribution as a participant in the Nebraska educational savings plan
+trust. The subtraction cannot exceed $5,000 for a married, filing separately return, or $10,000
+for any other return.
+Estimate: $4,811,000
+Nebraska Standard Deduction
+Statutory citation: 77-2716.01(3)
+Description: An individual taxpayer not itemizing deductions is allowed a standard deduction equal to the
+smaller of the federal standard deduction or the Nebraska standard deduction amounts in Neb.
+Rev. Stat.§ 77-2716.01(3)(b). Additional standard deduction amounts are allowed to elderly and
+blind taxpayers.
+Assumption: No standard deduction and no itemized deduction.
+Estimate: $523,000,000
+2026 Nebraska Tax Expenditure Report Section B, 3
+
+--- PDF page 34 of 88 ---
+
+Nebraska Itemized Deductions
+Statutory citation: 77-2716.01(3)
+Description: An individual taxpayer itemizing deductions for federal purposes is allowed the greater of either
+the Nebraska standard deduction or the federal itemized deduction, except for the amount
+deducted on the federal return for state and local income taxes paid.
+Estimate: $88,000,000
+Deduction for Firefighter Cancer Benefits
+Statutory citation: 77-2716 (17)
+Description: For taxable years beginning on or after January 1, 2022, federal adjusted gross income is
+reduced by the amount received by or on behalf of a firefighter for cancer benefits under the
+Firefighter Cancer Benefits Act to the extent included in federal adjusted gross income.
+Estimate: Minimal
+Teach in Nebraska Today Act
+Statutory citation: 77-2716 (18)
+Description: An income tax deduction from the federal AGI for any amount received by the individual as
+student loan repayment assistance under the Act, to the extent included in federal AGI.
+Estimate: Minimal
+Deduction for health insurance premiums paid by retired law enforcement officers.
+Statutory citation: 77-2716 (19)
+Description: An income tax deduction to federal AGI for the amount of health insurance premiums paid by a
+retired law enforcement officer to the extent the premiums were not previously deducted in
+determining the retiree’s federal AGI.
+Estimate: $50,000
+Corporation Non-apportionable Income
+Statutory citation: 77-2734.06
+Description: Corporate taxpayers are allowed to deduct non-apportionable income, less related expenses
+from the income subject to apportionment.
+Estimate: Not available
+Corporation NOL and Capital Loss
+Statutory citation: 77-2734.07
+Description: Corporate taxpayers are required to add to federal taxable income any federal deduction due to
+a carryforward of an NOL or capital loss. Corporate taxpayers are allowed an NOL carryforward
+(if connected with operations in Nebraska). An NOL and a capital loss incurred in tax years
+beginning before January 1, 2014, may be carried forward for five taxable years following the
+year of the loss, and an NOL incurred in tax years beginning on and after January 1, 2014, may
+be carried forward for 20 tax years following the year of the loss. Corporate taxpayers are
+allowed a capital loss carryforward (if connected with operations in Nebraska) for five taxable
+years following the year of the loss. No carrybacks are allowed for either NOLs or capital losses.
+Estimate: $23,800,000
+Relocation Assistance Act Awards
+Statutory citation: 76-1235
+Description: Awards to displaced persons under the Relocation Assistance Act can be deducted if included
+in federal AGI.
+Estimate: Not available
+2026 Nebraska Tax Expenditure Report Section B, 4
+
+--- PDF page 35 of 88 ---
+
+Exclusions
+Dividends and Capital Gains Deduction
+Statutory citation: 77-2715.09
+Description: Resident individuals or trusts may elect to subtract from federal AGI or from taxable income,
+respectively, the extraordinary dividends paid on, and the capital gain from the sale or exchange
+of, capital stock of a corporation acquired by the individual (i) on account of employment by the
+corporation, or (ii) while employed by the corporation.
+Estimate: $24,000,000
+Non-Nebraska S Corporation and LLC Income/Loss Exclusion
+Statutory citation: 77-2716(4)
+Description: An exclusion is allowed from federal AGI (or for a fiduciary, federal taxable income) for the
+portion of the income or loss received from an S corporation or from a limited liability company
+(LLC), that is not connected with Nebraska sources as determined in § 77-2734.01.
+Estimate: $32,000,000
+Income Tax Exemption for Military Retirement Income
+Statutory citation: 77-2716(15)(b)
+Description: A taxpayer may exclude 100% of the military retirement benefit income received by such
+individual to the extent included in federal adjusted gross income beginning with tax year on or
+after January 1, 2022.
+Estimate: $15,987,000
+Income Tax Exemption for Social Security Income
+Statutory citation: 77-2716(14)
+Description: A taxpayer may subtract one hundred percent of Social Security income included in federal
+adjusted gross income for taxable years beginning or deemed to begin on or after January 2024.
+Estimate: $157,000,000
+Achieving a Better Life Experience (ABLE) Account
+Statutory citation: 77-2716(8)(b)
+Description: Individuals, corporations, or fiduciaries that make a contribution to an account as a participant
+under this Act and IRC § 529A to pay qualified expenses of a disabled person, may exclude
+from federal adjusted gross income or federal taxable income contributions to the account up to
+$5,000 for a married, filing separately return or $10,000 for any other return. The owner of the
+account may exclude any income earned by the account.
+Estimate: Minimal
+Civil Service Retirement Annuities Received for Being Employed by Federal Government
+Statutory citation: 77-2716(20)
+Description: A taxpayer may subtract from federal adjusted gross income the amount received as annuities
+under the Civil Service Retirement System to the extent included in the Federal AGI.
+Estimate: $2,241,000
+Interest and Principal Balance of Medical Debt Discharged under the Medical Debt Relief Act
+Statutory citation: 77-2716(22)(a)
+Description: A taxpayer may subtract the interest and principal balance of medical debt discharged under the
+Medical Debt Relief Act to the extent included in federal gross income.
+Estimate: Minimal
+2026 Nebraska Tax Expenditure Report Section B, 5

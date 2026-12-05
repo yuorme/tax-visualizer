@@ -4223,3 +4223,444 @@ p586-ga-hb-463:
   vintage: "2026"
   retrievedOn: 2026-12-04
   publicationStatus: final
+p4-sa-bls-chained-cpi:
+  label: p4-sa-bls-chained-cpi
+  publisher: Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/SUUR0000SA0?startyear=2023&endyear=2025
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-md-care-cpi-vintage:
+  label: p4-sa-fix-md-care-cpi-vintage
+  publisher: Bureau of Labor Statistics via Federal Reserve Bank of St. Louis ALFRED
+  url: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=SUUR0000SA0&cosd=2017-09-01&coed=2025-08-01&vintage_date=2025-09-11
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-md-care-law:
+  label: Laws - Statute Text
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-716&enactments=False
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-md-child-law:
+  label: Article - Tax - General, Section 10-751
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-751.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-md-complete-tables:
+  label: 2025 Resident Instruction Booklet
+  publisher: Maryland Comptroller
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-md-credits:
+  label: 2025 Maryland Form 502CR Income Tax Credits for Individuals
+  publisher: Maryland Comptroller
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502cr.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-md-disability-law:
+  label: Article - Education, Section 8-401
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/ged/8-401.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-md-historic:
+  label: Homeowner Tax Credit
+  publisher: Maryland Historical Trust
+  url: https://mht.maryland.gov/Pages/funding/tax-credits-homeowner.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-sc-credit-inventory:
+  label: Tax Credits & Forms
+  publisher: South Carolina Department of Revenue
+  url: https://www.dor.sc.gov/tax-credits/tax-credits-forms
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-sc-instructions:
+  label: SC1040
+  publisher: South Carolina Department of Revenue
+  url: https://dor.sc.gov/sites/dor/files/SoftwareDeveloperForms/SC1040Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-sc-pregnancy:
+  label: Pregnancy Resource Tax Credit
+  publisher: South Carolina Department of Revenue
+  url: https://dor.sc.gov/tax-credits/pregnancy-resource-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-sc-table:
+  label: SC1040TT_2026.pdf
+  publisher: South Carolina Department of Revenue
+  url: https://dor.sc.gov/sites/dor/files/SoftwareDeveloperForms/SC1040TT.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-va-a-form:
+  label: 2026 Virginia Schedule A Itemized Deductions
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/draft-2026-sch-a-early-release.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-sa-fix-va-credits:
+  label: 2026 Virginia Schedule CR Instructions
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-sch-cr-instructions-early-release.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-sa-fix-va-neighborhood:
+  label: The Virginia Department of Social Services (VDSS) runs a program that lets people and
+  publisher: Virginia Department of Social Services
+  url: https://dss.es.virginia.gov/media/vdss/community-and-volunteer-services/documents/NAP-Donor-Facts.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-va-resident:
+  label: 2026 Form 760 Resident Individual Income Tax Instructions
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-760-instructions-early-release.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-sa-fix-va-schedule-a:
+  label: 2026 Virginia Schedule A Instructions
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-sch-a-instructions-early-release.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-sa-fix-wv-adoption:
+  label: West Virginia Code
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-10a/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-wv-care:
+  label: West Virginia Code
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-26/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-wv-instructions:
+  label: "2025"
+  publisher: West Virginia Tax Division
+  url: https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fix-wv-tables:
+  label: "2025"
+  publisher: West Virginia Tax Division
+  url: https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-allowances:
+  label: 2026 Maryland Form MW507
+  publisher: Comptroller of Maryland
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/mw507.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-deduction-law:
+  label: Laws - Statute Text
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-217
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-fuel-chart-2025:
+  label: Motor Fuel Tax Rate FY2026
+  publisher: Comptroller of Maryland
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/motor-fuel/motor-fuel-rate-chart-fy2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-fuel-chart-2026:
+  label: Motor Fuel Tax Rates FY2027
+  publisher: Comptroller of Maryland
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/motor-fuel/motor-fuel-rate-chart-fy2027.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-owner-credit:
+  label: Maryland Department of Assessments and Taxation
+  publisher: Maryland Department of Assessments and Taxation
+  url: https://dat.maryland.gov/realproperty/Pages/Homeowners'-Property-Tax-Credit-Program.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-phaseout:
+  label: Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session
+  publisher: Maryland Comptroller
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-renter-credit:
+  label: Maryland Department of Assessments and Taxation
+  publisher: Maryland Department of Assessments and Taxation
+  url: https://dat.maryland.gov/realproperty/Pages/Renters'-Tax-Credits.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-return:
+  label: 2025 Resident Instruction Booklet
+  publisher: Comptroller of Maryland
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-sales:
+  label: MARYLAND AT A GLANCE
+  publisher: Maryland State Archives
+  url: https://2026mdmanual.msa.maryland.gov/msa/mdmanual/01glance/economy/html/tax.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-withholding:
+  label: Withholding Tax Facts January 2026 - December 2026
+  publisher: Comptroller of Maryland
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/facts/withholding-tax-facts-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-poverty:
+  label: Poverty Guidelines
+  publisher: US Department of Health and Human Services
+  url: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-sc-changes:
+  label: "SC Information letter #26-23"
+  publisher: South Carolina Department of Revenue
+  url: https://dor.sc.gov/sites/dor/files/policies/IL26-23.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-sc-fuel:
+  label: Motor Fuel
+  publisher: South Carolina Department of Revenue
+  url: https://dor.sc.gov/tax/motor-fuel
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-sc-law:
+  label: South Carolina Code, selected income tax sections
+  publisher: South Carolina Legislature
+  url: https://www.scstatehouse.gov/code/t12c006.php
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-sc-sales:
+  label: Sales Tax
+  publisher: South Carolina Department of Revenue
+  url: https://dor.sc.gov/tax/sales
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-va-fuel-rate:
+  label: Fuels Tax Rates and Alternative Fuels Conversion
+  publisher: Virginia Department of Motor Vehicles
+  url: https://www.dmv.virginia.gov/businesses/tax-act/fuels/tax-rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-va-laws:
+  label: New Virginia Tax Laws
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/news/new-virginia-tax-laws
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-va-leave:
+  label: Approved PFML Updated FAQs 10.13.26
+  publisher: Virginia Employment Commission
+  url: https://www.vec.virginia.gov/sites/default/files/pfml-faq.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-va-rates:
+  label: Miscellaneous Filing
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/miscellaneous-filing
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-va-return:
+  label: 2025 Form 760 Resident Individual Income Tax Instructions
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2025-760-instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-va-sales:
+  label: Retail Sales and Use Tax
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sales-and-use-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-charleston-text:
+  label: Start A Business In Charleston, WV
+  publisher: City of Charleston
+  url: https://charlestonwv.gov/node/143
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-family-definitions:
+  label: West Virginia Code
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-22a/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-family-law:
+  label: West Virginia Code
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-22b/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-fuel:
+  label: Fuel Tax
+  publisher: West Virginia Tax Division
+  url: https://tax.wv.gov/Business/MotorFuel/Pages/MotorFuelTax.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-huntington:
+  label: City Service Fee Return
+  publisher: City of Huntington
+  url: https://www.cityofhuntington.com/assets/pdf/City_Service_Fee_Return_City_of_Huntington_2025_Fillable.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-law:
+  label: West Virginia Code
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-4J/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-madison:
+  label: (1)
+  publisher: City of Madison
+  url: https://madisonwv.org/wp-content/uploads/2017/07/City-Service-Ordinance.pdf
+  vintage: "2017"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-morgantown-agenda:
+  label: AGENDA
+  publisher: City of Morgantown
+  url: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_02242026-3669
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-parkersburg-fee:
+  label: Microsoft Word - Document2
+  publisher: City of Parkersburg
+  url: https://cms2.revize.com/revize/parkersburg/Document%20Center/Department/Finance/Frequently%20Requested%20Forms/CSUF-Ordinance.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-return:
+  label: "2025"
+  publisher: West Virginia Tax Division
+  url: https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-sales:
+  label: Sales and Use Tax
+  publisher: West Virginia Tax Division
+  url: https://tax.wv.gov/Business/SalesAndUseTax/Pages/SalesAndUseTax.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-ui:
+  label: Businesses
+  publisher: WorkForce West Virginia
+  url: https://workforcewv.org/employers/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-weirton-2026:
+  label: ~ 1 ~
+  publisher: City of Weirton
+  url: https://www.cityofweirton.com/DocumentCenter/View/68/Municipal-Service-Fee-Administrative-Regulations-PDF
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-wheeling:
+  label: CITY SERVICE FEE OVERVIEW
+  publisher: City of Wheeling
+  url: https://www.wheelingwv.gov/media/Finance/City%20Service%20Fee/City%20Service%20Fee%20-%20Overview.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p414-md-renter-application:
+  label: 2026 Maryland Renters' Tax Credit Application RTC-1 (2025 age, rent and income; Chart 2 limits)
+  publisher: Maryland Department of Assessments and Taxation
+  url: https://dat.maryland.gov/SDAT%20Forms/2026%20Renters%E2%80%99%20Tax%20Credit%20Application%20RTC-1%20Form.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-md-owner-statute:
+  label: Maryland Tax-Property §9-104 homeowners' property tax credit
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-104.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-md-renter-statute:
+  label: Maryland Tax-Property §9-102 renters' property tax relief
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-102.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-wv-heptc-law:
+  label: West Virginia Code §11-21-23 homestead excess property tax credit
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-23/
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p606-md-dependent-exemption:
+  label: Maryland Tax-General §10-211 exemptions and AGI limits
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-211.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p606-md-filing-requirement:
+  label: Maryland Tax-General §10-805 resident filing requirement
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-805.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p606-md-no-liability:
+  label: Maryland Tax-General §10-809 no liability and refund-only returns
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-809.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final

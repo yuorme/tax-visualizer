@@ -1,0 +1,746 @@
+Title: ia-local-columns
+URL: https://revenue.iowa.gov/media/4382/download?inline=
+Fetched: 2026-12-02
+SHA-256 of the original: 96690fc495eb1eda39c91381c34a92e0e834f2aa9eac2d4189fb138137d40ad7
+Extraction: PDF layout reconstructed by column x and row y. County ordinal converted to Census FIPS (2*n-1); EMS 1-percent component separated from combined published rate. All derived fields are estimates carried from 2025 to 2026.
+
+county,stateDistrict,name,totalPercent,emsPercent,schoolPercent
+001,0018,Adair-Casey,8,0,8
+001,0914,CAM 10%,10,0,10
+001,2673,Nodaway Valley,9,0,9
+001,4978,Orient-Macksburg,1,0,1
+001,6264,West Central Valley,5,0,5
+003,0914,CAM 10%,10,0,10
+003,1431,Corning,3,0,3
+003,1503,Creston,8,0,8
+003,2718,Griswold,1,0,1
+003,3609,Lenox,2,0,2
+003,4978,Orient-Macksburg,1,0,1
+003,6651,Villisca,5,0,5
+005,0135,Allamakee 11%,11,0,11
+005,1638,Decorah,7,0,7
+005,1972,Eastern Allamakee,6,0,6
+005,4419,MFL Mar Mac 10%,10,0,10
+005,5310,Postville 20%,20,0,20
+007,0081,Albia,2,1,1
+007,1071,Centerville,6,1,5
+007,4491,Moravia,4,1,3
+007,4518,Moulton-Udell 11%,11,1,10
+007,5895,Seymour 10%,10,1,9
+009,0018,Adair-Casey,8,0,8
+009,0387,Atlantic,8,0,8
+009,0414,Audubon,6,0,6
+009,0914,CAM 10%,10,0,10
+009,1413,Coon Rapids-Bayard,6,0,6
+009,2754,Guthrie Center 10%,10,0,10
+009,3168,IKM-Manning,5,0,5
+011,0576,Belle Plaine,2,0,2
+011,0609,Benton,8,0,8
+011,1062,Center Point-Urbana,1,0,1
+011,1337,College Community,0,0,0
+011,1935,Union,7,0,7
+011,3105,Independence,5,0,5
+011,4777,North Linn,1,0,1
+011,6660,Vinton-Shellsburg,4,0,4
+013,1044,Cedar Falls,1,0,1
+013,1719,Denver,4,0,4
+013,1791,Dike-New Hartford,8,0,8
+013,1908,Dunkerton,1,0,1
+013,1935,Union,7,0,7
+013,2502,Gladbrook-Reinbeck,2,0,2
+013,3042,Hudson,7,0,7
+013,3186,Janesville,6,0,6
+013,3204,Jesup,0,0,0
+013,6660,Vinton-Shellsburg,4,0,4
+013,6762,Wapsie Valley 18%,18,0,18
+013,6795,Waterloo,0,0,0
+013,6840,Waverly-Shell Rock,7,0,7
+015,0472,Ballard,2,0,2
+015,0729,Boone,1,0,1
+015,2466,Gilbert,0,0,0
+015,3195,Greene County 10%,10,0,10
+015,3942,Madrid,7,0,7
+015,4779,North Polk,5,0,5
+015,4878,Ogden,5,0,5
+015,5184,Perry,3,0,3
+015,5643,Roland-Story,9,0,9
+015,6095,South Hamilton,6,0,6
+015,6096,Southeast Valley 12%,12,0,12
+015,6246,Stratford,4,0,4
+015,6561,United,1,0,1
+015,7110,Woodward-Granger,1,0,1
+017,1719,Denver,4,0,4
+017,1908,Dunkerton,1,0,1
+017,3186,Janesville,6,0,6
+017,4599,Nashua-Plainfield 11%,11,0,11
+017,6273,Sumner-Fredericksburg 10%,10,0,10
+017,6471,Tripoli,7,0,7
+017,6762,Wapsie Valley 18%,18,0,18
+017,6840,Waverly-Shell Rock,7,0,7
+009,2151,Exira-Elk Horn-,3,0,3
+019,1935,Union,7,0,7
+019,1963,East Buchanan 10%,10,0,10
+019,3105,Independence,5,0,5
+019,3204,Jesup,0,0,0
+019,4777,North Linn,1,0,1
+019,4869,Oelwein,6,0,6
+019,6175,Starmont,2,0,2
+019,6660,Vinton-Shellsburg,4,0,4
+019,6762,Wapsie Valley 18%,18,0,18
+019,6950,West Delaware Co,7,0,7
+021,0072,Albert City-Truesdale,0,0,0
+021,0171,Alta-Aurelia,9,0,9
+021,2376,Galva-Holstein 10%,10,0,10
+021,3537,Laurens-Marathon,9,0,9
+021,4644,Newell-Fonda 14%,14,0,14
+021,5823,Schaller-Crestland,2,0,2
+021,6048,Sioux Central,6,0,6
+021,6219,Storm Lake,8,0,8
+023,0009,AGWSR 17%,17,0,17
+023,0153,North Butler,1,0,1
+023,0279,Aplington-Parkersburg,7,0,7
+023,1215,Clarksville,5,0,5
+023,1791,Dike-New Hartford,8,0,8
+023,2781,Hampton-Dumont,3,0,3
+023,4599,Nashua-Plainfield 11%,11,0,11
+023,6840,Waverly-Shell Rock,7,0,7
+025,4644,Newell-Fonda 14%,14,0,14
+025,5283,Pocahontas Area,8,0,8
+025,6091,South Central Calhoun,1,0,1
+025,6096,Southeast Valley 12%,12,0,12
+027,0355,Ar-We-Va,5,0,5
+027,0999,Carroll,4,0,4
+027,1413,Coon Rapids-Bayard,6,0,6
+027,2520,Glidden-Ralston,8,0,8
+027,3168,IKM-Manning,5,0,5
+027,6091,South Central Calhoun,1,0,1
+027,6741,East Sac County,1,0,1
+029,0387,Atlantic,9,1,8
+029,0441,AHSTW,2,1,1
+029,0914,CAM 11%,11,1,10
+029,2718,Griswold,2,1,1
+031,0603,Bennett,1,0,1
+031,1926,Durant 18%,18,0,18
+031,3691,North Cedar 10%,10,0,10
+031,3744,Lisbon,2,0,2
+031,4269,Midland 10%,10,0,10
+031,6408,Tipton 16%,16,0,16
+031,6930,West Branch,2,0,2
+031,6975,West Liberty,2,0,2
+031,7038,Wilton,5,0,5
+033,1233,Clear Lake,5,0,5
+033,2295,Forest City 12%,12,0,12
+033,2403,Garner-Hayfield-Ventura,8,0,8
+033,4131,Mason City,1,0,1
+033,4772,Central Springs 16%,16,0,16
+033,5922,West Fork,1,0,1
+035,0171,Alta-Aurelia,9,0,9
+035,1152,Cherokee,5,0,5
+035,1975,River Valley 11%,11,0,11
+035,2376,Galva-Holstein 10%,10,0,10
+035,3348,Kingsley-Pierson,2,0,2
+035,5157,South O'Brien,9,0,9
+035,6048,Sioux Central,6,0,6
+037,1116,Charles City,8,0,8
+037,3029,Howard-Winneshiek,6,0,6
+037,4599,Nashua-Plainfield 11%,11,0,11
+037,4662,New Hampton,7,0,7
+037,6273,Sumner-Fredericksburg 10%,10,0,10
+037,6471,Tripoli,7,0,7
+037,6509,Turkey Valley,0,0,0
+033,5697,Rudd-Rockford-Marble,9,0,9
+035,4068,Marcus-Meriden,7,0,7
+029,2151,Exira-Elk Horn-,4,1,3
+025,4023,Manson-Northwest,8,0,8
+039,1211,Clarke 10%,10,0,10
+039,1970,East Union,5,0,5
+039,3119,Interstate 35,1,0,1
+039,4505,Mormon Trail 10%,10,0,10
+039,4572,Murray,1,0,1
+041,1218,Clay Central-Everly,1,0,1
+041,2556,Graettinger-Terril,5,0,5
+041,2862,Hartley-Melvin-Sanborn,2,0,2
+041,3537,Laurens-Marathon,9,0,9
+041,4890,Okoboji,1,0,1
+041,5157,South O'Brien,9,0,9
+041,5724,Ruthven-Ayrshire,7,0,7
+041,6048,Sioux Central,6,0,6
+041,6102,Spencer,4,0,4
+043,1080,Central Clayton,1,0,1
+043,1989,Edgewood-Colesburg,5,0,5
+043,2763,Clayton Ridge,0,0,0
+043,4419,MFL Mar Mac 10%,10,0,10
+043,4774,North Fayette Valley,9,0,9
+043,5310,Postville 20%,20,0,20
+043,6175,Starmont,2,0,2
+043,6961,Western Dubuque Co,5,0,5
+045,0918,Calamus-Wheatland,6,0,6
+045,0936,Camanche,0,0,0
+045,1082,Central De Witt,7,0,7
+045,1278,Clinton,4,0,4
+045,1675,Delwood,9,0,9
+045,1965,Easton Valley,4,0,4
+045,4041,Maquoketa,8,0,8
+045,4269,Midland 10%,10,0,10
+045,4773,Northeast 11%,11,0,11
+047,0355,Ar-We-Va,5,0,5
+047,1134,Charter Oak-Ute,2,0,2
+047,1701,Denison,5,0,5
+047,1917,Boyer Valley,2,0,2
+047,3168,IKM-Manning,5,0,5
+047,5832,Schleswig,5,0,5
+047,6741,East Sac County,1,0,1
+049,0027,Adel-Desoto-Minburn,0,0,0
+049,1576,Dallas Center-Grimes,0,0,0
+049,1953,Earlham,0,0,0
+049,3942,Madrid,7,0,7
+049,5121,Panorama,4,0,4
+049,5184,Perry,3,0,3
+049,6264,West Central Valley,5,0,5
+049,6615,Van Meter,3,0,3
+049,6822,Waukee,0,0,0
+049,6957,West Des Moines,0,0,0
+049,7110,Woodward-Granger,1,0,1
+051,0977,Cardinal,7,0,7
+051,1619,Davis County,8,0,8
+051,4491,Moravia,3,0,3
+051,4518,Moulton-Udell 10%,10,0,10
+051,6592,Van Buren County,9,0,9
+053,1093,Central Decatur,7,0,7
+053,1211,Clarke 10%,10,0,10
+053,3465,Lamoni,4,0,4
+053,4505,Mormon Trail 10%,10,0,10
+053,4527,Mount Ayr,5,0,5
+053,4572,Murray,1,0,1
+053,6854,Wayne,4,0,4
+055,1989,Edgewood-Colesburg,5,0,5
+055,4043,Maquoketa Valley,0,0,0
+055,4446,Monticello,7,0,7
+055,4777,North Linn,1,0,1
+055,6175,Starmont,2,0,2
+055,6950,West Delaware Co,7,0,7
+055,6961,Western Dubuque Co,5,0,5
+047,4860,Odebolt Arthur Battle Creek,2,0,2
+051,0657,10% Eddyville-Blakesburg-Fremont,10,0,10
+047,4033,Maple Valley-Anthon Oto,5,0,5
+057,0882,Burlington,0,0,0
+057,1602,Danville,7,0,7
+057,2322,Fort Madison,5,0,5
+057,4203,Mediapolis 10%,10,0,10
+057,4509,Morning Sun,1,0,1
+057,4689,New London 11%,11,0,11
+057,6759,Wapello 10%,10,0,10
+057,6937,West Burlington,0,0,0
+057,7047,Winfield-Mt Union 12%,12,0,12
+059,1218,Clay Central-Everly,1,0,1
+059,2556,Graettinger-Terril,5,0,5
+059,2846,Harris-Lake Park,0,0,0
+059,2862,Hartley-Melvin-Sanborn,2,0,2
+059,4890,Okoboji,1,0,1
+059,6120,Spirit Lake,1,0,1
+061,1863,Dubuque,0,0,0
+061,4041,Maquoketa,8,0,8
+061,4446,Monticello,7,0,7
+061,6961,Western Dubuque Co,5,0,5
+063,0333,North Union,4,0,4
+063,2556,Graettinger-Terril,5,0,5
+065,4774,North Fayette Valley,9,0,9
+065,4869,Oelwein,6,0,6
+065,5310,Postville 20%,20,0,20
+065,6175,Starmont,2,0,2
+065,6273,Sumner-Fredericksburg 10%,10,0,10
+065,6509,Turkey Valley,0,0,0
+065,6762,Wapsie Valley 18%,18,0,18
+065,6943,West Central,2,0,2
+067,0153,North Butler,1,0,1
+067,1116,Charles City,8,0,8
+067,4599,Nashua-Plainfield 11%,11,0,11
+067,4772,Central Springs 16%,16,0,16
+067,4995,Osage,6,0,6
+069,0009,AGWSR 17%,17,0,17
+069,0108,Alden,8,0,8
+069,0594,Belmond-Klemme,8,0,8
+069,0916,CAL 11%,11,0,11
+069,1206,Clarion-Goldfield-Dows,8,0,8
+069,2781,Hampton-Dumont,3,0,3
+069,3150,Iowa Falls,4,0,4
+069,5922,West Fork,1,0,1
+071,2369,Fremont-Mills 20%,20,0,20
+071,2772,Hamburg,2,0,2
+071,5976,Shenandoah 16%,16,0,16
+071,6003,Sidney 19%,19,0,19
+073,1413,Coon Rapids-Bayard,6,0,6
+073,2520,Glidden-Ralston,8,0,8
+073,3195,Greene County 10%,10,0,10
+073,5121,Panorama,4,0,4
+073,5139,Paton-Churdan,5,0,5
+073,5184,Perry,3,0,3
+073,6091,South Central Calhoun,1,0,1
+073,6096,Southeast Valley 12%,12,0,12
+075,0009,AGWSR 17%,17,0,17
+075,0279,Aplington-Parkersburg,7,0,7
+075,0540,BCLUW,5,0,5
+075,1791,Dike-New Hartford,8,0,8
+075,2007,Eldora-New Providence,2,0,2
+075,2502,Gladbrook-Reinbeck,2,0,2
+075,2727,Grundy Center,6,0,6
+077,0018,Adair-Casey,8,0,8
+077,0414,Audubon,6,0,6
+077,1413,Coon Rapids-Bayard,6,0,6
+077,2754,10% Guthrie Center,10,0,10
+077,5121,Panorama,4,0,4
+077,6264,West Central Valley,5,0,5
+077,2151,Exira-Elk Horn-Kimballton,3,0,3
+059,2124,10% Estherville-Lincoln Central,10,0,10
+063,2124,10% Estherville-Lincoln Central,10,0,10
+067,5697,Rudd-Rockford-Marble Rock,9,0,9
+079,3033,Hubbard-Radcliffe 0%,0,0,0
+079,5643,Roland-Story 9%,9,0,9
+079,6095,South Hamilton 6%,6,0,6
+079,6246,Stratford 4%,4,0,4
+079,6867,Webster City 5%,5,0,5
+081,0126,Algona 6%,6,0,6
+081,0594,Belmond-Klemme 8%,8,0,8
+081,0819,West Hancock 10%,10,0,10
+081,1206,Clarion-Goldfield-Dows 8%,8,0,8
+081,2295,Forest City 12%,12,0,12
+081,2403,Garner-Hayfield-Ventura 8%,8,0,8
+081,5922,West Fork 1%,1,0,1
+083,0009,AGWSR 17%,17,0,17
+083,0108,Alden 8%,8,0,8
+083,0540,BCLUW 5%,5,0,5
+083,1359,Colo-Nesco 1%,1,0,1
+083,2007,Eldora-New Providence 2%,2,0,2
+083,3033,Hubbard-Radcliffe 0%,0,0,0
+083,3150,Iowa Falls 4%,4,0,4
+083,5643,Roland-Story 9%,9,0,9
+085,0441,AHSTW 1%,1,0,1
+085,1917,Boyer Valley 2%,2,0,2
+085,2826,Harlan 7%,7,0,7
+085,3798,Logan-Magnolia 8%,8,0,8
+085,4356,Missouri Valley 4%,4,0,4
+085,6460,Tri-Center 1%,1,0,1
+085,6969,West Harrison 4%,4,0,4
+085,6987,West Monona 4%,4,0,4
+085,7092,Woodbine 14%,14,0,14
+087,1602,Danville 7%,7,0,7
+087,2169,Fairfield 1%,1,0,1
+087,2322,Fort Madison 5%,5,0,5
+087,4536,Mount Pleasant 5%,5,0,5
+087,4689,New London 11%,11,0,11
+087,6592,Van Buren County 9%,9,0,9
+087,6700,Waco 0%,0,0,0
+087,7047,Winfield-Mt Union 12%,12,0,12
+089,3029,Howard-Winneshiek 6%,6,0,6
+089,4662,New Hampton 7%,7,0,7
+089,5508,Riceville 4%,4,0,4
+089,6509,Turkey Valley 0%,0,0,0
+091,0126,Algona 6%,6,0,6
+091,1206,Clarion-Goldfield-Dows 8%,8,0,8
+091,1944,Eagle Grove 1%,1,0,1
+091,2493,Gilmore City-Bradgate 10%,10,0,10
+091,3060,Humboldt 2%,2,0,2
+091,6516,Twin Rivers 8%,8,0,8
+091,6921,West Bend-Mallard 0%,0,0,0
+093,1701,Denison 5%,5,0,5
+093,1975,River Valley 11%,11,0,11
+093,2376,Galva-Holstein 10%,10,0,10
+093,4033,Maple Valley-Anthon Oto 5%,5,0,5
+093,5823,Schaller-Crestland 2%,2,0,2
+093,5832,Schleswig 5%,5,0,5
+095,0576,Belle Plaine 2%,2,0,2
+095,0609,Benton 8%,8,0,8
+095,1221,Clear Creek-Amana 5%,5,0,5
+095,2097,English Valleys 8%,8,0,8
+095,2766,HLV 10%,10,0,10
+095,3154,Iowa Valley 12%,12,0,12
+095,4271,Mid-Prairie 8%,8,0,8
+095,6462,Tri-County 2%,2,0,2
+095,7029,Williamsburg 7%,7,0,7
+097,0243,Andrew 5%,5,0,5
+097,0585,Bellevue 7%,7,0,7
+097,1675,Delwood 9%,9,0,9
+097,1863,Dubuque 0%,0,0,0
+097,1965,Easton Valley 4%,4,0,4
+097,4041,Maquoketa 8%,8,0,8
+097,4269,Midland 10%,10,0,10
+097,6961,Western Dubuque Co 5%,5,0,5
+093,4860,Odebolt Arthur Battle 2%,2,0,2
+099,0513,Baxter,9,0,9
+099,0720,Bondurant-Farrar,0,0,0
+099,1332,Colfax-Mingo,3,0,3
+099,1350,Collins-Maxwell,4,0,4
+099,2709,Grinnell-Newburg,2,0,2
+099,3582,East Marshall,8,0,8
+099,3906,Lynnville-Sully,6,0,6
+099,4725,Newton,7,0,7
+099,5166,Pella,4,0,4
+099,5319,PCM,5,0,5
+099,6101,Southeast Polk,5,0,5
+101,0977,Cardinal,7,0,7
+101,2169,Fairfield,1,0,1
+101,4536,Mount Pleasant,5,0,5
+101,5163,Pekin 13%,13,0,13
+101,6700,Waco,0,0,0
+101,6768,Washington,8,0,8
+103,1221,Clear Creek-Amana,5,0,5
+103,1337,College Community,0,0,0
+103,2977,Highland,4,0,4
+103,3141,Iowa City,4,0,4
+103,3744,Lisbon,2,0,2
+103,3816,Lone Tree,2,0,2
+103,4271,Mid-Prairie,8,0,8
+103,4554,Mount Vernon,5,0,5
+103,6093,Solon,1,0,1
+103,6930,West Branch,2,0,2
+103,6975,West Liberty,2,0,2
+103,7029,Williamsburg,7,0,7
+105,0234,Anamosa,8,0,8
+105,3691,North Cedar 10%,10,0,10
+105,3744,Lisbon,2,0,2
+105,4269,Midland 10%,10,0,10
+105,4446,Monticello,7,0,7
+105,4554,Mount Vernon,5,0,5
+105,4905,Olin,1,0,1
+105,6961,Western Dubuque Co,5,0,5
+107,2097,English Valleys,8,0,8
+107,3330,Keota,3,0,3
+107,5163,Pekin 13%,13,0,13
+107,6012,Sigourney,4,0,4
+107,6462,Tri-County,2,0,2
+109,0126,Algona,6,0,6
+109,0333,North Union,4,0,4
+109,0873,North Iowa,7,0,7
+109,4778,North Kossuth,2,0,2
+109,6516,Twin Rivers,8,0,8
+109,6921,West Bend-Mallard,0,0,0
+111,1079,Central Lee,6,0,6
+111,2322,Fort Madison,5,0,5
+111,3312,Keokuk,0,0,0
+111,4536,Mount Pleasant,5,0,5
+111,6592,Van Buren County,9,0,9
+113,0099,Alburnett,5,0,5
+113,0234,Anamosa,8,0,8
+113,1053,Cedar Rapids,5,0,5
+113,1062,Center Point-Urbana,1,0,1
+113,1089,Central City,1,0,1
+113,1337,College Community,0,0,0
+113,3715,Linn-Mar,0,0,0
+113,3744,Lisbon,2,0,2
+113,4086,Marion,4,0,4
+113,4446,Monticello,7,0,7
+113,4554,Mount Vernon,5,0,5
+113,4777,North Linn,1,0,1
+113,6093,Solon,1,0,1
+113,6138,Springville,2,0,2
+115,1368,Columbus 10%,10,0,10
+115,2977,Highland,4,0,4
+115,3816,Lone Tree,2,0,2
+115,3841,Louisa-Muscatine 10%,10,0,10
+115,4203,Mediapolis 10%,10,0,10
+115,4509,Morning Sun,1,0,1
+115,6700,Waco,0,0,0
+115,6759,Wapello 10%,10,0,10
+115,7047,Winfield-Mt Union 12%,12,0,12
+107,0657,Eddyville-Blakesburg- 10%,10,0,10
+117,1107,Chariton,5,0,5
+117,1211,Clarke 10%,10,0,10
+117,4505,Mormon Trail 10%,10,0,10
+117,6094,Southeast Warren,5,0,5
+117,6854,Wayne,4,0,4
+119,0747,Boyden-Hull,3,0,3
+119,1095,Central Lyon,6,0,6
+119,2457,George-Little Rock 16%,16,0,16
+119,5607,Rock Valley,0,0,0
+119,5949,Sheldon,7,0,7
+119,6983,West Lyon,7,0,7
+121,0027,Adel-Desoto-Minburn,0,0,0
+121,1953,Earlham,0,0,0
+121,1970,East Union,5,0,5
+121,2673,Nodaway Valley,9,0,9
+121,3119,Interstate 35,1,0,1
+121,4122,Martensdale-St Marys,1,0,1
+121,4978,Orient-Macksburg,1,0,1
+121,6615,Van Meter,3,0,3
+121,7056,Winterset,4,0,4
+123,3906,Lynnville-Sully,6,0,6
+123,4776,North Mahaska,3,0,3
+123,5013,Oskaloosa,5,0,5
+123,5166,Pella,4,0,4
+123,6462,Tri-County,2,0,2
+123,6512,Twin Cedars,5,0,5
+125,1107,Chariton,5,0,5
+125,3375,Knoxville,9,0,9
+125,4212,Melcher-Dallas,5,0,5
+125,5166,Pella,4,0,4
+125,5256,Pleasantville,8,0,8
+125,5319,PCM,5,0,5
+125,6101,Southeast Polk,5,0,5
+125,6512,Twin Cedars,5,0,5
+127,0513,Baxter,9,0,9
+127,0540,BCLUW,5,0,5
+127,1350,Collins-Maxwell,4,0,4
+127,1359,Colo-Nesco,1,0,1
+127,2007,Eldora-New Providence,2,0,2
+127,2502,Gladbrook-Reinbeck,2,0,2
+127,2682,GMG 10%,10,0,10
+127,3582,East Marshall,8,0,8
+127,4104,Marshalltown,4,0,4
+127,6985,West Marshall,7,0,7
+129,2369,Fremont-Mills 20%,20,0,20
+129,2511,Glenwood 10%,10,0,10
+129,3645,Lewis Central,7,0,7
+129,3978,East Mills 20%,20,0,20
+129,5976,Shenandoah 16%,16,0,16
+129,6453,Treynor,4,0,4
+131,4772,Central Springs 16%,16,0,16
+131,4995,Osage,6,0,6
+131,5508,Riceville,4,0,4
+131,5751,St Ansgar,7,0,7
+133,1134,Charter Oak-Ute,2,0,2
+133,1917,Boyer Valley,2,0,2
+133,4033,Maple Valley-Anthon Oto,5,0,5
+133,6969,West Harrison,4,0,4
+133,6987,West Monona,4,0,4
+133,6992,Westwood,5,0,5
+133,7002,Whiting,5,0,5
+133,7092,Woodbine 14%,14,0,14
+135,0081,Albia,1,0,1
+135,4491,Moravia,3,0,3
+137,2113,Essex,7,0,7
+137,2718,Griswold,1,0,1
+137,3978,East Mills 20%,20,0,20
+137,5463,Red Oak,6,0,6
+137,5976,Shenandoah 16%,16,0,16
+137,6165,Stanton,2,0,2
+137,6651,Villisca,5,0,5
+135,0657,Eddyville-Blakesburg- 10%,10,0,10
+123,0657,Eddyville-Blakesburg- 10%,10,0,10
+131,5697,Rudd-Rockford-Marble,9,0,9
+139,1368,Columbus 10%,10,0,10
+139,1611,Davenport,0,0,0
+139,1926,Durant 18%,18,0,18
+139,3841,Louisa-Muscatine 10%,10,0,10
+139,4581,Muscatine,2,0,2
+139,6975,West Liberty,2,0,2
+139,7038,Wilton,5,0,5
+141,1218,Clay Central-Everly,1,0,1
+141,2862,Hartley-Melvin-Sanborn,2,0,2
+141,4149,Moc-Floyd Valley,1,0,1
+141,5157,South O'Brien,9,0,9
+141,5949,Sheldon,7,0,7
+141,6048,Sioux Central,6,0,6
+143,2457,George-Little Rock 16%,16,0,16
+143,2846,Harris-Lake Park,0,0,0
+143,2862,Hartley-Melvin-Sanborn,2,0,2
+143,5949,Sheldon,7,0,7
+143,5994,Sibley-Ocheyedan 10%,10,0,10
+145,0549,Bedford,7,0,7
+145,1197,Clarinda,8,0,8
+145,2113,Essex,7,0,7
+145,5463,Red Oak,6,0,6
+145,5976,Shenandoah 16%,16,0,16
+145,6097,South Page 12%,12,0,12
+145,6165,Stanton,2,0,2
+145,6651,Villisca,5,0,5
+147,0333,North Union,4,0,4
+147,2088,Emmetsburg 13%,13,0,13
+147,2556,Graettinger-Terril,5,0,5
+147,3537,Laurens-Marathon,9,0,9
+147,5283,Pocahontas Area,8,0,8
+147,5724,Ruthven-Ayrshire,7,0,7
+147,6921,West Bend-Mallard,0,0,0
+149,0063,Akron-Westfield 12%,12,0,12
+149,2988,Hinton,8,0,8
+149,3348,Kingsley-Pierson,2,0,2
+149,3555,Lawton-Bronson,1,0,1
+149,3600,Le Mars,0,0,0
+149,5486,Remsen-Union,1,0,1
+149,6039,Sioux City,4,0,4
+149,6990,West Sioux,5,0,5
+151,0072,Albert City-Truesdale,1,1,0
+151,2493,Gilmore City-Bradgate 11%,11,1,10
+151,3537,Laurens-Marathon 10%,10,1,9
+151,4023,Manson-Northwest Webster,9,1,8
+151,4644,Newell-Fonda 15%,15,1,14
+151,5283,Pocahontas Area,9,1,8
+151,6921,West Bend-Mallard,1,1,0
+153,0261,Ankeny,0,0,0
+153,0472,Ballard,2,0,2
+153,0720,Bondurant-Farrar,0,0,0
+153,0981,Carlisle,0,0,0
+153,1350,Collins-Maxwell,4,0,4
+153,1576,Dallas Center-Grimes,0,0,0
+153,1737,Des Moines,0,0,0
+153,3231,Johnston,0,0,0
+153,3942,Madrid,7,0,7
+153,4779,North Polk,5,0,5
+153,5319,PCM,5,0,5
+153,5805,Saydel,0,0,0
+153,6101,Southeast Polk,5,0,5
+153,6579,Urbandale,0,0,0
+153,6957,West Des Moines,0,0,0
+153,7110,Woodward-Granger,1,0,1
+155,0387,Atlantic,8,0,8
+155,0441,AHSTW,1,0,1
+155,1476,Council Bluffs,0,0,0
+155,2511,Glenwood 10%,10,0,10
+155,2718,Griswold,1,0,1
+155,3645,Lewis Central,7,0,7
+155,4356,Missouri Valley,4,0,4
+155,4824,Riverside,9,0,9
+155,5463,Red Oak,6,0,6
+155,6453,Treynor,4,0,4
+155,6460,Tri-Center,1,0,1
+155,6534,Underwood,0,0,0
+149,4068,Marcus-Meriden Cleghorn,7,0,7
+157,0576,Belle Plaine,2,0,2
+157,0846,Brooklyn-Guernsey-Malcom,2,0,2
+157,2097,English Valleys,8,0,8
+157,2709,Grinnell-Newburg,2,0,2
+157,2766,HLV 10%,10,0,10
+157,3582,East Marshall,8,0,8
+157,3906,Lynnville-Sully,6,0,6
+157,4437,Montezuma,1,0,1
+157,4776,North Mahaska,3,0,3
+157,6098,South Tama,8,0,8
+157,6462,Tri-County,2,0,2
+159,0549,Bedford,7,0,7
+159,1503,Creston,8,0,8
+159,1782,Diagonal,8,0,8
+159,1970,East Union,5,0,5
+159,3465,Lamoni,4,0,4
+159,3609,Lenox,2,0,2
+159,4527,Mount Ayr,5,0,5
+161,0171,Alta-Aurelia 10%,10,1,9
+161,2376,Galva-Holstein 11%,11,1,10
+161,4644,Newell-Fonda 15%,15,1,14
+161,5823,Schaller-Crestland,3,1,2
+161,6091,South Central Calhoun,2,1,1
+161,6219,Storm Lake,9,1,8
+161,6741,East Sac County,2,1,1
+163,0603,Bennett,1,0,1
+163,0621,Bettendorf,0,0,0
+163,0918,Calamus-Wheatland,6,0,6
+163,1611,Davenport,0,0,0
+163,1926,Durant 18%,18,0,18
+163,4784,North Scott,2,0,2
+163,5250,Pleasant Valley,0,0,0
+165,0441,AHSTW,2,1,1
+165,1917,Boyer Valley,3,1,2
+165,2826,Harlan,8,1,7
+165,3168,IKM-Manning,6,1,5
+165,6460,Tri-Center,2,1,1
+165,7092,Woodbine 15%,15,1,14
+167,0747,Boyden-Hull,3,0,3
+167,2457,George-Little Rock 16%,16,0,16
+167,4149,Moc-Floyd Valley,1,0,1
+167,5486,Remsen-Union,1,0,1
+167,5607,Rock Valley,0,0,0
+167,5949,Sheldon,7,0,7
+167,6030,Sioux Center,1,0,1
+167,6983,West Lyon,7,0,7
+167,6990,West Sioux,5,0,5
+169,0225,Ames,3,0,3
+169,0472,Ballard,2,0,2
+169,1350,Collins-Maxwell,4,0,4
+169,1359,Colo-Nesco,1,0,1
+169,2466,Gilbert,0,0,0
+169,4617,Nevada,5,0,5
+169,4779,North Polk,5,0,5
+169,5643,Roland-Story,9,0,9
+169,6561,United,1,0,1
+169,6985,West Marshall,7,0,7
+171,0576,Belle Plaine,2,0,2
+171,0609,Benton,8,0,8
+171,1935,Union,7,0,7
+171,2502,Gladbrook-Reinbeck,2,0,2
+171,2682,GMG 10%,10,0,10
+171,2727,Grundy Center,6,0,6
+171,3582,East Marshall,8,0,8
+171,4785,North Tama,8,0,8
+171,6098,South Tama,8,0,8
+173,0549,Bedford,7,0,7
+173,1197,Clarinda,8,0,8
+173,1431,Corning,3,0,3
+173,1782,Diagonal,8,0,8
+173,3609,Lenox,2,0,2
+173,4527,Mount Ayr,5,0,5
+173,6651,Villisca,5,0,5
+161,4860,Odebolt Arthur Battle Creek Ida,3,1,2
+165,2151,Exira-Elk Horn-Kimballton,4,1,3
+175,1503,Creston 8%,8,0,8
+175,1970,East Union 5%,5,0,5
+175,3609,Lenox 2%,2,0,2
+175,4572,Murray 1%,1,0,1
+175,4978,Orient-Macksburg 1%,1,0,1
+177,0977,Cardinal 7%,7,0,7
+177,1619,Davis County 8%,8,0,8
+177,2169,Fairfield 1%,1,0,1
+177,4536,Mount Pleasant 5%,5,0,5
+177,6592,Van Buren County 9%,9,0,9
+179,0977,Cardinal 7%,7,0,7
+179,2169,Fairfield 1%,1,0,1
+179,5049,Ottumwa 6%,6,0,6
+179,5163,Pekin 13%,13,0,13
+181,0981,Carlisle 0%,0,0,0
+181,1737,Des Moines 0%,0,0,0
+181,3114,Indianola 5%,5,0,5
+181,3119,Interstate 35 1%,1,0,1
+181,4122,Martensdale-St Marys 1%,1,0,1
+181,4797,Norwalk 0%,0,0,0
+181,5256,Pleasantville 8%,8,0,8
+181,6094,Southeast Warren 5%,5,0,5
+183,2169,Fairfield 1%,1,0,1
+183,2977,Highland 4%,4,0,4
+183,3330,Keota 3%,3,0,3
+183,4271,Mid-Prairie 8%,8,0,8
+183,5163,Pekin 13%,13,0,13
+183,6700,Waco 0%,0,0,0
+183,6768,Washington 8%,8,0,8
+183,7047,Winfield-Mt Union 12%,12,0,12
+185,4505,Mormon Trail 10%,10,0,10
+185,5895,Seymour 9%,9,0,9
+185,6854,Wayne 4%,4,0,4
+187,1944,Eagle Grove 1%,1,0,1
+187,2313,Fort Dodge 2%,2,0,2
+187,2493,Gilmore City-Bradgate 10%,10,0,10
+187,3060,Humboldt 2%,2,0,2
+187,6096,Southeast Valley 12%,12,0,12
+187,6246,Stratford 4%,4,0,4
+187,6867,Webster City 5%,5,0,5
+189,0126,Algona 7%,7,1,6
+189,0873,North Iowa 8%,8,1,7
+189,2295,Forest City 13%,13,1,12
+189,3420,Lake Mills 8%,8,1,7
+191,0135,Allamakee 11%,11,0,11
+191,1638,Decorah 7%,7,0,7
+191,3029,Howard-Winneshiek 6%,6,0,6
+191,5310,Postville 20%,20,0,20
+191,6100,South Winneshiek 6%,6,0,6
+191,6509,Turkey Valley 0%,0,0,0
+193,1975,River Valley 11%,11,0,11
+193,3348,Kingsley-Pierson 2%,2,0,2
+193,3555,Lawton-Bronson 1%,1,0,1
+193,5877,Sergeant Bluff-Luton 0%,0,0,0
+193,6039,Sioux City 4%,4,0,4
+193,6992,Westwood 5%,5,0,5
+193,7098,Woodbury Central 4%,4,0,4
+195,2295,Forest City 12%,12,0,12
+195,3420,Lake Mills 7%,7,0,7
+195,4772,Central Springs 16%,16,0,16
+195,4788,Northwood-Kensett 1%,1,0,1
+195,5751,St Ansgar 7%,7,0,7
+197,0594,Belmond-Klemme 8%,8,0,8
+197,0819,West Hancock 10%,10,0,10
+197,0916,CAL 11%,11,0,11
+197,1206,Clarion-Goldfield-Dows 8%,8,0,8
+197,1944,Eagle Grove 1%,1,0,1
+197,3060,Humboldt 2%,2,0,2
+197,5922,West Fork 1%,1,0,1
+197,6867,Webster City 5%,5,0,5
+193,4033,Maple Valley-Anthon Oto 5%,5,0,5
+179,0657,Eddyville-Blakesburg- 10%,10,0,10
+193,4860,Odebolt Arthur Battle 2%,2,0,2
+187,4023,Manson-Northwest 8%,8,0,8
+

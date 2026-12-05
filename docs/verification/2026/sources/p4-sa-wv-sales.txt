@@ -1,0 +1,8 @@
+Title: Sales and Use Tax
+URL: https://tax.wv.gov/Business/SalesAndUseTax/Pages/SalesAndUseTax.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: 88beebb0da13d9850438c23a2bdc9df8f35bdb9e55326459b7784504d1ec8fce
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+You are about to open a link to the website of another organization. Would you like to continue?

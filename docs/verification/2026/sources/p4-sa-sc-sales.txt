@@ -1,0 +1,180 @@
+Title: Sales Tax
+URL: https://dor.sc.gov/tax/sales
+Fetched: 2026-12-02
+SHA-256 of the original: 141c397bea247124c151118f92bc966a1af49d6591a28599f9f55ef564407acd
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Sales Tax is imposed on the sale of goods and certain services in South Carolina. The statewide Sales &​ Use Tax rate is 6%. Generally, all retail sales are subject to the Sales Tax.
+
+Counties may impose an additional 1% local sales tax if voters in that county approve the tax.
+
+#### Tax rates
+
+- State map of counties with local taxes (ST-500)
+- South Carolina Sales Tax Rate by Municipality (ST-575)
+- SC District Information search​ ​(works best in Microsoft Edge)
+
+#### Licensing
+
+Any person engaged in retail sales in South Carolina (including online sales) is ​required to obtain a Reta​il License. You must have a separate Retail License for each retail outlet.​
+
+#### Need help?
+
+Phone: 1-844-89​​8-8542
+Email: SalesTax@dor.sc.gov
+
+## How to file and pay​
+
+Sales & Use Taxes must be filed and paid on retail sales (including online sales). You must have a Retail License to make retail sales in South Carolina.
+
+Sales & Use taxpayers whose South Carolina tax liability is $15,000 or more per filing period must file and pay electronically. We ​recommend using our free online tax portal, ​​​MyDORWAY​.
+
+#### File and pay on ​​MyDORWAY
+
+​MyDORWAY​ is the preferred way to securely file taxes and make payments using a credit card or electronic check (ACH Debit or Electronic Funds Withdrawal).
+
+Need a MyDORWAY account?​ Sign up
+Have questions? See MyDORWAY help
+
+#### File with third party software (Sales XML/EFT)​​
+
+You can also use a third party software to electronically file your Sales & Use Tax return. SCDOR's online services for businesses​ page ​provides instructions for setting up electronic filing with a third party vendor​, located under Sales, Use, and Accommodations.
+
+filing options
+
+#### Refunds
+
+Most Sales Tax accounts have the option to choose direct deposit on MyDORWAY​ to receive a Sales Tax refund. View our ​Refund ​Procedures for more details​.​​​
+
+#### Due dates
+
+Monthly filing schedule
+
+Period Ended | ​Due Date
+January 31 | February 20
+February 28 | March 20
+March 31 | April 20
+April 30 | May 20
+May 31 | June 20
+June 30 | July 20
+July 31 | August 20
+August 31 | September 20
+September 30 | October 20
+October 31 | November 20
+November 30 | December 20
+December 31 | January 20
+
+Quarterly filing schedule*
+
+Period Ended | Due Date
+March 31 | April 20
+June 30 | July 20
+September 30 | October 20
+December 31 | January 20
+
+​Annual filing schedule*
+
+Period Covered | Due Date
+December 31 | January 20
+
+​Seasonal filers
+
+Seasonal filers should refer to the monthly filing schedule to know when to file returns for the months they ​had sales.
+
+*You must request approval from the SCDOR to file quarterly or annually by submitting your request with a web message through MyDORWAY​ or emailing your request to SalesTax@dor.sc.gov.​
+
+#### Paper​ ​forms
+
+(Filing by paper ​is only available to taxpayers whose tax liability is less than $15,000.)
+
+​File a Schedule of Local Taxes (ST-389) with your State Sales & Us​e Tax Return (ST-3)​ and mail the completed forms to the address printed on the ST-3. Failure to mail the forms to the correct address may cause delays in processing.
+
+- State Sales & Use Tax Return​​ (S​T-3)
+- Schedule for Local Taxes (ST-3​89 | instructions)
+
+Image
+[image: documents overlaid on a computer screen with an upload arrow]
+
+## Filing for multiple locations is easy with MyDORWAY!
+
+See how you can use Consolidated Sales Tax ​Returns on MyDORWAY to file one time for multiple locations.
+
+Frequently asked questions
+
+If I am conducting sales online only, and I do not have a store front location, do I need a Retail License?
+
+Yes. You are engaged in the business of selling tangible personal property at retail in South Carolina and must obtain a Retail License and remit the Sales Tax on all orders shipped to a South Carolina address.
+
+If my business is out of state, am I required to obtain a Retail ​License?
+
+The SCDOR can require an out-of-state retailer to purchase a Retail License and collect and remit the South Carolina Sales & Use Tax if the retailer exceeds $100,000 in gross revenue for a calendar year and obtains Economic Nexus.
+To learn more about requirements of an out-of-state business and South Carolina's Economic Nexus Standard, please visit our website at: dor.sc.gov/remotesellers.
+
+Am I required to obtain a Retail License for sales I make at flea markets, events, festivals, etc.?
+
+Please visit our Special Events page for more information at: dor.sc.gov/event-guide.
+
+What sales, transactions, services,​ or intangibles are subject to the Sales Tax?
+
+Sales Tax is imposed on the sales at retail of tangible personal property and certain services.
+
+Communications are subject to Sales and Use Tax under SC Code Sections 12-36-910(B)(3) and 12-36-1310(B)(3).
+
+Examples of Taxable Communication Services:
+
+- ​Telephone Services
+- Automated answering services
+- Fax transmission services
+- Database access transmission services
+- Streaming services
+- Cloud based services
+
+Are rentals or leases subject to the Sales and Use Tax?​
+
+Yes. Any rental or lease of tangible personal property or taxable service at retail, is subject Sales Tax.
+
+Sales and Use Tax law defines the term “sale” to include rentals, leases, licenses to use, or any other agreement.​
+
+Are installation charges subject to Sales and Use Tax?
+
+When a retailer sells tangible personal property at retail, and the customer is charged an installation fee associated with the sale, the installation charge is not subject to Sales and Use Tax —​ provided it is separately stated on the bill to the customer and the installation charge is reasonable based on the books and records of the retailer.
+If the installation charge is not separately stated on the bill to the customer, or the installation charge is not reasonable based on the books and records of the retailer, then the installation charge is considered part of the tax base upon which the tax is calculated and subject to Sales and Use Tax.
+
+Which local Sales and Use Tax applies when I deliver into another county? Is there a difference if I ship the product or personally deliver it​?
+
+Local Sales and Use Tax application is based on the point of delivery. Delivery of tangible personal property occurs when and where title or possession of tangible personal property transfers from the retailer to the retailer's customer. The following are guidelines to be used in determining when and where delivery occurs:
+
+- FOB Destination or Similar Terms: Delivery is considered to take place at the purchaser's location or wherever delivered to the purchaser (at the purchaser's direction).
+- FOB Shipping Point or Similar Terms: Delivery is considered to take place at the retailer's location. Retailers with multiple retail locations are to maintain their records so as to clearly show which sales are attributable to each location.
+- Shipping Terms Are Unspecified: Delivery is considered to take place at the purchaser's location or wherever delivered to the purchaser (at the purchaser's direction).
+- Retailer Uses Own Vehicle: If a retailer uses their own vehicle(s) for making deliveries, delivery is considered to take place at the purchaser's location or wherever delivered at the direction of the purchaser. This applies whether the vehicles are owned or leased by the retailer.
+- Situations Where Title Transfers, But Not Possession: Delivery is considered to take place at the retailer's location. For example, a printer may produce business cards for a customer. The cards include all needed information except for the employee name. The printer keeps possession of, but not title to, the cards. At the direction of the customer, the printer will imprint the customer's cards with an employee's name and send the imprinted cards to the customer.
+- Retailers with multiple retail locations are to maintain their records so as to clearly show which sales are attributable to each location.
+
+NOTE: Retailers reporting sales for purposes of the Local Option Tax must report their sales by county and municipality where delivery occurs. Retailers cannot rely on mailing addresses when reporting Local Option Tax. A mailing address is not an accurate indication as to whether or not a location is within a particular municipality or county.​
+
+​Is there a 1% tax reduction for individuals age 85 and older​?
+
+Individuals 85 years and older are entitled to a 1% state Sales Tax reduction on items purchased for their personal use.
+
+Retailers are required to post a sign notifying these individuals of the state Sales Tax reduction:
+
+- Sample Sign for Retailers to Post
+- Revenue Ruling 18-10: Purchases by Individuals 85 Years of Age and Older​​
+- Codes of Law on the 1% Reduction
+
+- 12-36-2646
+- 12-36-2620 through 2640
+
+How do I close my Business Tax Account?
+
+You have two options for closing your account:
+
+- Log in to MyDORWAY, then select the More tab, and click Close a Tax Account to get started.
+or
+- Close your account on your final tax return by checking "Has the business been permanently closed?" and typing in the closed date.
+
+### Need more help?
+
+Check out our FREE Sales & Use Tax Seminars and Sales Tax Workshops to learn about more about Sales Tax from ​SCDOR's subject matter experts. ​Register now >​​

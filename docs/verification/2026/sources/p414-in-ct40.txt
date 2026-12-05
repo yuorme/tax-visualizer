@@ -1,0 +1,158 @@
+Title: 2026 Indiana CT-40 county tax schedule
+URL: https://forms.in.gov/Download.aspx?id=17279
+Fetched: 2026-12-04
+SHA-256 of the original: f8672b243ccf416a4e71dc3d0799e9812cb606ec7e0274de77b8e58488a4f8a0
+Publication date modified: 2026-10-16
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+1. Enter the amount from IT-40, line 7. Note: If both you and
+your spouse lived in the same county on January 1, enter the
+entire amount from Form IT-40, line 7 on line 1A
+(do not complete Column B). See instructions ____________ 1A .00 1B .00
+2. Enter the county tax rate from the chart on the back of this
+schedule for the county where you lived on Jan. 1, 2026 ___ 2A 0. 2B 0.
+3. Multiply line 1 by the rate on line 2 (leave blank if less than zero) 3A .00 3B .00
+4. Add lines 3A and 3B. Enter the total here. Perry County residents: If you live in Perry
+County and worked in the Kentucky counties of Breckinridge, Hancock or Meade, you must
+complete lines 5 and 6. Otherwise, enter the total here and on line 7 below (see instructions) ____ 4 .00
+5. Enter the amount of income that was taxed by certain Kentucky localities (see instructions) _____ 5 .00
+6. Multiply line 5 by the rate for Perry County. See County Rate Chart and enter total here ________ 6 .00
+7. Enter total of line 4 minus line 6. Enter this amount on line 9 of Form IT-40 __________________ 7 .00
+Indiana Department of Revenue
+County Tax Schedule for
+Full-Year Indiana Residents
+Schedule CT-40
+Form IT-40
+State Form 47907
+(R25 / 9-26)
+Column A – Yours Column B – Spouse’s
+Enclosure
+Sequence No. 07
+2026
+Name(s) shown on Form IT-40 Your Social Security Number
+Principal residence address (number and street)
+ZIP/Postal codeStateCity
+Spouse’s principal residence address (number and street)
+StateCity ZIP/Postal code
+Foreign country 2-character
+code (see instructions)
+Foreign country 2-character
+code (see instructions)
+*16626111694*16626111694
+
+--- PDF page 2 of 2 ---
+
+2026 Indiana County Income Tax Rates and County Codes
+*These rates have changed from last year’s chart.
+(R25 / 9-26)
+County Code # County Name County Tax Rate
+01 Adams .016
+02 Allen .0159
+03 Bartholomew .0175
+04 Benton .0179
+05 Blackford .025
+06 Boone .017025*
+07 Brown .025234
+08 Carroll .024733*
+09 Cass .0295
+10 Clark .02
+11 Clay .0235
+12 Clinton .0265
+13 Crawford .0165
+14 Daviess .015
+15 Dearborn .014
+16 Decatur .0245
+17 DeKalb .0213
+18 Delaware .015
+19 Dubois .012
+20 Elkhart .02
+21 Fayette .0282
+22 Floyd .0189
+23 Fountain .021
+24 Franklin .017
+25 Fulton .0288
+26 Gibson .013
+27 Grant .0275*
+28 Greene .0235*
+29 Hamilton .011
+30 Hancock .0194
+31 Harrison .01
+32 Hendricks .017
+33 Henry .0202
+34 Howard .0235*
+35 Huntington .0195
+36 Jackson .021
+37 Jasper .02864
+38 Jay .025
+39 Jefferson .0103
+40 Jennings .025
+41 Johnson .014
+42 Knox .017
+43 Kosciusko .01
+44 LaGrange .0165
+45 Lake .015
+46 LaPorte .0145
+47 Lawrence .0175
+48 Madison .0225
+49 Marion .0202
+50 Marshall .0125
+County Code # County Name County Tax Rate
+51 Martin .025
+52 Miami .0254
+53 Monroe .0214
+54 Montgomery .0265
+55 Morgan .0272
+56 Newton .01
+57 Noble .0175
+58 Ohio .02
+59 Orange .0175
+60 Owen .025
+61 Parke .0265
+62 Perry .014
+63 Pike .012
+64 Porter .005
+65 Posey .0145
+66 Pulaski .0285
+67 Putnam .023
+68 Randolph .03
+69 Ripley .0238
+70 Rush .0215
+71 St. joseph .0175
+72 Scott .0216
+73 Shelby .017*
+74 Spencer .008
+75 Starke .0171
+76 Steuben .0199
+77 Sullivan .017
+78 Switzerland .0145
+79 Tippecanoe .0128
+80 Tipton .026
+81 Union .0275*
+82 Vanderburgh .0125
+83 Vermillion .015
+84 Vigo .02
+85 Wabash .029
+86 Warren .0212
+87 Warrick .01
+88 Washington .02
+89 Wayne .0125
+90 Wells .021
+91 White .0232
+92 Whitley .016829
+State
+Code
+Certain
+States
+State
+Code
+Certain
+States
+94 Illinois 98 Pennsylvania
+95 Kentucky 99 Wisconsin
+96 Michigan 00 All Other States
+97 Ohio
+*24100000000*24100000000
