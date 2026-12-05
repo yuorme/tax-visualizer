@@ -1,0 +1,24 @@
+Title: Minnesota DEED, employer payment of the employee Paid Leave share
+URL: https://mn.gov/deed/assets/paid-leave-in-person-employers_tcm1045-706805.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 96d6afa0876a1281440c42034d2feccdba4d004d82c89a25c73620d8af07129a
+Publication date modified: 2025-09-15
+PDF pages: 15 of 40
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 15 of 40 ---
+
+Employer tax responsibilities for Paid Leave, Part I
+Premiums:
+• Premiums are collected on post-tax wages.
+• Employers can deduct their required premium
+contributions as an excise tax.
+• If an employer pays more than the minimum
+share of the premium, they can deduct this
+additional contribution as an ordinary and
+necessary business expense.
+• Employers should put the amount of the
+employee contribution and the amount of
+any employer pickup contribution in Box 14 of the W2 labeled as MNPFML.
+paidleave.mn.gov

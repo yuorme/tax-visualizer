@@ -1,5 +1,5 @@
 import type { FederalCalculator, FederalProvisionalCalculator } from "../../contracts/stages.ts";
-import { totalIncomeWages } from "../wage-arithmetic.ts";
+import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
 import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
@@ -54,12 +54,14 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       }
     }
     validateWorkerIds(filingUnit, workers);
-    const agi = totalIncomeWages(workers);
+    const wages = totalIncomeWages(workers);
+    const agi = candidate.taxablePropertyTaxRecovery ? decimalSum(wages, candidate.taxablePropertyTaxRecovery) : wages;
     const deduction = deductions(scenario, candidate, agi, data, filingUnit.filingStatus, workers);
     const taxableIncome = Math.max(0, agi - deduction.deduction);
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
     const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
-    const amti = agi - deduction.amtDeduction;
+    // Form 6251 line 2b removes the taxable property-tax recovery included in regular AGI, leaving wages.
+    const amti = wages - deduction.amtDeduction;
     const amtExemption = Math.max(
       0,
       byStatus(amt, "exemption", filingUnit.filingStatus) -
@@ -73,7 +75,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       Math.max(0, amtTaxableExcess - amtRateBoundary) * number(amt, "upper-rate", "fraction");
     const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
     const taxBeforeCredits = regular + alternativeMinimumTax;
-    const earned = earnedIncomeCredit(filingUnit, agi, agi, data);
+    const earned = earnedIncomeCredit(filingUnit, wages, agi, data);
     const employeeFica = () => {
       const payroll = calculateFederalPayroll({ filingUnit, workers, data });
       // Schedule 8812 line 21 consumes only these employee taxes, not unrelated payroll programs.
@@ -95,6 +97,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       earned,
       employeeFica,
       data,
+      wages,
     );
     const nonrefundableCredits = educationCredit + credits.saversCredit + credits.childTaxCredit;
     const refundableAmericanOpportunityCredit = filingUnit.refundableAmericanOpportunityCredit ?? 0;
@@ -117,8 +120,8 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       additionalLines: {
         ...(educationCredit && { nonrefundableEducationCredit: educationCredit }),
         ...(refundableAmericanOpportunityCredit && { refundableAmericanOpportunityCredit }),
-        federalIncomeWages: agi,
-        earnedIncome: agi,
+        federalIncomeWages: wages,
+        earnedIncome: wages,
         saltCap: deduction.saltCap,
         medicalDeduction: deduction.medicalDeduction,
         charityDeduction: deduction.charityDeduction,
