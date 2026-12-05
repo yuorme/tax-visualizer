@@ -10,7 +10,9 @@ import { deriveLocalIncome, localInput } from "../../../scripts/us/derive/local-
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import type { StateFilingStatus } from "../../../src/us/contracts/values.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateFederalSubtraction } from "../../../src/us/engine/state/federal-deduction/index.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { pilotAmount, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-mw/reference-values.json" with { type: "json" };
@@ -107,7 +109,12 @@ test("Midwest batch 3 import hashes match the collector files", () => {
     }
     if (actual !== file.sha256) changed.push(file.path);
   }
-  assert.deepEqual(changed, ["data/us/2026/midwest/MI.yaml", "data/us/2026/midwest/NE.yaml"]);
+  assert.deepEqual(changed, [
+    "data/us/2026/midwest/MI.yaml",
+    "data/us/2026/midwest/MO.yaml",
+    "data/us/2026/midwest/NE.yaml",
+    "tests/us/p4-mw/inputs/MI-local-income.json",
+  ]);
 });
 
 for (const state of states) {
@@ -276,34 +283,148 @@ test("MI homestead phase-out removes 10 percentage points for every commenced $1
   assert.equal(miOwner(74100, 6000).credit("mi-homestead-credit"), 0);
 });
 
-test("MI city benchmarks cover all 24 levies and the Detroit household proxy gap", () => {
-  const cities = references.MI.cityRatesAndExemptions;
+const miCityRates = references.MI.cityRatesAndExemptions;
+const miCityRate = 0.24644940799084983;
+
+test("MI city benchmarks cover all 24 levies, including five whole-dollar worksheets", () => {
+  const roundingSources = {
+    "battle-creek": "p607-mi-battle-creek-whole-dollars",
+    "benton-harbor": "p607-mi-benton-harbor-return",
+    detroit: "p607-mi-detroit-return",
+    saginaw: "p4-mw-mi-city-saginaw",
+    springfield: "p607-mi-springfield-return",
+  };
+  const cities = miCityRates;
   const input = localInput.parse(packet("MI", "local-income"));
   assert.equal(input.levies.length, Object.keys(cities).length);
   assert.equal(new Set(input.levies.map(levy => levy.id)).size, Object.keys(cities).length);
   for (const levy of input.levies) {
     const key = levy.id.slice(3) as keyof typeof cities;
     const [rate, exemption] = cities[key];
-    assert.equal(levy.calculation.kind, "schedule");
-    assert.deepEqual(levy.calculation.brackets, [{ from: 0, rateFraction: rate }], levy.id);
-    assert.equal(levy.calculation.baseAtBenchmark, 75000 - exemption, levy.id);
-    for (const wages of [exemption - 1, exemption, exemption + 1]) {
-      // The packet gives a one-worker benchmark; the statutory annual base has an exemption floor.
-      near(
-        Math.max(0, wages - (75000 - levy.calculation.baseAtBenchmark)) * rate,
-        wages > exemption ? rate : 0,
-        levy.id,
+    const statutoryBase = 75000 - exemption;
+    const rawTax = statutoryBase * rate;
+    if (key in roundingSources) {
+      assert.equal(levy.calculation.kind, "worksheet", levy.id);
+      assert.equal(levy.source, roundingSources[key as keyof typeof roundingSources]);
+      assert.equal(levy.calculation.taxForEffectivePeriod, Math.round(rawTax), levy.id);
+      assert.match(
+        source(levy.source),
+        /round(?:ed)?(?: all figures)? to (?:the\s+)?nearest\s+dollar|whole\s+dollars/i,
       );
+    } else {
+      assert.equal(levy.calculation.kind, "schedule", levy.id);
+      assert.deepEqual(levy.calculation.brackets, [{ from: 0, rateFraction: rate }], levy.id);
+      assert.equal(levy.calculation.baseAtBenchmark, statutoryBase, levy.id);
+      near(rawTax, Math.round(rawTax), levy.id);
+    }
+    for (const wages of [exemption - 1, exemption, exemption + 1]) {
+      // The packet gives a one-worker benchmark. The statutory annual base has an exemption floor.
+      near(Math.max(0, wages - exemption) * rate, wages > exemption ? rate : 0, levy.id);
     }
   }
   assert.match(source("p414-mi-detroit"), /residents is 2\.4%/);
   assert.match(source("p414-mi-detroit"), /Each exemption is valued at \$600\.00/);
   const basic = miSingle(75000);
-  near(basic.tax("city-income"), 184.8071002047417, "MI weighted city proxy");
+  near(basic.tax("city-income"), 184.83705599313737, "MI weighted city proxy");
   assert.equal(basic.tax("county-income"), 0);
   const override = stateResult(household("US-MI", { wages: [75000], overrides: { cityEffectivePercentOfGross: 2.4 } }));
   assert.equal(override.tax("city-income"), 1800);
   assert.equal(Math.round((75000 - 600) * 0.024), 1786, "Detroit statutory comparison");
+});
+
+test("MI city rounding moves the owner's federal Schedule A payment across $75,000 taxable", () => {
+  const owner = household("US-MI", {
+    wages: [99012],
+    tenure: "owner",
+    entries: { homeValue: 400000, annualMortgageInterest: 17811 },
+    overrides: { annualPropertyBill: 2000 },
+  });
+  const actual = stateResult(owner);
+  assert.equal(actual.income.elections.federal, "itemized-income-tax");
+  near(actual.tax("city-income"), 244.01448783990023, "rounded city benchmark payment");
+  near(actual.income.estimatedStateLocalIncomeTaxPaid.value, 4201.0144878399005, "rounded SALT payment");
+  near(actual.income.federal.taxableIncome, 74999.9855121601, "rounded federal taxable");
+  assert.equal(actual.tax("federal-income"), 11207);
+
+  const input = localInput.parse(packet("MI", "local-income"));
+  for (const levy of input.levies) {
+    if (levy.calculation.kind === "worksheet") {
+      const [rate, exemption] = miCityRates[levy.id.slice(3) as keyof typeof miCityRates];
+      levy.calculation.taxForEffectivePeriod = (75000 - exemption) * rate;
+    }
+  }
+  const previous = stateResult(owner, {
+    ...year,
+    jurisdictions: [{ ...column("US-MI"), localIncome: deriveLocalIncome(input).localIncome }],
+  });
+  near(previous.tax("city-income"), 243.9749414062918, "unrounded city benchmark payment");
+  near(previous.income.federal.taxableIncome, 75000.0250585937, "unrounded federal taxable");
+  assert.equal(previous.tax("federal-income"), 11218);
+});
+
+test("MI farmland worksheet limits the combined credits to the qualifying property tax", () => {
+  const id = "mi-farmland-preservation-deferred";
+  const params = program(column("US-MI").incomeTax.credits, id).params;
+  assert.equal(params["not-yet-modelled"], true);
+  assert.match(String(params["combined-credit-cap"]), /lines 7 and 15–20/);
+  assert.match(source("p4-mw-mi-guide"), /Total Property Tax Credits\. Add lines 15 and 16/);
+  const propertyTax = 3000;
+  const resources = 10000;
+  const actual = miOwner(resources, propertyTax, 100000);
+  const homestead = actual.credit("mi-homestead-credit");
+  assert.equal(homestead, 1608);
+  const tentative = propertyTax - resources * pilotAmount(params["income-floor-rate"]);
+  assert.equal(tentative, 2650);
+  assert.equal(Math.min(tentative, propertyTax - homestead), 1392);
+  assert.equal(actual.credit(id), 0);
+});
+
+test("MI estimates home heating limits under the three statutory index rules", () => {
+  const params = program(column("US-MI").incomeTax.credits, "mi-home-heating-deferred").params;
+  const estimates = references.MI.homeHeating;
+  assert.equal(params["not-yet-modelled"], true);
+  for (const [name, expected] of [
+    ["standard-allowances", estimates.allowances],
+    ["standard-income-ceilings", estimates.standardCeilings],
+    ["alternative-income-ceilings", estimates.alternativeCeilings],
+  ] as const) {
+    const rows = params[name];
+    assert.ok(Array.isArray(rows));
+    assert.deepEqual(rows.map(pilotAmount), expected);
+  }
+  assert.equal(pilotAmount(params["alternative-heating-cost-cap"]), estimates.heatingCap);
+  assert.equal(pilotAmount(params["additional-exemption-allowance"]), 219);
+  assert.equal(pilotAmount(params["additional-exemption-income"]), 6248);
+  assert.match(source("p607-mi-heating-law"), /110% of the federal\s+poverty income standards/);
+  assert.match(source("p607-mi-heating-law"), /Consumer Price Index for household energy/);
+
+  const resources = 10000;
+  const proration = pilotAmount(params["funding-proration"]);
+  const standard = Math.round(
+    (estimates.allowances[0] - resources * pilotAmount(params["standard-income-rate"])) * proration,
+  );
+  const alternative = Math.round(
+    (Math.min(5000, estimates.heatingCap) - resources * pilotAmount(params["alternative-income-rate"])) *
+      pilotAmount(params["alternative-credit-rate"]) *
+      proration,
+  );
+  assert.deepEqual([standard, alternative], [159, 1220]);
+  assert.equal(miSingle(resources).credit("mi-home-heating-deferred"), 0);
+});
+
+test("MI pins the state tax difference for a qualifying permanently disabled dependent", () => {
+  const params = program(column("US-MI").incomeTax.base, "mi-base").params;
+  const special = pilotAmount(params["special-personal-exemption"]);
+  assert.equal(special, references.MI.specialDependentExemption);
+  assert.match(source("p607-mi-special-exemption"), /totally and permanently disabled/);
+  const actual = stateResult(
+    household("US-MI", { status: filing.head, wages: [75000], dependents: [child(8, { permanentlyDisabled: true })] }),
+  );
+  assert.equal(actual.income.stateReturn.bases[0].taxableIncome, 63200);
+  assert.equal(actual.tax("state-income"), 2686);
+  const statutoryTax = Math.round((63200 - special) * 0.0425);
+  assert.equal(statutoryTax, 2537);
+  assert.equal(2686 - statutoryTax, 149);
 });
 
 test("MO publishes a spouse-specific chart with an inclusive upper bound on each band", () => {
@@ -375,6 +496,81 @@ test("MO federal tax deduction tests the inclusive AGI bands and Working Family 
   assert.equal(family.line("credit:mo-working-family:entitlement"), 885);
   assert.equal(family.credit("mo-working-family"), 57);
   assert.equal(family.tax("state-income"), 0);
+});
+
+test("MO joint Working Family Tax Credit needs both spouse columns before the household can rank", () => {
+  const scenario = household("US-MO", {
+    status: filing.joint,
+    wages: [42000, 5000],
+    dependents: [child(8), child(10)],
+  });
+  const actual = calculateHousehold(scenario, { ...year, jurisdictions: [column("US-MO")] }).results[0];
+  assert.equal(actual.jurisdiction, "US-MO");
+  assert.equal(actual.incomeTax.status, "incomplete");
+  assert.deepEqual(
+    actual.incomeTax.gaps.map(gap => gap.path),
+    ["mo-working-family"],
+  );
+  assert.equal(actual.tax.eligibleForRanking, false);
+  assert.equal(actual.tax.netYearlyTax, null);
+
+  // MO-1040 lines 7 and 26–30, IRS joint EIC row $47,000–$47,049 with two children, and MO-WFTC lines 5–10.
+  const combinedTaxableIncome = 42000 + 5000 - 32200;
+  const combinedTax = [0.89, 0.11]
+    .map(share => scheduleTax("US-MO", Math.round(combinedTaxableIncome * share), filing.joint))
+    .reduce((total, tax) => total + tax, 0);
+  const rate = pilotAmount(program(column("US-MO").incomeTax.credits, "mo-working-family").params.rate);
+  assert.equal(combinedTax, 445);
+  assert.equal(3975 * rate, 795);
+  assert.equal(combinedTax - Math.min(combinedTax, 3975 * rate), 0);
+});
+
+test("MO records the line 29 subtraction and pins the gap for an education credit", () => {
+  const state = column("US-MO");
+  const params = program(state.incomeTax.federalSubtraction, "mo-federal-deduction").params;
+  assert.match(String(params["federal-liability"]), /line 29\s*\(refundable American Opportunity Credit\)/);
+  assert.match(source("p4-mw-mo-book"), /Line 27a and\s+29/);
+  const fixture = creditInput({
+    id: "batch-3-mo-line-29",
+    jurisdiction: "US-MO",
+    income: 75000,
+    tax: 0,
+    federalTax: 8000,
+    expected: {},
+    net: 0,
+  });
+  assert.equal(fixture.federal.pass, "final");
+  const federal = fixture.federal.lines;
+  const result = calculateFederalSubtraction({
+    ...fixture,
+    data: state,
+    pass: "final",
+    federal: { ...federal, otherRefundableCredits: 1000 },
+  });
+  assert.equal(result.status, "incomplete");
+  assert.deepEqual(
+    result.gaps.map(gap => gap.path),
+    ["federal.otherRefundableCredits"],
+  );
+  assert.equal(covered(calculateFederalSubtraction({ ...fixture, data: state, pass: "final", federal })), 1200);
+  assert.equal(Math.round((8000 - 1000) * 0.15), 1050);
+});
+
+test("MO accessibility renovation credits expire for new expenses and adoption uses the preceding July", () => {
+  const state = column("US-MO");
+  const accessibility = program(state.incomeTax.credits, "mo-disabled-access-deferred");
+  assert.match(source("p607-mo-accessibility-law"), /expire December 31, 2025/);
+  assert.match(String(accessibility.params.eligibility), /preserves redemption/);
+  assert.equal(Math.min(2500, pilotAmount(accessibility.params["maximum-new-credit"])), 0);
+  assert.equal(stateResult(household("US-MO", { wages: [20000] })).credit(accessibility.id), 0);
+
+  const adoption = program(state.incomeTax.credits, "mo-adoption-deferred").params;
+  assert.match(source("p607-mo-adoption-rule"), /preceding July/);
+  const cpi = source("p607-bls-all-items");
+  assert.match(cpi, /2024-07 \| 314\.540/);
+  assert.match(cpi, /2025-07 \| 323\.048/);
+  assert.equal(pilotAmount(adoption["maximum-per-child"]), 10903);
+  assert.equal(Math.round((10616 * 323.048) / 314.54), 10903);
 });
 
 test("MO Kansas City and St. Louis tax covered earnings at 1% with no general exemption", () => {
@@ -457,6 +653,8 @@ test("MO statutory circuit-breaker boundaries are collected and the claimant pat
     });
   assert.equal(stateResult(owner(64)).credit("mo-ordinary-housing-credit"), 0);
   assert.throws(() => owner(65), /age/);
+  assert.match(String(params.qualification), /100% service-connected disability/);
+  assert.doesNotMatch(String(params.qualification), /137\.106/);
   assert.match(source("p4-mw-r1-mo-property-law"), /midpoints of each increment/);
 });
 
@@ -551,6 +749,29 @@ test("NE liability cap applies below $5,000 net additions before refundable EITC
     assert.equal(result.returnLines["credit:ne-federal-liability-cap:applied"], additions < 5000 ? 524 : 0);
     assert.equal(result.netIncomeTax, additions < 5000 ? 200 : 724);
   }
+  function verify(data: typeof year) {
+    const result = neLiabilityCap(4999, data);
+    const cap = result.nonrefundableCredits.find(credit => credit.programId === "ne-federal-liability-cap");
+    assert.deepEqual([cap?.amount, cap?.refundable], [524, false], "NE liability cap classification");
+    const eitc = result.refundableCredits.find(credit => credit.programId === "ne-eitc");
+    assert.deepEqual([eitc?.amount, eitc?.refundable], [100, true]);
+  }
+  verify(year);
+  const refundableCap = withProgram("US-NE", credits, "ne-federal-liability-cap", entry => {
+    entry.params.refundable = true;
+  });
+  assert.throws(() => verify(refundableCap), { name: "AssertionError", message: /NE liability cap classification/ });
+});
+
+test("NE publishes all five 2026 School Readiness staff amounts", () => {
+  const staff = program(column("US-NE").incomeTax.credits, "ne-school-readiness-staff-deferred");
+  assert.equal(staff.evidence.estimated, false);
+  assert.equal(staff.params["not-yet-modelled"], true);
+  const levels = staff.params["per-classification"];
+  assert.ok(Array.isArray(levels));
+  assert.deepEqual(levels.map(pilotAmount), references.NE.schoolReadinessStaff);
+  const table = source("p607-ne-readiness");
+  for (const amount of references.NE.schoolReadinessStaff) assert.ok(table.includes(amount.toLocaleString("en-US")));
 });
 
 function neOwner(bill: number, data = year) {
@@ -777,21 +998,21 @@ mutation(
 );
 
 for (const [state, city, expected] of [
-  ["MI", "mi-detroit", 0.2464094669396556],
+  ["MI", "mi-detroit", miCityRate],
   ["MO", "mo-kansas-city", 0.1274792717247204],
 ] as const) {
   test(`${state} mutation: ${city} rate changes the weighted city payment`, () => {
     const input = localInput.parse(packet(state, "local-income"));
     const levy = input.levies.find(item => item.id === city);
     assert.ok(levy);
-    assert.equal(levy.calculation.kind, "schedule");
     function verify() {
       const { localIncome } = deriveLocalIncome(input);
       assert.equal(localIncome.status, "available");
       assert.equal(pilotAmount(localIncome.cityEffectivePercentOfGross), expected, "weighted city rate");
     }
     verify();
-    levy.calculation.brackets[0].rateFraction += 0.001;
+    if (levy.calculation.kind === "worksheet") levy.calculation.taxForEffectivePeriod -= 1;
+    else levy.calculation.brackets[0].rateFraction += 0.001;
     assert.throws(verify, { name: "AssertionError", message: /weighted city rate/ });
   });
 }

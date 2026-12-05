@@ -38,6 +38,21 @@ incomeTax:
             value: 5900
             unit: USD/year
             evidence: *a1
+          special-personal-exemption:
+            status: available
+            value: 3500
+            unit: USD/year
+            evidence:
+              sources: [p607-mi-special-exemption, p607-bls-all-items, p607-bls-all-items-base]
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: MI-1040 line 9b under MCL 206.30(3)(a) and (7). Multiply the $1,800 statutory base by
+                319.997 (October 2024 through September 2025) divided by 165.500 (October 1998 through September
+                1999), and round to the nearest $100.
+          special-personal-exemption-qualification: One additional exemption per qualifying taxpayer or dependent
+            who is deaf, blind, paraplegic, quadriplegic, hemiplegic, or totally and permanently disabled. A dependent
+            filing their own return and the taxpayer cannot both claim it for the same person.
           standard-deduction:
             status: available
             value: 0
@@ -154,78 +169,83 @@ incomeTax:
           - married-filing-jointly
           - married-filing-separately
         evidence: &a4
-          sources:
-            - p4-mw-mi-guide
-            - p4-mw-mi-cpi
-          vintage: 2025; 2026
-          basis: derived
+          sources: [p4-mw-mi-guide, p607-mi-heating-law]
+          vintage: "2025; 2026"
+          basis: carry-forward
           estimated: true
-          derivation: 2026 heating form not located. Index 2025 printed dollar cells by official BLS annual CPI-U
-            321.943/313.689, nearest dollar; final Treasury allowances/limits may differ. Funding proration
-            0.60 is a conservative carried-forward 2025 factor, not a 2026 appropriation determination.
+          derivation: Carry forward the nonindexed formula and 60% proration from 2025. Michigan publishes
+            the 2026 claim form in January 2027.
         params:
           not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          launch-treatment: Deferred pending support for qualifying costs and claimant facts.
           standard-allowances:
             - status: available
-              value: 620
+              value: 615
               unit: USD/year
-              evidence: *a4
+              evidence: &heating-standard
+                sources: [p607-mi-heating-law, p607-hhs-poverty, p4-mw-mi-guide]
+                vintage: "2026"
+                basis: derived
+                estimated: true
+                derivation: Estimate Table A as 3.5% of 110% of the 2026 HHS poverty guideline plus $1, rounded
+                  to the nearest dollar. Estimate each maximum resource amount as (allowance minus $0.50) divided
+                  by 3.5%, rounded to whole dollars as in the 2025 table. Each extra exemption raises the 110%
+                  resource floor by $5,680 times 110% ($6,248), or $219 at 3.5% rounded.
             - status: available
-              value: 836
+              value: 834
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-standard
             - status: available
-              value: 1054
+              value: 1053
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-standard
             - status: available
               value: 1272
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-standard
             - status: available
-              value: 1489
+              value: 1490
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-standard
             - status: available
-              value: 1706
+              value: 1709
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-standard
           standard-income-ceilings:
             - status: available
-              value: 17697
+              value: 17557
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-standard
             - status: available
-              value: 23883
+              value: 23814
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-standard
             - status: available
-              value: 30101
+              value: 30071
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-standard
             - status: available
-              value: 36316
+              value: 36329
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-standard
             - status: available
-              value: 42533
+              value: 42557
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-standard
             - status: available
-              value: 48720
+              value: 48814
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-standard
           additional-exemption-allowance:
             status: available
-            value: 218
+            value: 219
             unit: USD/year
-            evidence: *a4
+            evidence: *heating-standard
           additional-exemption-income:
             status: available
-            value: 6216
+            value: 6248
             unit: USD/year
-            evidence: *a4
+            evidence: *heating-standard
           standard-income-rate:
             status: available
             value: 0.035
@@ -243,26 +263,40 @@ incomeTax:
             evidence: *a4
           alternative-income-ceilings:
             - status: available
-              value: 19081
+              value: 19201
               unit: USD/year
-              evidence: *a4
+              evidence: &heating-alternative-income
+                sources: [p4-mw-mi-guide, p607-mi-heating-law, p607-bls-all-items]
+                vintage: "2026"
+                basis: derived
+                estimated: true
+                derivation: Multiply each 2025 Table B ceiling by 329.656 divided by 319.205 (12-month all-items
+                  CPI-U averages ending August 2026 and August 2025, omitting unpublished October 2025).
+                  Cap growth at 10% and round to whole dollars.
             - status: available
-              value: 25676
+              value: 25837
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-alternative-income
             - status: available
-              value: 32277
+              value: 32479
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-alternative-income
             - status: available
-              value: 35128
+              value: 35348
               unit: USD/year
-              evidence: *a4
+              evidence: *heating-alternative-income
           alternative-heating-cost-cap:
             status: available
-            value: 3864
+            value: 4005
             unit: USD/year
-            evidence: *a4
+            evidence:
+              sources: [p4-mw-mi-guide, p607-mi-heating-law, p607-bls-household-energy]
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Multiply the $3,765 2025 cap by 290.175 divided by 272.774 (12-month household-energy
+                CPI-U averages ending August 2026 and August 2025, omitting unpublished October 2025).
+                Cap growth at 10% and round to whole dollars.
           alternative-income-rate:
             status: available
             value: 0.11
@@ -273,9 +307,10 @@ incomeTax:
             value: 0.7
             unit: fraction
             evidence: *a4
-          eligibility: Resources and exemption count include statutory disabled/veteran additions; choose greater
-            eligible formula; alternative unavailable for heat-included rent or partial-year claims. Normally
-            heating-provider payment/energy draft rather than ordinary tax refund.
+          eligibility: Use the larger eligible credit. The alternative calculation uses billed costs for the
+            12 months through October and is unavailable for heat-included rent or partial-year claims.
+            Apply the funding proration to either calculation. The credit is generally paid to the heating
+            provider or issued as an energy draft.
       - id: mi-farmland-preservation-deferred
         program: deferred-credit-parameters
         stage: state-credit
@@ -305,6 +340,9 @@ incomeTax:
             evidence: *a5
           eligibility: Eligible certified farmland property tax in excess of household-income percentage;
             agreement-specific eligible acreage and assessments required.
+          combined-credit-cap: MI-1040CR-5 lines 7 and 15–20. The combined homestead and farmland credits cannot
+            exceed all eligible property tax on the return, including eligible tax outside the agreement. Limit the
+            farmland credit to the eligible property tax remaining after the homestead credit.
   federalSubtraction:
     status: available
     programs:
@@ -467,14 +505,17 @@ localIncome:
       estimated: true
       sources:
         - p4-mw-county-2025
-        - p4-mw-mi-city-battle-creek
         - p4-mw-mi-city-comparison
         - p4-mw-mi-city-saginaw
         - p4-mw-place-2025
-      vintage: 2025; current
+        - p607-mi-battle-creek-whole-dollars
+        - p607-mi-benton-harbor-return
+        - p607-mi-detroit-return
+        - p607-mi-springfield-return
+      vintage: 2022; 2025; current
     status: available
     unit: percent
-    value: 0.2464094669396556
+    value: 0.24644940799084983
   benchmark:
     dependents: 0
     filingStatus: single
@@ -494,7 +535,7 @@ localIncome:
     evidence: *a10
     status: available
     unit: percent
-    value: 0.2464094669396556
+    value: 0.24644940799084983
   countyEffectivePercentOfGross:
     evidence: *a10
     status: available
@@ -676,7 +717,7 @@ localIncome:
           evidence: *a10
           status: available
           unit: USD/year
-          value: 742.5
+          value: 743
         countyAnnualTaxAtBenchmark:
           evidence: *a10
           status: available
@@ -687,18 +728,18 @@ localIncome:
           - annualTaxAtBenchmark:
               evidence: &a11
                 basis: derived
-                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750.
-                  Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
-                  Base 74250; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
-                  nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                  worksheet for other timing or statutory rounding.
+                derivation: >-
+                  Benton Harbor Form CF-1040: single full-year resident works in the same city. Subtract the 750
+                  dollar personal exemption from 75000 wages and apply 1.0 percent to 74250, giving 742.50.
+                  Carry the published whole-dollar method forward and report 743.
                 estimated: true
                 sources:
                   - p4-mw-mi-city-comparison
-                vintage: current
+                  - p607-mi-benton-harbor-return
+                vintage: 2025; current
               status: available
               unit: USD/year
-              value: 742.5
+              value: 743
             component: city
             effective:
               from: 2026-01-01
@@ -706,19 +747,19 @@ localIncome:
             effectivePercentOfGross:
               evidence: &a15
                 basis: derived
-                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750.
-                  Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
-                  Base 74250; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
-                  nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                  worksheet for other timing or statutory rounding. Period liability 742.5 / gross 75000 ×
-                  100.
+                derivation: >-
+                  Benton Harbor Form CF-1040: single full-year resident works in the same city. Subtract the 750
+                  dollar personal exemption from 75000 wages and apply 1.0 percent to 74250, giving 742.50.
+                  Carry the published whole-dollar method forward and report 743. Period liability 743 / gross
+                  75000 × 100.
                 estimated: true
                 sources:
                   - p4-mw-mi-city-comparison
-                vintage: current
+                  - p607-mi-benton-harbor-return
+                vintage: 2025; current
               status: available
               unit: percent
-              value: 0.9900000000000001
+              value: 0.9906666666666666
             evidence: *a11
             id: mi-benton-harbor
             onlyAboveBenchmark: false
@@ -767,11 +808,14 @@ localIncome:
             estimated: true
             sources:
               - p4-mw-county-2025
-              - p4-mw-mi-city-battle-creek
               - p4-mw-mi-city-comparison
               - p4-mw-mi-city-saginaw
               - p4-mw-place-2025
-            vintage: 2025; current
+              - p607-mi-battle-creek-whole-dollars
+              - p607-mi-benton-harbor-return
+              - p607-mi-detroit-return
+              - p607-mi-springfield-return
+            vintage: 2022; 2025; current
           status: available
           unit: USD/year
           value: 0
@@ -845,7 +889,7 @@ localIncome:
           evidence: *a12
           status: available
           unit: USD/year
-          value: 742.5
+          value: 743
         countyAnnualTaxAtBenchmark:
           evidence: *a12
           status: available
@@ -856,19 +900,18 @@ localIncome:
           - annualTaxAtBenchmark:
               evidence: &a14
                 basis: derived
-                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750.
-                  Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
-                  Base 74250; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
-                  nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                  worksheet for other timing or statutory rounding.
+                derivation: >-
+                  Battle Creek Form BC-1040: single full-year resident works in the same city. Subtract the 750
+                  dollar personal exemption from 75000 wages and apply 1.0 percent to 74250, giving 742.50.
+                  Carry the published whole-dollar method forward and report 743.
                 estimated: true
                 sources:
-                  - p4-mw-mi-city-battle-creek
                   - p4-mw-mi-city-comparison
-                vintage: 2025; current
+                  - p607-mi-battle-creek-whole-dollars
+                vintage: 2022; current
               status: available
               unit: USD/year
-              value: 742.5
+              value: 743
             component: city
             effective:
               from: 2026-01-01
@@ -876,20 +919,19 @@ localIncome:
             effectivePercentOfGross:
               evidence:
                 basis: derived
-                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750.
-                  Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
-                  Base 74250; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
-                  nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                  worksheet for other timing or statutory rounding. Period liability 742.5 / gross 75000 ×
-                  100.
+                derivation: >-
+                  Battle Creek Form BC-1040: single full-year resident works in the same city. Subtract the 750
+                  dollar personal exemption from 75000 wages and apply 1.0 percent to 74250, giving 742.50.
+                  Carry the published whole-dollar method forward and report 743. Period liability 743 / gross
+                  75000 × 100.
                 estimated: true
                 sources:
-                  - p4-mw-mi-city-battle-creek
                   - p4-mw-mi-city-comparison
-                vintage: 2025; current
+                  - p607-mi-battle-creek-whole-dollars
+                vintage: 2022; current
               status: available
               unit: percent
-              value: 0.9900000000000001
+              value: 0.9906666666666666
             evidence: *a14
             id: mi-battle-creek
             onlyAboveBenchmark: false
@@ -907,7 +949,7 @@ localIncome:
           evidence: *a12
           status: available
           unit: USD/year
-          value: 742.5
+          value: 743
         countyAnnualTaxAtBenchmark:
           evidence: *a12
           status: available
@@ -916,20 +958,48 @@ localIncome:
         id: mi-025-75700
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a11
+              evidence:
+                basis: derived
+                derivation: "Springfield Form SF-1040: single full-year resident works in the same city.
+                  Subtract the 750 dollar personal exemption from 75000 wages and apply 1.0 percent to 74250,
+                  giving 742.50. Carry the published whole-dollar method forward and report 743."
+                estimated: true
+                sources:
+                  - p4-mw-mi-city-comparison
+                  - p607-mi-springfield-return
+                vintage: 2022; current
               status: available
               unit: USD/year
-              value: 742.5
+              value: 743
             component: city
             effective:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a15
+              evidence:
+                basis: derived
+                derivation: "Springfield Form SF-1040: single full-year resident works in the same city.
+                  Subtract the 750 dollar personal exemption from 75000 wages and apply 1.0 percent to 74250,
+                  giving 742.50. Carry the published whole-dollar method forward and report 743. Period
+                  liability 743 / gross 75000 × 100."
+                estimated: true
+                sources:
+                  - p4-mw-mi-city-comparison
+                  - p607-mi-springfield-return
+                vintage: 2022; current
               status: available
               unit: percent
-              value: 0.9900000000000001
-            evidence: *a11
+              value: 0.9906666666666666
+            evidence:
+              basis: derived
+              derivation: "Springfield Form SF-1040: single full-year resident works in the same city. Subtract
+                the 750 dollar personal exemption from 75000 wages and apply 1.0 percent to 74250, giving
+                742.50. Carry the published whole-dollar method forward and report 743."
+              estimated: true
+              sources:
+                - p4-mw-mi-city-comparison
+                - p607-mi-springfield-return
+              vintage: 2022; current
             id: mi-springfield
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1207,11 +1277,14 @@ localIncome:
             estimated: true
             sources:
               - p4-mw-county-2025
-              - p4-mw-mi-city-battle-creek
               - p4-mw-mi-city-comparison
               - p4-mw-mi-city-saginaw
               - p4-mw-place-2025
-            vintage: 2025; current
+              - p607-mi-battle-creek-whole-dollars
+              - p607-mi-benton-harbor-return
+              - p607-mi-detroit-return
+              - p607-mi-springfield-return
+            vintage: 2022; 2025; current
           status: available
           unit: count
           value: 1969
@@ -1493,11 +1566,14 @@ localIncome:
             estimated: true
             sources:
               - p4-mw-county-2025
-              - p4-mw-mi-city-battle-creek
               - p4-mw-mi-city-comparison
               - p4-mw-mi-city-saginaw
               - p4-mw-place-2025
-            vintage: 2025; current
+              - p607-mi-battle-creek-whole-dollars
+              - p607-mi-benton-harbor-return
+              - p607-mi-detroit-return
+              - p607-mi-springfield-return
+            vintage: 2022; 2025; current
           status: available
           unit: USD/year
           value: 0
@@ -1886,11 +1962,14 @@ localIncome:
             estimated: true
             sources:
               - p4-mw-county-2025
-              - p4-mw-mi-city-battle-creek
               - p4-mw-mi-city-comparison
               - p4-mw-mi-city-saginaw
               - p4-mw-place-2025
-            vintage: 2025; current
+              - p607-mi-battle-creek-whole-dollars
+              - p607-mi-benton-harbor-return
+              - p607-mi-detroit-return
+              - p607-mi-springfield-return
+            vintage: 2022; 2025; current
           status: available
           unit: USD/year
           value: 0
@@ -2239,11 +2318,14 @@ localIncome:
             estimated: true
             sources:
               - p4-mw-county-2025
-              - p4-mw-mi-city-battle-creek
               - p4-mw-mi-city-comparison
               - p4-mw-mi-city-saginaw
               - p4-mw-place-2025
-            vintage: 2025; current
+              - p607-mi-battle-creek-whole-dollars
+              - p607-mi-benton-harbor-return
+              - p607-mi-detroit-return
+              - p607-mi-springfield-return
+            vintage: 2022; 2025; current
           status: available
           unit: count
           value: 6339
@@ -2503,11 +2585,14 @@ localIncome:
             estimated: true
             sources:
               - p4-mw-county-2025
-              - p4-mw-mi-city-battle-creek
               - p4-mw-mi-city-comparison
               - p4-mw-mi-city-saginaw
               - p4-mw-place-2025
-            vintage: 2025; current
+              - p607-mi-battle-creek-whole-dollars
+              - p607-mi-benton-harbor-return
+              - p607-mi-detroit-return
+              - p607-mi-springfield-return
+            vintage: 2022; 2025; current
           status: available
           unit: USD/year
           value: 744
@@ -2811,11 +2896,14 @@ localIncome:
             estimated: true
             sources:
               - p4-mw-county-2025
-              - p4-mw-mi-city-battle-creek
               - p4-mw-mi-city-comparison
               - p4-mw-mi-city-saginaw
               - p4-mw-place-2025
-            vintage: 2025; current
+              - p607-mi-battle-creek-whole-dollars
+              - p607-mi-benton-harbor-return
+              - p607-mi-detroit-return
+              - p607-mi-springfield-return
+            vintage: 2022; 2025; current
           status: available
           unit: USD/year
           value: 0
@@ -2847,7 +2935,7 @@ localIncome:
           evidence: *a27
           status: available
           unit: USD/year
-          value: 1113.75
+          value: 1114
         countyAnnualTaxAtBenchmark:
           evidence: *a27
           status: available
@@ -2858,12 +2946,10 @@ localIncome:
           - annualTaxAtBenchmark:
               evidence: &a28
                 basis: derived
-                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750.
-                  Final 2025 Saginaw return supersedes Grand Rapids comparison stale 1-percent/$1,000 row;
-                  carry 1.5 percent and $750 exemption to 2026. Base 74250; marginal brackets
-                  [{"from":0,"rateFraction":0.015}]; add annual fixed 0, subtract nonrefundable credit 0,
-                  floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other
-                  timing or statutory rounding.
+                derivation: >-
+                  Saginaw Form S-1040: single full-year resident works in the same city. Subtract the 750 dollar
+                  personal exemption from 75000 wages and apply 1.5 percent to 74250, giving 1113.75. Carry the
+                  published whole-dollar method forward and report 1114.
                 estimated: true
                 sources:
                   - p4-mw-mi-city-comparison
@@ -2871,7 +2957,7 @@ localIncome:
                 vintage: 2025; current
               status: available
               unit: USD/year
-              value: 1113.75
+              value: 1114
             component: city
             effective:
               from: 2026-01-01
@@ -2879,12 +2965,11 @@ localIncome:
             effectivePercentOfGross:
               evidence:
                 basis: derived
-                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750.
-                  Final 2025 Saginaw return supersedes Grand Rapids comparison stale 1-percent/$1,000 row;
-                  carry 1.5 percent and $750 exemption to 2026. Base 74250; marginal brackets
-                  [{"from":0,"rateFraction":0.015}]; add annual fixed 0, subtract nonrefundable credit 0,
-                  floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other
-                  timing or statutory rounding. Period liability 1113.75 / gross 75000 × 100.
+                derivation: >-
+                  Saginaw Form S-1040: single full-year resident works in the same city. Subtract the 750 dollar
+                  personal exemption from 75000 wages and apply 1.5 percent to 74250, giving 1113.75. Carry the
+                  published whole-dollar method forward and report 1114. Period liability 1114 / gross 75000 ×
+                  100.
                 estimated: true
                 sources:
                   - p4-mw-mi-city-comparison
@@ -2892,7 +2977,7 @@ localIncome:
                 vintage: 2025; current
               status: available
               unit: percent
-              value: 1.485
+              value: 1.4853333333333334
             evidence: *a28
             id: mi-saginaw
             onlyAboveBenchmark: false
@@ -3102,7 +3187,7 @@ localIncome:
           evidence: *a27
           status: available
           unit: USD/year
-          value: 1785.6
+          value: 1786
         countyAnnualTaxAtBenchmark:
           evidence: *a27
           status: available
@@ -3113,18 +3198,18 @@ localIncome:
           - annualTaxAtBenchmark:
               evidence: &a29
                 basis: derived
-                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600.
-                  Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
-                  Base 74400; marginal brackets [{"from":0,"rateFraction":0.024}]; add annual fixed 0,
-                  subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark
-                  wages. Use a worksheet for other timing or statutory rounding.
+                derivation: >-
+                  Detroit Form 5118: single full-year resident works in the same city. Subtract the 600 dollar
+                  personal exemption from 75000 wages and apply 2.4 percent to 74400, giving 1785.60. Carry the
+                  published whole-dollar method forward and report 1786.
                 estimated: true
                 sources:
                   - p4-mw-mi-city-comparison
-                vintage: current
+                  - p607-mi-detroit-return
+                vintage: 2025; current
               status: available
               unit: USD/year
-              value: 1785.6
+              value: 1786
             component: city
             effective:
               from: 2026-01-01
@@ -3132,19 +3217,19 @@ localIncome:
             effectivePercentOfGross:
               evidence:
                 basis: derived
-                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600.
-                  Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
-                  Base 74400; marginal brackets [{"from":0,"rateFraction":0.024}]; add annual fixed 0,
-                  subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark
-                  wages. Use a worksheet for other timing or statutory rounding. Period liability 1785.6 /
-                  gross 75000 × 100.
+                derivation: >-
+                  Detroit Form 5118: single full-year resident works in the same city. Subtract the 600 dollar
+                  personal exemption from 75000 wages and apply 2.4 percent to 74400, giving 1785.60. Carry the
+                  published whole-dollar method forward and report 1786. Period liability 1786 / gross 75000 ×
+                  100.
                 estimated: true
                 sources:
                   - p4-mw-mi-city-comparison
-                vintage: current
+                  - p607-mi-detroit-return
+                vintage: 2025; current
               status: available
               unit: percent
-              value: 2.3808
+              value: 2.381333333333333
             evidence: *a29
             id: mi-detroit
             onlyAboveBenchmark: false
@@ -3166,11 +3251,14 @@ localIncome:
             estimated: true
             sources:
               - p4-mw-county-2025
-              - p4-mw-mi-city-battle-creek
               - p4-mw-mi-city-comparison
               - p4-mw-mi-city-saginaw
               - p4-mw-place-2025
-            vintage: 2025; current
+              - p607-mi-battle-creek-whole-dollars
+              - p607-mi-benton-harbor-return
+              - p607-mi-detroit-return
+              - p607-mi-springfield-return
+            vintage: 2022; 2025; current
           status: available
           unit: count
           value: 649095

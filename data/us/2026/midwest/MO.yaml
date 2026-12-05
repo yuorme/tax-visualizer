@@ -78,10 +78,11 @@ incomeTax:
             liability), subtract net state/local income taxes while retaining deductible Kansas City/St Louis
             earnings taxes. Prorate removal of income taxes when federal SALT limitation applies, per MO-A
             worksheet; retain elected sales deduction.
-          filing-unit: Married filing combined uses spouse-specific Missouri AGI, not one joint taxable-income schedule.
-            Round each AGI share to nearest whole percent, reconcile shares to 100 percent. Allocate total
-            deductions by these shares, subtract from each spouse AGI, apply common schedule separately, sum
-            taxes. Allocate pre-tax premiums to the contract-designated worker before shares.
+          filing-unit: For a married combined return, allocate pre-tax premiums to the contract-designated worker
+            before calculating each spouse's share of Missouri AGI. Round shares to whole percentages totaling
+            100 percent. Subtract combined deductions from combined Missouri AGI on line 26, then allocate
+            the taxable subtotal to the spouses on line 27 using those shares. Calculate each spouse's tax
+            separately and sum the taxes.
   schedule:
     status: available
     programs:
@@ -233,7 +234,7 @@ incomeTax:
                   unit: USD/year
                   evidence: *a3
           calculation: Use published base tax plus marginal rate times excess, round annual form line to whole dollars.
-            Apply separately to each spouse after proportional deduction allocation.
+            Apply separately after allocating the combined taxable subtotal by each spouse's AGI share.
   credits:
     status: available
     programs:
@@ -342,47 +343,21 @@ incomeTax:
           - married-filing-jointly
           - married-filing-separately
         evidence: &a6
-          sources:
-            - p4-mw-r1-mo-disabled-access
+          sources: [p607-mo-accessibility-law, p4-mw-r1-mo-disabled-access]
           vintage: "2026"
           basis: published
           estimated: false
         params:
           not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
-          full-rate:
+          launch-treatment: Redemption only. The 2026 estimate lacks previously authorized credit certificates.
+          maximum-new-credit:
             status: available
-            value: 1
-            unit: fraction
-            evidence: *a6
-          middle-rate:
-            status: available
-            value: 0.5
-            unit: fraction
-            evidence: *a6
-          first-agi-ceiling:
-            status: available
-            value: 30000
-            unit: USD/year
-            evidence: *a6
-          second-agi-ceiling:
-            status: available
-            value: 60000
-            unit: USD/year
-            evidence: *a6
-          maximum:
-            status: available
-            value: 2500
-            unit: USD/year
-            evidence: *a6
-          program-limit:
-            status: available
-            value: 100000
+            value: 0
             unit: USD/year
             evidence: *a6
           refundable: true
-          eligibility: Certified principal-home modifications needed for disabled resident, subject to statewide
-            authorization.
+          eligibility: New authorizations expired December 31, 2025 under RSMo 135.562(9).
+            The sunset preserves redemption of credits authorized on or before expiration.
       - id: mo-public-safety-survivor-deferred
         program: deferred-credit-parameters
         stage: state-credit
@@ -430,19 +405,20 @@ incomeTax:
         evidence: &a8
           sources:
             - p4-mw-r1-mo-adoption
-            - p4-mw-mi-cpi
+            - p607-mo-adoption-rule
+            - p607-bls-all-items
           vintage: 2025; 2026
           basis: derived
           estimated: true
-          derivation: 2026 refundable adoption maximum not located; index published 2025 $10,616 cap by official BLS
-            annual CPI-U 321.943/313.689, nearest dollar = $10,895. Replace with DOR certified 2026 limit;
-            total program allocation and adoption expenses remain required.
+          derivation: Use the preceding July under 12 CSR 10-2.740. Multiply the published 2025 cap of $10,616
+            by July 2025 CPI-U (323.048) divided by July 2024 CPI-U (314.540), and round to the nearest dollar
+            pending the 2026 DOR limit.
         params:
           not-yet-modelled: true
           launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
           maximum-per-child:
             status: available
-            value: 10895
+            value: 10903
             unit: USD/year
             evidence: *a8
           refundable: true
@@ -655,11 +631,12 @@ incomeTax:
             value: 10000
             unit: USD/year
             evidence: *a2
-          federal-liability: Federal income tax after nonrefundable credits, less refundable EITC and ACTC, floored at
-            zero; excludes FICA. Supported wages have no other federal recapture taxes.
-          calculation: Use total combined Missouri AGI for percentage, same bands for all statuses. Multiply eligible
-            federal tax by percentage then cap; allocate with other deductions by spouse AGI share on combined
-            returns.
+          federal-liability: For federal Form 1040, start with line 22 and subtract line 27a (EITC), line 29
+            (refundable American Opportunity Credit), Schedule 2 Part I line 3, and Schedule 3 Part II line 9.
+            Add eligible other federal taxes per MO-1040 line 10 and floor at zero. Exclude FICA.
+          calculation: Use total Missouri AGI to select the percentage for all filing statuses. Multiply eligible
+            federal tax by that percentage and apply the cap. Subtract it with the other deductions before
+            allocating the combined taxable subtotal to the spouses.
 employeePayroll:
   status: available
   programs:

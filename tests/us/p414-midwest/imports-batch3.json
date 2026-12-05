@@ -5,18 +5,20 @@
     {
       "path": "data/us/2026/midwest/MI.yaml",
       "sha256": "20e8192088738e1dd91a65a9586c87ceaa5b5fb8e87166b0e1ddf6bba6440c02",
-      "productionSha256": "040c854163a813d9ce9c7191ad51c862c13f455861fdbed8c86c96558fa28e8b",
-      "change": "Production review: round MI-1040 line 17 before federal SALT using the resident whole-dollar rule."
+      "productionSha256": "8ad02748d7cbc92f2906f81707b03efa1498a2ed024fd834386d24953c16441b",
+      "change": "Production review: Keep MI-1040 whole-dollar tax before federal SALT, derive the rounded city proxy, and record the special exemption, heating limits and farmland cap."
     },
     {
       "path": "data/us/2026/midwest/MO.yaml",
-      "sha256": "14fd2784043f673769b663c3a659ed9a2a39a36ec81f0d64c8985ed1e6ad9f34"
+      "sha256": "14fd2784043f673769b663c3a659ed9a2a39a36ec81f0d64c8985ed1e6ad9f34",
+      "productionSha256": "a435423fc560377eb464746a3af0627dde5a3cebf56c2aef424f92e86e61d2a6",
+      "change": "Production review: Record the accessibility sunset, July-to-July adoption cap and MO-1040 spouse allocation and federal subtraction instructions."
     },
     {
       "path": "data/us/2026/midwest/NE.yaml",
       "sha256": "fb016ffd203c9083aaa2f5f20d02011ce3d2400ca4c81aa7176c0260433b5c22",
-      "productionSha256": "676319523f61d219a791985cdb9668c1603525916fed71b347973313059a9326",
-      "change": "Production review: use whole-dollar Form 1040N line 15 with the electronic-filing calculation schedule."
+      "productionSha256": "03a953d962d17deccb86eba9bf06d2c2a1b53c1197e413e922351df20ad50729",
+      "change": "Production review: Keep whole-dollar electronic Form 1040N line 15 and use the published 2026 School Readiness staff amounts."
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",
@@ -316,7 +318,9 @@
     },
     {
       "path": "tests/us/p4-mw/inputs/MI-local-income.json",
-      "sha256": "5700aaee005e143208a838d4b6e2dad84d0b8aef6f43ddb6a69c0d493be4ab0a"
+      "sha256": "5700aaee005e143208a838d4b6e2dad84d0b8aef6f43ddb6a69c0d493be4ab0a",
+      "productionSha256": "13196fb41f2539110ebf7017925ddd401cd21e57194ff0fcc776d577428a468a",
+      "change": "Production review: Use the published whole-dollar return method in the five fractional city benchmark worksheets."
     },
     {
       "path": "tests/us/p4-mw/inputs/MO-driving.json",

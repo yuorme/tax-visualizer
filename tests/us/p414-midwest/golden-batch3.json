@@ -5,12 +5,12 @@
         "federal": "itemized-income-tax",
         "state": "no-deduction"
       },
-      "payment": 4247.873561609053,
-      "federalTaxable": 73207.65416277497,
+      "payment": 4247.913902070758,
+      "federalTaxable": 73207.61382231326,
       "stateTaxable": [94100],
       "federalSubtraction": [0],
-      "score": 15069.873561609053,
-      "netYearlyTax": 28708.548382772977,
+      "score": 15069.913902070759,
+      "netYearlyTax": 28708.588723234683,
       "lines": {
         "federal-income": 10822,
         "state-income": 3999,
@@ -22,7 +22,7 @@
         "sales": 1200.0,
         "property": 4544.472275615976,
         "county-income": 0,
-        "city-income": 248.87356160905216,
+        "city-income": 248.91390207075833,
         "mi-other-worker-payroll": 0
       }
     },
@@ -31,12 +31,12 @@
         "federal": "standard",
         "state": "no-deduction"
       },
-      "payment": 3541.2658456172417,
+      "payment": 3541.307384310484,
       "federalTaxable": 62800,
       "stateTaxable": [77300],
       "federalSubtraction": [0],
-      "score": 8384.265845617241,
-      "netYearlyTax": 16754.265845617243,
+      "score": 8384.307384310483,
+      "netYearlyTax": 16754.307384310483,
       "lines": {
         "federal-income": 4843,
         "state-income": 3285,
@@ -48,7 +48,7 @@
         "sales": 720.0,
         "property": 0,
         "county-income": 0,
-        "city-income": 256.26584561724184,
+        "city-income": 256.3073843104838,
         "mi-other-worker-payroll": 0
       }
     }

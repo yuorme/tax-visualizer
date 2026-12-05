@@ -761,6 +761,7 @@ p600-r2-nd-school-contribution:
   url: https://www.tax.nd.gov/nonprofit-private-school-contribution-credit
   vintage: "2026"
   retrievedOn: 2026-12-05
+  publicationStatus: final
 p4-mw-mi-withholding:
   label: Michigan Treasury 2026 income withholding parameters
   publisher: Michigan Department of Treasury
@@ -1180,4 +1181,95 @@ p414-mi-federal-salt:
   url: https://www.irs.gov/instructions/i1040sca
   vintage: "2025"
   retrievedOn: 2026-12-04
+  publicationStatus: final
+p607-mi-battle-creek-whole-dollars:
+  label: Battle Creek BC-1040 whole-dollar instructions
+  publisher: City of Battle Creek Income Tax Department
+  url: https://www.battlecreekmi.gov/DocumentCenter/View/11268/20221-Battle-Creek-1040-Booklet-Fillable-PDF
+  vintage: "2022"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mi-benton-harbor-return:
+  label: 2025 Benton Harbor CF-1040 resident return
+  publisher: City of Benton Harbor Income Tax Department
+  url: https://www.bhcity.us/files/documents/2025CF-1040Resident1747104449011426AM.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mi-detroit-return:
+  label: 2025 Detroit resident return and whole-dollar instructions
+  publisher: Michigan Department of Treasury
+  url: https://www.michigan.gov/-/media/Project/Websites/taxes/Forms/City-IIT/TY2025/5313_City-Book.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mi-springfield-return:
+  label: Springfield SF-1040 resident return and whole-dollar instruction
+  publisher: City of Springfield Income Tax Department
+  url: https://cms8.revize.com/revize/springfieldmi/2022%20Tax%20Booklet%20Fillable.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mi-heating-law:
+  label: MCL 206.527a home heating credit
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/documents/mcl/pdf/mcl-206-527a.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mi-special-exemption:
+  label: MCL 206.30 Michigan special personal exemptions
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/documents/mcl/pdf/mcl-206-30.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-hhs-poverty:
+  label: 2026 HHS poverty guidelines
+  publisher: U.S. Department of Health and Human Services
+  url: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mo-accessibility-law:
+  label: RSMo 135.562 residential dwelling accessibility tax credit
+  publisher: Missouri Revisor of Statutes
+  url: https://www.revisor.mo.gov/main/OneSection.aspx?section=135.562
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-mo-adoption-rule:
+  label: 12 CSR 10-2.740 adoption tax credit
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/resources/official-final-rules/documents/12_CSR_10-2_740_Adoption_Tax_Credit.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-ne-readiness:
+  label: 2026 Nebraska School Readiness Tax Credit classification table
+  publisher: Nebraska Department of Education
+  url: https://stepuptoquality.ne.gov/tax-credits/
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-bls-household-energy:
+  label: Household energy CPI-U (U.S. city average, not seasonally adjusted)
+  publisher: U.S. Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SAH21?startyear=2024&endyear=2026
+  vintage: "2024–2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-bls-all-items:
+  label: All-items CPI-U (U.S. city average, not seasonally adjusted)
+  publisher: U.S. Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2024&endyear=2026
+  vintage: "2024–2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p607-bls-all-items-base:
+  label: All-items CPI-U, Michigan 1998–99 fiscal-year base
+  publisher: U.S. Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1998&endyear=1999
+  vintage: "1998–1999"
+  retrievedOn: 2026-12-05
   publicationStatus: final
