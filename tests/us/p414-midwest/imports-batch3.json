@@ -5,20 +5,20 @@
     {
       "path": "data/us/2026/midwest/MI.yaml",
       "sha256": "20e8192088738e1dd91a65a9586c87ceaa5b5fb8e87166b0e1ddf6bba6440c02",
-      "productionSha256": "8ad02748d7cbc92f2906f81707b03efa1498a2ed024fd834386d24953c16441b",
-      "change": "Production review: Keep MI-1040 whole-dollar tax before federal SALT, derive the rounded city proxy, and record the special exemption, heating limits and farmland cap."
+      "productionSha256": "9a44f80a2730df77c5f22c66d82a8aa5747a0fcf621a86dd192ffec9f4815dcd",
+      "change": "Production review: Keep MI-1040 whole-dollar tax before federal SALT, derive the rounded city proxy, and record the special exemption, heating limits and farmland cap. Activate farmland and heating worksheets and qualify the disability exemption."
     },
     {
       "path": "data/us/2026/midwest/MO.yaml",
       "sha256": "14fd2784043f673769b663c3a659ed9a2a39a36ec81f0d64c8985ed1e6ad9f34",
-      "productionSha256": "a435423fc560377eb464746a3af0627dde5a3cebf56c2aef424f92e86e61d2a6",
-      "change": "Production review: Record the accessibility sunset, July-to-July adoption cap and MO-1040 spouse allocation and federal subtraction instructions."
+      "productionSha256": "57b210d78ea80434582ca4b58fb2bd1ef306a55dcac549eb6fa6ca17f81aff17",
+      "change": "Production review: Record the accessibility sunset, July-to-July adoption cap and MO-1040 spouse allocation and federal subtraction instructions. Select combined-return WFTC settlement and identify line 29."
     },
     {
       "path": "data/us/2026/midwest/NE.yaml",
       "sha256": "fb016ffd203c9083aaa2f5f20d02011ce3d2400ca4c81aa7176c0260433b5c22",
-      "productionSha256": "03a953d962d17deccb86eba9bf06d2c2a1b53c1197e413e922351df20ad50729",
-      "change": "Production review: Keep whole-dollar electronic Form 1040N line 15 and use the published 2026 School Readiness staff amounts."
+      "productionSha256": "02865445e6ca2006c2239ab83a82d070136589ba23ad6018fa26224eb1b124e1",
+      "change": "Production review: Keep whole-dollar electronic Form 1040N line 15 and use the published 2026 School Readiness staff amounts. Activate the approved staff classification credit."
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",
