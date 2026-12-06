@@ -12,3 +12,5 @@ ar-additional-credit:
       estimated: true
       derivation: Carry the 2025 AR1000F worksheet's joint doubling into 2026 with the collector's carried $60
         credit table; no 2026 annual instructions were published at collection.
+ar-unused-dependent-care:
+  coverage-trigger: qualifying-care-expenses

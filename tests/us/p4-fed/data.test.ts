@@ -172,7 +172,7 @@ test("P4-fed retained care-credit parameters match statutory and Form 2441 stepp
 test("P4-fed retained care eligibility uses under-13 children and monthly deemed-income minima for both programs", () => {
   // 26 USC 21(b)(1)(A), (d)(2); 129(b)(2), (e)(1) imports the same rules for the exclusion.
   for (const program of ["federal-child-dependent-care-credit", "federal-dependent-care-fsa"]) {
-    assert.equal(parameter(program, "modelled"), false);
+    assert.equal(parameter(program, "modelled"), program === "federal-child-dependent-care-credit");
     assert.equal(value(program, "qualifying-child-age-exclusive"), 13);
     assert.equal(value(program, "deemed-earned-income-monthly-minimum", "one-person"), 250);
     assert.equal(value(program, "deemed-earned-income-monthly-minimum", "two-or-more-persons"), 500);

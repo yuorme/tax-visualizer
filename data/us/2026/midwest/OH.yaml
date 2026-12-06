@@ -295,8 +295,8 @@ incomeTax:
             evidence: *a5
           refundable: false
           ordering: After exemption and joint filing credits; capped at remaining state liability.
-      - id: oh-dependent-care-deferred
-        program: deferred-credit-parameters
+      - id: oh-dependent-care
+        program: oh-dependent-care-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -316,8 +316,6 @@ incomeTax:
           derivation: Published 2026 vendor final-draft parameters; not enacted projections. Replace if final forms
             change.
         params:
-          not-yet-modelled: true
-          launch-treatment: 'Requires the shared Form 2441 result (#661).'
           full-rate-income-through-exclusive:
             status: available
             value: 20000

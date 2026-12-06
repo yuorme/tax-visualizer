@@ -76,17 +76,17 @@ export const pennsylvaniaCredits: CreditRegistry = {
     order: 100,
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
-      const care = input.filingUnit.paScheduleDC;
       const federal = federalLines(input);
-      if (!care?.receivedFederalCredit || Math.round(federal.taxBeforeCredits) === 0) return { amount: 0 };
-      const expenses = decimalSum(...care.qualifyingExpenses);
-      const persons = care.qualifyingExpenses.length === 1 ? "one" : "two-plus";
+      const lines = federal.additionalLines;
+      // Earlier saves may explicitly decline the PA claim. All claimants must receive federal line 11.
+      if (!lines.dependentCareCredit || input.filingUnit.paScheduleDC?.receivedFederalCredit === false)
+        return { amount: 0 };
+      const persons = lines.careQualifyingPersons === 1 ? "one" : "two-plus";
       const cap = number(params, `expense-cap-${persons}`, "USD/year");
-      const earnings = care.earnedIncomeLimit ?? Math.min(...input.workers.map(w => Math.round(w.federalIncomeWages)));
       const basis = Math.min(
-        Math.round(expenses),
-        earnings,
-        Math.max(0, cap - (care.excludedDependentCareBenefits ?? 0)),
+        Math.round(lines.careNetExpenses),
+        lines.careEarnedIncomeLimit,
+        Math.max(0, cap - lines.careExcludedBenefits),
       );
       const excess = Math.max(
         0,

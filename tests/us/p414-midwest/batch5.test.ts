@@ -372,7 +372,7 @@ test("Ohio verifies both 2026 district rates used in the shared Schedule A test"
 });
 
 test("Ohio's $100 dependent-care worksheet entitlement applies $0 when there is no liability", () => {
-  const { params } = program(ohio.incomeTax.credits, "oh-dependent-care-deferred");
+  const { params } = program(ohio.incomeTax.credits, "oh-dependent-care");
   const magi = 25000;
   const state = result({ wages: [magi], dependents: [child(4)] }).income.stateTaxes[0];
   assert.ok(magi >= pilotAmount(params["full-rate-income-through-exclusive"]));

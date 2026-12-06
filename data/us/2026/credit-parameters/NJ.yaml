@@ -28,3 +28,5 @@ nj-senior-property-programs:
     value: 12
     unit: months
     evidence: *application
+nj-child-dependent-care:
+  coverage-trigger: qualifying-care-expenses
