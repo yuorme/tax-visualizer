@@ -82,8 +82,10 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     );
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
     const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
-    // Form 6251 line 2b removes the taxable property-tax recovery included in regular AGI, leaving wages and pension income.
-    const amti = wagesAndPensions - deduction.amtDeduction;
+    // Form 6251 line 2b removes taxable property-tax recoveries from regular AGI.
+    const amti =
+      decimalSum(agi, -(candidate.taxablePropertyTaxRecovery ?? 0), -proxy.propertyTaxRecovery) -
+      deduction.amtDeduction;
     const amtExemption = Math.max(
       0,
       byStatus(amt, "exemption", filingUnit.filingStatus) -

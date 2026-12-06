@@ -33,6 +33,10 @@ function packetFile(code: Code, kind: string) {
 }
 
 type ImportRecord = { path: string; sha256: string; productionSha256?: string; change?: string };
+const returnRuleReviews: Record<string, string> = {
+  "data/us/2026/south-atlantic/MD.yaml": "#606 review, #612 return rules and #645 poverty boundary",
+  "data/us/2026/south-atlantic/VA.yaml": "#606 review and #612 return rules",
+};
 const fileDigest = (file: string) =>
   createHash("sha256")
     .update(fs.readFileSync(path.join(root, file)))
@@ -47,11 +51,7 @@ function assertImportHashes(files: ImportRecord[], digest = fileDigest) {
       continue;
     }
     assert.equal(file.productionSha256, actual, `Production hash for ${file.path}`);
-    assert.equal(
-      file.change,
-      /\/(MD|VA)\.yaml$/.test(file.path) ? "#606 review and #612 return rules" : "#606 review",
-      `Review marker for ${file.path}`,
-    );
+    assert.equal(file.change, returnRuleReviews[file.path] ?? "#606 review", `Review marker for ${file.path}`);
     changed.push(file.path);
   }
   assert.deepEqual(

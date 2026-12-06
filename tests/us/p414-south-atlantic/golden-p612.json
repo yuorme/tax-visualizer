@@ -10,6 +10,11 @@
     { "locality": "anne-arundel", "wages": 105000, "taxable": 100000, "county": 2820, "city": 0 }
   ],
   "alleganyAfterStateEitc": { "wages": 42100, "taxable": 16050, "stateSchedule": 711, "county": 30 },
+  "alleganyPovertyBoundary": [
+    { "wages": 27319, "taxable": 10869, "stateSchedule": 464, "povertyCredit": 464, "stateTax": 0, "county": 0 },
+    { "wages": 27320, "taxable": 10870, "stateSchedule": 464, "povertyCredit": 464, "stateTax": 0, "county": 0 },
+    { "wages": 27321, "taxable": 10871, "stateSchedule": 464, "povertyCredit": 0, "stateTax": 464, "county": 348 }
+  ],
   "montgomeryRefund": { "wages": 15000, "stateEitc": 1992, "stateTax": -3492, "supplement": 1116 },
   "marylandJointAndHead": [
     { "locality": "frederick", "wages": 63251, "taxable": 50001, "county": 1375 },

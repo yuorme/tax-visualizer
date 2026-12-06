@@ -480,9 +480,9 @@
       "tax": 1000,
       "federalEitc": 0,
       "expected": {
-        "md-poverty-credit": 0
+        "md-poverty-credit": 798
       },
-      "net": 1000
+      "net": 202
     },
     {
       "id": "md-child-15000",

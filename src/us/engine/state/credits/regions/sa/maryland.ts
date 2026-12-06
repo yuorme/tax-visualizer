@@ -107,7 +107,7 @@ export const povertyCredit: CreditDefinition = {
     );
     return {
       amount:
-        earned < threshold && income < threshold
+        earned <= threshold && income <= threshold
           ? Math.min(remaining, Math.round(earned * percentage(params, "earned-income-percent")))
           : 0,
     };

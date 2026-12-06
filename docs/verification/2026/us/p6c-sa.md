@@ -128,10 +128,11 @@ Wage-base construction still uses the production federal function.
 - **MD EITC/poverty:** [§10-704](https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-704.pdf) and
   [Form 502 instructions, worksheets 18A/18A.1/18B/21A](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf).
   `md-married-*`, `md-between-matches`, `md-unmarried-*`, `md-young-*`, `md-itin-*` and `md-poverty-*` distinguish
-  the offset/refund rates, age/ITIN exceptions and strict poverty boundary. Federal 1000 and tax 100 give offset
+  the offset/refund rates, age/ITIN exceptions and inclusive poverty boundary. Federal 1000 and tax 100 give offset
   100 and refund `450-100=350`; tax 475 gives offset 475 and no refund. Federal 664 for a childless individual
   gives a 564 refund after tax 100. At wages 10000 and joint tax 750, offset 500 precedes capped poverty credit 250.
-  Income 15959 gives `round(.05×15959)=798`; at 15960 the strict poverty test fails. State additions are tested.
+  Income 15959 gives `round(.05×15959)=798`. At 15960, §10-709 also gives a 798 credit on the 1000 assumed tax,
+  leaving 202. State additions are tested. [2026 Maryland boundary verification](p612-md-va-gaps.md#maryland)
   Hypothetical federal plateaus 664/4427 use
   [IRS 2026 inflation adjustments](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf), not captured engine outputs.
 - **MD child:** [§10-751](https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-751.pdf).

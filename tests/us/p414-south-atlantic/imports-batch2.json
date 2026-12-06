@@ -6,8 +6,8 @@
     {
       "path": "data/us/2026/south-atlantic/MD.yaml",
       "sha256": "4029aa4f8af0c1c96cfa8be8ee964a076fa33d69e3a0e90c82e2d37a912e909f",
-      "productionSha256": "2c033cb8fcc29dd98f67f0c3e54f53531f116db38b83d50c8da202868377808f",
-      "change": "#606 review and #612 return rules"
+      "productionSha256": "8d03c042f32802159d3cd30be49e7ef59ded41d81f2e6f7683584ba6b6a22edb",
+      "change": "#606 review, #612 return rules and #645 poverty boundary"
     },
     {
       "path": "data/us/2026/south-atlantic/SC.yaml",

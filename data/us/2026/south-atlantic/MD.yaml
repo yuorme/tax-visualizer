@@ -96617,14 +96617,19 @@ incomeTax:
         program: md-poverty-credit-v1
         stage: state-credit
         effective: *a3
-        evidence: *a2
+        evidence: &md-poverty-law
+          sources:
+            - p612-md-poverty-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
         filingStatuses: *a4008
         params:
           earned-income-percent:
             status: available
             value: 5
             unit: percent
-            evidence: *a2
+            evidence: *md-poverty-law
           poverty-first-person:
             status: available
             value: 15960
@@ -96645,9 +96650,9 @@ incomeTax:
               vintage: "2026"
               basis: published
               estimated: false
-          rule: If both federal AGI and earned income are below family poverty threshold, credit=min(5% earned income,
-            state tax remaining after nonrefundable EITC). 2026 poverty table derived from HHS, not the
-            obsolete 2025 form table.
+          rule: If both modified federal AGI and earned income are at or below the family poverty threshold under
+            §10-709, the credit is the lesser of 5% of earned income and state tax remaining after nonrefundable EITC.
+            The 2026 threshold uses the HHS poverty guidelines.
       - id: md-child-credit
         program: md-child-credit-v1
         stage: state-credit

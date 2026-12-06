@@ -510,21 +510,23 @@ deduction and $800 age exemption. With the $8,750 standard deduction and $930 pe
 amount is $27,520 and tax is **$1,325**. The age-only input cannot distinguish that birthday from later birthdays
 in 1962. [Form 760 instructions, Exemptions and line 4][va-resident]
 
-**Virginia spouse allocation.** The two separate-return candidates surface coverage gaps that also suppress
-the joint results.
+**Virginia spouse allocation (historical Batch 2 results).** The two separate-return candidates surfaced coverage
+gaps that also suppressed the joint results.
 
-- The renting family triggers `virginia.dependentAllocation`. The joint state return is **$3,779** after the
+- The renting family triggered `virginia.dependentAllocation`. The joint state return is **$3,779** after the
   $259 spouse tax adjustment and the hand-calculated yearly total is **$16,964.40**. Assigning the whole dependent
-  exemption to either spouse produces arithmetic alternatives of $3,780 or $3,781. Form 760 generally requires
-  the spouse claiming a dependent to report at least half the joint federal AGI.
-- The childless owner couple with $70,000/$30,000 wages, $40,000 interest and a $3,000 property bill triggers
+  exemption to either spouse produces arithmetic alternatives of $3,780 or $3,781. In the mixed-residency
+  instructions, Form 760 generally requires the spouse claiming a dependent to report at least half the joint
+  federal AGI.
+- The childless owner couple with $70,000/$30,000 wages, $40,000 interest and a $3,000 property bill triggered
   `virginia.itemizedAllocation`. The joint return deducts the full $43,000 and two $930 exemptions, leaving
   $55,140 taxable. Tax is $2,913 less the $259 spouse adjustment, or **$2,654**. Separate returns need each
   spouse's allowable expenses or confirmation the expenses cannot be accounted for separately, which permits
   allocation in proportion to joint federal AGI.
 
-Both remain unranked. The engine issue needs to preserve the computable joint result when the alternative cannot be
-allocated, or implement the documented allocation rules given the required inputs. [Form 760 instructions][va-resident]
+Both were unranked in Batch 2. The #612 fix preserved the computable joint results and compared separate returns
+where allocation can be established. [Form 760 instructions][va-resident] ·
+[Current results](p612-md-va-gaps.md#virginia)
 
 ### Batch 2 open questions and limits
 
