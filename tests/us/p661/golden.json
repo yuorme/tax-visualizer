@@ -98,6 +98,6 @@
     { "wages": 18000, "age": 5, "netExpenses": null, "excluded": 0, "federal": 0, "deferred": ["NE"] }
   ],
   "pa": { "federal": 1050, "state": 600 },
-  "dc": { "federal": 350, "state": 600 },
+  "dc": { "federal": 350, "state": 600, "line21": 112, "netDcIncomeTax": 527, "netYearlyTax": 4302 },
   "creditOrder": { "line18": 988, "care": 600, "education": 350, "saver": 38, "child": 0, "additionalChild": 1700 }
 }

@@ -79,6 +79,9 @@ test("DC Schedule ELC reads the same itemized payments and applies its own facil
     {
       federal: result.income.federal.additionalLines.dependentCareCredit,
       state: result.credit("dc-keeping-child-care-affordable-credit"),
+      line21: result.line("credit:dc-dependent-care:applied"),
+      netDcIncomeTax: result.tax("state-income"),
+      netYearlyTax: result.bar.tax.netYearlyTax,
     },
     golden.dc,
   );

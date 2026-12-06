@@ -120,8 +120,8 @@ test("Maryland Part B uses federal AGI and line 11 and rounds only the final pro
   }
 });
 
-test("Maryland Worksheet 21B uses pre-credit tax and its own inclusive FAGI ceiling", () => {
-  for (const { joint, income, refund } of golden.mdRefundCeilings) {
+for (const { joint, income, refund } of golden.mdRefundCeilings) {
+  test(`MD Worksheet 21B uses pre-credit tax at ${joint ? "joint" : "individual"} FAGI of $${income}`, () => {
     const stage = careStage("US-MD", income, joint, 100, 1000);
     // Force prior offsets to consume all $100. Worksheet 21B still subtracts the full $100.
     const programs = stage.data.incomeTax.credits;
@@ -142,8 +142,8 @@ test("Maryland Worksheet 21B uses pre-credit tax and its own inclusive FAGI ceil
     assert.equal(lines["credit:md-dependent-care:nonrefundable:entitlement"], 100);
     assert.equal(lines["credit:md-dependent-care:nonrefundable:applied"], 0);
     assert.equal(lines["credit:md-dependent-care:refundable:applied"], refund);
-  }
-});
+  });
+}
 
 test("Maryland worksheet 13D only requires payer shares when the lower earner's subtraction could change", () => {
   const data = column("US-MD");

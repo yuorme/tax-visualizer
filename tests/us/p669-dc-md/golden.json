@@ -103,7 +103,7 @@
     },
     {
       "id": "individual income ceiling",
-      "wages": [115550],
+      "wages": [114650],
       "age": 5,
       "net": 3000,
       "subtraction": 3000,
@@ -111,7 +111,7 @@
     },
     {
       "id": "above individual ceiling",
-      "wages": [115551],
+      "wages": [114651],
       "age": 5,
       "net": 3000,
       "subtraction": 3000,
@@ -119,15 +119,15 @@
     },
     {
       "id": "joint income ceiling",
-      "wages": [89600, 90000],
+      "wages": [88250, 90000],
       "age": 5,
       "net": 3000,
       "subtraction": 3000,
-      "award": 145
+      "award": 148
     },
     {
       "id": "above joint ceiling",
-      "wages": [89601, 90000],
+      "wages": [88251, 90000],
       "age": 5,
       "net": 3000,
       "subtraction": 3000,
@@ -190,22 +190,22 @@
   "mdRefundCeilings": [
     {
       "joint": false,
-      "income": 62800,
+      "income": 62300,
       "refund": 166
     },
     {
       "joint": false,
-      "income": 62801,
+      "income": 62301,
       "refund": 0
     },
     {
       "joint": true,
-      "income": 94200,
+      "income": 93450,
       "refund": 172
     },
     {
       "joint": true,
-      "income": 94201,
+      "income": 93451,
       "refund": 0
     }
   ]

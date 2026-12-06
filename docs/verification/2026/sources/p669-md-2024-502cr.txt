@@ -1,0 +1,141 @@
+Title: 2024 Maryland Form 502CR, Part B and Worksheet 21B
+URL: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2024/502CR.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 178bd04069a600b752d134f6baf96faaf086a9d717c706146b0f840e884ddbe4
+Publication date modified: 2025-01-22
+PDF pages: 6 of 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 12 ---
+
+PART A – IMPORTANT NOTE FOR DUAL RESIDENTS
+A person may be a resident of more than one state at the same
+time for income tax purposes. If you must file a resident return
+with both Maryland and another state, use the following rules to
+determine where the credit should be taken:
+1. A person who is domiciled in Maryland and who is subject to
+tax as a resident of any of the states listed in Group I or II
+can claim a credit on the Maryland return (Form 502) using
+Part A of Form 502CR.
+2. A person domiciled in any state listed in Group I or II who
+must file a resident return with Maryland must take the
+credit in the state of domicile.
+LOCAL TAX RATE
+The local tax rate used on Line 8 to compute the local tax
+is the rate applicable to the revised taxable net income on
+Line 3. See Resident Booklet Instruction 19 for more
+information on local tax rates.
+PART B - CREDIT FOR CHILD AND DEPENDENT CARE
+EXPENSES **For Maryland Residents Only**
+If you were a Maryland resident eligible for a Child and De-
+pendent Care Credit on your federal income tax return for tax
+year 2024, you may be entitled to a credit on your Maryland
+state income tax return. The credit starts at 32% of the federal
+credit allowed, but is phased out for taxpayers with federal ad-
+justed gross incomes above $169,900* for married filing joint
+and $109,300* for all other filing statuses. Use the CREDIT FOR
+CHILD AND DEPENDENT CARE EXPENSES CHART on next page to
+determine the decimal amount to be entered on Line 3 of Part B.
+*NOTE: The FAGI figures indicated have been adjusted for tax-
+able year 2024. For more information, visit marylandtaxes.gov.
+REFUNDABLE CHILD AND DEPENDENT CARE
+EXPENSES TAX CREDIT WORKSHEET (21B)
+1. Enter your Federal Adjusted Gross Income
+(FAGI) from Line 1 of Form 502. If you are
+filing an Individual return and your FAGI is
+greater than $59,400* STOP, you are not
+eligible for this refundable tax credit. If
+you are filing a Joint return and your FAGI is
+greater than $89,100* STOP, you are not
+eligible for this refundable tax credit. .
+2. Enter your Child and Dependent Care
+Expenses tax credit from Part B, Line 4 of
+Form 502CR . . . . . . . . . . . . . . . . . . . . . . 2.
+3. Enter Maryland tax (sum of Lines 21 and
+21a of Form 502) . . . . . . . . . . . . . . . . . . . 3.
+4. Subtract Line 3 from Line 2. If this amount
+is zero (0) or less than zero (0), enter
+zero (0). This is your Refundable Child
+and Dependent Care Expenses Tax Credit.
+Enter this amount in Part CC, Line 7 of Form
+502CR. . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+*NOTE: The FAGI figures indicated have been adjusted for taxable
+year 2024. For more information, visit marylandtaxes.gov.
+PART C - QUALITY TEACHER INCENTIVE CREDIT
+If you are a qualified teacher, you may be able to claim a credit
+against your State tax liability for tuition paid to take graduate-level
+courses required to maintain certification. This credit applies to in-
+dividuals who:
+a. Currently hold a standard professional certificate or advanced
+professional certificate;
+b. Are employed by a county/city board of education in Maryland,
+a state or local correctional facility, or a juvenile correc-
+tional facility as listed below in the note;
+c. Teach in a public school or qualified facility and receive a
+satisfactory performance;
+d. Successfully complete the courses with a grade of B or bet-
+ter; and
+e. Have not been fully reimbursed by the state/county/city for
+these expenses.
+Only the unreimbursed portion qualifies for the credit.
+Each spouse that qualifies may claim this credit. Complete a sep-
+arate column in the worksheet for each spouse.
+NOTE: Qualified juvenile facilities are: the Alfred D. Noyes Children's
+Center; the Baltimore City Juvenile Justice Center; the Charles H.
+Hickey, Jr. School; the Cheltenham Youth Facility; the Lower East-
+ern Shore Children's Center; the Thomas J. S. Waxter Children's
+Center; the Victor Cullen Center; the Garrett Children's Center; the
+Western Maryland Children's Center; and the youth centers.
+INSTRUCTIONS
+Line 1 Enter the name of the Maryland public school system or
+State or local correctional facility or qualified juvenile fa-
+cility in which you are employed and teach.
+Line 2 Enter the amount of tuition paid for graduate-level
+courses for each qualifying teacher and the name of the
+institution(s) to which it was paid.
+Line 3 Enter the amount received as a reimbursement for tuition
+from your employer.
+Line 5 The maximum amount of credit allowed is $1,500 for
+each qualifying individual.
+Line 6 The credit is limited to the amount paid less any reim-
+bursement up to the maximum amount allowed for each
+qualifying individual. Enter the lesser of Line 4 or Line 5.
+Line 7 Enter the total of Line 6, for Taxpayers A and B. Also en-
+ter this amount on Part AA, Line 3.
+PART D - CREDIT FOR AQUACULTURE OYSTER FLOATS
+A credit is allowed for 100% of the amounts paid to purchase new
+aquaculture oyster floats that are designed to grow oysters at or
+under an individual homeowner’s pier. The devices must be buoy-
+ant and assist in the growth of oysters for the width of the pier. In
+the case of a joint return, each spouse is entitled to claim the credit,
+provided each spouse purchases or contributes to the purchase of
+a float. The credit amount is limited to the lesser of the individual’s
+state tax liability for that year or the maximum allowable credit of
+$500. In the case of a joint return, each spouse must calculate their
+own state tax liability for limitation purposes.
+PART E - LONG-TERM CARE INSURANCE CREDIT
+A one-time credit may be claimed against the state income tax for
+the payment of qualified long-term care (LTC) insurance premiums
+as defined by the IRS (Publication 502) for a policy to insure your-
+self, or your spouse, parent, stepparent, child or stepchild, who is a
+resident of Maryland.
+A credit may not be claimed if:
+a. The insured was covered by LTC insurance prior to July 1, 2000;
+b. The credit for the insured is being claimed in this year by
+another taxpayer;
+c. The credit is being or has been claimed by anyone in any
+other tax year; or
+d. The insured is a nonresident of Maryland.
+The credit is equal to the LTC premiums paid per insured up to
+the following amounts.
+Amount Age of Insured as of 12/31/24
+$470 40 or less
+$500 over 40 years
+1.MARYLAND
+FORM
+502CR
+INCOME TAX CREDITS FOR
+INDIVIDUALS INSTRUCTIONS 2024
+COM/RAD-012 08/24
+Page 2

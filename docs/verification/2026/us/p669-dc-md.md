@@ -36,6 +36,16 @@ month, age and subsidy tests. [DC statute §47-1806.04(c)][dclaw] · [D-40 instr
 - **$50,000 head of household.** Line 9c is $3,000 × .35 = $1,050. DC line 21 is $1,050 × .32 = $336.
   With $2,000 excluded and $3,000 still paid out of pocket, line 6 is min($3,000, $3,000 − $2,000) = $1,000.
   Line 9c falls to $350 and DC allows $112. With $7,500 excluded and zero net expenses the award is $0.
+- **Three-year-old with itemized care.** The p661 household pays $600 and $100 to a qualified facility in
+  August and September, plus $300 elsewhere. All $1,000 qualifies federally. At $50,000 of wages the federal
+  credit is $350, so line 21 gives $112. Only the $600 August payment qualifies for Schedule ELC.
+  The $22,500 DC deduction leaves $27,500 taxable, or $1,452 in the D-40 table. The federal one-child EITC
+  is round($4,427 − .1598 × ($50,025 − $23,890)) = $251, and DC matches 85%, or $213.
+  Net DC income tax is $1,452 − $112 − $600 − $213 = $527. The federal $24,150 deduction leaves $25,850
+  taxable. Its table midpoint of $25,875 gives $1,770 + .12 × ($25,875 − $17,700) = $2,751.
+  Federal net is $2,751 − $350 − $2,200 − $251 = −$50. With $3,825 payroll tax (7.65% of $50,000) and
+  zero property bill, spending and miles, annual net tax is $527 − $50 + $3,825 = $4,302.
+  [DC table][dctable] · [DC deduction and EITC][dcded] · [Schedule ELC][elc] · [Federal amounts][irsrates]
 - **$24,000 head of household.** Line 9c is $3,000 × .45 = $1,350. Federal liability is zero.
   DC's $22,500 deduction leaves $1,500. The $1,500–$1,549 row gives $61, so only $61 of the $432 fits.
   [Deduction][dcded] · [D-40 table][dctable] · [2026 final-form check][batch]
@@ -54,12 +64,37 @@ chart rate and round the product. At these rates neither state multiplication of
 land exactly on a half dollar (the reduced denominators are odd). The federal multiplication can land on a half.
 [Tax-General §10-716][mdlaw] · [Form 502CR Part B and Worksheet 21B][mdcredit]
 
-The provisional 2026 individual/joint eligibility ceilings are $115,550/$179,600 and refund ceilings are
-$62,800/$94,200. Under §10-716(f) the September–August average is 177.11375 for 2025 and 140.9919167 for 2018.
-Multiply each statutory base by the ratio and round the increase down to $50. For the $92,000 base, the increase
-is about $23,570, rounded down to $23,550. The 2025 forms supply worksheet order. Check the caps and worksheet
-lines against final 2026 forms. [C-CPI-U release vintage][cpi] · [Indexation statute][mdlaw]
-· [Final-form check][batch]
+### Income ceilings
+
+Maryland substitutes 2018 only in IRC §1(f)(3)(A). Subparagraph (B) retains the 2016 conversion ratio.
+Subparagraph (C) specifies substitutions made by provisions of the federal title. For the state substitution,
+the denominator is 2018 CPI-U × 2016 C-CPI-U / 2016 CPI-U, or 249.2801667 × 135.993 / 238.649 = 142.0511199.
+Each index is the September–August mean. The numerator uses the release carrying the first August value.
+The statutory bases are $92,000/$143,000 for Part B and $50,000/$75,000 for Worksheet 21B. Maryland floors each
+increase to $50. [State statute][mdlaw] · [IRC §1(f)(3)–(6)][ircindex] · [CPI-U][cpiu] · [2016 C-CPI-U][chain16]
+
+The $143,000 joint base gives the most precise observable factor after $50 rounding. For the estimate, compute
+its indexed ceiling first, then use that ceiling divided by $143,000 as the common factor for the other bases.
+For example, the 2025 release gives $143,000 × 173.1741667 / 142.0511199 = $174,330.94, floored to $174,300.
+Multiplying the other three bases by $174,300 / $143,000 and flooring to $50 reproduces all three published limits.
+The shared factor is an estimate of Comptroller practice. [2025 release inputs][chain24] · [2025 Form 502CR][mdcredit]
+
+| Tax year | Direct statutory calculation, individual/joint for Part B then Worksheet 21B | Form 502CR |
+| --- | --- | --- |
+| 2024 | $109,100 / $169,600 / $59,300 / $88,950 | $109,300 / $169,900 / $59,400 / $89,100 |
+| 2025 | $112,150 / $174,300 / $60,950 / $91,400 | $112,100 / $174,300 / $60,900 / $91,400 |
+| 2026 | $114,700 / $178,250 / $62,300 / $93,500 | Pending [#669][batch] |
+
+In 2024 the release mean of 168.4746667 understates the joint ceiling by $300. Using the published joint
+ceiling as the anchor reproduces the other three 2024 amounts. For 2026 the mean of 177.11375 yields $178,296.84
+before rounding, or $178,250 jointly. Applying $178,250 / $143,000 to the statutory bases gives the provisional
+**$114,650 / $178,250 / $62,300 / $93,450**. An independent one-year check multiplies each published 2025 ceiling
+by 177.11375 / 173.1741667 (1.02274926) and floors to $50. It gives $114,650 / $178,250 / $62,250 / $93,450.
+Both cross-checks place each estimate within one $50 increment. Recheck the four ceilings and the 2025 Form 502
+line 9 carry-forward against the final 2026 forms. [2024 release inputs][chain23] · [2024 Form 502CR][md2024]
+· [2026 release inputs][cpi] · [2025 booklet][mdform] · [Final-form check][batch]
+
+### Worked returns
 
 - **$50,000 head of household.** Form 502 line 9 subtracts the $3,000 line 6 expense basis. Part B uses ten steps,
   so $1,050 × .32 × .90 = $302.40, rounded to $302. The $2,000 exclusion example gives a $1,000 subtraction and
@@ -67,13 +102,17 @@ lines against final 2026 forms. [C-CPI-U release vintage][cpi] · [Indexation st
   [§10-208(e)][mdsub] · [Form 502 instructions, lines 9 and 14][mdform]
 - **$50,000 joint, equal wages.** Part B gives $336. At $50,001 jointly the first step gives
   round($1,050 × .3168) = $333. The $3,000 line 9 subtraction leaves either spouse above the $1,200 cap on
-  worksheet 13D. At $179,600, federal line 11 is $810 and 44 state steps give round($810 × .1792) = $145.
-  One more dollar of income eliminates Part B while the line 9 subtraction still applies.
+  worksheet 13D.
+- **Part B ceilings.** At $114,650 individually, federal line 11 is $3,000 × .20 = $600. The 43 commenced
+  $2,000 steps above $30,000 give round($600 × .32 × .57) = $109. At $178,250 jointly, eight federal
+  $4,000 steps above $150,000 give $3,000 × .27 = $810. The 43 Maryland $3,000 steps above $50,000 give
+  round($810 × .32 × .57) = $148. One dollar above either ceiling, Part B pays $0 and line 9 still subtracts $3,000.
 - **Refund.** At $50,000, 13 dependents and one eligible care payment of $3,000, $47,000 of Maryland AGI minus
   14 × $3,200 of exemptions and the head-of-household deduction leaves zero state taxable income.
   Part B still gives $302. Worksheet 21B refunds all $302. With $1,000 federal line 11 and $100 of state tax
-  already consumed by earlier credits, $62,800 individual FAGI gives round($1,000 × .2656) − $100 = $166.
-  At $94,200 jointly it gives $272 − $100 = $172. Each refund ends one dollar above its ceiling.
+  already consumed by earlier credits, $62,300 individual FAGI gives 17 steps and
+  round($1,000 × .32 × .83) − $100 = $166. At $93,450 jointly, 15 steps give $1,000 × .32 × .85 − $100 = $172.
+  Each refund is $0 one dollar above its ceiling. The $100 nonrefundable entitlement still applies $0 in all four cases.
   [Form 502CR worksheet 21B][mdcredit] · [Maryland exemption and deduction inputs][mddata]
 - **Payer attribution.** With $55,000 and $4,200 of wages and $3,000 on line 9, either allocation leaves at least
   $1,200 for the two-income subtraction. At $4,199, paying all care from the lower earner gives $1,199 while the
@@ -83,9 +122,10 @@ lines against final 2026 forms. [C-CPI-U release vintage][cpi] · [Indexation st
 ## Golden changes and mutation results
 
 The new 2026 fixture has ten DC households and four spouse-allocation cases, and thirteen Maryland households
-and four refund-ceiling cases. DC also earns $112 on the existing ELC example's $1,000 of net expenses.
-All prior dollar expectations stand. The only changed existing expected outcomes are the two coverage statuses
-for the $50,000 probe. It now asserts both dollar awards as well as the existing $0 ELC award.
+and four refund-ceiling cases. Round 1 moved the eight Maryland cutoff inputs. Only the last eligible joint
+Part B award changed, from $145 to $148. The p661 ELC example now checks line 21 and both net totals alongside its
+existing $350 federal and $600 ELC awards. In the 51-jurisdiction probe two coverage statuses became complete.
+It now asserts both dollar awards as well as the existing $0 ELC award. All pre-PR dollar expectations stand.
 [New fixtures](../../../../tests/us/p669-dc-md/golden.json) · [51-jurisdiction probe](../../../../tests/us/p661)
 
 The mutation runs used a scratch copy of the code and the focused tests with the two production data columns.
@@ -94,6 +134,11 @@ Each run started from the correct code and introduced one change. The original 2
 further mutations. Counting refundable excess twice in the entitlement ledger initially survived while cash
 awards stayed correct. Asserting the $100 nonrefundable entitlement caught it on rerun. A final change that
 ignored combined net income on 13D also failed. The tests caught all 35 distinct mutations.
+
+For round 1, restoring each old Maryland ceiling separately made the corresponding first-dollar-above test fail.
+Suppressing DC line 21 when Schedule ELC facts were present failed the existing p661 household. The mutation gave
+$0 on line 21, $639 net DC income tax and $4,414 annual net tax. The two-child ELC cap is tracked in
+[#690](https://github.com/yuorme/tax-visualizer/issues/690).
 
 | Mutated rule | Test that detected the change |
 | --- | --- |
@@ -127,4 +172,12 @@ ignored combined net income on 13D also failed. The tests caught all 35 distinct
 [mdform]: ../sources/p669-md-care-worksheets.txt
 [mdconform]: ../sources/p669-md-conformity.txt
 [cpi]: ../sources/p4-sa-fix-md-care-cpi-vintage.txt
+[chain16]: ../sources/p669-chained-2016.txt
+[chain23]: ../sources/p669-chained-2023.txt
+[chain24]: ../sources/p669-chained-2024.txt
+[cpiu]: ../sources/p669-cpi-u.txt
+[ircindex]: ../sources/p669-irc-index.txt
+[md2024]: ../sources/p669-md-2024-502cr.txt
+[elc]: ../sources/p622-dc-schedule-elc.txt
+[irsrates]: ../sources/p4-fed-irs-inflation.txt
 [mddata]: ../../../../data/us/2026/south-atlantic/MD.yaml
