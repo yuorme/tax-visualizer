@@ -6,5 +6,11 @@
   "jointPension": { "agi": 53001, "before": 955, "retirement": 200, "joint": 113, "state": 642 },
   "retirementTiers": [[500, 0, 25], [1500, 25, 50], [3000, 50, 80], [5000, 80, 130], [8000, 130, 200]],
   "senior": { "eligible": 50, "district": 950, "smallDistrict": 0 },
+  "ltcAtFloor": { "state": 2231, "district": 0, "medical": 500, "taxable": 75269, "federal": 11273 },
+  "ltcArcadia": { "state": 2190, "district": 936, "medical": 2000, "taxable": 72874, "federal": 10745 },
+  "marketplace": { "state": 567, "district": 370, "ordinaryState": 659, "ordinaryDistrict": 401 },
+  "municipal": { "state": 2038, "indianHill": 450, "wages": 500, "adjusted": 445 },
+  "priorRetirement": { "before": 1014, "annual": 26, "state": 988 },
+  "parent": { "exemptions": 3800, "district": 962, "state": 2261 },
   "halfDollar": 144
 }

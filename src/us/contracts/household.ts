@@ -13,6 +13,8 @@ const workerSchema = z.strictObject({
   // Federally taxable periodic qualified-plan pension, with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
   claimableAsDependent: z.boolean().optional(),
+  // R.C. 5747.025(B), including the other taxpayer's Ohio MAGI limit.
+  ohExemptionAllowableToAnother: z.boolean().optional(),
   // Attests the entire pension is ordinary private income taxable in Ohio. Enter the portion received
   // on account of retirement for credit line 2, including zero.
   ohRetirementIncome: nonnegativeSchema.optional(),
@@ -43,10 +45,16 @@ export const filingUnitSchema = z
       .strictObject({
         withoutMedicareOrEmployerPlan: nonnegativeSchema,
         longTermCare: nonnegativeSchema,
+        // Schedule A qualified premiums after applying the annual limit separately to each insured person.
+        federalEligibleLongTermCare: nonnegativeSchema.optional(),
         includedInOtherMedical: nonnegativeSchema,
+        // Additional nonpayroll premiums on worksheet line 3 (Medicare or employer-plan eligible).
+        line3IncludedInOtherMedical: nonnegativeSchema.optional(),
       })
       .optional(),
     ohPriorLumpSumRetirementCredit: z.boolean().optional(),
+    // Annual amount from the original election worksheet under R.C. 5747.055(D), before liability limits.
+    ohAnnualLumpSumCarryforward: nonnegativeSchema.int().optional(),
     ohPriorLumpSumDistributionCredit: z.boolean().optional(),
     // Filed federal Form 1040 line 29, after Form 8863 eligibility and limits.
     refundableAmericanOpportunityCredit: nonnegativeSchema.int().optional(),
@@ -85,6 +93,8 @@ export const filingUnitSchema = z
           eitcQualifyingChild: z.boolean(),
           childTaxCreditQualifyingChild: z.boolean(),
           otherDependentCreditEligible: z.boolean(),
+          // Dependent actually allowable on the Ohio return under IRC §152, including qualifying relatives.
+          ohDependentExemption: z.boolean().optional(),
           // ELC tests age and service dates at month end. Payments can be grouped by service month and facility.
           dcChildCare: z
             .strictObject({
@@ -111,6 +121,10 @@ export const filingUnitSchema = z
     ),
   })
   .superRefine((u, ctx) => {
+    if ((u.ohMedicalPremiums?.federalEligibleLongTermCare ?? 0) > (u.ohMedicalPremiums?.longTermCare ?? 0))
+      ctx.addIssue({ code: "custom", message: "Federal eligible long-term care premiums exceed the amount paid" });
+    if (u.ohAnnualLumpSumCarryforward !== undefined && !u.ohPriorLumpSumRetirementCredit)
+      ctx.addIssue({ code: "custom", message: "A retirement carryforward requires a prior Ohio election" });
     for (const [i, adult] of u.adults.entries()) {
       if ((adult.ohRetirementIncome ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({
@@ -179,6 +193,17 @@ export const homeOverridesSchema = z
       .strictObject({ base: z.enum(["traditional", "earned"]), ratePercent: percentSchema })
       .optional(),
     ohMunicipalRatePercent: percentSchema.optional(),
+    // Full-year resident form. Qualified municipalities specify exemptions and addbacks to Ohio AGI.
+    ohMunicipalBase: z
+      .discriminatedUnion("kind", [
+        z.strictObject({ kind: z.literal("qualifying-wages") }),
+        z.strictObject({
+          kind: z.literal("ohio-agi"),
+          exemptIncome: nonnegativeSchema,
+          deductionAddbacks: nonnegativeSchema,
+        }),
+      ])
+      .optional(),
     dcScheduleH: z
       .strictObject({
         claimantAge: nonnegativeSchema.int().optional(),
@@ -296,6 +321,8 @@ export const homeOverridesSchema = z
     paCityIncomeTaxPercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if (o.ohMunicipalBase && o.ohMunicipalRatePercent === undefined)
+      ctx.addIssue({ code: "custom", message: "An Ohio municipal return base requires a statutory rate" });
     if ((o.ohSchoolDistrict || o.ohMunicipalRatePercent !== undefined) && o.home !== "US-OH")
       ctx.addIssue({ code: "custom", message: "Ohio local returns require an Ohio home" });
     if (o.ohSchoolDistrict && o.countyEffectivePercentOfGross !== undefined)

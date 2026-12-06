@@ -76,8 +76,8 @@ incomeTax:
             value: 500000
             unit: USD/year
             evidence: *a1
-          count: Taxpayer, spouse on joint return, and federal dependents. A filer claimable by another taxpayer has
-            no personal exemption.
+          count: Taxpayer, spouse on joint return, and allowable IRC section 152 dependents. Exclude a filer's
+            personal exemption if another taxpayer can take the Ohio exemption.
           municipal-minimum-age:
             status: available
             value: 18
@@ -102,13 +102,10 @@ incomeTax:
             value: 0.075
             unit: fraction
             evidence:
-              sources:
-                - p4-mw-oh-book
-                - p414-oh-return-method
-              vintage: "2025; 2026"
-              basis: carry-forward
-              estimated: true
-              derivation: Carry the final 2025 medical floor, confirmed in the draft 2026 worksheet.
+              sources: [p633-oh-medical-law]
+              vintage: "2026"
+              basis: published
+              estimated: false
           medical-rule: Line 47 uses the floor for other medical expenses and premiums paid while eligible for Medicare
             or an employer-paid plan. Qualifying premiums without either coverage option and qualifying long-term care
             premiums are deductible outside the floor. Entered categories reclassify already-paid costs on worksheet lines 1 through 4.
@@ -435,6 +432,21 @@ incomeTax:
           refundable: false
           eligibility: Qualifying retirement income included in Ohio AGI; excludes Social Security, rollovers and
             already subtracted distributions; unavailable after lump-sum retirement credit election.
+      - id: oh-lump-sum-retirement-carryforward
+        program: oh-annual-lump-sum-carryforward-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a11
+        params:
+          refundable: false
+          eligibility: Annual unused lump-sum retirement credit from the original election worksheet under R.C. 5747.055(D).
       - id: oh-displaced-worker-deferred
         program: deferred-credit-parameters
         stage: state-credit

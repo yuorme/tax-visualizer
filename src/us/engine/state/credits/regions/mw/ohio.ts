@@ -4,6 +4,20 @@ import { CoverageError, number, requiredCredit, rows } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
 
 export const ohioCredits: CreditRegistry = {
+  "oh-annual-lump-sum-carryforward-v1": {
+    order: 3,
+    scope: "filing-unit",
+    calculate: ({ input }) => {
+      const unit = input.filingUnit;
+      if (!unit.ohPriorLumpSumRetirementCredit) return { amount: 0 };
+      if (unit.ohAnnualLumpSumCarryforward === undefined)
+        throw new CoverageError(
+          "ohAnnualLumpSumCarryforward",
+          "Enter the annual worksheet carryforward, including zero (#664)",
+        );
+      return { amount: unit.ohAnnualLumpSumCarryforward };
+    },
+  },
   "oh-retirement-income-v1": {
     order: 2,
     scope: "filing-unit",
@@ -87,6 +101,7 @@ export const ohioCredits: CreditRegistry = {
       const remaining =
         input.schedule.taxBeforeCredits -
         requiredCredit(applied, "oh-retirement-income-v1") -
+        requiredCredit(applied, "oh-annual-lump-sum-carryforward-v1") -
         requiredCredit(applied, "oh-senior-credit-v1") -
         requiredCredit(applied, "oh-exemption-credit-v2");
       return {

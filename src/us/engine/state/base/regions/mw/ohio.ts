@@ -2,6 +2,7 @@ import { attainedAge, type FilingUnit, filingUnitSchema, type UsScenario } from 
 import type { SharedHouseholdQuantities, WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Evidence, ResolvedInput } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
+import { classifiedPayrollPremiums } from "../../../../federal/deductions.ts";
 import {
   amount,
   CoverageError,
@@ -14,13 +15,27 @@ import {
 } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { combineEvidence, trackEvidence } from "../../../credits/evidence.ts";
-import { claimedDependents } from "../../../credits/shared.ts";
+import { section24Dependent } from "../../../credits/shared.ts";
 import { federalLines, requireElection } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
 import { base, income } from "./common.ts";
 
-export const ohioExemptions = (unit: FilingUnit) =>
-  unit.adults.filter(a => !a.claimableAsDependent).length + claimedDependents({ filingUnit: unit }).length;
+export function ohioExemptions(unit: FilingUnit) {
+  const filers = unit.adults.filter(adult => {
+    if (adult.claimableAsDependent && adult.ohExemptionAllowableToAnother === undefined)
+      throw new CoverageError(
+        "ohExemptionAllowableToAnother",
+        "Confirm whether another taxpayer can take the Ohio exemption",
+      );
+    return !adult.ohExemptionAllowableToAnother;
+  });
+  const dependents = unit.dependents.filter(dependent => {
+    if (dependent.ohDependentExemption !== undefined) return dependent.ohDependentExemption;
+    if (section24Dependent(dependent)) return true;
+    throw new CoverageError("ohDependentExemption", "Confirm Ohio dependent eligibility under IRC section 152");
+  });
+  return filers.length + dependents.length;
+}
 
 function residentLines(
   unit: FilingUnit,
@@ -36,16 +51,18 @@ function residentLines(
   );
   const other = amount(quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical");
   const split = unit.ohMedicalPremiums;
-  if (premiums > 0 && !split)
-    throw new CoverageError("ohMedicalPremiums", "Classify after-tax premiums on Ohio medical worksheet lines 1–3");
+  if ((premiums > 0 || other > 0) && !split)
+    throw new CoverageError(
+      "ohMedicalPremiums",
+      "Classify payroll and nonpayroll medical costs on Ohio worksheet lines 1–4",
+    );
   const line1 = split?.withoutMedicareOrEmployerPlan ?? 0;
   const line2 = split?.longTermCare ?? 0;
   const fromOther = split?.includedInOtherMedical ?? 0;
-  const fromPayroll = decimalSum(line1, line2, -fromOther);
-  if (fromOther > other || fromPayroll < 0 || fromPayroll > premiums)
-    throw new CoverageError("ohMedicalPremiums", "Premium categories must reconcile to the entered after-tax costs");
-  const line3 = Math.round(decimalSum(premiums, -fromPayroll));
-  const line4 = Math.round(decimalSum(other, -fromOther));
+  const line3FromOther = split?.line3IncludedInOtherMedical ?? 0;
+  const fromPayroll = classifiedPayrollPremiums(split, premiums, other);
+  const line3 = Math.round(decimalSum(premiums, -fromPayroll, line3FromOther));
+  const line4 = Math.round(decimalSum(other, -fromOther, -line3FromOther));
   const floor = Math.round(decimalProduct(Math.max(0, agi), number(params, "medical-floor", "fraction")));
   const medical = Math.round(line1) + Math.round(line2) + Math.max(0, line3 + line4 - floor);
   const magi = agi - medical;
@@ -138,7 +155,13 @@ export function ohioLocalReturn(
     const workers = resolved.workers.value;
     const unit = scenario.filingUnit;
     const filedTax = (taxable: number) => Math.round(decimalProduct(Math.max(0, taxable), rate, 0.01));
-    if (kind === "municipal") {
+    const municipal = scenario.homeOverrides?.ohMunicipalBase;
+    if (kind === "municipal" && !municipal)
+      throw new CoverageError(
+        "ohMunicipalBase",
+        "Enter the municipality's statutory base before applying its rate (#420)",
+      );
+    if (kind === "municipal" && municipal?.kind === "qualifying-wages") {
       const age = number(params, "municipal-minimum-age", "years");
       const wages = workers.map(w => {
         const adult = unit.adults.find(a => a.id === w.workerId);
@@ -155,6 +178,8 @@ export function ohioLocalReturn(
     const wages = totalIncomeWages(workers);
     const agi = Math.round(decimalSum(wages, ...unit.adults.map(a => a.annualQualifyingPension ?? 0)));
     const { magi, exemptions } = residentLines(unit, workers, resolved, agi, params);
+    if (kind === "municipal" && municipal?.kind === "ohio-agi")
+      return filedTax(decimalSum(magi, Math.round(municipal.deductionAddbacks), -Math.round(municipal.exemptIncome)));
     const taxable = district?.base === "traditional" ? magi - exemptions : Math.min(Math.round(wages), magi);
     const senior = unit.adults.some(a => a.age >= number(params, "district-senior-age", "years"));
     return Math.max(0, filedTax(taxable) - (senior ? number(params, "district-senior-credit", "USD/year") : 0));

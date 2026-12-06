@@ -1,9 +1,44 @@
-import type { UsScenario } from "../../contracts/household.ts";
+import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
 import type { DeductionCandidate, WorkerWageBases } from "../../contracts/stages.ts";
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { amount, byStatus, CoverageError, group, number, positive, program, resolve } from "./parameters.ts";
+
+export function excessLongTermCarePremiums(unit: FilingUnit): number {
+  const premiums = unit.ohMedicalPremiums;
+  if (!premiums?.longTermCare) return 0;
+  if (
+    premiums.federalEligibleLongTermCare === undefined ||
+    premiums.federalEligibleLongTermCare > premiums.longTermCare
+  )
+    throw new CoverageError(
+      "federalEligibleLongTermCare",
+      "Enter Schedule A eligible premiums after the per-insured age limits (#666)",
+    );
+  return decimalSum(premiums.longTermCare, -premiums.federalEligibleLongTermCare);
+}
+
+/** Allocate the two fully deductible Ohio lines between already-entered payroll and nonpayroll costs. */
+export function classifiedPayrollPremiums(
+  split: FilingUnit["ohMedicalPremiums"],
+  payroll: number,
+  other: number,
+): number {
+  if (!split) return 0;
+  const fromPayroll = decimalSum(
+    split.withoutMedicareOrEmployerPlan,
+    split.longTermCare,
+    -split.includedInOtherMedical,
+  );
+  if (
+    fromPayroll < 0 ||
+    fromPayroll > payroll ||
+    decimalSum(split.includedInOtherMedical, split.line3IncludedInOtherMedical ?? 0) > other
+  )
+    throw new CoverageError("ohMedicalPremiums", "Premium categories must reconcile to the entered after-tax costs");
+  return fromPayroll;
+}
 
 export function deductions(
   scenario: UsScenario,
@@ -72,13 +107,15 @@ export function deductions(
         : 0),
     0,
   );
+  const otherMedical = amount(
+    resolve(scenario.household.annualUnreimbursedMedical, data.defaults.annualUnreimbursedMedical),
+    "unreimbursedMedical",
+  );
+  const premiums = scenario.filingUnit.ohMedicalPremiums;
+  if (premiums?.longTermCare) classifiedPayrollPremiums(premiums, afterTaxPremiums, otherMedical);
   const medicalDeduction = Math.max(
     0,
-    amount(
-      resolve(scenario.household.annualUnreimbursedMedical, data.defaults.annualUnreimbursedMedical),
-      "unreimbursedMedical",
-    ) +
-      afterTaxPremiums -
+    decimalSum(otherMedical, afterTaxPremiums, -excessLongTermCarePremiums(scenario.filingUnit)) -
       agi * number(group(p.medical, "medical"), "agi-floor-rate", "fraction"),
   );
   const charityDeduction = Math.max(

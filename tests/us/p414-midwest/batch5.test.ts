@@ -170,8 +170,17 @@ function exemptionProbes(data = ohio) {
     }
   }
   // $41,000 federal AGI minus $1,000 deductible medical ($4,075 paid less $3,075 floor) reaches the first tier.
-  const [medicalBase] = result({ wages: [41000], entries: { annualUnreimbursedMedical: 4075 } }, data).income
-    .stateReturn.bases;
+  const ordinaryMedical = household(home, {
+    wages: [41000],
+    entries: { annualUnreimbursedMedical: 4075 },
+    overrides: localOverrides,
+  });
+  ordinaryMedical.filingUnit.ohMedicalPremiums = {
+    withoutMedicareOrEmployerPlan: 0,
+    longTermCare: 0,
+    includedInOtherMedical: 0,
+  };
+  const [medicalBase] = complete(ordinaryMedical, onlyOhio(data)).income.stateReturn.bases;
   assert.deepEqual(
     [medicalBase.adjustedGrossIncome, medicalBase.exemptions],
     [40000, 2400],
@@ -416,6 +425,7 @@ function saltProbes(data = ohio) {
             annualPropertyBill: 2000,
             ohSchoolDistrict: { base: method, ratePercent: 1 },
             ohMunicipalRatePercent: 1.5,
+            ohMunicipalBase: { kind: "qualifying-wages" },
           },
         },
         data,

@@ -1665,6 +1665,13 @@ p414-mn-m1pr-special:
   vintage: "2025"
   retrievedOn: 2026-12-05
   publicationStatus: final
+p633-oh-medical-law:
+  label: "Section 5747.01(A)(10) | Medical expenses and premiums."
+  publisher: Ohio Laws
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.01
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
 p633-oh-district-senior:
   label: R.C. 5748.06, senior citizen credit per school district return
   publisher: Ohio General Assembly
