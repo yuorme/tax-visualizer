@@ -296,7 +296,9 @@
     "files": [
       {
         "path": "data/us/2026/northeast/NY.yaml",
-        "sha256": "ecef98331480df637b49d40214d497cc7b507facb895fec50025b8e0ce52bbf6"
+        "sha256": "ecef98331480df637b49d40214d497cc7b507facb895fec50025b8e0ce52bbf6",
+        "productionSha256": "c50194abfc536d39d421194961a282195f567b67dcf0c517a97a1fe2b3441be3",
+        "change": "https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)"
       },
       {
         "path": "docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",

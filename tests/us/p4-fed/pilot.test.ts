@@ -46,6 +46,10 @@ test("P4 pilot preserves approved regional files and resolves every imported sou
         assert.equal(file.sha256, "a687c05de11fc7c773c46cf04b0667c72b41ba32e019e5f62de1e602c322921d");
         assert.ok(file.change?.includes("/issues/669"));
         assert.equal(createHash("sha256").update(bytes).digest("hex"), file.productionSha256, file.path);
+      } else if (file.path === "data/us/2026/northeast/NY.yaml") {
+        assert.equal(file.sha256, "ecef98331480df637b49d40214d497cc7b507facb895fec50025b8e0ce52bbf6");
+        assert.ok(file.change?.includes("/issues/669"));
+        assert.equal(createHash("sha256").update(bytes).digest("hex"), file.productionSha256, file.path);
       } else assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256, file.path);
     }
     for (const [id, extract] of Object.entries(item.sources)) {

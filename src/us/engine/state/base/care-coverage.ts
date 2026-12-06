@@ -2,7 +2,7 @@ import type { StateBaseInput } from "../../../contracts/stages.ts";
 import type { FederalData } from "../../../data/schema.ts";
 import { netCareExpense, section21Expenses } from "../../federal/care.ts";
 import { CoverageError, number, program } from "../../federal/parameters.ts";
-import { unmodelled } from "../credits/shared.ts";
+import { federalLines, unmodelled } from "../credits/shared.ts";
 
 /** Standalone state-stage callers can supply a return without the deciding Form 2441 lines. */
 export function careWorksheet(
@@ -30,8 +30,17 @@ export function careWorksheet(
 export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) {
   const unit = input.filingUnit;
   const claim = unit.dependentCare ?? unit.paScheduleDC;
-  const excluded = claim?.excludedDependentCareBenefits ?? 0;
-  if (excluded && ["US-IA", "US-KS", "US-MN", "US-NE", "US-NM", "US-WI"].includes(input.data.jurisdiction) && federal) {
+  const excluded = Math.max(
+    claim?.excludedDependentCareBenefits ?? 0,
+    federalLines(input).additionalLines.careExcludedBenefits ?? 0,
+  );
+  if (
+    excluded &&
+    ["US-IA", "US-KS", "US-ME", "US-MN", "US-NE", "US-NJ", "US-NM", "US-NY", "US-VT", "US-WI"].includes(
+      input.data.jurisdiction,
+    ) &&
+    federal
+  ) {
     const fsa = program(federal, "incomeTax", "us-federal-dependent-care-fsa-v1", unit.filingStatus);
     if (excluded > number(fsa.params, "annual-exclusion-limit", "USD/year"))
       throw new CoverageError(
@@ -39,7 +48,7 @@ export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) 
         "Enter the benefits already excluded from wages, within the section 129 limit. Payroll elections are tracked at https://github.com/yuorme/tax-visualizer/issues/667",
       );
   }
-  if (!claim) return;
+  if (!claim && !excluded) return;
   const hasSection21Payments = () => {
     if (unit.paScheduleDC) return unit.paScheduleDC.qualifyingExpenses.some(amount => amount > 0);
     if (!unit.dependentCare?.persons.some(p => netCareExpense(p) > 0)) return false;
@@ -55,12 +64,13 @@ export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) 
       // A federal exclusion above the state limit can also require a wage addback without any credit claim.
       if (
         rule.params["covered-federal-care-exclusion-through"] &&
-        (claim?.excludedDependentCareBenefits ?? 0) >
-          number(rule.params, "covered-federal-care-exclusion-through", "USD/year")
+        excluded > number(rule.params, "covered-federal-care-exclusion-through", "USD/year")
       )
         throw new CoverageError(
           rule.id,
-          "The entered federal care exclusion needs a state wage or care worksheet calculation. Coverage is deferred (#669, https://github.com/yuorme/tax-visualizer/issues/669).",
+          typeof rule.params["care-exclusion-coverage"] === "string"
+            ? rule.params["care-exclusion-coverage"]
+            : "The entered federal care exclusion needs a state wage or care worksheet calculation. Coverage is deferred (#669, https://github.com/yuorme/tax-visualizer/issues/669).",
         );
       const trigger = rule.params["coverage-trigger"];
       if (!trigger || !unmodelled(rule)) continue;

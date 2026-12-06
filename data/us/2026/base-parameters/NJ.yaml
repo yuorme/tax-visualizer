@@ -9,4 +9,5 @@ nj-gross-income-wage-base:
       vintage: "2026"
       basis: derived
       estimated: true
-      derivation: Any positive federal exclusion needs the plan funding facts to establish New Jersey wages. See https://github.com/yuorme/tax-visualizer/issues/669.
+      derivation: Any positive federal exclusion needs the plan funding facts to establish New Jersey wages. See https://github.com/yuorme/tax-visualizer/issues/700.
+  care-exclusion-coverage: Confirm the taxable portion of excluded benefits under TB-39(R), including salary reductions and conditional employer contributions. See https://github.com/yuorme/tax-visualizer/issues/700.

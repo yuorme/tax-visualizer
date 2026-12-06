@@ -61,7 +61,11 @@ test("Northeast batch 2 pins every collector import and the exact reviewed-chang
       .digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
     if (actual !== file.sha256) {
-      assert.equal(file.change, "#599 review and #601 resident table", file.path);
+      assert.equal(
+        file.change,
+        "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)",
+        file.path,
+      );
       changed.push(file.path);
     }
     paths.add(file.path);

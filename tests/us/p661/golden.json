@@ -50,27 +50,7 @@
   "ohJoint": { "tentative": 1140, "allowed": 683, "state": 171 },
   "ohWorksheet": [[19999, 600], [20000, 51], [39999, 51], [40000, 0]],
   "coverageProbe": {
-    "deferred": [
-      "AR",
-      "AZ",
-      "DE",
-      "GA",
-      "HI",
-      "ID",
-      "KY",
-      "LA",
-      "ME",
-      "MS",
-      "NE",
-      "NJ",
-      "NY",
-      "OK",
-      "RI",
-      "SC",
-      "VA",
-      "VT",
-      "WV"
-    ],
+    "deferred": ["AR", "AZ", "DE", "GA", "HI", "ID", "KY", "LA", "ME", "MS", "NE", "OK", "RI", "SC", "VA", "WV"],
     "federal": 1050,
     "caEntitlement": 452,
     "caApplied": 0,
@@ -81,7 +61,10 @@
     "dcElc": 0,
     "dcCare": 336,
     "mdCare": 302,
-    "ksCare": 525
+    "ksCare": 525,
+    "nyCare": 1388,
+    "njCare": 420,
+    "vtCare": 756
   },
   "stateCareProbes": [
     { "wages": 25000, "age": 14, "netExpenses": 800, "excluded": 0, "federal": 0, "deferred": ["NM"] },
