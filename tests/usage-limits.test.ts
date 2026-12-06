@@ -85,6 +85,28 @@ function rateLimitEvent(unifiedWindows: object) {
   return JSON.stringify({ type: "rate_limit_event", rate_limit_info: { unifiedWindows } });
 }
 
+function dispatchAgent(env: NodeJS.ProcessEnv) {
+  const result = promisify(execFile)(process.execPath, [resolve(import.meta.dirname, "../scripts/usage-guard.mjs")], {
+    env,
+    encoding: "utf8",
+    timeout: 5000,
+  });
+  result.child.stdin?.end(JSON.stringify({ tool_name: "Agent" }));
+  return result;
+}
+
+function processIsRunning(pid: number) {
+  try {
+    // On Linux, an orphan might briefly remain as a zombie while its new parent reaps it.
+    if (process.platform === "linux") return !readFileSync(`/proc/${pid}/stat`, "utf8").includes(") Z ");
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    if (!["ESRCH", "ENOENT"].includes((error as NodeJS.ErrnoException).code ?? "")) throw error;
+    return false;
+  }
+}
+
 test("limits probes for unknown windows and refreshes known windows only when forced", t => {
   const f = fixture(t);
   const reset = f.now + 1800;
@@ -577,22 +599,48 @@ test("concurrent usage guards share a successful probe after a gap", async t => 
     JSON.stringify({ started_at: (f.now - 901) * 1000, reason: "previous probe failed" }),
   );
   f.mockClaude(`setTimeout(() => console.log(${JSON.stringify(result)}), 700);`);
-  const run = promisify(execFile);
-  const dispatch = () => {
-    const result = run(process.execPath, [resolve(import.meta.dirname, "../scripts/usage-guard.mjs")], {
-      env: f.env,
-      encoding: "utf8",
-      timeout: 5000,
-    });
-    result.child.stdin?.end(JSON.stringify({ tool_name: "Agent" }));
-    return result;
-  };
-  const results = await Promise.all([dispatch(), dispatch()]);
+  const results = await Promise.all([dispatchAgent(f.env), dispatchAgent(f.env)]);
   assert.deepEqual(
     results.map(({ stdout }) => stdout),
     ["", ""],
   );
   assert.equal(f.calls().length, 1);
+});
+
+test("three concurrent Agent calls all deny after one fresh 97% probe", async t => {
+  const f = fixture(t);
+  const window = { utilization: 0.97, resetsAt: f.reset };
+  const result = rateLimitEvent({ five_hour: window, seven_day: window });
+  f.claude(16, f.reset, f.now - 901);
+  f.mockClaude(`setTimeout(() => console.log(${JSON.stringify(result)}), 1200);`);
+  const results = await Promise.all(Array.from({ length: 3 }, () => dispatchAgent(f.env)));
+  const decisions = results.map(({ stdout }) => (stdout ? JSON.parse(stdout).hookSpecificOutput : {}));
+  assert.deepEqual(
+    decisions.map(decision => decision.permissionDecision),
+    ["deny", "deny", "deny"],
+  );
+  for (const decision of decisions) assert.match(decision.permissionDecisionReason, /97%/);
+  assert.equal(f.calls().length, 1);
+});
+
+test("a waiting usage guard warns within five seconds including Node startup", t => {
+  const f = fixture(t);
+  f.mockClaude("process.exit(1);");
+  f.write(".claude/rate-limits-probes/1.json", JSON.stringify({ started_at: Date.now(), pending: true }));
+  const started = performance.now();
+  const child = spawnSync(process.execPath, [resolve(import.meta.dirname, "../scripts/usage-guard.mjs")], {
+    env: f.env,
+    input: JSON.stringify({ tool_name: "Agent" }),
+    encoding: "utf8",
+    // Let a six-second regression finish so the assertion can report its wall time.
+    timeout: 8000,
+  });
+  const elapsed = performance.now() - started;
+  assert.ok(elapsed < 5000, `waiting hook took ${elapsed.toFixed(0)} ms including Node startup`);
+  assert.ifError(child.error);
+  assert.equal(child.status, 0, child.stderr);
+  assertGuardWarning(child.stdout, /Claude probe did not finish before the hook deadline/);
+  assert.throws(f.calls, { code: "ENOENT" });
 });
 
 test("the usage guard times out within five seconds and records why usage is unknown", t => {
@@ -645,20 +693,9 @@ child.unref();
     /Claude probe timed out in the hook/,
   );
   const pid = Number(readFileSync(pidFile, "utf8"));
-  const alive = () => {
-    try {
-      // On Linux, an orphan might briefly remain as a zombie while its new parent reaps it.
-      if (process.platform === "linux") return !readFileSync(`/proc/${pid}/stat`, "utf8").includes(") Z ");
-      process.kill(pid, 0);
-      return true;
-    } catch (error) {
-      if (!["ESRCH", "ENOENT"].includes((error as NodeJS.ErrnoException).code ?? "")) throw error;
-      return false;
-    }
-  };
   const deadline = Date.now() + 500;
-  while (alive() && Date.now() < deadline) await sleep(25);
-  assert.equal(alive(), false, "probe child survived the hook timeout");
+  while (processIsRunning(pid) && Date.now() < deadline) await sleep(25);
+  assert.equal(processIsRunning(pid), false, "probe child survived the hook timeout");
   assert.equal(f.calls().length, 1);
 });
 
@@ -855,6 +892,49 @@ test("SIGTERM stops npm run limits:watch with a probe in flight", async t => {
   assert.equal(output, "");
   assert.deepEqual(f.probeReadings(), []);
 });
+
+for (const signal of ["SIGINT", "SIGTERM"] as const) {
+  test(`${signal} stops npm run limits, kills its probe group, and allows an immediate retry`, async t => {
+    const f = fixture(t);
+    const probePids = join(f.home, "probe-pids");
+    f.mockClaude(`
+const { spawn } = require("node:child_process");
+const child = spawn(process.execPath, ["-e", "setTimeout(() => {}, 6500)"], { stdio: "ignore" });
+const pids = ${JSON.stringify(probePids)};
+fs.writeFileSync(pids + ".tmp", JSON.stringify([process.pid, child.pid]));
+fs.renameSync(pids + ".tmp", pids);
+setTimeout(() => {}, 6500);
+`);
+    const cli = spawn("npm", ["run", "--silent", "limits"], {
+      env: f.env,
+      stdio: "ignore",
+      detached: true,
+    });
+    assert.ok(cli.pid);
+    const startDeadline = performance.now() + 5000;
+    while (!existsSync(probePids) && performance.now() < startDeadline) await sleep(25);
+    assert.ok(existsSync(probePids), "plain limits never started its probe group");
+    const pids: number[] = JSON.parse(readFileSync(probePids, "utf8"));
+    const claim = join(f.home, ".claude/rate-limits-probes/1.json");
+    const pending = () => existsSync(claim) && JSON.parse(readFileSync(claim, "utf8")).pending === true;
+    assert.equal(pending(), true);
+    const stopDeadline = performance.now() + 1500;
+    const exit = once(cli, "close", { signal: AbortSignal.timeout(10_000) });
+    process.kill(-cli.pid, signal);
+    await exit;
+    while ((pids.some(processIsRunning) || pending()) && performance.now() < stopDeadline) await sleep(25);
+    const survivors = pids.filter(processIsRunning);
+    assert.equal(survivors.length, 0, `${survivors.length} probe processes survived ${signal}`);
+    assert.equal(pending(), false, "interrupted limits left a pending claim");
+    assert.deepEqual(f.probeReadings(), []);
+
+    const window = { utilization: 0.52, resetsAt: f.reset };
+    const reading = rateLimitEvent({ five_hour: window, seven_day: window });
+    f.mockClaude(`console.log(${JSON.stringify(reading)});`);
+    assert.match(f.run("limits"), /^Claude five-hour: 52%/);
+    assert.equal(f.calls().length, 2);
+  });
+}
 
 function assertGuardWarning(output: string, reason: RegExp) {
   const { hookSpecificOutput: decision } = JSON.parse(output);

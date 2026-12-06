@@ -29,6 +29,7 @@
   every five minutes below 50% five-hour usage, every three minutes from 50% to below 80%, and every two minutes
   at 80% or above or when five-hour usage is unknown. Add `-- --refresh` to force a probe. The probe needs
   an authenticated `claude` on PATH, times out after 60 seconds in the CLI, and costs about $0.004.
+  SIGINT or SIGTERM stops an in-flight probe and its process group, and the next call can retry immediately.
   The command prints the last three outcomes in text output. The log at `~/.claude/rate-limits-probes/log.jsonl`
   rotates at 16 KiB and keeps two archives. CI and tests skip live probes.
 - **Set the active count with `npm run limits -- --claude-agents 2`.** Set it to `0` when the agents finish.

@@ -226,15 +226,16 @@ export async function printLimits(json = false, claude = claudeLimits()) {
   );
 }
 
-async function showLimits(args) {
+async function showLimits(args, signal) {
   let state = claudeRefreshState();
   let reason;
   const force = args.includes("--refresh");
   if (canProbeClaude() && (force || state.dueInMs === 0)) {
     const reservation = reserveClaudeRefresh(state.intervalMs, force);
     reason = reservation.claim
-      ? await refreshReservedClaudeLimits(reservation)
+      ? await refreshReservedClaudeLimits(reservation, signal)
       : (reservation.error ?? reservation.reason);
+    if (signal.aborted) return;
     state = claudeRefreshState();
   }
   const json = args.includes("--json");
@@ -295,7 +296,21 @@ if (import.meta.main) {
     process.exitCode = 1;
   }
   if (!process.exitCode) {
-    if (args.includes("--watch")) await watchLimits();
-    else await showLimits(args);
+    if (args.includes("--watch")) {
+      await watchLimits();
+    } else {
+      const stop = new AbortController();
+      const interrupt = () => stop.abort(130);
+      const terminate = () => stop.abort(143);
+      process.on("SIGINT", interrupt);
+      process.on("SIGTERM", terminate);
+      try {
+        await showLimits(args, stop.signal);
+      } finally {
+        process.off("SIGINT", interrupt);
+        process.off("SIGTERM", terminate);
+        if (stop.signal.aborted) process.exitCode = stop.signal.reason;
+      }
+    }
   }
 }

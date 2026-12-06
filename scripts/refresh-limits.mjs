@@ -35,6 +35,7 @@ const probeTimeoutMs = 60_000;
 const probeCleanupMs = 200;
 const hookTimeoutCooldownMs = 5_000;
 const hookTimeoutReason = "Claude probe timed out in the hook";
+const probeCancelledReason = "Claude probe was cancelled";
 
 function readJson(path) {
   try {
@@ -233,7 +234,7 @@ async function refreshClaudeLimits(signal) {
   stop.removeEventListener("abort", abort);
   clearTimeout(cleanup);
   if (signal?.aborted) {
-    const reason = signal.reason?.name === "TimeoutError" ? hookTimeoutReason : "Claude probe was cancelled";
+    const reason = signal.reason?.name === "TimeoutError" ? hookTimeoutReason : probeCancelledReason;
     return { reason, exit: exitStatus };
   }
   if (timeout.aborted) return { reason: "Claude probe timed out", exit: exitStatus };
@@ -324,7 +325,7 @@ export function reserveClaudeRefresh(intervalMs, force = false) {
       const lastStart = last?.started_at ?? statSync(lastPath, { throwIfNoEntry: false })?.mtimeMs;
       const elapsed = started_at - lastStart;
       const cooldown = last?.reason === hookTimeoutReason ? hookTimeoutCooldownMs : intervalMs;
-      if (!force && elapsed < cooldown) {
+      if (!force && last?.reason !== probeCancelledReason && elapsed < cooldown) {
         if (last?.pending && elapsed < probeTimeoutMs + probeCleanupMs) {
           return { pendingClaim: lastPath, reason: recent };
         }

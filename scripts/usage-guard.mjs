@@ -8,6 +8,8 @@ import {
   waitForClaudeRefresh,
 } from "./refresh-limits.mjs";
 
+const hookProbeBudgetMs = 3_500;
+
 // Read literal shell words only. Quoted operators stay in the word that contains them.
 function shellCommands(input) {
   if (typeof input !== "string") return [];
@@ -139,7 +141,7 @@ try {
 const agent = event?.tool_name === "Agent";
 if (agent || (event?.tool_name === "Bash" && matchesCodexExec(event.tool_input?.command))) {
   // Leave time to record the outcome and respond before the five-second hook deadline.
-  const signal = AbortSignal.timeout(3_500);
+  const signal = AbortSignal.timeout(hookProbeBudgetMs);
   let state = claudeRefreshState();
   let refreshReason;
   if (state.dueInMs === 0) {
