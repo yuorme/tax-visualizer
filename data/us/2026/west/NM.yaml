@@ -560,9 +560,9 @@ incomeTax:
             value: 36000
             unit: USD/year
             evidence: *a7
-          modified-gross-income-proxy: Gross cash wages plus entered nonmedical care-plan distributions on PIT-RC line 11; no other
-            household cash or taxable/nontaxable income assumed. Medical benefits, SNAP and past
-            low-income/property rebate payments excluded.
+          modified-gross-income-proxy: Gross cash wages, pensions, nonmedical care-plan distributions and remaining
+            household PIT-RC income. A positive day-care award requires the full household income. Medical benefits,
+            SNAP and prior low-income/property rebates are excluded.
           exemption-count: One per adult/dependent, cap table column at6; assume no blindness, age65 or unentered
             household member.
           rows:
@@ -1549,12 +1549,13 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
         evidence: &nm-care
-          sources: [p669-nm-day-care-law, p4-w-nm-rc, p4-w-nm-rc-form]
+          sources: [p669-nm-day-care-law, p4-w-nm-rc, p4-w-nm-rc-form, p693-nm-childcare, p693-nm-caregiver]
           vintage: "2026"
           basis: published
           estimated: false
         params:
           requires-care-claim: true
+          uses-filed-care-lines: true
           modified-gross-income-maximum:
             status: available
             value: 30160

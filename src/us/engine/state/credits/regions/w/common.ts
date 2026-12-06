@@ -28,12 +28,17 @@ export function bandRate(p: Fields, key: string, income: number, fallback = 0): 
   return row ? number(row, "rate", "fraction") : fallback;
 }
 /** PIT-RC lines 4, 5 and 11 include gross wages, pensions and nonmedical plan distributions. */
-export function pitRcIncome(input: Pick<CreditInput, "workers" | "filingUnit">): number {
+export function pitRcIncome(
+  input: Pick<CreditInput, "workers" | "filingUnit"> & Partial<Pick<CreditInput, "federal">>,
+): number {
   const unit = input.filingUnit;
   const wages = Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
   const pensions = Math.round(decimalSum(...unit.adults.map(a => a.annualQualifyingPension ?? 0)));
-  const benefits = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
-  return wages + pensions + benefits;
+  const benefits =
+    (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ??
+    (input.federal && federalLines({ federal: input.federal }).additionalLines.careExcludedBenefits) ??
+    0;
+  return wages + pensions + benefits + (unit.nmPitRc?.additionalHouseholdIncome ?? 0);
 }
 /** Sum accepted payroll amounts in cents before rounding any household income line to dollars. */
 export function wageCents(w: CreditInput["workers"][number]): number {
