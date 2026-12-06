@@ -55,7 +55,6 @@
       "AZ",
       "CA",
       "CO",
-      "DC",
       "DE",
       "GA",
       "HI",
@@ -64,7 +63,6 @@
       "KS",
       "KY",
       "LA",
-      "MD",
       "ME",
       "MN",
       "MS",
@@ -83,7 +81,9 @@
     "federal": 1050,
     "pa": 600,
     "oh": 0,
-    "dcElc": 0
+    "dcElc": 0,
+    "dcCare": 336,
+    "mdCare": 302
   },
   "stateCareProbes": [
     { "wages": 25000, "age": 14, "netExpenses": 800, "excluded": 0, "federal": 0, "deferred": ["NM"] },

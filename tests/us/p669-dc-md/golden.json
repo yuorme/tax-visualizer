@@ -1,0 +1,212 @@
+{
+  "DC": [
+    {
+      "id": "issue probe",
+      "wages": [50000],
+      "age": 5,
+      "net": 3000,
+      "award": 336
+    },
+    {
+      "id": "second federal phase-down boundary",
+      "wages": [75000],
+      "age": 13,
+      "ageAtCare": 12,
+      "net": 3000,
+      "award": 336
+    },
+    {
+      "id": "first dollar past boundary",
+      "wages": [75001],
+      "age": 13,
+      "ageAtCare": 12,
+      "net": 3000,
+      "award": 326
+    },
+    {
+      "id": "age at service",
+      "wages": [50000],
+      "age": 13,
+      "net": 3000,
+      "award": 0
+    },
+    {
+      "id": "incapable at thirteen",
+      "wages": [50000],
+      "age": 13,
+      "incapable": true,
+      "net": 3000,
+      "award": 336
+    },
+    {
+      "id": "zero federal liability",
+      "wages": [24000],
+      "age": 5,
+      "net": 3000,
+      "award": 61
+    },
+    {
+      "id": "partial exclusion",
+      "wages": [50000],
+      "age": 5,
+      "net": 3000,
+      "excluded": 2000,
+      "award": 112
+    },
+    {
+      "id": "fully reimbursed",
+      "wages": [50000],
+      "age": 5,
+      "net": 0,
+      "excluded": 7500,
+      "award": 0
+    },
+    {
+      "id": "line 9c exact half",
+      "wages": [85001],
+      "age": 5,
+      "net": 50,
+      "award": 5
+    },
+    {
+      "id": "combined spouse liability",
+      "wages": [12000, 78000],
+      "age": 5,
+      "net": 3000,
+      "award": 336
+    }
+  ],
+  "MD": [
+    {
+      "id": "issue probe",
+      "wages": [50000],
+      "age": 5,
+      "net": 3000,
+      "subtraction": 3000,
+      "award": 302
+    },
+    {
+      "id": "joint phase-out starts",
+      "wages": [25000, 25000],
+      "age": 5,
+      "net": 3000,
+      "subtraction": 3000,
+      "award": 336
+    },
+    {
+      "id": "joint first dollar over",
+      "wages": [25001, 25000],
+      "age": 5,
+      "net": 3000,
+      "subtraction": 3000,
+      "award": 333
+    },
+    {
+      "id": "individual income ceiling",
+      "wages": [115550],
+      "age": 5,
+      "net": 3000,
+      "subtraction": 3000,
+      "award": 109
+    },
+    {
+      "id": "above individual ceiling",
+      "wages": [115551],
+      "age": 5,
+      "net": 3000,
+      "subtraction": 3000,
+      "award": 0
+    },
+    {
+      "id": "joint income ceiling",
+      "wages": [89600, 90000],
+      "age": 5,
+      "net": 3000,
+      "subtraction": 3000,
+      "award": 145
+    },
+    {
+      "id": "above joint ceiling",
+      "wages": [89601, 90000],
+      "age": 5,
+      "net": 3000,
+      "subtraction": 3000,
+      "award": 0
+    },
+    {
+      "id": "age at service",
+      "wages": [50000],
+      "age": 13,
+      "net": 3000,
+      "subtraction": 0,
+      "award": 0
+    },
+    {
+      "id": "partial exclusion",
+      "wages": [50000],
+      "age": 5,
+      "net": 3000,
+      "excluded": 2000,
+      "subtraction": 1000,
+      "award": 101
+    },
+    {
+      "id": "fully reimbursed",
+      "wages": [50000],
+      "age": 5,
+      "net": 0,
+      "excluded": 7500,
+      "subtraction": 0,
+      "award": 0
+    },
+    {
+      "id": "worksheet 21B full refund",
+      "wages": [50000],
+      "age": 5,
+      "extraDependents": 12,
+      "net": 3000,
+      "subtraction": 3000,
+      "award": 302,
+      "refund": 302
+    },
+    {
+      "id": "zero federal liability",
+      "wages": [24000],
+      "age": 5,
+      "net": 3000,
+      "subtraction": 3000,
+      "award": 0
+    },
+    {
+      "id": "line 11 exact half",
+      "wages": [85001],
+      "age": 5,
+      "net": 350,
+      "subtraction": 350,
+      "award": 24
+    }
+  ],
+  "dcSplit": [[50, 400, 50, 286], [50, 80, 50, 80], [500, 400, 336, 0], [0, 400, 0, 336]],
+  "mdRefundCeilings": [
+    {
+      "joint": false,
+      "income": 62800,
+      "refund": 166
+    },
+    {
+      "joint": false,
+      "income": 62801,
+      "refund": 0
+    },
+    {
+      "joint": true,
+      "income": 94200,
+      "refund": 172
+    },
+    {
+      "joint": true,
+      "income": 94201,
+      "refund": 0
+    }
+  ]
+}

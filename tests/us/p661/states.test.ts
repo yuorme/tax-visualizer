@@ -57,17 +57,8 @@ test("PA rounds entered expenses to whole dollars before its frozen percentage",
   assert.equal(result.line("credit:pa-child-dependent-care:applied"), 0);
 });
 
-// Isolate the modeled Schedule ELC from the separate deferred percentage-of-federal credit.
-function dcElcData() {
-  const data = structuredClone(forState("US-DC"));
-  const credits = data.jurisdictions[0].incomeTax.credits;
-  assert.equal(credits.status, "available");
-  credits.programs = credits.programs.filter(p => p.id !== "dc-dependent-care-default");
-  return data;
-}
-
 test("DC Schedule ELC reads the same itemized payments and applies its own facility and date rules", () => {
-  const data = dcElcData();
+  const data = forState("US-DC");
   const s = household("US-DC", {
     status: "head-of-household",
     wages: [50000],
@@ -186,7 +177,7 @@ for (const [age, month] of [
         },
       ],
     };
-    assert.ok(incomplete(s, dcElcData()).some(g => g.path === "dcChildCare"));
+    assert.ok(incomplete(s, forState("US-DC")).some(g => g.path === "dcChildCare"));
   });
 }
 
@@ -282,14 +273,14 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
         gaps.some(g => g.reason.includes("https://github.com/yuorme/tax-visualizer/issues/669")),
         jurisdiction,
       );
-      if (jurisdiction === "US-DC") {
-        const elc = stateResult(s, dcElcData());
-        assert.equal(elc.income.federal.additionalLines.dependentCareCredit, probe.federal);
-        assert.equal(elc.line("credit:dc-keeping-child-care-affordable-credit:applied"), probe.dcElc);
-      }
     } else {
       const actual = stateResult(s, data);
       assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.federal, jurisdiction);
+      if (jurisdiction === "US-DC") {
+        assert.equal(actual.credit("dc-keeping-child-care-affordable-credit"), probe.dcElc);
+        assert.equal(actual.credit("dc-dependent-care"), probe.dcCare);
+      }
+      if (jurisdiction === "US-MD") assert.equal(actual.credit("md-dependent-care"), probe.mdCare);
       if (jurisdiction === "US-PA") assert.equal(actual.line("credit:pa-child-dependent-care:applied"), probe.pa);
       if (jurisdiction === "US-OH") assert.equal(actual.line("credit:oh-dependent-care:applied"), probe.oh);
     }

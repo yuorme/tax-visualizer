@@ -213,55 +213,23 @@ incomeTax:
                 unit: USD/year
                 evidence: *a2
       - id: md-dependent-care-subtraction
-        program: md-dependent-care-subtraction-v1
+        program: md-dependent-care-subtraction-v2
         stage: state-base
         effective:
           from: 2026-01-01
           through: 2026-12-31
         evidence:
-          sources:
-            - p4-sa-md-return
-          vintage: "2025"
-          basis: carry-forward
-          estimated: true
-          derivation: Published2025 personal-credit parameters carried forward to2026; fixed nonindexed dollars
-            unchanged. Eligibility is not assumed from age/wages alone.
+          sources: [p669-md-care-subtraction, p669-md-care-worksheets]
+          vintage: "2026"
+          basis: published
+          estimated: false
         filingStatuses: &a4011
           - single
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
         params:
-          one-person-expense-cap:
-            status: available
-            value: 3000
-            unit: USD/year
-            evidence:
-              sources:
-                - p4-sa-md-return
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Published2025 personal-credit parameters carried forward to2026; fixed nonindexed dollars
-                unchanged. Eligibility is not assumed from age/wages alone.
-          two-or-more-person-expense-cap:
-            status: available
-            value: 6000
-            unit: USD/year
-            evidence:
-              sources:
-                - p4-sa-md-return
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Published2025 personal-credit parameters carried forward to2026; fixed nonindexed dollars
-                unchanged. Eligibility is not assumed from age/wages alone.
-          rule: Subtract qualifying employment-related care expenses used to determine federal care credit, limited by
-            actual expenses/federal eligibility; distinct from state credit.
-          modelled-at-launch: false
-          not-modelled-reason: No actual qualifying care expenses supplied.
-          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
-            zero statutory benefit."
+          rule: Form 502 line 9 uses Form 2441 line 6, including the section 21(c) expense limit net of excluded benefits.
   schedule:
     status: available
     programs:
@@ -96693,32 +96661,21 @@ incomeTax:
           refundable: true
           rule: "Each eligible child: reduce $500 by $50 per commenced $1000 of federal AGI above $15000, floor zero;
             child under 6 or qualifying disabled child under 17."
-      - id: md-dependent-care-default
-        program: md-dependent-care-default-v1
+      - id: md-dependent-care
+        program: md-dependent-care-v1
         stage: state-credit
         effective: *a3
         evidence: &a4009
           sources:
             - p4-sa-fix-md-care-law
+            - p4-sa-fix-md-credits
+            - p669-md-conformity
           vintage: "2026"
           basis: published
           estimated: false
         filingStatuses: *a4008
         params:
-          eligible-expenses-default:
-            status: available
-            value: 0
-            unit: USD/year
-            evidence:
-              sources:
-                - p4-sa-collection-assumptions
-              vintage: "2026"
-              basis: derived
-              estimated: true
-              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
-                estimates, not verified absence of a program.
-          explanation: No care-expense/subsidy inputs; conservative zero for both care credit and dependent-care
-            subtraction. This is not a verified zero statutory benefit.
+          requires-form-2441: true
           federal-credit-percent:
             status: available
             value: 32
@@ -96765,7 +96722,7 @@ incomeTax:
                 143000,50000,75000. September2025 release C-CPI-U averages: Sep2017-Aug2018=140.9919166667;
                 Sep2024-Aug2025=177.11375; factor=1.256197902598435. For each base B, limit=B+floor(B*(factor-1)/50)*50.
                 Gives115550,179600,62800,94200; estimates pending Comptroller figures, not compounded rounded2025 caps.
-                Fixed phaseout starts/steps do not index."
+                Fixed phaseout starts/steps do not index. https://github.com/yuorme/tax-visualizer/issues/669"
           joint-eligibility-cap:
             status: available
             value: 179600
@@ -96785,11 +96742,6 @@ incomeTax:
             step above fixed start; eligibility ceiling indexed. Nonrefundable up to state tax, excess
             refundable only under separate indexed refundable-income cap; use state PRE-CREDIT tax per
             worksheet21B.
-          modelled-at-launch: false
-          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
-            later modelling.
-          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
-            zero statutory benefit."
       - id: md-quality-teacher-credit
         program: md-quality-teacher-credit-v1
         stage: state-credit

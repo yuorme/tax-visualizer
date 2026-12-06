@@ -1,0 +1,28 @@
+p669-dc-gross-income:
+  label: "§ 47–1803.02. Gross income — Items included and excluded; “adjusted gross income” defined."
+  publisher: Council of the District of Columbia
+  url: https://code.dccouncil.gov/us/dc/council/code/sections/47-1803.02
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p669-md-care-subtraction:
+  label: "Article - Tax - General, Section 10-208"
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-208.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p669-md-care-worksheets:
+  label: "2025 Resident Instruction Booklet"
+  publisher: Comptroller of Maryland
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p669-md-conformity:
+  label: "Tax Alert Maryland Impacts of the One Big Beautiful Bill Act (PL 119-21)"
+  publisher: Comptroller of Maryland
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-maryland-impacts-of-the-one-big-beautiful-bill-act.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final

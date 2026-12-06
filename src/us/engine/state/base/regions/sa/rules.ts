@@ -220,7 +220,21 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
   const status = input.filingUnit.filingStatus;
   const joint = status === "married-filing-jointly";
   const lesser = Math.min(...input.workers.map(w => w.federalIncomeWages));
-  const subtraction = joint ? Math.round(Math.min(lesser, number(p, "two-income-subtraction-cap", "USD/year"))) : 0;
+  const care = context.programs.some(rule => rule.program === "md-dependent-care-subtraction-v2")
+    ? (federalLines(input).additionalLines.careExpenseBasis ?? 0)
+    : 0;
+  let twoIncome = joint ? Math.round(Math.min(lesser, number(p, "two-income-subtraction-cap", "USD/year"))) : 0;
+  if (joint && care > 0) {
+    // Worksheet 13D attributes line 9 to its payer. The lowest line 14 charges it all to the lower earner.
+    // Even with an optimal allocation, the lower column cannot exceed half the remaining combined income.
+    const minimum = Math.min(twoIncome, Math.max(0, Math.round(lesser) - care));
+    twoIncome = Math.min(twoIncome, Math.max(0, Math.floor((agi - care) / 2)));
+    if (minimum !== twoIncome)
+      throw new CoverageError(
+        "mdDependentCarePayer",
+        "Worksheet 13D requires each spouse's share of care expenses (https://github.com/yuorme/tax-visualizer/issues/669).",
+      );
+  }
   const bands = group(p["exemption-bands"], "exemption-bands");
   const perPerson = bandAmount(
     bands[joint || status === "head-of-household" ? "joint-and-head" : "single-and-separate"],
@@ -262,12 +276,12 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
       input,
       {
         ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome - subtraction,
-        subtractions: income.subtractions + subtraction,
+        adjustedGrossIncome: income.adjustedGrossIncome - care - twoIncome,
+        subtractions: income.subtractions + care + twoIncome,
         deduction,
         exemptions,
       },
-      { ...lines, ...filingLines, twoIncomeSubtraction: subtraction },
+      { ...lines, ...filingLines, twoIncomeSubtraction: twoIncome, ...(care && { dependentCareSubtraction: care }) },
     ),
   ];
 }
