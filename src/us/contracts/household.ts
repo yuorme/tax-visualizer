@@ -106,6 +106,14 @@ export const filingUnitSchema = z
     filingStatus: filingStatusSchema,
     // Eligibility is entered explicitly; a Canadian marital status cannot select US joint filing.
     eligibleForFilingStatus: z.literal(true),
+    // Supplying this column elects the 511-EIC comparison and attests the prior return is available if required.
+    // Both amounts are filing-unit totals from that year (lines 15 and 17), including any losses.
+    okPriorYearEic: z.strictObject({ earnedIncome: z.number().optional(), agi: z.number().optional() }).optional(),
+    // Form 538-S line 9. Each omitted receipt defaults independently to the corresponding current-year award.
+    okEitcReceived: z
+      .strictObject({ federal: nonnegativeSchema.optional(), oklahoma: nonnegativeSchema.optional() })
+      .optional(),
+
     // Worksheet lines 1 and 2 reclassify premiums already included in the household's medical costs.
     ohMedicalPremiums: z
       .strictObject({

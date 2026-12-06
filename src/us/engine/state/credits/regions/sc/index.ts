@@ -21,6 +21,8 @@ export const credits: CreditRegistry = {
   "ok-sales-tax-relief": salesRelief("ok-frozen-federal-eitc"),
   "ok-form-511-eic": oklahomaEitc(worksheetEic),
   "ok-sales-tax-relief-511-eic": salesRelief("ok-form-511-eic"),
+  "ok-form-511-eic-election": oklahomaEitc(worksheetEic, true),
+  "ok-sales-tax-relief-receipts": salesRelief("ok-form-511-eic-election", true),
 };
 
 export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
