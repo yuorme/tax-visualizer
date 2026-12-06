@@ -250,12 +250,14 @@ test("ME prices regular expenses and requests only material provider and adult s
   care.persons[0].netExpenses = 0;
   assert.equal(result(s).credit(ids.ME), 0);
   const adult = scenario("ME", [50000], 21, 3000);
+  adult.filingUnit.meAdultCareExpenses = [];
   assert.equal(result(adult).credit(ids.ME), 263);
+  delete adult.filingUnit.meAdultCareExpenses;
   const claim = adult.filingUnit.dependentCare;
   assert.ok(claim);
   claim.persons[0].ageAtCare = 20;
   claim.persons[0].netExpenses = 4000;
-  assert.match(reason(adult, "me-adult-dependent-care"), /\$88\./);
+  assert.match(reason(adult, "me-adult-dependent-care"), /\$263\./);
   claim.excludedDependentCareBenefits = 2000;
   assert.match(reason(adult, "me-adult-dependent-care"), /\$263\./);
   adult.filingUnit.dependents[0].age = 20;
@@ -478,6 +480,8 @@ test("Maine uses service age for Star 5 and all federal recipients for Form 2441
   assert.ok(care);
   s.filingUnit.dependents.push(child(5));
   care.persons.push({ personId: "child-5", ageAtCare: 5, netExpenses: 0 });
+  assert.match(reason(s, "me-adult-dependent-care"), /issues\/700/);
+  s.filingUnit.meAdultCareExpenses = [];
   assert.equal(result(s).credit("me-adult-dependent-care"), 0);
 });
 
@@ -559,7 +563,7 @@ test("Maine bounds unused adult bills by service category, federal rate and adul
   assert.match(reason(s, "me-adult-dependent-care"), /\$300\./);
 });
 
-test("Maine can establish a zero adult worksheet from filed expenses without federal parameters", () => {
+test("Maine can establish a zero adult worksheet from an empty declaration without federal parameters", () => {
   const i = stage("ME", { careExpenseBasis: 3000 });
   i.filingUnit.dependentCare = {
     persons: [{ personId: "recipient", ageAtCare: 24, incapableOfSelfCare: true, netExpenses: 3000 }],
@@ -567,6 +571,10 @@ test("Maine can establish a zero adult worksheet from filed expenses without fed
   const all = year.jurisdictions.find(j => j.jurisdiction === "US-ME")?.incomeTax.credits;
   assert.ok(all?.status === "available");
   i.data.incomeTax.credits = { ...all, programs: all.programs.filter(p => p.id === "me-adult-dependent-care") };
+  const missing = createStateCreditCalculator()(i);
+  assert.equal(missing.status, "incomplete");
+  assert.equal(missing.gaps[0].path, "me-adult-dependent-care");
+  i.filingUnit.meAdultCareExpenses = [];
   const r = createStateCreditCalculator()(i);
   assert.equal(r.status, "complete");
   assert.equal(r.value.returnLines["credit:me-adult-dependent-care:applied"], 0);

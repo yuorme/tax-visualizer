@@ -100,7 +100,7 @@ Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs 
 rule paths or add a household input shared across jurisdictions. Other PRs and every round 2 get one reviewer.
 Use distinct models in a pair, preferably one Claude and one Codex. For either slot, prefer a fallback in that slot's
 family, excluding the other reviewer's model even for a same-family pair. Wait for a usage-paused slot. Require both
-verdicts. The orchestrator rules on ranking disagreements and records the ruling in the fix brief. After a paired
+posted verdicts. The orchestrator rules on ranking disagreements and records the ruling in the fix brief. After a paired
 round 1, prefer the reviewer whose findings drove the fix for round 2 if still eligible. Otherwise choose one from
 the remaining eligible models in the order above. Reserve Opus for reviews and outage fallbacks. Effort defaults to
 `high` and is capped there except where listed above. Use `medium` only for Markdown or mechanical work. Pick the
@@ -131,8 +131,9 @@ See [Milestone retros](docs/agents/retros.md#milestone-retros) for retro procedu
 ## Merging
 `main` only changes through pull requests, and the `check` CI job must pass first (an admin can bypass in an
 emergency). The agent that finishes a branch pushes it and opens the pull request with `gh pr create`, using
-`--draft` when a human-merge condition below applies. The body says `Closes #N`. The orchestrator runs the reviewer,
-who posts a verdict on the pull request. The orchestrator sends any findings back to the same agent.
+`--draft` when a human-merge condition below applies. The body says `Closes #N`. The orchestrator dispatches reviewers
+and sends findings back to the author. Every reviewer posts their own verdict as a pull request comment, including
+both reviewers in a pair and every experiment arm.
 Use merge commits, not squash or rebase, so commit hashes survive (`.git-blame-ignore-revs` lists formatting commits
 by hash).
 Every pull request body, comment and review states the writer's model and effort.

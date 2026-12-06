@@ -261,6 +261,23 @@ const newJerseyBase: StateBaseFormula = ({ input, program, options }) => {
   if (options.filing === "separate-on-one-return") throw new CoverageError("filing", "NJ follows the federal unit");
   const p = program.params;
   const income = conformWages(input, { section125: false, traditional401k: true, roth401k: false }, "gross-wages");
+  const unit = input.filingUnit;
+  const entered = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits;
+  const filed = federalLines(input).additionalLines.careExcludedBenefits;
+  const taxable = unit.njTaxableCareBenefits;
+  // The first W-2 is the total on a sole-worker return. On a joint return the second W-2 can add more.
+  const first = unit.njFirstWorkerExcludedCareBenefits;
+  const unfiledMaximum = first === undefined ? 0 : unit.adults.length === 1 ? first : Infinity;
+  if (
+    (taxable === undefined && Math.max(entered ?? filed ?? unfiledMaximum, filed ?? 0) > 0) ||
+    (taxable !== undefined && taxable > Math.min(entered ?? Infinity, filed ?? Infinity))
+  )
+    throw new CoverageError(
+      program.id,
+      "Enter the NJ-taxable portion of excluded care benefits, including salary reductions and taxable employer contributions. See https://github.com/yuorme/tax-visualizer/issues/700.",
+    );
+  income.additions += taxable ?? 0;
+  income.adjustedGrossIncome += taxable ?? 0;
   const taxablePremiums = input.workers.reduce((sum, w) => sum + w.section125Reduction, 0);
   const medical = Math.round(
     excess(
