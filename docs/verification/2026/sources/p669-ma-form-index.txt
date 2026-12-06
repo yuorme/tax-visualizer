@@ -1,0 +1,144 @@
+Title: DRAFT 2026 Personal Income Tax Forms and Instructions
+URL: https://www.mass.gov/lists/draft-2026-personal-income-tax-forms-and-instructions
+Fetched: 2026-12-06
+SHA-256 of the original: aabaf0d91676d0364b84c02198ffc78a5c4dd12feee54daf89b3787efd39bee3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- This page, DRAFT 2026 Personal Income Tax Forms and Instructions, is offered by
+- Massachusetts Department of Revenue
+
+# DRAFT 2026 Personal Income Tax Forms and Instructions
+
+DOR has released its DRAFT 2026 MA Personal Income tax forms. These forms are subject to change only by federal or state legislative action.
+
+- Check Your Refund with MassTaxConnect
+- Make a Payment with MassTaxConnect
+
+Skip table of contents
+You skipped the table of contents section.
+
+## Form 1: MA Resident Income Tax Return
+
+DRAFT 2026 Form 1: Massachusetts Resident Income Tax Return, Open PDF file, 833.61 KB (English, PDF 833.61 KB)
+DRAFT 2026 Schedule HC: Health Care Information, Open PDF file, 786.41 KB (English, PDF 786.41 KB)
+DRAFT 2026 Schedule HC-CS: Health Care Information Continuation Sheet, Open PDF file, 671.34 KB (English, PDF 671.34 KB)
+DRAFT 2026 Form MA 1099-HC: Individual Mandate Massachusetts Health Care Coverage, Open PDF file, 694.47 KB (English, PDF 694.47 KB)
+DRAFT 2026 Schedule X: Other Income , Open PDF file, 669.43 KB (English, PDF 669.43 KB)
+DRAFT 2026 Schedule Y: Other Deductions, Open PDF file, 695.83 KB (English, PDF 695.83 KB)
+DRAFT 2026 Schedule DI: Dependent Information, Open PDF file, 725.38 KB (English, PDF 725.38 KB)
+DRAFT 2026 Schedule B: Interest, Dividends and Certain Capital Gains and Losses, Open PDF file, 740.13 KB (English, PDF 740.13 KB)
+DRAFT 2026 Schedule C: Massachusetts Profit or Loss from Business, Open PDF file, 781.75 KB (English, PDF 781.75 KB)
+DRAFT 2026 Schedule D: Long-Term Capital Gains and Losses Excluding Collectibles and pre-1996 installment sales, Open PDF file, 700.54 KB (English, PDF 700.54 KB)
+DRAFT 2026 Schedule CB: Circuit Breaker Credit, Open PDF file, 660.63 KB (English, PDF 660.63 KB)
+DRAFT 2026 Schedule E Reconciliation and Information: Total Supplemental Income and (Loss), Open PDF file, 2.67 MB (English, PDF 2.67 MB)
+DRAFT 2026 Schedule E-1: Rental Real Estate and Royalty Income and (Loss), Open PDF file, 1.51 MB (English, PDF 1.51 MB)
+DRAFT 2026 Schedule E-2: Partnership and S Corporation Income and (Loss), Open PDF file, 1.03 MB (English, PDF 1.03 MB)
+DRAFT 2026 Schedule E-3: Estate, Trust, REMIC and Farm Income and (Loss), Open PDF file, 1.27 MB (English, PDF 1.27 MB)
+DRAFT 2026 Schedule CMS: Credit Manager Schedule, Open PDF file, 4.3 MB (English, PDF 4.3 MB)
+DRAFT 2026 Schedule CRS: Credit Recapture Schedule, Open PDF file, 1.29 MB (English, PDF 1.29 MB)
+
+## Form 1-NR/PY: MA Nonresident or Part-Year Resident Income Tax Return
+
+DRAFT 2026 Form 1-NR/PY: Massachusetts Nonresident/Part-Year Tax Return, Open PDF file, 899.5 KB (English, PDF 899.5 KB)
+DRAFT 2026 Schedule HC: Health Care Information, Open PDF file, 786.41 KB (English, PDF 786.41 KB)
+DRAFT 2026 Schedule HC-CS: Health Care Information Continuation Sheet, Open PDF file, 671.34 KB (English, PDF 671.34 KB)
+DRAFT 2026 Form MA 1099-HC: Individual Mandate Massachusetts Health Care Coverage, Open PDF file, 694.47 KB (English, PDF 694.47 KB)
+DRAFT 2026 Schedule X: Other Income , Open PDF file, 669.43 KB (English, PDF 669.43 KB)
+DRAFT 2026 Schedule Y: Other Deductions, Open PDF file, 695.83 KB (English, PDF 695.83 KB)
+DRAFT 2026 Schedule DI: Dependent Information, Open PDF file, 725.38 KB (English, PDF 725.38 KB)
+DRAFT 2026 Schedule B: Interest, Dividends and Certain Capital Gains and Losses, Open PDF file, 740.13 KB (English, PDF 740.13 KB)
+DRAFT 2026 Schedule C: Massachusetts Profit or Loss from Business, Open PDF file, 781.75 KB (English, PDF 781.75 KB)
+DRAFT 2026 Schedule D: Long-Term Capital Gains and Losses Excluding Collectibles and pre-1996 installment sales, Open PDF file, 700.54 KB (English, PDF 700.54 KB)
+DRAFT 2026 Schedule CB: Circuit Breaker Credit, Open PDF file, 660.63 KB (English, PDF 660.63 KB)
+DRAFT 2026 Schedule E Reconciliation and Information: Total Supplemental Income and (Loss), Open PDF file, 2.67 MB (English, PDF 2.67 MB)
+DRAFT 2026 Schedule E-1: Rental Real Estate and Royalty Income and (Loss), Open PDF file, 1.51 MB (English, PDF 1.51 MB)
+DRAFT 2026 Schedule E-2: Partnership and S Corporation Income and (Loss), Open PDF file, 1.03 MB (English, PDF 1.03 MB)
+DRAFT 2026 Schedule E-3: Estate, Trust, REMIC and Farm Income and (Loss), Open PDF file, 1.27 MB (English, PDF 1.27 MB)
+DRAFT 2026 Schedule NTS-L-NR/PY: No Tax Status and Limited Income Credit, Open PDF file, 691.17 KB (English, PDF 691.17 KB)
+DRAFT 2026 Schedule R/NR: Resident/Nonresident Worksheet, Open PDF file, 1.94 MB (English, PDF 1.94 MB)
+
+## Additional Income Tax Forms & Schedules
+
+DRAFT 2026 Form 3M: Income Tax Return for Clubs and Other Organizations not Engaged in Business for Profit, Open PDF file, 3.34 MB (English, PDF 3.34 MB)
+DRAFT 2026 Form EFO: Personal Income Tax Declaration of Paper Filing, Open PDF file, 690.96 KB (English, PDF 690.96 KB)
+DRAFT 2026 Form PV: Massachusetts Income Tax Payment Voucher, Open PDF file, 651.08 KB (English, PDF 651.08 KB)
+DRAFT 2026 Form M-2210: Underpayment of Massachusetts Estimated Income Tax, Open PDF file, 2.64 MB (English, PDF 2.64 MB)
+DRAFT 2026 Form M-8379: Nondebtor Spouse Claim and Allocation for Refund Due, Open PDF file, 923.61 KB (English, PDF 923.61 KB)
+DRAFT 2026 Form M-8453: Individual Income Tax Declaration for Electronic Filing, Open PDF file, 906.03 KB (English, PDF 906.03 KB)
+DRAFT 2026 Form M-9325: Electronic Filing Information Handout, Open PDF file, 685.27 KB (English, PDF 685.27 KB)
+DRAFT 2026 Schedule 4% Surtax, Open PDF file, 671.06 KB (English, PDF 671.06 KB)
+DRAFT 2026 Schedule 62-WH: Massachusetts Personal Income Tax Withholding, Open PDF file, 1.78 MB (English, PDF 1.78 MB)
+DRAFT 2026 Schedule C-2: Excess Deductions Against Trade or Business Income, Open PDF file, 1.33 MB (English, PDF 1.33 MB)
+DRAFT 2026 Schedule D-IS: Long-Term Capital Gains and Losses Excluding Collectibles, Open PDF file, 1.01 MB (English, PDF 1.01 MB)
+DRAFT 2026 Schedule EC: Solar and Wind Energy Credit, Open PDF file, 1.13 MB (English, PDF 1.13 MB)
+DRAFT 2026 Schedule EDIP: Refundable Economic Development Incentive Program Credit, Open PDF file, 1.06 MB (English, PDF 1.06 MB)
+DRAFT 2026 Schedule EOAC: Economic Opportunity Area Credit, Open PDF file, 1.37 MB (English, PDF 1.37 MB)
+DRAFT 2026 Schedule FAF: Farming and Fisheries Credit, Open PDF file, 973.05 KB (English, PDF 973.05 KB)
+DRAFT 2026 Schedule FCI Foreign Corporation Income of U.S. Shareholder, Open PDF file, 1.05 MB (English, PDF 1.05 MB)
+DRAFT 2026 Schedule FCI Instructions, Open PDF file, 702.03 KB (English, PDF 702.03 KB)
+DRAFT 2026 Schedule SC: Septic Credit for Repairing or Replacing a Failed Cesspool or Septic System, Open PDF file, 1.9 MB (English, PDF 1.9 MB)
+DRAFT 2026 Schedule OJC: Income Tax Due to Other Jurisdictions, Open PDF file, 1.73 MB (English, PDF 1.73 MB)
+DRAFT 2026 Schedule LP: Credit for Removing or Covering Lead Paint on Residential Premises, Open PDF file, 1.33 MB (English, PDF 1.33 MB)
+Form ABT: Application for Abatement , Open PDF file, 78.91 KB (English, PDF 78.91 KB)
+Form 84: Application for Relief from Joint Income Tax Liability, Open PDF file, 39.83 KB (English, PDF 39.83 KB)
+Form M-12508: Massachusetts Questionnaire for Non-Requesting Spouse, Open PDF file, 158.81 KB (English, PDF 158.81 KB)
+Form M-1310: Statement of Claimant to Refund Due a Deceased Taxpayer, Open PDF file, 55.42 KB (English, PDF 55.42 KB)
+Schedule TDS: Taxpayer Disclosure Statement , Open PDF file, 20.41 KB (English, PDF 20.41 KB)
+
+## Prior Year Income & All DOR Forms
+
+Prior Year Income Forms, Schedules, & Instructions
+All DOR Tax Forms, Schedules, & Instructions
+
+## E-file & Pay - Tax Filing Assistance
+
+E-file and Pay Your MA Personal Income Taxes
+
+E-filing is the fastest way to file your Massachusetts personal income tax return and get your refund from DOR. Learn what e-filing and payment options are available and what you will need.
+
+Personal Income Tax Filing Assistance
+
+Get resources to help you file and pay your Massachusetts taxes. From updates to e-filing, this page has you covered. Also included is how to amend a return and file an extension.
+
+## Contact
+
+#### Phone
+
+Contact Center (617) 887-6367
+Toll-free in Massachusetts (800) 392-6089
+
+9 a.m.–4 p.m., Monday through Friday
+
+#### Online
+
+Contact the Massachusetts Department of Revenue
+Log in to MassTaxConnect
+Sign up for DOR updates
+Translation Help
+
+## Contact
+
+### DOR Contact
+
+#### Phone
+
+Contact Center (617) 887-6367
+Toll-free in Massachusetts (800) 392-6089
+
+9 a.m.–4 p.m., Monday through Friday
+
+#### Online
+
+Contact the Massachusetts Department of Revenue
+Log in to MassTaxConnect
+Sign up for DOR updates
+Translation Help
+
+## Help Us Improve Mass.gov with your feedback
+
+Thank you for your website feedback! We will use this information to improve this page.
+
+If you need assistance, please contact us.
+
+If you would like to continue helping us improve Mass.gov, join our user panel to test new features for the site.

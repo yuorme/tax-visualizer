@@ -11,6 +11,7 @@ ma-child-family:
       basis: derived
       estimated: true
       derivation: More than half a twelve-month year requires seven whole residence months in the household model.
+        Resolve exceptional residence at https://github.com/yuorme/tax-visualizer/issues/707.
   birth-year-age:
     status: available
     value: 0
@@ -21,3 +22,4 @@ ma-child-family:
       basis: derived
       estimated: true
       derivation: A birth-year child is age zero at year end. Qualification flags attest to residence since birth.
+        Resolve exceptional residence at https://github.com/yuorme/tax-visualizer/issues/707.

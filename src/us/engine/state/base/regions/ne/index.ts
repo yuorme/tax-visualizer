@@ -1,12 +1,13 @@
 import type { StateBaseRegistry } from "../../types.ts";
 import { pennsylvania } from "./pennsylvania.ts";
-import { connecticut, maine, massachusetts, newJersey, rhodeIsland, vermont } from "./rules.ts";
+import { connecticut, maine, massachusetts, massachusettsCareBase, newJersey, rhodeIsland, vermont } from "./rules.ts";
 
 /** NY belongs to the pilot; NH uses the calculator's single shared verified-zero registration. */
 export const rules: StateBaseRegistry = {
   "ct-agi-exemption": connecticut,
   "me-agi-deduction-exemption": maine,
   "ma-wage-base": massachusetts,
+  "ma-care-wage-base-v1": massachusettsCareBase,
   "ri-federal-agi-base": rhodeIsland,
   "vt-federal-agi-base": vermont,
   "vt-medical-deduction": "component",

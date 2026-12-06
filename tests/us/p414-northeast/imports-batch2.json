@@ -4,7 +4,9 @@
   "files": [
     {
       "path": "data/us/2026/northeast/MA.yaml",
-      "sha256": "a03f40ea91ee3074ce40bf2d9d662b594f7bf499d68b491019be04dc313d83b3"
+      "sha256": "a03f40ea91ee3074ce40bf2d9d662b594f7bf499d68b491019be04dc313d83b3",
+      "productionSha256": "18371ba5156546b4637060655247b0f7987451bfad657faa4830b547ca5ce816",
+      "change": "Massachusetts Form 1 line 46, https://github.com/yuorme/tax-visualizer/issues/669"
     },
     {
       "path": "data/us/2026/northeast/NJ.yaml",
