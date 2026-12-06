@@ -1,0 +1,38 @@
+{
+  "wiCapped": {
+    "wages": [25000, 8000],
+    "excluded": 7500,
+    "net": [10000, 1000],
+    "applied": 310,
+    "stateTax": -149,
+    "yearlyTax": -3453.5
+  },
+  "wiMissingPerson": { "wages": [7500, 7500], "excluded": 7500, "applied": 0, "stateTax": -177, "yearlyTax": -5156.5 },
+  "mnPhaseout": [
+    { "wages": 100000, "expenses": [3000], "credit": 0 },
+    { "wages": 89600, "expenses": [6000, 0], "credit": 0 },
+    { "wages": 89599, "expenses": [6000, 0], "credit": 1 }
+  ],
+  "mnOperator": [
+    { "ages": [8], "wages": [50000], "expenses": [0], "excluded": 0, "credit": 0 },
+    { "ages": [6], "wages": [50000], "expenses": [3000], "excluded": 0, "credit": 600 },
+    { "ages": [0], "wages": [50000, 0], "expenses": [0], "excluded": 0, "credit": 600 },
+    { "ages": [0], "wages": [601, 409], "expenses": [0], "excluded": 0, "credit": 354 },
+    { "ages": [0], "wages": [50000], "expenses": [800], "excluded": 2000, "credit": 200 },
+    { "ages": [0, 8], "wages": [49000, 1000], "expenses": [200, 2500], "excluded": 0, "credit": 800 },
+    { "ages": [0, 8], "wages": [45000, 5000], "expenses": [200, 1800], "excluded": 0, "credit": 960 },
+    { "ages": [3], "wages": [50000, 0], "expenses": [0], "excluded": 0, "credit": 0 }
+  ],
+  "mnNewbornMonths": {
+    "wages": [1000, 0],
+    "minimumMonths": 5,
+    "credit": 788,
+    "wagesAtCap": [1750, 0],
+    "creditAtCap": 1050
+  },
+  "iaElection": [
+    { "age": 2, "wages": [50000], "expenses": 3000, "credit": 0 },
+    { "age": 7, "wages": [40000, 10000], "expenses": 3000, "credit": 0 },
+    { "age": 8, "wages": [50000], "expenses": 0, "credit": 0 }
+  ]
+}
