@@ -89,6 +89,9 @@ test("Wisconsin's addback reprices the state deduction and EIC; WI-2441 still us
   assert.equal(r.income.federal.earnedIncomeCredit, 251);
   assert.equal(r.line("credit:wi-eitc:applied"), 0);
   assert.equal(result(scenario("WI", [75000], [0], 7500)).credit("wi-dependent-care"), 875);
+  const phaseIn = result(scenario("WI", [9000], [0], 7500));
+  assert.equal(phaseIn.income.federal.earnedIncomeCredit, 3069);
+  assert.equal(phaseIn.line("credit:wi-eitc:applied"), 157);
 });
 
 test("Wisconsin allocates taxable benefits to married wages while leaving WI-2441 earnings federal", () => {

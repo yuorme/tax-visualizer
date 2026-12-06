@@ -37,7 +37,9 @@ credits. The common nonrefundable ledger limits all of these credits to the rema
   WI-2441 line 5 is $7,500 − $5,000 = $2,500. At 35%, line 14 is $875. Box 16 and Wisconsin AGI also increase
   by $2,500. At $52,500 the taxpayer exceeds the $51,593 one-child EIC cutoff. The actual federal EIC at
   $50,000 is $251, but Wisconsin line 31 uses zero. At exactly $5,000 of excluded benefits both the addition
-  and the fully reimbursed care credit are zero.
+  and the fully reimbursed care credit are zero. On the phase-in side, $9,000 of federal wages and $2,500
+  of taxable benefits put Wisconsin in the $11,500–$11,549 EIC row. Its midpoint of $11,525 × 34% rounds to
+  $3,919. Wisconsin pays 4% × $3,919 = $157.
 - At $75,000, $1,000 of care produces $350. At $75,001 it produces $340. A joint return crosses the
   corresponding boundary at $150,001 and its next $4,000 step at $154,001. At $110,000 for one adult and
   $22,000 of care for two people (all paid for one), $20,000 × 20% gives $4,000.
@@ -93,15 +95,16 @@ digests for the three activated state files. [Batch tracking][issue] · [Golden 
 ### Mutation runs
 
 In a scratch copy, the 14 production-household tests passed before mutation. Each edit below was applied
-individually. All 27 edits failed an assertion. Restoring the source passed all 14 tests again.
+individually. All 37 edits failed an assertion. Restoring the source passed all 14 tests again.
 The scratch runner reused the parsed production parameters for the three states.
 
 | Worksheet | Deliberate changes rejected |
 | --- | --- |
 | M1CD (6) | Floor the income step, use the multiple-person cap for one, ignore exclusions, ignore lower earnings, omit the AGI reduction, or truncate its half-dollar. |
 | WI-2441 (9) | Move care after the school credit, drop taxable reimbursements, reduce the state ceiling by federal exclusions, increase the federal earnings cap, use state AGI, use the other filing status, omit the second step, remove the rate floor, or truncate the credit. |
-| Wisconsin income and coverage (5) | Accept missing qualifying persons, omit the wage addition from AGI, match the original federal EIC, swap the spouses’ wage shares, or ignore missing allocation. |
+| Wisconsin income and coverage (6) | Omit the addition from phase-in earnings, accept missing qualifying persons, omit the wage addition from AGI, match the original federal EIC, swap the spouses’ wage shares, or ignore missing allocation. |
 | IA 1040 (4) | Use state AGI, include a threshold in the lower tier, match the allowed federal credit, or truncate the refund. |
+| All three states (9) | Reverse each state’s refundability, reject a child turning 13 after the service, or require an SSN in place of a timely ITIN. |
 | Elections and filed exclusion (3) | Ignore the Minnesota operator election, the Iowa development election, or the federal exclusion ceiling. |
 
 [issue]: https://github.com/yuorme/tax-visualizer/issues/669
