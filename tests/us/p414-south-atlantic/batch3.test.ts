@@ -10,6 +10,7 @@ import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { districtCredits } from "../../../src/us/engine/state/credits/dc.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-sa/reference-values.json" with { type: "json" };
@@ -928,6 +929,60 @@ test(`${label} an explicit twelve-month DC lease prices both sides of the Michig
   }
 });
 
+// Check the worksheet's own evidence as well as the credit shown by the comparison.
+// The credit calculator also tracks numeric reads when it wraps the worksheet.
+function assertHousingEvidence(scenario: UsScenario, expectedAmount: number, sourceGroups: string[][]) {
+  const { quantities, results } = calculateHousehold(scenario, dcYear);
+  const [district] = results;
+  const tax = completeCredit(district.incomeTax);
+  const applied = tax.stateTaxes[0].refundableCredits.find(c => c.programId === housingId);
+  assert.ok(applied);
+  assert.equal(applied.amount, expectedAmount);
+  assert.equal(applied.evidence.estimated, sourceGroups.length > 0);
+  for (const source of sourceGroups.flat()) assert.ok(applied.evidence.sources.includes(source), source);
+
+  const program = pilotPrograms(column.housingCredits).find(p => p.id === housingId);
+  assert.ok(program);
+  const worksheet = districtCredits[program.program];
+  assert.ok("calculate" in worksheet);
+  const input = filedCreditInput({
+    jurisdiction: home,
+    id: housingId,
+    income: tax.federal.adjustedGrossIncome,
+    tax: 0,
+    net: 0,
+    expected: {},
+  });
+  const result = worksheet.calculate(
+    {
+      input: { ...input, filingUnit: scenario.filingUnit, quantities, jurisdictionInputs: district.inputs },
+      applied: new Map(),
+      entitlements: new Map(),
+    },
+    program,
+  );
+  assert.equal(result.amount, expectedAmount);
+  assert.deepEqual(
+    (result.evidence ?? []).map(e => ({ sources: e.sources, estimated: e.estimated })),
+    sourceGroups.map(sources => ({ sources, estimated: true })),
+  );
+}
+
+test(`${label} Schedule H carries the default owner bill's housing evidence`, () => {
+  const input = owner(50000, 0, { entries: { homeValue: 500000 }, overrides: {} });
+  assertHousingEvidence(input, golden.scheduleH.defaultOwnerBill, [["p4-sa-acs-housing"]]);
+});
+
+test(`${label} Schedule H carries the shared month and annual rent evidence when both are defaulted`, () => {
+  const input = renter(50000, 1500);
+  delete input.household.monthlyQualifyingRent;
+  delete input.household.qualifyingRentMonths;
+  assertHousingEvidence(input, golden.scheduleH.defaultSharedRent, [
+    ["p4-fed-model-defaults"],
+    ["p4-sa-acs-housing", "p4-fed-model-defaults"],
+  ]);
+});
+
 test(`${label} explicit DC lease evidence follows the monthly rent used by Schedule H`, () => {
   const input = scheduleH(renter(50000, 1500), { finalDcRentalMonths: 12 });
   const credit = () => {
@@ -940,10 +995,12 @@ test(`${label} explicit DC lease evidence follows the monthly rent used by Sched
   assert.equal(entered.evidence.estimated, golden.scheduleH.twelveMonthDcLease.estimatedWithEnteredRent);
   delete input.household.qualifyingRentMonths;
   assert.deepEqual(credit(), entered);
+  assertHousingEvidence(input, entered.amount, []);
   delete input.household.monthlyQualifyingRent;
   const proxy = credit();
   assert.equal(proxy.evidence.estimated, true);
   assert.ok(proxy.evidence.sources.includes("p4-sa-acs-housing"));
+  assertHousingEvidence(input, proxy.amount, [["p4-sa-acs-housing"]]);
 });
 
 test(`${label} Schedule H annualizes the last DC lease and subtracts supplements after the cap`, () => {

@@ -1,4 +1,5 @@
 import { attainedAge } from "../../../contracts/household.ts";
+import type { Evidence } from "../../../contracts/values.ts";
 import { type Fields, program as federalProgram } from "../../federal/parameters.ts";
 import { earnedIncomeCredit, eitcTableAmount } from "../../federal/tables.ts";
 import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
@@ -12,6 +13,7 @@ import {
   number,
   percentage,
   qualifyingChildren,
+  resolvedEvidence,
   rows,
   section24Dependent,
 } from "./shared.ts";
@@ -28,12 +30,17 @@ function monthEnd(params: Fields, key: string): number {
 }
 
 /** Rent at the final lease, annualized only when the other DC leases establish the rest of the year. */
-function scheduleHRent(input: CreditInput, yearMonths: number, annualizeFinalLease: boolean) {
+function scheduleHRent(
+  input: CreditInput,
+  yearMonths: number,
+  annualizeFinalLease: boolean,
+  readAmount: typeof amount,
+) {
   const facts = input.jurisdictionInputs.dcScheduleH;
   if (facts?.priorDcRentalMonths !== undefined && facts.finalDcRentalMonths === undefined)
     throw new CoverageError("dcScheduleH.finalDcRentalMonths", "Enter the duration of the final DC lease");
   const months =
-    facts?.finalDcRentalMonths ?? amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
+    facts?.finalDcRentalMonths ?? readAmount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
   if (months !== yearMonths && (!annualizeFinalLease || facts?.priorDcRentalMonths === undefined))
     throw new CoverageError(
       facts?.finalDcRentalMonths === undefined ? "quantities.qualifyingRentMonths" : "dcScheduleH.priorDcRentalMonths",
@@ -54,8 +61,11 @@ function scheduleHRent(input: CreditInput, yearMonths: number, annualizeFinalLea
   )
     throw new CoverageError("quantities.monthlyQualifyingRent", "Enter the rent paid under the last lease");
   return facts?.finalDcRentalMonths === undefined
-    ? amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent")
-    : decimalProduct(amount(input.quantities.monthlyQualifyingRent, "quantities.monthlyQualifyingRent"), yearMonths);
+    ? readAmount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent")
+    : decimalProduct(
+        readAmount(input.quantities.monthlyQualifyingRent, "quantities.monthlyQualifyingRent"),
+        yearMonths,
+      );
 }
 
 function scheduleHSenior(input: CreditInput, params: Fields) {
@@ -282,12 +292,19 @@ export const districtCredits: CreditRegistry = {
       const senior = scheduleHSenior(input, params);
       if (income > (senior ? number(params, "senior-income-cap", "USD/year") : ordinaryCap)) return { amount: 0 };
       const entireYear = Number(effective.through.slice(5, 7)) - Number(effective.from.slice(5, 7)) + 1;
+      const evidence: Evidence[] = [];
+      const readHousingAmount: typeof amount = (field, path) => {
+        evidence.push(...resolvedEvidence(field));
+        return amount(field, path);
+      };
       const tax =
         input.quantities.tenure === "owner"
-          ? Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"))
+          ? Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"))
           : Math.round(
               decimalProduct(
-                Math.round(scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true)),
+                Math.round(
+                  scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount),
+                ),
                 percentage(params, "rent-property-tax-percent"),
               ),
             );
@@ -300,7 +317,7 @@ export const districtCredits: CreditRegistry = {
       const excess = decimalSum(tax, -decimalProduct(income, rate));
       const credit = Math.round(Math.min(number(params, "maximum", "USD/year"), Math.max(0, excess)));
       const supplement = renter ? Math.round(facts?.annualRentalSupplement ?? 0) : 0;
-      return { amount: Math.max(0, credit - supplement) };
+      return { amount: Math.max(0, credit - supplement), evidence };
     },
   },
 };

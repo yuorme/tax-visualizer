@@ -142,6 +142,13 @@ The explicit DC lease and monthly rent give a credit calculated from entered fac
 does not change its evidence. Using the ACS monthly rent adds the housing proxy to the credit's sources.
 [MI-1040CR worksheet](../sources/p4-mw-mi-homestead-formula.txt) · [DC Schedule H][h-form]
 
+At $50,000 AGI the contribution is $2,000. For a $500,000 home, the ACS effective rate gives a bill of
+$500,000 × (713,609,000 ÷ 113,340,836,600) = $3,148.07, rounded to $3,148. The **$1,148** award uses
+the bill's ACS evidence. With default rent and months, 20% × $2,075 × 12 − $2,000 = $2,980, capped at
+**$1,475**. The worksheet uses the ACS rent and full-year assumption. With an explicit DC term, only a
+defaulted monthly rent contributes housing evidence. The tests check both the worksheet and applied credit.
+[DC housing inputs](../../../../tests/us/p4-sa/derived/DC-housing.json) · [DC Schedule H][h-form]
+
 For a taxable private rental with an $800 annual Title III supplement, subtract the supplement after the cap,
 giving **$675**. A $1,476 supplement reduces the award to $0. Public or tax-exempt housing yields $0.
 A subsidized tenant must establish the property's eligibility, the actual rent and the supplement. A missing
@@ -178,6 +185,11 @@ shared rent gave $1,000 and put DC above Michigan. Ignoring legacy employer bene
 claim. Ignoring a removed spouse, checking the claimant before either definitive exclusion, making the senior
 income ceiling exclusive, and adding unused shared rent evidence each failed its targeted assertion. All 68
 clean DC tests passed. [Batch-3 probes][tests] · [Employer benefits #679][care-inputs]
+
+At `44adb976` the worksheet returned no input evidence for the defaulted owner bill, shared rent or monthly
+rent under an explicit DC lease. All three default-evidence assertions failed on that revision. The household
+calculator also tracks numeric reads, so its applied-credit assertions alone did not detect the omission.
+[Batch-3 probes][tests]
 
 [tests]: ../../../../tests/us/p414-south-atlantic/batch3.test.ts
 [goldens]: ../../../../tests/us/p414-south-atlantic/golden-batch3.json

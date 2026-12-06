@@ -78,6 +78,8 @@
     "seniorIncomeCeiling": 1237,
     "contributionHalfDollar": 149,
     "lastLeaseAnnualized": 1475,
+    "defaultOwnerBill": 1148,
+    "defaultSharedRent": 1475,
     "missingFinalTerm": "dcScheduleH.finalDcRentalMonths",
     "conflictingClaimantAge": "dcScheduleH.claimantAge",
     "removedSpouseGap": "dcScheduleH.claimantId",
