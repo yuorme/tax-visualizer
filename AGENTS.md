@@ -93,12 +93,18 @@ compared numerically (6.10 > 6.9). Record the exact ID used.
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
 reviews. Sol and Astra are distinct models. Consider Opus `high` only below both Claude usage cutoffs (95% five-hour,
-90% seven-day). From the remaining models, choose Opus `high` first, then Sol `max`, then Astra `high`. Wait if none
-qualifies. Every review is adversarial. A Complex task gets two reviewers, a Claude and a Codex slot, each picked by
-this order excluding the branch's authors; each slot falls back only within its own family or waits, and a paused
-usage limit makes that slot wait; merge needs both. Other classes get one. Reserve Opus for reviews and outage
-fallbacks. Effort defaults to `high` and is capped there except where listed above. Use `medium` only for Markdown or
-mechanical work. Pick the higher class if unsure. Retros report class, model and effort per issue.
+90% seven-day). Choose Opus `high`, then Sol, then Astra `high`. Wait if none qualifies. Sol uses `high` for round-2
+deltas and Data, scripts and docs PRs, `max` for Complex round 1, and `xhigh` for Normal engine-rule round 1.
+
+Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent
+rule paths or add a household input shared across jurisdictions. Other PRs and every round 2 get one reviewer.
+Use distinct models in a pair, preferably one Claude and one Codex. For either slot, prefer a fallback in that slot's
+family, excluding the other reviewer's model even for a same-family pair. Wait for a usage-paused slot. Require both
+verdicts. The orchestrator rules on ranking disagreements and records the ruling in the fix brief. After a paired
+round 1, prefer the reviewer whose findings drove the fix for round 2 if still eligible. Otherwise choose one from
+the remaining eligible models in the order above. Reserve Opus for reviews and outage fallbacks. Effort defaults to
+`high` and is capped there except where listed above. Use `medium` only for Markdown or mechanical work. Pick the
+higher class if unsure. Retros report class, model and effort per issue.
 
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
