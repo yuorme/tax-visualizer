@@ -10,8 +10,26 @@ const workerSchema = z.strictObject({
     .strictObject({ residentMonths: nonnegativeSchema.int().max(12), prisonDays: nonnegativeSchema.int().max(366) })
     .optional(),
   eligibleSsn: z.boolean(),
-  // Federally taxable periodic qualified-plan pension, with no early-distribution penalty.
+  // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
+  // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  // Iowa Code §422.7(19). Each survivor payment is already included in this recipient's taxable pension.
+  iaDisabledForPensionExclusion: z.boolean().optional(),
+  iaSurvivorPensions: z
+    .array(
+      z.strictObject({
+        amount: nonnegativeSchema,
+        // Use surviving-spouse for every spouse and insurable-interest for a qualifying nonspouse beneficiary.
+        beneficiary: z.enum(["surviving-spouse", "insurable-interest"]),
+        // Form 8880 line 4 distinguishes a nonspouse's inherited IRA (including an individual retirement
+        // annuity) from a qualified employer plan. Older entries may lack the account type.
+        inheritedIra: z.boolean().optional(),
+        decedentWouldQualifyByAgeOrDisability: z.boolean(),
+        // Paid under §97B.49B, §97B.49C, or chapters 97A, 410, or 411.
+        coveredPublicSafetyPlan: z.boolean(),
+      }),
+    )
+    .optional(),
   claimableAsDependent: z.boolean().optional(),
   // R.C. 5747.025(B), including the other taxpayer's Ohio MAGI limit.
   ohExemptionAllowableToAnother: z.boolean().optional(),
@@ -45,7 +63,9 @@ export const federallyClaimable = (adult: z.infer<typeof workerSchema>) =>
 const carePayment = z.strictObject({
   qualifiedDcFacility: z.boolean(),
   serviceMonth: z.int().min(1).max(12),
-  amountPaid: nonnegativeSchema,
+  amountPaid: nonnegativeSchema.describe(
+    "Care paid for the service month, net of reimbursements. Report excluded employer benefits separately for Schedule ELC.",
+  ),
 });
 const carePerson = z.strictObject({
   // One record attests dependency (including the custodial-parent exceptions), residence, TIN and provider eligibility.
@@ -263,13 +283,19 @@ const ndClaim = z.strictObject({
   permanentlyTotallyDisabled: z.boolean(),
   adjustedHouseholdIncome: nonnegativeSchema,
 });
+const ndRentRefund = ndClaim.extend({ annualEligibleRent: nonnegativeSchema });
 const ndRelief = z.discriminatedUnion("tenure", [
   z.strictObject({
     tenure: z.literal("owner"),
+    // Approval applying to this tax bill (mobile homes on leased lots pay in advance).
     primaryResidenceApproved: z.boolean(),
+    // The pre-relief bill is eligible general tax, paid in full within the applicable county discount period.
+    paidInFullByDiscountDeadline: z.boolean().optional(),
     homestead: ndClaim.extend({ taxableAssessedValue: nonnegativeSchema, millRate: nonnegativeSchema }).optional(),
+    // Separate application for eligible rent on the lot beneath the owned mobile home.
+    mobileHomeLotRefund: ndRentRefund.optional(),
   }),
-  ndClaim.extend({ tenure: z.literal("renter"), annualEligibleRent: nonnegativeSchema }),
+  ndRentRefund.extend({ tenure: z.literal("renter") }),
 ]);
 // M1PR-SR line 7 is net of the previous special refund. Line 2 uses Worksheet 3's whole percent.
 const mnSpecialRefund = z.strictObject({
@@ -317,7 +343,10 @@ export const homeOverridesSchema = z
       .optional(),
     dcScheduleH: z
       .strictObject({
+        claimantId: z.string().min(1).optional(),
+        // Older saves identify the claimant by calendar age. Match it to a filing adult before use.
         claimantAge: nonnegativeSchema.int().optional(),
+        finalDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         taxablePrivateRental: z.boolean().optional(),
         annualRentalSupplement: nonnegativeSchema.optional(),
@@ -534,6 +563,7 @@ export const scenarioSchema = z
     const housing = s.homeOverrides?.dcScheduleH;
     if (housing) {
       const rentalFacts =
+        housing.finalDcRentalMonths !== undefined ||
         housing.priorDcRentalMonths !== undefined ||
         housing.taxablePrivateRental !== undefined ||
         housing.annualRentalSupplement !== undefined;
@@ -543,7 +573,7 @@ export const scenarioSchema = z
           path: ["homeOverrides", "dcScheduleH"],
           message: "Rental facts require renter tenure",
         });
-      if ((housing.priorDcRentalMonths ?? 0) + (s.household.qualifyingRentMonths ?? 0) > 12)
+      if ((housing.priorDcRentalMonths ?? 0) + (housing.finalDcRentalMonths ?? 0) > 12)
         ctx.addIssue({
           code: "custom",
           path: ["homeOverrides", "dcScheduleH"],

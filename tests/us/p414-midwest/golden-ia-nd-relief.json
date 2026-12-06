@@ -9,7 +9,233 @@
       "agi": 76000,
       "excluded": 10000,
       "state": 1204
+    },
+    {
+      "ages": [55, 56],
+      "wages": [30000, 30000],
+      "pensions": [10000, 6000],
+      "agi": 76000,
+      "excluded": 16000,
+      "state": 976
     }
+  ],
+  "pensionSpending": [{ "pension": 999.99, "salesCents": 46382 }, { "pension": 1000, "salesCents": 63732 }],
+  "iowaDisabilityOnly": { "age": 54, "wages": 50000, "pension": 10000, "excluded": 10000, "state": 1248 },
+  "survivorSaver": [
+    {
+      "case": "parent IRA annuity",
+      "ira": true,
+      "spouse": false,
+      "survivor": 2000,
+      "eligibleDecedent": true,
+      "excluded": 2000,
+      "credit": 793,
+      "federal": 0
+    },
+    {
+      "case": "parent IRA with ineligible decedent",
+      "ira": true,
+      "spouse": false,
+      "survivor": 2000,
+      "eligibleDecedent": false,
+      "excluded": 0,
+      "credit": 793,
+      "federal": 0
+    },
+    {
+      "case": "parent employer plan",
+      "ira": false,
+      "spouse": false,
+      "survivor": 2000,
+      "eligibleDecedent": true,
+      "excluded": 2000,
+      "credit": 0,
+      "federal": 793
+    },
+    {
+      "case": "spouse IRA",
+      "ira": true,
+      "spouse": true,
+      "survivor": 2000,
+      "eligibleDecedent": true,
+      "excluded": 2000,
+      "credit": 0,
+      "federal": 793
+    },
+    {
+      "case": "parent IRA plus personal pension",
+      "ira": true,
+      "spouse": false,
+      "survivor": 1000,
+      "eligibleDecedent": true,
+      "excluded": 1000,
+      "credit": 500,
+      "federal": 293
+    }
+  ],
+  "iowaSurvivors": [
+    {
+      "case": "qualifying deceased spouse",
+      "spouse": true,
+      "decedentEligible": true,
+      "publicSafety": false,
+      "survivorPayment": 10000,
+      "disabled": false,
+      "excluded": 10000,
+      "state": 1248
+    },
+    {
+      "case": "insurable interest, mixed pension",
+      "spouse": false,
+      "decedentEligible": true,
+      "publicSafety": false,
+      "survivorPayment": 4000,
+      "disabled": false,
+      "excluded": 4000,
+      "state": 1476
+    },
+    {
+      "case": "ordinary surviving spouse, ineligible decedent",
+      "spouse": true,
+      "decedentEligible": false,
+      "publicSafety": false,
+      "survivorPayment": 10000,
+      "disabled": false,
+      "excluded": 0,
+      "state": 1628
+    },
+    {
+      "case": "covered public-safety spouse",
+      "spouse": true,
+      "decedentEligible": false,
+      "publicSafety": true,
+      "survivorPayment": 4000,
+      "disabled": false,
+      "excluded": 4000,
+      "state": 1476
+    },
+    {
+      "case": "public-safety nonspouse, ineligible decedent",
+      "spouse": false,
+      "decedentEligible": false,
+      "publicSafety": true,
+      "survivorPayment": 10000,
+      "disabled": false,
+      "excluded": 0,
+      "state": 1628
+    },
+    {
+      "case": "disabled recipient, mixed pension",
+      "spouse": true,
+      "decedentEligible": true,
+      "publicSafety": false,
+      "survivorPayment": 4000,
+      "disabled": true,
+      "excluded": 10000,
+      "state": 1248
+    }
+  ],
+  "ndSenior": [
+    { "age": 64, "januaryFirst": false, "bill": 1500, "mobile": false, "income": "complete", "property": 0 },
+    {
+      "age": 64,
+      "januaryFirst": true,
+      "bill": 1500,
+      "mobile": false,
+      "income": "incomplete",
+      "property": 0,
+      "known": 2295
+    },
+    {
+      "age": 64,
+      "januaryFirst": true,
+      "bill": 4000,
+      "mobile": true,
+      "income": "incomplete",
+      "property": -30,
+      "known": 2265
+    },
+    { "age": 65, "januaryFirst": false, "bill": 1500, "mobile": false, "income": "CoverageError" }
+  ],
+  "ndPropertyPayments": [
+    {
+      "bill": 0.7,
+      "mills": 0,
+      "early": true,
+      "approved": false,
+      "lotRent": null,
+      "alreadyNet": false,
+      "paid": 0.66,
+      "refund": 0
+    },
+    {
+      "bill": 4000,
+      "mills": 200,
+      "early": true,
+      "lotRent": 9600,
+      "lotApplicantAge": 64,
+      "lotDisabled": true,
+      "alreadyNet": false,
+      "paid": 490,
+      "refund": 520
+    },
+    {
+      "bill": 4000,
+      "mills": 0,
+      "early": true,
+      "lotRent": null,
+      "alreadyNet": false,
+      "approved": false,
+      "paid": 3800,
+      "refund": 0
+    },
+    {
+      "bill": 4000,
+      "mills": 200,
+      "early": true,
+      "lotRent": 9600,
+      "alreadyNet": false,
+      "approved": false,
+      "paid": 2090,
+      "refund": 520
+    },
+    {
+      "bill": 4000,
+      "mills": 200,
+      "early": true,
+      "lotRent": 9600,
+      "alreadyNet": false,
+      "lotApplicantAge": 64,
+      "paid": 490,
+      "refund": 0
+    },
+    {
+      "bill": 4000,
+      "mills": 200,
+      "early": true,
+      "lotRent": 9600,
+      "alreadyNet": false,
+      "lotIncome": 40000,
+      "paid": 490,
+      "refund": 320
+    },
+    { "bill": 1500, "mills": 0, "early": false, "lotRent": null, "alreadyNet": false, "paid": 0, "refund": 0 },
+    { "bill": 1500, "mills": 0, "early": false, "lotRent": 9600, "alreadyNet": false, "paid": 0, "refund": 520 },
+    { "bill": 4000, "mills": 200, "early": false, "lotRent": null, "alreadyNet": false, "paid": 600, "refund": 0 },
+    { "bill": 4000, "mills": 200, "early": true, "lotRent": 9600, "alreadyNet": false, "paid": 490, "refund": 520 },
+    { "bill": 490, "mills": 200, "early": true, "lotRent": 9600, "alreadyNet": true, "paid": 490, "refund": 520 },
+    {
+      "bill": 4000,
+      "mills": 200.1,
+      "taxableValue": 19990,
+      "early": true,
+      "lotRent": 7000,
+      "alreadyNet": false,
+      "paid": 489.14,
+      "refund": 0
+    },
+    { "bill": 1684.21, "mills": 0, "early": true, "lotRent": null, "alreadyNet": false, "paid": 0, "refund": 0 },
+    { "bill": 1684.22, "mills": 0, "early": true, "lotRent": null, "alreadyNet": false, "paid": 0.01, "refund": 0 }
   ],
   "surtax": [
     { "wages": 9000, "children": 0, "line18": 0, "city": 0, "county": 0, "payment": 0 },

@@ -15,6 +15,7 @@ import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
+import { requireNorthDakotaWorkingAgeReturn } from "./household/north-dakota.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
@@ -74,6 +75,18 @@ function totals(lines: readonly TaxLine[]): TaxTotals {
     : { status: "complete", knownTaxSubtotal, netYearlyTax: knownTaxSubtotal, eligibleForRanking: true };
 }
 
+function lakeElectionTax(lines: readonly TaxLine[]): number {
+  let total = 0;
+  for (const line of lines) {
+    // Compare the federal, IT-40 and CT-40 amounts in whole dollars. City tax is identical on both returns.
+    if (line.category === "income" || line.id === "county-income") {
+      const amount = line.amount ?? 0;
+      total += Math.sign(amount) * Math.round(Math.abs(amount));
+    }
+  }
+  return total;
+}
+
 function programEvidence(sets: readonly ProgramSet[]): Evidence[] {
   return sets.flatMap(set =>
     set.status === "available"
@@ -107,7 +120,7 @@ function calculateBar(
   data: JurisdictionData,
   quantities: SharedHouseholdQuantities,
   actual?: number,
-) {
+): Omit<HouseholdJurisdictionResult, "healthCost"> {
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const resolved = resolveJurisdictionInputs({ scenario, quantities, data });
@@ -222,7 +235,9 @@ function calculateBar(
       incomeLine(
         "state-income",
         jurisdiction,
-        best.stateTaxes.reduce((s, t) => s + t.netIncomeTax, 0),
+        jurisdiction === "US-ND"
+          ? best.stateTaxes[0].returnLines.incomeTaxAfterCredits
+          : best.stateTaxes.reduce((s, t) => s + t.netIncomeTax, 0),
         [...stateEvidence, ...appliedCreditEvidence],
         estimated,
       ),
@@ -230,6 +245,19 @@ function calculateBar(
   } else {
     const reason = incomeTax.gaps.map(g => `${g.path}: ${g.reason}`).join("; ");
     lines.push({ kind: "tax", id: "income-election", category: "income", jurisdiction, status: "missing", reason });
+  }
+  // An attested Lake County bill permits either Schedule 5 or the homeowner deduction.
+  // Price the other return with its own CT-40 and Schedule A payment, including federal table rounding.
+  if (resolved.inLakeResidentialCreditClaimed && scenario.homeOverrides && incomeTax.status === "complete") {
+    const deduction = calculateBar(
+      { ...scenario, homeOverrides: { ...scenario.homeOverrides, inLakeResidentialCreditClaimed: false } },
+      federalData,
+      data,
+      quantities,
+      actual,
+    );
+    if (deduction.incomeTax.status === "incomplete" || lakeElectionTax(deduction.tax.lines) < lakeElectionTax(lines))
+      return deduction;
   }
   return {
     jurisdiction,
@@ -249,6 +277,9 @@ const resolveQuantities = createHouseholdDefaultsResolver(calculateWageBases);
 
 /** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
 export function calculateHousehold(raw: UsScenario, data: UsYearData, options: HouseholdOptions = {}): HouseholdResult {
+  // Calendar ages above the shared working-age limit would otherwise fail generic scenario validation.
+  if (raw?.home === "US-ND" && Array.isArray(raw.filingUnit?.adults))
+    requireNorthDakotaWorkingAgeReturn(raw.filingUnit.adults.map(adult => adult?.age));
   const scenario = parseScenario(raw);
   const quantities = resolveQuantities(scenario, data);
   const healthCost = health(quantities.workers);
