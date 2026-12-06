@@ -33,6 +33,8 @@ Dispatching:
 - Review briefs are adversarial: diff, issue, sources and (delta review) prior findings, never the author's fix
   narrative. Tell the reviewer to assume the change is wrong and find a counterexample to the relevant requirement
   (for numbers, a household or input with a wrong result).
+  On Complex round 1, you may A/B a candidate prompt before adoption. Run the control in addition to both required
+  reviews and save its verdict only to a file.
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
 - Start every independent agent, then wait; don't poll, but run each so you're notified when it exits. Resume an
   agent stopped at its turn limit once if it committed or reported a finding since its last stop; else report it.
@@ -87,10 +89,10 @@ See the [golden-test requirements](../../AGENTS.md#rules-that-keep-the-numbers-t
 Once the pull request is final (reviewer approved or approved by the pre-launch US delta check below, no open
 should-fix findings except under the pre-launch US rule, no more commits planned), check
 [AGENTS.md's human-merge conditions](../../AGENTS.md#merging).
-If any apply, add `needs-human`, run `gh pr ready N`, and tell the user. A Complex pull request needs a Claude
-and a Codex approval on the current head (independent reviews, no verdict shown until both post); you merge it
-yourself, never `--auto` or update-branch, only if no human-merge condition applies. Any other pull request: say
-it is final and queue it with `gh pr merge N --auto --merge`.
+If any apply, add `needs-human`, run `gh pr ready N`, and tell the user. Follow the
+[review pairing rules](../../AGENTS.md#models-and-effort), keeping paired verdicts private until both are ready to post.
+If no human-merge condition applies, merge a Complex pull request yourself, never `--auto` or update-branch.
+For other pull requests, say they are final and queue them with `gh pr merge N --auto --merge`.
 
 Under the pre-launch US rule, record the corrected head and the result of your round-two fix delta check on the
 pull request. If it passes and no blocking findings remain, it counts as final approval for the merge queue,
