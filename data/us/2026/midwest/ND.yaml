@@ -635,7 +635,7 @@ housingCredits:
   status: available
   programs:
     - id: nd-income-return-housing-credit
-      program: nd-homestead-and-renter-relief
+      program: nd-homestead-and-renter-relief-v2
       stage: housing-credit
       effective:
         from: 2026-01-01

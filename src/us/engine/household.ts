@@ -15,6 +15,7 @@ import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
+import { requireNorthDakotaWorkingAgeReturn } from "./household/north-dakota.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
@@ -234,7 +235,9 @@ function calculateBar(
       incomeLine(
         "state-income",
         jurisdiction,
-        best.stateTaxes.reduce((s, t) => s + t.netIncomeTax, 0),
+        jurisdiction === "US-ND"
+          ? best.stateTaxes[0].returnLines.incomeTaxAfterCredits
+          : best.stateTaxes.reduce((s, t) => s + t.netIncomeTax, 0),
         [...stateEvidence, ...appliedCreditEvidence],
         estimated,
       ),
@@ -274,6 +277,9 @@ const resolveQuantities = createHouseholdDefaultsResolver(calculateWageBases);
 
 /** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
 export function calculateHousehold(raw: UsScenario, data: UsYearData, options: HouseholdOptions = {}): HouseholdResult {
+  // Calendar ages above the shared working-age limit would otherwise fail generic scenario validation.
+  if (raw?.home === "US-ND" && Array.isArray(raw.filingUnit?.adults))
+    requireNorthDakotaWorkingAgeReturn(raw.filingUnit.adults.map(adult => adult?.age));
   const scenario = parseScenario(raw);
   const quantities = resolveQuantities(scenario, data);
   const healthCost = health(quantities.workers);

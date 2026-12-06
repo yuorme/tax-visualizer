@@ -5,8 +5,8 @@
     {
       "path": "data/us/2026/midwest/IA.yaml",
       "sha256": "55765e37f31dabbf84253e3b4e7e7f6c2b85423e5bece9a9aacc69d3f8fed91b",
-      "productionSha256": "57a2eddabc329f280dd262dfd515e15cc7c84f259d41dee9c2249b112ef07a76",
-      "change": "#600 review: whole-dollar IA 1040 schedule and both separate-filer exemption limits. #608: Resident pension exclusion and school/EMS line 19 rate groups."
+      "productionSha256": "d0ad5ae83e11c76305c31da513622a8e946c36fc7b5528bd5a4f73b95b923b1b",
+      "change": "#600 review: whole-dollar IA 1040 schedule and both separate-filer exemption limits. #608: Resident pension exclusion and school/EMS line 19 rate groups. #649: Apply section 422.7(19) survivor and disability eligibility."
     },
     {
       "path": "data/us/2026/midwest/IN.yaml",
@@ -17,8 +17,8 @@
     {
       "path": "data/us/2026/midwest/ND.yaml",
       "sha256": "30837a2b67479cd79682bf7bffce6a624b21732f0cb2283cfbe90358870cac5d",
-      "productionSha256": "7dea6a0cfa95e668086795d23887d0e0eb180a72b74bba9b7d673bfe4dfd1eab",
-      "change": "#600 review r2: corrected the deferred college contribution cap. #600 review: resident-table projection and whole-dollar return schedule using published bracket bases. #608: Enable the separate property relief program."
+      "productionSha256": "5c7a1c374f6b68956deaf72fb7dba31ccc6cdc55aef5f822e31aa7aa2fc977d0",
+      "change": "#600 review r2: corrected the deferred college contribution cap. #600 review: resident-table projection and whole-dollar return schedule using published bracket bases. #608: Enable the separate property relief program. #649: Include early payment and leased mobile-home lots."
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",

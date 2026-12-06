@@ -1,5 +1,14 @@
 # Separate property-bill relief and renter refund. Form ND-1 has no housing credit.
 nd-income-return-housing-credit:
+  early-payment-discount:
+    status: available
+    value: 0.05
+    unit: fraction
+    evidence:
+      sources: [p649-nd-early-payment, p649-nd-mobile-home]
+      vintage: "2026"
+      basis: published
+      estimated: false
   primary-residence-maximum:
     status: available
     value: 1600
