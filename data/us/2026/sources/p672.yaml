@@ -26,3 +26,10 @@ p672-in-schedule-3:
   vintage: "2026"
   retrievedOn: 2026-12-06
   publicationStatus: final
+p672-in-ib117:
+  label: Indiana Income Tax Information Bulletin 117, age and blindness exemptions
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/ib117.pdf
+  vintage: "January 2024"
+  retrievedOn: 2026-12-06
+  publicationStatus: final

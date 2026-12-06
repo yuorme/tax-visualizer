@@ -37,7 +37,10 @@ function retirementSavingsCredit(
   const rate = saverBand ? number(saverBand, "credit-rate", "fraction") : 0;
   const eligible = workers.filter(w => {
     const adult = unit.adults.find(a => a.id === w.workerId);
-    return adult && adult.age >= number(saver, "minimum-age", "years");
+    const studentMonth = unit.dependentCare?.deemedEarningsMonths?.some(
+      m => m.workerId === w.workerId && m.reason === "student",
+    );
+    return adult && !adult.careFullTimeStudent && !studentMonth && adult.age >= number(saver, "minimum-age", "years");
   });
   const creditAt = (distributions: number) => {
     const base = eligible.reduce((sum, w) => {

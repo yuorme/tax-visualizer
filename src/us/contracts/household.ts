@@ -1,4 +1,5 @@
 import { z } from "zod";
+import workingAgeCoverage from "../../../data/us/working-age-coverage.json" with { type: "json" };
 import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchema, taxYearSchema } from "./values.ts";
 
 const workerSchema = z.strictObject({
@@ -38,7 +39,7 @@ const workerSchema = z.strictObject({
   // Attests the entire pension is ordinary private income taxable in Ohio. Enter the portion received
   // on account of retirement for credit line 2, including zero.
   ohRetirementIncome: nonnegativeSchema.optional(),
-  // Meets the Form 2441 full-time student test for deemed earnings on a joint care claim.
+  // Attests full-time enrollment in five calendar months for Form 2441 and Form 8880.
   careFullTimeStudent: z.boolean().optional(),
   // Box 5 wages earned after turning 18, when the birthday fell within this municipal return year.
   ohAdultMunicipalWages: nonnegativeSchema.optional(),
@@ -57,10 +58,10 @@ const workerSchema = z.strictObject({
 export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean }) =>
   adult.age + (adult.januaryFirstBirthday ? 1 : 0);
 
-// Older return programs accepted attained ages through 64 and assumed no blindness.
+// This is the scope of the older return programs, independent of a year's tax eligibility rules.
 export const outsideWorkingAgeCoverage = (
   adult: Pick<z.infer<typeof workerSchema>, "age" | "januaryFirstBirthday" | "legallyBlind">,
-) => attainedAge(adult) > 64 || adult.legallyBlind === true;
+) => attainedAge(adult) > workingAgeCoverage.maximumAttainedAge || adult.legallyBlind === true;
 
 // A positive Ohio attestation establishes federal dependency. A negative one can reflect Ohio's MAGI limit.
 export const federallyClaimable = (adult: z.infer<typeof workerSchema>) =>

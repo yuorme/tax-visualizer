@@ -145,15 +145,8 @@ function calculateBar(
         `Senior or blind household return is unverified for ${jurisdiction} (#${issue})`,
       );
     }
-    if (
-      scenario.tenure === "owner" &&
-      !inputs.propertyReliefAlreadyIncluded &&
-      filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
-    )
-      throw new CoverageError(
-        "annualPropertyBill",
-        "Enter the Indiana property bill after senior or blindness relief (#696)",
-      );
+    if (inputs.annualOwnerTax.status === "missing")
+      throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
     if (filingUnit.adults.some(a => a.annualQualifyingPension))
       throw new CoverageError("annualQualifyingPension", "Indiana pension adjustments require the pension type (#696)");
   });

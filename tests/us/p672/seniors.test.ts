@@ -10,7 +10,13 @@ for (const g of goldens) {
   test(g.name, () => {
     const s = household("US-IN", {
       wages: g.wages,
-      status: g.wages.length === 2 ? "married-filing-jointly" : "single",
+      status:
+        g.qualifyingChildAge !== undefined
+          ? "head-of-household"
+          : g.wages.length === 2
+            ? "married-filing-jointly"
+            : "single",
+      dependents: g.qualifyingChildAge !== undefined ? [child(g.qualifyingChildAge)] : [],
       tenure: g.ownerBill ? "owner" : "renter",
       entries: g.ownerBill
         ? { annualMortgageInterest: g.mortgage }
@@ -22,6 +28,8 @@ for (const g of goldens) {
       a.januaryFirstBirthday = g.january === i;
       a.legallyBlind = g.blind === i;
       a.eligibleSsn = g.itin !== i;
+      if (g.roth) a.roth401kAnnual = g.roth[i];
+      if (g.student === i) a.careFullTimeStudent = true;
       if (g.claims) a.inElderlyClaim = { residentMonths: g.claims[i][0], prisonDays: g.claims[i][1] };
     }
     const { income, tax, bar, credit } = complete(s, indiana);
@@ -31,6 +39,8 @@ for (const g of goldens) {
     assert.equal(income.federal.taxableIncome, g.taxable);
     near(income.federal.regularIncomeTax, g.regular, "regular income tax");
     assert.equal(income.federal.earnedIncomeCredit, g.eic);
+    if (g.saver !== undefined) assert.equal(income.federal.additionalLines.saversCredit, g.saver);
+    if (g.federalNet !== undefined) assert.equal(income.federal.netIncomeTax, g.federalNet);
     assert.equal(income.stateReturn.bases[0].exemptions, g.exempt);
     assert.equal(credit("in-elderly"), g.elderly);
     assert.equal(tax("state-income"), g.state);
@@ -87,11 +97,43 @@ test("Schedule R precedes Form 8863, saver and child credits on an itemized retu
   assert.equal(result.childTaxCredit, 0);
   assert.equal(result.additionalChildTaxCredit, 1700);
   assert.equal(result.earnedIncomeCredit, 4427);
+  assert.equal(result.netIncomeTax, -6127);
   s.filingUnit.nonrefundableEducationCredit = 1000;
   assert.equal(
     calculate(s, candidate("itemized-sales-tax"), year.federal).additionalLines.nonrefundableEducationCredit,
     715.5,
   );
+});
+
+test("Schedule R head of household uses the unmarried income threshold on the itemized candidate", () => {
+  const s = scenario([15000], "head-of-household");
+  s.filingUnit.adults[0].age = 65;
+  s.filingUnit.dependents = [child(8)];
+  assert.equal(calculate(s, candidate("itemized-sales-tax"), year.federal).additionalLines.elderlyCredit, 187.5);
+  assert.equal(calculate(s, candidate(), year.federal).additionalLines.elderlyCredit, 0);
+});
+
+test("Form 8880 preserves the other spouse's eligible deferral in either column", () => {
+  const s = household("US-IN", {
+    wages: [20000, 25000],
+    status: "married-filing-jointly",
+    overrides: { inCountyFips: "057" },
+  });
+  Object.assign(s.filingUnit.adults[0], { age: 65, careFullTimeStudent: true, roth401kAnnual: 1000 });
+  s.filingUnit.adults[1].roth401kAnnual = 400;
+  for (let i = 0; i < 2; i++) {
+    const { federal } = complete(s, indiana).income;
+    assert.equal(federal.additionalLines.saversCredit, 200);
+    assert.equal(federal.netIncomeTax, 318);
+    s.filingUnit.adults.reverse();
+  }
+  const student = s.filingUnit.adults[0];
+  delete student.careFullTimeStudent;
+  s.filingUnit.dependentCare = {
+    persons: [],
+    deemedEarningsMonths: [{ workerId: student.id, month: 6, reason: "student" }],
+  };
+  assert.equal(complete(s, indiana).income.federal.additionalLines.saversCredit, 200);
 });
 
 test("Schedule R tests both spouses' ages independently of SSNs and caps the credit at tax", () => {
@@ -139,6 +181,44 @@ test("Indiana owners need the actual bill after relief; saved missing Schedule 5
   assert.ok(gap(low).some(g => g.path.endsWith("inElderlyClaim") && g.reason.includes("#696")));
 });
 
+test("Indiana's unresolved owner bill excludes property and derived CT-40 from the known subtotal", () => {
+  const s = household("US-IN", {
+    tenure: "owner",
+    wages: [39000],
+    adultAge: 67,
+    overrides: { inCountyFips: "057", annualPropertyBill: 2256, propertyReliefAlreadyIncluded: false },
+  });
+  const unresolved = () => {
+    const row = calculateHousehold(s, indiana).results[0];
+    assert.equal(row.inputs.annualOwnerTax.status, "missing");
+    assert.ok(
+      row.incomeTax.status === "incomplete" &&
+        row.incomeTax.gaps.some(g => g.path === "annualPropertyBill" && g.reason.includes("#696")),
+    );
+    assert.equal(row.tax.netYearlyTax, null);
+    assert.equal(row.tax.knownTaxSubtotal, 2983.5);
+    for (const id of ["property", "county-income"])
+      assert.equal(row.tax.lines.find(l => l.id === id)?.status, "missing", id);
+  };
+  unresolved();
+  const overrides = s.homeOverrides;
+  assert.ok(overrides);
+  overrides.annualPropertyBill = 2106;
+  overrides.propertyReliefAlreadyIncluded = true;
+  const net = complete(s, indiana);
+  assert.equal(net.tax("property"), 2106);
+  assert.equal(net.tax("county-income"), 378);
+  Object.assign(s.filingUnit.adults[0], { age: 40, legallyBlind: true });
+  delete overrides.annualPropertyBill;
+  delete overrides.propertyReliefAlreadyIncluded;
+  unresolved();
+  overrides.countyEffectivePercentOfGross = 1;
+  delete overrides.inCountyFips;
+  const independent = calculateHousehold(s, indiana).results[0];
+  assert.equal(independent.tax.knownTaxSubtotal, 3373.5);
+  assert.equal(independent.tax.lines.find(l => l.id === "county-income")?.amount, 390);
+});
+
 test("A North Dakota home can compare Indiana; blindness alone requires verified state coverage", () => {
   const s = household("US-ND", { wages: [50000], adultAge: 65 });
   const data = {
@@ -160,6 +240,20 @@ test("A North Dakota home can compare Indiana; blindness alone requires verified
       }
     }
   }
+});
+
+test("The Texas senior renter has an independent federal return and an unranked destination pending #696", () => {
+  const s = household("US-TX", { wages: [50000], adultAge: 65 });
+  const federal = calculate(s, candidate(), year.federal);
+  assert.equal(federal.taxableIncome, 25850);
+  assert.equal(federal.netIncomeTax, 2857);
+  const row = calculateHousehold(s, {
+    ...year,
+    jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-TX"),
+  }).results[0];
+  assert.ok(row.incomeTax.status === "incomplete" && row.incomeTax.gaps.some(g => g.reason.includes("#696")));
+  assert.equal(row.tax.knownTaxSubtotal, 3825);
+  assert.equal(row.tax.netYearlyTax, null);
 });
 
 test("Claimability, unclassified Indiana pensions and archived senior data identify coverage gaps", () => {

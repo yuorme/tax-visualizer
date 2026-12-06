@@ -1,0 +1,128 @@
+Title: 2026 Instructions for Form 2441
+URL: https://www.irs.gov/pub/irs-dft/i2441--dft.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7
+Publication date modified: 2026-08-24
+PDF pages: 5 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 8 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTColumn (d)
+Enter the qualified expenses you incurred and paid in 2026 for the
+person listed in column (a). If you completed Part III, don’t include in
+column (d) any benefits shown on line 28. Don’t include in column
+(d) the following qualified expenses.
+• Expenses you incurred in 2025 but didn’t pay until 2026. Instead,
+see the instructions for line 9b, later.
+• Expenses you incurred in 2026 but didn’t pay until 2027. You may
+be able to use these expenses to increase your 2027 credit.
+• Expenses you prepaid in 2026 for care to be provided in 2027.
+These expenses can only be used to figure your 2027 credit.
+To qualify for the credit, you must have one or more qualifying
+persons. You should enter the expenses for each qualifying person
+in column (d) of line 2. The maximum amount of work-related
+expenses you can take into account for purposes of the credit is
+$6,000 if you have two or more qualifying persons even if you only
+incurred expenses for just one of them. For example, if you have
+two qualifying children, one age 3 and one age 11, and you incur
+$6,000 of qualifying work-related expenses for the 3-year-old and no
+qualifying work-related expenses for the 11-year-old, you can use
+$6,000 to figure the credit. In this situation, you should list $6,000 for
+the 3-year-old child and -0- for the 11-year-old child. The $6,000 limit
+would be used to figure your credit unless you exclude or deduct
+dependent care benefits in Part III, in which case you must reduce
+the $6,000 limit by the amount excluded or deducted. If the amount
+excluded or deducted is $6,000 or more, you can’t take the credit.
+See the instructions for lines 27 through 31, later.
+Lines 4 and 5
+If filing jointly, figure your and your spouse’s earned income
+separately. Enter your earned income on line 4 and your spouse’s
+earned income on line 5.
+Earned income for figuring the credit generally includes the
+following amounts.
+1. The amount shown on Form 1040, 1040-SR, or 1040-NR,
+line 1z, minus any amount:
+a. Excluded as foreign earned income (including any housing
+exclusion) on Form 2555, line 43; or
+b. Also reported on Schedule SE (Form 1040) because you
+were a member of the clergy or you received $108.28 or more of
+church employee income.
+2. The amount shown on Schedule SE (Form 1040), line 3,
+minus any deduction you claim on Schedule 1 (Form 1040), line 15.
+If you use either optional method to figure self-employment tax,
+subtract any deduction you claim on Schedule 1 (Form 1040),
+line 15, from the total of the amounts shown on Schedule SE (Form
+1040), lines 3 and 4b.
+If you received church employee income of $108.28 or more,
+subtract any deduction you claim on Schedule 1 (Form 1040),
+line 15, from the total of the amounts shown on Schedule SE (Form
+1040), lines 3, 4b, and 5a.
+3. If you are filing Schedule C (Form 1040) as a statutory
+employee, the amount shown on line 1 of the schedule.
+4. Nontaxable combat pay if you elect to include it in earned
+income. However, including this income will only give you a larger
+credit if your (or your spouse’s) other earned income is less than the
+amount entered on line 3. To make the election, include all of your
+nontaxable combat pay in the amount you enter on line 4 (line 5 for
+your spouse if filing jointly).
+If you are filing jointly and both you and your spouse received
+nontaxable combat pay, you can each make your own election. (In
+other words, if one of you makes the election, the other one can also
+make it but doesn’t have to.) The amount of your nontaxable combat
+pay should be shown in box 12 of your Form(s) W-2 with code Q.
+Tip: You can elect to include your nontaxable combat pay in earned
+income when figuring your credit, even if you elect not to include it in
+earned income for the earned income credit (EIC) or the exclusion or
+deduction for child and dependent care benefits.
+Caution: You must reduce your earned income by any loss from
+self-employment.
+Child support payments received by you aren’t included in your
+gross income and aren’t considered as earned income for figuring
+this credit.
+See Pub. 503 for additional details on what is considered earned
+income.
+If You or Your Spouse Was a Student or Disabled
+Your spouse’s earned income. For each month or part of a month
+your spouse was a student or was disabled, they are considered
+to have worked and earned income. Their earned income for each
+month is considered to be at least $250 ($500 if you had two or more
+qualifying persons at any time during 2026). Enter that amount on
+line 5. If your spouse also worked during that month, use the higher
+of $250 (or $500) or their actual earned income for that month.
+For any month that your spouse wasn’t a student or disabled, use
+your spouse’s actual earned income if they worked during the month.
+Your spouse was a full-time student if they were enrolled as a
+full-time student at a school for some part of each of 5 calendar
+months during 2026. The months need not be consecutive. A school
+doesn’t include an on-the-job training course, a correspondence
+school, or a school offering courses only through the Internet. Your
+spouse was disabled if they weren’t physically or mentally capable
+of caring for themselves. Figure your spouse’s earned income on a
+monthly basis.
+Your earned income. These rules for a spouse who was a student
+or disabled also apply to you if you were a student or disabled.
+For each month or part of a month you were a student or disabled,
+your earned income is considered to be at least $250 ($500 if you
+had two or more qualifying persons at any time during 2026). Enter
+that amount on line 4. If you also worked during that month, enter
+the higher of $250 (or $500) or your actual earned income for that
+month.
+Both spouses were students or disabled. If, in the same month,
+both you and your spouse were either students or disabled, only one
+of you can be treated as having earned income in that month under
+these rules.
+Special Situations
+• If you are filing jointly, disregard community property laws in
+determining the earned income of an individual. Community property
+laws are explained in Pub. 555.
+• If your spouse died in 2026, see Pub. 503.
+Tip: If you enter deemed income of $250 or $500 a month on Form
+2441, you must check the box on Form 2441, line B.
+Line 8
+Use the table that follows to find the decimal amount that applies to
+the amount on line 7. Enter that decimal amount on line 8.
+4 Instructions for Form 2441 (2026)

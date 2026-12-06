@@ -1,4 +1,4 @@
-import { overridesFor, parseScenario } from "../../contracts/household.ts";
+import { outsideWorkingAgeCoverage, overridesFor, parseScenario } from "../../contracts/household.ts";
 import type {
   HouseholdDefaultsResolver,
   JurisdictionInputsResolver,
@@ -253,6 +253,8 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const local = data.localIncome;
   const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
+  const propertyReliefAlreadyIncluded =
+    overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true);
   const inputs = {
     ...(overrides?.inLakeResidentialCreditClaimed && { inLakeResidentialCreditClaimed: true }),
     ...(overrides?.pa1000 && { pa1000: overrides.pa1000 }),
@@ -300,8 +302,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
               1,
               "Shared home value × destination effective owner rate; relief is handled once by the housing-credit stage.",
             ),
-    propertyReliefAlreadyIncluded:
-      overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true),
+    propertyReliefAlreadyIncluded,
     annualQualifyingRent: product(
       [quantities.monthlyQualifyingRent, quantities.qualifyingRentMonths],
       "USD/year",
@@ -309,6 +310,16 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       "Shared monthly qualifying rent (ACS gross-rent proxy unless entered) × qualifying months; no renter credit calculated here.",
     ),
   };
+  if (
+    data.jurisdiction === "US-IN" &&
+    quantities.tenure === "owner" &&
+    !propertyReliefAlreadyIncluded &&
+    scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
+  )
+    inputs.annualOwnerTax = missing(
+      "USD/year",
+      "Enter the Indiana property bill after senior or blindness relief (#696)",
+    );
   const inCountyTax = resolveIndianaCountyTax(scenario, quantities, inputs, data);
   return inCountyTax ? { ...inputs, inCountyTax } : inputs;
 };

@@ -1,7 +1,7 @@
 in-base:
   in-schedule-3-senior-exemptions-v1:
     fields:
-      minimum-age: {status: available, value: 65, unit: years, evidence: &in {sources: [p672-in-schedule-3, p672-in-exemptions], vintage: "2026", basis: published, estimated: false}}
+      minimum-age: {status: available, value: 65, unit: years, evidence: &in {sources: [p672-in-schedule-3, p672-in-exemptions, p672-in-ib117], vintage: "2026", basis: published, estimated: false}}
       age-or-blind-exemption: {status: available, value: 1000, unit: USD/year, evidence: *in}
       additional-age-exemption: {status: available, value: 500, unit: USD/year, evidence: *in}
       agi-below: {status: available, value: 40000, unit: USD/year, evidence: *in}

@@ -1,0 +1,106 @@
+Title: 2025 Publication 596
+URL: https://www.irs.gov/pub/irs-prior/p596--2025.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 29e8c6695912318253743210fcd68aaa10ad874c76edcab4aa7dc4b23ff51dbf
+Publication date modified: 2025-12-18
+PDF pages: 17 of 42
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 17 of 42 ---
+
+claim the EIC if you meet all the other requirements to do
+so.
+Example 3—Return filed to get EIC. The facts are
+the same as in Example 2 except your parent claimed the
+EIC on their return. Since your parent filed the return to get
+the EIC, your parent isn’t filing it only to get a refund of in-
+come tax withheld. As a result, you are your parent’s quali-
+fying child. You can’t claim the EIC.
+3.
+Rules if You Do Not Have
+a Qualifying Child
+Use this chapter if you don’t have a qualifying child and
+have met all the rules in chapter 1. This chapter discusses
+Rule 11 through Rule 14, later. You must meet all four of
+these rules, in addition to the rules in chapters 1 and 4, to
+qualify for the EIC without a qualifying child. If you meet all
+the rules in chapter 1 and this chapter, read chapter 4 to
+find out what to do next.
+If you have a qualifying child. If you meet Rule 8, you
+have a qualifying child. If you meet Rule 8 and don’t claim
+the EIC with a qualifying child, you can claim the EIC with-
+out a qualifying child.
+If your child meets the tests to be your qualifying
+child, but also meets the tests to be the qualifying
+child of another person, only one of you can ac-
+tually treat the child as a qualifying child to claim the EIC.
+If the other person can claim the child under the tiebreaker
+rules, you can’t claim the EIC as a taxpayer with a qualify-
+ing child unless you have another qualifying child. How-
+ever, you may be able to claim the EIC without a qualifying
+child.
+Rule 11—You Must Meet the
+Age Requirements
+You must be at least age 25 but under age 65 at the end of
+2025. If you are married filing a joint return, either you or
+your spouse must be at least age 25 but under age 65 at
+the end of 2025. It doesn’t matter which spouse meets the
+age test, as long as one of the spouses does.
+You meet the age test if you were born after December
+31, 1960, and before January 2, 2001. If you are married
+filing a joint return, you meet the age test if either you or
+your spouse was born after December 31, 1960, and be-
+fore January 2, 2001.TIP
+If neither you nor your spouse meets the age test, you
+can’t claim the EIC. Check the box on line 27c (Form 1040
+or 1040-SR).
+Example 1. You are age 28 and unmarried. You meet
+the age test.
+Example 2—Spouse meets age test. You are mar-
+ried and filing a joint return. You are age 23 and your
+spouse is age 27. You meet the age test because your
+spouse is at least age 25 but under age 65.
+Death of spouse. If you are filing a joint return with your
+spouse who died in 2025, you meet the age test if you are
+at least age 25 but under age 65 at the end of 2025, or
+your spouse was at least age 25 but under age 65 at the
+time of death.
+Your spouse is considered to reach age 25 on the day
+before their 25th birthday. However, the rule for reaching
+age 65 is different; your spouse reaches age 65 on their
+65th birthday.
+Even if your spouse was born before January 2, 2001,
+they aren’t considered at least age 25 at the end of 2025
+unless they were at least age 25 at the time of death.
+Example 1. You are married and filing a joint return
+with your spouse who died in August 2025. You are age
+67. Your spouse would have become age 65 in November
+2025. Because your spouse was under age 65 at the time
+of death, you meet the age test.
+Example 2. Your spouse was born on February 14,
+2000, and died on February 13, 2025. Your spouse is con-
+sidered age 25 at the time of death. However, if your
+spouse died on February 12, 2025, your spouse isn’t con-
+sidered age 25 at the time of death and isn’t at least age
+25 at the end of 2025.
+Death of taxpayer. A taxpayer who died in 2025 meets
+the age test if the taxpayer was at least age 25 but under
+age 65 at the time of death.
+A taxpayer is considered to reach age 25 on the day
+before the taxpayer’s 25th birthday. However, the rule for
+reaching age 65 is different; a taxpayer reaches age 65 on
+the taxpayer’s 65th birthday.
+Even if the taxpayer was born before January 2, 2001,
+they aren’t considered at least age 25 at the end of 2025
+unless they were at least age 25 at the time of death.
+Rule 12—You Cannot Be the
+Dependent of Another Person
+If you aren’t filing a joint return, you meet this rule if you
+did not check the box on line 12a that says “Someone can
+claim you as a dependent.”
+If you are filing a joint return, you meet this rule if you
+did not check either box that says “Someone can claim
+you as a dependent” or “Someone can claim your spouse
+as a dependent.”
+Publication 596 (2025) Chapter 3 Rules if You Do Not Have a Qualifying Child 17

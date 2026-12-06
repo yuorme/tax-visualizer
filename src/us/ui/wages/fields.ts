@@ -4,7 +4,7 @@ import { type FilingUnit, filingUnitSchema } from "../../contracts/household.ts"
 type Adult = FilingUnit["adults"][number];
 type Dependent = FilingUnit["dependents"][number];
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
-const adultMaxAge = filingUnitSchema.shape.adults.element.shape.age.maxValue;
+const maximumEditorAge = 120;
 const dependentSchema = filingUnitSchema.shape.dependents.element.shape;
 const creditFacts = {
   eitcQualifyingChild: "Qualifying child for the earned income credit",
@@ -65,7 +65,7 @@ function readNumber(key: string, name: string) {
 function adultRow(row: HTMLElement, n: number, adult?: Adult) {
   row.innerHTML = `<legend>Earner ${n}</legend><div class="us-pair">
     ${numberField(`wages-${n}`, "Annual gross wages (USD)", null, true)}
-    ${numberField(`age-${n}`, "Age at year end", adultMaxAge)}</div>
+    ${numberField(`age-${n}`, "Age at year end", maximumEditorAge)}</div>
     ${check(`ssn-${n}`, "Eligible Social Security number")}`;
   if (adult) {
     input(`wages-${n}`).value = adult.grossAnnualWages.toLocaleString("en-US");
@@ -83,7 +83,7 @@ function dependentRow(row: HTMLElement, n: number, dep?: Dependent) {
       .map(([key, name]) => check(`${key}-${n}`, name))
       .join("");
   row.innerHTML = `<legend>Dependent ${n}</legend>
-    ${numberField(`dependent-age-${n}`, "Age at year end", 120)}
+    ${numberField(`dependent-age-${n}`, "Age at year end", maximumEditorAge)}
     <div class="lbl-row">Credit eligibility <button type="button" class="info" aria-label="About dependent credit eligibility"
       data-tip="Check each credit this dependent qualifies for. Age alone does not establish eligibility, so new dependents start with these boxes unchecked.">i</button></div>
     ${checks(creditFacts)}

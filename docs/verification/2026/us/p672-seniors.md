@@ -14,7 +14,7 @@ Each eligible adult loses 6% of the same excess household MAGI over $75,000 ($15
 Part I starts with AGI. The wage contract has no excluded territorial or foreign income to add back. Both
 deduction elections apply Part V. Form 6251 lines 1a–2a restore the enhanced and standard deductions for AMT.
 [Schedule 1-A](../sources/p672-schedule-1a.txt) · [Pub. 505](../sources/p4-fed-irs-p505.txt) ·
-[Form 6251 instructions](https://www.irs.gov/instructions/i6251)
+[2025 Form 6251 instructions](../sources/p672-amt-instructions.txt) · [2026 draft form](../sources/p627-irs-6251.txt)
 
 - **Single, $40,000 wages.** At age 64, $40,000 − $16,100 = $23,900 taxable. The single tax table gives
   $2,623. Born January 1, 1962, the filer qualifies for both deductions on December 31, 2026.
@@ -34,7 +34,7 @@ deduction elections apply Part V. Form 6251 lines 1a–2a restore the enhanced a
   A separate recovery example has $75,000 AGI, $17,350 interest and $1,000 property tax. Only $200 of a $500
   refund benefited the filer above their $18,150 standard deduction. MAGI becomes $75,200 and Part V gives $5,988.
 
-[IRS 2026 tax tables](https://www.irs.gov/pub/irs-prior/p1040--2026.pdf) ·
+[IRS 2026 tax tables](../sources/p672-tax-table.txt) ·
 [IRS 2026 schedules](../sources/p4-fed-irs-inflation.txt) · [Schedule 1-A](../sources/p672-schedule-1a.txt)
 
 **Credits.** Childless EIC uses calendar age at its upper limit. At $9,000 wages a January 1 filer who is
@@ -45,24 +45,57 @@ Schedule A expenses has $9,000 taxable after Part V and $903 tax. Schedule R giv
 ($5,000 − ($15,000 − $7,500) / 2) × 15% = **$187.50**. A $250 education credit leaves $465.50 available for
 the saver's credit on $1,000 Roth contributions. Schedule 8812 gives $1,700 refundable and EIC is $4,427.
 Schedule R takes the remaining liability after dependent care and before education and retirement savings.
-[Schedule R](../sources/p672-schedule-r.txt) · [Schedule R line 21](https://www.irs.gov/instructions/i1040sr) ·
-[Publication 596, rule 11](https://www.irs.gov/publications/p596)
+[Schedule R](../sources/p672-schedule-r.txt) · [Schedule R line 21](../sources/p672-schedule-r-instructions.txt) ·
+[Publication 596, rule 11](../sources/p672-eic-age.txt)
+
+The itemized candidate nets −$6,127 after $1,700 ACTC and $4,427 EIC. A supported Indiana household cannot
+select a return with a positive federal Schedule R credit. Even without Part V, the aged standard deduction
+is at least $18,150 single, $26,200 head of household or $33,850 jointly. Schedule R phases out entirely at
+$17,500 unmarried, $20,000 with one qualifying spouse or $25,000 with two. At those incomes the standard
+return owes zero regular tax and AMT. Indiana's AGI-based liability is independent of that election, and
+the scorer keeps standard on a tie. [Schedule R instructions](../sources/p672-schedule-r-instructions.txt)
 
 ## Indiana resident return
 
-Schedule 3 line 4 counts calendar-age and blindness boxes separately. Line 5 adds $500 per senior if rounded
+Schedule 3 line 4 counts attained-age and blindness boxes separately. Line 5 adds $500 per senior if rounded
 federal AGI on IT-40 line 1 is below $40,000 for the supported filing statuses. The same Schedule 3 exemptions
 reduce state and county taxable income. These examples use Hamilton County, zero rent, spending and mileage,
 zero premiums and no other deductions or receipts. Liability is filed in whole dollars for IT-40 and CT-40.
 [Schedule 3](../sources/p672-in-schedule-3.txt) · [Instructions p. 25](../sources/p672-in-exemptions.txt) ·
 [CT-40](../sources/p414-in-ct40.txt) · [IT-40 rounding](../sources/p600-in-return-rounding.txt)
 
-- **Single, $40,000.** The January 1 filer above has a $1,000 personal exemption in Indiana and no line 4
-  age box. On $39,000 taxable, state tax is round($1,150.50) = $1,151 and county tax is $429.
-  Federal tax of $1,657 and $3,060 FICA give **$6,297** yearly. The December 31 birthday adds the state age
-  box. On $38,000 taxable, state and county charge $1,121 and $418, giving **$6,256** yearly.
+- **January 1 ruling.** Bulletin 117, p. 5 allows an “additional $1,000 exemption for each additional federal
+  exemption allowable.” IC 6-3-1-3.5(a)(4)(B) incorporates IRC §63(f) and (5)(C) incorporates §63(f)(1)
+  for the $500 income-tested exemption. Federal age 65 is attained the day before the birthday. At $40,000,
+  both the January 1, 1962 and December 31, 1961 birthdays give $2,000 exemptions. On $38,000 taxable,
+  state tax is $1,121 and county tax is $418. Add $1,657 federal and $3,060 FICA for **$6,256**.
+  The original $6,297 used only the personal exemption. [Bulletin 117](../sources/p672-in-ib117.txt) ·
+  [Indiana Code p. 903](../sources/p672-in-code.txt) · [IRS Topic 551](../sources/p672-standard-deduction.txt)
+- **Income boundary.**
   At $39,999 AGI a blind senior deducts $1,000 personal + $2,000 line 4 + $500 line 5.
   A federal AGI of $39,999.50 files at $40,000 and loses the line 5 exemption.
+  Spouses aged 40 and 64 with the second birthday on January 1 qualify for $3,500 exemptions on $39,999 wages.
+  State tax is $1,077 and county tax $401 on $36,499. The joint $125–149 row gives $14 on $149 federal taxable.
+  Adding $3,059.9235 payroll gives **$4,551.9235**.
+- **January 1, $9,000.** Deduct $1,000 personal, $1,000 age and $500 line 5. On $6,500 taxable,
+  round $191.75 state to $192 and $71.50 county to $72. Schedule 5 requires age 65 during the tax year,
+  so the filer gets $0 there and retains childless EIC. Net state tax is $192 − $66 EIC = $126.
+  Together with −$664 federal and $688.50 FICA, this gives **$222.50**, formerly $282.50.
+  [SC-40](../sources/p414-in-sc40.txt) · [IC 6-3-3-9](../sources/p672-in-code.txt)
+- **Joint, student contributor.** Ages 65 and 40 earn $20,000 and $25,000. Only the student contributed
+  $1,000 Roth. Form 8880 excludes that spouse's deferral. With $5,150 taxable after $33,850 standard and
+  $6,000 Part V, federal tax is **$518**. Indiana deducts $3,000. Add $1,239 state, $462 county and
+  $3,442.50 FICA for **$5,661.50**. If the other spouse contributes $400, that spouse earns $200 credit.
+  [Form 8880](../sources/p672-form-8880.txt) · [Form 2441 student definition](../sources/p672-care-student.txt)
+- **Joint, blind spouse two.** On $30,000 wages each, ages 40 and 45, the second spouse's blindness gives
+  $32,200 + $1,650 standard. The joint $26,150 table row gives **$2,645**. Indiana deducts two $1,000
+  personal exemptions and one $1,000 blindness exemption. On $57,000, round 2.95% to $1,682 and 1.1% to
+  $627. Add $4,590 FICA for **$9,544**. A single blind age-40 filer at $30,000 gets $2,000 exemptions.
+  With $11,850 federally taxable the table gives $1,188. Add $826 state, $308 county and $2,295 FICA for **$4,617**.
+- **Head of household, $85,000.** A senior with one qualifying eight-year-old gets $6,000 − 6% × $10,000 =
+  **$5,400** Part V. Deduct another $26,200 standard. The $53,400 row gives $6,057, less $2,200 child credit.
+  Indiana exemptions of $4,500 leave $80,500 taxable, or $2,375 state and $886 county. With $6,502.50 FICA
+  the yearly total is **$13,620.50**. [Federal tax table](../sources/p672-tax-table.txt)
 - **Joint, $150,025.** Each spouse deducts $1,000 personal and $1,000 for age. State taxable is $146,025.
   State tax is round($146,025 × 2.95%) = $4,308. County tax is round($146,025 × 1.1%) = $1,606.
   Federal income tax of $11,980.16 and FICA of $11,476.9125 give **$29,371.0725** yearly.
@@ -81,7 +114,7 @@ zero premiums and no other deductions or receipts. Liability is filed in whole d
   of $162 and county tax of $61. Federal EIC is $664 and Indiana EIC is $66. State net is $56 and
   $688.50 FICA gives **$141.50** yearly after the federal refund.
 
-[IT-40 pp. 30–31](../sources/p414-in-2026-return.txt) · [IC 6-3-3-9](https://iga.in.gov/ic/2026/Title_6.html#6-3-3-9)
+[IT-40 pp. 30–31](../sources/p414-in-2026-return.txt) · [IC 6-3-3-9](../sources/p672-in-code.txt)
 
 ## Coverage and baselines
 
@@ -96,12 +129,24 @@ zero premiums and no other deductions or receipts. Liability is filed in whole d
 Indiana owners of senior or blind households need an actual property bill after applicable relief. Indiana
 pensions need classification. Missing Schedule 5 facts produce a gap only when they could change the award.
 Federal senior eligibility alone on a January 1 birthday does not establish a current Indiana owner credit.
-[Indiana property credits](https://www.in.gov/dlgf/deductions-and-credits) · [Remaining coverage][remaining]
+[Indiana property credits](../sources/p672-in-property.txt) · [Remaining coverage][remaining]
 
-Nineteen new 2026 household goldens check the federal, Indiana and combined results. One ND golden changes its
+For a Hamilton owner aged 67 at $39,000, a $2,256 gross bill leaves property and derived CT-40 missing.
+Only $2,983.50 payroll is known. The county's example subtracts $150 to give a $2,106 net bill. Entering it
+gives CT-40 of round(($39,000 − $2,500 exemptions − $2,106 paid) × 1.1%) = **$378**. A blind owner under 65
+with a default bill has the same missing lines. A separately entered county percentage remains independent.
+[Hamilton County worked example](../sources/p672-hamilton-owner.txt)
+
+A Texas renter aged 65 at $50,000 has $25,850 federal taxable income, $2,857 federal tax and $3,825 FICA.
+With zero miles and taxable spending, **$6,682** is the candidate total recorded in [#696][remaining].
+The Texas bar remains incomplete. [State income tax](../sources/p672-tx-income.txt) ·
+[Owner exemptions](../sources/p672-tx-property.txt)
+
+Twenty-four new 2026 household goldens check the federal, Indiana and combined results. One ND golden changes its
 coverage status. A 65-year-old second spouse previously rejected the entire scenario before any destination
 could run. ND now has the same incomplete ND-1 as its January 1 counterpart and preserves its $0 net property
-bill and $2,295 payroll subtotal ($30,000 × 7.65%). No previously recorded numeric expectation changed.
+bill and $2,295 payroll subtotal ($30,000 × 7.65%). Relative to round one, eight Indiana or combined values
+changed across the two January 1 fixtures. All pre-PR numeric baselines are preserved.
 US data currently supports only 2026. The 2025 back-fill is tracked in [History][history].
 
 ## Mutation runs
@@ -120,7 +165,7 @@ suite independently loads the files from disk. The rows group the observed failu
 | Give education priority over Schedule R, omit Schedule R from the saver's credit limit | $15,000 itemized return with a child |
 | Apply attained age at the childless EIC upper limit | January 1 filer at $9,000 |
 | Cap LTC at age 70, extend the ages 60–63 retirement catch-up | Age 70, January 1 birthday and $40,000 requested deferral |
-| Use federal age for Schedule 3, omit blindness, include exactly $40,000, allow one extra exemption per couple | January 1, blind single, ceiling and two-senior returns |
+| Use calendar age for Schedule 3, omit blindness, include exactly $40,000, allow one extra exemption per couple | January 1, blind single, ceiling and two-senior returns |
 | Omit age exemptions from CT-40 | December 31 birthday in Hamilton County |
 | Ignore prison days or the second resident, require the claimant personally to be 65, guess missing facts | Joint Tables A/B, younger claimant and incomplete single |
 | Allow a gross property bill, enable Texas, accept dependent senior without its limited deduction | Indiana owner, blind-only destination and federal claimability |
@@ -128,6 +173,13 @@ suite independently loads the files from disk. The rows group the observed failu
 
 The main sweep rejected 30 mutations. Six follow-up runs covered the phase-out floor, wrong spouse's SSN,
 LTC, catch-up, CT-40 and the revised recovery comparison. The separate Louisiana worksheet mutation also failed.
+Round one superseded the original Schedule 3 calendar-age expectation. Scratch mutations of each spouse's age
+or blindness, Schedule 5's birthday test, line 5 eligibility, and both ways to attest student status failed.
+The spouse-order test also caught excluding the eligible contributor. Head-of-household tests caught swapping
+in the joint thresholds for Part V and Schedule R. Omitting Schedule R from net tax failed at −$6,127.
+The owner ledger rejected both gross property and gross-derived CT-40, and preserved a direct county override.
+Expanding the archived age coverage or enabling Texas prematurely failed the destination tests. Restoring the
+unbounded editor failed the browser regression. The editor accepts 120, matching the dependent age control.
 The new statutory parameters and source extracts are published amounts. The existing federal table-layout and
 optional state or local payment estimates retain their provenance in the output.
 [Publication verification][publication] · [Schedule A estimates][salt]

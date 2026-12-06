@@ -1,4 +1,9 @@
-import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../../../../contracts/household.ts";
+import {
+  attainedAge,
+  type FilingUnit,
+  outsideWorkingAgeCoverage,
+  type UsScenario,
+} from "../../../../../contracts/household.ts";
 import type {
   JurisdictionInputs,
   SharedHouseholdQuantities,
@@ -25,7 +30,8 @@ function exemptions(unit: FilingUnit, rule: Program, agi: number) {
   const seniorRule = p["in-schedule-3-senior-exemptions-v1"];
   if (seniorRule) {
     const params = group(seniorRule, "in-schedule-3-senior-exemptions-v1");
-    const seniors = unit.adults.filter(a => a.age >= number(params, "minimum-age", "years")).length;
+    const minimum = number(params, "minimum-age", "years");
+    const seniors = unit.adults.filter(a => attainedAge(a) >= minimum).length;
     const boxes = seniors + unit.adults.filter(a => a.legallyBlind).length;
     total += boxes * number(params, "age-or-blind-exemption", "USD/year");
     if (agi < number(params, "agi-below", "USD/year"))
