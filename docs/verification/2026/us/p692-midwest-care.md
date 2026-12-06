@@ -84,6 +84,10 @@ On the existing $500 wage example an incapable spouse and a qualifying child est
 Pay of $250 or $0 gives annual bases of $750 or $1,000 and rounded awards of $263 or $350.
 [WI-2441 instructions, line 2][wi-instructions] · [26 USC §129(e)(1)][us-benefits]
 
+The earlier Wisconsin exclusion-boundary test uses $50,000 HOH and a five-year-old. With $5,001 excluded,
+the $1 addback gives round($1 × 35%) = $0. With $7,500 excluded it gives $875. Both the named and unnamed
+versions establish the addback and entitlement. [WI-2441 lines 3–14][wi-form]
+
 ## Iowa
 
 The election covers both spouses. On $40,000/$10,000 of joint wages, Iowa taxable income of $17,800 is below the
