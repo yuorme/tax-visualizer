@@ -41,6 +41,8 @@ export const plainsCareCredits: CreditRegistry = {
             env.input.base.filingStatus === "married-filing-separately"
           )
             return { amount: 0 };
+          const lines = federalLines(env.input).additionalLines;
+          if (lines.dependentCareCredit === undefined && lines.careExpenseBasis === 0) return { amount: 0 };
           return nonrefundableMatch(env, number(params, "nonrefundable-federal-rate", "fraction"));
         },
       },
@@ -62,7 +64,20 @@ export const plainsCareCredits: CreditRegistry = {
             number(params, "maximum-federal-rate", "fraction"),
             -decimalProduct(steps, number(params, "phaseout-rate-step", "fraction")),
           );
-          return { amount: roundProduct(federalCareLine(env, "careTentativeCredit"), rate) };
+          const lines = federalLines(env.input).additionalLines;
+          let tentative = lines.careTentativeCredit;
+          if (tentative === undefined && lines.careExpenseBasis !== undefined) {
+            // A standalone return may supply just line 6. Form 2441N prints its own line 8 table.
+            const steps = Math.ceil(
+              Math.max(0, agi - number(params, "line8-start", "USD/year")) / positive(params, "line8-step", "USD/year"),
+            );
+            const federalRate = decimalSum(
+              number(params, "line8-maximum", "fraction"),
+              -decimalProduct(steps, number(params, "line8-reduction", "fraction")),
+            );
+            tentative = roundProduct(lines.careExpenseBasis, federalRate);
+          }
+          return { amount: roundProduct(tentative ?? federalCareLine(env, "careTentativeCredit"), rate) };
         },
       },
     ],
@@ -71,28 +86,56 @@ export const plainsCareCredits: CreditRegistry = {
     order: 100,
     scope: "filing-unit",
     calculate: ({ input }, { id, params }) => {
+      const { filingUnit } = input;
+      const reserved = filingUnit.neForm7203ReservedAmount;
+      const certified = filingUnit.neForm7203CertifiedChildIds;
       const income = Math.round(federalLines(input).modifiedAdjustedGrossIncome);
-      if (income > number(params, "second-income-ceiling", "USD/year")) return { amount: 0 };
+      if (reserved === 0 || income > number(params, "second-income-ceiling", "USD/year")) return { amount: 0 };
       const children = claimedDependents(input);
       const size = input.filingUnit.adults.length + children.length;
       const poverty =
         number(params, "poverty-first-person", "USD/year") +
         (size - 1) * number(params, "poverty-additional-person", "USD/year");
       const povertyRoute = income <= poverty * number(params, "poverty-rate-exception", "fraction");
-      const possible = children.filter(
-        child =>
-          child.age <= number(params, "child-age-through", "years") &&
-          (povertyRoute ||
-            (child.neQualifyingCareProgram ??
-              input.filingUnit.dependentCare?.persons.some(p => p.personId === child.id))),
-      );
-      if (!possible.length) return { amount: 0 };
       const tier = income <= number(params, "first-income-ceiling", "USD/year") ? "first" : "second";
-      const maximum = possible.length * number(params, `${tier}-per-child-amount`, "USD/year");
-      const missingEnrollment = !povertyRoute && possible.some(child => child.neQualifyingCareProgram === undefined);
+      const perChild = number(params, `${tier}-per-child-amount`, "USD/year");
+      let possible = 0;
+      let confirmed = 0;
+      let missingEnrollment = false;
+      let missingParent = false;
+      for (const child of children) {
+        if (child.age > number(params, "child-age-through", "years") || child.neParentOrLegalGuardian === false)
+          continue;
+        if (certified && !certified.includes(child.id)) continue;
+        const enrolled = child.neQualifyingCareProgram;
+        if (!povertyRoute && enrolled === false) continue;
+        possible++;
+        if (!povertyRoute && enrolled === undefined) missingEnrollment = true;
+        const parent =
+          child.neParentOrLegalGuardian ??
+          (child.relationship === "child" || child.relationship === "foster-child" || !!child.inLegalGuardianship);
+        if (!parent) missingParent = true;
+        if (parent && (povertyRoute || enrolled)) confirmed++;
+      }
+      const maximum = Math.min(possible * perChild, reserved ?? Infinity);
+      if (!maximum) return { amount: 0 };
+      if (certified && reserved !== undefined) {
+        if (confirmed === certified.length) return { amount: maximum };
+        // If every other named child received the top award, what is still reserved for this one?
+        const top = number(params, "first-per-child-amount", "USD/year");
+        const leastPerChild = reserved - (certified.length - 1) * top;
+        if (confirmed === possible && leastPerChild >= perChild) return { amount: maximum };
+      }
+      const missing = [
+        missingEnrollment && "qualifying enrollment",
+        missingParent && "parent or legal guardian status",
+        !certified && "the children named on the DOR certificate",
+        reserved === undefined && "the DOR reservation and approved amount",
+        certified && confirmed < certified.length && "the reserved amount attributable to eligible certified children",
+      ].filter(Boolean);
       throw new CoverageError(
         id,
-        `Form 7203 allows up to $${maximum.toLocaleString("en-US")}. Confirm ${missingEnrollment ? "qualifying enrollment and " : ""}the parent's or guardian's DOR reservation and approved amount. See https://github.com/yuorme/tax-visualizer/issues/693.`,
+        `Form 7203 allows up to $${maximum.toLocaleString("en-US")}. Confirm ${missing.join(", ")}. See https://github.com/yuorme/tax-visualizer/issues/693.`,
       );
     },
   },

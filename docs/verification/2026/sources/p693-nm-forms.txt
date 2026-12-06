@@ -1,0 +1,41 @@
+Title: New Mexico personal income tax forms listing
+URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/GetWidgetFiles?widgetId=4731c27f-b5d0-4727-ae71-50a3d982c739&rootFolderId=c4bd3ee6-7ed3-411c-927f-ff9901df7cd2&accountGUID=34821a9573ca43e7b06dfad20f5183fd&folderId=288c2306-33d5-4471-b79b-73d07aaea840
+Fetched: 2026-12-06
+SHA-256 of the original: e52bf774968728a0d3e7da3c7c08fbde6325a72fb3c60f233eda405cda5ed6fd
+File titles extracted from the original department forms-widget JSON response retrieved by `npm run fetch-source`.
+================================================================================
+
+Current Personal Income Tax folder. All file titles from the department’s public forms widget, in listing order.
+
+1. Personal Income Tax Packet - 2025
+3 .2025 PIT-1 Personal Income Tax Return
+26. RPD-41338 Taxpayer Waiver for Preparers Electronic Filing Requirement
+4. 2025 PIT-1 Personal Income Tax Return Instructions
+6. 2025 PIT-S Supplemental Schedule for Dependents and Other Dependents in Excess of Five
+13. 2025 PIT-RC Rebate & Credit Schedule
+2. 2025 Tax Look Up Table
+2025 PIT-ES Estimated Payment Voucher
+RPD-41369 2025 New Mexico Net Operating Loss Carryforward Schedule for Personal Income Tax
+11. 2025 PIT-B Instructions
+12. PIT-110, Adjustments to NM Income Tax
+17. 2025 PIT-CR Business-Related Income Tax Credit Schedule
+5. 2025 PIT-1 Quick Reference Instructions
+14. 2025 PIT-RC Instructions
+8. 2025 PIT-ADJ Instructions
+RPD-41348 Guidance for NM Resident Military Spouses Claiming Withholding Tax Exemption from Another State
+21. 2025 PIT-X Amended Return
+16. PIT-Childcare New Mexico Child Day Care Credit Worksheet
+7. 2025 PIT-ADJ Schedule of Additions & Deductions and Exemptions
+2025 PIT-ES Instructions
+RPD-41359 Annual Statement of Pass-Through Entity Withholding
+25. PIT-8453 Declaration for Electronic Filing & Transmittal
+15. PIT-CG, New Mexico Caregiver’s Statement
+19. 2025 PIT-D Voluntary contributions Schedule
+18. 2025 PIT-CR Instructions
+22. 2025 PIT-X Instructions
+23. 2025 PIT-EXT Extension Payment Voucher
+24. 2025 PIT-PV Payment Voucher
+RPD-41260 Personal Income Tax Change of Address Form
+20. 2025 PIT-D Instructions
+RPD-41348 Military Spouse Withholding Tax Exemption Statement
+10. 2025 PIT-B Allocation & Apportionment of Income Schedule

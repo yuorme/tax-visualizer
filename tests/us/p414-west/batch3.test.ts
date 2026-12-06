@@ -43,6 +43,7 @@ test("West batch 3 Washington Schedule A deducts paid leave and only the supplem
 
 function lowIncomeRenter(home: "US-CO" | "US-HI" | "US-NM" | "US-WA") {
   const scenario = moved("tx-renting-family", home);
+  if (home === "US-NM") scenario.filingUnit.nmPitRc = { qualifyingCare: {} };
   for (const adult of scenario.filingUnit.adults) {
     Object.assign(adult, { grossAnnualWages: 10000, annualHealthPremium: 0, traditional401kAnnual: 0 });
   }

@@ -33,3 +33,17 @@ p669-nm-day-care-law:
   vintage: "2023"
   retrievedOn: 2026-12-06
   publicationStatus: final
+p693-nm-childcare:
+  label: New Mexico Child Day Care Credit Worksheet, columns A–G
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/839031bf-dd1e-4d35-9eb4-72b9f2b83f82/pit-childcare.pdf
+  vintage: "2020"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p693-nm-caregiver:
+  label: New Mexico PIT-CG Caregiver’s Statement
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/ac13b655-e093-490b-9394-11945e21da05/pit-cg.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-06
+  publicationStatus: final

@@ -28,12 +28,20 @@ export function bandRate(p: Fields, key: string, income: number, fallback = 0): 
   return row ? number(row, "rate", "fraction") : fallback;
 }
 /** PIT-RC lines 4, 5 and 11 include gross wages, pensions and nonmedical plan distributions. */
-export function pitRcIncome(input: Pick<CreditInput, "workers" | "filingUnit">): number {
+export function pitRcIncome(
+  input: Pick<CreditInput, "workers" | "filingUnit"> & Partial<Pick<CreditInput, "federal">>,
+): number {
   const unit = input.filingUnit;
   const wages = Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
   const pensions = Math.round(decimalSum(...unit.adults.map(a => a.annualQualifyingPension ?? 0)));
-  const benefits = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
-  return wages + pensions + benefits;
+  const filed = input.federal && federalLines({ federal: input.federal });
+  const benefits = Math.max(
+    (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0,
+    filed?.additionalLines.careExcludedBenefits ?? 0,
+  );
+  // The remaining household income may overlap filed AGI. Section 129 benefits are outside both wage and AGI bases.
+  const household = wages + pensions + (unit.nmPitRc?.additionalHouseholdIncome ?? 0);
+  return Math.max(household, Math.round(filed?.adjustedGrossIncome ?? 0)) + benefits;
 }
 /** Sum accepted payroll amounts in cents before rounding any household income line to dollars. */
 export function wageCents(w: CreditInput["workers"][number]): number {
