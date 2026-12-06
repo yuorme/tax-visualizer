@@ -48381,32 +48381,21 @@ incomeTax:
             but §6(b) expires it after225days; PublicLaw119-78 disapproved that temporary law. Neither revives
             a continuing 2026 credit. Recheck final2026 D40; retain superseded parameters separately, not as
             an active benefit."
-      - id: dc-dependent-care-default
-        program: dc-dependent-care-default-v1
+      - id: dc-dependent-care
+        program: dc-dependent-care-v1
         stage: state-credit
         effective: *a4
         evidence: &a2010
           sources:
             - p4-sa-fix-dc-care
+            - p4-sa-dc-return
+            - p669-dc-gross-income
           vintage: "2026"
           basis: published
           estimated: false
         filingStatuses: *a6
         params:
-          eligible-expenses-default:
-            status: available
-            value: 0
-            unit: USD/year
-            evidence:
-              sources:
-                - p4-sa-collection-assumptions
-              vintage: "2026"
-              basis: derived
-              estimated: true
-              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
-                estimates, not verified absence of a program.
-          coverage-trigger: qualifying-care-expenses
-          explanation: Assume no qualifying care expenses unless entered. Schedule ELC uses separate eligibility rules.
+          requires-form-2441: true
           federal-credit-percent:
             status: available
             value: 32
@@ -48415,9 +48404,6 @@ incomeTax:
           refundable: false
           rule: 32% of federal IRC21 credit before federal tax-liability limitation; capped by DC tax, no carryforward;
             separate-on-combined return election does not duplicate eligible expenses.
-          modelled-at-launch: false
-          not-modelled-reason: "The shared input supplies qualifying expenses. Pricing the separate 32% credit is
-            deferred under #669."
       - id: dc-keeping-child-care-affordable-credit
         program: dc-keeping-child-care-affordable-credit-v1
         stage: state-credit

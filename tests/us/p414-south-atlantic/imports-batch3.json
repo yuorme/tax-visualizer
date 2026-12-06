@@ -5,8 +5,8 @@
     {
       "path": "data/us/2026/south-atlantic/DC.yaml",
       "sha256": "e45179d1ec0bbc4bebd4834cad35209118d93b04102e571ae474bd61df5bca49",
-      "productionSha256": "906bedb3aea8c8248c958fcccd45101c77c8a3c43dbbc9e3718fa6fd01228556",
-      "change": "Register verified-zero federal subtraction, cite the Schedule N statute, clarify Schedule H eligibility and subsidy order, qualify the combined sales default, cite OTR fuel evidence, and state the employer and employee PFL amounts supported by the cache. Enable Schedule N and Schedule ELC and cite the credit instructions (#622). Mark the separate deferred care credit for positive qualifying expenses (#669). Link the childless EITC phase-out projection to final-form verification (#686)."
+      "productionSha256": "7dc6e89e7a9da31e1d92ca28797d55911858e3fd4049c6878c6c25a505e957df",
+      "change": "Register verified-zero federal subtraction, cite the Schedule N statute, clarify Schedule H eligibility and subsidy order, qualify the combined sales default, cite OTR fuel evidence, and state the employer and employee PFL amounts supported by the cache. Enable Schedule N and Schedule ELC and cite the credit instructions (#622). Calculate the separate D-40 line 21 care credit (#669). Link the childless EITC phase-out projection to final-form verification (#686)."
     },
     {
       "path": "docs/verification/2026/sources/p4-sa-bls-dc-cpi-window.txt",

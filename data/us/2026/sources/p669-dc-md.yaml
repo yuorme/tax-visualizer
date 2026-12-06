@@ -1,0 +1,70 @@
+p669-dc-gross-income:
+  label: "§ 47–1803.02. Gross income — Items included and excluded; “adjusted gross income” defined."
+  publisher: Council of the District of Columbia
+  url: https://code.dccouncil.gov/us/dc/council/code/sections/47-1803.02
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p669-md-care-subtraction:
+  label: "Article - Tax - General, Section 10-208"
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-208.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p669-md-care-worksheets:
+  label: "2025 Resident Instruction Booklet"
+  publisher: Comptroller of Maryland
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p669-md-conformity:
+  label: "Tax Alert Maryland Impacts of the One Big Beautiful Bill Act (PL 119-21)"
+  publisher: Comptroller of Maryland
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-maryland-impacts-of-the-one-big-beautiful-bill-act.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p669-md-2024-502cr:
+  label: "2024 Maryland Form 502CR, Part B and Worksheet 21B"
+  publisher: Comptroller of Maryland
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2024/502CR.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-cpi-u:
+  label: "CPI-U for the 2016 and 2018 indexing years"
+  publisher: Bureau of Labor Statistics via ALFRED
+  url: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCNS&cosd=2015-09-01&coed=2018-08-01&vintage_date=2025-09-11
+  vintage: "2025-09-11"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-chained-2016:
+  label: "C-CPI-U for the 2016 conversion ratio"
+  publisher: Bureau of Labor Statistics via ALFRED
+  url: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=SUUR0000SA0&cosd=2015-09-01&coed=2016-08-01&vintage_date=2025-09-11
+  vintage: "2025-09-11"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-chained-2023:
+  label: "C-CPI-U for tax year 2024 at the August release"
+  publisher: Bureau of Labor Statistics via ALFRED
+  url: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=SUUR0000SA0&cosd=2022-09-01&coed=2023-08-01&vintage_date=2023-09-13
+  vintage: "2023-09-13"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-chained-2024:
+  label: "C-CPI-U for tax year 2025 at the August release"
+  publisher: Bureau of Labor Statistics via ALFRED
+  url: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=SUUR0000SA0&cosd=2023-09-01&coed=2024-08-01&vintage_date=2024-09-11
+  vintage: "2024-09-11"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-irc-index:
+  label: "26 USC §1(f), cost-of-living adjustment"
+  publisher: Office of the Law Revision Counsel
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleA-chap1-subchapA-partI-sec1.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-06
+  publicationStatus: final

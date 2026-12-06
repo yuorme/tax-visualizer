@@ -178,5 +178,3 @@ md-renters-credit:
     value: 1
     unit: USD/year
     evidence: *md-9102
-md-dependent-care-default:
-  coverage-trigger: qualifying-care-expenses

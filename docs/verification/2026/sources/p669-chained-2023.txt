@@ -1,0 +1,20 @@
+Title: C-CPI-U for tax year 2024 at the August release
+URL: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=SUUR0000SA0&cosd=2022-09-01&coed=2023-08-01&vintage_date=2023-09-13
+Fetched: 2026-12-06
+SHA-256 of the original: 1ad7e94267f475a5d54d59a06078887124c0401970d90c81405dd5a372671f4d
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+observation_date,SUUR0000SA0_20230913
+2022-09-01,165.845
+2022-10-01,166.511
+2022-11-01,166.406
+2022-12-01,166.016
+2023-01-01,167.295
+2023-02-01,168.248
+2023-03-01,168.781
+2023-04-01,169.614
+2023-05-01,170.020
+2023-06-01,170.561
+2023-07-01,170.824
+2023-08-01,171.575
