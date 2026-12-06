@@ -212,13 +212,18 @@ function calculateBar(
     const estimated =
       best.elections.federal === "itemized-income-tax" ||
       (best.elections.federal === "itemized-sales-tax" && salesEstimated);
+    const appliedCreditEvidence = best.stateTaxes.flatMap(tax =>
+      [...tax.nonrefundableCredits, ...tax.refundableCredits]
+        .filter(credit => credit.amount > 0)
+        .map(credit => credit.evidence),
+    );
     lines.push(
       incomeLine("federal-income", "US", best.federal.netIncomeTax, federalEvidence, estimated),
       incomeLine(
         "state-income",
         jurisdiction,
         best.stateTaxes.reduce((s, t) => s + t.netIncomeTax, 0),
-        stateEvidence,
+        [...stateEvidence, ...appliedCreditEvidence],
         estimated,
       ),
     );

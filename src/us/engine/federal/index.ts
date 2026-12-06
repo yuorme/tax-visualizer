@@ -17,7 +17,8 @@ export const federalCoverage = {
     "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
     "Adults are US citizens or qualified aliens and elect to receive eligible refunded credits.",
     "Dependent qualification flags attest to relationship, support, residency, citizenship, student, disability and other unrepresented facts; CTC-qualified children and ODC-eligible dependents meet ODC's non-identification conditions.",
-    "No dependent-care expenses or dependent-care FSA election; the medical entry covers other eligible expenses, with accepted after-tax worker premiums added once and pre-tax premiums excluded.",
+    "PA Schedule DC accepts qualifying care expenses. The federal result omits the Form 2441 credit even when the filer reports receiving it (#661).",
+    "Federal wages assume no dependent-care FSA election. The medical entry covers other eligible expenses, with accepted after-tax worker premiums added once and pre-tax premiums excluded.",
     "Entered mortgage interest is already eligible acquisition-debt interest for regular tax and AMT; gifts are eligible current-year cash gifts without carryovers.",
   ],
   provisional:

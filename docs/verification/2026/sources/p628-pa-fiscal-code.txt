@@ -1,0 +1,160 @@
+Title: Fiscal Code, Article XVI-W (child and dependent care enhancement tax credit)
+URL: https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?act=176&chpt=16W&iFrame=true&sessInd=0&smthLwInd=0&txtType=HTM&yr=1929
+Fetched: 2026-12-05
+SHA-256 of the original: 2045ac6a94eed2d395d98e5a09a1edc6fbc0801fb4ced4e75fe436f8bb6b77df
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+19290176u1601-Wh
+
+ARTICLE XVI-W
+
+PENNSYLVANIA CHILD AND DEPENDENT
+
+CARE ENHANCEMENT TAX CREDIT PROGRAM
+
+(Art. added Dec. 13, 2023, P.L.251, No.34)
+
+Compiler's Note: See section 34 of Act 34 of 2023 in the appendix to this act for special provisions relating to continuation of prior law.
+
+19290176u1601-Ws
+
+Section 1601-W. Scope of article.
+
+This article relates to the Pennsylvania Child and Dependent Care Enhancement Tax Credit Program.
+
+(1601-W added Dec. 13, 2023, P.L.251, No.34)
+
+19290176u1602-Ws
+
+Section 1602-W. Definitions.
+
+The following words and phrases when used in this article shall have the meanings given to them in this section unless the context clearly indicates otherwise:
+
+"Applicable percent." As defined in section 21(a)(2) of the Internal Revenue Code of 1986 in effect for the taxable year beginning after December 31, 2021, and ending before January 1, 2023.
+
+"Department." The Department of Revenue of the Commonwealth.
+
+"Employment-related expenses." As defined in section 21(b)(2) of the Internal Revenue Code of 1986.
+
+"Internal Revenue Code of 1986." The Internal Revenue Code of 1986 (Public Law 99-514, 26 U.S.C. § 1 et seq.).
+
+"Qualifying individual." As defined in section 21(b)(1) of the Internal Revenue Code of 1986.
+
+"Resident individual." An individual who meets any of the following criteria:
+
+(1) Is domiciled in this Commonwealth, unless the individual maintains no permanent place of abode in this Commonwealth and does maintain a permanent place of abode elsewhere and spends in the aggregate no more than 30 days of the taxable year in this Commonwealth.
+
+(2) Is not domiciled in this Commonwealth, but maintains a permanent place of abode in this Commonwealth and spends in the aggregate more than 183 days of the taxable year in this Commonwealth.
+
+"Section 21 of the Internal Revenue Code of 1986." Section 21 of the Internal Revenue Code of 1986 (Public Law 99-514, 26 U.S.C. § 21).
+
+"Tax credit." The Pennsylvania child and dependent care enhancement tax credit provided for under this article.
+
+"Tax liability." The liability for taxes imposed under Article III of the Tax Reform Code of 1971, excluding any tax withheld by an employer under Article III of the Tax Reform Code of 1971.
+
+"Tax Reform Code of 1971." The act of March 4, 1971 (P.L.6, No.2), known as the Tax Reform Code of 1971.
+
+"Taxable year." As defined in section 301 of the Tax Reform Code of 1971.
+
+"Taxpayer." A resident individual subject to the tax imposed under Article III of the Tax Reform Code of 1971.
+
+(1602-W added Dec. 13, 2023, P.L.251, No.34)
+
+19290176u1602-Wv
+
+Compiler's Note: See section 34(6)(i) of Act 34 of 2023 in the appendix to this act for special provisions relating to continuation of prior law.
+
+19290176u1603-Ws
+
+Section 1603-W. Credit for child and dependent care employment-related expenses.
+
+(a) Tax credit.--For taxable years beginning after December 31, 2021, a taxpayer who receives a credit under section 21 of the Internal Revenue Code of 1986 may claim a tax credit against the taxpayer's tax liability.
+
+(b) Amount of tax credit.--The amount of the tax credit under subsection (a) for the taxable year beginning after December 31, 2021, and ending before January 1, 2023, shall be equal to 30% of:
+
+(1) the actual amount of employment-related expenses incurred by the taxpayer and claimed for the Federal tax credit under section 21 of the Internal Revenue Code of 1986 during the prior taxable year or the following, as applicable, whichever is less:
+
+(i) $3,000 for one qualifying individual with respect to the taxpayer; or
+
+(ii) $6,000 for two or more qualifying individuals with respect to the taxpayer; multiplied by
+
+(2) the applicable percent, with respect to the taxpayer, in effect for the taxable year beginning after December 31, 2021, and ending before January 1, 2023.
+
+(c) Amount of tax credit in subsequent taxable years.--The amount of the tax credit under subsection (a) for taxable years beginning after December 31, 2022, and for each taxable year thereafter, shall be equal to 100% of:
+
+(1) the actual amount of employment-related expenses incurred by the taxpayer and claimed for the Federal tax credit under section 21 of the Internal Revenue Code of 1986 during the prior taxable year or the following, as applicable, whichever is less:
+
+(i) $3,000 for one qualifying individual with respect to the taxpayer; or
+
+(ii) $6,000 for two or more qualifying individuals with respect to the taxpayer; multiplied by
+
+(2) the applicable percent, with respect to the taxpayer, in effect for the taxable year beginning after December 31, 2021, and ending before January 1, 2023.
+
+(d) Claim of tax credit.--A taxpayer shall claim a tax credit under this section on a return filed under section 330 of the Tax Reform Code of 1971.
+
+(e) Applicability of tax credit.--The tax credit under this section shall be applied against the taxpayer's tax liability. If the tax credit exceeds the taxpayer's tax liability, the department may issue a refund under the procedures specified in section 346 of the Tax Reform Code of 1971.
+
+(1603-W added Dec. 13, 2023, P.L.251, No.34)
+
+19290176u1603-Wv
+
+Compiler's Note: See section 34(6)(ii) of Act 34 of 2023 in the appendix to this act for special provisions relating to continuation of prior law.
+
+19290176u1604-Ws
+
+Section 1604-W. Prohibitions.
+
+The following apply:
+
+(1) A taxpayer is not entitled to carry over, carry back or sell, assign or transfer a tax credit under this article.
+
+(2) A taxpayer may not claim a tax credit for the same employment-related expenses used to claim a tax credit on a return filed by another taxpayer.
+
+(1604-W added Dec. 13, 2023, P.L.251, No.34)
+
+19290176u1605-Ws
+
+Section 1605-W. Application of Internal Revenue Code of 1986.
+
+The provisions of section 21 of the Internal Revenue Code of 1986 in effect as of July 8, 2022, and any Federal regulations promulgated regarding those provisions, shall apply to the department's interpretation and administration of the tax credit provided for under this article.
+
+(1605-W added Dec. 13, 2023, P.L.251, No.34)
+
+19290176u1605.1-Ws
+
+Section 1605.1-W. Administration of article.
+
+The department may jointly administer this article with the Tax Reform Code of 1971, including joint reporting of information, forms, returns, statements, documents or other information submitted to the department.
+
+(1605.1-W added Dec. 13, 2023, P.L.251, No.34)
+
+19290176u1605.1-Wv
+
+Compiler's Note: See section 34(6)(ii) of Act 34 of 2023 in the appendix to this act for special provisions relating to continuation of prior law.
+
+19290176u1606-Ws
+
+Section 1606-W. Departmental duties.
+
+The department shall publish guidelines and may promulgate regulations necessary for the implementation and administration of this article.
+
+(1606-W added Dec. 13, 2023, P.L.251, No.34)
+
+19290176u1607-Ws
+
+Section 1607-W. Report to General Assembly.
+
+(a) Annual report.--No later than March 1, 2024, and each March 1 thereafter, the department shall submit a report to the General Assembly indicating the effectiveness of the tax credit under this article.
+
+(b) Information required.--The report required under subsection (a) shall include, but not be limited to, the following information:
+
+(1) The number of tax credits approved under this article.
+
+(2) The amount of tax credits approved under this article.
+
+(3) The amount of tax credits claimed under this article.
+
+(4) The amount of tax credits refunded under this article.
+
+(1607-W added Dec. 13, 2023, P.L.251, No.34)

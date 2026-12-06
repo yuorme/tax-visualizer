@@ -1,0 +1,28 @@
+p628-pa-1000:
+  label: PA-1000 rebate instructions, pages 3 and 7–13
+  publisher: Pennsylvania Department of Revenue
+  vintage: "2025"
+  url: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/2025_pa-1000_inst.pdf
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p628-pa-fiscal-code:
+  label: Fiscal Code, Article XVI-W, §§ 1602-W and 1603-W
+  publisher: Pennsylvania General Assembly
+  vintage: Act 34 of 2023
+  url: https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?act=176&chpt=16W&iFrame=true&sessInd=0&smthLwInd=0&txtType=HTM&yr=1929
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p628-pa-schedule-dc:
+  label: PA Schedule DC and instructions, Section III credit chart
+  publisher: Pennsylvania Department of Revenue
+  vintage: "2025"
+  url: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40dc.pdf
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p628-pa-taxpayer-relief-act:
+  label: Taxpayer Relief Act, §§ 704 and 1303–1305
+  publisher: Pennsylvania General Assembly
+  vintage: Act 1 of 2006, as amended
+  url: https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2006/1/0001..HTM
+  retrievedOn: 2026-12-05
+  publicationStatus: final

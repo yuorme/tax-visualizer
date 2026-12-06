@@ -97,7 +97,7 @@ incomeTax:
     status: available
     programs:
       - id: pa-tax-forgiveness
-        program: pa-tax-forgiveness
+        program: pa-tax-forgiveness-relationships
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -105,6 +105,7 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-pa-forgiveness
+            - p414-pa-40in
           vintage: current guide
           basis: published
           estimated: false
@@ -114,6 +115,8 @@ incomeTax:
           - married-filing-jointly
           - married-filing-separately
         params:
+          # PA-40 instructions, Schedule SP Part B. Adopted children use the child relationship.
+          qualifying-relationships: [child, stepchild, foster-child, grandchild]
           unmarried-full-income-cap:
             status: available
             value: 6500
@@ -216,7 +219,7 @@ incomeTax:
           eligibility: Federal EITC recipient with earned income in PA. Apply10% of federal EITC for the SAME tax year.
             The805 maximum on the current webpage is2025-based; do not carry it as a2026 cap.
       - id: pa-child-dependent-care
-        program: pa-child-dependent-care
+        program: pa-schedule-dc
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -226,6 +229,8 @@ incomeTax:
             - p4-ne-fix-pa-care
             - p4-ne-r2-pa-care-conformity
             - p4-ne-r2-irs-care-percentages-2022
+            - p628-pa-fiscal-code
+            - p628-pa-schedule-dc
           vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
             by Pennsylvania for2026
           basis: published
@@ -234,7 +239,6 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-          - married-filing-separately
         params:
           federal-credit-percent:
             status: available
@@ -243,20 +247,18 @@ incomeTax:
             evidence:
               sources:
                 - p4-ne-fix-pa-care
+                - p628-pa-fiscal-code
               vintage: 2026 law/guidance in force
               basis: published
               estimated: false
           refundable: true
           eligibility: PA40 ScheduleDC,100% of qualifying credit recomputed using2022 federal percentages under PA
             conformity guidance. Federal care-credit eligibility and documentation,earned-income and
-            tax-liability limitations still apply; no care expenses assumed. Qualifying child under13 or
+            federal credit receipt requirements apply; no care expenses assumed. Qualifying child under13 or
             incapable spouse/dependent; joint-return/living-apart rules. Expenses net of excluded
             dependent-care benefits,limited to3000/6000;2026 federal rate increase does not change PA
             percentages.
-          modelled-at-launch: false
-          not-yet-modelled: true
-          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-            computed. Retain statutory parameters for future implementation.
+          # PA Schedule DC is claimed on a joint return for co-resident married filers.
           federal-percentage-reference-year:
             status: available
             value: 2022
@@ -337,6 +339,21 @@ incomeTax:
               basis: published
               estimated: false
           round-percentage-phaseout-steps-up: true
+          # Carry forward the 2025 Schedule DC Section III chart for 2026 pending the final form.
+          chart-income-through:
+            status: available
+            value: 43000
+            unit: USD/year
+            evidence: &dc-chart
+              sources: [p628-pa-schedule-dc]
+              vintage: "2025 PA Schedule DC"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry forward the PA taxable income threshold and four credit limits from the 2025 form.
+          chart-cap-through-one: { status: available, value: 1050, unit: USD/year, evidence: *dc-chart }
+          chart-cap-through-two-plus: { status: available, value: 2100, unit: USD/year, evidence: *dc-chart }
+          chart-cap-over-one: { status: available, value: 600, unit: USD/year, evidence: *dc-chart }
+          chart-cap-over-two-plus: { status: available, value: 1200, unit: USD/year, evidence: *dc-chart }
           expense-cap-one:
             status: available
             value: 3000
@@ -445,16 +462,16 @@ housingCredits:
       effective:
         from: 2026-01-01
         through: 2026-12-31
-      evidence: { sources: [p414-pa-ptrr-2026, p414-pa-1000, p414-pa-ptrr-law], vintage: "2026 claim year; PA-1000 instructions; Act 7 of 2023", basis: published, estimated: false }
+      evidence: { sources: [p414-pa-ptrr-2026, p628-pa-1000, p414-pa-ptrr-law, p628-pa-taxpayer-relief-act], vintage: "2026 claim year; PA-1000 instructions; Taxpayer Relief Act as amended", basis: published, estimated: false }
       filingStatuses:
         - single
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
       params:
-        ordinary-minimum-age: { status: available, value: 65, unit: years, evidence: { sources: [p414-pa-1000], vintage: "2025 PA-1000 instructions", basis: published, estimated: false } }
-        widow-widower-minimum-age: { status: available, value: 50, unit: years, evidence: { sources: [p414-pa-1000], vintage: "2025 PA-1000 instructions", basis: published, estimated: false } }
-        disabled-minimum-age: { status: available, value: 18, unit: years, evidence: { sources: [p414-pa-1000], vintage: "2025 PA-1000 instructions", basis: published, estimated: false } }
+        ordinary-minimum-age: { status: available, value: 65, unit: years, evidence: &claimant-age { sources: [p628-pa-1000, p628-pa-taxpayer-relief-act], vintage: "Taxpayer Relief Act § 1303 and 2025 PA-1000 instructions", basis: published, estimated: false } }
+        widow-widower-minimum-age: { status: available, value: 50, unit: years, evidence: *claimant-age }
+        disabled-minimum-age: { status: available, value: 18, unit: years, evidence: *claimant-age }
         claim-year: { status: available, value: 2026, unit: count, evidence: { sources: [p414-pa-ptrr-2026], vintage: "2026 claim year", basis: published, estimated: false } }
         income-bands-through:
           - fields:
@@ -472,16 +489,15 @@ housingCredits:
         supplement-income-cap: { status: available, value: 33390, unit: USD/year, evidence: { sources: [p414-pa-ptrr-2026], vintage: "2026 claim year", basis: published, estimated: false } }
         supplement-base-credit-percent: { status: available, value: 50, unit: percent, evidence: { sources: [p414-pa-ptrr-law], vintage: "Act 7 of 2023", basis: published, estimated: false } }
         supplement-tax-burden-percent: { status: available, value: 15, unit: percent, evidence: { sources: [p414-pa-ptrr-law], vintage: "Act 7 of 2023", basis: published, estimated: false } }
-        rent-as-property-tax-percent: { status: available, value: 20, unit: percent, evidence: { sources: [p414-pa-1000], vintage: "2025 PA-1000 instructions", basis: published, estimated: false } }
+        rent-as-property-tax-percent: { status: available, value: 20, unit: percent, evidence: { sources: [p628-pa-1000, p628-pa-taxpayer-relief-act], vintage: "Taxpayer Relief Act § 1304(b)(2)(iii) and 2025 PA-1000 instructions", basis: published, estimated: false } }
         social-security-excluded-percent: { status: available, value: 50, unit: percent, evidence: { sources: [p414-pa-1000], vintage: "2025 PA-1000 instructions", basis: published, estimated: false } }
         eligibility: Use 2026 household income and property tax or rent for the claim filed in 2027. Exclude half of
           Social Security, SSI, State Supplementary Payments and Railroad Retirement Tier 1. For homeowners, the
           base rebate is limited by eligible property tax. For renters, it is limited by 20% of qualifying rent.
           The owner supplement uses the separate city route for Philadelphia, Pittsburgh or Scranton, or a property
           tax burden strictly over 15% of household income elsewhere.
-        modelled-at-launch: false
-        not-yet-modelled: true
-        launch-assumption: Retain narrow-population parameters for future implementation.
+        refundable: true
+        paid-separately: true
 localIncome:
   status: missing
   reason: Pennsylvania local income and local-services taxes assigned to separate P4-PA collector; intentionally
