@@ -1,8 +1,64 @@
+import type { Fields } from "../../../../federal/parameters.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { ndPensionExclusions } from "../../../north-dakota-pension.ts";
 import { minnesotaMinimumTax } from "../../../schedules/minnesota.ts";
 import { round, ScheduleGap } from "../../../schedules/parameters.ts";
 import { CoverageError, federalLines, number, positive } from "../../shared.ts";
-import type { CreditRegistry } from "../../types.ts";
+import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { lesserEarnings, worksheetTax } from "./helpers.ts";
+
+function ndMarriageCredit(input: CreditInput, params: Fields, lesser: number) {
+  const taxable = Math.round(input.base.taxableIncome);
+  if (
+    taxable <= number(params, "joint-taxable-income-above", "USD/year") ||
+    lesser <= number(params, "lower-spouse-qualified-income-above", "USD/year")
+  )
+    return 0;
+  const split = Math.max(0, lesser - number(params, "lower-spouse-standard-deduction", "USD/year"));
+  const singles =
+    Math.round(worksheetTax(input, "single", split)) + Math.round(worksheetTax(input, "single", taxable - split));
+  return Math.min(
+    number(params, "maximum", "USD/year"),
+    Math.max(0, Math.round(worksheetTax(input, "married-filing-jointly", taxable)) - singles),
+  );
+}
+
+export const ndMarriageGap = {
+  path: "nd-marriage-credit",
+  reason: "Exempt military or peace-officer pension changes the credit between the statute and worksheet (#703)",
+};
+
+export function ndMarriageWorksheet(reading?: "worksheet" | "statute"): CreditComponentDefinition {
+  return {
+    order: 10,
+    scope: "state-unit",
+    calculate: ({ input }, { params }) => {
+      const incomes = input.filingUnit.adults.map(adult => {
+        const worker = input.workers.find(w => w.workerId === adult.id);
+        if (!worker) throw new CoverageError("workers", "Missing ND-1 spouse wages");
+        const pension = adult.annualQualifyingPension ?? 0;
+        const exclusions = ndPensionExclusions(adult);
+        const worksheet = decimalSum(worker.federalIncomeWages, pension, -(exclusions.railroad ?? 0));
+        return {
+          worksheet: Math.round(worksheet),
+          statute: Math.round(decimalSum(worksheet, -(exclusions.military ?? 0), -(exclusions.peaceOfficer ?? 0))),
+        };
+      });
+      const lesser = Math.min(...incomes.map(i => i.worksheet));
+      const amount = ndMarriageCredit(input, params, lesser);
+      // The printed worksheet removes lines 8 and 15. NDCC 57-38-01.28(4) limits pensions to ND-taxable income.
+      const statutoryLesser = Math.min(...incomes.map(i => i.statute));
+      if (reading === "worksheet" || statutoryLesser === lesser) return { amount };
+      const statutoryCredit = ndMarriageCredit(input, params, statutoryLesser);
+      if (reading === "statute") return { amount: statutoryCredit };
+      if (statutoryCredit === amount) return { amount };
+      return {
+        amount: Math.min(statutoryCredit, amount),
+        unresolvedEntitlement: ndMarriageGap,
+      };
+    },
+  };
+}
 
 export const worksheetCredits: CreditRegistry = {
   "mn-marriage-penalty-credit": {
@@ -48,23 +104,10 @@ export const worksheetCredits: CreditRegistry = {
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
       const lesser = lesserEarnings(input);
-      const taxable = Math.round(input.base.taxableIncome);
-      if (
-        taxable <= number(params, "joint-taxable-income-above", "USD/year") ||
-        lesser <= number(params, "lower-spouse-qualified-income-above", "USD/year")
-      )
-        return { amount: 0 };
-      const split = Math.max(0, lesser - number(params, "lower-spouse-standard-deduction", "USD/year"));
-      const singles =
-        Math.round(worksheetTax(input, "single", split)) + Math.round(worksheetTax(input, "single", taxable - split));
-      return {
-        amount: Math.min(
-          number(params, "maximum", "USD/year"),
-          Math.max(0, Math.round(worksheetTax(input, "married-filing-jointly", taxable)) - singles),
-        ),
-      };
+      return { amount: ndMarriageCredit(input, params, lesser) };
     },
   },
+  "nd-marriage-penalty-worksheet-v2": ndMarriageWorksheet(),
   "mn-alternative-minimum-tax": {
     order: 0,
     scope: "state-unit",

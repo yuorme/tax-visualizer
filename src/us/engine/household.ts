@@ -137,7 +137,7 @@ function calculateBar(
     : local.flatMap(line => (line.status === "missing" ? [{ path: line.id, reason: line.reason }] : []));
   // Preserve independent property and payroll lines when a destination cannot price the full return.
   const seniorCoverage = covered(() => {
-    if (!filingUnit.adults.some(outsideWorkingAgeCoverage)) return;
+    if (!filingUnit.adults.some(outsideWorkingAgeCoverage) || jurisdiction === "US-ND") return;
     if (jurisdiction === "US-DC") {
       if (inputs.annualOwnerTax.status === "missing")
         throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
@@ -148,13 +148,11 @@ function calculateBar(
         );
       return;
     }
-    if (jurisdiction !== "US-IN") {
-      const issue = jurisdiction === "US-ND" ? 673 : 696;
+    if (jurisdiction !== "US-IN")
       throw new CoverageError(
         "filingUnit.adults.age",
-        `Senior or blind household return is unverified for ${jurisdiction} (#${issue})`,
+        `Senior or blind household return is unverified for ${jurisdiction} (#696)`,
       );
-    }
     if (inputs.annualOwnerTax.status === "missing")
       throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
     if (filingUnit.adults.some(a => a.annualQualifyingPension))

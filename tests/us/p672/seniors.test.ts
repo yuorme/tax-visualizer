@@ -232,10 +232,14 @@ test("A North Dakota home can compare Indiana; blindness alone requires verified
         assert.equal(row.tax.status, "complete");
         assert.ok(row.incomeTax.status === "complete");
         assert.equal(row.incomeTax.value.stateReturn.bases[0].exemptions, 2000);
+      } else if (row.jurisdiction === "US-ND") {
+        assert.ok(row.incomeTax.status === "complete");
+        assert.equal(row.tax.eligibleForRanking, true);
+        assert.equal(row.incomeTax.value.stateReturn.bases[0].taxableIncome, blind ? 31850 : 25850);
       } else {
         assert.equal(row.tax.eligibleForRanking, false);
         assert.ok(row.incomeTax.status === "incomplete");
-        const issue = row.jurisdiction === "US-ND" ? "#673" : row.jurisdiction === "US-DC" ? "#702" : "#696";
+        const issue = row.jurisdiction === "US-DC" ? "#702" : "#696";
         assert.ok(row.incomeTax.gaps.some(g => g.reason.includes(issue)));
       }
     }

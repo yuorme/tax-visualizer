@@ -122,7 +122,7 @@ $463.82 to **$637.32** with the last cent of pension.
 Pensions count for AGI, including the spending-table income lookup. Earned-income credits and FICA use wages.
 With $1,800 deferrals per spouse and one $1,000 distribution, Form 8880 reduces both contributions to $800.
 At $57,400 joint AGI, 10% gives $160. With only a $10,000 pension, both EITC and the earned-income ACTC are zero.
-Federal senior income returns remain outside the shared working-age model.
+The shared federal calculation now covers [senior wage returns](p672-seniors.md).
 [Form 8880, lines 3–6](../sources/p608-federal-8880.txt) ·
 [Schedule 8812](../sources/p4-fed-irs-8812-instructions.txt)
 
@@ -152,7 +152,8 @@ govern any survivor deduction. An Iowa survivor designation alone supplies neith
 retirement-credit amount. With the ordinary-income attestation and zero received on account of retirement,
 the single Ohio case retains $24,000 in Ohio AGI. Ohio uses taxable pension income for joint-credit eligibility,
 traditional school districts and municipalities that use Ohio AGI, subject to their own deductions. The
-earned-income school and municipal wage bases use wages. Other states retain their pension coverage gaps.
+earned-income school and municipal wage bases use wages.
+North Dakota uses its own [pension classifications](p673-nd-seniors.md).
 Iowa's annual-return estimate awaits the final 2026 instructions.
 [Ohio plan classification](https://codes.ohio.gov/ohio-administrative-code/rule-5703-7-08) ·
 [Iowa final-return verification](https://github.com/yuorme/tax-visualizer/issues/681)
@@ -169,7 +170,7 @@ both ceilings pass. One additional dollar on either side can break eligibility.
 The optional claim carries the separate property application's facts. Adjusted household income includes the
 applicable spouse and dependents for the income period on the application, after allowable medical deductions.
 The applicant's claim-year age or permanent and total disability establishes the demographic test. The claim
-can describe a senior's property worksheet while the income-return model still covers working-age filers.
+can describe a senior applicant independently of the income filers.
 Owner cases assume a full-year eligible homestead held by the applicant or jointly with their spouse, without
 competing veterans relief. Enter the actual property bill before these credits and mark it as pre-relief.
 An already-relieved bill is used as paid. An omitted application preserves the existing default estimate.
@@ -218,20 +219,14 @@ on $30,000 wages. Entering the $490 as already paid gives the same result. With 
 approved PRC, both property and state income tax are $0. The old breakdown showed $1,500 and −$1,500.
 [Guideline items 42, 45–46](../sources/p414-nd-homestead.txt) · [PRC timing](../sources/p414-nd-primary-residence.txt)
 
-An applicant aged 65 on a property worksheet can belong to a household with a working-age income filer.
-An income filer who has attained 65 needs federal senior deductions before ND-1 can use federal taxable income.
-The 2026 federal instructions include those born January 1, 1962. Federal deductions now cover that birthday
-for either spouse. The destination reports #673 at `filingUnit.adults.age` until the ND-1 is verified.
-[Federal 1040-ES, pp. 1–3](../sources/p4-fed-irs-estimated-tax.txt) ·
-[Federal senior deductions](p672-seniors.md) ·
-[Senior ND-1 follow-up #673](https://github.com/yuorme/tax-visualizer/issues/673)
+A property applicant can be 65 in a household with a working-age income filer. On ND-1 either spouse born
+January 1, 1962 attains age 65 for the 2026 federal senior deductions. The property application uses its own age.
+[Federal 1040-ES, pp. 1–3](../sources/p4-fed-irs-estimated-tax.txt) · [Senior ND-1 returns](p673-nd-seniors.md)
 
-Property applications are priced independently of ND-1. In the joint $30,000 wage household the ordinary
-age-64 spouse is within income-return coverage. A January 1 birthday at calendar age 64 gives attained age 65,
-so income coverage is incomplete. The $1,500 approved PRC still clears the property bill. With zero spending
-and miles the known subtotal is $30,000 × (6.2% + 1.45%) = **$2,295**. For the leased-lot example it is
-$2,295 + $490 − $520 = **$2,265**. A spouse aged 65 on December 31 also leaves ND-1 incomplete under #673.
-The property applicant's age is independent of the filing adults' ages.
+In the joint $30,000 wage household, ND-1 and federal income tax are zero whether spouse two is 64, turns 65
+on January 1, or is already 65 on December 31. The $1,500 approved PRC clears the property bill. With zero
+spending and miles the complete yearly tax is $30,000 × (6.2% + 1.45%) = **$2,295**. The leased-lot return
+with a January 1 birthday is also complete at $2,295 + $490 paid − $520 refunded = **$2,265**.
 
 Without PRC approval, a $4,000 bill with no homestead reduction earns a $200 discount and costs **$3,800**.
 With $1,800 of homestead relief the discount is $110, leaving **$2,090** paid. The separate $520 lot refund

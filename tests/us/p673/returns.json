@@ -1,0 +1,348 @@
+[
+  {
+    "name": "December 31 age 64",
+    "wages": [75000],
+    "ages": [64],
+    "deduction": 16100,
+    "enhanced": 0.0,
+    "federalTaxable": 58900.0,
+    "line1b": 58900,
+    "exclusions": 0,
+    "ndTaxable": 58900,
+    "marriage": 0,
+    "state": 182,
+    "federal": 7676,
+    "property": 0,
+    "yearly": 13595.5
+  },
+  {
+    "name": "January 1 age 65",
+    "wages": [75000],
+    "ages": [64],
+    "january": 0,
+    "deduction": 18150,
+    "enhanced": 6000.0,
+    "federalTaxable": 50850.0,
+    "line1b": 50850,
+    "exclusions": 0,
+    "ndTaxable": 50850,
+    "marriage": 0,
+    "state": 25,
+    "federal": 5905,
+    "property": 0,
+    "yearly": 11667.5
+  },
+  {
+    "name": "Aged and blind at the half-dollar phaseout",
+    "wages": [75025],
+    "ages": [65],
+    "blind": 0,
+    "deduction": 20200,
+    "enhanced": 5998.5,
+    "federalTaxable": 48826.5,
+    "line1b": 48827,
+    "exclusions": 0,
+    "ndTaxable": 48827,
+    "marriage": 0,
+    "state": 0,
+    "federal": 5611,
+    "property": 0,
+    "yearly": 11350.4125
+  },
+  {
+    "name": "Blind head of household",
+    "wages": [85000],
+    "ages": [40],
+    "blind": 0,
+    "child": true,
+    "deduction": 26200,
+    "enhanced": 0.0,
+    "federalTaxable": 58800.0,
+    "line1b": 58800,
+    "exclusions": 0,
+    "ndTaxable": 58800,
+    "marriage": 0,
+    "state": 0,
+    "federal": 4505,
+    "property": 0,
+    "yearly": 11007.5
+  },
+  {
+    "name": "Joint second spouse turns 65 on January 1",
+    "wages": [85000, 45000],
+    "ages": [40, 64],
+    "january": 1,
+    "deduction": 33850,
+    "enhanced": 6000.0,
+    "federalTaxable": 90150.0,
+    "line1b": 90150,
+    "exclusions": 0,
+    "ndTaxable": 90150,
+    "marriage": 0,
+    "state": 144,
+    "federal": 10325,
+    "property": 0,
+    "yearly": 20414.0
+  },
+  {
+    "name": "Two seniors with private pension qualifying for marriage credit",
+    "wages": [90000, 40000],
+    "ages": [65, 64],
+    "january": 1,
+    "pensions": [0, 30000],
+    "classes": [null, {}],
+    "deduction": 35500,
+    "enhanced": 10800.0,
+    "federalTaxable": 113700.0,
+    "line1b": 113700,
+    "exclusions": 0,
+    "ndTaxable": 113700,
+    "marriage": 319,
+    "state": 284,
+    "federal": 14438.0,
+    "property": 0,
+    "yearly": 24667.0
+  },
+  {
+    "name": "Railroad pension changes the lesser qualified income",
+    "wages": [90000, 40000],
+    "ages": [65, 64],
+    "january": 1,
+    "pensions": [0, 30000],
+    "classes": [
+      null,
+      {
+        "railroad": 20000
+      }
+    ],
+    "deduction": 35500,
+    "enhanced": 10800.0,
+    "federalTaxable": 113700.0,
+    "line1b": 113700,
+    "exclusions": 20000,
+    "ndTaxable": 93700,
+    "marriage": 14,
+    "state": 199,
+    "federal": 14438.0,
+    "property": 0,
+    "yearly": 24582.0
+  },
+  {
+    "name": "Pension exclusions stay on their own filed lines",
+    "wages": [120000, 20000],
+    "ages": [65, 65],
+    "pensions": [1200, 2800],
+    "classes": [
+      {
+        "military": 100.25,
+        "peaceOfficer": 100.25,
+        "railroad": 100.25
+      },
+      {
+        "military": 100.25,
+        "peaceOfficer": 100.25,
+        "railroad": 100.25
+      }
+    ],
+    "deduction": 35500,
+    "enhanced": 12000.0,
+    "federalTaxable": 96500.0,
+    "line1b": 96500,
+    "exclusions": 603,
+    "ndTaxable": 95897,
+    "marriage": 0,
+    "state": 255,
+    "federal": 11087,
+    "property": 0,
+    "yearly": 22052.0
+  },
+  {
+    "name": "Exempt pension yields the same capped marriage credit",
+    "wages": [85000, 70000],
+    "ages": [65, 65],
+    "pensions": [0, 5000],
+    "classes": [
+      null,
+      {
+        "military": 2000
+      }
+    ],
+    "deduction": 35500,
+    "enhanced": 10800.0,
+    "federalTaxable": 113700.0,
+    "line1b": 113700,
+    "exclusions": 2000,
+    "ndTaxable": 111700,
+    "marriage": 319,
+    "state": 245,
+    "federal": 14438.0,
+    "property": 0,
+    "yearly": 26540.5
+  },
+  {
+    "name": "Single mixed private and public pensions",
+    "wages": [45000],
+    "ages": [65],
+    "pensions": [45000],
+    "classes": [
+      {
+        "military": 7000,
+        "peaceOfficer": 5000
+      }
+    ],
+    "deduction": 18150,
+    "enhanced": 5100.0,
+    "federalTaxable": 66750.0,
+    "line1b": 66750,
+    "exclusions": 12000,
+    "ndTaxable": 54750,
+    "marriage": 0,
+    "state": 101,
+    "federal": 9403,
+    "property": 0,
+    "yearly": 12946.5
+  },
+  {
+    "name": "Itemized gross property bill with a senior applicant",
+    "wages": [100000],
+    "ages": [65],
+    "owner": true,
+    "deduction": 32468,
+    "enhanced": 4500.0,
+    "federalTaxable": 63032.0,
+    "line1b": 63032,
+    "exclusions": 0,
+    "ndTaxable": 63032,
+    "marriage": 0,
+    "state": 262,
+    "federal": 8578,
+    "property": 2200,
+    "yearly": 18690.0
+  },
+  {
+    "name": "Separate senior renter application on a working-age return",
+    "wages": [75000],
+    "ages": [64],
+    "refund": true,
+    "deduction": 16100,
+    "enhanced": 0.0,
+    "federalTaxable": 58900.0,
+    "line1b": 58900,
+    "exclusions": 0,
+    "ndTaxable": 58900,
+    "marriage": 0,
+    "state": 182,
+    "federal": 7676,
+    "property": -520,
+    "yearly": 13075.5
+  },
+  {
+    "name": "Signed ND-1 starting income at negative half dollar",
+    "wages": [29999.5, 0],
+    "ages": [64, 65],
+    "deduction": 33850,
+    "enhanced": 6000.0,
+    "federalTaxable": 0,
+    "line1b": -9851,
+    "exclusions": 0,
+    "ndTaxable": 0,
+    "marriage": 0,
+    "state": 0,
+    "federal": 0,
+    "property": 0,
+    "yearly": 2294.96175
+  },
+  {
+    "name": "Standard dominates the disputed itemized military pension return",
+    "wages": [80000, 40000],
+    "ages": [66, 66],
+    "pensions": [0, 25000],
+    "classes": [
+      null,
+      {
+        "military": 25000
+      }
+    ],
+    "deduction": 35500,
+    "enhanced": 12000,
+    "federalTaxable": 97500,
+    "line1b": 97500,
+    "exclusions": 25000,
+    "ndTaxable": 72500,
+    "marriage": 0,
+    "state": 0,
+    "federal": 11207,
+    "property": 0,
+    "yearly": 20387
+  },
+  {
+    "name": "Mortgage interest dominates the disputed standard return",
+    "wages": [90000, 40000],
+    "ages": [65, 65],
+    "pensions": [0, 30000],
+    "classes": [
+      null,
+      {
+        "military": 20000
+      }
+    ],
+    "mortgage": 55000,
+    "deduction": 55000,
+    "enhanced": 10800,
+    "federalTaxable": 94200,
+    "line1b": 94200,
+    "exclusions": 20000,
+    "ndTaxable": 74200,
+    "marriage": 0,
+    "state": 0,
+    "federal": 10811,
+    "property": 0,
+    "yearly": 20756
+  },
+  {
+    "name": "Working-age spouses and a fully exempt military pension",
+    "wages": [60000, 30000],
+    "ages": [45, 45],
+    "pensions": [0, 25000],
+    "classes": [
+      null,
+      {
+        "military": 25000
+      }
+    ],
+    "deduction": 32200,
+    "enhanced": 0,
+    "federalTaxable": 82800,
+    "line1b": 82800,
+    "exclusions": 25000,
+    "ndTaxable": 57800,
+    "marriage": 0,
+    "state": 0,
+    "federal": 9443,
+    "property": 0,
+    "yearly": 16328
+  },
+  {
+    "name": "Two senior spouses and a fully exempt military pension",
+    "wages": [60000, 30000],
+    "ages": [66, 66],
+    "pensions": [0, 25000],
+    "classes": [
+      null,
+      {
+        "military": 25000
+      }
+    ],
+    "deduction": 35500,
+    "enhanced": 12000,
+    "federalTaxable": 67500,
+    "line1b": 67500,
+    "exclusions": 25000,
+    "ndTaxable": 42500,
+    "marriage": 0,
+    "state": 0,
+    "federal": 7607,
+    "property": 0,
+    "yearly": 14492
+  }
+]
