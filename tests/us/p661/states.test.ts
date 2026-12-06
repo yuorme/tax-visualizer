@@ -310,8 +310,10 @@ for (const home of ["US-CA", "US-WI"] as const)
     const baseline = stateResult(s).income.federal.additionalLines;
     assert.equal(baseline.careTentativeCredit, undefined);
     person.residenceTestMet = true;
-    if (home === "US-CA") assert.equal(stateResult(s).line("credit:ca-dependent-care:entitlement"), 0);
-    else assert.ok(incomplete(s, forState(home)).some(g => g.path === "wi-dependent-care-deferred"));
+    const result = stateResult(s);
+    assert.equal(result.income.federal.additionalLines.careNetExpenses, 0.01);
+    const credit = home === "US-CA" ? "ca-dependent-care" : "wi-dependent-care";
+    assert.equal(result.line(`credit:${credit}:entitlement`), 0);
     person.netExpenses = 0;
     assert.equal(stateResult(s).income.federal.additionalLines.dependentCareCredit, 0);
   });
@@ -415,7 +417,7 @@ test("Wisconsin tests the state exclusion cap even with an empty person list or 
       } else
         assert.ok(
           incomplete(s, forState(s.home)).some(
-            g => g.path === "dependentCare.persons" && g.reason.includes("/issues/669"),
+            g => g.path === "dependentCare.persons" && g.reason.includes("/issues/692"),
           ),
         );
     }

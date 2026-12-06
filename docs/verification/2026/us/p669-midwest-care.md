@@ -109,6 +109,9 @@ changes three coverage statuses for ordinary care and Wisconsin's status for ful
 expected tax amounts do not move. The original collector digests are preserved alongside the production
 digests for the three activated state files. [Batch tracking][issue] · [Golden households][golden].
 
+The separate one-cent Wisconsin probe retains $0.01 on Form 2441. At zero wages WI-2441 completes with
+a $0 entitlement after rounding and the earnings limit.
+
 ### Mutation runs
 
 In a scratch copy, the 14 production-household tests passed before mutation. Each edit below was applied
