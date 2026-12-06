@@ -22,3 +22,5 @@ nm-low-income-comprehensive-rebate:
 nm-county-low-income-property-rebate:
   # PIT-RC pays this rebate independently of income-tax liability (p4-w-nm-rc).
   refundable: true
+nm-child-day-care-credit-unmodelled:
+  coverage-trigger: nm-child-day-care

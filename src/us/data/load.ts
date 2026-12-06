@@ -77,6 +77,7 @@ export function loadYear(year: number, root = DATA_DIR): UsYearData {
   }
   // Parameters collected after the regional file was hash-pinned can only fill absent keys.
   const supplements: Record<string, (column: JurisdictionData) => ProgramSet[]> = {
+    base: column => [column.incomeTax.base],
     credit: column => [column.incomeTax.credits, column.housingCredits],
     schedule: column => [column.incomeTax.schedule],
     payroll: column => [column.employeePayroll],

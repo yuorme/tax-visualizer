@@ -1,0 +1,12 @@
+nj-gross-income-wage-base:
+  # TB-39(R) taxes salary reductions. The shared exclusion alone does not attest the limited plan exception.
+  covered-federal-care-exclusion-through:
+    status: available
+    value: 0
+    unit: USD/year
+    evidence:
+      sources: [p4-ne-nj-cafeteria, p4-ne-nj-payroll-base]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Any positive federal exclusion needs the plan funding facts to establish New Jersey wages. See https://github.com/yuorme/tax-visualizer/issues/669.

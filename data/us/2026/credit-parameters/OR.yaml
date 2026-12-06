@@ -9,3 +9,5 @@ or-earned-income-credit:
       vintage: "2026"
       basis: published
       estimated: false
+or-working-family-dependent-care-credit-unmodelled:
+  coverage-trigger: qualifying-care-expenses

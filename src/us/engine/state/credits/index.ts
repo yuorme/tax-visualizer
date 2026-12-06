@@ -31,13 +31,14 @@ export const stateCreditCoverage = {
   assumptions: [
     "Adults are not dependents, blind or disabled; all household income is the filing unit's ordinary covered wages, with no prior credit disallowance or credit carryovers.",
     "Eligible-SSN flags otherwise mean timely ITINs where a state permits them; dependent qualification flags attest to all unrepresented qualifying-child facts.",
+    "Deferred care programs use the entered payments, benefits and household facts. Nebraska’s parent credit can require a coverage gap even with no expenses (#669).",
     "CA renters occupy ordinary taxable property and claim no homeowner exemption or possessory-interest tax.",
     "Owners occupy one principal home all year; qualifying rental months concern one principal residence. No other household members, separately owned property, special assessments or tax-exempt residences.",
     "NY qualifying rent is the out-of-pocket adjusted rent from the common housing inputs; ACS gross rent remains an estimated proxy. Owner taxes are already net of STAR; no additional STAR award is manufactured.",
     "DC Schedule H requires full-year ownership or tenancy. DC tenants who moved can enter prior rental months. Subsidized tenants need a taxable private rental and their annual supplement. The general child-credit default is an estimated zero pending final forms.",
   ],
   excluded:
-    "Dependent-care and narrow-population credits are not computed at launch; explicitly disabled program entries remain inventory only.",
+    "Pennsylvania Schedule DC, Ohio Schedule of Credits line 6 and DC Schedule ELC use entered care expenses. The District’s separate percentage-of-federal credit remains deferred (#669). Narrow-population programs remain inventory only.",
 } as const;
 
 /** Bill relief is determined by household facts before SALT. Keep the gross bill for pricing the credits. */
@@ -135,6 +136,12 @@ export function createStateCreditCalculator(
             throw new CoverageError(program.id, "Credit appears more than once across income and housing programs");
           ids.add(program.id);
           if (unmodelled(program)) continue;
+          // Ohio line 6 requires a Form 2441 claim. Preserve the no-claim credit ledger on older returns.
+          if (
+            program.program === "oh-dependent-care-v1" &&
+            !("careTentativeCredit" in federalLines(input).additionalLines)
+          )
+            continue;
           if (
             program.effective.from !== `${input.data.year}-01-01` ||
             program.effective.through !== `${input.data.year}-12-31`

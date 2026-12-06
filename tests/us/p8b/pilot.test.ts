@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
 import { gunzipSync } from "node:zlib";
 import { parse } from "yaml";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
-import { validateYear } from "../../../src/us/data/load.ts";
-import { jurisdictionDataSchema } from "../../../src/us/data/schema.ts";
+import { loadYear, validateYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateFederalSubtraction } from "../../../src/us/engine/state/federal-deduction/index.ts";
 import households from "./households.json" with { type: "json" };
@@ -22,9 +22,10 @@ const original = validateYear({
 const destinations = ["US-CA", "US-NY", "US-TX"] as const;
 
 test("production NY includes every reviewed IT-213 and IT-214 parameter", () => {
-  const expected = jurisdictionDataSchema.parse(
-    parse(readFileSync(new URL("../p6c/inputs/2026/northeast/NY.yaml", import.meta.url), "utf8")),
+  const expected = loadYear(2026, path.join(import.meta.dirname, "../p6c/inputs")).jurisdictions.find(
+    column => column.jurisdiction === "US-NY",
   );
+  assert.ok(expected);
   assert.deepEqual(newYork.incomeTax.credits, expected.incomeTax.credits);
   assert.deepEqual(newYork.housingCredits, expected.housingCredits);
 });
