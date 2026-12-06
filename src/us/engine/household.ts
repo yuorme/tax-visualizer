@@ -15,7 +15,7 @@ import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
-import { northDakotaIncomeLine, requireNorthDakotaWorkingAgeReturn } from "./household/north-dakota.ts";
+import { requireNorthDakotaWorkingAgeReturn } from "./household/north-dakota.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
@@ -224,7 +224,7 @@ function calculateBar(
         "state-income",
         jurisdiction,
         jurisdiction === "US-ND"
-          ? northDakotaIncomeLine(best.stateTaxes[0], lines)
+          ? best.stateTaxes[0].returnLines.incomeTaxAfterCredits
           : best.stateTaxes.reduce((s, t) => s + t.netIncomeTax, 0),
         [...stateEvidence, ...appliedCreditEvidence],
         estimated,

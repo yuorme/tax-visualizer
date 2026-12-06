@@ -12,6 +12,19 @@ const workerSchema = z.strictObject({
   eligibleSsn: z.boolean(),
   // Federally taxable periodic qualified-plan pension, with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  // Iowa Code §422.7(19). Each survivor payment is already included in this recipient's taxable pension.
+  iaDisabledForPensionExclusion: z.boolean().optional(),
+  iaSurvivorPensions: z
+    .array(
+      z.strictObject({
+        amount: nonnegativeSchema,
+        beneficiary: z.enum(["surviving-spouse", "insurable-interest"]),
+        decedentWouldQualifyByAgeOrDisability: z.boolean(),
+        // Paid under §97B.49B, §97B.49C, or chapters 97A, 410, or 411.
+        coveredPublicSafetyPlan: z.boolean(),
+      }),
+    )
+    .optional(),
   claimableAsDependent: z.boolean().optional(),
   // R.C. 5747.025(B), including the other taxpayer's Ohio MAGI limit.
   ohExemptionAllowableToAnother: z.boolean().optional(),

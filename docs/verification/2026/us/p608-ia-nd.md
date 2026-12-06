@@ -94,6 +94,23 @@ Joint Iowa tax is round(($76,000 − $16,000 − $32,200) × 3.8%) − $80 = **$
 The obsolete $12,000 cap would leave $31,800 taxable and charge $1,128.
 [Iowa retirement guidance](../sources/p414-ia-retirement.txt)
 
+Iowa Code §422.7(19)(a), (c) also covers disabled recipients and survivors. For a recipient under 55 who
+does not qualify by disability, classify each taxable periodic survivor payment already included in federal
+pension income. A surviving spouse or a survivor with an insurable interest can exclude the portion received
+because of the death if the decedent would have qualified by age or disability in the tax year. A surviving
+spouse receiving a pension under §97B.49B, §97B.49C or chapters 97A, 410 or 411 can also qualify when the
+decedent did not meet either condition. Omitted facts describe an ordinary personal pension.
+[2026 Iowa Code §422.7(19), pp. 6–7](../sources/p4-mw-r1-ia-health-law.txt)
+
+At age 54 with $50,000 wages and a $10,000 taxable pension from a qualifying deceased spouse, federal AGI
+is $60,000. Iowa tax is round(($60,000 − $10,000 − $16,100) × 3.8%) − $40 = **$1,248**, down from $1,628.
+If $4,000 of the $10,000 qualifies, taxable income is $39,900 and tax is round($1,516.20) − $40 = **$1,476**.
+If neither the decedent nor the survivor qualifies, the $10,000 stays in income and tax is $1,628.
+A disabled recipient excludes the full $10,000 once even when $4,000 is also eligible as a survivor payment.
+Two eligible amounts of $6,000.25 and $3,999.25 give $9,999.50, rounded once to $10,000 on Schedule 1.
+The eligibility changes cover the existing periodic qualified-plan pension input for 2026.
+[Schedule 1 line 7](../sources/p414-ia-schedule1.txt)
+
 A single 55-year-old with $19,000 wages and $999.99 of pension has $19,999.99 of spending-table income.
 For a family of one, the IRS cell is $401. At exactly $20,000 the cell is $551. Divide each by the table's 6%
 heading rate to recover spending, then multiply by Iowa's 6.94% combined rate. Sales tax to cents goes from
@@ -103,7 +120,7 @@ $463.82 to **$637.32** with the last cent of pension.
 Pensions count for AGI, including the spending-table income lookup. Earned-income credits and FICA use wages.
 With $1,800 deferrals per spouse and one $1,000 distribution, Form 8880 reduces both contributions to $800.
 At $57,400 joint AGI, 10% gives $160. With only a $10,000 pension, both EITC and the earned-income ACTC are zero.
-Other states' pension treatment, disability/survivor exclusions and federal senior returns remain outside this pass.
+Federal senior income returns remain outside the shared working-age model.
 [Form 8880, lines 3–6](../sources/p608-federal-8880.txt) ·
 [Schedule 8812](../sources/p4-fed-irs-8812-instructions.txt)
 
@@ -112,7 +129,7 @@ It cannot represent a separate filer and the other spouse's income. The source a
 the inclusive $9,000 filer and $13,500 combined ceilings and the dependent disqualification. At $9,000 + $4,500
 both ceilings pass. One additional dollar on either side can break eligibility.
 [IA 1040 line 4, filing status 3](../sources/p600-ia-taxable-income.txt) ·
-[Separate-filing coverage tracked in #608](https://github.com/yuorme/tax-visualizer/issues/608)
+[Separate-filing coverage](https://github.com/yuorme/tax-visualizer/issues/677)
 
 ## North Dakota property relief
 
@@ -172,6 +189,21 @@ The 2026 federal instructions include those born January 1, 1962. The ND income 
 for either spouse. [Federal 1040-ES, pp. 1–3](../sources/p4-fed-irs-estimated-tax.txt) ·
 [Senior ND-1 follow-up #673](https://github.com/yuorme/tax-visualizer/issues/673)
 
+Property applications are priced independently of ND-1. In the joint $30,000 wage household the ordinary
+age-64 spouse is within income-return coverage. A January 1 birthday at calendar age 64 gives attained age 65,
+so income coverage is incomplete. The $1,500 approved PRC still clears the property bill. With zero spending
+and miles the known subtotal is $30,000 × (6.2% + 1.45%) = **$2,295**. For the leased-lot example it is
+$2,295 + $490 − $520 = **$2,265**. Calendar age 65 already exceeds the shared filing-input limit and raises
+the linked coverage error at entry. The property applicant's age is independent of the filing adults' ages.
+
+Without PRC approval, a $4,000 bill with no homestead reduction earns a $200 discount and costs **$3,800**.
+With $1,800 of homestead relief the discount is $110, leaving **$2,090** paid. The separate $520 lot refund
+brings the property line to **$1,570**. With the PRC approved, a nondisabled lot applicant aged 64 receives
+no refund, leaving **$490** on that line. A qualifying applicant with $40,000 income receives
+$9,600 × 20% − $40,000 × 4% = $320 even when the homestead applicant's income is $35,000.
+The original program accepts its original applications. A claim for either new benefit requires v2.
+[Discount ordering](../sources/p649-nd-early-payment.txt) · [Separate applications](../sources/p414-nd-homestead.txt)
+
 ### Mutation runs for #649
 
 Each mutation ran alone against the production household tests with the Iowa and North Dakota columns.
@@ -181,3 +213,13 @@ excluded $12,000 on the two-recipient return. Both failed their new Iowa asserti
 The North Dakota tests failed independently when the discount was omitted or applied after the PRC, the
 lot refund was dropped or deducted on Schedule A, the old income-tax breakdown was restored, or the senior
 coverage check was removed. All eight mutations failed assertions. The restored rules passed the same file.
+
+The review-fix sweep killed 17 further mutations. The senior fixtures caught restoring the gross bill
+and removing either age gate. The separate owner and lot applications caught conditioning either benefit
+on PRC approval, bypassing lot eligibility, and borrowing either the homestead applicant or just their
+income. The legacy-program fixture caught routing the original ID to v2.
+
+The Iowa fixtures caught dropping survivor or disability eligibility, widening or removing the public-safety
+spouse exception, excluding an entire mixed pension, accepting excessive survivor payments and rounding
+each payment separately. Restoring the closed tracker link failed the separate-filing pin. All 51 focused
+household tests and the separate-filing pin passed with the production rules.

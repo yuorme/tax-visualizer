@@ -3,14 +3,15 @@ import { requireNorthDakotaWorkingAgeReturn } from "../../../../household/north-
 import type { StateBaseRegistry } from "../../types.ts";
 import { kansas, minnesota, nebraska } from "./deductions.ts";
 import { indianaResident } from "./indiana.ts";
-import { iowa } from "./iowa.ts";
+import { iowa, iowaAgeBased } from "./iowa.ts";
 import { missouri } from "./missouri.ts";
 import { ohioResident } from "./ohio.ts";
 import { federalTaxable, ohio, personalExemptions, wisconsin } from "./simple.ts";
 
 export const rules: StateBaseRegistry = {
   "in-resident-income-v2": indianaResident,
-  "ia-resident-income-v2": iowa,
+  "ia-resident-income-v2": iowaAgeBased,
+  "ia-resident-income-v3": iowa,
   "federal-taxable-income-with-iowa-adjustments": federalTaxable,
   "agi-less-personal-exemptions": personalExemptions,
   "agi-less-personal-dependent-and-housing-deductions": indianaResident,
@@ -31,7 +32,7 @@ export const rules: StateBaseRegistry = {
 export const midwestBaseCoverage = {
   year: "2026 only; collector projections and carried/draft rules retain their evidence flags",
   assumptions: [
-    "Full-year ordinary private-sector wages. Iowa also supports qualifying taxable pensions under the age-based exclusion. No business, disability or dependent-taxpayer modifications.",
+    "Full-year ordinary private-sector wages. Iowa also supports taxable qualified pensions, including age, disability and survivor exclusions under §422.7(19).",
     "CTC/ODC flags attest federal dependent eligibility; newborn age establishes current-year birth. Older first-time claims/adoptions are not inferred.",
     "Indiana additional foster-child exemption requires the supplied residence months to cover the entire calendar year.",
     "Federal married-separate returns and their spouse-match rules are outside P3 launch filing statuses.",

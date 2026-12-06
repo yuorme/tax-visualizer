@@ -1,4 +1,4 @@
-import type { Fields } from "../../../../federal/parameters.ts";
+import { CoverageError, type Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { amount, number } from "../../shared.ts";
@@ -14,8 +14,10 @@ function eligible(claim: Claim, p: Fields) {
   );
 }
 
-function ownerRelief(input: Pick<PropertyBillReliefInput, "jurisdictionInputs">, p: Fields) {
-  const { annualOwnerTax, propertyReliefAlreadyIncluded, ndPropertyRelief: claim } = input.jurisdictionInputs;
+type Inputs = PropertyBillReliefInput["jurisdictionInputs"];
+
+function ownerRelief(inputs: Inputs, p: Fields) {
+  const { annualOwnerTax, propertyReliefAlreadyIncluded, ndPropertyRelief: claim } = inputs;
   if (claim?.tenure !== "owner" || propertyReliefAlreadyIncluded) return 0;
   const bill = amount(annualOwnerTax, "annualOwnerTax");
   let relief = 0;
@@ -55,13 +57,30 @@ function renterRefund(claim: Claim & { annualEligibleRent: number }, p: Fields) 
       );
 }
 
-export const northDakotaRelief: CreditComponentDefinition = {
-  scope: "filing-unit",
-  order: 120,
-  propertyBillRelief: (input, { params }) => ({ amount: ownerRelief(input, params) }),
-  calculate: ({ input }, { params }) => {
-    const claim = input.jurisdictionInputs.ndPropertyRelief;
+// V1 has no discount or leased-lot rule. Old data still prices its original claims.
+function legacyOwnerRelief(inputs: Inputs, p: Fields) {
+  const claim = inputs.ndPropertyRelief;
+  if (claim?.tenure === "owner" && (claim.paidInFullByDiscountDeadline || claim.mobileHomeLotRefund))
+    throw new CoverageError("ndPropertyRelief", "Early payment and rented mobile-home lots require the v2 program");
+  return ownerRelief(inputs, p);
+}
+
+function defineRelief(billRelief: typeof ownerRelief) {
+  function propertyAward(inputs: Inputs, p: Fields) {
+    const claim = inputs.ndPropertyRelief;
     const rent = claim?.tenure === "owner" ? claim.mobileHomeLotRefund : claim;
-    return { amount: decimalSum(ownerRelief(input, params), rent ? renterRefund(rent, params) : 0) };
-  },
+    return decimalSum(billRelief(inputs, p), rent ? renterRefund(rent, p) : 0);
+  }
+  const component: CreditComponentDefinition = {
+    scope: "filing-unit",
+    order: 120,
+    propertyBillRelief: ({ jurisdictionInputs }, { params }) => ({ amount: billRelief(jurisdictionInputs, params) }),
+    calculate: ({ input }, { params }) => ({ amount: propertyAward(input.jurisdictionInputs, params) }),
+  };
+  return { ...component, propertyAward };
+}
+
+export const northDakotaCredits = {
+  "nd-homestead-and-renter-relief": defineRelief(legacyOwnerRelief),
+  "nd-homestead-and-renter-relief-v2": defineRelief(ownerRelief),
 };

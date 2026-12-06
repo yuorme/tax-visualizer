@@ -2,6 +2,7 @@ import { federallyClaimable } from "../../../contracts/household.ts";
 import type { StateBaseCalculator, StateBaseInput, StateTaxBase } from "../../../contracts/stages.ts";
 import type { Covered } from "../../../contracts/values.ts";
 import { validateWorkerIds } from "../../federal/parameters.ts";
+import { iowaResidentProgram } from "../../household/iowa-surtax.ts";
 import { pilotRules } from "./pilot.ts";
 import { rules as midwest } from "./regions/mw/index.ts";
 import { rules as northeast } from "./regions/ne/index.ts";
@@ -61,11 +62,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         "claimableAsDependent",
         "Resident dependent-filer treatment is verified only for Ohio (#664)",
       );
-    if (
-      input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
-      !ohio &&
-      !(set.status === "available" && set.programs.some(p => p.program === "ia-resident-income-v2"))
-    ) {
+    if (input.filingUnit.adults.some(a => a.annualQualifyingPension) && !ohio && !iowaResidentProgram(input.data)) {
       throw new CoverageError(
         "annualQualifyingPension",
         "Resident pension treatment is verified only for Iowa and ordinary private Ohio pensions",

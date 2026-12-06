@@ -36,6 +36,26 @@ test("IA qualifying pension crosses the default spending band at exactly $20,000
     assert.equal(Math.round(sales * 100), g.salesCents);
   }
 });
+for (const g of golden.iowaSurvivors) {
+  test(`IA Schedule 1 pension exclusion for ${g.case}`, () => {
+    const scenario = household("US-IA", { wages: [50000], adultAge: 54 });
+    const recipient = scenario.filingUnit.adults[0];
+    recipient.annualQualifyingPension = 10000;
+    recipient.iaDisabledForPensionExclusion = g.disabled;
+    recipient.iaSurvivorPensions = [
+      {
+        beneficiary: g.spouse ? "surviving-spouse" : "insurable-interest",
+        decedentWouldQualifyByAgeOrDisability: g.decedentEligible,
+        coveredPublicSafetyPlan: g.publicSafety,
+        amount: g.survivorPayment,
+      },
+    ];
+    const result = complete(scenario, data);
+    assert.equal(result.income.federal.adjustedGrossIncome, 60000);
+    assert.equal(result.income.stateReturn.bases[0].subtractions, g.excluded);
+    assert.equal(result.tax("state-income"), g.state);
+  });
+}
 test("IA pension enters AGI and both Form 8880 columns, while earned-income credits use wages", () => {
   const joint = household("US-IA", { status: "married-filing-jointly", wages: [30000, 30000], adultAge: 55 });
   joint.filingUnit.adults[0].annualQualifyingPension = 1000;
@@ -52,6 +72,26 @@ test("IA pension enters AGI and both Form 8880 columns, while earned-income cred
   const nd = calculateHousehold(onlyPension, data).results.find(r => r.jurisdiction === "US-ND");
   assert.ok(nd?.incomeTax.status === "incomplete");
   assert.ok(nd.incomeTax.gaps.some(gap => gap.path === "annualQualifyingPension"));
+});
+
+test("IA survivor entries share a recipient's taxable pension and round once on line 7", () => {
+  const scenario = household("US-IA", { wages: [50000], adultAge: 54 });
+  const adult = scenario.filingUnit.adults[0];
+  adult.annualQualifyingPension = 10000;
+  const spouse = {
+    beneficiary: "surviving-spouse",
+    decedentWouldQualifyByAgeOrDisability: true,
+    coveredPublicSafetyPlan: false,
+  } as const;
+  adult.iaSurvivorPensions = [
+    { ...spouse, amount: 6000.25 },
+    { ...spouse, amount: 3999.25 },
+  ];
+  assert.equal(complete(scenario, data).income.stateReturn.bases[0].subtractions, 10000);
+  adult.iaSurvivorPensions[1].amount = 4000;
+  const bar = calculateHousehold(scenario, data).results.find(b => b.jurisdiction === "US-IA");
+  assert.ok(bar?.incomeTax.status === "incomplete");
+  assert.ok(bar.incomeTax.gaps.some(g => g.path === "iaSurvivorPensions"));
 });
 
 test("IA entered county payment and default school surtax keep their respective bases", () => {
@@ -199,7 +239,7 @@ for (const g of golden.renter) {
   });
 }
 for (const g of golden.ndPropertyPayments) {
-  test(`ND bill $${g.bill}, early ${g.early}, lot rent ${g.lotRent}, already net ${g.alreadyNet}`, () => {
+  test(`ND bill $${g.bill}, early ${g.early}, PRC ${g.approved ?? true}, lot rent ${g.lotRent}, refund ${g.refund}, already net ${g.alreadyNet}`, () => {
     const claim = { applicantAge: 65, permanentlyTotallyDisabled: false, adjustedHouseholdIncome: 35000 };
     const result = complete(
       household("US-ND", {
@@ -211,10 +251,17 @@ for (const g of golden.ndPropertyPayments) {
           propertyReliefAlreadyIncluded: g.alreadyNet,
           ndPropertyRelief: {
             tenure: "owner",
-            primaryResidenceApproved: true,
+            primaryResidenceApproved: g.approved ?? true,
             paidInFullByDiscountDeadline: g.early,
             ...(g.mills && { homestead: { ...claim, millRate: g.mills, taxableAssessedValue: 10000 } }),
-            ...(g.lotRent !== null && { mobileHomeLotRefund: { ...claim, annualEligibleRent: g.lotRent } }),
+            ...(g.lotRent !== null && {
+              mobileHomeLotRefund: {
+                ...claim,
+                applicantAge: g.lotApplicantAge ?? claim.applicantAge,
+                adjustedHouseholdIncome: g.lotIncome ?? claim.adjustedHouseholdIncome,
+                annualEligibleRent: g.lotRent,
+              },
+            }),
           },
         },
       }),
@@ -222,24 +269,103 @@ for (const g of golden.ndPropertyPayments) {
     );
     assert.equal(result.tax("state-income"), 0);
     near(result.tax("property"), g.paid - g.refund, "property bill less separate lot refund");
+    near(
+      result.credit("nd-income-return-housing-credit"),
+      g.bill - g.paid + g.refund,
+      "election includes the same property award",
+    );
     near(result.income.federal.allowedSalt, g.paid, "Schedule A property tax actually paid");
     assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, 0);
   });
 }
 
-test("ND senior income returns report the filing adult separately from the property applicant (#673)", () => {
-  const scenario = household("US-ND", { status: "married-filing-jointly", wages: [20000, 10000], adultAge: 64 });
-  assert.equal(complete(scenario, data).tax("state-income"), 0);
-  const spouse = scenario.filingUnit.adults[1];
-  spouse.januaryFirstBirthday = true;
-  const nd = calculateHousehold(scenario, data).results.find(bar => bar.jurisdiction === "US-ND");
-  assert.ok(nd?.incomeTax.status === "incomplete");
-  assert.ok(nd.incomeTax.gaps.some(g => g.path === "filingUnit.adults[1].age" && g.reason.includes("#673")));
-  assert.equal(nd.tax.netYearlyTax, null);
-  spouse.januaryFirstBirthday = false;
-  spouse.age = 65;
-  assert.throws(
-    () => calculateHousehold(scenario, data),
-    e => e instanceof CoverageError && e.path === "filingUnit.adults[1].age" && e.message.includes("#673"),
-  );
+test("ND legacy relief prices the original bill and cannot run the v2 discount or lot application", () => {
+  const original = data.jurisdictions.find(j => j.jurisdiction === "US-ND");
+  assert.ok(original);
+  const nd = structuredClone(original);
+  assert.ok(nd.housingCredits.status === "available");
+  const program = nd.housingCredits.programs.find(p => p.program === "nd-homestead-and-renter-relief-v2");
+  assert.ok(program);
+  program.program = "nd-homestead-and-renter-relief";
+  delete program.params["early-payment-discount"];
+  const legacy = { ...data, jurisdictions: [nd] };
+  const scenario = household("US-ND", {
+    wages: [30000],
+    tenure: "owner",
+    overrides: {
+      annualPropertyBill: 4000,
+      propertyReliefAlreadyIncluded: false,
+      ndPropertyRelief: { tenure: "owner", primaryResidenceApproved: true },
+    },
+  });
+  const ordinary = complete(scenario, legacy);
+  assert.equal(ordinary.tax("property"), 2400);
+  assert.equal(ordinary.credit("nd-income-return-housing-credit"), 1600);
+  const claim = scenario.homeOverrides?.ndPropertyRelief;
+  assert.ok(claim?.tenure === "owner");
+  claim.mobileHomeLotRefund = {
+    applicantAge: 65,
+    adjustedHouseholdIncome: 35000,
+    permanentlyTotallyDisabled: false,
+    annualEligibleRent: 9600,
+  };
+  for (const benefit of ["lot", "discount"]) {
+    if (benefit === "discount") {
+      delete claim.mobileHomeLotRefund;
+      claim.paidInFullByDiscountDeadline = true;
+    }
+    const bar = calculateHousehold(scenario, legacy).results[0];
+    const line = bar.tax.lines.find(line => line.id === "property");
+    assert.ok(line?.status === "missing");
+    assert.match(line.reason, /require the v2 program/);
+    assert.ok(bar.incomeTax.status === "incomplete");
+    assert.ok(bar.incomeTax.gaps.some(gap => gap.reason.includes("require the v2 program")));
+  }
 });
+
+for (const g of golden.ndSenior) {
+  test(`ND senior income boundary age ${g.age}, January 1 ${g.januaryFirst}, bill $${g.bill} (#673)`, () => {
+    const claim = { applicantAge: 65, permanentlyTotallyDisabled: false, adjustedHouseholdIncome: 35000 };
+    const scenario = household("US-ND", {
+      status: "married-filing-jointly",
+      wages: [20000, 10000],
+      adultAge: 64,
+      tenure: "owner",
+      overrides: {
+        annualPropertyBill: g.bill,
+        propertyReliefAlreadyIncluded: false,
+        ndPropertyRelief: {
+          tenure: "owner",
+          primaryResidenceApproved: true,
+          ...(g.mobile && {
+            paidInFullByDiscountDeadline: true,
+            homestead: { ...claim, taxableAssessedValue: 10000, millRate: 200 },
+            mobileHomeLotRefund: { ...claim, annualEligibleRent: 9600 },
+          }),
+        },
+      },
+    });
+    const spouse = scenario.filingUnit.adults[1];
+    spouse.age = g.age;
+    spouse.januaryFirstBirthday = g.januaryFirst;
+    if (g.income === "CoverageError") {
+      assert.throws(
+        () => calculateHousehold(scenario, data),
+        e => e instanceof CoverageError && e.path === "filingUnit.adults[1].age" && e.message.includes("#673"),
+      );
+      return;
+    }
+    const nd = calculateHousehold(scenario, data).results.find(bar => bar.jurisdiction === "US-ND");
+    assert.ok(nd);
+    assert.equal(nd.tax.lines.find(line => line.id === "property")?.amount, g.property);
+    assert.equal(nd.incomeTax.status, g.income);
+    if (g.income === "complete") {
+      assert.equal(nd.tax.lines.find(line => line.id === "state-income")?.amount, 0);
+      return;
+    }
+    assert.ok(nd?.incomeTax.status === "incomplete");
+    assert.ok(nd.incomeTax.gaps.some(g => g.path === "filingUnit.adults[1].age" && g.reason.includes("#673")));
+    assert.equal(nd.tax.netYearlyTax, null);
+    assert.equal(nd.tax.knownTaxSubtotal, g.known);
+  });
+}

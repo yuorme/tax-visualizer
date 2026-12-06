@@ -9,7 +9,9 @@ export interface IowaLocalTax {
 
 export function iowaResidentProgram(data: StateContext["data"]) {
   const set = data.incomeTax.base;
-  return set.status === "available" ? set.programs.find(p => p.program === "ia-resident-income-v2") : undefined;
+  return set.status === "available"
+    ? set.programs.find(p => p.program === "ia-resident-income-v2" || p.program === "ia-resident-income-v3")
+    : undefined;
 }
 
 /** Price the one filed line 19 per area before population weighting. Keep explicit gross-rate entries in their own units. */

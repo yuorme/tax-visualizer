@@ -8,6 +8,7 @@ import type {
 import type { Evidence, ResolvedInput } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { iowaResidentProgram } from "../household/iowa-surtax.ts";
+import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { product } from "./resolve.ts";
@@ -144,7 +145,12 @@ export function calculateDefaultTaxes({
           "Household gross wages × city effective percent of gross / 100; district contributions occur once.",
         ),
     ),
-    line(identity("property", "property"), inputs.annualOwnerTax),
+    line(
+      identity("property", "property"),
+      data.jurisdiction === "US-ND"
+        ? northDakotaPropertyTax(inputs, data, scenario.filingUnit.filingStatus)
+        : inputs.annualOwnerTax,
+    ),
     fuelLine(identity("federal-gasoline", "gasoline", "US"), federal.gasoline, quantities, federal),
     fuelLine(identity("state-gasoline", "gasoline"), data.driving.gasoline, quantities, federal),
   ];

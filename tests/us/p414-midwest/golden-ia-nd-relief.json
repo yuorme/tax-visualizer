@@ -20,7 +20,131 @@
     }
   ],
   "pensionSpending": [{ "pension": 999.99, "salesCents": 46382 }, { "pension": 1000, "salesCents": 63732 }],
+  "iowaSurvivors": [
+    {
+      "case": "qualifying deceased spouse",
+      "spouse": true,
+      "decedentEligible": true,
+      "publicSafety": false,
+      "survivorPayment": 10000,
+      "disabled": false,
+      "excluded": 10000,
+      "state": 1248
+    },
+    {
+      "case": "insurable interest, mixed pension",
+      "spouse": false,
+      "decedentEligible": true,
+      "publicSafety": false,
+      "survivorPayment": 4000,
+      "disabled": false,
+      "excluded": 4000,
+      "state": 1476
+    },
+    {
+      "case": "ordinary surviving spouse, ineligible decedent",
+      "spouse": true,
+      "decedentEligible": false,
+      "publicSafety": false,
+      "survivorPayment": 10000,
+      "disabled": false,
+      "excluded": 0,
+      "state": 1628
+    },
+    {
+      "case": "covered public-safety spouse",
+      "spouse": true,
+      "decedentEligible": false,
+      "publicSafety": true,
+      "survivorPayment": 4000,
+      "disabled": false,
+      "excluded": 4000,
+      "state": 1476
+    },
+    {
+      "case": "public-safety nonspouse, ineligible decedent",
+      "spouse": false,
+      "decedentEligible": false,
+      "publicSafety": true,
+      "survivorPayment": 10000,
+      "disabled": false,
+      "excluded": 0,
+      "state": 1628
+    },
+    {
+      "case": "disabled recipient, mixed pension",
+      "spouse": true,
+      "decedentEligible": true,
+      "publicSafety": false,
+      "survivorPayment": 4000,
+      "disabled": true,
+      "excluded": 10000,
+      "state": 1248
+    }
+  ],
+  "ndSenior": [
+    { "age": 64, "januaryFirst": false, "bill": 1500, "mobile": false, "income": "complete", "property": 0 },
+    {
+      "age": 64,
+      "januaryFirst": true,
+      "bill": 1500,
+      "mobile": false,
+      "income": "incomplete",
+      "property": 0,
+      "known": 2295
+    },
+    {
+      "age": 64,
+      "januaryFirst": true,
+      "bill": 4000,
+      "mobile": true,
+      "income": "incomplete",
+      "property": -30,
+      "known": 2265
+    },
+    { "age": 65, "januaryFirst": false, "bill": 1500, "mobile": false, "income": "CoverageError" }
+  ],
   "ndPropertyPayments": [
+    {
+      "bill": 4000,
+      "mills": 0,
+      "early": true,
+      "lotRent": null,
+      "alreadyNet": false,
+      "approved": false,
+      "paid": 3800,
+      "refund": 0
+    },
+    {
+      "bill": 4000,
+      "mills": 200,
+      "early": true,
+      "lotRent": 9600,
+      "alreadyNet": false,
+      "approved": false,
+      "paid": 2090,
+      "refund": 520
+    },
+    {
+      "bill": 4000,
+      "mills": 200,
+      "early": true,
+      "lotRent": 9600,
+      "alreadyNet": false,
+      "lotApplicantAge": 64,
+      "paid": 490,
+      "refund": 0
+    },
+    {
+      "bill": 4000,
+      "mills": 200,
+      "early": true,
+      "lotRent": 9600,
+      "alreadyNet": false,
+      "lotIncome": 40000,
+      "paid": 490,
+      "refund": 320
+    },
     { "bill": 1500, "mills": 0, "early": false, "lotRent": null, "alreadyNet": false, "paid": 0, "refund": 0 },
     { "bill": 1500, "mills": 0, "early": false, "lotRent": 9600, "alreadyNet": false, "paid": 0, "refund": 520 },
     { "bill": 4000, "mills": 200, "early": false, "lotRent": null, "alreadyNet": false, "paid": 600, "refund": 0 },

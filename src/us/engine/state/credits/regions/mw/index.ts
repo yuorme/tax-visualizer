@@ -4,7 +4,7 @@ import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
 import { indianaCredits } from "./indiana.ts";
 import { minnesotaHomesteadRefund } from "./minnesota-homestead.ts";
-import { northDakotaRelief } from "./north-dakota.ts";
+import { northDakotaCredits } from "./north-dakota.ts";
 import { ohioCredits } from "./ohio.ts";
 import { wisconsinCredits } from "./wisconsin.ts";
 import { worksheetCredits } from "./worksheets.ts";
@@ -15,8 +15,7 @@ export const credits: CreditRegistry = {
   ...indianaCredits,
   ...familyCredits,
   ...housingCredits,
-  "nd-homestead-and-renter-relief": northDakotaRelief,
-  "nd-homestead-and-renter-relief-v2": northDakotaRelief,
+  ...northDakotaCredits,
   "mn-homestead-refund-v1": minnesotaHomesteadRefund,
   ...worksheetCredits,
   ...wisconsinCredits,
