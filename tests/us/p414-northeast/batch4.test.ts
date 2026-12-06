@@ -60,7 +60,7 @@ test("Northeast batch 4 pins every PA collector import and the exact reviewed-ch
   assert.deepEqual(changed, [
     [
       "data/us/2026/northeast/PA.yaml",
-      "2026 PTRR brackets and supplement ceiling published in 56 Pa.B. 4456; PA-1000 and Act 7 eligibility parameters",
+      "2026 PTRR schedule and eligibility, Schedule SP qualifying relationships and Schedule DC eligibility and chart cap",
     ],
   ]);
   for (const kind of packetKinds) assert.ok(paths.has(`tests/us/p4-ne/packets/PA-${kind}.json`));
@@ -190,7 +190,7 @@ function credit(id: string, options: CreditProbe, fixture = data) {
     {
       id,
       jurisdiction: home,
-      programs: [id],
+      programs: [id === forgiveness ? "pa-tax-forgiveness-relationships" : id],
       tax: 1000,
       expected: {},
       net: 0,
@@ -263,34 +263,25 @@ test("PA Schedule SP adds the premium back once, combines spouse columns and exc
   }
 });
 
-// PA-40 p. 37 counts grandchildren. Both relationships use the same household input.
-// https://github.com/yuorme/tax-visualizer/issues/628
-function descendantReturn() {
+function descendantReturn(descendantRelationship: "grandchild" | "other-descendant") {
   const scenario = household(home, {
     status: "head-of-household",
     wages: [16000],
     dependents: [child(8, { relationship: "descendant" })],
     overrides: suppliedLocal,
   });
+  scenario.filingUnit.paDescendantRelationships = { [scenario.filingUnit.dependents[0].id]: descendantRelationship };
   scenario.filingUnit.adults[0].age = 64;
   const { credit, tax } = stateResult(scenario);
-  return {
-    forgiveness: credit(forgiveness),
-    workingCredit: credit(workingCredit),
-    stateTax: tax("state-income"),
-  };
+  return { forgiveness: credit(forgiveness), workingCredit: credit(workingCredit), stateTax: tax("state-income") };
 }
 
 test("PA Schedule SP forgives all $491 for a federally claimed grandchild at $16,000", () => {
-  assert.deepEqual(descendantReturn(), { forgiveness: 491, workingCredit: 443, stateTax: -443 });
+  assert.deepEqual(descendantReturn("grandchild"), { forgiveness: 491, workingCredit: 443, stateTax: -443 });
 });
 
-test("PA Schedule SP overstates forgiveness by $491 for the same input with a great-grandchild (#628)", () => {
-  const modeled = descendantReturn();
-  const expectedOnReturn = { forgiveness: 0, workingCredit: 443, stateTax: 48 };
-  assert.equal(modeled.forgiveness - expectedOnReturn.forgiveness, 491);
-  assert.equal(modeled.workingCredit, expectedOnReturn.workingCredit);
-  assert.equal(modeled.stateTax, expectedOnReturn.stateTax - 491);
+test("PA Schedule SP leaves $48 due for a federally claimed great-grandchild at $16,000", () => {
+  assert.deepEqual(descendantReturn("other-descendant"), { forgiveness: 0, workingCredit: 443, stateTax: 48 });
 });
 
 function checkWorkingCredit(fixture = data) {
@@ -349,12 +340,9 @@ function checkRebateBands(fixture = data) {
   assert.deepEqual([supplement(cap - 1), supplement(cap), supplement(cap + 1)], [190, 190, 0]);
 }
 
-// Deferred household eligibility and qualifying care inputs are tracked in
-// https://github.com/yuorme/tax-visualizer/issues/628.
-test("PA-1000 inventory verifies all four whole-dollar bands and the supplement cap (#628)", () => {
+test("PA-1000 publishes four income bands and the supplement cap", () => {
   checkSources(...pa.rebate.sources);
   const parameters = rebateParams();
-  assert.equal(parameters["not-yet-modelled"], true);
   assert.equal(amount(parameters["claim-year"]), pa.rebate.claimYear);
   assert.equal(amount(parameters["supplement-base-credit-percent"]), pa.rebate.supplementPercent);
   assert.equal(amount(parameters["supplement-tax-burden-percent"]), pa.rebate.taxBurdenPercent);
@@ -367,15 +355,22 @@ test("PA-1000 inventory verifies all four whole-dollar bands and the supplement 
   checkRebateBands();
 });
 
-test("PA Schedule DC inventory retains the frozen 2022 percentages and defers calculation (#628)", () => {
+test("PA Schedule DC retains the frozen 2022 percentages and carries forward the 2025 credit chart", () => {
   checkSources("p4-ne-fix-pa-care", "p4-ne-r2-pa-care-conformity", "p4-ne-r2-irs-care-percentages-2022");
   const parameters = params(column(home, data).incomeTax.credits, "pa-child-dependent-care");
-  assert.equal(parameters["modelled-at-launch"], false);
-  assert.equal(parameters["not-yet-modelled"], true);
   assert.equal(parameters["use-current-year-federal-credit"], false);
   assert.equal(amount(parameters["federal-percentage-reference-year"]), 2022);
   assert.equal(amount(parameters["federal-maximum-applicable-percent"]), 35);
   assert.equal(amount(parameters["federal-minimum-applicable-percent"]), 20);
+  assert.equal(amount(parameters["chart-income-through"]), 43000);
+  assert.deepEqual(
+    ["one", "two-plus"].map(n => amount(parameters[`chart-cap-through-${n}`])),
+    [1050, 2100],
+  );
+  assert.deepEqual(
+    ["one", "two-plus"].map(n => amount(parameters[`chart-cap-over-${n}`])),
+    [600, 1200],
+  );
 });
 
 test("PA applies the estimated 6.34% combined sales rate and the full $0.587 gasoline charge", () => {

@@ -5,8 +5,8 @@
     {
       "path": "data/us/2026/northeast/PA.yaml",
       "sha256": "532616bb9cccec4ca6fc7235ae09528a20c416dbac0bf44c4f7f03c38f02f6e3",
-      "productionSha256": "5b87ee57bf53ea23dd8feeb2af23486d5e4d43df33260a6957a6e8337af23ad2",
-      "change": "2026 PTRR brackets and supplement ceiling published in 56 Pa.B. 4456; PA-1000 and Act 7 eligibility parameters"
+      "productionSha256": "742573aa4ff4aed7aecaa5ae203ee5a6b7d7bcaa4a9098aa30264778a9740853",
+      "change": "2026 PTRR schedule and eligibility, Schedule SP qualifying relationships and Schedule DC eligibility and chart cap"
     },
     {
       "path": "docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",

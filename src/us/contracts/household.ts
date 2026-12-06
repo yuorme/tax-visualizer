@@ -32,6 +32,19 @@ export const filingUnitSchema = z
     filingStatus: filingStatusSchema,
     // Eligibility is entered explicitly; a Canadian marital status cannot select US joint filing.
     eligibleForFilingStatus: z.literal(true),
+    // Schedule SP Part B relationship for a claimed descendant, keyed by the shared dependent ID.
+    paDescendantRelationships: z.record(z.string().min(1), z.enum(["grandchild", "other-descendant"])).optional(),
+    // Filed Form 2441 facts for PA Schedule DC. One net expense per qualifying person,
+    // including zero when a second qualifying person had no payments. Federal Form 1040 care credit is tracked in #661.
+    paScheduleDC: z
+      .strictObject({
+        qualifyingExpenses: z.array(nonnegativeSchema).min(1),
+        receivedFederalCredit: z.boolean(),
+        excludedDependentCareBenefits: nonnegativeSchema.int().optional(),
+        // Smaller of filed lines 4 and 5 when student/disability deemed earnings apply.
+        earnedIncomeLimit: nonnegativeSchema.int().optional(),
+      })
+      .optional(),
     // Filed federal Form 1040 line 29, after Form 8863 eligibility and limits.
     refundableAmericanOpportunityCredit: nonnegativeSchema.int().optional(),
     // Filed Form 8863 line 19, carried to Schedule 3 line 3.
@@ -150,6 +163,21 @@ export const homeOverridesSchema = z
     home: jurisdictionSchema,
     year: taxYearSchema,
     annualPropertyBill: nonnegativeSchema.optional(),
+    // Claim-year facts for the PA-1000 applicant, independent of the federal worker age limits.
+    pa1000: z
+      .strictObject({
+        claimantAge: nonnegativeSchema.int().optional(),
+        coResidentSpouseAge: nonnegativeSchema.int().optional(),
+        widowedDuringYear: z.boolean().optional(),
+        permanentlyDisabledUnableToWork: z.boolean().optional(),
+        householdIncomeLine13: moneyInCents.optional(),
+        landlordPaidTaxOrPilt: z.boolean().optional(),
+        supplementalCityResident: z.boolean().optional(),
+        // Eligible payment after any PA-1000 schedules, line 14 (owner) or 16 (renter).
+        qualifyingPropertyTaxPaid: moneyInCents.optional(),
+        qualifyingRentPaid: moneyInCents.optional(),
+      })
+      .optional(),
     dcScheduleH: z
       .strictObject({
         claimantAge: nonnegativeSchema.int().optional(),
@@ -267,6 +295,8 @@ export const homeOverridesSchema = z
     paCityIncomeTaxPercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if (o.pa1000 && o.home !== "US-PA")
+      ctx.addIssue({ code: "custom", path: ["pa1000"], message: "PA-1000 requires a Pennsylvania home" });
     if ((o.inCountyFips || o.inLakeResidentialCreditClaimed !== undefined) && o.home !== "US-IN")
       ctx.addIssue({ code: "custom", message: "Indiana county inputs require an Indiana home" });
     if (o.inCountyFips && o.countyEffectivePercentOfGross !== undefined)
