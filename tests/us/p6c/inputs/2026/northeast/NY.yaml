@@ -648,7 +648,6 @@ incomeTax:
           - married-filing-jointly
           - married-filing-separately
         params:
-          coverage-trigger: qualifying-care-expenses
           expense-caps-by-person-count:
             - status: available
               value: 3000
@@ -1097,7 +1096,6 @@ incomeTax:
           - married-filing-jointly
           - married-filing-separately
         params:
-          coverage-trigger: qualifying-care-expenses
           maximum-state-credit-percent:
             status: available
             value: 75
