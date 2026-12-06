@@ -95,6 +95,12 @@ PIT-RC ceiling of $30,160 is carried to 2026 pending the final instructions. [St
   The child fails the dependency support test, including the parental-support requirement of the custody exception.
   The resulting yearly tax is $1,921.50 payroll less $3,353 federal and $1,003 state refunds, or **−$2,434.50**.
   [3.3.13.9(A) NMAC][nm-law] · [IRC §152(c), (e)][support]
+- At $18,000 of wages, the same support test excludes a 12-year-old who paid over half their own support from
+  savings. None of the $800 paid for that child qualifies for either Form 2441 or PIT-RC. Both care credits
+  are **$0**. The child still qualifies for EITC. Federal income tax of $191 less $4,427 EITC gives a $4,236
+  federal refund. Payroll of $1,386 less the $4,236 federal and $1,225 state refunds gives **−$4,075** yearly tax.
+  Removing the federal support check awards $191 on Form 2441 and fails the household golden.
+  [Form 2441 qualifying persons][irs-care] · [IRC §21(b)(1)][section21] · [IRC §152(c)–(e)][support]
 - PIT-RC includes nonmedical employee-plan distributions in household modified gross income. Entering
   $25,000 post-exclusion wages and $5,160 of benefits reaches the ceiling. Another dollar establishes zero.
   Only net payments qualify. The exclusion does not increase state taxable wages. Sections 2, 4 and 5 use the
@@ -142,7 +148,7 @@ offset equality and intermediate rounding.
 [golden]: ../../../../tests/us/p669-ne-ks-nm/golden.json
 [ne-form]: ../sources/p414-ne-2441n.txt
 [ne-book]: ../sources/p4-mw-ne-book.txt
-[ne-round]: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf#page=6
+[ne-round]: ../sources/p669-ne-whole-dollars.txt
 [ne-law]: ../sources/p4-mw-ne-credit-law.txt
 [parent-form]: ../sources/p669-ne-7203-instructions.txt
 [parent-law]: ../sources/p669-ne-7203-law.txt
@@ -152,7 +158,8 @@ offset equality and intermediate rounding.
 [ks-form]: ../sources/p4-mw-ks-instructions.txt
 [ks-id]: ../sources/p4-mw-r1-ks-faq.txt
 [nm-law]: ../sources/p669-nm-day-care-law.txt
-[support]: https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section152&num=0&edition=prelim
+[support]: ../sources/p669-irc-152-support.txt
+[section21]: https://uscode.house.gov/us/usc/119-134/t26/s21/
 [nm-inst]: ../sources/p4-w-nm-rc.txt
 [nm-form]: ../sources/p4-w-nm-rc-form.txt
 [dc-facility]: ../sources/p622-dc-filing-faq.txt

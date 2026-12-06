@@ -170,12 +170,24 @@ test("PIT-RC returns known zeros and gaps only a remaining possible rebate", () 
   assert.equal(result(s).credit("nm-child-day-care"), 0);
 });
 
-test("New Mexico excludes a child who provided over half their own support", () => {
-  const { wage, age, net, credit, yearlyTax } = golden.nmSelfSupport;
+function selfSupportingChild(wage: number, age: number, net: number) {
   const s = scenario("NM", [wage], age, net);
   s.filingUnit.filingStatus = "single";
   Object.assign(s.filingUnit.dependents[0], { childTaxCreditQualifyingChild: false, providedOverHalfOwnSupport: true });
-  const r = result(s);
+  return result(s);
+}
+
+test("New Mexico excludes a child who provided over half their own support", () => {
+  const { wage, age, net, credit, yearlyTax } = golden.nmSelfSupport;
+  const r = selfSupportingChild(wage, age, net);
+  assert.equal(r.line("credit:nm-child-day-care:applied"), credit);
+  assert.equal(r.bar.tax.netYearlyTax, yearlyTax);
+});
+
+test("Form 2441 and PIT-RC both exclude a self-supporting child under 13", () => {
+  const { wage, age, net, federalCredit, credit, yearlyTax } = golden.nmFederalSelfSupport;
+  const r = selfSupportingChild(wage, age, net);
+  assert.equal(r.income.federal.additionalLines.dependentCareCredit ?? 0, federalCredit);
   assert.equal(r.line("credit:nm-child-day-care:applied"), credit);
   assert.equal(r.bar.tax.netYearlyTax, yearlyTax);
 });
