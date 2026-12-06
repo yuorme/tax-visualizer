@@ -78,9 +78,31 @@ tentative credit is $1,200, capped at $988. Refundable credits do not consume th
   [Schedule of Credits worksheet, line 6][oh] · [Ohio credit order][oh-order]
 - **District of Columbia.** With $50,000 of wages and a child aged three in September, $600 of qualifying August
   care, $100 of September care and $300 at another facility total $1,000 for federal purposes. Federal line 9a
-  is $350. Only the qualified August payment counts toward the $600 Schedule ELC award. District-only saved
-  payments retain their original meaning. Missing District facts for a potentially eligible child give a coverage gap.
+  is $350. Only the qualified August payment counts toward the $600 Schedule ELC award.
+  Legacy Schedule ELC payments do not establish federal work eligibility.
+  A positive saved payment requires the shared declaration. An explicit empty list confirms a District-only claim.
   [Schedule ELC lines 1–12](../sources/p622-dc-schedule-elc.txt)
+
+### Review probe across all 51 jurisdictions
+
+The probe uses a head of household with $50,000 of wages, a five-year-old child and $3,000 of eligible care.
+Federal line 11 is $3,000 × 35% = $1,050. Pennsylvania pays $600. Ohio is above its $40,000 ceiling and pays $0.
+A five-year-old at year end is at least four on the District's September test date, so Schedule ELC pays $0.
+The separate DC default would use 32% × $1,050 = $336 before its liability cap. The District total stays incomplete.
+[DC credit data](../../../../data/us/2026/south-atlantic/DC.yaml) · [Deferred programs][states-gap]
+
+The golden lists 29 jurisdictions with a deferred household care credit, deduction or subtraction.
+A positive eligible expense makes those totals unrankable, including when the federal award rounds to zero.
+The 20 jurisdictions whose inventory establishes no current household benefit retain complete totals in this probe.
+Illinois, Indiana, Michigan, Missouri, North Dakota and South Dakota have explicit Midwest inventory-zero entries.
+The probe also compares the complete result object for an omitted and an empty claim in every jurisdiction,
+including Mississippi's pre-existing marital-status gap. [Coverage probe](../../../../tests/us/p661/golden.json)
+
+At $42,000 of head-of-household wages and $2.40 of eligible expenses, federal line 3 rounds to $2.
+Federal line 9a is round($2 × 36%) = $1. Pennsylvania uses round($2 × 21%) = $0.
+A qualifying DC August payment for a four-year-old at year end needs the September birthday facts. At age three,
+a qualifying September payment can count if the child was still two on September 30. A child with known facts
+and zero shared expenses has an ELC award of $0. [Schedule ELC](../sources/p622-dc-schedule-elc.txt)
 
 ## Coverage and verification
 
@@ -90,11 +112,17 @@ incurred. The 2026 statutory ceiling is $7,500 per filing unit and an employer c
 Prior-year services paid this year require Worksheet A. [Follow-up #667][gap] · [Publication 15-B][fringe]
 
 [Golden cases](../../../../tests/us/p661/golden.json) add federal, PA, Ohio and DC expectations.
-Existing golden inputs and expected amounts are preserved. The scratch sweep rejected 49 isolated changes.
+Existing golden inputs and expected amounts are preserved. At the original PR head the sweep rejected the 49
+mutations selected for that run. The independent review found four additional survivors.
 Federal probes covered the rate steps and floors, age, residence, earnings, excluded benefits, rounding and
 credit order. The state probes covered federal receipt, the two Ohio federal lines and credit order, and
 District itemization. Two added assertions distinguish assigning a deemed month to the higher earner and a
 positive federal tax liability accompanied by zero allowed care credit.
+
+Review-round tests rejected 14 isolated mutations, including the three ELC branches, the single-return
+deemed-month guard, the Ohio no-claim ledger guard and the legacy DC payment guard. Other mutations removed
+deferred credits or deductions, changed the expense trigger or rounded it early, changed Pennsylvania rounding,
+or read ELC evidence for an empty claim.
 
 [law]: https://uscode.house.gov/us/usc/119-134/t26/s21/
 [form]: https://www.irs.gov/pub/irs-dft/f2441--dft.pdf
@@ -104,4 +132,5 @@ positive federal tax liability accompanied by zero allowed care credit.
 [fringe]: https://www.irs.gov/pub/irs-prior/p15b--2026.pdf
 [oh]: ../sources/p4-mw-r1-oh-credit-tables.txt
 [oh-order]: ../sources/p4-mw-r1-oh-credits.txt
+[states-gap]: https://github.com/yuorme/tax-visualizer/issues/669
 [gap]: https://github.com/yuorme/tax-visualizer/issues/667

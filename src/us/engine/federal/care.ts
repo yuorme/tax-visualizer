@@ -33,7 +33,14 @@ export function form2441(
 ) {
   const care = unit.dependentCare;
   const legacy = unit.paScheduleDC;
-  if (!care && !legacy) return;
+  if (!care && !legacy) {
+    if (unit.dependents.some(child => child.dcChildCare?.payments?.some(payment => payment.amountPaid > 0)))
+      throw new CoverageError(
+        "dependentCare",
+        "Identify any work-related expenses from the saved DC care payments, or enter an empty persons list to confirm none qualify for Form 2441.",
+      );
+    return;
+  }
   const params = program(data, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
   if (params.modelled !== true) throw new CoverageError("dependentCare", "Care credit parameters are inactive");
   const ageLimit = number(params, "qualifying-child-age-exclusive", "years");
@@ -57,7 +64,7 @@ export function form2441(
     legacy?.qualifyingExpenses ??
     [];
   if (!expenses.length) return;
-  const netExpenses = Math.round(decimalSum(...expenses));
+  const netExpenses = decimalSum(...expenses);
   const excluded = (care ?? legacy)?.excludedDependentCareBenefits ?? 0;
   const category = expenses.length === 1 ? "one-person" : "two-or-more-persons";
   const cap = number(params, `expense-limit-${category}`, "USD/year");
@@ -78,7 +85,7 @@ export function form2441(
         );
       }),
     );
-  const basis = Math.min(netExpenses, Math.max(0, cap - excluded), earnings);
+  const basis = Math.min(Math.round(netExpenses), Math.max(0, cap - excluded), earnings);
   const rate = applicableRate(Math.round(agi), unit.filingStatus, params);
   const tentative = Math.round(decimalProduct(basis, rate));
   return {

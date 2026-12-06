@@ -84,7 +84,7 @@ export const pennsylvaniaCredits: CreditRegistry = {
       const persons = lines.careQualifyingPersons === 1 ? "one" : "two-plus";
       const cap = number(params, `expense-cap-${persons}`, "USD/year");
       const basis = Math.min(
-        lines.careNetExpenses,
+        Math.round(lines.careNetExpenses),
         lines.careEarnedIncomeLimit,
         Math.max(0, cap - lines.careExcludedBenefits),
       );

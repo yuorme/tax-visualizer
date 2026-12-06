@@ -378,3 +378,5 @@ wi-homestead:
       estimated: true
       derivation: Age at year end identifies birth during the tax year. Assume residence with the claimant
         throughout life.
+wi-dependent-care-deferred:
+  coverage-trigger: qualifying-care-expenses

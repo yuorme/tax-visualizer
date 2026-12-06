@@ -173,7 +173,8 @@ export const districtCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const { base, filingUnit } = input;
-      if (!filingUnit.dependentCare && !filingUnit.dependents.some(child => child.dcChildCare)) return { amount: 0 };
+      if (!filingUnit.dependentCare?.persons.length && !filingUnit.dependents.some(child => child.dcChildCare))
+        return { amount: 0 };
       const taxable = base.returnLines.separateOnOneReturn
         ? base.returnLines.combinedAdjustedGrossIncome - base.returnLines.combinedDeduction
         : base.taxableIncome;

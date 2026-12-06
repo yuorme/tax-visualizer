@@ -97,6 +97,15 @@ test("the age at service, incapacity and qualifying-person count govern line 2",
   assert.throws(() => parseScenario(s));
 });
 
+for (const status of ["single", "head-of-household"] as const) {
+  test(`deemed earnings months require a joint return, including for ${status}`, () => {
+    const s = claim(scenario([50000], status), [3000]);
+    assert.ok(s.filingUnit.dependentCare);
+    s.filingUnit.dependentCare.deemedEarningsMonths = [{ workerId: "adult-0", month: 2, actualEarnedIncome: 0 }];
+    assert.throws(() => parseScenario(s), /one spouse on a joint return/);
+  });
+}
+
 test("lines 4 and 5 use the lower spouse's earned wages and the greater of actual or deemed monthly earnings", () => {
   for (const [low, count, basis, credit] of golden.jointEarnings) {
     for (const wages of [

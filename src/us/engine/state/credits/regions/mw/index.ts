@@ -52,7 +52,7 @@ export const midwestCreditCoverage = {
   ],
   limits: [
     "Ohio training, home education, scholarship, tuition and lump-sum credit claims await #664.",
-    "Other deferred dependent-care and narrow-population entries remain inventory only under #425.",
+    "Deferred dependent-care credits assume no qualifying care expenses. Entered qualifying expenses report a coverage gap (#669). Narrow-population entries remain inventory only.",
     "Wisconsin Schedule I uses projected indexed Pease thresholds and the prior Wisconsin allocation worksheet pending publication of the 2026 supplemental instructions.",
     "Minnesota M1PR uses the filed claim on the current bill and actual receipts on earlier bills. Regular claims require prior-year line 13 household income. Special claims require same-home tax history. Set propertyReliefAlreadyIncluded to false when entering a gross bill.",
     "Federal married-separate filing and spouse separation/household histories are outside the launch household contract.",

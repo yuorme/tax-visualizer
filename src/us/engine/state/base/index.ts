@@ -2,13 +2,14 @@ import { federallyClaimable } from "../../../contracts/household.ts";
 import type { StateBaseCalculator, StateBaseInput, StateTaxBase } from "../../../contracts/stages.ts";
 import type { Covered } from "../../../contracts/values.ts";
 import { validateWorkerIds } from "../../federal/parameters.ts";
+import { unmodelled } from "../credits/shared.ts";
 import { pilotRules } from "./pilot.ts";
 import { rules as midwest } from "./regions/mw/index.ts";
 import { rules as northeast } from "./regions/ne/index.ts";
 import { rules as southAtlantic } from "./regions/sa/index.ts";
 import { rules as southCentral } from "./regions/sc/index.ts";
 import { rules as west } from "./regions/w/index.ts";
-import { CoverageError, covered, makeBase, requireElection } from "./shared.ts";
+import { CoverageError, covered, federalLines, makeBase, requireElection } from "./shared.ts";
 import type {
   BaseRuleContext,
   StateBaseCandidate,
@@ -52,6 +53,22 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         "pass",
         "State and federal passes must agree; preliminary federal subtraction must be zero",
       );
+    }
+    if (federalLines(input).additionalLines.careNetExpenses > 0) {
+      for (const set of [input.data.incomeTax.base, input.data.incomeTax.credits]) {
+        if (set.status !== "available") continue;
+        const deferred = set.programs.find(
+          p =>
+            p.params["coverage-trigger"] === "qualifying-care-expenses" &&
+            p.filingStatuses.includes(input.filingUnit.filingStatus) &&
+            unmodelled(p),
+        );
+        if (deferred)
+          throw new CoverageError(
+            deferred.id,
+            "Qualifying care expenses were entered. This jurisdiction’s dependent-care benefit is deferred. See #669 (https://github.com/yuorme/tax-visualizer/issues/669).",
+          );
+      }
     }
     const set = input.data.incomeTax.base;
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);

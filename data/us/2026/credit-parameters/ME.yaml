@@ -102,3 +102,7 @@ me-property-fairness:
       estimated: false
       derivation: Title 36 section 5219-KK(1)(A-1)(3) assigns the higher base to a head of household who
         can claim the federal section 24 credit for more than one qualifying child or dependent.
+me-child-dependent-care:
+  coverage-trigger: qualifying-care-expenses
+me-adult-dependent-care:
+  coverage-trigger: qualifying-care-expenses

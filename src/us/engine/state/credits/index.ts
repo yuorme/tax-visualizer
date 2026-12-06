@@ -31,13 +31,14 @@ export const stateCreditCoverage = {
   assumptions: [
     "Adults are not dependents, blind or disabled; all household income is the filing unit's ordinary covered wages, with no prior credit disallowance or credit carryovers.",
     "Eligible-SSN flags otherwise mean timely ITINs where a state permits them; dependent qualification flags attest to all unrepresented qualifying-child facts.",
+    "Deferred dependent-care programs assume no qualifying care expenses. Entering eligible expenses raises a coverage gap (#669).",
     "CA renters occupy ordinary taxable property and claim no homeowner exemption or possessory-interest tax.",
     "Owners occupy one principal home all year; qualifying rental months concern one principal residence. No other household members, separately owned property, special assessments or tax-exempt residences.",
     "NY qualifying rent is the out-of-pocket adjusted rent from the common housing inputs; ACS gross rent remains an estimated proxy. Owner taxes are already net of STAR; no additional STAR award is manufactured.",
     "DC Schedule H requires full-year ownership or tenancy. DC tenants who moved can enter prior rental months. Subsidized tenants need a taxable private rental and their annual supplement. The general child-credit default is an estimated zero pending final forms.",
   ],
   excluded:
-    "Disabled care and narrow-population programs remain inventory only. Pennsylvania, Ohio and DC compute the care credits described in their state coverage.",
+    "Pennsylvania Schedule DC, Ohio Schedule of Credits line 6 and DC Schedule ELC use entered care expenses. The District’s separate percentage-of-federal credit remains deferred (#669). Narrow-population programs remain inventory only.",
 } as const;
 
 /** Bill relief is determined by household facts before SALT. Keep the gross bill for pricing the credits. */
