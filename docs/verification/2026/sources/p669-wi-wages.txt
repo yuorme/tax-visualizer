@@ -1,0 +1,52 @@
+Title: Wisconsin 2026 W-2 wage reporting differences
+URL: https://www.revenue.wi.gov/withholdingtaxupdate/26-1.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 5927dfb217d5b25939864a72e1ccc6c63ff6a9e5ae6f3b971ff7c2bdadc92a69
+Publication date modified: 2026-12-03
+PDF pages: 3 of 17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 17 ---
+
+Withholding Tax Update (October 2026)
+3
+W-2 Wage Reporting Differences for 2026
+Due to differences in the IRC in effect for federal and Wisconsin purposes, the taxable wages reported on
+2026 Form W-2 (box 16) for Wisconsin may not be the same as the federal amount if the employee is
+receiving compensation under any of the following exclusions:
+• Section 112, IRC – Certain combat zone compensation of members of the armed forces (for service in
+qualified hazardous duty areas)
+• Section 127, IRC – Education assistance programs (for payments of student loans)
+• Section 128, IRC – Employer contributions to Trump accounts
+• Section 129, IRC – Dependent care assistance programs (if exceed Wisconsin exemption amount)
+• Section 132, IRC – Certain fringe benefits (for qualified moving expense reimbursement or qualified
+bicycle commuting reimbursement)
+Note: This article primarily focuses on differences arising from Public Laws 115-97 and 119-21 and is not
+intended to be all inclusive of the differences that currently exist. Furthermore, it only reflects the Wisconsin
+statutes in effect as of October 30, 2026, and does not account for any possible future legislation.
+Withholding Tax Rates
+As of the date of this publication, there are no plans to change the withholding tax rates. Current withholding
+tax rates are available in Wisconsin Publication W-166, Withholding Tax Guide Effective for Withholding
+Periods Beginning on or After January 1, 2022.
+Withholding and Filing Requirements of Payments for Agricultural Labor (e.g., H-2A Workers)
+Employers who make payments to employees for providing agricultural labor (e.g., H-2A program) are not
+required to withhold Wisconsin income tax because these payments are excluded from the definition of
+wages under sec. 71.63(6)(b), Wis. Stats. However, if both the employer and employee agree, the
+employer may voluntarily withhold Wisconsin income tax from these payments.
+The employer is required to file an information return (e.g., Form W-2) with the department if either (1) the
+total payments for services performed in Wisconsin during the calendar year are $600 or more, or (2) the
+employer voluntarily withholds any amount of Wisconsin income tax.
+Note: If the Internal Revenue Service (IRS) requires the employer to use a different information return
+such as Form 1099-MISC, then the employer must use the IRS form instead of Form W-2 for Wisconsin
+purposes. For more information about the federal requirements, see the IRS website: Foreign Agricultural
+Workers on H-2A Visas.
+Retirement and Pension Payments Exempt from Income Tax Withholding
+Pension and retirement income are not wages under Wisconsin law. Therefore, withholding is not required
+on retirement and pension payments. However, the recipient may request that the payer withhold
+Wisconsin income tax from such payments. The request must be in writing and the amount withheld from
+each payment must be $5 or more.
+If Wisconsin income tax is not withheld, the recipient may be required to make estimated tax payments.
+Generally, individuals that expect to pay $500 or more with their income tax return must make estimated
+tax payments. For more information about making estimated tax payments, see the department's website:
+Make a Payment.

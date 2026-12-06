@@ -128,6 +128,11 @@ export const filingUnitSchema = z
     ohPriorLumpSumDistributionCredit: z.boolean().optional(),
     // Schedule SP Part B relationship for a claimed descendant, keyed by the shared dependent ID.
     paDescendantRelationships: z.record(z.string().min(1), z.enum(["grandchild", "other-descendant"])).optional(),
+    // State-only elections and W-2 allocation accompany the shared current-year care claim.
+    mnClaimsLicensedDayCareExpenses: z.boolean().optional(),
+    iaClaimsEarlyChildhoodDevelopment: z.boolean().optional(),
+    // Wisconsin-taxable excess benefits attributable to the first adult on a joint return.
+    wiFirstSpouseCareWageAddition: nonnegativeSchema.int().optional(),
     dependentCare: dependentCare.optional(),
     // Older saves contain filed net expenses and a receipt declaration. New claims use dependentCare.
     paScheduleDC: z

@@ -60,6 +60,7 @@ test("P6a-mw fixture hashes, production loader and every collector base program"
   const expected = [...programs.filter(p => p !== "verified-zero"), "ia-resident-income-v2", "ia-resident-income-v3"];
   expected.push("in-resident-income-v2"); // Production CT-40 and Schedule 5 postdate the pinned collector.
   expected.push("oh-resident-income-v2"); // Filed Ohio medical lines and dependent filers postdate the collector.
+  expected.push("wi-resident-income-v2"); // The filed care-benefit wage addition postdates the collector.
   assert.deepEqual(expected.sort(), Object.keys(rules).sort());
 });
 

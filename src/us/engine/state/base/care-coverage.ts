@@ -6,12 +6,12 @@ import { grossWages } from "../credits/regions/w/common.ts";
 import { claimedDependents, unmodelled } from "../credits/shared.ts";
 import { federalLines } from "./shared.ts";
 
-/** CA and CO use the tentative line; Oregon also needs net expenses and the lower earner.
- * Standalone state-stage callers can supply a return without the deciding Form 2441 lines. */
-export function westCareWorksheet(
+/** Standalone state-stage callers can supply a return without the deciding Form 2441 lines. */
+export function careWorksheet(
   input: Pick<StateBaseInput, "filingUnit" | "federal">,
   federal: FederalData | undefined,
   required: readonly string[],
+  issue = 669,
 ) {
   const unit = input.filingUnit;
   const lines = (input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt)
@@ -24,7 +24,7 @@ export function westCareWorksheet(
   }
   throw new CoverageError(
     "dependentCare",
-    "The state worksheet requires the federal Form 2441 lines. See https://github.com/yuorme/tax-visualizer/issues/669.",
+    `The state worksheet requires the federal Form 2441 lines. See https://github.com/yuorme/tax-visualizer/issues/${issue}.`,
   );
 }
 
@@ -62,7 +62,16 @@ function possibleNebraskaParentCredit(input: StateBaseInput, params: Fields) {
 export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) {
   const unit = input.filingUnit;
   const claim = unit.dependentCare ?? unit.paScheduleDC;
-  // Only the parent credit can apply without entered care, and it requires a dependent.
+  const excluded = claim?.excludedDependentCareBenefits ?? 0;
+  if (excluded && ["US-IA", "US-MN", "US-WI"].includes(input.data.jurisdiction) && federal) {
+    const fsa = program(federal, "incomeTax", "us-federal-dependent-care-fsa-v1", unit.filingStatus);
+    if (excluded > number(fsa.params, "annual-exclusion-limit", "USD/year"))
+      throw new CoverageError(
+        "excludedDependentCareBenefits",
+        "Enter the benefits already excluded from wages, within the section 129 limit. Payroll elections are tracked at https://github.com/yuorme/tax-visualizer/issues/667",
+      );
+  }
+  // Nebraska's parent credit can apply without any care payments.
   if (!claim && !unit.dependents.length) return;
   const hasSection21Payments = () => {
     if (!claim) return false;

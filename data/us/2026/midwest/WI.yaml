@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: wi-base
-        program: wi-agi-sliding-standard-deduction
+        program: wi-resident-income-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -25,6 +25,15 @@ incomeTax:
           basis: published
           estimated: false
         params:
+          care-exclusion-limit:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence:
+              sources: [p4-mw-r1-wi-care-instructions, p669-wi-wages]
+              vintage: "2026"
+              basis: published
+              estimated: false
           starting-point: federal-agi
           section125: follows-federal-w2
           traditional401k: follows-federal-w2
@@ -9819,8 +9828,8 @@ incomeTax:
           refundable: true
           qualification: Full-year resident with federal EITC and at least one qualifying child. Ordinary valid-ID and
             no disallowance assumed.
-      - id: wi-dependent-care-deferred
-        program: deferred-credit-parameters
+      - id: wi-dependent-care
+        program: wi-dependent-care-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -9838,8 +9847,6 @@ incomeTax:
           basis: published
           estimated: false
         params:
-          not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
           expense-cap-one:
             status: available
             value: 10000

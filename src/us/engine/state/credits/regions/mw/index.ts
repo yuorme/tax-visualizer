@@ -1,4 +1,5 @@
 import type { CreditInput, CreditRegistry } from "../../types.ts";
+import { careCredits } from "./care.ts";
 import { familyCredits } from "./family.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
@@ -10,6 +11,7 @@ import { wisconsinCredits } from "./wisconsin.ts";
 import { worksheetCredits } from "./worksheets.ts";
 
 export const credits: CreditRegistry = {
+  ...careCredits,
   ...incomeCredits,
   ...ohioCredits,
   ...indianaCredits,
@@ -52,7 +54,7 @@ export const midwestCreditCoverage = {
   ],
   limits: [
     "Ohio training, home education, scholarship, tuition and lump-sum credit claims await #664.",
-    "Deferred care credits assume no payments unless entered. Wisconsin also checks excluded benefits. Nebraska checks child age, household income and qualifying enrollment even without payments (#669). Narrow-population entries remain inventory only.",
+    "Minnesota, Iowa and Wisconsin price entered care. Nebraska checks child age, household income and qualifying enrollment even without payments (#669). Narrow-population entries remain inventory only.",
     "Wisconsin Schedule I uses projected indexed Pease thresholds and the prior Wisconsin allocation worksheet pending publication of the 2026 supplemental instructions.",
     "Minnesota M1PR uses the filed claim on the current bill and actual receipts on earlier bills. Regular claims require prior-year line 13 household income. Special claims require same-home tax history. Set propertyReliefAlreadyIncluded to false when entering a gross bill.",
     "Federal married-separate filing and spouse separation/household histories are outside the launch household contract.",
