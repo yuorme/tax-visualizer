@@ -1,0 +1,121 @@
+Title: AB
+URL: https://www.assembly.state.ny.us/2026budget/2026_bills/enacted/A10009c.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 9cfffef3c714be23dbbc7c44e0e30c1be74c4afd0a4d4fe96c3dd736a95b3b7d
+Publication date modified: 2026-05-27
+PDF pages: 3,12 of 117
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 117 ---
+
+AB
+S. 9009--C 3 A. 10009--C
+tax (Part AA); to amend the tax law, in relation to increasing tax
+credits for donations to food pantries by farmers (Part BB); to amend
+the tax law, in relation to authorizing students to donate unused meal
+funds, meals or meal points to other students enrolled in such school,
+college or university who are facing food insecurity; and to amend
+chapter 678 of the laws of 2025 amending the tax law relating to
+excluding certain food donations from sales tax, in relation to the
+effectiveness thereof (Part CC); to amend the racing, pari-mutuel
+wagering and breeding law, in relation to additional qualifications
+for the board members of regional off-track betting corporations; and
+to amend section 2 of part JJ of chapter 56 of the laws of 2023 amend-
+ing the racing, pari-mutuel wagering and breeding law, relating to the
+membership of the board of directors of the western regional off-track
+betting corporation, in relation to the effectiveness thereof (Part
+DD); to amend the real property tax law, in relation to the property
+tax exemption for certain disabled veterans (Part EE); to amend the
+tax law, in relation to establishing a protecting our wallets energy
+rebate (POWER) credit (Part FF); to amend the racing, pari-mutuel
+wagering and breeding law, in relation to standardbred testing (Part
+GG); to amend the tax law, the administrative code of the city of New
+York and the New York city charter, in relation to authorizing a city
+having a population of one million or more to impose a surcharge on
+property that does not serve as a primary residence; and providing for
+the repeal of such provisions upon expiration thereof (Part HH); to
+amend the tax law, in relation to authorizing additional vendor fees
+to vendor tracks and video lottery gaming facilities; and relating to
+directing the gaming commission to conduct a study on video lottery
+terminal vendor fees and commercial casino tax rates; and providing
+for the repeal of such provisions upon expiration thereof (Part II);
+and to extend the duration of certain brownfield redevelopment and
+remediation tax credits with respect to certain sites (Part JJ)
+The People of the State of New York, represented in Senate and Assem-______________________________________________________________________
+bly, do enact as follows:_________________________
+1 Section 1. This act enacts into law major components of legislation
+2 which are necessary to implement the state fiscal plan for the 2026-2027
+3 state fiscal year. Each component is wholly contained within a Part
+4 identified as Parts A through JJ. The effective date for each particular
+5 provision contained within such Part is set forth in the last section of
+6 such Part. Any provision in any section contained within a Part,
+7 including the effective date of the Part, which makes a reference to a
+8 section "of this act", when used in connection with that particular
+9 component, shall be deemed to mean and refer to the corresponding
+10 section of the Part in which it is found. Section three of this act sets
+11 forth the general effective date of this act.
+12 PART A
+13 Section 1. Paragraph 1 of subsection (c) of section 606 of the tax
+14 law, as amended by section 1 of part M of chapter 63 of the laws of
+15 2000, is amended to read as follows:
+16 (1) [A] For taxable years beginning before January first, two thousand______________________________________________________________
+17 twenty-six, a taxpayer shall be allowed a credit as provided herein_____________
+18 equal to the applicable percentage of the credit allowable under section
+
+--- PDF page 12 of 117 ---
+
+AB
+S. 9009--C 12 A. 10009--C
+1 rehabilitation agency only if such office, commission or agency, as
+2 applicable, certifies to the commissioner that such information is
+3 necessary to obtain reimbursement from the federal social security
+4 administration for expenditures made on behalf of disabled individuals
+5 who have achieved self-sufficiency. Reports and returns shall be
+6 preserved for three years and thereafter until the commissioner orders
+7 them to be destroyed.
+8 § 4. The opening paragraph of paragraph 1 of subdivision (e) of
+9 section 11-1706 of the administrative code of the city of New York, as
+10 added by chapter 484 of the laws of 2007, is amended to read as follows:
+11 For taxable years beginning on or after January first, two thousand
+12 seven, a taxpayer shall be allowed a credit as provided herein equal to
+13 the applicable percentage of the credit allowed under [subsection]
+14 subsections (c) and (c-2) of section six hundred six of the tax law with___________ _________
+15 respect to qualifying individuals as defined in paragraph one of
+16 subsection (b) of section twenty-one of the internal revenue code (with-
+17 out regard to whether the taxpayer in fact claimed the credit under such
+18 section twenty-one for the taxable year) who are dependents of the
+19 taxpayer and who have not attained the age of four as of the end of the
+20 taxable year. The applicable percentage shall be determined as follows:
+21 § 5. This act shall take effect immediately.
+22 PART B
+23 Section 1. Subsection (c) of section 612 of the tax law is amended by
+24 adding a new paragraph 48 to read as follows:
+25 (48) For taxable years beginning on or after January first, two thou-______________________________________________________________________
+26 sand twenty-six, an amount of up to twenty-five thousand dollars to the________________________________________________________________________
+27 extent allowed as a federal deduction pursuant to section two hundred________________________________________________________________________
+28 twenty-four of the internal revenue code._________________________________________
+29 § 2. This act shall take effect immediately.
+30 PART C
+31 Section 1. Subsection (g) of section 615 of the tax law, as amended by
+32 section 1 of part Q of chapter 59 of the laws of 2019, paragraph 2 as
+33 amended by section 1 of part A of chapter 59 of the laws of 2024, is
+34 amended to read as follows:
+35 (g) Notwithstanding subsection (a) of this section, the New York item-
+36 ized deduction for charitable contributions shall be the amount allowed
+37 under section one hundred seventy of the internal revenue code or the______
+38 amount allowable pursuant to paragraph three of this subsection, as___________________________________________________________________
+39 modified by paragraph nine of subsection (c) of this section and as
+40 limited by this subsection. (1) With respect to an individual whose New
+41 York adjusted gross income is over one million dollars and no more than
+42 ten million dollars, the New York itemized deduction shall be an amount
+43 equal to fifty percent of any charitable contribution deduction allowed
+44 under section one hundred seventy of the internal revenue code or allow-_________
+45 able pursuant to paragraph three of this subsection for taxable years___________________________________________________
+46 beginning after two thousand nine and before two thousand twenty-five.
+47 With respect to an individual whose New York adjusted gross income is
+48 over one million dollars, the New York itemized deduction shall be an
+49 amount equal to fifty percent of any charitable contribution deduction
+50 allowed under section one hundred seventy of the internal revenue code
+51 or allowable pursuant to paragraph three of this subsection for taxable___________________________________________________________
+52 years beginning in two thousand nine or after two thousand twenty-four.

@@ -1,0 +1,49 @@
+p669-nj-worksheet-j:
+  label: NJ-1040 instructions, Worksheet J and line 64
+  publisher: New Jersey Division of Taxation
+  url: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-vt-act-72:
+  label: 2023 Act 72, sections 14 and 44
+  publisher: Vermont General Assembly
+  url: https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT072/ACT072%20As%20Enacted.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-me-quality-law:
+  label: 36 M.R.S. section 5219-Q(1), quality child care services
+  publisher: Maine Legislature
+  url: https://legislature.maine.gov/statutes/36/title36sec5219-Q.html
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-nyc-care-phaseout:
+  label: New York City Administrative Code section 11-1706(e), dependent care credit and income phaseout
+  publisher: City of New York (American Legal Publishing)
+  url: https://files.amlegal.com/pdffiles/NewYorkCity/Admin/XML.zip
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-nyc-care-law:
+  label: Enacted budget, Part A section 4, New York City Administrative Code 11-1706(e)
+  publisher: New York State Assembly
+  url: https://www.assembly.state.ny.us/2026budget/2026_bills/enacted/A10009c.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-me-child-worksheet:
+  label: Maine child care credit worksheet, regular and Star 5 columns
+  publisher: Maine Revenue Services
+  url: https://www3.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_child_care_tx_cr_fillable.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-me-qris:
+  label: Rising Stars for ME, adult and youth definitions and accreditation
+  publisher: Maine Department of Health and Human Services
+  url: https://www5.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2025-12/QRIS%20Adopted%20Rule%202025_Clean.docx
+  vintage: "2025"
+  retrievedOn: 2026-12-06
+  publicationStatus: final

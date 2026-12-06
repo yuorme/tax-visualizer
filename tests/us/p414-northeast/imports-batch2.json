@@ -9,8 +9,8 @@
     {
       "path": "data/us/2026/northeast/NJ.yaml",
       "sha256": "9ada489e305a4b1cc9bd9c2b6ea4bb45910e5d9e4587c876dc5a2b50f295b687",
-      "productionSha256": "aee44f0294c4a8368a3b8c6b0444d66cee3a24420b86aa37002995c5e56b1ade",
-      "change": "#599 review and #601 resident table"
+      "productionSha256": "f08e9e3147d3b6eff0dd8a3562476e82190a0f8da260b2ef81d3092d9e58f570",
+      "change": "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)"
     },
     {
       "path": "data/us/2026/northeast/RI.yaml",

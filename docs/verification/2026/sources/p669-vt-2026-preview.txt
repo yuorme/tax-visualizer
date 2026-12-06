@@ -1,0 +1,34 @@
+Title: PowerPoint Presentation
+URL: https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: d15024dfcd22115e7173608c33f85b2c089cddc9751facecdd3d718cf961ffdf
+Publication date modified: 2026-10-21
+PDF pages: 4-5,136 of 147
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 147 ---
+
+• TY25:
+• Usual annual link up to federal tax code
+• Select conformity to OBBBA federal tax reform
+• TY26: Decouples from Qualified Small Business
+Stock sale exclusion
+• TY27: Increases Vermont Research & Development
+Credit to 75% of federal credit (currently 27%)
+Federal Income Tax Conformity, Act 164
+
+--- PDF page 5 of 147 ---
+
+• Decouples from federal bonus depreciation on
+qualified production property (IRC § 168(n))
+• New treatment for domestic Research &
+Experimentation expenses for small vs. large
+businesses (IRC § 174A)
+• Decouples from federal “250 deduction” for certain
+foreign income (FDDE, NCTI) (IRC § 250)
+Select Conformity to OBBBA in TY25
+
+--- PDF page 136 of 147 ---
+
+2026 Personal Income Tax – Schedule IN-112
