@@ -320,6 +320,41 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       "USD/year",
       "Enter the Indiana property bill after senior or blindness relief (#696)",
     );
+  // The final DC lease determines Schedule H. Tax paid on the former home still enters the ledger and Schedule A.
+  const housing = overrides?.dcScheduleH;
+  if (housing?.priorDcOwnerMonths)
+    inputs.annualOwnerTax =
+      overrides?.annualPropertyBill === undefined
+        ? missing("USD/year", "Enter the actual DC tax paid on the former home (#702)")
+        : entered(overrides.annualPropertyBill, "USD/year");
+  else if (
+    (housing?.finalDcRentalMonths !== undefined || housing?.priorDcRentalMonths !== undefined) &&
+    housing.priorDcOwnerMonths === undefined &&
+    (housing.finalDcRentalMonths ?? 0) + (housing.priorDcRentalMonths ?? 0) < 12 &&
+    data.housingCredits.status === "available" &&
+    data.housingCredits.programs.some(rule => rule.program === "dc-schedule-h-v2")
+  ) {
+    const needsFinalTerm = housing.finalDcRentalMonths === undefined;
+    inputs.annualOwnerTax = {
+      status: "missing",
+      unit: "USD/year",
+      path: needsFinalTerm ? "dcScheduleH.finalDcRentalMonths" : "dcScheduleH.priorDcOwnerMonths",
+      reason: needsFinalTerm
+        ? "Enter the final DC lease term to establish the housing history (#702)"
+        : "Enter the earlier months as a DC owner of record to establish property tax (#702)",
+    };
+  }
+  if (
+    data.jurisdiction === "US-DC" &&
+    (quantities.tenure === "owner" || overrides?.dcScheduleH?.priorDcOwnerMonths) &&
+    !propertyReliefAlreadyIncluded &&
+    overrides?.annualPropertyBill !== 0 &&
+    scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
+  )
+    inputs.annualOwnerTax = missing(
+      "USD/year",
+      "Enter the actual DC property bill after applicable owner relief (#702)",
+    );
   const inCountyTax = resolveIndianaCountyTax(scenario, quantities, inputs, data);
   return inCountyTax ? { ...inputs, inCountyTax } : inputs;
 };

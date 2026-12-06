@@ -427,13 +427,13 @@ for (const [status, wages, birthdayAdult] of [
   ["single", [40000], 0],
   ["married-filing-jointly", [20000, 20000], 1],
 ] as const) {
-  test(`The verified Indiana and North Dakota households rank when adult ${birthdayAdult + 1} turns 65 on January 1`, () => {
+  test(`Indiana, North Dakota and DC rank when adult ${birthdayAdult + 1} turns 65 on January 1`, () => {
     const scenario = household("US-IN", { wages: [...wages], status, entries: noRent });
     Object.assign(scenario.filingUnit.adults[birthdayAdult], { age: 64, januaryFirstBirthday: true });
     const { results } = calculateHousehold(scenario, year);
     assert.equal(results.length, year.jurisdictions.length);
     for (const { tax, jurisdiction } of results) {
-      if (jurisdiction === "US-IN" || jurisdiction === "US-ND") {
+      if (["US-IN", "US-ND", "US-DC"].includes(jurisdiction)) {
         assert.equal(tax.status, "complete");
         assert.equal(tax.eligibleForRanking, true);
         continue;
@@ -441,9 +441,8 @@ for (const [status, wages, birthdayAdult] of [
       assert.equal(tax.status, "incomplete", jurisdiction);
       assert.equal(tax.eligibleForRanking, false, jurisdiction);
       assert.equal(tax.netYearlyTax, null, jurisdiction);
-      const issue = jurisdiction === "US-DC" ? "#683" : "#696";
       assert.ok(
-        tax.gaps.some(g => g.reason.includes(issue)),
+        tax.gaps.some(g => g.reason.includes("#696")),
         jurisdiction,
       );
     }

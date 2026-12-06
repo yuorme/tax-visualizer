@@ -136,8 +136,8 @@ zero premiums and no other deductions or receipts. Liability is filed in whole d
 | --- | --- |
 | Federal | Independent, living wage filers. Claimable senior or blind filers need a limited standard deduction. [Tracker][remaining] |
 | IN | Full-year same-county wage households. Schedule 5 assumes spouses lived together and no earlier SC-40 claim. [Missing facts][remaining] |
-| ND | Wage and classified periodic pension returns, with a separate property application. [ND-1](p673-nd-seniors.md) |
-| DC | Complete senior returns and Schedule H claimant eligibility await [DC verification][dc]. |
+| ND | Wage and classified periodic pension returns, with a separate property application. [ND-1][nd] |
+| DC | Full-year wage filers with qualifying rent or a verified net property bill. [Worked returns][dc] · [Missing facts][dc-gaps] |
 | Other 48 states | AL, AK, AZ, AR, CA, CO, CT, DE, FL, GA, HI, ID, IL, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY. [State, local and housing verification][remaining] |
 
 Indiana owners of senior or blind households need an actual property bill after applicable relief. Indiana
@@ -204,7 +204,8 @@ optional state or local payment estimates retain their provenance in the output.
 [Publication verification][publication] · [Schedule A estimates][salt]
 
 [nd]: p673-nd-seniors.md
-[dc]: https://github.com/yuorme/tax-visualizer/issues/683
+[dc]: p683-dc-schedule-h.md
+[dc-gaps]: https://github.com/yuorme/tax-visualizer/issues/702
 [remaining]: https://github.com/yuorme/tax-visualizer/issues/696
 [history]: https://github.com/yuorme/tax-visualizer/issues/697
 [publication]: https://github.com/yuorme/tax-visualizer/issues/434

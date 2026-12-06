@@ -1,0 +1,134 @@
+Title: OTR Schedule H FAQ, tenancy, moves and eligible claimants
+URL: https://dc.gov/sites/default/files/dc/sites/otr/publication/attachments/TY2014ScheduleHFAQ.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 5f9c11e50c35c4419bc2f9d452b359ffc2f9e54542c89f469786bdf43606a3b6
+Publication date modified: 2015-02-12
+PDF pages: 1-3 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 5 ---
+
+Schedule H Frequently Asked Questions for Tax Year 2014 Only
+1. What is the DC Homeowner and Rental Property Tax Credit (Schedule H)? The DC’s Homeowner
+and Rental Property Tax Credit (Schedule H) is a property tax credit that is available to both
+homeowners and renters whose property taxes (or “rent constituting property taxes” in the case of
+renters) exceed a certain percentage of their tax filing unit AGI. The amount of your credit will vary
+depending on your tax filing unit AGI and the amount of rent or property taxes you paid.
+Schedule H Formula for Residents under Age 70
+If Tax Filing Unit AGI is: Tax credit equals:
+$0-$24,999 The amount of property tax (or 20% of rent paid) that exceeds 3.0% of the
+adjusted gross income
+$25,000-$40,000 The amount of property tax (or 20% of rent paid) that exceeds 4.0% of the
+adjusted gross income
+Source: D.C. Code § 47-1806.06
+2. Who qualifies for Schedule H?
+You must meet all of the following requirements to claim this credit:
+● You were a District of Columbia (DC) resident from Jan. 1 through Dec. 31, 2014;
+● The total 2014 federal Adjusted Gross Income (AGI) of your “tax filing unit" was $40,000 or less
+($60,000 or less if you are age 70 or older);
+● You must not be claimed as a dependent on someone else’s federal, state, or DC income tax
+return unless you reached age 65 on or before December 31, 2014.
+● You rented or owned and lived in your home, apartment, rooming house, or condominium in DC
+during all of 2014;
+● Your residence was not part of a public housing dwelling.
+Homeowners: You must have been the owner of record and lived in a home in the District during
+the entire calendar year.
+Renters: You must have been a lessee, tenant at will, or tenant at sufferance paying rent on a house
+or apartment in the District, during the entire calendar year.
+● You did not rent from a landlord whose property was either exempt from real property
+taxes or who paid a percentage of rental income to DC instead of paying a real estate tax;
+● Lessee. You leased the apartment or house.
+● Tenant at will. You lived in your apartment or home without a lease but with the
+permission of your landlord.
+● Tenant at Sufferance. You remained in the apartment or house after the lease expired, but
+before the landlord demanded that you quit(vacate) the premises.1
+
+--- PDF page 2 of 5 ---
+
+3. Special Situations
+a. What if I moved during the year?
+When a claimant owns or rents two or more different homes in the District in the same calendar
+year, the amount of property taxes owed should be determined based on the claimant's status
+as an owner or renter on December 31st of such calendar year. (See DC Code § 47-1806.06)
+Owned in DC then Rented in DC
+For example, if Mr. Jones owned his home for the first part of the tax year, but then sold his
+home and moved into a rental unit for the second half of the tax year, then the total amount
+of property taxes owed by Mr. Jones should be calculated based on the amount of Mr. Jones’
+monthly rent.
+So if Mr. Jones was a renter on December 31, and paid $1,000 a month for the last six months,
+the total amount of property taxes paid for the purposes of filing for Schedule H should be
+equal to $2,400 [Monthly rent ($1,000) multiplied by 12, and then multiplied by .20].
+Rented at two different locations
+If you rented two or more homes in DC in the same calendar year, the amount of rent paid for
+the tax year should be determined by dividing the amount of rent paid on the last rental
+agreement in force during that calendar year by the number of months during the calendar year
+for which this rent was paid and by multiplying the result by 12. (See DC Code § 47-1806.06)
+For example, Ms. Smith lived in a rental apartment from January 2014 to June 2014, and
+then moved to another rental apartment for the remainder of the tax year (July 2014 –
+December 2014) in which she paid $800 a month. The amount of rent owed for the tax year
+would be based on her last rental agreement in which she was paying $800 a month.
+Therefore the amount of rent paid for the year would be $800 multiplied by 12 which equals
+$9,600, and the amount of property taxes paid for the purposes of filing Schedule H should
+be $9,600 multiplied by .20 = $1,920.
+b. What if I live in public housing?
+You are not eligible for the credit.
+c. What if I receive a Housing Assistance/voucher?
+You may still be eligible for Schedule H. On line 2, you will only report the amount of rent you paid
+to the landlord. Do not include any amounts paid with housing assistance/vouchers received from
+any District or other government agency. If the housing assistance/vouchers are not received
+under the provisions of title III of the Rental Housing Act of 1977, leave line 4 blank.
+For example: If the total rent was $1200/month, your voucher paid $1000 and you paid $200 a
+month, on line 2 you would enter $2400 ($200 x 12), and you leave line 4 blank.
+d. What if I receive rental supplements under the provisions of title III of the Rental Housing Act of 1977?
+If the total supplements were $1,000 or more for the entire year, you will not qualify for the Schedule H
+credit. On line 2, you will only report the amount of rent you paid to the landlord. Do not include any
+amounts paid with housing assistance/vouchers received from any District or other government agency.
+However, the amount of any housing assistance received under the provisions of title III of the Rental
+Housing Act of 1977 must be reported on line 4 and subtracted from the credit amount.
+For example, If the total rent was $1200/month, your rental assistance paid $200 and you paid
+$1000 a month, on line 2 you would enter $12,000 ($1,000 x 12), and on line 4 you would enter
+$2,400 ($200 x 12).2
+
+--- PDF page 3 of 5 ---
+
+e. What if I share housing?
+If two tax filing units share an apartment, can each tax filing unit claim the credit based on the
+portion of rent they paid? Yes. Each tax filing unit should report only the amount of rent paid by
+the claimant of that tax filing unit.
+If there is more than one eligible member of the tax filing unit paying rent, can they choose which
+eligible member claims the credit? Yes.
+If my roommate and I each pay part of the rent and are separate tax filing units do we each claim
+the credit based on the amount of rent we pay? Yes, that is correct.
+What if only one of us is named on the lease? Provide documentation of rent paid in the form
+of rent receipts.
+If the payer of the real estate taxes is not on the deed, can they claim the credit? No. The statute
+says the claimant must be a renter or "owner of record" of a home in the District.
+f. If my child does not live with me, but his father fills out IRS Form 8332 allowing me to claim him as
+a dependent, does this mean I have to include his AGI on my DC Schedule H even though he does
+not live with me? Or
+My child lives with me and is my qualifying child for head of household, but I fill IRS Form 8332 so
+his mother can claim him as a dependent. Do I include his AGI on my DC Schedule H?
+The individual who includes the child as a dependent on their tax return is the individual who must
+include the child’s income for Schedule H purposes.
+g. What if I sublet to others?
+If you sublet part of your home to one or more persons, who are not part of your tax filing unit then
+the amount of rent you paid for the tax year is the amount you paid minus the amount of rent you
+received from your subletters, and the subletters can claim the credit based on the amount of rent
+paid to you.
+If the subletters are part of your tax filing unit, you will include their AGI on Schedule H but you may
+only make the claim based upon the rent that you actually paid.
+If you are sharing expenses with a roommate, and you are in different tax filing units, each of you
+will file Schedule H based on the portion of the rent you pay.
+What if I sublet from others?
+If you sublet from someone and are not part of their tax filing unit, you would claim the rent you
+pay.
+i. What if I pay rent for my dependent who does not live with me?
+You cannot make a claim based upon the rent paid for your dependent. The claimant must live in
+the home that is the subject of the claim.
+j. What if I receive help from my family/friends to pay my living expenses including rent/property
+tax?
+You do not need to include that income in your AGI unless it is taxable for federal purposes. You
+should include on Schedule H the total amount of rent you paid including with your own money
+and the gifts/loans from friends and family.
+h.3
