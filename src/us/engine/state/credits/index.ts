@@ -144,6 +144,15 @@ export function createStateCreditCalculator(
             !care?.persons.length &&
             !care?.excludedDependentCareBenefits &&
             !care?.orStudentCare &&
+            !(program.program === "me-child-dependent-care" && input.filingUnit.meCareProviderExpenses) &&
+            !(
+              program.program === "me-adult-dependent-care" &&
+              (input.filingUnit.meAdultCareExpenses || input.filingUnit.meCareProviderExpenses)
+            ) &&
+            !(
+              (program.program === "ny-dependent-care-2026" || program.program === "nyc-dependent-care-inventory") &&
+              input.filingUnit.nyCareWorksheet
+            ) &&
             !(
               (program.params["uses-filed-care-lines"] === true ||
                 program.program === "ks-dependent-care-v1" ||

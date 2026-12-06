@@ -1,0 +1,39 @@
+{
+  "nyCity": { "state": 1575, "fullYear": 1181, "nonresident": 0, "partYear": 641 },
+  "nyPartYearBounds": { "federal": 86, "state": 1575, "cityLow": 100, "cityHigh": 1181 },
+  "meSeparateWorksheet": [
+    { "bills": [], "credit": 0, "yearly": 2494 },
+    { "bills": [1000], "credit": 88, "yearly": 2406 }
+  ],
+  "njJointPlan": [{ "excluded": 0, "payroll": 422.5 }, { "excluded": 4000, "payroll": 456.3 }],
+  "njExemptPlan": [
+    { "excluded": 0, "federal": 1050, "credit": 420, "disability": 117.8, "leave": 142.6, "yearly": 6252.8 },
+    { "excluded": 1000, "federal": 700, "credit": 280, "disability": 119.7, "leave": 144.9, "yearly": 6747 }
+  ],
+  "nyBirthday": { "before": 1388, "after": 0 },
+  "njFunding": [
+    { "taxableBenefit": 0, "taxableIncome": 59500, "credit": 280 },
+    { "taxableBenefit": 500, "taxableIncome": 60000, "credit": 280 },
+    { "taxableBenefit": 501, "taxableIncome": 60001, "credit": 210 },
+    { "taxableBenefit": 1000, "taxableIncome": 60500, "credit": 210 }
+  ],
+  "njPayroll": [
+    { "first": 1000, "disability": 401.09, "leave": 485.53, "unemployment": 324.36, "workforce": 36.04 },
+    { "first": 0, "disability": 402.99, "leave": 487.83, "unemployment": 328.185, "workforce": 36.465 },
+    { "first": 250, "disability": 402.515, "leave": 487.255, "unemployment": 327.22875, "workforce": 36.35875 }
+  ],
+  "meProvider": [
+    { "regular": 3000, "star5": 0, "award": 263 },
+    { "regular": 1500, "star5": 1500, "award": 394 },
+    { "regular": 0, "star5": 3000, "award": 525 }
+  ],
+  "meInterior": 2,
+  "meRefunds": { "childRefund": 500, "childOffset": 550, "adultRefund": 500, "adultOffset": 25 },
+  "meAdultOnly": [
+    { "expenses": [], "award": 0 },
+    { "expenses": [1000], "award": 88 },
+    { "expenses": [5], "award": 1 },
+    { "expenses": [7000], "award": 263 },
+    { "expenses": [7000, 0], "award": 525 }
+  ]
+}

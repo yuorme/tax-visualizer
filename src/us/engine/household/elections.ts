@@ -23,6 +23,7 @@ import {
   stateBaseCandidates,
 } from "../state/base/index.ts";
 import { indianaIncomeTaxPayment } from "../state/base/regions/mw/indiana.ts";
+import { njCareComparison } from "../state/base/regions/ne/new-jersey-care.ts";
 import { coloradoDeductibleLocalTax as apportionLocalIncomeTax } from "../state/base/regions/w/taxable.ts";
 import {
   type CreditRegistry,
@@ -307,7 +308,7 @@ function estimatedPayment(
           });
         });
         const lines = calculateEmployeePayroll({
-          filingUnit: first.filingUnit,
+          filingUnit: first.data.jurisdiction === "US-NJ" ? inputs.scenario.filingUnit : first.filingUnit,
           workers: first.workers,
           federal: inputs.federalData,
           mnPaidLeaveWithheld: inputs.jurisdictionInputs.mnPaidLeaveWithheld,
@@ -469,7 +470,14 @@ function* scorePair(
   stateUsesSalesTax: boolean,
 ): Generator<Covered<ScoredElection>> {
   const { scenario, workers, data, quantities, jurisdictionInputs, federalData, eligibleGeneralSalesTax } = inputs;
-  const filingUnit = scenario.filingUnit;
+  const nj = covered(() =>
+    data.jurisdiction === "US-NJ" ? njCareComparison(scenario.filingUnit, federalData) : undefined,
+  );
+  if (nj.status === "incomplete") {
+    yield nj;
+    return;
+  }
+  const filingUnit = nj.value?.minimum ?? scenario.filingUnit;
   const context = {
     filingUnit,
     workers,
@@ -498,6 +506,13 @@ function* scorePair(
     if (provisional.status === "incomplete") {
       yield provisional;
       return;
+    }
+    if (nj.value) {
+      const checked = covered(() => nj.value?.check(provisional.value.linesBeforeIncomeTaxSalt, workers));
+      if (checked.status === "incomplete") {
+        yield checked;
+        return;
+      }
     }
     const subtraction = calculateFederalSubtraction({ ...context, elections, pass: "preliminary" });
     if (subtraction.status === "incomplete") {

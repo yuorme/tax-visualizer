@@ -12,7 +12,7 @@ const facts = "https://github.com/yuorme/tax-visualizer/issues/700";
 
 // For a recipient outside the roster, age during service bounds year-end eligibility.
 function expenses(unit: FilingUnit, ageUnder: number, halfYear: number, upper: boolean, childrenOnly = false) {
-  if (unit.paScheduleDC) return upper ? unit.paScheduleDC.qualifyingExpenses : [];
+  if (unit.paScheduleDC && !upper) return [];
   const people = unit.dependentCare?.persons ?? [];
   const payments = people
     .filter(p => {
@@ -25,7 +25,9 @@ function expenses(unit: FilingUnit, ageUnder: number, halfYear: number, upper: b
       // still counts for the state credit and for the denominator of the city allocation.
       if (childrenOnly && (!child || !claimed(child))) return false;
       if (!childrenOnly && p.incapableOfSelfCare) return true;
-      return (child?.age ?? p.ageAtCare + (upper ? 0 : 1)) < ageUnder;
+      const decemberAge =
+        p.nyAgeAtYearEnd === p.ageAtCare || p.nyAgeAtYearEnd === p.ageAtCare + 1 ? p.nyAgeAtYearEnd : undefined;
+      return (child?.age ?? decemberAge ?? p.ageAtCare + (upper ? 0 : 1)) < ageUnder;
     })
     .map(netCareExpense);
   // The family ceiling counts qualifying individuals, even with no payment for that child.
@@ -39,17 +41,17 @@ function expenses(unit: FilingUnit, ageUnder: number, halfYear: number, upper: b
       )
         payments.push(0);
     }
-  return payments;
+  return unit.paScheduleDC ? [...unit.paScheduleDC.qualifyingExpenses, ...payments] : payments;
 }
 
-function stateAward(eligible: number[], earnings: number, agi: number, params: Fields) {
-  if (!eligible.length) return 0;
+function stateAward(count: number, paid: number, earnings: number, agi: number, params: Fields) {
+  if (!count) return 0;
   const caps = params["expense-caps-by-person-count"];
   if (!Array.isArray(caps) || !caps.length)
     throw new CoverageError("ny-dependent-care-2026", "Missing IT-216 expense caps");
-  const cap = number({ cap: caps[Math.min(eligible.length, caps.length) - 1] }, "cap", "USD/year");
+  const cap = number({ cap: caps[Math.min(count, caps.length) - 1] }, "cap", "USD/year");
   // Section 606(c-2) excludes reimbursements from payments. It does not subtract them again from the cap.
-  const basis = Math.min(Math.round(decimalSum(...eligible)), cap, earnings);
+  const basis = Math.min(Math.round(paid), cap, earnings);
   const excess = Math.max(0, agi - number(params, "rate-reduction-start", "USD/year"));
   const rate = Math.max(
     number(params, "minimum-rate", "percent"),
@@ -77,7 +79,10 @@ export const newYorkCare: CreditRegistry = {
       const agi = Math.round(input.base.adjustedGrossIncome);
       const age = number(params, "qualifying-child-age-under", "years");
       const halfYear = number(params, "ordinary-half-year-months", "months");
-      const lower = stateAward(expenses(unit, age, halfYear, false), earnings, agi, params);
+      const sheet = unit.nyCareWorksheet;
+      if (sheet) return { amount: stateAward(sheet.qualifyingPersons, sheet.netExpenses, earnings, agi, params) };
+      const award = (payments: number[]) => stateAward(payments.length, decimalSum(...payments), earnings, agi, params);
+      const lower = award(expenses(unit, age, halfYear, false));
       let possible = expenses(unit, age, halfYear, true);
       const lines = federalLines(input).additionalLines;
       if (!unit.dependentCare?.persons.length && !unit.paScheduleDC && hasForm2441Lines(lines)) {
@@ -85,10 +90,11 @@ export const newYorkCare: CreditRegistry = {
         // The federal expense ceiling can hide unreimbursed expenses above line 3.
         const caps = params["expense-caps-by-person-count"];
         if (!Array.isArray(caps) || !caps.length) throw new CoverageError(id, "Missing IT-216 expense caps");
-        const count = Math.min(caps.length, lines.careQualifyingPersons ?? caps.length);
+        const roster = possible.length;
+        const count = Math.min(caps.length, (lines.careQualifyingPersons ?? caps.length) + roster);
         possible = Array.from({ length: count }, (_, i) => (i ? 0 : (lines.careNetExpenses ?? earnings)));
       }
-      if (lower !== stateAward(possible, earnings, agi, params))
+      if (lower !== award(possible))
         throw new CoverageError(id, `Identify the care recipients and their year-end ages for IT-216. See ${facts}.`);
       return { amount: lower };
     },
@@ -101,29 +107,68 @@ export const newYorkCare: CreditRegistry = {
       // NYC Administrative Code §11-1706(e)(1)(B) reaches zero at the upper endpoint itself.
       const cutoff = number(params, "federal-agi-cap", "USD/year");
       if (agi >= cutoff) return { amount: 0 };
-      const state = requiredCredit(env.applied, "ny-dependent-care-2026");
       const unit = env.input.filingUnit;
+      const residence = unit.nycCareResidence;
+      if (residence === "nonresident") return { amount: 0 };
+      const state = requiredCredit(env.applied, "ny-dependent-care-2026");
       if (!state) return { amount: 0 };
       const ny = env.input.data.incomeTax.credits;
       const rule = ny.status === "available" && ny.programs.find(p => p.id === "ny-dependent-care-2026");
       if (!rule) throw new CoverageError(id, "Missing New York state care worksheet");
       const halfYear = number(rule.params, "ordinary-half-year-months", "months");
-      const young = decimalSum(...expenses(unit, number(params, "child-age-under", "years"), halfYear, true, true));
+      const cityAge = number(params, "child-age-under", "years");
+      const stateAge = number(rule.params, "qualifying-child-age-under", "years");
+      const sheet = unit.nyCareWorksheet;
+      const youngDependents = unit.dependents.filter(d => {
+        const person = unit.dependentCare?.persons.find(p => p.personId === d.id);
+        return (
+          claimed(d) &&
+          d.age < cityAge &&
+          !d.providedOverHalfOwnSupport &&
+          (person?.residenceTestMet ?? (d.age === 0 || d.monthsInHome > halfYear))
+        );
+      }).length;
+      const knownYoung = sheet
+        ? (sheet.underFourDependentExpenses ??
+          (youngDependents === sheet.qualifyingPersons ? sheet.netExpenses : undefined))
+        : decimalSum(...expenses(unit, cityAge, halfYear, true, true));
+      const young = knownYoung ?? (youngDependents ? (sheet?.netExpenses ?? 0) : 0);
       if (!young) return { amount: 0 };
-      // Minimize the denominator for an upper bound, retaining all possible under-four payments.
-      const total = Math.max(
-        young,
-        decimalSum(...expenses(unit, number(rule.params, "qualifying-child-age-under", "years"), halfYear, false)),
-      );
+      const total = (upper: boolean) => sheet?.netExpenses ?? decimalSum(...expenses(unit, stateAge, halfYear, upper));
       const scale = 10 ** number(params, "under-four-expense-ratio-decimals", "count");
-      const share = roundShare(scale, young, total) / scale;
       const fullThrough = number(params, "state-credit-percent-full-through-agi", "USD/year");
       const percent = number(params, "maximum-state-credit-percent", "percent");
       const remaining = cutoff - Math.max(fullThrough, agi);
-      const city = roundShare(roundProduct(state, share), percent * remaining, 100 * (cutoff - fullThrough));
-      if (city)
-        throw new CoverageError(id, `Confirm NYC residency for a city care credit of up to $${city}. See ${facts}.`);
-      return { amount: 0 };
+      const city = (numerator: number, denominator: number) => {
+        const share = roundShare(scale, numerator, Math.max(young, denominator)) / scale;
+        return roundShare(roundProduct(state, share), percent * remaining, 100 * (cutoff - fullThrough));
+      };
+      const high = city(young, total(false));
+      if (high && residence === undefined)
+        throw new CoverageError(id, `Confirm NYC residency for a city care credit of up to $${high}. See ${facts}.`);
+      const low = city(knownYoung ?? 0, total(true));
+      // Part-year residents offset city tax first, then prorate the excess (IT-216-I Worksheet 2).
+      const applied = (credit: number, upper: boolean) => {
+        if (typeof residence !== "object") return credit;
+        const offset = Math.min(credit, residence.cityTax ?? (upper ? credit : 0));
+        const precision = 10 ** number(params, "resident-income-ratio-decimals", "count");
+        const ratio = roundProduct(precision, residence.residentIncomeShare ?? (upper ? 1 : 0)) / precision;
+        return offset + roundProduct(credit - offset, ratio);
+      };
+      const amount = applied(low, false);
+      const maximum = applied(high, true);
+      if (amount !== maximum) {
+        const federal = federalLines(env.input).additionalLines.dependentCareCredit;
+        const standard =
+          env.input.elections.federal === "standard" && federal !== undefined
+            ? ` Federal care credit with the standard deduction is $${federal}.`
+            : "";
+        throw new CoverageError(
+          id,
+          `NY state care credit $${state}. NYC care credit $${amount} to $${maximum}.${standard} Complete the city worksheet. See ${facts}.`,
+        );
+      }
+      return { amount };
     },
   },
 };
