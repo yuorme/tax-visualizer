@@ -66,6 +66,19 @@ test("production NY includes every reviewed IT-213 and IT-214 parameter", () => 
       }
       rule.params.eligibility =
         "Full-year NYC resident with qualifying expenses for the taxpayer's own dependent under four at year end.";
+      rule.params["resident-income-ratio-decimals"] = {
+        status: "available",
+        value: 4,
+        unit: "count",
+        evidence: {
+          sources: ["p4-ne-fix-ny-care-form", "p669-nyc-care-phaseout"],
+          vintage: "2025 instructions and 2026 NYC Administrative Code",
+          basis: "carry-forward",
+          estimated: true,
+          derivation:
+            "IT-216-I Worksheet 2 line 12 rounds the resident-period share to four places before prorating excess credit. Verify the revised 2026 return at https://github.com/yuorme/tax-visualizer/issues/700.",
+        },
+      };
       const precision = rule.params["under-four-expense-ratio-decimals"];
       assert.ok(typeof precision === "object" && "status" in precision && precision.status === "available");
       precision.evidence = {
