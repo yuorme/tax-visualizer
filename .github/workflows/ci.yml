@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       scope: ${{ steps.scope.outputs.scope }}
+      publish: ${{ steps.scope.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -131,6 +132,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       scope: ${{ needs.scope.outputs.scope }}
+      publish: ${{ needs.scope.outputs.publish }}
     steps:
       - name: Verify validation results
         env:
@@ -169,7 +171,8 @@ jobs:
           expect e2e-features "$FEATURES_RESULT" "$app"
           expect e2e-desktop "$DESKTOP_RESULT" "$browser"
           expect e2e-responsive "$RESPONSIVE_RESULT" "$browser"
-      - if: &publish github.ref == 'refs/heads/main' && needs.scope.outputs.scope != 'docs'
+      - if: &publish >-
+          github.ref == 'refs/heads/main' && needs.scope.outputs.scope == 'shared' && needs.scope.outputs.publish == 'true'
         uses: actions/checkout@v7
       - if: *publish
         uses: actions/setup-node@v7
@@ -187,7 +190,7 @@ jobs:
     needs: check
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' && needs.check.result == 'success'
-      && needs.check.outputs.scope != 'docs'
+      && needs.check.outputs.scope == 'shared' && needs.check.outputs.publish == 'true'
     runs-on: ubuntu-latest
     concurrency:
       group: pages-deploy

@@ -33,9 +33,10 @@ function fixture(t: TestContext) {
   write("src/app.ts", "export const value = 1;\n");
   write("docs/remove.md", "old documentation\n");
   const base = commit();
+  const outputFile = path.join(root, "output.txt");
+  const publishes = () => fs.readFileSync(outputFile, "utf8").endsWith("publish=true\n");
   const run = (args: string[], eventName?: string, event?: unknown, cwd = repo, env: NodeJS.ProcessEnv = {}) => {
     const eventFile = path.join(root, "event.json");
-    const outputFile = path.join(root, "output.txt");
     fs.writeFileSync(eventFile, typeof event === "string" ? event : JSON.stringify(event ?? {}));
     fs.writeFileSync(outputFile, "");
     const result = spawnSync(process.execPath, [script, ...args], {
@@ -52,13 +53,15 @@ function fixture(t: TestContext) {
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /^scope=(docs|us|ca|shared)\n$/);
-    if (args[0] === "--event") assert.equal(fs.readFileSync(outputFile, "utf8"), result.stdout);
+    if (args[0] === "--event") {
+      assert.equal(fs.readFileSync(outputFile, "utf8"), `${result.stdout}publish=${publishes()}\n`);
+    }
     return result.stdout.trim().slice("scope=".length);
   };
   const pr = (baseSha = base, headSha = git("rev-parse", "HEAD")) =>
     run(["--event"], "pull_request", { pull_request: { base: { sha: baseSha }, head: { sha: headSha } } });
   const push = (before = base, after = git("rev-parse", "HEAD")) => run(["--event"], "push", { before, after });
-  return { repo, git, write, commit, base, run, pr, push };
+  return { repo, git, write, commit, base, run, pr, push, publishes };
 }
 
 test("a Canadian results change runs the P2 adapter and build tests locally and in CI shards", t => {
@@ -101,7 +104,8 @@ test("root, nested docs and agent Markdown additions, edits, deletions and renam
   f.git("mv", "docs/remove.md", "docs/renamed.md");
   f.commit();
   assert.equal(f.pr(), "docs");
-  assert.equal(f.push(), "docs");
+  assert.equal(f.push(), "shared");
+  assert.equal(f.publishes(), false);
   f.git("rm", "docs/renamed.md");
   f.commit();
   assert.equal(f.run([f.base, "HEAD"]), "docs");
@@ -152,7 +156,7 @@ const ownedPaths = {
   ],
 };
 for (const [scope, files] of Object.entries(ownedPaths)) {
-  test(`local edits, PRs and pushes select ${scope} for its paths with Markdown`, t => {
+  test(`local edits and PRs select ${scope} for its paths with Markdown`, t => {
     const f = fixture(t);
     f.write("CLAUDE.md");
     for (const file of files) {
@@ -163,7 +167,8 @@ for (const [scope, files] of Object.entries(ownedPaths)) {
     for (const file of files) f.write(file);
     f.commit();
     assert.equal(f.pr(), scope);
-    assert.equal(f.push(), scope);
+    assert.equal(f.push(), "shared");
+    assert.equal(f.publishes(), true);
   });
 }
 
@@ -180,7 +185,8 @@ for (const [description, files, scope] of [
     assert.equal(f.run([f.base, "HEAD"]), scope);
     f.commit();
     assert.equal(f.pr(), scope);
-    assert.equal(f.push(), scope);
+    assert.equal(f.push(), "shared");
+    assert.equal(f.publishes(), scope !== "docs");
   });
 }
 
@@ -258,17 +264,19 @@ test("renaming source into Markdown or Markdown into source retains full checks"
   assert.equal(f.push(before), "shared");
 });
 
-test("push scope includes earlier code commits even when the final commit only changes policy", t => {
+test("push validation is always full and publishing considers the entire push range", t => {
   const f = fixture(t);
   f.write("src/app.ts");
   const code = f.commit();
   f.write("CLAUDE.md");
   f.commit();
-  assert.equal(f.push(code), "docs");
+  assert.equal(f.push(code), "shared");
+  assert.equal(f.publishes(), false);
   assert.equal(f.push(), "shared");
+  assert.equal(f.publishes(), true);
 });
 
-test("PR scope starts at the merge base while a push compares its exact before and after trees", t => {
+test("PR scope starts at the merge base while push publishing compares exact before and after trees", t => {
   const f = fixture(t);
   f.git("checkout", "-b", "policy");
   f.write("CLAUDE.md");
@@ -280,6 +288,7 @@ test("PR scope starts at the merge base while a push compares its exact before a
   assert.equal(f.pr(advancedBase, head), "docs");
   assert.equal(f.run([advancedBase, head]), "docs");
   assert.equal(f.push(advancedBase, head), "shared");
+  assert.equal(f.publishes(), true);
 });
 
 test("empty comparisons and unavailable or malformed event history fall back to full checks", t => {
@@ -376,7 +385,8 @@ function pushedRevisions(f: ReturnType<typeof fixture>, pushes: Push[]) {
       if (kind === "reverted app with docs") f.write("docs/updates.md", content);
     }
     const sha = f.commit();
-    const docs = f.push(before, sha) === "docs";
+    assert.equal(f.push(before, sha), "shared");
+    const docs = !f.publishes();
     assert.equal(docs, kind === "docs" || kind === "undo docs" || kind === "reverted app with docs");
     const revision = { before, sha, docs };
     before = sha;
@@ -516,7 +526,7 @@ interface Job {
   name?: string;
   needs?: string | string[];
   if?: Step["if"];
-  outputs?: { scope: string };
+  outputs?: { scope: string; publish?: string };
   env?: Record<string, string>;
   permissions?: Record<string, string>;
   environment?: { name: string; url: string };
@@ -552,7 +562,8 @@ function active(
     check = "success",
     cacheHit = "",
     publish = "",
-  }: { scope: string; ref?: string; check?: string; cacheHit?: string; publish?: string },
+    publishArtifact = "true",
+  }: { scope: string; ref?: string; check?: string; cacheHit?: string; publish?: string; publishArtifact?: string },
   env: Job["env"] = {},
 ) {
   if (typeof condition !== "string") return condition ?? true;
@@ -563,7 +574,10 @@ function active(
     vm.runInNewContext(expression, {
       env,
       github: { ref, event_name: ref === mainRef ? "push" : "pull_request" },
-      needs: { scope: { outputs: { scope } }, check: { outputs: { scope }, result: check } },
+      needs: {
+        scope: { outputs: { scope, publish: publishArtifact } },
+        check: { outputs: { scope, publish: publishArtifact }, result: check },
+      },
       steps: { "browser-cache": { outputs: { "cache-hit": cacheHit } }, current: { outputs: { deploy: publish } } },
       success: () => true,
       failure: () => false,
@@ -617,6 +631,10 @@ test("docs and application jobs are gated by scope, with static checks and paral
   const { scope, docs, check, deploy } = ci.jobs;
   // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
   assert.equal(scope.outputs?.scope, "${{ steps.scope.outputs.scope }}");
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+  assert.equal(scope.outputs?.publish, "${{ steps.scope.outputs.publish }}");
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+  assert.equal(check.outputs?.publish, "${{ needs.scope.outputs.publish }}");
   assert.equal(scope.steps.find(step => step.id === "scope")?.run, scopeCommand);
   assert.equal(scope.steps.find(step => step.uses?.startsWith("actions/checkout@"))?.with?.["fetch-depth"], 0);
   assert.equal(docs.needs, "scope");
@@ -663,16 +681,16 @@ test("docs and application jobs are gated by scope, with static checks and paral
   assert.equal(publish.at(-1)?.with?.path, "dist");
   assert.ok(publish.at(-1)?.uses?.startsWith("actions/upload-pages-artifact@"));
   for (const condition of [...publish.map(step => step.if), deploy.if]) {
-    assert.equal(active(condition, { scope: "docs" }), false);
-    for (const scope of appScopes) {
-      assert.equal(active(condition, { scope }), true);
+    for (const scope of allScopes) {
+      assert.equal(active(condition, { scope }), scope === "shared");
       assert.equal(active(condition, { scope, ref: prRef }), false);
     }
+    assert.equal(active(condition, { scope: "shared", publishArtifact: "false" }), false);
   }
   assert.equal(active(deploy.if, { scope: "shared", check: "failure" }), false);
 });
 
-test("docs and full pushes validate independently while updates to the same PR supersede each other", () => {
+test("main pushes validate independently while updates to the same PR supersede each other", () => {
   const { group, "cancel-in-progress": cancel } = ci.concurrency;
   const resolve = (event_name: string, ref: string, run_id: number) => {
     const context = { github: { event_name, ref, run_id } };
@@ -680,16 +698,16 @@ test("docs and full pushes validate independently while updates to the same PR s
     const shouldCancel = typeof cancel === "string" ? vm.runInNewContext(cancel.slice(3, -2), context) : cancel;
     return { key, shouldCancel };
   };
-  const full = resolve("push", mainRef, 41);
-  const docs = resolve("push", mainRef, 42);
-  assert.notEqual(full.key, docs.key);
-  assert.equal(full.shouldCancel, false);
-  assert.equal(docs.shouldCancel, false);
+  const first = resolve("push", mainRef, 41);
+  const second = resolve("push", mainRef, 42);
+  assert.notEqual(first.key, second.key);
+  assert.equal(first.shouldCancel, false);
+  assert.equal(second.shouldCancel, false);
   const pr = resolve("pull_request", prRef, 43);
   assert.equal(pr.shouldCancel, true);
   assert.equal(pr.key, resolve("pull_request", prRef, 44).key);
   assert.notEqual(pr.key, resolve("pull_request", "refs/pull/2/merge", 45).key);
-  assert.notEqual(pr.key, full.key);
+  assert.notEqual(pr.key, first.key);
   for (const [name, job] of Object.entries(ci.jobs)) {
     if (name !== "deploy") assert.equal(job.concurrency, undefined, `${name} must not queue across runs`);
   }
@@ -742,14 +760,15 @@ for (const { name, pushes, completion, published } of deploymentScenarios) {
     for (const index of completion) {
       const { sha, docs } = revisions[index];
       f.git("update-ref", "refs/remotes/origin/main", f.base); // stale checkout before the locked fetch
-      if (!active(deploy.if, { scope: docs ? "docs" : "shared" })) continue;
+      const scope = "shared";
+      if (!active(deploy.if, { scope, publishArtifact: String(!docs) })) continue;
       const { result, output } = runDeployGuard(f, sha, {
         ...api,
         TEST_DEPLOYMENTS: deploymentHistory([deploymentRecord(lastPublished)]),
       });
       assert.equal(result.status, 0, result.stderr);
       assert.match(output, /^deploy=(true|false)\n$/);
-      if (active(deployment.if, { scope: docs ? "docs" : "shared", publish: output.trim().split("=")[1] })) {
+      if (active(deployment.if, { scope, publish: output.trim().split("=")[1] })) {
         deployments.push(index);
         lastPublished = sha;
       }
@@ -758,7 +777,7 @@ for (const { name, pushes, completion, published } of deploymentScenarios) {
   });
 }
 
-test("a docs push that falls back to full validation blocks an older app deployment once published", t => {
+test("a docs push with an unavailable diff blocks an older deployment once published", t => {
   const f = fixture(t);
   const [app, docs] = pushedRevisions(f, ["app", "docs"]);
   f.git("remote", "add", "origin", ".");
@@ -770,12 +789,14 @@ test("a docs push that falls back to full validation blocks an older app deploym
     TEST_GIT: execFileSync("which", ["git"], { encoding: "utf8" }).trim(),
   });
   fs.unlinkSync(git);
-  assert.equal(full, "shared", "the transient diff failure should trigger full validation");
-  assert.equal(active(deploy.if, { scope: full }), true);
+  assert.equal(full, "shared");
+  assert.equal(f.publishes(), true, "an unavailable diff may publish after full validation");
+  assert.equal(active(deploy.if, { scope: full, publishArtifact: String(f.publishes()) }), true);
   const newer = runDeployGuard(f, docs.sha, api);
   assert.equal(newer.result.status, 0, newer.result.stderr);
   assert.equal(newer.output, "deploy=true\n");
-  assert.equal(f.push(app.sha, docs.sha), "docs", "the scope diff works again for the older run");
+  assert.equal(f.push(app.sha, docs.sha), "shared");
+  assert.equal(f.publishes(), false, "the push diff is available again");
   const older = runDeployGuard(f, app.sha, {
     ...api,
     TEST_DEPLOYMENTS: deploymentHistory([deploymentRecord(docs.sha, [deploymentStatus("SUCCESS", 1)])]),
