@@ -1,0 +1,21 @@
+{
+  "jointCare": {
+    "wages": [20000, 25000],
+    "ages": [65, 40],
+    "roth": 1000,
+    "careExpense": 100,
+    "regular": 518,
+    "careCredit": 35,
+    "payroll": 3442.5,
+    "student": { "saver": 0, "netFederal": 483, "yearly": 5626.5 },
+    "nonstudent": { "saver": 483, "netFederal": 0, "yearly": 5143.5 }
+  },
+  "blindYoungFiler": {
+    "wages": 30000,
+    "age": 17,
+    "roth": 1000,
+    "regular": 1188,
+    "januaryFirst": { "saver": 100, "netFederal": 1088, "yearly": 4517 },
+    "januarySecond": { "saver": 0, "netFederal": 1188, "yearly": 4617 }
+  }
+}

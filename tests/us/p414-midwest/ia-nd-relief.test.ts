@@ -53,7 +53,7 @@ function survivorSaver(home: "US-IA" | "US-OH" = "US-IA") {
     overrides: { cityEffectivePercentOfGross: 0, countyEffectivePercentOfGross: 0 },
   });
   const adult = scenario.filingUnit.adults[0];
-  adult.traditional401kAnnual = 2000;
+  Object.assign(adult, { careFullTimeStudent: false, traditional401kAnnual: 2000 });
   adult.annualQualifyingPension = 2000;
   return scenario;
 }
@@ -108,7 +108,8 @@ test("Form 8880 requests the missing account type only when it affects the credi
 
 test("Form 8880 applies both spouses' countable distributions to both joint contributions", () => {
   const joint = household("US-IA", { status: "married-filing-jointly", wages: [30000, 30000], adultAge: 54 });
-  for (const adult of joint.filingUnit.adults) adult.traditional401kAnnual = 1800;
+  for (const adult of joint.filingUnit.adults)
+    Object.assign(adult, { careFullTimeStudent: false, traditional401kAnnual: 1800 });
   const spouse = joint.filingUnit.adults[1];
   spouse.annualQualifyingPension = 1000;
   spouse.iaSurvivorPensions = [{ ...nonspouse, amount: 600, inheritedIra: true }];
@@ -154,7 +155,8 @@ for (const g of golden.iowaSurvivors) {
 test("IA pension enters AGI and both Form 8880 columns, while earned-income credits use wages", () => {
   const joint = household("US-IA", { status: "married-filing-jointly", wages: [30000, 30000], adultAge: 55 });
   joint.filingUnit.adults[0].annualQualifyingPension = 1000;
-  for (const adult of joint.filingUnit.adults) adult.traditional401kAnnual = 1800;
+  for (const adult of joint.filingUnit.adults)
+    Object.assign(adult, { careFullTimeStudent: false, traditional401kAnnual: 1800 });
   const result = complete(joint, data);
   assert.equal(result.income.federal.adjustedGrossIncome, 57400);
   assert.equal(result.income.federal.additionalLines.saversCredit, 160);

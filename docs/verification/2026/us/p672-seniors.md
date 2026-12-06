@@ -87,6 +87,19 @@ zero premiums and no other deductions or receipts. Liability is filed in whole d
   $6,000 Part V, federal tax is **$518**. Indiana deducts $3,000. Add $1,239 state, $462 county and
   $3,442.50 FICA for **$5,661.50**. If the other spouse contributes $400, that spouse earns $200 credit.
   [Form 8880](../sources/p672-form-8880.txt) · [Form 2441 student definition](../sources/p672-care-student.txt)
+- **Saved care claim, same joint wages.** The senior pays $100 for care for the incapacitated spouse.
+  The $35 care credit leaves $518 − $35 = $483 available on Form 8880 line 11. A confirmed nonstudent's
+  $1,000 Roth deferral gives min($500, $483) = $483 credit, $0 federal net and **$5,143.50** yearly.
+  A student gets $0 saver credit and owes **$5,626.50** yearly. A saved deemed month with no reason leaves
+  the federal result and yearly total incomplete. A student month establishes full-time enrollment for its
+  contributor. An incapacity month or absence of a care claim leaves enrollment unresolved. If the other spouse's credit
+  already uses the full liability, the unknown status cannot change that candidate's Form 8880 amount.
+  [Form 8880, lines 7–12](../sources/p672-form-8880.txt) · [Remaining input coverage][remaining]
+- **January 1, 2009 birth.** Form 8880 excludes contributors born after this date. A blind independent
+  nonstudent born on January 1 is still 17 on December 31, 2026 and has attained 18 for the federal test.
+  At $30,000 AGI the single rate is 10%. The $1,000 Roth deferral reduces federal tax from $1,188 to
+  **$1,088**. Add $826 state, $308 county and $2,295 payroll for **$4,517**. A January 2 birthday gives
+  $0 credit and **$4,617** yearly. [Form 8880, age cutoff and line 9](../sources/p672-form-8880.txt)
 - **Joint, blind spouse two.** On $30,000 wages each, ages 40 and 45, the second spouse's blindness gives
   $32,200 + $1,650 standard. The joint $26,150 table row gives **$2,645**. Indiana deducts two $1,000
   personal exemptions and one $1,000 blindness exemption. On $57,000, round 2.95% to $1,682 and 1.1% to
@@ -180,6 +193,10 @@ in the joint thresholds for Part V and Schedule R. Omitting Schedule R from net 
 The owner ledger rejected both gross property and gross-derived CT-40, and preserved a direct county override.
 Expanding the archived age coverage or enabling Texas prematurely failed the destination tests. Restoring the
 unbounded editor failed the browser regression. The editor accepts 120, matching the dependent age control.
+Round two adds two Indiana households with four complete outcomes. Tests reject awarding or denying an
+unresolved credit, presuming nonstudent status from incapacity or absence of a care claim, and raising a gap
+after the other spouse exhausts the liability. Each side of the January 1, 2009 cutoff rejects a wrong age test.
+Earlier saver-credit examples now specify the nonstudent fact used in their original calculations.
 The new statutory parameters and source extracts are published amounts. The existing federal table-layout and
 optional state or local payment estimates retain their provenance in the output.
 [Publication verification][publication] · [Schedule A estimates][salt]

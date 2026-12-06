@@ -135,6 +135,7 @@ test("DP-8 counts a resident adult dependent for Table 2 and combines both spous
     tenure: "owner",
     overrides,
   });
+  spouses.filingUnit.adults[0].careFullTimeStudent = false;
   assert.equal(stateResult(spouses).credit(nh), 43.06);
 });
 

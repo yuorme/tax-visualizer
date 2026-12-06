@@ -1,4 +1,4 @@
-import type { FilingUnit } from "../../contracts/household.ts";
+import { attainedAge, type FilingUnit } from "../../contracts/household.ts";
 import type { WorkerWageBases } from "../../contracts/stages.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
@@ -35,24 +35,38 @@ function retirementSavingsCredit(
 
   // Form 8880 line 4 uses the same current-year countable distributions in both joint-return columns.
   const rate = saverBand ? number(saverBand, "credit-rate", "fraction") : 0;
-  const eligible = workers.filter(w => {
+  const cap = number(saver, "contribution-cap-per-adult", "USD/year");
+  const minimumAge = number(saver, "minimum-age", "years");
+  if (!rate || !remainingTax) return 0;
+  const columns: { worker: WorkerWageBases; confirmedNonstudent: boolean }[] = [];
+  for (const w of workers) {
+    if (!w.traditional401kReduction && !w.roth401kPayment) continue;
     const adult = unit.adults.find(a => a.id === w.workerId);
-    const studentMonth = unit.dependentCare?.deemedEarningsMonths?.some(
-      m => m.workerId === w.workerId && m.reason === "student",
-    );
-    return adult && !adult.careFullTimeStudent && !studentMonth && adult.age >= number(saver, "minimum-age", "years");
-  });
+    if (!adult || attainedAge(adult) < minimumAge || adult.careFullTimeStudent) continue;
+    if (unit.dependentCare?.deemedEarningsMonths?.some(m => m.workerId === w.workerId && m.reason === "student"))
+      continue;
+    columns.push({ worker: w, confirmedNonstudent: adult.careFullTimeStudent === false });
+  }
   const creditAt = (distributions: number) => {
-    const base = eligible.reduce((sum, w) => {
-      const contribution = decimalSum(w.traditional401kReduction, w.roth401kPayment, -distributions);
-      return sum + Math.min(number(saver, "contribution-cap-per-adult", "USD/year"), Math.max(0, contribution));
-    }, 0);
-    return Math.min(remainingTax, base * rate);
+    let confirmed = 0;
+    let possible = 0;
+    for (const { worker, confirmedNonstudent } of columns) {
+      const net = decimalSum(worker.traditional401kReduction, worker.roth401kPayment, -distributions);
+      const base = Math.min(cap, Math.max(0, net));
+      if (confirmedNonstudent) confirmed += base;
+      possible += base;
+    }
+    return { minimum: Math.min(remainingTax, confirmed * rate), maximum: Math.min(remainingTax, possible * rate) };
   };
   const credit = creditAt(countable);
-  if (unclassified && credit !== creditAt(decimalSum(countable, -unclassified)))
+  if (credit.minimum !== credit.maximum)
+    throw new CoverageError(
+      "careFullTimeStudent",
+      "Confirm the contributor's full-time student status for Form 8880 (#696)",
+    );
+  if (unclassified && credit.minimum !== creditAt(decimalSum(countable, -unclassified)).maximum)
     throw new CoverageError("inheritedIra", "Classify the nonspouse survivor payment for Form 8880 line 4 (#682)");
-  return credit;
+  return credit.minimum;
 }
 
 export function federalCredits(

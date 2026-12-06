@@ -38,6 +38,7 @@ export function scenario(
       adults: wages.map((grossAnnualWages, i) => ({
         id: `adult-${i}`,
         age: 40,
+        careFullTimeStudent: false,
         eligibleSsn: true,
         grossAnnualWages,
         annualHealthPremium: 0,

@@ -159,9 +159,14 @@ test("South Central batch 1 LA deducts only federal medical above the standard d
 for (const expected of probes.okSalesRelief) {
   test(`South Central batch 1 OK Form 538-S household income with a ${expected.retirement} 401(k)`, () => {
     const retirement = expected.retirement === "roth" ? { roth401k: 3000 } : { traditional401k: 3000 };
-    const ok = complete(
-      household("US-OK", { status: "head-of-household", wages: [52000], dependents: [child(8)], ...retirement }),
-    );
+    const scenario = household("US-OK", {
+      status: "head-of-household",
+      wages: [52000],
+      dependents: [child(8)],
+      ...retirement,
+    });
+    scenario.filingUnit.adults[0].careFullTimeStudent = false;
+    const ok = complete(scenario);
     assert.equal(ok.income.stateReturn.bases[0].adjustedGrossIncome, expected.stateAgi);
     assert.equal(ok.line("ok-schedule-joint"), expected.schedule);
     assert.equal(ok.credit("ok-child-credit"), expected.child);

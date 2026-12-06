@@ -16,7 +16,7 @@ export const federalCoverage = {
   assumptions: [
     "Senior wage returns cover wages and entered taxable qualified pensions, with no Social Security, nontaxable benefits or disability retirement income.",
     "Every household member has a timely TIN; eligibleSsn means an employment-valid SSN issued before the deadline, otherwise a timely ITIN.",
-    "Adults are assumed independent unless claimability is established. No full-time student or saver-credit distributions beyond any entered qualifying pension.",
+    "Adults are assumed independent unless claimability is established. Form 8880 requires confirmed student status when it affects the credit (#696). Distributions are limited to entered qualifying pensions.",
     "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
     "Adults are US citizens or qualified aliens and elect to receive eligible refunded credits.",
     "Dependent qualification flags attest to relationship, support, residency, citizenship, student, disability and other unrepresented facts; CTC-qualified children and ODC-eligible dependents meet ODC's non-identification conditions.",

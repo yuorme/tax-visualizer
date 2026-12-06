@@ -736,7 +736,7 @@ test(`${label} Schedule N uses line 4 and the child table only for an eligible n
 
 test(`${label} Schedule N uses AGI after the traditional 401(k) contribution`, () => {
   const input = supportClaim(24, {}, 40000);
-  input.filingUnit.adults[0].traditional401kAnnual = 6000;
+  Object.assign(input.filingUnit.adults[0], { careFullTimeStudent: false, traditional401kAnnual: 6000 });
   const result = dc(input);
   assert.equal(result.income.federal.adjustedGrossIncome, 34000);
   assert.equal(result.credit(noncustodialId), golden.scheduleN.pretax401k);
