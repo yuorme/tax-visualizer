@@ -1,7 +1,8 @@
 // Select the validation path without dependencies. Renames count as deletion + addition so both paths are checked.
 // Local: node scripts/check-scope.mjs <base-ref> <head-ref> (also includes working-tree and untracked changes).
 // npm run check:auto -- [<base-ref> <head-ref>] also runs the selected check (defaults to origin/main HEAD).
-// CI:    node scripts/check-scope.mjs --event (PR merge-base diff, or the entire before/after push).
+// CI:    node scripts/check-scope.mjs --event (PR merge-base diff; full validation on every main push).
+// The main-push suite backs up the best-effort capture guard for recursive docs globs and reads in virtual-module loaders.
 // Pages: node scripts/check-scope.mjs --deploy <artifact-commit> <current-main>.
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -17,6 +18,8 @@ const sha = value => typeof value === "string" && /^[a-f0-9]{40}$/.test(value);
 function pathScope(file) {
   if (/^(?:[^/]+|docs\/.+|\.claude\/agents\/[^/]+)\.md$/s.test(file)) return "docs";
   if (/^(?:src|tests|data)\/us\//.test(file)) return "us";
+  // US source captures use an issue or phase prefix such as p624-, p4-mw-, or p3a-.
+  if (/^docs\/verification\/\d{4}\/sources\/p\d[^/]*$/.test(file)) return "us";
   if (/^tests\/(?:check-scope|test-shards)\.test\.ts$/.test(file)) return "shared";
   if (
     /^(?:src\/(?:engine|canada|ui)|tests\/(?:golden|reference|e2e))\//.test(file) ||
@@ -36,21 +39,19 @@ function classify(changed) {
   return scopes.size === 1 ? scopes.values().next().value : "shared";
 }
 
-const pushScope = (before, after) => classify(changedPaths(commit(before), commit(after)));
+const docsOnlyPush = (before, after) => classify(changedPaths(commit(before), commit(after))) === "docs";
+const readEvent = () => JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
 
 function changeScope(args) {
   const eventMode = args.length === 1 && args[0] === "--event";
   let base;
   let head;
   if (eventMode) {
-    const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
-    if (process.env.GITHUB_EVENT_NAME === "pull_request") {
-      base = event.pull_request?.base?.sha;
-      head = event.pull_request?.head?.sha;
-    } else if (process.env.GITHUB_EVENT_NAME === "push") {
-      if (!sha(event.before) || !sha(event.after)) throw new Error("Missing event commit IDs");
-      return pushScope(event.before, event.after);
-    } else throw new Error("Unsupported event");
+    if (process.env.GITHUB_EVENT_NAME === "push") return "shared";
+    if (process.env.GITHUB_EVENT_NAME !== "pull_request") throw new Error("Unsupported event");
+    const event = readEvent();
+    base = event.pull_request?.base?.sha;
+    head = event.pull_request?.head?.sha;
     if (!sha(base) || !sha(head)) throw new Error("Missing event commit IDs");
   } else {
     if (args.length !== 2) throw new Error("Usage: check-scope.mjs <base-ref> <head-ref> | --event");
@@ -212,7 +213,7 @@ async function mayDeploy([baseRef, headRef, ...extra]) {
     if (git("merge-base", base, head).trim() !== base) return false;
     const before = await pushedFrom(head);
     if (git("merge-base", before, head).trim() !== before) throw new Error(`Non-fast-forward main push to ${head}`);
-    if (pushScope(before, head) !== "docs") return false;
+    if (!docsOnlyPush(before, head)) return false;
     head = before;
   }
   return true;
@@ -229,16 +230,26 @@ if (mode === "--deploy") {
   }
 } else {
   let scope = "shared";
+  const push = mode === "--event" && process.env.GITHUB_EVENT_NAME === "push";
+  let publish = push;
   try {
     process.chdir(git("rev-parse", "--show-toplevel").trim());
     const args = mode === "--run" ? (rest.length ? rest : ["origin/main", "HEAD"]) : process.argv.slice(2);
     scope = changeScope(args);
+    if (push) {
+      // The push diff controls only publishing. Every candidate artifact still requires the full check.
+      const { before, after } = readEvent();
+      if (!sha(before) || !sha(after)) throw new Error("Missing event commit IDs");
+      publish = !docsOnlyPush(before, after);
+    }
   } catch (error) {
     console.error(`Scope unavailable; using full validation: ${error.message}`);
   }
   const result = `scope=${scope}\n`;
   process.stdout.write(result);
-  if (mode === "--event" && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, result);
+  if (mode === "--event" && process.env.GITHUB_OUTPUT) {
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `${result}publish=${publish}\n`);
+  }
   if (mode === "--run") {
     const command = { us: "check:us", ca: "check:ca", shared: "check" }[scope];
     const args = scope === "docs" ? ["scripts/check-docs.mjs"] : [process.env.npm_execpath, "run", command];
