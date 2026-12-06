@@ -27,23 +27,23 @@ export function indianaUnifiedElderlyCredit(
   const tier = table(params, "income-through-exclusive").findIndex(limit => agi < limit);
   if (tier < 0) return 0;
   const age = number(params, "minimum-age", "years");
-  let eligible = 0;
-  for (const adult of adults) {
-    if (adult.age < age) continue;
-    const facts = adult.inElderlyClaim;
-    if (!facts)
-      throw new CoverageError(
-        `${adult.id}.inElderlyClaim`,
-        "Schedule 5 requires residence and incarceration for this senior",
-      );
-    if (
-      facts.residentMonths >= number(params, "minimum-residency-months", "months") &&
-      facts.prisonDays < number(params, "incarceration-days-disqualify-at", "days")
-    )
-      eligible++;
-  }
-  if (!eligible) return 0;
-  const both = filingStatus === "married-filing-jointly" && eligible === adults.length;
+  if (!adults.some(adult => adult.age >= age)) return 0;
+  const months = number(params, "minimum-residency-months", "months");
+  const days = number(params, "incarceration-days-disqualify-at", "days");
+  // IC 6-3-3-9(b)(3), (c): either spouse supplies the age qualification; the claimant meets the other tests.
+  const hasClaimant = adults.some(
+    ({ inElderlyClaim: facts }) => facts && facts.residentMonths >= months && facts.prisonDays < days,
+  );
+  const bothSenior = filingStatus === "married-filing-jointly" && adults.every(adult => adult.age >= age);
+  const unknown = adults.find(adult => !adult.inElderlyClaim);
+  if (unknown && (!hasClaimant || bothSenior))
+    throw new CoverageError(
+      `${unknown.id}.inElderlyClaim`,
+      "Schedule 5 requires residence and incarceration to determine the household credit (#672)",
+    );
+  if (!hasClaimant) return 0;
+  // Once there is a claimant, IT-40 Table A tests the age and residence of both spouses.
+  const both = bothSenior && adults.every(({ inElderlyClaim: facts }) => facts && facts.residentMonths >= months);
   const award = table(params, both ? "joint-both-elderly" : "one-elderly")[tier];
   if (award === undefined) throw new CoverageError("in-elderly", "Missing award for the applicable income tier");
   return award;
@@ -62,6 +62,11 @@ export const indianaCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }) => {
       if (!input.jurisdictionInputs.inLakeResidentialCreditClaimed) return { amount: 0 };
+      if (input.base.filingStatus === "married-filing-separately")
+        throw new CoverageError(
+          "in-lake-county",
+          "Separate-return Lake County Worksheets C and D are outside coverage (#680)",
+        );
       const amount = input.base.returnLines.lakeResidentialCredit;
       if (amount === undefined)
         throw new CoverageError("lakeResidentialCredit", "Requires the Lake County housing worksheet");

@@ -12,6 +12,7 @@ Before you start:
 
 While working:
 - Keep amounts, rates and thresholds in `data/years/`, never in code. Add sources; mark estimates `estimated: true`.
+- Every estimate, pin and coverage note in docs, test comments and the PR body must link an open issue.
 - Follow AGENTS.md's golden-baseline policy: diagnose failures, preserve existing cases and add separate fixtures.
 - For golden changes, the PR body gives changed cell and case counts by year and province, reasons, a few
   before/after examples and rule-to-golden mapping. Identify cells combining two changes and explain how they

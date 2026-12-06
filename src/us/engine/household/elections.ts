@@ -439,7 +439,7 @@ function* finishRoute(
         federal,
         estimatedStateLocalIncomeTaxPaid: payment.value,
         ...(iowaLocalTax && { iowaLocalTax }),
-        score: federal.netIncomeTax + stateNet + localTax - (taxes.value[0].localSupplement?.amount ?? 0),
+        score: decimalSum(federal.netIncomeTax, stateNet, localTax, -(taxes.value[0].localSupplement?.amount ?? 0)),
       },
     };
   }
