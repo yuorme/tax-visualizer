@@ -1,0 +1,81 @@
+Title: New Mexico child day care credit worksheet
+URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/839031bf-dd1e-4d35-9eb4-72b9f2b83f82/pit-childcare.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 03b7b4fbd573a0522af84f67d503e1e7be6e7e6c001248eccbc24b7a547e394d
+Publication date modified: 2020-07-21
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+New Mexico Taxation and Revenue Department
+Child Day Care Credit Worksheet
+First Name, Middle Initial, and Last Name Social Security Number (SSN)
+Purpose of this worksheet: Use the Child Day Care Credit Worksheet along with the PIT-CG, New Mexico Caregivers Statement when
+claiming the New Mexico Child Day Care Credit on the PIT-RC. Please print legibly using blue or black ink. Keep original forms for your
+records and submit copies with your PIT-1 return.
+You must answer both questions: (Required)
+1. The child day care expenses were not reimbursed or otherwise paid by another party. (You may only claim un-
+compensated and unreimbursed child day care expenses.) True
+2. Public assistance was not received under the Temporary Assistance for Needy Families, New Mexico Works Act,
+or a similar program during that part of the tax year for which you are claiming the credit. You may only claim child
+day care expenses during periods when you did not receive assistance from one of these programs. (Note: The
+Department checks with appropriate state agencies to verify whether you are receiving public assistance.)
+True
+INSTRUCTIONS
+This worksheet must be completed using the PIT-CG, New Mexico Caregiver's Statement your caregiver(s) complete. Keep in mind
+depending on your situation you may need to use multiple Child Day Care Credit Worksheets and PIT-CG's Important: Child Day Care
+Credit Worksheet and PIT-CG, New Mexico Caregiver Statement must be submitted with your PIT-1 return.
+Column A: Enter the name of the qualified dependent child who received day care during tax year. If you need more space, attach a
+worksheet in the same format.
+Column B: Enter the age of the child at the end of the tax year.
+Column C: Enter the total number of days of qualified child day care service provided for the child.
+Column D: Enter the amount paid per day for the child. The maximum is $8 per child per day. Only include amounts actually paid by you.
+Do not include amounts that were reimbursed or paid for by another party, such as your employer or the State of New Mexico.
+Even if you paid more than $8, only enter $8.
+Column E: Multiply Column C by Column D and enter the result.
+Column G: Multiply Column E by Column F (0.40) and enter the result, but no more than $480 per child. If the computed amount is more
+than $480, enter $480.
+Total Day Care Available: Add the amounts in Column G and enter the total in SECTION V: NEW MEXICO CHILD DAY CARE CREDIT
+of your PIT-RC, amount cannot be more than $1,200. If the total amount of Column G is more than $1,200, enter $1,200.
+COLUMN A
+Name of Child
+COLUMN B
+Age of Child
+COLUMN C
+Number of
+days of care
+COLUMN D
+Amount paid per
+day not to exceed
+$8.00
+COLUMN E
+Day Care
+Expenses
+Multiply
+Column C
+by Column D
+COLUMN F
+Multiply
+Column E
+by 0.40 and
+enter in Column
+G
+COLUMN G
+Available day
+care credit
+not to exceed
+$480/child
+0.40
+0.40
+0.40
+0.40
+0.40
+0.40
+0.40
+Total Day Care Credit Available. Enter the sum of Column G.
+(If you attach additional pages, enter the sum of Column G from all pages.)
+PIT-Childcare
+Rev. 07/15/2020
+TAX YEAR (CCYY):
