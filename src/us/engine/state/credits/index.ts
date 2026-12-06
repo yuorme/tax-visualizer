@@ -9,6 +9,7 @@ import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
+import { hasForm2441Lines } from "./form-2441-match.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
 import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
 import { CoverageError, dataRefundability, federalLines, propertyTaxAfterRelief, unmodelled } from "./shared.ts";
@@ -142,7 +143,11 @@ export function createStateCreditCalculator(
             !input.filingUnit.paScheduleDC &&
             !care?.persons.length &&
             !care?.excludedDependentCareBenefits &&
-            !care?.orStudentCare
+            !care?.orStudentCare &&
+            !(
+              (program.program === "ks-dependent-care-v1" || program.program === "ne-dependent-care-v1") &&
+              hasForm2441Lines(federalLines(input).additionalLines)
+            )
           )
             continue;
           // Preserve the no-claim credit ledger on older returns.

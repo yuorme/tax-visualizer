@@ -560,7 +560,7 @@ incomeTax:
             value: 36000
             unit: USD/year
             evidence: *a7
-          modified-gross-income-proxy: Gross cash household wages before elective retirement/health deductions; no other
+          modified-gross-income-proxy: Gross cash wages plus entered nonmedical care-plan distributions on PIT-RC line 11; no other
             household cash or taxable/nontaxable income assumed. Medical benefits, SNAP and past
             low-income/property rebate payments excluded.
           exemption-count: One per adult/dependent, cap table column at6; assume no blindness, age65 or unentered
@@ -1527,19 +1527,72 @@ incomeTax:
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: "Common-case scope per orchestrator #425: No paid child care, blindness, age65 medical/property
+          derivation: "Common-case scope per orchestrator #425: No blindness, age65 medical/property
             credits, special-needs adoption, foster-parent certification, designated
             investment/contribution/business credits, organ donation, teacher or tribal military exceptions."
         params:
           model-enabled: false
-          assumptions: No paid child care, blindness, age65 medical/property credits, special-needs adoption,
+          assumptions: No blindness, age65 medical/property credits, special-needs adoption,
             foster-parent certification, designated investment/contribution/business credits, organ donation,
             teacher or tribal military exceptions.
-          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+          inventory-note: "Narrow-population parameters are retained in separately flagged
             not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
             assumption does not erase the inventory."
-      - id: nm-child-day-care-credit-unmodelled
-        program: nm-child-day-care-credit-unmodelled
+      - id: nm-child-day-care
+        program: nm-child-day-care-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &nm-care
+          sources: [p669-nm-day-care-law, p4-w-nm-rc, p4-w-nm-rc-form]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          requires-care-claim: true
+          modified-gross-income-maximum:
+            status: available
+            value: 30160
+            unit: USD/year
+            evidence:
+              sources: [p669-nm-day-care-law, p4-w-nm-rc]
+              vintage: "2025"
+              basis: derived
+              estimated: true
+              derivation: Carry the filed double-federal-minimum-wage ceiling pending the 2026 PIT-RC (https://github.com/yuorme/tax-visualizer/issues/693).
+          child-age-exclusive:
+            status: available
+            value: 15
+            unit: years
+            evidence: *nm-care
+          expense-rate:
+            status: available
+            value: 0.4
+            unit: fraction
+            evidence: *nm-care
+          daily-expense-cap:
+            status: available
+            value: 8
+            unit: USD
+            evidence: *nm-care
+          per-child-maximum:
+            status: available
+            value: 480
+            unit: USD/year
+            evidence: *nm-care
+          return-maximum:
+            status: available
+            value: 1200
+            unit: USD/year
+            evidence: *nm-care
+          refundable: true
+      - id: nm-special-needs-adoption-credit-unmodelled
+        program: nm-special-needs-adoption-credit-unmodelled
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -1557,64 +1610,6 @@ incomeTax:
           derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
             statutory change identified. This is an explicit continuity estimate, not published2026
             parameters.
-        params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: dependent-care
-          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
-            #425; do not compute this entry."
-          modified-gross-income-maximum:
-            status: available
-            value: 30160
-            unit: USD/year
-            evidence: *r1
-          child-age-exclusive:
-            status: available
-            value: 15
-            unit: years
-            evidence: *r1
-          expense-rate:
-            status: available
-            value: 0.4
-            unit: fraction
-            evidence: *r1
-          daily-expense-cap:
-            status: available
-            value: 8
-            unit: USD
-            evidence: *r1
-          per-child-maximum:
-            status: available
-            value: 480
-            unit: USD/year
-            evidence: *r1
-          return-maximum:
-            status: available
-            value: 1200
-            unit: USD/year
-            evidence: *r1
-          refundable: true
-          subtract-federal-credit-claimed: true
-          joint-filers-both-gainfully-employed: true
-          joint-filer-disabled-spouse-exception: true
-          employment-period: Part of the tax year for which the care credit is claimed.
-          rule: Joint filers must both be gainfully employed during the claimed care period unless one spouse
-            was disabled during that period. Resident employed taxpayer maintains>halfhousehold;
-            noTANF/reimbursement; qualifyingNMcareprovider
-            age18+notdependent. Perchildmin(.4×sum(days×min(actualdailycost,8)),480);
-            sumcapped1200,subtractfederalcarecreditactuallyclaimed,floor0. Notanindexed30160limit;
-            carrynonindexed2025amountpending2026instructions.
-      - id: nm-special-needs-adoption-credit-unmodelled
-        program: nm-special-needs-adoption-credit-unmodelled
-        stage: state-credit
-        effective:
-          from: 2026-01-01
-          through: 2026-12-31
-        filingStatuses:
-          - single
-          - head-of-household
-          - married-filing-jointly
-        evidence: *r1
         params:
           model-enabled: false
           model-status: not-yet-modelled
