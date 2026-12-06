@@ -85,6 +85,33 @@ The federal wage base is unchanged. [PIT-RC lines 4–12][rc] · [2026 confirmat
 - **S3.** The cached [Nebraska FAQ][faq] documents free qualifying enrollment and foster-parent eligibility.
   The [New Mexico listing][catalog] records the annual PIT-RC, PIT-CG and daily worksheet available on December 6.
 
+## Final review household checks
+
+- **R1.** At $25,000, a custodial parent can release the dependency claim and still file Form 2441 for
+  care before the child's thirteenth birthday. An empty dependent roster and one unnamed filed recipient
+  leave up to $480 − $86 = $394. After the birthday, 100 qualifying New Mexico days at $8 give
+  $800 × 40% − $86 = **$234**. A complete empty state statement gives $0. A roster child and a separately
+  unidentified recipient can each qualify. Two child caps less an $86 offset give an $874 upper bound.
+  With evidence of expenses but no recipient count, the $1,200 return cap bounds the award.
+  [Form 2441 custody exception][2441] · [PIT-RC lines 19–22][rc]
+- **R2.** An unrelated eight-year-old who never lived with the filer and meets none of the dependent-credit
+  tests qualifies for neither §152 dependency nor the custody exception. At $25,000 the state care award is $0.
+  Federal income tax of $893, state income tax of $59, FICA of $1,912.50 and the $9 New Mexico worker
+  assessment give **$2,873.50** yearly tax. [IRC §152][dependency] · [New Mexico §7-2-18.1(A)][nm-law]
+- **R3 and R6.** The filed income floor includes benefits already excluded from federal wages under §129.
+  With $25,000 wages, $30,000 AGI and $1,000 excluded benefits, line 12 is at least $31,000, above $30,160.
+  At $35,000 AGI, $2,000 excluded puts line 12 above the $36,000 comprehensive rebate limit, reducing $41 to $0.
+  Other household income can already be in AGI. If $5,000 accounts for the difference between wages and $30,000
+  AGI, $160 excluded gives exactly $30,160. [PIT-RC lines 4–14][rc] · [2026 confirmation][issue]
+  With two exemptions the projected 2026 comprehensive rebates at $25,000 and $30,161 are respectively
+  floor($90 × 324.800 / 274.310) = **$106** and floor($55 × 324.800 / 274.310) = **$65**.
+  On the county worksheet a $500 eligible bill gives $175 before the county weight at $24,000 filed AGI
+  and $0 at $24,001, even when wages are only $23,500. [§7-2-14 table][rebate] · [PIT-RC Table 3][rc]
+- **R4 and R7.** At $40,000, a $4,000 certificate names two children and one enrollment is unknown.
+  One enrollment gives $2,000 and −$5,721 yearly tax. Two give $4,000 and −$7,721. Omitted enrollment
+  leaves a material gap. Without claim facts, the $60,000 Nebraska family and the $18,000 New Mexico
+  family below retain their [#693][issue] gaps. [Form 7203 Part B][7203] · [PIT-RC worksheet][worksheet]
+
 ## Regression coverage
 
 The new [goldens][goldens] cover Nebraska reservations and filed expense bases and New Mexico caregiver
@@ -92,8 +119,11 @@ statements, including income boundaries, rounding, the child and return caps, an
 The [round 1 goldens][round1] and [production and standalone tests][tests] cover the reviewed households above.
 One existing 2026 coverage expectation changed for New Mexico in the [51-jurisdiction probe][probe]. At $18,000
 with a five-year-old and empty federal care entries, 150 qualifying $8 days could give $480 and zero days give $0.
-The missing state statement therefore prevents ranking. All existing golden inputs and dollar amounts are preserved.
-The New Mexico custody and exemption-table tests explicitly enter zero qualifying days to isolate their other credits.
+The missing state statement therefore prevents ranking. Existing golden JSON inputs and dollar amounts are preserved.
+Two Nebraska test expectations also changed. The $60,000 three-year-old case requires negative enrollment to
+establish the original $7,637 yearly tax. Omission leaves a $2,000 gap. At $80,000 two potentially enrolled
+children raise the maximum from $1,000 to $2,000. The New Mexico custody, exemption-table, rebate, newborn and
+conditional worksheet tests now specify state facts to isolate the same underlying amounts.
 
 The isolated mutation sweep tested the reservation, actual-year cap, possible and confirmed guardianship and
 enrollment, line 6, the line 8 income step and line 10 rounding. New Mexico mutations changed the state-only
@@ -102,6 +132,8 @@ standalone federal references and offset equality. Each produced a failing asser
 The round 1 sweep killed 19 mutations, including transferring the certificate, assuming shared payments
 are complete, suppressing the state statement for California payments, paying without a statement, substituting
 service age and requesting identity before applying a conclusive offset.
+The final sweep killed ten mutations covering unidentified recipients, the unrelated-child exclusion, PIT-RC
+income and rebate boundaries, and the Nebraska enrollment guard on a fully funded certificate.
 
 The omitted-months federal liability bound and the Kansas standalone match remain in the
 [federal follow-up][months] and [standalone follow-up][basis]. Those comments also describe the Nebraska
@@ -125,3 +157,6 @@ refundable cases now covered here.
 [issue]: https://github.com/yuorme/tax-visualizer/issues/693
 [months]: https://github.com/yuorme/tax-visualizer/issues/693#issuecomment-7456420650
 [basis]: https://github.com/yuorme/tax-visualizer/issues/693#issuecomment-7456878604
+[2441]: ../sources/p4-fed-irs-2441-draft-instructions.txt
+[dependency]: ../sources/p669-irc-152-support.txt
+[rebate]: ../sources/p4-w-nm-rebate-law.txt

@@ -1,8 +1,9 @@
 import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
-import type { Fields } from "../../../../federal/parameters.ts";
+import { section21Expenses } from "../../../../federal/care.ts";
+import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { federalCareLine } from "../../form-2441-match.ts";
-import { CoverageError, federalLines, number } from "../../shared.ts";
+import { CoverageError, federalLines, number, section24Dependent } from "../../shared.ts";
 import type { CreditComponentDefinition } from "../../types.ts";
 import { pitRcIncome } from "./common.ts";
 
@@ -50,6 +51,15 @@ function possiblePeriods(unit: FilingUnit, ageLimit: number, year: number): Care
 function eligibility(unit: FilingUnit, id: string, ageLimit: number) {
   const child = unit.dependents.find(d => d.id === id);
   if (unit.adults.some(a => a.id === id) || child?.providedOverHalfOwnSupport) return false;
+  // An unrelated nondependent who never lived here meets neither §152 nor the custodial-parent exception.
+  if (
+    child?.relationship === "other" &&
+    !child.monthsInHome &&
+    child.age > 0 &&
+    !section24Dependent(child) &&
+    !child.eitcQualifyingChild
+  )
+    return false;
   const yearEnd = child?.age ?? unit.nmPitRc?.custodialYearEndAges?.[id];
   if (yearEnd !== undefined) return yearEnd < ageLimit;
   const ageAtCare = unit.dependentCare?.persons.find(p => p.personId === id)?.ageAtCare;
@@ -109,9 +119,38 @@ export const newMexicoDayCare: CreditComponentDefinition = {
     )
       return { amount: 0 };
     const { lower, upper } = worksheetBounds(unit, number(params, "child-age-exclusive", "years"), input.data.year);
-    const gross = dayCareRebate(upper, 0, params);
-    if (!gross) return { amount: 0 };
     const filed = federalLines(input).additionalLines;
+    const claim = unit.nmPitRc;
+    let gross = dayCareRebate(upper, 0, params);
+    if (!claim?.qualifyingCare && !claim?.allPaymentsInCareClaim) {
+      // Only named care entries can tie Form 2441 recipients to the roster. A released child can be additional.
+      const people = unit.dependentCare?.persons;
+      const count = filed.careQualifyingPersons ?? unit.paScheduleDC?.qualifyingExpenses.length;
+      const hasExpenses =
+        filed.careNetExpenses > 0 ||
+        filed.careExpenseBasis > 0 ||
+        filed.careTentativeCredit > 0 ||
+        filed.dependentCareCredit > 0;
+      if (count || (count === undefined && hasExpenses)) {
+        // Shared entries may include state-only care. Only federal recipients account for a filed count.
+        let identified = 0;
+        if (people?.length && environment.federalData) {
+          const rule = program(
+            environment.federalData,
+            "incomeTax",
+            "us-federal-child-dependent-care-credit-v1",
+            unit.filingStatus,
+          );
+          identified = section21Expenses(unit, rule.params).length;
+        }
+        const unnamed = count === undefined ? (identified ? 0 : Infinity) : Math.max(0, count - identified);
+        gross = Math.min(
+          number(params, "return-maximum", "USD/year"),
+          gross + unnamed * number(params, "per-child-maximum", "USD/year"),
+        );
+      }
+    }
+    if (!gross) return { amount: 0 };
     const allowed =
       filed.dependentCareCredit ??
       (filed.careExpenseBasis === 0 || filed.careNetExpenses === 0
@@ -119,7 +158,6 @@ export const newMexicoDayCare: CreditComponentDefinition = {
         : federalCareLine(environment, "dependentCareCredit"));
     const maximum = Math.max(0, gross - allowed);
     if (!maximum) return { amount: 0 };
-    const claim = unit.nmPitRc;
     if (claim?.qualifyingCare && dayCareRebate(lower, allowed, params) !== maximum)
       throw new CoverageError(
         "nmPitRc.qualifyingCare",

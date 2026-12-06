@@ -34,15 +34,14 @@ export function pitRcIncome(
   const unit = input.filingUnit;
   const wages = Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
   const pensions = Math.round(decimalSum(...unit.adults.map(a => a.annualQualifyingPension ?? 0)));
-  const benefits =
-    (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ??
-    (input.federal && federalLines({ federal: input.federal }).additionalLines.careExcludedBenefits) ??
-    0;
-  const total = wages + pensions + benefits + (unit.nmPitRc?.additionalHouseholdIncome ?? 0);
-  // PIT-RC line 12 cannot fall below the filed PIT-1 line 9.
-  return input.federal
-    ? Math.max(total, Math.round(federalLines({ federal: input.federal }).adjustedGrossIncome))
-    : total;
+  const filed = input.federal && federalLines({ federal: input.federal });
+  const benefits = Math.max(
+    (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0,
+    filed?.additionalLines.careExcludedBenefits ?? 0,
+  );
+  // The remaining household income may overlap filed AGI. Section 129 benefits are outside both wage and AGI bases.
+  const household = wages + pensions + (unit.nmPitRc?.additionalHouseholdIncome ?? 0);
+  return Math.max(household, Math.round(filed?.adjustedGrossIncome ?? 0)) + benefits;
 }
 /** Sum accepted payroll amounts in cents before rounding any household income line to dollars. */
 export function wageCents(w: CreditInput["workers"][number]): number {
