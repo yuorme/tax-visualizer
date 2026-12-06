@@ -1,0 +1,372 @@
+Title: Real Property Tax Reliefs, Credits, and Deductions
+URL: https://otr.cfo.dc.gov/page/real-property-tax-reliefs-credits-and-deductions
+Fetched: 2026-12-06
+SHA-256 of the original: 04289e38335b25af485aed0b0b36ce4e1c8e75d20a03d21c07250471db4a8db2
+HTML region: OTR page article (node-page-409842).
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+District of Columbia property owners may be eligible for property tax relief. The District offers several programs to assist property owners and first-time homebuyers. Select from the following programs to check eligibility and filing requirements. For more information about these tax relief and credit programs, contact our OTR Customer Service Center at (202) 727-4TAX (727-4829).
+
+### Assessment Cap Credit
+
+The housing market in the District of Columbia has caused a surge in the assessed value of residential real property. In an effort to limit the increase of real property taxes for homeowners, eligible homeowners will be provided an Assessment Cap Credit.
+
+The Assessment Cap currently provides that a property may not be taxed on more than a 10 percent increase in the property’s assessed value each year. This credit does not reduce the assessed value of your property on the tax roll or the assessment notice, but it will appear as an automatic credit against your real property tax bill.
+
+New property owners may receive the seller's cap credit only in the half the property was purchased, provided the credit was in effect in the tax half the property was purchased in. Once OTR receives a Homestead Deduction application from the new owner, the cap credit will generally become available within 1 year of the new owner applying for the Homestead Deduction. The property must be receiving the Homestead Deduction for this credit to be automatically applied.
+
+For more information, property owners may call the OTR Customer Service Center at (202) 727-4TAX (727-4829).
+
+### Senior Assessment Cap Credit
+
+The senior assessment cap credit generally provides that a real property may not be taxed more than a 2 percent increase in the property's taxable assessed value of your property on the tax roll or the assessment notice, but it will appear as an automatic credit on your real property tax bill. The property must be receiving the homestead deduction and Senior or Disabled Owner Real Property Tax Relief for this credit to be automatically applied.
+
+For more information, property owners may call the OTR Customer Service Center at (202) 727-4TAX (727-4829).
+
+### Homestead Deduction
+
+This deduction reduces your real property's assessed value by $95,100.00 for tax year 2027 prior to computing the yearly tax liability. This saves you $808.35 on your annual real property tax bill.
+
+The Homestead Deduction is limited to residential property. To qualify and maintain the deduction:
+
+- An application must be on file with the Office of Tax and Revenue; (If the property owner lives in a cooperative housing association, the cooperative management or representative will supply and collect the application.)
+- The property must be occupied by the owner/applicant and contain no more than five dwelling units (including the unit occupied by the owner); and
+- The property must be the principal residence (domicile) of the owner/applicant.
+
+If a properly completed and approved application is filed from October 1 to March 31, the property will receive the Homestead Deduction for the entire tax year (and for all tax years in the future, provided that the property continues to qualify). If a properly completed and approved application is filed from April 1 to September 30, the property will receive one-half of the benefit reflected on the second-half tax bill (and full deductions for all tax years in the future, provided that the property continues to qualify).
+
+If you qualify for the deduction, please apply online at MyTax.DC.gov: (No "Log In" is required.)
+
+- Under the "Real Property" section, click on "View More Options";
+- Under the "Real Property Quick Links" section, click on "Submit an Application for Homestead Deduction (Including Senior Citizen/Disabled Tax Relief): ASD-100;
+- Under the "Real Property Search," locate the property by Square Suffix and Lot number or address and click on the search result hyperlink;
+- Follow the step-by-step application process and submit; and,
+- You will receive a submission confirmation number and an email with an image of your submitted application.
+
+Homestead Deduction Appeal:
+
+If your Homestead Deduction application is denied by OTR, you may appeal the decision online within 45 days by visiting MyTax.DC.gov: (No "Log In" is required.)
+
+- Under the "Real Property" section, click on "Search Real Property by Address or SSL";
+- Under the "Real Property Search," locate the property by Square Suffix and Lot number or address, and click on the search result hyperlink;
+- Under the upper section of the webpage in the light blue bar, click on "Applications and Actions"
+- Under the "Appeal Applications" section, click on "Submit a Benefit Appeal Application"
+- Follow the step-by-step appeal process and submit; and,
+- You will receive a submission confirmation number.
+
+Homestead Deduction Cancellation:
+
+If the property loses eligibility for the Homestead Deduction, the owner/authorized representative must submit an online request for cancellation within 30 days of the change in eligibility via MyTax.DC.gov . If a cancellation request is not timely submitted and OTR later determines that the property is ineligible for the Homestead Deduction, additional taxes will be assessed along with applicable interest and penalties. Please note, OTR conducts random eligibility audits.
+
+To submit a Homestead Deduction cancellation request, please visit MyTax.DC.gov: (No "Log In" is required.)
+
+- Under the "Real Property" section, click on "Search Real Property by Address or SSL";
+- Under the "Real Property Search," locate the property by Square Suffix and Lot number or address and click on the search result hyperlink;
+- Under the upper section of the webpage in the light blue bar, click on "Applications and Actions"
+- Under the "Homestead Applications" section, click on "Submit a Cancellation of Homestead/Disabled Veterans Homestead or Senior/Disabled Tax Relief: ASD-105"
+- Follow the step-by-step cancellation process and submit; and,
+- You will receive a submission confirmation number.
+
+If you require assistance, please call the OTR Customer Service Center at (202) 727-4TAX (727-4829).
+
+### Disabled Veterans' Homestead Deduction
+
+Effective October 1, 2022, residential real property owned by a veteran who has been classified by the United States Department of Veterans Affairs as having a total and permanent disability as a result of a service-incurred or service-aggravated condition or is paid at the 100% disability rating level as a result of unemployability, is eligible for a reduction in assessed value of $445,000, provided that:
+
+- The property must be occupied by the disabled veteran and contain no more than five dwelling units (including the unit occupied by the owner);
+- The property must be the principal residence of the disabled veteran;
+- The disabled veteran must have at least 50% ownership of the property as shown by the deed;
+- The disabled veteran must be domiciled in the District; and
+- The total household federal adjusted gross income for 2025 must be less than $169,050.00 for tax year 2027. This includes all persons residing in the household, excluding tenants paying fair market rent under a written lease.
+
+If a properly completed and approved application is filed from October 1 to March 31, the property will receive the Veterans' Homestead Deduction for the entire tax year (and for all tax years in the future, provided that the property continues to qualify). If a properly completed and approved application is filed from April 1 to September 30, the property will receive one-half of the benefit reflected on the second-half tax bill (and full deductions for all tax years in the future, provided that the property continues to qualify).
+
+Properties receiving the Disabled Veterans' Homestead Deduction are not eligible for the Homestead Deduction, Senior Citizen/Disabled Tax Relief, or the Assessment Cap Credit. Cooperative properties are not eligible for the Disabled Veterans' Homestead Deduction.
+
+To apply online, visit communityaffairs.dc.gov/page/disabled-veterans-homestead-exemption-application. For additional questions, you may contact the Mayor's Office of Veterans Affairs located at 441 4th Street, NW, Suite #770 N, Washington, DC 20001. Or, email [email protected], or call (202) 724-5454.
+
+Disabled Veterans' Homestead Deduction Cancellation:
+
+If the property loses eligibility for the Disabled Veterans' Homestead Deduction, the owner/authorized representative must submit an online request for cancellation within 30 days of the change in eligibility via MyTax.DC.gov . If a cancellation request is not timely submitted and OTR later determines that the property is ineligible for the Disabled Veterans' Homestead Deduction, additional taxes will be assessed along with applicable interest and penalties. Please note, OTR conducts random eligibility audits.
+
+To submit a Disabled Veterans' Homestead Deduction cancellation request, please visit MyTax.DC.gov: (No "Log In" is required.)
+
+- Under the "Real Property" section, click on "Search Real Property by Address or SSL";
+- Under the "Real Property Search," locate the property by Square Suffix and Lot number or address and click on the search result hyperlink;
+- Under the upper section of the webpage in the light blue bar, click on "Applications and Actions"
+- Under the "Homestead Applications" section, click on "Submit a Cancellation of Homestead/Disabled Veterans Homestead or Senior/Disabled Tax Relief: ASD-105"
+- Follow the step-by-step cancellation process and submit; and,
+- You will receive a submission confirmation number.
+
+If you require assistance with the cancellation process, please call the OTR Customer Service Center at (202) 727-4TAX (727-4829).
+
+### Disabled Veterans' Spouse Homestead Deduction
+
+Effective October 1, 2025, residential real property owned by a disabled veteran's eligible surviving spouse may qualify for a $445,000 reduction in assessed value.
+
+For additional information, you may contact the Mayor's Office of Veterans Affairs located at 441 4th Street, NW, Suite #770N, Washington, DC 20001. Or email [email protected] or call (202) 724-5454.
+
+### Senior Citizen or Disabled Property Owner Tax Relief
+
+When a property owner turns 65 years of age or older, or when an individual is disabled, the individual may file an application immediately for senior citizen or disabled Property Owner tax relief. This tax relief reduces a qualified property owner's property tax by 50 percent. If the property owner lives in a cooperative housing association, the cooperative management or appointed representative will supply and collect the applications; please contact them directly. The following guidelines apply:
+
+- The disabled or senior citizen must own 50 percent or more of the property or cooperative unit on the deed, as applicable;
+- The total household federal adjusted gross income for 2025 must be less than $169,050.00 for tax year 2027. This includes all persons residing in the household, excluding tenants paying fair market rent under a written lease; and
+- The same requirements for application, occupancy, ownership, principal residence (domicile), number of dwelling units, cooperative housing associations and revocable trusts apply as in the Homestead Deduction.
+
+If you qualify for the tax relief, please apply online at MyTax.DC.gov: (No "Log In" is required.)
+
+- Under the "Real Property" section, click on "View More Options";
+- Under the "Real Property Quick Links" section, click on "Submit an Application for Homestead Deduction ("Including Senior Citizen/Disabled Tax Relief): ASD-100;
+- Under the "Real Property Search," locate the property by Square Suffix and Lot number or address and click on the search result hyperlink;
+- Follow the step-by-step application process and submit; and,
+- You will receive a submission confirmation number and an email with an image of your submitted application.
+
+Senior Citizen or Disabled Property Owner Tax Relief Appeal:
+
+If your Senior Citizen or Disabled Property Owner Tax Relief application is denied by OTR, you may appeal the decision online within 45 days by visiting MyTax.DC.gov: (No "Log In" is required.)
+
+- Under the "Real Property" section, click on "Search Real Property by Address or SSL";
+- Under the "Real Property Search," locate the property by Square Suffix and Lot number or address and click on the search result hyperlink;
+- Under the upper section of the webpage in the light blue bar, click on "Applications and Actions"
+- Under the "Appeal Applications" section, click on "Submit a Benefit Appeal Application"
+- Follow the step-by-step appeal process and submit; and,
+- You will receive a submission confirmation number.
+
+Senior Citizen or Disabled Property Owner Tax Relief Cancellation:
+
+If the property loses eligibility for the Senior Citizen or Disabled Property Owner tax relief, the owner/authorized representative must submit an online request for cancellation within 30 days of the change in eligibility via MyTax.DC.gov . If a cancellation request is not timely submitted and OTR later determines that the property is ineligible for the Senior Citizen or Disabled Property Owner tax relief, additional taxes will be assessed along with applicable interest and penalties. Please note, OTR conducts random eligibility audits. In some instances, the property owner must file with OTR the Statement of Income located online at Real Property Tax Forms.
+
+To submit a Senior Citizen or Disabled Property Owner tax relief cancellation request, please visit MyTax.DC.gov: (No "Log In" is required.)
+
+- Under the "Real Property" section, click on "Search Real Property by Address or SSL";
+- Under the "Real Property Search," locate the property by Square Suffix and Lot number or address, and click on the search result hyperlink;
+- Under the upper section of the webpage in the light blue bar, click on "Applications and Actions"
+- Under the "Homestead Applications" section, click on "Submit a Cancellation of Homestead/Disabled Veterans Homestead or Senior/Disabled Tax Relief: ASD-105"
+- Follow the step-by-step cancellation process and submit; and,
+- You will receive a submission confirmation number.
+
+If you require assistance, please call the OTR Customer Service Center at (202) 727-4TAX (727-4829).
+
+### Low-Income Senior Citizen Property Tax Deferral
+
+If your total household Adjusted Gross Income (AGI) is less than $50,000, you may qualify for the low-income senior citizen property tax deferral. This program allows a senior to defer the entire annual tax bill.
+To be eligible for the property tax deferral program, you must file an online application at Mytax.DC.gov and meet the following basic conditions:
+
+- You must have owned your home for at least 1 year before the application date;
+- You must have occupied the home for the 12-month period immediately before the application date; and,
+- You must currently occupy the property as your principal residence;
+
+There are two options available for the Low-Income Senior Tax Deferral program:
+
+1. The 6% Interest, Senior Tax Deferral
+
+- The senior must be domiciled in the District;
+- Must own at least 50% of a house or condo in the District;
+- Must be the senior's principal place of residence;
+- The senior must be 65 years of age or older;
+- The household Federal Adjusted Gross Income must be less than $50,000 (aggregate income of all persons residing in a household, excluding tenants with valid leases); and
+- The senior must apply online at Mytax.DC.gov.
+
+2. The 0% Interest, Senior Tax Deferral
+
+- The senior must qualify for the 6% deferral above;
+- The senior must be 75 years of age or older;
+- For the last 25 years, the senior must have been domiciled and owned a principal place of residence in the District;
+- House interest and dividend income must be less than $12,500; and
+- The senior must apply online at Mytax.DC.gov.
+
+The total of all taxes deferred, plus annual interest of 6% accrued on the deferrals (if applicable), must not exceed 25% of the property's assessment for the real property tax year in which the deferrals are provided.
+
+You must file an application by March 31 to begin deferral with the first-half tax or by September 15 to begin deferral with the second-half tax. You may also defer prior delinquent periods as well; please be certain to indicate on the application if this is your intent.
+
+To submit a Low-Income Senior Tax Deferral application, please visit MyTax.DC.gov (No "Log In" is required)
+
+- Under the "Real Property" section, click on "Search Real Property by Address or SSL";
+- Under the "Real Property Search," locate the property by Square Suffix and Lot number or address and click on the search result hyperlink;
+- Under the upper section of the webpage in the light blue bar, click on "Applications and Actions"
+- Under the "Tax Relief Applications" section, click on "Request the Tax Deferral For Low Income Housing: ASD-110";
+- Follow the step-by-step application process and submit; and,
+- You will receive a submission confirmation number.
+
+If the property owner loses eligibility for the Low Income Senior Citizen Tax Deferral program, within 30 days of the change in eligibility, the owner or authorized representative must submit a request for cancellation online via Mytax.dc.gov. If a cancellation request is not timely submitted and OTR later determines that the property is ineligible for the Low Income Senior Citizen Tax Deferral program, OTR may levy applicable interest and penalties, and the deferred balance will be due immediately.
+
+Low-Income Senior Tax Deferral Program Cancellation:
+
+To submit a cancellation of the Low-Income Senior Tax Deferral program, please visit MyTax.DC.gov: (No "Log In" is required.)
+
+- Under the "Real Property" section, click on "Search Real Property by Address or SSL";
+- Under the "Real Property Search," locate the property by Square Suffix and Lot number or address, and click on the search result hyperlink;
+- Under the upper section of the webpage in the light blue bar, click on "Applications and Actions"
+- Under the "Tax Relief Applications" section, click on "Submit the Cancellation of Lower-Income Benefit Programs Application";
+- Follow the step-by-step application process and submit; and,
+- You will receive a submission confirmation number.
+
+Please note, OTR conducts random tax deferral eligibility audits. In some instances, the property owner is requested by OTR to file online at MyTax.DC.gov a reconfirmation. (No "Log In" is required.)
+
+- Under the "Real Property" section, click on "Search Real Property by Address or SSL";
+- Under the "Real Property Search," locate the property by Square Suffix and Lot number or address, and click on the search result hyperlink;
+- Under the upper section of the webpage in the light blue bar, click on "Applications and Actions"
+- Under the "Tax Relief Applications" section, click on "Reconfirmation of Lower Income Benefits Program";
+- Follow the step-by-step application process and submit; and,
+- You will receive a submission confirmation number.
+
+For further information about this program, please call the OTR Customer Service Center at (202) 727-4TAX (727-4829).
+
+### Trash Credit
+
+A trash credit deduction may be issued for owners of condominiums, cooperative dwelling units, or certain homeowners who pay for garbage collection instead of receiving city garbage service. The trash credit is $136.00 for 2026. In order to qualify, the following circumstances must be met:
+
+- The property must be either: 1) a single dwelling unit owned as a condominium; 2) a single dwelling unit that is owned by a member of a homeowner association; or 3) a cooperative dwelling unit.
+- The dwelling unit must be located in a condominium building or a cooperative housing association building with more than four dwelling units.
+- The housing association, condominium, and cooperative housing association must not receive trash collection services from the District of Columbia.
+- The property must be occupied by the owner and used for non-transient residential purposes.
+
+### First-Time Homebuyer Individual Income Tax Credit
+
+For homes purchased on or before December 31, 2011
+
+This federal tax credit is available to first-time homebuyers in the District of Columbia. The credit is the smaller of:
+
+- $5,000, if single, married filing jointly, head-of-household, or qualifying widow(er) ($2,500, if married filing separately) or
+- The purchase price of the home.
+
+In general, you may claim the credit if:
+
+- You purchased a main house during the tax year in the District of Columbia, and
+- You (and your spouse, if married) did not own any other main home in the District of Columbia during the 1-year period ending on the date of purchase.
+
+Income restrictions (see below) and other qualifications may apply. You must file the federal Form 1040 to claim this credit. For more information, contact the Internal Revenue Service at (800) 829-1040 or visit the local IRS Taxpayer Assistance Center located at 500 North Capitol Street, NW, Washington, DC.
+
+Low Income Homeownership Limit Table (PDF)
+
+### Historic Properties Program
+
+For information on special District programs for historic real properties, please contact:
+
+DC Office of Planning
+Historic Preservation Division
+801 North Capitol Street, NE, Suite 3000
+Washington, DC 20002
+Phone: (202) 442-8800
+Fax: (202) 535-2497
+
+### Individual Income Property Tax Credit (Schedule H)
+
+The Individual Income Tax Credit reduces the DC individual income tax liability of eligible homeowners and renters by up to $1,425.
+
+To be eligible to file, the total 2025 federal adjusted gross income (AGI) of your “tax filing unit" must be $66,000 or less if you are under age 70. Your AGI must be $90,000 or less if you are age 70 or older.
+
+To apply, file a Schedule H (Property Tax Credit Form) with your Form D-40 (Individual Income Tax Return). Forms and instructions are available on our Individual Income Tax Forms page. Taxpayers can also file a standalone Schedule H form on MyTax.DC.gov.
+
+For more information, please call or visit the OTR Customer Service Center at (202) 727-4TAX (727-4829), Monday – Friday 8:15 am to 5:30 pm, for more information.
+
+### Limited-Equity Cooperative Tax Fairness
+
+Limited-Equity Cooperative Tax Fairness is a new program for tax year 2006 that was passed by the DC Council to recognize the nature of limited-equity co-ops (LEC) and their valuation.
+The assessed value of residential real property owned by LECs is the lesser of the following three approaches to value:
+
+- The aggregate estimated market value of proprietary lease, stock, or other interests in the co-op association as of January 1 preceding the date of assessment, or
+- If information is insufficient, the estimated market value of the property is assessed as if it were a condominium determined under the comparable sales approach multiplied by 70 percent, or
+- The annual amount residents pay in carrying charges (excluding subsidies), divided by an appropriate capitalization rate as determined by OTR. If property ceases to be an LEC, then it will be assessed under either (1) or (2) above.
+
+“Carrying charge subsidies” are any payments originating, directly or indirectly, with a federal or local government housing agency and used to supplement the monthly housing payments of a co-op member.
+Visit Real Property Tax Forms or call the OTR Customer Service Center at (202) 727-4TAX (727-4829) for more information.
+
+### Lower Income Home Ownership Tax Abatement
+
+Eligible homeowners, including non-profit organizations and shared equity investors, may receive up to five-year tax abatement and be exempt from paying recordation and transfer taxes. The five-year period for the Lower Income Home Ownership Tax Abatement begins on October 1, after your deed has been recorded and you have previously applied for the abatement. For program information and qualifying requirements, please contact the Recorder of Deeds at (202) 727-5374 or visit the Recorder of Deeds page.
+
+- The household must meet the following requirements ANNUALLY to maintain eligibility for the exemption:
+The income of the entire household must not exceed the program income limits. It is your responsibility to review current income limits by visiting the Forms Center of Recorder of Deeds website. The Qualifying Income Tables information can be found under the ROD Tax Forms (ROD 9).
+- The household shall occupy the unit.
+- Be the owner in fee simple.
+
+Notwithstanding the above, certain other households may qualify as a lower income household if:
+
+- The household occupies residential property in an approved economic development zone.
+- The property is the principal place of residence of its owner.
+- The property is owned in fee simple (or the equivalent with respect to occupancy rights in a cooperative) by a first-time homebuyer.
+- The entire household income does not exceed the program income limits. It is your responsibility to review the current income limits by visiting the Forms Center of the Recorder of Deeds website as provided above.
+
+If you qualify, submit a Lower Income/Shared Equity Home Ownership Exemption Application and Claim for Exemption from Real Property Recordation and Transfer Tax when you record your deed. These forms can be found at the OTR Recorder of Deeds. For more information, call the Recorder of Deeds at (202) 727-5374.
+
+All program participants in the program are subject to eligibility audits. The audit consists of two determining factors:
+
+- Domicile: To remain in the Lower Income Home Ownership Tax Abatement program, you must be domiciled in the District of Columbia, and the property receiving the tax abatement must be your principal place of residence. Therefore, you must ensure that all relevant indicators, including but not limited to driver's license, tax filing address, voter's registration, and other pertinent documentation align with the subject property.
+- Household Income: The adjusted gross income of all persons residing in the household, as determined by each person's federal income tax year ending immediately before the beginning of the real property tax year during which the deduction shall be applicable must fall into the applicable year threshold.
+
+Lower Income Home Ownership Tax Abatement Cancellation:
+
+If the household ceases to qualify for the Lower Income Home Ownership Tax Exemption, it is the responsibility of the owner to file an online cancellation with OTR within 30 days of the change in eligibility. If the owner fails to notify OTR of ineligibility, the owner may have to pay a 10% tax penalty and 1.5% interest on such tax for each month that the property wrongfully received the exemption. If a household becomes ineligible due to income limitations, the exemption will be removed on the first day of the tax year following income ineligibility. For all other circumstances where a household becomes ineligible, the exemption shall be removed the first day of the following month when the ineligibility took place, which may be retroactive.
+
+To submit a cancellation of the Lower Income Home Ownership Tax Abatement program, please visit MyTax.DC.gov: (No "Log In" is required.)
+
+- Under the "Real Property" section, click on "Search Real Property by Address or SSL";
+- Under the "Real Property Search," locate the property by Square Suffix and Lot number or address, and click on the search result hyperlink;
+- Under the upper section of the webpage in the light blue bar, click on "Applications and Actions"
+- Under the "Tax Relief Applications" section, click on "Submit the Cancellation of Lower-Income Benefit Programs Application";
+- Follow the step-by-step application process and submit; and,
+- You will receive a submission confirmation number.
+
+For more information, call the Recorder of Deeds at (202) 727-5374.
+
+### Lower Income, Long-Term Homeowners Tax Credit
+
+The Lower Income, Long-Term Homeowners Credit was passed by the DC Council to ease the effect of rising assessments and taxes on low-income residents who have lived in their homes seven consecutive years or more.
+The current requirements for receiving the credit are:
+
+- You must have owned and occupied the property as your principal residence for at least the last seven (7) consecutive years;
+- The property must be receiving the Homestead Deduction;
+- The total household income of all household members of your residence must not exceed the Household Income Limit Table listed in Section D on the Schedule L; and
+- Your application must be filed by December 31 of each year.
+
+Interested homeowners should call (202) 727-4TAX (727-4829) for more information. Schedule L Lower Income Long-Term Homeowner Credit [PDF]
+
+### Real Property Tax Exemption
+
+Non-Profit Organizations that own real property in the District may apply for an exemption from District real property taxation.
+
+The property for which an exemption is sought must qualify under D.C. Official Code § 47-1002. The applicant must specify the subsection of § 47-1002, detailing the categories of exempt property, pursuant to which the exemption is sought. Current and proposed use of the property must be indicated, and a physical inspection of the property by this office will be conducted. If any part of the property is leased, the tenant must supply the same types of documents that the owner must furnish with this application. Applications for exemption for property owned by foreign governments and used for diplomatic purposes must be made through the U.S. Department of State, Office of Foreign Missions.
+
+The exemption, if approved, will generally commence the first full month following the date the application is filed, provided the requirements for exemption are met.
+
+Follow these instructions to file a real property tax exemption application:
+
+FP-300 (Log-In Not Required for non-possessory Interest Accounts)
+
+1. From the MyTax.DC.gov homepage, go to the “Real Property” section (first row, third column), click on “Search Real Property by Address or SSL,” enter the property information, and click "Search."
+
+2. Then, click on the property SSL link (in blue, lower left), and go to the “Applications and Actions” tab.
+
+3. From there, go to “Exemption Applications” (third row, middle) and click “Submit the Exemption from DC Real Property Tax: FP-300.”
+
+Real Property Tax Exemption
+
+### Resale Restricted Properties
+
+A new category of property called "resale restricted properties" (RRP) has been established to allow for the assessment of properties in which either the US government, DC government, or a tax-exempt organization imposes limitations, encumbrances or restrictions, for a period of not less than five years, upon the sale or transfer of property that is intended for a low or moderate income purchaser.
+
+The assessed value of such property shall be computed by:
+
+- First determining the year in which the current property owner received the property.
+- The base assessed value for that year is the amount paid by the current property owner for the property, excluding amounts received from government agencies or housing organizations that are not likely to be repaid.
+- For subsequent years in which restrictions remain in effect, the assessed value will be the base amount, using the Bureau of Labor Statistics for the Washington-Baltimore metro area, adjusted for inflation.
+- If the RRP was acquired without significant consideration, the base assessed value for the first year will be the fair market value of the property, taking into account all restrictions, and then in later years under the method described above.
+
+In order to qualify for this preferential tax treatment, the property owner needs to supply to the Office of Tax and Revenue the following information:
+
+- The name and address of the owner.
+- The premise address and square, suffix, lot of the property.
+- The purchase price of the property.
+
+Interested owners of “resale restricted properties” should call OTR's Customer Service Center at (202) 727-4TAX (727-4829) for more information.
+
+Resale of Restricted Properties [PDF]
+
+### Small Retailer Property Tax Relief Credit (SR Credit)
+
+Small retailers in the District of Columbia that operate a qualified business and pay real property taxes on a qualified retail location may be eligible for a refundable credit on their business franchise tax return. View FAQs.
+
+View the attachment below to download the SR Credit flyer.

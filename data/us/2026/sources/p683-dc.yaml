@@ -1,0 +1,21 @@
+p683-dc-standard:
+  label: DC Code § 47–1801.04(44), standard deduction
+  publisher: DC Council
+  url: https://code.dccouncil.gov/us/dc/council/code/sections/47-1801.04
+  vintage: "2026"
+  retrievedOn: "2026-12-06"
+  publicationStatus: final
+p683-dc-deductions:
+  label: DC Code § 47–1803.04, individual deductions
+  publisher: DC Council
+  url: https://code.dccouncil.gov/us/dc/council/code/sections/47-1803.04
+  vintage: "2026"
+  retrievedOn: "2026-12-06"
+  publicationStatus: final
+p683-dc-schedule-h-faq:
+  label: Schedule H FAQ, moves and eligible claimants
+  publisher: DC Office of Tax and Revenue
+  url: https://dc.gov/sites/default/files/dc/sites/otr/publication/attachments/TY2014ScheduleHFAQ.pdf
+  vintage: "2014"
+  retrievedOn: "2026-12-06"
+  publicationStatus: final

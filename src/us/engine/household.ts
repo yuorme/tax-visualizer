@@ -136,28 +136,38 @@ function calculateBar(
     ? []
     : local.flatMap(line => (line.status === "missing" ? [{ path: line.id, reason: line.reason }] : []));
   // Preserve independent property and payroll lines when a destination cannot price the full return.
-  const seniorCoverage = covered(() => {
+  const householdCoverage = covered(() => {
+    const bill = inputs.annualOwnerTax;
+    if (bill.status === "missing" && bill.path) throw new CoverageError(bill.path, bill.reason);
     if (!filingUnit.adults.some(outsideWorkingAgeCoverage) || jurisdiction === "US-ND") return;
-    if (jurisdiction !== "US-IN") {
-      const issue = jurisdiction === "US-DC" ? 683 : 696;
+    if (jurisdiction === "US-DC") {
+      if (inputs.annualOwnerTax.status === "missing")
+        throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
+      if (filingUnit.adults.some(a => a.annualQualifyingPension))
+        throw new CoverageError(
+          "annualQualifyingPension",
+          "DC pension and survivor exclusions need the pension type (#702)",
+        );
+      return;
+    }
+    if (jurisdiction !== "US-IN")
       throw new CoverageError(
         "filingUnit.adults.age",
-        `Senior or blind household return is unverified for ${jurisdiction} (#${issue})`,
+        `Senior or blind household return is unverified for ${jurisdiction} (#696)`,
       );
-    }
     if (inputs.annualOwnerTax.status === "missing")
       throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
     if (filingUnit.adults.some(a => a.annualQualifyingPension))
       throw new CoverageError("annualQualifyingPension", "Indiana pension adjustments require the pension type (#696)");
   });
-  if (seniorCoverage.status === "incomplete") incomeGaps.unshift(...seniorCoverage.gaps);
+  if (householdCoverage.status === "incomplete") incomeGaps.unshift(...householdCoverage.gaps);
   const workers = quantities.workers;
   const stateEvidence = programEvidence([...Object.values(data.incomeTax), data.housingCredits]);
   let incomeTax: Covered<ScoredElection>;
   if (workers.status === "incomplete") {
     incomeTax =
-      seniorCoverage.status === "incomplete"
-        ? { status: "incomplete", gaps: [...seniorCoverage.gaps, ...workers.gaps] }
+      householdCoverage.status === "incomplete"
+        ? { status: "incomplete", gaps: [...householdCoverage.gaps, ...workers.gaps] }
         : workers;
     lines.push({
       kind: "tax",
