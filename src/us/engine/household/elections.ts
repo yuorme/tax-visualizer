@@ -22,6 +22,7 @@ import {
   type StateBaseOptions,
   stateBaseCandidates,
 } from "../state/base/index.ts";
+import { indianaIncomeTaxPayment } from "../state/base/regions/mw/indiana.ts";
 import { coloradoDeductibleLocalTax as apportionLocalIncomeTax } from "../state/base/regions/w/taxable.ts";
 import { createStateCreditCalculator, propertyTaxForDeductions } from "../state/credits/index.ts";
 import { marylandLocalTaxes } from "../state/credits/regions/sa/maryland-local.ts";
@@ -345,6 +346,7 @@ function priceRoute(
     return sum + (candidate.filing === "independent-returns" ? Math.max(0, incomeTax) : incomeTax);
   }, 0);
   const incomeTaxPaid =
+    indianaIncomeTaxPayment(inputs.jurisdictionInputs, inputs.workers, statePayment) ??
     inputs.iowaLocal?.(preliminary.value).payment ??
     decimalSum(Math.max(0, statePayment), localTotal(preliminary.value, inputs.deductibleLocalTax));
   const payment = estimatedPayment(inputs, first, incomeTaxPaid);

@@ -45,37 +45,6 @@ export const personalExemptions: StateBaseFormula = context => {
   return [base(context, standard, exemptions)];
 };
 
-export const indiana: StateBaseFormula = context => {
-  const { input, program } = context;
-  const p = program.params;
-  requireElection(input.elections.state, ["no-deduction"]);
-  let exemptions = dependentExemptions(
-    input,
-    number(p, "dependent-exemption", "USD/year"),
-    number(p, "personal-exemption", "USD/year"),
-  );
-  for (const d of eligibleDependents(input)) {
-    // Twelve represents a complete calendar year in the contract's month unit.
-    const child =
-      ["child", "stepchild"].includes(d.relationship) || (d.relationship === "foster-child" && d.monthsInHome === 12);
-    const young = d.age < number(p, "student-status-required-from-age", "years");
-    const student = d.fullTimeStudent && d.age <= number(p, "student-status-required-through-age", "years");
-    if (child && (young || student)) {
-      exemptions +=
-        d.age === number(p, "newborn-age", "years")
-          ? number(p, "first-year-child-total-exemption", "USD/year")
-          : number(p, "qualifying-child-additional-exemption", "USD/year");
-    }
-  }
-  const renter = input.quantities.tenure === "renter";
-  const payment = amount(
-    renter ? input.jurisdictionInputs.annualQualifyingRent : input.jurisdictionInputs.annualOwnerTax,
-    "housingPayment",
-  );
-  const cap = number(p, renter ? "renter-deduction-cap" : "owner-tax-deduction-cap", "USD/year");
-  return [base(context, number(p, "standard-deduction", "USD/year"), exemptions, Math.min(Math.round(payment), cap))];
-};
-
 export const ohio: StateBaseFormula = context => {
   const { input, program } = context;
   const p = program.params;

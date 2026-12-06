@@ -1,14 +1,16 @@
 import type { StateBaseRegistry } from "../../types.ts";
 import { kansas, minnesota, nebraska } from "./deductions.ts";
+import { indianaResident } from "./indiana.ts";
 import { iowa } from "./iowa.ts";
 import { missouri } from "./missouri.ts";
-import { federalTaxable, indiana, ohio, personalExemptions, wisconsin } from "./simple.ts";
+import { federalTaxable, ohio, personalExemptions, wisconsin } from "./simple.ts";
 
 export const rules: StateBaseRegistry = {
+  "in-resident-income-v2": indianaResident,
   "ia-resident-income-v2": iowa,
   "federal-taxable-income-with-iowa-adjustments": federalTaxable,
   "agi-less-personal-exemptions": personalExemptions,
-  "agi-less-personal-dependent-and-housing-deductions": indiana,
+  "agi-less-personal-dependent-and-housing-deductions": indianaResident,
   "agi-less-deductions-and-status-exemptions": kansas,
   "agi-minus-personal-and-dependent-exemptions": personalExemptions,
   "mn-agi-deductions-and-exemptions": minnesota,
@@ -26,7 +28,7 @@ export const midwestBaseCoverage = {
     "CTC/ODC flags attest federal dependent eligibility; newborn age establishes current-year birth. Older first-time claims/adoptions are not inferred.",
     "Indiana additional foster-child exemption requires the supplied residence months to cover the entire calendar year.",
     "Federal married-separate returns and their spouse-match rules are outside P3 launch filing statuses.",
-    "Housing payments qualify for Indiana's principal taxable residence deduction; no Lake County credit is claimed.",
+    "Housing payments qualify for Indiana's principal taxable residence deduction; the Lake County credit requires an explicit claim on an actual paid bill.",
     "Mortgage interest is state-eligible acquisition interest; gifts are current-year cash gifts to eligible public charities without carryovers. KS uses current IRC 170 floor and ceiling; MN uses the same cash ceiling and its own floor.",
     "Missouri city earnings paid follow P7's gross-wages times resolved city-percent model and are included in the supplied income-tax payment; qualified workplace premiums use P6d's Form 5695 calculation. No other Missouri modifications are assumed.",
     "Ohio workplace premiums assume eligibility for an employer-paid plan through the worker or spouse, so worksheet line 3 includes after-tax premiums and applies the medical floor; line 4 holds other medical costs. Round the two entries separately.",

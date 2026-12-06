@@ -11,6 +11,7 @@ import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { indianaUnifiedElderlyCredit } from "../../../src/us/engine/state/credits/regions/mw/indiana.ts";
 import { pilotAmount, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import certified from "../p4-mw/ia-certified-rates.json" with { type: "json" };
 import references from "../p4-mw/reference-values.json" with { type: "json" };
@@ -388,6 +389,7 @@ test("IN all 92 county benchmark liabilities round on the annual CT-40 rates", (
   assert.equal(input.counties.length, ref.counties);
   assert.equal(input.levies.length, ref.counties);
   const byCounty = new Map(input.levies.map(levy => [levy.key, levy]));
+  const rates = pilotFields(program(column("US-IN").incomeTax.base, "in-base").params["county-rates"]);
   let weightedDollars = 0;
   for (const [index, [, code, printedRate]] of published.entries()) {
     assert.equal(Number(code), index + 1);
@@ -396,6 +398,7 @@ test("IN all 92 county benchmark liabilities round on the annual CT-40 rates", (
     const levy = byCounty.get(county.areas[0].levyKeys[0]);
     assert.ok(levy?.calculation.kind === "worksheet");
     assert.equal(levy.source, ref.countySource);
+    assert.equal(pilotAmount(rates[county.areas[0].id]), Number(printedRate), county.id);
     assert.equal(levy.component, "county");
     assert.deepEqual(levy.effective, { from: "2026-01-01", through: "2026-12-31" });
     const benchmarkTax = Math.round(Number(printedRate) * 74000);
@@ -411,7 +414,7 @@ test("IN all 92 county benchmark liabilities round on the annual CT-40 rates", (
   assert.deepEqual(deriveLocalIncome(input).localIncome, column("US-IN").localIncome);
 
   const indiana = inSingle(70000, 3000);
-  near(indiana.tax("county-income"), (70000 * average) / 75000, "IN statewide county proxy");
+  near(indiana.tax("county-income"), 1157.3312304173628, "IN statewide CT-40 estimate on $66,000");
   assert.equal(indiana.tax("city-income"), 0);
   for (const [rate, statutory] of [
     [0.011, 726],
@@ -424,10 +427,10 @@ test("IN all 92 county benchmark liabilities round on the annual CT-40 rates", (
     household("US-IN", {
       wages: [70000],
       entries: { monthlyQualifyingRent: 3000, qualifyingRentMonths: 1 },
-      overrides: { countyEffectivePercentOfGross: 1.1 },
+      overrides: { inCountyFips: "057" },
     }),
   );
-  near(hamilton.tax("county-income"), 770, "Entering Hamilton's 1.1% as a gross rate overstates CT-40 by $44");
+  near(hamilton.tax("county-income"), 726, "Hamilton CT-40 on $66,000");
 });
 
 test("IN deferred Schedule CC-40 credit uses the full available tax after other credits", () => {
@@ -449,9 +452,9 @@ test("IN deferred Schedule CC-40 credit uses the full available tax after other 
   }
 });
 
-test("IN deferred Lake County Worksheets A–D limit the credit to paid tax and half the phaseout headroom", () => {
-  const params = program(column("US-IN").incomeTax.credits, "in-lake-county-deferred").params;
-  assert.equal(params["not-yet-modelled"], true);
+test("IN Lake County Worksheets A–D limit the credit to paid tax and half the phaseout headroom", () => {
+  const params = program(column("US-IN").incomeTax.credits, "in-lake-county").params;
+  assert.equal(params["not-yet-modelled"], undefined);
   assert.equal(params.refundable, true);
   assert.equal(pilotAmount(params["phaseout-headroom-fraction"]), 0.5);
   for (const [separate, income, bill, expected] of [
@@ -483,21 +486,25 @@ test("IN deferred Lake County Worksheets A–D limit the credit to paid tax and 
       overrides: { annualPropertyBill: 300 },
     }),
   );
-  assert.equal(current.credit("in-lake-county-deferred"), 0, "county-specific credit remains deferred");
+  assert.equal(current.credit("in-lake-county"), 0, "no Lake County claim entered");
 });
 
 function indianaElderly(wages: number, ages: number[], data = year) {
-  const params = program(column("US-IN", data).incomeTax.credits, "in-elderly-deferred").params;
-  const eligible = ages.filter(age => age >= pilotAmount(params["minimum-age"])).length;
-  if (eligible === 0) return 0;
-  const index = amounts(params["income-through-exclusive"]).findIndex(limit => wages < limit);
-  return index < 0 ? 0 : amounts(params[eligible === 2 ? "joint-both-elderly" : "one-elderly"])[index];
+  const params = program(column("US-IN", data).incomeTax.credits, "in-elderly").params;
+  return indianaUnifiedElderlyCredit(
+    {
+      adults: ages.map((age, i) => ({ age, id: String(i), inElderlyClaim: { residentMonths: 12, prisonDays: 0 } })),
+      filingStatus: ages.length === 2 ? filing.joint : filing.single,
+    },
+    wages,
+    params,
+  );
 }
 
 test("IN unified elderly credit uses IT-40 income tiers and distinct SC-40 filing cutoffs", () => {
-  const params = program(column("US-IN").incomeTax.credits, "in-elderly-deferred").params;
+  const params = program(column("US-IN").incomeTax.credits, "in-elderly").params;
   const ref = references.IN.elderly;
-  assert.equal(params["not-yet-modelled"], true);
+  assert.equal(params["not-yet-modelled"], undefined);
   assert.equal(params.refundable, true);
   assert.equal(pilotAmount(params["minimum-age"]), ref.age);
   assert.equal(pilotAmount(params["minimum-residency-months"]), ref.residenceMonths);
@@ -532,7 +539,7 @@ test("IN unified elderly credit uses IT-40 income tiers and distinct SC-40 filin
     adultAge: 64,
     entries: { monthlyQualifyingRent: 0, qualifyingRentMonths: 1 },
   });
-  assert.equal(complete(age64).credit("in-elderly-deferred"), 0);
+  assert.equal(complete(age64).credit("in-elderly"), 0);
   assert.throws(() => household("US-IN", { wages: [999], adultAge: 65 }), /<=64/);
 });
 
@@ -959,7 +966,7 @@ mutation(
 mutation(
   "US-IN",
   credits,
-  "in-elderly-deferred",
+  "in-elderly",
   "elderly ceiling",
   params => {
     assert.ok(Array.isArray(params["income-through-exclusive"]));
