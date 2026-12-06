@@ -19,6 +19,7 @@ dc-noncustodial-parent-eitc:
       basis: derived
       estimated: true
       derivation: Round half of the 365-day tax year up to a whole day. The 2025 Schedule N checklist also uses 183 days.
+        Verify the final 2026 form at https://github.com/yuorme/tax-visualizer/issues/686.
   projected-federal-credit-percent:
     status: available
     value: 85
@@ -29,7 +30,8 @@ dc-noncustodial-parent-eitc:
       basis: derived
       estimated: true
       derivation: Apply the 2026 with-child rate under the §47-1806.04(g) cross-reference to subsection (f).
-        The 2025 Schedule N line 14 used the then-current 100%. The final 2026 form is pending.
+        The 2025 Schedule N line 14 used the then-current 100%. Verify the final 2026 form at
+        https://github.com/yuorme/tax-visualizer/issues/686.
   minimum-current-support-percent-paid:
     status: available
     value: 100

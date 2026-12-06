@@ -68,6 +68,7 @@
     "aboveLimit": 0,
     "twoProvidersOneChild": 1050,
     "afterReimbursement": 900,
+    "unresolvedEmployerBenefit": "dcChildCare.employerBenefits",
     "twoChildren": 1525
   },
   "scheduleH": {
@@ -76,14 +77,17 @@
     "seniorIncomeCeiling": 1237,
     "contributionHalfDollar": 149,
     "lastLeaseAnnualized": 1475,
+    "missingFinalTerm": "dcScheduleH.finalDcRentalMonths",
+    "conflictingClaimantAge": "dcScheduleH.claimantAge",
+    "michiganCreditWithFullYearRent": 1524,
     "knownSupplement": 675,
     "ineligible": 0
   },
   "childlessEitcJanuaryBirthday": {
+    "laterBirthdayAt24": 0,
+    "already25": 664,
     "turning25": 664,
-    "turning65": 664
-  },
-  "gaps": {
-    "childlessEitcJanuaryBirthday": { "engineCreditAtCalendarAge24": 0, "returnCreditAtTaxAge25": 664 }
+    "turning65": 664,
+    "seniorHouseholdGap": "filingUnit.adults.age"
   }
 }

@@ -44,7 +44,7 @@ const carePayment = z.strictObject({
   qualifiedDcFacility: z.boolean(),
   serviceMonth: z.int().min(1).max(12),
   amountPaid: nonnegativeSchema.describe(
-    "Eligible care expenses paid for the service month, net of reimbursements including later state social service payments.",
+    "Care paid for the service month, net of reimbursements. Report excluded employer benefits separately for Schedule ELC.",
   ),
 });
 const carePerson = z.strictObject({
@@ -309,6 +309,7 @@ export const homeOverridesSchema = z
         claimantId: z.string().min(1).optional(),
         // Older saves identify the claimant by calendar age. Match it to a filing adult before use.
         claimantAge: nonnegativeSchema.int().optional(),
+        finalDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         taxablePrivateRental: z.boolean().optional(),
         annualRentalSupplement: nonnegativeSchema.optional(),
@@ -524,13 +525,8 @@ export const scenarioSchema = z
       ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
     const housing = s.homeOverrides?.dcScheduleH;
     if (housing) {
-      if (housing.claimantId && !s.filingUnit.adults.some(a => a.id === housing.claimantId))
-        ctx.addIssue({
-          code: "custom",
-          path: ["homeOverrides", "dcScheduleH", "claimantId"],
-          message: "Schedule H claimant must be a filing adult",
-        });
       const rentalFacts =
+        housing.finalDcRentalMonths !== undefined ||
         housing.priorDcRentalMonths !== undefined ||
         housing.taxablePrivateRental !== undefined ||
         housing.annualRentalSupplement !== undefined;
@@ -540,7 +536,7 @@ export const scenarioSchema = z
           path: ["homeOverrides", "dcScheduleH"],
           message: "Rental facts require renter tenure",
         });
-      if ((housing.priorDcRentalMonths ?? 0) + (s.household.qualifyingRentMonths ?? 0) > 12)
+      if ((housing.priorDcRentalMonths ?? 0) + (housing.finalDcRentalMonths ?? 0) > 12)
         ctx.addIssue({
           code: "custom",
           path: ["homeOverrides", "dcScheduleH"],

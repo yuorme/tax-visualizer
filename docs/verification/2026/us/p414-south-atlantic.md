@@ -622,7 +622,7 @@ resolve through the existing registry.
   rounding up half of 365 days under §47-1806.04(g). Its estimated 85% multiplier comes from that subsection's
   reference to the 2026 credit in subsection (f). The final 2026 Schedule N is pending.
   [Credit law][dc-eitc] · [D-40 worksheet][dc-d40] · [CPI][dc-cpi]
-  · [Schedule N][dc-schedule-n] · [Federal 2026 parameters][irs-2026]
+  · [Schedule N][dc-schedule-n] · [Federal 2026 parameters][irs-2026] · [Final 2026 forms #686][dc-final-forms]
 - **Child credits.** Keep Child Care Affordable refunds eligible payments up to $1,225 per child. DC taxable
   income can be at most $184,300 for single, head and joint or $92,100 for separate returns. A $1 increase over
   the applicable ceiling ends eligibility. The child is under four on September 30. August 31 ends qualifying
@@ -723,10 +723,10 @@ These were the gaps at import. [DC credit follow-ups](p622-dc-gaps.md) records t
 
 | Case | Current result | Filed-return calculation or projection | Evidence and issue |
 | --- | --- | --- | --- |
-| Schedule N, age 24, $15,000, one minor child living apart, order for half the year and all support paid | $0 DC EITC. Custody, court-order and payment inputs are absent. | Projected $3,763 using $4,427 × 85% under the §47-1806.04(f) cross-reference. Confirm the final multiplier. | [EITC law][dc-eitc] · [#622][dc-engine-gaps] |
+| Schedule N, age 24, $15,000, one minor child living apart, order for half the year and all support paid | The import lacked custody, court-order and payment inputs. | Projected $3,763 using $4,427 × 85% under the §47-1806.04(f) cross-reference. Confirm the final multiplier and order days. | [EITC law][dc-eitc] · [#686][dc-final-forms] |
 | Childless filer, calendar age 24, $15,000 and January 1, 2002 birth date | $0 DC EITC when entered as 24. The age-only household cannot infer that birthday. | Projected $664 at tax age 25 under the carried worksheet. | [D-40 childless worksheet][dc-d40] · [#622][dc-engine-gaps] |
 | Keep Child Care Affordable, $184,300 DC taxable income, one eligible child and $2,000 eligible care | $0. The household cannot enter the provider, subsidy and paid-care facts. | $1,225. At $184,301 the entitlement is $0. | [Child care law][dc-care-dates] · [OTR limits][dc-notice] · [#622][dc-engine-gaps] |
-| Senior Schedule H, age 70, $80,000 AGI and $4,000 bill | Inputs end at age 64, where credit is $0. | $1,475. The senior contribution is $2,400, leaving $1,600 before the cap. | [Schedule H statute][dc-h-law] · [OTR limits][dc-notice] · [#622][dc-engine-gaps] |
+| Senior Schedule H, age 70, $80,000 AGI and $4,000 bill | The shared household age ends at 64. | The filed worksheet gives $1,475. The senior contribution is $2,400, leaving $1,600 before the cap. | [Schedule H statute][dc-h-law] · [OTR limits][dc-notice] · [#683](https://github.com/yuorme/tax-visualizer/issues/683) |
 | Schedule H with 11 months at $1,500, $50,000 AGI | Coverage gap at qualifying rent months. The household cannot enter earlier leases. | $1,475 if full-year DC residency is established and this is the last lease in a year with more than one DC home. | [Schedule H instructions][dc-h-form] · [#622][dc-engine-gaps] |
 | Schedule H, $1,500 monthly private rent, $50,000 AGI and $800 known rental supplement | Coverage gap at housing subsidy status. The household has no field for the supplement amount. | $675. Subtract $800 from the capped $1,475. A tax-exempt home would yield $0. | [Schedule H statute][dc-h-law] · [#622][dc-engine-gaps] |
 
@@ -747,6 +747,7 @@ child-credit default when OTR issues the final 2026 return and schedules.
 [dc-rates]: ../sources/p4-sa-dc-income-law.txt
 [dc-notice]: ../sources/p4-sa-dc-notice.txt
 [dc-d40]: ../sources/p4-sa-dc-return.txt
+[dc-final-forms]: https://github.com/yuorme/tax-visualizer/issues/686
 [dc-table]: ../sources/p4-sa-dc-tax-table.txt
 [dc-schedule-s]: ../sources/p4-sa-fix-dc-schedule-s.txt
 [dc-eitc]: ../sources/p4-sa-dc-credit-law.txt

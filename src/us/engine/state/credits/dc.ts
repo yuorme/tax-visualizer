@@ -31,13 +31,13 @@ function monthEnd(params: Fields, key: string): number {
 /** Rent at the final lease, annualized only when the other DC leases establish the rest of the year. */
 function scheduleHRent(input: CreditInput, yearMonths: number, annualizeFinalLease: boolean) {
   const facts = input.jurisdictionInputs.dcScheduleH;
-  const term = input.quantities.qualifyingRentMonths;
-  const months = amount(term, "quantities.qualifyingRentMonths");
-  if (facts?.priorDcRentalMonths !== undefined && term.status === "available" && term.origin !== "User-entered")
-    throw new CoverageError("quantities.qualifyingRentMonths", "Enter the duration of the final DC lease");
+  if (facts?.priorDcRentalMonths !== undefined && facts.finalDcRentalMonths === undefined)
+    throw new CoverageError("dcScheduleH.finalDcRentalMonths", "Enter the duration of the final DC lease");
+  const months =
+    facts?.finalDcRentalMonths ?? amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
   if (months !== yearMonths && (!annualizeFinalLease || facts?.priorDcRentalMonths === undefined))
     throw new CoverageError(
-      "quantities.qualifyingRentMonths",
+      facts?.finalDcRentalMonths === undefined ? "quantities.qualifyingRentMonths" : "dcScheduleH.priorDcRentalMonths",
       "Earlier DC tenancies are required to establish the full year",
     );
   if (!months || months + (facts?.priorDcRentalMonths ?? 0) !== yearMonths) return 0;
@@ -54,18 +54,18 @@ function scheduleHRent(input: CreditInput, yearMonths: number, annualizeFinalLea
     input.quantities.rentBasis !== "actual-qualifying-rent"
   )
     throw new CoverageError("quantities.monthlyQualifyingRent", "Enter the rent paid under the last lease");
-  return months === yearMonths
+  return facts?.finalDcRentalMonths === undefined
     ? amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent")
     : decimalProduct(amount(input.quantities.monthlyQualifyingRent, "quantities.monthlyQualifyingRent"), yearMonths);
 }
 
 function scheduleHSenior(input: CreditInput, params: Fields) {
   const facts = input.jurisdictionInputs.dcScheduleH;
-  const claimants = input.filingUnit.adults.filter(
-    adult =>
-      (!facts?.claimantId || adult.id === facts.claimantId) &&
-      (facts?.claimantAge === undefined || adult.age === facts.claimantAge),
-  );
+  const adults = input.filingUnit.adults;
+  const named = facts?.claimantId ? adults.filter(adult => adult.id === facts.claimantId) : adults;
+  if (!named.length)
+    throw new CoverageError("dcScheduleH.claimantId", "Select a current filing adult for the saved Schedule H claim");
+  const claimants = named.filter(adult => facts?.claimantAge === undefined || adult.age === facts.claimantAge);
   if (!claimants.length)
     throw new CoverageError(
       "dcScheduleH.claimantAge",
@@ -196,7 +196,12 @@ export const districtCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const { base, filingUnit } = input;
-      if (!filingUnit.dependentCare?.persons.length && !filingUnit.dependents.some(child => child.dcChildCare))
+      const excluded = (filingUnit.dependentCare ?? filingUnit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+      if (
+        !excluded &&
+        !filingUnit.dependentCare?.persons.length &&
+        !filingUnit.dependents.some(child => child.dcChildCare)
+      )
         return { amount: 0 };
       const taxable = base.returnLines.separateOnOneReturn
         ? base.returnLines.combinedAdjustedGrossIncome - base.returnLines.combinedDeduction
@@ -204,6 +209,12 @@ export const districtCredits: CreditRegistry = {
       if (taxable > byStatus(params, "keeping-care-income-limit", filingUnit.filingStatus)) return { amount: 0 };
       const testMonth = monthEnd(params, "age-test-date");
       const lastPreKMonth = monthEnd(params, "pre-k-eligible-expenses-through");
+      const maximum = number(params, "keeping-care-maximum", "USD/year");
+      const employerGap = () =>
+        new CoverageError(
+          "dcChildCare.employerBenefits",
+          "Schedule ELC needs the eligible payments behind the employer benefit. See #679 (https://github.com/yuorme/tax-visualizer/issues/679).",
+        );
       let total = 0;
       for (const child of filingUnit.dependents) {
         if (!section24Dependent(child)) continue;
@@ -213,6 +224,7 @@ export const districtCredits: CreditRegistry = {
         if (!care) {
           // Before the birthday the child could be one year younger at the September test.
           if (child.age > ageLimit) continue;
+          if (excluded > 0) throw employerGap();
           const possible =
             typeof shared === "number"
               ? shared > 0
@@ -234,7 +246,7 @@ export const districtCredits: CreditRegistry = {
         if (age >= ageLimit) continue;
         const preK = age >= number(params, "pre-k-minimum-age", "years");
         const payments = Array.isArray(shared) ? shared : care.payments;
-        if (!payments && shared !== 0)
+        if (!payments && shared !== 0 && !excluded)
           throw new CoverageError(
             "dcChildCare.payments",
             "Itemize the child's care payments by service month and facility",
@@ -247,7 +259,9 @@ export const districtCredits: CreditRegistry = {
               (child.age > 0 || p.serviceMonth >= care.birthMonth),
           )
           .map(p => p.amountPaid);
-        total += Math.min(number(params, "keeping-care-maximum", "USD/year"), Math.round(decimalSum(...paid)));
+        const award = Math.min(maximum, Math.round(decimalSum(...paid)));
+        if (excluded > 0 && award < maximum) throw employerGap();
+        total += award;
       }
       return { amount: total };
     },
