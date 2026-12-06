@@ -98,11 +98,13 @@ deltas and Data, scripts and docs PRs, `max` for Complex round 1, and `xhigh` fo
 
 Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent
 rule paths or add a household input shared across jurisdictions. Other PRs and every round 2 get one reviewer.
-Use distinct models in a pair, preferably one Claude and one Codex. Fall back within each family first and wait for
-a usage-paused slot. Require both verdicts. The orchestrator rules on ranking disagreements and records the ruling
-in the fix brief. Reserve Opus for reviews and outage fallbacks. Effort defaults to `high` and is capped there except
-where listed above. Use `medium` only for Markdown or mechanical work. Pick the higher class if unsure. Retros report
-class, model and effort per issue.
+Use distinct models in a pair, preferably one Claude and one Codex. For either slot, prefer a fallback in that slot's
+family, excluding the other reviewer's model even for a same-family pair. Wait for a usage-paused slot. Require both
+verdicts. The orchestrator rules on ranking disagreements and records the ruling in the fix brief. After a paired
+round 1, prefer the reviewer whose findings drove the fix for round 2 if still eligible. Otherwise choose one from
+the remaining eligible models in the order above. Reserve Opus for reviews and outage fallbacks. Effort defaults to
+`high` and is capped there except where listed above. Use `medium` only for Markdown or mechanical work. Pick the
+higher class if unsure. Retros report class, model and effort per issue.
 
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is

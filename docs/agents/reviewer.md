@@ -9,8 +9,8 @@ Steps:
    `git diff origin/<base>...HEAD` (never a local branch, which may be stale). Judge the code, data and sources
    independently of the coder's report.
 2. Assume the change is wrong and look for a counterexample to the relevant requirement (for numbers, a
-   household or input with a wrong result). On re-review, first rerun every previous-round counterexample household
-   on the new head, then diff the last reviewed head against the fix and probe what it touches.
+   household or input with a wrong result). On re-review, first rerun every prior counterexample (household,
+   input or mutation) on the new head. Then diff the last reviewed head against the fix and probe what it touches.
    CI passed on this head: run the targeted tests (touched files and directories) and your own mutation tests.
    CI pending: wait up to 15 minutes, then treat it as missing. CI failed: block; a local pass never clears it.
    CI missing: run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's Validation; a failure blocks.
@@ -33,9 +33,9 @@ Steps:
    - List findings in data the engine doesn't use yet (flagged not modelled) as deferred, unless a value is plainly
      wrong. Deferred findings don't block approval; the pull request that first uses that data must resolve them
      (Milestone 10 retro).
-4. Verify cited sources are cached. Spot-check new or changed figures against their sources where you can, using the
-   cached text in `docs/verification/<year>/sources/` first. Apply a cap printed on the official form unless the
-   cached statute contradicts it. For a data year, check each value the pull request's year-diff output flags.
+4. Flag any uncached cited source as a should-fix. Spot-check new or changed figures against their sources where you
+   can, using `docs/verification/<year>/sources/` first. Apply a cap printed on the official form unless the cached
+   statute contradicts it. For a data year, check each value the pull request's year-diff output flags.
 5. For UI changes, run `npm run compare -- origin/main` first: it diffs visible text and control state at
    375 px, 430 px and desktop width in light and dark. Take Playwright screenshots only for what text can't
    show (layout, colour), opening the page with `openPage` and `settle` from `tests/e2e/page.mjs`, which wait

@@ -33,7 +33,8 @@ Dispatching:
 - Review briefs are adversarial: diff, issue, sources and (delta review) prior findings, never the author's fix
   narrative. Tell the reviewer to assume the change is wrong and find a counterexample to the relevant requirement
   (for numbers, a household or input with a wrong result).
-  On Complex round 1, you may A/B a candidate prompt before adoption. The control verdict goes only to a file.
+  On Complex round 1, you may A/B a candidate prompt before adoption. Run the control in addition to both required
+  reviews and save its verdict only to a file.
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
 - Start every independent agent, then wait; don't poll, but run each so you're notified when it exits. Resume an
   agent stopped at its turn limit once if it committed or reported a finding since its last stop; else report it.
