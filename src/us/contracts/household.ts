@@ -10,14 +10,34 @@ const workerSchema = z.strictObject({
     .strictObject({ residentMonths: nonnegativeSchema.int().max(12), prisonDays: nonnegativeSchema.int().max(366) })
     .optional(),
   eligibleSsn: z.boolean(),
-  // Federally taxable periodic qualified-plan pension, with no early-distribution penalty.
+  // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
+  // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  // Iowa Code §422.7(19). Each survivor payment is already included in this recipient's taxable pension.
+  iaDisabledForPensionExclusion: z.boolean().optional(),
+  iaSurvivorPensions: z
+    .array(
+      z.strictObject({
+        amount: nonnegativeSchema,
+        // Use surviving-spouse for every spouse and insurable-interest for a qualifying nonspouse beneficiary.
+        beneficiary: z.enum(["surviving-spouse", "insurable-interest"]),
+        // Form 8880 line 4 distinguishes a nonspouse's inherited IRA (including an individual retirement
+        // annuity) from a qualified employer plan. Older entries may lack the account type.
+        inheritedIra: z.boolean().optional(),
+        decedentWouldQualifyByAgeOrDisability: z.boolean(),
+        // Paid under §97B.49B, §97B.49C, or chapters 97A, 410, or 411.
+        coveredPublicSafetyPlan: z.boolean(),
+      }),
+    )
+    .optional(),
   claimableAsDependent: z.boolean().optional(),
   // R.C. 5747.025(B), including the other taxpayer's Ohio MAGI limit.
   ohExemptionAllowableToAnother: z.boolean().optional(),
   // Attests the entire pension is ordinary private income taxable in Ohio. Enter the portion received
   // on account of retirement for credit line 2, including zero.
   ohRetirementIncome: nonnegativeSchema.optional(),
+  // Meets the Form 2441 full-time student test for deemed earnings on a joint care claim.
+  careFullTimeStudent: z.boolean().optional(),
   // Box 5 wages earned after turning 18, when the birthday fell within this municipal return year.
   ohAdultMunicipalWages: nonnegativeSchema.optional(),
   grossAnnualWages: nonnegativeSchema,
@@ -51,6 +71,8 @@ const carePerson = z.strictObject({
   // One record attests dependency (including the custodial-parent exceptions), residence, TIN and provider eligibility.
   personId: z.string().min(1),
   ageAtCare: nonnegativeSchema.int(),
+  // OR-WFHDC uses age on January 1 (zero for a newborn).
+  orAgeOnJanuary1: nonnegativeSchema.int().optional(),
   incapableOfSelfCare: z.boolean().optional(),
   // Actual day count or birth, death, temporary absence or custody exception to the ordinary month count.
   residenceTestMet: z.boolean().optional(),
@@ -58,15 +80,22 @@ const carePerson = z.strictObject({
 });
 const dependentCare = z.strictObject({
   persons: z.array(carePerson),
+  // Full-year same-jurisdiction households default to California services on FTB 3506.
+  caServiceLocation: z.enum(["california", "outside-california", "mixed"]).optional(),
+  // Includes care to attend school under Oregon's separate student worksheet.
+  orStudentCare: z.boolean().optional(),
+  orCareAlsoClaimedAsMedical: z.boolean().optional(),
   // Already excluded under section 129, with wages and net expenses entered after exclusion.
   excludedDependentCareBenefits: nonnegativeSchema.int().optional(),
-  // Months meeting Form 2441's student/disability test. Only one spouse can use each month.
+  // Complete list of months claimed on Form 2441. An explicit empty list claims none.
   deemedEarningsMonths: z
     .array(
       z.strictObject({
         workerId: z.string().min(1),
         month: z.int().min(1).max(12),
-        actualEarnedIncome: nonnegativeSchema,
+        actualEarnedIncome: nonnegativeSchema.optional(),
+        // Older federal claims did not distinguish the reason. Oregon needs it for lines 20–21.
+        reason: z.enum(["student", "incapable"]).optional(),
       }),
     )
     .optional(),
@@ -135,6 +164,8 @@ export const filingUnitSchema = z
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
           monthsInHome: nonnegativeSchema.int().max(12),
+          // Confirmed membership on Oregon Schedule OR-WFHDC lines 11–15 (custody, residence and relationship).
+          orWfhdcHouseholdMember: z.boolean().optional(),
           // IN-DEP boxes E/F. A prior allowable exemption counts even when nobody claimed it.
           inLegalGuardianship: z.enum(["first-eligible-year", "previously-eligible"]).optional(),
           relationship: z.enum(["child", "stepchild", "foster-child", "sibling", "descendant", "other"]),
@@ -252,13 +283,19 @@ const ndClaim = z.strictObject({
   permanentlyTotallyDisabled: z.boolean(),
   adjustedHouseholdIncome: nonnegativeSchema,
 });
+const ndRentRefund = ndClaim.extend({ annualEligibleRent: nonnegativeSchema });
 const ndRelief = z.discriminatedUnion("tenure", [
   z.strictObject({
     tenure: z.literal("owner"),
+    // Approval applying to this tax bill (mobile homes on leased lots pay in advance).
     primaryResidenceApproved: z.boolean(),
+    // The pre-relief bill is eligible general tax, paid in full within the applicable county discount period.
+    paidInFullByDiscountDeadline: z.boolean().optional(),
     homestead: ndClaim.extend({ taxableAssessedValue: nonnegativeSchema, millRate: nonnegativeSchema }).optional(),
+    // Separate application for eligible rent on the lot beneath the owned mobile home.
+    mobileHomeLotRefund: ndRentRefund.optional(),
   }),
-  ndClaim.extend({ tenure: z.literal("renter"), annualEligibleRent: nonnegativeSchema }),
+  ndRentRefund.extend({ tenure: z.literal("renter") }),
 ]);
 // M1PR-SR line 7 is net of the previous special refund. Line 2 uses Worksheet 3's whole percent.
 const mnSpecialRefund = z.strictObject({

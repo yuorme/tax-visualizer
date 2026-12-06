@@ -279,28 +279,36 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
     } else {
       const actual = stateResult(s, data);
       assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.federal, jurisdiction);
+      if (jurisdiction === "US-CA") {
+        assert.equal(actual.line("credit:ca-dependent-care:entitlement"), probe.caEntitlement);
+        assert.equal(actual.line("credit:ca-dependent-care:applied"), probe.caApplied);
+      }
+      if (jurisdiction === "US-CO") assert.equal(actual.credit("co-dependent-care"), probe.co);
       if (jurisdiction === "US-DC") {
         assert.equal(actual.credit("dc-keeping-child-care-affordable-credit"), probe.dcElc);
         assert.equal(actual.credit("dc-dependent-care"), probe.dcCare);
       }
       if (jurisdiction === "US-MD") assert.equal(actual.credit("md-dependent-care"), probe.mdCare);
+      if (jurisdiction === "US-OR") assert.equal(actual.credit("or-working-family-dependent-care"), probe.or);
       if (jurisdiction === "US-PA") assert.equal(actual.line("credit:pa-child-dependent-care:applied"), probe.pa);
       if (jurisdiction === "US-OH") assert.equal(actual.line("credit:oh-dependent-care:applied"), probe.oh);
     }
   }
 });
 
-test("deferred care coverage follows eligible expenses before whole-dollar rounding or liability limits", () => {
-  const s = household("US-CA", { wages: [0], tenure: "owner", dependents: [child(5)] });
-  const person = { personId: "child-5", ageAtCare: 5, residenceTestMet: false, netExpenses: 0.01 };
-  s.filingUnit.dependentCare = { persons: [person] };
-  const baseline = stateResult(s).income.federal.additionalLines;
-  assert.equal(baseline.careTentativeCredit, undefined);
-  person.residenceTestMet = true;
-  assert.ok(incomplete(s, forState("US-CA")).some(g => g.path === "ca-dependent-care-credit-unmodelled"));
-  person.netExpenses = 0;
-  assert.equal(stateResult(s).income.federal.additionalLines.dependentCareCredit, 0);
-});
+for (const home of ["US-CA", "US-WI"] as const)
+  test(`${home} evaluates care before whole-dollar rounding or liability limits`, () => {
+    const s = household(home, { wages: [0], tenure: "owner", dependents: [child(5)] });
+    const person = { personId: "child-5", ageAtCare: 5, residenceTestMet: false, netExpenses: 0.01 };
+    s.filingUnit.dependentCare = { persons: [person] };
+    const baseline = stateResult(s).income.federal.additionalLines;
+    assert.equal(baseline.careTentativeCredit, undefined);
+    person.residenceTestMet = true;
+    if (home === "US-CA") assert.equal(stateResult(s).line("credit:ca-dependent-care:entitlement"), 0);
+    else assert.ok(incomplete(s, forState(home)).some(g => g.path === "wi-dependent-care-deferred"));
+    person.netExpenses = 0;
+    assert.equal(stateResult(s).income.federal.additionalLines.dependentCareCredit, 0);
+  });
 
 for (const probe of golden.stateCareProbes) {
   test(`51 jurisdictions price or flag care at wages ${probe.wages}, age ${probe.age}, excluded ${probe.excluded}`, () => {
@@ -324,6 +332,8 @@ for (const probe of golden.stateCareProbes) {
       };
       const bar = calculateHousehold(s, data).results[0];
       assert.equal(calculate(s, candidate(), year.federal).additionalLines.dependentCareCredit ?? 0, probe.federal);
+      if (jurisdiction === "US-OR" && probe.or !== undefined)
+        assert.equal(stateResult(s, data).credit("or-working-family-dependent-care"), probe.or);
       if (probe.deferred.includes(jurisdiction.slice(3))) {
         assert.equal(bar.incomeTax.status, "incomplete", jurisdiction);
         assert.ok(

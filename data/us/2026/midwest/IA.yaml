@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: ia-base
-        program: ia-resident-income-v2
+        program: ia-resident-income-v3
         stage: state-base
         effective:
           from: 2026-01-01
@@ -23,17 +23,19 @@ incomeTax:
             - p4-mw-ia-alternate
             - p4-mw-ia-reduction
             - p414-ia-schedule1
+            - p4-mw-r1-ia-health-law
             - p4-mw-ia-local-instructions
             - p4-mw-r1-ia-certified-schools
             - p4-mw-ia-local-columns
             - p4-mw-r1-ia-boundary-crosswalk
             - p4-mw-county-2025
             - p4-mw-place-2025
-          vintage: "2025"
+          vintage: "2025; 2026"
           basis: carry-forward
           estimated: true
-          derivation: Final 2025 annual-return rules carried forward to 2026; ordinary under-65 wage household, no
-            special education, adoption or volunteer facts. Federal rolling conformity and annual federal
+          derivation: Final 2025 annual-return rules carried forward pending the final 2026 return
+            (https://github.com/yuorme/tax-visualizer/issues/681), with retirement-income eligibility from
+            2026 Iowa Code §422.7(19). No special education, adoption or volunteer facts. Federal rolling conformity and annual federal
             deduction election retained. School and EMS surtax uses population-weighted filed returns by rate pair.
         params:
           retirement-exclusion-minimum-age:
@@ -41,8 +43,8 @@ incomeTax:
             value: 55
             unit: years
             evidence: &retirement
-              sources: [p414-ia-retirement, p414-ia-schedule1]
-              vintage: "2025"
+              sources: [p414-ia-retirement, p414-ia-schedule1, p4-mw-r1-ia-health-law]
+              vintage: "2025; 2026"
               basis: published
               estimated: false
           retirement-exclusion-share:

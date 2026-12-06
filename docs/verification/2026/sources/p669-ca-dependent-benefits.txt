@@ -1,0 +1,266 @@
+Title: California Employer News and Updates
+URL: https://edd.ca.gov/en/payroll_taxes/employer-news/
+Fetched: 2026-12-05
+SHA-256 of the original: 047351af78be57c07aa4be0068e3a518713acdcdd6b683026367e063e038886f
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Español
+
+# California Employer News and Updates
+
+Find the latest tax news, annual updates, and resources to support you and your business.
+
+Subscribe to receive emails about employment and payroll tax updates.
+
+## Payroll Tax News
+
+Stay up to date on payroll tax news.
+
+### 2026
+
+### November 2026
+
+- Federal Unemployment Tax Act (FUTA) Information for Wages Employers Paid in 2026 (November 20, 2026)
+- Interest Rate Announced: The interest rate charged on all delinquent taxes for the period of January 1, 2027, through June 30, 2027, will be 7% (November 13, 2026)
+- Visit the Rates and Withholding page for the 2027 UI, ETT, and SDI Rates, CA Withholding Schedules, and Taxable Values of Meals and Lodging (November 13, 2026)
+
+### August 2026
+
+- Interest Rate Announced: The interest rate charged on all delinquent taxes for the period of July 1, 2026, through December 31, 2026, will be 7% (August 27, 2026)
+
+### 2025
+
+### December 2025
+
+- The 2026 California Employer’s Guide (DE 44) is now available online (December 18, 2025)
+- The 2026 Household Employer’s Guide (DE 8829) is now available online (December 18, 2025)
+- Visit the Rates and Withholding page for the 2026 UI, ETT, and SDI Rates, CA Withholding Schedules, and Taxable Values of Meals and Lodging (December 18, 2025)
+
+### November 2025
+
+- Federal Unemployment Tax Act (FUTA) Information for Wages Employers Paid in 2025 (November 18, 2025)
+- Interest Rate Announced: The interest rate charged on all delinquent taxes for the period of January 1, 2026, through June 30, 2026, will be 7% (November 3, 2025)
+
+### May 2025
+
+- Interest Rate Announced: The interest rate charged on all delinquent taxes for the period of July 1, 2025, through December 31, 2025, will be 7% (May 5, 2025)
+
+### January 2025
+
+- The 2025 California Employer’s Guide (DE 44) is now available online (January 1, 2025)
+- The 2025 Household Employer’s Guide (DE 8829) is now available online (January 1, 2025)
+
+### 2024
+
+### December 2024
+
+- Earned Income Tax Credit (EITC) Awareness Day is January 31, 2025 (December 27, 2024)
+
+### November 2024
+
+- Federal Unemployment Tax Act (FUTA) Information for Wages Employers Paid in 2024 (November 19, 2024)
+- Interest Rate Announced: The interest rate charged on all delinquent taxes for the period of January 1, 2025, through June 30, 2025, will be 8%. (November 1, 2024)
+- Visit the Rates and Withholding page for the 2025 UI, ETT, and SDI Rates, CA Withholding Schedules, and Taxable Values of Meals and Lodging (November 1, 2024)
+
+### April 2024
+
+- Interest Rate Announced: The interest rate charged on all delinquent taxes for the period of July 1, 2024, through December 31, 2024, will be 8%. (April 5, 2024)
+
+## Employer Updates
+
+### Improved Reserve Account Transfer Request
+
+We’ve improved the Reserve Account Transfer web request in e-Services for Business to make the process simpler and more efficient. The updated request now includes:
+
+- Prepopulated fields with key information, such as your business name, address, and account details to reduce errors and save time.
+- Clear, easy-to-follow instructions to guide you through each step and minimize delay.
+
+For more information on reserve account transfers, refer to the Information Sheet: California System of Experience Rating (DE 231Z) (PDF).
+
+Note: There are time limits to qualify for a reserve account transfer. If you would like to apply, submit your request as soon as you acquire your business.
+
+### Dependent Care Assistance Limits Increase for 2026
+
+Beginning January 1, 2026, the federal limit for employer-provided qualified dependent care assistance increased to $7,500 per year (or $3,750 for a married individual filing separately).
+
+For California payroll tax purposes, the new federal limit applies when determining wages subject to Unemployment Insurance (UI), Employment Training Tax (ETT), and State Disability Insurance (SDI).
+
+California did not adopt the higher federal limit for Personal Income Tax (PIT) purposes. The California PIT exclusion remains at $5,000 ( or $2,500 for a married individual filing separately).
+
+#### What employers need to know
+
+- Up to $7,500 in qualifying dependent care assistance is not taxed for UI, ETT, and SDI.
+- The exclusion is limited to $3,750 for a married individual filing separately.
+- For California PIT withholding and reporting, the exclusion remains $5,000 per year.
+- The exclusion remains $2,500 for a married individual filing separately.
+- Amounts above the PIT exclusion limit must be reported as PIT subject wages and are taxable.
+
+Review and update your payroll systems and procedures to ensure the correct limits are applied beginning in 2026.
+
+The EDD’s Types of Payments Information Sheet (DE 231TP) will be updated to reflect this change.
+
+#### Additional Resources
+
+- Public Law 119-21, section 70404 (amending IRC section 129).
+- FTB, Summary of Federal Income Tax Changes, Public Law 119-21.
+- Internal Revenue Code section 129 and Internal Revenue Code section 3306.
+- California Unemployment Insurance Code sections 938.3(b), 939., 13006, 13009(q), and 13009.5.
+- California Revenue and Taxation Code sections 17024.5 and California Revenue and Taxation Code 17131.
+
+### 2027 Tax Rate Information Notice
+
+Your 2027 Notice of Contribution Rates and Statement of Unemployment Insurance (UI) Reserve Account (DE 2088) will be mailed by December 31, 2026.
+
+What you need to do:
+
+- Review the DE 2088 for your 2027 tax rates and UI reserve account activity.
+- Update your rates in your payroll tax software, inform your employer representative, or payroll agent of the rates to ensure that you pay the right amount. The DE 2088 also notifies you if you are subject to ETT.
+- Review the itemized breakdown of your UI Reserve Account and your protest rights.
+
+For 2027, the UI taxable wage limit and the Employment Training Tax (ETT) taxable wage limit is $7,000 per employee. The ETT rate will remain at 0.1 percent (.001).
+
+Impact of using incorrect rate:
+
+- A higher UI rate may cause an overpayment.
+- A lower UI rate may cause an assessment with penalties.
+
+Please refer to the Explanation of the Notice of Contribution Rates and Statement of UI Reserve Account (DE 2088) for the Period Shown on Your DE 2088 (DE 2088C) for more details.
+
+To get specific rate information, change your address, or update your agent, go to e-Services for Business.
+
+### Self-Service Options for Online Tax Payment Plans using e-Services for Business
+
+We have expanded the online tax payment plan options in e-Services for Business. Employers can now choose one of four preset payment plans (6, 12, 18, or 24 months). They can also create a custom plan based on the payment amount or the number of payments. For more information, visit Online Payroll Tax Payment Plan.
+
+### Important Information About Your Benefit Charge Statement
+
+Your annual Statement of Charges to Reserve Account (DE 428T) will be issued between August and September 2026.
+
+This statement shows the Unemployment Insurance (UI) benefit charges and credits applied to your reserve account from July 1, 2025, through June 30, 2026. These charges are based on UI benefits paid to your former employees and may affect your UI contribution rate for the 2027 tax year.
+
+#### Get Your Statement as an Electronic Text File
+
+You can request your DE 428T as an electronic text file that can be imported into a spreadsheet. This makes it easier to sort, filter, review, and analyze your benefit charge information.
+
+To request this option, contact the Contribution Rate Group at 1-916-654-6573.
+
+#### Verify Benefit Charge Information
+
+It is important to verify the following for each benefit charge:
+
+- The name and Social Security Number match a former employee.
+- If the former employee worked for you within 18 months before the claim date.
+
+If you find any incorrect information on your DE 428T or have additional details to provide, you can file a protest within 60 days from the issued date on your DE 428T. Review the Information Sheet: Statement of Charges to Reserve Account (DE 428T) (DE 428I) (PDF) for more details.
+
+#### How to File a Protest
+
+- Online: Use your e-Services for Business account to file a protest. Learn more in this tutorial.
+- Mail: Complete the DE 428T Protest Sample Form (DE 428C) (PDF) and mail it to:
+
+Employment Development Department
+Contribution Rate Group
+PO Box 826831
+Sacramento, CA 94230-6831
+
+#### Questions or Need Help?
+
+Contact the Taxpayer Assistance Center at 1-888-745-3886.
+
+### Employment Status Update: Licensed Manicurists and Commercial Fishers Labor Code sections 2778 and 2783
+
+What’s Changing
+Recent changes to state law under Assembly Bill (AB) 1514 affect how you decide if licensed manicurists and commercial fishers are employees or independent contractors. These changes reinstate or extend exceptions that allow you to use the Borello test instead of the ABC test when specific requirements are met.
+
+Licensed Manicurists
+The prior exception that allowed licensed manicurists to use the Borello test expired on January 1, 2025.
+
+AB 1514 reinstates this exception starting January 1, 2026, through December 31, 2028. During this period, use the Borello test if all statutory requirements are met. For services performed in 2025, you must use the ABC test.
+
+Commercial Fishers
+AB 1514 also extends this exception for commercial fishers through December 31, 2030. When all requirements are met, use the Borello test to decide whether a commercial fisher is an employee or an independent contractor.
+
+What You Need to Do
+Review your worker classifications to make sure you are following the updated requirements.
+
+More Information
+For more information, visit the employment status portal.
+
+### New Updates to e-Services for Business
+
+We’ve made several updates to e-Services for Business to make it easier to use, simpler to navigate, and more secure. This is part of our ongoing effort to provide users with the best online experience possible. Here are a few examples:
+
+- A new color scheme that helps users quickly see which tasks need attention.
+- Users no longer have to log back in after canceling access to an account, which helps save time.
+- A simpler process for linking payment sources to multiple accounts.
+- Upfront checks that block password-protected or corrupted files so they don’t cause delays.
+
+### Login Verification (Multi-Factor Authentication) is Now Here
+
+Employer Services Online now uses login verification using multi-factor authentication as an added layer of security when accessing your online account.
+
+- Existing users will be prompted to enroll in login verification when logging in.
+- New users will enroll in login verification during the Employer Services Online enrollment process.
+
+View the Employer Services Online FAQs or watch the Create a Username and Password (YouTube) tutorial for help enrolling in login verification. You can also visit e-Services for Business for more information.
+
+## State of Emergency Declarations
+
+Get the latest emergency updates for California employers. Learn what to do and where to find help if a disaster affects your business.
+
+### Current State-Declared Disasters
+
+### December 2026
+
+- Los Angeles and Ventura Counties – Current Emergency and Disaster Assistance for Employers (December 2, 2026)
+
+### November 2026
+
+- Imperial and Humboldt Counties – Current Emergency and Disaster Assistance for Employers (November 10, 2026)
+
+### October 2026
+
+- Imperial, Los Angeles, Orange, and San Diego Counties – Current Emergency and Disaster Assistance for Employers (October 15, 2026)
+- Tuolumne County – Current Emergency and Disaster Assistance for Employers (October 15, 2026)
+
+### August 2026
+
+- Calaveras County – Current Emergency and Disaster Assistance for Employers (August 6, 2026)
+
+### June 2026
+
+- Los Angeles County – Current Emergency and Disaster Assistance for Employers (June 20, 2026)
+
+### May 2026
+
+- Orange County – Current Emergency and Disaster Assistance for Employers (May 23, 2026)
+
+### April 2026
+
+- Imperial County – Current Emergency and Disaster Assistance for Employers (April 17, 2026)
+- Santa Barbara and Santa Cruz Counties – Current Emergency and Disaster Assistance for Employers (April 17, 2026)
+- Mendocino, Sonoma, and Ventura Counties – Current Emergency and Disaster Assistance for Employers (April 17, 2026)
+- Sonoma County – Current Emergency and Disaster Assistance for Employers (April 17, 2026)
+- City of Arcata in Humboldt County – Current Emergency and Disaster Assistance for Employers (April 17, 2026)
+
+### Annual Updates
+
+- Interest Rates on Overdue Taxes
+- Federal Unemployment Tax Act Information
+- Rates and Withholding Schedules
+- Meals and Lodging Values
+
+### Resources
+
+- Assembly Bill 5
+- Payroll Tax Webinars
+- CalSavers Retirement Savings Program
+- Help Fight Fraud
+- Newsroom
+
+[image: Made in CA_Horizontal.webp]
+
+Did you know? California is the nation’s manufacturing powerhouse, with 45,000 manufacturing businesses — 89% of them small businesses. The new Made in California program is now open to eligible manufacturers of all sizes, helping California businesses stand out. Learn more and apply!
+
+Made in California

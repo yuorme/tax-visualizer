@@ -1,0 +1,35 @@
+p669-ca-conformity:
+  label: FTB analysis of Public Law 119-21 sections 70404 and 70405
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/about-ftb/data-reports-plans/Summary-of-Federal-Income-Tax-Changes/index.html
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p669-ca-dependent-benefits:
+  label: California Employer News and Updates
+  publisher: California Employment Development Department
+  url: https://edd.ca.gov/en/payroll_taxes/employer-news/
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p669-co-care:
+  label: Child and Dependent Care Expenses Credit (October 2026)
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/sites/default/files/2026-10/ITT_Child_and_Dependent_Care_Expenses_Credit_Oct_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p669-or-wfhdc:
+  label: 2025 Schedule OR-WFHDC, Oregon Working Family Household and Dependent Care Credit, 150-101-195
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-wfhdc_101-195_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p669-or-rule:
+  label: Oregon Administrative Rule 150-315-0121, Working Family Household and Dependent Care Credit
+  publisher: Oregon Department of Revenue
+  url: https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=238482
+  vintage: "2018"
+  retrievedOn: 2026-12-05
+  publicationStatus: final

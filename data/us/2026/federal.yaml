@@ -385,6 +385,7 @@ incomeTax:
             estimated: true
             derivation: Half of twelve months for the shared residence input. Actual days and part-year exceptions
               can be entered as a residence test result. See https://github.com/yuorme/tax-visualizer/issues/679.
+        full-time-student-minimum-months: { status: available, value: 5, unit: months, evidence: *care-credit }
         deemed-earned-income-monthly-minimum:
           fields:
             one-person: { status: available, value: 250, unit: USD/month, evidence: *care-credit }
