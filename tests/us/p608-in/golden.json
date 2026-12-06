@@ -27,8 +27,38 @@
     "creditWins": [18562, 400, 19],
     "tie": [18564, 400, 18],
     "deductionWins": [18566, 400, 0],
+    "fractionalTies": [
+      {
+        "wages": 19558,
+        "county": "009",
+        "cityRate": 0.26,
+        "cityTax": 50.8508,
+        "countyTax": 464,
+        "state": 526,
+        "credit": 21,
+        "score": 1388.8508
+      },
+      {
+        "wages": 19564,
+        "county": "089",
+        "cityRate": 3.82,
+        "cityTax": 747.3448,
+        "countyTax": 278,
+        "state": 530,
+        "credit": 18,
+        "score": 1903.3448
+      }
+    ],
     "itemized": { "payment": 808, "taxable": 1999, "regular": 199, "score": 1007 }
   },
+  "jointElderlyAt999": [
+    { "ages": [65, 66], "months": [6, 5], "days": [179, 179], "award": 100 },
+    { "ages": [65, 66], "months": [6, 6], "days": [179, 180], "award": 140 },
+    { "ages": [64, 65], "months": [6, 6], "days": [179, 180], "award": 100 },
+    { "ages": [64, 65], "months": [5, 6], "days": [179, 180], "award": 0 },
+    { "ages": [65, 66], "months": [6, 6], "days": [180, 180], "award": 0 },
+    { "ages": [65, 66], "months": [5, 5], "days": [179, 179], "award": 0 }
+  ],
   "elderly": [
     [999, 100, 140],
     [1000, 50, 90],

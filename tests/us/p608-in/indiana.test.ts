@@ -178,6 +178,55 @@ test("The federal table can make the homeowner deduction win even when Indiana's
   assert.equal(income.score, expected.score);
 });
 
+for (const row of golden.lakeElection.fractionalTies) {
+  test(`Lake election retains the $${row.credit} credit on the exact $${row.score} tie`, () => {
+    const scenario = household("US-IN", {
+      wages: [row.wages],
+      adultAge: 24,
+      tenure: "owner",
+      overrides: { inCountyFips: row.county, annualPropertyBill: 400, cityEffectivePercentOfGross: row.cityRate },
+    });
+    const deduction = complete(scenario, data);
+    assert.ok(scenario.homeOverrides);
+    scenario.homeOverrides.inLakeResidentialCreditClaimed = true;
+    const claimed = complete(scenario, data);
+    assert.equal(claimed.credit("in-lake-county"), row.credit);
+    assert.equal(claimed.tax("city-income"), row.cityTax);
+    assert.equal(claimed.tax("county-income"), row.countyTax);
+    assert.equal(claimed.tax("state-income"), row.state);
+    assert.equal(claimed.income.score, row.score);
+    assert.equal(deduction.income.score, row.score);
+  });
+}
+
+test("Indiana's 10% EIC match has published 2026 Schedule 5 evidence", () => {
+  assert.ok(state && state.incomeTax.credits.status === "available");
+  const program = state.incomeTax.credits.programs.find(p => p.id === "in-eitc");
+  assert.ok(program);
+  const expected = { sources: ["p414-in-2026-return"], vintage: "2026", basis: "published", estimated: false };
+  assert.deepEqual(program.evidence, expected);
+  assert.deepEqual(program.params.rate, { status: "available", value: 0.1, unit: "fraction", evidence: expected });
+});
+
+test("An attested separate-return Lake worksheet reports its tracking issue", () => {
+  const input = creditInput({
+    id: "lake-separate",
+    jurisdiction: "US-IN",
+    status: "single",
+    income: 9000,
+    tax: 0,
+    net: 0,
+    expected: {},
+  });
+  input.data = data.jurisdictions[0];
+  input.base.filingStatus = "married-filing-separately";
+  input.base.returnLines = { lakeResidentialCredit: 150 };
+  input.jurisdictionInputs.inLakeResidentialCreditClaimed = true;
+  const result = calculateStateCredits(input);
+  assert.equal(result.status, "incomplete");
+  assert.ok(result.gaps.some(g => g.reason.includes("#680")));
+});
+
 test("Refundable credits offset the filed county liability before weighting each balance", () => {
   for (const [cityRate, numerator] of [
     [0, 851720329],
@@ -271,32 +320,70 @@ test("Schedule 5 tables A/B use federal AGI, year-end age and each spouse's elig
   assert.ok(unknown.gaps.some(g => g.path.endsWith("inElderlyClaim") && g.reason.includes("#672")));
 });
 
-test("Joint Table A requires six resident months and fewer than 180 prison days for each spouse", () => {
-  const qualifies = { residentMonths: 6, prisonDays: 179 };
-  for (const fails of [
-    { residentMonths: 5, prisonDays: 179 },
-    { residentMonths: 6, prisonDays: 180 },
-  ]) {
-    for (const facts of [
-      [qualifies, fails],
-      [fails, qualifies],
-      [fails, fails],
+test("Schedule 5 distinguishes the claimant's prison days from joint table eligibility", () => {
+  for (const row of golden.jointElderlyAt999) {
+    for (const order of [
+      [0, 1],
+      [1, 0],
     ]) {
-      const result = elderly(999, [65, 66], facts);
+      const result = elderly(
+        999,
+        order.map(i => row.ages[i]),
+        order.map(i => ({
+          residentMonths: row.months[i],
+          prisonDays: row.days[i],
+        })),
+      );
       assert.equal(result.status, "complete");
-      assert.equal(result.value.netIncomeTax, facts.includes(qualifies) ? -100 : 0);
+      assert.equal(result.value.refundableCredits.find(c => c.programId === "in-elderly")?.amount, row.award);
     }
   }
 });
 
-test("A January 1 birthday uses calendar age on Schedule 5 and flags the federal senior household gap", () => {
+test("Missing younger spouse facts matter when only that spouse can claim", () => {
+  for (const days of [179, 180]) {
+    const result = elderly(999, [64, 65], [undefined, { residentMonths: 6, prisonDays: days }]);
+    if (days === 180) {
+      assert.equal(result.status, "incomplete");
+      assert.ok(result.gaps.some(g => g.path.endsWith("adult-0.inElderlyClaim")));
+    } else {
+      assert.equal(result.status, "complete");
+      assert.equal(result.value.netIncomeTax, -100);
+    }
+  }
+});
+
+test("A January 1 birthday uses calendar age on Indiana Schedule 5", () => {
   const worksheet = elderly(999, [64], [undefined], true);
   assert.equal(worksheet.status, "complete");
   assert.equal(worksheet.value.netIncomeTax, 0);
-  const scenario = household("US-IN", { wages: [999], adultAge: 64, entries: noRent });
-  scenario.filingUnit.adults[0].januaryFirstBirthday = true;
-  const { tax } = calculateHousehold(scenario, data).results[0];
-  assert.equal(tax.status, "incomplete");
-  assert.ok(tax.gaps.some(g => g.reason.includes("#672")));
-  assert.equal(tax.netYearlyTax, null);
 });
+
+for (const [status, wages, birthdayAdult] of [
+  ["single", [40000], 0],
+  ["married-filing-jointly", [20000, 20000], 1],
+] as const) {
+  test(`The federal senior gap excludes every jurisdiction when adult ${birthdayAdult + 1} turns 65 on January 1`, () => {
+    const scenario = household("US-IN", { wages: [...wages], status, entries: noRent });
+    Object.assign(scenario.filingUnit.adults[birthdayAdult], { age: 64, januaryFirstBirthday: true });
+    const { results } = calculateHousehold(scenario, year);
+    assert.equal(results.length, year.jurisdictions.length);
+    const texas = results.find(row => row.jurisdiction === "US-TX");
+    assert.ok(texas);
+    assert.equal(texas.tax.status, "incomplete", "Texas");
+    assert.ok(
+      texas.tax.gaps.some(g => g.reason.includes("#672")),
+      "Texas",
+    );
+    for (const { tax, jurisdiction } of results) {
+      assert.equal(tax.status, "incomplete", jurisdiction);
+      assert.equal(tax.eligibleForRanking, false, jurisdiction);
+      assert.equal(tax.netYearlyTax, null, jurisdiction);
+      if (jurisdiction === "US-IN")
+        assert.ok(
+          tax.gaps.some(g => g.reason.includes("#672")),
+          jurisdiction,
+        );
+    }
+  });
+}

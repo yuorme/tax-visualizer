@@ -1,4 +1,4 @@
-import { attainedAge, type FilingUnit, filingUnitSchema, type UsScenario } from "../../../../../contracts/household.ts";
+import type { FilingUnit, UsScenario } from "../../../../../contracts/household.ts";
 import type {
   JurisdictionInputs,
   SharedHouseholdQuantities,
@@ -86,16 +86,6 @@ function residentLines(
 export const indianaResident: StateBaseFormula = context => {
   const { input, program } = context;
   requireElection(input.elections.state, ["no-deduction"]);
-  if (
-    context.options.federalData &&
-    input.filingUnit.adults.some(
-      a => !filingUnitSchema.shape.adults.element.shape.age.safeParse(attainedAge(a)).success,
-    )
-  )
-    throw new CoverageError(
-      "filingUnit.adults.age",
-      "Federal senior deductions for this Indiana household require #672",
-    );
   const lines = residentLines(
     input.filingUnit,
     input.quantities.tenure,
