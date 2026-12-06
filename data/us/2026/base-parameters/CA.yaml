@@ -1,0 +1,10 @@
+ca-resident-base:
+  dependent-care-exclusion-maximum:
+    status: available
+    value: 5000
+    unit: USD/year
+    evidence:
+      sources: [p669-ca-dependent-benefits, p669-ca-conformity]
+      vintage: "2026"
+      basis: published
+      estimated: false

@@ -16,7 +16,11 @@ const root = path.resolve(import.meta.dirname, "../../..");
 const read = (file: string) => JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "pilot", file), "utf8"));
 const imports = read("imports.json") as Record<
   string,
-  { commit: string; files: { path: string; sha256: string }[]; sources: Record<string, string> }
+  {
+    commit: string;
+    files: { path: string; sha256: string; productionSha256?: string; change?: string }[];
+    sources: Record<string, string>;
+  }
 >;
 
 test("P4 pilot loads CA/TX/NY with production federal inputs and all 117 pilot sources", () => {
@@ -38,7 +42,11 @@ test("P4 pilot preserves approved regional files and resolves every imported sou
     assert.ok(item.commit.startsWith(approved[code as keyof typeof approved]), code);
     for (const file of item.files) {
       const bytes = fs.readFileSync(path.join(root, file.path));
-      assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256, file.path);
+      if (file.path === "data/us/2026/west/CA.yaml") {
+        assert.equal(file.sha256, "a687c05de11fc7c773c46cf04b0667c72b41ba32e019e5f62de1e602c322921d");
+        assert.ok(file.change?.includes("/issues/669"));
+        assert.equal(createHash("sha256").update(bytes).digest("hex"), file.productionSha256, file.path);
+      } else assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256, file.path);
     }
     for (const [id, extract] of Object.entries(item.sources)) {
       assert.ok(year.sources[id], id);
