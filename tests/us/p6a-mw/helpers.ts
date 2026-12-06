@@ -75,7 +75,6 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
         grossAnnualWages,
         annualHealthPremium: c.premiums?.[i] ?? 0,
         healthPremiumTreatment: c.afterTax ? "after-tax" : "section125",
-        careFullTimeStudent: false,
         traditional401kAnnual: c.traditional?.[i] ?? 0,
         roth401kAnnual: c.roth?.[i] ?? 0,
       })),

@@ -112,7 +112,6 @@ function hawaiiHeadOfHousehold() {
   const scenario = moved("tx-renting-family", "US-HI");
   scenario.filingUnit.filingStatus = "head-of-household";
   scenario.filingUnit.adults.pop();
-  scenario.filingUnit.adults[0].careFullTimeStudent = false;
   return scenario;
 }
 

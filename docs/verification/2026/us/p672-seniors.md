@@ -91,9 +91,10 @@ zero premiums and no other deductions or receipts. Liability is filed in whole d
   The $35 care credit leaves $518 − $35 = $483 available on Form 8880 line 11. A confirmed nonstudent's
   $1,000 Roth deferral gives min($500, $483) = $483 credit, $0 federal net and **$5,143.50** yearly.
   A student gets $0 saver credit and owes **$5,626.50** yearly. A saved deemed month with no reason leaves
-  the federal result and yearly total incomplete. A student month establishes full-time enrollment for its
-  contributor. An incapacity month or absence of a care claim leaves enrollment unresolved. If the other spouse's credit
-  already uses the full liability, the unknown status cannot change that candidate's Form 8880 amount.
+  the federal result and yearly total incomplete until the contributor's student status resolves the credit.
+  A student month establishes full-time enrollment for its contributor. An incapacity month or absence of care months
+  preserves the nonstudent assumption. If the other spouse's credit already uses the full liability, the return
+  stays complete because the unknown status cannot change the award.
   [Form 8880, lines 7–12](../sources/p672-form-8880.txt) · [Remaining input coverage][remaining]
 - **January 1, 2009 birth.** Form 8880 excludes contributors born after this date. A blind independent
   nonstudent born on January 1 is still 17 on December 31, 2026 and has attained 18 for the federal test.
@@ -193,10 +194,10 @@ in the joint thresholds for Part V and Schedule R. Omitting Schedule R from net 
 The owner ledger rejected both gross property and gross-derived CT-40, and preserved a direct county override.
 Expanding the archived age coverage or enabling Texas prematurely failed the destination tests. Restoring the
 unbounded editor failed the browser regression. The editor accepts 120, matching the dependent age control.
-Round two adds two Indiana households with four complete outcomes. Tests reject awarding or denying an
-unresolved credit, presuming nonstudent status from incapacity or absence of a care claim, and raising a gap
-after the other spouse exhausts the liability. Each side of the January 1, 2009 cutoff rejects a wrong age test.
-Earlier saver-credit examples now specify the nonstudent fact used in their original calculations.
+Round two tests both resolutions of an unspecified care month, the liability limit and the January 1, 2009 cutoff.
+A separate Indiana regression uses P5's joint filers earning $24,000 each, with no care months or student answers.
+Their $3,000 and $1,000 Roth deferrals give a 50% × ($2,000 + $1,000) = $1,500 credit, leaving $83 federal tax.
+Requiring every contributor to attest student status made that household incomplete.
 The new statutory parameters and source extracts are published amounts. The existing federal table-layout and
 optional state or local payment estimates retain their provenance in the output.
 [Publication verification][publication] · [Schedule A estimates][salt]

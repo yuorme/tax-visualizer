@@ -198,7 +198,6 @@ test("PA Schedule DC caps the statutory credit by PA taxable income and the numb
       dependents: ages.map(age => child(age)),
       overrides: locals,
     });
-    scenario.filingUnit.adults[0].careFullTimeStudent = false;
     scenario.filingUnit.paScheduleDC = { qualifyingExpenses: expenses, receivedFederalCredit: true };
     assert.equal(award(scenario, dc), expected, JSON.stringify({ wages, ages, expenses }));
   }
@@ -210,7 +209,7 @@ test("the PA income-tax line carries the Schedule DC estimate when the credit is
     [0, 0],
   ]) {
     const scenario = careHousehold(45000, [expenses]);
-    Object.assign(scenario.filingUnit.adults[0], { careFullTimeStudent: false, traditional401kAnnual: 5000 });
+    scenario.filingUnit.adults[0].traditional401kAnnual = 5000;
     const { bar, credit } = stateResult(scenario, data);
     assert.equal(credit(dc), expectedCredit);
     const line = bar.tax.lines.find(line => line.id === "state-income");

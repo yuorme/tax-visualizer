@@ -102,7 +102,6 @@ function scenario(jurisdiction: Jurisdiction, wages: number[], status?: FilingSt
       eligibleForFilingStatus: true,
       adults: wages.map((grossAnnualWages, index) => ({
         id: `adult-${index}`,
-        careFullTimeStudent: false,
         age: 40,
         eligibleSsn: true,
         grossAnnualWages,

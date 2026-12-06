@@ -38,25 +38,26 @@ function retirementSavingsCredit(
   const cap = number(saver, "contribution-cap-per-adult", "USD/year");
   const minimumAge = number(saver, "minimum-age", "years");
   if (!rate || !remainingTax) return 0;
-  const columns: { worker: WorkerWageBases; confirmedNonstudent: boolean }[] = [];
+  const columns: { worker: WorkerWageBases; studentStatusUnknown: boolean }[] = [];
   for (const w of workers) {
     if (!w.traditional401kReduction && !w.roth401kPayment) continue;
     const adult = unit.adults.find(a => a.id === w.workerId);
     if (!adult || attainedAge(adult) < minimumAge || adult.careFullTimeStudent) continue;
-    if (unit.dependentCare?.deemedEarningsMonths?.some(m => m.workerId === w.workerId && m.reason === "student"))
-      continue;
-    columns.push({ worker: w, confirmedNonstudent: adult.careFullTimeStudent === false });
+    const months = unit.dependentCare?.deemedEarningsMonths?.filter(m => m.workerId === w.workerId) ?? [];
+    if (months.some(m => m.reason === "student")) continue;
+    const studentStatusUnknown = adult.careFullTimeStudent === undefined && months.some(m => m.reason === undefined);
+    columns.push({ worker: w, studentStatusUnknown });
   }
   const creditAt = (distributions: number) => {
-    let confirmed = 0;
+    let minimumBase = 0;
     let possible = 0;
-    for (const { worker, confirmedNonstudent } of columns) {
+    for (const { worker, studentStatusUnknown } of columns) {
       const net = decimalSum(worker.traditional401kReduction, worker.roth401kPayment, -distributions);
       const base = Math.min(cap, Math.max(0, net));
-      if (confirmedNonstudent) confirmed += base;
+      if (!studentStatusUnknown) minimumBase += base;
       possible += base;
     }
-    return { minimum: Math.min(remainingTax, confirmed * rate), maximum: Math.min(remainingTax, possible * rate) };
+    return { minimum: Math.min(remainingTax, minimumBase * rate), maximum: Math.min(remainingTax, possible * rate) };
   };
   const credit = creditAt(countable);
   if (credit.minimum !== credit.maximum)

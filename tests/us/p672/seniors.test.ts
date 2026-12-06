@@ -120,7 +120,7 @@ test("Form 8880 preserves the other spouse's eligible deferral in either column"
     overrides: { inCountyFips: "057" },
   });
   Object.assign(s.filingUnit.adults[0], { age: 65, careFullTimeStudent: true, roth401kAnnual: 1000 });
-  Object.assign(s.filingUnit.adults[1], { careFullTimeStudent: false, roth401kAnnual: 400 });
+  s.filingUnit.adults[1].roth401kAnnual = 400;
   for (let i = 0; i < 2; i++) {
     const { federal } = complete(s, indiana).income;
     assert.equal(federal.additionalLines.saversCredit, 200);
@@ -151,7 +151,6 @@ test("Schedule R tests both spouses' ages independently of SSNs and caps the cre
 
 test("Indiana uses the filed federal AGI at the half-dollar exemption boundary", () => {
   const s = household("US-IN", { wages: [45000], adultAge: 65, overrides: { inCountyFips: "057" } });
-  s.filingUnit.adults[0].careFullTimeStudent = false;
   for (const [deferral, expected] of [
     [5000.51, 2500],
     [5000.5, 2000],

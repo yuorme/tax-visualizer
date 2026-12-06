@@ -692,7 +692,7 @@ test("MO Form 8863 nonrefundable and refundable amounts reach the correct federa
 
 test("MO Form 8863 consumes federal liability before the saver and child credits", () => {
   const scenario = household("US-MO", { wages: [20000], dependents: [child(8)] });
-  Object.assign(scenario.filingUnit.adults[0], { careFullTimeStudent: false, roth401kAnnual: 1000 });
+  scenario.filingUnit.adults[0].roth401kAnnual = 1000;
   scenario.filingUnit.nonrefundableEducationCredit = 300;
   const federal = stateResult(scenario).income.federal;
   assert.equal(federal.taxBeforeCredits, 393);

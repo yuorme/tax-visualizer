@@ -75,7 +75,6 @@ test("Maryland applies the filing gate to federal income wages after qualifying 
     traditional401k: 1000,
     overrides: { marylandLocality: "baltimore-city" },
   });
-  input.filingUnit.adults[0].careFullTimeStudent = false;
   const result = complete(input, data);
   assert.equal(result.income.stateTaxes[0].taxBeforeCredits, 0);
   assert.equal(result.tax("city-income"), 0);
