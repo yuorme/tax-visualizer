@@ -321,11 +321,29 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       "Enter the Indiana property bill after senior or blindness relief (#696)",
     );
   // The final DC lease determines Schedule H. Tax paid on the former home still enters the ledger and Schedule A.
-  if (overrides?.dcScheduleH?.priorDcOwnerMonths)
+  const housing = overrides?.dcScheduleH;
+  if (housing?.priorDcOwnerMonths)
     inputs.annualOwnerTax =
-      overrides.annualPropertyBill === undefined
+      overrides?.annualPropertyBill === undefined
         ? missing("USD/year", "Enter the actual DC tax paid on the former home (#702)")
         : entered(overrides.annualPropertyBill, "USD/year");
+  else if (
+    (housing?.finalDcRentalMonths !== undefined || housing?.priorDcRentalMonths !== undefined) &&
+    housing.priorDcOwnerMonths === undefined &&
+    (housing.finalDcRentalMonths ?? 0) + (housing.priorDcRentalMonths ?? 0) < 12 &&
+    data.housingCredits.status === "available" &&
+    data.housingCredits.programs.some(rule => rule.program === "dc-schedule-h-v2")
+  ) {
+    const needsFinalTerm = housing.finalDcRentalMonths === undefined;
+    inputs.annualOwnerTax = {
+      status: "missing",
+      unit: "USD/year",
+      path: needsFinalTerm ? "dcScheduleH.finalDcRentalMonths" : "dcScheduleH.priorDcOwnerMonths",
+      reason: needsFinalTerm
+        ? "Enter the final DC lease term to establish the housing history (#702)"
+        : "Enter the earlier months as a DC owner of record to establish property tax (#702)",
+    };
+  }
   if (
     data.jurisdiction === "US-DC" &&
     (quantities.tenure === "owner" || overrides?.dcScheduleH?.priorDcOwnerMonths) &&

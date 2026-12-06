@@ -125,6 +125,19 @@ the two zero-credit exits, the ordinary income cap, calendar age, deed and rent-
 prior ownership, annualization, and the former-home bill. All 12 added golden cases have two expected fields.
 The pre-existing numeric expectations retain their values.
 
+## Round-two former-home bill
+
+At $80,050 AGI, even a full year at $1,000 monthly rent gives only $2,400 of deemed tax. The $2,401.50
+contribution makes Schedule H **$0**. A final six-month lease and zero earlier rental months leave six months
+of DC housing history unresolved. The former-home tax could change both the property line and itemized deductions.
+The property line therefore stays missing and the household is unranked until ownership is resolved. Entering
+zero owner months gives **$16,531.825**. For six owner months, adding the $675 net bill to $7,082 federal tax,
+$3,326 DC tax and $6,123.825 payroll gives **$17,206.825**. [Former-home facts][gap]
+
+At $1,200 monthly rent the same six owner months and six rental months account for the full year. The claimant
+can omit earlier rental months. The credit is **$479** and yearly tax is **$16,727.825**.
+[DC Code §47–1806.06(e)][law] · [OTR mixed-tenure example, p. 2][faq]
+
 ## Initial guard-only probe
 
 In a scratch copy, bypassing just the DC senior guard gave the $80,050 owner the correct $149 Schedule H credit

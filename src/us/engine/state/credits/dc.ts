@@ -47,7 +47,7 @@ function legacyScheduleHRent(
       "Earlier DC tenancies are required to establish the full year",
     );
   if (!months || months + (facts?.priorDcRentalMonths ?? 0) !== yearMonths) return 0;
-  return qualifyingRent(input, months, yearMonths, readAmount, false);
+  return qualifyingRent(input, months, yearMonths, readAmount, "v1");
 }
 
 function qualifyingRent(
@@ -55,22 +55,25 @@ function qualifyingRent(
   months: number,
   yearMonths: number,
   readAmount: typeof amount,
-  requireActual: boolean,
+  version: "v1" | "v2",
 ) {
   const facts = input.jurisdictionInputs.dcScheduleH;
+  const issue = version === "v2" ? " (#702)" : "";
   if (
     input.quantities.housingSubsidyStatus !== "unsubsidized" &&
     !(facts?.taxablePrivateRental && facts.annualRentalSupplement !== undefined)
   )
     throw new CoverageError(
       "quantities.housingSubsidyStatus",
-      "Enter the rental supplement and whether the property is a taxable private rental (#702)",
+      `Enter the rental supplement and whether the property is a taxable private rental${issue}`,
     );
   if (
-    (requireActual || months !== yearMonths || input.quantities.housingSubsidyStatus !== "unsubsidized") &&
+    (months !== yearMonths ||
+      input.quantities.housingSubsidyStatus !== "unsubsidized" ||
+      (version === "v2" && input.filingUnit.adults.some(outsideWorkingAgeCoverage))) &&
     input.quantities.rentBasis !== "actual-qualifying-rent"
   )
-    throw new CoverageError("quantities.monthlyQualifyingRent", "Enter the rent paid under the last lease (#702)");
+    throw new CoverageError("quantities.monthlyQualifyingRent", `Enter the rent paid under the last lease${issue}`);
   return facts?.finalDcRentalMonths === undefined
     ? readAmount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent")
     : decimalProduct(
@@ -130,7 +133,7 @@ function scheduleHRent(
       throw new CoverageError("dcScheduleH.priorDcOwnerMonths", "Enter earlier months as a DC owner of record (#702)");
     return 0;
   }
-  return qualifyingRent(input, months, yearMonths, readAmount, input.filingUnit.adults.some(outsideWorkingAgeCoverage));
+  return qualifyingRent(input, months, yearMonths, readAmount, "v2");
 }
 
 function matchingClaimants(input: CreditInput) {

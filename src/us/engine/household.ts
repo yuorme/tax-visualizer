@@ -136,7 +136,9 @@ function calculateBar(
     ? []
     : local.flatMap(line => (line.status === "missing" ? [{ path: line.id, reason: line.reason }] : []));
   // Preserve independent property and payroll lines when a destination cannot price the full return.
-  const seniorCoverage = covered(() => {
+  const householdCoverage = covered(() => {
+    const bill = inputs.annualOwnerTax;
+    if (bill.status === "missing" && bill.path) throw new CoverageError(bill.path, bill.reason);
     if (!filingUnit.adults.some(outsideWorkingAgeCoverage) || jurisdiction === "US-ND") return;
     if (jurisdiction === "US-DC") {
       if (inputs.annualOwnerTax.status === "missing")
@@ -158,14 +160,14 @@ function calculateBar(
     if (filingUnit.adults.some(a => a.annualQualifyingPension))
       throw new CoverageError("annualQualifyingPension", "Indiana pension adjustments require the pension type (#696)");
   });
-  if (seniorCoverage.status === "incomplete") incomeGaps.unshift(...seniorCoverage.gaps);
+  if (householdCoverage.status === "incomplete") incomeGaps.unshift(...householdCoverage.gaps);
   const workers = quantities.workers;
   const stateEvidence = programEvidence([...Object.values(data.incomeTax), data.housingCredits]);
   let incomeTax: Covered<ScoredElection>;
   if (workers.status === "incomplete") {
     incomeTax =
-      seniorCoverage.status === "incomplete"
-        ? { status: "incomplete", gaps: [...seniorCoverage.gaps, ...workers.gaps] }
+      householdCoverage.status === "incomplete"
+        ? { status: "incomplete", gaps: [...householdCoverage.gaps, ...workers.gaps] }
         : workers;
     lines.push({
       kind: "tax",

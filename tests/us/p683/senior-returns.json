@@ -37,5 +37,6 @@
   "staleAgeAboveCeiling": { "gap": "dcScheduleH.claimantAge", "subtotal": 11045.7265 },
   "staleAgeExemptRental": { "gap": "dcScheduleH.claimantAge", "subtotal": 1147.5 },
   "januaryBirthdayOverOrdinaryCap": { "gap": "dcScheduleH.claimantAge", "subtotal": 15355 },
-  "savedCalendarBirthday": { "credit": 550, "total": 1597.5 }
+  "savedCalendarBirthday": { "credit": 550, "total": 1597.5 },
+  "mixedTenureZeroCredit": { "credit": 0, "total": 17206.825 }
 }

@@ -304,6 +304,9 @@ test("DC annualizes the final lease after verified ownership and accounts for th
   overrides.annualPropertyBill = 675;
   const row = checkReturn(rent, golden.mixedTenure);
   assert.equal(row.tax("property"), 675);
+  delete overrides.dcScheduleH.priorDcRentalMonths;
+  checkReturn(rent, golden.mixedTenure);
+  overrides.dcScheduleH.priorDcRentalMonths = 0;
   overrides.propertyReliefAlreadyIncluded = false;
   checkGap(rent, golden.formerBillMissing);
   delete overrides.propertyReliefAlreadyIncluded;
@@ -314,6 +317,31 @@ test("DC annualizes the final lease after verified ownership and accounts for th
   checkReturn(rent, golden.zeroBill);
   overrides.dcScheduleH.priorDcOwnerMonths = 7;
   assert.throws(() => calculateHousehold(rent, district), /exceed the year/);
+});
+
+test("A zero Schedule H credit does not settle property tax for an incomplete DC housing year", () => {
+  const rent = household("US-DC", {
+    wages: [80050],
+    entries: { monthlyQualifyingRent: 1000 },
+    overrides: { dcScheduleH: { finalDcRentalMonths: 6, priorDcRentalMonths: 0 } },
+  });
+  rent.filingUnit.adults[0].age = 70;
+  rent.housingSubsidyStatus = "unsubsidized";
+  const overrides = rent.homeOverrides;
+  assert.ok(overrides?.dcScheduleH);
+  const row = calculateHousehold(rent, district).results[0];
+  const property = row.tax.lines.find(line => line.id === "property");
+  assert.ok(property?.status === "missing", `property tax for the unresolved months was ${property?.amount}`);
+  assert.match(property.reason, /#702/);
+  checkGap(rent, golden.unknownPriorTenure);
+  rent.filingUnit.adults[0].age = 40;
+  checkGap(rent, golden.unknownPriorTenure);
+  rent.filingUnit.adults[0].age = 70;
+  overrides.dcScheduleH.priorDcOwnerMonths = 0;
+  checkReturn(rent, golden.zeroBill);
+  overrides.dcScheduleH.priorDcOwnerMonths = 6;
+  overrides.annualPropertyBill = 675;
+  assert.equal(checkReturn(rent, golden.mixedTenureZeroCredit).tax("property"), 675);
 });
 
 test("DC v2 checks the deed when a spouse selects the senior owner award", () => {
@@ -382,4 +410,27 @@ test("The 2026 Schedule H selects v2 and archived v1 retains its original claima
   const saved = owner([40025, 40025], [69, 70], 2550, { claimantId: "adult-1" });
   assert.equal(complete(saved, archived).credit("dc-schedule-h"), golden.olderSpouse.credit);
   checkGap(saved, golden.unknownClaimantEligibility);
+
+  const rent = household("US-DC", { wages: [40000], entries: { monthlyQualifyingRent: 1200 } });
+  function expectArchivedMessage(path: string, reason: string) {
+    const result = calculateHousehold(rent, archived).results[0];
+    assert.ok(result.incomeTax.status === "incomplete");
+    assert.deepEqual(result.incomeTax.gaps[0], { path, reason });
+  }
+  rent.housingSubsidyStatus = "unknown";
+  expectArchivedMessage(
+    "quantities.housingSubsidyStatus",
+    "Enter the rental supplement and whether the property is a taxable private rental",
+  );
+  rent.homeOverrides = {
+    home: "US-DC",
+    year: 2026,
+    dcScheduleH: { taxablePrivateRental: true, annualRentalSupplement: 0 },
+  };
+  delete rent.household.monthlyQualifyingRent;
+  expectArchivedMessage("quantities.monthlyQualifyingRent", "Enter the rent paid under the last lease");
+  rent.homeOverrides.dcScheduleH = { finalDcRentalMonths: 6, priorDcRentalMonths: 0 };
+  const archivedRenter = complete(rent, archived);
+  assert.equal(archivedRenter.tax("property"), 0);
+  assert.equal(archivedRenter.credit("dc-schedule-h"), 0);
 });
