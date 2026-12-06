@@ -935,6 +935,25 @@ test("MN prior-bill tax-benefit recovery adds only the taxable portion to AGI an
   assert.throws(() => run(721), /cannot exceed the refund/);
 });
 
+test("MN taxable prior-bill recovery lowers federal EITC in the AGI phaseout", () => {
+  for (const [federallyTaxableAmount, credit] of [
+    [0, 3447],
+    [300, 3399],
+  ]) {
+    const {
+      income: { federal },
+    } = result("US-MN", {
+      wages: [30000],
+      dependents: [child(4)],
+      tenure: "owner",
+      overrides: { mnPriorYearPropertyTaxRefund: { amountReceived: 720, federallyTaxableAmount } },
+    });
+    assert.equal(federal.additionalLines.earnedIncome, 30000);
+    assert.equal(federal.adjustedGrossIncome, 30000 + federallyTaxableAmount);
+    assert.equal(federal.earnedIncomeCredit, credit);
+  }
+});
+
 test("Form 6251 line 2b removes the taxable Minnesota property-tax recovery from AMTI", () => {
   const expected = golden.probes.MN.recoveryAmt;
   for (const amountReceived of [720, 900]) {
@@ -999,6 +1018,15 @@ test("MN mobile-home lot rent enters Worksheet 1 separately from direct property
   assert.equal(value.tax("property"), 2000);
   assert.equal(value.income.stateReturn.bases[0].taxableIncome, 81331);
   assert.equal(value.income.federal.allowedSalt - value.income.estimatedStateLocalIncomeTaxPaid.value, 669);
+});
+
+test("MN rounds the mobile-home lot-rent share before choosing the M1PR worksheet", () => {
+  const value = mnOwner(
+    { mnHomesteadRefundReceived: { priorYearHouseholdIncome: 100000, qualifyingLotRent: 6050 } },
+    2471,
+  );
+  assert.equal(value.tax("property"), 2471);
+  assert.equal(value.credit("mn-homeowner-refund"), 941);
 });
 
 test("MN saved owner-to-renter edit clears the homeowner claim and preserves withholding", () => {

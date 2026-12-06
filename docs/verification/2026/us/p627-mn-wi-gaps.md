@@ -59,12 +59,19 @@ A separate partial-recovery case has $5,000 wages and $300 taxable out of $720. 
 is $5,000, and one child's refundable earned-income route gives 15% × ($5,000 − $2,500) = $375.
 [M1 table][m1] · [IRS recovery rule][salt]
 
+With one qualifying child and $30,000 in wages, the one-child federal EITC row at the $30,025 midpoint gives
+round($4,427 − 15.98% × ($30,025 − $23,890)) = $3,447. A $300 taxable portion of a $720 prior-bill refund
+leaves earnings at $30,000 and raises AGI to $30,300. The $30,325 midpoint gives $3,399 by the same formula.
+Worksheet A takes the smaller lookup, so EITC falls by $48. [IRS EITC table][eitc-table] · [2026 parameters][rates]
+
 For a head of household with one 18-year-old dependent, $240,000 wages, $30,000 property tax and a fully taxable
 $720 prior-bill refund, regular AGI is $240,720. The $40,400 SALT cap leaves $200,320 taxable. Regular tax is
 $16,155 + 24% × ($200,320 − $105,700) = $38,863.80. Form 6251 adds back $40,400 on line 2a and subtracts $720
 on line 2b, giving $240,000 of AMTI. After the $90,100 exemption, tentative minimum tax is $149,900 × 26% =
 $38,974. The additional AMT falls from $297.40 to $110.20, and federal tax falls from $39,161.20 to **$38,974**.
 A $900 receipt with the same $720 taxable portion gives the same line 2b adjustment and federal tax.
+The calculation starts with regular AGI and removes the taxable portions of the Minnesota receipt and the
+New Jersey ANCHOR recovery when present, preserving the existing results.
 [2026 draft Form 6251, lines 2a–2b][amt] · [Revenue Procedure 2025-32, sections 4.01 and 4.10][rates]
 
 ### Special-only filing and mobile homes
@@ -84,6 +91,12 @@ With $12,000 lot rent and a $2,000 bill, M1PR line 14 is $2,040 + $2,000 = $4,04
 ($4,040 − $2,200) × 63% rounds to $1,159. Line 17a adds $172, for **$0 → $1,331**. The gross property ledger
 stays $2,000. A same-year receipt leaves $669 deductible and $81,331 M1 taxable at $18,000 interest.
 [Worksheet 1, p. 12 and refund worksheet, p. 23][mn]
+
+With $6,050 lot rent and a $2,471 direct bill, Worksheet 1 rounds $6,050 × 17% = $1,028.50 to $1,029.
+That makes line 16 exactly $3,500, the first dollar that uses the worksheet. At $100,000 of line 13 income,
+the contribution is $2,200. The regular refund is ($3,500 − $2,200) × 63% = $819. Line 17a adds
+round($819 × 14.88%) = $122 for **$941**. Carrying the half dollar would select the table's $812 entry
+and give $933 after line 17a. [Worksheet 1, refund table and refund worksheet][mn] · [M1PR lines 16–18][form]
 
 ## Minnesota Paid Leave
 
@@ -135,3 +148,4 @@ All four original moved-household goldens keep their inputs and expected values.
 [pickup]: ../sources/p627-mn-employer-pickup.txt
 [amt]: ../sources/p627-irs-6251.txt
 [rates]: ../sources/p4-fed-irs-inflation.txt
+[eitc-table]: https://www.irs.gov/publications/p1040
