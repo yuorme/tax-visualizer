@@ -6,6 +6,7 @@ import { gunzipSync } from "node:zlib";
 import { parse } from "yaml";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear, validateYear } from "../../../src/us/data/load.ts";
+import type { Parameter } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateFederalSubtraction } from "../../../src/us/engine/state/federal-deduction/index.ts";
 import households from "./households.json" with { type: "json" };
@@ -21,11 +22,58 @@ const original = validateYear({
 });
 const destinations = ["US-CA", "US-NY", "US-TX"] as const;
 
+function linkCityWorksheetEstimate(param: Parameter): void {
+  if (typeof param !== "object") return;
+  if (Array.isArray(param)) param.forEach(linkCityWorksheetEstimate);
+  else if ("fields" in param) Object.values(param.fields).forEach(linkCityWorksheetEstimate);
+  else if (param.status === "available" && param.evidence.estimated)
+    param.evidence.derivation += " See https://github.com/yuorme/tax-visualizer/issues/669.";
+}
+
 test("production NY includes every reviewed IT-213 and IT-214 parameter", () => {
   const expected = loadYear(2026, path.join(import.meta.dirname, "../p6c/inputs")).jurisdictions.find(
     column => column.jurisdiction === "US-NY",
   );
   assert.ok(expected);
+  assert.equal(expected.incomeTax.credits.status, "available");
+  for (const rule of expected.incomeTax.credits.programs) {
+    if (!["ny-dependent-care-2026", "nyc-dependent-care-inventory"].includes(rule.id)) continue;
+    for (const key of ["coverage-trigger", "modelled-at-launch", "not-yet-modelled", "launch-assumption"])
+      delete rule.params[key];
+    rule.params["requires-care-claim"] = true;
+    rule.params["uses-filed-care-lines"] = true;
+    if (rule.id === "ny-dependent-care-2026") {
+      rule.params["ordinary-half-year-months"] = {
+        status: "available",
+        value: 6,
+        unit: "months",
+        evidence: { sources: ["p4-ne-fix-ny-budget-2026"], vintage: "2026", basis: "published", estimated: false },
+      };
+    }
+    if (rule.id === "nyc-dependent-care-inventory") {
+      Object.values(rule.params).forEach(linkCityWorksheetEstimate);
+      const table = rule.params["percentage-table-over-through"];
+      assert.ok(Array.isArray(table));
+      for (const [index, percent] of [
+        [6, 55.5],
+        [15, 28.5],
+      ]) {
+        const row: Parameter = table[index];
+        assert.ok(typeof row === "object" && "fields" in row);
+        const datum: Parameter = row.fields["state-credit-percent"];
+        assert.ok(typeof datum === "object" && "status" in datum && datum.status === "available");
+        datum.value = percent;
+      }
+    }
+    rule.evidence = {
+      sources: [...rule.evidence.sources, ...(rule.id === "nyc-dependent-care-inventory" ? ["p669-nyc-care-law"] : [])],
+      vintage: "2026 law and latest published worksheet",
+      basis: "carry-forward",
+      estimated: true,
+      derivation:
+        "The 2026 statutory rules use the latest published form for worksheet line selection and whole-dollar entries. See https://github.com/yuorme/tax-visualizer/issues/669.",
+    };
+  }
   assert.deepEqual(newYork.incomeTax.credits, expected.incomeTax.credits);
   assert.deepEqual(newYork.housingCredits, expected.housingCredits);
 });

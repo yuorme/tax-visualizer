@@ -2742,11 +2742,11 @@ incomeTax:
           from: 2026-01-01
           through: 2026-12-31
         evidence:
-          sources:
-            - p4-ne-fix-ny-budget-2026
-          vintage: 2026 enacted A10009C
-          basis: published
-          estimated: false
+          sources: [p4-ne-fix-ny-budget-2026]
+          vintage: 2026 law and latest published worksheet
+          basis: carry-forward
+          estimated: true
+          derivation: The 2026 statutory rules use the latest published form for worksheet line selection and whole-dollar entries. See https://github.com/yuorme/tax-visualizer/issues/669.
         filingStatuses:
           - single
           - head-of-household
@@ -2886,10 +2886,8 @@ incomeTax:
             own child under19. Physically/mentally incapable spouse/dependent can qualify. MFS generally
             excluded except statutory living-apart exception. Credit floor0;20-dollar reduction per
             complete1000 over750000; pre2025 IRC references.
-          modelled-at-launch: false
-          not-yet-modelled: true
-          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-            computed. Retain statutory parameters for future implementation.
+          uses-filed-care-lines: true
+          requires-care-claim: true
       - id: ny-noncustodial-earned-income
         program: ny-noncustodial-earned-income
         stage: state-credit
@@ -3186,15 +3184,11 @@ incomeTax:
           from: 2026-01-01
           through: 2026-12-31
         evidence:
-          sources:
-            - p4-ne-fix-ny-nyc-credits
-            - p4-ne-fix-ny-care-form
-          vintage: 2026 law/guidance in force; 2025
+          sources: [p4-ne-fix-ny-nyc-credits, p4-ne-fix-ny-care-form, p669-nyc-care-law]
+          vintage: 2026 law and latest published worksheet
           basis: carry-forward
           estimated: true
-          derivation: Carry final2025 IT216-I Worksheet2 under-four allocation and city percentage table to2026 pending
-            final municipal worksheet. Allocate state credit by actual eligible under-four expenses over all
-            eligible expenses,rounded to4 decimals,capped at1,before applying the city percentage.
+          derivation: The 2026 statutory rules use the latest published form for worksheet line selection and whole-dollar entries. See https://github.com/yuorme/tax-visualizer/issues/669.
         filingStatuses:
           - single
           - head-of-household
@@ -3236,10 +3230,8 @@ incomeTax:
             credit to qualifying children under4 before applying the city percentage. Municipality
             credit,separate from state tax and Basic75000 benchmark (zero at benchmark). No launch care
             expenses.
-          modelled-at-launch: false
-          not-yet-modelled: true
-          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-            computed. Retain statutory parameters for future implementation.
+          uses-filed-care-lines: true
+          requires-care-claim: true
           state-credit-percent-full-through-agi:
             status: available
             value: 25000
@@ -3253,7 +3245,7 @@ incomeTax:
               estimated: true
               derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                 percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
-                attributable to under4 children.
+                attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
           phaseout-agi-step:
             status: available
             value: 200
@@ -3267,7 +3259,7 @@ incomeTax:
               estimated: true
               derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                 percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
-                attributable to under4 children.
+                attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
           reduction-per-step-percentage-points:
             status: available
             value: 3
@@ -3281,7 +3273,7 @@ incomeTax:
               estimated: true
               derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                 percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
-                attributable to under4 children.
+                attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
           phaseout-start-percent:
             status: available
             value: 75
@@ -3295,7 +3287,7 @@ incomeTax:
               estimated: true
               derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                 percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
-                attributable to under4 children.
+                attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
           phaseout-instructions: 75% through25000; each200 AGI band above25000 reduces3 percentage points (first
             band735/1000=73.5% per official midpoint table, then70.5%,67.5%,...). Zero above30000. Retained
             full table is authoritative, not a simple ceiling-step formula.
@@ -3314,7 +3306,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 25200
@@ -3328,7 +3320,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 73.5
@@ -3342,7 +3334,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3357,7 +3349,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 25400
@@ -3371,7 +3363,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 70.5
@@ -3385,7 +3377,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3400,7 +3392,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 25600
@@ -3414,7 +3406,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 67.5
@@ -3428,7 +3420,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3443,7 +3435,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 25800
@@ -3457,7 +3449,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 64.5
@@ -3471,7 +3463,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3486,7 +3478,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 26000
@@ -3500,7 +3492,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 61.5
@@ -3514,7 +3506,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3529,7 +3521,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 26200
@@ -3543,7 +3535,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 58.5
@@ -3557,7 +3549,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3572,7 +3564,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 26400
@@ -3586,10 +3578,10 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
-                  value: 55.50000000000001
+                  value: 55.5
                   unit: percent
                   evidence:
                     sources:
@@ -3600,7 +3592,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3615,7 +3607,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 26600
@@ -3629,7 +3621,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 52.5
@@ -3643,7 +3635,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3658,7 +3650,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 26800
@@ -3672,7 +3664,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 49.5
@@ -3686,7 +3678,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3701,7 +3693,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 27000
@@ -3715,7 +3707,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 46.5
@@ -3729,7 +3721,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3744,7 +3736,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 27200
@@ -3758,7 +3750,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 43.5
@@ -3772,7 +3764,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3787,7 +3779,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 27400
@@ -3801,7 +3793,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 40.5
@@ -3815,7 +3807,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3830,7 +3822,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 27600
@@ -3844,7 +3836,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 37.5
@@ -3858,7 +3850,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3873,7 +3865,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 27800
@@ -3887,7 +3879,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 34.5
@@ -3901,7 +3893,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3916,7 +3908,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 28000
@@ -3930,7 +3922,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 31.5
@@ -3944,7 +3936,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -3959,7 +3951,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 28200
@@ -3973,10 +3965,10 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
-                  value: 28.499999999999996
+                  value: 28.5
                   unit: percent
                   evidence:
                     sources:
@@ -3987,7 +3979,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -4002,7 +3994,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 28400
@@ -4016,7 +4008,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 25.5
@@ -4030,7 +4022,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -4045,7 +4037,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 28600
@@ -4059,7 +4051,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 22.5
@@ -4073,7 +4065,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -4088,7 +4080,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 28800
@@ -4102,7 +4094,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 19.5
@@ -4116,7 +4108,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -4131,7 +4123,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 29000
@@ -4145,7 +4137,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 16.5
@@ -4159,7 +4151,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -4174,7 +4166,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 29200
@@ -4188,7 +4180,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 13.5
@@ -4202,7 +4194,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -4217,7 +4209,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 29400
@@ -4231,7 +4223,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 10.5
@@ -4245,7 +4237,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -4260,7 +4252,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 29600
@@ -4274,7 +4266,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 7.5
@@ -4288,7 +4280,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -4303,7 +4295,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 29800
@@ -4317,7 +4309,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 4.5
@@ -4331,7 +4323,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
             - fields:
                 agi-over:
                   status: available
@@ -4346,7 +4338,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 agi-through:
                   status: available
                   value: 30000
@@ -4360,7 +4352,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
                 state-credit-percent:
                   status: available
                   value: 1.5
@@ -4374,7 +4366,7 @@ incomeTax:
                     estimated: true
                     derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                       percentage table to2026 pending final2026 municipal worksheet; apply only to state
-                      credit attributable to under4 children.
+                      credit attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
           full-credit-percent-through25000:
             status: available
             value: 75
@@ -4388,7 +4380,7 @@ incomeTax:
               estimated: true
               derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                 percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
-                attributable to under4 children.
+                attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
           zero-over-agi:
             status: available
             value: 30000
@@ -4402,7 +4394,7 @@ incomeTax:
               estimated: true
               derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                 percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
-                attributable to under4 children.
+                attributable to under4 children. See https://github.com/yuorme/tax-visualizer/issues/669.
           allocate-state-credit-by-under-four-expenses: true
           under-four-expense-ratio-decimals:
             status: available
@@ -4417,7 +4409,7 @@ incomeTax:
               estimated: true
               derivation: Carry final2025 IT216-I Worksheet2 under-four allocation and city percentage table to2026 pending
                 final municipal worksheet. Allocate state credit by actual eligible under-four expenses over
-                all eligible expenses,rounded to4 decimals,capped at1,before applying the city percentage.
+                all eligible expenses,rounded to4 decimals,capped at1,before applying the city percentage. See https://github.com/yuorme/tax-visualizer/issues/669.
           under-four-expense-allocation: "IT216-I Worksheet2 lines2-5: numerator=IT216 line23 expenses for qualifying
             children under4; denominator=IT216 line3a eligible care expenses for all qualifying individuals.
             Divide,round to4 decimals,cap at1; no eligible expenses gives no city credit. Multiply state

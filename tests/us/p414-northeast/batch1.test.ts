@@ -56,7 +56,13 @@ test("Northeast batch 1 pins every collector import and the exact reviewed-chang
       .digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
     if (actual !== file.sha256) {
-      assert.equal(file.change, "#598, #597 (Schedule 3 vehicle tax credit description)", file.path);
+      assert.equal(
+        file.change,
+        file.path.endsWith("/ME.yaml")
+          ? "https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)"
+          : "#598, #597 (Schedule 3 vehicle tax credit description)",
+        file.path,
+      );
       changed.push(file.path);
     }
     if (file.collectorPath) {
@@ -65,7 +71,7 @@ test("Northeast batch 1 pins every collector import and the exact reviewed-chang
     paths.push(file.path);
   }
   assert.equal(new Set(paths).size, imports.files.length);
-  assert.deepEqual(changed, ["data/us/2026/northeast/CT.yaml"]);
+  assert.deepEqual(changed, ["data/us/2026/northeast/CT.yaml", "data/us/2026/northeast/ME.yaml"]);
   for (const code of states) {
     assert.ok(paths.includes(`data/us/2026/northeast/${code}.yaml`));
     for (const kind of ["driving", "housing", "irs-spending", "local-income"])

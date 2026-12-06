@@ -1,0 +1,175 @@
+Title: 2025 NJ-1040 Instructions
+URL: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: fe7977419b70d0c3dcc392c328adc5f58f3b99937e0d2f79aecf6ac368872c31
+Publication date modified: 2025-11-21
+PDF pages: 45-46 of 70
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 45 of 70 ---
+
+2025 Form NJ-1040 43
+If we deny your request, you must refile your claim through
+the Department of Labor and Workforce Development by com-
+pleting Form UC-9A.
+Line 62 – Wounded Warrior Caregivers
+Credit
+You are eligible for this credit if you provided care for a rela-
+tive who is a qualifying armed services member and your gross
+income was $100,000 or less (married, filing joint; head of
+household; qualifying widow(er)) or $50,000 or less (single;
+married, filing separate).
+A relative is a:
+Spouse
+Parent
+Child
+Brother
+Sister
+Grandparent
+Grandchild
+Aunt
+Uncle
+First Cousin
+Nephew
+Niece
+Great-grandparent
+Great-grandchild
+The above relationships by marriage (e.g., stepchild, mother-
+in-law, etc.)
+A qualifying armed services member is a person who:
+• Was honorably discharged or released under honorable
+circumstances by the last day of the tax year; and
+• Has a disability arising from active U.S. military service
+in any war or conflict on or after September 11, 2001;
+and
+• Has either a 100% disability rating or receives individual
+unemployability benefits (one disability of at least 60%
+or two disabilities with a combined rating of at least 70%
+and one of those is at least 40%); and
+• Lived with you in New Jersey for at least six months of
+the tax year.
+Complete Schedule NJ-WWC to calculate the credit, and enter
+the amount on line 62. If two or more people care for the same
+person, the credit is apportioned based on the share of total
+care expenses for the year.
+Part-Year Residents. You must use your income for the
+entire year when determining your eligibility.
+Enclose a copy of your caregiver approval
+letter the first time you claim the credit. You
+may be required to submit additional documentation to verify
+your eligibility.
+Line 63 – Pass-Through Business
+Alternative Income Tax Credit
+Enter your share of tax from Schedule NJ-BUS-1, Part II,
+line 5; Schedule NJ-BUS-1, Part III, line 5; or from Schedule
+NJK-1 received from an estate or trust.
+Enclose Schedule NJ-BUS-1 and a copy of
+your Schedule PTE-K-1, Schedule NJK-1
+from an estate or trust, NJK-1 from a partnership, and NJ-K-1
+from an S corporation with your return.
+Worksheet J
+Child and Dependent Care Credit
+1. Enter your federal credit for child and dependent care expenses. ...........................1.
+2. Enter your taxable income from
+line 42, NJ-1040. If blank, enter zero ....................2.
+3. Enter the percentage below based on the amount on line 2.
+If line 2 is Enter %
+$30,000 or less 50%
+Over $30,000 but not over $60,000 40%
+Over $60,000 but not over $90,000 30%
+Over $90,000 but not over $120,000 20%
+Over $120,000 but not over $150,000 10%
+Over $150,000 not eligible 3. %
+4. Multiply line 1 by the percentage on line 3. Also enter this amount on
+line 64, NJ-1040. Part-year residents see page 44. ..................................................4.
+(Keep for your records)
+
+--- PDF page 46 of 70 ---
+
+2025 Form NJ-104044
+Line 64 – Child and Dependent Care
+Credit
+The Child and Dependent Care Credit is available to certain
+taxpayers who have earned income and paid someone to care
+for a qualifying person so they can work or look for work.
+Use Worksheet J on page 43 to calculate the amount of your
+credit.
+Civil Union Couples. If you are filing a joint New Jersey return
+and one or both of you are allowed a federal credit for child and
+dependent care expenses, you may also be able to receive a New
+Jersey Child and Dependent Care Credit. If your filing status is
+married, filing separately, you are only eligible for the credit if
+you meet certain exceptions for federal purposes.
+If you file a joint federal return, use Worksheet J to calculate
+the amount of your New Jersey credit.
+If you did not file a joint federal return, prepare a federal return
+as if you were married, filing jointly, and calculate the amount
+of the federal credit for child and dependent care expenses you
+would have been eligible to receive. Use that amount on Work-
+sheet J to calculate your New Jersey credit. Fill in the oval
+below line 64 indicating you are a civil union couple.
+Enclose a copy of federal Form 2441 with
+your return.
+Part-Year Residents. You must use your taxable income
+for the entire year when determining your eligibility. Prorate
+your credit based on the number of months you were a New
+Jersey resident.
+See our website at nj.gov/treasury/taxation/depcarecred.shtml
+for more information.
+Line 65 – New Jersey Child Tax Credit
+If your taxable income is $80,000 or less, you are eligible for
+a credit for each dependent who is age 5 or younger on the last
+day of the tax year. If your filing status is married filing sepa-
+rately, you are not eligible for this credit.
+Calculating your credit
+1. Enter your taxable income from
+line 42, NJ-1040. If blank, enter zero.
+2. If line 1 is: Enter
+$30,000 or less $1,000
+Over Not over
+$30,000 $40,000 $ 800
+$40,000 $50,000 $ 600
+$50,000 $60,000 $ 400
+$60,000 $80,000 $ 200
+3. Enter the number of dependents claimed
+on lines 10 and 11, NJ-1040 who were
+age 5 or younger on the last day of the
+tax year (born 2020 or later). Also enter
+this number in the box provided at
+line 65, NJ-1040.
+4. Multiply line 2 by line 3. Also enter this
+amount on line 65, NJ-1040. Part-year
+residents see below.
+Part-Year Residents. You must use your taxable income
+for the entire year when determining your eligibility. Prorate
+your credit based on the number of months you were a New
+Jersey resident.
+See our website at www.nj.gov/treasury/taxation/individuals/
+childtaxcredit.shtml for more information.
+Line 66 – Total Withholdings, Credits,
+and Payments
+Add lines 55 through 65 and enter the total.
+Line 67 – Amount You Owe
+If line 66 is less than line 54, you have tax due. Subtract
+line 66 from line 54 and enter the result.
+If you would like to make a donation to the Charitable Cam-
+paigns, continue with line 70. Otherwise, continue with line 79.
+Note: If the amount on line 67 is more than $400, you may
+want to increase your estimated payments or contact your em-
+ployer for Form NJ-W4 to increase your withholdings.
+Line 68 – Overpayment Amount
+If line 66 is more than line 54, you have an overpayment. Sub-
+tract line 54 from line 66 and enter the result.
+Line 69 – Credit to Your 2026 Tax
+Enter the amount you want to credit to your 2026 tax. This
+amount will reduce your refund.
+Lines 70 through 77 – Charitable
+Contributions
+You can make a donation to one or more of the following
+charities. The amount you donate will reduce your refund or
+increase your balance due.
+To make a donation, check the appropriate box(es) and enter
+the amount you want to contribute on the corresponding line.
+Line 70 – Endangered Wildlife Fund
+Line 71 – Children’s Trust Fund

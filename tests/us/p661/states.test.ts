@@ -274,7 +274,9 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
       const gaps = incomplete(s, data);
       assert.ok(
         gaps.some(g =>
-          g.reason.includes(`https://github.com/yuorme/tax-visualizer/issues/${jurisdiction === "US-NE" ? 693 : 669}`),
+          g.reason.includes(
+            `https://github.com/yuorme/tax-visualizer/issues/${jurisdiction === "US-NE" ? 693 : jurisdiction === "US-ME" ? 700 : 669}`,
+          ),
         ),
         jurisdiction,
       );
@@ -291,6 +293,9 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
         assert.equal(actual.credit("dc-dependent-care"), probe.dcCare);
       }
       if (jurisdiction === "US-KS") assert.equal(actual.credit("ks-dependent-care"), probe.ksCare);
+      if (jurisdiction === "US-NY") assert.equal(actual.credit("ny-dependent-care-2026"), probe.nyCare);
+      if (jurisdiction === "US-NJ") assert.equal(actual.credit("nj-child-dependent-care"), probe.njCare);
+      if (jurisdiction === "US-VT") assert.equal(actual.credit("vt-dependent-care"), probe.vtCare);
       if (jurisdiction === "US-MD") assert.equal(actual.credit("md-dependent-care"), probe.mdCare);
       if (jurisdiction === "US-OR") assert.equal(actual.credit("or-working-family-dependent-care"), probe.or);
       if (jurisdiction === "US-PA") assert.equal(actual.line("credit:pa-child-dependent-care:applied"), probe.pa);
@@ -343,7 +348,9 @@ for (const probe of golden.stateCareProbes) {
         assert.equal(bar.incomeTax.status, "incomplete", jurisdiction);
         assert.ok(
           bar.incomeTax.gaps.some(g =>
-            g.reason.includes(`/issues/${["US-NE", "US-NM"].includes(jurisdiction) ? 693 : 669}`),
+            g.reason.includes(
+              `/issues/${["US-NE", "US-NM"].includes(jurisdiction) ? 693 : jurisdiction === "US-NJ" ? 700 : 669}`,
+            ),
           ),
           jurisdiction,
         );

@@ -1,0 +1,62 @@
+Title: Draft Bill Template
+URL: https://legislature.vermont.gov/Documents/2022/Docs/ACTS/ACT138/ACT138%20As%20Enacted.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: b2f851b8f14d6393178a0b9cc569d68bbfb9c50703ce4645f329098d1f902416
+Publication date modified: 2022-06-02
+PDF pages: 3-4 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 15 ---
+
+No. 138 Page 3 of 15
+2022
+VT LEG #363634 v.1
+Sec. 3. 32 V.S.A. § 5828c is amended to read:
+§ 5828c. LOW-INCOME CHILD AND DEPENDENT CARE CREDIT
+A resident of this State with federal adjusted gross income less than
+$30,000.00 (or $40,000.00 for married, filing jointly) shall be eligible for a
+refundable credit against the tax imposed under section 5822 of this title. The
+credit shall be equal to 50 72 percent of the federal child and dependent care
+credit allowed to the taxpayer for the taxable year for child or dependent care
+services provided in this State in a registered home or licensed facility certified
+by the Agency of Human Services as meeting national accreditation or national
+credential standards endorsed by the Agency. A credit under this section shall
+be in lieu of any child and dependent care credit available under subsection
+5822(d) of this title.
+* * * Earned Income Tax Credit * * *
+Sec. 4. 32 V.S.A. § 5828b(a) is amended to read:
+(a) A resident individual or part-year resident individual who is entitled to
+an earned income tax credit granted under the laws of the United States shall
+be entitled to a credit against the tax imposed for each year by section 5822 of
+this title. The credit shall be 36 38 percent of the earned income tax credit
+granted to the individual under the laws of the United States, multiplied by the
+percentage that the individual’s earned income that is earned or received
+during the period of the individual’s residency in this State bears to the
+individual’s total earned income.
+
+--- PDF page 4 of 15 ---
+
+No. 138 Page 4 of 15
+2022
+VT LEG #363634 v.1
+* * * Student Loan Interest Deduction * * *
+Sec. 5. 32 V.S.A. § 5811 is amended to read:
+§ 5811. DEFINITIONS
+The following definitions shall apply throughout As used in this chapter
+unless the context requires otherwise:
+* * *
+(21) “Taxable income” means, in the case of an individual, federal
+adjusted gross income determined without regard to 26 U.S.C. § 168(k) and:
+* * *
+(B) decreased by the following items of income (to the extent such
+income is included in federal adjusted gross income):
+* * *
+(iv) the portion of federally taxable benefits received under the
+federal Social Security Act that is required to be excluded under section 5830e
+of this chapter; and
+* * *
+(vi) the amount of interest paid by a qualified resident taxpayer
+during the taxable year on a qualified education loan for the costs of attendance
+at an eligible educational institution; and
+* * *

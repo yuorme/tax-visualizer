@@ -5733,11 +5733,11 @@ incomeTax:
           from: 2026-01-01
           through: 2026-12-31
         evidence:
-          sources:
-            - p4-ne-fix-me-care-law
-          vintage: 2026 law/guidance in force
-          basis: published
-          estimated: false
+          sources: [p4-ne-fix-me-care-law, p669-me-child-worksheet]
+          vintage: 2026 law and latest published worksheet
+          basis: carry-forward
+          estimated: true
+          derivation: The 2026 statutory rules use the latest published form for worksheet line selection and whole-dollar entries. See https://github.com/yuorme/tax-visualizer/issues/669.
         filingStatuses:
           - single
           - head-of-household
@@ -5777,10 +5777,8 @@ incomeTax:
           refundable-up-to-cap: true
           eligibility: IRC21 allowable federal credit; double portion attributable to state-certified quality child
             care. Amount above refund ceiling may offset Maine liability; no expenses double counted.
-          modelled-at-launch: false
-          not-yet-modelled: true
-          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-            computed. Retain statutory parameters for future implementation.
+          uses-filed-care-lines: true
+          requires-care-claim: true
       - id: me-adult-dependent-care
         program: me-adult-dependent-care
         stage: state-credit
@@ -5788,12 +5786,11 @@ incomeTax:
           from: 2026-01-01
           through: 2026-12-31
         evidence:
-          sources:
-            - p4-ne-fix-me-adult-care-law
-            - p4-ne-r2-me-adult-care-worksheet
-          vintage: 2026 law/guidance in force; 2025 worksheet, expense order confirmed by current36MRS5218-A
-          basis: published
-          estimated: false
+          sources: [p4-ne-fix-me-adult-care-law, p4-ne-r2-me-adult-care-worksheet]
+          vintage: 2026 law and latest published worksheet
+          basis: carry-forward
+          estimated: true
+          derivation: The 2026 statutory rules use the latest published form for worksheet line selection and whole-dollar entries. See https://github.com/yuorme/tax-visualizer/issues/669.
         filingStatuses:
           - single
           - head-of-household
@@ -5854,10 +5851,7 @@ incomeTax:
             qualifying adult day-care,hospice,respite bills not already used under federalIRC21. Remove
             federally used bills before applying the unchanged Maine3000/6000 cap,then use the applicable
             federal percentage and Maine25% multiplier. Refundable portion limited to500.
-          modelled-at-launch: false
-          not-yet-modelled: true
-          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-            computed. Retain statutory parameters for future implementation.
+          requires-care-claim: true
           exclude-federally-used-expenses-before-cap: true
           expense-calculation: First remove actual bills included in federal Form2441 line3 from qualifying adult
             day-care,hospice and respite expenses. Then cap the remaining aggregate at3000 for one qualifying

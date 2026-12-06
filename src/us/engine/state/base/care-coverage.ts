@@ -31,7 +31,13 @@ export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) 
   const unit = input.filingUnit;
   const claim = unit.dependentCare ?? unit.paScheduleDC;
   const excluded = claim?.excludedDependentCareBenefits ?? 0;
-  if (excluded && ["US-IA", "US-KS", "US-MN", "US-NE", "US-NM", "US-WI"].includes(input.data.jurisdiction) && federal) {
+  if (
+    excluded &&
+    ["US-IA", "US-KS", "US-ME", "US-MN", "US-NE", "US-NJ", "US-NM", "US-NY", "US-VT", "US-WI"].includes(
+      input.data.jurisdiction,
+    ) &&
+    federal
+  ) {
     const fsa = program(federal, "incomeTax", "us-federal-dependent-care-fsa-v1", unit.filingStatus);
     if (excluded > number(fsa.params, "annual-exclusion-limit", "USD/year"))
       throw new CoverageError(
@@ -60,7 +66,9 @@ export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) 
       )
         throw new CoverageError(
           rule.id,
-          "The entered federal care exclusion needs a state wage or care worksheet calculation. Coverage is deferred (#669, https://github.com/yuorme/tax-visualizer/issues/669).",
+          typeof rule.params["care-exclusion-coverage"] === "string"
+            ? rule.params["care-exclusion-coverage"]
+            : "The entered federal care exclusion needs a state wage or care worksheet calculation. Coverage is deferred (#669, https://github.com/yuorme/tax-visualizer/issues/669).",
         );
       const trigger = rule.params["coverage-trigger"];
       if (!trigger || !unmodelled(rule)) continue;
