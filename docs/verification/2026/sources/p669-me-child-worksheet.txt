@@ -1,0 +1,72 @@
+Title: Your child care provider may have a Star 5 Quality Certificate issued by the Department of Health and Human Services (DHHS), Office of
+URL: https://www3.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_child_care_tx_cr_fillable.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 8a2127daa80fd00d719cc4b59d32307ccaea20a1686211e61d4f4e3ae48a839b
+Publication date modified: 2025-10-03
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Your child care provider may have a Star 5 Quality Certificate issued by the Department of Health and Human Services (DHHS), Office of
+Child and Family Services (OFCS). If so, enter the child care provider’s Star 5 Child Care Quality certificate number in the space provided
+and enter your Star 5 child care expenses in column B. Otherwise, use only column A to calculate your child care credit. For a list of Star 5
+child care providers, go to maine.gov/dhhs/ocfs/support-for-families/child-care/quality-certificates or call OCFS at (207) 624-7909 Monday
+through Friday.
+Star 5 Child Care Program
+Name & Certificate Number: Column A Column B
+(do not enter the Child Care Program’s federal ID number) “Regular” “Star 5”
+Child Care Child Care
+Expenses Expenses
+1. Total expenses paid for child care services included on federal Form 2441,
+line 2, column (d). ................................................................................................... 1.$
+a. Column A - expenses paid for regular child care services included on line 1
+Column B - expenses paid for Star 5 child care services included on line 1 ................. 1a.
+b. Percentage of expenses paid. Column A - divide line 1a, column A by line 1
+Column B - divide line 1a, column B by line 1................ 1b.
+2. Enter amount from federal Form 1040 or 1040-SR, Schedule 3, line 2. ................ 2.$
+a. Column A - multiply line 2 by line 1b, column A
+Column B - multiply line 2 by line 1b, column B..............................................................2a.
+3. Maine Credit. Column A - multiply line 2a, column A by 25% (.25)
+Column B - multiply line 2a, column B by 50% (.50) ..................................... 3.
+4. Add line 3, column A and line 3, column B............................................................................................................ 4.
+NONRESIDENTS - skip lines 5 and 5a. Enter the amount from line 4 on line 6 and complete line 6a.
+5. Refundable child care credit. Residents and part-year residents only, enter line 4 or $500, whichever is less .. 5.
+a. MAINE RESIDENTS AND PART-YEAR RESIDENTS FILING SCHEDULE NR OR SCHEDULE NRH:
+You must prorate your refundable child care credit.
+For those filing Schedule NR, multiply line 5 by the Maine-source income ratio (1.0000 minus Schedule NR, line 7).
+For those filing Schedule NRH, multiply line 5 by the rate representing your portion of Maine adjusted
+gross income (Schedule NRH, line 7, column B). Then multiply the result by the Maine-source income
+ratio of your income (1.0000 minus Schedule NRH, line 7, column C). ..............................................................5a.
+► Enter line 5 (or line 5a for those filing Schedule NR or Schedule NRH) on Schedule A, line 2.
+6. Nonrefundable child care credit. Residents and part-year residents, subtract line 5 from line 4.
+Nonresidents, enter the amount from line 4. If negative, enter zero. .................................................................... 6.
+a. FOR THOSE FILING SCHEDULE NR OR SCHEDULE NRH:
+You must prorate your nonrefundable child care credit.
+For those filing Schedule NR, multiply line 6 by the Maine-source income ratio (1.0000 minus Schedule NR, line 7).
+For those filing Schedule NRH, multiply line 6 by the rate representing your portion of Maine adjusted
+gross income (Schedule NRH, line 7, column B). Then multiply the result by the Maine-source income
+ratio of your income (1.0000 minus Schedule NRH, line 7, column C). .............................................................. 6a.
+► Enter line 6 (or line 6a for those filing Schedule NR or Schedule NRH) on Schedule A, line 11.
+Revised: December 2025
+__________________________________________
+Child Care Credit Worksheet
+for Tax Year 2025
+36 M.R.S. § 5218
+Enclose with Form 1040ME.
+Your Social Security NumberName(s) as shown on Form 1040ME
+••
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00

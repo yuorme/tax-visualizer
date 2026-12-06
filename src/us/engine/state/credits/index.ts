@@ -145,7 +145,9 @@ export function createStateCreditCalculator(
             !care?.excludedDependentCareBenefits &&
             !care?.orStudentCare &&
             !(
-              (program.program === "ks-dependent-care-v1" || program.program === "ne-dependent-care-v1") &&
+              (program.params["uses-filed-care-lines"] === true ||
+                program.program === "ks-dependent-care-v1" ||
+                program.program === "ne-dependent-care-v1") &&
               hasForm2441Lines(federalLines(input).additionalLines)
             )
           )

@@ -1,0 +1,292 @@
+Title: Official Site of The State of New Jersey
+URL: https://www.nj.gov/treasury/taxation/prntgit.shtml
+Fetched: 2026-12-06
+SHA-256 of the original: 55e7b74b9b1fdf8d0235294361f62339211be36c0647aa13142014f29661f699
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+##### Please be advised that DORES has received the following notification from the New Jersey Cybersecurity & Communications Integration Cell (NJCCIC).
+
+###### It has been reported that phishing emails are being sent by external parties to other external recipients while disguising the sender address to appear as though the emails originate from the Department of Treasury. Please exercise caution when opening emails claiming to be from the Department of Treasury and verify the sender's email address before responding, clicking links, or opening attachments.
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### 2025 Income Tax Forms
+
+#### Resident - Returns and Instructions
+
+Form Number | Form Name | Document Type
+NJ-1040 | Resident Income Tax Return
+| Resident Income Tax Return Instructions
+Schedule NJ-HCC | Health Care Coverage - Required
+| NJ-EZ Enroll Form Easy Enrollment Health Insurance
+NJ-1040X | Amended Resident Income Tax Return
+| Amended Resident Income Tax Return Instructions
+
+#### Resident - Extension, Estimated Payments, and Payment Vouchers
+
+Form Number | Form Name | Document Type
+NJ-630 | Application for Extension of Time to File Income Tax Return
+NJ-1040-ES | Estimated Income Tax Payment Voucher for 2026
+NJ-1040-ES | Estimated Income Tax Payment Voucher for 2025
+| Estimated Income Tax Payment Instructions
+NJ-1040-V | Resident Income Tax Return Payment Voucher
+NJ-2210 | Underpayment of Estimated Tax by Individuals and Instructions
+
+#### Resident - Return Schedules
+
+Form Number | Form Name | Document Type
+GIT-311 | Neighborhood Revitalization State Tax Credit
+GIT-317 | Sheltered Workshop Tax Credit
+GIT-327 | Income Tax Film and Digital Media Tax Credit
+GIT-330 | Income Tax Apprenticeship Program Tax Credit
+GIT-337 | Income Tax Low Embodied Carbon Concrete Tax Credit
+GIT-DEP | Income Tax Depreciation Adjustment Worksheet
+NJ-1040-O | E-File Opt-Out Request Form
+NJ-2440 | Statement in Support of Exclusion for Amounts Received Under Accident and Health Insurance Plan For Personal Injuries or Sickness
+NJ-2450 | Employee's Claim for Credit for Excess WD/HC and Disability Contributions for Calendar Year
+Schedule COJ | Credit for Income of Wage Taxes Paid to Other Jurisdiction
+Schedule DOP & Schedule NJ-WCC | Net Gains or Income from Disposition of Property & Wounded Warrior Caregivers Credit
+Schedule NJ-BUS-1 | Business Income Summary Schedule
+Schedule NJ-BUS-2 | Alternative Business Calculation Adjustment
+| Worksheet G
+
+#### Resident - Property Tax Credit
+
+Form Number | Form Name | Document Type
+NJ-1040-HW | Property Tax Credit Application and Wounded Warrior Caregivers Credit Application
+| Property Tax Credit Application and Wounded Warrior Caregivers Credit Application Instructions
+
+#### Resident - Other Forms
+
+Form Number | Form Name | Document Type
+PA Form REV-419 | Employee's Nonwithholding Application Certificate - For Residents only
+
+#### Nonresident - Return and Instructions
+
+Form Number | Form Name | Document Type
+NJ-1040NR | Nonresident Income Tax Return
+| Nonresident Income Tax Return Instructions
+
+#### Nonresident - Extension, Estimated Payments, and Payment Vouchers
+
+Form Number | Form Name | Document Type
+NJ-630 | Application for Extension of Time to File Income Tax Return
+NJ-1040-ES | Estimated Income Tax Payment Voucher for 2026
+NJ-1040-ES | Estimated Income Tax Payment Voucher for 2025
+| Estimated Income Tax Payment Instructions
+NJ-1040NR-V | Nonresident Income Tax Payment Voucher
+NJ-2210NR | Underpayment of Estimated Tax by Nonresident Individuals and Instructions
+
+#### Nonresident - Return Schedules
+
+Form Number | Form Name | Document Type
+GIT-DEP | Income Tax Depreciation Adjustment Worksheet
+GIT-311 | Neighborhood Revitalization State Tax Credit
+GIT-317 | Sheltered Workshop Tax Credit
+GIT-327 | Income Tax Film and Digital Media Tax Credit
+GIT-330 | Income Tax Apprenticeship Program Tax Credit
+GIT-337 | Income Tax Low Embodied Carbon Concrete Tax Credit
+NJ-2440 | Statement in Support of Exclusion for Amounts Received Under Accident and Health Insurance Plan For Personal Injuries or Sickness
+NJ-2450 | Employee's Claim for Credit for Excess WD/HC and Disability Contributions for Calendar Year
+NJ-NR-A | Business Allocation Schedule and Instructions
+Schedule NJ-BUS-1 | Business Income Summary Schedule
+Schedule NJ-BUS-2 | Alternative Business Calculation Adjustment
+
+#### Nonresident - Other Forms
+
+Form Number | Form Name | Document Type
+NJ-165 | Employee's Certificate of Nonresidence in New Jersey
+
+#### Fiduciary - Returns and Instructions
+
+Grantor Trust and Electing Small Business Trust Notice
+
+Form Number | Form Name | Document Type
+NJ-1041 | Fiduciary Income Tax Return
+| Fiduciary Income Tax Return Instructions
+NJ-1041SB | Fiduciary Income Tax Return Electing Small Business Trust and Instructions
+
+#### Fiduciary - Extension, Estimated Payments, and Payment Vouchers
+
+Form Number | Form Name | Document Type
+NJ-630 | Application for Extension of Time to File Income Tax Return
+NJ-1040-ES | Estimated Income Tax Payment Voucher for 2026
+NJ-1040-ES | Estimated Income Tax Payment Voucher for 2025
+| Estimated Income Tax Payment Instructions
+NJ-1041-V | Fiduciary Income Tax Return Payment Voucher
+
+#### Fiduciary - Schedules
+
+Form Number | Form Name | Document Type
+GIT-DEP | Income Tax Depreciation Adjustment Worksheet
+GIT-311 | Neighborhood Revitalization State Tax Credit
+GIT-317 | Sheltered Workshop Tax Credit
+GIT-327 | Income Tax Film and Digital Media Tax Credit
+GIT-330 | Income Tax Apprenticeship Program Tax Credit
+GIT-337 | Income Tax Low Embodied Carbon Concrete Tax Credit
+Schedule NJ-BUS-1 | Business Income Summary Schedule
+Schedule NJ-BUS-2 | Alternative Business Calculation Adjustment
+
+#### Composite - Return and Instructions
+
+Form Number | Form Name | Document Type
+NJ-1080C | Nonresident Composite Income Tax Return and Schedules A and B
+| Composite Return and Schedule Instructions
+| Who Is Eligible to File Composite Income Tax Returns?
+NJ-1080E | Election to Participate in a Composite Return
+
+#### Composite - Extension, Estimated Payments, and Payment Vouchers
+
+Form Number | Form Name | Document Type
+NJ-1040-ES | Estimated Income Tax Payment Voucher for 2026
+NJ-1040-ES | Estimated Income Tax Payment Voucher for 2025
+| Estimated Income Tax Payment Instructions
+NJ-1040NR-V | Nonresident Income Tax Payment Voucher
+
+#### Composite - Diskette Specifications Directory
+
+Form Name | Document Type
+General Diskette Specifications - Participant & Nonparticipant Directory
+Record Layout and Description - Excel Spreadsheet
+Record Layout and Description - Lotus 1-2-3 Spreadsheet
+Record Layout and Description - Standard Format
+
+#### Other Forms
+
+These forms can be used by residents, nonresidents, fiduciary, or composite filers.
+
+Form Number | Form Name | Document Type
+C-4267 | Employee's Substitute Wage and Tax Statement
+DCC-1 | Request for Copies of Previously Filed Tax Returns
+NJ-W4 | Employee's Withholding Allowance Certificate
+NJ-W-4P | Certificate of Voluntary Withholding of Gross Income Tax from Pension and Annuity Payments
+| Change of Address
+
+#### Estimated Tax Forms for Nonresident Sellers of Real Property in New Jersey
+
+Electronic Signatures and the GIT/REP Forms
+
+Form Number | Form Name | Document Type
+A-3128 | Claim for Refund of Estimated Gross Income Tax Payment Required on the Sale of Real Property Located in New Jersey, under the provisions of C.55, PL 2004
+GIT/REP-1 | Nonresident Seller's Tax Declaration
+GIT/REP-2 | Nonresident Seller's Tax Prepayment Receipt
+GIT/REP-3 | Seller's Residency Certification/Exemption
+GIT/REP-4 | Waiver of Seller's Filing Requirement of GIT/REP Forms and Payment
+GIT/REP-4A | Waiver of Seller's Filing Requirement of GIT/REP Forms and Payment for Corrected Deed With No Consideration
+
+Last Updated: Monday, 10/26/26
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Division of Taxation
+
+##### Filing and Payments
+
+- File, Pay, and Manage Your Taxes
+- New Jersey Tax Portal
+- Forms and Instructions
+
+##### I am a(n)
+
+- Individual
+- Business
+- Nonprofit
+- Estate or Executor/Administrator
+- Tax Professional
+- U.S. Military Personnel/Veteran
+
+##### I Need To
+
+- Manage My Taxes
+- Check Refund Status
+- Respond to a Notice
+- Update My Information
+- Request a Payment Plan
+- Upload Requested Documents
+- Get a Copy of My Tax Return
+- Request an Inheritance Tax Waiver
+- Get Help and Support
+- Frequently Asked Questions
+- Office of the Taxpayer Advocate
+- Tax Resources
+- Events and Community Relations
+- Schedule an Appointment
+- Publications and Guidance
+- Audits and Collections
+- Explore Tax Information
+- Latest News and Updates
+- Property Tax Relief Programs
+- Disaster Relief
+- Tax Laws and Regulations
+- NJ Tax Alert
+- Fraud Prevention
+- Public Auctions
+
+##### Tax Types
+
+- Individual Income Tax
+- Sales and Use Tax
+- Corporation Business Tax
+- Partnerships
+- Employer Withholding (Payroll) Taxes
+- Pass-Through Business Alternative Income Tax (PTE/BAIT)
+- Inheritance and Estate Tax
+- Local Property Tax Administration
+- More Tax Types
+
+##### About Us
+
+##### Contact Us
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996- Department of the Treasury
+Division of Taxation
+PO Box 281
+Trenton, NJ 08695-0281
+Site Maintained by Division of Revenue and Enterprise Services

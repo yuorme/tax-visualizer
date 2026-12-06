@@ -1065,11 +1065,11 @@ incomeTax:
           from: 2026-01-01
           through: 2026-12-31
         evidence:
-          sources:
-            - p4-ne-fix-vt-care-law
-          vintage: 2026 law/guidance in force
-          basis: published
-          estimated: false
+          sources: [p4-ne-fix-vt-care-law, p669-vt-act-72, p4-ne-vt-credit-instructions-2025]
+          vintage: 2026 law and latest published worksheet
+          basis: carry-forward
+          estimated: true
+          derivation: The 2026 statutory rules use the latest published form for worksheet line selection and whole-dollar entries. See https://github.com/yuorme/tax-visualizer/issues/669.
         filingStatuses:
           - single
           - head-of-household
@@ -1083,14 +1083,13 @@ incomeTax:
             evidence:
               sources:
                 - p4-ne-fix-vt-care-law
+                - p669-vt-act-72
               vintage: 2026 law/guidance in force
               basis: published
               estimated: false
           refundable: true
-          modelled-at-launch: false
-          not-yet-modelled: true
-          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-            computed. Retain statutory parameters for future implementation.
+          uses-filed-care-lines: true
+          requires-care-claim: true
       - id: vt-elderly-disabled
         program: vt-elderly-disabled
         stage: state-credit

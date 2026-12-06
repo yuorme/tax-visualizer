@@ -10,7 +10,9 @@
     },
     {
       "path": "data/us/2026/northeast/ME.yaml",
-      "sha256": "dd936c116e4f2168a4952b895523d13fe8d170409353ed5947cf89bdf56f2789"
+      "sha256": "dd936c116e4f2168a4952b895523d13fe8d170409353ed5947cf89bdf56f2789",
+      "productionSha256": "bd2f5b7261cd9b47d66f9d34e318d7690cdf8a33a9acdce420206a4f612d2fc7",
+      "change": "https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)"
     },
     {
       "path": "data/us/2026/northeast/NH.yaml",

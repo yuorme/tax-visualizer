@@ -19,6 +19,7 @@ export function hasForm2441Lines(lines: Record<string, number>) {
 export function federalCareLine(
   { input, federalData }: CreditEnvironment,
   line: "dependentCareCredit" | "careTentativeCredit",
+  issue = 693,
 ) {
   const federal = federalLines(input);
   const filed = federal.additionalLines[line];
@@ -47,6 +48,6 @@ export function federalCareLine(
   }
   throw new CoverageError(
     "dependentCare",
-    "The state return needs the federal Form 2441 reference amount. See https://github.com/yuorme/tax-visualizer/issues/693.",
+    `The state return needs the federal Form 2441 reference amount. See https://github.com/yuorme/tax-visualizer/issues/${issue}.`,
   );
 }
