@@ -293,8 +293,8 @@ including local tax, each ledger line, yearly totals, ranking eligibility and se
   single-filer coverage gap. The schedule supplement preserves the age-55 test and full qualifying
   distribution exclusion. With $50,000 wages and $10,000 of federally taxable qualified pension income,
   age 54 leaves $43,900 taxable and $1,628 after rounding and the ordinary $40 credit. Ages 55 and 56 exclude
-  the pension and owe $1,248 on $33,900. The household contract rejects pension income. The wage-only control
-  at age 55 owes $1,248. Disability and survivor eligibility also remain deferred.
+  the pension and owe $1,248 on $33,900. The wage-only control at age 55 owes $1,248. For the current
+  recipient disability and survivor rules, see the [Iowa resident verification](p608-ia-nd.md).
   [Iowa retirement guidance][ia-retirement]
 - The 99-county packet replays the 324 certified school rates and six EMS levies. The 185 mapped dissolution
   blocks contain 1,171 people assigned to Nodaway Valley and 82 to Winterset. The engine charges $8.73 in
