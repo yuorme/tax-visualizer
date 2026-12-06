@@ -8,6 +8,7 @@ import type {
 import type { Evidence, ResolvedInput } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { iowaResidentProgram } from "../household/iowa-surtax.ts";
+import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { product } from "./resolve.ts";
 
@@ -129,6 +130,7 @@ export function calculateDefaultTaxes({
     line(
       identity("county-income", "local-income"),
       inputs.inCountyTax?.tax ??
+        ohioLocalReturn(scenario, data, quantities, "district") ??
         localTax(
           inputs.countyEffectivePercentOfGross,
           "Household gross wages × county effective percent of gross / 100; not a statutory surtax base.",
@@ -136,10 +138,11 @@ export function calculateDefaultTaxes({
     ),
     line(
       identity("city-income", "local-income"),
-      localTax(
-        inputs.cityEffectivePercentOfGross,
-        "Household gross wages × city effective percent of gross / 100; district contributions occur once.",
-      ),
+      ohioLocalReturn(scenario, data, quantities, "municipal") ??
+        localTax(
+          inputs.cityEffectivePercentOfGross,
+          "Household gross wages × city effective percent of gross / 100; district contributions occur once.",
+        ),
     ),
     line(identity("property", "property"), inputs.annualOwnerTax),
     fuelLine(identity("federal-gasoline", "gasoline", "US"), federal.gasoline, quantities, federal),

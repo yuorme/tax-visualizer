@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: oh-base
-        program: agi-less-income-tiered-exemptions-and-medical
+        program: oh-resident-income-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -78,6 +78,25 @@ incomeTax:
             evidence: *a1
           count: Taxpayer, spouse on joint return, and federal dependents. A filer claimable by another taxpayer has
             no personal exemption.
+          municipal-minimum-age:
+            status: available
+            value: 18
+            unit: years
+            evidence:
+              sources: [p633-oh-municipal-wages, p633-oh-municipal-rounding]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          district-senior-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: &district
+              sources: [p414-oh-sdit-law, p633-oh-district-senior]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          district-senior-credit: { status: available, value: 50, unit: USD/year, evidence: *district }
           medical-floor:
             status: available
             value: 0.075
@@ -92,7 +111,7 @@ incomeTax:
               derivation: Carry the final 2025 medical floor, confirmed in the draft 2026 worksheet.
           medical-rule: Line 47 uses the floor for other medical expenses and premiums paid while eligible for Medicare
             or an employer-paid plan. Qualifying premiums without either coverage option and qualifying long-term care
-            premiums are deductible outside the floor. The model groups supported after-tax premiums under the floor.
+            premiums are deductible outside the floor. Entered categories reclassify already-paid costs on worksheet lines 1 through 4.
   schedule:
     status: available
     programs:
@@ -136,7 +155,7 @@ incomeTax:
     status: available
     programs:
       - id: oh-exemption-credit
-        program: per-exemption-credit-below-income-limit
+        program: oh-exemption-credit-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -166,7 +185,7 @@ incomeTax:
           refundable: false
           ordering: Before joint filing credit and EITC.
       - id: oh-joint-credit
-        program: joint-earned-income-percentage-credit
+        program: oh-joint-credit-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -290,7 +309,7 @@ incomeTax:
             change.
         params:
           not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          launch-treatment: 'Requires the shared Form 2441 result (#661).'
           full-rate-income-through-exclusive:
             status: available
             value: 20000
@@ -314,8 +333,8 @@ incomeTax:
           refundable: false
           calculation: "MAGI below $20,000: federal Form 2441 line 9c (before federal tax limit). MAGI $20,000 through
             $39,999: 25% of federal Form 2441 line 11 (allowed credit). At $40,000 no credit."
-      - id: oh-senior-deferred
-        program: deferred-credit-parameters
+      - id: oh-senior
+        program: oh-senior-credit-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -332,8 +351,6 @@ incomeTax:
           basis: published
           estimated: false
         params:
-          not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
           amount:
             status: available
             value: 50
@@ -351,8 +368,8 @@ incomeTax:
             evidence: *a11
           refundable: false
           eligibility: One amount per return; unavailable after election of lump-sum distribution credit.
-      - id: oh-retirement-deferred
-        program: deferred-credit-parameters
+      - id: oh-retirement
+        program: oh-retirement-income-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -364,8 +381,6 @@ incomeTax:
           - married-filing-separately
         evidence: *a11
         params:
-          not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
           income-less-exemptions-through-exclusive:
             status: available
             value: 100000
@@ -434,7 +449,7 @@ incomeTax:
         evidence: *a6
         params:
           not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          launch-treatment: 'Eligible expenses and claim history are outside household coverage (#664).'
           rate:
             status: available
             value: 0.5
@@ -462,7 +477,7 @@ incomeTax:
         evidence: *a6
         params:
           not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          launch-treatment: 'Eligible expenses and claim history are outside household coverage (#664).'
           per-student-maximum:
             status: available
             value: 250
@@ -485,7 +500,7 @@ incomeTax:
         evidence: *a6
         params:
           not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          launch-treatment: 'Eligible expenses and claim history are outside household coverage (#664).'
           maximum-per-spouse:
             status: available
             value: 750
@@ -513,7 +528,7 @@ incomeTax:
         evidence: *a6
         params:
           not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          launch-treatment: 'Eligible expenses and claim history are outside household coverage (#664).'
           federal-agi-boundary:
             status: available
             value: 50000

@@ -1,0 +1,10 @@
+{
+  "athens": { "district": 1000, "payment": 3313, "taxable": 75000, "federal": 11218 },
+  "wagesAndPension": { "traditional": 952, "earned": 941, "municipal": 991, "state": 2182 },
+  "claimable": { "ordinary": 684, "claimable": 743, "ordinaryLow": 327, "claimableLow": 413 },
+  "premium": { "agi": 40000, "exemptions": 2400, "state": 650, "earned": 400 },
+  "jointPension": { "agi": 53001, "before": 955, "retirement": 200, "joint": 113, "state": 642 },
+  "retirementTiers": [[500, 0, 25], [1500, 25, 50], [3000, 50, 80], [5000, 80, 130], [8000, 130, 200]],
+  "senior": { "eligible": 50, "district": 950, "smallDistrict": 0 },
+  "halfDollar": 144
+}

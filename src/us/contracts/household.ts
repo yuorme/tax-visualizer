@@ -12,6 +12,12 @@ const workerSchema = z.strictObject({
   eligibleSsn: z.boolean(),
   // Federally taxable periodic qualified-plan pension, with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  claimableAsDependent: z.boolean().optional(),
+  // Attests the entire pension is ordinary private income taxable in Ohio. Enter the portion received
+  // on account of retirement for credit line 2, including zero.
+  ohRetirementIncome: nonnegativeSchema.optional(),
+  // Box 5 wages earned after turning 18, when the birthday fell within this municipal return year.
+  ohAdultMunicipalWages: nonnegativeSchema.optional(),
   grossAnnualWages: nonnegativeSchema,
   // Omitted means default. Explicit zero is an entry, even when the default is zero too.
   annualHealthPremium: nonnegativeSchema.optional(),
@@ -32,6 +38,16 @@ export const filingUnitSchema = z
     filingStatus: filingStatusSchema,
     // Eligibility is entered explicitly; a Canadian marital status cannot select US joint filing.
     eligibleForFilingStatus: z.literal(true),
+    // Worksheet lines 1 and 2 reclassify premiums already included in the household's medical costs.
+    ohMedicalPremiums: z
+      .strictObject({
+        withoutMedicareOrEmployerPlan: nonnegativeSchema,
+        longTermCare: nonnegativeSchema,
+        includedInOtherMedical: nonnegativeSchema,
+      })
+      .optional(),
+    ohPriorLumpSumRetirementCredit: z.boolean().optional(),
+    ohPriorLumpSumDistributionCredit: z.boolean().optional(),
     // Filed federal Form 1040 line 29, after Form 8863 eligibility and limits.
     refundableAmericanOpportunityCredit: nonnegativeSchema.int().optional(),
     // Filed Form 8863 line 19, carried to Schedule 3 line 3.
@@ -95,6 +111,14 @@ export const filingUnitSchema = z
     ),
   })
   .superRefine((u, ctx) => {
+    for (const [i, adult] of u.adults.entries()) {
+      if ((adult.ohRetirementIncome ?? 0) > (adult.annualQualifyingPension ?? 0))
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "ohRetirementIncome"],
+          message: "Ohio retirement credit income must be part of the entered taxable pension",
+        });
+    }
     const requiredAdults = u.filingStatus === "married-filing-jointly" ? 2 : 1;
     if (u.adults.length !== requiredAdults)
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
@@ -150,6 +174,11 @@ export const homeOverridesSchema = z
     home: jurisdictionSchema,
     year: taxYearSchema,
     annualPropertyBill: nonnegativeSchema.optional(),
+    // Statutory rates for one full-year district and one municipality of residence and work.
+    ohSchoolDistrict: z
+      .strictObject({ base: z.enum(["traditional", "earned"]), ratePercent: percentSchema })
+      .optional(),
+    ohMunicipalRatePercent: percentSchema.optional(),
     dcScheduleH: z
       .strictObject({
         claimantAge: nonnegativeSchema.int().optional(),
@@ -267,6 +296,12 @@ export const homeOverridesSchema = z
     paCityIncomeTaxPercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if ((o.ohSchoolDistrict || o.ohMunicipalRatePercent !== undefined) && o.home !== "US-OH")
+      ctx.addIssue({ code: "custom", message: "Ohio local returns require an Ohio home" });
+    if (o.ohSchoolDistrict && o.countyEffectivePercentOfGross !== undefined)
+      ctx.addIssue({ code: "custom", message: "Choose a district return or an effective county rate" });
+    if (o.ohMunicipalRatePercent !== undefined && o.cityEffectivePercentOfGross !== undefined)
+      ctx.addIssue({ code: "custom", message: "Choose a municipal return or an effective city rate" });
     if ((o.inCountyFips || o.inLakeResidentialCreditClaimed !== undefined) && o.home !== "US-IN")
       ctx.addIssue({ code: "custom", message: "Indiana county inputs require an Indiana home" });
     if (o.inCountyFips && o.countyEffectivePercentOfGross !== undefined)

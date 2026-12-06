@@ -3,6 +3,7 @@ import { kansas, minnesota, nebraska } from "./deductions.ts";
 import { indianaResident } from "./indiana.ts";
 import { iowa } from "./iowa.ts";
 import { missouri } from "./missouri.ts";
+import { ohioResident } from "./ohio.ts";
 import { federalTaxable, ohio, personalExemptions, wisconsin } from "./simple.ts";
 
 export const rules: StateBaseRegistry = {
@@ -18,6 +19,7 @@ export const rules: StateBaseRegistry = {
   "federal-taxable-income-with-modifications": federalTaxable,
   "ne-adjusted-gross-income-deductions": nebraska,
   "agi-less-income-tiered-exemptions-and-medical": ohio,
+  "oh-resident-income-v2": ohioResident,
   "wi-agi-sliding-standard-deduction": wisconsin,
 };
 
@@ -31,7 +33,7 @@ export const midwestBaseCoverage = {
     "Housing payments qualify for Indiana's principal taxable residence deduction; the Lake County credit requires an explicit claim on an actual paid bill.",
     "Mortgage interest is state-eligible acquisition interest; gifts are current-year cash gifts to eligible public charities without carryovers. KS uses current IRC 170 floor and ceiling; MN uses the same cash ceiling and its own floor.",
     "Missouri city earnings paid follow P7's gross-wages times resolved city-percent model and are included in the supplied income-tax payment; qualified workplace premiums use P6d's Form 5695 calculation. No other Missouri modifications are assumed.",
-    "Ohio workplace premiums assume eligibility for an employer-paid plan through the worker or spouse, so worksheet line 3 includes after-tax premiums and applies the medical floor; line 4 holds other medical costs. Round the two entries separately.",
+    "Ohio medical worksheet lines 1 and 2 require classified after-tax premiums. The remainder enters lines 3 and 4. Ohio supports ordinary private pensions included in federal AGI.",
     "Wisconsin premiums are qualifying employee after-tax payments with no federal above-line deduction, assistance or reimbursement; federal Schedule A alone does not prevent the subtraction.",
     "Missouri allocates the combined taxable subtotal after total deductions using exactly rounded whole-percent AGI shares. Reported deduction/subtraction shares are informational; their remainder belongs to the second adult, and income-rounding reconciliation to the first.",
   ],
