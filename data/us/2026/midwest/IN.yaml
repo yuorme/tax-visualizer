@@ -263,20 +263,17 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a2
-          sources:
-            - p4-mw-in-book
-          vintage: "2025"
-          basis: carry-forward
-          estimated: true
-          derivation: Final 2025 resident instructions carried forward for nonindexed deductions and credits; 2026
-            withholding confirms unchanged personal/dependent allowances.
+        evidence: &inEic
+          sources: [p414-in-2026-return]
+          vintage: "2026"
+          basis: published
+          estimated: false
         params:
           rate:
             status: available
             value: 0.1
             unit: fraction
-            evidence: *a2
+            evidence: *inEic
           refundable: true
           eligibility: Federal EITC; full-year Indiana resident.
       - id: in-dependent-care-deferred
@@ -443,8 +440,8 @@ incomeTax:
               value: 40
               unit: USD/year
               evidence: *elderly
-          eligibility: At least one spouse or filer age 65 by year end, Indiana residence of at least six months,
-            federal AGI under the applicable limit, and fewer than 180 days incarcerated. Married filers who lived
+          eligibility: The filer or spouse must be 65 by year end. The claimant needs six months of Indiana
+            residence and fewer than 180 prison days, and household federal AGI must be below the limit. Married filers who lived
             together file jointly. Use the both-elderly table when both spouses meet the age and residency requirements.
             An otherwise eligible dependent may claim the credit.
       - id: in-able-deferred
@@ -594,7 +591,14 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: *a2
+        evidence: &a2
+          sources:
+            - p4-mw-in-book
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Final 2025 resident instructions carried forward for nonindexed deductions and credits; 2026
+            withholding confirms unchanged personal/dependent allowances.
         params:
           amount:
             status: available

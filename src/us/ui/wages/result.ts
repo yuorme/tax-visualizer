@@ -72,10 +72,13 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
   ] as const) {
     const line = tax.lines.find(item => item.id === id);
     if (!line) continue;
-    const input = estimate.inputs[key];
+    const county = id === "county-income" ? estimate.inputs.inCountyTax?.tax : undefined;
+    const ct40 = county && !(county.status === "available" && county.origin === "User-entered");
+    const input = ct40 ? county : estimate.inputs[key];
     const rate = input.status === "available" && input.unit === "percent" ? ` at ${quantity.format(input.value)}%` : "";
     const origin = input.status === "available" ? ` · ${input.origin}` : "";
-    const value = line.amount === undefined ? line.reason : `${dollars.format(line.amount)}${rate}${origin}`;
+    const value =
+      line.amount === undefined ? line.reason : `${dollars.format(line.amount)}${ct40 ? " · CT-40" : rate}${origin}`;
     const amount = element("dd", value);
     amount.dataset.line = id;
     lines.append(termWithSource(label, input, sources), amount);

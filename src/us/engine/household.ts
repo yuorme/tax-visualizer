@@ -75,6 +75,18 @@ function totals(lines: readonly TaxLine[]): TaxTotals {
     : { status: "complete", knownTaxSubtotal, netYearlyTax: knownTaxSubtotal, eligibleForRanking: true };
 }
 
+function lakeElectionTax(lines: readonly TaxLine[]): number {
+  let total = 0;
+  for (const line of lines) {
+    // Compare the federal, IT-40 and CT-40 amounts in whole dollars. City tax is identical on both returns.
+    if (line.category === "income" || line.id === "county-income") {
+      const amount = line.amount ?? 0;
+      total += Math.sign(amount) * Math.round(Math.abs(amount));
+    }
+  }
+  return total;
+}
+
 function programEvidence(sets: readonly ProgramSet[]): Evidence[] {
   return sets.flatMap(set =>
     set.status === "available"
@@ -108,7 +120,7 @@ function calculateBar(
   data: JurisdictionData,
   quantities: SharedHouseholdQuantities,
   actual?: number,
-) {
+): Omit<HouseholdJurisdictionResult, "healthCost"> {
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const resolved = resolveJurisdictionInputs({ scenario, quantities, data });
@@ -233,6 +245,19 @@ function calculateBar(
   } else {
     const reason = incomeTax.gaps.map(g => `${g.path}: ${g.reason}`).join("; ");
     lines.push({ kind: "tax", id: "income-election", category: "income", jurisdiction, status: "missing", reason });
+  }
+  // An attested Lake County bill permits either Schedule 5 or the homeowner deduction.
+  // Price the other return with its own CT-40 and Schedule A payment, including federal table rounding.
+  if (resolved.inLakeResidentialCreditClaimed && scenario.homeOverrides && incomeTax.status === "complete") {
+    const deduction = calculateBar(
+      { ...scenario, homeOverrides: { ...scenario.homeOverrides, inLakeResidentialCreditClaimed: false } },
+      federalData,
+      data,
+      quantities,
+      actual,
+    );
+    if (deduction.incomeTax.status === "incomplete" || lakeElectionTax(deduction.tax.lines) < lakeElectionTax(lines))
+      return deduction;
   }
   return {
     jurisdiction,
