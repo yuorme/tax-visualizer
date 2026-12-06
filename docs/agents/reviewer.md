@@ -7,8 +7,8 @@ Steps:
    head (`gh pr view N --json headRefOid,baseRefName`); a plain `git checkout <branch>` fails because the author's
    worktree holds the branch. Read AGENTS.md (the branch's copy), the task and PR body for scope, and
    `git diff origin/<base>...HEAD` (never a local branch, which may be stale). Judge the code, data and sources
-   independently of the coder's report. Leave other reviews and verdicts on this head unread until you post your own.
-   On a delta review, you may read findings from earlier rounds.
+   independently of the coder's report. Leave other reviews and verdicts on this head or round unread until you
+   post your own. On a delta review, you may read findings from earlier rounds.
 2. Assume the change is wrong and look for a counterexample to the relevant requirement (for numbers, a
    household or input with a wrong result). On re-review, first rerun every prior counterexample (household,
    input or mutation) on the new head. Then diff the last reviewed head against the fix and probe what it touches.
