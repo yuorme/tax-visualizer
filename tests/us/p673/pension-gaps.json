@@ -1,0 +1,13 @@
+{
+  "wages": [90000, 40000],
+  "age": 65,
+  "secondPension": 30000,
+  "property": -520,
+  "knownSubtotal": 9425,
+  "cases": [
+    { "classification": null, "gap": "annualQualifyingPension" },
+    { "classification": { "military": 20000, "peaceOfficer": 10001 }, "gap": "ndPensionExclusions" },
+    { "classification": { "military": 20000 }, "gap": "nd-marriage-credit" },
+    { "classification": { "peaceOfficer": 20000 }, "gap": "nd-marriage-credit" }
+  ]
+}

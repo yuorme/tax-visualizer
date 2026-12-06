@@ -4,7 +4,7 @@ The filing adult's age is their actual age on December 31. The January 1 flag ad
 by one year. Legal blindness at year end is a separate fact for each adult. Omission retains the existing
 ordinary wage-household assumption. Each spouse keeps the same ID for state claims. North Dakota's separate
 property applicant and DC's legacy Schedule H claimant age keep their existing meanings.
-[IRS Publication 505, worksheet 2-4](../sources/p4-fed-irs-p505-worksheets.txt) · [ND][nd] · [DC][dc]
+[IRS Publication 505, worksheet 2-4](../sources/p4-fed-irs-p505-worksheets.txt) · [North Dakota ND-1][nd] · [DC][dc]
 
 ## Federal return
 
@@ -136,7 +136,7 @@ zero premiums and no other deductions or receipts. Liability is filed in whole d
 | --- | --- |
 | Federal | Independent, living wage filers. Claimable senior or blind filers need a limited standard deduction. [Tracker][remaining] |
 | IN | Full-year same-county wage households. Schedule 5 assumes spouses lived together and no earlier SC-40 claim. [Missing facts][remaining] |
-| ND | The property application can still produce a result. The senior income return is incomplete. [ND-1][nd] |
+| ND | Wage and classified periodic pension returns, with a separate property application. [ND-1](p673-nd-seniors.md) |
 | DC | Complete senior returns and Schedule H claimant eligibility await [DC verification][dc]. |
 | Other 48 states | AL, AK, AZ, AR, CA, CO, CT, DE, FL, GA, HI, ID, IL, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY. [State, local and housing verification][remaining] |
 
@@ -158,8 +158,9 @@ The Texas bar remains incomplete. [State income tax](../sources/p672-tx-income.t
 
 Twenty-four new 2026 household goldens check the federal, Indiana and combined results. One ND golden changes its
 coverage status. A 65-year-old second spouse previously rejected the entire scenario before any destination
-could run. ND now has the same incomplete ND-1 as its January 1 counterpart and preserves its $0 net property
-bill and $2,295 payroll subtotal ($30,000 × 7.65%). Relative to round one, eight Indiana or combined values
+could run. Restoring the independent property and payroll calculations preserved a $0 net bill and
+$2,295 payroll ($30,000 × 7.65%). Both birthdays now give [complete ND returns][nd] at $2,295.
+Relative to round one, eight Indiana or combined values
 changed across the two January 1 fixtures. All pre-PR numeric baselines are preserved.
 US data currently supports only 2026. The 2025 back-fill is tracked in [History][history].
 
@@ -202,7 +203,7 @@ The new statutory parameters and source extracts are published amounts. The exis
 optional state or local payment estimates retain their provenance in the output.
 [Publication verification][publication] · [Schedule A estimates][salt]
 
-[nd]: https://github.com/yuorme/tax-visualizer/issues/673
+[nd]: p673-nd-seniors.md
 [dc]: https://github.com/yuorme/tax-visualizer/issues/683
 [remaining]: https://github.com/yuorme/tax-visualizer/issues/696
 [history]: https://github.com/yuorme/tax-visualizer/issues/697

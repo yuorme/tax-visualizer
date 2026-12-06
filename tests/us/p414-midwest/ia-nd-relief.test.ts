@@ -462,13 +462,10 @@ for (const g of golden.ndSenior) {
     assert.ok(nd);
     assert.equal(nd.tax.lines.find(line => line.id === "property")?.amount, g.property);
     assert.equal(nd.incomeTax.status, g.income);
-    if (g.income === "complete") {
-      assert.equal(nd.tax.lines.find(line => line.id === "state-income")?.amount, 0);
-      return;
+    assert.equal(nd.tax.lines.find(line => line.id === "state-income")?.amount, 0);
+    if (g.known !== undefined) {
+      assert.equal(nd.tax.knownTaxSubtotal, g.known);
+      assert.equal(nd.tax.netYearlyTax, g.known);
     }
-    assert.ok(nd?.incomeTax.status === "incomplete");
-    assert.ok(nd.incomeTax.gaps.some(g => g.path === "filingUnit.adults.age" && g.reason.includes("#673")));
-    assert.equal(nd.tax.netYearlyTax, null);
-    assert.equal(nd.tax.knownTaxSubtotal, g.known);
   });
 }

@@ -137,9 +137,9 @@ function calculateBar(
     : local.flatMap(line => (line.status === "missing" ? [{ path: line.id, reason: line.reason }] : []));
   // Preserve independent property and payroll lines when a destination cannot price the full return.
   const seniorCoverage = covered(() => {
-    if (!filingUnit.adults.some(outsideWorkingAgeCoverage)) return;
+    if (!filingUnit.adults.some(outsideWorkingAgeCoverage) || jurisdiction === "US-ND") return;
     if (jurisdiction !== "US-IN") {
-      const issue = jurisdiction === "US-ND" ? 673 : jurisdiction === "US-DC" ? 683 : 696;
+      const issue = jurisdiction === "US-DC" ? 683 : 696;
       throw new CoverageError(
         "filingUnit.adults.age",
         `Senior or blind household return is unverified for ${jurisdiction} (#${issue})`,

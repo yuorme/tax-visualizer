@@ -16,6 +16,16 @@ const workerSchema = z.strictObject({
   // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
   // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  // Classifies this recipient's entire taxable periodic pension. An empty object attests no ND exclusions.
+  // Enter eligible portions for ND-1 lines 8 (pension portion only), 9 and 14. SSA and Tier 1 social
+  // security equivalent benefits are outside annualQualifyingPension (#703).
+  ndPensionExclusions: z
+    .strictObject({
+      railroad: nonnegativeSchema.optional(),
+      peaceOfficer: nonnegativeSchema.optional(),
+      military: nonnegativeSchema.optional(),
+    })
+    .optional(),
   // Iowa Code §422.7(19). Each survivor payment is already included in this recipient's taxable pension.
   iaDisabledForPensionExclusion: z.boolean().optional(),
   iaSurvivorPensions: z
