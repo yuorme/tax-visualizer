@@ -3,6 +3,7 @@ import test from "node:test";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateCredits } from "../../../src/us/engine/state/credits/index.ts";
+import { calculate, candidate } from "../p5/helpers.ts";
 import { input } from "../p6c-mw/helpers.ts";
 import { input as paInput } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
@@ -218,6 +219,34 @@ test("legacy DC payments require a federal eligibility declaration", () => {
     ],
   });
   assert.ok(incomplete(s, forState("US-DC")).some(g => g.path === "dependentCare" && /work-related/.test(g.reason)));
+  s.filingUnit.ohPriorLumpSumRetirementCredit = false;
+  // A PA amount carries no declaration about the work purpose of the separate DC payments.
+  for (const expense of [0, 600]) {
+    s.filingUnit.paScheduleDC = { receivedFederalCredit: false, qualifyingExpenses: [expense] };
+    for (const { jurisdiction } of year.jurisdictions) {
+      const column = forState(jurisdiction);
+      const result = calculateHousehold(
+        {
+          ...s,
+          home: jurisdiction,
+          homeOverrides: {
+            year: s.year,
+            home: jurisdiction,
+            annualPropertyBill: 0,
+            ...(["US-PA", "US-OH"].includes(jurisdiction) && overrides),
+          },
+        },
+        column,
+      ).results[0];
+      assert.equal(result.incomeTax.status, "incomplete", jurisdiction);
+      assert.ok(
+        result.incomeTax.gaps.some(g => g.path === "dependentCare" && g.reason.includes("/issues/679")),
+        jurisdiction,
+      );
+      assert.equal(result.tax.eligibleForRanking, false, jurisdiction);
+    }
+  }
+  delete s.filingUnit.paScheduleDC;
   s.filingUnit.dependentCare = { persons: [] };
   const dcOnly = stateResult(s);
   assert.equal(dcOnly.line("credit:dc-keeping-child-care-affordable-credit:applied"), 600);
@@ -277,4 +306,127 @@ test("deferred care coverage follows eligible expenses before whole-dollar round
   assert.ok(incomplete(s, forState("US-CA")).some(g => g.path === "ca-dependent-care-credit-unmodelled"));
   person.netExpenses = 0;
   assert.equal(stateResult(s).income.federal.additionalLines.dependentCareCredit, 0);
+});
+
+for (const probe of golden.stateCareProbes) {
+  test(`51 jurisdictions price or flag care at wages ${probe.wages}, age ${probe.age}, excluded ${probe.excluded}`, () => {
+    for (const { jurisdiction } of year.jurisdictions) {
+      const data = forState(jurisdiction);
+      const s = household(jurisdiction, {
+        status: "head-of-household",
+        wages: [probe.wages],
+        dependents: [child(probe.age)],
+        tenure: "owner",
+        overrides: { annualPropertyBill: 0, ...(["US-PA", "US-OH"].includes(jurisdiction) && overrides) },
+      });
+      s.filingUnit.ohPriorLumpSumRetirementCredit = false;
+      const baseline = calculateHousehold(s, data).results[0];
+      s.filingUnit.dependentCare = {
+        persons:
+          probe.netExpenses === null
+            ? []
+            : [{ personId: `child-${probe.age}`, ageAtCare: probe.age, netExpenses: probe.netExpenses }],
+        excludedDependentCareBenefits: probe.excluded,
+      };
+      const bar = calculateHousehold(s, data).results[0];
+      assert.equal(calculate(s, candidate(), year.federal).additionalLines.dependentCareCredit ?? 0, probe.federal);
+      if (probe.deferred.includes(jurisdiction.slice(3))) {
+        assert.equal(bar.incomeTax.status, "incomplete", jurisdiction);
+        assert.ok(
+          bar.incomeTax.gaps.some(g => g.reason.includes("/issues/669")),
+          jurisdiction,
+        );
+        assert.equal(bar.tax.netYearlyTax, null);
+        assert.equal(bar.tax.eligibleForRanking, false);
+      } else if (baseline.incomeTax.status === "incomplete") {
+        // Unrelated coverage gaps (e.g. Mississippi marital status) still preclude ranking.
+        assert.deepEqual(bar.incomeTax, baseline.incomeTax, jurisdiction);
+        assert.ok(
+          baseline.incomeTax.gaps.every(g => !g.reason.includes("/issues/669")),
+          jurisdiction,
+        );
+      } else {
+        assert.equal(bar.incomeTax.status, "complete", jurisdiction);
+        assert.equal(bar.tax.eligibleForRanking, true, jurisdiction);
+      }
+    }
+  });
+}
+
+test("New Mexico tests December age, gross income and actual net payments for PIT-RC", () => {
+  const s = household("US-NM", {
+    wages: [30160],
+    status: "head-of-household",
+    dependents: [child(14)],
+    tenure: "owner",
+  });
+  const person = {
+    personId: "child-14",
+    ageAtCare: 14,
+    residenceTestMet: false,
+    netExpenses: [{ amountPaid: 800, qualifiedDcFacility: false, serviceMonth: 8 }],
+  };
+  s.filingUnit.dependentCare = { persons: [person] };
+  const gap = () => incomplete(s, forState(s.home)).some(g => g.path === "nm-child-day-care-credit-unmodelled");
+  assert.ok(gap());
+  s.filingUnit.adults[0].grossAnnualWages += 1;
+  stateResult(s);
+  s.filingUnit.adults[0].grossAnnualWages = 25000;
+  s.filingUnit.dependents[0].age = 15;
+  stateResult(s);
+  s.filingUnit.dependents[0].age = 14;
+  person.netExpenses[0].amountPaid = 0;
+  stateResult(s);
+});
+
+test("Wisconsin tests the state exclusion cap even with an empty person list or a legacy claim", () => {
+  const s = household("US-WI", {
+    wages: [50000],
+    status: "head-of-household",
+    dependents: [child(5)],
+    tenure: "owner",
+  });
+  for (const legacy of [false, true]) {
+    for (const excluded of [5000, 5001, 7500]) {
+      if (legacy)
+        s.filingUnit.paScheduleDC = {
+          receivedFederalCredit: false,
+          qualifyingExpenses: [0],
+          excludedDependentCareBenefits: excluded,
+        };
+      else s.filingUnit.dependentCare = { persons: [], excludedDependentCareBenefits: excluded };
+      if (excluded === 5000) stateResult(s);
+      else assert.ok(incomplete(s, forState(s.home)).some(g => g.path === "wi-dependent-care-deferred"));
+    }
+    delete s.filingUnit.dependentCare;
+  }
+});
+
+test("Nebraska Form 7203 tests the poverty line, family size, age and alternative enrollment", () => {
+  const s = household("US-NE", {
+    wages: [21640],
+    status: "head-of-household",
+    dependents: [child(5)],
+    tenure: "owner",
+  });
+  const young = s.filingUnit.dependents[0];
+  const worker = s.filingUnit.adults[0];
+  const gap = () => incomplete(s, forState(s.home)).some(g => g.path === "ne-childcare-parent-deferred");
+  young.neQualifyingCareProgram = false;
+  assert.ok(gap()); // Omitted federal claim, no qualifying provider.
+  worker.grossAnnualWages++;
+  stateResult(s);
+  s.filingUnit.dependents.push(child(12));
+  worker.grossAnnualWages = 27320;
+  assert.ok(gap());
+  worker.grossAnnualWages++;
+  stateResult(s);
+  young.neQualifyingCareProgram = true;
+  worker.grossAnnualWages = 150000;
+  assert.ok(gap());
+  worker.grossAnnualWages++;
+  stateResult(s);
+  worker.grossAnnualWages = 18000;
+  young.age = 6;
+  stateResult(s);
 });

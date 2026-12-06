@@ -70,7 +70,6 @@
       "MS",
       "NE",
       "NJ",
-      "NM",
       "NY",
       "OK",
       "OR",
@@ -86,6 +85,18 @@
     "oh": 0,
     "dcElc": 0
   },
+  "stateCareProbes": [
+    { "wages": 25000, "age": 14, "netExpenses": 800, "excluded": 0, "federal": 0, "deferred": ["NM"] },
+    {
+      "wages": 50000,
+      "age": 5,
+      "netExpenses": 0,
+      "excluded": 7500,
+      "federal": 0,
+      "deferred": ["CA", "MA", "NE", "NJ", "WI"]
+    },
+    { "wages": 18000, "age": 5, "netExpenses": null, "excluded": 0, "federal": 0, "deferred": ["NE"] }
+  ],
   "pa": { "federal": 1050, "state": 600 },
   "dc": { "federal": 350, "state": 600 },
   "creditOrder": { "line18": 988, "care": 600, "education": 350, "saver": 38, "child": 0, "additionalChild": 1700 }

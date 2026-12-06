@@ -23,28 +23,18 @@ function applicableRate(agi: number, status: FilingStatus, params: Fields) {
   );
 }
 
-/** Part II, current-year services. Enter net payments; Part III line 28 separately reduces the ceiling. */
-export function form2441(
-  unit: FilingUnit,
-  workers: readonly WorkerWageBases[],
-  agi: number,
-  tax: number,
-  data: FederalData,
-) {
-  const care = unit.dependentCare;
-  const legacy = unit.paScheduleDC;
-  if (!care && !legacy) {
-    if (unit.dependents.some(child => child.dcChildCare?.payments?.some(payment => payment.amountPaid > 0)))
-      throw new CoverageError(
-        "dependentCare",
-        "Identify any work-related expenses from the saved DC care payments, or enter an empty persons list to confirm none qualify for Form 2441.",
-      );
-    return;
-  }
-  const params = program(data, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
-  if (params.modelled !== true) throw new CoverageError("dependentCare", "Care credit parameters are inactive");
+type CarePerson = NonNullable<FilingUnit["dependentCare"]>["persons"][number];
+
+export function netCareExpense(person: CarePerson) {
+  return typeof person.netExpenses === "number"
+    ? person.netExpenses
+    : decimalSum(...person.netExpenses.map(payment => payment.amountPaid));
+}
+
+/** Entered payments for qualifying persons under IRC §21, before credit or liability limits. */
+export function section21Expenses(unit: FilingUnit, params: Fields) {
   const ageLimit = number(params, "qualifying-child-age-exclusive", "years");
-  const eligible = care?.persons.filter(p => {
+  const eligible = unit.dependentCare?.persons.filter(p => {
     const dependent = unit.dependents.find(d => d.id === p.personId);
     const resident =
       p.residenceTestMet ??
@@ -55,14 +45,28 @@ export function form2441(
     const spouse = unit.adults.some(a => a.id === p.personId);
     return spouse ? unit.adults.length > 1 && p.incapableOfSelfCare : p.incapableOfSelfCare || p.ageAtCare < ageLimit;
   });
-  const expenses =
-    eligible?.map(p =>
-      typeof p.netExpenses === "number"
-        ? p.netExpenses
-        : decimalSum(...p.netExpenses.map(payment => payment.amountPaid)),
-    ) ??
-    legacy?.qualifyingExpenses ??
-    [];
+  return eligible?.map(netCareExpense) ?? unit.paScheduleDC?.qualifyingExpenses ?? [];
+}
+
+/** Part II, current-year services. Enter net payments; Part III line 28 separately reduces the ceiling. */
+export function form2441(
+  unit: FilingUnit,
+  workers: readonly WorkerWageBases[],
+  agi: number,
+  tax: number,
+  data: FederalData,
+) {
+  const care = unit.dependentCare;
+  const legacy = unit.paScheduleDC;
+  if (!care && unit.dependents.some(child => child.dcChildCare?.payments?.some(payment => payment.amountPaid > 0)))
+    throw new CoverageError(
+      "dependentCare",
+      "Identify work-related expenses from the saved DC payments in the shared claim, or enter an empty persons list to confirm none qualify for Form 2441. See #679 (https://github.com/yuorme/tax-visualizer/issues/679).",
+    );
+  if (!care && !legacy) return;
+  const params = program(data, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
+  if (params.modelled !== true) throw new CoverageError("dependentCare", "Care credit parameters are inactive");
+  const expenses = section21Expenses(unit, params);
   if (!expenses.length) return;
   const netExpenses = decimalSum(...expenses);
   const excluded = (care ?? legacy)?.excludedDependentCareBenefits ?? 0;

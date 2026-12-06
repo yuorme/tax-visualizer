@@ -31,7 +31,7 @@ export const stateCreditCoverage = {
   assumptions: [
     "Adults are not dependents, blind or disabled; all household income is the filing unit's ordinary covered wages, with no prior credit disallowance or credit carryovers.",
     "Eligible-SSN flags otherwise mean timely ITINs where a state permits them; dependent qualification flags attest to all unrepresented qualifying-child facts.",
-    "Deferred dependent-care programs assume no qualifying care expenses. Entering eligible expenses raises a coverage gap (#669).",
+    "Deferred care programs use the entered payments, benefits and household facts. Nebraska’s parent credit can require a coverage gap even with no expenses (#669).",
     "CA renters occupy ordinary taxable property and claim no homeowner exemption or possessory-interest tax.",
     "Owners occupy one principal home all year; qualifying rental months concern one principal residence. No other household members, separately owned property, special assessments or tax-exempt residences.",
     "NY qualifying rent is the out-of-pocket adjusted rent from the common housing inputs; ACS gross rent remains an estimated proxy. Owner taxes are already net of STAR; no additional STAR award is manufactured.",

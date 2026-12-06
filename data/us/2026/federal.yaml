@@ -384,7 +384,7 @@ incomeTax:
             basis: derived
             estimated: true
             derivation: Half of twelve months for the shared residence input. Actual days and part-year exceptions
-              can be entered as a residence test result.
+              can be entered as a residence test result. See https://github.com/yuorme/tax-visualizer/issues/679.
         deemed-earned-income-monthly-minimum:
           fields:
             one-person: { status: available, value: 250, unit: USD/month, evidence: *care-credit }

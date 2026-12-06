@@ -16,6 +16,8 @@ A timely ITIN or ATIN qualifies. A child born and deceased during the year can q
 Ordinary residence means more than half the year. The shared monthly count distinguishes six and seven months.
 An exact day count, custody, temporary absence, birth or death can establish the actual result with
 `residenceTestMet`. Birth-year entries assume residence during the child's lifetime unless overridden.
+[Exact residence and saved-payment follow-up][facts]
+
 For a person outside the dependent list, the entry attests residence, as for a co-resident incapable spouse.
 A newborn with zero payments counts toward the two-person ceiling. With $4,000 for a qualifying 12-year-old
 and nothing for that newborn, the $50,000 household gets $1,400. After the birthday the older child's payments
@@ -91,12 +93,46 @@ A five-year-old at year end is at least four on the District's September test da
 The separate DC default would use 32% × $1,050 = $336 before its liability cap. The District total stays incomplete.
 [DC credit data](../../../../data/us/2026/south-atlantic/DC.yaml) · [Deferred programs][states-gap]
 
-The golden lists 29 jurisdictions with a deferred household care credit, deduction or subtraction.
-A positive eligible expense makes those totals unrankable, including when the federal award rounds to zero.
-The 20 jurisdictions whose inventory establishes no current household benefit retain complete totals in this probe.
-Illinois, Indiana, Michigan, Missouri, North Dakota and South Dakota have explicit Midwest inventory-zero entries.
-The probe also compares the complete result object for an omitted and an empty claim in every jurisdiction,
-including Mississippi's pre-existing marital-status gap. [Coverage probe](../../../../tests/us/p661/golden.json)
+There are 29 jurisdictions with deferred household care programs. At $50,000, 28 program gaps apply.
+New Mexico exceeds its $30,160 PIT-RC modified-gross-income limit. This corrects one coverage status in the
+original probe. All 51 omitted and empty claims still match in that household. Illinois, Indiana, Michigan,
+Missouri, North Dakota and South Dakota record a verified zero for the ordinary household expense credit.
+[Coverage probe](../../../../tests/us/p661/golden.json) · [PIT-RC income limit and section 5][nm]
+
+The extended probe runs each of the following households in all 51 jurisdictions. It checks federal tax,
+the issue linked from each care gap, and whether the jurisdiction can be ranked. Unrelated pre-existing gaps
+remain visible, including the Mississippi head-of-household marital-status question.
+
+| Entered household facts | Independent state calculation | Coverage result |
+| --- | --- | --- |
+| $25,000 wages, age 14 in December, 100 days at $8 | NM: 100 × $8 × 40% − $0 federal = $320 | NM care gap |
+| $50,000 post-exclusion wages, age 5, $7,500 excluded, $0 net | WI: ($7,500 − $5,000) × 35% = $875 before tax cap | WI care and wage gap |
+| $18,000 wages, age 5, two household members, empty claim | NE: $18,000 ≤ $21,640 poverty line, $2,000 potential award | NE parent-credit gap |
+| Saved $600 DC August payment, age 2, legacy PA payment of $0 or $600 | Work purpose unknown until declared | Federal gap in all 51 |
+
+**New Mexico.** Apply the existing PIT-RC gross wage measure and year-end age under 15, including on itemized payments.
+The daily and per-child limits and subtracting credit actually claimed give the amount in the table.
+With $30,161 of income, or a child who has turned 15 by December 31, these examples have no PIT-RC credit.
+[PIT-RC sections 1 and 5, carried from the 2025 instructions][nm]
+
+**Wisconsin.** Line 2 includes the reimbursed expenses. Line 4 removes up to $5,000. The excess federal exclusion
+can also affect state wages even with an empty person list. California and Massachusetts likewise retain the
+$5,000 limit. New Jersey needs plan-funding facts for any positive exclusion because a salary-reduction FSA is taxable.
+These states report coverage gaps in the fully reimbursed probe. The same probe also reports Nebraska's separate
+parent-credit gap because care was entered for a five-year-old and qualifying enrollment is unresolved.
+[WI-2441 lines 2 and 4][wi] · [California §70404][ca] · [Massachusetts TIR 26-4][ma] · [NJ TB-39(R)][nj]
+
+**Nebraska.** Form 7203 tests claimed dependents aged five or younger, household income and either poverty or
+enrollment with an eligible provider. The poverty route needs no provider or expense. For ordinary wage households
+use federal modified AGI and the filing household size. The 2026 contiguous-state guideline is $15,960 for one,
+plus $5,680 per additional person. A family of three reaches $27,320. At higher incomes, an entered enrollment
+or care for the child with unconfirmed provider status can qualify through $150,000. Without any entered care,
+the ordinary assumption is no qualifying enrollment. Actual payment requires DOR approval and a reservation.
+[Nebraska §77-7203][ne] · [DOR application][ne-dor] · [2026 HHS guidelines][poverty]
+
+**Legacy DC payments.** An old Pennsylvania claim cannot attest which District payments qualified for federal
+work-related care. Resolve that question in the shared claim. An explicit empty persons list allows the $600 ELC
+award in the District-only example. [Saved payment declarations][facts]
 
 At $42,000 of head-of-household wages and $2.40 of eligible expenses, federal line 3 rounds to $2.
 Federal line 9a is round($2 × 36%) = $1. Pennsylvania uses round($2 × 21%) = $0.
@@ -124,6 +160,10 @@ deemed-month guard, the Ohio no-claim ledger guard and the legacy DC payment gua
 deferred credits or deductions, changed the expense trigger or rounded it early, changed Pennsylvania rounding,
 or read ELC evidence for an empty claim.
 
+Round two rejected 15 isolated mutations. Restoring the federal expense gate failed all three new state profiles.
+Other tests distinguished the New Mexico age date and income ceiling, Wisconsin's exclusion threshold, Nebraska's
+independent age, household size, income and enrollment tests, and the legacy Pennsylvania declaration bypass.
+
 [law]: https://uscode.house.gov/us/usc/119-134/t26/s21/
 [form]: https://www.irs.gov/pub/irs-dft/f2441--dft.pdf
 [instructions]: https://www.irs.gov/pub/irs-dft/i2441--dft.pdf
@@ -132,5 +172,14 @@ or read ELC evidence for an empty claim.
 [fringe]: https://www.irs.gov/pub/irs-prior/p15b--2026.pdf
 [oh]: ../sources/p4-mw-r1-oh-credit-tables.txt
 [oh-order]: ../sources/p4-mw-r1-oh-credits.txt
+[nm]: https://realfile.tax.newmexico.gov/2025pit-rc-ins.pdf#page=8
+[wi]: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441-Inst.pdf#page=3
+[ne]: https://nebraskalegislature.gov/laws/statutes.php?statute=77-7203
+[ne-dor]: https://revenue.nebraska.gov/tax-credits/child-care-tax-credit-act/child-care-refundable-tax-credit
+[poverty]: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+[ca]: https://www.ftb.ca.gov/about-ftb/data-reports-plans/Summary-of-Federal-Income-Tax-Changes/index.html
+[ma]: ../sources/p4-ne-ma-conformity-2026.txt
+[nj]: https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb39r.pdf
+[facts]: https://github.com/yuorme/tax-visualizer/issues/679
 [states-gap]: https://github.com/yuorme/tax-visualizer/issues/669
 [gap]: https://github.com/yuorme/tax-visualizer/issues/667

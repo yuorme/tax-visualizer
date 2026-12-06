@@ -147,6 +147,8 @@ export const filingUnitSchema = z
           otherDependentCreditEligible: z.boolean(),
           // Dependent actually allowable on the Ohio return under IRC §152, including qualifying relatives.
           ohDependentExemption: z.boolean().optional(),
+          // Enrollment can qualify for Nebraska Form 7203 even when the family paid nothing.
+          neQualifyingCareProgram: z.boolean().optional(),
           // ELC tests age and service dates at month end. Payments can be grouped by service month and facility.
           dcChildCare: z
             .strictObject({

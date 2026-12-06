@@ -380,3 +380,12 @@ wi-homestead:
         throughout life.
 wi-dependent-care-deferred:
   coverage-trigger: qualifying-care-expenses
+  covered-federal-care-exclusion-through:
+    status: available
+    value: 5000
+    unit: USD/year
+    evidence:
+      sources: [p4-mw-r1-wi-care-instructions]
+      vintage: "2026"
+      basis: published
+      estimated: false
