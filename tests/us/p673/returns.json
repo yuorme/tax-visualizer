@@ -251,5 +251,98 @@
     "federal": 0,
     "property": 0,
     "yearly": 2294.96175
+  },
+  {
+    "name": "Standard dominates the disputed itemized military pension return",
+    "wages": [80000, 40000],
+    "ages": [66, 66],
+    "pensions": [0, 25000],
+    "classes": [
+      null,
+      {
+        "military": 25000
+      }
+    ],
+    "deduction": 35500,
+    "enhanced": 12000,
+    "federalTaxable": 97500,
+    "line1b": 97500,
+    "exclusions": 25000,
+    "ndTaxable": 72500,
+    "marriage": 0,
+    "state": 0,
+    "federal": 11207,
+    "property": 0,
+    "yearly": 20387
+  },
+  {
+    "name": "Mortgage interest dominates the disputed standard return",
+    "wages": [90000, 40000],
+    "ages": [65, 65],
+    "pensions": [0, 30000],
+    "classes": [
+      null,
+      {
+        "military": 20000
+      }
+    ],
+    "mortgage": 55000,
+    "deduction": 55000,
+    "enhanced": 10800,
+    "federalTaxable": 94200,
+    "line1b": 94200,
+    "exclusions": 20000,
+    "ndTaxable": 74200,
+    "marriage": 0,
+    "state": 0,
+    "federal": 10811,
+    "property": 0,
+    "yearly": 20756
+  },
+  {
+    "name": "Working-age spouses and a fully exempt military pension",
+    "wages": [60000, 30000],
+    "ages": [45, 45],
+    "pensions": [0, 25000],
+    "classes": [
+      null,
+      {
+        "military": 25000
+      }
+    ],
+    "deduction": 32200,
+    "enhanced": 0,
+    "federalTaxable": 82800,
+    "line1b": 82800,
+    "exclusions": 25000,
+    "ndTaxable": 57800,
+    "marriage": 0,
+    "state": 0,
+    "federal": 9443,
+    "property": 0,
+    "yearly": 16328
+  },
+  {
+    "name": "Two senior spouses and a fully exempt military pension",
+    "wages": [60000, 30000],
+    "ages": [66, 66],
+    "pensions": [0, 25000],
+    "classes": [
+      null,
+      {
+        "military": 25000
+      }
+    ],
+    "deduction": 35500,
+    "enhanced": 12000,
+    "federalTaxable": 67500,
+    "line1b": 67500,
+    "exclusions": 25000,
+    "ndTaxable": 42500,
+    "marriage": 0,
+    "state": 0,
+    "federal": 7607,
+    "property": 0,
+    "yearly": 14492
   }
 ]

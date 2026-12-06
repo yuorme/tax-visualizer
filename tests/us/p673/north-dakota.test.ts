@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { child, complete, household, near, year } from "../p414-midwest/production.ts";
+import disputed from "./disputed-elections.json" with { type: "json" };
 import unknown from "./pension-gaps.json" with { type: "json" };
 import goldens from "./returns.json" with { type: "json" };
 
@@ -15,8 +16,8 @@ for (const g of goldens) {
       wages: g.wages,
       status: g.child ? "head-of-household" : g.wages.length === 2 ? "married-filing-jointly" : "single",
       dependents: g.child ? [child(8)] : [],
-      tenure: g.owner ? "owner" : "renter",
-      entries: g.owner ? { annualMortgageInterest: 30000 } : {},
+      tenure: g.owner || g.mortgage ? "owner" : "renter",
+      entries: g.owner || g.mortgage ? { annualMortgageInterest: g.mortgage ?? 30000 } : {},
       overrides: g.owner
         ? {
             annualPropertyBill: 4000,
@@ -27,9 +28,11 @@ for (const g of goldens) {
               homestead: { ...applicant, taxableAssessedValue: 20000, millRate: 200 },
             },
           }
-        : g.refund
-          ? { ndPropertyRelief: rent }
-          : {},
+        : g.mortgage
+          ? { annualPropertyBill: 0 }
+          : g.refund
+            ? { ndPropertyRelief: rent }
+            : {},
     });
     for (const [i, adult] of s.filingUnit.adults.entries()) {
       adult.age = g.ages[i];
@@ -40,7 +43,7 @@ for (const g of goldens) {
     }
     for (let i = 0; i < s.filingUnit.adults.length; i++) {
       const { income, credit, tax, bar } = complete(s, nd);
-      assert.equal(income.elections.federal, g.owner ? "itemized-income-tax" : "standard");
+      assert.equal(income.elections.federal, g.owner || g.mortgage ? "itemized-income-tax" : "standard");
       assert.equal(income.federal.deduction, g.deduction);
       assert.equal(income.federal.additionalLines.enhancedSeniorDeduction ?? 0, g.enhanced);
       assert.equal(income.federal.taxableIncome, g.federalTaxable);
@@ -81,3 +84,22 @@ test("ND-1 pension gaps preserve the separate senior renter refund and payroll",
   spouse.ndPensionExclusions = {};
   assert.equal(complete(s, nd).tax("state-income"), 284);
 });
+
+for (const g of disputed) {
+  test(g.name, () => {
+    const s = household("US-ND", {
+      wages: g.wages,
+      status: "married-filing-jointly",
+      adultAge: 66,
+      tenure: "owner",
+      overrides: { annualPropertyBill: 0 },
+      entries: { annualMortgageInterest: g.mortgage },
+    });
+    Object.assign(s.filingUnit.adults[1], { annualQualifyingPension: 15000, ndPensionExclusions: { military: 15000 } });
+    const row = calculateHousehold(s, nd).results[0];
+    assert.ok(row.incomeTax.status === "incomplete");
+    assert.ok(row.incomeTax.gaps.some(gap => gap.path === "nd-marriage-credit" && gap.reason.includes("#703")));
+    assert.equal(row.tax.netYearlyTax, null);
+    near(row.tax.knownTaxSubtotal, g.knownSubtotal, "known FICA");
+  });
+}
