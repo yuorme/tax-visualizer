@@ -1,5 +1,6 @@
 import type { FederalCalculator, FederalProvisionalCalculator } from "../../contracts/stages.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
+import { form2441 } from "./care.ts";
 import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
 import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
@@ -17,8 +18,8 @@ export const federalCoverage = {
     "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
     "Adults are US citizens or qualified aliens and elect to receive eligible refunded credits.",
     "Dependent qualification flags attest to relationship, support, residency, citizenship, student, disability and other unrepresented facts; CTC-qualified children and ODC-eligible dependents meet ODC's non-identification conditions.",
-    "PA Schedule DC accepts qualifying care expenses. The federal result omits the Form 2441 credit even when the filer reports receiving it (#661).",
-    "Federal wages assume no dependent-care FSA election. The medical entry covers other eligible expenses, with accepted after-tax worker premiums added once and pre-tax premiums excluded.",
+    "Care expenses are work-related net payments for qualifying persons. Enter wages after any filed dependent-care exclusion. Payroll elections and taxable excess benefits need additional facts (#667).",
+    "The medical entry covers other eligible expenses, with accepted after-tax worker premiums added once and pre-tax premiums excluded.",
     "Entered mortgage interest is already eligible acquisition-debt interest for regular tax and AMT; gifts are eligible current-year cash gifts without carryovers.",
   ],
   provisional:
@@ -35,10 +36,7 @@ const supportedIncomePrograms = new Set([
   "us-federal-table-layout-v1",
   "us-federal-retirement-deferrals-v1",
   "us-federal-section125-v1",
-]);
-const unmodelledCarePrograms = new Set([
   "us-federal-child-dependent-care-credit-v1",
-  "us-federal-dependent-care-fsa-v1",
 ]);
 
 /** Calculate one candidate. Election minimization and preliminary state/local SALT estimation belong to P8b. */
@@ -49,7 +47,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       if (!rule.filingStatuses.includes(filingUnit.filingStatus)) continue;
       if (
         !supportedIncomePrograms.has(rule.program) &&
-        !(unmodelledCarePrograms.has(rule.program) && rule.params.modelled === false)
+        !(rule.program === "us-federal-dependent-care-fsa-v1" && rule.params.modelled === false)
       ) {
         throw new CoverageError(rule.program, "Unsupported federal income program");
       }
@@ -111,19 +109,22 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
         return sum + line.amount;
       }, 0);
     };
+    const care = form2441(filingUnit, workers, agi, taxBeforeCredits, data);
+    const afterCare = taxBeforeCredits - (care?.dependentCareCredit ?? 0);
     // Schedule 3 line 3 reduces the liability available to Form 8880 and Schedule 8812 in each election.
-    const educationCredit = Math.min(taxBeforeCredits, filingUnit.nonrefundableEducationCredit ?? 0);
+    const educationCredit = Math.min(afterCare, filingUnit.nonrefundableEducationCredit ?? 0);
     const credits = federalCredits(
       filingUnit,
       workers,
       agi,
-      taxBeforeCredits - educationCredit,
+      afterCare - educationCredit,
       earned,
       employeeFica,
       data,
       wages,
     );
-    const nonrefundableCredits = educationCredit + credits.saversCredit + credits.childTaxCredit;
+    const nonrefundableCredits =
+      (care?.dependentCareCredit ?? 0) + educationCredit + credits.saversCredit + credits.childTaxCredit;
     const refundableAmericanOpportunityCredit = filingUnit.refundableAmericanOpportunityCredit ?? 0;
     const refundableCredits = earned + credits.additionalChildTaxCredit + refundableAmericanOpportunityCredit;
     return {
@@ -159,6 +160,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
         amtTaxableExcess,
         tentativeMinimumTax,
         ...credits,
+        ...care,
         // Schedule 3-A: no opted-out/disallowed benefit under the explicit common-case assumption.
         schedule3aDisallowedBenefit: 0,
       },

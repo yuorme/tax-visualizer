@@ -37,7 +37,7 @@ export const stateCreditCoverage = {
     "DC Schedule H requires full-year ownership or tenancy. DC tenants who moved can enter prior rental months. Subsidized tenants need a taxable private rental and their annual supplement. The general child-credit default is an estimated zero pending final forms.",
   ],
   excluded:
-    "Dependent-care and narrow-population credits are not computed at launch; explicitly disabled program entries remain inventory only.",
+    "Disabled care and narrow-population programs remain inventory only. Pennsylvania, Ohio and DC compute the care credits described in their state coverage.",
 } as const;
 
 /** Bill relief is determined by household facts before SALT. Keep the gross bill for pricing the credits. */
@@ -135,6 +135,12 @@ export function createStateCreditCalculator(
             throw new CoverageError(program.id, "Credit appears more than once across income and housing programs");
           ids.add(program.id);
           if (unmodelled(program)) continue;
+          // Ohio line 6 requires a Form 2441 claim. Preserve the no-claim credit ledger on older returns.
+          if (
+            program.program === "oh-dependent-care-v1" &&
+            !("careTentativeCredit" in federalLines(input).additionalLines)
+          )
+            continue;
           if (
             program.effective.from !== `${input.data.year}-01-01` ||
             program.effective.through !== `${input.data.year}-12-31`

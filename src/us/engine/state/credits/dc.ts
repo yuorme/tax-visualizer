@@ -173,7 +173,7 @@ export const districtCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const { base, filingUnit } = input;
-      if (!filingUnit.dependents.some(child => child.dcChildCare)) return { amount: 0 };
+      if (!filingUnit.dependentCare && !filingUnit.dependents.some(child => child.dcChildCare)) return { amount: 0 };
       const taxable = base.returnLines.separateOnOneReturn
         ? base.returnLines.combinedAdjustedGrossIncome - base.returnLines.combinedDeduction
         : base.taxableIncome;
@@ -182,13 +182,40 @@ export const districtCredits: CreditRegistry = {
       const lastPreKMonth = monthEnd(params, "pre-k-eligible-expenses-through");
       let total = 0;
       for (const child of filingUnit.dependents) {
+        if (!section24Dependent(child)) continue;
         const care = child.dcChildCare;
-        if (!care || !section24Dependent(child) || care.claimedByAnotherTaxpayer || care.receivedDistrictSubsidy)
+        const shared = filingUnit.dependentCare?.persons.find(p => p.personId === child.id)?.netExpenses;
+        const ageLimit = number(params, "keeping-care-age-under", "years");
+        if (!care) {
+          // Before the birthday the child could be one year younger at the September test.
+          if (child.age > ageLimit) continue;
+          const possible =
+            typeof shared === "number"
+              ? shared > 0
+              : shared?.some(
+                  p =>
+                    p.qualifiedDcFacility &&
+                    p.amountPaid > 0 &&
+                    (child.age <= number(params, "pre-k-minimum-age", "years") || p.serviceMonth <= lastPreKMonth),
+                );
+          if (possible)
+            throw new CoverageError(
+              "dcChildCare",
+              "Enter the child's birth month, subsidy and claimant facts for Schedule ELC",
+            );
           continue;
+        }
+        if (care.claimedByAnotherTaxpayer || care.receivedDistrictSubsidy) continue;
         const age = child.age - Number(care.birthMonth > testMonth);
-        if (age >= number(params, "keeping-care-age-under", "years")) continue;
+        if (age >= ageLimit) continue;
         const preK = age >= number(params, "pre-k-minimum-age", "years");
-        const paid = care.payments
+        const payments = Array.isArray(shared) ? shared : care.payments;
+        if (!payments && shared !== 0)
+          throw new CoverageError(
+            "dcChildCare.payments",
+            "Itemize the child's care payments by service month and facility",
+          );
+        const paid = (payments ?? [])
           .filter(
             p =>
               p.qualifiedDcFacility &&

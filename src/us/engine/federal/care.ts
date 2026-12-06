@@ -1,0 +1,93 @@
+import type { FilingUnit } from "../../contracts/household.ts";
+import type { WorkerWageBases } from "../../contracts/stages.ts";
+import type { FilingStatus } from "../../contracts/values.ts";
+import type { FederalData } from "../../data/schema.ts";
+import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
+import { byStatus, CoverageError, type Fields, group, number, positive, program } from "./parameters.ts";
+
+function applicableRate(agi: number, status: FilingStatus, params: Fields) {
+  const first = group(params["first-phase-down"], "first-phase-down");
+  const second = group(params["second-phase-down"], "second-phase-down");
+  const step = number(params, "rate-reduction-per-step", "fraction");
+  const reduction = (start: number, width: number) => decimalProduct(step, Math.ceil(Math.max(0, agi - start) / width));
+  const firstRate = Math.max(
+    number(params, "intermediate-rate-floor", "fraction"),
+    decimalSum(
+      number(params, "maximum-rate", "fraction"),
+      -reduction(number(first, "agi-start", "USD/year"), positive(first, "income-step", "USD/year")),
+    ),
+  );
+  return Math.max(
+    number(params, "minimum-rate", "fraction"),
+    decimalSum(firstRate, -reduction(byStatus(second, "agi-start", status), byStatus(second, "income-step", status))),
+  );
+}
+
+/** Part II, current-year services. Enter net payments; Part III line 28 separately reduces the ceiling. */
+export function form2441(
+  unit: FilingUnit,
+  workers: readonly WorkerWageBases[],
+  agi: number,
+  tax: number,
+  data: FederalData,
+) {
+  const care = unit.dependentCare;
+  const legacy = unit.paScheduleDC;
+  if (!care && !legacy) return;
+  const params = program(data, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
+  if (params.modelled !== true) throw new CoverageError("dependentCare", "Care credit parameters are inactive");
+  const ageLimit = number(params, "qualifying-child-age-exclusive", "years");
+  const eligible = care?.persons.filter(p => {
+    const dependent = unit.dependents.find(d => d.id === p.personId);
+    const resident =
+      p.residenceTestMet ??
+      (!dependent ||
+        dependent.age === 0 ||
+        dependent.monthsInHome > number(params, "ordinary-half-year-months", "months"));
+    if (!resident) return false;
+    const spouse = unit.adults.some(a => a.id === p.personId);
+    return spouse ? unit.adults.length > 1 && p.incapableOfSelfCare : p.incapableOfSelfCare || p.ageAtCare < ageLimit;
+  });
+  const expenses =
+    eligible?.map(p =>
+      typeof p.netExpenses === "number"
+        ? p.netExpenses
+        : decimalSum(...p.netExpenses.map(payment => payment.amountPaid)),
+    ) ??
+    legacy?.qualifyingExpenses ??
+    [];
+  if (!expenses.length) return;
+  const netExpenses = Math.round(decimalSum(...expenses));
+  const excluded = (care ?? legacy)?.excludedDependentCareBenefits ?? 0;
+  const category = expenses.length === 1 ? "one-person" : "two-or-more-persons";
+  const cap = number(params, `expense-limit-${category}`, "USD/year");
+  const monthlyMinimum = number(
+    group(params["deemed-earned-income-monthly-minimum"], "deemed-earned-income-monthly-minimum"),
+    category,
+    "USD/month",
+  );
+  const earnings =
+    legacy?.earnedIncomeLimit ??
+    Math.min(
+      ...workers.map(worker => {
+        const months = care?.deemedEarningsMonths?.filter(m => m.workerId === worker.workerId) ?? [];
+        if (decimalSum(...months.map(m => m.actualEarnedIncome)) > worker.federalIncomeWages)
+          throw new CoverageError("deemedEarningsMonths", "Monthly earnings exceed the worker's annual earned income");
+        return Math.round(
+          decimalSum(worker.federalIncomeWages, ...months.map(m => Math.max(0, monthlyMinimum - m.actualEarnedIncome))),
+        );
+      }),
+    );
+  const basis = Math.min(netExpenses, Math.max(0, cap - excluded), earnings);
+  const rate = applicableRate(Math.round(agi), unit.filingStatus, params);
+  const tentative = Math.round(decimalProduct(basis, rate));
+  return {
+    careQualifyingPersons: expenses.length,
+    careNetExpenses: netExpenses,
+    careExcludedBenefits: excluded,
+    careEarnedIncomeLimit: earnings,
+    careExpenseBasis: basis,
+    careTentativeCredit: tentative,
+    dependentCareCredit: Math.min(tax, tentative),
+  };
+}

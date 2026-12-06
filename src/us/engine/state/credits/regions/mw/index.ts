@@ -40,7 +40,7 @@ export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
 export const midwestCreditCoverage = {
   year: "2026 only; collected estimates and carried/draft rules retain their evidence",
   assumptions: [
-    "Full-year ordinary wage households; adults are not dependents, blind or disabled. No care expenses, credit bans, carryovers or Minnesota advance child-credit payments/minimum-credit base.",
+    "Full-year ordinary wage households; adults are not dependents, blind or disabled. No credit bans, carryovers or Minnesota advance child-credit payments/minimum-credit base.",
     "Kansas assumes an eligible adult SSN was valid throughout the tax year. A false eligible-SSN flag represents a timely ITIN where Illinois/Minnesota accept it. Minnesota child eligibility uses supplied age, relationship, student, disability and residence facts independently of federal credit flags; no disqualifying child joint return or self-support is assumed.",
     "A newborn is assumed to have lived with the claimant throughout the time alive; birth date and lifetime residence are not supplied, so the birth-year exception permits fewer calendar residence months.",
     "Housing payments concern ordinary private taxable principal housing without special assessments or other occupants. Subsidized private renters need actual tenant-paid qualifying rent. Unknown subsidy status assumes ordinary private rent.",
@@ -51,8 +51,8 @@ export const midwestCreditCoverage = {
     "Wisconsin Schedule H counts qualifying newborns from birth. Other short stays assume no current-year death, adoption, placement for adoption or new stepchild relationship. Residence months include temporary absences.",
   ],
   limits: [
-    "Ohio Form 2441 dependent care awaits #661. Training, home education, scholarship, tuition and lump-sum credit claims await #664.",
-    "Dependent-care and explicitly deferred narrow-population entries remain inventory only under #425.",
+    "Ohio training, home education, scholarship, tuition and lump-sum credit claims await #664.",
+    "Other deferred dependent-care and narrow-population entries remain inventory only under #425.",
     "Wisconsin Schedule I uses projected indexed Pease thresholds and the prior Wisconsin allocation worksheet pending publication of the 2026 supplemental instructions.",
     "Minnesota M1PR uses the filed claim on the current bill and actual receipts on earlier bills. Regular claims require prior-year line 13 household income. Special claims require same-home tax history. Set propertyReliefAlreadyIncluded to false when entering a gross bill.",
     "Federal married-separate filing and spouse separation/household histories are outside the launch household contract.",

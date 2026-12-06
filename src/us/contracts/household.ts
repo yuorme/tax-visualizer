@@ -39,6 +39,37 @@ export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean
 export const federallyClaimable = (adult: z.infer<typeof workerSchema>) =>
   adult.claimableAsDependent ?? adult.ohExemptionAllowableToAnother === true;
 
+// Net payments for current-year services. Itemization lets Schedule ELC apply its own facility and month tests.
+const carePayment = z.strictObject({
+  qualifiedDcFacility: z.boolean(),
+  serviceMonth: z.int().min(1).max(12),
+  amountPaid: nonnegativeSchema,
+});
+const carePerson = z.strictObject({
+  // One record attests dependency (including the custodial-parent exceptions), residence, TIN and provider eligibility.
+  personId: z.string().min(1),
+  ageAtCare: nonnegativeSchema.int(),
+  incapableOfSelfCare: z.boolean().optional(),
+  // Actual day count or birth, death, temporary absence or custody exception to the ordinary month count.
+  residenceTestMet: z.boolean().optional(),
+  netExpenses: z.union([nonnegativeSchema, z.array(carePayment)]),
+});
+const dependentCare = z.strictObject({
+  persons: z.array(carePerson),
+  // Already excluded under section 129, with wages and net expenses entered after exclusion.
+  excludedDependentCareBenefits: nonnegativeSchema.int().optional(),
+  // Months meeting Form 2441's student/disability test. Only one spouse can use each month.
+  deemedEarningsMonths: z
+    .array(
+      z.strictObject({
+        workerId: z.string().min(1),
+        month: z.int().min(1).max(12),
+        actualEarnedIncome: nonnegativeSchema,
+      }),
+    )
+    .optional(),
+});
+
 export const filingUnitSchema = z
   .strictObject({
     filingStatus: filingStatusSchema,
@@ -66,8 +97,8 @@ export const filingUnitSchema = z
     ohPriorLumpSumDistributionCredit: z.boolean().optional(),
     // Schedule SP Part B relationship for a claimed descendant, keyed by the shared dependent ID.
     paDescendantRelationships: z.record(z.string().min(1), z.enum(["grandchild", "other-descendant"])).optional(),
-    // Filed Form 2441 facts for PA Schedule DC. One net expense per qualifying person,
-    // including zero when a second qualifying person had no payments. Federal Form 1040 care credit is tracked in #661.
+    dependentCare: dependentCare.optional(),
+    // Older saves contain filed net expenses and a receipt declaration. New claims use dependentCare.
     paScheduleDC: z
       .strictObject({
         qualifyingExpenses: z.array(nonnegativeSchema).min(1),
@@ -122,13 +153,8 @@ export const filingUnitSchema = z
               birthMonth: z.number().int().min(1).max(12),
               receivedDistrictSubsidy: z.boolean(),
               claimedByAnotherTaxpayer: z.boolean(),
-              payments: z.array(
-                z.strictObject({
-                  qualifiedDcFacility: z.boolean(),
-                  serviceMonth: z.number().int().min(1).max(12),
-                  amountPaid: nonnegativeSchema,
-                }),
-              ),
+              // Legacy itemization, or District-only expenses outside the federal work-related claim.
+              payments: z.array(carePayment).optional(),
             })
             .optional(),
         })
@@ -142,6 +168,30 @@ export const filingUnitSchema = z
     ),
   })
   .superRefine((u, ctx) => {
+    if (u.dependentCare && u.paScheduleDC)
+      ctx.addIssue({ code: "custom", message: "Enter only one dependent care claim" });
+    if (u.dependentCare) {
+      const { persons, deemedEarningsMonths = [] } = u.dependentCare;
+      for (const person of persons) {
+        const member = [...u.adults, ...u.dependents].find(m => m.id === person.personId);
+        if (member && (person.ageAtCare > member.age || person.ageAtCare < member.age - 1))
+          ctx.addIssue({ code: "custom", message: "Age during care must agree with year-end age" });
+      }
+      if (
+        persons.some(
+          p =>
+            Array.isArray(p.netExpenses) && u.dependents.find(d => d.id === p.personId)?.dcChildCare?.payments?.length,
+        )
+      )
+        ctx.addIssue({ code: "custom", message: "Itemize each child's care payments in one place" });
+      if (new Set(persons.map(p => p.personId)).size !== persons.length)
+        ctx.addIssue({ code: "custom", message: "Each person may appear only once on the care claim" });
+      if (
+        new Set(deemedEarningsMonths.map(m => m.month)).size !== deemedEarningsMonths.length ||
+        deemedEarningsMonths.some(m => u.adults.length !== 2 || !u.adults.some(a => a.id === m.workerId))
+      )
+        ctx.addIssue({ code: "custom", message: "Each deemed month must identify one spouse on a joint return" });
+    }
     const split = u.ohMedicalPremiums;
     if (split && (split.federalEligibleLine1 ?? 0) > split.withoutMedicareOrEmployerPlan)
       ctx.addIssue({ code: "custom", message: "Federal eligible line 1 premiums exceed the amount paid" });

@@ -371,13 +371,20 @@ incomeTax:
         estimated: false
       filingStatuses: *a2
       params:
-        modelled: false
-        coverage-note: >-
-          PA Schedule DC accepts qualifying care expenses and a declaration that the filer received the federal
-          credit. The federal result omits the Form 2441 credit even for these claimants.
-          Federal implementation is tracked in [#661](https://github.com/yuorme/tax-visualizer/issues/661).
+        modelled: true
         refundability: nonrefundable
         qualifying-child-age-exclusive: { status: available, value: 13, unit: years, evidence: *care-credit }
+        ordinary-half-year-months:
+          status: available
+          value: 6
+          unit: months
+          evidence:
+            sources: [p4-fed-usc-21, p4-fed-irs-2441-draft-instructions]
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Half of twelve months for the shared residence input. Actual days and part-year exceptions
+              can be entered as a residence test result.
         deemed-earned-income-monthly-minimum:
           fields:
             one-person: { status: available, value: 250, unit: USD/month, evidence: *care-credit }
@@ -433,8 +440,9 @@ incomeTax:
       filingStatuses: *a2
       params:
         modelled: false
-        coverage-note: Not yet modelled at launch; assume no dependent-care FSA election. This exclusion is separate
-          from health FSA salary reductions and health-insurance premiums.
+        coverage-note: >-
+          Form 2441 consumes the filed exclusion. Calculating payroll elections, taxable excess and carryovers
+          requires worker and employer plan facts (#667).
         annual-exclusion-limit: { status: available, value: 7500, unit: USD/year, evidence: *care-fsa }
         qualifying-child-age-exclusive: { status: available, value: 13, unit: years, evidence: *care-fsa }
         deemed-earned-income-monthly-minimum:
