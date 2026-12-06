@@ -124,7 +124,7 @@ test("scenario edit/restore rejects invalid rates, stale scope, unsupported unit
       s.filingUnit.adults[1].id = "a";
     },
     (s: ReturnType<typeof read>) => {
-      s.filingUnit.adults[0].age = 65;
+      s.filingUnit.adults[0].age = -1;
     },
     (s: ReturnType<typeof read>) => {
       s.filingUnit.adults[0].annualHealthPremium = -1;

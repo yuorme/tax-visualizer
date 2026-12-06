@@ -17,9 +17,9 @@ At $21,000 of wages, the filer turning 65 still earns the $664 worksheet credit.
 deduction alone covers the $6,000 remaining after DC's $15,000 standard deduction, and also covers the $4,900
 remaining after the federal $16,100 standard deduction. With no other income or expenses, payroll tax of
 $21,000 × 7.65% less $664 gives $942.50. The working-age calculation added $493 federal and $241 DC tax.
-The household now reports a senior-deduction coverage gap and has no rankable total.
+The federal return now covers the senior deductions. The DC return reports #683 and has no rankable total.
 [OTR notice][notice] · [Federal standard deduction][irs-cache] · [IRS senior deduction][senior-irs]
-· [Federal coverage #672][federal-senior] · [DC coverage #683][senior]
+· [Federal worked returns][federal-senior] · [DC coverage #683][senior]
 
 ## Schedule N
 
@@ -101,11 +101,11 @@ filing adult's calendar age. The statute tests whether the claimant was 70 durin
 
 An older saved claimant age must match a filing adult. A claim naming a worker aged 40 as a 70-year-old
 gives an incomplete household at $15,000 of wages. Spouses on opposite sides of 70 must identify the claimant.
-The state worksheet covers both spouse orders using filed federal AGI. Full senior household returns depend on
-the shared senior input and federal return work. A spouse removed from the filing unit leaves a DC claimant-ID
+The state worksheet covers both spouse orders using filed federal AGI. Full senior household returns await DC
+verification under #683. A spouse removed from the filing unit leaves a DC claimant-ID
 gap. Other jurisdictions can still complete the comparison. At age 69 with a January 1 birthday, the worksheet
 uses calendar age. Confirm the day-before convention for the Schedule H age-70 test before enabling this
-household. [DC follow-up #683][senior] · [Shared dependency #672][federal-senior] · [Schedule H statute][h-law]
+household. [DC follow-up #683][senior] · [Schedule H statute][h-law]
 
 At $92,100 AGI the missing spouse's identity can still affect eligibility. At $92,101, every claimant exceeds
 the income ceiling. For the single owner earning $100,000 with a $3,000 bill, Schedule H is therefore $0 even
@@ -201,7 +201,7 @@ calculator also tracks numeric reads, so its applied-credit assertions alone did
 [irs]: https://www.irs.gov/irb/2025-45_IRB#REV-PROC-2025-32
 [irs-cache]: ../sources/p4-fed-irs-inflation.txt
 [senior]: https://github.com/yuorme/tax-visualizer/issues/683
-[federal-senior]: https://github.com/yuorme/tax-visualizer/issues/672
+[federal-senior]: p672-seniors.md
 [final-forms]: https://github.com/yuorme/tax-visualizer/issues/686
 [care-inputs]: https://github.com/yuorme/tax-visualizer/issues/679
 [senior-irs]: ../sources/p6c-ne-r1-irs-residence.txt

@@ -1,4 +1,9 @@
-import type { FilingUnit, UsScenario } from "../../../../../contracts/household.ts";
+import {
+  attainedAge,
+  type FilingUnit,
+  outsideWorkingAgeCoverage,
+  type UsScenario,
+} from "../../../../../contracts/household.ts";
 import type {
   JurisdictionInputs,
   SharedHouseholdQuantities,
@@ -16,12 +21,24 @@ import { base, income } from "./common.ts";
 
 type Inputs = Pick<JurisdictionInputs, "annualQualifyingRent" | "annualOwnerTax" | "inLakeResidentialCreditClaimed">;
 
-function exemptions(unit: FilingUnit, rule: Program) {
+function exemptions(unit: FilingUnit, rule: Program, agi: number) {
   const p = rule.params;
   const dependents = claimedDependents({ filingUnit: unit });
   let total =
     unit.adults.length * number(p, "personal-exemption", "USD/year") +
     dependents.length * number(p, "dependent-exemption", "USD/year");
+  const seniorRule = p["in-schedule-3-senior-exemptions-v1"];
+  if (seniorRule) {
+    const params = group(seniorRule, "in-schedule-3-senior-exemptions-v1");
+    const minimum = number(params, "minimum-age", "years");
+    const seniors = unit.adults.filter(a => attainedAge(a) >= minimum).length;
+    const boxes = seniors + unit.adults.filter(a => a.legallyBlind).length;
+    total += boxes * number(params, "age-or-blind-exemption", "USD/year");
+    if (agi < number(params, "agi-below", "USD/year"))
+      total += seniors * number(params, "additional-age-exemption", "USD/year");
+  } else if (unit.adults.some(outsideWorkingAgeCoverage)) {
+    throw new CoverageError("in-base", "Senior or blind Indiana return requires Schedule 3 parameters (#696)");
+  }
   for (const d of dependents) {
     const guardian = rule.program === "in-resident-income-v2" && d.inLegalGuardianship;
     const child =
@@ -53,7 +70,7 @@ function residentLines(
   rule: Program,
   agi: number,
 ) {
-  const exempt = exemptions(unit, rule);
+  const exempt = exemptions(unit, rule, agi);
   const standard = number(rule.params, "standard-deduction", "USD/year");
   const renter = tenure === "renter";
   const paid = Math.round(amount(renter ? inputs.annualQualifyingRent : inputs.annualOwnerTax, "housingPayment"));
@@ -123,7 +140,7 @@ export function resolveIndianaCountyTax(
     if (quantities.workers.status === "incomplete")
       throw new CoverageError("workers", "CT-40 requires household taxable wages");
     if (scenario.filingUnit.adults.some(a => a.annualQualifyingPension))
-      throw new CoverageError("annualQualifyingPension", "Indiana pension adjustments are outside current coverage");
+      throw new CoverageError("annualQualifyingPension", "Indiana pension adjustments require the pension type (#696)");
     const line7 = residentLines(
       scenario.filingUnit,
       quantities.tenure,

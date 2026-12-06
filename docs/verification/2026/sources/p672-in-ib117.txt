@@ -1,0 +1,87 @@
+Title: Personal Exemptions and Special Rules
+URL: https://www.in.gov/dor/files/ib117.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: cfc7c2b7669a60b47c7f4aa93f8ce0b418ea87f9ad3921f9c58b67f5eef63043
+Publication date modified: 2026-01-02
+PDF pages: 5-6 of 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 7 ---
+
+Indiana Department of Revenue • Income Tax Information Bulletin #117
+5
+Extra Exemption for Adopted Children
+If the taxpayer and/or the taxpayer’s spouse has adopted a child, the child qualifies as a dependent
+of the taxpayer, and the child is either:
+(1) under the age of 19 at the end of the taxable year, or
+(2) under the age of 24 at the end of the taxable year and a full-time student for at least five
+months during the taxable year.
+A taxpayer is also permitted a $3,000 exemption per adopted child starting in 2022 under SEA 2-
+2022(ss). This exemption is in addition to the exemptions otherwise provided for the child. To
+qualify for this exemption, an adoption must be finalized before the end of the taxable year. This
+exemption applies to children adopted before 2022 as well as children adopted in 2022 and later.
+This exemption is available only if the child is claimed as a dependent on the return filed on behalf
+of the adoptive parent. If a child is adopted by only one parent, the parent who did not adopt the
+child may not claim the additional adopted child exemption except on a joint return filed with a
+spouse who is an adoptive parent.
+Example #4: Spouse 1 has a biological child; Spouse 2 is not the biological parent. After Spouse
+1 and Spouse 2 marry, Spouse 2 adopts the child. Assume for 2023 and 2024 that the child
+meets the dependent and age requirements for the additional adopted child exemption.
+For 2023, Spouse 1 and Spouse 2 file a joint tax return. They are permitted to claim the $3,000
+additional adopted child exemption because Spouse 2 is an adoptive parent of the child.
+For 2024, Spouse 1 and Spouse 2 do not file a joint return. Spouse 1 claims the child as a
+dependent. Spouse 1 may not claim the $3,000 additional adopted child exemption because
+Spouse 1 is not an adoptive parent of the child. Spouse 2 may not claim the $3,000 additional
+adopted child exemption because the child is not a dependent of Spouse 2.
+65 and Older and/or Blind Additional Exemption
+If the taxpayer or the taxpayer’s spouse qualifies for an additional federal exemption based on
+being 65 or older or blind (or both) at the end of the taxable year, the taxpayer is eligible for an
+additional $1,000 exemption for each additional federal exemption allowable. Indiana law directly
+references federal law as in effect in 2017, and therefore permits a taxpayer to claim both
+exemptions for an individual if that individual is both 65 or older and blind.
+Special Exemption for Certain Individuals 65 and Older
+If the taxpayer (or the taxpayer’s spouse if filing a joint return) is 65 or older at the end of the
+taxable year and has a federal adjusted gross income of less than $40,000, the taxpayer is eligible
+for an additional $500 exemption for the taxpayer or taxpayer’s spouse. The individual for whom
+
+--- PDF page 6 of 7 ---
+
+Indiana Department of Revenue • Income Tax Information Bulletin #117
+6
+the additional exemption is claimed must be 65 or older. If the taxpayer is 65 or older and the
+spouse is under 65, only one $500 exemption can be claimed. In addition, if the taxpayer is married
+and filing a return separate from the taxpayer’s spouse, the federal adjusted gross income of the
+taxpayer claiming this exemption must be less than $20,000 as opposed to $40,000.
+Verification of Dependent Exemptions
+If you are claiming an exemption for a particular individual, you must provide that individual’s
+date of birth and federal taxpayer identification number (TIN). This is the individual’s Social
+Security number (SSN) if the individual has been provided one. The SSN provided for a dependent
+must match the name on record with the Social Security Administration. If the individual has not
+been permitted to receive a SSN, the taxpayer must provide the individual’s TIN or Adoption
+Taxpayer Identification Number (ATIN) in order to claim the exemption. If the taxpayer claims an
+exemption for a dependent and does not provide a date of birth and federal TIN for the
+dependent, the exemption will be disallowed.
+Notwithstanding the above, if an individual would have been required to obtain a TIN under pre-
+2018 IRS procedures but is not required under post-2017 procedures, you may have to provide
+the information that would have been required for the IRS under pre-2018 procedures in order to
+obtain a TIN. This also applies to TINs that expire in 2018 or later. A return claiming a dependent
+deduction without an appropriate identification number for that dependent must be filed on
+paper until further notice.
+Proration for Nonresidents
+If an individual (or the individual’s spouse) is a nonresident of Indiana for any portion of the
+taxable year, the individual is required to prorate the exemptions otherwise allowable. The amount
+of the exemptions allowable is the ratio of federal adjusted gross income attributable to Indiana
+to total federal adjusted gross income, multiplied by the otherwise allowable amounts of
+exemptions. In the case of a married couple filing jointly, the Indiana adjusted gross income and
+federal adjusted gross income amounts must be computed on a combined basis. However, the
+ratio will never exceed one (1). In the case of a positive Indiana adjusted gross income but negative
+or zero federal adjusted gross income, the ratio will equal one (1).
+For purposes of computing this exemption, the modifications specified under IC 6-3-1-3.5(a) are
+not considered.
+In addition, in the case of nonresidents whose income is wholly or partially from state income
+taxed under a reciprocity agreement under IC 6-3-5-1, the portion of income not taxed because
+of the reciprocity agreement is not considered Indiana adjusted gross income for purposes of
+computing the exemption. This is true even if the income exempt for state purposes is subject to
+local income tax under IC 6-3.6. Further, a separate prorated exemption is not computed for local
+income tax purposes.
