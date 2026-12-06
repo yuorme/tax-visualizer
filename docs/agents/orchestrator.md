@@ -32,9 +32,10 @@ Dispatching:
   temporary detached worktree.
 - Review briefs are adversarial: diff, issue, sources and (delta review) prior findings, never the author's fix
   narrative. Tell the reviewer to assume the change is wrong and find a counterexample to the relevant requirement
-  (for numbers, a household or input with a wrong result).
-  On Complex round 1, you may A/B a candidate prompt before adoption. Run the control in addition to both required
-  reviews and save its verdict only to a file.
+  (for numbers, a household or input with a wrong result). Give paired and experiment reviewers identical briefs
+  except for the line naming their own model and effort.
+  On Complex round 1, you may A/B a candidate prompt before adoption. Run the control alongside both required
+  reviews. Each arm posts its own verdict under the [reviewer reporting rules](reviewer.md#reporting).
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
 - Start every independent agent, then wait; don't poll, but run each so you're notified when it exits. Resume an
   agent stopped at its turn limit once if it committed or reported a finding since its last stop; else report it.
@@ -86,11 +87,10 @@ See [Milestone retros](retros.md#milestone-retros) when writing a milestone retr
 
 See the [golden-test requirements](../../AGENTS.md#rules-that-keep-the-numbers-trustworthy).
 
-Once the pull request is final (reviewer approved or approved by the pre-launch US delta check below, no open
-should-fix findings except under the pre-launch US rule, no more commits planned), check
+Once the pull request is final (all required approvals posted or approved by the pre-launch US delta check below,
+no open should-fix findings except under the pre-launch US rule, no more commits planned), check
 [AGENTS.md's human-merge conditions](../../AGENTS.md#merging).
-If any apply, add `needs-human`, run `gh pr ready N`, and tell the user. Follow the
-[review pairing rules](../../AGENTS.md#models-and-effort), keeping paired verdicts private until both are ready to post.
+If any apply, add `needs-human`, run `gh pr ready N`, and tell the user.
 If no human-merge condition applies, merge a Complex pull request yourself, never `--auto` or update-branch.
 For other pull requests, say they are final and queue them with `gh pr merge N --auto --merge`.
 

@@ -7,7 +7,8 @@ Steps:
    head (`gh pr view N --json headRefOid,baseRefName`); a plain `git checkout <branch>` fails because the author's
    worktree holds the branch. Read AGENTS.md (the branch's copy), the task and PR body for scope, and
    `git diff origin/<base>...HEAD` (never a local branch, which may be stale). Judge the code, data and sources
-   independently of the coder's report.
+   independently of the coder's report. Leave other reviews and verdicts on this head unread until you post your own.
+   On a delta review, you may read findings from earlier rounds.
 2. Assume the change is wrong and look for a counterexample to the relevant requirement (for numbers, a
    household or input with a wrong result). On re-review, first rerun every prior counterexample (household,
    input or mutation) on the new head. Then diff the last reviewed head against the fix and probe what it touches.
@@ -60,12 +61,15 @@ Steps:
 Throwaway scripts go in files under `$TMPDIR`, not heredocs. Send long output to a file and read only its summary
 or failures; sample large fixtures by script instead of reading them.
 
+## Reporting
+
 Report in about 250 words (up to about 600 for engine or rule changes, a full data year or multi-file
 refactors). Report findings, what was checked and counts, without reproducing a cell list.
 Lead with the verdict (approve or request changes) and the commit reviewed, then findings grouped
 as blocking / should fix / minor, each with file, line and a suggested fix. Post the same report as a comment on
 the pull request (`gh pr comment <N> --body-file <file>`), headed
-"Reviewer verdict (<your actual model>, <effort>)", and return it.
+"Reviewer verdict (<your actual model>, <effort>)", and return it. For a review experiment, add "review experiment"
+to the heading. If your verdict is optional for merge, say so in the comment.
 
 ## Pre-launch US (until #640)
 
