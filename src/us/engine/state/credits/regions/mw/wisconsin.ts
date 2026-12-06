@@ -1,4 +1,6 @@
 import type { Fields } from "../../../../federal/parameters.ts";
+import { earnedIncomeCredit } from "../../../../federal/tables.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { amount, byStatus, CoverageError, earnedIncome, federalLines, number, rows, truncate } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
@@ -106,25 +108,56 @@ export const wisconsinCredits: CreditRegistry = {
   "lesser-earner-credit": {
     order: 30,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => ({
-      amount: Math.min(
-        number(params, "maximum", "USD/year"),
-        roundProduct(
-          Math.min(lesserEarnings(input), number(params, "maximum-eligible-earnings", "USD/year")),
-          number(params, "rate", "fraction"),
+    calculate: ({ input }, { params }) => {
+      const cap = number(params, "maximum-eligible-earnings", "USD/year");
+      const excess = input.base.returnLines.careWageAddition ?? 0;
+      let lesser = lesserEarnings(input);
+      if (excess && lesser < cap) {
+        const first = input.filingUnit.wiFirstSpouseCareWageAddition;
+        if (first === undefined || first > excess)
+          throw new CoverageError(
+            "wiFirstSpouseCareWageAddition",
+            "Enter the first spouse's share of the Wisconsin wage addition for Schedule 2. https://github.com/yuorme/tax-visualizer/issues/669",
+          );
+        lesser = Math.min(
+          ...input.workers.map(w =>
+            Math.round(w.federalIncomeWages + (w.workerId === input.filingUnit.adults[0].id ? first : excess - first)),
+          ),
+        );
+      }
+      return {
+        amount: Math.min(
+          number(params, "maximum", "USD/year"),
+          roundProduct(Math.min(lesser, cap), number(params, "rate", "fraction")),
         ),
-      ),
-    }),
+      };
+    },
   },
   "federal-eitc-match-by-children": {
     order: 100,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
+    calculate: ({ input, federalData }, { params }) => {
       if (input.base.filingStatus === "married-filing-separately") return { amount: 0 };
       const count = input.filingUnit.dependents.filter(d => d.eligibleSsn && d.eitcQualifyingChild).length;
       const tier = rows(params.rates, "rates").findLast(r => count >= number(r, "children", "count"));
       if (!tier) throw new CoverageError("rates", "Missing qualifying-child tier");
-      return { amount: roundProduct(federalLines(input).earnedIncomeCredit, number(tier, "rate", "fraction")) };
+      const federal = federalLines(input);
+      const addition = input.base.returnLines.careWageAddition ?? 0;
+      let eitc = federal.earnedIncomeCredit;
+      if (addition && count) {
+        if (!federalData)
+          throw new CoverageError(
+            "federalData",
+            "Schedule I Part III needs the federal EIC table. https://github.com/yuorme/tax-visualizer/issues/669",
+          );
+        eitc = earnedIncomeCredit(
+          input.filingUnit,
+          decimalSum(earnedIncome(input), addition),
+          decimalSum(federal.adjustedGrossIncome, addition),
+          federalData,
+        );
+      }
+      return { amount: roundProduct(eitc, number(tier, "rate", "fraction")) };
     },
   },
   "wi-homestead-tables": {

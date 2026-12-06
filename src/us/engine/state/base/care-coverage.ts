@@ -40,7 +40,26 @@ function possibleNebraskaParentCredit(input: StateBaseInput, params: Fields) {
 export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) {
   const unit = input.filingUnit;
   const claim = unit.dependentCare ?? unit.paScheduleDC;
-  // Only the parent credit can apply without entered care, and it requires a dependent.
+  if (input.data.jurisdiction === "US-MN" && unit.mnClaimsLicensedDayCareExpenses)
+    throw new CoverageError(
+      "mnClaimsLicensedDayCareExpenses",
+      "The licensed operator election needs the separate M1CD deemed-expense worksheet. https://github.com/yuorme/tax-visualizer/issues/669",
+    );
+  if (input.data.jurisdiction === "US-IA" && unit.iaClaimsEarlyChildhoodDevelopment)
+    throw new CoverageError(
+      "iaClaimsEarlyChildhoodDevelopment",
+      "The elected early childhood development credit requires separately classified expenses and precludes the care credit. https://github.com/yuorme/tax-visualizer/issues/669",
+    );
+  const excluded = claim?.excludedDependentCareBenefits ?? 0;
+  if (excluded && ["US-IA", "US-MN", "US-WI"].includes(input.data.jurisdiction) && federal) {
+    const fsa = program(federal, "incomeTax", "us-federal-dependent-care-fsa-v1", unit.filingStatus);
+    if (excluded > number(fsa.params, "annual-exclusion-limit", "USD/year"))
+      throw new CoverageError(
+        "excludedDependentCareBenefits",
+        "Enter the benefits already excluded from wages, within the section 129 limit. Payroll elections are tracked at https://github.com/yuorme/tax-visualizer/issues/667",
+      );
+  }
+  // Nebraska's parent credit can apply without any care payments.
   if (!claim && !unit.dependents.length) return;
   const hasSection21Payments = () => {
     if (!claim) return false;

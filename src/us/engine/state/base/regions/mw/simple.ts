@@ -7,10 +7,11 @@ import {
   excess,
   federalLines,
   finiteAmount,
+  makeBase,
   number,
   requireElection,
 } from "../../shared.ts";
-import type { StateBaseFormula } from "../../types.ts";
+import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
 import { afterTaxPremiums, base, eligibleDependents, income } from "./common.ts";
 
 export const federalTaxable: StateBaseFormula = context => {
@@ -77,15 +78,17 @@ export const ohio: StateBaseFormula = context => {
   ];
 };
 
-export const wisconsin: StateBaseFormula = context => {
+function wisconsinReturn(context: BaseRuleContext, careWageAddition: number) {
   const { input, program } = context;
   requireElection(input.elections.state, ["standard"]);
   const p = program.params;
+  const wages = income(context);
+  const beforePremium = wages.adjustedGrossIncome + careWageAddition;
   const premium = Math.min(
-    income(context).adjustedGrossIncome,
+    beforePremium,
     afterTaxPremiums(input) * number(p, "after-tax-health-premium-subtraction-rate", "fraction"),
   );
-  const agi = income(context).adjustedGrossIncome - premium;
+  const agi = beforePremium - premium;
   const table = rows(p["standard-deduction-table"], "standard-deduction-table");
   const row = table.find(r => agi >= number(r, "from", "USD/year") && agi < number(r, "through-exclusive", "USD/year"));
   const columns = {
@@ -105,7 +108,17 @@ export const wisconsin: StateBaseFormula = context => {
     number(p, "dependent-exemption", "USD/year"),
     number(p, "personal-exemption", "USD/year"),
   );
-  const result = base(context, deduction, exemptions, premium);
+  const result = makeBase(
+    input,
+    {
+      adjustedGrossIncome: agi,
+      additions: wages.additions + careWageAddition,
+      subtractions: wages.subtractions + premium,
+      deduction,
+      exemptions,
+    },
+    careWageAddition ? { careWageAddition } : {},
+  );
   // Schedule I apportions its limitation using the payment before any federal SALT cap.
   const paid = context.options.itemizedIncomeOrSalesTax;
   if (paid !== undefined) {
@@ -115,4 +128,12 @@ export const wisconsin: StateBaseFormula = context => {
     };
   }
   return [result];
+}
+
+export const wisconsin: StateBaseFormula = context => wisconsinReturn(context, 0);
+
+export const wisconsinResident: StateBaseFormula = context => {
+  const unit = context.input.filingUnit;
+  const excluded = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+  return wisconsinReturn(context, excess(excluded, number(context.program.params, "care-exclusion-limit", "USD/year")));
 };

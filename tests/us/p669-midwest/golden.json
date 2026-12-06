@@ -1,0 +1,39 @@
+{
+  "MN": [
+    { "wages": [50000], "expenses": [3000], "excluded": 0, "credit": 600 },
+    { "wages": [15000], "expenses": [3000], "excluded": 0, "credit": 1050 },
+    { "wages": [15001], "expenses": [3000], "excluded": 0, "credit": 1020 },
+    { "wages": [65610], "expenses": [4000], "excluded": 0, "credit": 600 },
+    { "wages": [65620], "expenses": [4000], "excluded": 0, "credit": 599 },
+    { "wages": [77610], "expenses": [3000], "excluded": 0, "credit": 0 },
+    { "wages": [77610], "expenses": [7000, 0], "excluded": 0, "credit": 600 },
+    { "wages": [89610], "expenses": [7000, 0], "excluded": 0, "credit": 0 },
+    { "wages": [50000], "expenses": [4000], "excluded": 2000, "credit": 200 },
+    { "wages": [50000], "expenses": [4000, 0], "excluded": 2000, "credit": 800 },
+    { "wages": [49000, 1000], "expenses": [3000], "excluded": 0, "credit": 200 }
+  ],
+  "WI": [
+    { "wages": [50000], "expenses": [3000], "excluded": 0, "credit": 1050 },
+    { "wages": [75000], "expenses": [1000], "excluded": 0, "credit": 350 },
+    { "wages": [75001], "expenses": [1000], "excluded": 0, "credit": 340 },
+    { "wages": [77001], "expenses": [1000], "excluded": 0, "credit": 330 },
+    { "wages": [110000], "expenses": [22000, 0], "excluded": 0, "credit": 4000 },
+    { "wages": [80000, 70000], "expenses": [1000], "excluded": 0, "credit": 350 },
+    { "wages": [80000, 70001], "expenses": [1000], "excluded": 0, "credit": 340 },
+    { "wages": [80000, 74001], "expenses": [1000], "excluded": 0, "credit": 330 },
+    { "wages": [110000], "expenses": [11000], "excluded": 5000, "credit": 2000 },
+    { "wages": [50000], "expenses": [0], "excluded": 7500, "credit": 875 },
+    { "wages": [50000], "expenses": [0], "excluded": 5000, "credit": 0 },
+    { "wages": [50000], "expenses": [500], "excluded": 7500, "credit": 1050 }
+  ],
+  "IA": [
+    { "wages": [15000], "expenses": [3000], "excluded": 0, "credit": 1125 },
+    { "wages": [50000], "expenses": [3000], "excluded": 0, "credit": 525 },
+    { "wages": [64149], "expenses": [3000], "excluded": 0, "credit": 420 },
+    { "wages": [64150], "expenses": [3000], "excluded": 0, "credit": 315 },
+    { "wages": [114149], "expenses": [3000], "excluded": 0, "credit": 180 },
+    { "wages": [114150], "expenses": [3000], "excluded": 0, "credit": 0 },
+    { "wages": [50000], "expenses": [4000], "excluded": 2000, "credit": 175 },
+    { "wages": [50000], "expenses": [3000], "excluded": 7500, "credit": 0 }
+  ]
+}

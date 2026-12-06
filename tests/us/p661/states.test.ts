@@ -395,8 +395,19 @@ test("Wisconsin tests the state exclusion cap even with an empty person list or 
           excludedDependentCareBenefits: excluded,
         };
       else s.filingUnit.dependentCare = { persons: [], excludedDependentCareBenefits: excluded };
-      if (excluded === 5000) stateResult(s);
-      else assert.ok(incomplete(s, forState(s.home)).some(g => g.path === "wi-dependent-care-deferred"));
+      if (excluded === 5000 || legacy) {
+        const result = stateResult(s);
+        assert.equal(result.income.stateReturn.bases[0].additions, Math.max(0, excluded - 5000));
+        assert.equal(
+          result.line("credit:wi-dependent-care:entitlement"),
+          Math.round(Math.max(0, excluded - 5000) * 0.35),
+        );
+      } else
+        assert.ok(
+          incomplete(s, forState(s.home)).some(
+            g => g.path === "dependentCare.persons" && g.reason.includes("/issues/669"),
+          ),
+        );
     }
     delete s.filingUnit.dependentCare;
   }
