@@ -719,6 +719,8 @@ drives zero miles. Premiums of $1,000 and $4,000 remain household health costs i
 
 ### Batch 3 known engine gaps
 
+These were the gaps at import. [DC credit follow-ups](p622-dc-gaps.md) records the subsequent fixes and senior coverage.
+
 | Case | Current result | Filed-return calculation or projection | Evidence and issue |
 | --- | --- | --- | --- |
 | Schedule N, age 24, $15,000, one minor child living apart, order for half the year and all support paid | $0 DC EITC. Custody, court-order and payment inputs are absent. | Projected $3,763 using $4,427 × 85% under the §47-1806.04(f) cross-reference. Confirm the final multiplier. | [EITC law][dc-eitc] · [#622][dc-engine-gaps] |

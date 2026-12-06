@@ -43,7 +43,9 @@ export const federallyClaimable = (adult: z.infer<typeof workerSchema>) =>
 const carePayment = z.strictObject({
   qualifiedDcFacility: z.boolean(),
   serviceMonth: z.int().min(1).max(12),
-  amountPaid: nonnegativeSchema,
+  amountPaid: nonnegativeSchema.describe(
+    "Eligible care expenses paid for the service month, net of reimbursements including later state social service payments.",
+  ),
 });
 const carePerson = z.strictObject({
   // One record attests dependency (including the custodial-parent exceptions), residence, TIN and provider eligibility.
@@ -304,6 +306,8 @@ export const homeOverridesSchema = z
       .optional(),
     dcScheduleH: z
       .strictObject({
+        claimantId: z.string().min(1).optional(),
+        // Older saves identify the claimant by calendar age. Match it to a filing adult before use.
         claimantAge: nonnegativeSchema.int().optional(),
         priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         taxablePrivateRental: z.boolean().optional(),
@@ -520,6 +524,12 @@ export const scenarioSchema = z
       ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
     const housing = s.homeOverrides?.dcScheduleH;
     if (housing) {
+      if (housing.claimantId && !s.filingUnit.adults.some(a => a.id === housing.claimantId))
+        ctx.addIssue({
+          code: "custom",
+          path: ["homeOverrides", "dcScheduleH", "claimantId"],
+          message: "Schedule H claimant must be a filing adult",
+        });
       const rentalFacts =
         housing.priorDcRentalMonths !== undefined ||
         housing.taxablePrivateRental !== undefined ||

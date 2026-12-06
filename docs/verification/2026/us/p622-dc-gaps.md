@@ -1,8 +1,16 @@
-# District of Columbia credit claims for 2026 (#622)
+# District of Columbia credit claims for 2026 (#622 and #643)
 
-The batch-3 probes exercise the refundable amounts on the D-40 through the production household calculation.
-The age-24 January 1 childless-EITC probe still gives $0 versus $664 at tax age 25. It awaits the shared
-birth-date input from #612. [Probes][tests] · [Goldens][goldens] · [Original estimates][prior]
+The batch-3 probes exercise the refundable D-40 credits through household comparison. The senior worksheets use
+filed federal AGI because the shared household contract accepts calendar ages through 64.
+[Probes][tests] · [Goldens][goldens] · [Original estimates][prior] · [Senior households, #683][senior]
+
+## Childless EITC
+
+The D-40 childless worksheet, question 1, prints an inclusive January 1 birth date at both ends. For 2026, a
+filer turning 25 on January 1, 2027 qualifies. A filer turning 65 that day also qualifies, having been 64
+through December 31. The shared January 1 flag advances age only for the lower bound. At $15,000, the phase-in
+is $15,000 × 7.65% = $1,147.50, capped at $664, with no phase-out. The same 24-year-old with a later birthday
+gets $0. [D-40 worksheet][d40] · [Federal maximum][irs-cache]
 
 ## Schedule N
 
@@ -22,6 +30,11 @@ The $2,386 DC credit is available at age 30 and ends at 31. An order of 182 days
 $1 shortfall on the $2,000 obligation each yields $0. At age 25 and $22,000 the ordinary DC $664 award bars
 Schedule N even when federal EITC is $0. [IRS 2026 EITC parameters][irs] · [2026 OTR notice][notice]
 
+The age-24 regression starts with $40,000 gross wages and a $6,000 traditional 401(k) contribution.
+D-40 line 4 is $34,000. Schedule N line 14 uses the $34,000–$34,049 row above, giving 85% × $2,807 =
+$2,385.95, rounded to **$2,386**. Gross wages would select the $40,025 midpoint and a $1,849 federal amount,
+giving only $1,572. [Schedule N, p. 2][n-form] · [IRS parameters][irs-cache]
+
 The 2025 form prints 183 days on page 1 and a 1.00 multiplier on page 2. For 2026, half of 365 days requires
 183 days. The 85% rate follows the statutory cross-reference to subsection (f) and the 2026 OTR with-child
 notice. The multiplier remains estimated pending the final 2026 Schedule N. The archived PDF text has font
@@ -35,6 +48,11 @@ facility payments by service month, District child-care subsidy and competing cl
 licensed by OSSE or meets the federal-property exception. Schedule ELC defines TIN to include an ITIN.
 The taxpayer must retain the provider and child identification records. With no care entries the credit is $0.
 Full-year DC residents can receive the credit in excess of their tax. [Statute][elc-law] · [Schedule ELC][elc-form]
+
+Enter eligible care expenses after reimbursements in each itemized payment's `amountPaid`, including any later
+reimbursement by a state social service agency. For $1,200 of eligible August care and a $300 reimbursement,
+enter $900. This is below the $1,225 cap, so the refundable credit is $900. Full reimbursement gives $0.
+Receipt of the District child-care subsidy remains a separate eligibility question. [Schedule ELC, p. 2][elc-form]
 
 At $199,300 wages the single $15,000 deduction leaves D-40 line 19 at $184,300. One eligible three-year-old's
 $2,000 of qualifying August services gives the lesser of $2,000 and $1,225, or **$1,225**, up from $0.
@@ -53,16 +71,28 @@ $24.25 twice give $48.50 on that child's line 10 and round to $49. [Schedule ELC
 
 At age 64 and $80,000 federal AGI the claimant exceeds $67,600 and gets $0. At 70, subtract 3% × $80,000 =
 $2,400 from the $4,000 property bill. The $1,600 excess is capped at **$1,475**. At the senior ceiling of
-$92,100 the excess is $4,000 − $2,763 = $1,237. At $92,101 the award is $0. At $80,050, the contribution of
-$2,401.50 rounds to $2,402 and a $2,550 bill yields $148. The optional Schedule H claimant age applies only
-to this credit. Other federal and state age-dependent calculations retain their existing working-age scope.
+$92,100 the excess is $4,000 − $2,763 = $1,237. At $92,101 the award is $0. Schedule H uses the selected
+filing adult's calendar age. The statute tests whether the claimant was 70 during the tax year.
 [DC Code §47-1806.06(a)(2A), (b)(9)][h-law] · [OTR notice][notice]
+
+An older saved claimant age must match a filing adult. A claim naming a worker aged 40 as a 70-year-old
+gives an incomplete household at $15,000 of wages. Spouses on opposite sides of 70 must identify the claimant.
+The state worksheet covers both spouse orders using filed federal AGI. Full senior household returns depend on
+the shared senior input and federal return work. [DC follow-up #683][senior] · [Shared dependency #672][federal-senior]
+
+Worksheet line 3 gives 3% × $80,050 = $2,401.50. Line 4 gives $2,550 − $2,401.50 = $148.50. The cap on line 5
+does not bind, and line 6 rounds to **$149**. At $80,049 and $80,051 the excesses are $148.53 and $148.47,
+giving $149 and $148. A working-age owner at $52,010 gets $2,750 − 5% × $52,010 = $149.50, rounded to $150.
+The senior half-dollar case moves from $148 to $149, the only existing golden amount to change.
+[Schedule H worksheet, p. 3][h-form]
 
 For renters, D-40 Schedule H section A, line 2 annualizes the rent under the last agreement when the claimant
 rented more than one DC home during the year. At $1,500 for 11 months and one prior DC rental month, use
 ($16,500 ÷ 11) × 12 = $18,000. Subtract 4% × $50,000 = $2,000 from 20% × $18,000 = $3,600.
 The $1,600 excess caps at **$1,475**. With seven months at $1,200 and five prior DC months, the same calculation
-gives $2,880 − $2,000 = $880. A known break in full-year tenancy yields $0. Unknown prior tenure retains the gap.
+gives $2,880 − $2,000 = $880. Ten final months and one prior month establish a break and yield $0.
+Entering prior months requires an entered final lease term. The household's full-year residence default cannot
+establish how those months split between leases. Both a missing final term and unknown prior tenure retain the gap.
 [D-40 instructions, PDF p. 58][d40] · [Schedule H][h-form]
 
 For a taxable private rental with an $800 annual Title III supplement, subtract the supplement after the cap,
@@ -79,6 +109,14 @@ service month, provider and subsidy; and Schedule H age, ceiling, contribution, 
 months, supplement and taxable-property eligibility. The two existing P8b households and SALT row-edge
 expectations keep their original amounts. [Batch-3 probes][tests]
 
+For #643, eleven additional scratch mutations each failed their targeted assertion against the production DC data.
+Using gross wages for Schedule N gave $1,572. Rounding Schedule H line 3 early gave $148. Accepting default
+final-lease months, including when zero prior months were entered, incorrectly completed the household.
+Overriding the worker's age, ignoring claimant identity, advancing the senior birthday or assuming the first
+spouse each failed the claimant tests. Using calendar age at the lower EITC limit or advancing the upper age
+gave $0 at a qualifying January birthday. Paying the ELC cap for any positive expense gave $1,225 on $900 of
+net care. Each mutation ran independently and the clean DC assertions passed. [Batch-3 probes][tests]
+
 [tests]: ../../../../tests/us/p414-south-atlantic/batch3.test.ts
 [goldens]: ../../../../tests/us/p414-south-atlantic/golden-batch3.json
 [prior]: p414-south-atlantic.md#batch-3-known-engine-gaps
@@ -87,6 +125,9 @@ expectations keep their original amounts. [Batch-3 probes][tests]
 [n-pdf]: https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_N_021226.pdf
 [d40]: ../sources/p4-sa-dc-return.txt
 [irs]: https://www.irs.gov/irb/2025-45_IRB#REV-PROC-2025-32
+[irs-cache]: ../sources/p4-fed-irs-inflation.txt
+[senior]: https://github.com/yuorme/tax-visualizer/issues/683
+[federal-senior]: https://github.com/yuorme/tax-visualizer/issues/672
 [notice]: ../sources/p4-sa-dc-notice.txt
 [elc-law]: ../sources/p4-sa-fix-dc-care-dates.txt
 [elc-form]: ../sources/p622-dc-schedule-elc.txt

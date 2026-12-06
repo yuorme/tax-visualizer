@@ -9,8 +9,10 @@ import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-sa/reference-values.json" with { type: "json" };
+import { complete as completeCredit, input as filedCreditInput } from "../p6c/helpers.ts";
 import households from "../p8b/households.json" with { type: "json" };
 import { child, complete, household, incomplete, moved, near, year } from "../p414-south-central/production.ts";
 import golden from "./golden-batch3.json" with { type: "json" };
@@ -580,6 +582,16 @@ test(`${label} Schedule ELC tests the September birthday, August services, provi
   );
 });
 
+test(`${label} Schedule ELC applies the cap to eligible August expenses after reimbursement`, () => {
+  for (const [reimbursed, expected] of [
+    [300, golden.childCare.afterReimbursement],
+    [1200, 0],
+  ]) {
+    const payments = [{ qualifiedDcFacility: true, serviceMonth: 8, amountPaid: 1200 - reimbursed }];
+    assert.equal(dc(owner(15000, 0, { dependents: [careChild(3, { payments })] })).credit(careId), expected);
+  }
+});
+
 function age(input: UsScenario, adultAge: number) {
   return {
     ...input,
@@ -587,14 +599,13 @@ function age(input: UsScenario, adultAge: number) {
   };
 }
 
-test(`${label} childless EITC age boundary needs the January 1 birthday`, () => {
-  // https://github.com/yuorme/tax-visualizer/issues/622 — the carried D-40 worksheet (dc-d40 in the note)
-  // includes the following January 1. The household stores an age without a birth date.
-  const expected = golden.gaps.childlessEitcJanuaryBirthday;
-  const input = owner(15000);
-  assert.equal(dc(parseScenario(age(input, 24))).credit(childlessEitcId), expected.engineCreditAtCalendarAge24);
-  // The carried worksheet includes a January 1 birthday in the preceding tax year.
-  assert.equal(dc(parseScenario(age(input, 25))).credit(childlessEitcId), expected.returnCreditAtTaxAge25);
+test(`${label} childless EITC includes a filer turning 25 the following January 1`, () => {
+  const original = golden.gaps.childlessEitcJanuaryBirthday;
+  const input = age(owner(15000), 24);
+  assert.equal(dc(input).credit(childlessEitcId), original.engineCreditAtCalendarAge24);
+  assert.equal(dc(age(owner(15000), 25)).credit(childlessEitcId), original.returnCreditAtTaxAge25);
+  input.filingUnit.adults[0].januaryFirstBirthday = true;
+  assert.equal(dc(input).credit(childlessEitcId), golden.childlessEitcJanuaryBirthday.turning25);
 });
 
 type Support = NonNullable<UsScenario["filingUnit"]["dcScheduleN"]>;
@@ -664,6 +675,14 @@ test(`${label} Schedule N uses line 4 and the child table only for an eligible n
   assert.throws(() => supportClaim(24, { claimantId: "absent" }), /filing adult/);
 });
 
+test(`${label} Schedule N uses AGI after the traditional 401(k) contribution`, () => {
+  const input = supportClaim(24, {}, 40000);
+  input.filingUnit.adults[0].traditional401kAnnual = 6000;
+  const result = dc(input);
+  assert.equal(result.income.federal.adjustedGrossIncome, 34000);
+  assert.equal(result.credit(noncustodialId), golden.scheduleN.pretax401k);
+});
+
 type Housing = NonNullable<NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"]>;
 function scheduleH(input: UsScenario, facts: Housing) {
   return parseScenario({
@@ -671,6 +690,33 @@ function scheduleH(input: UsScenario, facts: Housing) {
     homeOverrides: { ...input.homeOverrides, home, year: input.year, dcScheduleH: facts },
   });
 }
+
+// Supply filed AGI to the production state-credit stage while the shared household ages stop at 64 (#683).
+function filedCredits(income: number, bill: number, ages: number[], facts?: Housing, januaryFirstBirthday = false) {
+  const input = filedCreditInput({
+    jurisdiction: home,
+    id: "dc-filed",
+    status: ages.length === 2 ? "married-filing-jointly" : "single",
+    income,
+    ownerTax: bill,
+    tax: 0,
+    net: 0,
+    expected: {},
+  });
+  input.data = column;
+  input.filingUnit.adults = input.filingUnit.adults.map((a, i) => ({ ...a, age: ages[i], januaryFirstBirthday }));
+  input.jurisdictionInputs.dcScheduleH = facts;
+  return createStateCreditCalculator({ federalData: year.federal })(input);
+}
+
+test(`${label} childless EITC includes a filer turning 65 the following January 1`, () => {
+  const line = `credit:${childlessEitcId}:applied`;
+  assert.equal(
+    completeCredit(filedCredits(15000, 0, [64], undefined, true)).returnLines[line],
+    golden.childlessEitcJanuaryBirthday.turning65,
+  );
+  assert.equal(completeCredit(filedCredits(15000, 0, [65])).returnLines[line], 0);
+});
 
 test(`${label} Schedule H senior claimant contribution and inclusive income cap`, () => {
   const g = golden.scheduleH;
@@ -680,9 +726,48 @@ test(`${label} Schedule H senior claimant contribution and inclusive income cap`
     [70, 80000, 4000, g.age70],
     [71, 92100, 4000, g.seniorIncomeCeiling],
     [70, 92101, 4000, 0],
+    [70, 80049, 2550, 149],
     [70, 80050, 2550, g.contributionHalfDollar],
+    [70, 80051, 2550, 148],
   ])
-    assertScheduleH(scheduleH(owner(income, bill), { claimantAge }), credit);
+    assert.equal(
+      completeCredit(filedCredits(income, bill, [claimantAge])).returnLines[`credit:${housingId}:applied`],
+      credit,
+    );
+  assertScheduleH(owner(52010, 2750), 150);
+});
+
+test(`${label} Schedule H uses the selected filing adult's calendar age`, () => {
+  const credit = (ages: number[], facts: Housing) =>
+    completeCredit(filedCredits(80000, 4000, ages, facts, true)).returnLines[`credit:${housingId}:applied`];
+  for (const ages of [
+    [69, 70],
+    [70, 69],
+  ]) {
+    for (const [index, age] of ages.entries())
+      assert.equal(credit(ages, { claimantId: `adult-${index}` }), age === 70 ? golden.scheduleH.age70 : 0);
+    const missing = filedCredits(80000, 4000, ages);
+    assert.equal(missing.status, "incomplete");
+    assert.equal(missing.gaps[0].path, "dcScheduleH.claimantId");
+  }
+  assertScheduleH(scheduleH(owner(50000, 3000), { claimantId: "adult-0", claimantAge: 40 }), 1000);
+  assert.throws(() => scheduleH(owner(15000), { claimantId: "absent" }), /filing adult/);
+  const [gap] = incomplete(scheduleH(owner(15000), { claimantAge: 70 }), dcYear);
+  assert.equal(gap.path, "dcScheduleH.claimantAge");
+  assert.match(gap.reason, /#683/);
+});
+
+test(`${label} Schedule H keeps the lease gap until the final term is entered`, () => {
+  const input = renter(50000, 1500);
+  delete input.household.qualifyingRentMonths;
+  assertScheduleH(input, golden.scheduleH.lastLeaseAnnualized);
+  for (const priorDcRentalMonths of [0, 1])
+    assert.deepEqual(
+      incomplete(scheduleH(input, { priorDcRentalMonths }), dcYear).map(g => g.path),
+      ["quantities.qualifyingRentMonths"],
+    );
+  assertScheduleH(scheduleH(renter(50000, 1500, 10), { priorDcRentalMonths: 1 }), 0);
+  assertScheduleH(scheduleH(renter(50000, 1500, 11), { priorDcRentalMonths: 1 }), golden.scheduleH.lastLeaseAnnualized);
 });
 
 test(`${label} Schedule H annualizes the last DC lease and subtracts supplements after the cap`, () => {

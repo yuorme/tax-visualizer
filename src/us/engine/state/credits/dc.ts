@@ -1,3 +1,4 @@
+import { attainedAge } from "../../../contracts/household.ts";
 import { type Fields, program as federalProgram } from "../../federal/parameters.ts";
 import { earnedIncomeCredit, eitcTableAmount } from "../../federal/tables.ts";
 import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
@@ -10,7 +11,6 @@ import {
   federalLines,
   number,
   percentage,
-  propertyExcess,
   qualifyingChildren,
   resolvedEvidence,
   rows,
@@ -31,7 +31,10 @@ function monthEnd(params: Fields, key: string): number {
 /** Rent at the final lease, annualized only when the other DC leases establish the rest of the year. */
 function scheduleHRent(input: CreditInput, yearMonths: number, annualizeFinalLease: boolean) {
   const facts = input.jurisdictionInputs.dcScheduleH;
-  const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
+  const term = input.quantities.qualifyingRentMonths;
+  const months = amount(term, "quantities.qualifyingRentMonths");
+  if (facts?.priorDcRentalMonths !== undefined && term.status === "available" && term.origin !== "User-entered")
+    throw new CoverageError("quantities.qualifyingRentMonths", "Enter the duration of the final DC lease");
   if (months !== yearMonths && (!annualizeFinalLease || facts?.priorDcRentalMonths === undefined))
     throw new CoverageError(
       "quantities.qualifyingRentMonths",
@@ -54,6 +57,26 @@ function scheduleHRent(input: CreditInput, yearMonths: number, annualizeFinalLea
   return months === yearMonths
     ? amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent")
     : decimalProduct(amount(input.quantities.monthlyQualifyingRent, "quantities.monthlyQualifyingRent"), yearMonths);
+}
+
+function scheduleHSenior(input: CreditInput, params: Fields) {
+  const facts = input.jurisdictionInputs.dcScheduleH;
+  const claimants = input.filingUnit.adults.filter(
+    adult =>
+      (!facts?.claimantId || adult.id === facts.claimantId) &&
+      (facts?.claimantAge === undefined || adult.age === facts.claimantAge),
+  );
+  if (!claimants.length)
+    throw new CoverageError(
+      "dcScheduleH.claimantAge",
+      "Match the Schedule H claimant to a filing adult's calendar age. Senior household coverage: #683.",
+    );
+  if (params["senior-minimum-age"] === undefined) return false;
+  const minimum = number(params, "senior-minimum-age", "years");
+  const senior = claimants[0].age >= minimum;
+  if (claimants.some(adult => adult.age >= minimum !== senior))
+    throw new CoverageError("dcScheduleH.claimantId", "Identify the filing adult claiming Schedule H");
+  return senior;
 }
 
 export const districtCredits: CreditRegistry = {
@@ -89,7 +112,7 @@ export const districtCredits: CreditRegistry = {
       if (
         qualifyingChildren(input).length ||
         !input.filingUnit.adults.some(
-          a => a.age >= number(params, "minimum-age", "years") && a.age < number(params, "age-under", "years"),
+          a => attainedAge(a) >= number(params, "minimum-age", "years") && a.age < number(params, "age-under", "years"),
         )
       )
         return { amount: 0 };
@@ -235,9 +258,7 @@ export const districtCredits: CreditRegistry = {
     calculate: ({ input }, { params, effective }) => {
       const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
       const facts = input.jurisdictionInputs.dcScheduleH;
-      const claimantAge = facts?.claimantAge ?? Math.max(...input.filingUnit.adults.map(a => a.age));
-      const senior =
-        params["senior-minimum-age"] !== undefined && claimantAge >= number(params, "senior-minimum-age", "years");
+      const senior = scheduleHSenior(input, params);
       if (income > number(params, senior ? "senior-income-cap" : "non-senior-income-cap", "USD/year"))
         return { amount: 0 };
       const renter = input.quantities.tenure === "renter";
@@ -258,7 +279,8 @@ export const districtCredits: CreditRegistry = {
       if (!band) throw new CoverageError("income-contribution-bands", "No applicable Schedule H income band");
       // The owner bill is net of bill relief. Schedule H is a separate income-tax refund, even when that flag is true.
       const rate = senior ? percentage(params, "senior-income-contribution-rate") : percentage(band, "rate");
-      const credit = propertyExcess(tax, income, rate, number(params, "maximum", "USD/year"));
+      const excess = decimalSum(tax, -decimalProduct(income, rate));
+      const credit = Math.round(Math.min(number(params, "maximum", "USD/year"), Math.max(0, excess)));
       const supplement = renter ? Math.round(facts?.annualRentalSupplement ?? 0) : 0;
       return {
         amount: Math.max(0, credit - supplement),
