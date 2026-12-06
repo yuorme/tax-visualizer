@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: nd-base
-        program: federal-taxable-income-with-modifications
+        program: nd-resident-income-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -20,6 +20,7 @@ incomeTax:
         evidence: &a1
           sources:
             - p4-mw-nd-income
+            - p4-mw-nd-book
             - p4-mw-nd-estimated
           vintage: "2026"
           basis: published
@@ -248,7 +249,7 @@ incomeTax:
     status: available
     programs:
       - id: nd-marriage-credit
-        program: nd-marriage-penalty-worksheet
+        program: nd-marriage-penalty-worksheet-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -257,6 +258,7 @@ incomeTax:
           - married-filing-jointly
         evidence: &a3
           sources:
+            - p4-mw-r1-nd-credit-law
             - p4-mw-nd-book
             - p4-mw-nd-estimated
           vintage: 2025; 2026
@@ -288,8 +290,9 @@ incomeTax:
             taxable amount and joint taxable income minus it. Credit is positive joint schedule tax less these
             two single taxes, capped at maximum and remaining tax; round whole dollars. The qualified-income
             eligibility cutoff is not the deduction.
-          qualified-income: For supported wage households, each spouse taxable W-2 wages; follows federal wage
-            exclusions. No pension/self-employment facts assumed.
+          qualified-income: Compute separately for each spouse from taxable wages and pensions. The worksheet
+            removes railroad benefits. Verify the result under the statutory taxable-income limit when
+            military or peace-officer exclusions apply (https://github.com/yuorme/tax-visualizer/issues/703).
           lower-spouse-standard-deduction:
             status: available
             value: 16100

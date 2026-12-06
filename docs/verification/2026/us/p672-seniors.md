@@ -136,7 +136,7 @@ zero premiums and no other deductions or receipts. Liability is filed in whole d
 | --- | --- |
 | Federal | Independent, living wage filers. Claimable senior or blind filers need a limited standard deduction. [Tracker][remaining] |
 | IN | Full-year same-county wage households. Schedule 5 assumes spouses lived together and no earlier SC-40 claim. [Missing facts][remaining] |
-| ND | The property application can still produce a result. The senior income return is incomplete. [ND-1][nd] |
+| ND | Wage and classified periodic pension returns, with a separate property application. [ND-1](p673-nd-seniors.md) |
 | DC | Complete senior returns and Schedule H claimant eligibility await [DC verification][dc]. |
 | Other 48 states | AL, AK, AZ, AR, CA, CO, CT, DE, FL, GA, HI, ID, IL, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY. [State, local and housing verification][remaining] |
 

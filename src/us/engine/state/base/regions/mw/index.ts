@@ -5,6 +5,7 @@ import { kansas, minnesota, nebraska } from "./deductions.ts";
 import { indianaResident } from "./indiana.ts";
 import { iowa, iowaAgeBased } from "./iowa.ts";
 import { missouri } from "./missouri.ts";
+import { northDakota } from "./north-dakota.ts";
 import { ohioResident } from "./ohio.ts";
 import { federalTaxable, ohio, personalExemptions, wisconsin, wisconsinResident } from "./simple.ts";
 
@@ -21,9 +22,13 @@ export const rules: StateBaseRegistry = {
   "mo-combined-return-proportional-deductions": missouri,
   "federal-taxable-income-with-modifications": context => {
     if (context.input.filingUnit.adults.some(outsideWorkingAgeCoverage))
-      throw new CoverageError("filingUnit.adults.age", "North Dakota senior or blind ND-1 is unverified (#673)");
+      throw new CoverageError(
+        "filingUnit.adults.age",
+        "Senior or blind ND-1 requires the current resident program (#434)",
+      );
     return federalTaxable(context);
   },
+  "nd-resident-income-v2": northDakota,
   "ne-adjusted-gross-income-deductions": nebraska,
   "agi-less-income-tiered-exemptions-and-medical": ohio,
   "oh-resident-income-v2": ohioResident,
