@@ -3,7 +3,12 @@
     "CA": { "wages": 70000, "earnings": 250, "tentative": 88, "federal": 88, "state": 38 },
     "CO": { "wages": 15000, "earnings": 250, "tentative": 125, "federal": 0, "state": 88 }
   },
+  "twoMonthSpouse": { "CO": 175, "OH": 48 },
+  "nonbindingPay": { "federal": 350, "CO": 245 },
+  "nonresidentSpouseAndChild": { "federal": 0, "CO": 0 },
+  "studentSpouse": { "federalBasis": 1000, "CO": 350 },
   "oregon": {
+    "noMarchSupplement": 660,
     "fiveStudentMonths": { "federalEarnings": 3500, "state": 660 },
     "mixedMonths": { "federalEarnings": 3700, "state": 858 }
   }

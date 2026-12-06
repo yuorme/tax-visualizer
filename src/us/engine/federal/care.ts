@@ -50,26 +50,28 @@ export function section21Expenses(unit: FilingUnit, params: Fields) {
 
 type DeemedMonth = NonNullable<NonNullable<FilingUnit["dependentCare"]>["deemedEarningsMonths"]>[number];
 
-function careMonths(unit: FilingUnit, workers: readonly WorkerWageBases[]) {
-  const care = unit.dependentCare;
-  const entered = care?.deemedEarningsMonths ?? [];
-  const months = [...entered];
-  for (const person of care?.persons ?? []) {
-    const worker = workers.find(w => w.workerId === person.personId);
-    if (!worker || workers.length !== 2 || !person.incapableOfSelfCare || person.residenceTestMet === false) continue;
-    if (!Array.isArray(person.netExpenses)) continue;
-    for (const month of new Set(person.netExpenses.filter(p => p.amountPaid > 0).map(p => p.serviceMonth))) {
-      // An explicit entry selects the spouse when both could use the same month.
-      if (entered.some(m => m.month === month)) continue;
-      if (worker.federalIncomeWages > 0 || months.some(m => m.month === month))
-        throw new CoverageError(
-          "deemedEarningsMonths",
-          "Identify the spouse and actual monthly earnings for dated incapacity care. See https://github.com/yuorme/tax-visualizer/issues/669.",
-        );
-      months.push({ workerId: worker.workerId, month, actualEarnedIncome: 0, reason: "incapable" });
+// Bounds on one worker's annual earnings for the selected worksheet. A missing split of annual pay
+// can only change the supplement for months whose actual pay was not entered.
+function workerEarnings(wages: number, entries: DeemedMonth[], floor: number, reason: "incapable" | undefined) {
+  const recorded = entries.filter(m => m.actualEarnedIncome !== undefined);
+  const remaining = decimalSum(wages, -decimalSum(...recorded.map(m => m.actualEarnedIncome ?? 0)));
+  if (remaining < 0)
+    throw new CoverageError("deemedEarningsMonths", "Monthly earnings exceed the worker's annual earned income");
+
+  function bound(upper: boolean) {
+    const counted = entries.filter(m => !reason || m.reason === reason || (upper && m.reason === undefined));
+    const supplements = counted.map(m => Math.max(0, floor - (m.actualEarnedIncome ?? 0)));
+    const missing = counted.filter(m => m.actualEarnedIncome === undefined).length;
+    // To minimize supplements, distribute remaining pay across these months up to each floor.
+    // To maximize them, put it outside these months, or in one month if the whole year is accounted for.
+    let offset = Math.min(remaining, missing * floor);
+    if (upper) {
+      const mustAllocateHere = missing > 0 && recorded.length + missing === 12;
+      offset = mustAllocateHere ? Math.min(remaining, floor) : 0;
     }
+    return Math.round(decimalSum(wages, ...supplements, -offset));
   }
-  return months;
+  return { lower: bound(false), upper: bound(true) };
 }
 
 export function careEarnedIncomeLimit(
@@ -77,23 +79,54 @@ export function careEarnedIncomeLimit(
   workers: readonly WorkerWageBases[],
   personCount: number,
   params: Fields,
-  includeMonth: (month: DeemedMonth) => boolean = () => true,
+  expenseLimit: number,
+  reason?: "incapable",
 ) {
-  const months = careMonths(unit, workers);
-  const monthlyMinimum = number(
+  const care = unit.dependentCare;
+  const months = care?.deemedEarningsMonths;
+  const floor = number(
     group(params["deemed-earned-income-monthly-minimum"], "deemed-earned-income-monthly-minimum"),
     personCount === 1 ? "one-person" : "two-or-more-persons",
     "USD/month",
   );
-  return Math.min(
-    ...workers.map(worker => {
-      const entries = months.filter(m => m.workerId === worker.workerId);
-      if (decimalSum(...entries.map(m => m.actualEarnedIncome)) > worker.federalIncomeWages)
-        throw new CoverageError("deemedEarningsMonths", "Monthly earnings exceed the worker's annual earned income");
-      const supplements = entries.filter(includeMonth).map(m => Math.max(0, monthlyMinimum - m.actualEarnedIncome));
-      return Math.round(decimalSum(worker.federalIncomeWages, ...supplements));
-    }),
+  const incapable = new Set(
+    care?.persons.filter(p => p.incapableOfSelfCare && p.residenceTestMet !== false).map(p => p.personId),
   );
+  const eligible = unit.adults.filter(a => a.careFullTimeStudent || incapable.has(a.id));
+  const limits = workers.map(worker => {
+    if (months)
+      return workerEarnings(
+        worker.federalIncomeWages,
+        months.filter(m => m.workerId === worker.workerId),
+        floor,
+        reason,
+      );
+    const wages = Math.round(worker.federalIncomeWages);
+    const adult = eligible.find(a => a.id === worker.workerId);
+    if (unit.adults.length !== 2 || !adult || (reason && !incapable.has(adult.id)))
+      return { lower: wages, upper: wages };
+    // Status alone establishes a minimum, without assigning any particular service or qualifying month.
+    // A competing spouse may take the same month. Oregon also needs to distinguish overlapping reasons.
+    let guaranteed = 0;
+    if (eligible.length === 1 && !(reason && adult.careFullTimeStudent)) {
+      guaranteed = adult.careFullTimeStudent
+        ? number(params, "full-time-student-minimum-months", "months") * floor
+        : floor;
+    }
+    return { lower: Math.max(wages, guaranteed), upper: Infinity };
+  });
+  const lower = Math.min(...limits.map(l => l.lower));
+  const upper = Math.min(...limits.map(l => l.upper));
+  if (Math.min(lower, expenseLimit) !== Math.min(upper, expenseLimit))
+    throw new CoverageError(
+      "deemedEarningsMonths",
+      (months
+        ? "Complete the monthly pay or month reason that affects the care expense basis."
+        : "Enter the full list of qualifying student or incapacity months to determine the care expense basis.") +
+        " See https://github.com/yuorme/tax-visualizer/issues/669.",
+    );
+  // When the expense ceiling binds, the lower bound suffices. States with a different ceiling check their own basis.
+  return lower;
 }
 
 /** Part II, current-year services. Enter net payments; Part III line 28 separately reduces the ceiling. */
@@ -120,8 +153,10 @@ export function form2441(
   const excluded = (care ?? legacy)?.excludedDependentCareBenefits ?? 0;
   const category = expenses.length === 1 ? "one-person" : "two-or-more-persons";
   const cap = number(params, `expense-limit-${category}`, "USD/year");
-  const earnings = legacy?.earnedIncomeLimit ?? careEarnedIncomeLimit(unit, workers, expenses.length, params);
-  const basis = Math.min(Math.round(netExpenses), Math.max(0, cap - excluded), earnings);
+  const expenseLimit = Math.min(Math.round(netExpenses), Math.max(0, cap - excluded));
+  const earnings =
+    legacy?.earnedIncomeLimit ?? careEarnedIncomeLimit(unit, workers, expenses.length, params, expenseLimit);
+  const basis = Math.min(expenseLimit, earnings);
   const rate = applicableRate(Math.round(agi), unit.filingStatus, params);
   const tentative = Math.round(decimalProduct(basis, rate));
   return {

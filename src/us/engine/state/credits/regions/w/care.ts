@@ -54,10 +54,8 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   const care = unit.dependentCare;
   const excluded = (care ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
   const months = care?.deemedEarningsMonths ?? [];
-  if (months.some(m => m.reason === undefined))
-    careGap("deemedEarningsMonths", "Identify student and incapacity months for Oregon lines 20 and 21.");
-  const studentMonths = months.some(m => m.reason === "student");
-  if (care?.orStudentCare || (studentMonths && care?.orStudentCare === undefined))
+  const student = months.some(m => m.reason === "student") || unit.adults.some(a => a.careFullTimeStudent);
+  if (care?.orStudentCare || (student && care?.orStudentCare === undefined))
     careGap(
       "or-working-family-dependent-care",
       "Confirm school-related care and complete Oregon's student worksheet if applicable.",
@@ -115,13 +113,12 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
     careGap("orAgeOnJanuary1", "Enter January 1 age to select the Oregon percentage.");
   const expenses = Math.round(decimalSum(lines.careNetExpenses ?? 0, excluded));
   const cap = number(params, persons.length === 1 ? "expense-cap-one" : "expense-cap-two-or-more", "USD/year");
-  const earnings = studentMonths
-    ? careEarnedIncomeLimit(unit, input.workers, persons.length, rule.params, m => m.reason === "incapable")
-    : lines.careEarnedIncomeLimit;
-  const basis = Math.min(expenses, Math.max(0, cap - excluded), earnings);
+  if (!rate) return 0;
+  const expenseLimit = Math.min(expenses, Math.max(0, cap - excluded));
+  const earnings = careEarnedIncomeLimit(unit, input.workers, persons.length, rule.params, expenseLimit, "incapable");
+  const basis = Math.min(expenseLimit, earnings);
   if (
     basis > 0 &&
-    rate > 0 &&
     input.elections.state === "itemized" &&
     amount(input.quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical") > 0 &&
     care.orCareAlsoClaimedAsMedical !== false

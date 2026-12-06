@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { westCareWorksheet } from "../../../src/us/engine/state/base/care-coverage.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
@@ -287,44 +288,181 @@ test("OR uses federal AGI before the Oregon charitable subtraction at the povert
   assert.equal(r.credit(ids.OR), 0);
 });
 
+function spouseCare(state: State | "OH", wages: number[]) {
+  const s = household(`US-${state}`, {
+    status: "married-filing-jointly",
+    wages,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 0, countyEffectivePercentOfGross: 0, cityEffectivePercentOfGross: 0 },
+  });
+  s.filingUnit.ohPriorLumpSumRetirementCredit = false;
+  const spouse = s.filingUnit.adults[1];
+  s.filingUnit.dependentCare = {
+    persons: [
+      {
+        personId: spouse.id,
+        ageAtCare: spouse.age,
+        incapableOfSelfCare: true,
+        residenceTestMet: true,
+        netExpenses: [{ serviceMonth: 3, qualifiedDcFacility: false, amountPaid: 1000 }],
+      },
+    ],
+  };
+  return { s, care: s.filingUnit.dependentCare, spouse };
+}
+
 for (const state of ["CA", "CO"] as const) {
-  test(`${state} uses the dated month of incapacity for the spouse receiving care`, () => {
+  test(`${state} requires the full incapacity period for both dated and annual expenses`, () => {
     const { wages, earnings, tentative, federal, state: award } = joint.spouseCare[state];
-    const s = scenario(state, [wages, 0], 5, 0);
-    s.filingUnit.dependents = [];
-    const payment = { serviceMonth: 3, qualifiedDcFacility: false, amountPaid: 1000 };
-    const spouse = s.filingUnit.adults[1];
-    const person = {
-      personId: spouse.id,
-      ageAtCare: spouse.age,
-      incapableOfSelfCare: true,
-      residenceTestMet: true,
-      netExpenses: [payment],
-    };
-    s.filingUnit.dependentCare = { persons: [person] };
+    const { s, care, spouse } = spouseCare(state, [wages, 0]);
+    gap(s);
+    care.persons[0].netExpenses = 1000;
+    gap(s);
+    care.deemedEarningsMonths = [{ workerId: spouse.id, month: 3, reason: "incapable" }];
     const r = result(s);
     const lines = r.income.federal.additionalLines;
     assert.equal(lines.careEarnedIncomeLimit, earnings);
     assert.equal(lines.careTentativeCredit, tentative);
     assert.equal(lines.dependentCareCredit, federal);
     assert.equal(r.credit(ids[state]), award);
-    payment.amountPaid = 500;
-    person.netExpenses.push({ ...payment }, { ...payment, serviceMonth: 4, amountPaid: 0 });
-    assert.equal(result(s).income.federal.additionalLines.careEarnedIncomeLimit, earnings);
-    person.netExpenses[1].serviceMonth = 4;
-    assert.equal(result(s).income.federal.additionalLines.careEarnedIncomeLimit, earnings * 2);
-    spouse.grossAnnualWages = 100;
-    gap(s); // The dated services establish the months, but annual wages cannot allocate March and April pay.
-    s.filingUnit.dependentCare.deemedEarningsMonths = [
-      { workerId: spouse.id, month: 3, actualEarnedIncome: 60, reason: "incapable" },
-      { workerId: spouse.id, month: 4, actualEarnedIncome: 40, reason: "incapable" },
-    ];
-    assert.equal(result(s).income.federal.additionalLines.careEarnedIncomeLimit, earnings * 2);
-    delete s.filingUnit.dependentCare.deemedEarningsMonths;
-    person.residenceTestMet = false;
+    care.deemedEarningsMonths = [];
     assert.equal(result(s).credit(ids[state]), 0);
   });
 }
+
+for (const state of ["CO", "OH"] as const) {
+  test(`${state} counts both entered incapacity months even when care was paid only in March`, () => {
+    const { s, care, spouse } = spouseCare(state, [state === "CO" ? 15000 : 39000, 0]);
+    gap(s);
+    care.deemedEarningsMonths = [3, 4].map(month => ({ workerId: spouse.id, month, actualEarnedIncome: 0 }));
+    const r = result(s);
+    assert.equal(r.income.federal.additionalLines.careExpenseBasis, 500);
+    assert.equal(r.credit(state === "CO" ? ids.CO : "oh-dependent-care"), joint.twoMonthSpouse[state]);
+  });
+}
+
+test("CO needs monthly pay only when it can change the basis", () => {
+  const { s, care, spouse } = spouseCare("CO", [30000, 30000]);
+  function check() {
+    const r = result(s);
+    assert.equal(r.income.federal.additionalLines.dependentCareCredit, joint.nonbindingPay.federal);
+    assert.equal(r.credit(ids.CO), joint.nonbindingPay.CO);
+  }
+  check();
+  // At unequal wages, only the expense ceiling makes the lower earner's missing pay immaterial.
+  s.filingUnit.adults[0].grossAnnualWages = 30100;
+  spouse.grossAnnualWages = 29900;
+  check();
+  care.deemedEarningsMonths = [{ workerId: spouse.id, month: 3 }];
+  check();
+  spouse.grossAnnualWages = 100;
+  gap(s);
+  care.deemedEarningsMonths[0].actualEarnedIncome = 60;
+  assert.equal(result(s).income.federal.additionalLines.careExpenseBasis, 290);
+  delete care.deemedEarningsMonths;
+  s.filingUnit.adults[0].grossAnnualWages = 100;
+  assert.equal(result(s).income.federal.additionalLines.careExpenseBasis, 100); // Other spouse independently caps it.
+});
+
+test("Nonbinding monthly pay preserves the same result in all 51 columns", () => {
+  const { s, care, spouse } = spouseCare("CO", [30000, 30000]);
+  const compare = () =>
+    calculateHousehold(s, year).results.map(b => ({
+      jurisdiction: b.jurisdiction,
+      status: b.incomeTax.status,
+      tax: b.tax.netYearlyTax,
+      gaps: b.incomeTax.status === "incomplete" ? b.incomeTax.gaps : [],
+    }));
+  const omitted = compare();
+  assert.equal(omitted.length, 51);
+  care.deemedEarningsMonths = [{ workerId: spouse.id, month: 3, actualEarnedIncome: 0 }];
+  assert.deepEqual(omitted, compare());
+});
+
+test("A fully allocated year can establish the missing monthly pay", () => {
+  const { s, care, spouse } = spouseCare("OR", [15000, 100]);
+  care.deemedEarningsMonths = Array.from({ length: 12 }, (_, i) => ({
+    workerId: spouse.id,
+    month: i + 1,
+    reason: "incapable",
+    actualEarnedIncome: i === 2 ? undefined : 0,
+  }));
+  care.persons[0].netExpenses = 3100;
+  const r = result(s);
+  assert.equal(r.income.federal.additionalLines.careEarnedIncomeLimit, 3000);
+  assert.equal(r.credit(ids.OR), 1200); // Row G, adult column: $3,000 × 40%.
+});
+
+test("Confirmed incapacity covers one monthly floor without determining the period", () => {
+  const { s, care } = spouseCare("CO", [15000, 0]);
+  care.persons[0].netExpenses = 250;
+  assert.equal(result(s).credit(ids.CO), joint.spouseCare.CO.state);
+  care.persons[0].netExpenses = 251;
+  gap(s);
+  care.persons[0].netExpenses = 250;
+  s.filingUnit.adults[0].careFullTimeStudent = true;
+  gap(s); // The spouses could claim the same month. Enter the assignment if it changes the result.
+});
+
+test("CO checks the full-time student spouse against expenses for an eligible child", () => {
+  const s = scenario("CO", [15000, 0], 5, 1000);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  assert.equal(result(s).credit(ids.CO), 0);
+  s.filingUnit.adults[1].careFullTimeStudent = true;
+  // Full-time enrollment establishes at least five months, enough to cover $1,000 irrespective of dates.
+  assert.equal(result(s).credit(ids.CO), joint.studentSpouse.CO);
+  care.persons[0].netExpenses = 1251;
+  gap(s);
+  care.persons[0].netExpenses = 1000;
+  care.deemedEarningsMonths = [1, 2, 3, 4, 5].map(month => ({ workerId: "adult-1", month, reason: "student" }));
+  const r = result(s);
+  assert.equal(r.income.federal.additionalLines.careExpenseBasis, joint.studentSpouse.federalBasis);
+  assert.equal(r.credit(ids.CO), joint.studentSpouse.CO);
+});
+
+test("A nonresident incapable spouse and an eligible child produce a known zero in Colorado", () => {
+  const { s, care } = spouseCare("CO", [50000, 0]);
+  s.filingUnit.dependents.push(child(5));
+  care.persons.push({ personId: "child-5", ageAtCare: 5, netExpenses: 1000 });
+  care.persons[0].residenceTestMet = false;
+  const r = result(s);
+  assert.equal(r.income.federal.additionalLines.careQualifyingPersons, 1);
+  assert.equal(r.income.federal.additionalLines.careTentativeCredit, joint.nonresidentSpouseAndChild.federal);
+  assert.equal(r.credit(ids.CO), joint.nonresidentSpouseAndChild.CO);
+  care.persons[0].residenceTestMet = true;
+  gap(s);
+});
+
+test("OR checks missing months against its reimbursed expense basis even when federal line 3 is zero", () => {
+  const { s, care, spouse } = spouseCare("OR", [21640, 0]);
+  care.persons[0].netExpenses = 0;
+  care.persons[0].orAgeOnJanuary1 = spouse.age;
+  care.excludedDependentCareBenefits = 3000;
+  gap(s);
+  care.deemedEarningsMonths = [{ workerId: spouse.id, month: 3, reason: "incapable" }];
+  const r = result(s);
+  assert.equal(r.income.federal.additionalLines.careExpenseBasis, 0);
+  assert.equal(r.credit(ids.OR), 138); // Two-person row J, adult column: $250 × 55%.
+});
+
+test("OR asks why a saved month was deemed only when the classification changes its basis", () => {
+  const s = scenario("OR", [40000, 1000], 5, 4000);
+  s.filingUnit.dependents.push(child(1));
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.persons.push({ personId: "child-1", ageAtCare: 1, netExpenses: 1000 });
+  care.orStudentCare = false;
+  care.deemedEarningsMonths = [{ workerId: "adult-1", month: 3, actualEarnedIncome: 500 }];
+  assert.equal(result(s).credit(ids.OR), joint.oregon.noMarchSupplement);
+  care.deemedEarningsMonths[0].actualEarnedIncome = 499;
+  gap(s);
+  care.persons[0].netExpenses = 0; // The $1,000 remaining expenses bind for either classification.
+  assert.equal(result(s).credit(ids.OR), joint.oregon.noMarchSupplement);
+  care.persons[0].netExpenses = 4000;
+  care.deemedEarningsMonths[0].workerId = "adult-0";
+  assert.equal(result(s).credit(ids.OR), joint.oregon.noMarchSupplement);
+});
 
 test("OR lines 20 and 21 remove only student supplements from each worker's earnings", () => {
   const s = scenario("OR", [40000, 1000], 5, 4000);

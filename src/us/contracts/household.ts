@@ -18,6 +18,8 @@ const workerSchema = z.strictObject({
   // Attests the entire pension is ordinary private income taxable in Ohio. Enter the portion received
   // on account of retirement for credit line 2, including zero.
   ohRetirementIncome: nonnegativeSchema.optional(),
+  // Meets the Form 2441 full-time student test for deemed earnings on a joint care claim.
+  careFullTimeStudent: z.boolean().optional(),
   // Box 5 wages earned after turning 18, when the birthday fell within this municipal return year.
   ohAdultMunicipalWages: nonnegativeSchema.optional(),
   grossAnnualWages: nonnegativeSchema,
@@ -65,13 +67,13 @@ const dependentCare = z.strictObject({
   orCareAlsoClaimedAsMedical: z.boolean().optional(),
   // Already excluded under section 129, with wages and net expenses entered after exclusion.
   excludedDependentCareBenefits: nonnegativeSchema.int().optional(),
-  // Months meeting Form 2441's student/disability test. Only one spouse can use each month.
+  // Complete list of months claimed on Form 2441. An explicit empty list claims none.
   deemedEarningsMonths: z
     .array(
       z.strictObject({
         workerId: z.string().min(1),
         month: z.int().min(1).max(12),
-        actualEarnedIncome: nonnegativeSchema,
+        actualEarnedIncome: nonnegativeSchema.optional(),
         // Older federal claims did not distinguish the reason. Oregon needs it for lines 20–21.
         reason: z.enum(["student", "incapable"]).optional(),
       }),

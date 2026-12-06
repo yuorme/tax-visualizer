@@ -52,15 +52,32 @@ excluded benefits. The former separate low-income credit ended after 2025. [Stat
   is zero. At $50,000 with $1,000 excluded and $3,000 net expenses, the ceiling falls to $2,000. The award is
   $2,000 × 35% × 70% = **$490**, with no state wage addback.
 
-### Dated services for an incapable spouse
+### Qualifying months and the earned-income limit
 
-Joint filers have one qualifying person, a co-resident spouse with zero annual earned income. A $1,000 March
-service entry for that spouse establishes one month at $250 even if the monthly earnings list is omitted.
-Two March payments count once. At $15,000 wages the tentative federal amount is $250 × 50% = **$125**.
-Federal tax is zero and Colorado refunds $125 × 70% = $87.50, rounded to **$88**. At $70,000 the federal credit
-is $250 × 35% = $87.50, rounded to **$88**. California applies $88 × 43% = $37.84, rounded to **$38**.
-Known annual pay of zero establishes zero actual pay in each service month. For a spouse with positive annual
-earnings, supply actual monthly earnings to compare with the minimum. [Form 2441 lines 4–5][fed-ins]
+Form 2441 lines 4–5 count every qualifying month. A March payment or an annual expense total leaves the full
+incapacity period unknown. The household supplies the complete month list when it can change the expense
+basis. An explicit empty list claims no supplements. The care-specific adult flag records that a spouse meets
+the federal full-time enrollment test. A student dependent does not establish that fact for a spouse.
+[Form 2441 instructions, lines 4–5][fed-ins]
+
+- At $15,000/$0 joint wages with $1,000 of March care for a co-resident incapable spouse, an explicitly claimed
+  March gives $250 × 50% = $125 tentative federal and $125 × 70% = **$88** Colorado. Entering March and April
+  gives a $500 limit, $250 tentative federal and a **$175** refund. At $39,000, Ohio pays 25% of the allowed
+  federal amount. One month gives $250 × 38% × 25% = $23.75, or **$24**. Two give $47.50, or **$48**.
+  California at $70,000 with one month pays 43% of round($250 × 35%), or **$38** on **$88** federal.
+- At $30,000/$30,000 with the same $1,000 expense, both spouses already earn enough. Federal gives **$350**
+  and Colorado refunds **$245** regardless of the March pay split. The same comparison applies when the
+  other spouse's fixed earnings limit the basis.
+- At $15,000/$0, five entered full-time student months give at least $1,250. The $1,000 paid for one child
+  limits the federal basis. Colorado refunds $1,000 × 50% × 70% = **$350**. Confirmed full-time status alone
+  establishes that minimum when only one spouse qualifies. At $1,251 of expenses the period can matter.
+  Confirmed incapacity similarly covers one monthly floor without assigning dates. At $50,000/$0 with an eligible
+  child and an incapable spouse explicitly outside the residence test, only the child qualifies. The $0
+  earner limits the basis to **$0**. Imputing $250 would incorrectly give round($88 × 70%) = **$62**.
+- For an entered month, compare actual pay with the statutory minimum. Any missing pay must fit within the
+  worker's remaining annual pay. The worksheet compares the smallest and largest possible expense bases after
+  the expense ceiling and the other earner's limit. A difference requires the missing facts. Oregon repeats
+  this check using its own reimbursement treatment, expense ceiling and disability supplements.
 
 ## Oregon
 
@@ -91,7 +108,13 @@ January 1 age and the greater of federal and Oregon AGI. Age at service controls
   remove $2,500 of student imputation before taking the smaller spouse amount. Row L gives **$660** on $1,000.
   If $100 of wages fell in one student month and $200 in a sixth, incapacity month, the federal limit becomes
   $1,000 + $2,400 + $300 = $3,700. Oregon retains the $300 disability supplement and pays **$858** on $1,300.
-  Legacy months without a reason need confirmation. [Student imputed income worksheets, page 7][or-ins]
+  A saved March entry with $500 actual pay meets the two-person floor and adds $0 under either classification.
+  Oregon pays **$660** without asking for a reason. At $499 the $1 supplement can change the basis.
+  [Student imputed income worksheets, page 7][or-ins]
+- At $21,640/$0 with an incapable spouse and $3,000 fully reimbursed, federal line 3 is zero. Oregon counts
+  the reimbursement against its $9,000 remaining ceiling. With March as the sole claimed month, row J's
+  adult column pays 55% × $250 = **$138**. A second eligible month would double the basis. The omitted period
+  therefore requires a state-specific gap even with a settled federal credit.
 - For the final 2026 schedule, recheck line 16 under [#669][issue]. The 2025 form says “paid for care for” two
   or more individuals. The instructions and OAR 150-315-0121(4)(b) count qualifying people. With $60,000 HOH
   wages, $14,000 paid for a five-year-old and $0 for an infant, the latter reading gives a $24,000 ceiling.
@@ -107,7 +130,9 @@ and prior-year expenses are outside the shared current-year claim. [Oregon follo
 ## Regression and mutation checks
 
 The West fixture has 9 California, 8 Colorado and 7 Oregon single-parent cases. The joint fixture adds one
-incapacity case each for California and Colorado, plus student-only and mixed-month cases for Oregon.
+explicit one-month case each for California and Colorado, plus student-only and mixed-month cases for Oregon.
+Further cases lock two-month Colorado and Ohio awards, nonbinding wages, a Colorado student and a nonresident
+spouse, and Oregon's saved month at the monthly floor.
 The $50,000/$3,000 all-state probe now completes in all three states. California applies $0 of $452, Colorado
 refunds $735 and Oregon refunds $840. The $7,500 full-reimbursement probe now completes in California.
 For Oregon that same probe previously produced an unasserted $0 on main. It now locks the corrected **$1,260**,
@@ -128,8 +153,8 @@ California survived. The $15,000 California case now distinguishes the two. The 
   refundability and rounding. Shared tests rejected creating a no-claim ledger and silently accepting missing lines.
 
 The review regressions exercise student and disability supplements separately, the other spouse becoming
-the limiting earner, missing month reasons, dated incapacity, explicit monthly pay, repeated and zero-dollar
-services, medical overlap with the flag omitted, assumed California services and Oregon reimbursement.
+the limiting earner, omitted or unclassified months, annual and dated expenses, monthly pay, residence,
+medical overlap with the flag omitted, assumed California services and Oregon reimbursement.
 The follow-up sweep also restores the closed issue in each derivation and selects the paid-person reading of
 Oregon line 16. The all-state assertions cover the original probes with their original household inputs.
 
