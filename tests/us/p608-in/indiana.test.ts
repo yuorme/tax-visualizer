@@ -71,8 +71,64 @@ test("Guardianship adds the dependent exemption once and shares the reduction wi
   }
 });
 
+test("A guardian's additional exemption ends at 19 unless a full-time student is under 24", () => {
+  for (const [age, student, taxable] of [
+    [18, false, 66500],
+    [19, false, 68000],
+    [19, true, 66500],
+    [23, true, 66500],
+    [24, true, 68000],
+  ] as const) {
+    const dependent = child(age, {
+      relationship: "descendant",
+      fullTimeStudent: student,
+      inLegalGuardianship: "previously-eligible",
+    });
+    const result = complete(household("US-IN", { wages: [70000], entries: noRent, dependents: [dependent] }), data);
+    assert.equal(result.income.stateReturn.bases[0].taxableIncome, taxable, `age ${age}, student ${student}`);
+  }
+});
+
+test("Clark's itemized Schedule A payment includes the entered city percentage once", () => {
+  const { tax, income } = complete(
+    household("US-IN", {
+      wages: [100001],
+      tenure: "owner",
+      entries: { annualMortgageInterest: 18675 },
+      overrides: { annualPropertyBill: 1500, inCountyFips: "019", cityEffectivePercentOfGross: 1 },
+    }),
+    data,
+  );
+  assert.equal(income.elections.federal, "itemized-income-tax");
+  assert.equal(tax("city-income"), 1000.01);
+  assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 5826.01);
+  assert.equal(Math.round(income.federal.taxableIncome * 100), 7399999);
+});
+
+test("Porter's refundable EIC exceeds the joint state and county liabilities", () => {
+  const { tax, income, credit } = complete(
+    household("US-IN", {
+      wages: [25000, 0],
+      status: "married-filing-jointly",
+      dependents: [child(4), child(8), child(10)],
+      entries: noRent,
+      overrides: { inCountyFips: "127" },
+    }),
+    data,
+  );
+  assert.equal(credit("in-eitc"), 823);
+  assert.equal(tax("state-income"), -366);
+  assert.equal(tax("county-income"), 78);
+  assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 0);
+});
+
 test("Lake County Schedule 5 uses modified line 7, paid tax and the rounded phaseout", () => {
-  for (const [modified, bill, expected] of golden.lake) {
+  for (const [modified, bill, expected] of [
+    ...golden.lake,
+    golden.lakeElection.creditWins,
+    golden.lakeElection.tie,
+    golden.lakeElection.deductionWins,
+  ]) {
     const result = complete(
       household("US-IN", {
         wages: [modified + 1000],
@@ -88,6 +144,38 @@ test("Lake County Schedule 5 uses modified line 7, paid tax and the rounded phas
     assert.equal(result.tax("county-income"), Math.round((taxable * 15) / 1000));
     assert.equal(result.tax("property"), bill);
   }
+});
+
+test("An attested Lake bill qualifies when Hamilton is the January 1 county", () => {
+  const { credit, tax } = complete(
+    household("US-IN", {
+      wages: [19300],
+      tenure: "owner",
+      overrides: { inCountyFips: "057", annualPropertyBill: 400, inLakeResidentialCreditClaimed: true },
+    }),
+    data,
+  );
+  assert.equal(credit("in-lake-county"), 150);
+  assert.equal(tax("county-income"), 201);
+});
+
+test("The federal table can make the homeowner deduction win even when Indiana's credit saves more", () => {
+  const { credit, income } = complete(
+    household("US-IN", {
+      wages: [19562],
+      adultAge: 24,
+      tenure: "owner",
+      entries: { annualMortgageInterest: 16355 },
+      overrides: { inCountyFips: "089", annualPropertyBill: 400, inLakeResidentialCreditClaimed: true },
+    }),
+    data,
+  );
+  const expected = golden.lakeElection.itemized;
+  assert.equal(credit("in-lake-county"), 0);
+  assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, expected.payment);
+  assert.equal(income.federal.taxableIncome, expected.taxable);
+  assert.equal(income.federal.regularIncomeTax, expected.regular);
+  assert.equal(income.score, expected.score);
 });
 
 test("Refundable credits offset the filed county liability before weighting each balance", () => {
@@ -124,7 +212,15 @@ test("An unknown county or an unverified Lake County payment leaves a coverage g
   }
 });
 
-function elderly(agi: number, ages: number[], months = 6, days = 179, supplyFacts = true) {
+function elderly(
+  agi: number,
+  ages: number[],
+  facts = ages.map((): { residentMonths: number; prisonDays: number } | undefined => ({
+    residentMonths: 6,
+    prisonDays: 179,
+  })),
+  januaryFirstBirthday = false,
+) {
   const input = creditInput({
     id: "schedule-5",
     jurisdiction: "US-IN",
@@ -141,7 +237,8 @@ function elderly(agi: number, ages: number[], months = 6, days = 179, supplyFact
   input.filingUnit.adults = input.filingUnit.adults.map((a, i) => ({
     ...a,
     age: ages[i],
-    inElderlyClaim: supplyFacts ? { residentMonths: months, prisonDays: days } : undefined,
+    inElderlyClaim: facts[i],
+    januaryFirstBirthday,
   }));
   return calculateStateCredits(input);
 }
@@ -165,11 +262,41 @@ test("Schedule 5 tables A/B use federal AGI, year-end age and each spouse's elig
     [6, 179, 100],
     [6, 180, 0],
   ]) {
-    const result = elderly(999, [65], months, days);
+    const result = elderly(999, [65], [{ residentMonths: months, prisonDays: days }]);
     assert.equal(result.status, "complete");
     assert.equal(result.value.netIncomeTax, -expected || 0);
   }
-  const unknown = elderly(999, [65], 6, 179, false);
+  const unknown = elderly(999, [65], [undefined]);
   assert.equal(unknown.status, "incomplete");
-  assert.ok(unknown.gaps.some(g => g.path.endsWith("inElderlyClaim")));
+  assert.ok(unknown.gaps.some(g => g.path.endsWith("inElderlyClaim") && g.reason.includes("#672")));
+});
+
+test("Joint Table A requires six resident months and fewer than 180 prison days for each spouse", () => {
+  const qualifies = { residentMonths: 6, prisonDays: 179 };
+  for (const fails of [
+    { residentMonths: 5, prisonDays: 179 },
+    { residentMonths: 6, prisonDays: 180 },
+  ]) {
+    for (const facts of [
+      [qualifies, fails],
+      [fails, qualifies],
+      [fails, fails],
+    ]) {
+      const result = elderly(999, [65, 66], facts);
+      assert.equal(result.status, "complete");
+      assert.equal(result.value.netIncomeTax, facts.includes(qualifies) ? -100 : 0);
+    }
+  }
+});
+
+test("A January 1 birthday uses calendar age on Schedule 5 and flags the federal senior household gap", () => {
+  const worksheet = elderly(999, [64], [undefined], true);
+  assert.equal(worksheet.status, "complete");
+  assert.equal(worksheet.value.netIncomeTax, 0);
+  const scenario = household("US-IN", { wages: [999], adultAge: 64, entries: noRent });
+  scenario.filingUnit.adults[0].januaryFirstBirthday = true;
+  const { tax } = calculateHousehold(scenario, data).results[0];
+  assert.equal(tax.status, "incomplete");
+  assert.ok(tax.gaps.some(g => g.reason.includes("#672")));
+  assert.equal(tax.netYearlyTax, null);
 });

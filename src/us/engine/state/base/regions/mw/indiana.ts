@@ -1,4 +1,4 @@
-import type { FilingUnit, UsScenario } from "../../../../../contracts/household.ts";
+import { attainedAge, type FilingUnit, filingUnitSchema, type UsScenario } from "../../../../../contracts/household.ts";
 import type {
   JurisdictionInputs,
   SharedHouseholdQuantities,
@@ -60,6 +60,7 @@ function residentLines(
   const cap = number(rule.params, renter ? "renter-deduction-cap" : "owner-tax-deduction-cap", "USD/year");
   let housing = Math.min(paid, cap);
   let lakeCredit = 0;
+  // The claim attests where the principal-home bill was paid. CT-40 uses the separate January 1 county.
   if (inputs.inLakeResidentialCreditClaimed) {
     if (renter || inputs.annualOwnerTax.status !== "available" || inputs.annualOwnerTax.origin !== "User-entered")
       throw new CoverageError(
@@ -85,6 +86,16 @@ function residentLines(
 export const indianaResident: StateBaseFormula = context => {
   const { input, program } = context;
   requireElection(input.elections.state, ["no-deduction"]);
+  if (
+    context.options.federalData &&
+    input.filingUnit.adults.some(
+      a => !filingUnitSchema.shape.adults.element.shape.age.safeParse(attainedAge(a)).success,
+    )
+  )
+    throw new CoverageError(
+      "filingUnit.adults.age",
+      "Federal senior deductions for this Indiana household require #672",
+    );
   const lines = residentLines(
     input.filingUnit,
     input.quantities.tenure,

@@ -107,7 +107,7 @@ function calculateBar(
   data: JurisdictionData,
   quantities: SharedHouseholdQuantities,
   actual?: number,
-) {
+): Omit<HouseholdJurisdictionResult, "healthCost"> {
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const resolved = resolveJurisdictionInputs({ scenario, quantities, data });
@@ -230,6 +230,19 @@ function calculateBar(
   } else {
     const reason = incomeTax.gaps.map(g => `${g.path}: ${g.reason}`).join("; ");
     lines.push({ kind: "tax", id: "income-election", category: "income", jurisdiction, status: "missing", reason });
+  }
+  // An attested Lake County bill permits either Schedule 5 or the homeowner deduction.
+  // Price the other return with its own CT-40 and Schedule A payment, including federal table rounding.
+  if (resolved.inLakeResidentialCreditClaimed && scenario.homeOverrides && incomeTax.status === "complete") {
+    const deduction = calculateBar(
+      { ...scenario, homeOverrides: { ...scenario.homeOverrides, inLakeResidentialCreditClaimed: false } },
+      federalData,
+      data,
+      quantities,
+      actual,
+    );
+    if (deduction.incomeTax.status === "incomplete" || deduction.incomeTax.value.score < incomeTax.value.score)
+      return deduction;
   }
   return {
     jurisdiction,

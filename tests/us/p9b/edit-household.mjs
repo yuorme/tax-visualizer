@@ -46,6 +46,20 @@ try {
       assert.equal(await page.textContent("#us-origin-wages-1"), "User-entered");
       assert.equal(await page.textContent("#us-origin-age-1"), "Default");
 
+      const indiana = {
+        ...owner,
+        home: "US-IN",
+        homeOverrides: { home: "US-IN", year: 2026, inCountyFips: "057", annualPropertyBill: 2500 },
+      };
+      const countyLine = page.locator('#us-estimate [data-line="county-income"]');
+      await open(indiana);
+      assert.equal(await countyLine.textContent(), "$1,062 · CT-40 · Default");
+      const source = page.locator("#us-estimate").getByRole("button", { name: "Source for county income tax" });
+      assert.match(await source.getAttribute("data-tip"), /CT-40|p414-in-ct40/i);
+      await fits();
+      await open({ ...indiana, homeOverrides: { ...indiana.homeOverrides, countyEffectivePercentOfGross: 1 } });
+      assert.equal(await countyLine.textContent(), "$1,010 at 1% · User-entered");
+
       await open(owner);
       await total("$29,660");
       assert.equal(await page.getByRole("heading", { name: "Wage household", exact: true }).count(), 1);

@@ -29,12 +29,13 @@ export function indianaUnifiedElderlyCredit(
   const age = number(params, "minimum-age", "years");
   let eligible = 0;
   for (const adult of adults) {
+    // IT-40 Schedule 5 and SC-40 ask whether the claimant turned 65 before January 1.
     if (adult.age < age) continue;
     const facts = adult.inElderlyClaim;
     if (!facts)
       throw new CoverageError(
         `${adult.id}.inElderlyClaim`,
-        "Schedule 5 requires residence and incarceration for this senior",
+        "Schedule 5 requires residence and incarceration for this senior (#672)",
       );
     if (
       facts.residentMonths >= number(params, "minimum-residency-months", "months") &&
