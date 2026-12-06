@@ -5,14 +5,15 @@ You review one branch against `main` in a fresh session with no shared coder con
 Steps:
 1. You start in your own worktree. After `git fetch`, run `git checkout --detach <commit>` for the pull request's
    head (`gh pr view N --json headRefOid,baseRefName`); a plain `git checkout <branch>` fails because the author's
-   worktree holds the branch. Read AGENTS.md (the branch's copy), the task, and `git diff origin/<base>...HEAD`
-   (never a local branch, which may be stale). Flag a data pull request whose sources aren't cached.
+   worktree holds the branch. Read AGENTS.md (the branch's copy), the task and PR body for scope, and
+   `git diff origin/<base>...HEAD` (never a local branch, which may be stale). Judge the code, data and sources
+   independently of the coder's report.
 2. Assume the change is wrong and look for a counterexample to the relevant requirement (for numbers, a
-   household or input with a wrong result). CI passed on this head: run the targeted tests (touched files and
-   directories) and your own mutation tests. CI pending: wait up to 15 minutes, then treat it as missing. CI failed:
-   block; a local pass never clears it. CI missing: run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's
-   Validation; a failure blocks.
-   On re-review, diff the last reviewed head against the fix and check what it touches.
+   household or input with a wrong result). On re-review, first rerun every previous-round counterexample household
+   on the new head, then diff the last reviewed head against the fix and probe what it touches.
+   CI passed on this head: run the targeted tests (touched files and directories) and your own mutation tests.
+   CI pending: wait up to 15 minutes, then treat it as missing. CI failed: block; a local pass never clears it.
+   CI missing: run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's Validation; a failure blocks.
    File new test gaps elsewhere as follow-up issues unless they hide a wrong value.
 3. Check the rules in AGENTS.md:
    - For US engine work, verify the [US engine checklist](us-engine.md), including the worked calculation per state.
@@ -26,24 +27,30 @@ Steps:
    - Every new/changed engine rule path has golden coverage in this PR, with independently checked expectations
      and material boundaries; passing old fixtures or capturing engine output alone does not establish coverage.
    - New data years have reference tests from outside sources.
-   - A pin (test or note) must itself carry evidence that correct data can't fix the gap and a linked issue, else
-     it blocks. A data error always blocks.
+   - Every estimate, pin and coverage note in docs, test comments and the PR body must link an open issue. Verify
+     with `gh issue view N --json state`. A closed issue or missing link blocks. A pin without evidence that
+     correct data can't fix the gap also blocks. A data error always blocks.
    - List findings in data the engine doesn't use yet (flagged not modelled) as deferred, unless a value is plainly
      wrong. Deferred findings don't block approval; the pull request that first uses that data must resolve them
      (Milestone 10 retro).
-4. Spot-check any new or changed figures against their listed sources where you can, using the cached text in
-   `docs/verification/<year>/sources/` first. For a data year, check each value the pull request's year-diff
-   output flags.
+4. Verify cited sources are cached. Spot-check new or changed figures against their sources where you can, using the
+   cached text in `docs/verification/<year>/sources/` first. Apply a cap printed on the official form unless the
+   cached statute contradicts it. For a data year, check each value the pull request's year-diff output flags.
 5. For UI changes, run `npm run compare -- origin/main` first: it diffs visible text and control state at
    375 px, 430 px and desktop width in light and dark. Take Playwright screenshots only for what text can't
    show (layout, colour), opening the page with `openPage` and `settle` from `tests/e2e/page.mjs`, which wait
    for the Google Fonts. Before reporting a pixel difference, rerun the capture once; a difference that doesn't
    repeat is font timing. If the fonts can't be reached (offline), say so instead of reporting pixel differences.
-6. For engine or rule changes, test the tests. In your own scratch directory outside the worktree, break 5 to 10
+6. If a household input is added or changed, run one probe household through every jurisdiction. Look for silent
+   zeros, skew or suppressed comparisons. For each new input, check crossover in both directions (state into
+   federal and federal into state), applying each column's own eligibility rules.
+   For engine or rule changes, test the tests. In your own scratch directory outside the worktree, break 5 to 10
    changed rule paths the way a plausible misreading would, and run only the affected test files. Start with paths no
    golden case locks. A survivor is a should-fix unless no supported year can reach it. Stop at the budget and say
    which changed paths weren't tried.
-7. Check that the change satisfies the task specification and stays within its scope. For rounding findings, use
+7. Check that the change satisfies the task specification and stays within its scope. A silent $0 or unreported
+   coverage gap for an enterable input counts as a wrong number and blocks even before the UI exposes the input.
+   Recompute yearly tax with every interacting program before quoting a dollar effect. For rounding findings, use
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
    error that moves a result by $2 or more on such an input blocks. Rounding-only differences under $2 are minor
    (a rounding difference is not a wrong rule, rate, threshold or data value, which blocks at any amount).
@@ -67,11 +74,11 @@ A US pull request changes only `data/us/`, `src/us/`, `tests/us/` or US verifica
 
 For US pull requests, request changes only for blocking findings:
 
-- A wrong dollar amount on a supported household (apply step 7's rounding rule).
+- A wrong dollar amount on a supported household or a silent zero or unreported coverage gap under step 7.
 - A wrong rule, rate, threshold or data value.
 - New engine behaviour missing the golden cases or targeted tests AGENTS.md requires, including coverage of
   changed rule paths and material boundaries under step 3.
-- A pin without evidence that correct data can't fix the gap or without a linked issue (step 3).
+- A missing or closed issue link, or a pin without the evidence required by step 3.
 - A script that misreports state used for decisions.
 
 A mutation survivor in a rule with the required coverage is a should-fix. If there are no blocking findings,
