@@ -357,7 +357,6 @@ incomeTax:
             dependent: ssn-or-itin-or-atin
             timing: TIN issued by the return due date, including extensions; a timely ITIN or ATIN application that results
               in issuance counts as timely. Both joint filers may use ITINs; employment-valid SSNs are not required.
-    # Collected under #425 even though launch has no care-expense input or dependent-care FSA election.
     - id: federal-child-dependent-care-credit
       program: us-federal-child-dependent-care-credit-v1
       stage: federal-income
@@ -373,8 +372,10 @@ incomeTax:
       filingStatuses: *a2
       params:
         modelled: false
-        coverage-note: Not yet modelled at launch; assume no dependent-care expenses. Official parameters retained for
-          future implementation under the user decision on issue 425.
+        coverage-note: >-
+          PA Schedule DC accepts qualifying care expenses and a declaration that the filer received the federal
+          credit. The federal result omits the Form 2441 credit even for these claimants.
+          Federal implementation is tracked in [#661](https://github.com/yuorme/tax-visualizer/issues/661).
         refundability: nonrefundable
         qualifying-child-age-exclusive: { status: available, value: 13, unit: years, evidence: *care-credit }
         deemed-earned-income-monthly-minimum:

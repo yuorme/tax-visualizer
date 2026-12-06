@@ -1,0 +1,859 @@
+Title: 2025 PA-1000 claim eligibility and line instructions
+URL: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/2025_pa-1000_inst.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 9704f28e33e8b0746b4002b7a36e55384c053daa1f282410941d20f5ac040d9d
+Publication date modified: 2026-01-13
+PDF pages: 3,7-13 of 32
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 32 ---
+
+STATE SUPPLEMENTARY PAYMENT RECIPIENTS
+The State Supplementary Payment (SSP) is not included
+on your SSA-1099 form. The Department of Human
+Services will issue annual statements to verify your SSP
+benefit. SSP is still considered reportable income. As with
+other Social Security income, only half of the SSP income
+needs to be included on Line 4 of the Property Tax/Rent
+Rebate claim form.
+SOCIAL SECURITY RECIPIENTS WITH
+PA ADDRESSES
+If you were a Pennsylvania resident for all of 2025, you do
+not have to submit proof of your Social Security income
+including Social Security retirement and Supplemental
+Security benefits. The Social Security Administration
+provides Social Security income information to the PA
+Department of Revenue. The PA Department of Human
+Services will provide State Supplementary Payment
+information to the department.
+However, you or the person who prepares your claim will
+need these statements to correctly calculate the amount of
+your rebate. If none of these documents are available, you
+or your preparer will need to estimate the amount you
+received during the year. If the dollar amount you provide
+is not correct, the department will adjust the amount of
+your rebate based upon income amounts reported directly
+to the department by the Social Security Administration or
+the Department of Human Services.
+SOCIAL SECURITY RECIPIENTS WITHOUT
+PA ADDRESSES
+If your address in Social Security Administration records
+was not a Pennsylvania address for 2025, you must submit
+a copy of one of the following documents as proof of your
+2025 Social Security income: Form SSA-1099 reporting
+your 2025 Social Security benefits, a statement from
+Social Security that reports the monthly or yearly Social
+Security/Supplemental Security Income benefits you
+received during 2025, or a bank statement showing the
+amount of Social Security/Supplemental Security Income
+benefits deposited into your account during 2025.
+PHILADELPHIA RESIDENTS
+Please read the special filing instructions on Page 10.
+You are eligible for a Property Tax/Rent Rebate for claim
+year 2025, if you meet the requirements in each of the
+three categories below:
+a. You were 65 or older as of Dec. 31, 2025;
+b. You were not 65, but your spouse who lived with you
+was 65 or older as of Dec. 31, 2025;
+c. You were a widow or widower during all or part of
+2025 and were 50 or older as of Dec. 31, 2025; or
+d. You were permanently disabled and 18 or older
+during all or part of 2025, you were unable to work
+because of your medically determined physical or
+mental disability, and your disability is expected to
+continue indefinitely. If you received Supplemental
+Security Income (SSI) payments, you are eligible for
+a rebate if you meet all other requirements.
+NOTE: If you applied for Social Security disability benefits
+and the Social Security Administration did not rule in your
+favor, you are not eligible for a Property Tax/Rent Rebate
+as a disabled claimant.
+When calculating your total eligible annual household
+income, exclude one-half of your Social Security benefits
+as shown in Box 5 of your SSA-1099 statement, one-half
+of your Supplemental Security Income benefits, one-half of
+your State Supplementary Payment benefits, and one-half
+of any Railroad Retirement Tier 1 benefits as shown on
+Form RRB-1099.
+Your total eligible annual household income, including the
+income that your spouse earned and received while resid-
+ing with you, was $48,110 or less in 2025.
+You must report all items of income, except the nonre-
+portable types of income listed on Pages 8 and 9, whether
+or not the income is taxable for federal or PA income tax
+purposes.
+NOTE: There may be differences between eligibility
+income and PA-taxable income. Please see specific line
+instructions for each category of income.
+To file as a property owner, renter, or owner/renter, you must
+meet all requirements for one of the following categories:
+OWNER
+a. You owned and occupied your home, as evidenced
+by a contract of sale, deed, trust, or life estate held by
+a grantee;
+b. You occupied your home (rebates are for your
+primary residence only); and
+c. You or someone on your behalf paid the 2025
+property taxes on your home.
+RENTER
+a. You rented and occupied a home, apartment, nursing
+home, boarding home, or similar residence in
+Pennsylvania;
+b. Your landlord paid property taxes or agreed to make
+a payment in lieu of property taxes on your rental
+property for 2025 (see Page 11); and
+c. You or someone on your behalf paid the rent on your
+residence for 2025.
+BEFORE YOU BEGIN
+ELIGIBILITY REQUIREMENTS
+CATEGORY 1 – TYPE OF FILER
+CATEGORY 2 – ELIGIBILITY INCOME
+CATEGORY 3 – OWNER, RENTER, OR
+OWNER/RENTER
+revenue.pa.gov 3
+
+--- PDF page 7 of 32 ---
+
+c. Widow or widower, age 50 to 65 (If your most recent
+marriage ended in divorce, you do not qualify as a
+widow/widower.)
+d. Permanently disabled and age 18 to 64
+See Page 4 for acceptable proof of age documents.
+Line 3 - If you are filing on behalf of a decedent (a
+claimant who died during the claim year who otherwise
+would have been an eligible claimant under a, b, c, or d
+for Line 2 above), completely fill in the oval next to
+"Claimant" in box 3 of the claim form and provide the
+date of death.
+If your spouse died "during the claim year" completely
+fill in the oval next to "Spouse" and provide the date of
+death.
+A copy of the death certificate must be included with
+the claim form for each decedent.
+You must report the total household income you earned
+and/or received during 2025 for each category, which
+includes your spouse’s income earned and/or received
+while residing with you.
+All claimants must submit proof of annual income.
+IMPORTANT: The department reserves the right to
+request additional information or make adjustments to
+federal data if credits or deductions were taken to reduce
+income.
+CAUTION: Spouses may not offset each other’s income
+and losses.
+The department has the legal authority to require evidence
+of the income you report on your claim. The following lists
+the kinds of income you must report and the documents
+you must submit as proof of the reported income. You must
+include the income that your spouse received while
+residing with you. See Pages 8 and 9 for a list of the kinds
+of income that you do not need to report.
+NOTE: Print your Social Security number on each Proof
+Document that you submit with your claim form.
+Line 4 - Include one-half of your 2025 Social Security
+Benefits as shown in Box 5 of your benefit statement
+SSA-1099, one-half of your 2025 SSI, one-half of your
+2025 Social Security Disability Income, and one-half of
+your 2025 State Supplementary Payment. No documenta-
+tion is required, if using a PA address.
+Line 5 - Include one-half of your Railroad Retirement
+Tier 1 Benefits. Submit a copy of form RRB-1099.
+CAUTION: The total income from old age benefit
+programs from other countries, such as Service Canada
+Old Age Security, must be converted into U.S. dollars and
+reported on Line 6.
+Line 6 - Include the gross amount (not the taxable
+amount) of pensions, annuities, Individual Retirement
+Account distributions, Tier 2 Railroad Retirement Benefits,
+and Civil Service Disability Benefits. Do not include Black
+Lung Benefits, federal veterans’ disability payments, or
+state veterans’ benefits. State veterans’ benefits include
+service connected compensation or benefits of any kind
+provided to a veteran or unmarried surviving spouse
+paid by a commonwealth agency or authorized under
+the laws of the commonwealth. Submit photocopies of
+pension/annuity benefits statements along with other
+forms 1099 showing income for 2025.
+IMPORTANT: Do not include rollovers from Individual
+Retirement Accounts and employer pensions. However,
+proof must be provided. Proof includes, but is not limited
+to, a federal Form 1099-R showing a rollover or other
+documentation indicating that the distribution was rolled
+into a new account.
+If you have one or more distributions from annuity, life
+insurance, or endowment contracts reported on Form
+1099-R that are included as interest income on your PA-40
+Personal Income Tax Return, please write “Included as
+Interest Income on PA-40” across the top of any Form
+1099-R for such distributions and include copies of all your
+Forms 1099-R with your claim form.
+Line 7 - Report interest and dividends received or credited
+during the year, whether or not you actually received
+the cash. If you received dividends and capital gains
+distributions from mutual funds, report the capital gains
+distributions portion of the income as dividends, not
+as gains from the sale or exchange of property. Include
+interest received from government entities. You must also
+include all tax-exempt interest income from direct obliga-
+tions of the U.S. government, any state government, or any
+political subdivision thereof in the amount shown on Line 7.
+SUBMIT THE FOLLOWING:
+• A copy of your federal Form 1040 Schedule B or your
+PA-40 Schedule A and/or B; or copies of any federal
+Forms 1099 you received; OR
+• A copy of the front page of your PA or federal income tax
+return verifying the income reported on Line 7.
+IMPORTANT: If you received capital gains distributions
+from a mutual fund, you must use PA Schedule B or the
+front page of your PA tax return to verify your income. If
+you have PA tax-exempt interest income, you must include
+federal Form 1040 Schedule B along with a copy of the
+front page of your federal tax return.
+Line 8 - Include gains or losses you realized from the sale
+of stocks, bonds, and other tangible or intangible property
+as well as any gains or losses realized as a partner in a
+partnership or shareholder in a PA S corporation. Do not
+include capital gains distributions from mutual funds
+required to be reported on Line 7.
+NOTE: The nontaxable gain on the sale of your principal
+residence must also be reported on this line. If you realized
+a loss from the sale of your principal residence, this loss
+may be used to offset any other gains you realized from
+the sale of tangible or intangible property. However, any
+net loss reported on this line cannot be deducted from any
+other income. You may also submit photocopies of each
+SECTION III - LINES 4 THROUGH 18
+revenue.pa.gov 7
+
+--- PDF page 8 of 32 ---
+
+PA Schedule RK-1, PA Schedule NRK-1, or federal
+Schedule K-1 that shows your gains or losses for each
+partnership or PA S corporation.
+Submit a copy of your federal Form 1040 Schedule D, a
+copy of your PA-40 Schedule D, or copies of any federal
+Forms 1099 you received which will verify any gains or
+losses you realized. If you received capital gains distribu-
+tions from mutual funds, do not include a copy of federal
+Form 1040 Schedule D. You must include a copy of your
+PA-40 Schedule D.
+If you sold your personal residence during this claim
+year, submit a statement showing the sale price less
+selling expenses, minus the sum of the original cost and
+permanent improvements.
+CAUTION: You may only use losses from the sale or
+exchange of property to offset gains from the sale or
+exchange of property.
+Line 9 - Include net rental, royalty, and copyright income or
+loss realized during 2025 from property owned and rented
+to others, oil and gas mineral rights, royalties, or income
+received from a copyright as well as any net income or loss
+realized as a partner in a partnership or shareholder in a
+PA S corporation.
+CAUTION: You may only use rental losses to offset
+rental income.
+IMPORTANT: If you receive income from the rental of a
+portion of your own home, you must complete and submit
+a PA-1000 Schedule E (enclosed in this booklet). Submit a
+copy of your federal Form 1040 Schedule E, Part I, or
+PA-40 Schedule E from your income tax return. You may
+also submit photocopies of each PA Schedule RK-1,
+PA Schedule NRK-1, or federal Schedule K-1 that shows
+your net income or loss from rents, royalties, patents, and
+copyrights for each partnership or PA S corporation.
+Line 10 - Include net income or loss from a business,
+profession, or farm, and net income or loss you realized
+as a partner in a partnership or a shareholder in a PA
+S corporation.
+CAUTION: You may only use business losses to offset
+business income.
+IMPORTANT: If you operate your business or profession at
+your residence, you must complete and submit a PA-1000
+Schedule E (enclosed in this booklet).
+Submit a photocopy of each federal Form 1040 Schedule
+C or F, or PA-40 Schedule C or F from your income tax
+return. You may also submit photocopies of each PA
+Schedule RK-1, PA Schedule NRK-1, or federal Schedule
+K-1 that shows your income or loss for each business.
+Lines 11a - 11g - Other Income - Complete Lines 11a
+through 11g to report all other income that you and your
+spouse earned, received, and realized.
+For each category of income on Lines 11a through 11g,
+you must submit proof, such as photocopies of Forms
+W-2, Department of Human Services cash assistance
+statements, your federal or PA income tax returns, and any
+other documents verifying income.
+Line 11a. - Gross salaries, wages, bonuses, commis-
+sions, and estate or trust income not included in business,
+profession, or farm income.
+Line 11b. - Gambling and lottery winnings, including
+PA Lottery, Powerball and Mega Millions winnings, prize
+winnings, and the value of other prizes and awards. (A
+PA-40 Schedule T must be submitted to verify these winnings,
+as well as a W-2G to document PA Lottery winnings.)
+Line 11c. - Value of inheritance, alimony, and spousal
+support money.
+Line 11d. - Cash public assistance/relief, unemployment
+compensation, and workers’ compensation benefits,
+except Section 306(c) benefits.
+Line 11e. - Gross amount of loss of time insurance benefits,
+disability insurance benefits, long-term care insurance
+benefits (if received directly by the claimant), and life
+insurance benefits and proceeds, except the first $5,000 of
+the total death benefit payments.
+Line 11f. - Gifts of cash or property totaling more than
+$300, except gifts between members of a household.
+Line 11g. - Miscellaneous income and annualized
+income amount. Include any income not identified above
+prior to the calculation of annualized income. If a claimant
+died during the claim year, an annualized income amount
+must also be included if there is no surviving spouse. To
+calculate the annualized income amount, complete
+Schedule G. When adding amounts for Line 3 of Schedule
+G, do not add any negative amounts reported on Lines 8,
+9, or 10.
+Do not report the following income:
+• Medicare or health insurance reimbursements;
+• Food stamps, surplus foods, or other such non-cash
+relief supplied by a governmental agency;
+• Property Tax/Rent Rebate received in 2025;
+• The amount of any damages due to personal injuries or
+sickness. Damages include Black Lung benefits and
+benefits granted under Section 306(c) of the Workers’
+Compensation Security Fund Act (relating to Schedule
+of Compensation for disability from permanent injuries
+of certain classes);
+• Payments provided to eligible low-income households
+under the commonwealth’s Low Income Home Energy
+Assistance Program;
+• Payments received by home providers of the domiciliary
+care program administered by the Department of Aging,
+except those payments in excess of the actual expenses
+of the care;
+• Disability income received by disabled children in the
+household;
+• Federal veterans’ disability payments or state veterans’
+benefits received by the veteran or unmarried surviving
+spouse;
+8 PA-1000 Pennsylvania Property Tax or Rent Rebate Program
+
+--- PDF page 9 of 32 ---
+
+• The difference between the purchase price of your
+residence and its selling price, if you used the proceeds
+from the sale to purchase a new residence. This new
+residence must be your principal residence;
+• Federal or state tax refunds;
+• Spouse’s income earned or received while not living
+with you;
+• Public Assistance benefits received by children in the
+household, even though the check is issued in
+claimant’s name;
+• Qualified distributions from ABLE (Achieving a Better
+Life Experience) Savings Programs;
+• Federal stimulus or economic impact payments;
+• STRIVE Program credits;
+• Child support; and
+• Individual Retirement Account and employer pension
+rollovers (must provide a copy of federal Form 1099-R
+indicating rollover or other supporting documentation).
+CAUTION: If a claimant had significant income that is not
+typically received in equal amounts throughout the claim
+year, or if the number-of-days method does not accurately
+calculate the annualized income, the claim may be filed
+using an alternative method for determining the annualized
+income amount to be included on Line 11g. A worksheet
+must be included to show how the amount of annualized
+income was determined in those instances. The worksheet
+must clearly show how the income was determined and an
+explanation of the reason for deviating from the Schedule
+G method. Examples of when the claim would be filed
+using an alternative method would include instances
+where there is income from a one-time event such as a
+gain on the sale of stock, lump sum payments from an IRA
+or annuity, an amount is reported as an inheritance, or a
+payment is received as a beneficiary on a life insurance
+policy. Proof of the deviation from the number-of-days
+method may be required by the department. The depart-
+ment will accept reasonable methods of calculating the
+annualized income amount.
+Line 12 - If you and/or your spouse received benefits
+from the federal Civil Service Retirement System (CSRS)
+as (a) retired federal civil service employee(s) or as a sur-
+viving spouse, you may reduce your total eligibility income
+by 50 percent of the average retired worker Social Security
+payment for 2025. The average retired worker Social
+Security payment for 2025 is $11,432. Enter $11,432 on
+Line 12 only if you include CSRS benefits in Line 6. If both
+you and your spouse received CSRS benefits, or if you
+received your own CSRS benefits and CSRS benefits as a
+surviving spouse, enter $22,864 on Line 12. Otherwise,
+enter $0.
+Line 13 - Add the positive income figures reported on
+Lines 4 through 11g, subtract the amount on Line 12 (if
+applicable) and enter the net result on Line 13 and 23. Do
+not include losses reported on Lines 8, 9, and/or 10.
+IMPORTANT: If you have over $48,110 of income claimed
+on Line 13, you are not eligible for either Property Tax or
+Rent Rebate relief under this program.
+Line 14 - For Property Owners Only
+Before completing Line 14 of the claim form, complete any
+schedules listed in the instructions for this line. If you must
+complete more than one schedule, you must complete
+them in alphabetical order. If one schedule does not apply
+to you, skip it, and go to the next schedule. You must carry
+forward, as the total tax paid, the last amount shown on the
+previous schedule you complete to the next schedule
+you complete.
+Enter the total amount of the property taxes paid for
+your primary residence, or the amount shown as eligible
+property taxes paid on the last schedule completed.
+IMPORTANT: If you do not enter the amount of all taxes
+paid on the primary residence, you will limit the depart-
+ment’s ability to determine your eligibility for and amount of
+a supplemental rebate. See Page 13 for more information
+on supplemental rebates.
+You must deduct interest or penalty payments, municipal
+assessments, per capita taxes, or occupation taxes included
+in your payment. If you paid early and received a discount,
+you enter the amount you actually paid on Line 14. You
+must also deduct other charges included in your tax bills.
+See taxes that are not acceptable on Page 10.
+If your name does not appear on the receipted tax bills,
+you must submit proof of ownership. Examples of proper
+proof are: a copy of the deed or a copy of the trust
+agreement, will, or decree of distribution if you inherited
+your property. If your address is not on your receipted
+property tax bill or mortgage statement, you also must
+submit a letter from your tax collector or mortgage company
+verifying your home address.
+NOTE: If your tax bills include a name and/or names other
+than yours and your spouse’s, you must complete PA-1000
+Schedule F or submit proof that you are the sole owner of
+the property.
+Include only the property tax on the amount of land that is
+necessary for your personal use.
+PA-1000 Schedule A - If you owned and occupied your
+home for less than the entire year of 2025 or a claim
+is being filed on behalf of a deceased owner who died
+during 2025.
+PA-1000 Schedule B - If you were a widow or widower
+age 50 to 64 who remarried in 2025.
+PA-1000 Schedule E - If you used part of your residence
+for a purpose other than living quarters in 2025.
+PA-1000 Schedule F - If your deed shows owners other
+than your spouse.
+As proof of property tax paid, homeowners must
+provide photocopies of one of the following real estate
+documents:
+• All 2025 real estate tax bills that have been marked
+“paid” by the tax collector (see the instructions beginning
+1-888-222-9190 9
+
+--- PDF page 10 of 32 ---
+
+on this page for the proper calculation of the amount on
+Line 14). If you paid your taxes in quarterly installments,
+a tax bill must be submitted for each period. For tax bills
+that are not marked paid by the tax collector, the depart-
+ment will accept a photocopy of both sides of the
+cancelled check along with a copy of the tax bill;
+• Your year-end mortgage statement showing the amount
+of real estate taxes paid;
+• A letter signed by the tax collector certifying that you
+paid your 2025 real estate taxes. The letter should also
+declare the total tax does not include nuisance taxes or
+penalty; OR
+• A receipted copy of your tax billing from your owner’s
+association or corporation. Resident stockholders of a
+cooperative housing corporation, such as a condominium,
+may qualify as property owners based on their pro rata
+share of the property taxes paid to the corporation for
+their residence.
+IMPORTANT: If you are a resident stockholder and you
+paid rent exceeding $5,000, and your property taxes are
+less than $1,000, please see instructions for Line 16 and
+file as a renter only. If you paid rent less than $5,000, see
+instructions for Line 19 and file as an owner/renter.
+The following types of receipted real estate tax bills
+are acceptable:
+• County
+• School district
+• City
+• Borough
+• Township
+Taxes/charges that are not acceptable (even if based
+on millage):
+• Flat rate charges
+• Footage charges
+• Personal property tax
+• Per capita tax
+• Occupational privilege tax
+• Sewer rent
+• Garbage collection charges
+• Municipal assessments such as, or including, road,
+institution, street, library, light, water, fire, debt, and
+sinking fund taxes
+• Interest or penalty payments
+If your tax bills contain any of these charges, you must
+deduct them when completing Line 14.
+ATTENTION PHILADELPHIA RESIDENTS:
+The City of Philadelphia has provided the department
+with electronic records of all receipted 2025 property
+tax bills for Philadelphia that were paid by Dec. 31,
+2025. If you live in the City of Philadelphia and paid
+your 2025 property taxes by Dec. 31, 2025, do not
+include a copy of your receipted property tax bills. If
+you live in Philadelphia and paid your 2025 property
+taxes in 2026, please submit proof of payment as
+outlined in the preceding information.
+NOTE: You or the person who prepares your claim will
+need to know the amount of tax you paid in order to
+correctly calculate your rebate. If you do not have a
+copy of your original tax bill or a copy of your tax
+payment, you or your preparer will need to estimate
+the amount of taxes you paid. If the tax amount you
+provide is not correct, the department will adjust the
+amount of your rebate based upon the paid taxes
+reported to the department by the City of Philadelphia.
+Line 15 - To determine the amount for Line 15, start with
+the amount of your total income on Line 23. In The
+Rebate Table, find the income range that includes your
+Line 23 amount and circle the corresponding maximum
+standard rebate amount. Compare your maximum stan-
+dard rebate amount to the amount on Line 14 and enter
+the lesser amount on Line 15. The maximum standard
+rebate cannot exceed $1,000.
+Line 16 - For Renters Only
+PA Rent Certificate (PA-1000 Schedule RC) - You must
+always complete this schedule before completing Line 16
+or the additional schedules noted later in the instructions
+for this line. If none of the additional schedules apply,
+report the amount from Line 8 of Schedule RC on Line 16
+of your claim form.
+You may claim a rebate only if you pay rent to a property
+owner for a dwelling that you rent for use as a home that is
+a self-contained unit.
+NOTE: A landlord-tenant relationship exists when the
+landlord (lessor) provides the claimant (lessee) with a
+lease for a self-contained unit. This usually means a
+separate kitchen, bath and bedroom.
+The landlord (lessor) must maintain a lease agreement,
+have separate utility bills, have other evidence of a self-
+contained unit, and report the rental income on federal
+and PA tax returns. If the landlord (lessor) also claims a
+Property Tax/Rent Rebate, they must submit a PA-1000
+Schedule E (enclosed in this booklet), and provide their
+federal or PA tax return. You, as the claimant for a rebate,
+are responsible to prove a landlord-tenant relationship.
+Self-contained dwellings for rent eligible for rent rebates
+can include:
+• Apartment in a house
+• Apartment building
+• Boarding home
+• Mobile home
+• Mobile home lot
+• Nursing home
+• Private home
+• Personal care home
+• Assisted living
+• Condominium
+10 PA-1000 Pennsylvania Property Tax or Rent Rebate Program
+
+--- PDF page 11 of 32 ---
+
+• Domiciliary care
+• Foster care
+Rent Payment Subsidies - For the purpose of this rebate
+claim, subtract rent payment subsidies provided by or
+through a governmental agency from the total rent you
+paid. See Line 5 of the PA Rent Certificate.
+Renters must provide one of the following
+proof documents:
+1. A fully completed PA Rent Certificate (PA-1000
+Schedule RC), filled out by the landlord, for
+each place you rented during the year. Keep
+copies for your records. Your landlord or his/her
+authorized agent should complete Lines 1 through 8
+and sign the PA Rent Certificate.
+2. A fully completed PA Rent Certificate, filled out by
+the claimant, along with a notarized Occupancy
+Affidavit or rent receipts. If you cannot get your
+landlord to sign the form, you must still complete and
+submit the PA Rent Certificate (PA-1000 Schedule
+RC) along with the notarized Occupancy Affidavit that
+is below the PA Rent Certificate. The reason the land-
+lord’s signature could not be obtained must be includ-
+ed. You may also submit the form with copies of your
+rent receipts. The rent receipts for each period in
+which you paid the rent must include the landlord or
+his/her agent’s signature, the full amount of rent paid,
+your name and the complete address of the rental
+property.
+NOTE: The department will not accept cancelled checks as
+proof of rent paid. Print your Social Security number on
+each proof document that you submit with your claim form.
+IMPORTANT: If your landlord is a tax-exempt entity and is
+not required to pay property taxes on your rental property,
+you do not qualify for a rent rebate unless your landlord
+makes payments in lieu of taxes. In this situation, landlords
+agree to make reasonable cash payments in lieu of taxes
+to a local government authority (county, municipality,
+school district, fire/police department, etc.) in order to allow
+their residents to claim rent rebates.
+Before completing Line 16 of the claim form, complete any
+schedules listed in the instructions for this line. If you must
+complete more than one schedule, you must complete
+them in alphabetical order.
+If one schedule does not apply to you, skip it, and go to the
+next schedule. You must carry forward, as the total rent
+paid, the last amount shown on the previous schedule you
+complete to the next schedule you complete.
+Report the amount shown on the last schedule that applies
+to you on Line 16 of the claim form.
+PA-1000 Schedule B - If you were a widow or widower age
+50 to 64 who remarried in 2025.
+PA-1000 Schedule D - If you were a renter who received
+cash public assistance in 2025.
+PA-1000 Schedule E - If you used part of your residence
+for a purpose other than living quarters in 2025.
+PA-1000 Schedule F - If your lease shows persons other
+than your spouse or minor children.
+If you were required to complete Schedules B, D, E, or F,
+enter the lesser amount of the total rent paid in 2025 or the
+amount shown as eligible rents paid, on the last schedule
+completed.
+Line 17 - Multiply Line 16 by 20 percent (0.20).
+Line 18 - To determine the amount for Line 18, start with
+the amount of your total income on Line 23. In The Rebate
+Table, find the income range that includes your Line 23
+amount and circle the corresponding maximum rebate
+amount. Compare your maximum rebate amount to the
+amount on Line 17 and enter the lesser amount on Line 18.
+The maximum standard rebate cannot exceed $1,000.
+Line 19 - For Owner/Renter Only
+CAUTION: As an owner/renter, only fill in Oval B
+(Owner/Renter) in Section II of the claim form. Do not fill in
+Oval P or R. Filling in other ovals may reduce your rebate
+amount. If you were both a property owner and a renter
+in 2025, you must calculate your property tax rebate
+separately from your rent rebate. Complete Lines 14 and
+15 to calculate your property tax rebate and complete
+Lines 16 through 18 to calculate your rent rebate.
+Add Lines 15 and 18 - To determine the amount for Line
+19, start with the amount of your total income in Line 23. In
+The Rebate Table, find the income range that includes
+your Line 23 amount and circle the corresponding maxi-
+mum standard rebate amount. Compare your maximum
+standard rebate amount to the sum of Lines 15 and 18 and
+enter the lesser amount on Line 19. The maximum stan-
+dard rebate cannot exceed $1,000.
+Line 20 - In order to comply with banking rules, direct
+deposits are not available for rebates going to bank
+accounts outside the U.S. If your bank account is outside
+the U.S., do not complete the direct deposit Lines 20, 21,
+and 22. The department will send you a paper check.
+If your rebate will be going to a bank account within the
+U.S., you have the option to have your rebate directly
+deposited.
+If you want the Department of Revenue to directly deposit
+your rebate into your checking or savings account at your
+bank, credit union, or other financial institution, place an X
+in the appropriate box on Line 20. Then complete Lines 21
+and 22.
+IMPORTANT: If the direct deposit request is to a represen-
+tative payee bank account or bank account for anyone
+other than the claimant or the claimant’s spouse (in the
+case of a joint claim), each claim filed requesting payment
+to that account must include a copy of the contract, agree-
+ment, or other document authorizing the payee as the
+proper receiver of the claimant’s rebate.
+CAUTION: Be sure to enter the correct routing and account
+numbers. Please check with your financial institution to
+DIRECT DEPOSIT
+revenue.pa.gov 11
+
+--- PDF page 12 of 32 ---
+
+SAMPLE CHECK
+Routing Number Account Number Check Number
+Joe & Jane Taxpayer 50-42 0001
+123 Drive Avenue 370
+Nowhere, PA 78910 1234567890
+Date
+Pay To The Order Of: $
+Dollars
+Your Bank
+Commonwealth Region
+Harrisburg, PA
+Memo Signature
+I: 250250025 :I 202III02III086 III0001
+Please do not send a copy of a blank or voided check with your rebate application.
+make sure your direct deposit will be accepted and to get
+the correct routing and account numbers. The Department
+of Revenue:
+• Is not responsible for a lost rebate if you enter the
+wrong account information.
+• Cannot change the banking information you enter in
+these spaces.
+• Will send a check instead of making a direct deposit
+into your account if the information you entered is not
+accurate or up to date.
+• Will convert a direct deposit payment request into a
+paper check to be mailed to the claimant if the depart-
+ment cannot verify the rebate is authorized for direct
+deposit into a representative payee bank account.
+By placing an X in either box on Line 20, you are authoriz-
+ing the department to directly deposit your rebate into your
+checking or savings account. Direct deposits cannot be
+made to Social Security Direct Express ® cards.
+IMPORTANT: Do not include a copy of a blank check
+with your rebate application. The department cannot
+complete this information on your application.
+Line 21 - Routing Number
+Enter your bank or financial institution’s nine-digit routing
+number. The first two digits must be 01 through 12, or 21
+through 32. Do not use spaces or special characters when
+entering the routing number. EXAMPLE: The routing
+number on the sample check above is 250250025.
+If you are attempting to complete this line using a deposit
+slip, please contact your financial institution to determine if
+the routing number is correct. Many times the number on
+the deposit slip is for internal use by the institution and
+using it may delay the payment of your rebate.
+NOTE: This number must be nine digits. Otherwise,
+your financial institution will reject the direct deposit, and
+the department will mail you a check.
+IMPORTANT: Your check may state that it is payable
+through a bank different from the financial institution where
+you have your account (i.e. your check may have two banks
+listed on the face). If so, do not use the routing number on
+your check. Instead, ask your financial institution for the
+correct routing number and enter it on Line 21.
+Line 22 - Checking or Savings Account Number
+Enter your checking or savings account number. Your
+account number may be as many as 17 digits and may
+contain both numbers and letters.
+Enter the numbers and letters from left to right. Do not use
+spaces or special characters when you enter your account
+number and leave any unused boxes blank.
+EXAMPLE: The checking account number on the sample
+check above is 20202086. Do not include the check
+number. The check number on the sample check is 0001.
+If you are attempting to complete this line using a direct
+deposit slip, please contact your financial institution to
+determine if the account number is correct. Many times the
+number on the deposit slip is for internal use by the institu-
+tion and using it may delay the payment of your rebate.
+CAUTION: If your bank has recently changed ownership,
+the routing and account numbers on your check may be
+incorrect. Please verify the routing and account numbers
+with your bank before you enter them on Lines 21 and 22.
+IMPORTANT: If you apply before the end of May and opt
+for direct deposit of your rebate, you may notice a zero
+dollar transaction on your April or May bank statement.
+This transaction is part of a security process conducted to
+verify your account information and ensure your rebate
+arrives quickly and accurately. If account information
+cannot be verified for direct deposit, the department will
+send you a paper check.
+Line 23 - Total Income
+Line 23 is used to determine the correct rebate amount.
+Enter the amount from Line 13 of the claim form on this line
+and circle the corresponding Maximum Standard Rebate
+12 PA-1000 Pennsylvania Property Tax or Rent Rebate Program
+
+--- PDF page 13 of 32 ---
+
+or Maximum Rebate amount for your income level. Use
+The Rebate Table.
+Please read the following oath before signing the claim
+form.
+CLAIMANT OATH: I declare that this claim is true, correct,
+and complete to the best of my knowledge and belief, and
+this is the only claim filed by members of my household. I
+authorize the PA Department of Revenue access to my
+federal and Pennsylvania personal income tax records, my
+PACE records, my Social Security Administration records,
+and/or my Department of Human Services records. This
+access is for verifying the truth, correctness, and complete-
+ness of the information reported in this claim.
+If you do not agree with the oath, do not sign the claim
+form. However, the department will not process the claim
+form or issue a rebate without a signature.
+NOTE: The Property Tax or Rent Rebate program is a
+benefit provided to qualifying homeowners who apply.
+The Department of Revenue will not place a lien or
+judgment on your property because of a Property Tax/Rent
+Rebate paid to you.
+SIGNATURES: Sign and date the claim form in the space
+provided. The signature must match the name listed on the
+label or printed on the name line. If someone other than the
+claimant signs the claim form, a copy of the Power of
+Attorney, guardianship papers, or other documents entitling
+that person to sign must accompany the claim form. In
+the case of a deceased claimant, see the instructions
+beginning on Page 4.
+If the claimant makes a mark instead of a signature, two
+people must sign the form as witnesses to the claimant’s
+mark.
+Also please provide the name, address, and telephone
+number of the claimant’s nearest relative. This helps the
+department locate claimants if the Post Office returns a
+rebate check as undeliverable.
+If you are signing the claim form on the behalf of the
+claimant(s) under the authority of a Power of Attorney,
+complete the name, telephone number and address lines
+as indicated on Page 2 of the PA-1000, Property Tax or
+Rent Rebate Claim Form. You must also include a copy of
+the Power of Attorney form with the PA-1000 claim form
+when filed.
+File electronically via myPATH in order to receive your
+rebate faster. See Page 18.
+You must complete and submit one original claim form to
+the Department of Revenue. Do not submit a photocopy
+of the claim form.
+IMPORTANT: Do not use staples. Using staples delays
+the processing of your claim and damages your claim form
+and other documents.
+Place your completed claim form and other necessary
+documents in the envelope provided. Use the checklist
+on the back of the envelope to verify that your claim is
+complete. Incomplete claims will delay your rebate. If you
+do not have the envelope the department provided, mail
+your completed claim form and necessary documents to:
+PA DEPARTMENT OF REVENUE
+PROPERTY TAX OR RENT REBATE PROGRAM
+PO BOX 280503
+HARRISBURG PA 17128-0503
+Revenue from slots gaming is providing general property
+tax relief to all Pennsylvania homeowners. Supplemental
+property tax rebates, equal to 50 percent of taxpayers’
+base rebates, are available to provide extra relief to
+homeowners who need it the most.
+Homeowners in Pittsburgh, Scranton, and Philadelphia
+with eligibility income of $32,070 or less will receive addi-
+tional payments, as will homeowners in the rest of the state
+who meet the same income-eligibility requirement and pay
+more than 15 percent of their household income in property
+taxes.
+IMPORTANT: If you are eligible for a supplemental
+payment above the maximum rebate, the department will
+calculate it for you. Please follow the instructions for Lines
+14 and 15 on Pages 9 and 10 of this booklet to complete
+your rebate application; do not adjust the amounts on
+Line 15.
+REBATE TABLE
+SUBMIT YOUR APPLICATION
+SUPPLEMENTAL PROPERTY TAX REBATES
+SECTION IV - OATH
+Maximum
+Rebate
+TOTAL INCOME
+From Line 13 of your claim form
+$ 0 to $ 8,550 $1,000
+$ 8,551 to $ 16,040 $ 770
+$ 16,041 to $ 19,240 $ 460
+$ 19,241 to $ 48,110 $ 380
+1-888-222-9190 13

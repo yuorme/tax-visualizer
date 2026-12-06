@@ -1,0 +1,40 @@
+{
+  "renterBands": [[8900, 1000], [16700, 770], [20030, 460], [50080, 380]],
+  "owner": [
+    { "income": 33389, "tax": 5100, "city": false, "award": 570 },
+    { "income": 33390, "tax": 5100, "city": false, "award": 570 },
+    { "income": 33391, "tax": 5100, "city": true, "award": 380 },
+    { "income": 20000, "tax": 2999.99, "city": false, "award": 460 },
+    { "income": 20000, "tax": 3000, "city": false, "award": 460 },
+    { "income": 20000, "tax": 3000.01, "city": false, "award": 690 },
+    { "income": 20000, "tax": 500, "city": true, "award": 500 },
+    { "income": 20000, "tax": 400, "city": true, "award": 400 },
+    { "income": 20000, "tax": 1500, "city": true, "award": 690 }
+  ],
+  "ageAwards": {
+    "claimant": [[64, 0], [65, 1000], [66, 1000]],
+    "spouse": [[64, 0], [65, 1000], [66, 1000]],
+    "widowed": [[49, 0], [50, 1000], [51, 1000]],
+    "disabled": [[17, 0], [18, 1000], [19, 1000]]
+  },
+  "care": [
+    { "agi": 43000, "expenses": [4000], "award": 630 },
+    { "agi": 43001, "expenses": [7000, 0], "award": 1200 },
+    { "agi": 35000, "expenses": [2], "award": 1 },
+    { "agi": 35000, "expenses": [5000, 2000], "benefits": 2000, "award": 1000 },
+    { "agi": 50000, "expenses": [4000], "spouseWages": 1000, "award": 200 },
+    { "agi": 50000, "expenses": [4000], "spouseWages": 0, "deemedLimit": 1500, "award": 300 }
+  ],
+  "careChart": [
+    { "wages": [43000], "deferral": 0, "ages": [2, 14], "expenses": [4000], "award": 630 },
+    { "wages": [42999], "deferral": 2999, "ages": [2], "expenses": [3000], "award": 660 },
+    { "wages": [43000.49], "deferral": 1000.49, "ages": [2, 3], "expenses": [3000, 3000], "award": 1260 },
+    { "wages": [43000.5], "deferral": 1000.5, "ages": [2, 3], "expenses": [3000, 3000], "award": 1200 },
+    { "wages": [45000], "deferral": 5000, "ages": [2, 14], "expenses": [3000], "award": 600 },
+    { "wages": [24000, 24000], "deferral": 6000, "ages": [2, 3], "expenses": [3000, 3000], "award": 1200 }
+  ],
+  "descendant": {
+    "grandchild": { "forgiveness": 491, "working": 443, "net": -443 },
+    "other-descendant": { "forgiveness": 0, "working": 443, "net": 48 }
+  }
+}

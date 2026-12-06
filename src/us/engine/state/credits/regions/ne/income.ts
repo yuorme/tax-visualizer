@@ -1,4 +1,5 @@
 import type { WorkerWageBases } from "../../../../../contracts/stages.ts";
+import type { Fields } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import {
   CoverageError,
@@ -10,7 +11,7 @@ import {
   regularLiability,
   rows,
 } from "../../shared.ts";
-import type { CreditComponentDefinition, CreditRegistry } from "../../types.ts";
+import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { claimed, extendedEitc, newJerseyEitcBase, roundedPercentOf, statusSuffix } from "./common.ts";
 
 /** State forms enter the shared percentage result in whole dollars; RI retains its existing cent precision. */
@@ -45,6 +46,23 @@ function paTaxableWages(workers: readonly WorkerWageBases[]): number {
 
 function paEligibilityColumn(workers: readonly WorkerWageBases[]): number {
   return paTaxableWages(workers) + paFormEntry(workers.map(worker => worker.section125Reduction));
+}
+
+function paForgiveness(input: CreditInput, params: Fields, dependents: number): number {
+  const married = input.filingUnit.filingStatus === "married-filing-jointly";
+  const cap =
+    number(params, married ? "married-full-income-cap" : "unmarried-full-income-cap", "USD/year") +
+    dependents * number(params, "per-dependent-child", "USD/year");
+  // Schedule SP uses one column on a joint return and separate spouse columns on split returns.
+  const income =
+    input.base.filingStatus === "married-filing-separately"
+      ? input.workers.reduce((sum, worker) => sum + paEligibilityColumn([worker]), 0)
+      : paEligibilityColumn(input.workers);
+  const steps = Math.ceil(Math.max(0, income - cap) / positive(params, "phaseout-step", "USD/year"));
+  return roundedPercentOf(
+    input.schedule.taxBeforeCredits,
+    Math.max(0, 100 - steps * number(params, "reduction-per-step", "percent")),
+  );
 }
 
 export const incomeCredits: CreditRegistry = {
@@ -215,25 +233,33 @@ export const incomeCredits: CreditRegistry = {
     order: 20,
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
-      const married = input.filingUnit.filingStatus === "married-filing-jointly";
-      const dependents = input.filingUnit.dependents.filter(
+      const count = input.filingUnit.dependents.filter(
         d => claimed(d) && d.relationship !== "other" && d.relationship !== "sibling",
       ).length;
-      const cap =
-        number(params, married ? "married-full-income-cap" : "unmarried-full-income-cap", "USD/year") +
-        dependents * number(params, "per-dependent-child", "USD/year");
-      // Schedule SP uses one column on a joint return and separate spouse columns on split returns.
-      const income =
-        input.base.filingStatus === "married-filing-separately"
-          ? input.workers.reduce((sum, worker) => sum + paEligibilityColumn([worker]), 0)
-          : paEligibilityColumn(input.workers);
-      const steps = Math.ceil(Math.max(0, income - cap) / positive(params, "phaseout-step", "USD/year"));
-      return {
-        amount: roundedPercentOf(
-          input.schedule.taxBeforeCredits,
-          Math.max(0, 100 - steps * number(params, "reduction-per-step", "percent")),
-        ),
-      };
+      return { amount: paForgiveness(input, params, count) };
+    },
+  },
+  "pa-tax-forgiveness-relationships": {
+    order: 20,
+    scope: "state-unit",
+    calculate: ({ input }, { params }) => {
+      const allowed = params["qualifying-relationships"];
+      if (!Array.isArray(allowed) || !allowed.every(key => typeof key === "string"))
+        throw new CoverageError("qualifying-relationships", "Schedule SP requires a relationship list");
+      let confirmed = 0;
+      let possible = 0;
+      const details = input.filingUnit.paDescendantRelationships;
+      for (const d of input.filingUnit.dependents.filter(claimed)) {
+        const detail = details && Object.hasOwn(details, d.id) ? details[d.id] : undefined;
+        const keys =
+          d.relationship !== "descendant" ? [d.relationship] : detail ? [detail] : ["grandchild", "other-descendant"];
+        if (keys.every(key => allowed.includes(key))) confirmed++;
+        if (keys.some(key => allowed.includes(key))) possible++;
+      }
+      const amount = paForgiveness(input, params, confirmed);
+      if (possible !== confirmed && paForgiveness(input, params, possible) !== amount)
+        throw new CoverageError("paDescendantRelationships", "Schedule SP needs the claimed descendant's relationship");
+      return { amount };
     },
   },
   "pa-working-pennsylvanians": {
