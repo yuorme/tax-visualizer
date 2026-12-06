@@ -344,7 +344,7 @@ incomeTax:
             unit: percent
             evidence: *a2
       - id: ok-eitc
-        program: ok-form-511-eic
+        program: ok-form-511-eic-election
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -356,14 +356,11 @@ incomeTax:
           - married-filing-separately
         evidence: &a5
           sources:
-            - p4-sc-ok-return-2026
             - p591-ok-511-eic
             - p4-sc-eitc-2020
           vintage: 2020; 2026
-          basis: derived
-          estimated: true
-          derivation: Use the published Form 511-EIC current-year column for modeled wages.
-            Prior-year earnings and AGI for the optional lookback are unavailable.
+          basis: published
+          estimated: false
         params:
           federal-percent:
             status: available
@@ -397,7 +394,7 @@ incomeTax:
             evidence: *a5
           married-filing-separately-eligible: false
       - id: ok-sales-relief
-        program: ok-sales-tax-relief-511-eic
+        program: ok-sales-tax-relief-receipts
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -414,10 +411,9 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: Assume no TANF, incarceration, non-filing-unit household income or disability. Household income
-            excludes federally deferred traditional 401(k)/IRA contributions (Form538-S page3); uses received
-            wages after those deferrals plus current federal and Oklahoma EITC as a conservative proxy for
-            EITC received during the claim year; prior-year receipt information is absent. Apply the
-            $20,000/$50,000 limits to that proxy.
+            excludes federally deferred traditional retirement contributions. Form 538-S line 9 combines federal and
+            Oklahoma EITC received during the claim year. Each omitted receipt defaults to its current-year award.
+            Verify the default and household assumptions for publication (https://github.com/yuorme/tax-visualizer/issues/434).
         params:
           amount-per-exemption:
             status: available
@@ -435,7 +431,7 @@ incomeTax:
             unit: USD/year
             evidence: *a2
           refundable: true
-          income-definition: gross-wages-minus-federally-deferred-traditional401k-and-IRA-plus-current-federal-and-oklahoma-eitc-proxy
+          income-definition: gross-wages-minus-federally-deferred-traditional401k-and-IRA-plus-eitc-received
           traditional401k-excluded: true
           traditional-ira-excluded: true
           assume-no-tanf: true

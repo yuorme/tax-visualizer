@@ -193,7 +193,7 @@ for (const expected of probes.okStudent) {
   });
 }
 
-// These relief totals use current-year EITC as receipts (https://github.com/yuorme/tax-visualizer/issues/654).
+// These saved households omit receipts and use the current-year awards (https://github.com/yuorme/tax-visualizer/issues/434).
 for (const expected of oklahoma.childlessAge) {
   test(`OK childless EITC at age ${expected.age}, January 1 birthday ${expected.januaryFirstBirthday}`, () => {
     const scenario = household("US-OK", { wages: [19360] });
@@ -241,7 +241,6 @@ for (const { wages, stateEitc } of oklahoma.rounding) {
 }
 
 for (const expected of oklahoma.salesRelief) {
-  // Prior-year earnings and actual EITC receipts are tracked in https://github.com/yuorme/tax-visualizer/issues/654.
   test(`OK Form 538-S receipts with two children and $${expected.gross} in wages`, () => {
     const scenario = household("US-OK", {
       status: "head-of-household",
