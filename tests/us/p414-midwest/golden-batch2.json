@@ -5,11 +5,11 @@
         "federal": "itemized-income-tax",
         "state": "itemized"
       },
-      "payment": 2986.945923285652,
-      "federalTaxable": 74103.90825535747,
-      "stateTaxable": [74104],
-      "score": 13893.945923285652,
-      "netYearlyTax": 28005.707388159535,
+      "payment": 2984.601625747633,
+      "federalTaxable": 74106.25255289549,
+      "stateTaxable": [74106],
+      "score": 13887.924079178923,
+      "netYearlyTax": 27999.68554405281,
       "lines": {
         "federal-income": 11020.0,
         "state-income": 2776.0,
@@ -20,8 +20,8 @@
         "state-gasoline": 102.03448978326529,
         "sales": 1388.0,
         "property": 4909.14582135688,
-        "county-income": 0.5788237350755175,
-        "city-income": 97.36709955057664,
+        "county-income": 0.5413611776480081,
+        "city-income": 91.38271800127656,
         "ia-other-worker-payroll": 0.0
       }
     },
@@ -30,11 +30,11 @@
         "federal": "standard",
         "state": "standard"
       },
-      "payment": 2366.855208135721,
+      "payment": 2341.004883295295,
       "federalTaxable": 62800.0,
       "stateTaxable": [62800],
-      "score": 7209.855208135721,
-      "netYearlyTax": 15692.65520813572,
+      "score": 7184.004883295295,
+      "netYearlyTax": 15666.804883295295,
       "lines": {
         "federal-income": 4843.0,
         "state-income": 2266.0,
@@ -45,8 +45,8 @@
         "state-gasoline": 0.0,
         "sales": 832.8,
         "property": 0.0,
-        "county-income": 0.5960165192856814,
-        "city-income": 100.25919161643536,
+        "county-income": 0.4382972140142608,
+        "city-income": 74.56658608128059,
         "ia-other-worker-payroll": 0.0
       }
     }
@@ -57,13 +57,13 @@
         "federal": "itemized-income-tax",
         "state": "no-deduction"
       },
-      "payment": 4594.638398971243,
-      "federalTaxable": 74338.98904897048,
+      "payment": 4539.3127028352155,
+      "federalTaxable": 74394.31474510652,
       "stateTaxable": [96500],
-      "score": 15658.638398971243,
-      "netYearlyTax": 27892.2341365522,
+      "score": 15614.312702835216,
+      "netYearlyTax": 27847.908440416173,
       "lines": {
-        "federal-income": 11064.0,
+        "federal-income": 11075.0,
         "state-income": 2847.0,
         "federal-social-security": 6200.0,
         "federal-medicare": 1450.0,
@@ -72,7 +72,7 @@
         "state-gasoline": 54.64203178895595,
         "sales": 1400.0,
         "property": 3066.3725520582652,
-        "county-income": 1747.6383989712429,
+        "county-income": 1692.3127028352153,
         "city-income": 0.0,
         "in-other-worker-payroll": 0.0
       }
@@ -82,11 +82,11 @@
         "federal": "standard",
         "state": "no-deduction"
       },
-      "payment": 4380.548450425834,
+      "payment": 4115.647854333071,
       "federalTaxable": 62800.0,
       "stateTaxable": [87500],
-      "score": 9223.548450425835,
-      "netYearlyTax": 17713.548450425835,
+      "score": 8958.647854333072,
+      "netYearlyTax": 17448.64785433307,
       "lines": {
         "federal-income": 4843.0,
         "state-income": 2581.0,
@@ -97,7 +97,7 @@
         "state-gasoline": 0.0,
         "sales": 840.0,
         "property": 0.0,
-        "county-income": 1799.548450425834,
+        "county-income": 1534.6478543330713,
         "city-income": 0.0,
         "in-other-worker-payroll": 0.0
       }

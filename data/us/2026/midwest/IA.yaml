@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: ia-base
-        program: federal-taxable-income-with-iowa-adjustments
+        program: ia-resident-income-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -22,13 +22,163 @@ incomeTax:
             - p4-mw-ia-book
             - p4-mw-ia-alternate
             - p4-mw-ia-reduction
+            - p414-ia-schedule1
+            - p4-mw-ia-local-instructions
+            - p4-mw-r1-ia-certified-schools
+            - p4-mw-ia-local-columns
+            - p4-mw-r1-ia-boundary-crosswalk
+            - p4-mw-county-2025
+            - p4-mw-place-2025
           vintage: "2025"
           basis: carry-forward
           estimated: true
           derivation: Final 2025 annual-return rules carried forward to 2026; ordinary under-65 wage household, no
             special education, adoption or volunteer facts. Federal rolling conformity and annual federal
-            deduction election retained.
+            deduction election retained. School and EMS surtax uses population-weighted filed returns by rate pair.
         params:
+          retirement-exclusion-minimum-age:
+            status: available
+            value: 55
+            unit: years
+            evidence: &retirement
+              sources: [p414-ia-retirement, p414-ia-schedule1]
+              vintage: "2025"
+              basis: published
+              estimated: false
+          retirement-exclusion-share:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *retirement
+          retirement-exclusion-eligibility: Qualifying federally taxable distributions for taxpayers age 55 by year end,
+            disabled taxpayers, and eligible survivors. Iowa also excludes covered public-safety survivor pensions,
+            and railroad retirement regardless of age or disability. Nonqualified plans and annuities do not qualify.
+          # Counts aggregate the collector's controlled area populations by the two rates on line 19.
+          surtax-population:
+            - fields:
+                school: {status: available, value: 0, unit: percent, evidence: &surtax {sources: [p4-mw-r1-ia-certified-schools, p4-mw-ia-local-columns, p4-mw-ia-local-instructions, p4-mw-r1-ia-boundary-crosswalk, p4-mw-county-2025, p4-mw-place-2025], vintage: "2020; 2025; FY2027", basis: derived, estimated: true, derivation: "Group controlled populations by certified school rate and carried EMS rate."}}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 1138049, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 0, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 122, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 1, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 235409, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 1, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 12218, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 10, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 88501, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 10, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 13356, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 11, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 26120, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 11, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 2769, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 12, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 24268, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 12, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 5047, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 13, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 4108, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 14, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 6144, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 14, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 3, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 15, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 6351, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 17, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 4313, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 19, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 6880, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 2, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 241415, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 2, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 3514, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 20, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 11274, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 3, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 128284, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 4, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 377535, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 5, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 337802, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 5, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 9527, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 6, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 192061, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 6, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 2978, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 7, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 157783, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 7, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 11433, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 8, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 144520, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 8, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 261, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 9, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 0, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 44249, unit: count, evidence: *surtax}
+            - fields:
+                school: {status: available, value: 9, unit: percent, evidence: *surtax}
+                ems: {status: available, value: 1, unit: percent, evidence: *surtax}
+                residents: {status: available, value: 2093, unit: count, evidence: *surtax}
           starting-point: federal-taxable-income
           section125: follows-federal-w2
           traditional401k: follows-federal-w2

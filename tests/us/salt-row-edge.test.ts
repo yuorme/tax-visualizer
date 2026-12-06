@@ -11,7 +11,7 @@ import { calculateHousehold, type HouseholdJurisdictionResult } from "../../src/
 import { stateBaseCandidates } from "../../src/us/engine/state/base/index.ts";
 import references from "./p4-mw/reference-values.json" with { type: "json" };
 import { child, household, year } from "./p414-midwest/production.ts";
-import { localIncomePayment } from "./salt-local-payment.ts";
+import { iowaFiledSurtax, localIncomePayment } from "./salt-local-payment.ts";
 import { incomeTaxCredits } from "./salt-return-credits.ts";
 import { amount, residentScheduleTax, rows } from "./salt-return-method.ts";
 
@@ -131,7 +131,11 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
 
   const beforeCredits = residentScheduleTax(data, base);
   const statePayment = Math.max(0, beforeCredits - incomeTaxCredits(data, base, owner.property, interest));
-  const expectedPayment = statePayment + localPayment;
+  const expectedPayment =
+    statePayment +
+    (data.jurisdiction === "US-IA" && owner.countyPercent === undefined
+      ? iowaFiledSurtax(data, statePayment)
+      : localPayment);
   return {
     income,
     expectedPayment,
@@ -198,6 +202,10 @@ assert.ok(year.jurisdictions.length > 0, "No production jurisdictions loaded");
 for (const column of year.jurisdictions) {
   test(`${column.jurisdiction} resident payment reaches Schedule A at the federal table edge`, () => {
     let owner = singleOwner;
+    if (column.jurisdiction === "US-IN") {
+      // $80,013 less $1,000 personal and $2,000 paid property tax. Weight the 92 filed CT-40 amounts on $77,013.
+      owner = { ...singleOwner, filedCountyPayment: 9_418_095_790 / 6_973_333 };
+    }
     if (column.jurisdiction === "US-OH" && column.localIncome.status === "missing") {
       // #420 owns the district default. Enter Arcadia's filed SDIT as an effective gross rate.
       owner = arcadiaOwner(column);
@@ -419,11 +427,11 @@ function calculateHome(scenario: ReturnType<typeof household>) {
 }
 
 // https://github.com/yuorme/tax-visualizer/issues/608
-test("IA gross-wage proxies add $8.73 to a zero school and EMS surtax base", () => {
+test("IA zero line 18 gives zero school and EMS tax on Schedule A", () => {
   const bar = calculateHome(household("US-IA", { wages: [9000], adultAge: 17 }));
   const income = complete(bar.incomeTax);
   assert.equal(income.stateTaxes[0].returnLines.incomeTaxAfterCredits, 0);
-  near(income.estimatedStateLocalIncomeTaxPaid.value, 8.727854550206628, "preliminary state and local payment");
+  near(income.estimatedStateLocalIncomeTaxPaid.value, 0, "preliminary state and local payment");
 });
 
 // https://github.com/yuorme/tax-visualizer/issues/608

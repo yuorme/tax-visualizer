@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: in-base
-        program: agi-less-personal-dependent-and-housing-deductions
+        program: in-resident-income-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -20,10 +20,112 @@ incomeTax:
         evidence: &a1
           sources:
             - p4-mw-in-withholding
+            - p600-r2-in-resident-exemptions-credits
+            - p414-in-ct40
+            - p414-in-2026-return
+            - p600-in-return-rounding
           vintage: "2026"
           basis: published
           estimated: false
         params:
+          county-rates:
+            fields:
+              in-area-001: # Adams
+                status: available
+                value: 0.016
+                unit: fraction
+                evidence: &ct40 {sources: [p414-in-ct40], vintage: "2026", basis: published, estimated: false}
+              in-area-003: {status: available, value: 0.0159, unit: fraction, evidence: *ct40} # Allen
+              in-area-005: {status: available, value: 0.0175, unit: fraction, evidence: *ct40} # Bartholomew
+              in-area-007: {status: available, value: 0.0179, unit: fraction, evidence: *ct40} # Benton
+              in-area-009: {status: available, value: 0.025, unit: fraction, evidence: *ct40} # Blackford
+              in-area-011: {status: available, value: 0.017025, unit: fraction, evidence: *ct40} # Boone
+              in-area-013: {status: available, value: 0.025234, unit: fraction, evidence: *ct40} # Brown
+              in-area-015: {status: available, value: 0.024733, unit: fraction, evidence: *ct40} # Carroll
+              in-area-017: {status: available, value: 0.0295, unit: fraction, evidence: *ct40} # Cass
+              in-area-019: {status: available, value: 0.02, unit: fraction, evidence: *ct40} # Clark
+              in-area-021: {status: available, value: 0.0235, unit: fraction, evidence: *ct40} # Clay
+              in-area-023: {status: available, value: 0.0265, unit: fraction, evidence: *ct40} # Clinton
+              in-area-025: {status: available, value: 0.0165, unit: fraction, evidence: *ct40} # Crawford
+              in-area-027: {status: available, value: 0.015, unit: fraction, evidence: *ct40} # Daviess
+              in-area-029: {status: available, value: 0.014, unit: fraction, evidence: *ct40} # Dearborn
+              in-area-031: {status: available, value: 0.0245, unit: fraction, evidence: *ct40} # Decatur
+              in-area-033: {status: available, value: 0.0213, unit: fraction, evidence: *ct40} # DeKalb
+              in-area-035: {status: available, value: 0.015, unit: fraction, evidence: *ct40} # Delaware
+              in-area-037: {status: available, value: 0.012, unit: fraction, evidence: *ct40} # Dubois
+              in-area-039: {status: available, value: 0.02, unit: fraction, evidence: *ct40} # Elkhart
+              in-area-041: {status: available, value: 0.0282, unit: fraction, evidence: *ct40} # Fayette
+              in-area-043: {status: available, value: 0.0189, unit: fraction, evidence: *ct40} # Floyd
+              in-area-045: {status: available, value: 0.021, unit: fraction, evidence: *ct40} # Fountain
+              in-area-047: {status: available, value: 0.017, unit: fraction, evidence: *ct40} # Franklin
+              in-area-049: {status: available, value: 0.0288, unit: fraction, evidence: *ct40} # Fulton
+              in-area-051: {status: available, value: 0.013, unit: fraction, evidence: *ct40} # Gibson
+              in-area-053: {status: available, value: 0.0275, unit: fraction, evidence: *ct40} # Grant
+              in-area-055: {status: available, value: 0.0235, unit: fraction, evidence: *ct40} # Greene
+              in-area-057: {status: available, value: 0.011, unit: fraction, evidence: *ct40} # Hamilton
+              in-area-059: {status: available, value: 0.0194, unit: fraction, evidence: *ct40} # Hancock
+              in-area-061: {status: available, value: 0.01, unit: fraction, evidence: *ct40} # Harrison
+              in-area-063: {status: available, value: 0.017, unit: fraction, evidence: *ct40} # Hendricks
+              in-area-065: {status: available, value: 0.0202, unit: fraction, evidence: *ct40} # Henry
+              in-area-067: {status: available, value: 0.0235, unit: fraction, evidence: *ct40} # Howard
+              in-area-069: {status: available, value: 0.0195, unit: fraction, evidence: *ct40} # Huntington
+              in-area-071: {status: available, value: 0.021, unit: fraction, evidence: *ct40} # Jackson
+              in-area-073: {status: available, value: 0.02864, unit: fraction, evidence: *ct40} # Jasper
+              in-area-075: {status: available, value: 0.025, unit: fraction, evidence: *ct40} # Jay
+              in-area-077: {status: available, value: 0.0103, unit: fraction, evidence: *ct40} # Jefferson
+              in-area-079: {status: available, value: 0.025, unit: fraction, evidence: *ct40} # Jennings
+              in-area-081: {status: available, value: 0.014, unit: fraction, evidence: *ct40} # Johnson
+              in-area-083: {status: available, value: 0.017, unit: fraction, evidence: *ct40} # Knox
+              in-area-085: {status: available, value: 0.01, unit: fraction, evidence: *ct40} # Kosciusko
+              in-area-087: {status: available, value: 0.0165, unit: fraction, evidence: *ct40} # LaGrange
+              in-area-089: {status: available, value: 0.015, unit: fraction, evidence: *ct40} # Lake
+              in-area-091: {status: available, value: 0.0145, unit: fraction, evidence: *ct40} # LaPorte
+              in-area-093: {status: available, value: 0.0175, unit: fraction, evidence: *ct40} # Lawrence
+              in-area-095: {status: available, value: 0.0225, unit: fraction, evidence: *ct40} # Madison
+              in-area-097: {status: available, value: 0.0202, unit: fraction, evidence: *ct40} # Marion
+              in-area-099: {status: available, value: 0.0125, unit: fraction, evidence: *ct40} # Marshall
+              in-area-101: {status: available, value: 0.025, unit: fraction, evidence: *ct40} # Martin
+              in-area-103: {status: available, value: 0.0254, unit: fraction, evidence: *ct40} # Miami
+              in-area-105: {status: available, value: 0.0214, unit: fraction, evidence: *ct40} # Monroe
+              in-area-107: {status: available, value: 0.0265, unit: fraction, evidence: *ct40} # Montgomery
+              in-area-109: {status: available, value: 0.0272, unit: fraction, evidence: *ct40} # Morgan
+              in-area-111: {status: available, value: 0.01, unit: fraction, evidence: *ct40} # Newton
+              in-area-113: {status: available, value: 0.0175, unit: fraction, evidence: *ct40} # Noble
+              in-area-115: {status: available, value: 0.02, unit: fraction, evidence: *ct40} # Ohio
+              in-area-117: {status: available, value: 0.0175, unit: fraction, evidence: *ct40} # Orange
+              in-area-119: {status: available, value: 0.025, unit: fraction, evidence: *ct40} # Owen
+              in-area-121: {status: available, value: 0.0265, unit: fraction, evidence: *ct40} # Parke
+              in-area-123: {status: available, value: 0.014, unit: fraction, evidence: *ct40} # Perry
+              in-area-125: {status: available, value: 0.012, unit: fraction, evidence: *ct40} # Pike
+              in-area-127: {status: available, value: 0.005, unit: fraction, evidence: *ct40} # Porter
+              in-area-129: {status: available, value: 0.0145, unit: fraction, evidence: *ct40} # Posey
+              in-area-131: {status: available, value: 0.0285, unit: fraction, evidence: *ct40} # Pulaski
+              in-area-133: {status: available, value: 0.023, unit: fraction, evidence: *ct40} # Putnam
+              in-area-135: {status: available, value: 0.03, unit: fraction, evidence: *ct40} # Randolph
+              in-area-137: {status: available, value: 0.0238, unit: fraction, evidence: *ct40} # Ripley
+              in-area-139: {status: available, value: 0.0215, unit: fraction, evidence: *ct40} # Rush
+              in-area-141: {status: available, value: 0.0175, unit: fraction, evidence: *ct40} # St. joseph
+              in-area-143: {status: available, value: 0.0216, unit: fraction, evidence: *ct40} # Scott
+              in-area-145: {status: available, value: 0.017, unit: fraction, evidence: *ct40} # Shelby
+              in-area-147: {status: available, value: 0.008, unit: fraction, evidence: *ct40} # Spencer
+              in-area-149: {status: available, value: 0.0171, unit: fraction, evidence: *ct40} # Starke
+              in-area-151: {status: available, value: 0.0199, unit: fraction, evidence: *ct40} # Steuben
+              in-area-153: {status: available, value: 0.017, unit: fraction, evidence: *ct40} # Sullivan
+              in-area-155: {status: available, value: 0.0145, unit: fraction, evidence: *ct40} # Switzerland
+              in-area-157: {status: available, value: 0.0128, unit: fraction, evidence: *ct40} # Tippecanoe
+              in-area-159: {status: available, value: 0.026, unit: fraction, evidence: *ct40} # Tipton
+              in-area-161: {status: available, value: 0.0275, unit: fraction, evidence: *ct40} # Union
+              in-area-163: {status: available, value: 0.0125, unit: fraction, evidence: *ct40} # Vanderburgh
+              in-area-165: {status: available, value: 0.015, unit: fraction, evidence: *ct40} # Vermillion
+              in-area-167: {status: available, value: 0.02, unit: fraction, evidence: *ct40} # Vigo
+              in-area-169: {status: available, value: 0.029, unit: fraction, evidence: *ct40} # Wabash
+              in-area-171: {status: available, value: 0.0212, unit: fraction, evidence: *ct40} # Warren
+              in-area-173: {status: available, value: 0.01, unit: fraction, evidence: *ct40} # Warrick
+              in-area-175: {status: available, value: 0.02, unit: fraction, evidence: *ct40} # Washington
+              in-area-177: {status: available, value: 0.0125, unit: fraction, evidence: *ct40} # Wayne
+              in-area-179: {status: available, value: 0.021, unit: fraction, evidence: *ct40} # Wells
+              in-area-181: {status: available, value: 0.0232, unit: fraction, evidence: *ct40} # White
+              in-area-183: {status: available, value: 0.016829, unit: fraction, evidence: *ct40} # Whitley
           starting-point: federal-adjusted-gross-income
           section125: follows-federal-w2
           traditional401k: follows-federal-w2
@@ -60,29 +162,22 @@ incomeTax:
           child-eligibility: Own child, stepchild, spouse's child on a joint return, foster child who lived with
             the filer for the entire year, or child under the filer's legal guardianship. The child must be under 19
             at year end or a full-time student under 24. The household contract uses the supplied student status and
-            requires 12 months in the home for foster children. It has no legal guardianship input.
+            requires 12 months in the home for foster children. Legal guardianship is attested for the individual dependent.
           renter-deduction-cap:
             status: available
             value: 3000
             unit: USD/year
-            evidence: &a2
-              sources:
-                - p4-mw-in-book
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Final 2025 resident instructions carried forward for nonindexed deductions and credits; 2026
-                withholding confirms unchanged personal/dependent allowances.
+            evidence: &inHousing {sources: [p414-in-2026-return], vintage: "2026", basis: published, estimated: false}
           owner-tax-deduction-cap:
             status: available
             value: 2500
             unit: USD/year
-            evidence: *a2
+            evidence: *inHousing
           separate-housing-cap-fraction:
             status: available
             value: 0.5
             unit: fraction
-            evidence: *a2
+            evidence: *inHousing
           housing-eligibility: Indiana principal residence subject to property tax; lesser of qualifying annual payment
             and cap. Owner deduction disallowed when claiming Lake County residential credit. Assume private
             taxable rental; gross rent is an estimated qualifying-rent proxy.
@@ -168,7 +263,14 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: *a2
+        evidence: &a2
+          sources:
+            - p4-mw-in-book
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Final 2025 resident instructions carried forward for nonindexed deductions and credits; 2026
+            withholding confirms unchanged personal/dependent allowances.
         params:
           rate:
             status: available
@@ -279,8 +381,8 @@ incomeTax:
             evidence: *a6
           refundable: false
           eligibility: Qualifying contribution to Indiana529, with recapture for nonqualified withdrawals.
-      - id: in-elderly-deferred
-        program: deferred-credit-parameters
+      - id: in-elderly
+        program: in-unified-elderly-credit
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -296,8 +398,6 @@ incomeTax:
           basis: published
           estimated: false
         params:
-          not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
           minimum-age:
             status: available
             value: 65
@@ -421,8 +521,8 @@ incomeTax:
           eligibility: Qualified Indiana college donation. Allow the least of half the gift, the filing cap, and
             full IT-40 line 8 tax after the credits for taxes paid to other states, Twenty-first Century Scholars,
             the unified elderly credit and the enterprise zone credit.
-      - id: in-lake-county-deferred
-        program: deferred-credit-parameters
+      - id: in-lake-county
+        program: in-lake-residential-credit
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -438,8 +538,6 @@ incomeTax:
           basis: published
           estimated: false
         params:
-          not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
           income-ceiling:
             status: available
             value: 18600

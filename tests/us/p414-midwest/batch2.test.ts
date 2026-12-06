@@ -11,6 +11,7 @@ import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { indianaUnifiedElderlyCredit } from "../../../src/us/engine/state/credits/regions/mw/indiana.ts";
 import { pilotAmount, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import certified from "../p4-mw/ia-certified-rates.json" with { type: "json" };
 import references from "../p4-mw/reference-values.json" with { type: "json" };
@@ -214,7 +215,7 @@ test("IA low-income worksheets preserve the carried $9,000 and $13,500 boundarie
   }
 });
 
-test("IA married-separate exemption requires both inclusive income ceilings", () => {
+test("IA married-separate exemption requires both inclusive income ceilings (https://github.com/yuorme/tax-visualizer/issues/608)", () => {
   const params = program(column("US-IA").incomeTax.base, "ia-base").params;
   const individual = pilotAmount(pilotFields(params["low-income-threshold"])[filing.separate]);
   const combined = pilotAmount(params["separate-filers-combined-low-income-threshold"]);
@@ -238,24 +239,19 @@ test("IA married-separate exemption requires both inclusive income ceilings", ()
 });
 
 function iaRetirement(wages: number, age: number, pension: number, data = year) {
-  const params = program(column("US-IA", data).incomeTax.schedule, "ia-schedule").params;
-  const excluded =
-    age >= pilotAmount(params["retirement-exclusion-minimum-age"])
-      ? pension * pilotAmount(params["retirement-exclusion-share"])
-      : 0;
-  return Math.round(Math.max(0, wages + pension - 16100 - excluded) * 0.038) - 40;
+  const scenario = household("US-IA", { wages: [wages], adultAge: age });
+  scenario.filingUnit.adults[0].annualQualifyingPension = pension;
+  const ia = stateResult(scenario, { ...data, jurisdictions: [column("US-IA", data)] });
+  assert.equal(ia.income.federal.adjustedGrossIncome, wages + pension);
+  assert.equal(ia.income.federal.additionalLines.earnedIncome, wages);
+  return ia.tax("state-income");
 }
 
-test("IA retirement exclusion starts at age 55 and the wage contract cannot report pension income", () => {
+test("IA Schedule 1 line 7 excludes the recipient’s qualifying pension from age 55", () => {
   near(iaRetirement(50000, 54, 10000), 1628, "IA age 54 retirement worksheet");
   near(iaRetirement(50000, 55, 10000), 1248, "IA retirement worksheet");
   near(iaRetirement(50000, 56, 10000), 1248, "IA age 56 retirement worksheet");
-  const sameWages = household("US-IA", { wages: [50000], adultAge: 55 });
-  assert.equal(complete(sameWages).tax("state-income"), 1248, "IA applies ordinary wage rules at 55");
-  assert.throws(
-    () => parseScenario({ ...sameWages, household: { ...sameWages.household, annualRetirementIncome: 10000 } }),
-    /annualRetirementIncome/,
-  );
+  near(iaRetirement(50000, 55, 0), 1248, "IA ordinary wages at 55");
 });
 
 test("IA county and school inputs reconcile certified rates and the Orient–Macksburg successors", () => {
@@ -296,8 +292,8 @@ test("IA county and school inputs reconcile certified rates and the Orient–Mac
   assert.equal(input.levies.filter(levy => levy.component === "county").length, 6);
   assert.deepEqual(deriveLocalIncome(input).localIncome, column("US-IA").localIncome);
   for (const [wages, modelCity, modelCounty] of [
-    [75000, 72.3023016464678, 0.4298196052540972],
-    [9000, 8.676276197576136, 0.05157835263049166],
+    [75000, 72.361506515435, 0.43017156380630234],
+    [9000, 0, 0],
   ]) {
     const ia = iaSingle(wages);
     near(ia.tax("city-income"), modelCity, "IA school proxy");
@@ -393,6 +389,7 @@ test("IN all 92 county benchmark liabilities round on the annual CT-40 rates", (
   assert.equal(input.counties.length, ref.counties);
   assert.equal(input.levies.length, ref.counties);
   const byCounty = new Map(input.levies.map(levy => [levy.key, levy]));
+  const rates = pilotFields(program(column("US-IN").incomeTax.base, "in-base").params["county-rates"]);
   let weightedDollars = 0;
   for (const [index, [, code, printedRate]] of published.entries()) {
     assert.equal(Number(code), index + 1);
@@ -401,6 +398,7 @@ test("IN all 92 county benchmark liabilities round on the annual CT-40 rates", (
     const levy = byCounty.get(county.areas[0].levyKeys[0]);
     assert.ok(levy?.calculation.kind === "worksheet");
     assert.equal(levy.source, ref.countySource);
+    assert.equal(pilotAmount(rates[county.areas[0].id]), Number(printedRate), county.id);
     assert.equal(levy.component, "county");
     assert.deepEqual(levy.effective, { from: "2026-01-01", through: "2026-12-31" });
     const benchmarkTax = Math.round(Number(printedRate) * 74000);
@@ -416,7 +414,7 @@ test("IN all 92 county benchmark liabilities round on the annual CT-40 rates", (
   assert.deepEqual(deriveLocalIncome(input).localIncome, column("US-IN").localIncome);
 
   const indiana = inSingle(70000, 3000);
-  near(indiana.tax("county-income"), (70000 * average) / 75000, "IN statewide county proxy");
+  near(indiana.tax("county-income"), 1157.3312304173628, "IN statewide CT-40 estimate on $66,000");
   assert.equal(indiana.tax("city-income"), 0);
   for (const [rate, statutory] of [
     [0.011, 726],
@@ -429,10 +427,10 @@ test("IN all 92 county benchmark liabilities round on the annual CT-40 rates", (
     household("US-IN", {
       wages: [70000],
       entries: { monthlyQualifyingRent: 3000, qualifyingRentMonths: 1 },
-      overrides: { countyEffectivePercentOfGross: 1.1 },
+      overrides: { inCountyFips: "057" },
     }),
   );
-  near(hamilton.tax("county-income"), 770, "Entering Hamilton's 1.1% as a gross rate overstates CT-40 by $44");
+  near(hamilton.tax("county-income"), 726, "Hamilton CT-40 on $66,000");
 });
 
 test("IN deferred Schedule CC-40 credit uses the full available tax after other credits", () => {
@@ -454,9 +452,9 @@ test("IN deferred Schedule CC-40 credit uses the full available tax after other 
   }
 });
 
-test("IN deferred Lake County Worksheets A–D limit the credit to paid tax and half the phaseout headroom", () => {
-  const params = program(column("US-IN").incomeTax.credits, "in-lake-county-deferred").params;
-  assert.equal(params["not-yet-modelled"], true);
+test("IN Lake County Worksheets A–D limit the credit to paid tax and half the phaseout headroom", () => {
+  const params = program(column("US-IN").incomeTax.credits, "in-lake-county").params;
+  assert.equal(params["not-yet-modelled"], undefined);
   assert.equal(params.refundable, true);
   assert.equal(pilotAmount(params["phaseout-headroom-fraction"]), 0.5);
   for (const [separate, income, bill, expected] of [
@@ -488,21 +486,25 @@ test("IN deferred Lake County Worksheets A–D limit the credit to paid tax and 
       overrides: { annualPropertyBill: 300 },
     }),
   );
-  assert.equal(current.credit("in-lake-county-deferred"), 0, "county-specific credit remains deferred");
+  assert.equal(current.credit("in-lake-county"), 0, "no Lake County claim entered");
 });
 
 function indianaElderly(wages: number, ages: number[], data = year) {
-  const params = program(column("US-IN", data).incomeTax.credits, "in-elderly-deferred").params;
-  const eligible = ages.filter(age => age >= pilotAmount(params["minimum-age"])).length;
-  if (eligible === 0) return 0;
-  const index = amounts(params["income-through-exclusive"]).findIndex(limit => wages < limit);
-  return index < 0 ? 0 : amounts(params[eligible === 2 ? "joint-both-elderly" : "one-elderly"])[index];
+  const params = program(column("US-IN", data).incomeTax.credits, "in-elderly").params;
+  return indianaUnifiedElderlyCredit(
+    {
+      adults: ages.map((age, i) => ({ age, id: String(i), inElderlyClaim: { residentMonths: 12, prisonDays: 0 } })),
+      filingStatus: ages.length === 2 ? filing.joint : filing.single,
+    },
+    wages,
+    params,
+  );
 }
 
 test("IN unified elderly credit uses IT-40 income tiers and distinct SC-40 filing cutoffs", () => {
-  const params = program(column("US-IN").incomeTax.credits, "in-elderly-deferred").params;
+  const params = program(column("US-IN").incomeTax.credits, "in-elderly").params;
   const ref = references.IN.elderly;
-  assert.equal(params["not-yet-modelled"], true);
+  assert.equal(params["not-yet-modelled"], undefined);
   assert.equal(params.refundable, true);
   assert.equal(pilotAmount(params["minimum-age"]), ref.age);
   assert.equal(pilotAmount(params["minimum-residency-months"]), ref.residenceMonths);
@@ -537,7 +539,7 @@ test("IN unified elderly credit uses IT-40 income tiers and distinct SC-40 filin
     adultAge: 64,
     entries: { monthlyQualifyingRent: 0, qualifyingRentMonths: 1 },
   });
-  assert.equal(complete(age64).credit("in-elderly-deferred"), 0);
+  assert.equal(complete(age64).credit("in-elderly"), 0);
   assert.throws(() => household("US-IN", { wages: [999], adultAge: 65 }), /<=64/);
 });
 
@@ -674,20 +676,22 @@ function ndProperty(data = year) {
   return program(column("US-ND", data).housingCredits, "nd-income-return-housing-credit").params;
 }
 
-function ndRenterRefund(age: number, income: number, rent: number, data = year) {
-  const p = ndProperty(data);
-  if (
-    age < pilotAmount(p["homestead-and-renter-minimum-age"]) ||
-    income > pilotAmount(p["homestead-and-renter-income-through"])
-  )
-    return 0;
-  const excess = rent * pilotAmount(p["renter-rent-fraction"]) - income * pilotAmount(p["renter-income-fraction"]);
-  return excess <= 0
-    ? 0
-    : Math.max(
-        pilotAmount(p["renter-minimum-positive-refund"]),
-        Math.min(pilotAmount(p["renter-refund-maximum"]), excess),
-      );
+function ndRenterRefund(age: number, income: number, rent: number, data = year, disabled = false) {
+  return stateResult(
+    household("US-ND", {
+      wages: [35000],
+      overrides: {
+        ndPropertyRelief: {
+          tenure: "renter",
+          applicantAge: age,
+          permanentlyTotallyDisabled: disabled,
+          adjustedHouseholdIncome: income,
+          annualEligibleRent: rent,
+        },
+      },
+    }),
+    { ...data, jurisdictions: [column("US-ND", data)] },
+  ).credit("nd-income-return-housing-credit");
 }
 
 test("ND deferred college contribution credit has a $2,500 individual cap", () => {
@@ -725,15 +729,29 @@ test("ND property relief parameters reproduce the owner cap and the separate ren
     [70000, 10000, 4500],
     [70001, 10000, 0],
   ]) {
-    const tier = income <= pilotAmount(p["homestead-full-reduction-income-through"]) ? "full" : "partial";
-    const actual =
-      income > pilotAmount(p["homestead-and-renter-income-through"])
-        ? 0
-        : Math.min(
-            taxableValue * pilotAmount(p[`homestead-${tier}-reduction-fraction`]),
-            pilotAmount(p[`homestead-${tier}-reduction-maximum`]),
-          );
-    assert.equal(actual, reduction, "ND homestead assessment reduction");
+    const owner = stateResult(
+      household("US-ND", {
+        wages: [75000],
+        tenure: "owner",
+        overrides: {
+          annualPropertyBill: 3000,
+          propertyReliefAlreadyIncluded: false,
+          ndPropertyRelief: {
+            tenure: "owner",
+            primaryResidenceApproved: false,
+            homestead: {
+              applicantAge: 65,
+              permanentlyTotallyDisabled: false,
+              adjustedHouseholdIncome: income,
+              taxableAssessedValue: taxableValue,
+              millRate: 200,
+            },
+          },
+        },
+      }),
+      { ...year, jurisdictions: [column("US-ND")] },
+    );
+    assert.equal(owner.credit("nd-income-return-housing-credit"), reduction * 0.2, "ND homestead assessment reduction");
   }
   const example = ref.publishedExample;
   assert.equal(ndRenterRefund(65, example.income, example.annualRent), example.refund);
@@ -767,7 +785,20 @@ test("ND property relief parameters reproduce the owner cap and the separate ren
     );
     assert.equal(nd.tax("property"), bill, "ND pre-relief bill kept in ledger");
     assert.equal(nd.credit("nd-income-return-housing-credit"), 0);
-    assert.equal(bill - Math.min(bill, pilotAmount(p["primary-residence-maximum"])), afterCredit);
+    const claim = household("US-ND", {
+      wages: [75000],
+      tenure: "owner",
+      overrides: {
+        annualPropertyBill: bill,
+        propertyReliefAlreadyIncluded: false,
+        ndPropertyRelief: { tenure: "owner", primaryResidenceApproved: true },
+      },
+    });
+    assert.equal(
+      bill -
+        stateResult(claim, { ...year, jurisdictions: [column("US-ND")] }).credit("nd-income-return-housing-credit"),
+      afterCredit,
+    );
   }
   const relieved = stateResult(
     household("US-ND", {
@@ -871,8 +902,8 @@ mutation(
 );
 mutation(
   "US-IA",
-  schedule,
-  "ia-schedule",
+  base,
+  "ia-base",
   "retirement age",
   params => changeAmount(params["retirement-exclusion-minimum-age"], 56),
   data => near(iaRetirement(50000, 55, 10000, data), 1248, "retirement age"),
@@ -935,7 +966,7 @@ mutation(
 mutation(
   "US-IN",
   credits,
-  "in-elderly-deferred",
+  "in-elderly",
   "elderly ceiling",
   params => {
     assert.ok(Array.isArray(params["income-through-exclusive"]));
@@ -988,7 +1019,19 @@ mutation(
   params => changeAmount(params["primary-residence-maximum"], 1599),
   data =>
     assert.equal(
-      Math.max(0, 1601 - pilotAmount(ndProperty(data)["primary-residence-maximum"])),
+      1601 -
+        stateResult(
+          household("US-ND", {
+            wages: [75000],
+            tenure: "owner",
+            overrides: {
+              annualPropertyBill: 1601,
+              propertyReliefAlreadyIncluded: false,
+              ndPropertyRelief: { tenure: "owner", primaryResidenceApproved: true },
+            },
+          }),
+          { ...data, jurisdictions: [column("US-ND", data)] },
+        ).credit("nd-income-return-housing-credit"),
       1,
       "primary-residence cap",
     ),

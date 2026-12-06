@@ -13,7 +13,7 @@ export { calculateWageBases } from "./wages.ts";
 export const federalCoverage = {
   assumptions: [
     "Every household member has a timely TIN; eligibleSsn means an employment-valid SSN issued before the deadline, otherwise a timely ITIN.",
-    "Adults are not full-time students or another taxpayer's dependents and took no qualifying saver-credit distributions.",
+    "Adults are not full-time students or another taxpayer's dependents and have no saver-credit distributions beyond any entered qualifying pension.",
     "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
     "Adults are US citizens or qualified aliens and elect to receive eligible refunded credits.",
     "Dependent qualification flags attest to relationship, support, residency, citizenship, student, disability and other unrepresented facts; CTC-qualified children and ODC-eligible dependents meet ODC's non-identification conditions.",
@@ -55,9 +55,8 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     }
     validateWorkerIds(filingUnit, workers);
     const wages = totalIncomeWages(workers);
-    const baseAgi = candidate.taxablePropertyTaxRecovery
-      ? decimalSum(wages, candidate.taxablePropertyTaxRecovery)
-      : wages;
+    const wagesAndPensions = decimalSum(wages, ...filingUnit.adults.map(a => a.annualQualifyingPension ?? 0));
+    const baseAgi = decimalSum(wagesAndPensions, candidate.taxablePropertyTaxRecovery ?? 0);
     const proxy = deductions(scenario, candidate, baseAgi, data, filingUnit.filingStatus, workers);
     const agi = proxy.propertyTaxRecovery ? decimalSum(baseAgi, proxy.propertyTaxRecovery) : baseAgi;
     const deduction = proxy.propertyTaxRecovery
@@ -79,8 +78,8 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     );
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
     const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
-    // Form 6251 line 2b removes the taxable property-tax recovery included in regular AGI, leaving wages.
-    const amti = wages - deduction.amtDeduction;
+    // Form 6251 line 2b removes the taxable property-tax recovery included in regular AGI, leaving wages and pension income.
+    const amti = wagesAndPensions - deduction.amtDeduction;
     const amtExemption = Math.max(
       0,
       byStatus(amt, "exemption", filingUnit.filingStatus) -

@@ -1,0 +1,179 @@
+Title: 2025 Expanded Instructions
+URL: https://revenue.iowa.gov/media/4435/download?inline=
+Fetched: 2026-12-05
+SHA-256 of the original: e7cf068dbcafb5319afa6efbebde5120d8850811d4ff4d66654e1ba5687af343
+Publication date modified: 2026-03-30
+PDF pages: 41-42,67-68 of 99
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 41 of 99 ---
+
+If the tax credit is earned by a partnership, limited liability company, S corporation, estate, or trust, the tax
+credit shall be claimed by the individual based on the pro rata share of the income of the entity.
+For High Quality Jobs Program agreements under Iowa Code section 15.330 entered into on or after January 1,
+2023, taxpayers claiming the tax credit must also complete Part V, section A of the IA 148 Tax Credit Schedule
+before completing Part I of the IA 148.
+Wind Energy Production Tax Credit
+A Wind Energy Production Tax Credit is equal to one cent per kilowatt-hours of electricity sold or used for
+on-site consumption by a wind energy production facility approved by the Iowa Utilities Board. Approved
+facilities must have been placed in service on or after July 1, 2005, but before July 1, 2012, to qualify for the tax
+credit and the aggregate of approved facilities are limited to 50 megawatts of nameplate capacity.
+For applications filed on or after March 1, 2008, the facility must also consist of one or more wind turbines
+connected to a common gathering line which has a combined nameplate capacity of no less than two
+megawatts and no more than 30 megawatts.
+When the tax credit is awarded by the Iowa Department of Revenue, the taxpayer receives a tax credit
+certificate number that must be reported on the IA 148 Tax Credits Schedule when the tax credit is claimed
+using tax credit code 16. The Wind Energy Production Tax Credit is transferable.
+Any tax credit in excess of tax liability can be carried forward and applied against tax liability for the following
+seven years or until depleted, whichever is earlier. In cases where the applicant is a partnership, limited liability
+company, S corporation, estate, trust, or other reporting entity which elects to have income taxed directly to
+an individual and the applicant is also eligible to receive renewable electricity production tax credits authorized
+under section 45 of the Internal Revenue Code, the credit does not have to be based upon the individual's pro
+rata share of earnings from the entity.
+Iowa Code chapter 476B and Iowa Code section 422.11J
+Workforce Housing Investment Tax Credit
+The Workforce Housing Tax Incentives Program replaced the Housing Enterprise Zone Program effective July 1,
+2014, offering a tax credit on investment in housing related to acquisition, repair, or redevelopment of a
+housing project, or related to new construction of housing in a distressed workforce housing community. The
+project must be approved by the Iowa Economic Development Authority prior to investment. The Workforce
+Housing Investment Tax Credit award is limited to 10% of $150,000 for each home or individual unit that is part
+of the housing project, or 20% of such amount if the housing project is located in a small city or certain
+declared disaster areas. The program contains other requirements related to qualifying housing projects and
+maximum tax incentives. When the tax credit is awarded, the taxpayer receives a tax credit certificate number
+that must be reported on the IA 148 Tax Credits Schedule when the tax credit is claimed using tax credit code
+27. Any tax credit in excess of tax liability can be carried forward and applied against tax liability for the
+following five years or until depleted, whichever is earlier. If the tax credit is issued to a partnership, limited
+liability company, S corporation, estate, or trust, the tax credit shall be claimed by the individual based on the
+pro rata share of the income of the entity. The Workforce Housing Investment Tax Credit is transferable to any
+person or entity.
+NOTE: For Iowa income tax purposes, the increase in the basis of the housing property that would otherwise
+result from the qualified investment will be reduced by the amount of the tax credit received.
+Iowa Code sections 15.351 through 15.356 and 422.11C
+41
+
+--- PDF page 42 of 99 ---
+
+Balance
+Line: 18
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+Subtract line 17 from line 16.
+School District Surtax / Emergency Medical Services Tax
+Line: 19
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contribution
+School District Surtax
+School District Surtax / EMS table (41-027)
+The applicable school district is the one in which you resided on the last day of the tax year (12/31/2025 for
+calendar-year filers), not necessarily the district where your children attend school. Taxpayers without children,
+or without children in public school, are still subject to this tax.
+Your school district may not be the same as the name of your town. If you do not know your school district
+name, you can find it on your voter registration card, or by going to tax-mapper.iowa.gov and using the “school
+surtax” option.
+Multiply the amount on line 18 by the surtax rate and enter the result.
+Residents of school districts that do not have a surtax should enter zero on line 19.
+Emergency Medical Services (EMS) Surtax
+Counties may impose a countywide Emergency Medical Services (EMS) income surtax. At this time,
+Appanoose, Cass, Pocahontas, Sac, Shelby, and Winnebago are the only counties that have an EMS surtax. The
+EMS surtax is included in the school district surtax table.
+Total State and Local Tax Before Contributions
+Line: 20
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contribution
+Add lines 18 and 19.
+Contributions
+Line: 21
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+Enter your voluntary contributions to any of the following checkoffs on line 21. Please note that you may
+contribute to any of the checkoffs regardless of whether you are entitled to a refund or owe additional taxes,
+but your contribution will reduce your refund or add to the amount you owe. Your contribution will qualify as a
+charitable contribution on your 2026 return if the 2025 return is filed during the 2026 calendar year. If you file
+an amended return, you cannot change your original contribution.
+42
+
+--- PDF page 67 of 99 ---
+
+Married Separate Filers:
+Divide interest income based on ownership of the account or certificate.
+● Jointly held: Divide equally between spouses.
+● Held in the name of only one spouse: Allocate interest wholly to that spouse.
+Line 2: Dividends
+Column A: Include all dividends from mutual funds, investment trusts, or regulated investment companies
+investing in state and municipal bonds.
+Column B: Include that portion of any net dividends from a mutual fund, investment trust, or regulated
+investment company that is attributable to direct federal securities. You cannot take this deduction unless you
+are provided a statement from the fund giving the percentage of net dividends attributable to direct federal
+securities. If a return is filed on paper, a copy of the statement must be included with the return to take this
+deduction. Interest income from repurchase agreements involving federal securities cannot be deducted.
+Married Separate Filers:
+Divide dividends based on registered ownership of stock. Jointly held: Divide equally. Held in the name of only
+one spouse: Allocate dividends wholly to that spouse.
+Line 3: Partnership, S Corporation, or Fiduciary Modifications
+Report the amount of Iowa modifications from IA 1065 Schedule K-1, Part II, line 19(a), IA 1120S Schedule K-1,
+Part II, line 16(a), and IA 1041 Schedule K-1, Part II, line 9.
+Line 4: Military Retirement Income
+Enter in column B the amount of military retirement benefits received to the extent included in federal taxable
+income.
+Line 5: Social Security Benefits
+Enter in column B the amount of social security benefits included in federal taxable income from federal form
+1040, line 6b. Iowa does not tax Social Security benefits.
+Line 6: Active Duty Military Pay
+Enter in column B the amount of active duty military pay. Members of the armed forces, armed forces military
+reserve, or the national guard in an active duty status can exclude pay received from the federal government
+for military service performed, to the extent it was included in IA 1040, line 2, federal taxable income,
+regardless if the taxpayer was an Iowa resident or not.
+For more information, see Iowa Tax Responsibilities of Servicemembers and Their Spouses.
+Line 7: IRA/Pension/Railroad Retirement Income
+If you or your spouse receive federal taxable income from a governmental or other pension or retirement plan
+you may be eligible to exclude that amount from your Iowa income.
+To take this exclusion, the income recipient must meet one of the following conditions:
+1. 55 years of age or older on December 31, 2025, or
+2. Disabled, or
+3. A surviving spouse or a survivor having an insurable interest in an individual who would have qualified
+for the exclusion in 2025 on the basis of age or disability.
+67
+
+--- PDF page 68 of 99 ---
+
+4. A surviving spouse who receives amounts from a deceased spouse’s pension, regardless if the deceased
+spouse was 55 years of age or older or disabled, if the pension was from employment in a protection
+occupation, or as a sheriff, deputy sheriff, firefighter, or police officer.
+Examples of distributions from the following plans that qualify for the exclusion include:
+● Distributions from individual retirement plans (IRA) authorized under section 408 of the Internal
+Revenue Code (IRC)
+● Distributions from a simplified employee pension (SEP) plan;
+● Distributions from a savings incentive match plan for employees (SIMPLE) retirement plan;
+● Distributions from a Keogh plan;
+● Distributions from qualified pension plans as described in Treasury Regulation section 1.401-1(b)(1)(i),
+including IPERS;
+● Roth conversion income;
+● Distributions from qualified deferred compensation plans governed by the Employee Retirement
+Income Securities Act (ERISA) including a 401(k), 403(b), and 457(b) plan;
+● Annuity distributions pursuant to IRC section 402(a).
+● Distributions from an Employee Stock Ownership Plan (ESOP) as defined in section 4975(e)(7) of the IRC
+Include in this deduction the total amount of railroad retirement income that is included in federal taxable
+income regardless of age or disability status.
+For tax years beginning on or after January 1, 2024, a surviving spouse may exclude amounts received from a
+deceased spouse’s pension, regardless if the deceased spouse was 55 years of age or older or disabled, if the
+pension was from employment in a protection occupation, or as a sheriff, deputy sheriff, firefighter, or police
+officer. Pension income must come from a retirement plan provided for under one of the following Iowa Code
+sections:
+● 97A - Public Safety Peace Officers Retirement, Accident, and Disability System
+● 97B.49B - Protection Occupation - Iowa Employees Retirement System
+● 97B.49C - Sheriff and Deputy Sheriffs Iowa Employees Retirement System
+● 410 - Firefighter and Police Officers - Retirement and Disability
+● 411 - Retirement System for Police and Firefighters
+NOTE: Distributions from the following plans are not eligible for the retirement income exclusion:
+(1) Nonqualified deferred compensation plans
+(2) Nonqualified annuities - Most nonqualified annuity distributions will report a code of “D” in box 7 on
+federal form 1099-R
+For more information, see Iowa Administrative Code rule 701—302.47 and our Retirement Income Tax Guidance.
+Line 8: Railroad Unemployment Income
+Enter in column B the amount of any railroad unemployment income from the Railroad Retirement Board.
+Line 9: Bonus Depreciation/Section 179 Expenses
+Enter the expense and depreciation adjustment from the IA 4562A and the IA 4562B. Include the IA 4562A and
+the IA 4562B with your return. Column A should be used to report additions to federal taxable income and Column
+B should be used to report subtractions from federal taxable income. Report all amounts as a positive number.
+68

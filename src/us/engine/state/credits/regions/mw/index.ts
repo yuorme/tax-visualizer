@@ -2,14 +2,18 @@ import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { familyCredits } from "./family.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
+import { indianaCredits } from "./indiana.ts";
 import { minnesotaHomesteadRefund } from "./minnesota-homestead.ts";
+import { northDakotaRelief } from "./north-dakota.ts";
 import { wisconsinCredits } from "./wisconsin.ts";
 import { worksheetCredits } from "./worksheets.ts";
 
 export const credits: CreditRegistry = {
   ...incomeCredits,
+  ...indianaCredits,
   ...familyCredits,
   ...housingCredits,
+  "nd-homestead-and-renter-relief": northDakotaRelief,
   "mn-homestead-refund-v1": minnesotaHomesteadRefund,
   ...worksheetCredits,
   ...wisconsinCredits,

@@ -7,6 +7,7 @@ import path from "node:path";
 import test from "node:test";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { validateYear } from "../../../src/us/data/load.ts";
+import oklahoma from "../p591/golden.json" with { type: "json" };
 import golden from "./golden-batch1.json" with { type: "json" };
 import imports from "./imports.json" with { type: "json" };
 import { child, complete, household, incomplete, moved, near, registerHouseholdTests, year } from "./production.ts";
@@ -185,6 +186,60 @@ for (const expected of probes.okStudent) {
     const schedule = expected.status === "single" ? "ok-schedule-single" : "ok-schedule-joint";
     assert.equal(ok.line(schedule), expected.schedule);
     assert.equal(ok.credit("ok-eitc"), expected.eitc);
+    assert.equal(ok.credit("ok-sales-relief"), expected.relief);
+    assert.equal(ok.tax("state-income"), expected.state);
+    near(ok.bar.tax.netYearlyTax, expected.yearly, "yearly tax");
+  });
+}
+
+// These relief totals use current-year EITC as receipts (https://github.com/yuorme/tax-visualizer/issues/654).
+for (const expected of oklahoma.childlessAge) {
+  test(`OK childless EITC at age ${expected.age}, January 1 birthday ${expected.januaryFirstBirthday}`, () => {
+    const scenario = household("US-OK", { wages: [19360] });
+    Object.assign(scenario.filingUnit.adults[0], {
+      age: expected.age,
+      januaryFirstBirthday: expected.januaryFirstBirthday,
+      annualHealthPremium: 11360,
+    });
+    const ok = complete(scenario);
+    assert.equal(ok.income.federal.adjustedGrossIncome, 8000);
+    assert.equal(ok.credit("ok-eitc"), expected.stateEitc);
+    assert.equal(ok.credit("ok-sales-relief"), expected.relief);
+    near(ok.bar.tax.netYearlyTax, expected.yearly, "yearly tax");
+  });
+}
+
+test("OK Form 511-EIC uses the married joint column for two children at $25,000", () => {
+  const { wages, agi, stateEitc } = oklahoma.jointTwoChildren;
+  const ok = complete(
+    household("US-OK", { status: "married-filing-jointly", wages, dependents: [child(8), child(10)] }),
+  );
+  assert.equal(ok.income.federal.adjustedGrossIncome, agi);
+  assert.equal(ok.credit("ok-eitc"), stateEitc);
+});
+
+for (const { wages, stateEitc } of oklahoma.rounding) {
+  test(`OK Form 511-EIC rounds worksheet income and the 5% credit at $${wages} of wages`, () => {
+    const ok = complete(
+      household("US-OK", { status: "head-of-household", wages: [wages], dependents: [child(8), child(10)] }),
+    );
+    assert.equal(ok.credit("ok-eitc"), stateEitc);
+  });
+}
+
+for (const expected of oklahoma.salesRelief) {
+  // Prior-year earnings and actual EITC receipts are tracked in https://github.com/yuorme/tax-visualizer/issues/654.
+  test(`OK Form 538-S receipts with two children and $${expected.gross} in wages`, () => {
+    const scenario = household("US-OK", {
+      status: "head-of-household",
+      wages: [expected.gross],
+      dependents: [child(8), child(10)],
+    });
+    scenario.filingUnit.adults[0].annualHealthPremium = expected.premium;
+    const ok = complete(scenario);
+    assert.equal(ok.income.federal.adjustedGrossIncome, 47399);
+    assert.equal(ok.income.federal.earnedIncomeCredit, 2370);
+    assert.equal(ok.credit("ok-eitc"), 1);
     assert.equal(ok.credit("ok-sales-relief"), expected.relief);
     assert.equal(ok.tax("state-income"), expected.state);
     near(ok.bar.tax.netYearlyTax, expected.yearly, "yearly tax");

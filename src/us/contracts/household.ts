@@ -6,7 +6,12 @@ const workerSchema = z.strictObject({
   age: nonnegativeSchema.int().max(64),
   // Calendar age on December 31. Omitted on existing saves and ordinary UI entries.
   januaryFirstBirthday: z.boolean().optional(),
+  inElderlyClaim: z
+    .strictObject({ residentMonths: nonnegativeSchema.int().max(12), prisonDays: nonnegativeSchema.int().max(366) })
+    .optional(),
   eligibleSsn: z.boolean(),
+  // Federally taxable periodic qualified-plan pension, with no early-distribution penalty.
+  annualQualifyingPension: nonnegativeSchema.optional(),
   grossAnnualWages: nonnegativeSchema,
   // Omitted means default. Explicit zero is an entry, even when the default is zero too.
   annualHealthPremium: nonnegativeSchema.optional(),
@@ -65,6 +70,8 @@ export const filingUnitSchema = z
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
           monthsInHome: nonnegativeSchema.int().max(12),
+          // IN-DEP boxes E/F. A prior allowable exemption counts even when nobody claimed it.
+          inLegalGuardianship: z.enum(["first-eligible-year", "previously-eligible"]).optional(),
           relationship: z.enum(["child", "stepchild", "foster-child", "sibling", "descendant", "other"]),
           fullTimeStudent: z.boolean(),
           permanentlyDisabled: z.boolean(),
@@ -130,6 +137,20 @@ export const householdEntriesSchema = z.strictObject({
   annualUnreimbursedMedical: nonnegativeSchema.optional(),
 });
 
+// Facts on the separate ND property application, including the applicant's age in the claim year.
+const ndClaim = z.strictObject({
+  applicantAge: nonnegativeSchema.int(),
+  permanentlyTotallyDisabled: z.boolean(),
+  adjustedHouseholdIncome: nonnegativeSchema,
+});
+const ndRelief = z.discriminatedUnion("tenure", [
+  z.strictObject({
+    tenure: z.literal("owner"),
+    primaryResidenceApproved: z.boolean(),
+    homestead: ndClaim.extend({ taxableAssessedValue: nonnegativeSchema, millRate: nonnegativeSchema }).optional(),
+  }),
+  ndClaim.extend({ tenure: z.literal("renter"), annualEligibleRent: nonnegativeSchema }),
+]);
 // M1PR-SR line 7 is net of the previous special refund. Line 2 uses Worksheet 3's whole percent.
 const mnSpecialRefund = z.strictObject({
   adjustedPriorPropertyTax: nonnegativeSchema.int(),
@@ -183,6 +204,7 @@ export const homeOverridesSchema = z
       .optional(),
     // One entry per eligible vehicle, combining qualifying payments on that vehicle for the year.
     ctVehiclePropertyTaxPaid: z.array(nonnegativeSchema).optional(),
+    ndPropertyRelief: ndRelief.optional(),
     vtHomestead: z
       .strictObject({
         // Claimant's housesite on the grand list. Both local bill rates are per $100 of listed value.
@@ -232,6 +254,13 @@ export const homeOverridesSchema = z
         stateEducationTaxPerThousand: nonnegativeSchema,
       })
       .optional(),
+    // Three-digit Census FIPS for the January 1 county of residence (both spouses on a joint return).
+    inCountyFips: z
+      .string()
+      .regex(/^\d{3}$/)
+      .optional(),
+    // Elect Schedule 5 line 7 for the actual bill paid on a qualifying Lake County principal residence.
+    inLakeResidentialCreditClaimed: z.boolean().optional(),
     marylandLocality: z
       .enum([
         "allegany",
@@ -268,6 +297,10 @@ export const homeOverridesSchema = z
   .superRefine((o, ctx) => {
     if (o.pa1000 && o.home !== "US-PA")
       ctx.addIssue({ code: "custom", path: ["pa1000"], message: "PA-1000 requires a Pennsylvania home" });
+    if ((o.inCountyFips || o.inLakeResidentialCreditClaimed !== undefined) && o.home !== "US-IN")
+      ctx.addIssue({ code: "custom", message: "Indiana county inputs require an Indiana home" });
+    if (o.inCountyFips && o.countyEffectivePercentOfGross !== undefined)
+      ctx.addIssue({ code: "custom", message: "Choose an Indiana county or enter an effective county rate" });
     if (o.home !== "US-VT" && (o.vtHomestead !== undefined || o.vtAnnualUnitNetRent !== undefined))
       ctx.addIssue({ code: "custom", message: "Vermont housing credit inputs require a Vermont home" });
     if (o.dcScheduleH && o.home !== "US-DC")
@@ -290,6 +323,14 @@ export const homeOverridesSchema = z
       ctx.addIssue({ code: "custom", message: "Michigan credit inputs require a Michigan home" });
     if (o.ctVehiclePropertyTaxPaid !== undefined && o.home !== "US-CT")
       ctx.addIssue({ code: "custom", path: ["ctVehiclePropertyTaxPaid"], message: "Requires a Connecticut home" });
+    if (o.ndPropertyRelief && o.home !== "US-ND")
+      ctx.addIssue({ code: "custom", path: ["ndPropertyRelief"], message: "Requires a North Dakota home" });
+    if (o.ndPropertyRelief?.tenure === "owner" && o.annualPropertyBill === undefined)
+      ctx.addIssue({
+        code: "custom",
+        path: ["annualPropertyBill"],
+        message: "ND owner relief requires an actual bill",
+      });
     if (
       o.home !== "US-MN" &&
       (o.mnHomesteadRefundReceived ||
@@ -343,6 +384,8 @@ export const scenarioSchema = z
     homeOverrides: homeOverridesSchema.optional(),
   })
   .superRefine((s, ctx) => {
+    if (s.homeOverrides?.inLakeResidentialCreditClaimed && s.tenure !== "owner")
+      ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
     const housing = s.homeOverrides?.dcScheduleH;
     if (housing) {
       const rentalFacts =
@@ -379,6 +422,8 @@ export const scenarioSchema = z
         message: "overrides must match the saved home and year",
       });
     }
+    if (s.homeOverrides?.ndPropertyRelief && s.homeOverrides.ndPropertyRelief.tenure !== s.tenure)
+      ctx.addIssue({ code: "custom", path: ["homeOverrides", "ndPropertyRelief"], message: "Claim must match tenure" });
     if (s.tenure === "renter" && s.homeOverrides?.annualPropertyBill !== undefined) {
       ctx.addIssue({
         code: "custom",
