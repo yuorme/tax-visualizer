@@ -1,6 +1,7 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import { amount, CoverageError, earnedIncome, federalLines, number, resolvedEvidence, rows } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditInput, CreditResult } from "../../types.ts";
@@ -26,8 +27,13 @@ export function bandRate(p: Fields, key: string, income: number, fallback = 0): 
   const row = rows(p[key], key).find(r => income <= number(r, "through", "USD/year"));
   return row ? number(row, "rate", "fraction") : fallback;
 }
-export function grossWages(input: Pick<CreditInput, "workers">): number {
-  return Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
+/** PIT-RC lines 4, 5 and 11 include gross wages, pensions and nonmedical plan distributions. */
+export function pitRcIncome(input: Pick<CreditInput, "workers" | "filingUnit">): number {
+  const unit = input.filingUnit;
+  const wages = Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
+  const pensions = Math.round(decimalSum(...unit.adults.map(a => a.annualQualifyingPension ?? 0)));
+  const benefits = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+  return wages + pensions + benefits;
 }
 /** Sum accepted payroll amounts in cents before rounding any household income line to dollars. */
 export function wageCents(w: CreditInput["workers"][number]): number {

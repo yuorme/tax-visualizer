@@ -1,0 +1,69 @@
+Title: 2025 Nebraska individual income tax booklet, whole-dollar entries
+URL: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: c3aff5d0f5b99141ae3f69ad9c701bd18e172ef0d17ea641537712638dd57419
+Publication date modified: 2026-04-23
+PDF pages: 6 of 51
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 51 ---
+
+revenue.nebraska.gov6
+Important Information For All Nebraska Filers
+Notification of Scam Text Messages
+The Nebraska Department of Revenue (DOR) has been notified of scam text messages being sent
+asking individuals to click a link to receive their refund. While the cited Nebraska Revised Statute
+adds validity to the message, the embedded link will direct the taxpayer to a bogus site to enter their
+personal and/or banking information.
+This scam has been reported in other parts of the country.
+The DOR will never send a text to ask for personal tax return information.
+If you receive a text message of this kind, DO NOT REPLY and please delete it.
+If you have questions on the status of your State of Nebraska tax refund, please go to: https://revenue.
+nebraska.gov/individuals/refund-information
+As scammers develop more sophisticated schemes, staying informed is your best defense. The Nebraska
+Attorney General’s Office offers free resources to help consumers recognize and avoid scams.
+Visit ProtectTheGoodLife.Nebraska.gov.
+Identity theft is a persistent, evolving threat. The Nebraska Department of Revenue (DOR) utilizes
+fraud detection and verification processes to reduce refund fraud designed to protect all taxpayers filing
+Nebraska returns. These steps may increase the amount of time needed to process income tax returns
+and issue tax refunds. DOR is committed to processing the tax returns efficiently while safeguarding
+taxpayer information. Please allow a minimum of 30 days to receive your refund if you e-file an error-
+free return. For paper returns, please allow a minimum of three months to receive your refund if you
+file an error-free return. Your refund will generally be issued by July 15, if your return is filed by the
+April 15th due date. See our website for additional identity theft information.
+Complete Your Federal Return. Your federal return must be completed before starting your Nebraska
+return. This information is needed to complete your Nebraska return.
+Federal Return. A copy of the federal return and supporting schedules, as filed with the IRS, must
+be attached to the Nebraska return.
+Digital assets. Do not leave the question blank on the Nebraska return regarding transactions involving
+digital assets. If, in 2025, you engaged in any transaction involving digital assets, check the “Yes”
+box next to the question on digital assets on page 1 of Form 1040N directly below the social security
+number fields. Nebraska generally follows federal definitions. For additional information see the
+instructions for Federal Form 1040.
+Complete Only the Lines on Nebraska Individual Income Tax Return, Form 1040N, That Apply
+to You. Leave the line blank if a line does not apply to your filing, except line 5 cannot be left blank.
+Enter All Amounts as Whole Dollars. Do not include cents on the return or schedules. Do not change
+the pre-printed zeros in the cents column of the Form 1040N. Round any amount from 50 cents to 99
+cents to the next higher dollar. Round any amount less than 50 cents to the next lower dollar.
+Federal Forms W-2, W-2G, 1099-R, 1099-MISC, and 1099-NEC. A form should be received
+from your employer or payor by February 15 or by March 1 if furnished by a broker. If you have
+not received the form by the required date, you should immediately contact your employer or
+payor. Please verify that all information on these forms is correct, including the Social Security
+number. If the information on these forms is incorrect, obtain a corrected form from your employer
+or payor. A corrected form should be clearly marked “Corrected by Employer/Payor.” If a wage and
+tax statement is lost or destroyed, request a substitute copy clearly marked “Reissued by Employer.”
+Balance Due. Any balance due must be paid in full with your return. All taxpayers are encouraged to
+make their tax payments electronically. There are many electronic payment methods available. Several
+software products offer the option of an electronic funds withdrawal (EFW) allowing you to schedule
+your payment when you file your return. Other options include DOR’s e-pay system and paying by
+credit card. Electronic payment is fast, secure, and easy. See DOR’s website for additional information
+about all available electronic payment options.
+Use Tax. Use tax is due on all taxable purchases when Nebraska and any applicable local sales tax
+is not paid to the retailer. This often occurs when making purchases over the Internet or from out-of-
+state retailers. Check your receipts for online purchases to see if tax was collected by the retailers. See
+the instructions for line 52, Form 1040N if the appropriate Nebraska and local sales taxes were not
+collected by a retailer on any of the purchases.
+Due Date. Your income tax return is due on the 15th day of the 4th month after the close of the tax
+year (April 15th for calendar-year filers). If the due date falls on a Saturday, Sunday, or legal holiday,
+you must file your return by the first business day after the 15th day of the fourth month.

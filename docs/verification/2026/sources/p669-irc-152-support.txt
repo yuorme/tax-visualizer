@@ -1,0 +1,430 @@
+Title: 26 USC §152(c)–(e), support and dependency
+URL: https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleA-chap1-subchapB-partV-sec152.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 93f18461bdd8220916bc3179949463269c7eff5aa9ff92651d53da29a0b77f8d
+Publication date modified: 2026-02-24
+PDF pages: 1-3 of 6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 6 ---
+
+Page 718TITLE 26—INTERNAL REVENUE CODE§ 152
+tion 151(a) of Pub. L. 99–514, set out as a note under sec-
+tion 1 of this title.
+Amendment by section 1847(b)(3) of Pub. L. 99–514 ef-
+fective, except as otherwise provided, as if included in
+the provisions of the Tax Reform Act of 1984, Pub. L.
+98–369, div. A, to which such amendment relates, see
+section 1881 of Pub. L. 99–514, set out as a note under
+section 48 of this title.
+EFFECTIVE DATE OF 1984 AMENDMENT
+Pub. L. 98–369, div. A, title IV, § 426(b), July 18, 1984,
+98 Stat. 805, provided that: ‘‘The amendment made by
+subsection (a) [amending this section] shall apply to
+taxable years beginning after December 31, 1984.’’
+EFFECTIVE DATE OF 1981 AMENDMENT
+Amendment by Pub. L. 97–34 applicable to taxable
+years beginning after Dec. 31, 1984, see section 104(e) of
+Pub. L. 97–34, set out as a note under section 1 of this
+title.
+EFFECTIVE DATE OF 1978 AMENDMENT
+Pub. L. 95–600, title I, § 102(d)(1), Nov. 6, 1978, 92 Stat.
+2771, provided that: ‘‘The amendments made by sub-
+sections (a) and (b) [amending this section and sections
+6012 and 6013 of this title] shall apply to taxable years
+beginning after December 31, 1978.’’
+EFFECTIVE DATE OF 1976 AMENDMENT
+Amendment by Pub. L. 94–455 applicable with respect
+to taxable years beginning after Dec. 31, 1976, see sec-
+tion 1901(d) of Pub. L. 94–455, set out as a note under
+section 2 of this title.
+EFFECTIVE DATE OF 1971 AMENDMENT
+Pub. L. 92–178, title II, § 201(a), (b), Dec. 10, 1971, 85
+Stat. 510, provided in part that the increase in exemp-
+tion from $650 to $675 was effective with respect to tax-
+able years beginning after Dec. 31, 1970, and before Jan.
+1, 1972, and from $675 to $750 was effective with respect
+to taxable years beginning after Dec. 31, 1971.
+EFFECTIVE DATE OF 1969 AMENDMENT
+Pub. L. 91–172, title VIII, § 801(a)(1), Dec. 30, 1969, 83
+Stat. 675, provided in part that the increase in exemp-
+tion from $600 to $625 is effective with respect to tax-
+able years beginning after Dec. 31, 1969, and before Jan.
+1, 1971.
+Pub. L. 91–172, title VIII, § 801(b)(1), Dec. 30, 1969, 83
+Stat. 676, provided in part that the increase in the ex-
+emption from $625 to $650 is effective with respect to
+taxable years beginning after Dec. 31, 1970, and before
+Jan. 1, 1972.
+Pub. L. 91–172, title IX, § 941(c), Dec. 30, 1969, 83 Stat.
+726, provided that: ‘‘The amendments made by sub-
+sections (a) [amending section 6012 of this title] and (b)
+[amending this section] shall apply to taxable years be-
+ginning after December 31, 1969.’’
+REPEALS
+Pub. L. 91–172, title VIII, § 801(c)(1), (d)(1), Dec. 30,
+1969, 83 Stat. 676, provided for an increase in the per-
+sonal exemption to $700, effective with respect to tax-
+able years beginning after Dec. 31, 1971, and before Jan.
+1, 1973, and to $750, effective with respect to taxable
+years beginning after Dec. 31, 1972, prior to repeal by
+section 201(c) of Pub. L. 92–178.
+PLAN AMENDMENTS NOT REQUIRED UNTIL
+JANUARY 1, 1989
+For provisions directing that if any amendments
+made by subtitle A or subtitle C of title XI [§§ 1101–1147
+and 1171–1177] or title XVIII [§§ 1800–1899A] of Pub. L.
+99–514 require an amendment to any plan, such plan
+amendment shall not be required to be made before the
+first plan year beginning on or after Jan. 1, 1989, see
+section 1140 of Pub. L. 99–514, as amended, set out as a
+note under section 401 of this title.
+§ 152. Dependent defined
+(a) In general
+For purposes of this subtitle, the term ‘‘de-
+pendent’’ means—
+(1) a qualifying child, or
+(2) a qualifying relative.
+(b) Exceptions
+For purposes of this section—
+(1) Dependents ineligible
+If an individual is a dependent of a taxpayer
+for any taxable year of such taxpayer begin-
+ning in a calendar year, such individual shall
+be treated as having no dependents for any
+taxable year of such individual beginning in
+such calendar year.
+(2) Married dependents
+An individual shall not be treated as a de-
+pendent of a taxpayer under subsection (a) if
+such individual has made a joint return with
+the individual’s spouse under section 6013 for
+the taxable year beginning in the calendar
+year in which the taxable year of the taxpayer
+begins.
+(3) Citizens or nationals of other countries
+(A) In general
+The term ‘‘dependent’’ does not include an
+individual who is not a citizen or national of
+the United States unless such individual is a
+resident of the United States or a country
+contiguous to the United States.
+(B) Exception for adopted child
+Subparagraph (A) shall not exclude any
+child of a taxpayer (within the meaning of
+subsection (f)(1)(B)) from the definition of
+‘‘dependent’’ if—
+(i) for the taxable year of the taxpayer,
+the child has the same principal place of
+abode as the taxpayer and is a member of
+the taxpayer’s household, and
+(ii) the taxpayer is a citizen or national
+of the United States.
+(c) Qualifying child
+For purposes of this section—
+(1) In general
+The term ‘‘qualifying child’’ means, with re-
+spect to any taxpayer for any taxable year, an
+individual—
+(A) who bears a relationship to the tax-
+payer described in paragraph (2),
+(B) who has the same principal place of
+abode as the taxpayer for more than one-half
+of such taxable year,
+(C) who meets the age requirements of
+paragraph (3),
+(D) who has not provided over one-half of
+such individual’s own support for the cal-
+endar year in which the taxable year of the
+taxpayer begins, and
+(E) who has not filed a joint return (other
+than only for a claim of refund) with the in-
+dividual’s spouse under section 6013 for the
+taxable year beginning in the calendar year
+in which the taxable year of the taxpayer be-
+gins.
+(2) Relationship
+For purposes of paragraph (1)(A), an indi-
+vidual bears a relationship to the taxpayer de-
+
+--- PDF page 2 of 6 ---
+
+Page 719 TITLE 26—INTERNAL REVENUE CODE § 152
+scribed in this paragraph if such individual
+is—
+(A) a child of the taxpayer or a descendant
+of such a child, or
+(B) a brother, sister, stepbrother, or step-
+sister of the taxpayer or a descendant of any
+such relative.
+(3) Age requirements
+(A) In general
+For purposes of paragraph (1)(C), an indi-
+vidual meets the requirements of this para-
+graph if such individual is younger than the
+taxpayer claiming such individual as a
+qualifying child and—
+(i) has not attained the age of 19 as of
+the close of the calendar year in which the
+taxable year of the taxpayer begins, or
+(ii) is a student who has not attained the
+age of 24 as of the close of such calendar
+year.
+(B) Special rule for disabled
+In the case of an individual who is perma-
+nently and totally disabled (as defined in
+section 22(e)(3)) at any time during such cal-
+endar year, the requirements of subpara-
+graph (A) shall be treated as met with re-
+spect to such individual.
+(4) Special rule relating to 2 or more who can
+claim the same qualifying child
+(A) In general
+Except as provided in subparagraphs (B)
+and (C), if (but for this paragraph) an indi-
+vidual may be claimed as a qualifying child
+by 2 or more taxpayers for a taxable year be-
+ginning in the same calendar year, such in-
+dividual shall be treated as the qualifying
+child of the taxpayer who is—
+(i) a parent of the individual, or
+(ii) if clause (i) does not apply, the tax-
+payer with the highest adjusted gross in-
+come for such taxable year.
+(B) More than 1 parent claiming qualifying
+child
+If the parents claiming any qualifying
+child do not file a joint return together, such
+child shall be treated as the qualifying child
+of—
+(i) the parent with whom the child re-
+sided for the longest period of time during
+the taxable year, or
+(ii) if the child resides with both parents
+for the same amount of time during such
+taxable year, the parent with the highest
+adjusted gross income.
+(C) No parent claiming qualifying child
+If the parents of an individual may claim
+such individual as a qualifying child but no
+parent so claims the individual, such indi-
+vidual may be claimed as the qualifying
+child of another taxpayer but only if the ad-
+justed gross income of such taxpayer is high-
+er than the highest adjusted gross income of
+any parent of the individual.
+(d) Qualifying relative
+For purposes of this section—
+(1) In general
+The term ‘‘qualifying relative’’ means, with
+respect to any taxpayer for any taxable year,
+an individual—
+(A) who bears a relationship to the tax-
+payer described in paragraph (2),
+(B) whose gross income for the calendar
+year in which such taxable year begins is
+less than the exemption amount (as defined
+in section 151(d)),
+(C) with respect to whom the taxpayer pro-
+vides over one-half of the individual’s sup-
+port for the calendar year in which such tax-
+able year begins, and
+(D) who is not a qualifying child of such
+taxpayer or of any other taxpayer for any
+taxable year beginning in the calendar year
+in which such taxable year begins.
+(2) Relationship
+For purposes of paragraph (1)(A), an indi-
+vidual bears a relationship to the taxpayer de-
+scribed in this paragraph if the individual is
+any of the following with respect to the tax-
+payer:
+(A) A child or a descendant of a child.
+(B) A brother, sister, stepbrother, or step-
+sister.
+(C) The father or mother, or an ancestor of
+either.
+(D) A stepfather or stepmother.
+(E) A son or daughter of a brother or sister
+of the taxpayer.
+(F) A brother or sister of the father or
+mother of the taxpayer.
+(G) A son-in-law, daughter-in-law, father-
+in-law, mother-in-law, brother-in-law, or sis-
+ter-in-law.
+(H) An individual (other than an individual
+who at any time during the taxable year was
+the spouse, determined without regard to
+section 7703, of the taxpayer) who, for the
+taxable year of the taxpayer, has the same
+principal place of abode as the taxpayer and
+is a member of the taxpayer’s household.
+(3) Special rule relating to multiple support
+agreements
+For purposes of paragraph (1)(C), over one-
+half of the support of an individual for a cal-
+endar year shall be treated as received from
+the taxpayer if—
+(A) no one person contributed over one-
+half of such support,
+(B) over one-half of such support was re-
+ceived from 2 or more persons each of whom,
+but for the fact that any such person alone
+did not contribute over one-half of such sup-
+port, would have been entitled to claim such
+individual as a dependent for a taxable year
+beginning in such calendar year,
+(C) the taxpayer contributed over 10 per-
+cent of such support, and
+(D) each person described in subparagraph
+(B) (other than the taxpayer) who contrib-
+uted over 10 percent of such support files a
+written declaration (in such manner and
+form as the Secretary may by regulations
+prescribe) that such person will not claim
+such individual as a dependent for any tax-
+able year beginning in such calendar year.
+(4) Special rule relating to income of handi-
+capped dependents
+(A) In general
+For purposes of paragraph (1)(B), the gross
+income of an individual who is permanently
+
+--- PDF page 3 of 6 ---
+
+Page 720TITLE 26—INTERNAL REVENUE CODE§ 152
+and totally disabled (as defined in section
+22(e)(3)) at any time during the taxable year
+shall not include income attributable to
+services performed by the individual at a
+sheltered workshop if—
+(i) the availability of medical care at
+such workshop is the principal reason for
+the individual’s presence there, and
+(ii) the income arises solely from activi-
+ties at such workshop which are incident
+to such medical care.
+(B) Sheltered workshop defined
+For purposes of subparagraph (A), the term
+‘‘sheltered workshop’’ means a school—
+(i) which provides special instruction or
+training designed to alleviate the dis-
+ability of the individual, and
+(ii) which is operated by an organization
+described in section 501(c)(3) and exempt
+from tax under section 501(a), or by a
+State, a possession of the United States,
+any political subdivision of any of the
+foregoing, the United States, or the Dis-
+trict of Columbia.
+(5) Special rules for support
+(A) In general
+For purposes of this subsection—
+(i) payments to a spouse of alimony or
+separate maintenance payments shall not
+be treated as a payment by the payor
+spouse for the support of any dependent,
+and
+(ii) in the case of the remarriage of a
+parent, support of a child received from
+the parent’s spouse shall be treated as re-
+ceived from the parent.
+(B) Alimony or separate maintenance pay-
+ment
+For purposes of subparagraph (A), the term
+‘‘alimony or separate maintenance pay-
+ment’’ means any payment in cash if—
+(i) such payment is received by (or on be-
+half of) a spouse under a divorce or separa-
+tion instrument (as defined in section
+121(d)(3)(C)),
+(ii) in the case of an individual legally
+separated from the individual’s spouse
+under a decree of divorce or of separate
+maintenance, the payee spouse and the
+payor spouse are not members of the same
+household at the time such payment is
+made, and
+(iii) there is no liability to make any
+such payment for any period after the
+death of the payee spouse and there is no
+liability to make any payment (in cash or
+property) as a substitute for such pay-
+ments after the death of the payee spouse.
+(e) Special rule for divorced parents, etc.
+(1) In general
+Notwithstanding subsection (c)(1)(B), (c)(4),
+or (d)(1)(C), if—
+(A) a child receives over one-half of the
+child’s support during the calendar year
+from the child’s parents—
+(i) who are divorced or legally separated
+under a decree of divorce or separate main-
+tenance,
+(ii) who are separated under a written
+separation agreement, or
+(iii) who live apart at all times during
+the last 6 months of the calendar year,
+and—
+(B) such child is in the custody of 1 or both
+of the child’s parents for more than one-half
+of the calendar year, such child shall be
+treated as being the qualifying child or
+qualifying relative of the noncustodial par-
+ent for a calendar year if the requirements
+described in paragraph (2) or (3) are met.
+(2) Exception where custodial parent releases
+claim to exemption for the year
+For purposes of paragraph (1), the require-
+ments described in this paragraph are met
+with respect to any calendar year if—
+(A) the custodial parent signs a written
+declaration (in such manner and form as the
+Secretary may by regulations prescribe)
+that such custodial parent will not claim
+such child as a dependent for any taxable
+year beginning in such calendar year, and
+(B) the noncustodial parent attaches such
+written declaration to the noncustodial par-
+ent’s return for the taxable year beginning
+during such calendar year.
+(3) Exception for certain pre-1985 instruments
+(A) In general
+For purposes of paragraph (1), the require-
+ments described in this paragraph are met
+with respect to any calendar year if—
+(i) a qualified pre-1985 instrument be-
+tween the parents applicable to the tax-
+able year beginning in such calendar year
+provides that the noncustodial parent
+shall be entitled to any deduction allow-
+able under section 151 for such child, and
+(ii) the noncustodial parent provides at
+least $600 for the support of such child dur-
+ing such calendar year.
+For purposes of this subparagraph, amounts
+expended for the support of a child or chil-
+dren shall be treated as received from the
+noncustodial parent to the extent that such
+parent provided amounts for such support.
+(B) Qualified pre-1985 instrument
+For purposes of this paragraph, the term
+‘‘qualified pre-1985 instrument’’ means any
+decree of divorce or separate maintenance or
+written agreement—
+(i) which is executed before January 1,
+1985,
+(ii) which on such date contains the pro-
+vision described in subparagraph (A)(i),
+and
+(iii) which is not modified on or after
+such date in a modification which ex-
+pressly provides that this paragraph shall
+not apply to such decree or agreement.
+(4) Custodial parent and noncustodial parent
+For purposes of this subsection—
+(A) Custodial parent
+The term ‘‘custodial parent’’ means the
+parent having custody for the greater por-
+tion of the calendar year.

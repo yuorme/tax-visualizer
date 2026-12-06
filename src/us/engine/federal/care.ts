@@ -41,7 +41,7 @@ export function section21Expenses(unit: FilingUnit, params: Fields) {
       (!dependent ||
         dependent.age === 0 ||
         dependent.monthsInHome > number(params, "ordinary-half-year-months", "months"));
-    if (!resident) return false;
+    if (!resident || dependent?.providedOverHalfOwnSupport) return false;
     const spouse = unit.adults.some(a => a.id === p.personId);
     return spouse ? unit.adults.length > 1 && p.incapableOfSelfCare : p.incapableOfSelfCare || p.ageAtCare < ageLimit;
   });

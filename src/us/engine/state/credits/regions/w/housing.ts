@@ -17,9 +17,9 @@ import {
   alreadyRelieved,
   arrayNumber,
   bandRate,
-  grossWages,
   ownerBill,
   payrollEvidence,
+  pitRcIncome,
   roundedFederalAgi,
   stateEitcMatch,
   taxableWages,
@@ -134,7 +134,7 @@ export const housingCredits: CreditRegistry = {
   },
   "nm-county-low-income-property-rebate": propertyBillCredit(120, (input, { params: p }) => {
     if (input.quantities.tenure !== "owner" || alreadyRelieved(input)) return { amount: 0 };
-    const rate = bandRate(p, "income-bands", grossWages(input));
+    const rate = bandRate(p, "income-bands", pitRcIncome(input));
     if (!rate) return { amount: 0 };
     return {
       amount:

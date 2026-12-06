@@ -1,0 +1,72 @@
+Title: Nebraska Revised Statute 77-7203
+URL: https://nebraskalegislature.gov/laws/statutes.php?statute=77-7203
+Fetched: 2026-12-06
+SHA-256 of the original: cfc1088da44947d467080322a2a286fd96898a93c2c7d84489907ab61d984d0a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# NEBRASKA LEGISLATURE
+
+## The official site of the Nebraska Unicameral Legislature
+
+# Nebraska Revised Statute 77-7203
+
+- Revised Statutes
+
+- Chapter 77
+
+- 77-7203
+
+Print Friendly
+Chapter 77
+
+## 77-7203.
+
+### Parent or legal guardian; tax credit; eligibility; amount; application; approval, conditions.
+
+(1) For taxable years beginning or deemed to begin on or after January 1, 2024, under the Internal Revenue Code of 1986, as amended, a parent or legal guardian who is a resident of the State of Nebraska shall be eligible to receive a credit against the income tax imposed by the Nebraska Revenue Act of 1967 if:
+
+(a) The parent's or legal guardian's child is enrolled in a child care program licensed pursuant to the Child Care Licensing Act;
+
+(b) The parent's or legal guardian's child receives care from an approved license-exempt provider enrolled in the child care subsidy program pursuant to sections 68-1202 and 68-1206; or
+
+(c) The parent's or legal guardian's total household income is less than or equal to one hundred percent of the federal poverty level.
+
+(2) The credit provided in this section shall be a refundable tax credit equal to:
+
+(a) Two thousand dollars per child if the parent's or legal guardian's total household income is no more than seventy-five thousand dollars; or
+
+(b) One thousand dollars per child if the parent's or legal guardian's total household income is more than seventy-five thousand dollars but no more than one hundred fifty thousand dollars.
+
+(3) A parent or legal guardian shall not be eligible for a credit under this section if the parent's or legal guardian's total household income is more than one hundred fifty thousand dollars.
+
+(4) A parent or legal guardian shall apply for the credit provided in this section by submitting an application to the department with the following information:
+
+(a) The number of children for which the parent or legal guardian is claiming a credit;
+
+(b) Documentation of the parent's or legal guardian's total household income; and
+
+(c) Any other documentation required by the department.
+
+(5) Subject to subsection (6) of this section, if the department determines that the parent or legal guardian qualifies for tax credits under this section, the department shall approve the application and certify the amount of credits approved to the parent or legal guardian.
+
+(6) The department shall consider applications in the order in which they are received and may approve tax credits under this section each year until the total amount of credits approved for the year equals fifteen million dollars.
+
+## Source
+
+- Laws 2023, LB754, § 3;
+- Laws 2025, LB208, § 8.
+
+## Cross References
+
+- Child Care Licensing Act, see section 71-1908.
+- Nebraska Revenue Act of 1967, see section 77-2701.
+
+Frequent Questions
+Americans with Disabilities Act Notice
+Privacy Policy
+Glossary of Terms
+Contact Us
+Disclaimer
+OFFICIAL NEBRASKA GOVERNMENT WEBSITE
+Copyright © Nebraska Legislature, all rights reserved.

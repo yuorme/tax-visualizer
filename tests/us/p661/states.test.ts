@@ -273,7 +273,9 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
     if (probe.deferred.includes(jurisdiction.slice(3))) {
       const gaps = incomplete(s, data);
       assert.ok(
-        gaps.some(g => g.reason.includes("https://github.com/yuorme/tax-visualizer/issues/669")),
+        gaps.some(g =>
+          g.reason.includes(`https://github.com/yuorme/tax-visualizer/issues/${jurisdiction === "US-NE" ? 693 : 669}`),
+        ),
         jurisdiction,
       );
     } else {
@@ -288,6 +290,7 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
         assert.equal(actual.credit("dc-keeping-child-care-affordable-credit"), probe.dcElc);
         assert.equal(actual.credit("dc-dependent-care"), probe.dcCare);
       }
+      if (jurisdiction === "US-KS") assert.equal(actual.credit("ks-dependent-care"), probe.ksCare);
       if (jurisdiction === "US-MD") assert.equal(actual.credit("md-dependent-care"), probe.mdCare);
       if (jurisdiction === "US-OR") assert.equal(actual.credit("or-working-family-dependent-care"), probe.or);
       if (jurisdiction === "US-PA") assert.equal(actual.line("credit:pa-child-dependent-care:applied"), probe.pa);
@@ -339,7 +342,9 @@ for (const probe of golden.stateCareProbes) {
       if (probe.deferred.includes(jurisdiction.slice(3))) {
         assert.equal(bar.incomeTax.status, "incomplete", jurisdiction);
         assert.ok(
-          bar.incomeTax.gaps.some(g => g.reason.includes("/issues/669")),
+          bar.incomeTax.gaps.some(g =>
+            g.reason.includes(`/issues/${["US-NE", "US-NM"].includes(jurisdiction) ? 693 : 669}`),
+          ),
           jurisdiction,
         );
         assert.equal(bar.tax.netYearlyTax, null);
@@ -373,7 +378,7 @@ test("New Mexico tests December age, gross income and actual net payments for PI
     netExpenses: [{ amountPaid: 800, qualifiedDcFacility: false, serviceMonth: 8 }],
   };
   s.filingUnit.dependentCare = { persons: [person] };
-  const gap = () => incomplete(s, forState(s.home)).some(g => g.path === "nm-child-day-care-credit-unmodelled");
+  const gap = () => incomplete(s, forState(s.home)).some(g => g.path === "nm-child-day-care");
   assert.ok(gap());
   s.filingUnit.adults[0].grossAnnualWages += 1;
   stateResult(s);
@@ -428,7 +433,7 @@ test("Nebraska Form 7203 tests the poverty line, family size, age and alternativ
   });
   const young = s.filingUnit.dependents[0];
   const worker = s.filingUnit.adults[0];
-  const gap = () => incomplete(s, forState(s.home)).some(g => g.path === "ne-childcare-parent-deferred");
+  const gap = () => incomplete(s, forState(s.home)).some(g => g.path === "ne-childcare-parent");
   young.neQualifyingCareProgram = false;
   assert.ok(gap()); // Omitted federal claim, no qualifying provider.
   worker.grossAnnualWages++;

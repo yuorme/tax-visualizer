@@ -57,7 +57,6 @@
       "GA",
       "HI",
       "ID",
-      "KS",
       "KY",
       "LA",
       "ME",
@@ -81,7 +80,8 @@
     "oh": 0,
     "dcElc": 0,
     "dcCare": 336,
-    "mdCare": 302
+    "mdCare": 302,
+    "ksCare": 525
   },
   "stateCareProbes": [
     { "wages": 25000, "age": 14, "netExpenses": 800, "excluded": 0, "federal": 0, "deferred": ["NM"] },

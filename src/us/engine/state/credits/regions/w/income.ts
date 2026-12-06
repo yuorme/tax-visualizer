@@ -20,11 +20,11 @@ import {
   childBand,
   datumArray,
   federalAgi,
-  grossWages,
   notionalEitc,
   ordinaryMatch,
   ownerBill,
   payrollEvidence,
+  pitRcIncome,
   roundedSteppedCredit,
   taxableWages,
   wageCents,
@@ -199,7 +199,7 @@ export const incomeCredits: CreditRegistry = {
     order: 110,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => {
-      const income = grossWages(input);
+      const income = pitRcIncome(input);
       if (income > number(p, "modified-gross-income-limit", "USD/year")) return { amount: 0 };
       const row = rows(p.rows, "rows").find(
         r => income >= number(r, "from", "USD/year") && income <= number(r, "through", "USD/year"),

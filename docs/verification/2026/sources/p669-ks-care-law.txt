@@ -1,0 +1,43 @@
+Title: Kansas Statutes 79-32,111c child and dependent care
+URL: https://ksrevisor.gov/statutes/chapters/ch79/079_032_0111c.html
+Fetched: 2026-12-06
+SHA-256 of the original: f99540b1253943350300a6e7c73f351db1259ea04a648748c44a63f82d597df0
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+KANSAS OFFICE of REVISOR of STATUTES
+Home About Us Office Staff FAQs Contact Us KS Constitution Open Records Statutes
+
+- Home
+- About Us
+- Office Staff
+- FAQs
+- Contact Us
+- KS Constitution
+- Open Records
+- Statutes
+
+Home >> Statutes >> Back
+[image: Click to open printable format in new window.] Printable Format
+Previous | Next
+
+79-32,111c. Credit against tax for household and dependent care expenses; limitation. (a) There shall be allowed as a credit against the tax liability of a resident individual imposed under the Kansas income tax act an amount equal to 25% for tax years 2020 through 2023 and an amount equal to 50% for tax year 2024, and all tax years thereafter, of the amount of the credit allowed against such taxpayer's federal income tax liability pursuant to 26 U.S.C. § 21 for the taxable year in which such credit was claimed against the taxpayer's federal income tax liability.
+
+(b) The credit allowed by subsection (a) shall not exceed the amount of the tax imposed by K.S.A. 79-32,110, and amendments thereto, reduced by the sum of any other credits allowable pursuant to law.
+
+(c) No credit provided under this section shall be allowed to any individual who fails to provide a valid social security number issued by the social security administration, to such individual, the individual's spouse and every dependent of the individual.
+
+History: L. 2017, ch. 84, § 1; L. 2024, ch. 1, § 17 (Special Session); June 27.
+
+Source or Prior Law:
+
+79-32,111a.
+
+Previous | Next
+
+LEGISLATIVE COORDINATING COUNCIL General Policies 2026 Archived LCC Documents Archived LCC Meetings LCC MEETINGS 12/17/2026 Meeting Notice REVISOR OF STATUTES Archived Session Documents Archived School Finance Documents 2026 New, Amended & Repealed Statutes 2026 Composite List By Bill 2026 Composite List By KSA USEFUL LINKS Session Laws Kansas Administrative Regulations OTHER LEGISLATIVE SITES Kansas Legislature Administrative Services Division of Post Audit Research Department
+
+- Contact Us
+- PDF Help
+
+www.ksrevisor.gov 2026
