@@ -20,6 +20,59 @@
     }
   ],
   "pensionSpending": [{ "pension": 999.99, "salesCents": 46382 }, { "pension": 1000, "salesCents": 63732 }],
+  "iowaDisabilityOnly": { "age": 54, "wages": 50000, "pension": 10000, "excluded": 10000, "state": 1248 },
+  "survivorSaver": [
+    {
+      "case": "parent IRA annuity",
+      "ira": true,
+      "spouse": false,
+      "survivor": 2000,
+      "eligibleDecedent": true,
+      "excluded": 2000,
+      "credit": 793,
+      "federal": 0
+    },
+    {
+      "case": "parent IRA with ineligible decedent",
+      "ira": true,
+      "spouse": false,
+      "survivor": 2000,
+      "eligibleDecedent": false,
+      "excluded": 0,
+      "credit": 793,
+      "federal": 0
+    },
+    {
+      "case": "parent employer plan",
+      "ira": false,
+      "spouse": false,
+      "survivor": 2000,
+      "eligibleDecedent": true,
+      "excluded": 2000,
+      "credit": 0,
+      "federal": 793
+    },
+    {
+      "case": "spouse IRA",
+      "ira": true,
+      "spouse": true,
+      "survivor": 2000,
+      "eligibleDecedent": true,
+      "excluded": 2000,
+      "credit": 0,
+      "federal": 793
+    },
+    {
+      "case": "parent IRA plus personal pension",
+      "ira": true,
+      "spouse": false,
+      "survivor": 1000,
+      "eligibleDecedent": true,
+      "excluded": 1000,
+      "credit": 500,
+      "federal": 293
+    }
+  ],
   "iowaSurvivors": [
     {
       "case": "qualifying deceased spouse",
@@ -106,6 +159,27 @@
   ],
   "ndPropertyPayments": [
     {
+      "bill": 0.7,
+      "mills": 0,
+      "early": true,
+      "approved": false,
+      "lotRent": null,
+      "alreadyNet": false,
+      "paid": 0.66,
+      "refund": 0
+    },
+    {
+      "bill": 4000,
+      "mills": 200,
+      "early": true,
+      "lotRent": 9600,
+      "lotApplicantAge": 64,
+      "lotDisabled": true,
+      "alreadyNet": false,
+      "paid": 490,
+      "refund": 520
+    },
+    {
       "bill": 4000,
       "mills": 0,
       "early": true,
@@ -150,7 +224,16 @@
     { "bill": 4000, "mills": 200, "early": false, "lotRent": null, "alreadyNet": false, "paid": 600, "refund": 0 },
     { "bill": 4000, "mills": 200, "early": true, "lotRent": 9600, "alreadyNet": false, "paid": 490, "refund": 520 },
     { "bill": 490, "mills": 200, "early": true, "lotRent": 9600, "alreadyNet": true, "paid": 490, "refund": 520 },
-    { "bill": 4000, "mills": 200.1, "early": true, "lotRent": 7000, "alreadyNet": false, "paid": 489.14, "refund": 0 },
+    {
+      "bill": 4000,
+      "mills": 200.1,
+      "taxableValue": 19990,
+      "early": true,
+      "lotRent": 7000,
+      "alreadyNet": false,
+      "paid": 489.14,
+      "refund": 0
+    },
     { "bill": 1684.21, "mills": 0, "early": true, "lotRent": null, "alreadyNet": false, "paid": 0, "refund": 0 },
     { "bill": 1684.22, "mills": 0, "early": true, "lotRent": null, "alreadyNet": false, "paid": 0.01, "refund": 0 }
   ],

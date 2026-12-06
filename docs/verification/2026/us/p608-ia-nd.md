@@ -107,6 +107,8 @@ is $60,000. Iowa tax is round(($60,000 − $10,000 − $16,100) × 3.8%) − $40
 If $4,000 of the $10,000 qualifies, taxable income is $39,900 and tax is round($1,516.20) − $40 = **$1,476**.
 If neither the decedent nor the survivor qualifies, the $10,000 stays in income and tax is $1,628.
 A disabled recipient excludes the full $10,000 once even when $4,000 is also eligible as a survivor payment.
+At the same wages and age, disability alone also excludes a $10,000 personal pension. With no survivor
+payments the state still charges round($33,900 × 3.8%) − $40 = **$1,248**.
 Two eligible amounts of $6,000.25 and $3,999.25 give $9,999.50, rounded once to $10,000 on Schedule 1.
 The eligibility changes cover the existing periodic qualified-plan pension input for 2026.
 [Schedule 1 line 7](../sources/p414-ia-schedule1.txt)
@@ -123,6 +125,37 @@ At $57,400 joint AGI, 10% gives $160. With only a $10,000 pension, both EITC and
 Federal senior income returns remain outside the shared working-age model.
 [Form 8880, lines 3–6](../sources/p608-federal-8880.txt) ·
 [Schedule 8812](../sources/p4-fed-irs-8812-instructions.txt)
+
+#### Taxable survivor payments and Form 8880
+
+For a single 54-year-old, $24,000 wages less a $2,000 traditional 401(k) deferral plus $2,000 of taxable
+periodic payments gives $24,000 federal AGI. The $16,100 standard deduction leaves $7,900. The federal tax
+table row starting at $7,900 gives $793. A nonspouse beneficiary excludes distributions from an inherited IRA
+(including an individual retirement annuity) from Form 8880 line 4. The $2,000 deferral earns 50%, limited
+to $793 of liability, leaving **$0 federal income tax**. A spouse's inherited IRA or a nonspouse's ordinary
+employer-plan pension enters line 4, leaving **$793 federal tax**. With $1,000 inherited from the parent and
+$1,000 of personal pension, the credit is $500 and federal tax is **$293**. Joint filers with $1,800 deferrals
+each, $57,400 AGI, $600 from a parent's IRA and $400 of ordinary pension get 10% × 2 × ($1,800 − $400) = **$280**.
+A legacy nonspouse payment of unknown account type needs classification only if it changes the limited credit.
+[Form 8880, lines 4–12](../sources/p608-federal-8880.txt) · [Missing account type](https://github.com/yuorme/tax-visualizer/issues/682)
+
+The full taxable payment stays in federal AGI, AMT and the spending-table income measure. FICA uses covered wages
+($24,000 × 6.2% = $1,488 employee Social Security), and EITC and the earned-income ACTC use $22,000 of income
+wages. Form 8880's contribution cap, rate, joint columns and liability limit use the existing federal schedule.
+Iowa independently tests the recipient and decedent for Schedule 1. A parent's ineligible age and disability
+can reduce Iowa's exclusion to zero while leaving the $793 federal credit intact.
+[Iowa Code §422.7(19)](../sources/p4-mw-r1-ia-health-law.txt) ·
+[Form 8880 instructions](../sources/p608-federal-8880.txt)
+
+Ohio requires its own attestation that the entire pension is ordinary taxable private income. Ohio plan terms
+govern any survivor deduction. An Iowa survivor designation alone supplies neither that attestation nor an Ohio
+retirement-credit amount. With the ordinary-income attestation and zero received on account of retirement,
+the single Ohio case retains $24,000 in Ohio AGI. Ohio uses taxable pension income for joint-credit eligibility,
+traditional school districts and municipalities that use Ohio AGI, subject to their own deductions. The
+earned-income school and municipal wage bases use wages. Other states retain their pension coverage gaps.
+Iowa's annual-return estimate awaits the final 2026 instructions.
+[Ohio plan classification](https://codes.ohio.gov/ohio-administrative-code/rule-5703-7-08) ·
+[Iowa final-return verification](https://github.com/yuorme/tax-visualizer/issues/681)
 
 Iowa requires the federal filing status. The filing-unit contract allows single, head of household and married joint.
 It cannot represent a separate filer and the other spouse's income. The source and rejection probe therefore pin
@@ -142,7 +175,7 @@ competing veterans relief. Enter the actual property bill before these credits a
 An already-relieved bill is used as paid. An omitted application preserves the existing default estimate.
 [Homestead instructions, pp. 1–4](../sources/p414-nd-homestead.txt)
 
-At income of $40,000 and $10,000 taxable assessed value, the 100% reduction stops at $9,000.
+At income of $40,000 and $20,000 taxable assessed value, the 100% reduction stops at $9,000.
 At 200 mills the tax saving is $9,000 × 200 / 1,000 = $1,800. The approved primary-residence credit reduces
 the remaining $2,200 on a $4,000 bill by $1,600. Schedule A therefore uses $600. At $40,001 income the 50%
 tier stops at $4,500, saving $900 before the primary-residence credit. The partial tier includes $70,000.
@@ -168,9 +201,11 @@ For a bill entered as already relieved, enter the amount actually paid after all
 [Real estate, §57-20-09](../sources/p649-nd-early-payment.txt) ·
 [Mobile homes, §57-55-03](../sources/p649-nd-mobile-home.txt)
 
-On the $4,000 bill above, $1,800 of homestead relief leaves $2,200 of general tax. Early payment saves
+The mobile home's $20,000 taxable valuation at 200 mills gives a $4,000 gross bill. Homestead relief
+is capped at $9,000 of valuation, saving $1,800 and leaving $2,200 of general tax. Early payment saves
 $2,200 × 5% = $110 before the $1,600 PRC. The owner pays **$490**, or $600 without the discount.
-At 200.1 mills the homestead saves $1,800.90. The $109.955 discount rounds to $109.96 at bill precision,
+At 200.1 mills a $19,990 taxable valuation gives $3,999.999, billed as $4,000. Homestead relief saves
+$1,800.90. The $109.955 discount rounds to $109.96 at bill precision,
 leaving $489.14. With only the PRC and discount, bills of $1,684.21 and $1,684.22 both earn $84.21 off.
 The PRC covers all the first bill's balance and leaves one cent on the second.
 
@@ -199,7 +234,9 @@ the linked coverage error at entry. The property applicant's age is independent 
 Without PRC approval, a $4,000 bill with no homestead reduction earns a $200 discount and costs **$3,800**.
 With $1,800 of homestead relief the discount is $110, leaving **$2,090** paid. The separate $520 lot refund
 brings the property line to **$1,570**. With the PRC approved, a nondisabled lot applicant aged 64 receives
-no refund, leaving **$490** on that line. A qualifying applicant with $40,000 income receives
+no refund, leaving **$490** on that line. A permanently and totally disabled lot applicant of the same age
+qualifies for the $520 refund, leaving **−$30**. Without other relief, 5% of a $0.70 bill is exactly
+$0.035. The county discount rounds to $0.04, leaving **$0.66** paid. A qualifying applicant with $40,000 income receives
 $9,600 × 20% − $40,000 × 4% = $320 even when the homestead applicant's income is $35,000.
 The original program accepts its original applications. A claim for either new benefit requires v2.
 [Discount ordering](../sources/p649-nd-early-payment.txt) · [Separate applications](../sources/p414-nd-homestead.txt)
@@ -223,3 +260,12 @@ The Iowa fixtures caught dropping survivor or disability eligibility, widening o
 spouse exception, excluding an entire mixed pension, accepting excessive survivor payments and rounding
 each payment separately. Restoring the closed tracker link failed the separate-filing pin. All 51 focused
 household tests and the separate-filing pin passed with the production rules.
+
+In round two, seven Form 8880 mutations failed assertions. The tests caught counting the parent's inherited
+IRA, exempting a spouse's IRA or an employer plan, exempting a whole mixed pension, using Iowa eligibility on
+line 4, reducing only one joint column, and silently counting an unclassified account. Requiring a survivor
+payment for Iowa disability failed at $1,628 versus $1,248. Removing the Iowa estimate's tracker failed its
+evidence test. Ignoring disability on the leased lot lost $520. Binary half-cent rounding left $0.67 due
+versus $0.66. Restoring the $10,000 valuation failed the gross-levy assertion independently for the ordinary
+and senior mobile-home cases. All 13 mutations failed. Restoring production passed all 62 household tests
+and the carry-forward evidence test.

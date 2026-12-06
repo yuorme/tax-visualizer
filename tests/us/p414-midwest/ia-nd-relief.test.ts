@@ -36,6 +36,102 @@ test("IA qualifying pension crosses the default spending band at exactly $20,000
     assert.equal(Math.round(sales * 100), g.salesCents);
   }
 });
+test("IA disability excludes a personal pension without a survivor payment", () => {
+  const g = golden.iowaDisabilityOnly;
+  const scenario = household("US-IA", { wages: [g.wages], adultAge: g.age });
+  const adult = scenario.filingUnit.adults[0];
+  adult.iaDisabledForPensionExclusion = true;
+  adult.annualQualifyingPension = g.pension;
+  const result = complete(scenario, data);
+  assert.equal(result.income.stateReturn.bases[0].subtractions, g.excluded);
+  assert.equal(result.tax("state-income"), g.state);
+});
+
+function survivorSaver(home: "US-IA" | "US-OH" = "US-IA") {
+  const scenario = household(home, {
+    wages: [24000],
+    adultAge: 54,
+    overrides: { cityEffectivePercentOfGross: 0, countyEffectivePercentOfGross: 0 },
+  });
+  const adult = scenario.filingUnit.adults[0];
+  adult.traditional401kAnnual = 2000;
+  adult.annualQualifyingPension = 2000;
+  return scenario;
+}
+for (const g of golden.survivorSaver) {
+  test(`Form 8880 and Iowa Schedule 1 for ${g.case}`, () => {
+    const scenario = survivorSaver();
+    scenario.filingUnit.adults[0].iaSurvivorPensions = [
+      {
+        amount: g.survivor,
+        beneficiary: g.spouse ? "surviving-spouse" : "insurable-interest",
+        inheritedIra: g.ira,
+        decedentWouldQualifyByAgeOrDisability: g.eligibleDecedent,
+        coveredPublicSafetyPlan: false,
+      },
+    ];
+    const result = complete(scenario, data);
+    const fed = result.income.federal;
+    assert.equal(fed.adjustedGrossIncome, 24000);
+    assert.equal(fed.taxableIncome, 7900);
+    assert.equal(fed.regularIncomeTax, 793);
+    assert.equal(fed.additionalLines.earnedIncome, 22000);
+    assert.equal(result.tax("federal-social-security"), 1488);
+    assert.equal(fed.additionalLines.saversCredit, g.credit);
+    assert.equal(result.tax("federal-income"), g.federal);
+    assert.equal(result.income.stateReturn.bases[0].subtractions, g.excluded);
+  });
+}
+
+const nonspouse = {
+  amount: 2000,
+  beneficiary: "insurable-interest",
+  decedentWouldQualifyByAgeOrDisability: true,
+  coveredPublicSafetyPlan: false,
+} as const;
+test("Form 8880 requests the missing account type only when it affects the credit", () => {
+  const scenario = survivorSaver();
+  const adult = scenario.filingUnit.adults[0];
+  adult.iaSurvivorPensions = [nonspouse];
+  const ia = calculateHousehold(scenario, data).results.find(r => r.jurisdiction === "US-IA");
+  assert.ok(ia?.incomeTax.status === "incomplete");
+  assert.ok(ia.incomeTax.gaps.some(g => g.path === "inheritedIra" && g.reason.includes("#682")));
+  adult.traditional401kAnnual = 0;
+  assert.equal(complete(scenario, data).income.federal.additionalLines.saversCredit, 0);
+  adult.traditional401kAnnual = 2000;
+  adult.iaSurvivorPensions = [{ ...nonspouse, coveredPublicSafetyPlan: true }];
+  assert.equal(complete(scenario, data).income.federal.additionalLines.saversCredit, 0);
+  adult.iaSurvivorPensions[0].inheritedIra = true;
+  const conflict = calculateHousehold(scenario, data).results.find(r => r.jurisdiction === "US-IA");
+  assert.ok(conflict?.incomeTax.status === "incomplete");
+  assert.ok(conflict.incomeTax.gaps.some(g => g.path === "inheritedIra"));
+});
+
+test("Form 8880 applies both spouses' countable distributions to both joint contributions", () => {
+  const joint = household("US-IA", { status: "married-filing-jointly", wages: [30000, 30000], adultAge: 54 });
+  for (const adult of joint.filingUnit.adults) adult.traditional401kAnnual = 1800;
+  const spouse = joint.filingUnit.adults[1];
+  spouse.annualQualifyingPension = 1000;
+  spouse.iaSurvivorPensions = [{ ...nonspouse, amount: 600, inheritedIra: true }];
+  const fed = complete(joint, data).income.federal;
+  assert.equal(fed.adjustedGrossIncome, 57400);
+  assert.equal(fed.additionalLines.saversCredit, 280);
+});
+
+test("Ohio requires its own taxable-pension classification for an Iowa survivor schedule", () => {
+  const scenario = survivorSaver("US-OH");
+  const adult = scenario.filingUnit.adults[0];
+  adult.iaSurvivorPensions = [{ ...nonspouse, inheritedIra: true }];
+  const ohio = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-OH") };
+  const bar = calculateHousehold(scenario, ohio).results[0];
+  assert.ok(bar.incomeTax.status === "incomplete");
+  assert.ok(bar.incomeTax.gaps.some(g => g.path === "ohRetirementIncome"));
+  adult.ohRetirementIncome = 0; // Fully taxable in Ohio, none received on account of retirement.
+  const result = complete(scenario, ohio);
+  assert.equal(result.income.federal.additionalLines.saversCredit, 793);
+  assert.equal(result.income.stateReturn.bases[0].adjustedGrossIncome, 24000);
+});
+
 for (const g of golden.iowaSurvivors) {
   test(`IA Schedule 1 pension exclusion for ${g.case}`, () => {
     const scenario = household("US-IA", { wages: [50000], adultAge: 54 });
@@ -238,9 +334,18 @@ for (const g of golden.renter) {
     assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, tax.netIncomeTax + g.refund);
   });
 }
+function assertPreReliefBill(assessment: { taxableAssessedValue: number; millRate: number }, bill: number) {
+  const levy = (assessment.taxableAssessedValue * assessment.millRate) / 1000;
+  assert.equal(Math.round(levy * 100) / 100, bill, "taxable valuation at the entered mills gives the gross bill");
+}
+
 for (const g of golden.ndPropertyPayments) {
-  test(`ND bill $${g.bill}, early ${g.early}, PRC ${g.approved ?? true}, lot rent ${g.lotRent}, refund ${g.refund}, already net ${g.alreadyNet}`, () => {
+  test(`ND bill $${g.bill}, early ${g.early}, PRC ${g.approved ?? true}, lot rent ${g.lotRent}, disabled ${g.lotDisabled ?? false}, refund ${g.refund}, already net ${g.alreadyNet}`, () => {
     const claim = { applicantAge: 65, permanentlyTotallyDisabled: false, adjustedHouseholdIncome: 35000 };
+    const homestead = g.mills
+      ? { ...claim, millRate: g.mills, taxableAssessedValue: g.taxableValue ?? 20000 }
+      : undefined;
+    if (homestead && !g.alreadyNet) assertPreReliefBill(homestead, g.bill);
     const result = complete(
       household("US-ND", {
         wages: [30000],
@@ -253,10 +358,11 @@ for (const g of golden.ndPropertyPayments) {
             tenure: "owner",
             primaryResidenceApproved: g.approved ?? true,
             paidInFullByDiscountDeadline: g.early,
-            ...(g.mills && { homestead: { ...claim, millRate: g.mills, taxableAssessedValue: 10000 } }),
+            homestead,
             ...(g.lotRent !== null && {
               mobileHomeLotRefund: {
                 ...claim,
+                permanentlyTotallyDisabled: g.lotDisabled ?? false,
                 applicantAge: g.lotApplicantAge ?? claim.applicantAge,
                 adjustedHouseholdIncome: g.lotIncome ?? claim.adjustedHouseholdIncome,
                 annualEligibleRent: g.lotRent,
@@ -339,12 +445,17 @@ for (const g of golden.ndSenior) {
           primaryResidenceApproved: true,
           ...(g.mobile && {
             paidInFullByDiscountDeadline: true,
-            homestead: { ...claim, taxableAssessedValue: 10000, millRate: 200 },
+            homestead: { ...claim, taxableAssessedValue: 20000, millRate: 200 },
             mobileHomeLotRefund: { ...claim, annualEligibleRent: 9600 },
           }),
         },
       },
     });
+    if (g.mobile) {
+      const claim = scenario.homeOverrides?.ndPropertyRelief;
+      assert.ok(claim?.tenure === "owner" && claim.homestead);
+      assertPreReliefBill(claim.homestead, g.bill);
+    }
     const spouse = scenario.filingUnit.adults[1];
     spouse.age = g.age;
     spouse.januaryFirstBirthday = g.januaryFirst;

@@ -1,8 +1,56 @@
 import type { FilingUnit } from "../../contracts/household.ts";
 import type { WorkerWageBases } from "../../contracts/stages.ts";
 import type { FederalData } from "../../data/schema.ts";
-import { totalIncomeWages } from "../wage-arithmetic.ts";
-import { byStatus, group, number, positive, program, rows } from "./parameters.ts";
+import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
+import { byStatus, CoverageError, group, number, positive, program, rows } from "./parameters.ts";
+
+function retirementSavingsCredit(
+  unit: FilingUnit,
+  workers: readonly WorkerWageBases[],
+  agi: number,
+  remainingTax: number,
+  data: FederalData,
+) {
+  const saver = program(data, "incomeTax", "us-federal-savers-credit-v1", unit.filingStatus).params;
+  const saverBand = rows(group(saver.schedules, "schedules")[unit.filingStatus], unit.filingStatus).find(
+    row => agi <= number(row, "agi-through", "USD/year"),
+  );
+  let countable = 0;
+  let unclassified = 0;
+  for (const adult of unit.adults) {
+    const total = adult.annualQualifyingPension ?? 0;
+    const payments = adult.iaSurvivorPensions ?? [];
+    if (!payments.length && !total) continue;
+    if (decimalSum(...payments.map(p => p.amount)) > total)
+      throw new CoverageError("iaSurvivorPensions", "Survivor payments exceed the recipient's taxable pension");
+    countable = decimalSum(countable, total);
+    for (const p of payments) {
+      if (p.inheritedIra && p.coveredPublicSafetyPlan)
+        throw new CoverageError("inheritedIra", "A covered public-safety plan cannot also be an inherited IRA");
+      if (p.beneficiary === "surviving-spouse" || p.coveredPublicSafetyPlan) continue;
+      if (p.inheritedIra) countable = decimalSum(countable, -p.amount);
+      else if (p.inheritedIra === undefined) unclassified = decimalSum(unclassified, p.amount);
+    }
+  }
+
+  // Form 8880 line 4 uses the same current-year countable distributions in both joint-return columns.
+  const rate = saverBand ? number(saverBand, "credit-rate", "fraction") : 0;
+  const eligible = workers.filter(w => {
+    const adult = unit.adults.find(a => a.id === w.workerId);
+    return adult && adult.age >= number(saver, "minimum-age", "years");
+  });
+  const creditAt = (distributions: number) => {
+    const base = eligible.reduce((sum, w) => {
+      const contribution = decimalSum(w.traditional401kReduction, w.roth401kPayment, -distributions);
+      return sum + Math.min(number(saver, "contribution-cap-per-adult", "USD/year"), Math.max(0, contribution));
+    }, 0);
+    return Math.min(remainingTax, base * rate);
+  };
+  const credit = creditAt(countable);
+  if (unclassified && credit !== creditAt(decimalSum(countable, -unclassified)))
+    throw new CoverageError("inheritedIra", "Classify the nonspouse survivor payment for Form 8880 line 4 (#682)");
+  return credit;
+}
 
 export function federalCredits(
   unit: FilingUnit,
@@ -14,29 +62,8 @@ export function federalCredits(
   data: FederalData,
   earnedIncome = totalIncomeWages(workers),
 ) {
-  const saver = program(data, "incomeTax", "us-federal-savers-credit-v1", unit.filingStatus).params;
-  const saverBand = rows(group(saver.schedules, "schedules")[unit.filingStatus], unit.filingStatus).find(
-    row => agi <= number(row, "agi-through", "USD/year"),
-  );
-  // Form 8880 line 4 enters current-year qualified distributions in both joint-return columns.
-  const distributions = unit.adults.reduce((sum, adult) => sum + (adult.annualQualifyingPension ?? 0), 0);
-  const saverBase = workers.reduce((sum, w) => {
-    const adult = unit.adults.find(a => a.id === w.workerId);
-    return (
-      sum +
-      (adult && adult.age >= number(saver, "minimum-age", "years")
-        ? Math.min(
-            number(saver, "contribution-cap-per-adult", "USD/year"),
-            Math.max(0, w.traditional401kReduction + w.roth401kPayment - distributions),
-          )
-        : 0)
-    );
-  }, 0);
   // Form 8880 precedes Schedule 8812's credit limit. EITC never consumes this nonrefundable credit limit.
-  const saversCredit = Math.min(
-    remainingTax,
-    saverBase * (saverBand ? number(saverBand, "credit-rate", "fraction") : 0),
-  );
+  const saversCredit = retirementSavingsCredit(unit, workers, agi, remainingTax, data);
   const child = program(data, "incomeTax", "us-federal-child-credits-v1", unit.filingStatus).params;
   // #422 assumes every false eligibleSsn is a timely ITIN; any joint SSN suffices for CTC, all for EITC.
   const filerEligible = unit.adults.some(a => a.eligibleSsn);

@@ -33,7 +33,8 @@ incomeTax:
           vintage: "2025; 2026"
           basis: carry-forward
           estimated: true
-          derivation: Final 2025 annual-return rules carried forward to 2026, with retirement-income eligibility from
+          derivation: Final 2025 annual-return rules carried forward pending the final 2026 return
+            (https://github.com/yuorme/tax-visualizer/issues/681), with retirement-income eligibility from
             2026 Iowa Code §422.7(19). No special education, adoption or volunteer facts. Federal rolling conformity and annual federal
             deduction election retained. School and EMS surtax uses population-weighted filed returns by rate pair.
         params:

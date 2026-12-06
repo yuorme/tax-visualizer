@@ -10,7 +10,8 @@ const workerSchema = z.strictObject({
     .strictObject({ residentMonths: nonnegativeSchema.int().max(12), prisonDays: nonnegativeSchema.int().max(366) })
     .optional(),
   eligibleSsn: z.boolean(),
-  // Federally taxable periodic qualified-plan pension, with no early-distribution penalty.
+  // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
+  // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
   // Iowa Code §422.7(19). Each survivor payment is already included in this recipient's taxable pension.
   iaDisabledForPensionExclusion: z.boolean().optional(),
@@ -18,7 +19,11 @@ const workerSchema = z.strictObject({
     .array(
       z.strictObject({
         amount: nonnegativeSchema,
+        // Use surviving-spouse for every spouse and insurable-interest for a qualifying nonspouse beneficiary.
         beneficiary: z.enum(["surviving-spouse", "insurable-interest"]),
+        // Form 8880 line 4 distinguishes a nonspouse's inherited IRA (including an individual retirement
+        // annuity) from a qualified employer plan. Older entries may lack the account type.
+        inheritedIra: z.boolean().optional(),
         decedentWouldQualifyByAgeOrDisability: z.boolean(),
         // Paid under §97B.49B, §97B.49C, or chapters 97A, 410, or 411.
         coveredPublicSafetyPlan: z.boolean(),

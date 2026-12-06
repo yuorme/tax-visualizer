@@ -241,6 +241,13 @@ test(`IA married-separate exemption requires both inclusive income ceilings (${i
   }
 });
 
+test("IA resident base carries the final-return verification tracker", () => {
+  const { evidence } = program(column("US-IA").incomeTax.base, "ia-base");
+  assert.equal(evidence.basis, "carry-forward");
+  assert.equal(evidence.estimated, true);
+  assert.ok(evidence.derivation?.includes("https://github.com/yuorme/tax-visualizer/issues/681"));
+});
+
 function iaRetirement(wages: number, age: number, pension: number, data = year) {
   const scenario = household("US-IA", { wages: [wages], adultAge: age });
   scenario.filingUnit.adults[0].annualQualifyingPension = pension;
