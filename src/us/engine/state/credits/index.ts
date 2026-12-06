@@ -38,7 +38,7 @@ export const stateCreditCoverage = {
     "DC Schedule H requires full-year ownership or tenancy. DC tenants who moved can enter prior rental months. Subsidized tenants need a taxable private rental and their annual supplement. The general child-credit default is an estimated zero pending final forms.",
   ],
   excluded:
-    "California Form 3506, Colorado DR 0347, Oregon Schedule OR-WFHDC, Pennsylvania Schedule DC, Ohio line 6 and DC Schedule ELC use entered care expenses. The District’s separate percentage-of-federal credit remains deferred (#669). Narrow-population programs remain inventory only.",
+    "California Form 3506, Colorado DR 0347, DC line 21 and Schedule ELC, Maryland Forms 502 and 502CR, Ohio Schedule of Credits line 6, Oregon Schedule OR-WFHDC and Pennsylvania Schedule DC use entered care expenses. Narrow-population programs remain inventory only.",
 } as const;
 
 /** Bill relief is determined by household facts before SALT. Keep the gross bill for pricing the credits. */
@@ -145,9 +145,9 @@ export function createStateCreditCalculator(
             !care?.orStudentCare
           )
             continue;
-          // Ohio line 6 requires a Form 2441 claim. Preserve the no-claim credit ledger on older returns.
+          // Preserve the no-claim credit ledger on older returns.
           if (
-            program.program === "oh-dependent-care-v1" &&
+            (program.program === "oh-dependent-care-v1" || program.params["requires-form-2441"] === true) &&
             !("careTentativeCredit" in federalLines(input).additionalLines)
           )
             continue;

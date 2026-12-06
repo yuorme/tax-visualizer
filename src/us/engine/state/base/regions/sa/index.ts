@@ -10,6 +10,7 @@ export const rules: StateBaseRegistry = {
   "ga-retirement-earned-income-exclusion-v1": "component",
   "md-resident-base-v1": maryland,
   "md-dependent-care-subtraction-v1": "component",
+  "md-dependent-care-subtraction-v2": "component",
   "nc-resident-base-v1": northCarolina,
   "sc-agi-sciad-base-v1": southCarolina,
   "sc-special-needs-adoption-deduction-v1": "component",

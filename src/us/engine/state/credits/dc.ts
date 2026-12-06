@@ -89,6 +89,26 @@ function scheduleHSenior(input: CreditInput, params: Fields) {
 }
 
 export const districtCredits: CreditRegistry = {
+  "dc-dependent-care-v1": {
+    order: 21,
+    scope: "state-unit",
+    calculate: (environment, { params }) => {
+      const { input } = environment;
+      const tentative = federalLines(input).additionalLines.careTentativeCredit ?? 0;
+      const award = Math.round(decimalProduct(tentative, percentage(params, "federal-credit-percent")));
+      // D-40 line 21 permits any split on one return. Fill the first spouse's liability, then the other's.
+      if (!award || input.base.adultIds.length === input.filingUnit.adults.length) return { amount: award };
+      const firstAdult = input.filingUnit.adults[0].id;
+      if (input.base.adultIds.includes(firstAdult)) return { amount: Math.min(award, input.schedule.taxBeforeCredits) };
+      const first = environment.selectedUnits?.find(unit => unit.base.adultIds.includes(firstAdult));
+      if (!first)
+        throw new CoverageError(
+          "selectedUnits",
+          "Calculation J needs both spouses' tax for line 21 (https://github.com/yuorme/tax-visualizer/issues/669).",
+        );
+      return { amount: Math.max(0, award - first.schedule.taxBeforeCredits) };
+    },
+  },
   "dc-eitc-with-children-v1": {
     order: 100,
     scope: "filing-unit",

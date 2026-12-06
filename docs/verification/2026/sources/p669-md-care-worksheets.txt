@@ -1,0 +1,494 @@
+Title: 2025 Resident Instruction Booklet
+URL: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 17bc9f77e055c0570daee8840921e635b1b0952a39d54f28e33516699b9b6ba5
+Publication date modified: 2026-04-21
+PDF pages: 15-18 of 60
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 15 of 60 ---
+
+7
+p. Any refunds received by an ABLE account contributor under the
+Maryland ABLE Program or any distribution received by an ABLE
+account holder, to the extent the distribution was not used for the
+benefit of the designated beneficiary for qualified disability ex-
+pense, that were subtracted from federal adjusted gross income.
+q. If you sold or exchanged a property for which you claimed
+a subtraction modification under Senate Bill 367 (Chapter
+231, Acts of 2017) or Senate Bill 580/House Bill 600 (Chap-
+ter 544 and Chapter 545, Acts of 2012), enter the amount of
+the difference between your federal adjusted gross income
+as reportable under the federal Mortgage Forgiveness Debt
+Relief Act of 2007 and your federal adjusted gross income
+as claimed in the taxable year.
+r. Members of pass-through entities that elected to make pay-
+ments attributable to members’ share of the pass-through
+entity taxable income. If you received a credit for tax paid
+by the pass-through entity on your distributive or pro rata
+share of income on Maryland Schedule K-1 (510/511), Part
+D enter the amount of the credit claimed on Form 502CR,
+Part CC Line 9.
+s. Amount of funds withdrawn from a first-time homebuyer
+savings account for a purpose other than eligible costs for
+the purchase of a home in the State. However, do not in-
+clude any amount withdrawn by the account holder(s) for
+the purpose of rolling over earnings and principal into an-
+other designated account or a withdrawal protected by an
+account holder(s)’ bankruptcy filing. An account holder(s)
+must use the funds in the designated account within 15
+years from the date on which the account was established.
+Include the amount of any funds remaining after the end
+of the 15-year period for which the first-time home-buyer
+subtraction was claimed in a prior year and which were not
+withdrawn and applied to eligible costs related the purchase
+of a home by the account holder(s). The account holder(s)
+may be subject to a penalty of 10% of the amount with-
+drawn (See Instruction 22).
+t. Members of pass-through entities that are taxed on net income
+at the entity level in another state. For this addition to apply,
+the resident taxpayer must be a member of a pass-through
+entity that (1) pays tax at the entity level in another state and
+(2) deducts the tax paid to the other state in determining its
+(the pass-through entity’s) income under the Internal Revenue
+Code. A member of such a pass-through entity who claims a
+credit for taxes paid to another state on form 502CR, Part A,
+must include in the addition modification the portion of the
+credit for taxes paid to another state that represents tax the
+out-of-state pass-through entity paid on the member’s pro
+rata share of income in that state and passed through to the
+member. For more information, see Administrative Release 42.
+cd. Net addition modification to Maryland taxable income result-
+ing from the federal deferral of income arising from business
+indebtedness discharged by reacquisition of a debt instru-
+ment. See Form 500DM and Technical Bulletin 38.
+da. Addition modification attributable to decoupling from
+full expensing of domestic research and experimental
+expenditures on the federal return. Complete and at-
+tach Form 500DM. See Form 500DM instructions for amorti-
+zation rules.
+db. Addition modification attributable to decoupling
+from the modification of limitation on business in-
+terest on the federal return. Complete and attach
+form 500DM.
+dc. Addition modification attributable to decoupling from
+the special depreciation allowance for qualified pro-
+duction property on the federal return. Complete and
+attach form 500DM. See Form 500DM instructions for amor-
+tization rules.
+de. Net addition modification to Maryland taxable income
+resulting from the federal deferral of deduction for
+original issue discounts. Note: This is a reporting
+change. Complete and attach Form 500DM.
+dm. Net addition modification from other items affected by de-
+coupling not reported elsewhere. See Form 500DM
+dp. RESERVED
+Line 6. TOTAL ADDITIONS. Add Lines 2 through 5. Note: In
+the event of legislative changes (for example, emergency leg-
+islation or a veto override of legislation from a prior legislative
+session) that retroactively affect tax year 2025, the Comptroller
+will provide additional instruction on the use of Form 502LU.
+The amount on Line 4 of Form 502LU is added to Line 6 Total
+additions.
+13 SUBTRACTIONS FROM INCOME.
+Determine which subtractions from income apply to you.
+Write the correct amounts on Lines 8 through 14 of Form
+502. Instructions for each line:
+Line 8. STATE TAX REFUNDS. Copy onto Line 8 the amount of
+refunds of state or local income tax included in Line 1 of Form 502.
+Line 9. CHILD AND DEPENDENT CARE EXPENSES. You may
+subtract the cost of caring for your dependents while you work.
+There is a limitation of $3,000 ($6,000 if you have two or more
+dependents). Enter on Line 9 the smaller of (a) the amount on
+Line 6 of federal Form 2441 or (b) $3,000 ($6,000 if you have
+two or more dependents). You may also be entitled to credits for
+these taxable expenses. See instructions for Part B and Part CC
+of Form 502CR.
+Line 10a. PENSION EXCLUSION. You may be able to subtract
+some of your taxable pension and retirement annuity income.
+This subtraction applies only if:
+a. You were 65 or over or totally disabled, or your spouse was
+totally disabled, on the last day of the tax year, AND
+b. You included on your federal return taxable income received
+as a pension, annuity, or endowment from an “employee
+retirement system” qualified under Sections 401(a), 403 or
+457(b) of the Internal Revenue Code. [A traditional IRA, a
+Roth IRA, a rollover IRA, a simplified employee plan (SEP),
+a Keogh plan, an ineligible deferred compensation plan or
+foreign retirement income does not qualify.]
+Note: For additional information regarding qualified plans pen-
+sion exclusion, refer to FAQs #2 on page iii Resident Booklet;
+and Form 502R Instructions; and the chart of Form 502R.
+Each spouse who receives taxable pension or annuity income
+and is 65 or over or totally disabled may be entitled to this ex-
+clusion. In addition, if you receive taxable pension or annuity
+income but you are not 65 or totally disabled, you may be enti-
+tled to this exclusion if your spouse is totally disabled. Complete
+a separate column in the PENSION EXCLUSION COMPUTATION
+WORKSHEET (13A) for each spouse. Combine your allowable ex-
+clusion and enter the total amount on Line 10a, Form 502. On
+Line 10a, Form 502 check the applicable box(es) for yourself
+and/or spouse.
+To be considered totally disabled, you must have a mental or
+physical impairment which prevents you from engaging in sub-
+stantial gainful activity. You must expect the impairment to be
+of long, continued, or indefinite duration or to result in your
+death. You must attach to your return a certification from a
+qualified physician stating the nature of your impairment and
+that you are totally disabled. If you have previously submitted
+a physician’s certification, attach your own statement that you
+are still totally disabled and that a physician’s certification was
+submitted before.
+If you are a part-year resident, complete PENSION EXCLUSION
+COMPUTATION WORKSHEET (13A) using total taxable pension
+and total Social Security and railroad retirement benefits as if
+you were a full-year resident. Prorate the amount on Line 5 by
+the number of months of Maryland residence divided by 12.
+However, if you began to receive your pension during the tax
+year you became a Maryland resident, use a proration factor of
+the number of months you were a resident divided by the num-
+ber of months the pension was received.
+
+--- PDF page 16 of 60 ---
+
+8
+For example, Pat Taxpayer moved to Maryland on March 1. If
+he started to receive his pension on March 1, he would prorate
+the pension exclusion by 10/10, which would mean he would
+be entitled to the full pension exclusion. However, if he began
+to receive his pension on February 1, Pat would prorate his
+pension by 10/11. Note that, in any case, the proration factor
+may not exceed 1.
+Complete the PENSION EXCLUSION COMPUTATION WORK-
+SHEET (13A). Copy the amount from Line 5 of the worksheet
+onto Line 10a, Form 502. On Line 10a, Form 502 check the ap-
+plicable box(es) for yourself and/or spouse.
+Note: You must complete and attach Form 502R to Form 502 if
+you or your spouse are claiming a pension exclusion on Line 10a
+of Form 502. See Form 502R for additional information.
+Line 10b. PENSION EXCLUSION FOR RETIRED FOREST/
+PARK/WILDLIFE RANGER. An individual taxpayer may not
+claim BOTH the standard Pension Exclusion and the Pension Ex-
+clusion for Retired Forest/Park/Wildlife Ranger. If you are 65 or
+older on the last day of the calendar year, you are totally dis-
+abled, or your spouse is totally disabled, and you have received
+qualified pension income, you should complete the PENSION
+EXCLUSION COMPUTATION WORKSHEET (13A) regardless of
+your prior work history. It is permissible for one spouse to claim
+the standard Pension Exclusion and the other spouse to claim
+the Pension Exclusion for Retired Forest/Park/Wildlife Ranger, if
+each spouse meets the applicable required criteria.
+If you meet the following criteria, use the RETIRED FOREST/
+PARK/WILDLIFE R ANGER PENSION EXCLUSION COMPUTA-
+TION WORKSHEET (13E) to calculate your eligible pension ex-
+clusion:
+a. You were 55 or over on the last day of the tax year,
+AND
+b. You were not 65 or older, or totally disabled, or have a
+spouse who is totally disabled, AND
+c. You included on your federal return taxable income
+received as a pension, annuity, or endowment from an
+“employee retirement system” qualified under Section
+401(a), 403 or 457(b) of the Internal Revenue Code (a
+traditional IRA, a Roth IRA, a rollover IRA, a simpli-
+fied employee plan (SEP), a Keogh plan, an ineligible
+deferred compensation plan for foreign retirement in-
+come does not qualify.), AND
+d. The retirement income is attributable to your service
+as a Forest/Park/Wildlife Ranger of the United States,
+the State of Maryland or a political subdivision of
+Maryland.
+Each spouse who meets the above requirements may be
+entitled to the exclusion. If each spouse is eligible, com-
+plete a separate column on the RETIRED FOREST/PARK/
+WILDLIFE R ANGER PENSION EXCLUSION COMPUTATION
+WORKSHEET (13E). Combine your allowable exclusions
+from Line 8 of the worksheet and enter the total amount
+on Line 10b, Form 502. On Line 10b, Form 502 check the
+applicable box(es) for yourself and/or spouse.
+If you are a part-year resident, complete the RETIRED
+FOREST/PARK/WILDLIFE R ANGER PENSION EXCLUSION
+COMPUTATION WORKSHEET (13E) using total taxable pen-
+sion and total Social Security and railroad retirement ben-
+efits as if you were a full-year resident. Prorate the amount
+on Line 8 by the number of months of Maryland residence
+divided by 12. However, if you began to receive your pen-
+sion during the tax year you became a Maryland resident,
+use a proration factor of the number of months you were
+a resident divided by the number of months the pension
+was received. Copy the prorated amount from Line 8 of the
+worksheet onto Line 10b, Form 502.
+For example, Pat Taxpayer moved to Maryland on March 1.
+If he started to receive his pension on March 1, he would
+prorate the pension exclusion by 10/10, which would mean
+he would be entitled to the full pension exclusion. However,
+if he began to receive his pension on February 1, Pat would
+prorate his pension by 10/11. In any case, the prorated fac-
+tor may not exceed 1.
+Note: You must complete and attach Form 502R to the
+Form 502 if you and/or your spouse are claiming a pension
+exclusion on Line 10b of Form 502. See the Form 502R for
+additional information.
+Line 11. FEDERALLY TAXED SOCIAL SECURITY AND RAIL-
+ROAD RETIREMENT BENEFITS. If you included in your fed-
+eral adjusted gross income Social Security, Tier I, Tier II and/
+or supplemental railroad retirement benefits, then you must in-
+clude the total amount of such benefits on Line 11. Social Secu-
+rity and railroad retirement benefits are exempt from state tax.
+Note: You must complete and attach Form 502R to the Form
+502 if you or your spouse received any income during the tax year
+(taxable or nontaxable) from Social Security or Railroad Retirement
+(Tier I or Tier II). See Form 502R for additional information.
+Line 12. NONRESIDENT INCOME. If you began or ended your
+residence in Maryland during the year, you may subtract the
+portion of your income received when you were not a resident
+of Maryland. See Instruction 26 for part-year residents and
+Technical Bulletin 1 for military personnel.
+If your state of residence or your period of Maryland residence
+was not the same as that of your spouse and you filed a joint
+return, follow Instruction 26 (c) through (p).
+Line 13. SUBTRACTIONS FROM INCOME. Other certain sub-
+tractions for which you may qualify will be reported on Form
+502SU. Determine which subtractions apply to you and enter
+the amount for each on Form 502SU. Enter the sum of all ap-
+plicable subtractions from Form 502SU on Line 13 of Form 502,
+and enter the code letter(s) that represent the four highest dol-
+lar amounts in the code letter lines. If multiple subtractions ap-
+ply, be sure to identify all of them on Form 502SU and attach it
+to your Form 502.
+Note: If only one of these subtractions applies to you, enter the
+amount and the code letter on Line 13 of Form 502; then the use
+of Form 502SU may be optional.
+CODE LETTER
+a. Payments from a pension system to fire fighters and police-
+men for job related injuries or disabilities (but not more than
+the amount of such payments included in your total income).
+b. Net allowable subtractions from income from pass-through
+entities, not attributable to decoupling.
+c. Net subtractions from income reported by a fiduciary.
+d. Distributions of accumulated income by a fiduciary, if in-
+come tax has been paid by the fiduciary to the State (but
+not more than the amount of such income included in your
+total income).
+e. Profit (without regard to losses) from the sale or exchange
+of bonds issued by the State or local governments of Mary-
+land.
+f. Benefits received from a Keogh plan on which State income
+tax was paid prior to 1967. Attach statement.
+g. Amount of wages and salaries disallowed as a deduction
+due to the work opportunity credit allowed under the Inter-
+nal Revenue Code Section 51. The subtraction is reduced by
+the amount of the credit claimed on Form 500CR, Part O.
+h. Expenses up to $5,000 incurred by a blind person for a
+reader, or up to $1,000 incurred by an employer for a reader
+for a blind employee.
+i. Expenses incurred for reforestation or timber stand im-
+provement of commercial forest land. Qualifications and
+instructions are on Form DNR393, available from the De-
+partment of Natural Resources, visit dnr.Maryland.gov to
+obtain this form.
+j. Amount added to taxable income for the use of an official
+vehicle by a member of a state, county or local police or fire
+department. The amount is stated separately on your W-2
+form.
+
+--- PDF page 17 of 60 ---
+
+9
+k. Up to $12,000 in expenses incurred by parent(s) to adopt a
+child with special needs through a public or nonprofit adop-
+tion agency and up to $10,000 in expenses incurred by
+parent(s) to adopt a child without special needs.
+l. Purchase and installation costs of certain enhanced agricul-
+tural management equipment as certified by the Maryland
+Department of Agriculture. Attach a copy of the certifica-
+tion.
+m. Deductible artist’s contribution. Attach Form 502AC.
+n. Payment received under a fire, rescue, or ambulance per-
+sonnel length of service award program that is funded by
+any county or municipal corporation of the State.
+o. Value of farm products you donated to a gleaning coopera-
+tive as certified by the Maryland Department of Agriculture.
+Attach a copy of the certification.
+p. Up to $15,000 of military pay included in your federal adjusted
+gross income that you received while in the active service of
+any branch of the Uniform Services, including as a member of
+a reserve component called to active duty during the taxable
+year, and which is attributable to service outside the boundar-
+ies of the U.S. or its possessions. To compute the subtraction,
+follow the directions on the MILITARY OVERSEAS INCOME
+WORKSHEET (13B). If your total military pay exceeds $30,000,
+you do not qualify for the subtraction.
+MILITARY OVERSEAS INCOME WORKSHEET (13B)
+When both you and your spouse qualify for this military
+subtraction, complete separate computations for each
+spouse.
+1. ENTER the amount of military pay included in
+your federal adjusted gross income
+attributable to service outside the U.S.
+If greater than $15,000, enter $15,000 . . . . . . . . $ _________
+2. ENTER total military pay received
+during the tax year . . . . . . . . . . . . $ _________
+3. Maximum subtraction . . . . . . . . . . $ 15,000
+4. SUBTRACT the amount on Line 3 from Line 2.
+If this amount is less than zero (0), enter
+zero (0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ _________
+5. SUBTRACT Line 4 from Line 1. This is your
+subtraction from income. If the amount is zero
+(0) or less, you are not eligible for this
+subtraction. INCLUDE this amount on
+Line p of Form 502SU . . . . . . . . . . . . . . . . . . . . $ _________
+q. Unreimbursed vehicle travel expenses for:
+1. A volunteer fire company;
+2. Service as a volunteer for a charitable organization
+whose principal purpose is to provide medical, health or
+nutritional care; AND
+3. Assistance (other than providing transportation to and
+from the school) for handicapped students at a Maryland
+community college. Attach Form 502V.
+r. Amount of pickup contribution shown on Form 1099R
+from the state retirement or pension systems included in
+federal adjusted gross income. The subtraction is limited to
+the amount of pickup contribution or the taxable pension,
+whichever is less. Any amount not allowed to be claimed on
+the current year return may be carried forward to the next
+year until the full amount of the State pickup contribution
+has been claimed.
+s. Amount of interest and dividend income (including capital
+gain distributions) of a dependent child which the parent
+has elected to include in the parent’s federal gross income
+under Internal Revenue Code Section 1(g)(7).
+t. Payments received from the State of Maryland under Title
+12 Subtitle 2 of the Real Property Article (relocation and as-
+sistance payments).
+u. Military Retirement Income. Individuals at lest 55 years of
+age on the last day of the taxable year may subtract up to
+$20,000 of military retirement income, received in the tax-
+able year. Individuals under the age of 55 on the last day
+of the taxable year may subtract up to $12,500 of military
+retirement income received in the taxable year. Military re-
+tirement income means retirement income, including death
+benefits, received as a result of military service.
+v. Up to $15,000 in income from an employee retirement sys-
+tem that is attributable to service as a public safety em-
+ployee for a taxpayer who is age 55 or older on the last day
+of the taxable year. To qualify, you must be a retired cor-
+rectional officer, law enforcement officer, or fire, rescue, or
+emergency services personnel of the United States (Federal
+government), Maryland, or a political subdivision of Mary-
+land. Personnel from the District of Columbia government
+or from the government of any other State do not qualify
+as personnel of the United States. Only subtract income
+that you included on your federal return as taxable income
+received as a pension, annuity or endowment from an “em-
+ployee retirement system” qualified under Section 401(a),
+403 or 457(b) of the Internal Revenue Code.
+va. The Honorable Louis L. Goldstein Volunteer Police, Fire, Res-
+cue and Emergency Medical Services Personnel Subtraction
+Modification Program. $7,000 for each taxpayer who is a
+qualifying volunteer as certified by a public safety organiza-
+tion. Public safety organizations are Maryland police agen-
+cies, Maryland fire, rescue or emergency medical services
+organizations or auxiliary organizations, the U.S. Coast
+Guard Auxiliary, Maryland Defense Force or Maryland Civil
+Air Patrol. Attach a copy of the certification.
+w. Up to $1,500 of unreimbursed expenses that a foster parent
+incurs on behalf of a foster child. The foster parent must be
+approved by a local department to provide 24-hour care for
+a foster child in the house where the foster parent resides.
+A treatment foster parent licensed by a child placement
+agency may not claim the subtraction modification. Foster
+parent includes a kinship parent. The expenses must be ap-
+proved as necessary by the local department of social ser-
+vices or the Montgomery County Department of Health and
+Human Services and may not include an expense for which
+the foster parent receives an allowance or reimbursement
+from any public or private agency.
+xa. Up to $2,500 per contract purchased for advanced tuition
+payments made to the Maryland Prepaid College Trust. See
+Administrative Release 32.
+xb. Up to $2,500 per contributor per beneficiary of the total of
+all amounts contributed to investment accounts under the
+Maryland College Investment Plan. This subtraction modi-
+fication may not be claimed if the account holder received
+a State contribution under § 18-19A-04.1 of the Education
+Article during the taxable year.
+xc. Any amount included in federal adjusted gross income as a
+result of a distribution to a designated beneficiary from a
+Maryland ABLE account, unless it is a refund or nonqualified
+distribution. Designated beneficiary means a designated
+beneficiary as defined in § 18–19C–01 of the Education Ar-
+ticle.
+xd. Up to $2,500 per ABLE account contributor per beneficiary
+of the total of all amounts contributed under the Maryland
+ABLE Program. Subject to the $2,500 annual limitation,
+any amount disallowed as a subtraction because it exceeds
+$2,500 may be carried over until used to the next 10 suc-
+ceeding taxable years as a subtraction.
+xe. An amount included in federal adjusted gross income con-
+tributed by the State into an investment account under §
+18-19A-04.1 of the Education Article during the taxable
+year. This includes amounts included in federal adjusted
+gross income contributed by the State into an investment
+account under the Maryland College Investment Plan.
+y. Any income of an individual that is related to tangible or
+
+--- PDF page 18 of 60 ---
+
+10
+(a) You (b) SpouseTWO-INCOME MARRIED COUPLE SUBTRACTION WORKSHEET (13D)
+1. ENTER the portion of federal adjusted gross income from Line 1 of Form 502 attributable to each
+spouse. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2. ENTER the portion of additions to income from Line 6 of Form 502 attributable to each spouse. . . . . .
+3. ADD Lines 1 and 2. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4. ENTER the portion of subtractions from income from Lines 8 through 13 of Form 502 attributable to
+each spouse. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5. SUBTRACT Line 4 from Line 3. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6. COMPARE the amounts on Lines 5 (a) and (b) and enter the smaller amount here but not less than zero.
+7. ENTER $1,200 or the amount on Line 6, whichever is less. ENTER this amount on Line 14 of Form 502.
+EXEMPTION ADJUSTMENT WORKSHEET (13C)
+Line 1: ENTER the exemption amount to be reported on Line 19 of Form 502 using Exemption Amount Chart (10A).
+(If you are a part-year resident, enter the amount to be reported on Line 19 before it is prorated.). . . . . . . $ ___________
+Line 2: ENTER your federal adjusted gross income as reported on Line 1 of your Form 502 . . . . . . . . . . . . . . . . . . $ ___________
+Line 3: ENTER your income from U.S. obligations (Line ab, Form 502SU) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ ___________
+Line 4: SUBTR ACT amount on Line 3 from amount reported on Line 2. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ ___________
+Line 5: RECALCULATE your exemption amount from Exemption Amount Chart (10A), using the income from Line 4.
+Remember to add your $1,000 exemptions for age and blindness if applicable. . . . . . . . . . . . . . . . . . . . . . . $ ___________
+Line 6: SUBTR ACT the exemption amount calculated on Line 1 from the exemption amount calculated on Line 5.
+If the amount is less than zero (0), enter zero (0). If the amount is zero, you have already received the
+maximum exemption that you are entitled to claim on Form 502 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ ___________
+SPECIFIC INSTRUCTIONS
+NOTE: When both you and your spouse qualify for the retired Forest/Park/Wildlife Ranger pension exclusion, a separate
+column must be completed for each spouse.
+Line 1. Enter your qualifying pension and retirement annuity included in your federal adjusted gross income. Do not include
+Social Security or Railroad Retirement. Do not include any amount subtracted for military retirement
+income. See code letter u in Instruction 13.
+Line 2. The maximum Social Security benefit is $41,200.
+Line 3. Total benefits you received from Social Security and/or Railroad Retirement (Tier I, Tier II and/or supplemental).
+Line 4. Subtract Line 3 from Line 2. If less than 0, enter 0.
+Line 5. Enter your net taxable pension and retirement annuity included in your federal adjusted gross income which is
+attributable to your employment as a Forest/Park/Wildlife Ranger of the United States, the State of Maryland or a
+political subdivision of Maryland. Do not include any amount subtracted for military retirement income (see code letter
+“u” in Instruction 13) or public safety retirement income (see code letter v in Instruction 13).
+Line 6. The maximum statutory exclusion is $15,000.
+Line 7. Enter smaller amount of Line 5 or Line 6.
+Line 8. Enter smaller amount of Line 4 or Line 7. This is your excludable amount. If you and your spouse both qualify for the
+pension exclusion, combine your allowable exclusions and enter the total amount on Line 10b, Form 502.
+You Spouse
+1. Qualifying pension and retirement annuity included in your federal adjusted gross
+income (Do not include Social Security or Railroad Retirement).. . . . . . . . . . . . . . . . . . . .
+2. Maximum allowable Social Security benefit. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $41,200 $41,200
+3. Total benefits you received from Social Security and/or Railroad Retirement. . . . . . . . . . .
+4. Subtract Line 3 from Line 2. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5. Net taxable pension and retirement annuity included in your federal adjusted gross income
+attributable to employment as a Forest/Park/Wildlife Ranger of the United States, State of
+Maryland or a political subdivision of Maryland . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6. Maximum allowable statutory exclusion. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $15,000 $15,000
+7. Tentative excludable amount (smaller of Line 5 or Line 6) . . . . . . . . . . . . . . . . . . . . . . . .
+8. Total exclusion (lesser of Line 4 or Line 7). If you and your spouse both qualify for the
+pension exclusion, combine your allowable exclusions and enter the total amount on Line
+10b, Form 502. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+RETIRED FOREST/PARK/WILDLIFE RANGER PENSION EXCLUSION COMPUTATION WORKSHEET (13E)
+Review carefully the age and prior employment requirements in the instructions before completing this worksheet.
+Do not use this worksheet if you are 65 or older, totally disabled, or have a spouse who is totally disabled. Use Worksheet (13A).
