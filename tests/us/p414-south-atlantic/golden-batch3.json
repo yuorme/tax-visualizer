@@ -60,24 +60,45 @@
     "oneChild": 3763,
     "twoChildren": 5109,
     "phaseoutAtAge30": 2386,
+    "pretax401k": 2386,
     "ineligible": 0
   },
   "childCare": {
     "atLimit": 1225,
     "aboveLimit": 0,
     "twoProvidersOneChild": 1050,
+    "afterReimbursement": 900,
+    "unresolvedEmployerBenefit": "dcChildCare.employerBenefits",
+    "legacyEmployerBenefitGap": "dcChildCare.employerBenefits",
     "twoChildren": 1525
   },
   "scheduleH": {
     "age64": 0,
     "age70": 1475,
     "seniorIncomeCeiling": 1237,
-    "contributionHalfDollar": 148,
+    "contributionHalfDollar": 149,
     "lastLeaseAnnualized": 1475,
+    "defaultOwnerBill": 1148,
+    "defaultSharedRent": 1475,
+    "missingFinalTerm": "dcScheduleH.finalDcRentalMonths",
+    "conflictingClaimantAge": "dcScheduleH.claimantAge",
+    "removedSpouseGap": "dcScheduleH.claimantId",
+    "aboveBothIncomeCaps": { "credit": 0, "netYearlyTax": 29452 },
+    "twelveMonthDcLease": {
+      "dcCredit": 1475,
+      "estimatedWithEnteredRent": false,
+      "michiganTenMonthCredit": 1110,
+      "michiganFullYearCredit": 1524
+    },
+    "michiganCreditWithFullYearRent": 1524,
     "knownSupplement": 675,
     "ineligible": 0
   },
-  "gaps": {
-    "childlessEitcJanuaryBirthday": { "engineCreditAtCalendarAge24": 0, "returnCreditAtTaxAge25": 664 }
+  "childlessEitcJanuaryBirthday": {
+    "laterBirthdayAt24": 0,
+    "already25": 664,
+    "turning25": 664,
+    "turning65": 664,
+    "seniorHouseholdGap": "filingUnit.adults.age"
   }
 }

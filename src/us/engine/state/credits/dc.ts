@@ -1,3 +1,5 @@
+import { attainedAge } from "../../../contracts/household.ts";
+import type { Evidence } from "../../../contracts/values.ts";
 import { type Fields, program as federalProgram } from "../../federal/parameters.ts";
 import { earnedIncomeCredit, eitcTableAmount } from "../../federal/tables.ts";
 import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
@@ -10,7 +12,6 @@ import {
   federalLines,
   number,
   percentage,
-  propertyExcess,
   qualifyingChildren,
   resolvedEvidence,
   rows,
@@ -29,12 +30,20 @@ function monthEnd(params: Fields, key: string): number {
 }
 
 /** Rent at the final lease, annualized only when the other DC leases establish the rest of the year. */
-function scheduleHRent(input: CreditInput, yearMonths: number, annualizeFinalLease: boolean) {
+function scheduleHRent(
+  input: CreditInput,
+  yearMonths: number,
+  annualizeFinalLease: boolean,
+  readAmount: typeof amount,
+) {
   const facts = input.jurisdictionInputs.dcScheduleH;
-  const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
+  if (facts?.priorDcRentalMonths !== undefined && facts.finalDcRentalMonths === undefined)
+    throw new CoverageError("dcScheduleH.finalDcRentalMonths", "Enter the duration of the final DC lease");
+  const months =
+    facts?.finalDcRentalMonths ?? readAmount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
   if (months !== yearMonths && (!annualizeFinalLease || facts?.priorDcRentalMonths === undefined))
     throw new CoverageError(
-      "quantities.qualifyingRentMonths",
+      facts?.finalDcRentalMonths === undefined ? "quantities.qualifyingRentMonths" : "dcScheduleH.priorDcRentalMonths",
       "Earlier DC tenancies are required to establish the full year",
     );
   if (!months || months + (facts?.priorDcRentalMonths ?? 0) !== yearMonths) return 0;
@@ -51,9 +60,32 @@ function scheduleHRent(input: CreditInput, yearMonths: number, annualizeFinalLea
     input.quantities.rentBasis !== "actual-qualifying-rent"
   )
     throw new CoverageError("quantities.monthlyQualifyingRent", "Enter the rent paid under the last lease");
-  return months === yearMonths
-    ? amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent")
-    : decimalProduct(amount(input.quantities.monthlyQualifyingRent, "quantities.monthlyQualifyingRent"), yearMonths);
+  return facts?.finalDcRentalMonths === undefined
+    ? readAmount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent")
+    : decimalProduct(
+        readAmount(input.quantities.monthlyQualifyingRent, "quantities.monthlyQualifyingRent"),
+        yearMonths,
+      );
+}
+
+function scheduleHSenior(input: CreditInput, params: Fields) {
+  const facts = input.jurisdictionInputs.dcScheduleH;
+  const adults = input.filingUnit.adults;
+  const named = facts?.claimantId ? adults.filter(adult => adult.id === facts.claimantId) : adults;
+  if (!named.length)
+    throw new CoverageError("dcScheduleH.claimantId", "Select a current filing adult for the saved Schedule H claim");
+  const claimants = named.filter(adult => facts?.claimantAge === undefined || adult.age === facts.claimantAge);
+  if (!claimants.length)
+    throw new CoverageError(
+      "dcScheduleH.claimantAge",
+      "Match the Schedule H claimant to a filing adult's calendar age. Senior household coverage: #683.",
+    );
+  if (params["senior-minimum-age"] === undefined) return false;
+  const minimum = number(params, "senior-minimum-age", "years");
+  const senior = claimants[0].age >= minimum;
+  if (claimants.some(adult => adult.age >= minimum !== senior))
+    throw new CoverageError("dcScheduleH.claimantId", "Identify the filing adult claiming Schedule H");
+  return senior;
 }
 
 export const districtCredits: CreditRegistry = {
@@ -89,7 +121,7 @@ export const districtCredits: CreditRegistry = {
       if (
         qualifyingChildren(input).length ||
         !input.filingUnit.adults.some(
-          a => a.age >= number(params, "minimum-age", "years") && a.age < number(params, "age-under", "years"),
+          a => attainedAge(a) >= number(params, "minimum-age", "years") && a.age < number(params, "age-under", "years"),
         )
       )
         return { amount: 0 };
@@ -173,7 +205,12 @@ export const districtCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const { base, filingUnit } = input;
-      if (!filingUnit.dependentCare?.persons.length && !filingUnit.dependents.some(child => child.dcChildCare))
+      const excluded = (filingUnit.dependentCare ?? filingUnit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+      if (
+        !excluded &&
+        !filingUnit.dependentCare?.persons.length &&
+        !filingUnit.dependents.some(child => child.dcChildCare)
+      )
         return { amount: 0 };
       const taxable = base.returnLines.separateOnOneReturn
         ? base.returnLines.combinedAdjustedGrossIncome - base.returnLines.combinedDeduction
@@ -181,6 +218,12 @@ export const districtCredits: CreditRegistry = {
       if (taxable > byStatus(params, "keeping-care-income-limit", filingUnit.filingStatus)) return { amount: 0 };
       const testMonth = monthEnd(params, "age-test-date");
       const lastPreKMonth = monthEnd(params, "pre-k-eligible-expenses-through");
+      const maximum = number(params, "keeping-care-maximum", "USD/year");
+      const employerGap = () =>
+        new CoverageError(
+          "dcChildCare.employerBenefits",
+          "Schedule ELC needs the eligible payments behind the employer benefit. See #679 (https://github.com/yuorme/tax-visualizer/issues/679).",
+        );
       let total = 0;
       for (const child of filingUnit.dependents) {
         if (!section24Dependent(child)) continue;
@@ -190,6 +233,7 @@ export const districtCredits: CreditRegistry = {
         if (!care) {
           // Before the birthday the child could be one year younger at the September test.
           if (child.age > ageLimit) continue;
+          if (excluded > 0) throw employerGap();
           const possible =
             typeof shared === "number"
               ? shared > 0
@@ -211,7 +255,7 @@ export const districtCredits: CreditRegistry = {
         if (age >= ageLimit) continue;
         const preK = age >= number(params, "pre-k-minimum-age", "years");
         const payments = Array.isArray(shared) ? shared : care.payments;
-        if (!payments && shared !== 0)
+        if (!payments && shared !== 0 && !excluded)
           throw new CoverageError(
             "dcChildCare.payments",
             "Itemize the child's care payments by service month and facility",
@@ -224,7 +268,9 @@ export const districtCredits: CreditRegistry = {
               (child.age > 0 || p.serviceMonth >= care.birthMonth),
           )
           .map(p => p.amountPaid);
-        total += Math.min(number(params, "keeping-care-maximum", "USD/year"), Math.round(decimalSum(...paid)));
+        const award = Math.min(maximum, Math.round(decimalSum(...paid)));
+        if (excluded > 0 && award < maximum) throw employerGap();
+        total += award;
       }
       return { amount: total };
     },
@@ -235,20 +281,30 @@ export const districtCredits: CreditRegistry = {
     calculate: ({ input }, { params, effective }) => {
       const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
       const facts = input.jurisdictionInputs.dcScheduleH;
-      const claimantAge = facts?.claimantAge ?? Math.max(...input.filingUnit.adults.map(a => a.age));
-      const senior =
-        params["senior-minimum-age"] !== undefined && claimantAge >= number(params, "senior-minimum-age", "years");
-      if (income > number(params, senior ? "senior-income-cap" : "non-senior-income-cap", "USD/year"))
-        return { amount: 0 };
       const renter = input.quantities.tenure === "renter";
       if (renter && facts?.taxablePrivateRental === false) return { amount: 0 };
+      const ordinaryCap = number(params, "non-senior-income-cap", "USD/year");
+      if (
+        income > ordinaryCap &&
+        (params["senior-minimum-age"] === undefined || income > number(params, "senior-income-cap", "USD/year"))
+      )
+        return { amount: 0 };
+      const senior = scheduleHSenior(input, params);
+      if (income > (senior ? number(params, "senior-income-cap", "USD/year") : ordinaryCap)) return { amount: 0 };
       const entireYear = Number(effective.through.slice(5, 7)) - Number(effective.from.slice(5, 7)) + 1;
+      const evidence: Evidence[] = [];
+      const readHousingAmount: typeof amount = (field, path) => {
+        evidence.push(...resolvedEvidence(field));
+        return amount(field, path);
+      };
       const tax =
         input.quantities.tenure === "owner"
-          ? Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"))
+          ? Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"))
           : Math.round(
               decimalProduct(
-                Math.round(scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true)),
+                Math.round(
+                  scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount),
+                ),
                 percentage(params, "rent-property-tax-percent"),
               ),
             );
@@ -258,16 +314,10 @@ export const districtCredits: CreditRegistry = {
       if (!band) throw new CoverageError("income-contribution-bands", "No applicable Schedule H income band");
       // The owner bill is net of bill relief. Schedule H is a separate income-tax refund, even when that flag is true.
       const rate = senior ? percentage(params, "senior-income-contribution-rate") : percentage(band, "rate");
-      const credit = propertyExcess(tax, income, rate, number(params, "maximum", "USD/year"));
+      const excess = decimalSum(tax, -decimalProduct(income, rate));
+      const credit = Math.round(Math.min(number(params, "maximum", "USD/year"), Math.max(0, excess)));
       const supplement = renter ? Math.round(facts?.annualRentalSupplement ?? 0) : 0;
-      return {
-        amount: Math.max(0, credit - supplement),
-        evidence: resolvedEvidence(
-          input.quantities.tenure === "owner"
-            ? input.jurisdictionInputs.annualOwnerTax
-            : input.jurisdictionInputs.annualQualifyingRent,
-        ),
-      };
+      return { amount: Math.max(0, credit - supplement), evidence };
     },
   },
 };
