@@ -25,5 +25,17 @@
   "januaryBirthday": { "gap": "dcScheduleH.claimantAge", "subtotal": 8673.825 },
   "conflictingAge": { "gap": "dcScheduleH.claimantAge", "subtotal": 2147.5 },
   "conflictingSpouse": { "gap": "dcScheduleH.claimantAge", "subtotal": 8673.825 },
-  "ambiguousSpouses": { "gap": "dcScheduleH.claimantId", "subtotal": 8673.825 }
+  "ambiguousSpouses": { "gap": "dcScheduleH.claimantId", "subtotal": 8673.825 },
+  "mixedTenure": { "credit": 479, "total": 16727.825 },
+  "unknownPriorTenure": { "gap": "dcScheduleH.priorDcOwnerMonths", "subtotal": 6123.825 },
+  "formerBillMissing": { "gap": "annualPropertyBill", "subtotal": 6123.825 },
+  "youngerSoleOwner": { "credit": 0, "total": 13772.825 },
+  "unknownClaimantEligibility": { "gap": "dcScheduleH.eligibleClaimantIds", "subtotal": 8673.825 },
+  "eligibleOlderSpouse": { "credit": 149, "total": 13623.825 },
+  "youngerSoleTenant": { "credit": 0, "total": 11222.825 },
+  "olderSoleTenant": { "credit": 479, "total": 10743.825 },
+  "staleAgeAboveCeiling": { "gap": "dcScheduleH.claimantAge", "subtotal": 11045.7265 },
+  "staleAgeExemptRental": { "gap": "dcScheduleH.claimantAge", "subtotal": 1147.5 },
+  "januaryBirthdayOverOrdinaryCap": { "gap": "dcScheduleH.claimantAge", "subtotal": 15355 },
+  "savedCalendarBirthday": { "credit": 550, "total": 1597.5 }
 }

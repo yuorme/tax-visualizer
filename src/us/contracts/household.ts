@@ -367,6 +367,9 @@ export const homeOverridesSchema = z
         claimantId: z.string().min(1).optional(),
         // Older saves identify the claimant by calendar age. Match it to a filing adult before use.
         claimantAge: nonnegativeSchema.int().optional(),
+        // Filing adults who were owners of record or rent-paying tenants for the entered qualifying payment.
+        eligibleClaimantIds: z.array(z.string().min(1)).optional(),
+        priorDcOwnerMonths: nonnegativeSchema.int().max(12).optional(),
         finalDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         taxablePrivateRental: z.boolean().optional(),
@@ -586,6 +589,7 @@ export const scenarioSchema = z
       const rentalFacts =
         housing.finalDcRentalMonths !== undefined ||
         housing.priorDcRentalMonths !== undefined ||
+        housing.priorDcOwnerMonths !== undefined ||
         housing.taxablePrivateRental !== undefined ||
         housing.annualRentalSupplement !== undefined;
       if (rentalFacts && s.tenure !== "renter")
@@ -594,11 +598,14 @@ export const scenarioSchema = z
           path: ["homeOverrides", "dcScheduleH"],
           message: "Rental facts require renter tenure",
         });
-      if ((housing.priorDcRentalMonths ?? 0) + (housing.finalDcRentalMonths ?? 0) > 12)
+      if (
+        (housing.priorDcRentalMonths ?? 0) + (housing.priorDcOwnerMonths ?? 0) + (housing.finalDcRentalMonths ?? 0) >
+        12
+      )
         ctx.addIssue({
           code: "custom",
           path: ["homeOverrides", "dcScheduleH"],
-          message: "DC rental months exceed the year",
+          message: "DC housing months exceed the year",
         });
       if (housing.annualRentalSupplement && s.housingSubsidyStatus === "unsubsidized")
         ctx.addIssue({
@@ -620,7 +627,7 @@ export const scenarioSchema = z
     }
     if (s.homeOverrides?.ndPropertyRelief && s.homeOverrides.ndPropertyRelief.tenure !== s.tenure)
       ctx.addIssue({ code: "custom", path: ["homeOverrides", "ndPropertyRelief"], message: "Claim must match tenure" });
-    if (s.tenure === "renter" && s.homeOverrides?.annualPropertyBill !== undefined) {
+    if (s.tenure === "renter" && !housing?.priorDcOwnerMonths && s.homeOverrides?.annualPropertyBill !== undefined) {
       ctx.addIssue({
         code: "custom",
         path: ["homeOverrides", "annualPropertyBill"],

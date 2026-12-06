@@ -76,14 +76,17 @@ test("A senior with $15,000 wages gets neither childless EITC; a saved age canno
   checkGap(owner([15000], [70], 1000, { claimantAge: 40 }), golden.conflictingAge);
 });
 
-test("Either spouse may be the DC Schedule H claimant", () => {
+test("Either eligible spouse may be the DC Schedule H claimant", () => {
   for (const ages of [
     [69, 70],
     [70, 69],
   ]) {
     for (const [index, age] of ages.entries()) {
       const row = checkReturn(
-        owner([40025, 40025], ages, 2550, { claimantId: `adult-${index}` }),
+        owner([40025, 40025], ages, 2550, {
+          claimantId: `adult-${index}`,
+          eligibleClaimantIds: ["adult-0", "adult-1"],
+        }),
         age === 70 ? golden.olderSpouse : golden.youngerSpouse,
       );
       assert.equal(row.income.federal.additionalLines.additionalStandardDeduction, 3300);
@@ -134,7 +137,10 @@ test("DC allows a blindness box without Part V and counts only the eligible join
   const blind = owner([40000], [40], 500);
   blind.filingUnit.adults[0].legallyBlind = true;
   checkReturn(blind, golden.blindOnly);
-  const spouse = checkReturn(owner([40025, 40025], [40, 70], 2550, { claimantId: "adult-1" }), golden.oneSeniorSpouse);
+  const spouse = checkReturn(
+    owner([40025, 40025], [40, 70], 2550, { claimantId: "adult-1", eligibleClaimantIds: ["adult-1"] }),
+    golden.oneSeniorSpouse,
+  );
   assert.equal(spouse.income.federal.additionalLines.enhancedSeniorDeduction, 6000);
   assert.equal(spouse.income.federal.additionalLines.additionalStandardDeduction, 1650);
 });
@@ -280,4 +286,100 @@ test("Calculation F limits the itemized pool before Calculation J divides it", (
   );
   assert.ok(result.status === "complete");
   assert.equal(result.value[0].returnLines.combinedDeduction, golden.limitedItemizedSplit.combinedDeduction);
+});
+
+test("DC annualizes the final lease after verified ownership and accounts for the former bill separately", () => {
+  const rent = household("US-DC", {
+    wages: [80050],
+    entries: { monthlyQualifyingRent: 1200 },
+    overrides: { dcScheduleH: { finalDcRentalMonths: 6, priorDcRentalMonths: 0 } },
+  });
+  rent.filingUnit.adults[0].age = 70;
+  rent.housingSubsidyStatus = "unsubsidized";
+  const overrides = rent.homeOverrides;
+  assert.ok(overrides?.dcScheduleH);
+  checkGap(rent, golden.unknownPriorTenure);
+  overrides.dcScheduleH.priorDcOwnerMonths = 6;
+  checkGap(rent, golden.formerBillMissing);
+  overrides.annualPropertyBill = 675;
+  const row = checkReturn(rent, golden.mixedTenure);
+  assert.equal(row.tax("property"), 675);
+  overrides.propertyReliefAlreadyIncluded = false;
+  checkGap(rent, golden.formerBillMissing);
+  delete overrides.propertyReliefAlreadyIncluded;
+  overrides.annualPropertyBill = 0;
+  checkReturn(rent, golden.positiveRent);
+  overrides.dcScheduleH.priorDcOwnerMonths = 0;
+  delete overrides.annualPropertyBill;
+  checkReturn(rent, golden.zeroBill);
+  overrides.dcScheduleH.priorDcOwnerMonths = 7;
+  assert.throws(() => calculateHousehold(rent, district), /exceed the year/);
+});
+
+test("DC v2 checks the deed when a spouse selects the senior owner award", () => {
+  const ages = [69, 70];
+  const wages = [40025, 40025];
+  checkGap(owner(wages, ages, 2550, { claimantId: "adult-1" }), golden.unknownClaimantEligibility);
+  for (const claimantId of [undefined, "adult-0", "adult-1"])
+    checkReturn(owner(wages, ages, 2550, { eligibleClaimantIds: ["adult-0"], claimantId }), golden.youngerSoleOwner);
+  checkGap(owner(wages, ages, 2550, { eligibleClaimantIds: ["adult-0"], claimantAge: 70 }), golden.conflictingSpouse);
+  const both = owner(wages, ages, 2550, { eligibleClaimantIds: ["adult-0", "adult-1"] });
+  both.filingUnit.adults[0].januaryFirstBirthday = true;
+  checkReturn(both, golden.eligibleOlderSpouse);
+});
+
+test("Only an eligible rent payer can claim the senior renter award", () => {
+  const rent = household("US-DC", {
+    wages: [40025, 40025],
+    status: "married-filing-jointly",
+    entries: { monthlyQualifyingRent: 1200 },
+    overrides: { dcScheduleH: { eligibleClaimantIds: ["adult-0"] } },
+  });
+  rent.housingSubsidyStatus = "unsubsidized";
+  rent.filingUnit.adults[0].age = 69;
+  rent.filingUnit.adults[1].age = 70;
+  checkReturn(rent, golden.youngerSoleTenant);
+  assert.ok(rent.homeOverrides?.dcScheduleH);
+  rent.homeOverrides.dcScheduleH.eligibleClaimantIds = ["adult-1"];
+  checkReturn(rent, golden.olderSoleTenant);
+});
+
+test("A conflicting saved age survives both zero-credit exits until corrected", () => {
+  const over = owner([92101], [70], 4000, { claimantAge: 40 });
+  checkGap(over, golden.staleAgeAboveCeiling);
+  assert.ok(over.homeOverrides?.dcScheduleH);
+  over.homeOverrides.dcScheduleH.claimantAge = 70;
+  checkReturn(over, golden.aboveCeiling);
+  const exempt = household("US-DC", {
+    wages: [15000],
+    entries: { monthlyQualifyingRent: 1200 },
+    overrides: { dcScheduleH: { claimantAge: 40, taxablePrivateRental: false } },
+  });
+  exempt.filingUnit.adults[0].age = 70;
+  checkGap(exempt, golden.staleAgeExemptRental);
+  assert.ok(exempt.homeOverrides?.dcScheduleH);
+  exempt.homeOverrides.dcScheduleH.claimantAge = 70;
+  checkReturn(exempt, { credit: 0, total: 1147.5 });
+});
+
+test("The January 1 ordinary award respects its income cap and matches the saved calendar age", () => {
+  const capped = owner([70000], [69], 10000);
+  capped.filingUnit.adults[0].januaryFirstBirthday = true;
+  checkGap(capped, golden.januaryBirthdayOverOrdinaryCap);
+  const saved = owner([15000], [69], 1000, { claimantAge: 69 });
+  saved.filingUnit.adults[0].januaryFirstBirthday = true;
+  checkReturn(saved, golden.savedCalendarBirthday);
+});
+
+test("The 2026 Schedule H selects v2 and archived v1 retains its original claimant rule", () => {
+  const archived = structuredClone(district);
+  const credits = archived.jurisdictions[0].housingCredits;
+  assert.ok(credits.status === "available");
+  const program = credits.programs.find(p => p.id === "dc-schedule-h");
+  assert.ok(program);
+  assert.equal(program.program, "dc-schedule-h-v2");
+  program.program = "dc-schedule-h-v1";
+  const saved = owner([40025, 40025], [69, 70], 2550, { claimantId: "adult-1" });
+  assert.equal(complete(saved, archived).credit("dc-schedule-h"), golden.olderSpouse.credit);
+  checkGap(saved, golden.unknownClaimantEligibility);
 });

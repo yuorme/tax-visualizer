@@ -320,9 +320,15 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       "USD/year",
       "Enter the Indiana property bill after senior or blindness relief (#696)",
     );
+  // The final DC lease determines Schedule H. Tax paid on the former home still enters the ledger and Schedule A.
+  if (overrides?.dcScheduleH?.priorDcOwnerMonths)
+    inputs.annualOwnerTax =
+      overrides.annualPropertyBill === undefined
+        ? missing("USD/year", "Enter the actual DC tax paid on the former home (#702)")
+        : entered(overrides.annualPropertyBill, "USD/year");
   if (
     data.jurisdiction === "US-DC" &&
-    quantities.tenure === "owner" &&
+    (quantities.tenure === "owner" || overrides?.dcScheduleH?.priorDcOwnerMonths) &&
     !propertyReliefAlreadyIncluded &&
     overrides?.annualPropertyBill !== 0 &&
     scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))

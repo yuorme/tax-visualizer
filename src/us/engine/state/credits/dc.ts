@@ -30,7 +30,7 @@ function monthEnd(params: Fields, key: string): number {
 }
 
 /** Rent at the final lease, annualized only when the other DC leases establish the rest of the year. */
-function scheduleHRent(
+function legacyScheduleHRent(
   input: CreditInput,
   yearMonths: number,
   annualizeFinalLease: boolean,
@@ -38,15 +38,26 @@ function scheduleHRent(
 ) {
   const facts = input.jurisdictionInputs.dcScheduleH;
   if (facts?.priorDcRentalMonths !== undefined && facts.finalDcRentalMonths === undefined)
-    throw new CoverageError("dcScheduleH.finalDcRentalMonths", "Enter the duration of the final DC lease (#702)");
+    throw new CoverageError("dcScheduleH.finalDcRentalMonths", "Enter the duration of the final DC lease");
   const months =
     facts?.finalDcRentalMonths ?? readAmount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
   if (months !== yearMonths && (!annualizeFinalLease || facts?.priorDcRentalMonths === undefined))
     throw new CoverageError(
       facts?.finalDcRentalMonths === undefined ? "quantities.qualifyingRentMonths" : "dcScheduleH.priorDcRentalMonths",
-      "Earlier DC tenancies are required to establish the full year (#702)",
+      "Earlier DC tenancies are required to establish the full year",
     );
   if (!months || months + (facts?.priorDcRentalMonths ?? 0) !== yearMonths) return 0;
+  return qualifyingRent(input, months, yearMonths, readAmount, false);
+}
+
+function qualifyingRent(
+  input: CreditInput,
+  months: number,
+  yearMonths: number,
+  readAmount: typeof amount,
+  requireActual: boolean,
+) {
+  const facts = input.jurisdictionInputs.dcScheduleH;
   if (
     input.quantities.housingSubsidyStatus !== "unsubsidized" &&
     !(facts?.taxablePrivateRental && facts.annualRentalSupplement !== undefined)
@@ -56,9 +67,7 @@ function scheduleHRent(
       "Enter the rental supplement and whether the property is a taxable private rental (#702)",
     );
   if (
-    (months !== yearMonths ||
-      input.quantities.housingSubsidyStatus !== "unsubsidized" ||
-      input.filingUnit.adults.some(outsideWorkingAgeCoverage)) &&
+    (requireActual || months !== yearMonths || input.quantities.housingSubsidyStatus !== "unsubsidized") &&
     input.quantities.rentBasis !== "actual-qualifying-rent"
   )
     throw new CoverageError("quantities.monthlyQualifyingRent", "Enter the rent paid under the last lease (#702)");
@@ -70,31 +79,102 @@ function scheduleHRent(
       );
 }
 
-function scheduleHSenior(input: CreditInput, params: Fields) {
+function legacyScheduleHSenior(input: CreditInput, params: Fields) {
   const facts = input.jurisdictionInputs.dcScheduleH;
   const adults = input.filingUnit.adults;
   const named = facts?.claimantId ? adults.filter(adult => adult.id === facts.claimantId) : adults;
   if (!named.length)
-    throw new CoverageError(
-      "dcScheduleH.claimantId",
-      "Select a current filing adult for the saved Schedule H claim (#702)",
-    );
+    throw new CoverageError("dcScheduleH.claimantId", "Select a current filing adult for the saved Schedule H claim");
   const claimants = named.filter(adult => facts?.claimantAge === undefined || adult.age === facts.claimantAge);
   if (!claimants.length)
     throw new CoverageError(
       "dcScheduleH.claimantAge",
-      "Match the saved Schedule H age to the claimant’s calendar age (#702).",
+      "Match the Schedule H claimant to a filing adult's calendar age. Senior household coverage: #683.",
     );
   if (params["senior-minimum-age"] === undefined) return false;
   const minimum = number(params, "senior-minimum-age", "years");
-  if (claimants.every(adult => adult.age >= minimum)) return true;
-  if (claimants.every(adult => attainedAge(adult) < minimum)) return false;
-  if (claimants.some(adult => adult.januaryFirstBirthday && adult.age < minimum && attainedAge(adult) >= minimum))
-    return new CoverageError(
-      "dcScheduleH.claimantAge",
-      "The Schedule H age-70 rule for a January 1 birthday needs OTR confirmation (#702)",
+  const senior = claimants[0].age >= minimum;
+  if (claimants.some(adult => adult.age >= minimum !== senior))
+    throw new CoverageError("dcScheduleH.claimantId", "Identify the filing adult claiming Schedule H");
+  return senior;
+}
+
+function scheduleHRent(
+  input: CreditInput,
+  yearMonths: number,
+  annualizeFinalLease: boolean,
+  readAmount: typeof amount,
+) {
+  const facts = input.jurisdictionInputs.dcScheduleH;
+  const priorRent = facts?.priorDcRentalMonths;
+  const priorOwned = facts?.priorDcOwnerMonths;
+  if ((priorRent !== undefined || priorOwned !== undefined) && facts?.finalDcRentalMonths === undefined)
+    throw new CoverageError("dcScheduleH.finalDcRentalMonths", "Enter the duration of the final DC lease (#702)");
+  const months =
+    facts?.finalDcRentalMonths ?? readAmount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
+  if (!months) return 0;
+  if (months !== yearMonths && !annualizeFinalLease)
+    throw new CoverageError(
+      "dcScheduleH.finalDcRentalMonths",
+      "The Schedule H program must establish how to annualize the final lease (#702)",
     );
-  return new CoverageError("dcScheduleH.claimantId", "Identify the filing adult claiming Schedule H (#702)");
+  if (months + (priorRent ?? 0) + (priorOwned ?? 0) < yearMonths) {
+    if (facts?.finalDcRentalMonths === undefined)
+      throw new CoverageError(
+        "quantities.qualifyingRentMonths",
+        "Enter the final lease and earlier DC housing history (#702)",
+      );
+    if (priorRent === undefined)
+      throw new CoverageError("dcScheduleH.priorDcRentalMonths", "Enter earlier qualifying DC rental months (#702)");
+    if (priorOwned === undefined)
+      throw new CoverageError("dcScheduleH.priorDcOwnerMonths", "Enter earlier months as a DC owner of record (#702)");
+    return 0;
+  }
+  return qualifyingRent(input, months, yearMonths, readAmount, input.filingUnit.adults.some(outsideWorkingAgeCoverage));
+}
+
+function matchingClaimants(input: CreditInput) {
+  const facts = input.jurisdictionInputs.dcScheduleH;
+  const adults = input.filingUnit.adults.filter(adult => !facts?.claimantId || adult.id === facts.claimantId);
+  if (facts?.claimantAge === undefined) return adults;
+  const matched = adults.filter(
+    adult =>
+      adult.age === facts.claimantAge &&
+      (facts.claimantId || !facts.eligibleClaimantIds?.length || facts.eligibleClaimantIds.includes(adult.id)),
+  );
+  if (!matched.length)
+    throw new CoverageError(
+      "dcScheduleH.claimantAge",
+      "Match the saved Schedule H age to the claimant’s calendar age (#702)",
+    );
+  return matched;
+}
+
+function scheduleHSenior(input: CreditInput, params: Fields, claimants: ReturnType<typeof matchingClaimants>) {
+  const facts = input.jurisdictionInputs.dcScheduleH;
+  const eligible = facts?.eligibleClaimantIds;
+  if (!claimants.length)
+    throw new CoverageError(
+      "dcScheduleH.claimantId",
+      "Select a current filing adult for the saved Schedule H claim (#702)",
+    );
+  if (eligible?.some(id => !input.filingUnit.adults.some(adult => adult.id === id)))
+    throw new CoverageError(
+      "dcScheduleH.eligibleClaimantIds",
+      "Update the filing adults eligible for the housing payment (#702)",
+    );
+  const candidates = eligible ? claimants.filter(adult => eligible.includes(adult.id)) : claimants;
+  if (!candidates.length) return null;
+  const minimum = number(params, "senior-minimum-age", "years");
+  if (candidates.every(adult => adult.age >= minimum) || (eligible && candidates.some(adult => adult.age >= minimum)))
+    return true;
+  if (candidates.every(adult => attainedAge(adult) < minimum)) return false;
+  if (candidates.some(adult => adult.age >= minimum))
+    return new CoverageError("dcScheduleH.claimantId", "Identify the eligible owner of record or rent payer (#702)");
+  return new CoverageError(
+    "dcScheduleH.claimantAge",
+    "The Schedule H age-70 rule for a January 1 birthday needs OTR confirmation (#702)",
+  );
 }
 
 export const districtCredits: CreditRegistry = {
@@ -318,7 +398,55 @@ export const districtCredits: CreditRegistry = {
         (params["senior-minimum-age"] === undefined || income > number(params, "senior-income-cap", "USD/year"))
       )
         return { amount: 0 };
-      const senior = scheduleHSenior(input, params);
+      const senior = legacyScheduleHSenior(input, params);
+      if (income > (senior ? number(params, "senior-income-cap", "USD/year") : ordinaryCap)) return { amount: 0 };
+      const entireYear = Number(effective.through.slice(5, 7)) - Number(effective.from.slice(5, 7)) + 1;
+      const evidence: Evidence[] = [];
+      const readHousingAmount: typeof amount = (field, path) => {
+        evidence.push(...resolvedEvidence(field));
+        return amount(field, path);
+      };
+      const tax =
+        input.quantities.tenure === "owner"
+          ? Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"))
+          : Math.round(
+              decimalProduct(
+                Math.round(
+                  legacyScheduleHRent(
+                    input,
+                    entireYear,
+                    params["annualize-final-dc-lease"] === true,
+                    readHousingAmount,
+                  ),
+                ),
+                percentage(params, "rent-property-tax-percent"),
+              ),
+            );
+      const band = rows(params["income-contribution-bands"], "income-contribution-bands").findLast(
+        row => income >= number(row, "from", "USD/year"),
+      );
+      if (!band) throw new CoverageError("income-contribution-bands", "No applicable Schedule H income band");
+      // The owner bill is net of bill relief. Schedule H is a separate income-tax refund, even when that flag is true.
+      const rate = senior ? percentage(params, "senior-income-contribution-rate") : percentage(band, "rate");
+      const excess = decimalSum(tax, -decimalProduct(income, rate));
+      const credit = Math.round(Math.min(number(params, "maximum", "USD/year"), Math.max(0, excess)));
+      const supplement = renter ? Math.round(facts?.annualRentalSupplement ?? 0) : 0;
+      return { amount: Math.max(0, credit - supplement), evidence };
+    },
+  },
+  "dc-schedule-h-v2": {
+    order: 120,
+    scope: "filing-unit",
+    calculate: ({ input }, { params, effective }) => {
+      const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
+      const facts = input.jurisdictionInputs.dcScheduleH;
+      const claimants = matchingClaimants(input);
+      const renter = input.quantities.tenure === "renter";
+      if (renter && facts?.taxablePrivateRental === false) return { amount: 0 };
+      const ordinaryCap = number(params, "non-senior-income-cap", "USD/year");
+      if (income > number(params, "senior-income-cap", "USD/year")) return { amount: 0 };
+      const senior = scheduleHSenior(input, params, claimants);
+      if (senior === null) return { amount: 0 };
       if (senior === false && income > ordinaryCap) return { amount: 0 };
       const entireYear = Number(effective.through.slice(5, 7)) - Number(effective.from.slice(5, 7)) + 1;
       const evidence: Evidence[] = [];
@@ -354,9 +482,13 @@ export const districtCredits: CreditRegistry = {
         ? rentTax(scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount))
         : Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
       const ordinary = income > ordinaryCap ? 0 : award(tax, ordinaryRate);
-      if (senior === false) return { amount: ordinary, evidence };
-      const seniorAward = award(tax, seniorRate);
+      const seniorAward = senior === false ? ordinary : award(tax, seniorRate);
       if (senior instanceof CoverageError && ordinary !== seniorAward) throw senior;
+      if (seniorAward > 0 && !facts?.eligibleClaimantIds && claimants.length < input.filingUnit.adults.length)
+        throw new CoverageError(
+          "dcScheduleH.eligibleClaimantIds",
+          "Confirm the selected claimant owned the home of record or paid the qualifying rent (#702)",
+        );
       return { amount: seniorAward, evidence };
     },
   },

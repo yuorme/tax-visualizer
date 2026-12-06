@@ -814,7 +814,10 @@ test(`${label} Schedule H uses the selected filing adult's age`, () => {
     [70, 69],
   ]) {
     for (const [index, age] of ages.entries())
-      assert.equal(credit(ages, { claimantId: `adult-${index}` }), age === 70 ? golden.scheduleH.age70 : 0);
+      assert.equal(
+        credit(ages, { claimantId: `adult-${index}`, eligibleClaimantIds: ["adult-0", "adult-1"] }),
+        age === 70 ? golden.scheduleH.age70 : 0,
+      );
     const missing = filedCredits(80000, 4000, ages);
     assert.equal(missing.status, "incomplete");
     assert.equal(missing.gaps[0].path, "dcScheduleH.claimantId");
@@ -893,7 +896,7 @@ test(`${label} Schedule H keeps the lease gap until the final term is entered`, 
     incomplete(scheduleH(renter(50000, 1500, 11), { priorDcRentalMonths: 1 }), dcYear)[0].path,
     golden.scheduleH.missingFinalTerm,
   );
-  assertScheduleH(scheduleH(input, { priorDcRentalMonths: 1, finalDcRentalMonths: 10 }), 0);
+  assertScheduleH(scheduleH(input, { priorDcRentalMonths: 1, finalDcRentalMonths: 10, priorDcOwnerMonths: 0 }), 0);
   assertScheduleH(
     scheduleH(input, { priorDcRentalMonths: 1, finalDcRentalMonths: 11 }),
     golden.scheduleH.lastLeaseAnnualized,
@@ -1031,7 +1034,10 @@ test(`${label} Schedule H annualizes the last DC lease and subtracts supplements
     scheduleH(renter(50000, 1500), { priorDcRentalMonths: 1, finalDcRentalMonths: 11 }),
     g.lastLeaseAnnualized,
   );
-  assertScheduleH(scheduleH(partial, { priorDcRentalMonths: 0, finalDcRentalMonths: 11 }), g.ineligible);
+  assertScheduleH(
+    scheduleH(partial, { priorDcRentalMonths: 0, finalDcRentalMonths: 11, priorDcOwnerMonths: 0 }),
+    g.ineligible,
+  );
   assertScheduleH(scheduleH(renter(50000, 1200), { priorDcRentalMonths: 5, finalDcRentalMonths: 7 }), 880);
   assertScheduleH(
     scheduleH(subsidized, { taxablePrivateRental: true, annualRentalSupplement: 800 }),

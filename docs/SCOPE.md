@@ -12,7 +12,7 @@ US senior wage-household returns cover federal and Indiana tax for 2026. The
 ## Included
 
 **US District of Columbia, 2026.** Senior wage households can compare the D-40 and Schedule H. The credit uses
-the filing adult who claims it and the property bill after relief or qualifying rent.
+the eligible owner of record or rent payer. A final DC lease can follow earlier DC ownership.
 [Worked DC returns and remaining claim facts](verification/2026/us/p683-dc-schedule-h.md)
 
 **Income, per adult**

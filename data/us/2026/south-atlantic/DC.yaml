@@ -17,6 +17,8 @@ incomeTax:
           sources:
             - p4-sa-dc-notice
             - p4-sa-dc-estimates
+            - p683-dc-standard
+            - p683-dc-deductions
             - p4-sa-fix-dc-schedule-s
           vintage: "2026"
           basis: published
@@ -48637,12 +48639,13 @@ housingCredits:
   status: available
   programs:
     - id: dc-schedule-h
-      program: dc-schedule-h-v1
+      program: dc-schedule-h-v2
       stage: housing-credit
       effective: *a4
       evidence: &a2016
         sources:
           - p4-sa-dc-housing-law
+          - p683-dc-schedule-h-faq
           - p414-dc-schedule-h
           - p4-sa-dc-notice
         vintage: "2026"

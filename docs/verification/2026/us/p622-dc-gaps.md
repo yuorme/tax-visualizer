@@ -100,7 +100,7 @@ filing adult's calendar age. The statute tests whether the claimant was 70 durin
 [DC Code §47-1806.06(a)(2A), (b)(9)][h-law] · [OTR notice][notice]
 
 An older saved claimant age must match a filing adult. A claim naming a worker aged 40 as a 70-year-old
-gives an incomplete household at $15,000 of wages. Spouses on opposite sides of 70 must identify the claimant
+gives an incomplete household at $15,000 of wages. Spouses on opposite sides of 70 need the deed or rent-payer facts
 when their awards differ. A removed spouse can leave a DC claimant-ID gap while other jurisdictions still rank.
 At age 69 with a January 1 birthday, the day-before convention for Schedule H awaits OTR confirmation. The
 household ranks when both possible age treatments give the same credit.
@@ -123,7 +123,7 @@ For renters, D-40 Schedule H section A, line 2 annualizes the rent under the las
 rented more than one DC home during the year. At $1,500 for 11 months and one prior DC rental month, use
 ($16,500 ÷ 11) × 12 = $18,000. Subtract 4% × $50,000 = $2,000 from 20% × $18,000 = $3,600.
 The $1,600 excess caps at **$1,475**. With seven months at $1,200 and five prior DC months, the same calculation
-gives $2,880 − $2,000 = $880. Ten final months and one prior month establish a break and yield $0.
+gives $2,880 − $2,000 = $880. Ten final months, one prior rental month and zero owned months give an award of $0.
 Entering prior months requires an entered final lease term. The household's full-year residence default cannot
 establish how those months split between leases. Both a missing final term and unknown prior tenure retain the gap.
 [D-40 instructions, PDF p. 58][d40] · [Schedule H][h-form]

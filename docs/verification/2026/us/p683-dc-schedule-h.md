@@ -1,12 +1,12 @@
 # 2026 District Schedule H and senior wage households
 
-Schedule H uses the selected claimant’s age during the tax year and the filing unit’s federal AGI. D-40 starts from
+Schedule H uses the eligible claimant’s age during the tax year and the filing unit’s federal AGI. D-40 starts from
 federal AGI. For 2026 it allows the federal enhanced senior deduction and adds the federal age and blindness amounts
 to the District’s own basic standard deduction. The D-40ES worksheet predates the October change to the basic amount.
 Its lines 2c–h show how to count the additional amounts. Schedule S Calculation G-1 counts both spouses and treats a
 January 1 birthday as attaining age 65 on December 31. Federal Schedule 1-A Part V applies to either deduction election.
-[OTR’s 2026 notice][notice] · [D-40ES][es] · [Schedule S][s] · [DC definition][standard]
-· [DC deductions][deductions]
+[OTR’s 2026 notice][notice] · [D-40ES][es] · [Schedule S][s] · [DC Code §47–1801.04(44)][standard]
+· [DC deductions][deductions] · [IRS Schedule 1-A explanation][irs-1a]
 
 ## Independent household calculations
 
@@ -35,18 +35,17 @@ published federal table and the District table carried forward for 2026. [Federa
   earners after $30,000 + $3,300 + $12,000 of deductions. The least combined tax from the two D-40 table lookups
   is **$1,686** ($843 each with $17,375 taxable per spouse). With $6,123.825 payroll and a $2,550 bill, totals are
   **$13,772.825** for the younger claimant and **$13,623.825** for the older. The couple files one Schedule H.
-  Either spouse can claim it. When the bill is $150, both claims give zero and the total is **$11,372.825**.
+  Both spouses are owners of record. With a $150 bill, either gets zero and the total is **$11,372.825**.
 
 [Schedule H worksheet, p. 3][h] · [Schedule H statute][law] · [Schedule 1-A][one-a] · [Schedule R][r]
 · [Childless EIC ages][eic] · [DC childless worksheet projection][dc-eitc]
 
 ## Claimant evidence
 
-An entered age must agree with a current filing adult. When spouses straddle 70, compare the actual refundable
-awards after the cap, rounding and supplement. The claimant matters only if the two awards differ. Above $92,100
-or in a tax-exempt rental, the worksheet already establishes zero. At $50,000 with a $4,000 bill, the 4%
-ordinary contribution leaves $2,000 and the 3% senior contribution leaves $2,500. Both awards cap at $1,475.
-A saved contradictory age otherwise needs correction at $15,000, where a working-age stand-in could change both EITCs.
+An entered age must agree with the claimant’s calendar age, even above $92,100 or in a tax-exempt rental.
+Compare the refundable awards after the cap, rounding and supplement. At $50,000 with a $4,000 bill,
+the 4% ordinary contribution leaves $2,000 and the 3% senior contribution leaves $2,500. Both awards cap at $1,475.
+At $15,000, substituting a younger worker could also change both EITCs.
 [Saved claim facts][gap]
 
 Section 47–1806.06(b)(9) defines a senior claimant by age during the tax year. Neither the published Schedule H nor
@@ -94,6 +93,38 @@ Federal claimability and historical years remain tracked separately. The Indiana
 $16,520.50 total. The Texas control preserves its entered $2,550 property line and $8,673.825 subtotal.
 [Indiana worked return and federal claimability][other] · [State coverage][remaining] · [Prior years][history]
 
+## Round-one claimant and housing verification
+
+DC Code §47–1806.06(b)(4) requires an owner of record or a rent-paying tenant throughout the year. Subsection (e)
+uses the December 31 home. OTR’s FAQ illustrates both a midyear sale followed by a lease (p. 2) and the evidence
+for shared housing (p. 3). The 2014 FAQ illustrates tenure only. The 2026 notice supplies the dollar limits.
+[Schedule H statute][law] · [OTR worked examples][faq] · [D-40 instructions, PDF p. 58][d40] · [2026 notice][notice]
+
+- **Owner to renter.** At $80,050 AGI, six months in the claimant’s own DC home and six on the final DC lease
+  qualify for the same **$479** as a full-year lease at $1,200. Total with a $0 former-home bill is **$16,052.825**.
+  A $675 net bill enters the property line once, giving **$16,727.825**. With no earlier rental months, an unknown
+  ownership history leaves the credit unresolved. Entering zero owned months proves the interruption and a $0 credit.
+  With verified earlier ownership, a missing or unresolved gross bill leaves the total incomplete. [Housing facts][gap]
+- **Which spouse qualifies.** With ages 69 and 70, $80,050 joint AGI and a $2,550 bill, the younger sole owner is
+  over the ordinary cap. Credit is **$0**, total **$13,772.825**. Naming the older nonowner cannot earn $149.
+  If both are eligible, the unit can claim through the 70-year-old even if the younger spouse turns 70 on January 1.
+  Credit is **$149**, total **$13,623.825**. For renters, at $1,200 monthly paid by the sole qualifying tenant,
+  joint federal tax of $3,413, DC tax of $1,686 and payroll of $6,123.825 give **$11,222.825** at 69 and
+  **$10,743.825** at 70 after the $479 credit. A named spouse needs evidence when their eligibility changes the result.
+  The eligible adults on a claim must each qualify for its entered housing payment. [OTR claimant FAQ, p. 3][faq]
+- **Conflicting saved age.** A 70-year-old saved as 40 previously ranked above the senior ceiling at **$25,287.7265**
+  and in the $15,000 tax-exempt rental at **$1,147.50**. Both now require a corrected age. Known subtotals are
+  $92,101 × 7.65% + $4,000 = **$11,045.7265** and $15,000 × 7.65% = **$1,147.50**. [Saved claim facts][gap]
+- **January 1.** At age 69, $70,000 wages and a $10,000 bill, the ordinary ceiling excludes the filer. The senior
+  award caps at **$1,475**. The unresolved date convention leaves **$15,355** of payroll and property known.
+  At $15,000, saved age 69 matches calendar age and either rate gives $1,000 − $450 = **$550**. [Birthday ruling][gap]
+
+The 2026 data selects `dc-schedule-h-v2`. A production return run with archived v1 still follows the original
+claimant rule. Fifteen individual mutations failed their targeted production assertions. They covered both versions,
+the two zero-credit exits, the ordinary income cap, calendar age, deed and rent-payer eligibility, spouse selection,
+prior ownership, annualization, and the former-home bill. All 12 added golden cases have two expected fields.
+The pre-existing numeric expectations retain their values.
+
 ## Initial guard-only probe
 
 In a scratch copy, bypassing just the DC senior guard gave the $80,050 owner the correct $149 Schedule H credit
@@ -124,7 +155,7 @@ The 18 return tests also passed clean. Each of 22 independent changes failed its
 | Require full lease history for zero actual rent | Zero-rent household |
 | Accept proxy rent, ignore a full supplement or use the ordinary rate to rule out a senior credit | Actual lease |
 
-[relief]: https://otr.cfo.dc.gov/page/real-property-tax-reliefs-credits-and-deductions
+[relief]: ../sources/p683-dc-property-relief.txt
 [other]: p672-seniors.md
 [remaining]: https://github.com/yuorme/tax-visualizer/issues/696
 [history]: https://github.com/yuorme/tax-visualizer/issues/705
@@ -138,8 +169,12 @@ The 18 return tests also passed clean. Each of 22 independent changes failed its
 [one-a]: ../sources/p672-schedule-1a.txt
 [r]: ../sources/p672-schedule-r.txt
 [eic]: ../sources/p672-eic-age.txt
-[standard]: https://code.dccouncil.gov/us/dc/council/code/sections/47-1801.04
-[deductions]: https://code.dccouncil.gov/us/dc/council/code/sections/47-1803.04
+[standard]: ../sources/p683-dc-standard.txt
+[deductions]: ../sources/p683-dc-deductions.txt
 [gap]: https://github.com/yuorme/tax-visualizer/issues/702
 [dc-eitc]: https://github.com/yuorme/tax-visualizer/issues/686
 [publication]: https://github.com/yuorme/tax-visualizer/issues/434
+
+[faq]: ../sources/p683-dc-schedule-h-faq.txt
+[d40]: ../sources/p4-sa-dc-return.txt
+[irs-1a]: ../sources/p683-irs-schedule-1a.txt
