@@ -138,8 +138,18 @@ function calculateBar(
   // Preserve independent property and payroll lines when a destination cannot price the full return.
   const seniorCoverage = covered(() => {
     if (!filingUnit.adults.some(outsideWorkingAgeCoverage)) return;
+    if (jurisdiction === "US-DC") {
+      if (inputs.annualOwnerTax.status === "missing")
+        throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
+      if (filingUnit.adults.some(a => a.annualQualifyingPension))
+        throw new CoverageError(
+          "annualQualifyingPension",
+          "DC pension and survivor exclusions need the pension type (#702)",
+        );
+      return;
+    }
     if (jurisdiction !== "US-IN") {
-      const issue = jurisdiction === "US-ND" ? 673 : jurisdiction === "US-DC" ? 683 : 696;
+      const issue = jurisdiction === "US-ND" ? 673 : 696;
       throw new CoverageError(
         "filingUnit.adults.age",
         `Senior or blind household return is unverified for ${jurisdiction} (#${issue})`,

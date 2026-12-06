@@ -1,4 +1,4 @@
-import { attainedAge } from "../../../contracts/household.ts";
+import { attainedAge, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { Evidence } from "../../../contracts/values.ts";
 import { type Fields, program as federalProgram } from "../../federal/parameters.ts";
 import { earnedIncomeCredit, eitcTableAmount } from "../../federal/tables.ts";
@@ -38,13 +38,13 @@ function scheduleHRent(
 ) {
   const facts = input.jurisdictionInputs.dcScheduleH;
   if (facts?.priorDcRentalMonths !== undefined && facts.finalDcRentalMonths === undefined)
-    throw new CoverageError("dcScheduleH.finalDcRentalMonths", "Enter the duration of the final DC lease");
+    throw new CoverageError("dcScheduleH.finalDcRentalMonths", "Enter the duration of the final DC lease (#702)");
   const months =
     facts?.finalDcRentalMonths ?? readAmount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
   if (months !== yearMonths && (!annualizeFinalLease || facts?.priorDcRentalMonths === undefined))
     throw new CoverageError(
       facts?.finalDcRentalMonths === undefined ? "quantities.qualifyingRentMonths" : "dcScheduleH.priorDcRentalMonths",
-      "Earlier DC tenancies are required to establish the full year",
+      "Earlier DC tenancies are required to establish the full year (#702)",
     );
   if (!months || months + (facts?.priorDcRentalMonths ?? 0) !== yearMonths) return 0;
   if (
@@ -53,13 +53,15 @@ function scheduleHRent(
   )
     throw new CoverageError(
       "quantities.housingSubsidyStatus",
-      "Enter the rental supplement and whether the property is a taxable private rental",
+      "Enter the rental supplement and whether the property is a taxable private rental (#702)",
     );
   if (
-    (months !== yearMonths || input.quantities.housingSubsidyStatus !== "unsubsidized") &&
+    (months !== yearMonths ||
+      input.quantities.housingSubsidyStatus !== "unsubsidized" ||
+      input.filingUnit.adults.some(outsideWorkingAgeCoverage)) &&
     input.quantities.rentBasis !== "actual-qualifying-rent"
   )
-    throw new CoverageError("quantities.monthlyQualifyingRent", "Enter the rent paid under the last lease");
+    throw new CoverageError("quantities.monthlyQualifyingRent", "Enter the rent paid under the last lease (#702)");
   return facts?.finalDcRentalMonths === undefined
     ? readAmount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent")
     : decimalProduct(
@@ -324,31 +326,36 @@ export const districtCredits: CreditRegistry = {
         evidence.push(...resolvedEvidence(field));
         return amount(field, path);
       };
-      const tax =
-        input.quantities.tenure === "owner"
-          ? Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"))
-          : Math.round(
-              decimalProduct(
-                Math.round(
-                  scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount),
-                ),
-                percentage(params, "rent-property-tax-percent"),
-              ),
-            );
       const band = rows(params["income-contribution-bands"], "income-contribution-bands").findLast(
         row => income >= number(row, "from", "USD/year"),
       );
       if (!band) throw new CoverageError("income-contribution-bands", "No applicable Schedule H income band");
-      // The owner bill is net of bill relief. Schedule H is a separate income-tax refund, even when that flag is true.
+      const ordinaryRate = percentage(band, "rate");
+      const seniorRate = senior === false ? ordinaryRate : percentage(params, "senior-income-contribution-rate");
       const maximum = number(params, "maximum", "USD/year");
       const supplement = renter ? Math.round(facts?.annualRentalSupplement ?? 0) : 0;
-      const award = (rate: number) => {
+      const award = (tax: number, rate: number) => {
         const excess = decimalSum(tax, -decimalProduct(income, rate));
         return Math.max(0, Math.round(Math.min(maximum, excess)) - supplement);
       };
-      const ordinary = income > ordinaryCap ? 0 : award(percentage(band, "rate"));
+      const rentTax = (rent: number) =>
+        Math.round(decimalProduct(Math.round(rent), percentage(params, "rent-property-tax-percent")));
+      if (renter) {
+        if (supplement >= maximum) return { amount: 0 };
+        const monthly = input.quantities.monthlyQualifyingRent;
+        if (monthly.status === "available" && monthly.origin === "User-entered") {
+          // Even a full qualifying year at the final lease cannot pay more than this.
+          const lowestRate = senior === true || income > ordinaryCap ? seniorRate : Math.min(ordinaryRate, seniorRate);
+          if (!award(rentTax(decimalProduct(monthly.value, entireYear)), lowestRate)) return { amount: 0 };
+        }
+      }
+      // The owner bill is net of bill relief. Schedule H is a separate income-tax refund.
+      const tax = renter
+        ? rentTax(scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount))
+        : Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
+      const ordinary = income > ordinaryCap ? 0 : award(tax, ordinaryRate);
       if (senior === false) return { amount: ordinary, evidence };
-      const seniorAward = award(percentage(params, "senior-income-contribution-rate"));
+      const seniorAward = award(tax, seniorRate);
       if (senior instanceof CoverageError && ordinary !== seniorAward) throw senior;
       return { amount: seniorAward, evidence };
     },

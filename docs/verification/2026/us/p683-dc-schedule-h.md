@@ -55,14 +55,53 @@ age-65 instruction applies to the standard deduction. At $80,000 AGI and a $4,00
 would be $0 and $1,475, so this claim needs a ruling. At $15,000 both rates are 3% and the birthday cannot change
 the award. [Schedule H][h] · [Outstanding OTR confirmation and owner-bill facts][gap]
 
-## Guard-only probe
+## D-40 deductions and property relief
+
+Part V is below federal AGI. DC Code §47–1803.04(e)(6) allows the federal amount. Subsections (a)(1) and (c)(2)
+include the additional deductions in the itemized pool subject to Calculation F. For a joint federal return,
+Schedule S Calculation J divides the combined deduction on the District return. The model compares joint and
+separate-on-one-return and takes the least tax. The 2025 D-40 table and Schedules F/J supply the form structure
+pending the final 2026 forms. [DC deductions][deductions] · [Schedule S][s] · [Final form and allocation][gap]
+
+- **Itemized single, age 69.** At $80,050 AGI, $25,000 mortgage interest and $2,550 property tax, the DC deduction
+  is $25,000 + $2,550 + $5,697 Part V. Taxable income of $46,803 gives $2,644 tax. Including that payment in
+  federal SALT leaves $44,159 taxable and $5,053 federal tax. Add $2,550 property tax and $6,123.825 payroll for
+  **$16,370.825**. [State payment estimate][gap] · [Federal table][fed] · [DC table][table]
+- **Rounding and limitation.** At $75,025 AGI, the single senior deduction of $5,998.50 rounds to $5,999 on
+  D-40. After $17,050 standard, $51,976 is taxable. For two seniors earning $115,000 each, Part V is
+  2 × ($6,000 − 6% × $80,000) = $2,400. With no other expenses, the separate-on-one-return Calculation F limit
+  is 5% × ($230,000 − $100,000) = $6,500. The deduction available to allocate is zero.
+  [Schedule 1-A][one-a] · [Schedule S][s] · [Allocation verification][gap]
+- **Existing January 1 golden.** The $21,000 worker aged 64 on December 31 turns 65 the next day. Federal
+  deductions of $18,150 + $6,000 and DC deductions of $17,050 + $6,000 each leave zero taxable. Federal EIC is
+  zero at this income. The projected DC childless worksheet allows $664 at calendar age 64. FICA of $1,606.50
+  less $664 gives **$942.50**. This replaces one DC coverage-gap expectation. All existing numeric
+  goldens retain their values. [EIC age][eic] · [DC worksheet projection][dc-eitc]
+
+A senior or blind owner’s gross bill may include tax eliminated by local property relief. The actual net bill
+supplies both the property line and the Schedule H worksheet. An explicitly zero bill also establishes the net.
+For an $80,050 owner with an estimated or unresolved gross bill, $6,123.825 of payroll is known. If the bill
+is $2,550 net but pension classification is missing, the subtotal is $8,673.825. [DC property relief][relief]
+· [Unresolved claim facts][gap]
+
+A senior renter with $80,050 AGI and $1,200 actual monthly rent in an unsubsidized full-year lease can claim
+round(20% × $14,400 − $2,401.50) = **$479**. Federal tax, DC tax and FICA less the credit give **$16,052.825**.
+With $1,000 monthly rent, even a full qualifying lease gives zero. A $1,475 supplement extinguishes the
+maximum credit at any rent. Unresolved lease, rent or subsidy facts matter only when the award can change.
+[Schedule H][h] · [Actual rent and payment facts][gap]
+
+Federal claimability and historical years remain tracked separately. The Indiana control reproduces Hamilton’s
+$16,520.50 total. The Texas control preserves its entered $2,550 property line and $8,673.825 subtotal.
+[Indiana worked return and federal claimability][other] · [State coverage][remaining] · [Prior years][history]
+
+## Initial guard-only probe
 
 In a scratch copy, bypassing just the DC senior guard gave the $80,050 owner the correct $149 Schedule H credit
 and $7,082 federal tax. The D-40 base allowed only $15,000 of deductions. Its $65,050 taxable row gave $3,930,
 overstating District tax and yearly tax by $604. At $15,000 wages, the same omission left tax at zero but still
 understated the District deductions. Both probes used the actual 70-year-old adult.
 
-## Worksheet mutation runs
+## Targeted mutation runs
 
 The clean targeted run passed 13 Schedule H and claimant tests. Eight separate scratch runs each failed their
 intended assertion. The mutations made age 70 exclusive, chose spouse one for every claim, ignored the saved
@@ -70,6 +109,25 @@ age, used calendar age for the disputed birthday, guessed the senior award, supp
 $92,100 exclusive, or rounded the contribution before subtracting it. File loading in the sweep reused serialized
 copies of the validated data. Refetching the six-page Schedule H with `fetch-source` reproduced the cached PDF hash.
 
+The 18 return tests also passed clean. Each of 22 independent changes failed its targeted return assertion:
+
+| Mutated rule | Test that failed |
+| --- | --- |
+| Restore the blanket DC guard, omit standard Part V, charge the ordinary Schedule H rate | Ages 69 and 70 |
+| Use wages on Schedule H | Filed AGI after a traditional deferral |
+| Omit age and blindness boxes | Blind-only and one-senior joint returns |
+| Omit itemized Part V, round it down, apply it after Calculation F | Itemizer, half-dollar, split limitation |
+| Accept an archived D-40, a missing enhanced deduction or missing standard boxes | Filed federal lines |
+| Admit unclassified pension income | Known property and payroll subtotal |
+| Accept a gross or estimated bill, reject zero, skip blindness, advance the owner birthday | Owner relief |
+| Apply DC owner relief in another jurisdiction | Texas property line |
+| Require full lease history for zero actual rent | Zero-rent household |
+| Accept proxy rent, ignore a full supplement or use the ordinary rate to rule out a senior credit | Actual lease |
+
+[relief]: https://otr.cfo.dc.gov/page/real-property-tax-reliefs-credits-and-deductions
+[other]: p672-seniors.md
+[remaining]: https://github.com/yuorme/tax-visualizer/issues/696
+[history]: https://github.com/yuorme/tax-visualizer/issues/705
 [h]: ../sources/p414-dc-schedule-h.txt
 [law]: ../sources/p4-sa-dc-housing-law.txt
 [notice]: ../sources/p4-sa-dc-notice.txt

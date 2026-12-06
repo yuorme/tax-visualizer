@@ -320,6 +320,17 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       "USD/year",
       "Enter the Indiana property bill after senior or blindness relief (#696)",
     );
+  if (
+    data.jurisdiction === "US-DC" &&
+    quantities.tenure === "owner" &&
+    !propertyReliefAlreadyIncluded &&
+    overrides?.annualPropertyBill !== 0 &&
+    scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
+  )
+    inputs.annualOwnerTax = missing(
+      "USD/year",
+      "Enter the actual DC property bill after applicable owner relief (#702)",
+    );
   const inCountyTax = resolveIndianaCountyTax(scenario, quantities, inputs, data);
   return inCountyTax ? { ...inputs, inCountyTax } : inputs;
 };

@@ -8,14 +8,16 @@ incomeTax:
     status: available
     programs:
       - id: dc-resident-base-2026
-        program: dc-resident-base-2026-v1
+        program: dc-resident-base-2026-v2
         stage: state-base
         effective: &a4
           from: 2026-01-01
           through: 2026-12-31
-        evidence: &a1
+        evidence:
           sources:
             - p4-sa-dc-notice
+            - p4-sa-dc-estimates
+            - p4-sa-fix-dc-schedule-s
           vintage: "2026"
           basis: published
           estimated: false
@@ -37,7 +39,12 @@ incomeTax:
                 status: available
                 value: 15000
                 unit: USD/year
-                evidence: *a1
+                evidence: &a1
+                  sources:
+                    - p4-sa-dc-notice
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
               head-of-household:
                 status: available
                 value: 22500
@@ -119,7 +126,7 @@ incomeTax:
           basis: carry-forward
           estimated: true
           derivation: Carry forward 2025 Calculation J structural allocation rules; use the separately published 2026
-            combined deduction. The P6a engine will compare joint and separate-on-one-return elections.
+            combined deduction. Verify the 2026 form and spouse allocation of senior deductions in https://github.com/yuorme/tax-visualizer/issues/702.
         filingStatuses:
           - married-filing-jointly
         params:

@@ -11,6 +11,10 @@ US senior wage-household returns cover federal and Indiana tax for 2026. The
 
 ## Included
 
+**US District of Columbia, 2026.** Senior wage households can compare the D-40 and Schedule H. The credit uses
+the filing adult who claims it and the property bill after relief or qualifying rent.
+[Worked DC returns and remaining claim facts](verification/2026/us/p683-dc-schedule-h.md)
+
 **Income, per adult**
 - Employment income: pays CPP/QPP, EI, QPIP and the territorial payroll tax; gets the Canada employment amount
   (and Yukon's), the CPP/EI credits, Quebec's deduction for workers and Ontario's LIFT credit; and is the working
