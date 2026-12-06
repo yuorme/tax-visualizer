@@ -1,5 +1,6 @@
 import { attainedAge, type FilingUnit } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
 import {
   CoverageError,
   earnedIncome,
@@ -11,7 +12,7 @@ import {
   rows,
 } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput } from "../../types.ts";
-import type { worksheetEic } from "./oklahoma.ts";
+import { electedEic, type worksheetEic } from "./oklahoma.ts";
 
 type Dependent = FilingUnit["dependents"][number];
 
@@ -84,7 +85,7 @@ export const childCredit: CreditComponentDefinition = {
   },
 };
 
-export const oklahomaEitc = (worksheet: typeof worksheetEic): CreditComponentDefinition => ({
+export const oklahomaEitc = (worksheet: typeof worksheetEic, priorYearElection = false): CreditComponentDefinition => ({
   order: 100,
   scope: "filing-unit",
   calculate: ({ input }, { params }) => {
@@ -109,14 +110,26 @@ export const oklahomaEitc = (worksheet: typeof worksheetEic): CreditComponentDef
       )
     )
       return { amount: 0 };
+    const joint = input.filingUnit.filingStatus === "married-filing-jointly";
     const federal = worksheet(
       params,
-      input.filingUnit.filingStatus === "married-filing-jointly",
+      joint,
       children,
       Math.round(earnedIncome(input)),
       Math.round(federalLines(input).adjustedGrossIncome),
     );
-    return { amount: Math.round(Math.round(federal * percentage(params, "federal-percent")) * stateShare(input)) };
+    // Schedule 511-G prorates only when Oklahoma AGI is less than federal AGI, including a zero-income year.
+    const share =
+      priorYearElection &&
+      Math.round(input.base.adjustedGrossIncome) >= Math.round(federalLines(input).adjustedGrossIncome)
+        ? 1
+        : stateShare(input);
+    const rate = percentage(params, "federal-percent");
+    const stateAward = (credit: number) => Math.round(Math.round(credit * rate) * share);
+    const current = stateAward(federal);
+    // These return elections do not change the preliminary estimate of taxes paid for federal Schedule A.
+    const prior = priorYearElection && input.federal.pass === "final" && input.filingUnit.okPriorYearEic;
+    return { amount: prior ? electedEic(params, joint, children, prior, current, stateAward) : current };
   },
 });
 
@@ -138,17 +151,19 @@ export const continuousEic: typeof worksheetEic = (params, joint, children, earn
   );
 };
 
-export const salesRelief = (eitcProgram: string): CreditComponentDefinition => ({
+export const salesRelief = (eitcProgram: string, actualReceipts = false): CreditComponentDefinition => ({
   order: 110,
   scope: "filing-unit",
   calculate: ({ input, applied }, { params }) => {
     const dependents = input.filingUnit.dependents.filter(claimedDependent).length;
     // Form 538-S includes nontaxable W-2 income, but excludes deferred traditional retirement contributions.
-    // The source projection assumes no other household income and uses current EITC as a receipt proxy (#654).
     const wages = Math.round(
       input.workers.reduce((sum, worker) => sum + worker.grossAnnualWages - worker.traditional401kReduction, 0),
     );
-    const income = wages + Math.round(federalLines(input).earnedIncomeCredit) + requiredCredit(applied, eitcProgram);
+    const received = actualReceipts && input.federal.pass === "final" ? input.filingUnit.okEitcReceived : undefined;
+    const federal = received?.federal ?? Math.round(federalLines(input).earnedIncomeCredit);
+    const oklahoma = received?.oklahoma ?? requiredCredit(applied, eitcProgram);
+    const income = wages + Math.round(decimalSum(federal, oklahoma));
     const maximum = number(
       params,
       dependents ? "gross-household-income-with-dependent-maximum" : "gross-household-income-maximum",

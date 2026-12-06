@@ -1,0 +1,58 @@
+{
+  "election": [
+    { "name": "prior year wins", "wages": 50000, "earnedIncome": 20000, "agi": 20000, "credit": 289 },
+    { "name": "current year wins", "wages": 19000, "earnedIncome": 20000, "agi": 20000, "credit": 296 },
+    { "name": "prior AGI limits line 20", "wages": 50000, "earnedIncome": 20000, "agi": 29999.5, "credit": 183 },
+    { "name": "prior earnings limit line 20", "wages": 50000, "earnedIncome": 49.5, "agi": 20000, "credit": 2 },
+    { "name": "no current wages", "wages": 0, "earnedIncome": 20000, "agi": 20000, "credit": 289 }
+  ],
+  "jointElection": { "wages": [35000, 35000], "earnedIncome": 20000, "agi": 20000, "credit": 296 },
+  "receipts": [
+    { "name": "no entries", "received": {}, "relief": 0, "state": 926, "yearly": 215.0235 },
+    { "name": "federal zero only", "received": { "federal": 0 }, "relief": 120, "state": 806, "yearly": 95.0235 },
+    {
+      "name": "zero receipts",
+      "received": { "federal": 0, "oklahoma": 0 },
+      "relief": 120,
+      "state": 806,
+      "yearly": 95.0235
+    },
+    {
+      "name": "exactly at limit",
+      "received": { "federal": 2000, "oklahoma": 370 },
+      "relief": 120,
+      "state": 806,
+      "yearly": 95.0235
+    },
+    {
+      "name": "combined half dollar",
+      "received": { "federal": 2000.25, "oklahoma": 370.25 },
+      "relief": 0,
+      "state": 926,
+      "yearly": 215.0235
+    },
+    {
+      "name": "federal award by default",
+      "received": { "oklahoma": 2 },
+      "relief": 0,
+      "state": 926,
+      "yearly": 215.0235
+    },
+    {
+      "name": "Oklahoma award by default",
+      "received": { "federal": 2370 },
+      "relief": 0,
+      "state": 926,
+      "yearly": 215.0235
+    },
+    { "name": "Oklahoma zero only", "received": { "oklahoma": 0 }, "relief": 120, "state": 806, "yearly": 95.0235 }
+  ],
+  "electedAwardAsReceipt": {
+    "gross": 47629,
+    "premium": 230,
+    "earnedIncome": 20000,
+    "agi": 20000,
+    "credit": 289,
+    "relief": 0
+  }
+}
