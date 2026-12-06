@@ -60,6 +60,7 @@ function residentLines(
   const cap = number(rule.params, renter ? "renter-deduction-cap" : "owner-tax-deduction-cap", "USD/year");
   let housing = Math.min(paid, cap);
   let lakeCredit = 0;
+  // The claim attests where the principal-home bill was paid. CT-40 uses the separate January 1 county.
   if (inputs.inLakeResidentialCreditClaimed) {
     if (renter || inputs.annualOwnerTax.status !== "available" || inputs.annualOwnerTax.origin !== "User-entered")
       throw new CoverageError(

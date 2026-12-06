@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import { earnedIncomeCredit } from "../../../src/us/engine/federal/tables.ts";
+import { filedSeniorState } from "../filed-senior-state.ts";
 import { child, complete, household, year } from "../p414-south-central/production.ts";
 import golden from "./golden-p612.json" with { type: "json" };
 
@@ -62,7 +64,7 @@ test("Maryland uses the age-adjusted federal filing threshold for January 1 birt
         adult.age = 64;
         adult.januaryFirstBirthday = true;
       }
-      assert.equal(complete(input, data).income.stateTaxes[0].taxBeforeCredits > 0, delta === 0);
+      assert.equal(filedSeniorState(input, threshold + delta).schedule.taxBeforeCredits > 0, delta === 0);
     }
   }
 });
@@ -143,16 +145,12 @@ for (const row of golden.virginiaAge) {
       a.age = 64;
       a.januaryFirstBirthday = true;
     });
-    const result = complete(parseScenario(input), data);
-    const bases = result.income.stateReturn.bases;
-    assert.equal(
-      bases.reduce((total, b) => total + b.subtractions, 0),
-      row.deduction,
+    const { base } = filedSeniorState(
+      input,
+      row.wages.reduce((sum, wage) => sum + wage, 0),
     );
-    assert.equal(
-      bases.reduce((total, b) => total + b.taxableIncome, 0),
-      row.taxable,
-    );
+    assert.equal(base.subtractions, row.deduction);
+    assert.equal(base.taxableIncome, row.taxable);
   });
 }
 
@@ -164,7 +162,11 @@ test("Federal childless EITC counts January 1 at the lower age boundary and uses
   ] as const) {
     const input = household("US-VA", { wages: [12000] });
     Object.assign(input.filingUnit.adults[0], { age, januaryFirstBirthday: birthday });
-    assert.equal(complete(input, data).income.federal.earnedIncomeCredit, credit);
+    const eitc =
+      age === 64
+        ? earnedIncomeCredit(input.filingUnit, 12000, 12000, year.federal)
+        : complete(input, data).income.federal.earnedIncomeCredit;
+    assert.equal(eitc, credit);
   }
 });
 
@@ -172,11 +174,12 @@ test("Virginia compares an age claim with the refundable EITC on a low-wage retu
   const input = household("US-VA", { wages: [12000] });
   input.filingUnit.adults[0].age = 64;
   input.filingUnit.adults[0].januaryFirstBirthday = true;
-  const result = complete(input, data);
-  assert.equal(result.income.federal.earnedIncomeCredit, 575);
-  assert.equal(result.income.stateReturn.bases[0].returnLines.claimsAge, undefined);
-  assert.equal(result.income.stateTaxes[0].taxBeforeCredits, 46);
-  assert.equal(result.tax("state-income"), -69);
+  const eitc = earnedIncomeCredit(input.filingUnit, 12000, 12000, year.federal);
+  assert.equal(eitc, 575);
+  const { base, tax } = filedSeniorState(input, 12000, eitc);
+  assert.equal(base.returnLines.claimsAge, undefined);
+  assert.equal(tax.taxBeforeCredits, 46);
+  assert.equal(tax.netIncomeTax, -69);
 });
 
 test("Allegany keeps the county balance when the state EITC absorbs state tax", () => {
@@ -327,8 +330,11 @@ test("Virginia spouse adjustment uses each spouse's own age deduction and age ex
   const row = golden.virginiaAgeAdjustment;
   const input = household("US-VA", { wages: row.wages, status: "married-filing-jointly" });
   for (const adult of input.filingUnit.adults) Object.assign(adult, { age: 64, januaryFirstBirthday: true });
-  const result = complete(input, data);
-  assert.equal(result.income.stateReturn.bases[0].taxableIncome, row.taxable);
-  assert.equal(result.credit("va-spouse-tax-adjustment"), row.adjustment);
-  assert.equal(result.tax("state-income"), row.stateTax);
+  const { base, tax } = filedSeniorState(
+    input,
+    row.wages.reduce((sum, wage) => sum + wage, 0),
+  );
+  assert.equal(base.taxableIncome, row.taxable);
+  assert.equal(tax.returnLines["credit:va-spouse-tax-adjustment:applied"], row.adjustment);
+  assert.equal(tax.netIncomeTax, row.stateTax);
 });

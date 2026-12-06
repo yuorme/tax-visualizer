@@ -7,6 +7,7 @@ import path from "node:path";
 import test from "node:test";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { validateYear } from "../../../src/us/data/load.ts";
+import { filedSeniorState } from "../filed-senior-state.ts";
 import oklahoma from "../p591/golden.json" with { type: "json" };
 import golden from "./golden-batch1.json" with { type: "json" };
 import imports from "./imports.json" with { type: "json" };
@@ -201,6 +202,18 @@ for (const expected of oklahoma.childlessAge) {
       januaryFirstBirthday: expected.januaryFirstBirthday,
       annualHealthPremium: 11360,
     });
+    if (expected.yearly === null) {
+      const gaps = incomplete(scenario, {
+        ...year,
+        jurisdictions: year.jurisdictions.filter(d => d.jurisdiction === "US-OK"),
+      });
+      assert.ok(gaps.some(gap => gap.reason.includes("#672")));
+      const { base, tax } = filedSeniorState(scenario, 8000, 614);
+      assert.equal(base.adjustedGrossIncome, 8000);
+      assert.equal(tax.returnLines["credit:ok-eitc:applied"], expected.stateEitc);
+      assert.equal(tax.returnLines["credit:ok-sales-relief:applied"], expected.relief);
+      return;
+    }
     const ok = complete(scenario);
     assert.equal(ok.income.federal.adjustedGrossIncome, 8000);
     assert.equal(ok.credit("ok-eitc"), expected.stateEitc);

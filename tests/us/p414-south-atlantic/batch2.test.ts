@@ -13,6 +13,7 @@ import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import type { JurisdictionData } from "../../../src/us/data/schema.ts";
+import { filedSeniorState } from "../filed-senior-state.ts";
 import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-sa/reference-values.json" with { type: "json" };
 import households from "../p8b/households.json" with { type: "json" };
@@ -417,14 +418,15 @@ test(`${label} VA age deduction worksheet and the January 1 birthday`, () => {
   assert.deepEqual(scheduleAmounts(result, "VA"), [gap.laterBirthday.state]);
   assert.throws(() => parseScenario(atAge(minimumAge)), /age/);
   const january = atAge(gap.ageAtYearEnd);
-  const birthday = complete(
+  const birthday = filedSeniorState(
     parseScenario({
       ...january,
       filingUnit: { ...january.filingUnit, adults: [{ ...january.filingUnit.adults[0], januaryFirstBirthday: true }] },
     }),
+    gap.wages,
   );
-  assert.equal(birthday.income.stateReturn.bases[0].taxableIncome, gap.return.taxable);
-  assert.deepEqual(scheduleAmounts(birthday, "VA"), [gap.return.state]);
+  assert.equal(birthday.base.taxableIncome, gap.return.taxable);
+  assert.equal(birthday.schedule.taxBeforeCredits, gap.return.state);
   assert.equal(gap.birthDate, latestBirthDate);
   const ageDeduction = Math.max(0, maximum - Math.max(0, gap.wages - singlePhaseoutStart));
   const taxable =

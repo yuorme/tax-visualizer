@@ -1,4 +1,4 @@
-import { attainedAge, type FilingUnit, type UsScenario } from "../../contracts/household.ts";
+import { attainedAge, type FilingUnit, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
 import type { DeductionCandidate, WorkerWageBases } from "../../contracts/stages.ts";
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
@@ -58,6 +58,12 @@ export function deductions(
   status: FilingStatus,
   workers: readonly WorkerWageBases[],
 ) {
+  if (
+    scenario.filingUnit.adults.some(
+      a => !filingUnitSchema.shape.adults.element.shape.age.safeParse(attainedAge(a)).success,
+    )
+  )
+    throw new CoverageError("filingUnit.adults.age", "Federal senior deductions are outside household coverage (#672)");
   const p = program(data, "incomeTax", "us-federal-itemized-deductions-v1", status).params;
   const medical = group(p.medical, "medical");
   const excludedPremiums = excludedMedicalPremiums(scenario.filingUnit, medical);
