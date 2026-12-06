@@ -220,16 +220,20 @@ approved PRC, both property and state income tax are $0. The old breakdown showe
 
 An applicant aged 65 on a property worksheet can belong to a household with a working-age income filer.
 An income filer who has attained 65 needs federal senior deductions before ND-1 can use federal taxable income.
-The 2026 federal instructions include those born January 1, 1962. The ND income calculation reports this gap
-for either spouse. [Federal 1040-ES, pp. 1–3](../sources/p4-fed-irs-estimated-tax.txt) ·
+The 2026 federal instructions include those born January 1, 1962. For either spouse with calendar age 64
+and a January 1 birthday, the provisional federal return reports #672 at `filingUnit.adults.age`.
+Every deduction election stops there, before ND-1 receives federal taxable income.
+[Federal 1040-ES, pp. 1–3](../sources/p4-fed-irs-estimated-tax.txt) ·
+[Federal senior deductions #672](https://github.com/yuorme/tax-visualizer/issues/672) ·
 [Senior ND-1 follow-up #673](https://github.com/yuorme/tax-visualizer/issues/673)
 
 Property applications are priced independently of ND-1. In the joint $30,000 wage household the ordinary
 age-64 spouse is within income-return coverage. A January 1 birthday at calendar age 64 gives attained age 65,
 so income coverage is incomplete. The $1,500 approved PRC still clears the property bill. With zero spending
 and miles the known subtotal is $30,000 × (6.2% + 1.45%) = **$2,295**. For the leased-lot example it is
-$2,295 + $490 − $520 = **$2,265**. Calendar age 65 already exceeds the shared filing-input limit and raises
-the linked coverage error at entry. The property applicant's age is independent of the filing adults' ages.
+$2,295 + $490 − $520 = **$2,265**. Calendar age 65 already exceeds the shared filing-input limit, so the
+North Dakota age check raises #673 at the individual spouse's age field on entry.
+The property applicant's age is independent of the filing adults' ages.
 
 Without PRC approval, a $4,000 bill with no homestead reduction earns a $200 discount and costs **$3,800**.
 With $1,800 of homestead relief the discount is $110, leaving **$2,090** paid. The separate $520 lot refund

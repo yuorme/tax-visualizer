@@ -475,7 +475,7 @@ for (const g of golden.ndSenior) {
       return;
     }
     assert.ok(nd?.incomeTax.status === "incomplete");
-    assert.ok(nd.incomeTax.gaps.some(g => g.path === "filingUnit.adults[1].age" && g.reason.includes("#673")));
+    assert.ok(nd.incomeTax.gaps.some(g => g.path === "filingUnit.adults.age" && g.reason.includes("#672")));
     assert.equal(nd.tax.netYearlyTax, null);
     assert.equal(nd.tax.knownTaxSubtotal, g.known);
   });
