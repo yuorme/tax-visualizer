@@ -73,19 +73,26 @@ function scheduleHSenior(input: CreditInput, params: Fields) {
   const adults = input.filingUnit.adults;
   const named = facts?.claimantId ? adults.filter(adult => adult.id === facts.claimantId) : adults;
   if (!named.length)
-    throw new CoverageError("dcScheduleH.claimantId", "Select a current filing adult for the saved Schedule H claim");
+    throw new CoverageError(
+      "dcScheduleH.claimantId",
+      "Select a current filing adult for the saved Schedule H claim (#702)",
+    );
   const claimants = named.filter(adult => facts?.claimantAge === undefined || adult.age === facts.claimantAge);
   if (!claimants.length)
     throw new CoverageError(
       "dcScheduleH.claimantAge",
-      "Match the Schedule H claimant to a filing adult's calendar age. Senior household coverage: #683.",
+      "Match the saved Schedule H age to the claimant’s calendar age (#702).",
     );
   if (params["senior-minimum-age"] === undefined) return false;
   const minimum = number(params, "senior-minimum-age", "years");
-  const senior = claimants[0].age >= minimum;
-  if (claimants.some(adult => adult.age >= minimum !== senior))
-    throw new CoverageError("dcScheduleH.claimantId", "Identify the filing adult claiming Schedule H");
-  return senior;
+  if (claimants.every(adult => adult.age >= minimum)) return true;
+  if (claimants.every(adult => attainedAge(adult) < minimum)) return false;
+  if (claimants.some(adult => adult.januaryFirstBirthday && adult.age < minimum && attainedAge(adult) >= minimum))
+    return new CoverageError(
+      "dcScheduleH.claimantAge",
+      "The Schedule H age-70 rule for a January 1 birthday needs OTR confirmation (#702)",
+    );
+  return new CoverageError("dcScheduleH.claimantId", "Identify the filing adult claiming Schedule H (#702)");
 }
 
 export const districtCredits: CreditRegistry = {
@@ -310,7 +317,7 @@ export const districtCredits: CreditRegistry = {
       )
         return { amount: 0 };
       const senior = scheduleHSenior(input, params);
-      if (income > (senior ? number(params, "senior-income-cap", "USD/year") : ordinaryCap)) return { amount: 0 };
+      if (senior === false && income > ordinaryCap) return { amount: 0 };
       const entireYear = Number(effective.through.slice(5, 7)) - Number(effective.from.slice(5, 7)) + 1;
       const evidence: Evidence[] = [];
       const readHousingAmount: typeof amount = (field, path) => {
@@ -333,11 +340,17 @@ export const districtCredits: CreditRegistry = {
       );
       if (!band) throw new CoverageError("income-contribution-bands", "No applicable Schedule H income band");
       // The owner bill is net of bill relief. Schedule H is a separate income-tax refund, even when that flag is true.
-      const rate = senior ? percentage(params, "senior-income-contribution-rate") : percentage(band, "rate");
-      const excess = decimalSum(tax, -decimalProduct(income, rate));
-      const credit = Math.round(Math.min(number(params, "maximum", "USD/year"), Math.max(0, excess)));
+      const maximum = number(params, "maximum", "USD/year");
       const supplement = renter ? Math.round(facts?.annualRentalSupplement ?? 0) : 0;
-      return { amount: Math.max(0, credit - supplement), evidence };
+      const award = (rate: number) => {
+        const excess = decimalSum(tax, -decimalProduct(income, rate));
+        return Math.max(0, Math.round(Math.min(maximum, excess)) - supplement);
+      };
+      const ordinary = income > ordinaryCap ? 0 : award(percentage(band, "rate"));
+      if (senior === false) return { amount: ordinary, evidence };
+      const seniorAward = award(percentage(params, "senior-income-contribution-rate"));
+      if (senior instanceof CoverageError && ordinary !== seniorAward) throw senior;
+      return { amount: seniorAward, evidence };
     },
   },
 };

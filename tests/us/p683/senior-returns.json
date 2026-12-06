@@ -1,0 +1,16 @@
+{
+  "age69": { "credit": 0, "total": 19081.825 },
+  "age70": { "credit": 149, "total": 18932.825 },
+  "filedAgiAfterDeferral": { "credit": 149, "total": 19009.325 },
+  "atCeiling": { "credit": 1237, "total": 24050.65 },
+  "aboveCeiling": { "credit": 0, "total": 25287.7265 },
+  "lowWages": { "credit": 550, "total": 1597.5 },
+  "youngerSpouse": { "credit": 0, "total": 13772.825 },
+  "olderSpouse": { "credit": 149, "total": 13623.825 },
+  "bothSpousesCapped": { "credit": 1475 },
+  "bothSpousesZero": { "credit": 0, "total": 11372.825 },
+  "januaryBirthday": { "gap": "dcScheduleH.claimantAge", "subtotal": 8673.825 },
+  "conflictingAge": { "gap": "dcScheduleH.claimantAge", "subtotal": 2147.5 },
+  "conflictingSpouse": { "gap": "dcScheduleH.claimantAge", "subtotal": 8673.825 },
+  "ambiguousSpouses": { "gap": "dcScheduleH.claimantId", "subtotal": 8673.825 }
+}

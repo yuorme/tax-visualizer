@@ -17,6 +17,7 @@ import references from "../p4-sa/reference-values.json" with { type: "json" };
 import { complete as completeCredit, input as filedCreditInput } from "../p6c/helpers.ts";
 import households from "../p8b/households.json" with { type: "json" };
 import { child, complete, household, incomplete, moved, near, year } from "../p414-south-central/production.ts";
+import seniorGoldens from "../p683/senior-returns.json" with { type: "json" };
 import golden from "./golden-batch3.json" with { type: "json" };
 import imports from "./imports-batch3.json" with { type: "json" };
 
@@ -805,9 +806,9 @@ test(`${label} Schedule H senior claimant contribution and inclusive income cap`
   assertScheduleH(owner(52010, 2750), 150);
 });
 
-test(`${label} Schedule H uses the selected filing adult's calendar age`, () => {
+test(`${label} Schedule H uses the selected filing adult's age`, () => {
   const credit = (ages: number[], facts: Housing) =>
-    completeCredit(filedCredits(80000, 4000, ages, facts, true)).returnLines[`credit:${housingId}:applied`];
+    completeCredit(filedCredits(80000, 4000, ages, facts)).returnLines[`credit:${housingId}:applied`];
   for (const ages of [
     [69, 70],
     [70, 69],
@@ -822,8 +823,27 @@ test(`${label} Schedule H uses the selected filing adult's calendar age`, () => 
   for (const claimantId of [undefined, "adult-0"]) {
     const [gap] = incomplete(scheduleH(owner(15000), { claimantId, claimantAge: 70 }), dcYear);
     assert.equal(gap.path, golden.scheduleH.conflictingClaimantAge);
-    assert.match(gap.reason, /#683/);
+    assert.match(gap.reason, /#702/);
   }
+});
+
+test(`${label} missing claimant facts matter only when the two Schedule H awards differ`, () => {
+  const line = `credit:${housingId}:applied`;
+  // At $15,000 both contribution rates are 3%. At $50,000 both capped awards can also agree.
+  for (const [income, bill, expected] of [
+    [15000, 1000, seniorGoldens.lowWages.credit],
+    [50000, 4000, seniorGoldens.bothSpousesCapped.credit],
+    [80050, 150, seniorGoldens.bothSpousesZero.credit],
+  ])
+    assert.equal(completeCredit(filedCredits(income, bill, [69, 70])).returnLines[line], expected);
+  const disputed = filedCredits(80000, 4000, [69], undefined, true);
+  assert.equal(disputed.status, "incomplete");
+  assert.equal(disputed.gaps[0].path, seniorGoldens.januaryBirthday.gap);
+  assert.match(disputed.gaps[0].reason, /#702/);
+  assert.equal(
+    completeCredit(filedCredits(15000, 1000, [69], undefined, true)).returnLines[line],
+    seniorGoldens.lowWages.credit,
+  );
 });
 
 test(`${label} removing the selected spouse leaves only the DC claim incomplete`, () => {
