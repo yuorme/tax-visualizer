@@ -22,6 +22,11 @@ ne-dependent-care:
     value: 19
     unit: years
     evidence: *expenses
+  # Form 2441N line 8, for the refundable income range through line 7's ceiling.
+  line8-start: { status: available, value: 15000, unit: USD/year, evidence: *expenses }
+  line8-step: { status: available, value: 2000, unit: USD/year, evidence: *expenses }
+  line8-maximum: { status: available, value: 0.50, unit: fraction, evidence: *expenses }
+  line8-reduction: { status: available, value: 0.01, unit: fraction, evidence: *expenses }
 ne-childcare-parent:
   poverty-first-person:
     status: available

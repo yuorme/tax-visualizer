@@ -1,0 +1,30 @@
+{
+  "neReservation": [
+    { "income": 18000, "age": 5, "reserved": 2000, "credit": 2000 },
+    { "income": 18000, "age": 5, "reserved": 737, "credit": 737 },
+    { "income": 18000, "age": 5, "reserved": 0, "credit": 0 },
+    { "income": 75001, "age": 5, "enrolled": true, "reserved": 2000, "credit": 1000 },
+    { "income": 150001, "age": 5, "enrolled": true, "reserved": 2000, "credit": 0 },
+    { "income": 21641, "age": 5, "enrolled": false, "reserved": 2000, "credit": 0 },
+    { "income": 18000, "age": 6, "reserved": 2000, "credit": 0 }
+  ],
+  "neFiledBasis": [
+    { "income": 15000, "basis": 0, "credit": 0 },
+    { "income": 15000, "basis": 3000, "credit": 1500 },
+    { "income": 15001, "basis": 3000, "credit": 1470 },
+    { "income": 29000, "basis": 3000, "credit": 387 },
+    { "income": 25000, "basis": 5, "credit": 1 },
+    { "income": 50000, "basis": 0, "credit": 0 }
+  ],
+  "nmThreeChildStatement": { "oneChild": 480, "threeChildren": 1200, "twoEligible": 960 },
+  "nmFederalOffset": { "gross": 320, "federal": 86, "applied": 234 },
+  "nmStatements": [
+    { "age": 14, "additional": 0, "excluded": 0, "daysAndFees": [[100, 8]], "credit": 320 },
+    { "age": 14, "additional": 5160, "excluded": 0, "daysAndFees": [[100, 7], [50, 10]], "credit": 440 },
+    { "age": 14, "additional": 5161, "excluded": 0, "daysAndFees": [[100, 8]], "credit": 0 },
+    { "age": 14, "additional": 5160, "excluded": 1, "daysAndFees": [[100, 8]], "credit": 0 },
+    { "age": 14, "additional": 0, "excluded": 0, "daysAndFees": [[1, 6.25]], "credit": 3 },
+    { "age": 14, "additional": 0, "excluded": 0, "daysAndFees": [], "credit": 0 },
+    { "age": 15, "additional": 0, "excluded": 0, "daysAndFees": [[100, 8]], "credit": 0 }
+  ]
+}

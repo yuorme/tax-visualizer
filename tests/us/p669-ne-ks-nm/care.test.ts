@@ -5,7 +5,9 @@ import { createStateCreditCalculator } from "../../../src/us/engine/state/credit
 import { dayCareRebate } from "../../../src/us/engine/state/credits/regions/w/new-mexico-care.ts";
 import { input as creditInput } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
+import facts from "./claim-facts-golden.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
+import review from "./review-golden.json" with { type: "json" };
 
 function scenario(state: "NE" | "KS" | "NM", wages: number[], age: number, net: number, excluded = 0) {
   const dependent = child(age);
@@ -32,6 +34,463 @@ const gap = (s: Scenario, id: string, maximum: number) => {
   assert.ok(reason.includes(`up to $${maximum.toLocaleString("en-US")}.`) && reason.includes("/issues/693"), reason);
   return reason;
 };
+
+test("Form 7203 follows the child certified by DOR even when another enrolled child qualifies", () => {
+  const s = scenario("NE", [40000], 5, 0);
+  const unit = s.filingUnit;
+  delete unit.dependentCare;
+  const original = unit.dependents[0];
+  original.childTaxCreditQualifyingChild = false;
+  original.eitcQualifyingChild = false;
+  unit.dependents.push(child(5, { id: "replacement", neQualifyingCareProgram: true }));
+  unit.neForm7203ReservedAmount = 2000;
+  gap(s, "ne-childcare-parent", 2000);
+  unit.neForm7203CertifiedChildIds = [original.id];
+  const r = result(s);
+  assert.equal(r.line("credit:ne-childcare-parent:applied"), review.neReplacement.state);
+  assert.equal(r.bar.tax.netYearlyTax, review.neReplacement.yearlyTax);
+  unit.neForm7203CertifiedChildIds.push("replacement");
+  gap(s, "ne-childcare-parent", 2000); // A partial reservation could have been allocated to either child.
+  unit.neForm7203ReservedAmount = 4000;
+  assert.equal(result(s).credit("ne-childcare-parent"), 2000); // Both were fully funded.
+  unit.adults[0].grossAnnualWages = 80000;
+  unit.neForm7203ReservedAmount = 2999;
+  gap(s, "ne-childcare-parent", 1000); // At most $2,000 for the other child leaves only $999 guaranteed.
+  unit.neForm7203ReservedAmount = 3000;
+  assert.equal(result(s).credit("ne-childcare-parent"), 1000);
+  unit.neForm7203CertifiedChildIds.push("replacement");
+  assert.throws(() => parseScenario(s), /certified child may appear only once/);
+});
+
+test("A fully funded Form 7203 still requires both certified children's enrollment above poverty", () => {
+  const s = scenario("NE", [40000], 5, 0);
+  const unit = s.filingUnit;
+  delete unit.dependentCare;
+  unit.dependents[0].neQualifyingCareProgram = true;
+  const younger = child(3);
+  unit.dependents.push(younger);
+  unit.neForm7203CertifiedChildIds = unit.dependents.map(d => d.id);
+  const g = review.neSecondEnrollment;
+  unit.neForm7203ReservedAmount = 4000;
+  gap(s, "ne-childcare-parent", g.maximum);
+  younger.neQualifyingCareProgram = false;
+  assert.equal(result(s).bar.tax.netYearlyTax, g.oneEnrolled);
+  younger.neQualifyingCareProgram = true;
+  assert.equal(result(s).bar.tax.netYearlyTax, g.bothEnrolled);
+});
+
+test("Nebraska free qualifying care can change a return with no shared payments", () => {
+  for (const row of review.neFreeCare) {
+    const s = scenario("NE", [row.income], row.age, 0);
+    delete s.filingUnit.dependentCare;
+    gap(s, "ne-childcare-parent", row.reserved);
+    s.filingUnit.neForm7203ReservedAmount = 0;
+    assert.equal(result(s).bar.tax.netYearlyTax, row.withoutClaim);
+    s.filingUnit.dependents[0].neQualifyingCareProgram = true;
+    s.filingUnit.neForm7203CertifiedChildIds = [s.filingUnit.dependents[0].id];
+    s.filingUnit.neForm7203ReservedAmount = row.reserved;
+    const r = result(s);
+    assert.equal(r.credit("ne-childcare-parent"), row.reserved);
+    assert.equal(r.bar.tax.netYearlyTax, row.yearlyTax);
+  }
+});
+
+test("Federal payments in California leave a separate PIT-CG award possible in New Mexico", () => {
+  const s = scenario("NM", [25000], 8, 215);
+  s.filingUnit.dependents.push(child(14));
+  const expected = review.nmIndependentCare;
+  s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0 };
+  gap(s, "nm-child-day-care", 960 - expected.federal);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.caServiceLocation = "california";
+  gap(s, "nm-child-day-care", 960 - expected.federal);
+  s.filingUnit.nmPitRc.qualifyingCare = {};
+  assert.equal(result(s).bar.tax.netYearlyTax, expected.withoutStateClaim);
+  s.filingUnit.nmPitRc.qualifyingCare = { "child-14": [{ days: 100, dailyFee: 8 }] };
+  const r = result(s);
+  assert.equal(r.income.federal.additionalLines.dependentCareCredit, expected.federal);
+  assert.equal(r.credit("nm-child-day-care"), expected.state);
+  assert.equal(r.bar.tax.netYearlyTax, expected.yearlyTax);
+
+  const run = (nmPitRc: Scenario["filingUnit"]["nmPitRc"]) =>
+    stage(
+      "NM",
+      25000,
+      1000,
+      86,
+      { careQualifyingPersons: 1, careNetExpenses: 215, dependentCareCredit: 86 },
+      { omitPayments: "absent-claim", secondChildAge: 14, nmPitRc },
+    );
+  const partial = run({ additionalHouseholdIncome: 0 });
+  assert.equal(partial.status, "incomplete");
+  assert.ok(partial.gaps.some(g => g.path === "nm-child-day-care" && g.reason.includes("/issues/693")));
+  const filed = run(s.filingUnit.nmPitRc);
+  assert.equal(filed.status, "complete");
+  assert.equal(filed.value.returnLines["credit:nm-child-day-care:applied"], expected.state);
+
+  delete s.filingUnit.dependentCare;
+  delete s.filingUnit.nmPitRc.qualifyingCare;
+  gap(s, "nm-child-day-care", 960); // No Form 2441 at all.
+});
+
+test("A filed Form 2441 can identify a recipient count without naming the custodial child", () => {
+  const g = review.nmAnonymousRecipient;
+  const run = (nmPitRc?: Scenario["filingUnit"]["nmPitRc"]) =>
+    stage(
+      "NM",
+      25000,
+      1000,
+      500,
+      { careQualifyingPersons: 1, careNetExpenses: 300, dependentCareCredit: 86 },
+      {
+        omitPayments: "absent-claim",
+        emptyRoster: true,
+        nmPitRc,
+      },
+    );
+  const missing = run();
+  assert.equal(missing.status, "incomplete");
+  assert.ok(
+    missing.gaps.some(
+      gap => gap.reason.includes(`up to $${g.maximumAfterOffset}.`) && gap.reason.includes("/issues/693"),
+    ),
+  );
+  const supplied = run({
+    custodialYearEndAges: { released: 13 },
+    qualifyingCare: { released: [{ days: 100, dailyFee: 8 }] },
+    additionalHouseholdIncome: 0,
+  });
+  assert.equal(supplied.status, "complete");
+  assert.equal(supplied.value.returnLines["credit:nm-child-day-care:applied"], g.filedClaim);
+  const denied = run({ qualifyingCare: {} });
+  assert.equal(denied.status, "complete");
+  assert.equal(denied.value.returnLines["credit:nm-child-day-care:applied"], 0);
+});
+
+test("An unrelated nondependent outside the home gives a rankable zero on PIT-RC", () => {
+  const s = scenario("NM", [25000], 8, 0);
+  s.filingUnit.filingStatus = "single";
+  delete s.filingUnit.dependentCare;
+  Object.assign(s.filingUnit.dependents[0], {
+    relationship: "other",
+    monthsInHome: 0,
+    childTaxCreditQualifyingChild: false,
+    eitcQualifyingChild: false,
+    otherDependentCreditEligible: false,
+  });
+  const r = result(s);
+  assert.equal(r.credit("nm-child-day-care"), review.nmUnrelatedChild.state);
+  assert.equal(r.bar.tax.netYearlyTax, review.nmUnrelatedChild.yearlyTax);
+  Object.assign(s.filingUnit.dependents[0], { monthsInHome: 12, otherDependentCreditEligible: true });
+  gap(s, "nm-child-day-care", 480);
+});
+
+test("PIT-CG uses December age when a non-roster recipient turns fifteen after care", () => {
+  for (const income of [18000, 25000]) {
+    const s = scenario("NM", [income], 8, 0);
+    s.filingUnit.dependentCare = {
+      persons: [{ personId: "custodial", ageAtCare: 14, residenceTestMet: false, netExpenses: 800 }],
+    };
+    s.filingUnit.nmPitRc = {
+      additionalHouseholdIncome: 0,
+      qualifyingCare: { custodial: [{ days: 100, dailyFee: 8 }] },
+    };
+    assert.ok(gaps(s).some(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/693")));
+    s.filingUnit.nmPitRc.custodialYearEndAges = { custodial: 15 };
+    assert.equal(result(s).credit("nm-child-day-care"), review.nmCustodialBirthday.at15);
+    s.filingUnit.nmPitRc.custodialYearEndAges.custodial = 14;
+    assert.equal(result(s).credit("nm-child-day-care"), review.nmCustodialBirthday.at14);
+    delete s.filingUnit.nmPitRc.custodialYearEndAges;
+    s.filingUnit.dependentCare.persons[0].ageAtCare = 13;
+    assert.equal(result(s).credit("nm-child-day-care"), review.nmCustodialBirthday.at14);
+    s.filingUnit.nmPitRc.custodialYearEndAges = { custodial: 15 };
+    assert.throws(() => parseScenario(s), /PIT-RC year-end age must agree/);
+  }
+});
+
+test("PIT-RC statutory income and federal offset settle zero before requesting missing facts", () => {
+  const claim = { qualifyingCare: { "child-8": [{ days: 100, dailyFee: 8 }] } };
+  const run = (federalAgi: number) =>
+    stage("NM", 25000, 1000, 500, { dependentCareCredit: 0 }, { federalAgi, nmPitRc: claim });
+  const income = review.nmFiledIncome;
+  const cutOff = run(income.agi);
+  assert.equal(cutOff.status, "complete");
+  assert.equal(cutOff.value.returnLines["credit:nm-child-day-care:applied"], income.state);
+  const boundary = run(income.atCeiling);
+  assert.equal(boundary.status, "incomplete");
+  assert.ok(
+    boundary.gaps.some(g => g.path === "nm-child-day-care" && g.reason.includes(`up to $${income.possibleAtCeiling}.`)),
+  );
+
+  const s = scenario("NM", [25000], 8, 1200);
+  s.filingUnit.filingStatus = "single";
+  s.filingUnit.nmPitRc = { qualifyingCare: { unidentified: [{ days: 100, dailyFee: 8 }] } };
+  const r = result(s);
+  assert.equal(r.income.federal.additionalLines.dependentCareCredit, review.nmOffsetZero.federal);
+  assert.equal(r.credit("nm-child-day-care"), review.nmOffsetZero.state);
+  assert.equal(r.bar.tax.netYearlyTax, review.nmOffsetZero.yearlyTax);
+});
+
+test("Form 7203 applies the DOR reservation up to the actual year's statutory award", () => {
+  for (const row of facts.neReservation) {
+    const s = scenario("NE", [row.income], row.age, 0);
+    delete s.filingUnit.dependentCare;
+    s.filingUnit.neForm7203ReservedAmount = row.reserved;
+    s.filingUnit.neForm7203CertifiedChildIds = [s.filingUnit.dependents[0].id];
+    s.filingUnit.dependents[0].neQualifyingCareProgram = row.enrolled;
+    const r = result(s);
+    assert.equal(r.line("credit:ne-childcare-parent:applied"), row.credit);
+    assert.equal(
+      r.income.stateTaxes[0].refundableCredits.find(c => c.programId === "ne-childcare-parent")?.amount,
+      row.credit,
+    );
+  }
+});
+
+test("Form 7203 asks for guardianship or enrollment only if it can change the certified award", () => {
+  const s = scenario("NE", [50000], 5, 0);
+  delete s.filingUnit.dependentCare;
+  const unit = s.filingUnit;
+  const dependent = unit.dependents[0];
+  unit.neForm7203CertifiedChildIds = [dependent.id];
+  unit.neForm7203ReservedAmount = 900;
+  assert.match(gap(s, "ne-childcare-parent", 900), /qualifying enrollment/);
+  dependent.neQualifyingCareProgram = true;
+  dependent.relationship = "sibling";
+  gap(s, "ne-childcare-parent", 900);
+  dependent.neParentOrLegalGuardian = false;
+  assert.equal(result(s).credit("ne-childcare-parent"), 0);
+  dependent.neParentOrLegalGuardian = true;
+  dependent.eligibleSsn = false;
+  dependent.childTaxCreditQualifyingChild = false;
+  dependent.otherDependentCreditEligible = true;
+  assert.equal(result(s).credit("ne-childcare-parent"), 900);
+  delete dependent.neParentOrLegalGuardian;
+  unit.dependents.push(child(4, { neQualifyingCareProgram: true }));
+  unit.neForm7203CertifiedChildIds = ["child-4"];
+  assert.equal(result(s).credit("ne-childcare-parent"), 900);
+  unit.neForm7203ReservedAmount = 3000;
+  unit.neForm7203CertifiedChildIds = [dependent.id, "child-4"];
+  gap(s, "ne-childcare-parent", 3000);
+  dependent.relationship = "foster-child";
+  assert.equal(result(s).credit("ne-childcare-parent"), 3000);
+  dependent.relationship = "sibling";
+  dependent.inLegalGuardianship = "first-eligible-year";
+  assert.equal(result(s).credit("ne-childcare-parent"), 3000);
+});
+
+test("Filed current-year Form 2441 line 6 completes Nebraska 2441N without repeating payments", () => {
+  for (const { income, basis, credit } of facts.neFiledBasis) {
+    const r = stage(
+      "NE",
+      income,
+      2000,
+      1200,
+      { careExpenseBasis: basis },
+      { omitPayments: "absent-claim", useFederalData: false },
+    );
+    assert.equal(r.status, "complete");
+    assert.equal(r.value.returnLines["credit:ne-dependent-care:applied"], credit);
+  }
+});
+
+test("PIT-CG and PIT-RC household inputs reach the refundable credit ledger", () => {
+  for (const row of facts.nmStatements) {
+    const s = scenario("NM", [25000], row.age, 800, row.excluded);
+    if (!row.excluded) delete s.filingUnit.dependentCare;
+    const dependent = s.filingUnit.dependents[0];
+    s.filingUnit.nmPitRc = {
+      qualifyingCare: { [dependent.id]: row.daysAndFees.map(([days, dailyFee]) => ({ days, dailyFee })) },
+      additionalHouseholdIncome: row.additional,
+    };
+    const r = result(s);
+    assert.equal(r.line("credit:nm-child-day-care:applied"), row.credit);
+    assert.equal(r.income.federal.additionalLines.dependentCareCredit ?? 0, 0);
+    assert.equal(
+      r.income.stateTaxes[0].refundableCredits.find(c => c.programId === "nm-child-day-care")?.amount,
+      row.credit,
+    );
+  }
+});
+
+test("PIT-RC gaps missing line 12 income only while a payment remains after the federal offset", () => {
+  const s = scenario("NM", [25000], 8, 800);
+  const id = s.filingUnit.dependents[0].id;
+  s.filingUnit.nmPitRc = { qualifyingCare: { [id]: [{ days: 100, dailyFee: 8 }] } };
+  gap(s, "nm-child-day-care", 234); // $320 less $86 of federal liability.
+  s.filingUnit.nmPitRc.additionalHouseholdIncome = 0;
+  const r = result(s);
+  assert.equal(r.income.federal.additionalLines.dependentCareCredit, facts.nmFederalOffset.federal);
+  assert.equal(r.credit("nm-child-day-care"), facts.nmFederalOffset.applied);
+  assert.equal(r.credit("nm-child-day-care") + facts.nmFederalOffset.federal, facts.nmFederalOffset.gross);
+  delete s.filingUnit.nmPitRc.additionalHouseholdIncome;
+  s.filingUnit.nmPitRc.qualifyingCare = { [id]: [{ days: 43, dailyFee: 5 }] };
+  assert.equal(result(s).credit("nm-child-day-care"), 0);
+  s.filingUnit.nmPitRc.qualifyingCare = {};
+  assert.equal(result(s).line("credit:nm-child-day-care:applied"), 0);
+});
+
+test("PIT-CG qualifying days use state dependency and a joint disabled-spouse period", () => {
+  const s = scenario("NM", [25000, 0], 8, 800);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.persons = [{ personId: "custodial", ageAtCare: 14, residenceTestMet: false, netExpenses: 800 }];
+  s.filingUnit.nmPitRc = { qualifyingCare: { custodial: [{ days: 100, dailyFee: 8 }] }, additionalHouseholdIncome: 0 };
+  assert.ok(gaps(s).some(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/693")));
+  s.filingUnit.nmPitRc.custodialYearEndAges = { custodial: 14 };
+  assert.equal(result(s).credit("nm-child-day-care"), 320);
+  s.filingUnit.nmPitRc.qualifyingCare = { [s.filingUnit.adults[1].id]: [{ days: 100, dailyFee: 8 }] };
+  assert.equal(result(s).credit("nm-child-day-care"), 0);
+  s.filingUnit.nmPitRc.qualifyingCare = { typo: [{ days: 100, dailyFee: 8 }] };
+  assert.ok(gaps(s).some(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/693")));
+});
+
+test("PIT-RC applies the child and return ceilings across signed statements", () => {
+  const s = scenario("NM", [25000], 14, 0);
+  delete s.filingUnit.dependentCare;
+  const unit = s.filingUnit;
+  unit.nmPitRc = {
+    additionalHouseholdIncome: 0,
+    qualifyingCare: {
+      "child-14": [
+        { days: 120, dailyFee: 10 },
+        { days: 80, dailyFee: 8 },
+      ],
+    },
+  };
+  assert.equal(result(s).credit("nm-child-day-care"), facts.nmThreeChildStatement.oneChild);
+  assert.ok(unit.nmPitRc.qualifyingCare);
+  for (const id of ["second", "third"]) {
+    unit.dependents.push(child(14, { id }));
+    Object.assign(unit.nmPitRc.qualifyingCare, { [id]: [{ days: 200, dailyFee: 10 }] });
+  }
+  assert.equal(result(s).credit("nm-child-day-care"), facts.nmThreeChildStatement.threeChildren);
+  Object.assign(unit.dependents[0], { providedOverHalfOwnSupport: true, childTaxCreditQualifyingChild: false });
+  assert.equal(result(s).credit("nm-child-day-care"), facts.nmThreeChildStatement.twoEligible);
+});
+
+test("PIT-CG checks distinct service days against a known birth month", () => {
+  const s = scenario("NM", [25000], 0, 0);
+  s.filingUnit.dependents[0].dcChildCare = {
+    birthMonth: 12,
+    receivedDistrictSubsidy: false,
+    claimedByAnotherTaxpayer: false,
+  };
+  const rows = [
+    { days: 30, dailyFee: 8 },
+    { days: 1, dailyFee: 6 },
+  ];
+  s.filingUnit.nmPitRc = { qualifyingCare: { "child-0": rows }, additionalHouseholdIncome: 0 };
+  assert.equal(result(s).credit("nm-child-day-care"), 98); // (30 × $8 + $6) × 40% = $98.40.
+  rows[1].days++;
+  assert.ok(gaps(s).some(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/693")));
+  s.filingUnit.filingStatus = "single";
+  s.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 0, netExpenses: 250 }] };
+  rows[0].days = 200;
+  const offset = result(s);
+  assert.equal(offset.income.federal.additionalLines.dependentCareCredit, 113);
+  assert.equal(offset.credit("nm-child-day-care"), 0); // December permits at most 31 × $8 × 40%, rounded to $99.
+});
+
+test("PIT-RC uses remaining household income for every rebate sharing line 12", () => {
+  const s = scenario("NM", [23500], 14, 0);
+  s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 500, propertyReliefAlreadyIncluded: false };
+  s.filingUnit.nmPitRc = { additionalHouseholdIncome: 7000 };
+  s.filingUnit.nmPitRc.qualifyingCare = {};
+  const r = result(s);
+  assert.equal(r.credit("nm-low-income-comprehensive-rebate"), golden.nmPlanIncome.afterComprehensive);
+  assert.equal(r.credit("nm-county-low-income-property-rebate"), golden.nmPlanIncome.afterCounty);
+  assert.equal(r.income.stateReturn.bases[0].adjustedGrossIncome, 23500);
+});
+
+test("PIT-RC bounds a standalone federal worksheet before requesting the PIT-CG statements", () => {
+  const run = (lines: Record<string, number>) =>
+    stage("NM", 25000, 1000, 1500, lines, { omitPayments: "absent-claim" });
+  const zeros: Record<string, number>[] = [
+    { careQualifyingPersons: 1, dependentCareCredit: 960 },
+    { dependentCareCredit: 1200 },
+    { careExcludedBenefits: 5161 },
+  ];
+  for (const lines of zeros) {
+    const r = run(lines);
+    assert.equal(r.status, "complete");
+    assert.equal(r.value.returnLines["credit:nm-child-day-care:applied"], 0);
+  }
+  const separate = run({ careQualifyingPersons: 1, dependentCareCredit: 480 });
+  assert.equal(separate.status, "incomplete");
+  assert.ok(separate.gaps.some(g => g.reason.includes("up to $480."))); // One roster child plus one unnamed recipient.
+  const stateOnly = stage("NM", 25000, 1000, 500, { careQualifyingPersons: 1, dependentCareCredit: 480 }, { age: 14 });
+  assert.equal(stateOnly.status, "incomplete");
+  assert.ok(stateOnly.gaps.some(g => g.reason.includes("up to $480."))); // Shared age 14 cannot identify the federal recipient.
+  const r = run({ careNetExpenses: 215, dependentCareCredit: 85 });
+  assert.equal(r.status, "incomplete");
+  assert.ok(
+    r.gaps.some(
+      g => g.path === "nm-child-day-care" && g.reason.includes("up to $1,115.") && g.reason.includes("/issues/693"),
+    ),
+  );
+  const unknown = run({ careQualifyingPersons: 1 });
+  assert.equal(unknown.status, "incomplete");
+  assert.ok(unknown.gaps.some(g => g.path === "dependentCare" && g.reason.includes("/issues/693")));
+  const zeroBasis = run({ careExpenseBasis: 0, careNetExpenses: 215 });
+  assert.equal(zeroBasis.status, "incomplete");
+  assert.ok(zeroBasis.gaps.some(g => g.path === "nm-child-day-care" && g.reason.includes("up to $1,200.")));
+  const noFederalExpenses = run({ careNetExpenses: 0 });
+  assert.equal(noFederalExpenses.status, "incomplete");
+  assert.ok(noFederalExpenses.gaps.some(g => g.path === "nm-child-day-care" && g.reason.includes("up to $480.")));
+});
+
+test("PIT-RC includes federally excluded benefits once above filed AGI for care and rebates", () => {
+  const care = { qualifyingCare: { "child-8": [{ days: 100, dailyFee: 8 }] } };
+  const run = (federalAgi: number, benefits: number, nmPitRc: Scenario["filingUnit"]["nmPitRc"], wage = 25000) =>
+    stage(
+      "NM",
+      wage,
+      1000,
+      500,
+      { dependentCareCredit: 0, careExcludedBenefits: benefits },
+      {
+        federalAgi,
+        omitPayments: "absent-claim",
+        ownerBill: 500,
+        nmPitRc,
+      },
+    );
+  const above = run(30000, 1000, care);
+  assert.equal(above.status, "complete");
+  assert.equal(above.value.returnLines["credit:nm-child-day-care:applied"], 0);
+  const boundary = run(30000, 160, care);
+  assert.equal(boundary.status, "incomplete");
+  assert.ok(boundary.gaps.some(g => g.reason.includes("up to $320.")));
+  const overlappingIncome = run(30000, 160, { ...care, additionalHouseholdIncome: 5000 });
+  assert.equal(overlappingIncome.status, "complete");
+  assert.equal(overlappingIncome.value.returnLines["credit:nm-child-day-care:applied"], 320);
+  const filedBenefit = stage(
+    "NM",
+    25000,
+    1000,
+    500,
+    { careExcludedBenefits: 1000 },
+    { federalAgi: 30000, nmPitRc: care },
+  );
+  assert.equal(filedBenefit.status, "complete");
+  assert.equal(filedBenefit.value.returnLines["credit:nm-child-day-care:applied"], 0);
+  const rebate = (federalAgi: number, benefits: number, wage = 25000) => {
+    const r = run(federalAgi, benefits, { qualifyingCare: {} }, wage);
+    assert.equal(r.status, "complete");
+    return r.value.returnLines;
+  };
+  const comprehensive = "credit:nm-low-income-comprehensive-rebate:applied";
+  const county = "credit:nm-county-low-income-property-rebate:applied";
+  const g = review.nmTwoExemptionRebate;
+  assert.equal(rebate(25000, 0)[comprehensive], g.at25000);
+  assert.equal(rebate(30161, 0)[comprehensive], g.at30161);
+  assert.equal(rebate(35000, 0)[comprehensive], g.at35000);
+  assert.equal(rebate(35000, 2000)[comprehensive], g.at37000);
+  assert.equal(rebate(24000, 0, 23500)[county], golden.nmPlanIncome.beforeCounty);
+  assert.equal(rebate(24001, 0, 23500)[county], 0);
+});
 
 test("Nebraska files the two credits on opposite sides of the AGI boundary", () => {
   for (const [wage, net, excluded, refundable, nonrefundable] of golden.NE) {
@@ -94,7 +553,7 @@ test("Nebraska Form 7203 computes the statutory maximum before DOR approval", ()
   const s = scenario("NE", [80000], 0, 500);
   assert.match(gap(s, "ne-childcare-parent", 1000), /qualifying enrollment/);
   s.filingUnit.dependents.push(child(5));
-  assert.match(gap(s, "ne-childcare-parent", 1000), /qualifying enrollment/);
+  assert.match(gap(s, "ne-childcare-parent", 2000), /qualifying enrollment/);
   s.filingUnit.dependentCare?.persons.push({ personId: "child-5", ageAtCare: 5, netExpenses: 500 });
   assert.match(gap(s, "ne-childcare-parent", 2000), /qualifying enrollment/);
   const youngest = s.filingUnit.dependents[0];
@@ -103,10 +562,12 @@ test("Nebraska Form 7203 computes the statutory maximum before DOR approval", ()
   assert.match(gap(s, "ne-childcare-parent", 1000), /qualifying enrollment/);
 });
 
-test("Nebraska no-care household above poverty stays rankable without a Form 7203 reservation", () => {
+test("Nebraska free care above poverty requires confirmation of enrollment or nonclaim", () => {
   const { wage, age, credit, yearlyTax } = golden.neNoEnrollment;
   const s = scenario("NE", [wage], age, 0);
   delete s.filingUnit.dependentCare;
+  gap(s, "ne-childcare-parent", 2000);
+  s.filingUnit.dependents[0].neQualifyingCareProgram = false;
   const r = result(s);
   assert.equal(r.line("credit:ne-childcare-parent:applied"), credit);
   assert.equal(r.bar.tax.netYearlyTax, yearlyTax);
@@ -134,6 +595,7 @@ test("PIT-RC qualifying day and fee worksheets follow the daily, child and retur
 test("PIT-RC returns known zeros and gaps only a remaining possible rebate", () => {
   for (const row of golden.NM) {
     const s = scenario("NM", [row.wage], row.age, row.net, row.excluded);
+    s.filingUnit.nmPitRc = { allPaymentsInCareClaim: true };
     if (row.maximum) gap(s, "nm-child-day-care", row.maximum);
     else {
       const r = result(s);
@@ -143,6 +605,7 @@ test("PIT-RC returns known zeros and gaps only a remaining possible rebate", () 
     }
   }
   const s = scenario("NM", [25000], 14, 1000);
+  s.filingUnit.nmPitRc = { allPaymentsInCareClaim: true };
   s.filingUnit.dependents[0].eligibleSsn = false;
   const care = s.filingUnit.dependentCare;
   assert.ok(care);
@@ -232,6 +695,10 @@ function stage(
     age?: number;
     omitPayments?: "absent-claim" | "empty-persons";
     savedReceipt?: boolean;
+    nmPitRc?: Scenario["filingUnit"]["nmPitRc"];
+    secondChildAge?: number;
+    emptyRoster?: boolean;
+    ownerBill?: number;
   } = {},
 ) {
   const s = scenario(
@@ -241,6 +708,9 @@ function stage(
     options.net ?? 3000,
   );
   if (options.omitPayments === "absent-claim") delete s.filingUnit.dependentCare;
+  if (options.nmPitRc) s.filingUnit.nmPitRc = options.nmPitRc;
+  if (options.secondChildAge !== undefined) s.filingUnit.dependents.push(child(options.secondChildAge));
+  if (options.emptyRoster) s.filingUnit.dependents = [];
   if (options.omitPayments === "empty-persons") s.filingUnit.dependentCare = { persons: [] };
   if (options.savedReceipt !== undefined) {
     delete s.filingUnit.dependentCare;
@@ -260,10 +730,12 @@ function stage(
       tax: stateTax,
       expected: {},
       net: 0,
+      ownerTax: options.ownerBill,
     },
     column(s),
   );
   assert.equal(input.federal.pass, "final");
+  if (options.ownerBill !== undefined) input.jurisdictionInputs.propertyReliefAlreadyIncluded = false;
   return createStateCreditCalculator({ federalData: options.useFederalData === false ? undefined : year.federal })({
     ...input,
     filingUnit: s.filingUnit,
@@ -386,6 +858,7 @@ test("New Mexico uses PIT-RC income on the comprehensive and owner rebate lines 
   const s = scenario("NM", [23500], 14, 0);
   s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 500, propertyReliefAlreadyIncluded: false };
   const care = s.filingUnit.dependentCare;
+  s.filingUnit.nmPitRc = { qualifyingCare: {} };
   assert.ok(care);
   const original = result(s);
   assert.equal(original.credit("nm-low-income-comprehensive-rebate"), golden.nmPlanIncome.beforeComprehensive);
@@ -406,9 +879,11 @@ test("Saved care claims keep their filed per-person expenses and excluded benefi
       earnedIncomeLimit: 1000,
       excludedDependentCareBenefits: 2000,
     };
-    if (state === "NM")
+    if (state === "NM") {
+      gap(s, "nm-child-day-care", 874); // The saved recipient could be additional to the roster child.
+      s.filingUnit.nmPitRc = { allPaymentsInCareClaim: true };
       gap(s, "nm-child-day-care", 394); // $480 maximum less $86 federal tax ($850–874 taxable).
-    else assert.equal(result(s).credit(`${state.toLowerCase()}-dependent-care`), state === "KS" ? 0 : 315);
+    } else assert.equal(result(s).credit(`${state.toLowerCase()}-dependent-care`), state === "KS" ? 0 : 315);
   }
 });
 
@@ -447,6 +922,7 @@ test("Standalone federal references can be inferred when the other filed line fi
 
 test("PIT-RC limits newborn service dates and excludes a spouse while retaining possible non-roster dependents", () => {
   const s = scenario("NM", [13000, 12000], 0, 800);
+  s.filingUnit.nmPitRc = { allPaymentsInCareClaim: true };
   s.filingUnit.dependents[0].dcChildCare = {
     birthMonth: 12,
     receivedDistrictSubsidy: false,

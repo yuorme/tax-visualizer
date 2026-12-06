@@ -1,0 +1,83 @@
+Title: New Mexico caregiver statement
+URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/ac13b655-e093-490b-9394-11945e21da05/pit-cg.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 3cbe5f84dcca27ed1d532f89199b1be0614fa8f4121710107613316a8e14c897
+Publication date modified: 2023-08-16
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+New Mexico Taxation and Revenue Department
+Caregiver's Statement
+First Name, Middle Initial, and Last Name Social Security Number (SSN)
+Purpose of this worksheet: Use the Caregiver's Statement along with the PIT-Childcare, Child Day Care Credit Worksheet when claiming
+the New Mexico Child Day Care Credit on the PIT-RC. Please print legibly using blue or black ink. Keep original forms for your records
+and submit copies with your PIT-1 return. Important: An incomplete PIT-RC or missing PIT-CG will result in the denial of the credit.
+Section 1: Qualifications for Individual Caregivers (Caregiver complete all fields)
+Name (Business Name or First Name, Middle Initial, and Last Name) NMBTIN or SSN
+Mailing Address City, State, and Zip Code
+1. Were you, as a caregiver, age 18 or over at the time the care was performed?
+2. Did you, as a caregiver, provide day care service for less than 24 hours daily?
+3. Were you a dependent of the above taxpayer for whom you provided childcare services?
+Yes o No o
+Yes o No o
+Yes o No o
+Section 2: Statement of Compensation Received by Caregiver (Caregiver, complete all applicable fields)
+Tax Year
+20____
+Child 1 Child 2 Child 3 Child 4
+Name:
+SSN:
+Name:
+SSN:
+Name:
+SSN:
+Name:
+SSN:
+Month No. of
+Days
+Compensation
+Amount Received Per
+Month
+No. of
+Days
+Compensation Amount
+Received Per Month
+No. of
+Days
+Compensation Amount
+Received Per Month
+No. of
+Days
+Compensation
+Amount Received
+Per Month
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+Total
+Section 3: If Unable To Have Caregiver Complete PIT-CG (Taxpayer, complete Section 1,2, and 3)
+If you made all reasonable attempts to have the caregiver complete the PIT-CG schedule and you were unable to locate the caregiver or to obtain
+the required information, complete Section 1 and Section 2 of this schedule based on previous billings or other records. Explain below why the
+caregiver did not complete the statement.
+Signature: Both Caregiver and Taxpayer Must Sign Below
+I herby certify and declare that the information reported on this form and any attached supplement(s) are true and correct:
+Caregiver- Print Name Caregiver- Signature Date
+Caregiver Title Caregiver- Email Address Caregiver- Phone Number
+Taxpayer- Print Name Taxpayer Signature Date
+Instructions: The caregiver must complete the PIT-CG Sections 1 and Section 2. Both the caregiver and taxpayer must complete the
+Signature section. Each caregiver needs a separate PIT-CG. Note: Do not include any charges for childcare for periods of unemployment
+or for childcare provided either before or after work (plus any necessary travel time) or for periods the taxpayer is attending school.
+PIT-CG
+Rev. 04/10/2023
