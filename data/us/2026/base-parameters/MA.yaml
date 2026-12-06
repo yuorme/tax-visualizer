@@ -1,10 +1,10 @@
 ma-wage-base:
-  covered-federal-care-exclusion-through:
+  dependent-care-exclusion-maximum:
     status: available
     value: 5000
     unit: USD/year
     evidence:
-      sources: [p4-ne-ma-conformity-2026]
+      sources: [p4-ne-ma-conformity-2026, p669-ma-fringe]
       vintage: "2026"
       basis: published
       estimated: false

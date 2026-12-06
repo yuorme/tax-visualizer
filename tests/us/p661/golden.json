@@ -75,7 +75,7 @@
       "excluded": 7500,
       "federal": 0,
       "or": 1260,
-      "deferred": ["MA", "NE", "NJ"]
+      "deferred": ["NE", "NJ"]
     },
     { "wages": 18000, "age": 5, "netExpenses": null, "excluded": 0, "federal": 0, "deferred": ["NE"] }
   ],

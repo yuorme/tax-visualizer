@@ -1,0 +1,18 @@
+{
+  "family": [
+    { "wages": 0, "age": 12, "atCare": 12, "paid": 0, "award": 440 },
+    { "wages": 75000, "age": 12, "atCare": 12, "paid": 3000, "award": 440 },
+    { "wages": 75001, "age": 12, "atCare": 12, "paid": 3000, "award": 440 },
+    { "wages": 1200000, "age": 12, "atCare": 12, "paid": 3000, "award": 440 },
+    { "wages": 50000, "age": 13, "atCare": 12, "paid": 3000, "award": 0 },
+    { "wages": 50000, "age": 64, "atCare": 64, "paid": 0, "award": 0 },
+    { "wages": 50000, "age": 65, "atCare": 64, "paid": 0, "award": 440 }
+  ],
+  "exclusion": [
+    { "excluded": 4999, "addback": 0, "agi": 50000, "taxable": 40200, "award": 440 },
+    { "excluded": 5000, "addback": 0, "agi": 50000, "taxable": 40200, "award": 440 },
+    { "excluded": 5001, "addback": 1, "agi": 50001, "taxable": 40201, "award": 440 },
+    { "excluded": 7500, "addback": 2500, "agi": 52500, "taxable": 42700, "award": 440 }
+  ],
+  "joint": { "wages": [50000, 0], "ages": [0, 30, 65], "award": 1760 }
+}

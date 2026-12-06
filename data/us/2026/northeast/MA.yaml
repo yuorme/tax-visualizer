@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: ma-wage-base
-        program: ma-wage-base
+        program: ma-care-wage-base-v1
         stage: state-base
         effective:
           from: 2026-01-01
@@ -18,6 +18,7 @@ incomeTax:
             - p4-ne-ma-code-date
             - p4-ne-ma-charity-irc2024
             - p4-ne-ma-conformity-2026
+            - p669-ma-fringe
           vintage: current regulation; current statute; 2024 Code edition; 2026
           basis: derived
           estimated: true
@@ -368,7 +369,7 @@ incomeTax:
           eligibility: Qualify for federal EITC; full-year MA resident. Follow current MA instructions for any federal
             qualifying-child election differences.
       - id: ma-child-family
-        program: ma-child-family
+        program: ma-child-family-2026
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -376,9 +377,16 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ma-child
-          vintage: 2024 statute in force
-          basis: published
-          estimated: false
+            - p4-ne-fix-ma-credit-law
+            - p669-ma-family
+            - p669-ma-custody
+            - p669-ma-form1
+            - p669-ma-di
+          vintage: 2026 draft forms and enacted statute
+          basis: derived
+          estimated: true
+          derivation: Section 6(x) sets the amount and eligibility. Verify the draft Form 1 line 46 and
+            Schedule DI against the final forms at https://github.com/yuorme/tax-visualizer/issues/669.
         filingStatuses:
           - single
           - head-of-household
@@ -404,72 +412,6 @@ incomeTax:
               vintage: 2024 statute in force
               basis: published
               estimated: false
-          income-phaseout: false
-          refundable: true
-          eligibility: Qualifying household dependent under13, dependent age65+ or disabled, or spouse/dependent
-            incapable of self-care; no limit on qualifying persons. Separate filers ineligible.
-      - id: ma-dependent-care-replaced
-        program: ma-dependent-care-replaced
-        stage: state-credit
-        effective:
-          from: 2026-01-01
-          through: 2026-12-31
-        evidence:
-          sources:
-            - p4-ne-ma-child
-          vintage: 2024 statute in force
-          basis: published
-          estimated: false
-        filingStatuses:
-          - single
-          - head-of-household
-          - married-filing-jointly
-          - married-filing-separately
-        params:
-          separate-care-credit:
-            status: available
-            value: 0
-            unit: USD/year
-            evidence:
-              sources:
-                - p4-ne-ma-child
-              vintage: 2024 statute in force
-              basis: published
-              estimated: false
-          replacement: From2023 separate dependent-care and household-dependent credits replaced by child/family credit.
-            Do not add a second credit for care expenses. See ma-child-family for440 per qualifying
-            individual.
-          modelled-at-launch: false
-          not-yet-modelled: true
-          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-            computed. Retain statutory parameters for future implementation.
-      - id: ma-child-family-adult-extension
-        program: ma-child-family-adult-extension
-        stage: state-credit
-        effective:
-          from: 2026-01-01
-          through: 2026-12-31
-        evidence:
-          sources:
-            - p4-ne-ma-child
-          vintage: 2024 statute in force
-          basis: published
-          estimated: false
-        filingStatuses:
-          - single
-          - head-of-household
-          - married-filing-jointly
-        params:
-          per-qualifying-person:
-            status: available
-            value: 440
-            unit: USD/year
-            evidence:
-              sources:
-                - p4-ne-ma-child
-              vintage: 2024 statute in force
-              basis: published
-              estimated: false
           dependent-minimum-age:
             status: available
             value: 65
@@ -480,14 +422,10 @@ incomeTax:
               vintage: 2024 statute in force
               basis: published
               estimated: false
+          income-phaseout: false
           refundable: true
-          eligibility: Qualifying dependent age65+, dependent disabled regardless of age, or spouse incapable of
-            self-care. Same child/family credit, not a second440 for persons counted under ma-child-family.
-            MFS ineligible.
-          modelled-at-launch: false
-          not-yet-modelled: true
-          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-            computed. Retain statutory parameters for future implementation.
+          eligibility: Qualifying household dependent under13, dependent age65+ or disabled, or spouse/dependent
+            incapable of self-care; no limit on qualifying persons. Separate filers ineligible.
       - id: ma-conservation-land-donation
         program: ma-conservation-land-donation
         stage: state-credit

@@ -3,6 +3,7 @@ import { careCredits } from "./care.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
 import { maineCare } from "./maine-care.ts";
+import { massachusettsFamily } from "./massachusetts-family.ts";
 import { pennsylvaniaCredits } from "./pennsylvania.ts";
 import { vermontCredits } from "./vermont.ts";
 
@@ -11,6 +12,7 @@ export { newJerseyPropertyCredit } from "./housing.ts";
 /** NY pilot formulas are registered separately. */
 export const credits: CreditRegistry = {
   ...incomeCredits,
+  "ma-child-family-2026": massachusettsFamily,
   ...careCredits,
   ...maineCare,
   ...housingCredits,
