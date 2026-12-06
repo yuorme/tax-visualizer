@@ -22,6 +22,9 @@ function expenses(unit: FilingUnit, ageUnder: number, halfYear: number, upper: b
       if (spouse && (childrenOnly || unit.adults.length < 2 || !p.incapableOfSelfCare)) return false;
       const resident = p.residenceTestMet ?? (!child || child.age === 0 || child.monthsInHome > halfYear);
       if (!resident || child?.providedOverHalfOwnSupport) return false;
+      // NYC requires the taxpayer's own dependent. A care-only child released to the other parent
+      // still counts for the state credit and for the denominator of the city allocation.
+      if (childrenOnly && !child) return false;
       if (!childrenOnly && p.incapableOfSelfCare) return true;
       return (child?.age ?? p.ageAtCare + (upper ? 0 : 1)) < ageUnder;
     })
@@ -96,7 +99,8 @@ export const newYorkCare: CreditRegistry = {
     order: 102,
     calculate: (env, { params, id }) => {
       const agi = Math.round(federalLines(env.input).adjustedGrossIncome);
-      if (agi > number(params, "federal-agi-cap", "USD/year")) return { amount: 0 };
+      // NYC Administrative Code §11-1706(e)(1)(B) reaches zero at the upper endpoint itself.
+      if (agi >= number(params, "federal-agi-cap", "USD/year")) return { amount: 0 };
       const state = requiredCredit(env.applied, "ny-dependent-care-2026");
       const unit = env.input.filingUnit;
       if (!state) return { amount: 0 };
@@ -122,7 +126,10 @@ export const newYorkCare: CreditRegistry = {
         : number(params, "maximum-state-credit-percent", "percent");
       const city = roundedPercentOf(roundProduct(state, share), rate);
       if (city)
-        throw new CoverageError(id, `Confirm NYC residency for a city care credit of up to $${city}. See ${facts}.`);
+        throw new CoverageError(
+          id,
+          `Confirm NYC residency and the under-four children claimed as dependents for a city care credit of up to $${city}. See ${facts}.`,
+        );
       return { amount: 0 };
     },
   },

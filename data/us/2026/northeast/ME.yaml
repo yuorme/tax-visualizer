@@ -5853,6 +5853,7 @@ incomeTax:
             federal percentage and Maine25% multiplier. Refundable portion limited to500.
           requires-care-claim: true
           exclude-federally-used-expenses-before-cap: true
+          uses-filed-care-lines: true
           expense-calculation: First remove actual bills included in federal Form2441 line3 from qualifying adult
             day-care,hospice and respite expenses. Then cap the remaining aggregate at3000 for one qualifying
             adult or6000 for two or more. Never reduce the expense cap itself by federally used bills.

@@ -42,28 +42,24 @@ function childCareRange(federal: number, total: number, possibleQuality: number,
   const scale = 10 ** number(params, "expense-share-decimals", "count");
   const rate = number(params, "federal-credit-percent", "percent");
   const ordinary = roundedPercentOf(federal, rate);
-  let minimum = ordinary;
   let maximum = ordinary;
   const inspect = (quality: number) => {
     const award = childCareAward(federal, total, quality, params);
-    minimum = Math.min(minimum, award);
     maximum = Math.max(maximum, award);
   };
   if (possibleQuality <= scale) {
     for (let q = 1; q <= possibleQuality; q++) inspect(q);
   } else {
-    // Within each rounded quality-share interval, only the regular share can
-    // decrease. Its two endpoints suffice regardless of the size of the bill.
+    // The first whole-dollar payment at each rounded Star 5 share maximizes its regular column.
     for (let share = 0; share <= scale; share++) {
       const first = Math.max(0, Math.ceil(((share - 0.5) * total) / scale));
-      const last = Math.min(possibleQuality, Math.ceil(((share + 0.5) * total) / scale) - 1);
       if (first > possibleQuality) break;
-      if (last < first) continue;
       inspect(first);
-      if (last !== first) inspect(last);
     }
   }
-  return { minimum, maximum };
+  // Rounded federal columns sum to at least the federal award. On whole-dollar columns the
+  // rounded 50% credit covers any loss from moving those dollars out of the 25% column.
+  return { minimum: ordinary, maximum };
 }
 
 function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean) {
@@ -100,7 +96,7 @@ function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean
     amount: lower,
     unresolvedEntitlement: {
       path: "me-child-dependent-care",
-      reason: `The ${refundable ? "refundable" : "nonrefundable"} Maine care credit is $${lower} to $${upper}. Enter the Star 5 provider expenses. See ${facts}.`,
+      reason: `The Maine care credit before the tax limit is $${range.minimum} to $${range.maximum}. Enter the Star 5 provider expenses. See ${facts}.`,
     },
   };
 }
@@ -130,8 +126,36 @@ function adultRate(env: CreditEnvironment, p: Fields) {
   );
 }
 
-function adultCredit(env: CreditEnvironment, params: Fields) {
+function unusedAdultExpenses(env: CreditEnvironment, params: Fields) {
   const unit = env.input.filingUnit;
+  const lines = federalLines(env.input).additionalLines;
+  if (!unit.paScheduleDC && !unit.dependentCare?.persons.length) {
+    const { careQualifyingPersons: count, careNetExpenses: net, careExpenseBasis: basis } = lines;
+    if (count === 0 || net === 0) return 0;
+    if (net === undefined) {
+      if (![count, basis, lines.careTentativeCredit, lines.dependentCareCredit].some(line => line > 0)) return 0;
+      throw new CoverageError(
+        "me-adult-dependent-care",
+        `Identify recipients and unused Form 2441 expenses. See ${facts}.`,
+      );
+    }
+    // Filed line 6 is a lower bound on expenses already used on line 3. With the exclusion
+    // and person count we can reconstruct line 3 even when earnings reduced the filed basis.
+    if (basis >= Math.round(net)) return 0;
+    let used = basis ?? 0;
+    if (count !== undefined && lines.careExcludedBenefits !== undefined) {
+      const cap = number(
+        federalParams(env),
+        count === 1 ? "expense-limit-one-person" : "expense-limit-two-or-more-persons",
+        "USD/year",
+      );
+      used = Math.max(used, cap - lines.careExcludedBenefits);
+    }
+    return Math.min(
+      Math.max(0, Math.round(net) - used),
+      number(params, count === 1 ? "expense-cap-one" : "expense-cap-two-plus", "USD/year"),
+    );
+  }
   const age = number(params, "minimum-age", "years");
   const couldBeAdult = (p: NonNullable<typeof unit.dependentCare>["persons"][number]) =>
     p.incapableOfSelfCare &&
@@ -140,7 +164,7 @@ function adultCredit(env: CreditEnvironment, params: Fields) {
       p.ageAtCare + 1) >= age;
   if (!unit.paScheduleDC && !unit.dependentCare?.persons.some(p => couldBeAdult(p) && netCareExpense(p) > 0)) return 0;
   const reported = unit.paScheduleDC?.qualifyingExpenses ?? unit.dependentCare?.persons.map(netCareExpense) ?? [];
-  const filedBasis = federalLines(env.input).additionalLines.careExpenseBasis;
+  const filedBasis = lines.careExpenseBasis;
   // Line 6 cannot exceed line 3. If it already covers every bill, the adult worksheet has no expenses.
   if (unit.paScheduleDC?.receivedFederalCredit !== false && filedBasis >= Math.round(decimalSum(...reported))) return 0;
   const federal = federalParams(env);
@@ -157,20 +181,24 @@ function adultCredit(env: CreditEnvironment, params: Fields) {
     "USD/year",
   );
   const line3 = unit.paScheduleDC?.receivedFederalCredit === false ? 0 : Math.min(net, Math.max(0, fedCap - excluded));
-  const remaining = Math.min(
+  return Math.min(
     net - line3,
     Math.round(decimalSum(...adultPayments)),
     number(params, adultPayments.length === 1 ? "expense-cap-one" : "expense-cap-two-plus", "USD/year"),
   );
+}
+
+function adultCredit(env: CreditEnvironment, params: Fields) {
+  const remaining = unusedAdultExpenses(env, params);
   if (!remaining) return 0;
   const maximum = roundedPercentOf(
-    roundProduct(remaining, adultRate(env, federal)),
+    roundProduct(remaining, adultRate(env, federalParams(env))),
     number(params, "federal-applicable-percent-multiplier", "percent"),
   );
   if (maximum)
     throw new CoverageError(
       "me-adult-dependent-care",
-      `Identify adult day-care, hospice or respite bills outside federal Form 2441 line 3 for a Maine credit up to $${maximum}. See ${facts}.`,
+      `Identify eligible adults and their day-care, hospice or respite bills outside federal Form 2441 line 3 for a Maine credit up to $${maximum}. See ${facts}.`,
     );
   return 0;
 }

@@ -107,7 +107,14 @@ me-child-dependent-care:
     status: available
     value: 18
     unit: years
-    evidence: { sources: [p669-me-qris], vintage: "2025", basis: published, estimated: false }
+    evidence:
+      sources: [p669-me-qris, p669-me-quality-law]
+      vintage: "2025 program rules and 2026 statute"
+      basis: derived
+      estimated: true
+      derivation: Section 5219-Q defines quality care by accreditation. Rising Stars defines youth as under
+        eighteen, so use the eighteenth birthday as the upper limit for possible Star 5 services.
+        Verify under https://github.com/yuorme/tax-visualizer/issues/700.
   expense-share-decimals:
     status: available
     value: 4

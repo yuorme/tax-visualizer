@@ -1065,7 +1065,7 @@ incomeTax:
           from: 2026-01-01
           through: 2026-12-31
         evidence:
-          sources: [p4-ne-fix-vt-care-law, p4-ne-vt-credit-instructions-2025]
+          sources: [p4-ne-fix-vt-care-law, p669-vt-act-72, p4-ne-vt-credit-instructions-2025]
           vintage: 2026 law and latest published worksheet
           basis: carry-forward
           estimated: true
@@ -1083,6 +1083,7 @@ incomeTax:
             evidence:
               sources:
                 - p4-ne-fix-vt-care-law
+                - p669-vt-act-72
               vintage: 2026 law/guidance in force
               basis: published
               estimated: false

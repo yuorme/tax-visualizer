@@ -5,7 +5,7 @@
     {
       "path": "data/us/2026/northeast/VT.yaml",
       "sha256": "b1f9f15515affe5f28dec0abf5fa05166c2b80652b90c700dde1b20a1f09de60",
-      "productionSha256": "9eed3781b396c443569421898b87c344af96813981ad69974915449706a91a8e",
+      "productionSha256": "a8aeeb35e7e05d13ed9d60f01fd0bebf8b61ed36b39691172971d06ad1d92300",
       "change": "#602 review and #609 Vermont housing inputs and instructions and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)"
     },
     {

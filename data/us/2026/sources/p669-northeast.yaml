@@ -5,6 +5,20 @@ p669-nj-worksheet-j:
   vintage: "2025"
   retrievedOn: 2026-12-06
   publicationStatus: final
+p669-vt-act-72:
+  label: 2023 Act 72, sections 14 and 44
+  publisher: Vermont General Assembly
+  url: https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT072/ACT072%20As%20Enacted.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-me-quality-law:
+  label: 36 M.R.S. section 5219-Q(1), quality child care services
+  publisher: Maine Legislature
+  url: https://legislature.maine.gov/statutes/36/title36sec5219-Q.html
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
 p669-nyc-care-law:
   label: Enacted budget, Part A section 4, New York City Administrative Code 11-1706(e)
   publisher: New York State Assembly

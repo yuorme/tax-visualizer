@@ -1,0 +1,92 @@
+Title: Vermont 2023 Act 72, sections 14 and 44
+URL: https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT072/ACT072%20As%20Enacted.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 86d413b648cd6fc8c26a584ab2c7284044628414f010339c1e09490c15c33e63
+Publication date modified: 2023-06-23
+PDF pages: 13-14,38 of 39
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 13 of 39 ---
+
+No. 72 Page 13 of 39
+2023
+VT LEG #371243 v.1
+transferee organization that receives property in a transfer exempt under
+subdivision (i) of this subdivision (C) shall pay the tax imposed under this
+chapter on the value of the property transferred if:
+(aa) not more than three years after the date of the first
+transfer, the transferee subsequently transfers any portion of the property;
+(bb) the second transfer is not exempt under subdivision (i)
+of this subdivision (C) as a transfer between related organizations; and
+(cc) the Commissioner determines that a major purpose of
+the transaction is to avoid the tax imposed under this chapter.
+(II) The tax imposed under this subdivision (C)(ii) on the value
+of the property transferred at the time of the first transfer shall be due not later
+than 30 days after the second transfer and shall apply in addition to any tax due
+under this chapter from the subsequent transferee on the second transfer.
+* * *
+* * * Personal Income Tax Credits * * *
+Sec. 14. 32 V.S.A. § 5828c is amended to read:
+§ 5828c. CHILD AND DEPENDENT CARE CREDIT
+A resident or part-year resident of this State shall be eligible for a
+refundable credit against the tax imposed under section 5822 of this title. The
+credit shall be equal to 72 percent of the federal child and dependent care
+credit allowed to the taxpayer for the taxable year for child or dependent care
+services provided in this State. The amount of the credit for a part-year
+
+--- PDF page 14 of 39 ---
+
+No. 72 Page 14 of 39
+2023
+VT LEG #371243 v.1
+resident shall be multiplied by the percentage that the individual’s income that
+is earned or received during the period of the individual’s residency in this
+State bears to the individual’s total income.
+Sec. 15. 32 V.S.A. § 5828b(a) is amended to read:
+(a) A resident individual or part-year resident individual who is entitled to
+an earned income tax credit granted under the laws of the United States or who
+would have been entitled to an earned income tax credit under the laws of the
+United States but for the fact that the individual, the individual’s spouse, or one
+or more of the individual’s children does not have a qualifying taxpayer
+identification number shall be entitled to a credit against the tax imposed for
+each year by section 5822 of this title. The credit shall be 38 percent of the
+earned income tax credit granted to the individual under the laws of the United
+States or that would have been granted to the individual under the laws of the
+United States but for the fact that the individual, the individual’s spouse, or one
+or more of the individual’s children does not have a qualifying taxpayer
+identification number, multiplied by the percentage that the individual’s earned
+income that is earned or received during the period of the individual’s
+residency in this State bears to the individual’s total earned income.
+Sec. 16. 32 V.S.A. § 5830f(a) is amended to read:
+(a) A resident individual or part-year resident individual who is entitled to a
+child tax credit under the laws of the United States or who would have been
+entitled to a child tax credit under the laws of the United States but for the fact
+
+--- PDF page 38 of 39 ---
+
+No. 72 Page 38 of 39
+2023
+VT LEG #371243 v.1
+* * * Effective Dates * * *
+Sec. 44. EFFECTIVE DATES
+This act shall take effect on passage, except:
+(1) Notwithstanding 1 V.S.A. § 214, Secs. 1 and 2 (annual link to
+federal statutes) shall take effect retroactively on January 1, 2023 and shall
+apply to taxable years beginning on and after January 1, 2022.
+(2) Sec. 8 (sales tax exemption; advanced wood boilers) shall take effect
+on June 30, 2023.
+(3) Notwithstanding 1 V.S.A. § 214, Secs. 14 (child and dependent care
+credit), 15 (earned income tax credit), 16 (child tax credit; taxpayer
+identification numbers), 17 (taxpayer identification numbers; credits), and 19
+and 20 (pass-throughs; composite payment rate for nonresidents) shall take
+effect retroactively on January 1, 2023 and shall apply to taxable years
+beginning on and after January 1, 2023.
+(4) Sec. 18 (child tax credit; advance payments) shall take effect on the
+later of July 1, 2023 or the first day of the second quarter of the State fiscal
+year after the requirement to include recurring or nonrecurring State payments
+of income tax refunds, rebates, or credits in income-based eligibility
+determinations for any federal public assistance program, including the
+Supplemental Nutrition Assistance Program; the Special Supplemental
+Nutrition Program for Women, Infants, and Children; federal child care
+assistance; and Supplemental Security Income, is abrogated by one or more of

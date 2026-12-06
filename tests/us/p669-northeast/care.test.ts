@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { childCareAward } from "../../../src/us/engine/state/credits/regions/ne/maine-care.ts";
 import { input as creditInput } from "../p6c-sc/helpers.ts";
@@ -240,7 +241,7 @@ test("ME prices regular expenses and requests only material provider and adult s
   const s = scenario("ME", [50000], 5, 3000);
   const care = s.filingUnit.dependentCare;
   assert.ok(care);
-  reason(s, ids.ME);
+  assert.match(reason(s, ids.ME), /\$263 to \$525\./);
   care.caServiceLocation = "california";
   assert.equal(result(s).credit(ids.ME), 263);
   delete care.caServiceLocation;
@@ -270,11 +271,204 @@ test("NY counts resident qualifying children without bills and bounds standalone
   assert.equal(result(s).credit(ids.NY), 2775);
   s.filingUnit.dependents[1].monthsInHome = 5;
   assert.equal(result(s).credit(ids.NY), 1388);
+  s.filingUnit.dependents[1].monthsInHome = 6;
+  assert.equal(result(s).credit(ids.NY), 1388);
+  Object.assign(s.filingUnit.dependents[1], {
+    monthsInHome: 12,
+    eitcQualifyingChild: false,
+    childTaxCreditQualifyingChild: false,
+    otherDependentCreditEligible: false,
+  });
+  assert.equal(result(s).credit(ids.NY), 1388);
   const partial = calculate(stage("NY", { careQualifyingPersons: 1, dependentCareCredit: 0 }));
   assert.equal(partial.status, "incomplete");
   const known = calculate(stage("NY", { careNetExpenses: 0 }));
   assert.equal(known.status, "complete");
   assert.equal(known.value.returnLines["credit:ny-dependent-care-2026:applied"], 0);
+});
+
+test("IT-216 uses NY AGI and the filed qualifying-person count", () => {
+  const g = golden.nyDistinctAgi;
+  const i = stage("NY", {});
+  assert.equal(i.federal.lines.adjustedGrossIncome, g.federal);
+  i.base.adjustedGrossIncome = g.state;
+  i.filingUnit = scenario("NY", [50000], 5, 3000).filingUnit;
+  const r = calculate(i);
+  assert.equal(r.status, "complete");
+  assert.equal(r.value.returnLines["credit:ny-dependent-care-2026:applied"], g.award);
+  const filed = stage("NY", { careNetExpenses: 6000, careQualifyingPersons: 1 });
+  filed.base.adjustedGrossIncome = 758000;
+  const zero = calculate(filed);
+  assert.equal(zero.status, "complete");
+  assert.equal(zero.value.returnLines["credit:ny-dependent-care-2026:applied"], 0);
+  filed.federal.lines.additionalLines.careQualifyingPersons = 2;
+  assert.equal(calculate(filed).status, "incomplete");
+});
+
+test("NYC excludes a released child and an incapable adult from its under-four share", () => {
+  const g = golden.nyReleasedChild;
+  const s = scenario("NY", [25000], 2, 3000);
+  s.filingUnit.dependents = [child(10)];
+  const r = result(s);
+  assert.equal(r.credit(ids.NY), g.state);
+  assert.equal(r.credit("nyc-dependent-care-inventory"), g.city);
+  const adult = result(scenario("NY", [20000], 25, 3000));
+  assert.equal(adult.credit(ids.NY), 1613);
+  assert.equal(adult.credit("nyc-dependent-care-inventory"), 0);
+});
+
+test("NY uses actual earnings for an incapable spouse under either federal month election", () => {
+  const g = golden.nyIncapableSpouse;
+  const s = scenario("NY", [24000, 1000], 5, 3000);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.persons.push({ personId: "adult-1", ageAtCare: 40, incapableOfSelfCare: true, netExpenses: 0 });
+  for (const length of [0, 12]) {
+    care.deemedEarningsMonths = Array.from({ length }, (_, i) => ({
+      workerId: "adult-1",
+      month: i + 1,
+      reason: "incapable",
+      actualEarnedIncome: i === 0 ? 1000 : 0,
+    }));
+    const r = result(s);
+    assert.equal(r.income.federal.additionalLines.dependentCareCredit, g.federal);
+    assert.equal(r.credit(ids.NY), g.state);
+    assert.equal(r.bar.tax.netYearlyTax?.toFixed(2), g.netTax.toFixed(2));
+  }
+  s.filingUnit.adults[1].grossAnnualWages = 0;
+  for (const month of care.deemedEarningsMonths ?? []) month.actualEarnedIncome = 0;
+  assert.equal(result(s).credit(ids.NY), 0);
+});
+
+test("NY applies the federal excluded-benefits ceiling", () => {
+  const s = scenario("NY", [50000], 5, 3000, 7501);
+  assert.ok(
+    incomplete(s, column(s)).some(g => g.path === "excludedDependentCareBenefits" && g.reason.includes("/issues/667")),
+  );
+});
+
+test("NJ requests plan funding from a standalone federal exclusion even with zero Worksheet J", () => {
+  const base = (income: number, excluded?: number) => {
+    const i = creditInput(
+      {
+        id: "NJ wages",
+        jurisdiction: "US-NJ",
+        status: "head-of-household",
+        income,
+        childAges: [5],
+        tax: 0,
+        expected: {},
+        net: 0,
+      },
+      year,
+    );
+    assert.equal(i.federal.pass, "final");
+    i.federal.lines.additionalLines = {
+      dependentCareCredit: 0,
+      ...(excluded !== undefined && { careExcludedBenefits: excluded }),
+    };
+    return calculateStateBase(
+      {
+        ...i,
+        pass: "final",
+        federal: i.federal,
+        federalTaxSubtraction: 0,
+        elections: { ...i.elections, state: "no-deduction" },
+      },
+      { federalData: year.federal },
+    );
+  };
+  const f = golden.njFsa;
+  const unknown = base(f.wages, f.excluded);
+  assert.equal(unknown.status, "incomplete");
+  assert.equal(unknown.gaps[0].path, "nj-gross-income-wage-base");
+  assert.match(unknown.gaps[0].reason, /issues\/700/);
+  for (const [wages, taxable] of [
+    [f.taxableWagesIfExcluded, 47500],
+    [f.taxableWagesIfSalaryReduction, 55000],
+  ]) {
+    const r = base(wages);
+    assert.equal(r.status, "complete");
+    assert.equal(r.value[0].taxableIncome, taxable);
+  }
+});
+
+test("Maine bounds standalone adult bills independently of a zero federal award", () => {
+  const g = golden.meFiledAdult;
+  const i = creditInput(
+    {
+      id: "Filed adult",
+      jurisdiction: "US-ME",
+      status: "head-of-household",
+      income: g.agi,
+      childAges: [24],
+      childrenQualify: false,
+      childOtherDependents: [true],
+      programs: [ids.ME, "me-adult-dependent-care"],
+      tax: 0,
+      expected: {},
+      net: 0,
+    },
+    year,
+  );
+  assert.equal(i.federal.pass, "final");
+  const lines = { careQualifyingPersons: 1, careNetExpenses: g.net, careExpenseBasis: g.basis, dependentCareCredit: 0 };
+  i.federal.lines.additionalLines = lines;
+  const r = calculate(i);
+  assert.equal(r.status, "incomplete");
+  assert.equal(r.gaps[0].path, "me-adult-dependent-care");
+  assert.ok(r.gaps[0].reason.includes(`$${g.maximum}.`));
+  assert.match(r.gaps[0].reason, /issues\/700/);
+  lines.careNetExpenses = g.basis;
+  assert.equal(calculate(i).status, "complete");
+  Object.assign(lines, { careExpenseBasis: 0, careExcludedBenefits: 0 });
+  assert.equal(calculate(i).status, "complete");
+  i.federal.lines.additionalLines = { careQualifyingPersons: 1, dependentCareCredit: 0 };
+  assert.equal(calculate(i).status, "incomplete");
+});
+
+test("Maine uses service age for Star 5 and all federal recipients for Form 2441 line 3", () => {
+  const rules = year.jurisdictions.find(state => state.jurisdiction === "US-ME")?.incomeTax.credits;
+  assert.ok(rules?.status === "available");
+  const age = rules.programs.find(rule => rule.id === ids.ME)?.params["quality-care-age-under"];
+  assert.ok(age && typeof age === "object" && "status" in age && age.status === "available");
+  assert.equal(age.evidence.estimated, true);
+  assert.match(age.evidence.derivation ?? "", /issues\/700/);
+  assert.equal(result(scenario("ME", [50000], 18, 3000)).credit(ids.ME), 263);
+  // Both recipients count on line 3, even though the lower spouse's earnings reduce line 6.
+  const s = scenario("ME", [49000, 1000], 24, 6000);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  s.filingUnit.dependents.push(child(5));
+  care.persons.push({ personId: "child-5", ageAtCare: 5, netExpenses: 0 });
+  assert.equal(result(s).credit("me-adult-dependent-care"), 0);
+});
+
+test("The $20,000 NJ, VT and ME awards use line 11 under the elected Schedule A", () => {
+  for (const [state, age, deduction, tax] of [
+    ["NJ", 5, 160.5, 2025],
+    ["VT", 5, 0, 2049],
+    ["ME", 19, 100, 2037],
+  ] as const) {
+    const r = result(scenario(state, [20000], age, 3000));
+    assert.equal(r.income.federal.deduction, deduction);
+    assert.equal(r.income.federal.taxBeforeCredits, tax);
+    assert.equal(r.income.federal.additionalLines.dependentCareCredit, 1410);
+  }
+});
+
+test("Maine includes the first dollar at each rounded share for large provider bills", () => {
+  const g = golden.meLargeBill;
+  const i = stage("ME", { dependentCareCredit: g.federal });
+  i.filingUnit.dependentCare = {
+    persons: [
+      { personId: "young", ageAtCare: 5, netExpenses: g.possibleQuality },
+      { personId: "adult", ageAtCare: 18, incapableOfSelfCare: true, netExpenses: g.regular },
+    ],
+  };
+  const r = calculate(i);
+  assert.equal(r.status, "incomplete");
+  assert.ok(r.gaps[0].reason.includes(`$${g.minimum} to $${g.maximum}.`));
 });
 
 test("State matches use actual or bounded earnings, residence, service age and self-support", () => {
