@@ -142,7 +142,7 @@ export type Datum<U extends Unit = Unit> =
 export type ResolvedInput<U extends Unit = Unit> =
   | { status: "available"; value: number; unit: U; origin: "Default"; evidence: Evidence }
   | { status: "available"; value: number; unit: U; origin: "User-entered"; estimated: false }
-  | { status: "missing"; unit: U; reason: string }
+  | { status: "missing"; unit: U; reason: string; path?: string }
   | { status: "inapplicable"; unit: U; reason: string; evidence: Evidence };
 
 export interface CoverageGap {

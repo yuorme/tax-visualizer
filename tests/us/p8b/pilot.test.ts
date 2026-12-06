@@ -26,6 +26,66 @@ test("production NY includes every reviewed IT-213 and IT-214 parameter", () => 
     column => column.jurisdiction === "US-NY",
   );
   assert.ok(expected);
+  assert.equal(expected.incomeTax.credits.status, "available");
+  for (const rule of expected.incomeTax.credits.programs) {
+    if (!["ny-dependent-care-2026", "nyc-dependent-care-inventory"].includes(rule.id)) continue;
+    for (const key of ["coverage-trigger", "modelled-at-launch", "not-yet-modelled", "launch-assumption"])
+      delete rule.params[key];
+    rule.params["requires-care-claim"] = true;
+    rule.params["uses-filed-care-lines"] = true;
+    if (rule.id === "ny-dependent-care-2026") {
+      rule.params["ordinary-half-year-months"] = {
+        status: "available",
+        value: 6,
+        unit: "months",
+        evidence: { sources: ["p4-ne-fix-ny-budget-2026"], vintage: "2026", basis: "published", estimated: false },
+      };
+    }
+    if (rule.id === "nyc-dependent-care-inventory") {
+      // The enacted code replaces the prior form's midpoint table. Worksheet 2 still allocates expenses.
+      for (const key of [
+        "phaseout-agi-step",
+        "reduction-per-step-percentage-points",
+        "phaseout-start-percent",
+        "phaseout-instructions",
+        "percentage-table-over-through",
+        "full-credit-percent-through25000",
+        "zero-over-agi",
+        "under-four-expense-allocation",
+      ])
+        delete rule.params[key];
+      for (const key of [
+        "maximum-state-credit-percent",
+        "state-credit-percent-full-through-agi",
+        "federal-agi-cap",
+        "child-age-under",
+      ]) {
+        const datum = rule.params[key];
+        assert.ok(typeof datum === "object" && "status" in datum && datum.status === "available");
+        datum.evidence = { sources: ["p669-nyc-care-phaseout"], vintage: "2026", basis: "published", estimated: false };
+      }
+      rule.params.eligibility =
+        "Full-year NYC resident with qualifying expenses for the taxpayer's own dependent under four at year end.";
+      const precision = rule.params["under-four-expense-ratio-decimals"];
+      assert.ok(typeof precision === "object" && "status" in precision && precision.status === "available");
+      precision.evidence = {
+        ...precision.evidence,
+        derivation:
+          "IT-216-I Worksheet 2 rounds the under-four share to four decimal places before applying it to the state credit. Verify the 2026 worksheet at https://github.com/yuorme/tax-visualizer/issues/669.",
+      };
+    }
+    rule.evidence = {
+      sources: [
+        ...rule.evidence.sources,
+        ...(rule.id === "nyc-dependent-care-inventory" ? ["p669-nyc-care-law", "p669-nyc-care-phaseout"] : []),
+      ],
+      vintage: "2026 law and latest published worksheet",
+      basis: "carry-forward",
+      estimated: true,
+      derivation:
+        "The 2026 statutory rules use the latest published form for worksheet line selection and whole-dollar entries. See https://github.com/yuorme/tax-visualizer/issues/669.",
+    };
+  }
   assert.deepEqual(newYork.incomeTax.credits, expected.incomeTax.credits);
   assert.deepEqual(newYork.housingCredits, expected.housingCredits);
 });

@@ -24,7 +24,13 @@ import {
 } from "../state/base/index.ts";
 import { indianaIncomeTaxPayment } from "../state/base/regions/mw/indiana.ts";
 import { coloradoDeductibleLocalTax as apportionLocalIncomeTax } from "../state/base/regions/w/taxable.ts";
-import { createStateCreditCalculator, propertyTaxForDeductions } from "../state/credits/index.ts";
+import {
+  type CreditRegistry,
+  createStateCreditCalculator,
+  propertyTaxForDeductions,
+  stateCreditRegistry,
+} from "../state/credits/index.ts";
+import { ndMarriageGap, ndMarriageWorksheet } from "../state/credits/regions/mw/worksheets.ts";
 import { marylandLocalTaxes } from "../state/credits/regions/sa/maryland-local.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
@@ -42,6 +48,7 @@ interface Inputs extends Omit<StateContext, "elections" | "filingUnit"> {
 }
 
 interface ElectionInputs extends Inputs {
+  creditRegistry?: CreditRegistry;
   iowaLocal?: ReturnType<typeof iowaSurtax>;
   deductibleLocalTax: number;
   deductibleRealPropertyTax: DeductionCandidate["deductibleRealPropertyTax"];
@@ -77,8 +84,9 @@ function stateTaxes(
   input: StateBaseInput,
   selectedUnits: SelectedUnit[],
   federalData: FederalData,
+  registry?: CreditRegistry,
 ): Covered<StateIncomeTax[]> {
-  const credits = createStateCreditCalculator({ federalData, selectedUnits });
+  const credits = createStateCreditCalculator({ federalData, selectedUnits, registry });
   const taxes = [];
   for (const unit of selectedUnits) {
     const tax = credits({ ...input, ...unit });
@@ -337,7 +345,12 @@ function priceRoute(
   preliminaryStateTax: number;
 }> {
   const { federalData, scenario, eligibleGeneralSalesTax } = inputs;
-  const preliminary = stateTaxes({ ...first, jurisdictionInputs: inputs.jurisdictionInputs }, units, federalData);
+  const preliminary = stateTaxes(
+    { ...first, jurisdictionInputs: inputs.jurisdictionInputs },
+    units,
+    federalData,
+    inputs.creditRegistry,
+  );
   if (preliminary.status === "incomplete") return preliminary;
   const preliminaryStateTax = preliminary.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
   // The ledger also carries standalone property benefits. Only income-tax credits reduce the payment on line 5a.
@@ -420,7 +433,12 @@ function* finishRoute(
       yield selected;
       continue;
     }
-    const taxes = stateTaxes({ ...final, jurisdictionInputs: inputs.jurisdictionInputs }, selected.value, federalData);
+    const taxes = stateTaxes(
+      { ...final, jurisdictionInputs: inputs.jurisdictionInputs },
+      selected.value,
+      federalData,
+      inputs.creditRegistry,
+    );
     if (taxes.status === "incomplete") {
       yield taxes;
       continue;
@@ -523,6 +541,19 @@ function* scoreFederal(inputs: ElectionInputs, federal: ElectionPair["federal"])
   if (inputs.data.jurisdiction === "US-HI") yield* scorePair(inputs, federal, !federalUsesSalesTax);
 }
 
+function bestElection(inputs: ElectionInputs) {
+  let winner: ScoredElection | undefined;
+  const gaps = new Map<string, CoverageGap>();
+  for (const federal of ["standard", "itemized-income-tax", "itemized-sales-tax"] as const) {
+    for (const result of scoreFederal(inputs, federal)) {
+      if (result.status === "incomplete") {
+        for (const gap of result.gaps) if (gap.path !== "elections.state") gaps.set(JSON.stringify(gap), gap);
+      } else if (!winner || result.value.score < winner.score) winner = result.value;
+    }
+  }
+  return { winner, gaps: [...gaps.values()] };
+}
+
 export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   const property = propertyTaxForDeductions({ ...inputs, filingUnit: inputs.scenario.filingUnit });
   if (property.status === "incomplete") return property;
@@ -544,16 +575,24 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
     deductibleLocalTax: deductibleLocalTax.value,
     deductibleRealPropertyTax: property.value,
   };
-  let winner: ScoredElection | undefined;
-  const gaps = new Map<string, CoverageGap>();
-  for (const federal of ["standard", "itemized-income-tax", "itemized-sales-tax"] as const) {
-    for (const result of scoreFederal(electionInputs, federal)) {
-      if (result.status === "incomplete") {
-        for (const gap of result.gaps) if (gap.path !== "elections.state") gaps.set(JSON.stringify(gap), gap);
-      } else if (!winner || result.value.score < winner.score) winner = result.value;
+  const { winner, gaps } = bestElection(electionInputs);
+  if (gaps.length) {
+    // A fully priced ND election can dominate every disputed candidate. Replay both readings through both
+    // passes: the preliminary marriage award also determines the income tax deducted on Schedule A.
+    if (winner && inputs.data.jurisdiction === "US-ND" && gaps.every(g => g.path === ndMarriageGap.path)) {
+      const alwaysWins = (["worksheet", "statute"] as const).every(reading => {
+        const creditRegistry = {
+          ...stateCreditRegistry,
+          "nd-marriage-penalty-worksheet-v2": ndMarriageWorksheet(reading),
+        };
+        const alternate = bestElection({ ...electionInputs, creditRegistry });
+        // ND has one state filing arrangement per federal election. bestElection retains the first tie.
+        return !alternate.gaps.length && alternate.winner?.elections.federal === winner.elections.federal;
+      });
+      if (alwaysWins) return { status: "complete", value: winner };
     }
+    return { status: "incomplete", gaps };
   }
-  if (gaps.size) return { status: "incomplete", gaps: [...gaps.values()] };
   return winner
     ? { status: "complete", value: winner }
     : { status: "incomplete", gaps: [{ path: "elections", reason: "No legal election completed both state passes" }] };

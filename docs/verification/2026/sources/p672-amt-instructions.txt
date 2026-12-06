@@ -1,0 +1,252 @@
+Title: 2025 Instructions for Form 6251
+URL: https://www.irs.gov/pub/irs-prior/i6251--2025.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: b130e87362006177794ac29affd2637652cc4c8c03e54227891e2d1b9c976753
+Publication date modified: 2026-01-15
+PDF pages: 2-3 of 14
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 14 ---
+
+Nonresident Aliens
+If you are a nonresident alien and you disposed of U.S. real
+property interests at a gain, you must make a special
+computation. Fill in Form 6251 through line 6. If your net gain
+from the disposition of U.S. real property interests and the
+amount on line 4 are both greater than the tentative amount
+you figured for line 6, replace the amount on line 6 with the
+smaller of that net gain or the amount on line 4. Also enter
+“RPI” on the dotted line next to line 6. Otherwise, don’t
+change line 6.
+Credit for Prior Year Minimum Tax
+See Form 8801, Credit for Prior Year Minimum
+Tax—Individuals, Estates, and Trusts, if you paid AMT for
+2024 or you had a minimum tax credit carryforward on your
+2024 Form 8801. If you pay AMT for 2025, you may be able
+to take a credit on Form 8801 for 2026.
+Optional Write-off for Certain
+Expenditures
+There is no AMT adjustment for the following items if you
+elect for the regular tax to deduct them ratably over the
+period of time shown.
+• Circulation expenditures—3 years (section 173).
+• Research and experimental expenditures—10 years
+(section 174A(a)).
+• Mining exploration and development costs—10 years
+(sections 616(a) and 617(a)).
+• Intangible drilling costs—60 months (section 263(c)).
+For information on making the election, see section 59(e)
+and Regulations section 1.59-1.
+Specific Instructions
+If you owe AMT, you may be able to lower your total
+tax (regular tax plus AMT) by claiming itemized
+deductions on Form 1040 or 1040-SR, even if your
+total itemized deductions are less than the standard
+deduction. This is because the standard deduction isn’t
+allowed for the AMT and, if you claim the standard deduction
+on Form 1040 or 1040-SR, you can’t claim itemized
+deductions for the AMT.
+Part I—Alternative Minimum Taxable
+Income (AMTI)
+To avoid duplication, any adjustment or preference
+for line 2m or 2n or for a tax shelter farm activity on
+line 3 must not be taken into account in figuring the
+amount to enter for any other adjustment or preference.
+Line 1
+Line 1a. Enter on Form 6251, line 1a, the difference
+between line 14 of your Form 1040, 1040-SR, or 1040-NR,
+and line 37 of your Schedule 1-A (Form 1040).
+Line 1b. Enter on Form 6251, line 1b, the difference
+between line 1a of Form 6251 and line 11b of your Form
+1040, 1040-SR, or 1040-NR. If less than zero, enter as a
+negative amount.TIPCAUTION
+!
+Line 2a—Taxes
+Enter the amount of all taxes from Schedule A (Form 1040),
+line 7, except any generation-skipping transfer taxes on
+income distributions.
+If you aren’t filing Schedule A (Form 1040), then enter the
+standard deduction amount that you reported on Form 1040
+or 1040-SR, line 12e.
+Net qualified disaster loss. If you filed Schedule A just to
+claim an increased standard deduction on Form 1040 or
+1040-SR due to a loss you suffered related to property in a
+federally declared disaster area, then enter zero on line 2a
+and go to line 2b. You will include the amount of the standard
+deduction (before it was increased by any net qualified
+disaster loss) on line 3.
+Form 1040-NR. If you are filing Form 1040-NR, enter the
+amount of all taxes from Schedule A (Form 1040-NR),
+line 1b, plus any foreign income taxes you are deducting on
+Schedule A (instead of claiming a credit on Form 1116).
+Don’t include any generation-skipping transfer taxes on
+income distributions.
+Line 2b—Refund of Taxes
+Include any refund from Schedule 1 (Form 1040), line 1, that
+is attributable to state or local income taxes. Also include any
+refunds received in 2025 and included in income on
+Schedule 1 (Form 1040), line 8z, that are attributable to state
+or local personal property taxes or general sales taxes;
+foreign income taxes; or state, local, or foreign real property
+taxes. Enter the total as a negative amount. If you include an
+amount from Schedule 1 (Form 1040), line 8z, you must enter
+a description and the amount next to the entry space for
+line 2b. For example, if you include a refund of real property
+taxes, enter “real property” and the amount next to the entry
+space.
+Line 2c—Investment Interest
+If you filled out Form 4952, Investment Interest Expense
+Deduction, for your regular tax, you will need to fill out a
+second Form 4952 for the AMT as follows.
+Step 1. Follow the Form 4952 instructions for line 1, but,
+when completing line 1, also include any interest that would
+have been deductible if tax-exempt interest on private activity
+bonds were includible in gross income.
+Step 2. Enter your AMT disallowed investment interest
+expense from 2024 on line 2. Complete line 3.
+Step 3. When completing Part II, refigure the following
+amounts, taking into account all adjustments and
+preferences.
+• Gross income from property held for investment.
+• Net gain from the disposition of property held for
+investment.
+• Net capital gain from the disposition of property held for
+investment.
+• Investment expenses.
+Include on line 4a any tax-exempt interest income from
+private activity bonds that must be included on Form 6251,
+line 2g. If you have any investment expenses that would have
+been deductible if the interest on the bonds were includible in
+gross income for the regular tax, you can use them to reduce
+the amount on line 4a or include them on line 5.
+On line 4g, enter the smaller of:
+1. The amount from line 4g of your regular tax Form
+4952, or
+2 Instructions for Form 6251 (2025)
+
+--- PDF page 3 of 14 ---
+
+2. The total of lines 4b and 4e of this AMT Form 4952.
+Step 4. Complete Part III.
+Enter on Form 6251, line 2c, the difference between line 8
+of your AMT Form 4952 and line 8 of your regular tax Form
+4952. If your AMT expense is greater, enter the difference as
+a negative amount.
+Investment interest expense that isn’t an itemized de-
+duction. If you didn’t itemize deductions and you had
+investment interest expense, don’t enter an amount on Form
+6251, line 2c, unless you reported investment interest
+expense on Schedule E (Form 1040), Supplemental Income
+and Loss. If you did, follow the steps above for completing
+Form 4952. Allocate the investment interest expense allowed
+on line 8 of the AMT Form 4952 in the same way you did for
+the regular tax. Enter on Form 6251, line 2c, the difference
+between the amount allowed on Schedule E for the regular
+tax and the amount allowed on Schedule E for the AMT.
+Line 2d—Depletion
+Refigure your depletion deduction for the AMT. To do so, use
+only income and deductions allowed for the AMT when
+refiguring the limit based on taxable income from the property
+under section 613(a) and the limit based on taxable income,
+with certain adjustments, under section 613A(d)(1). Also,
+your depletion deduction for mines, wells, and other natural
+deposits under section 611 is limited to the property’s
+adjusted basis at the end of the year, as refigured for the
+AMT, unless you are an independent producer or royalty
+owner claiming percentage depletion for oil and gas wells
+under section 613A(c). Figure this limit separately for each
+property. When refiguring the property’s adjusted basis, take
+into account any AMT adjustments you made this year or in
+previous years that affect basis (other than current year
+depletion).
+Enter the difference between the regular tax and AMT
+deduction. If the AMT deduction is more than the regular tax
+deduction, enter the difference as a negative amount.
+Line 2f—Alternative Tax Net Operating Loss
+Deduction (ATNOLD)
+The ATNOLD is the sum of the alternative tax net operating
+loss (ATNOL) carrybacks and carryforwards to the tax year
+subject to the limitation explained later. Figure your ATNOLD
+as follows.
+Your ATNOL for a loss year is the excess of the deductions
+allowed for figuring AMTI (excluding the ATNOLD) over the
+income included in AMTI. Figure this excess with the
+modifications in section 172(d), taking into account your AMT
+adjustments and preferences (that is, the section 172(d)
+modifications must be separately figured for the ATNOL). For
+example, the limitation of nonbusiness deductions to the
+amount of nonbusiness income must be separately figured
+for the ATNOL, using only nonbusiness income and
+deductions that are included in AMTI.
+Your ATNOLD may be limited. To figure the ATNOLD
+limitation, you must first figure your AMTI without regard to
+the ATNOLD. To do this, first figure a tentative amount for
+line 2d by treating line 2f as if it were zero. Next, figure a
+tentative total of lines 1 through 3 using the tentative line 2d
+amount and treating line 2f as if it were zero. This is your
+AMTI figured without regard to the ATNOLD. Your ATNOLD
+is limited to 90% of the result.
+However, the 90% limit doesn’t apply to an ATNOL that is
+attributable to qualified disaster losses before December 19,
+2004 (as defined in section 172(j)), qualified Gulf Opportunity
+Zone losses (as defined in section 1400N(k)(2)), qualified
+recovery assistance losses (as defined in Pub. 4492-A,
+Information for Taxpayers Affected by the May 4, 2007,
+Kansas Storms and Tornadoes), qualified disaster recovery
+assistance losses (as defined in Pub. 4492-B, Information for
+Affected Taxpayers in the Midwestern Disaster Areas), or a
+2008 or 2009 loss that you elected to carry back more than 2
+years under section 172(b)(1)(H). Therefore, if an ATNOL
+that is carried back or carried forward to the tax year is
+attributable to any of those losses, the ATNOLD for the tax
+year is limited to the sum of:
+1. The smaller of:
+a. The sum of the ATNOL carrybacks and carryforwards
+to the tax year attributable to NOLs other than those losses
+described in (2a) below, or
+b. 90% of AMTI for the tax year (figured without regard to
+the ATNOLD); plus
+2. The smaller of:
+a. The sum of the ATNOL carrybacks and carryforwards
+to the tax year attributable to qualified disaster losses,
+qualified Gulf Opportunity Zone losses, qualified recovery
+assistance losses, qualified disaster recovery assistance
+losses, and any 2008 or 2009 loss that you elected to carry
+back more than 2 years under section 172(b)(1)(H), or
+b. 100% of AMTI for the tax year (figured without regard
+to the ATNOLD) reduced by the amount determined under
+(1).
+Enter on line 2f the smaller of the ATNOLD or the ATNOLD
+limitation. Enter it as a negative amount.
+An ATNOL that arose before your 2018 tax year may
+generally be carried back 2 years or forward up to 20 years.
+Any ATNOL arising after your 2020 tax year may generally be
+carried forward indefinitely. For more information about
+carryover periods and special rules for 2018 through 2020
+losses, see Pub. 536.
+The treatment of ATNOLs doesn’t affect your regular tax
+NOL. However, if you elected under section 172(b)(3) to
+forgo the carryback period for the regular tax, the election
+also applies for the AMT.
+Line 2g—Interest From Private Activity Bonds
+Enter on line 2g interest income from “specified private
+activity bonds” reduced (but not below zero) by any
+deduction that would have been allowable if the interest were
+includible in gross income for the regular tax. Each payer of
+this type of interest should send you a Form 1099-INT
+showing the amount of this interest in box 9.
+Generally, the term “specified private activity bond” means
+any private activity bond (as defined in section 141) the
+interest on which isn’t includible in gross income for the
+regular tax if the bond was issued after August 7, 1986. But
+specified private activity bonds generally don’t include any
+bonds issued in 2009 or 2010. See section 57(a)(5) for other
+exceptions and more details.
+Don’t include interest on qualified New York Liberty Bonds,
+qualified Gulf Opportunity Zone bonds, qualified Midwestern
+disaster area bonds, or qualified Hurricane Ike disaster area
+bonds.
+Exempt-interest dividends paid by a mutual fund or other
+regulated investment company are treated as interest income
+Instructions for Form 6251 (2025) 3

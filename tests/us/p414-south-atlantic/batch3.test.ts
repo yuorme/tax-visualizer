@@ -17,6 +17,7 @@ import references from "../p4-sa/reference-values.json" with { type: "json" };
 import { complete as completeCredit, input as filedCreditInput } from "../p6c/helpers.ts";
 import households from "../p8b/households.json" with { type: "json" };
 import { child, complete, household, incomplete, moved, near, year } from "../p414-south-central/production.ts";
+import seniorGoldens from "../p683/senior-returns.json" with { type: "json" };
 import golden from "./golden-batch3.json" with { type: "json" };
 import imports from "./imports-batch3.json" with { type: "json" };
 
@@ -750,7 +751,7 @@ function scheduleH(input: UsScenario, facts: Housing) {
   });
 }
 
-// Supply filed AGI to the production state-credit stage while the shared household ages stop at 64 (#683).
+// Isolate the Schedule H worksheet using filed federal AGI. Household totals are checked in p683.
 function filedCredits(income: number, bill: number, ages: number[], facts?: Housing, januaryFirstBirthday = false) {
   const input = filedCreditInput({
     jurisdiction: home,
@@ -781,9 +782,9 @@ test(`${label} childless EITC includes a filer turning 65 the following January 
     completeCredit(filedCredits(21000, 0, [64], undefined, true)).returnLines[line],
     golden.childlessEitcJanuaryBirthday.turning65,
   );
-  const [gap] = incomplete(s, dcYear);
-  assert.equal(gap.path, golden.childlessEitcJanuaryBirthday.seniorHouseholdGap);
-  assert.match(gap.reason, /#672/);
+  const result = dc(s);
+  assert.equal(result.credit(childlessEitcId), golden.childlessEitcJanuaryBirthday.turning65);
+  assert.equal(result.bar.tax.netYearlyTax, golden.childlessEitcJanuaryBirthday.yearlyTax);
 });
 
 test(`${label} Schedule H senior claimant contribution and inclusive income cap`, () => {
@@ -805,15 +806,18 @@ test(`${label} Schedule H senior claimant contribution and inclusive income cap`
   assertScheduleH(owner(52010, 2750), 150);
 });
 
-test(`${label} Schedule H uses the selected filing adult's calendar age`, () => {
+test(`${label} Schedule H uses the selected filing adult's age`, () => {
   const credit = (ages: number[], facts: Housing) =>
-    completeCredit(filedCredits(80000, 4000, ages, facts, true)).returnLines[`credit:${housingId}:applied`];
+    completeCredit(filedCredits(80000, 4000, ages, facts)).returnLines[`credit:${housingId}:applied`];
   for (const ages of [
     [69, 70],
     [70, 69],
   ]) {
     for (const [index, age] of ages.entries())
-      assert.equal(credit(ages, { claimantId: `adult-${index}` }), age === 70 ? golden.scheduleH.age70 : 0);
+      assert.equal(
+        credit(ages, { claimantId: `adult-${index}`, eligibleClaimantIds: ["adult-0", "adult-1"] }),
+        age === 70 ? golden.scheduleH.age70 : 0,
+      );
     const missing = filedCredits(80000, 4000, ages);
     assert.equal(missing.status, "incomplete");
     assert.equal(missing.gaps[0].path, "dcScheduleH.claimantId");
@@ -822,8 +826,27 @@ test(`${label} Schedule H uses the selected filing adult's calendar age`, () => 
   for (const claimantId of [undefined, "adult-0"]) {
     const [gap] = incomplete(scheduleH(owner(15000), { claimantId, claimantAge: 70 }), dcYear);
     assert.equal(gap.path, golden.scheduleH.conflictingClaimantAge);
-    assert.match(gap.reason, /#683/);
+    assert.match(gap.reason, /#702/);
   }
+});
+
+test(`${label} missing claimant facts matter only when the two Schedule H awards differ`, () => {
+  const line = `credit:${housingId}:applied`;
+  // At $15,000 both contribution rates are 3%. At $50,000 both capped awards can also agree.
+  for (const [income, bill, expected] of [
+    [15000, 1000, seniorGoldens.lowWages.credit],
+    [50000, 4000, seniorGoldens.bothSpousesCapped.credit],
+    [80050, 150, seniorGoldens.bothSpousesZero.credit],
+  ])
+    assert.equal(completeCredit(filedCredits(income, bill, [69, 70])).returnLines[line], expected);
+  const disputed = filedCredits(80000, 4000, [69], undefined, true);
+  assert.equal(disputed.status, "incomplete");
+  assert.equal(disputed.gaps[0].path, seniorGoldens.januaryBirthday.gap);
+  assert.match(disputed.gaps[0].reason, /#702/);
+  assert.equal(
+    completeCredit(filedCredits(15000, 1000, [69], undefined, true)).returnLines[line],
+    seniorGoldens.lowWages.credit,
+  );
 });
 
 test(`${label} removing the selected spouse leaves only the DC claim incomplete`, () => {
@@ -873,7 +896,7 @@ test(`${label} Schedule H keeps the lease gap until the final term is entered`, 
     incomplete(scheduleH(renter(50000, 1500, 11), { priorDcRentalMonths: 1 }), dcYear)[0].path,
     golden.scheduleH.missingFinalTerm,
   );
-  assertScheduleH(scheduleH(input, { priorDcRentalMonths: 1, finalDcRentalMonths: 10 }), 0);
+  assertScheduleH(scheduleH(input, { priorDcRentalMonths: 1, finalDcRentalMonths: 10, priorDcOwnerMonths: 0 }), 0);
   assertScheduleH(
     scheduleH(input, { priorDcRentalMonths: 1, finalDcRentalMonths: 11 }),
     golden.scheduleH.lastLeaseAnnualized,
@@ -1011,7 +1034,10 @@ test(`${label} Schedule H annualizes the last DC lease and subtracts supplements
     scheduleH(renter(50000, 1500), { priorDcRentalMonths: 1, finalDcRentalMonths: 11 }),
     g.lastLeaseAnnualized,
   );
-  assertScheduleH(scheduleH(partial, { priorDcRentalMonths: 0, finalDcRentalMonths: 11 }), g.ineligible);
+  assertScheduleH(
+    scheduleH(partial, { priorDcRentalMonths: 0, finalDcRentalMonths: 11, priorDcOwnerMonths: 0 }),
+    g.ineligible,
+  );
   assertScheduleH(scheduleH(renter(50000, 1200), { priorDcRentalMonths: 5, finalDcRentalMonths: 7 }), 880);
   assertScheduleH(
     scheduleH(subsidized, { taxablePrivateRental: true, annualRentalSupplement: 800 }),

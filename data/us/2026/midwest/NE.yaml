@@ -459,7 +459,58 @@ incomeTax:
             unit: fraction
             evidence: *a5
           refundable: true
-      - id: ne-dependent-care-deferred
+      - id: ne-dependent-care
+        program: ne-dependent-care-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &ne-care
+          sources:
+            - p414-ne-2441n
+            - p4-mw-ne-book
+            - p4-mw-ne-credit-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          refundable-agi-through:
+            status: available
+            value: 29000
+            unit: USD/year
+            evidence: *ne-care
+          full-match-agi-through:
+            status: available
+            value: 22000
+            unit: USD/year
+            evidence: *ne-care
+          maximum-federal-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *ne-care
+          phaseout-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *ne-care
+          phaseout-rate-step:
+            status: available
+            value: 0.1
+            unit: fraction
+            evidence: *ne-care
+          nonrefundable-federal-rate:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *ne-care
+          requires-care-claim: true
+      - id: ne-elder-disabled-deferred
         program: deferred-credit-parameters
         stage: state-credit
         effective:
@@ -477,54 +528,6 @@ incomeTax:
           vintage: "2026"
           basis: published
           estimated: false
-        params:
-          not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
-          refundable-agi-through:
-            status: available
-            value: 29000
-            unit: USD/year
-            evidence: *a7
-          full-match-agi-through:
-            status: available
-            value: 22000
-            unit: USD/year
-            evidence: *a7
-          maximum-federal-rate:
-            status: available
-            value: 1
-            unit: fraction
-            evidence: *a7
-          phaseout-step:
-            status: available
-            value: 1000
-            unit: USD/year
-            evidence: *a7
-          phaseout-rate-step:
-            status: available
-            value: 0.1
-            unit: fraction
-            evidence: *a7
-          nonrefundable-federal-rate:
-            status: available
-            value: 0.25
-            unit: fraction
-            evidence: *a7
-          calculation: "AGI <=$29,000: refundable 100% federal tentative section 21 credit, reduced 10 percentage points
-            per $1,000 or fraction over $22,000. AGI >$29,000: nonrefundable 25% federal allowed credit.
-            Nebraska resident qualifying expenses and earned-income limits apply."
-      - id: ne-elder-disabled-deferred
-        program: deferred-credit-parameters
-        stage: state-credit
-        effective:
-          from: 2026-01-01
-          through: 2026-12-31
-        filingStatuses:
-          - single
-          - head-of-household
-          - married-filing-jointly
-          - married-filing-separately
-        evidence: *a7
         params:
           not-yet-modelled: true
           launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
@@ -631,8 +634,8 @@ incomeTax:
           refundable: true
           eligibility: One-time qualified primary-residence reverse-osmosis installation; certification of qualifying
             location and costs.
-      - id: ne-childcare-parent-deferred
-        program: deferred-credit-parameters
+      - id: ne-childcare-parent
+        program: ne-childcare-parent-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -644,13 +647,13 @@ incomeTax:
           - married-filing-separately
         evidence: &a8
           sources:
+            - p669-ne-7203-law
+            - p669-ne-7203-instructions
             - p4-mw-r1-ne-care
           vintage: "2026"
           basis: published
           estimated: false
         params:
-          not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
           child-age-through:
             status: available
             value: 5

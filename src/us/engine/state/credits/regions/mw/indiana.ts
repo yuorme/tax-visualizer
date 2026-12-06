@@ -39,7 +39,7 @@ export function indianaUnifiedElderlyCredit(
   if (unknown && (!hasClaimant || bothSenior))
     throw new CoverageError(
       `${unknown.id}.inElderlyClaim`,
-      "Schedule 5 requires residence and incarceration to determine the household credit (#672)",
+      "Schedule 5 requires residence and incarceration to determine the household credit (#696)",
     );
   if (!hasClaimant) return 0;
   // Once there is a claimant, IT-40 Table A tests the age and residence of both spouses.

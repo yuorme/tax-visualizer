@@ -6,7 +6,16 @@ not built yet" records scope choices that roadmap items will implement. Open que
 The calculator aims to be a quick, see-what-you-get estimate of a household's yearly tax burden, not a
 line-by-line tax return. Simpler and slightly less precise is acceptable where it keeps the inputs easy.
 
+US senior wage-household returns cover federal, Indiana and North Dakota tax for 2026.
+North Dakota covers wages and classified taxable pensions. Social Security and Railroad Tier 1 equivalent benefits
+are unmodelled and must not be entered as pensions. [Benefit inputs](https://github.com/yuorme/tax-visualizer/issues/703)
+[Federal and Indiana](verification/2026/us/p672-seniors.md) · [North Dakota](verification/2026/us/p673-nd-seniors.md)
+
 ## Included
+
+**US District of Columbia, 2026.** Senior wage households can compare the D-40 and Schedule H. The credit uses
+the eligible owner of record or rent payer. A final DC lease can follow earlier DC ownership.
+[Worked DC returns and remaining claim facts](verification/2026/us/p683-dc-schedule-h.md)
 
 **Income, per adult**
 - Employment income: pays CPP/QPP, EI, QPIP and the territorial payroll tax; gets the Canada employment amount

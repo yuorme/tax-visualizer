@@ -725,8 +725,8 @@ incomeTax:
             $10,000 joint-taxable bands), not the exact-input formula. At/above $125,000, subtract half joint
             standard from lesser earned income, then compare single tax on each split taxable amount with
             joint regular tax, floor zero and cap. Full source table retained.
-      - id: mn-dependent-care-deferred
-        program: deferred-credit-parameters
+      - id: mn-dependent-care
+        program: mn-dependent-care-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -738,16 +738,11 @@ incomeTax:
           - married-filing-separately
         evidence: &a7
           sources:
-            - p4-mw-r1-mn-care2026
-            - p4-mw-mn-inflation
+            - p669-mn-care-law
           vintage: "2026"
-          basis: derived
-          estimated: true
-          derivation: Published 2026 vendor final-draft parameters; not enacted projections. Replace if final forms
-            change.
+          basis: published
+          estimated: false
         params:
-          not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
           expense-cap-one:
             status: available
             value: 3000
@@ -794,9 +789,9 @@ incomeTax:
             unit: fraction
             evidence: *a7
           refundable: true
-          eligibility: Minnesota computation follows pre-2026 federal section 21 percentages and earned-income limits,
-            not federal tax-liability cap; state special newborn/home-care rules need additional facts. Deemed
-            expenses require state-specific election.
+          eligibility: Section 21 qualifying persons and earned income. M1CD uses federal AGI and
+            Minnesota’s own percentage and phaseout. The separate licensed operator election is tracked in
+            https://github.com/yuorme/tax-visualizer/issues/692.
       - id: mn-long-term-care-deferred
         program: deferred-credit-parameters
         stage: state-credit

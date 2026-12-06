@@ -1,12 +1,13 @@
-import { attainedAge } from "../../../../../contracts/household.ts";
-import { requireNorthDakotaWorkingAgeReturn } from "../../../../household/north-dakota.ts";
+import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import { CoverageError } from "../../../../federal/parameters.ts";
 import type { StateBaseRegistry } from "../../types.ts";
 import { kansas, minnesota, nebraska } from "./deductions.ts";
 import { indianaResident } from "./indiana.ts";
 import { iowa, iowaAgeBased } from "./iowa.ts";
 import { missouri } from "./missouri.ts";
+import { northDakota } from "./north-dakota.ts";
 import { ohioResident } from "./ohio.ts";
-import { federalTaxable, ohio, personalExemptions, wisconsin } from "./simple.ts";
+import { federalTaxable, ohio, personalExemptions, wisconsin, wisconsinResident } from "./simple.ts";
 
 export const rules: StateBaseRegistry = {
   "in-resident-income-v2": indianaResident,
@@ -20,12 +21,18 @@ export const rules: StateBaseRegistry = {
   "mn-agi-deductions-and-exemptions": minnesota,
   "mo-combined-return-proportional-deductions": missouri,
   "federal-taxable-income-with-modifications": context => {
-    requireNorthDakotaWorkingAgeReturn(context.input.filingUnit.adults.map(attainedAge));
+    if (context.input.filingUnit.adults.some(outsideWorkingAgeCoverage))
+      throw new CoverageError(
+        "filingUnit.adults.age",
+        "Senior or blind ND-1 requires the current resident program (#434)",
+      );
     return federalTaxable(context);
   },
+  "nd-resident-income-v2": northDakota,
   "ne-adjusted-gross-income-deductions": nebraska,
   "agi-less-income-tiered-exemptions-and-medical": ohio,
   "oh-resident-income-v2": ohioResident,
+  "wi-resident-income-v2": wisconsinResident,
   "wi-agi-sliding-standard-deduction": wisconsin,
 };
 
@@ -33,6 +40,7 @@ export const midwestBaseCoverage = {
   year: "2026 only; collector projections and carried/draft rules retain their evidence flags",
   assumptions: [
     "Full-year ordinary private-sector wages. Iowa also supports taxable qualified pensions, including age, disability and survivor exclusions under §422.7(19).",
+    "ND covers wages and classified taxable pensions. Social Security and Railroad Tier 1 equivalent benefits are unmodelled and must not be entered as pensions (#703).",
     "CTC/ODC flags attest federal dependent eligibility; newborn age establishes current-year birth. Older first-time claims/adoptions are not inferred.",
     "Indiana additional foster-child exemption requires the supplied residence months to cover the entire calendar year.",
     "Federal married-separate returns and their spouse-match rules are outside P3 launch filing statuses.",

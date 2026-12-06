@@ -117,3 +117,16 @@ test("P6b reports an unavailable first-bracket rate on an exempt Virginia return
   assert.equal(result.status, "incomplete");
   assert.ok(result.gaps.some(gap => gap.reason.includes(reason)));
 });
+
+test("Louisiana's under-65 filing worksheet identifies a January 1 senior spouse", () => {
+  const input = inputFor({
+    id: "la-senior-filing",
+    jurisdiction: "US-LA",
+    filingStatus: "married-filing-jointly",
+    taxableIncome: 30000,
+    calculation: "The published under-65 proxy cannot establish a senior return's filing requirement.",
+  });
+  Object.assign(input.filingUnit.adults[1], { age: 64, januaryFirstBirthday: true });
+  const result = calculator(input);
+  assert.ok(result.status === "incomplete" && result.gaps.some(g => g.reason.includes("#696")));
+});

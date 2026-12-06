@@ -1,4 +1,4 @@
-import { parseScenario, type UsScenario } from "../contracts/household.ts";
+import { outsideWorkingAgeCoverage, parseScenario, type UsScenario } from "../contracts/household.ts";
 import type {
   HealthCost,
   JurisdictionInputs,
@@ -13,9 +13,9 @@ import type { FederalData, JurisdictionData, ProgramSet, UsYearData } from "../d
 import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./defaults/resolve.ts";
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
+import { CoverageError, covered } from "./federal/parameters.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
-import { requireNorthDakotaWorkingAgeReturn } from "./household/north-dakota.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
@@ -132,14 +132,43 @@ function calculateBar(
   const local = lines.filter(line => line.category === "local-income");
   // Iowa's default school and EMS lines are priced for each candidate once line 18 is known.
   const iaProgram = iowaResidentProgram(data);
-  const localGaps = iaProgram
+  const incomeGaps = iaProgram
     ? []
     : local.flatMap(line => (line.status === "missing" ? [{ path: line.id, reason: line.reason }] : []));
+  // Preserve independent property and payroll lines when a destination cannot price the full return.
+  const householdCoverage = covered(() => {
+    const bill = inputs.annualOwnerTax;
+    if (bill.status === "missing" && bill.path) throw new CoverageError(bill.path, bill.reason);
+    if (!filingUnit.adults.some(outsideWorkingAgeCoverage) || jurisdiction === "US-ND") return;
+    if (jurisdiction === "US-DC") {
+      if (inputs.annualOwnerTax.status === "missing")
+        throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
+      if (filingUnit.adults.some(a => a.annualQualifyingPension))
+        throw new CoverageError(
+          "annualQualifyingPension",
+          "DC pension and survivor exclusions need the pension type (#702)",
+        );
+      return;
+    }
+    if (jurisdiction !== "US-IN")
+      throw new CoverageError(
+        "filingUnit.adults.age",
+        `Senior or blind household return is unverified for ${jurisdiction} (#696)`,
+      );
+    if (inputs.annualOwnerTax.status === "missing")
+      throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
+    if (filingUnit.adults.some(a => a.annualQualifyingPension))
+      throw new CoverageError("annualQualifyingPension", "Indiana pension adjustments require the pension type (#696)");
+  });
+  if (householdCoverage.status === "incomplete") incomeGaps.unshift(...householdCoverage.gaps);
   const workers = quantities.workers;
   const stateEvidence = programEvidence([...Object.values(data.incomeTax), data.housingCredits]);
   let incomeTax: Covered<ScoredElection>;
   if (workers.status === "incomplete") {
-    incomeTax = workers;
+    incomeTax =
+      householdCoverage.status === "incomplete"
+        ? { status: "incomplete", gaps: [...householdCoverage.gaps, ...workers.gaps] }
+        : workers;
     lines.push({
       kind: "tax",
       category: "employee-payroll",
@@ -159,8 +188,8 @@ function calculateBar(
         mnPaidLeaveWithheld: resolved.mnPaidLeaveWithheld,
       }),
     );
-    incomeTax = localGaps.length
-      ? { status: "incomplete", gaps: localGaps }
+    incomeTax = incomeGaps.length
+      ? { status: "incomplete", gaps: incomeGaps }
       : selectElection({
           scenario,
           workers: workers.value,
@@ -277,9 +306,6 @@ const resolveQuantities = createHouseholdDefaultsResolver(calculateWageBases);
 
 /** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
 export function calculateHousehold(raw: UsScenario, data: UsYearData, options: HouseholdOptions = {}): HouseholdResult {
-  // Calendar ages above the shared working-age limit would otherwise fail generic scenario validation.
-  if (raw?.home === "US-ND" && Array.isArray(raw.filingUnit?.adults))
-    requireNorthDakotaWorkingAgeReturn(raw.filingUnit.adults.map(adult => adult?.age));
   const scenario = parseScenario(raw);
   const quantities = resolveQuantities(scenario, data);
   const healthCost = health(quantities.workers);

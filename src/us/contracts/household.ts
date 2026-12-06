@@ -1,11 +1,14 @@
 import { z } from "zod";
+import workingAgeCoverage from "../../../data/us/working-age-coverage.json" with { type: "json" };
 import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchema, taxYearSchema } from "./values.ts";
 
 const workerSchema = z.strictObject({
   id: z.string().min(1),
-  age: nonnegativeSchema.int().max(64),
-  // Calendar age on December 31. Omitted on existing saves and ordinary UI entries.
+  // Actual age on December 31. Federal age tests may count the day before a January 1 birthday.
+  age: nonnegativeSchema.int(),
   januaryFirstBirthday: z.boolean().optional(),
+  // Meets the legal blindness test at year end. Older wage scenarios assumed no blindness.
+  legallyBlind: z.boolean().optional(),
   inElderlyClaim: z
     .strictObject({ residentMonths: nonnegativeSchema.int().max(12), prisonDays: nonnegativeSchema.int().max(366) })
     .optional(),
@@ -13,6 +16,16 @@ const workerSchema = z.strictObject({
   // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
   // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  // Classifies this recipient's entire taxable periodic pension. An empty object attests no ND exclusions.
+  // Enter eligible portions for ND-1 lines 8 (pension portion only), 9 and 14. SSA and Tier 1 social
+  // security equivalent benefits are outside annualQualifyingPension (#703).
+  ndPensionExclusions: z
+    .strictObject({
+      railroad: nonnegativeSchema.optional(),
+      peaceOfficer: nonnegativeSchema.optional(),
+      military: nonnegativeSchema.optional(),
+    })
+    .optional(),
   // Iowa Code §422.7(19). Each survivor payment is already included in this recipient's taxable pension.
   iaDisabledForPensionExclusion: z.boolean().optional(),
   iaSurvivorPensions: z
@@ -36,6 +49,8 @@ const workerSchema = z.strictObject({
   // Attests the entire pension is ordinary private income taxable in Ohio. Enter the portion received
   // on account of retirement for credit line 2, including zero.
   ohRetirementIncome: nonnegativeSchema.optional(),
+  // Attests full-time enrollment in five calendar months for Form 2441 and Form 8880.
+  careFullTimeStudent: z.boolean().optional(),
   // Box 5 wages earned after turning 18, when the birthday fell within this municipal return year.
   ohAdultMunicipalWages: nonnegativeSchema.optional(),
   grossAnnualWages: nonnegativeSchema,
@@ -53,6 +68,11 @@ const workerSchema = z.strictObject({
 export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean }) =>
   adult.age + (adult.januaryFirstBirthday ? 1 : 0);
 
+// This is the scope of the older return programs, independent of a year's tax eligibility rules.
+export const outsideWorkingAgeCoverage = (
+  adult: Pick<z.infer<typeof workerSchema>, "age" | "januaryFirstBirthday" | "legallyBlind">,
+) => attainedAge(adult) > workingAgeCoverage.maximumAttainedAge || adult.legallyBlind === true;
+
 // A positive Ohio attestation establishes federal dependency. A negative one can reflect Ohio's MAGI limit.
 export const federallyClaimable = (adult: z.infer<typeof workerSchema>) =>
   adult.claimableAsDependent ?? adult.ohExemptionAllowableToAnother === true;
@@ -69,6 +89,8 @@ const carePerson = z.strictObject({
   // One record attests dependency (including the custodial-parent exceptions), residence, TIN and provider eligibility.
   personId: z.string().min(1),
   ageAtCare: nonnegativeSchema.int(),
+  // OR-WFHDC uses age on January 1 (zero for a newborn).
+  orAgeOnJanuary1: nonnegativeSchema.int().optional(),
   incapableOfSelfCare: z.boolean().optional(),
   // Actual day count or birth, death, temporary absence or custody exception to the ordinary month count.
   residenceTestMet: z.boolean().optional(),
@@ -76,15 +98,22 @@ const carePerson = z.strictObject({
 });
 const dependentCare = z.strictObject({
   persons: z.array(carePerson),
+  // Full-year same-jurisdiction households default to California services on FTB 3506.
+  caServiceLocation: z.enum(["california", "outside-california", "mixed"]).optional(),
+  // Includes care to attend school under Oregon's separate student worksheet.
+  orStudentCare: z.boolean().optional(),
+  orCareAlsoClaimedAsMedical: z.boolean().optional(),
   // Already excluded under section 129, with wages and net expenses entered after exclusion.
   excludedDependentCareBenefits: nonnegativeSchema.int().optional(),
-  // Months meeting Form 2441's student/disability test. Only one spouse can use each month.
+  // Complete list of months claimed on Form 2441. An explicit empty list claims none.
   deemedEarningsMonths: z
     .array(
       z.strictObject({
         workerId: z.string().min(1),
         month: z.int().min(1).max(12),
-        actualEarnedIncome: nonnegativeSchema,
+        actualEarnedIncome: nonnegativeSchema.optional(),
+        // Older federal claims did not distinguish the reason. Oregon needs it for lines 20–21.
+        reason: z.enum(["student", "incapable"]).optional(),
       }),
     )
     .optional(),
@@ -95,6 +124,14 @@ export const filingUnitSchema = z
     filingStatus: filingStatusSchema,
     // Eligibility is entered explicitly; a Canadian marital status cannot select US joint filing.
     eligibleForFilingStatus: z.literal(true),
+    // Supplying this column elects the 511-EIC comparison and attests the prior return is available if required.
+    // Both amounts are filing-unit totals from that year (lines 15 and 17), including any losses.
+    okPriorYearEic: z.strictObject({ earnedIncome: z.number().optional(), agi: z.number().optional() }).optional(),
+    // Form 538-S line 9. Each omitted receipt defaults independently to the corresponding current-year award.
+    okEitcReceived: z
+      .strictObject({ federal: nonnegativeSchema.optional(), oklahoma: nonnegativeSchema.optional() })
+      .optional(),
+
     // Worksheet lines 1 and 2 reclassify premiums already included in the household's medical costs.
     ohMedicalPremiums: z
       .strictObject({
@@ -117,6 +154,11 @@ export const filingUnitSchema = z
     ohPriorLumpSumDistributionCredit: z.boolean().optional(),
     // Schedule SP Part B relationship for a claimed descendant, keyed by the shared dependent ID.
     paDescendantRelationships: z.record(z.string().min(1), z.enum(["grandchild", "other-descendant"])).optional(),
+    // State-only elections and W-2 allocation accompany the shared current-year care claim.
+    mnClaimsLicensedDayCareExpenses: z.boolean().optional(),
+    iaClaimsEarlyChildhoodDevelopment: z.boolean().optional(),
+    // Wisconsin-taxable excess benefits attributable to the first adult on a joint return.
+    wiFirstSpouseCareWageAddition: nonnegativeSchema.int().optional(),
     dependentCare: dependentCare.optional(),
     // Older saves contain filed net expenses and a receipt declaration. New claims use dependentCare.
     paScheduleDC: z
@@ -153,6 +195,8 @@ export const filingUnitSchema = z
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
           monthsInHome: nonnegativeSchema.int().max(12),
+          // Confirmed membership on Oregon Schedule OR-WFHDC lines 11–15 (custody, residence and relationship).
+          orWfhdcHouseholdMember: z.boolean().optional(),
           // IN-DEP boxes E/F. A prior allowable exemption counts even when nobody claimed it.
           inLegalGuardianship: z.enum(["first-eligible-year", "previously-eligible"]).optional(),
           relationship: z.enum(["child", "stepchild", "foster-child", "sibling", "descendant", "other"]),
@@ -333,6 +377,9 @@ export const homeOverridesSchema = z
         claimantId: z.string().min(1).optional(),
         // Older saves identify the claimant by calendar age. Match it to a filing adult before use.
         claimantAge: nonnegativeSchema.int().optional(),
+        // Filing adults who were owners of record or rent-paying tenants for the entered qualifying payment.
+        eligibleClaimantIds: z.array(z.string().min(1)).optional(),
+        priorDcOwnerMonths: nonnegativeSchema.int().max(12).optional(),
         finalDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         taxablePrivateRental: z.boolean().optional(),
@@ -552,6 +599,7 @@ export const scenarioSchema = z
       const rentalFacts =
         housing.finalDcRentalMonths !== undefined ||
         housing.priorDcRentalMonths !== undefined ||
+        housing.priorDcOwnerMonths !== undefined ||
         housing.taxablePrivateRental !== undefined ||
         housing.annualRentalSupplement !== undefined;
       if (rentalFacts && s.tenure !== "renter")
@@ -560,11 +608,14 @@ export const scenarioSchema = z
           path: ["homeOverrides", "dcScheduleH"],
           message: "Rental facts require renter tenure",
         });
-      if ((housing.priorDcRentalMonths ?? 0) + (housing.finalDcRentalMonths ?? 0) > 12)
+      if (
+        (housing.priorDcRentalMonths ?? 0) + (housing.priorDcOwnerMonths ?? 0) + (housing.finalDcRentalMonths ?? 0) >
+        12
+      )
         ctx.addIssue({
           code: "custom",
           path: ["homeOverrides", "dcScheduleH"],
-          message: "DC rental months exceed the year",
+          message: "DC housing months exceed the year",
         });
       if (housing.annualRentalSupplement && s.housingSubsidyStatus === "unsubsidized")
         ctx.addIssue({
@@ -586,7 +637,7 @@ export const scenarioSchema = z
     }
     if (s.homeOverrides?.ndPropertyRelief && s.homeOverrides.ndPropertyRelief.tenure !== s.tenure)
       ctx.addIssue({ code: "custom", path: ["homeOverrides", "ndPropertyRelief"], message: "Claim must match tenure" });
-    if (s.tenure === "renter" && s.homeOverrides?.annualPropertyBill !== undefined) {
+    if (s.tenure === "renter" && !housing?.priorDcOwnerMonths && s.homeOverrides?.annualPropertyBill !== undefined) {
       ctx.addIssue({
         code: "custom",
         path: ["homeOverrides", "annualPropertyBill"],

@@ -1,4 +1,5 @@
 import type { Fields } from "../../federal/parameters.ts";
+import { newYorkCare } from "./regions/ne/new-york-care.ts";
 import {
   amount,
   CoverageError,
@@ -56,6 +57,7 @@ export function newYorkPropertyCredit(
 }
 
 export const newYorkCredits: CreditRegistry = {
+  ...newYorkCare,
   "ny-household": {
     order: 10,
     scope: "state-unit",

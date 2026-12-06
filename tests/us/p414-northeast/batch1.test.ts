@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { parseScenario } from "../../../src/us/contracts/household.ts";
 import type { Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
@@ -56,7 +55,13 @@ test("Northeast batch 1 pins every collector import and the exact reviewed-chang
       .digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
     if (actual !== file.sha256) {
-      assert.equal(file.change, "#598, #597 (Schedule 3 vehicle tax credit description)", file.path);
+      assert.equal(
+        file.change,
+        file.path.endsWith("/ME.yaml")
+          ? "https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)"
+          : "#598, #597 (Schedule 3 vehicle tax credit description)",
+        file.path,
+      );
       changed.push(file.path);
     }
     if (file.collectorPath) {
@@ -65,7 +70,7 @@ test("Northeast batch 1 pins every collector import and the exact reviewed-chang
     paths.push(file.path);
   }
   assert.equal(new Set(paths).size, imports.files.length);
-  assert.deepEqual(changed, ["data/us/2026/northeast/CT.yaml"]);
+  assert.deepEqual(changed, ["data/us/2026/northeast/CT.yaml", "data/us/2026/northeast/ME.yaml"]);
   for (const code of states) {
     assert.ok(paths.includes(`data/us/2026/northeast/${code}.yaml`));
     for (const kind of ["driving", "housing", "irs-spending", "local-income"])
@@ -366,13 +371,10 @@ test("ME published PFML examples, wage cap, childless and child EITC", () => {
   }
 });
 
-test("ME working households age 65 and later are outside the scenario contract", () => {
+test("ME senior wage returns identify the outstanding state coverage", () => {
   const scenario = household("US-ME", { wages: [10000] });
-  const olderWorker = { ...scenario.filingUnit.adults[0], age: 65 };
-  assert.throws(
-    () => parseScenario({ ...scenario, filingUnit: { ...scenario.filingUnit, adults: [olderWorker] } }),
-    /expected number to be <=64/,
-  );
+  scenario.filingUnit.adults[0].age = 65;
+  assert.ok(incomplete(scenario, forState("US-ME")).some(g => g.reason.includes("#696")));
 });
 
 test("ME indexed sales fairness steps and dependent columns, including separate exclusion", () => {

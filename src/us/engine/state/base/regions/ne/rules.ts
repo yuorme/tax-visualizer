@@ -121,7 +121,27 @@ export const maine: StateBaseFormula = context => {
   ];
 };
 
-export const massachusetts: StateBaseFormula = context => {
+export const massachusettsCareBase: StateBaseFormula = context => {
+  const {
+    input,
+    program: { params: p },
+  } = context;
+  // Both input forms report benefits already excluded from federal wages under §129.
+  const claim = input.filingUnit.dependentCare ?? input.filingUnit.paScheduleDC;
+  const filed = federalLines(input).additionalLines.careExcludedBenefits;
+  const entered = claim?.excludedDependentCareBenefits;
+  const excluded = entered ?? filed ?? 0;
+  const limit = excluded || filed ? number(p, "dependent-care-exclusion-maximum", "USD/year") : 0;
+  const careAddback = excess(excluded, limit);
+  if (entered !== undefined && filed !== undefined && excess(filed, limit) !== careAddback)
+    throw new CoverageError(
+      "excludedDependentCareBenefits",
+      "Reconcile the entered and filed exclusions that change Massachusetts wages. See https://github.com/yuorme/tax-visualizer/issues/707.",
+    );
+  return massachusetts(context, careAddback);
+};
+
+export function massachusetts(context: BaseRuleContext, careAddback = 0) {
   const { input, program, options } = context;
   requireElection(input.elections.state, ["no-deduction"]);
   if (!options.federalData)
@@ -129,6 +149,8 @@ export const massachusetts: StateBaseFormula = context => {
   const federalData = options.federalData;
   const p = program.params;
   const income = conformWages(input, conforming, "gross-wages");
+  income.additions += careAddback;
+  income.adjustedGrossIncome += careAddback;
   const fica = input.filingUnit.adults.map(adult => {
     const worker = input.workers.find(w => w.workerId === adult.id);
     if (!worker) throw new CoverageError("workers", "Missing adult wage base");
@@ -177,6 +199,7 @@ export const massachusetts: StateBaseFormula = context => {
         exemptions,
       },
       {
+        ...(careAddback > 0 && { dependentCareWageAddback: careAddback }),
         ficaDeduction: fica.reduce((sum, own) => sum + own, 0),
         rentDeduction: rent,
         charityDeduction: charity,
@@ -185,7 +208,7 @@ export const massachusetts: StateBaseFormula = context => {
       },
     ),
   ];
-};
+}
 
 export const rhodeIsland: StateBaseFormula = context => {
   const { input, program } = context;

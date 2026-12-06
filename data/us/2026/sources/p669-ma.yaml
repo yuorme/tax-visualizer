@@ -1,0 +1,35 @@
+p669-ma-form1:
+  label: 2026 draft resident Form 1, line 46
+  publisher: Massachusetts Department of Revenue
+  url: https://www.mass.gov/doc/draft-2026-form-1-massachusetts-resident-income-tax-return/download
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: draft
+p669-ma-di:
+  label: 2026 draft Schedule DI, dependent information
+  publisher: Massachusetts Department of Revenue
+  url: https://www.mass.gov/doc/draft-2026-schedule-di-dependent-information/download
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: draft
+p669-ma-family:
+  label: Massachusetts Child and Family Tax Credit
+  publisher: Massachusetts Department of Revenue
+  url: https://www.mass.gov/info-details/massachusetts-child-and-family-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-ma-custody:
+  label: TIR 24-13, noncustodial parents
+  publisher: Massachusetts Department of Revenue
+  url: https://www.mass.gov/technical-information-release/tir-24-13-tax-provisions-in-the-fiscal-year-2024-supplemental-budget
+  vintage: "2024"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-ma-fringe:
+  label: Employee fringe benefits, child or dependent care assistance
+  publisher: Massachusetts Department of Revenue
+  url: https://www.mass.gov/guides/employee-fringe-benefits
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: final

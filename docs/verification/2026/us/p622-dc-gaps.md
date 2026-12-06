@@ -1,7 +1,7 @@
 # District of Columbia credit claims for 2026 (#622 and #643)
 
 The batch-3 probes exercise the refundable D-40 credits through household comparison. The senior worksheets use
-filed federal AGI because the shared household contract accepts calendar ages through 64.
+filed federal AGI and the age of the actual filing adult.
 [Probes][tests] · [Goldens][goldens] · [Original estimates][prior] · [Senior households, #683][senior]
 
 ## Childless EITC
@@ -17,9 +17,9 @@ At $21,000 of wages, the filer turning 65 still earns the $664 worksheet credit.
 deduction alone covers the $6,000 remaining after DC's $15,000 standard deduction, and also covers the $4,900
 remaining after the federal $16,100 standard deduction. With no other income or expenses, payroll tax of
 $21,000 × 7.65% less $664 gives $942.50. The working-age calculation added $493 federal and $241 DC tax.
-The household now reports a senior-deduction coverage gap and has no rankable total.
+The federal and District returns both include the senior deductions, giving a rankable total of $942.50.
 [OTR notice][notice] · [Federal standard deduction][irs-cache] · [IRS senior deduction][senior-irs]
-· [Federal coverage #672][federal-senior] · [DC coverage #683][senior]
+· [Federal worked returns][federal-senior] · [DC coverage #683][senior]
 
 ## Schedule N
 
@@ -100,12 +100,11 @@ filing adult's calendar age. The statute tests whether the claimant was 70 durin
 [DC Code §47-1806.06(a)(2A), (b)(9)][h-law] · [OTR notice][notice]
 
 An older saved claimant age must match a filing adult. A claim naming a worker aged 40 as a 70-year-old
-gives an incomplete household at $15,000 of wages. Spouses on opposite sides of 70 must identify the claimant.
-The state worksheet covers both spouse orders using filed federal AGI. Full senior household returns depend on
-the shared senior input and federal return work. A spouse removed from the filing unit leaves a DC claimant-ID
-gap. Other jurisdictions can still complete the comparison. At age 69 with a January 1 birthday, the worksheet
-uses calendar age. Confirm the day-before convention for the Schedule H age-70 test before enabling this
-household. [DC follow-up #683][senior] · [Shared dependency #672][federal-senior] · [Schedule H statute][h-law]
+gives an incomplete household at $15,000 of wages. Spouses on opposite sides of 70 need the deed or rent-payer facts
+when their awards differ. A removed spouse can leave a DC claimant-ID gap while other jurisdictions still rank.
+At age 69 with a January 1 birthday, the day-before convention for Schedule H awaits OTR confirmation. The
+household ranks when both possible age treatments give the same credit.
+[Worked senior returns][senior] · [Open claimant facts][claim-facts] · [Schedule H statute][h-law]
 
 At $92,100 AGI the missing spouse's identity can still affect eligibility. At $92,101, every claimant exceeds
 the income ceiling. For the single owner earning $100,000 with a $3,000 bill, Schedule H is therefore $0 even
@@ -124,7 +123,7 @@ For renters, D-40 Schedule H section A, line 2 annualizes the rent under the las
 rented more than one DC home during the year. At $1,500 for 11 months and one prior DC rental month, use
 ($16,500 ÷ 11) × 12 = $18,000. Subtract 4% × $50,000 = $2,000 from 20% × $18,000 = $3,600.
 The $1,600 excess caps at **$1,475**. With seven months at $1,200 and five prior DC months, the same calculation
-gives $2,880 − $2,000 = $880. Ten final months and one prior month establish a break and yield $0.
+gives $2,880 − $2,000 = $880. Ten final months, one prior rental month and zero owned months give an award of $0.
 Entering prior months requires an entered final lease term. The household's full-year residence default cannot
 establish how those months split between leases. Both a missing final term and unknown prior tenure retain the gap.
 [D-40 instructions, PDF p. 58][d40] · [Schedule H][h-form]
@@ -200,8 +199,9 @@ calculator also tracks numeric reads, so its applied-credit assertions alone did
 [d40]: ../sources/p4-sa-dc-return.txt
 [irs]: https://www.irs.gov/irb/2025-45_IRB#REV-PROC-2025-32
 [irs-cache]: ../sources/p4-fed-irs-inflation.txt
-[senior]: https://github.com/yuorme/tax-visualizer/issues/683
-[federal-senior]: https://github.com/yuorme/tax-visualizer/issues/672
+[senior]: p683-dc-schedule-h.md
+[claim-facts]: https://github.com/yuorme/tax-visualizer/issues/702
+[federal-senior]: p672-seniors.md
 [final-forms]: https://github.com/yuorme/tax-visualizer/issues/686
 [care-inputs]: https://github.com/yuorme/tax-visualizer/issues/679
 [senior-irs]: ../sources/p6c-ne-r1-irs-residence.txt

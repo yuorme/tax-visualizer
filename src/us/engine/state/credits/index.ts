@@ -9,6 +9,7 @@ import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
+import { hasForm2441Lines } from "./form-2441-match.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
 import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
 import { CoverageError, dataRefundability, federalLines, propertyTaxAfterRelief, unmodelled } from "./shared.ts";
@@ -38,7 +39,7 @@ export const stateCreditCoverage = {
     "DC Schedule H requires full-year ownership or tenancy. DC tenants who moved can enter prior rental months. Subsidized tenants need a taxable private rental and their annual supplement. The general child-credit default is an estimated zero pending final forms.",
   ],
   excluded:
-    "Pennsylvania Schedule DC, Ohio Schedule of Credits line 6 and DC Schedule ELC use entered care expenses. The District’s separate percentage-of-federal credit remains deferred (#669). Narrow-population programs remain inventory only.",
+    "California Form 3506, Colorado DR 0347, DC line 21 and Schedule ELC, Maryland Forms 502 and 502CR, Ohio Schedule of Credits line 6, Oregon Schedule OR-WFHDC and Pennsylvania Schedule DC use entered care expenses. Narrow-population programs remain inventory only.",
 } as const;
 
 /** Bill relief is determined by household facts before SALT. Keep the gross bill for pricing the credits. */
@@ -136,9 +137,24 @@ export function createStateCreditCalculator(
             throw new CoverageError(program.id, "Credit appears more than once across income and housing programs");
           ids.add(program.id);
           if (unmodelled(program)) continue;
-          // Ohio line 6 requires a Form 2441 claim. Preserve the no-claim credit ledger on older returns.
+          const care = input.filingUnit.dependentCare;
           if (
-            program.program === "oh-dependent-care-v1" &&
+            program.params["requires-care-claim"] === true &&
+            !input.filingUnit.paScheduleDC &&
+            !care?.persons.length &&
+            !care?.excludedDependentCareBenefits &&
+            !care?.orStudentCare &&
+            !(
+              (program.params["uses-filed-care-lines"] === true ||
+                program.program === "ks-dependent-care-v1" ||
+                program.program === "ne-dependent-care-v1") &&
+              hasForm2441Lines(federalLines(input).additionalLines)
+            )
+          )
+            continue;
+          // Preserve the no-claim credit ledger on older returns.
+          if (
+            (program.program === "oh-dependent-care-v1" || program.params["requires-form-2441"] === true) &&
             !("careTentativeCredit" in federalLines(input).additionalLines)
           )
             continue;
@@ -200,7 +216,9 @@ export function createStateCreditCalculator(
           ? bill.entitlement.status === "complete"
             ? bill.entitlement.value
             : undefined
-          : result.amount;
+          : result.unresolvedEntitlement
+            ? undefined
+            : result.amount;
         if (
           !Number.isFinite(result.amount) ||
           result.amount < 0 ||
@@ -210,9 +228,12 @@ export function createStateCreditCalculator(
         )
           throw new CoverageError(program.id, "Credit formula returned an invalid amount or liability limit");
         const liability = Math.min(input.schedule.taxBeforeCredits, result.liabilityLimit ?? Infinity);
-        const amount = refundable ? result.amount : Math.min(result.amount, Math.max(0, liability - usedNonrefundable));
+        const remaining = Math.max(0, liability - usedNonrefundable);
+        const gap = result.unresolvedEntitlement;
+        if (gap && (refundable || remaining > result.amount)) throw new CoverageError(gap.path, gap.reason);
+        const amount = refundable ? result.amount : Math.min(result.amount, remaining);
         // Earlier offsets are evidence dependencies only when they reduce this award below its own cap.
-        if (!refundable && amount < Math.min(result.amount, Math.max(0, liability)))
+        if (!refundable && amount < Math.min(gap ? Infinity : result.amount, Math.max(0, liability)))
           for (const prior of offsetEvidence) used.add(prior);
         const key = id ? `${program.program}:${id}` : program.program;
         const programId = id ? `${program.id}:${id}` : program.id;

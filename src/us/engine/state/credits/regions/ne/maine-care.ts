@@ -1,0 +1,232 @@
+import { netCareExpense, section21Expenses } from "../../../../federal/care.ts";
+import { byStatus, type Fields, group, program } from "../../../../federal/parameters.ts";
+import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
+import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
+import { hasForm2441Lines } from "../../form-2441-match.ts";
+import { CoverageError, federalLines, number } from "../../shared.ts";
+import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
+import { filedCare } from "./care.ts";
+import { roundedPercentOf } from "./common.ts";
+
+const facts = "https://github.com/yuorme/tax-visualizer/issues/700";
+function federalParams({ input, federalData }: CreditEnvironment) {
+  if (!federalData)
+    throw new CoverageError(
+      "federalData",
+      `The Maine expense worksheet needs the federal care parameters. See ${facts}.`,
+    );
+  return program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", input.filingUnit.filingStatus)
+    .params;
+}
+
+function qualifyingPayments(env: CreditEnvironment, params: Fields) {
+  const unit = env.input.filingUnit;
+  const care = unit.dependentCare;
+  return (
+    care?.persons.filter(
+      person => section21Expenses({ ...unit, dependentCare: { ...care, persons: [person] } }, params).length,
+    ) ?? []
+  );
+}
+
+// Line 1b rounds each expense share to four places. Lines 2a and 3 round dollars
+// in each column separately. An interior split can exceed either endpoint.
+export function childCareAward(federal: number, total: number, quality: number, params: Fields) {
+  const scale = 10 ** number(params, "expense-share-decimals", "count");
+  const rate = number(params, "federal-credit-percent", "percent");
+  const qualityRate = rate * number(params, "quality-provider-multiplier", "multiplier");
+  const column = (paid: number, percent: number) =>
+    roundedPercentOf(roundShare(federal, roundShare(scale, paid, total), scale), percent);
+  return column(total - quality, rate) + column(quality, qualityRate);
+}
+function childCareRange(federal: number, total: number, possibleQuality: number, params: Fields) {
+  const scale = 10 ** number(params, "expense-share-decimals", "count");
+  const rate = number(params, "federal-credit-percent", "percent");
+  const ordinary = roundedPercentOf(federal, rate);
+  let maximum = ordinary;
+  const inspect = (quality: number) => {
+    const award = childCareAward(federal, total, quality, params);
+    maximum = Math.max(maximum, award);
+  };
+  if (possibleQuality <= scale) {
+    for (let q = 1; q <= possibleQuality; q++) inspect(q);
+  } else {
+    // The first whole-dollar payment at each rounded Star 5 share maximizes its regular column.
+    for (let share = 0; share <= scale; share++) {
+      const first = Math.max(0, Math.ceil(((share - 0.5) * total) / scale));
+      if (first > possibleQuality) break;
+      inspect(first);
+    }
+  }
+  // Rounded federal columns sum to at least the federal award. On whole-dollar columns the
+  // rounded 50% credit covers any loss from moving those dollars out of the 25% column.
+  return { minimum: ordinary, maximum };
+}
+
+function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean) {
+  const federal = filedCare(env);
+  if (!federal) return { amount: 0 };
+  const cap = number(params, "maximum-refund", "USD/year");
+  const component = (award: number) => (refundable ? Math.min(cap, award) : Math.max(0, award - cap));
+  const unit = env.input.filingUnit;
+  const care = unit.dependentCare;
+  // For a standalone filed credit with no bills, include every possible rounded
+  // fraction and half-step (the latter rounds both columns up on line 1b).
+  const scale = 10 ** number(params, "expense-share-decimals", "count");
+  let total = unit.paScheduleDC ? Math.round(decimalSum(...unit.paScheduleDC.qualifyingExpenses)) : 2 * scale;
+  let possibleQuality = total;
+  if (care?.persons.length) {
+    const age = number(params, "quality-care-age-under", "years");
+    const possible = (p: (typeof care.persons)[number]) => {
+      if (p.ageAtCare >= age || care.caServiceLocation === "california") return 0;
+      if (typeof p.netExpenses === "number") return p.netExpenses;
+      return decimalSum(...p.netExpenses.filter(b => !b.qualifiedDcFacility).map(b => b.amountPaid));
+    };
+    if (care.persons.every(p => !possible(p))) possibleQuality = 0;
+    else if (env.federalData) {
+      const persons = qualifyingPayments(env, federalParams(env));
+      total = Math.round(decimalSum(...persons.map(netCareExpense)));
+      possibleQuality = Math.round(decimalSum(...persons.map(possible)));
+    }
+  }
+  const range = childCareRange(federal, total, possibleQuality, params);
+  const lower = component(range.minimum);
+  const upper = component(range.maximum);
+  if (lower === upper) return { amount: lower };
+  return {
+    amount: lower,
+    unresolvedEntitlement: {
+      path: "me-child-dependent-care",
+      reason: `The Maine care credit before the tax limit is $${range.minimum} to $${range.maximum}. Enter the Star 5 provider expenses. See ${facts}.`,
+    },
+  };
+}
+
+// Section 5218-A uses the section 21(a)(2) percentage even on bills excluded from federal line 3.
+function adultRate(env: CreditEnvironment, p: Fields) {
+  const agi = Math.round(federalLines(env.input).adjustedGrossIncome);
+  const step = number(p, "rate-reduction-per-step", "fraction");
+  const reduce = (rate: number, floor: string, start: number, width: number) =>
+    Math.max(
+      number(p, floor, "fraction"),
+      decimalSum(rate, -decimalProduct(step, Math.ceil(Math.max(0, agi - start) / width))),
+    );
+  const first = group(p["first-phase-down"], "first-phase-down");
+  const second = group(p["second-phase-down"], "second-phase-down");
+  const status = env.input.filingUnit.filingStatus;
+  return reduce(
+    reduce(
+      number(p, "maximum-rate", "fraction"),
+      "intermediate-rate-floor",
+      number(first, "agi-start", "USD/year"),
+      number(first, "income-step", "USD/year"),
+    ),
+    "minimum-rate",
+    byStatus(second, "agi-start", status),
+    byStatus(second, "income-step", status),
+  );
+}
+
+function unusedAdultExpenses(env: CreditEnvironment, params: Fields) {
+  const unit = env.input.filingUnit;
+  const lines = federalLines(env.input).additionalLines;
+  if (!unit.paScheduleDC && !unit.dependentCare?.persons.length) {
+    const { careQualifyingPersons: count, careNetExpenses: net, careExpenseBasis: basis } = lines;
+    if (count === 0 || net === 0) return 0;
+    if (net === undefined) {
+      if (!hasForm2441Lines(lines)) return 0;
+      throw new CoverageError(
+        "me-adult-dependent-care",
+        `Identify recipients and unused Form 2441 expenses. See ${facts}.`,
+      );
+    }
+    // Filed line 6 is a lower bound on expenses already used on line 3. With the exclusion
+    // and person count we can reconstruct line 3 even when earnings reduced the filed basis.
+    if (basis >= Math.round(net)) return 0;
+    let used = basis ?? 0;
+    if (count !== undefined && lines.careExcludedBenefits !== undefined) {
+      const cap = number(
+        federalParams(env),
+        count === 1 ? "expense-limit-one-person" : "expense-limit-two-or-more-persons",
+        "USD/year",
+      );
+      used = Math.max(used, cap - lines.careExcludedBenefits);
+    }
+    return Math.min(
+      Math.max(0, Math.round(net) - used),
+      number(params, count === 1 ? "expense-cap-one" : "expense-cap-two-plus", "USD/year"),
+    );
+  }
+  const age = number(params, "minimum-age", "years");
+  const couldBeAdult = (p: NonNullable<typeof unit.dependentCare>["persons"][number]) =>
+    p.incapableOfSelfCare &&
+    (unit.dependents.find(d => d.id === p.personId)?.age ??
+      unit.adults.find(a => a.id === p.personId)?.age ??
+      p.ageAtCare + 1) >= age;
+  if (!unit.paScheduleDC && !unit.dependentCare?.persons.some(p => couldBeAdult(p) && netCareExpense(p) > 0)) return 0;
+  const reported = unit.paScheduleDC?.qualifyingExpenses ?? unit.dependentCare?.persons.map(netCareExpense) ?? [];
+  const filedBasis = lines.careExpenseBasis;
+  // Line 6 cannot exceed line 3. If it already covers every bill, the adult worksheet has no expenses.
+  if (unit.paScheduleDC?.receivedFederalCredit !== false && filedBasis >= Math.round(decimalSum(...reported))) return 0;
+  const federal = federalParams(env);
+  const persons = qualifyingPayments(env, federal);
+  const adults = persons.filter(couldBeAdult);
+  const legacy = unit.paScheduleDC?.qualifyingExpenses;
+  const payments = legacy ?? persons.map(netCareExpense);
+  const adultPayments = legacy ?? adults.map(netCareExpense);
+  const net = Math.round(decimalSum(...payments));
+  const excluded = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+  const fedCap = number(
+    federal,
+    payments.length === 1 ? "expense-limit-one-person" : "expense-limit-two-or-more-persons",
+    "USD/year",
+  );
+  const line3 = unit.paScheduleDC?.receivedFederalCredit === false ? 0 : Math.min(net, Math.max(0, fedCap - excluded));
+  return Math.min(
+    net - line3,
+    Math.round(decimalSum(...adultPayments)),
+    number(params, adultPayments.length === 1 ? "expense-cap-one" : "expense-cap-two-plus", "USD/year"),
+  );
+}
+
+function adultCredit(env: CreditEnvironment, params: Fields) {
+  const remaining = unusedAdultExpenses(env, params);
+  if (!remaining) return 0;
+  const maximum = roundedPercentOf(
+    roundProduct(remaining, adultRate(env, federalParams(env))),
+    number(params, "federal-applicable-percent-multiplier", "percent"),
+  );
+  if (maximum)
+    throw new CoverageError(
+      "me-adult-dependent-care",
+      `Identify eligible adults and their day-care, hospice or respite bills outside federal Form 2441 line 3 for a Maine credit up to $${maximum}. See ${facts}.`,
+    );
+  return 0;
+}
+
+export const maineCare: CreditRegistry = {
+  "me-child-dependent-care": {
+    components: [
+      {
+        id: "nonrefundable",
+        scope: "filing-unit",
+        order: 20,
+        refundability: () => false,
+        calculate: (env, { params }) => childCredit(env, params, false),
+      },
+      {
+        id: "refundable",
+        scope: "filing-unit",
+        order: 105,
+        refundability: () => true,
+        calculate: (env, { params }) => childCredit(env, params, true),
+      },
+    ],
+  },
+  "me-adult-dependent-care": {
+    scope: "filing-unit",
+    order: 106,
+    refundability: () => true,
+    calculate: (env, { params }) => ({ amount: adultCredit(env, params) }),
+  },
+};

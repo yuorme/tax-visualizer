@@ -1,4 +1,4 @@
-import { overridesFor, parseScenario } from "../../contracts/household.ts";
+import { outsideWorkingAgeCoverage, overridesFor, parseScenario } from "../../contracts/household.ts";
 import type {
   HouseholdDefaultsResolver,
   JurisdictionInputsResolver,
@@ -253,6 +253,8 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const local = data.localIncome;
   const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
+  const propertyReliefAlreadyIncluded =
+    overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true);
   const inputs = {
     ...(overrides?.inLakeResidentialCreditClaimed && { inLakeResidentialCreditClaimed: true }),
     ...(overrides?.pa1000 && { pa1000: overrides.pa1000 }),
@@ -300,8 +302,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
               1,
               "Shared home value × destination effective owner rate; relief is handled once by the housing-credit stage.",
             ),
-    propertyReliefAlreadyIncluded:
-      overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true),
+    propertyReliefAlreadyIncluded,
     annualQualifyingRent: product(
       [quantities.monthlyQualifyingRent, quantities.qualifyingRentMonths],
       "USD/year",
@@ -309,6 +310,51 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       "Shared monthly qualifying rent (ACS gross-rent proxy unless entered) × qualifying months; no renter credit calculated here.",
     ),
   };
+  if (
+    data.jurisdiction === "US-IN" &&
+    quantities.tenure === "owner" &&
+    !propertyReliefAlreadyIncluded &&
+    scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
+  )
+    inputs.annualOwnerTax = missing(
+      "USD/year",
+      "Enter the Indiana property bill after senior or blindness relief (#696)",
+    );
+  // The final DC lease determines Schedule H. Tax paid on the former home still enters the ledger and Schedule A.
+  const housing = overrides?.dcScheduleH;
+  if (housing?.priorDcOwnerMonths)
+    inputs.annualOwnerTax =
+      overrides?.annualPropertyBill === undefined
+        ? missing("USD/year", "Enter the actual DC tax paid on the former home (#702)")
+        : entered(overrides.annualPropertyBill, "USD/year");
+  else if (
+    (housing?.finalDcRentalMonths !== undefined || housing?.priorDcRentalMonths !== undefined) &&
+    housing.priorDcOwnerMonths === undefined &&
+    (housing.finalDcRentalMonths ?? 0) + (housing.priorDcRentalMonths ?? 0) < 12 &&
+    data.housingCredits.status === "available" &&
+    data.housingCredits.programs.some(rule => rule.program === "dc-schedule-h-v2")
+  ) {
+    const needsFinalTerm = housing.finalDcRentalMonths === undefined;
+    inputs.annualOwnerTax = {
+      status: "missing",
+      unit: "USD/year",
+      path: needsFinalTerm ? "dcScheduleH.finalDcRentalMonths" : "dcScheduleH.priorDcOwnerMonths",
+      reason: needsFinalTerm
+        ? "Enter the final DC lease term to establish the housing history (#702)"
+        : "Enter the earlier months as a DC owner of record to establish property tax (#702)",
+    };
+  }
+  if (
+    data.jurisdiction === "US-DC" &&
+    (quantities.tenure === "owner" || overrides?.dcScheduleH?.priorDcOwnerMonths) &&
+    !propertyReliefAlreadyIncluded &&
+    overrides?.annualPropertyBill !== 0 &&
+    scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
+  )
+    inputs.annualOwnerTax = missing(
+      "USD/year",
+      "Enter the actual DC property bill after applicable owner relief (#702)",
+    );
   const inCountyTax = resolveIndianaCountyTax(scenario, quantities, inputs, data);
   return inCountyTax ? { ...inputs, inCountyTax } : inputs;
 };

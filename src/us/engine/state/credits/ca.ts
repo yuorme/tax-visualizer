@@ -59,7 +59,7 @@ export const californiaCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       // Form 3514 lines 19 and 2 are whole-dollar return lines, before eligibility and table lookup.
-      const earned = Math.round(earnedIncome(input));
+      const earned = Math.round(earnedIncome(input)) + (input.base.returnLines.dependentCareWageAddback ?? 0);
       const agi = Math.round(federalLines(input).adjustedGrossIncome);
       const children = qualifyingChildren(input).length;
       if (
@@ -94,7 +94,7 @@ export const californiaCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input, entitlements }, { params }) => {
       // Line 23 carries the rounded line 19 into both the zero-income route and the phase-out.
-      const earned = Math.round(earnedIncome(input));
+      const earned = Math.round(earnedIncome(input)) + (input.base.returnLines.dependentCareWageAddback ?? 0);
       if (
         !qualifyingChildren(input).some(child => child.age < number(params, "child-age-under", "years")) ||
         Math.max(earned, Math.round(federalLines(input).adjustedGrossIncome)) >=

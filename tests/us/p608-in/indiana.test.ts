@@ -372,7 +372,7 @@ test("Schedule 5 tables A/B use federal AGI, year-end age and each spouse's elig
   }
   const unknown = elderly(999, [65], [undefined]);
   assert.equal(unknown.status, "incomplete");
-  assert.ok(unknown.gaps.some(g => g.path.endsWith("inElderlyClaim") && g.reason.includes("#672")));
+  assert.ok(unknown.gaps.some(g => g.path.endsWith("inElderlyClaim") && g.reason.includes("#696")));
 });
 
 test("Schedule 5 distinguishes the claimant's prison days from joint table eligibility", () => {
@@ -400,7 +400,7 @@ test("A known senior claimant needs the other senior's residence to choose Table
   for (const missing of [0, 1]) {
     const result = elderly(999, [65, 66], missing === 0 ? [undefined, claimant] : [claimant, undefined]);
     assert.equal(result.status, "incomplete");
-    assert.ok(result.gaps.some(g => g.path === `adult-${missing}.inElderlyClaim` && g.reason.includes("#672")));
+    assert.ok(result.gaps.some(g => g.path === `adult-${missing}.inElderlyClaim` && g.reason.includes("#696")));
   }
 });
 
@@ -427,27 +427,24 @@ for (const [status, wages, birthdayAdult] of [
   ["single", [40000], 0],
   ["married-filing-jointly", [20000, 20000], 1],
 ] as const) {
-  test(`The federal senior gap excludes every jurisdiction when adult ${birthdayAdult + 1} turns 65 on January 1`, () => {
+  test(`Indiana, North Dakota and DC rank when adult ${birthdayAdult + 1} turns 65 on January 1`, () => {
     const scenario = household("US-IN", { wages: [...wages], status, entries: noRent });
     Object.assign(scenario.filingUnit.adults[birthdayAdult], { age: 64, januaryFirstBirthday: true });
     const { results } = calculateHousehold(scenario, year);
     assert.equal(results.length, year.jurisdictions.length);
-    const texas = results.find(row => row.jurisdiction === "US-TX");
-    assert.ok(texas);
-    assert.equal(texas.tax.status, "incomplete", "Texas");
-    assert.ok(
-      texas.tax.gaps.some(g => g.reason.includes("#672")),
-      "Texas",
-    );
     for (const { tax, jurisdiction } of results) {
+      if (["US-IN", "US-ND", "US-DC"].includes(jurisdiction)) {
+        assert.equal(tax.status, "complete");
+        assert.equal(tax.eligibleForRanking, true);
+        continue;
+      }
       assert.equal(tax.status, "incomplete", jurisdiction);
       assert.equal(tax.eligibleForRanking, false, jurisdiction);
       assert.equal(tax.netYearlyTax, null, jurisdiction);
-      if (jurisdiction === "US-IN")
-        assert.ok(
-          tax.gaps.some(g => g.reason.includes("#672")),
-          jurisdiction,
-        );
+      assert.ok(
+        tax.gaps.some(g => g.reason.includes("#696")),
+        jurisdiction,
+      );
     }
   });
 }

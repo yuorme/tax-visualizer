@@ -50,40 +50,21 @@
   "ohJoint": { "tentative": 1140, "allowed": 683, "state": 171 },
   "ohWorksheet": [[19999, 600], [20000, 51], [39999, 51], [40000, 0]],
   "coverageProbe": {
-    "deferred": [
-      "AR",
-      "AZ",
-      "CA",
-      "CO",
-      "DC",
-      "DE",
-      "GA",
-      "HI",
-      "IA",
-      "ID",
-      "KS",
-      "KY",
-      "LA",
-      "MD",
-      "ME",
-      "MN",
-      "MS",
-      "NE",
-      "NJ",
-      "NY",
-      "OK",
-      "OR",
-      "RI",
-      "SC",
-      "VA",
-      "VT",
-      "WI",
-      "WV"
-    ],
+    "deferred": ["AR", "AZ", "DE", "GA", "HI", "ID", "KY", "LA", "ME", "MS", "NE", "OK", "RI", "SC", "VA", "WV"],
     "federal": 1050,
+    "caEntitlement": 452,
+    "caApplied": 0,
+    "co": 735,
+    "or": 840,
     "pa": 600,
     "oh": 0,
-    "dcElc": 0
+    "dcElc": 0,
+    "dcCare": 336,
+    "mdCare": 302,
+    "ksCare": 525,
+    "nyCare": 1388,
+    "njCare": 420,
+    "vtCare": 756
   },
   "stateCareProbes": [
     { "wages": 25000, "age": 14, "netExpenses": 800, "excluded": 0, "federal": 0, "deferred": ["NM"] },
@@ -93,11 +74,12 @@
       "netExpenses": 0,
       "excluded": 7500,
       "federal": 0,
-      "deferred": ["CA", "MA", "NE", "NJ", "WI"]
+      "or": 1260,
+      "deferred": ["NE", "NJ"]
     },
     { "wages": 18000, "age": 5, "netExpenses": null, "excluded": 0, "federal": 0, "deferred": ["NE"] }
   ],
   "pa": { "federal": 1050, "state": 600 },
-  "dc": { "federal": 350, "state": 600 },
+  "dc": { "federal": 350, "state": 600, "line21": 112, "netDcIncomeTax": 527, "netYearlyTax": 4302 },
   "creditOrder": { "line18": 988, "care": 600, "education": 350, "saver": 38, "child": 0, "additionalChild": 1700 }
 }

@@ -1,4 +1,4 @@
-// State worksheets with a filed federal AGI and EIC. The senior household itself has no rankable federal total.
+// State worksheets with a filed federal AGI and EIC. These fixtures isolate state worksheets pending complete jurisdiction verification.
 import assert from "node:assert/strict";
 import type { UsScenario } from "../../src/us/contracts/household.ts";
 import { stateBaseCandidates } from "../../src/us/engine/state/base/index.ts";

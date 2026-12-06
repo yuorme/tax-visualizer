@@ -1,0 +1,59 @@
+Title: Over Age 65
+URL: https://hamiltoncounty.in.gov/374/Over-Age-65
+Fetched: 2026-12-06
+SHA-256 of the original: d5bd04a39b240638fef5cf7caff7b64bb3f53a05ea11a5a895f9474580ab4ef5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to Main Content
+
+[image: Hamilton County IN Homepage]
+
+[image: Search]
+
+Real Property Department
+
+- Home
+- Government
+- Property and Taxes
+- Real Property Department
+- Property Tax Deductions & Credits
+- Over Age 65
+
+# Over Age 65
+
+## Over Age 65 Credit
+
+Senate Enrolled Act 1-2025 has discontinued the Over 65 Deduction and has converted it to a credit. The new Over-65 Credit has increased the threshold for household income limitations and removed the assessed value limitations completely. A credit is a fixed amount that reduces your tax liability. For example, if your annual gross tax amount is $2,256, the credit would reduce the liability by $150, making the net tax owed $2,106. Applicants must have an ownership interest in the property and be at least 65 on or before December 31 of the year preceding the year in which the credit is claimed. An individual’s federal adjusted gross income (AGI) may not exceed $60,000, and a married couple's AGI may not exceed $70,000. The credit has a value of up to $150 annually. Individuals wanting to claim the credit must complete, sign, and file an application with the County Auditor on or before January 15 th of the calendar year in which the property taxes are first due and payable. A person applying for the credit in 2026 for property taxes first due and payable in 2027 would need to apply by January 15, 2027, and show that the person’s 2025 AGI did not exceed the relevant limit, which can be found on your 1040 federal tax return. This credit can be applied for in person with proof of age (your state ID or driver's license) and proof of income (your federal tax return).
+
+## Over Age 65 Circuit Breaker
+
+This is a benefit available on your primary residence. This credit prevents property tax liability on qualified homestead property from increasing by more than 2% over the previous year's tax liability. Applicants must be at least 65 on or before December 31 of the year preceding the year in which the credit is claimed. An individual’s federal adjusted gross income (AGI) may not exceed $61,680, and a married couple's AGI may not exceed $71,960. Starting in 2026 pay 2027, these income thresholds will be adjusted annually by an amount equal to the COLA applied for Social Security benefits. A person applying for the credit in 2026 for property taxes first due and payable in 2027 would need to apply by January 15, 2027 and show that the person’s 2025 AGI did not exceed the relevant limit, which can be found on your 1040, federal tax return. This credit can be applied for in person, with proof of age (your state ID or driver's license), and proof of income (your federal tax return).
+
+[image: Hamilton County IN Homepage]
+
+### Quick Links
+
+- Terms of Use
+- Copyright Notices
+- Accessibility
+- Privacy Policy
+
+/QuickLinks.aspx
+
+### Site Links
+
+- Home
+- Site Map
+- Website Suggestions
+- Service Outage Status
+- Employment Opportunities
+
+/QuickLinks.aspx
+
+Government Websites by CivicPlus®
+
+## Loading
+
+Loading
+[]

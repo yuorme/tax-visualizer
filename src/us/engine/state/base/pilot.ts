@@ -1,3 +1,4 @@
+import { outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../contracts/stages.ts";
 import type { StateFilingStatus } from "../../../contracts/values.ts";
 import { program as federalProgram } from "../../federal/parameters.ts";
@@ -39,6 +40,11 @@ function california({ input, program }: BaseRuleContext): readonly StateTaxBase[
     traditional401k: flag(p, "traditional401k-excluded"),
     roth401k: flag(p, "roth401k-excluded"),
   });
+  const claim = input.filingUnit.dependentCare ?? input.filingUnit.paScheduleDC;
+  const excluded = claim?.excludedDependentCareBenefits ?? 0;
+  const careAddback = excluded ? excess(excluded, number(p, "dependent-care-exclusion-maximum", "USD/year")) : 0;
+  income.additions += careAddback;
+  income.adjustedGrossIncome += careAddback;
   let deduction: number;
   let lines = {};
   if (input.elections.state === "standard") {
@@ -74,7 +80,11 @@ function california({ input, program }: BaseRuleContext): readonly StateTaxBase[
     };
   }
   return [
-    makeBase(input, { ...income, deduction, exemptions: number(p, "personal-exemption-deduction", "USD/year") }, lines),
+    makeBase(
+      input,
+      { ...income, deduction, exemptions: number(p, "personal-exemption-deduction", "USD/year") },
+      { ...lines, ...(careAddback > 0 && { dependentCareWageAddback: careAddback }) },
+    ),
   ];
 }
 
@@ -221,6 +231,16 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
   }
   const income = conformWages(input, conforming);
   const federal = federalLines(input);
+  // DC retains its basic deduction and conforms to the two separate federal senior lines.
+  const { additionalStandardDeduction, enhancedSeniorDeduction } = federal.additionalLines;
+  if (input.filingUnit.adults.some(outsideWorkingAgeCoverage)) {
+    if (
+      program.program !== "dc-resident-base-2026-v2" ||
+      !Number.isFinite(enhancedSeniorDeduction) ||
+      (expected === "standard" && !Number.isFinite(additionalStandardDeduction))
+    )
+      throw new CoverageError("incomeTax.base", "DC needs the verified D-40 and federal senior deduction lines (#702)");
+  }
   let deduction: number;
   let returnLines = {};
   if (expected === "standard") {
@@ -228,14 +248,16 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
       split && separate
         ? number(separate.params, "combined-standard-deduction", "USD/year")
         : byStatus(p, "standard-deduction", input.filingUnit.filingStatus);
+    deduction += (additionalStandardDeduction ?? 0) + Math.round(enhancedSeniorDeduction ?? 0);
   } else {
     const rawMedical = federal.additionalLines.medicalDeduction;
     if (!Number.isFinite(rawMedical))
       throw new CoverageError("federal.additionalLines.medicalDeduction", "Required federal medical deduction missing");
     const medical = Math.round(finiteAmount(rawMedical, "federal.additionalLines.medicalDeduction"));
-    const total = Math.round(
-      federal.deduction - federal.allowedSalt + amount(input.jurisdictionInputs.annualOwnerTax, "annualOwnerTax"),
-    );
+    const total =
+      Math.round(
+        federal.deduction - federal.allowedSalt + amount(input.jurisdictionInputs.annualOwnerTax, "annualOwnerTax"),
+      ) + Math.round(enhancedSeniorDeduction ?? 0);
     const limited = limitedItemized(
       total,
       medical,
@@ -327,5 +349,6 @@ export const pilotRules: StateBaseRegistry = {
   "ny-wage-base": newYork,
   "ny-itemized": "component",
   "dc-resident-base-2026-v1": { calculate: district, candidates: districtCandidates },
+  "dc-resident-base-2026-v2": { calculate: district, candidates: districtCandidates },
   "dc-separate-on-combined-return-calculation-j-v1": "component",
 };

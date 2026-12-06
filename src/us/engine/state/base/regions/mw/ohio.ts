@@ -1,8 +1,7 @@
 import {
-  attainedAge,
   type FilingUnit,
   federallyClaimable,
-  filingUnitSchema,
+  outsideWorkingAgeCoverage,
   type UsScenario,
 } from "../../../../../contracts/household.ts";
 import type { SharedHouseholdQuantities, WorkerWageBases } from "../../../../../contracts/stages.ts";
@@ -104,17 +103,8 @@ function residentLines(
 export const ohioResident: StateBaseFormula = context => {
   const { input, program } = context;
   requireElection(input.elections.state, ["no-deduction"]);
-  // Federal age deductions are outside the household contract even when the next birthday is January 1.
-  if (
-    context.options.federalData &&
-    input.filingUnit.adults.some(
-      a => !filingUnitSchema.shape.adults.element.shape.age.safeParse(attainedAge(a)).success,
-    )
-  )
-    throw new CoverageError(
-      "filingUnit.adults.age",
-      "Household comparisons require verified federal senior deductions (#664)",
-    );
+  if (context.options.federalData && input.filingUnit.adults.some(outsideWorkingAgeCoverage))
+    throw new CoverageError("filingUnit.adults.age", "Ohio senior or blind household return needs verification (#696)");
   if (context.options.federalData && input.filingUnit.adults.some(federallyClaimable)) {
     const status = input.filingUnit.filingStatus;
     const federal = federalLines(input);

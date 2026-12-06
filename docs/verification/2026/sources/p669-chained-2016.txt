@@ -1,0 +1,20 @@
+Title: C-CPI-U for the 2016 conversion ratio
+URL: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=SUUR0000SA0&cosd=2015-09-01&coed=2016-08-01&vintage_date=2025-09-11
+Fetched: 2026-12-06
+SHA-256 of the original: 70a976d606a9743119d15e4f883d773238c923da7a2ce7e8fd50fe4f6d73bffc
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+observation_date,SUUR0000SA0_20250911
+2015-09-01,135.837
+2015-10-01,135.735
+2015-11-01,135.393
+2015-12-01,134.788
+2016-01-01,134.966
+2016-02-01,134.953
+2016-03-01,135.655
+2016-04-01,136.332
+2016-05-01,136.895
+2016-06-01,137.329
+2016-07-01,137.007
+2016-08-01,137.026

@@ -1,5 +1,5 @@
 import type { AppliedCredit, StateCreditCalculator } from "../../../contracts/stages.ts";
-import type { Evidence } from "../../../contracts/values.ts";
+import type { CoverageGap, Evidence } from "../../../contracts/values.ts";
 import type { FederalData } from "../../../data/schema.ts";
 import type { Program } from "../../federal/parameters.ts";
 
@@ -20,6 +20,8 @@ export interface CreditEnvironment {
 }
 export interface CreditResult {
   amount: number;
+  /** With missing facts, amount is a guaranteed minimum. The ledger can apply it if liability binds. */
+  unresolvedEntitlement?: CoverageGap;
   deferredPropertyBill?: AppliedCredit["deferredPropertyBill"];
   evidence?: readonly Evidence[];
   /** Nonrefundable credits may be barred from offsetting AMT or a surcharge. */

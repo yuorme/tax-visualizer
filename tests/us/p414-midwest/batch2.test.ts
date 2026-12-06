@@ -550,7 +550,9 @@ test("IN unified elderly credit uses IT-40 income tiers and distinct SC-40 filin
     entries: { monthlyQualifyingRent: 0, qualifyingRentMonths: 1 },
   });
   assert.equal(complete(age64).credit("in-elderly"), 0);
-  assert.throws(() => household("US-IN", { wages: [999], adultAge: 65 }), /<=64/);
+  age64.filingUnit.adults[0].age = 65;
+  age64.filingUnit.adults[0].inElderlyClaim = { residentMonths: 12, prisonDays: 0 };
+  assert.equal(complete(age64).credit("in-elderly"), 100);
 });
 
 test("IN fuel holidays use three inclusive periods and retain the inspection fee", () => {
