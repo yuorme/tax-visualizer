@@ -130,10 +130,28 @@ function unusedAdultExpenses(env: CreditEnvironment, params: Fields) {
   const unit = env.input.filingUnit;
   const lines = federalLines(env.input).additionalLines;
   const columns = unit.meCareProviderExpenses;
+  if (unit.dependentCare?.persons.length) {
+    // Section 5218-A includes services outside the federal claim even when every federal bill was used.
+    const minimumAge = number(params, "minimum-age", "years");
+    const couldQualify = (p: NonNullable<typeof unit.dependentCare>["persons"][number]) => {
+      const recipient = [...unit.dependents, ...unit.adults].find(member => member.id === p.personId);
+      return p.incapableOfSelfCare && p.residenceTestMet !== false && (recipient?.age ?? p.ageAtCare + 1) >= minimumAge;
+    };
+    if (!unit.dependentCare.persons.some(couldQualify)) return 0;
+    if (!env.federalData)
+      throw new CoverageError(
+        "me-adult-dependent-care",
+        `Confirm the eligible adults and separate Maine expenses. See ${facts}.`,
+      );
+    const qualified = qualifyingPayments(env, federalParams(env)).filter(couldQualify);
+    return qualified.length
+      ? number(params, qualified.length === 1 ? "expense-cap-one" : "expense-cap-two-plus", "USD/year")
+      : 0;
+  }
   // A recipient with certified Star 5 expenses is a child; adult services can only be in the regular column.
   const count = lines.careQualifyingPersons ?? unit.paScheduleDC?.qualifyingExpenses.length;
   if (columns && (!columns.regular || (columns.star5 > 0 && count === 1))) return 0;
-  if (!unit.paScheduleDC && !unit.dependentCare?.persons.length) {
+  if (!unit.paScheduleDC) {
     const basis = lines.careExpenseBasis;
     const net = lines.careNetExpenses ?? (columns && columns.regular + columns.star5);
     if (count === 0 || net === 0) return 0;
@@ -166,37 +184,20 @@ function unusedAdultExpenses(env: CreditEnvironment, params: Fields) {
       ),
     );
   }
-  const age = number(params, "minimum-age", "years");
-  const couldBeAdult = (p: NonNullable<typeof unit.dependentCare>["persons"][number]) =>
-    p.incapableOfSelfCare &&
-    (unit.dependents.find(d => d.id === p.personId)?.age ??
-      unit.adults.find(a => a.id === p.personId)?.age ??
-      p.ageAtCare + 1) >= age;
-  if (!unit.paScheduleDC && !unit.dependentCare?.persons.some(p => couldBeAdult(p) && netCareExpense(p) > 0)) return 0;
-  const reported = unit.paScheduleDC?.qualifyingExpenses ?? unit.dependentCare?.persons.map(netCareExpense) ?? [];
-  const filedBasis = lines.careExpenseBasis;
-  // Line 6 cannot exceed line 3. If it already covers every bill, the adult worksheet has no expenses.
-  if (unit.paScheduleDC?.receivedFederalCredit !== false && filedBasis >= Math.round(decimalSum(...reported))) return 0;
-  const federal = federalParams(env);
-  const persons = qualifyingPayments(env, federal);
-  const adults = persons.filter(couldBeAdult);
-  const legacy = unit.paScheduleDC?.qualifyingExpenses;
-  const payments = legacy ?? persons.map(netCareExpense);
-  const adultPayments = legacy ?? adults.map(netCareExpense);
-  const net = Math.round(decimalSum(...payments));
-  const excluded =
-    lines.careExcludedBenefits ?? (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+  const legacy = unit.paScheduleDC;
+  const net = Math.round(decimalSum(...legacy.qualifyingExpenses));
+  if (legacy.receivedFederalCredit && lines.careExpenseBasis >= net) return 0;
+  const excluded = lines.careExcludedBenefits ?? legacy.excludedDependentCareBenefits ?? 0;
   const fedCap = number(
-    federal,
-    (count ?? payments.length) === 1 ? "expense-limit-one-person" : "expense-limit-two-or-more-persons",
+    federalParams(env),
+    count === 1 ? "expense-limit-one-person" : "expense-limit-two-or-more-persons",
     "USD/year",
   );
-  const line3 = unit.paScheduleDC?.receivedFederalCredit === false ? 0 : Math.min(net, Math.max(0, fedCap - excluded));
+  const line3 = legacy.receivedFederalCredit ? Math.min(net, Math.max(0, fedCap - excluded)) : 0;
   return Math.min(
     net - line3,
     columns?.regular ?? Infinity,
-    Math.round(decimalSum(...adultPayments)),
-    number(params, adultPayments.length === 1 ? "expense-cap-one" : "expense-cap-two-plus", "USD/year"),
+    number(params, legacy.qualifyingExpenses.length === 1 ? "expense-cap-one" : "expense-cap-two-plus", "USD/year"),
   );
 }
 

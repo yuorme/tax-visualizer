@@ -265,8 +265,11 @@ const newJerseyBase: StateBaseFormula = ({ input, program, options }) => {
   const entered = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits;
   const filed = federalLines(input).additionalLines.careExcludedBenefits;
   const taxable = unit.njTaxableCareBenefits;
+  // The first W-2 is the total on a sole-worker return. On a joint return the second W-2 can add more.
+  const first = unit.njFirstWorkerExcludedCareBenefits;
+  const unfiledMaximum = first === undefined ? 0 : unit.adults.length === 1 ? first : Infinity;
   if (
-    (taxable === undefined && Math.max(entered ?? 0, filed ?? 0) > 0) ||
+    (taxable === undefined && Math.max(entered ?? filed ?? unfiledMaximum, filed ?? 0) > 0) ||
     (taxable !== undefined && taxable > Math.min(entered ?? Infinity, filed ?? Infinity))
   )
     throw new CoverageError(

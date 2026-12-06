@@ -1,6 +1,7 @@
 import { careEarnedIncomeLimit, netCareExpense, section21Expenses } from "../../../../federal/care.ts";
 import { byStatus, type Fields, group, program } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
+import { njCareTotals } from "../../../base/regions/ne/new-jersey-care.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { federalCareLine, hasForm2441Lines } from "../../form-2441-match.ts";
 import { CoverageError, federalLines, number, rows } from "../../shared.ts";
@@ -115,10 +116,13 @@ export function northeastCareRange(env: CreditEnvironment): readonly [number, nu
   const net = lines.careNetExpenses ?? (payments ? decimalSum(...payments) : providerTotal);
   const count = lines.careQualifyingPersons ?? payments?.length;
   const entered = unit.dependentCare ?? unit.paScheduleDC;
-  const excluded = lines.careExcludedBenefits ?? entered?.excludedDependentCareBenefits ?? (claim ? 0 : undefined);
+  const filed = lines.careExcludedBenefits ?? entered?.excludedDependentCareBenefits;
+  const nj = input.data.jurisdiction === "US-NJ" && filed === undefined ? njCareTotals(unit, federalData) : undefined;
+  const leastExcluded = filed ?? nj?.minimum ?? 0;
+  const mostExcluded = filed ?? nj?.maximum ?? (claim ? 0 : Infinity);
   const ceiling = (one: boolean) =>
     number(p, one ? "expense-limit-one-person" : "expense-limit-two-or-more-persons", "USD/year");
-  const expenseLimit = Math.min(Math.round(net ?? Infinity), Math.max(0, ceiling(count === 1) - (excluded ?? 0)));
+  const expenseLimit = Math.min(Math.round(net ?? Infinity), Math.max(0, ceiling(count === 1) - leastExcluded));
   if (!expenseLimit || count === 0) return exact(0);
   const earnings = lines.careEarnedIncomeLimit ?? unit.paScheduleDC?.earnedIncomeLimit;
   let minimumEarnings = earnings ?? Math.round(Math.min(...input.workers.map(w => w.federalIncomeWages)));
@@ -132,7 +136,7 @@ export function northeastCareRange(env: CreditEnvironment): readonly [number, nu
   // Only a spouse can have deemed earnings. On a standalone joint return actual earnings are a floor.
   const leastExpenses = Math.min(
     Math.round(net ?? 0),
-    Math.max(0, ceiling(count === undefined || count === 1) - (excluded ?? Infinity)),
+    Math.max(0, ceiling(count === undefined || count === 1) - mostExcluded),
   );
   const low = allowed(Math.min(leastExpenses, minimumEarnings));
   const high = allowed(Math.min(expenseLimit, maximumEarnings));

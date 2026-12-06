@@ -65,7 +65,7 @@ test("production NY includes every reviewed IT-213 and IT-214 parameter", () => 
         datum.evidence = { sources: ["p669-nyc-care-phaseout"], vintage: "2026", basis: "published", estimated: false };
       }
       rule.params.eligibility =
-        "Full-year NYC resident with qualifying expenses for the taxpayer's own dependent under four at year end.";
+        "Full-year or part-year NYC resident with qualifying expenses for the taxpayer's own dependent under four at year end.";
       rule.params["resident-income-ratio-decimals"] = {
         status: "available",
         value: 4,

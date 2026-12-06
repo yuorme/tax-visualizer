@@ -91,8 +91,9 @@ The worksheet line sequence and ratio precision carry forward pending the final 
 [NY e-file guide][ny-guide] · [Current IT-216][ny-form] · [Maine 2026 catalog][me-index] · [Open verification][issue]
 
 New Jersey's current credit guidance still points to the 2025 resident instructions. The Division's May 2026
-GIT-6 reproduces the same line 42 bands and Worksheet J sequence. Final annual line numbering remains to be checked.
-[NJ Division of Taxation][nj-guidance] · [GIT-6, p. 18][nj-git6] · [Annual forms follow-up][issue]
+GIT-6 page 18 confirms the $150,000 line 42 ceiling and federal-credit requirement. The five rates and line 11
+calculation appear in the resident instructions. Final annual line numbering remains to be checked.
+[GIT-6, p. 18][nj-git6] · [Worksheet J](../sources/p669-nj-worksheet-j.txt) · [Annual forms follow-up][issue]
 
 The new fixtures exercise the production comparison, legacy receipt declarations and standalone federal lines.
 All pre-existing golden expectations are preserved. The focused tests rejected 37 isolated mutations of eligibility,
@@ -103,9 +104,36 @@ birthday. The tests passed in both restored scratch copies.
 
 [issue]: https://github.com/yuorme/tax-visualizer/issues/700
 [ny-guide]: https://www.tax.ny.gov/forms/publications/mef/pit/2026/pub93.htm
-[ny-form]: https://www.tax.ny.gov/pdf/current_forms/it/it216_fill_in.pdf
+[ny-form]: ../sources/p700-ny-it216.txt
 [me-index]: https://www11.maine.gov/revenue/tax-return-forms/individual-income-tax-2026
-[nj-guidance]: https://www.nj.gov/treasury/taxation/depcarecred.shtml
-[nj-git6]: https://www.nj.gov/treasury/taxation/pdf/pubs/tgi-ee/git6.pdf#page=18
+[nj-git6]: ../sources/p700-nj-git6.txt
 [goldens]: ../../../../tests/us/p669-northeast/claim-facts-golden.json
 [tests]: ../../../../tests/us/p669-northeast/claim-facts.test.ts
+
+## Round 1 household checks
+
+**Maine.** At $50,000, the five-year-old's $3,000 of Star 5 expenses produce $525. The incapable 24-year-old
+has zero work-related bills on Form 2441. A separate $1,000 hospice bill gives round(25% × $350) = **$88**,
+all refundable. Tax falls from **$2,494 to $2,406**. An omitted adult worksheet needs confirmation, while
+an empty one establishes zero. Even if all federal bills were used, a single identified qualifying adult
+can have $3,000 in other services. At 35% the upper award is **$263**, including where the former gap said $88.
+[§5218-A](../sources/p4-ne-fix-me-adult-care-law.txt) ·
+[Adult worksheet](../sources/p4-ne-r2-me-adult-care-worksheet.txt)
+
+**New Jersey.** With two $25,000 earners, both NJ entries at zero leave the second worker's W-2 undetermined.
+Adding $4,000 below every cap costs $4,000 × (0.19% + 0.23% + 0.3825% + 0.0425%) = **$33.80**.
+The four charges total **$422.50 or $456.30**. Neither completion changes income tax. With one $62,000 earner,
+NJ taxable income stays $59,500. A $1,000 employer-funded exclusion changes federal line 11 from
+$3,000 × 35% = **$1,050** to $2,000 × 35% = **$700**. The 40% state match falls from **$420 to $280**.
+Unemployment and workforce contributions are capped. Disability rises $1.90 and family leave rises $2.30.
+Yearly tax rises from **$6,252.80 to $6,747.00** ($350 + $140 + $4.20). A sole worker's stated W-2 share
+settles the total. A separately filed zero exclusion also settles the state worksheet.
+[Covered remuneration](../sources/p4-ne-nj-payroll-base.txt) · [Worksheet J](../sources/p669-nj-worksheet-j.txt)
+
+**New York.** At $25,000, the head-of-household standard deduction leaves $850 taxable and $86 of table tax.
+Form 2441 uses that entire $86. The state award is $1,575. At $100 of city tax, Worksheet 2 pays $100,
+$641 or $1,181 at income shares of 0%, 50% or 100%. Each elects the standard deductions and has the same
+federal and state care credits. The city gap reports the state award and both city endpoints. The standard
+deduction route also reports its $86. Reporting an elected federal amount on the incomplete return still
+requires proving the winning deduction in the shared comparison.
+[IT-216, lines 23–30](../sources/p700-ny-it216.txt) · [Open partial-return follow-up][issue]

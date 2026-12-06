@@ -1,5 +1,15 @@
 {
   "nyCity": { "state": 1575, "fullYear": 1181, "nonresident": 0, "partYear": 641 },
+  "nyPartYearBounds": { "federal": 86, "state": 1575, "cityLow": 100, "cityHigh": 1181 },
+  "meSeparateWorksheet": [
+    { "bills": [], "credit": 0, "yearly": 2494 },
+    { "bills": [1000], "credit": 88, "yearly": 2406 }
+  ],
+  "njJointPlan": [{ "excluded": 0, "payroll": 422.5 }, { "excluded": 4000, "payroll": 456.3 }],
+  "njExemptPlan": [
+    { "excluded": 0, "federal": 1050, "credit": 420, "disability": 117.8, "leave": 142.6, "yearly": 6252.8 },
+    { "excluded": 1000, "federal": 700, "credit": 280, "disability": 119.7, "leave": 144.9, "yearly": 6747 }
+  ],
   "nyBirthday": { "before": 1388, "after": 0 },
   "njFunding": [
     { "taxableBenefit": 0, "taxableIncome": 59500, "credit": 280 },

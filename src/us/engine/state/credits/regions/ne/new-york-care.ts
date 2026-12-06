@@ -156,8 +156,18 @@ export const newYorkCare: CreditRegistry = {
         return offset + roundProduct(credit - offset, ratio);
       };
       const amount = applied(low, false);
-      if (amount !== applied(high, true))
-        throw new CoverageError(id, `Complete the under-four allocation or part-year NYC worksheet. See ${facts}.`);
+      const maximum = applied(high, true);
+      if (amount !== maximum) {
+        const federal = federalLines(env.input).additionalLines.dependentCareCredit;
+        const standard =
+          env.input.elections.federal === "standard" && federal !== undefined
+            ? ` Federal care credit with the standard deduction is $${federal}.`
+            : "";
+        throw new CoverageError(
+          id,
+          `NY state care credit $${state}. NYC care credit $${amount} to $${maximum}.${standard} Complete the city worksheet. See ${facts}.`,
+        );
+      }
       return { amount };
     },
   },

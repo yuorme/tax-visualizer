@@ -238,6 +238,12 @@ test("Standalone NJ accepts the W-2 taxable amount with a filed exclusion and no
   assert.equal(r.value[0].adjustedGrossIncome, 52010);
   i.filingUnit.njTaxableCareBenefits = 7501;
   assert.equal(base().status, "incomplete");
+  i.federal.lines.additionalLines = {};
+  delete i.filingUnit.njTaxableCareBenefits;
+  i.filingUnit.njFirstWorkerExcludedCareBenefits = 0;
+  assert.equal(base().status, "complete");
+  i.filingUnit.njFirstWorkerExcludedCareBenefits = 1000;
+  assert.equal(base().status, "incomplete");
 });
 
 test("Partial federal lines settle the state match when the basis, tax limit or rounding decides it", () => {
@@ -438,4 +444,141 @@ test("NJ keeps a fixed rounded match when a missing month's pay moves federal ba
     care.deemedEarningsMonths[4].actualEarnedIncome = pay;
     assert.equal(result(s).credit(nj), 280);
   }
+});
+
+test("Maine needs the separate adult worksheet even when all federal dollars paid a Star 5 provider", () => {
+  const s = scenario("US-ME", [50000]);
+  s.filingUnit.dependents.push(child(24));
+  s.filingUnit.dependentCare?.persons.push({
+    personId: "child-24",
+    ageAtCare: 24,
+    incapableOfSelfCare: true,
+    netExpenses: 0,
+  });
+  s.filingUnit.meCareProviderExpenses = { regular: 0, star5: 3000 };
+  assert.ok(incomplete(s, column(s)).some(g => g.path === adult && g.reason.includes("/issues/700")));
+  for (const g of golden.meSeparateWorksheet) {
+    s.filingUnit.meAdultCareExpenses = g.bills;
+    const r = result(s);
+    assert.equal(r.credit(me), 525);
+    assert.equal(r.credit(adult), g.credit);
+    near(r.bar.tax.netYearlyTax, g.yearly, "yearly tax");
+  }
+});
+
+test("NJ zero taxable and first-worker amounts leave the second W-2 open only below that worker's cap", () => {
+  const s = scenario("US-NJ", [25000, 25000], 5, 0);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  s.filingUnit.njTaxableCareBenefits = 0;
+  s.filingUnit.njFirstWorkerExcludedCareBenefits = 0;
+  delete care.excludedDependentCareBenefits;
+  const bar = calculateHousehold(s, column(s)).results[0];
+  const charges = bar.tax.lines.filter(l => l.id.startsWith("nj-"));
+  assert.equal(charges.length, 4);
+  assert.ok(charges.every(l => l.status === "missing" && l.reason.includes("/issues/700")));
+  for (const g of golden.njJointPlan) {
+    care.excludedDependentCareBenefits = g.excluded;
+    const r = result(s);
+    near(
+      charges.reduce((sum, l) => sum + (r.tax(l.id) ?? NaN), 0),
+      g.payroll,
+      "NJ payroll",
+    );
+  }
+  delete care.excludedDependentCareBenefits;
+  s.filingUnit.adults[1].grossAnnualWages = 200000;
+  s.filingUnit.njFirstWorkerExcludedCareBenefits = 1000;
+  near(result(s).tax("nj-temporary-disability"), (26000 + 171100) * 0.0019, "fixed first W-2");
+});
+
+test("NJ zero taxable benefits leave Form 2441, Worksheet J and uncapped payroll unresolved", () => {
+  const s = scenario("US-NJ", [62000]);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  s.filingUnit.njTaxableCareBenefits = 0;
+  delete care.excludedDependentCareBenefits;
+  const bar = calculateHousehold(s, column(s)).results[0];
+  assert.ok(
+    incomplete(s, column(s)).some(g => g.path === "excludedDependentCareBenefits" && g.reason.includes("/issues/700")),
+  );
+  assert.equal(bar.tax.lines.find(l => l.id === "nj-family-leave")?.status, "missing");
+  near(bar.tax.lines.find(l => l.id === "nj-unemployment")?.amount, 171.36, "capped unemployment");
+  for (const g of golden.njExemptPlan) {
+    care.excludedDependentCareBenefits = g.excluded;
+    const r = result(s);
+    assert.equal(r.income.federal.additionalLines.dependentCareCredit, g.federal);
+    assert.equal(r.income.stateReturn.bases[0].taxableIncome, 59500);
+    assert.equal(r.credit(nj), g.credit);
+    near(r.tax("nj-temporary-disability"), g.disability, "disability");
+    near(r.tax("nj-family-leave"), g.leave, "family leave");
+    near(r.bar.tax.netYearlyTax, g.yearly, "yearly tax");
+  }
+  delete care.excludedDependentCareBenefits;
+  s.filingUnit.njFirstWorkerExcludedCareBenefits = 1000;
+  near(result(s).bar.tax.netYearlyTax, 6747, "sole W-2 establishes total");
+  delete s.filingUnit.njFirstWorkerExcludedCareBenefits;
+  s.filingUnit.adults[0].grossAnnualWages = 200000;
+  assert.ok(incomplete(s, column(s)).some(g => g.path === "excludedDependentCareBenefits"));
+  delete s.filingUnit.njTaxableCareBenefits;
+  assert.equal(result(s).income.federal.additionalLines.dependentCareCredit, 600);
+});
+
+test("Part-year IT-216 reports the known state award and bounds the city's missing income share", () => {
+  const s = scenario("US-NY", [25000], 3);
+  const g = golden.nyPartYearBounds;
+  s.filingUnit.nycCareResidence = { status: "part-year", cityTax: 100 };
+  const gaps = incomplete(s, column(s)).filter(gap => gap.path === city);
+  assert.ok(gaps.some(gap => gap.reason.includes(`Federal care credit with the standard deduction is $${g.federal}.`)));
+  const [gap] = gaps;
+  assert.ok(gap?.reason.includes(`NY state care credit $${g.state}. NYC care credit $${g.cityLow} to $${g.cityHigh}.`));
+  for (const [share, award] of [
+    [0, g.cityLow],
+    [0.5, golden.nyCity.partYear],
+    [1, g.cityHigh],
+  ]) {
+    s.filingUnit.nycCareResidence.residentIncomeShare = share;
+    const r = result(s);
+    assert.equal(r.income.federal.additionalLines.dependentCareCredit, g.federal);
+    assert.equal(r.credit(ny), g.state);
+    assert.equal(r.credit(city), award);
+  }
+  const rules = column(s).jurisdictions[0].incomeTax.credits;
+  assert.ok(rules.status === "available");
+  assert.match(String(rules.programs.find(p => p.id === city)?.params.eligibility), /part-year NYC resident/);
+});
+
+test("Standalone NJ uses filed zero, sole W-2, and saved nonreceipt when the exclusion is absent", () => {
+  const i = stage("NJ", { careQualifyingPersons: 1, careNetExpenses: 3000, careEarnedIncomeLimit: 50000 });
+  i.filingUnit.paScheduleDC = { qualifyingExpenses: [3000], receivedFederalCredit: true };
+  i.filingUnit.njTaxableCareBenefits = 0;
+  assert.equal(calculate(i).status, "incomplete");
+  const award = () => {
+    const c = calculate(i);
+    assert.equal(c.status, "complete");
+    return c.value.returnLines[`credit:${nj}:applied`];
+  };
+  i.filingUnit.paScheduleDC.receivedFederalCredit = false;
+  assert.equal(award(), 0);
+  i.filingUnit.paScheduleDC.receivedFederalCredit = true;
+  i.filingUnit.njFirstWorkerExcludedCareBenefits = 1000;
+  assert.equal(award(), 280);
+  delete i.filingUnit.njFirstWorkerExcludedCareBenefits;
+  i.federal.lines.additionalLines = { ...i.federal.lines.additionalLines, careExcludedBenefits: 0 };
+  assert.equal(award(), 420);
+});
+
+test("NJ reconciles inconsistent sole-worker exclusions and unknown taxability", () => {
+  const s = scenario("US-NJ", [62000]);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  delete care.excludedDependentCareBenefits;
+  s.filingUnit.njFirstWorkerExcludedCareBenefits = 1000;
+  assert.ok(incomplete(s, column(s)).some(g => g.path === "nj-gross-income-wage-base"));
+  s.filingUnit.njTaxableCareBenefits = 1001;
+  assert.ok(incomplete(s, column(s)).some(g => g.path === "excludedDependentCareBenefits"));
+  s.filingUnit.njTaxableCareBenefits = 1000;
+  assert.equal(result(s).income.stateReturn.bases[0].taxableIncome, 60500);
+  s.filingUnit.njFirstWorkerExcludedCareBenefits = 7501;
+  assert.ok(incomplete(s, column(s)).some(g => g.path === "excludedDependentCareBenefits"));
 });

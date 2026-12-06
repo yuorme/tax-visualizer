@@ -1,7 +1,10 @@
 import type { FilingUnit } from "../../contracts/household.ts";
 import type { EmployeePayrollCalculator, TaxLine, TaxLineIdentity, WorkerWageBases } from "../../contracts/stages.ts";
 import type { Evidence, Unit } from "../../contracts/values.ts";
-import type { JurisdictionData, Parameter } from "../../data/schema.ts";
+import type { FederalData, JurisdictionData, Parameter } from "../../data/schema.ts";
+
+import { CoverageError } from "../federal/parameters.ts";
+import { njCareTotals } from "../state/base/regions/ne/new-jersey-care.ts";
 
 type Program = Extract<JurisdictionData["employeePayroll"], { status: "available" }>["programs"][number];
 
@@ -130,6 +133,7 @@ function contribution(
   workers: readonly WorkerWageBases[],
   evidence: Evidence[],
   unit: FilingUnit,
+  federal: FederalData,
 ): number {
   switch (program.program) {
     case "verified-zero": {
@@ -216,19 +220,18 @@ function contribution(
       const rate = datum(program, "rate", "percent", evidence) / 100;
       const cap = datum(program, "annual-wage-cap", "USD/year", evidence);
       const total = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits;
-      if (
-        total === undefined &&
-        (unit.njTaxableCareBenefits || unit.njFirstWorkerExcludedCareBenefits) &&
-        workers.some(w => w.grossAnnualWages < cap)
-      )
+      const bounds = njCareTotals(unit, federal);
+      if (!bounds && !total && unit.njFirstWorkerExcludedCareBenefits === undefined)
+        return wageContribution(workers, rate, cap, evidence);
+      const excluded = total ?? bounds?.minimum ?? 0;
+      if (excluded || bounds?.maximum) datum(program, "wage-base-evidence", "multiplier", evidence);
+      const charge = (benefit: number) => njCareContribution(unit, workers, benefit, cap, rate);
+      const amount = charge(excluded);
+      if (bounds && bounds.maximum !== excluded && amount !== charge(bounds.maximum))
         throw new PayrollGap(
           "Enter total federally excluded benefits for NJ covered payroll wages. See https://github.com/yuorme/tax-visualizer/issues/700.",
         );
-      const excluded = total ?? 0;
-      if (excluded) datum(program, "wage-base-evidence", "multiplier", evidence);
-      return excluded || (total !== undefined && unit.njFirstWorkerExcludedCareBenefits)
-        ? njCareContribution(unit, workers, excluded, cap, rate)
-        : wageContribution(workers, rate, cap, evidence);
+      return amount;
     }
     case "ct-paid-leave":
     case "me-pfml":
@@ -294,6 +297,7 @@ export const calculateEmployeePayroll: EmployeePayrollCalculator = ({
   filingUnit,
   workers,
   jurisdiction,
+  federal,
   mnPaidLeaveWithheld,
 }) => {
   const identity = (id: string): TaxLineIdentity => ({
@@ -353,10 +357,10 @@ export const calculateEmployeePayroll: EmployeePayrollCalculator = ({
         mnPaidLeaveWithheld !== undefined
       )
         return { ...line, status: "calculated", amount: mnPaidLeaveWithheld, evidence };
-      const amount = contribution(program, workers, evidence, filingUnit);
+      const amount = contribution(program, workers, evidence, filingUnit, federal);
       return { ...line, status: evidence.some(e => e.estimated) ? "estimated" : "calculated", amount, evidence };
     } catch (error) {
-      if (!(error instanceof PayrollGap)) throw error;
+      if (!(error instanceof PayrollGap || error instanceof CoverageError)) throw error;
       return { ...line, status: "missing", reason: error.message };
     }
   });
