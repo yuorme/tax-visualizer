@@ -195,6 +195,25 @@ test("PA Schedule DC caps the statutory credit by PA taxable income and the numb
   }
 });
 
+test("the PA income-tax line carries the Schedule DC estimate when the credit is applied", () => {
+  for (const [expenses, expectedCredit] of [
+    [3000, 600],
+    [0, 0],
+  ]) {
+    const scenario = careHousehold(45000, [expenses]);
+    scenario.filingUnit.adults[0].traditional401kAnnual = 5000;
+    const { bar, credit } = stateResult(scenario, data);
+    assert.equal(credit(dc), expectedCredit);
+    const line = bar.tax.lines.find(line => line.id === "state-income");
+    assert.ok(line && line.status !== "missing");
+    assert.equal(line.status, expectedCredit ? "estimated" : "calculated");
+    assert.equal(
+      line.evidence.some(e => e.estimated && e.sources.includes("p628-pa-schedule-dc")),
+      expectedCredit > 0,
+    );
+  }
+});
+
 test("Schedule SP reads the qualifying relationship from data and asks only when an older save is ambiguous", () => {
   const scenario = household(home, {
     status: "head-of-household",
