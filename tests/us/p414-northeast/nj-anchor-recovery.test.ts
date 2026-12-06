@@ -118,6 +118,24 @@ test("Schedule 1 recovery is unearned for EITC and Schedule 8812", () => {
   assert.equal(federal.additionalLines.actcEarnedIncomeRoute, 2325);
 });
 
+test("NJ owner ANCHOR recovery lowers federal EITC in the AGI phaseout", () => {
+  const result = stateResult(
+    household("US-NJ", {
+      wages: [40000],
+      tenure: "owner",
+      dependents: [child(18)],
+      entries: { annualMortgageInterest: 17000 },
+      overrides: { annualPropertyBill: 6000, propertyReliefAlreadyIncluded: false },
+    }),
+  );
+  const { federal, elections } = result.income;
+  assert.equal(elections.federal, "itemized-income-tax");
+  assert.equal(federal.additionalLines.schedule1Line8z, 1500);
+  assert.equal(federal.additionalLines.earnedIncome, 40000);
+  assert.equal(federal.adjustedGrossIncome, 41500);
+  assert.equal(federal.earnedIncomeCredit, 1609);
+});
+
 test("NJ tenant ANCHOR has no property-tax recovery even when the renter itemizes", () => {
   const result = stateResult(
     household("US-NJ", {
@@ -127,5 +145,6 @@ test("NJ tenant ANCHOR has no property-tax recovery even when the renter itemize
   );
   assert.equal(result.income.elections.federal, "itemized-income-tax");
   assert.equal(result.credit("nj-anchor-prior-year-proxy"), 450);
+  assert.equal(result.income.stateTaxes[0].returnLines.priorYearPropertyTaxRefund, undefined);
   assert.equal(result.income.federal.adjustedGrossIncome, 100000);
 });

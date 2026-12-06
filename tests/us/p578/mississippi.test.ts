@@ -55,6 +55,71 @@ test("Mississippi still needs marital status if another child could have a relea
   }
 });
 
+test("Mississippi rules out a released claim for a self-supporting full-time student", () => {
+  const scenario = household("US-MS", {
+    status: "head-of-household",
+    wages: [50000],
+    dependents: [
+      child(70, { relationship: "other", monthsInHome: 0 }),
+      child(20, {
+        fullTimeStudent: true,
+        monthsInHome: 7,
+        eitcQualifyingChild: true,
+        otherDependentCreditEligible: false,
+        providedOverHalfOwnSupport: true,
+      }),
+    ],
+  });
+  const [base] = completeHousehold(scenario).income.stateReturn.bases;
+  assert.equal(base.filingStatus, "single");
+  assert.equal(base.taxableIncome, 40200);
+});
+
+test("Mississippi can need marital status for a potentially released child with an ITIN", () => {
+  const scenario = household("US-MS", {
+    status: "head-of-household",
+    wages: [50000],
+    dependents: [
+      child(70, { relationship: "other", monthsInHome: 0 }),
+      child(17, {
+        eligibleSsn: false,
+        monthsInHome: 7,
+        otherDependentCreditEligible: false,
+        providedOverHalfOwnSupport: false,
+      }),
+    ],
+  });
+  assert.deepEqual(
+    incomplete(scenario, year).map(gap => gap.path),
+    ["filingUnit.mississippiMaritalStatus"],
+  );
+});
+
+test("Mississippi joint filers can claim a resident dependent and a separately housed parent", () => {
+  const scenario = household("US-MS", {
+    status: "married-filing-jointly",
+    wages: [50000, 0],
+    dependents: [child(35, { relationship: "sibling" }), child(70, { relationship: "other", monthsInHome: 0 })],
+  });
+  const [base] = completeHousehold(scenario).income.stateReturn.bases;
+  assert.equal(base.filingStatus, "married-filing-jointly");
+  assert.equal(base.taxableIncome, 30400);
+});
+
+test("Mississippi shared-home upkeep follows federal head status when the older other person is unclaimed", () => {
+  const scenario = household("US-MS", {
+    status: "head-of-household",
+    wages: [50000],
+    dependents: [
+      child(35, { relationship: "sibling" }),
+      child(70, { relationship: "other", monthsInHome: 0, otherDependentCreditEligible: false }),
+    ],
+  });
+  const [base] = completeHousehold(scenario).income.stateReturn.bases;
+  assert.equal(base.filingStatus, "head-of-household");
+  assert.equal(base.taxableIncome, 37100);
+});
+
 function siblingHousehold(parentMonths: number, siblingMonths: number) {
   return household("US-MS", {
     status: "head-of-household",

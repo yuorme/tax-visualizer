@@ -49,6 +49,27 @@ For a $25,000 head of household with two claimed adult dependents, the city bill
 = $274. Earnings are below $15,960 + 2 × $5,680, so the local poverty credit of $800 clears the bill.
 [2026 rates][rates] · [Tables][tables] · [Federal parameters][inflation] · [Form 502][md-502]
 
+**Poverty threshold at equality (#645).** §10-709(a)(3)(i)–(ii) includes equality for both modified federal
+AGI and earned income. The carried 2025 Worksheet 18B line 4 stops at equality. The 2026 model follows the
+statute at that boundary. The Comptroller's 2026 forms page listed payment vouchers when checked on December 5.
+The updated Worksheet 18B was unavailable there.
+[§10-709][poverty-law] · [Worksheet 18B][md-502] · [2026 forms][forms-2026]
+
+An Allegany head with two adult dependents has three exemptions and a poverty threshold of
+$15,960 + 2 × $5,680 = $27,320. With $27,320 wages, both income measures equal the threshold. No dependent
+qualifies for EITC, and earnings exceed the childless limit. Taxable income is $27,320 − $6,850 − 3 × $3,200
+= $10,870. The $10,850–$10,900 state row gives $464, and round($10,870 × 3.2%) gives $348 for Allegany.
+The state credit is capped at $464 because 5% × $27,320 = $1,366. Worksheet 19C applies the local credit
+after the state credit. Its rate times earnings rounds to $874 and clears the $348 county bill. State and
+county liability each fall to zero at equality, reducing estimated state and local tax paid by **$812**.
+At $27,319 both credits still clear the bills. At $27,321 both credits are zero and the $464 and $348 bills stand.
+[HHS guidelines][poverty-guidelines] · [State table][tables] · [County rates][rates] · [§10-709(c)–(d)][poverty-law]
+
+The isolated P6c credit-stage equality case has one exemption, $15,960 for both income measures, zero federal
+EITC, and $1,000 of supplied schedule tax. The one-person HHS guideline is $15,960. The credit is the lesser
+of $15,960 × 5% = $798 and $1,000, leaving $202. The existing golden therefore moves from $0 to $798
+for the credit and from $1,000 to $202 for net tax. [HHS guidelines][poverty-guidelines] · [§10-709][poverty-law]
+
 Worksheet 19C requires the state poverty credit on Form 502 line 23. An Allegany head on $42,100 with
 one qualifying child and four adult dependents has $42,100 − $6,850 − 6 × $3,200 = $16,050 taxable.
 The state table gives $711. The $1,513 federal EITC gives a $757 state nonrefundable credit capped at $711,
@@ -68,6 +89,13 @@ The state refund stays $3,492 and the Form 502 local liability and SALT payment 
 payment reduces the household's election score and yearly tax by $1,116. At $42,100 the household above
 has a nonrefundable EITC and zero refundable EITC, giving a zero county match.
 [Approved budget][county-budget] · [Council staff report p. 8][county-match]
+
+For a Montgomery head with a five-year-old and $25,000 wages, Form 502 taxable income is
+$25,000 − $6,850 − 2 × $3,200 = $11,750. The state table gives **$507** before credits. The one-child
+federal EITC row at $25,025 gives $4,246. Worksheet 21A leaves round($4,246 × 45%) − $507 = **$1,404**
+of refundable EITC. The county matches round($1,404 × 56%) = **$786** at the estimated rate, even though
+the nonrefundable credit has already cleared the pre-credit tax.
+[Form 502][md-502] · [State table][tables] · [Federal EITC table][eitc-table] · [Council staff report][county-match]
 
 ## Virginia
 
@@ -122,6 +150,9 @@ The refund is $444 + $442 − $43 − $42 = $801. Assigning both dependents to e
 to $87 and refunds $799. [§58.1-324(C)(5)][va-separate] · [Form 760 and Schedule ADJ][va-760]
 
 [poverty-law]: ../sources/p612-md-poverty-credit.txt
+[poverty-guidelines]: ../sources/p4-sa-poverty.txt
+[forms-2026]: https://services.marylandcomptroller.gov/taxes/en/2026-individual-income-tax-forms?id=kb_article_view&sysparm_article=KB0010218
+[eitc-table]: https://www.irs.gov/publications/p1040
 [county-budget]: ../sources/p612-montgomery-budget.txt
 [county-match]: ../sources/p612-montgomery-supplement.txt
 [va-separate]: ../sources/p612-va-separate.txt

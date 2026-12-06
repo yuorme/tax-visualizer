@@ -112,6 +112,27 @@ test("Maryland local poverty credit clears a positive bill above the filing thre
   assert.equal(result.tax("city-income"), 0);
 });
 
+for (const row of golden.alleganyPovertyBoundary) {
+  test(`Maryland state and local poverty credits at ${row.wages} of income`, () => {
+    const result = complete(
+      household("US-MD", {
+        wages: [row.wages],
+        status: "head-of-household",
+        dependents: [child(20), child(21)],
+        overrides: { marylandLocality: "allegany" },
+      }),
+      data,
+    );
+    assert.equal(result.income.stateReturn.bases[0].taxableIncome, row.taxable);
+    assert.equal(result.income.stateTaxes[0].taxBeforeCredits, row.stateSchedule);
+    assert.equal(result.income.federal.earnedIncomeCredit, 0);
+    assert.equal(result.credit("md-poverty-credit"), row.povertyCredit);
+    assert.equal(result.tax("state-income"), row.stateTax);
+    assert.equal(result.tax("county-income"), row.county);
+    assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, row.stateTax + row.county);
+  });
+}
+
 for (const row of golden.virginiaAge) {
   test(`Virginia January 1 worksheet at ${row.wages.join("/")}`, () => {
     const input = household("US-VA", {
@@ -217,6 +238,21 @@ test("Montgomery pays its match on the refundable state EITC once, including ref
   assert.ok(taxable.credit("md-eitc-reconciliation:nonrefundable") > 0);
   assert.equal(taxable.credit("md-eitc-reconciliation:refundable"), 0);
   assert.equal(taxable.tax(id), 0);
+});
+
+test("Montgomery matches the refundable state EITC after pre-credit state tax", () => {
+  const result = complete(
+    household("US-MD", {
+      wages: [25000],
+      status: "head-of-household",
+      dependents: [child(5)],
+      overrides: { marylandLocality: "montgomery" },
+    }),
+    data,
+  );
+  assert.equal(result.income.stateTaxes[0].taxBeforeCredits, 507);
+  assert.equal(result.credit("md-eitc-reconciliation:refundable"), 1404);
+  assert.equal(result.tax("montgomery-working-families-income-supplement"), -786);
 });
 
 for (const row of golden.marylandJointAndHead) {
