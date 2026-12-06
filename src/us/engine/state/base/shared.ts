@@ -58,7 +58,8 @@ export function medicalExpenses(input: StateBaseInput): number {
       (sum, w) =>
         sum + (w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, `${w.workerId}.premium`) : 0),
       0,
-    )
+    ) -
+    (federalLines(input).additionalLines.excludedMedicalPremiums ?? 0)
   );
 }
 

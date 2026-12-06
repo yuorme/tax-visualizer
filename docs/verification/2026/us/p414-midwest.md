@@ -982,6 +982,9 @@ retained ratio from Wisconsin's prior worksheet until the supplemental Schedule 
 
 ## Batch 5 · Ohio
 
+This section records the historical batch-5 import and its engine findings at the time.
+For current Ohio behavior and verified corrections, see the [#633 Ohio follow-up](p633-oh.md).
+
 The 2026 import pins 25 collector files at `efff0289f6e0ef995427ae7349f2783f4ba0cbca`. Twelve Ohio extracts,
 three Ohio packets and nine shared extracts match the collector bytes. The Ohio column records both original
 and reviewed hashes. Its packets reproduce the ACS housing, FHWA driving and IRS spending inputs.
@@ -1101,27 +1104,27 @@ zero-band tax, base tax, top rate, rounding rule, three exemption amounts, exemp
 earnings floor, cap, MAGI cutoff, four joint rates, EITC share, weighted sales and both gasoline rates.
 [Ohio batch tests][oh-tests]
 
-- **Local taxes.** #420 owns the municipal and district data. The household's generic overrides apply
+- **Local taxes at import.** #420 owns the municipal and district data. The household's generic overrides apply
   percentages of gross wages. Applying the actual district tax bases would require resident income and
   exemption facts. The two 1% owner examples differ by $19, and the $50 SDIT senior credit requires age
   and district eligibility. Using the two illustrative earned and municipal percentages directly produces
   $1,000.03 and $1,500.045 and would move the upper example $0.075 below the federal table edge.
   [Local data issue #420][oh-local-issue] · [Engine follow-up #633][oh-engine-issue] ·
   [SDIT statute][oh-sdit] · [Draft SD 100][oh-return]
-- **State exemptions and health premiums.** The engine counts each filer and has no fact for a filer claimable
-  by someone else. A claimable filer loses their personal exemption and the associated $20 credit
+- **State exemptions and health premiums.** The batch-5 engine counted each filer and had no fact for a filer claimable
+  by someone else. A filer whose exemption another Ohio taxpayer can take loses the exemption and $20 credit
   where the exemption credit would otherwise apply. At $41,000 wages the ordinary exemption gives
   $684 of tax, and withdrawing it gives $743.
   The medical worksheet deducts qualifying lines 1 and 2 premiums outside the 7.5% floor. At the same wages,
-  $1,000 of qualifying line 1 premiums gives $40,000 Ohio AGI and $650 tax. The engine instead puts all after-tax
-  premiums under the floor and gives $684. Handling both cases needs an exemption eligibility fact and a way to
+  $1,000 of qualifying line 1 premiums gives $40,000 Ohio AGI and $650 tax. The batch-5 engine put all after-tax
+  premiums under the floor and gave $684. Handling both cases needs an exemption eligibility fact and a way to
   distinguish the worksheet's premium categories. [Exemption law][oh-exemption-law] ·
   [Exemption credit law][oh-exemption-credit] · [Draft worksheet][oh-return] · [Engine follow-up #633][oh-engine-issue]
 - **State senior and retirement.** A 65-year-old with $99,999 MAGI less exemptions and $8,001 of qualifying
   retirement income has $50 and $200 of entitlements before other limits. The contract caps adult ages at 64
-  and the registry skips both deferred entries. The retirement credits need qualifying distribution and
+  and the batch-5 registry skipped both deferred entries. The retirement credits need qualifying distribution and
   prior-election facts. Ohio's joint credit can also count qualifying retirement income toward the $500
-  threshold, which the engine checks using wages.
+  threshold, which the batch-5 engine checked using wages.
   [Retirement statute][oh-retirement] · [Joint credit statute][oh-joint] · [Deferred credit handling][oh-deferred] ·
   [Engine follow-up #633][oh-engine-issue]
 - **Other deferred credits.** The training, home education, scholarship and nonchartered tuition credits

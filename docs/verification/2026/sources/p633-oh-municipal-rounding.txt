@@ -1,0 +1,34 @@
+Title: Section 718.25 | Rounding of amounts.
+URL: https://codes.ohio.gov/ohio-revised-code/section-718.25
+Fetched: 2026-12-05
+SHA-256 of the original: 72104885ccfd5da7edaa85d7108373dd6ea74036d3cdfc3fb87db01092849646
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+The Legislative Service Commission staff updates the Revised Code on an ongoing basis, as it completes its act review of enacted legislation. Updates may be slower during some times of the year, depending on the volume of enacted legislation.
+
+# Section 718.25 | Rounding of amounts.
+
+Ohio Revised Code
+/
+Title 7 Municipal Corporations
+/
+Chapter 718 Municipal Income Taxes
+[image: Previous]
+[image: Next]
+
+Effective:
+March 23, 2015
+Latest Legislation:
+House Bill 5 - 130th General Assembly
+PDF:
+Download Authenticated PDF
+
+A person may round to the nearest whole dollar all amounts the person is required to enter on any return, report, voucher, or other document required under this chapter. Any fractional part of a dollar that equals or exceeds fifty cents shall be rounded to the next whole dollar, and any fractional part of a dollar that is less than fifty cents shall be dropped. If a person chooses to round amounts entered on a document, the person shall round all amounts entered on the document.
+
+## Available Versions of this Section
+
+- March 23, 2015 – House Bill 5 - 130th General Assembly [ View March 23, 2015 Version ]
+
+[image: Previous]
+[image: Next]

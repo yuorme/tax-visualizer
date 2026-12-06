@@ -42,7 +42,14 @@ function program(set: ProgramSet, id: string) {
 
 function result(options: Parameters<typeof household>[1], data = ohio) {
   return complete(
-    household(home, { ...options, overrides: { ...localOverrides, ...options.overrides } }),
+    household(home, {
+      ...options,
+      overrides: {
+        countyEffectivePercentOfGross: options.overrides?.ohSchoolDistrict ? undefined : 0,
+        cityEffectivePercentOfGross: options.overrides?.ohMunicipalRatePercent === undefined ? 0 : undefined,
+        ...options.overrides,
+      },
+    }),
     onlyOhio(data),
   );
 }
@@ -90,6 +97,7 @@ test("Ohio collector packets reproduce housing, driving and IRS spending", () =>
 for (const [id, expected] of Object.entries(golden.OH)) {
   test(`Ohio production P8b household ${id} with zero local taxes entered`, () => {
     const scenario = moved(id, home);
+    scenario.filingUnit.ohPriorLumpSumRetirementCredit = false;
     assert.equal(scenario.homeOverrides, undefined);
     const { bar, income } = complete(
       { ...scenario, homeOverrides: { home, year: 2026, ...localOverrides } },
@@ -163,8 +171,17 @@ function exemptionProbes(data = ohio) {
     }
   }
   // $41,000 federal AGI minus $1,000 deductible medical ($4,075 paid less $3,075 floor) reaches the first tier.
-  const [medicalBase] = result({ wages: [41000], entries: { annualUnreimbursedMedical: 4075 } }, data).income
-    .stateReturn.bases;
+  const ordinaryMedical = household(home, {
+    wages: [41000],
+    entries: { annualUnreimbursedMedical: 4075 },
+    overrides: localOverrides,
+  });
+  ordinaryMedical.filingUnit.ohMedicalPremiums = {
+    withoutMedicareOrEmployerPlan: 0,
+    longTermCare: 0,
+    includedInOtherMedical: 0,
+  };
+  const [medicalBase] = complete(ordinaryMedical, onlyOhio(data)).income.stateReturn.bases;
   assert.deepEqual(
     [medicalBase.adjustedGrossIncome, medicalBase.exemptions],
     [40000, 2400],
@@ -208,6 +225,7 @@ function firstJointTier(data = ohio) {
       expected: {},
       net: 0,
     });
+    fixture.filingUnit.ohPriorLumpSumRetirementCredit = false;
     const calculated = calculate({ ...fixture, data });
     assert.equal(calculated.status, "complete", JSON.stringify(calculated));
     assert.equal(calculated.value.returnLines["credit:oh-joint-credit:applied"], expected, "joint first tier");
@@ -275,12 +293,12 @@ test("Ohio EITC is 30% of the federal credit and applies after exemption and joi
   assert.equal(pilotAmount(p.params.rate), ref.eitcShare);
 });
 
-test("Ohio deferred senior and retirement credit parameters match section 5747.055 and its boundaries", () => {
-  const senior = program(ohio.incomeTax.credits, "oh-senior-deferred");
-  const retirement = program(ohio.incomeTax.credits, "oh-retirement-deferred");
+test("Ohio senior and retirement credit parameters match section 5747.055 and its boundaries", () => {
+  const senior = program(ohio.incomeTax.credits, "oh-senior");
+  const retirement = program(ohio.incomeTax.credits, "oh-retirement");
   for (const p of [senior, retirement]) {
     assert.ok(p.evidence.sources.includes(ref.retirementSource));
-    assert.equal(p.params["not-yet-modelled"], true);
+    assert.equal(p.params["not-yet-modelled"], undefined);
     assert.equal(p.params.refundable, false);
     assert.equal(
       pilotAmount(p.params["income-less-exemptions-through-exclusive"]),
@@ -295,18 +313,34 @@ test("Ohio deferred senior and retirement credit parameters match section 5747.0
   const through = limits.map(pilotAmount);
   assert.deepEqual(through, ref.retirementIncomeThrough);
   assert.deepEqual(amounts.map(pilotAmount), ref.retirementCredits);
-  const creditAt = (income: number): number => {
-    const bracket = through.findIndex(max => income <= max);
-    return pilotAmount(amounts[bracket < 0 ? through.length : bracket]);
+  const calculate = createStateCreditCalculator({ federalData: year.federal });
+  const fixture = creditInput({
+    id: "oh-annual-credits",
+    jurisdiction: home,
+    income: 101899,
+    exemptions: 1900,
+    taxableIncome: 99999,
+    tax: 2300,
+    expected: {},
+    net: 0,
+  });
+  fixture.data = ohio;
+  fixture.filingUnit.ohPriorLumpSumRetirementCredit = false;
+  fixture.filingUnit.ohPriorLumpSumDistributionCredit = false;
+  const award = (id: string) => {
+    const result = calculate(fixture);
+    assert.equal(result.status, "complete", JSON.stringify(result));
+    return result.value.returnLines[`credit:${id}:applied`];
+  };
+  const creditAt = (income: number) => {
+    Object.assign(fixture.filingUnit.adults[0], { annualQualifyingPension: income, ohRetirementIncome: income });
+    return award("oh-retirement");
   };
   for (const [i, limit] of through.entries()) {
     assert.equal(creditAt(limit - 1), ref.retirementCredits[i]);
     assert.equal(creditAt(limit), ref.retirementCredits[i]);
     assert.equal(creditAt(limit + 1), ref.retirementCredits[i + 1]);
   }
-  const seniorAge = pilotAmount(senior.params["minimum-age"]);
-  const incomeBelow = pilotAmount(senior.params["income-less-exemptions-through-exclusive"]);
-  const seniorCredit = pilotAmount(senior.params.amount);
   for (const [age, magiLessExemptions, expected] of [
     [64, 99999, 0],
     [65, 99999, 50],
@@ -314,8 +348,9 @@ test("Ohio deferred senior and retirement credit parameters match section 5747.0
     [65, 100000, 0],
     [65, 100001, 0],
   ]) {
-    const award = age >= seniorAge && magiLessExemptions < incomeBelow ? seniorCredit : 0;
-    assert.equal(award, expected);
+    fixture.filingUnit.adults[0].age = age;
+    fixture.base.adjustedGrossIncome = magiLessExemptions + fixture.base.exemptions;
+    assert.equal(award("oh-senior"), expected);
   }
 });
 
@@ -370,14 +405,14 @@ test("Ohio preserves the #420 local default gap and verifies both published SD 1
 });
 
 function saltProbes(data = ohio) {
-  // Price illustrative 1% district and 1.5% municipal returns before entering their equivalent gross rates.
+  // Enter the statutory rates directly. The federal row depends on both filed local returns.
   const wages = 100003;
   const municipalTax = Math.round(wages * 0.015);
   assert.equal(municipalTax, 1500);
-  for (const [base, districtTax, mortgageAtEdge] of [
-    [98103, 981, 18209],
-    [100003, 1000, 18190],
-  ]) {
+  for (const [method, base, districtTax, mortgageAtEdge] of [
+    ["traditional", 98103, 981, 18209],
+    ["earned", 100003, 1000, 18190],
+  ] as const) {
     assert.equal(Math.round(base * 0.01), districtTax);
     for (const [additionalInterest, federalTax] of [
       [0, 11218],
@@ -390,8 +425,9 @@ function saltProbes(data = ohio) {
           entries: { homeValue: 400000, annualMortgageInterest: mortgageAtEdge + additionalInterest },
           overrides: {
             annualPropertyBill: 2000,
-            countyEffectivePercentOfGross: (districtTax * 100) / wages,
-            cityEffectivePercentOfGross: (municipalTax * 100) / wages,
+            ohSchoolDistrict: { base: method, ratePercent: 1 },
+            ohMunicipalRatePercent: 1.5,
+            ohMunicipalBase: { kind: "qualifying-wages" },
           },
         },
         data,

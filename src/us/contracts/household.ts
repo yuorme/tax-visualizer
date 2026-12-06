@@ -12,6 +12,14 @@ const workerSchema = z.strictObject({
   eligibleSsn: z.boolean(),
   // Federally taxable periodic qualified-plan pension, with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  claimableAsDependent: z.boolean().optional(),
+  // R.C. 5747.025(B), including the other taxpayer's Ohio MAGI limit.
+  ohExemptionAllowableToAnother: z.boolean().optional(),
+  // Attests the entire pension is ordinary private income taxable in Ohio. Enter the portion received
+  // on account of retirement for credit line 2, including zero.
+  ohRetirementIncome: nonnegativeSchema.optional(),
+  // Box 5 wages earned after turning 18, when the birthday fell within this municipal return year.
+  ohAdultMunicipalWages: nonnegativeSchema.optional(),
   grossAnnualWages: nonnegativeSchema,
   // Omitted means default. Explicit zero is an entry, even when the default is zero too.
   annualHealthPremium: nonnegativeSchema.optional(),
@@ -27,11 +35,35 @@ const workerSchema = z.strictObject({
 export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean }) =>
   adult.age + (adult.januaryFirstBirthday ? 1 : 0);
 
+// A positive Ohio attestation establishes federal dependency. A negative one can reflect Ohio's MAGI limit.
+export const federallyClaimable = (adult: z.infer<typeof workerSchema>) =>
+  adult.claimableAsDependent ?? adult.ohExemptionAllowableToAnother === true;
+
 export const filingUnitSchema = z
   .strictObject({
     filingStatus: filingStatusSchema,
     // Eligibility is entered explicitly; a Canadian marital status cannot select US joint filing.
     eligibleForFilingStatus: z.literal(true),
+    // Worksheet lines 1 and 2 reclassify premiums already included in the household's medical costs.
+    ohMedicalPremiums: z
+      .strictObject({
+        withoutMedicareOrEmployerPlan: nonnegativeSchema,
+        // Portion of Ohio line 1 paid for people eligible under IRC §213.
+        federalEligibleLine1: nonnegativeSchema.optional(),
+        longTermCare: nonnegativeSchema,
+        // Federally qualifying portion of the payment. Schedule A independently limits it by the insured’s age.
+        federalEligibleLongTermCare: nonnegativeSchema.optional(),
+        // Person receiving all federally eligible LTC coverage. Implicit only for a one-person unit.
+        longTermCareInsuredId: z.string().min(1).optional(),
+        includedInOtherMedical: nonnegativeSchema,
+        // Additional nonpayroll premiums on worksheet line 3 (Medicare or employer-plan eligible).
+        line3IncludedInOtherMedical: nonnegativeSchema.optional(),
+      })
+      .optional(),
+    ohPriorLumpSumRetirementCredit: z.boolean().optional(),
+    // Annual amount from the original election worksheet under R.C. 5747.055(D), before liability limits.
+    ohAnnualLumpSumCarryforward: nonnegativeSchema.int().optional(),
+    ohPriorLumpSumDistributionCredit: z.boolean().optional(),
     // Schedule SP Part B relationship for a claimed descendant, keyed by the shared dependent ID.
     paDescendantRelationships: z.record(z.string().min(1), z.enum(["grandchild", "other-descendant"])).optional(),
     // Filed Form 2441 facts for PA Schedule DC. One net expense per qualifying person,
@@ -82,6 +114,8 @@ export const filingUnitSchema = z
           eitcQualifyingChild: z.boolean(),
           childTaxCreditQualifyingChild: z.boolean(),
           otherDependentCreditEligible: z.boolean(),
+          // Dependent actually allowable on the Ohio return under IRC §152, including qualifying relatives.
+          ohDependentExemption: z.boolean().optional(),
           // ELC tests age and service dates at month end. Payments can be grouped by service month and facility.
           dcChildCare: z
             .strictObject({
@@ -108,6 +142,27 @@ export const filingUnitSchema = z
     ),
   })
   .superRefine((u, ctx) => {
+    const split = u.ohMedicalPremiums;
+    if (split && (split.federalEligibleLine1 ?? 0) > split.withoutMedicareOrEmployerPlan)
+      ctx.addIssue({ code: "custom", message: "Federal eligible line 1 premiums exceed the amount paid" });
+    if ((u.ohMedicalPremiums?.federalEligibleLongTermCare ?? 0) > (u.ohMedicalPremiums?.longTermCare ?? 0))
+      ctx.addIssue({ code: "custom", message: "Federal eligible long-term care premiums exceed the amount paid" });
+    if (u.ohAnnualLumpSumCarryforward !== undefined && !u.ohPriorLumpSumRetirementCredit)
+      ctx.addIssue({ code: "custom", message: "A retirement carryforward requires a prior Ohio election" });
+    for (const [i, adult] of u.adults.entries()) {
+      if (adult.ohExemptionAllowableToAnother && adult.claimableAsDependent === false)
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "claimableAsDependent"],
+          message: "An exemption allowable on another Ohio return requires federal claimability",
+        });
+      if ((adult.ohRetirementIncome ?? 0) > (adult.annualQualifyingPension ?? 0))
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "ohRetirementIncome"],
+          message: "Ohio retirement credit income must be part of the entered taxable pension",
+        });
+    }
     const requiredAdults = u.filingStatus === "married-filing-jointly" ? 2 : 1;
     if (u.adults.length !== requiredAdults)
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
@@ -163,6 +218,23 @@ export const homeOverridesSchema = z
     home: jurisdictionSchema,
     year: taxYearSchema,
     annualPropertyBill: nonnegativeSchema.optional(),
+    // Statutory rates for one full-year district and one municipality of residence and work.
+    ohSchoolDistrict: z
+      .strictObject({ base: z.enum(["traditional", "earned"]), ratePercent: percentSchema })
+      .optional(),
+    ohMunicipalRatePercent: percentSchema.optional(),
+    // Full-year resident form. Qualified municipalities specify exemptions and addbacks to Ohio AGI.
+    ohMunicipalBase: z
+      .discriminatedUnion("kind", [
+        z.strictObject({ kind: z.literal("qualifying-wages") }),
+        z.strictObject({
+          kind: z.literal("ohio-agi"),
+          municipality: z.string().min(1).optional(),
+          exemptIncome: nonnegativeSchema,
+          deductionAddbacks: nonnegativeSchema,
+        }),
+      ])
+      .optional(),
     // Claim-year facts for the PA-1000 applicant, independent of the federal worker age limits.
     pa1000: z
       .strictObject({
@@ -295,6 +367,14 @@ export const homeOverridesSchema = z
     paCityIncomeTaxPercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if (o.ohMunicipalBase && o.ohMunicipalRatePercent === undefined)
+      ctx.addIssue({ code: "custom", message: "An Ohio municipal return base requires a statutory rate" });
+    if ((o.ohSchoolDistrict || o.ohMunicipalRatePercent !== undefined) && o.home !== "US-OH")
+      ctx.addIssue({ code: "custom", message: "Ohio local returns require an Ohio home" });
+    if (o.ohSchoolDistrict && o.countyEffectivePercentOfGross !== undefined)
+      ctx.addIssue({ code: "custom", message: "Choose a district return or an effective county rate" });
+    if (o.ohMunicipalRatePercent !== undefined && o.cityEffectivePercentOfGross !== undefined)
+      ctx.addIssue({ code: "custom", message: "Choose a municipal return or an effective city rate" });
     if (o.pa1000 && o.home !== "US-PA")
       ctx.addIssue({ code: "custom", path: ["pa1000"], message: "PA-1000 requires a Pennsylvania home" });
     if ((o.inCountyFips || o.inLakeResidentialCreditClaimed !== undefined) && o.home !== "US-IN")

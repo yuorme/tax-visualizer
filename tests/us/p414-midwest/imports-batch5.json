@@ -5,8 +5,8 @@
     {
       "path": "data/us/2026/midwest/OH.yaml",
       "sha256": "ce6d6d3f478e1f2353755d3129d59a414b9b46233c2758e17c7bd63003494e07",
-      "productionSha256": "e0adf75b5b2fc4037bee305a6b0022b8b2dba5cf8728a55e5e8db0fb1729febb",
-      "change": "Production review: Use the existing whole-dollar table and worksheet schedule, cite H.B. 96 for the enacted exemption freeze, update medical, retirement and gasoline evidence, and clarify claimant and deferred credit eligibility."
+      "productionSha256": "58d1d5d7961633c7f32ebc19c7a799fd7c7dc7b8397cded4c7cdec46df5a6a24",
+      "change": "Production review: Use the existing whole-dollar table and worksheet schedule, cite H.B. 96 for the enacted exemption freeze, update medical, retirement and gasoline evidence, and apply resident, local and annual credit rules and lump-sum carryforward verified in #633."
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",

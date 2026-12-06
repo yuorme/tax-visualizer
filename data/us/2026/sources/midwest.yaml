@@ -1665,6 +1665,34 @@ p414-mn-m1pr-special:
   vintage: "2025"
   retrievedOn: 2026-12-05
   publicationStatus: final
+p633-oh-medical-law:
+  label: "Section 5747.01(A)(10) | Medical expenses and premiums."
+  publisher: Ohio Laws
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.01
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p633-oh-district-senior:
+  label: R.C. 5748.06, senior citizen credit per school district return
+  publisher: Ohio General Assembly
+  url: https://codes.ohio.gov/ohio-revised-code/section-5748.06
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p633-oh-municipal-wages:
+  label: R.C. 718.01(C)(15) and (R), exempt income and qualifying wages
+  publisher: Ohio General Assembly
+  url: https://codes.ohio.gov/ohio-revised-code/section-718.01
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p633-oh-municipal-rounding:
+  label: R.C. 718.25, whole-dollar municipal filing option
+  publisher: Ohio General Assembly
+  url: https://codes.ohio.gov/ohio-revised-code/section-718.25
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
 p4-mw-oh-book:
   label: "Instructions for Filing Original and Amended:"
   publisher: Ohio Department of Taxation / Legislative Service Commission
@@ -1782,5 +1810,19 @@ p414-oh-sdit-rates:
   publisher: Ohio Department of Taxation
   url: https://thefinder.tax.ohio.gov/api/file-downloads/content?target=SD%2FOHSDRateTable.csv
   vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p633-oh-indian-hill-code:
+  label: Indian Hill Code §93.03(A), imposition of tax
+  publisher: Village of Indian Hill
+  url: https://codelibrary.amlegal.com/codes/indianhill/latest/indianh_oh/0-0-0-4824
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p633-oh-indian-hill-cutoff:
+  label: Indian Hill resident return instructions, lines 1–5
+  publisher: Village of Indian Hill
+  url: https://storage.googleapis.com/proudcity/indianhilloh/2026/01/7423ff3d-tax-form-2025-with-instructions.pdf
+  vintage: "2025"
   retrievedOn: 2026-12-05
   publicationStatus: final
