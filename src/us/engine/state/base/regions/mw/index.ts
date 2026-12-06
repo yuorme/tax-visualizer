@@ -6,7 +6,7 @@ import { indianaResident } from "./indiana.ts";
 import { iowa, iowaAgeBased } from "./iowa.ts";
 import { missouri } from "./missouri.ts";
 import { ohioResident } from "./ohio.ts";
-import { federalTaxable, ohio, personalExemptions, wisconsin } from "./simple.ts";
+import { federalTaxable, ohio, personalExemptions, wisconsin, wisconsinResident } from "./simple.ts";
 
 export const rules: StateBaseRegistry = {
   "in-resident-income-v2": indianaResident,
@@ -26,6 +26,7 @@ export const rules: StateBaseRegistry = {
   "ne-adjusted-gross-income-deductions": nebraska,
   "agi-less-income-tiered-exemptions-and-medical": ohio,
   "oh-resident-income-v2": ohioResident,
+  "wi-resident-income-v2": wisconsinResident,
   "wi-agi-sliding-standard-deduction": wisconsin,
 };
 

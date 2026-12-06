@@ -1,0 +1,21 @@
+p669-mn-care-law:
+  label: Minnesota Statutes 2026, section 290.067
+  publisher: Minnesota Legislature
+  url: https://www.revisor.mn.gov/statutes/cite/290.067/pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-wi-wages:
+  label: Wisconsin 2026 W-2 wage reporting differences
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/withholdingtaxupdate/26-1.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
+p669-ia-net-income:
+  label: Iowa Code 422.7, net income
+  publisher: Iowa Legislature
+  url: https://www.legis.iowa.gov/docs/code/2026/422.7.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: final

@@ -213,5 +213,3 @@ mn-homeowner-refund:
     - {status: available, value: 138940, unit: USD/year, evidence: *m1prTable}
     - {status: available, value: 140710, unit: USD/year, evidence: *m1prTable}
     - {status: available, value: 142490, unit: USD/year, evidence: *m1prTable}
-mn-dependent-care-deferred:
-  coverage-trigger: qualifying-care-expenses

@@ -1,0 +1,68 @@
+Title: Iowa Code 422.7, net income
+URL: https://www.legis.iowa.gov/docs/code/2026/422.7.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: c8d486b02447cb45c6ea7ebb0d1692a8776f34742c3d86a7e5737e25253f1185
+Publication date modified: 2025-12-12
+PDF pages: 1 of 14
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 14 ---
+
+1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.7
+422.7 “Net income” — how computed.
+The term “net income” means the taxable income as properly computed for federal income
+tax purposes under section 63 of the Internal Revenue Code, with the following adjustments:
+1. Subtract interest and dividends from federal securities.
+2. Add interest and dividends from foreign securities and from securities of state and
+other political subdivisions exempt from federal income tax under the Internal Revenue Code,
+except for those securities the interest and dividends from which are exempt from taxation
+by the state of Iowa as otherwise provided by law, including:
+a. Vision Iowa program bonds pursuant to section 12.71, subsection 8, Code 2020.
+b. School infrastructure program bonds pursuant to section 12.81, subsection 8.
+c. Iowa jobs program revenue bonds pursuant to section 12.87, subsection 8.
+d. IowautilitiescommissionandIowaconsumeradvocatebuildingprojectbondspursuant
+to section 12.91, subsection 9.
+e. Iowa finance authority beginning farmer loan program bonds pursuant to section 16.64,
+subsection 2.
+f. Water pollution control works and drinking facilities financing program bonds pursuant
+to section 16.131, subsection 5.
+g. Iowa prison infrastructure revenue bonds pursuant to section 12.80, subsection 3, and
+section 16.177, subsection 8.
+h. Quad cities interstate metropolitan authority bonds pursuant to section 28A.24.
+i. Iowa finance authority 911 program bonds pursuant to section 34A.20, subsection 6.
+j. Soil and water conservation subdistrict bonds pursuant to section 161A.22.
+k. Community college residence hall and dormitory bonds pursuant to section 260C.61.
+l. Community college bond program bonds pursuant to section 260C.71, subsection 6.
+m. Higher education loan authority bonds pursuant to section 261A.27.
+n. State board of regents bonds pursuant to sections 262.41, 262.51, 262.60, 262A.8, and
+263A.6.
+o. Interstate bridges bonds pursuant to section 313A.36.
+p. Aviation authority bonds pursuant to section 330A.16.
+q. County health center bonds pursuant to section 331.441, subsection 2, paragraph “c”,
+subparagraph (7).
+r. Rural water district bonds pursuant to section 357A.15.
+s. Urban renewal bonds pursuant to section 403.9, subsection 2.
+t. Municipal housing project bonds pursuant to section 403A.12.
+u. Natural hazard mitigation financing program bonds pursuant to section 16.232,
+subsection 4.
+3. Addanyfederalnetoperatinglossdeductioncarriedoverfromataxableyearbeginning
+prior to January 1, 2023.
+4. Individual taxpayers and married taxpayers who file a joint return or separate returns
+for Iowa income tax purposes may avail themselves of the disability income exclusion and
+shall compute the amount of the disability income exclusion subject to the limitations for
+joint federal income tax return filers provided by section 105(d) of the Internal Revenue Code.
+The disability income exclusion provided in section 105(d) of the Internal Revenue Code, as
+amended up to and including December 31, 1982, continues to apply for state income tax
+purposes for tax years beginning on or after January 1, 1984.
+5. a. For tax years beginning in the 2023 calendar year, subtract the amount of federal
+income taxes paid during the tax year to the extent payment is for a tax year beginning prior
+to January 1, 2023, and add any federal income tax refunds received during the tax year to
+the extent the federal income tax was deducted for a tax year beginning prior to January 1,
+2023. Federal income taxes paid for a tax year in which an Iowa return was not required to
+be filed shall not be subtracted.
+b. Notwithstanding any other provision of law to the contrary, amounts subtracted or
+added pursuant to this subsection shall not be included in the calculation of net income for
+purposes of section 422.5, subsection 2 or 3, or section 422.13.
+6. a. If the adjusted gross income includes income or loss from a small business operated
+Fri Dec 12 20:18:42 2025 Iowa Code 2026, Section 422.7 (203, 12)

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
-import { westCareWorksheet } from "../../../src/us/engine/state/base/care-coverage.ts";
+import { careWorksheet } from "../../../src/us/engine/state/base/care-coverage.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
 import joint from "./joint-golden.json" with { type: "json" };
@@ -261,7 +261,7 @@ test("An incomplete federal worksheet cannot establish zero for an eligible pers
     filingUnit: s.filingUnit,
     federal: { pass: "final" as const, lines: { ...federal, additionalLines: {} } },
   };
-  assert.throws(() => westCareWorksheet(input, year.federal, ["careTentativeCredit"]), /issues\/669/);
+  assert.throws(() => careWorksheet(input, year.federal, ["careTentativeCredit"]), /issues\/669/);
 });
 
 test("OR uses the spouse's known January 1 birthday and counts the spouse once", () => {
