@@ -33,7 +33,9 @@ Dispatching:
 - Review briefs are adversarial: diff, issue, sources and (delta review) prior findings, never the author's fix
   narrative. Tell the reviewer to assume the change is wrong and find a counterexample to the relevant requirement
   (for numbers, a household or input with a wrong result). Give paired and experiment reviewers identical briefs
-  except for the line naming their own model and effort.
+  except for the line naming their own model and effort. Word the shared execution advice to apply to every tool.
+  For example, tell each reviewer to run long commands so they cannot time out, read only their summaries and keep
+  scratch files outside the worktree.
   On Complex round 1, you may A/B a candidate prompt before adoption. Run the control alongside both required
   reviews. Each arm posts its own verdict under the [reviewer reporting rules](reviewer.md#reporting).
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
