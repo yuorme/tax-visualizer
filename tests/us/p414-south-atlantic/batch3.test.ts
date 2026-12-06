@@ -9,8 +9,12 @@ import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { districtCredits } from "../../../src/us/engine/state/credits/dc.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-sa/reference-values.json" with { type: "json" };
+import { complete as completeCredit, input as filedCreditInput } from "../p6c/helpers.ts";
 import households from "../p8b/households.json" with { type: "json" };
 import { child, complete, household, incomplete, moved, near, year } from "../p414-south-central/production.ts";
 import golden from "./golden-batch3.json" with { type: "json" };
@@ -22,6 +26,7 @@ const label = "South Atlantic batch 3 DC";
 const reference = references.DC;
 const column = pilotColumn("DC");
 const dcYear = { ...year, jurisdictions: [column] };
+const dcAndMichigan = { ...year, jurisdictions: [column, pilotColumn("MI")] };
 const scheduleId = "dc-resident-schedule";
 const housingId = "dc-schedule-h";
 const childEitcId = "dc-eitc-with-children";
@@ -580,6 +585,16 @@ test(`${label} Schedule ELC tests the September birthday, August services, provi
   );
 });
 
+test(`${label} Schedule ELC applies the cap to eligible August expenses after reimbursement`, () => {
+  for (const [reimbursed, expected] of [
+    [300, golden.childCare.afterReimbursement],
+    [1200, 0],
+  ]) {
+    const payments = [{ qualifiedDcFacility: true, serviceMonth: 8, amountPaid: 1200 - reimbursed }];
+    assert.equal(dc(owner(15000, 0, { dependents: [careChild(3, { payments })] })).credit(careId), expected);
+  }
+});
+
 function age(input: UsScenario, adultAge: number) {
   return {
     ...input,
@@ -587,14 +602,69 @@ function age(input: UsScenario, adultAge: number) {
   };
 }
 
-test(`${label} childless EITC age boundary needs the January 1 birthday`, () => {
-  // https://github.com/yuorme/tax-visualizer/issues/622 — the carried D-40 worksheet (dc-d40 in the note)
-  // includes the following January 1. The household stores an age without a birth date.
-  const expected = golden.gaps.childlessEitcJanuaryBirthday;
-  const input = owner(15000);
-  assert.equal(dc(parseScenario(age(input, 24))).credit(childlessEitcId), expected.engineCreditAtCalendarAge24);
-  // The carried worksheet includes a January 1 birthday in the preceding tax year.
-  assert.equal(dc(parseScenario(age(input, 25))).credit(childlessEitcId), expected.returnCreditAtTaxAge25);
+test(`${label} ELC reports unresolved employer benefits for a potentially eligible child`, () => {
+  const input = owner(60000, 0, { dependents: [careChild(3, { payments: undefined })] });
+  const dependent = input.filingUnit.dependents[0];
+  const care = dependent.dcChildCare;
+  assert.ok(care);
+  input.filingUnit.dependentCare = {
+    persons: [
+      {
+        personId: dependent.id,
+        ageAtCare: 3,
+        netExpenses: [{ qualifiedDcFacility: true, serviceMonth: 8, amountPaid: 0 }],
+      },
+    ],
+    excludedDependentCareBenefits: 5000,
+  };
+  const assertEmployerGap = () => {
+    const [gap] = incomplete(input, dcYear);
+    assert.equal(gap.path, golden.childCare.unresolvedEmployerBenefit);
+    assert.match(gap.reason, /issues\/679/);
+  };
+  assertEmployerGap();
+  input.filingUnit.dependentCare.persons = [];
+  delete dependent.dcChildCare;
+  assertEmployerGap();
+  dependent.dcChildCare = { ...care, receivedDistrictSubsidy: true };
+  assert.equal(dc(input).credit(careId), 0);
+  dependent.dcChildCare = { ...care, payments: [{ qualifiedDcFacility: true, serviceMonth: 8, amountPaid: 1225 }] };
+  assert.equal(dc(input).credit(careId), golden.childCare.atLimit);
+});
+
+test(`${label} a legacy Schedule DC employer benefit leaves the District ELC claim unranked`, () => {
+  const s = owner(60000, 0, { dependents: [child(3)] });
+  s.filingUnit.paScheduleDC = {
+    qualifyingExpenses: [0],
+    receivedFederalCredit: false,
+    excludedDependentCareBenefits: 5000,
+  };
+  const [gap] = incomplete(s, dcYear);
+  assert.equal(gap.path, golden.childCare.legacyEmployerBenefitGap);
+  assert.match(gap.reason, /issues\/679/);
+});
+
+test(`${label} the three estimated EITC inputs identify the final-form verification issue`, () => {
+  const n = params(column.incomeTax.credits, noncustodialId);
+  const childless = params(column.incomeTax.credits, childlessEitcId);
+  for (const field of [
+    n["projected-minimum-order-days"],
+    n["projected-federal-credit-percent"],
+    childless["phaseout-start"],
+  ]) {
+    assert.ok(field && typeof field === "object" && "evidence" in field);
+    assert.equal(field.evidence.estimated, true);
+    assert.match(field.evidence.derivation ?? "", /\/issues\/686\b/);
+  }
+});
+
+test(`${label} childless EITC includes a filer turning 25 the following January 1`, () => {
+  const expected = golden.childlessEitcJanuaryBirthday;
+  const input = age(owner(15000), 24);
+  assert.equal(dc(input).credit(childlessEitcId), expected.laterBirthdayAt24);
+  assert.equal(dc(age(owner(15000), 25)).credit(childlessEitcId), expected.already25);
+  input.filingUnit.adults[0].januaryFirstBirthday = true;
+  assert.equal(dc(input).credit(childlessEitcId), golden.childlessEitcJanuaryBirthday.turning25);
 });
 
 type Support = NonNullable<UsScenario["filingUnit"]["dcScheduleN"]>;
@@ -664,6 +734,14 @@ test(`${label} Schedule N uses line 4 and the child table only for an eligible n
   assert.throws(() => supportClaim(24, { claimantId: "absent" }), /filing adult/);
 });
 
+test(`${label} Schedule N uses AGI after the traditional 401(k) contribution`, () => {
+  const input = supportClaim(24, {}, 40000);
+  input.filingUnit.adults[0].traditional401kAnnual = 6000;
+  const result = dc(input);
+  assert.equal(result.income.federal.adjustedGrossIncome, 34000);
+  assert.equal(result.credit(noncustodialId), golden.scheduleN.pretax401k);
+});
+
 type Housing = NonNullable<NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"]>;
 function scheduleH(input: UsScenario, facts: Housing) {
   return parseScenario({
@@ -671,6 +749,42 @@ function scheduleH(input: UsScenario, facts: Housing) {
     homeOverrides: { ...input.homeOverrides, home, year: input.year, dcScheduleH: facts },
   });
 }
+
+// Supply filed AGI to the production state-credit stage while the shared household ages stop at 64 (#683).
+function filedCredits(income: number, bill: number, ages: number[], facts?: Housing, januaryFirstBirthday = false) {
+  const input = filedCreditInput({
+    jurisdiction: home,
+    id: "dc-filed",
+    status: ages.length === 2 ? "married-filing-jointly" : "single",
+    income,
+    ownerTax: bill,
+    tax: 0,
+    net: 0,
+    expected: {},
+  });
+  input.data = column;
+  input.filingUnit.adults = input.filingUnit.adults.map((a, i) => ({ ...a, age: ages[i], januaryFirstBirthday }));
+  input.jurisdictionInputs.dcScheduleH = facts;
+  return createStateCreditCalculator({ federalData: year.federal })(input);
+}
+
+test(`${label} childless EITC includes a filer turning 65 the following January 1`, () => {
+  const line = `credit:${childlessEitcId}:applied`;
+  assert.equal(
+    completeCredit(filedCredits(15000, 0, [64], undefined, true)).returnLines[line],
+    golden.childlessEitcJanuaryBirthday.turning65,
+  );
+  assert.equal(completeCredit(filedCredits(15000, 0, [65])).returnLines[line], 0);
+  const s = age(owner(21000), 64);
+  s.filingUnit.adults[0].januaryFirstBirthday = true;
+  assert.equal(
+    completeCredit(filedCredits(21000, 0, [64], undefined, true)).returnLines[line],
+    golden.childlessEitcJanuaryBirthday.turning65,
+  );
+  const [gap] = incomplete(s, dcYear);
+  assert.equal(gap.path, golden.childlessEitcJanuaryBirthday.seniorHouseholdGap);
+  assert.match(gap.reason, /#672/);
+});
 
 test(`${label} Schedule H senior claimant contribution and inclusive income cap`, () => {
   const g = golden.scheduleH;
@@ -680,18 +794,225 @@ test(`${label} Schedule H senior claimant contribution and inclusive income cap`
     [70, 80000, 4000, g.age70],
     [71, 92100, 4000, g.seniorIncomeCeiling],
     [70, 92101, 4000, 0],
+    [70, 80049, 2550, 149],
     [70, 80050, 2550, g.contributionHalfDollar],
+    [70, 80051, 2550, 148],
   ])
-    assertScheduleH(scheduleH(owner(income, bill), { claimantAge }), credit);
+    assert.equal(
+      completeCredit(filedCredits(income, bill, [claimantAge])).returnLines[`credit:${housingId}:applied`],
+      credit,
+    );
+  assertScheduleH(owner(52010, 2750), 150);
+});
+
+test(`${label} Schedule H uses the selected filing adult's calendar age`, () => {
+  const credit = (ages: number[], facts: Housing) =>
+    completeCredit(filedCredits(80000, 4000, ages, facts, true)).returnLines[`credit:${housingId}:applied`];
+  for (const ages of [
+    [69, 70],
+    [70, 69],
+  ]) {
+    for (const [index, age] of ages.entries())
+      assert.equal(credit(ages, { claimantId: `adult-${index}` }), age === 70 ? golden.scheduleH.age70 : 0);
+    const missing = filedCredits(80000, 4000, ages);
+    assert.equal(missing.status, "incomplete");
+    assert.equal(missing.gaps[0].path, "dcScheduleH.claimantId");
+  }
+  assertScheduleH(scheduleH(owner(50000, 3000), { claimantId: "adult-0", claimantAge: 40 }), 1000);
+  for (const claimantId of [undefined, "adult-0"]) {
+    const [gap] = incomplete(scheduleH(owner(15000), { claimantId, claimantAge: 70 }), dcYear);
+    assert.equal(gap.path, golden.scheduleH.conflictingClaimantAge);
+    assert.match(gap.reason, /#683/);
+  }
+});
+
+test(`${label} removing the selected spouse leaves only the DC claim incomplete`, () => {
+  const s = scheduleH(owner(0, 3000, { wages: [50000, 0], status: "married-filing-jointly" }), {
+    claimantId: "adult-1",
+  });
+  s.filingUnit.filingStatus = "single";
+  s.filingUnit.adults.pop();
+  const [district, michigan] = calculateHousehold(s, dcAndMichigan).results;
+  assert.equal(district.incomeTax.status, "incomplete");
+  assert.equal(district.incomeTax.gaps[0].path, golden.scheduleH.removedSpouseGap);
+  assert.equal(district.tax.netYearlyTax, null);
+  assert.equal(district.tax.eligibleForRanking, false);
+  const baseline = calculateHousehold(owner(50000, 3000), dcAndMichigan).results[1];
+  assert.equal(michigan.tax.eligibleForRanking, true);
+  assert.deepEqual(michigan.tax, baseline.tax);
+});
+
+test(`${label} a stale Schedule H claimant matters only through the inclusive upper income limit`, () => {
+  const stale = (income: number) => scheduleH(owner(income, 3000), { claimantId: "removed-spouse" });
+  assert.equal(incomplete(stale(92100), dcYear)[0].path, golden.scheduleH.removedSpouseGap);
+  const expected = golden.scheduleH.aboveBothIncomeCaps;
+  assertScheduleH(stale(92101), expected.credit);
+  const result = dc(stale(100000));
+  assert.equal(result.credit(housingId), expected.credit);
+  assert.equal(result.bar.tax.netYearlyTax, expected.netYearlyTax);
+  assert.deepEqual(result.bar.tax, dc(owner(100000, 3000)).bar.tax);
+});
+
+test(`${label} a tax-exempt rental is ineligible even with a stale claimant`, () => {
+  assertScheduleH(
+    scheduleH(renter(50000, 1500), { claimantId: "removed-spouse", taxablePrivateRental: false }),
+    golden.scheduleH.ineligible,
+  );
+});
+
+test(`${label} Schedule H keeps the lease gap until the final term is entered`, () => {
+  const input = renter(50000, 1500);
+  delete input.household.qualifyingRentMonths;
+  assertScheduleH(input, golden.scheduleH.lastLeaseAnnualized);
+  for (const priorDcRentalMonths of [0, 1])
+    assert.deepEqual(
+      incomplete(scheduleH(input, { priorDcRentalMonths }), dcYear).map(g => g.path),
+      [golden.scheduleH.missingFinalTerm],
+    );
+  assert.equal(
+    incomplete(scheduleH(renter(50000, 1500, 11), { priorDcRentalMonths: 1 }), dcYear)[0].path,
+    golden.scheduleH.missingFinalTerm,
+  );
+  assertScheduleH(scheduleH(input, { priorDcRentalMonths: 1, finalDcRentalMonths: 10 }), 0);
+  assertScheduleH(
+    scheduleH(input, { priorDcRentalMonths: 1, finalDcRentalMonths: 11 }),
+    golden.scheduleH.lastLeaseAnnualized,
+  );
+});
+
+test(`${label} the DC final lease preserves Michigan's full-year paid rent`, () => {
+  const input = renter(50000, 1500);
+  const [district, michigan] = calculateHousehold(
+    scheduleH(input, { priorDcRentalMonths: 1, finalDcRentalMonths: 11 }),
+    dcAndMichigan,
+  ).results;
+  assert.equal(district.incomeTax.status, "complete");
+  assert.equal(
+    district.incomeTax.value.stateTaxes[0].returnLines[`credit:${housingId}:applied`],
+    golden.scheduleH.lastLeaseAnnualized,
+  );
+  assert.equal(michigan.inputs.annualQualifyingRent.status, "available");
+  assert.equal(michigan.inputs.annualQualifyingRent.value, 18000);
+  assert.equal(michigan.incomeTax.status, "complete");
+  assert.equal(
+    michigan.incomeTax.value.stateTaxes[0].returnLines["credit:mi-homestead-credit:applied"],
+    golden.scheduleH.michiganCreditWithFullYearRent,
+  );
+  assert.deepEqual(michigan.tax, calculateHousehold(input, dcAndMichigan).results[1].tax);
+});
+
+test(`${label} an explicit twelve-month DC lease prices both sides of the Michigan crossover`, () => {
+  const expected = golden.scheduleH.twelveMonthDcLease;
+  for (const [sharedMonths, michiganCredit] of [
+    [10, expected.michiganTenMonthCredit],
+    [12, expected.michiganFullYearCredit],
+  ]) {
+    const [district, michigan] = calculateHousehold(
+      scheduleH(renter(50000, 1500, sharedMonths), { finalDcRentalMonths: 12 }),
+      dcAndMichigan,
+    ).results;
+    assert.equal(district.incomeTax.status, "complete");
+    assert.equal(michigan.incomeTax.status, "complete");
+    assert.ok(district.tax.eligibleForRanking && district.tax.netYearlyTax !== null);
+    assert.ok(michigan.tax.eligibleForRanking && michigan.tax.netYearlyTax !== null);
+    assert.equal(
+      michigan.incomeTax.value.stateTaxes[0].returnLines["credit:mi-homestead-credit:applied"],
+      michiganCredit,
+    );
+    const dcCredit = district.incomeTax.value.stateTaxes[0].returnLines[`credit:${housingId}:applied`];
+    if (sharedMonths === 10)
+      assert.deepEqual(
+        { dcCredit, districtTaxIsLower: district.tax.netYearlyTax < michigan.tax.netYearlyTax },
+        { dcCredit: expected.dcCredit, districtTaxIsLower: true },
+      );
+    else assert.equal(dcCredit, expected.dcCredit);
+  }
+});
+
+// Check the worksheet's own evidence as well as the credit shown by the comparison.
+// The credit calculator also tracks numeric reads when it wraps the worksheet.
+function assertHousingEvidence(scenario: UsScenario, expectedAmount: number, sourceGroups: string[][]) {
+  const { quantities, results } = calculateHousehold(scenario, dcYear);
+  const [district] = results;
+  const tax = completeCredit(district.incomeTax);
+  const applied = tax.stateTaxes[0].refundableCredits.find(c => c.programId === housingId);
+  assert.ok(applied);
+  assert.equal(applied.amount, expectedAmount);
+  assert.equal(applied.evidence.estimated, sourceGroups.length > 0);
+  for (const source of sourceGroups.flat()) assert.ok(applied.evidence.sources.includes(source), source);
+
+  const program = pilotPrograms(column.housingCredits).find(p => p.id === housingId);
+  assert.ok(program);
+  const worksheet = districtCredits[program.program];
+  assert.ok("calculate" in worksheet);
+  const input = filedCreditInput({
+    jurisdiction: home,
+    id: housingId,
+    income: tax.federal.adjustedGrossIncome,
+    tax: 0,
+    net: 0,
+    expected: {},
+  });
+  const result = worksheet.calculate(
+    {
+      input: { ...input, filingUnit: scenario.filingUnit, quantities, jurisdictionInputs: district.inputs },
+      applied: new Map(),
+      entitlements: new Map(),
+    },
+    program,
+  );
+  assert.equal(result.amount, expectedAmount);
+  assert.deepEqual(
+    (result.evidence ?? []).map(e => ({ sources: e.sources, estimated: e.estimated })),
+    sourceGroups.map(sources => ({ sources, estimated: true })),
+  );
+}
+
+test(`${label} Schedule H carries the default owner bill's housing evidence`, () => {
+  const input = owner(50000, 0, { entries: { homeValue: 500000 }, overrides: {} });
+  assertHousingEvidence(input, golden.scheduleH.defaultOwnerBill, [["p4-sa-acs-housing"]]);
+});
+
+test(`${label} Schedule H carries the shared month and annual rent evidence when both are defaulted`, () => {
+  const input = renter(50000, 1500);
+  delete input.household.monthlyQualifyingRent;
+  delete input.household.qualifyingRentMonths;
+  assertHousingEvidence(input, golden.scheduleH.defaultSharedRent, [
+    ["p4-fed-model-defaults"],
+    ["p4-sa-acs-housing", "p4-fed-model-defaults"],
+  ]);
+});
+
+test(`${label} explicit DC lease evidence follows the monthly rent used by Schedule H`, () => {
+  const input = scheduleH(renter(50000, 1500), { finalDcRentalMonths: 12 });
+  const credit = () => {
+    const result = dc(input).income.stateTaxes[0].refundableCredits.find(c => c.programId === housingId);
+    assert.ok(result);
+    return result;
+  };
+  const entered = credit();
+  assert.equal(entered.amount, golden.scheduleH.twelveMonthDcLease.dcCredit);
+  assert.equal(entered.evidence.estimated, golden.scheduleH.twelveMonthDcLease.estimatedWithEnteredRent);
+  delete input.household.qualifyingRentMonths;
+  assert.deepEqual(credit(), entered);
+  assertHousingEvidence(input, entered.amount, []);
+  delete input.household.monthlyQualifyingRent;
+  const proxy = credit();
+  assert.equal(proxy.evidence.estimated, true);
+  assert.ok(proxy.evidence.sources.includes("p4-sa-acs-housing"));
+  assertHousingEvidence(input, proxy.amount, [["p4-sa-acs-housing"]]);
 });
 
 test(`${label} Schedule H annualizes the last DC lease and subtracts supplements after the cap`, () => {
   const g = golden.scheduleH;
   const partial = renter(50000, 1500, 11);
   const subsidized = renter(50000, 1500, 12, "subsidized");
-  assertScheduleH(scheduleH(partial, { priorDcRentalMonths: 1 }), g.lastLeaseAnnualized);
-  assertScheduleH(scheduleH(partial, { priorDcRentalMonths: 0 }), g.ineligible);
-  assertScheduleH(scheduleH(renter(50000, 1200, 7), { priorDcRentalMonths: 5 }), 880);
+  assertScheduleH(
+    scheduleH(renter(50000, 1500), { priorDcRentalMonths: 1, finalDcRentalMonths: 11 }),
+    g.lastLeaseAnnualized,
+  );
+  assertScheduleH(scheduleH(partial, { priorDcRentalMonths: 0, finalDcRentalMonths: 11 }), g.ineligible);
+  assertScheduleH(scheduleH(renter(50000, 1200), { priorDcRentalMonths: 5, finalDcRentalMonths: 7 }), 880);
   assertScheduleH(
     scheduleH(subsidized, { taxablePrivateRental: true, annualRentalSupplement: 800 }),
     g.knownSupplement,
@@ -706,8 +1027,9 @@ test(`${label} Schedule H annualizes the last DC lease and subtracts supplements
     ["quantities.monthlyQualifyingRent"],
   );
   assertScheduleH(
-    scheduleH(renter(50000, 1500, 11, "subsidized"), {
+    scheduleH(renter(50000, 1500, 12, "subsidized"), {
       priorDcRentalMonths: 1,
+      finalDcRentalMonths: 11,
       taxablePrivateRental: true,
       annualRentalSupplement: 800,
     }),
@@ -723,7 +1045,7 @@ test(`${label} Schedule H annualizes the last DC lease and subtracts supplements
       incomplete(input, dcYear).map(gap => gap.path),
       [path],
     );
-  assert.throws(() => scheduleH(partial, { priorDcRentalMonths: 2 }), /exceed the year/);
+  assert.throws(() => scheduleH(partial, { priorDcRentalMonths: 2, finalDcRentalMonths: 11 }), /exceed the year/);
 });
 
 function mutated(edit: (data: JurisdictionData) => void) {

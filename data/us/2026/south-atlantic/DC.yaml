@@ -48307,7 +48307,7 @@ incomeTax:
             metro CPI, ratio of the six published bimonthly observations in August2024-July2025 over
             August2023-July2024 = 1.0236761648265162; floor to dollar gives 23839. Estimated until OTR
             publishes2026 worksheet. Maximum follows shared federal2026 childless maximum; phaseout
-            remains8.48%."
+            remains8.48%. Verify the final worksheet at https://github.com/yuorme/tax-visualizer/issues/686."
         filingStatuses: *a6
         params:
           phasein-rate:
