@@ -39,6 +39,11 @@ function california({ input, program }: BaseRuleContext): readonly StateTaxBase[
     traditional401k: flag(p, "traditional401k-excluded"),
     roth401k: flag(p, "roth401k-excluded"),
   });
+  const claim = input.filingUnit.dependentCare ?? input.filingUnit.paScheduleDC;
+  const excluded = claim?.excludedDependentCareBenefits ?? 0;
+  const careAddback = excluded ? excess(excluded, number(p, "dependent-care-exclusion-maximum", "USD/year")) : 0;
+  income.additions += careAddback;
+  income.adjustedGrossIncome += careAddback;
   let deduction: number;
   let lines = {};
   if (input.elections.state === "standard") {
@@ -74,7 +79,11 @@ function california({ input, program }: BaseRuleContext): readonly StateTaxBase[
     };
   }
   return [
-    makeBase(input, { ...income, deduction, exemptions: number(p, "personal-exemption-deduction", "USD/year") }, lines),
+    makeBase(
+      input,
+      { ...income, deduction, exemptions: number(p, "personal-exemption-deduction", "USD/year") },
+      { ...lines, ...(careAddback > 0 && { dependentCareWageAddback: careAddback }) },
+    ),
   ];
 }
 

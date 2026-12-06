@@ -1,0 +1,84 @@
+Title: FTB analysis of Public Law 119-21 sections 70404 and 70405
+URL: https://www.ftb.ca.gov/about-ftb/data-reports-plans/Summary-of-Federal-Income-Tax-Changes/index.html
+Fetched: 2026-12-05
+SHA-256 of the original: bd085b5bc02e4ed7ec4f6d25815a013f5df0c399236a0b43fc68a1a6a770316f
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+### Details of Public Law 119-21, section 70404, One Big Beautiful Bill Act
+
+Act Section Title
+Enhancement of the dependent care assistance program
+One Big Beautiful Bill Act
+Act Section Number
+70404
+Federal Analysis
+Fed Effective Date
+07/04/2025
+Fed Operative Date
+Applies to taxable years beginning after 12/31/25.
+IRC Section
+129
+Federal Background
+N/A
+Summary of Federal Change
+
+This provision modifies the employer-provided dependent care assistance program by increasing the amount eligible for the gross income exclusion from $5,000 ($2,500 in case of a separate return by a married individual) to $7,500 ($3,750 in the case of a separate return by a married individual).
+
+California Analysis
+Does California Conform?
+No
+Relevant RTC Sections
+17131
+California Impact
+
+California conforms to the employer-provided dependent care assistance exclusion from gross income as of the specified date of January 1, 2025, without any modifications. As a result, California does not conform to the federal provision that increases the employer-provided dependent care assistance exclusion amount because this change was made after the specified date of January 1, 2025.
+
+Revenue Impact
+N/A
+
+### Details of Public Law 119-21, section 70405, One Big Beautiful Bill Act
+
+Act Section Title
+Enhancement of child and dependent care tax credit
+One Big Beautiful Bill Act
+Act Section Number
+70405
+Federal Analysis
+Fed Effective Date
+07/04/2025
+Fed Operative Date
+Applies to taxable years beginning after 12/31/2025.
+IRC Section
+21
+Federal Background
+
+The child and dependent care credit is for employment-related expenses paid during a taxable year, calculated as a percentage of eligible expenses that are limited to $3,000 for 1 qualifying individual and $6,000 for 2 or more qualifying individuals.
+
+Summary of Federal Change
+
+This provision increases the applicable percentage for employment-related expenses from 35 percent to 50 percent. The provision also modifies the two-part phase out applicable to the 50 percent credit rate. Under the first part, the 50 percent credit rate is reduced, but not below 35 percent, by 1 percentage point for each $2,000, or fraction thereof, of adjusted gross income (AGI) above $15,000. Under the second part, the 35 percent credit rate "floor" is reduced, but not below 20 percent, by 1 percentage point for each $2,000 ($4,000 in the case of a joint return), or fraction thereof, of AGI above $75,000 ($150,000 in the case of a joint return).
+
+California Analysis
+Does California Conform?
+Yes, with modifications
+Relevant RTC Sections
+17052.6
+California Impact
+
+California automatically conforms to the child and dependent care credit, with modifications and these changes impact the computation of the California credit.
+
+The California child and dependent care credit is allowed based on a percentage of the taxpayer’s federal child and dependent care tax credit for the taxable year. The percentages are:
+
+Credit percentage | Credit percentage
+$40,000 | 50%
+Over $40,000 but not over $70,000 | 43%
+Over $70,000 but not over $100,000 | 34%
+Over $100,000 | 0%
+
+The credit is limited to household services and care provided within California.
+
+Revenue Impact
+
+26/27 | 27/28 | 28/29 | 29/30
+Baseline | Baseline | Baseline | Baseline
