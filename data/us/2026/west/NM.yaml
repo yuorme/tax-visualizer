@@ -1554,8 +1554,6 @@ incomeTax:
           basis: published
           estimated: false
         params:
-          requires-care-claim: true
-          uses-filed-care-lines: true
           modified-gross-income-maximum:
             status: available
             value: 30160

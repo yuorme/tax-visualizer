@@ -38,7 +38,11 @@ export function pitRcIncome(
     (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ??
     (input.federal && federalLines({ federal: input.federal }).additionalLines.careExcludedBenefits) ??
     0;
-  return wages + pensions + benefits + (unit.nmPitRc?.additionalHouseholdIncome ?? 0);
+  const total = wages + pensions + benefits + (unit.nmPitRc?.additionalHouseholdIncome ?? 0);
+  // PIT-RC line 12 cannot fall below the filed PIT-1 line 9.
+  return input.federal
+    ? Math.max(total, Math.round(federalLines({ federal: input.federal }).adjustedGrossIncome))
+    : total;
 }
 /** Sum accepted payroll amounts in cents before rounding any household income line to dollars. */
 export function wageCents(w: CreditInput["workers"][number]): number {

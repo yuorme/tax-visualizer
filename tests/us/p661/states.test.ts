@@ -394,6 +394,8 @@ test("New Mexico tests December age, gross income and actual net payments for PI
   stateResult(s);
   s.filingUnit.dependents[0].age = 14;
   person.netExpenses[0].amountPaid = 0;
+  assert.ok(gap());
+  s.filingUnit.nmPitRc = { allPaymentsInCareClaim: true };
   stateResult(s);
 });
 

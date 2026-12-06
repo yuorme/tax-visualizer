@@ -161,11 +161,21 @@ export const filingUnitSchema = z
     wiFirstSpouseCareWageAddition: nonnegativeSchema.int().optional(),
     // DOR's reserved amount on Form 7203 after proration. Zero records a denied or unclaimed credit.
     neForm7203ReservedAmount: nonnegativeSchema.int().optional(),
+    // All children named on the approved Form 7203 Part B, including children now claimed elsewhere.
+    neForm7203CertifiedChildIds: z
+      .array(z.string().min(1))
+      .refine(ids => new Set(ids).size === ids.length, "Each Form 7203 certified child may appear only once")
+      .optional(),
     nmPitRc: z
       .strictObject({
         // Remaining whole-dollar line 12 income of all household members beyond wages, pensions and care benefits.
         // An explicit zero confirms those entries account for the entire household's modified gross income.
         additionalHouseholdIncome: nonnegativeSchema.int().optional(),
+        // When true, all potentially eligible state payments are included in the shared care entries.
+        // Amounts and dates can then bound the state award while the PIT-CG statements are missing.
+        allPaymentsInCareClaim: z.literal(true).optional(),
+        // Worksheet column B for custodial children absent from the dependent roster.
+        custodialYearEndAges: z.record(z.string().min(1), nonnegativeSchema.int()).optional(),
         // Complete signed PIT-CG entries by dependent ID, including eligible custodial children.
         // List distinct days at each net daily fee only for qualifying NM providers, while the household
         // support, gainful work (or joint disabled-spouse exception) and public assistance tests were met.
@@ -266,6 +276,9 @@ export const filingUnitSchema = z
     if (u.dependentCare) {
       const { persons, deemedEarningsMonths = [] } = u.dependentCare;
       for (const person of persons) {
+        const yearEnd = u.nmPitRc?.custodialYearEndAges?.[person.personId];
+        if (yearEnd !== undefined && (yearEnd < person.ageAtCare || yearEnd > person.ageAtCare + 1))
+          ctx.addIssue({ code: "custom", message: "PIT-RC year-end age must agree with age during care" });
         const member = [...u.adults, ...u.dependents].find(m => m.id === person.personId);
         if (member && (person.ageAtCare > member.age || person.ageAtCare < member.age - 1))
           ctx.addIssue({ code: "custom", message: "Age during care must agree with year-end age" });

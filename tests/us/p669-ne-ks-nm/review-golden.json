@@ -1,0 +1,11 @@
+{
+  "nmIndependentCare": { "federal": 86, "state": 234, "yearlyTax": -11981.5, "withoutStateClaim": -11747.5 },
+  "neReplacement": { "state": 0, "yearlyTax": 931 },
+  "neFreeCare": [
+    { "income": 23000, "age": 5, "reserved": 2000, "yearlyTax": -6810.5, "withoutClaim": -4810.5 },
+    { "income": 60000, "age": 3, "reserved": 2000, "yearlyTax": 5637, "withoutClaim": 7637 }
+  ],
+  "nmCustodialBirthday": { "at14": 320, "at15": 0 },
+  "nmFiledIncome": { "agi": 30161, "state": 0, "atCeiling": 30160, "possibleAtCeiling": 320 },
+  "nmOffsetZero": { "federal": 540, "state": 0, "yearlyTax": -5768.5 }
+}

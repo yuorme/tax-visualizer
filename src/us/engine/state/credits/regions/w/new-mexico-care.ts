@@ -1,7 +1,7 @@
 import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
-import { federalCareLine, hasForm2441Lines } from "../../form-2441-match.ts";
+import { federalCareLine } from "../../form-2441-match.ts";
 import { CoverageError, federalLines, number } from "../../shared.ts";
 import type { CreditComponentDefinition } from "../../types.ts";
 import { pitRcIncome } from "./common.ts";
@@ -30,9 +30,8 @@ function possiblePeriods(unit: FilingUnit, ageLimit: number, year: number): Care
   const annual = (netPaid: number, firstMonth = 1) => [{ days: calendarDays(year, firstMonth), netPaid }];
   if (unit.paScheduleDC) return unit.paScheduleDC.qualifyingExpenses.map(netPaid => annual(netPaid));
   return (unit.dependentCare?.persons ?? []).flatMap(person => {
-    if (unit.adults.some(a => a.id === person.personId)) return [];
+    if (eligibility(unit, person.personId, ageLimit) === false) return [];
     const member = unit.dependents.find(d => d.id === person.personId);
-    if (member?.providedOverHalfOwnSupport || (member?.age ?? person.ageAtCare) >= ageLimit) return [];
     const firstMonth = member?.age === 0 ? (member.dcChildCare?.birthMonth ?? 1) : 1;
     if (typeof person.netExpenses === "number") return [annual(person.netExpenses, firstMonth)];
     const byMonth = new Map<number, number>();
@@ -47,32 +46,54 @@ function possiblePeriods(unit: FilingUnit, ageLimit: number, year: number): Care
   });
 }
 
-function statementPeriods(
-  unit: FilingUnit,
-  entries: NonNullable<NonNullable<FilingUnit["nmPitRc"]>["qualifyingCare"]>,
-  ageLimit: number,
-  year: number,
-) {
-  return Object.entries(entries).flatMap(([id, periods]) => {
-    const child = unit.dependents.find(d => d.id === id);
-    const person = unit.dependentCare?.persons.find(p => p.personId === id);
-    // A listed non-roster recipient attests the PIT-RC custody exception and December age.
-    if (unit.adults.some(a => a.id === id) || child?.providedOverHalfOwnSupport) return [];
-    const age = child?.age ?? person?.ageAtCare;
-    if (age === undefined)
-      throw new CoverageError(
-        "nmPitRc.qualifyingCare",
-        "Identify the PIT-CG child on the household or custodial care roster. See https://github.com/yuorme/tax-visualizer/issues/693.",
-      );
-    if (age >= ageLimit) return [];
-    const firstMonth = child?.age === 0 ? child.dcChildCare?.birthMonth : undefined;
-    if (periods.reduce((sum, p) => sum + p.days, 0) > calendarDays(year, firstMonth))
-      throw new CoverageError(
-        "nmPitRc.qualifyingCare",
-        "PIT-CG days exceed the child's available calendar days. See https://github.com/yuorme/tax-visualizer/issues/693.",
-      );
-    return [periods.map(p => ({ days: p.days, netPaid: decimalProduct(p.days, p.dailyFee) }))];
-  });
+// PIT-CG column B uses December age. Service age bounds it within one year for a custodial child.
+function eligibility(unit: FilingUnit, id: string, ageLimit: number) {
+  const child = unit.dependents.find(d => d.id === id);
+  if (unit.adults.some(a => a.id === id) || child?.providedOverHalfOwnSupport) return false;
+  const yearEnd = child?.age ?? unit.nmPitRc?.custodialYearEndAges?.[id];
+  if (yearEnd !== undefined) return yearEnd < ageLimit;
+  const ageAtCare = unit.dependentCare?.persons.find(p => p.personId === id)?.ageAtCare;
+  if (ageAtCare === undefined || ageAtCare + 1 === ageLimit) return undefined;
+  return ageAtCare < ageLimit;
+}
+
+function availableDays(unit: FilingUnit, id: string, year: number) {
+  const child = unit.dependents.find(d => d.id === id);
+  return calendarDays(year, child?.age === 0 ? child.dcChildCare?.birthMonth : undefined);
+}
+
+function worksheetBounds(unit: FilingUnit, ageLimit: number, year: number) {
+  const claim = unit.nmPitRc;
+  const lower: CarePeriod[][] = [];
+  const upper: CarePeriod[][] = [];
+  if (claim?.qualifyingCare) {
+    for (const [id, rows] of Object.entries(claim.qualifyingCare)) {
+      const eligible = eligibility(unit, id, ageLimit);
+      if (eligible === false) continue;
+      const periods = rows.map(p => ({ days: p.days, netPaid: decimalProduct(p.days, p.dailyFee) }));
+      const days = availableDays(unit, id, year);
+      if (rows.reduce((sum, p) => sum + p.days, 0) > days) {
+        upper.push([{ days, netPaid: decimalSum(...periods.map(p => p.netPaid)) }]);
+      } else {
+        upper.push(periods);
+        if (eligible) lower.push(periods);
+      }
+    }
+  } else if (claim?.allPaymentsInCareClaim) {
+    if (unit.dependentCare?.caServiceLocation !== "california") upper.push(...possiblePeriods(unit, ageLimit, year));
+  } else {
+    // State-only expenses can belong to any eligible child, independently of federal recipients and fees.
+    const ids = new Set([
+      ...unit.dependents.map(d => d.id),
+      ...(unit.dependentCare?.persons ?? []).map(p => p.personId),
+      ...Object.keys(claim?.custodialYearEndAges ?? {}),
+    ]);
+    for (const id of ids) {
+      if (eligibility(unit, id, ageLimit) !== false)
+        upper.push([{ days: availableDays(unit, id, year), netPaid: Infinity }]);
+    }
+  }
+  return { lower, upper };
 }
 
 export const newMexicoDayCare: CreditComponentDefinition = {
@@ -81,40 +102,33 @@ export const newMexicoDayCare: CreditComponentDefinition = {
   calculate: (environment, { id, params }) => {
     const { input } = environment;
     const unit = input.filingUnit;
-    const claim = unit.nmPitRc;
     if (
-      (!claim?.qualifyingCare && unit.dependentCare?.caServiceLocation === "california") ||
       pitRcIncome(input) > number(params, "modified-gross-income-maximum", "USD/year") ||
       unit.adults.some(federallyClaimable) ||
       !input.workers.some(w => w.grossAnnualWages > 0)
     )
       return { amount: 0 };
-    const ageLimit = number(params, "child-age-exclusive", "years");
+    const { lower, upper } = worksheetBounds(unit, number(params, "child-age-exclusive", "years"), input.data.year);
+    const gross = dayCareRebate(upper, 0, params);
+    if (!gross) return { amount: 0 };
     const filed = federalLines(input).additionalLines;
-    let maximum: number;
-    if (claim?.qualifyingCare) {
-      maximum = dayCareRebate(statementPeriods(unit, claim.qualifyingCare, ageLimit, input.data.year), 0, params);
-    } else if (!unit.dependentCare?.persons.length && !unit.paScheduleDC && hasForm2441Lines(filed)) {
-      // A standalone federal worksheet need not identify who received the care or how many days it covered.
-      maximum = Math.min(
-        number(params, "return-maximum", "USD/year"),
-        (filed.careQualifyingPersons ?? Infinity) * number(params, "per-child-maximum", "USD/year"),
-        filed.careNetExpenses === undefined
-          ? Infinity
-          : Math.round(decimalProduct(filed.careNetExpenses, number(params, "expense-rate", "fraction"))),
-      );
-    } else {
-      maximum = dayCareRebate(possiblePeriods(unit, ageLimit, input.data.year), 0, params);
-    }
-    if (!maximum) return { amount: 0 };
     const allowed =
       filed.dependentCareCredit ??
-      (filed.careExpenseBasis === 0 ? 0 : federalCareLine(environment, "dependentCareCredit"));
-    if (allowed >= maximum) return { amount: 0 };
-    if (claim?.qualifyingCare && claim.additionalHouseholdIncome !== undefined) return { amount: maximum - allowed };
+      (filed.careExpenseBasis === 0 || filed.careNetExpenses === 0
+        ? 0
+        : federalCareLine(environment, "dependentCareCredit"));
+    const maximum = Math.max(0, gross - allowed);
+    if (!maximum) return { amount: 0 };
+    const claim = unit.nmPitRc;
+    if (claim?.qualifyingCare && dayCareRebate(lower, allowed, params) !== maximum)
+      throw new CoverageError(
+        "nmPitRc.qualifyingCare",
+        "Confirm PIT-CG recipient, December age and distinct eligible service days. See https://github.com/yuorme/tax-visualizer/issues/693.",
+      );
+    if (claim?.qualifyingCare && claim.additionalHouseholdIncome !== undefined) return { amount: maximum };
     throw new CoverageError(
       id,
-      `PIT-RC could refund up to $${(maximum - allowed).toLocaleString("en-US")}. Confirm ${claim?.qualifyingCare ? "the remaining PIT-RC household income" : "eligible days and fees on the PIT-CG statements"}. See https://github.com/yuorme/tax-visualizer/issues/693.`,
+      `PIT-RC could refund up to $${maximum.toLocaleString("en-US")}. Confirm ${claim?.qualifyingCare ? "the remaining PIT-RC household income" : "eligible days and fees on the PIT-CG statements"}. See https://github.com/yuorme/tax-visualizer/issues/693.`,
     );
   },
 };

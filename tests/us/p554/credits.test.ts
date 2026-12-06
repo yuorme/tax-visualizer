@@ -77,6 +77,7 @@ test("NM counts a qualifying relative for the rebate alone", () => {
 test("NM counts a child claimed by the noncustodial parent for the child credit and rebate", () => {
   const s = renter("US-NM");
   s.filingUnit.dependents = [child("child", { monthsInHome: 4, eitcQualifyingChild: false })];
+  s.filingUnit.nmPitRc = { qualifyingCare: {} };
   const expected = { "nm-child-income-credit": 656, "nm-low-income-comprehensive-rebate": 124 };
   assert.deepEqual(result(s, Object.keys(expected)).credits, expected);
 });
@@ -84,6 +85,7 @@ test("NM counts a child claimed by the noncustodial parent for the child credit 
 test("NM custodial parent releases the dependent claim and keeps the EITC child", () => {
   const s = renter("US-NM");
   s.filingUnit.dependents = [child("child", { monthsInHome: 8, childTaxCreditQualifyingChild: false })];
+  s.filingUnit.nmPitRc = { qualifyingCare: {} };
   const expected = {
     "nm-child-income-credit": 0,
     "nm-low-income-comprehensive-rebate": 94,

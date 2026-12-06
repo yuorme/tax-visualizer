@@ -144,7 +144,6 @@ export function createStateCreditCalculator(
             !care?.persons.length &&
             !care?.excludedDependentCareBenefits &&
             !care?.orStudentCare &&
-            !(program.program === "nm-child-day-care-v1" && input.filingUnit.nmPitRc?.qualifyingCare) &&
             !(
               (program.params["uses-filed-care-lines"] === true ||
                 program.program === "ks-dependent-care-v1" ||
