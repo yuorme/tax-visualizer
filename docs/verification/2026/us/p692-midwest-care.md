@@ -55,6 +55,25 @@ $3,000/$2,500 paid, the draft's ordinary lines give $4,000 × 20% = $800. The st
 As of December 6, Minnesota lists the October 1 M1CD as a final draft. The birth-year worksheet carries estimated
 evidence pending verification against the filed form. [Minnesota draft forms][mn-index] · [Final-form follow-up][issue]
 
+A January newborn with just one month in the home fails the half-of-life test. Ordinary care for an eight-year-old
+then gives $600 at $50,000/$4,000 wages and $8,000 paid (one-person $3,000 cap), or $400 at $40,000/$10,000
+and $2,000 paid. Exclude the newborn from both payments and count even if a federal payment row named the baby.
+Two completed months at home exceed half of even a 92-day October newborn's life. For a November 1 birth,
+one completed month can mean 30 or 31 of 61 days, which fall on opposite sides of half.
+[Publication 503][irs-residence] · [Final review households][final-golden]
+
+At $1,000/$0 with five student months and $0 pay in each, uncertain residence for an eight-year-old changes the
+monthly floor. The resident newborn gives round(($1,000 + 5 × $250) × 35%) = $788 with one qualifying person.
+With two, the $500 floor fills the $3,000 newborn cap and the credit is $1,050. A filed lesser-earner line of
+$1,000 alone also leaves combined earnings open. With four or eight months allocated to the unwaged spouse,
+the same filed line can yield $700 or $1,050. [M1CD, steps 1–5 and lines 2–3][mn-form]
+
+Section 290.067 subd. 1a(b) counts qualifying individuals. The draft M1CD Table 2, column (d) describes payments
+for two people, while line 28 uses the qualifying-person count. The operator calculation follows the statute.
+At $50,000/$4,000 with $3,000 excluded, a qualifying eight-year-old with no payment increases the newborn's
+remaining ceiling from $0 to $3,000 and gives $600. Recheck column (d) on the final form.
+[Statute][mn-law] · [M1CD][mn-form] · [Final-form checklist][issue]
+
 ## Wisconsin
 
 For joint wages of $25,000/$8,000, net care of $10,000 for a child and $1,000 for an incapable spouse, federal
@@ -88,6 +107,19 @@ The earlier Wisconsin exclusion-boundary test uses $50,000 HOH and a five-year-o
 the $1 addback gives round($1 × 35%) = $0. With $7,500 excluded it gives $875. Both the named and unnamed
 versions establish the addback and entitlement. [WI-2441 lines 3–14][wi-form]
 
+At $90,000/$90,000, $12,000 of paid care and $7,500 excluded, one named child gives $10,000 × 27% = $2,700.
+Seven recorded months of spouse incapacity leave the separate WI-2441 residence question open. If the spouse
+qualifies, $14,500 × 27% = $3,915. Without an exclusion, the same $12,000 yields $2,700 or $3,240 if a second
+child turned 13 or a newborn's residence is uncertain. Two months at home could be a small part of a January
+baby's life or all of a November baby's life. [WI-2441, definitions and line 2][wi-instructions] ·
+[Publication 503][irs-residence] · [Final review households][final-golden]
+
+At $30,000/$2,000 with no payment rows or filed monthly earnings, the already-excluded $7,500 establishes the
+section 129(b) lesser-earner limit, which includes deemed earnings under section 21(d)(2). WI-2441 lines 7 and 8
+use federal earned income. The $2,500 addback is fully covered, giving a $1,025 entitlement at 41% and $292
+applied. The $2,000 cash wage alone would give only $820. [26 USC §129(b)][us-benefits] ·
+[WI-2441 lines 7–8][wi-instructions]
+
 ## Iowa
 
 The election covers both spouses. On $40,000/$10,000 of joint wages, Iowa taxable income of $17,800 is below the
@@ -100,9 +132,10 @@ of their expenses determine the actual refund. The shared care amounts do not es
 A filed current-year Form 2441 expense basis of $0 also settles the ordinary Iowa award. At $50,000 HOH the
 percentage applies to a $0 tentative credit even when the tentative line was omitted. [§422.12C(1)][ia-law]
 
+[final-golden]: ../../../../tests/us/p669-midwest/final-review-golden.json
 [review-golden]: ../../../../tests/us/p669-midwest/review-golden.json
-[irs-residence]: https://www.irs.gov/pub/irs-dft/p503--dft.pdf#page=4
-[us-benefits]: https://www.govinfo.gov/link/uscode/26/129
+[irs-residence]: ../sources/p692-irs-pub503.txt
+[us-benefits]: ../sources/p4-fed-usc-129.txt
 [golden]: ../../../../tests/us/p669-midwest/followup-golden.json
 [issue]: https://github.com/yuorme/tax-visualizer/issues/692
 [mn-law]: https://www.revisor.mn.gov/statutes/cite/290.067

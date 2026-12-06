@@ -4,6 +4,7 @@ import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { input as creditInput } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
+import finalReview from "./final-review-golden.json" with { type: "json" };
 import followup from "./followup-golden.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
@@ -773,4 +774,184 @@ test("WI-2441 allocates remaining annual pay inside the year when all twelve mon
     // $3,251 annual wages plus $249–$250 of deemed pay. Both line 9 endpoints give $1,225.
     assert.equal(result(s).credit("wi-dependent-care"), 1225);
   }
+});
+
+test("M1CD keeps ordinary paid care after a January newborn fails residence", () => {
+  for (const row of finalReview.mnNonresident) {
+    const s = operator(row.wages, [0, row.olderPayment], [0, 8]);
+    const infant = s.filingUnit.dependents[0];
+    infant.monthsInHome = 1;
+    infant.dcChildCare = { birthMonth: 1, receivedDistrictSubsidy: false, claimedByAnotherTaxpayer: false };
+    const care = s.filingUnit.dependentCare;
+    assert.ok(care);
+    // If the newborn was named, neither their paid expenses nor their place in the federal count may carry over.
+    care.persons[0].netExpenses = 4000;
+    assert.equal(result(s).credit("mn-dependent-care"), row.credit);
+    care.persons.shift();
+    const ordinary = result(s);
+    assert.equal(ordinary.credit("mn-dependent-care"), row.credit);
+    if (row.stateTax !== undefined) assert.equal(ordinary.income.stateTaxes[0].netIncomeTax, row.stateTax);
+  }
+});
+
+test("M1CD uses both monthly earnings floors when the second child's residence is unresolved", () => {
+  const row = finalReview.mnMonths;
+  const s = operator(row.wages, [row.newbornPayment], [0]);
+  const older = child(8, { monthsInHome: 6 });
+  s.filingUnit.dependents.push(older);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.deemedEarningsMonths = Array.from({ length: 5 }, (_, i) => ({
+    workerId: "adult-1",
+    month: i + 1,
+    reason: "student",
+    actualEarnedIncome: 0,
+  }));
+  assert.ok(gaps(s).some(g => g.path === "residenceTestMet" && g.reason.includes("/692")));
+  const person = { personId: older.id, ageAtCare: older.age, netExpenses: 0, residenceTestMet: false };
+  care.persons.push(person);
+  assert.equal(result(s).credit("mn-dependent-care"), row.one);
+  person.residenceTestMet = true;
+  assert.equal(result(s).credit("mn-dependent-care"), row.two);
+});
+
+test("M1CD removes a nonresident newborn from the ordinary monthly earnings floor", () => {
+  const s = operator([50000, 0], [0, 2500], [0, 8]);
+  const infant = s.filingUnit.dependents[0];
+  infant.monthsInHome = 1;
+  infant.dcChildCare = { birthMonth: 1, receivedDistrictSubsidy: false, claimedByAnotherTaxpayer: false };
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.deemedEarningsMonths = Array.from({ length: 5 }, (_, i) => ({
+    workerId: "adult-1",
+    month: i + 1,
+    reason: "student",
+    actualEarnedIncome: 0,
+  }));
+  // Five one-person months give $1,250. Counting the ineligible baby would double the $250 award.
+  assert.equal(result(s).credit("mn-dependent-care"), 250);
+});
+
+test("M1CD distinguishes filed lesser earnings from the parents' combined earnings", () => {
+  const s = operator([1000, 0], [0], [0]);
+  delete s.filingUnit.dependentCare;
+  const filed = filedCredit(s, {
+    careQualifyingPersons: 1,
+    careEarnedIncomeLimit: 1000,
+    careNetExpenses: 0,
+    careExcludedBenefits: 0,
+  });
+  assert.equal(filed.status, "incomplete");
+  assert.ok(filed.gaps.some(g => g.reason.includes("/692")));
+  // Both are students. In one overlapping month the earning parent claims the month and earns all $1,000.
+  // The unwaged spouse claims four or eight other months. The lesser-earner line stays at $1,000.
+  for (const adult of s.filingUnit.adults) adult.careFullTimeStudent = true;
+  for (const [count, credit] of [
+    [4, 700],
+    [8, 1050],
+  ]) {
+    s.filingUnit.dependentCare = {
+      persons: [{ personId: s.filingUnit.dependents[0].id, ageAtCare: 0, netExpenses: 0 }],
+      deemedEarningsMonths: [
+        { workerId: "adult-0", month: 12, actualEarnedIncome: 1000, reason: "student" },
+        ...Array.from({ length: count }, (_, i) => ({
+          workerId: "adult-1",
+          month: i + 1,
+          actualEarnedIncome: 0,
+          reason: "student" as const,
+        })),
+      ],
+    };
+    const r = result(s);
+    assert.equal(r.income.federal.additionalLines.careEarnedIncomeLimit, 1000);
+    assert.equal(r.credit("mn-dependent-care"), credit);
+  }
+});
+
+test("M1CD includes the month of birth when checking half-of-life residence", () => {
+  for (const [birthMonth, monthsInHome] of [
+    [10, 2],
+    [11, 1],
+    [11, 0],
+  ]) {
+    const s = operator([50000, 0], [0], [0]);
+    const infant = s.filingUnit.dependents[0];
+    infant.monthsInHome = monthsInHome;
+    infant.dcChildCare = { birthMonth, receivedDistrictSubsidy: false, claimedByAnotherTaxpayer: false };
+    if (birthMonth === 10) assert.equal(result(s).credit("mn-dependent-care"), 600);
+    else assert.ok(gaps(s).some(g => g.path === "residenceTestMet" && g.reason.includes("/692")));
+  }
+});
+
+test("M1CD counts a qualifying eight-year-old with no payment toward the exclusion ceiling", () => {
+  const row = finalReview.mnUnlisted;
+  const s = operator(row.wages, [0], [0], row.excluded);
+  assert.equal(result(s).credit("mn-dependent-care"), row.one);
+  s.filingUnit.dependents.push(child(8));
+  assert.equal(result(s).credit("mn-dependent-care"), row.two);
+});
+
+test("WI-2441 needs the unlisted spouse's qualification when incapacity can change the cap", () => {
+  const row = finalReview.wiCount;
+  const s = scenario("WI", row.wages, [row.net], 7500);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  const spouse = s.filingUnit.adults[1];
+  care.deemedEarningsMonths = Array.from({ length: 7 }, (_, i) => ({
+    workerId: spouse.id,
+    month: i + 1,
+    reason: "incapable",
+    actualEarnedIncome: 0,
+  }));
+  assert.ok(gaps(s).some(g => g.path === "dependentCare.persons" && g.reason.includes("/692")));
+  const person = {
+    personId: spouse.id,
+    ageAtCare: spouse.age,
+    incapableOfSelfCare: true,
+    netExpenses: 0,
+    residenceTestMet: false,
+  };
+  care.persons.push(person);
+  const one = result(s);
+  assert.equal(one.credit("wi-dependent-care"), row.one);
+  assert.equal(one.bar.tax.netYearlyTax, row.yearlyOneWithAddback);
+  person.residenceTestMet = true;
+  const two = result(s);
+  assert.equal(two.credit("wi-dependent-care"), row.twoWithAddback);
+  assert.equal(two.bar.tax.netYearlyTax, row.yearlyTwoWithAddback);
+});
+
+test("WI-2441 preserves the age-at-care and newborn residence boundaries for an unlisted second child", () => {
+  const row = finalReview.wiCount;
+  const s = scenario("WI", row.wages, [row.net]);
+  const second = child(13);
+  s.filingUnit.dependents.push(second);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  const missing = () => assert.ok(gaps(s).some(g => g.path === "dependentCare.persons" && g.reason.includes("/692")));
+  missing();
+  const person = { personId: second.id, ageAtCare: 13, netExpenses: 0 };
+  care.persons.push(person);
+  assert.equal(result(s).credit("wi-dependent-care"), row.one);
+  person.ageAtCare = 12;
+  assert.equal(result(s).credit("wi-dependent-care"), row.two);
+  care.persons.pop();
+  second.age = 0;
+  second.monthsInHome = 2;
+  missing();
+  for (const [birthMonth, expected] of [
+    [1, row.one],
+    [11, row.two],
+  ]) {
+    second.dcChildCare = { birthMonth, receivedDistrictSubsidy: false, claimedByAnotherTaxpayer: false };
+    assert.equal(result(s).credit("wi-dependent-care"), expected);
+  }
+});
+
+test("WI-2441's filed exclusion covers the addback even when Form 1 caps the applied credit", () => {
+  const row = finalReview.wiFiledExclusion;
+  const s = scenario("WI", row.wages, [], row.excluded);
+  const r = result(s);
+  assert.equal(r.line("credit:wi-dependent-care:entitlement"), row.entitlement);
+  assert.equal(r.credit("wi-dependent-care"), row.applied);
 });

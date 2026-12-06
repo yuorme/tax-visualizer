@@ -1,0 +1,232 @@
+Title: IRS draft 2026 Publication 503, Child and Dependent Care Expenses
+URL: https://www.irs.gov/pub/irs-dft/p503--dft.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 7d2218243ce4e924ce530c57f94ae5804de660d0e291321e460ca772c93409c1
+Publication date modified: 2026-10-28
+PDF pages: 3-4 of 21
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 21 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTYou may have to pay employment taxes. If you pay
+someone to come to your home and care for your depend
+ent or spouse, you may be a household employer who has
+to pay employment taxes. Usually, you aren’t a household
+employer if the person who cares for your dependent or
+spouse does so at their home or place of business. See
+Do You Have Household Employees, later.
+Photographs of missing children. The IRS is a proud
+partner with the National Center for Missing & Exploited
+Children® (NCMEC). Photographs of missing children se
+lected by the Center may appear in this publication on
+pages that would otherwise be blank. You can help bring
+these children home by looking at the photographs and
+calling 1-800-THE-LOST (1-800-843-5678) if you recog
+nize a child.
+Introduction
+This publication explains the tests you must meet to claim
+the credit for child and dependent care expenses. It ex
+plains how to figure and claim the credit.
+You may be able to claim the credit if you pay someone
+to care for your dependent who is under age 13 or for
+your spouse or dependent who isn’t able to care for them
+selves. Beginning in 2026, the credit can be up to 50% of
+your employment-related expenses. To qualify, you must
+pay these expenses so you (or your spouse if filing jointly)
+can work or look for work.
+This publication also discusses some of the employ
+ment tax rules for household employers.
+Dependent care benefits. If you received any depend
+ent care benefits from your employer during the year, you
+may be able to exclude all or part of them from your in
+come. You must complete Form 2441, Part III, before you
+can figure the amount of your credit. See Dependent Care
+Benefits under How To Figure the Credit, later.
+Comments and suggestions. We welcome your com
+ments about this publication and suggestions for future
+editions.
+You can send us comments through IRS.gov/
+FormComments. Or, you can write to the Internal Revenue
+Service, Tax Forms and Publications, 1111 Constitution
+Ave. NW, IR-6526, Washington, DC 20224.
+Although we can’t respond individually to each com
+ment received, we do appreciate your feedback and will
+consider your comments and suggestions as we revise
+our tax forms, instructions, and publications. Don’t send
+tax questions, tax returns, or payments to the above ad
+dress.
+Getting answers to your tax questions. If you have
+a tax question not answered by this publication or the How
+To Get Tax Help section at the end of this publication, go
+to the IRS Interactive Tax Assistant page at IRS.gov/ITA
+where you can find topics by using the search feature or
+viewing the categories listed.
+Getting tax forms, instructions, and publications.
+Go to IRS.gov/Forms to download current- and prior-year
+forms, instructions, and publications. Some forms availa
+ble for download are for your records or reference only
+and should not be used for filing or furnishing, including
+certain forms that require special red ink. You can go to
+IRS.gov/OrderForms to order current forms, instructions,
+and publications or call 800-829-3676 to order prior-year
+forms and instructions. The IRS will process your order for
+forms and publications as soon as possible. Don’t resub
+mit requests you’ve already sent us.
+Useful Items
+You may want to see:
+Publication
+501 Dependents, Standard Deduction, and Filing
+Information
+926 Household Employer’s Tax Guide
+Form (and Instructions)
+2441 Child and Dependent Care Expenses
+Schedule H (Form 1040) Household Employment
+Taxes
+W-10 Dependent Care Provider’s Identification and
+Certification
+See How To Get Tax Help near the end of this publication
+for additional information.
+Can You Claim the Credit?
+To be able to claim the credit for child and dependent
+care expenses, you must file Form 1040, 1040-SR, or
+1040-NR, and meet all the tests in Tests you must meet to
+claim a credit for child and dependent care expenses next.
+Tests you must meet to claim a credit for child and
+dependent care expenses. To be able to claim the
+credit for child and dependent care expenses, you must
+meet all the following tests.
+1. Qualifying Person Test. The care must be for one or
+more qualifying persons who are identified on Form
+2441. (See Who Is a Qualifying Person, later.)
+2. Earned Income Test. You (and your spouse if filing
+jointly) must have earned income during the year.
+(However, see Rule for student-spouse or spouse not
+able to care for self under You Must Have Earned
+Income, later.)
+3. Work-Related Expense Test. You must pay child
+and dependent care expenses so you (or your spouse
+if filing jointly) can work or look for work. (See Are
+These Work-Related Expenses, later.)
+4. You must make payments for child and dependent
+care to someone you (and your spouse) can’t claim
+as a dependent. If you make payments to your child
+(including stepchild or foster child), they can’t be your
+dependent and must be age 19 or older by the end of
+the year. You can’t make payments to:
+501
+926
+2441
+Schedule H (Form 1040)
+W-10
+2 Publication 503 (2026)
+
+--- PDF page 4 of 21 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTa. Your spouse, or
+b. The parent of your qualifying person if your qualify
+ing person is your child and under age 13.
+See Payments to Relatives or Dependents under
+Are These Work-Related Expenses, later.
+5. Joint Return Test. Your filing status may be single,
+head of household, or qualifying surviving spouse. If
+you are married, you must file a joint return, unless
+an exception applies to you. See What’s Your Filing
+Status, later.
+6. Provider Identification Test. You must identify the
+care provider on your tax return. (See Care Provider
+Identification Test, later.)
+7. If you exclude or deduct dependent care benefits
+provided by a dependent care benefit plan, the total
+amount you exclude or deduct must be less than the
+dollar limit for qualifying expenses ($3,000 if you had
+one qualifying person or $6,000 if you had two or
+more qualifying persons) in order for you to claim a
+credit on the remaining amount. See Reduced Dollar
+Limit under How To Figure the Credit, later.
+These tests are presented in Figure A and are also
+explained in detail in this publication.
+Who Is a Qualifying Person?
+Your child and dependent care expenses must be for the
+care of one or more qualifying persons.
+A qualifying person is:
+1. Your qualifying child who is your dependent and who
+was under age 13 when the care was provided (but
+see Child of divorced or separated parents or parents
+living apart, later);
+2. Your spouse who wasn’t physically or mentally able to
+care for themselves and lived with you for more than
+half the year; or
+3. A person who wasn’t physically or mentally able to
+care for themselves, lived with you for more than half
+the year, and either:
+a. Was your dependent, or
+b. Would have been your dependent except that:
+i. They received gross income of $5,300 or
+more,
+ii. They filed a joint return, or
+iii. You, or your spouse if filing jointly, could be
+claimed as a dependent on someone else’s
+2026 return.
+Dependent defined. To be your dependent, a person
+must be your qualifying child or your qualifying relative. In
+determining whether you may claim a person as a qualify
+ing relative for 2026, the person’s gross income must be
+less than $5,300.
+Qualifying child. To be your qualifying child, a child
+must live with you for more than half the year and meet
+other requirements.
+More information. For more information about who is
+a dependent or a qualifying child, see Pub. 501.
+Physically or mentally not able to care for oneself.
+Persons who can’t dress, clean, or feed themselves be
+cause of physical or mental disabilities are considered
+not able to care for themselves. Also, persons who must
+have constant attention to prevent them from injuring
+themselves or others are considered not able to care for
+themselves.
+Person qualifying for part of year. You determine a
+person’s qualifying status each day. For example, if your
+child for whom you pay child and dependent care expen
+ses turns 13 years old and no longer qualifies on Septem
+ber 16, count only those expenses through September 15.
+Also see Yearly limit under Dollar Limit, later.
+Birth or death of otherwise qualifying person. In de
+termining whether a person is a qualifying person, a per
+son who was born or died in 2026 is treated as having
+lived with you for more than half of 2026 if your home was
+the person’s home more than half the time they were alive
+in 2026.
+Taxpayer identification number. You must include on
+your return the name and taxpayer identification number
+(generally, the SSN) of the qualifying person(s). If the cor
+rect information isn’t shown, the credit may be reduced or
+disallowed.
+Individual taxpayer identification number (ITIN) for
+aliens. If your qualifying person is a nonresident or resi
+dent alien who doesn’t have and can’t get an SSN, use
+that person’s ITIN. The ITIN is entered wherever an SSN
+is requested on a tax return. If the alien doesn’t have an
+ITIN, they must apply for one. See Form W-7, Application
+for IRS Individual Taxpayer Identification Number, for de
+tails.
+An ITIN is for tax use only. It doesn’t entitle the holder
+to social security benefits or change the holder’s employ
+ment or immigration status under U.S. law.
+Caution: If your ITIN wasn’t included on at least one U.S.
+federal tax return for the last 3 consecutive tax years, it
+expires on December 31 of the third consecutive tax year,
+and must be renewed before being used again on a U.S.
+federal tax return. See the Instructions for Form W-7 or go
+to IRS.gov/ITIN for more information.
+Adoption taxpayer identification number (ATIN). If
+your qualifying person is a child who was placed in your
+home for adoption and for whom you don’t have an SSN,
+you must get an ATIN for the child. File Form W-7A, Appli
+cation for Taxpayer Identification Number for Pending U.S.
+Adoptions.
+Publication 503 (2026) 3
