@@ -1,0 +1,102 @@
+Title: Indiana 2026 IT-40 Schedule 3 exemptions
+URL: https://forms.in.gov/Download.aspx?id=17336
+Fetched: 2026-12-06
+SHA-256 of the original: dc24c64d7f104f616dcb6db72ca04f9c14a45da4b8fd2867810bad52e2a91a12
+Publication date modified: 2026-10-26
+PDF pages: 25 of 56
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 25 of 56 ---
+
+IT-40 Booklet 2026Page 25
+3. Could you, or your spouse if filing jointly, be claimed as a
+dependent on someone else’s tax return? See Steps 1 and 2.
+Yes. STOP. You cannot claim any dependents.
+No. You can claim this child as a dependent. See Schedule IN-DEP
+instructions below.
+Step 3 Is Your Qualifying Relative Your Dependent?
+A qualifying relative is a person who is your…
+• Son, daughter, stepchild, foster child, or a descendant of any of
+them (for example, your grandchild), or
+• Brother, sister, half brother, half sister, or a son or daughter of any
+of them (for example, your niece, or nephew), or
+• Father, mother, or an ancestor or sibling of either of them (for
+example, your grandmother, grandfather, aunt or uncle), or
+• Any other person (other than your spouse) who lived with you
+all of the year as a member of your household if your relationship
+does not violate local law. If the person did not live with you for
+the required time, see Exception to time lived with you, later.
+AND, who…
+• Was not a qualifying child (see Step 1) of any taxpayer during the
+year. For this purpose, a person isn’t a taxpayer if he or she isn’t
+required to file a U.S. income tax return and either doesn’t file
+such a return or files only to get a refund of withheld income tax
+or estimated tax paid. See Income Tax Information Bulletin #117
+for details and examples.
+• Had gross income of less than $4,400 during the year. If the
+person was permanently and totally disabled, see Exception to
+gross income test, later.
+AND, for whom …
+You provided over half of his or her support during the year. But see
+Children of divorced or separated parents, Multiple support agreements,
+and Kidnapped child, later.
+1. Does any person meet the conditions to be your qualifying relative?
+Yes. Continue.
+No. STOP. You cannot claim this person as a dependent.
+2. Was your qualifying relative a U.S. citizen, a U.S. national,
+U.S. resident alien, or a resident of Canada or Mexico? (See
+federal Publication 519 for the definition of a U.S. national or
+U.S. resident alien.) If your qualifying relative was adopted, see
+Exception to citizen test, later.
+Yes. Continue
+No. STOP. You cannot claim this person as a dependent.
+3. Was your qualifying relative married?
+Yes. See Married person, later.
+No. Continue.
+4. Could you or your spouse if filing jointly, be claimed as a
+dependent on someone else’s tax return this year?
+See Steps 1 and 2.
+Yes. STOP. You cannot claim any dependents.
+No. You can claim this person as a dependent. See Schedule IN-DEP
+instructions below.
+If you are eligible to claim one or more dependent from Step 2
+and/or Step 3, complete Schedule IN-DEP. If one or more claimed
+dependent is adopted, see instructions for IN-DEP-A.
+Line 4 – Age 65 or Older or Blind
+If you and/or your spouse (if filing a joint return) are age 65 or older,
+you and/or your spouse can take an additional $1,000 exemption. If
+you and/or your spouse (if filing a joint return) are legally blind, you
+and/or your spouse can take an additional $1,000 exemption. Place an
+“X” in the boxes that apply to you and/or your spouse. Enter the total
+number of boxes marked on this line and multiply by $1,000.
+Line 5 – Additional Exemption for Age 65 or Older
+An additional $500 exemption is available for you and/or your spouse
+(if filing a joint return) if you are age 65 or older and the amount on
+Form IT-40, line 1, is less than $40,000 (or if you are married filing
+separately and the amount on Form IT-40, line 1 is less than $20,000).
+Place an “X” in the boxes that apply to you and/or your spouse. Enter
+the total number of boxes marked on this line and multiply by $500.
+Line 6 – Additional Exemptions for Adopted Child
+If you are claiming additional exemptions for one or more qualifying
+adopted children, enter the number of qualifying children listed on
+Schedule IN-DEP-A. Do not enter the number of boxes marked for
+parents.
+Schedule I N-DEP Instructions
+You must complete and include Schedule I N-DEP if you are claiming
+any dependents on lines 2 and/or 3 of Schedule 3.
+Question 1. Did you answer “No” to STEP 2, question 3 above? If so,
+you are eligible to claim the qualifying child (children) as a dependent.
+Read the Lines 1 through 4 instructions below. If not, skip to Question
+2 below.
+Lines 1 through 4
+For each qualified dependent child, enter his or her:
+• First and last name in Box A and Box B.
+• 9-digit SSN in Box C.
+• Date of birth in Box D.
+See Additional Dependent Exemptions below to determine whether or
+not to complete line E and line F.
+Example 1. Cooper and Grace Doe are eligible to claim their daughter
+Tatum as a dependent on Schedule IN-DEP. Here is how they will
+complete line 1:
+Schedule I N-DEP Instructions

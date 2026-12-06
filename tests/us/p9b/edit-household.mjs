@@ -115,6 +115,12 @@ try {
       await page.fill("#us-count", "1");
       await page.fill("#us-age-2", "");
       assert.match(await page.textContent("#us-form-error"), /age for earner 2/);
+      assert.equal(await page.getAttribute("#us-age-2", "max"), "120");
+      await page.fill("#us-age-2", "121");
+      assert.match(await page.textContent("#us-form-error"), /age for earner 2 from 0 to 120/);
+      assert.equal(await copy.isDisabled(), true);
+      await page.fill("#us-age-2", "120");
+      assert.equal(draft().filingUnit.adults[1].age, 120);
       await page.fill("#us-age-2", "40");
       await total("$13,870");
       await page.locator("#us-dependents summary").click();

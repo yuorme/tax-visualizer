@@ -750,7 +750,7 @@ function scheduleH(input: UsScenario, facts: Housing) {
   });
 }
 
-// Supply filed AGI to the production state-credit stage while the shared household ages stop at 64 (#683).
+// Supply filed AGI to the production state-credit stage while the District household return awaits verification (#683).
 function filedCredits(income: number, bill: number, ages: number[], facts?: Housing, januaryFirstBirthday = false) {
   const input = filedCreditInput({
     jurisdiction: home,
@@ -783,7 +783,7 @@ test(`${label} childless EITC includes a filer turning 65 the following January 
   );
   const [gap] = incomplete(s, dcYear);
   assert.equal(gap.path, golden.childlessEitcJanuaryBirthday.seniorHouseholdGap);
-  assert.match(gap.reason, /#672/);
+  assert.match(gap.reason, /#683/);
 });
 
 test(`${label} Schedule H senior claimant contribution and inclusive income cap`, () => {

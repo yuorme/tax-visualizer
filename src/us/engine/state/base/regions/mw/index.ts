@@ -1,5 +1,5 @@
-import { attainedAge } from "../../../../../contracts/household.ts";
-import { requireNorthDakotaWorkingAgeReturn } from "../../../../household/north-dakota.ts";
+import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import { CoverageError } from "../../../../federal/parameters.ts";
 import type { StateBaseRegistry } from "../../types.ts";
 import { kansas, minnesota, nebraska } from "./deductions.ts";
 import { indianaResident } from "./indiana.ts";
@@ -20,7 +20,8 @@ export const rules: StateBaseRegistry = {
   "mn-agi-deductions-and-exemptions": minnesota,
   "mo-combined-return-proportional-deductions": missouri,
   "federal-taxable-income-with-modifications": context => {
-    requireNorthDakotaWorkingAgeReturn(context.input.filingUnit.adults.map(attainedAge));
+    if (context.input.filingUnit.adults.some(outsideWorkingAgeCoverage))
+      throw new CoverageError("filingUnit.adults.age", "North Dakota senior or blind ND-1 is unverified (#673)");
     return federalTaxable(context);
   },
   "ne-adjusted-gross-income-deductions": nebraska,

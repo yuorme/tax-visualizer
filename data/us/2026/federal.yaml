@@ -125,6 +125,37 @@ incomeTax:
                       tax-at-lower-bound: { status: available, value: 206583.5, unit: USD/year, evidence: *a1 }
         bracket-boundary-convention: Each income-from is a marginal lower bound; the final row is unbounded.
           Tax-at-lower-bound is the published cumulative tax, not an additional levy.
+    - id: federal-senior-return
+      program: us-federal-senior-return-v1
+      stage: federal-income
+      effective: {from: 2026-01-01, through: 2026-12-31}
+      filingStatuses: *a2
+      evidence: {sources: [p4-fed-irs-p505-worksheets, p672-schedule-1a, p672-schedule-r], vintage: "2026", basis: published, estimated: false}
+      params:
+        minimum-age: {status: available, value: 65, unit: years, evidence: &age {sources: [p4-fed-irs-p505, p4-fed-irs-p505-worksheets], vintage: "2026", basis: published, estimated: false}}
+        additional-standard:
+          fields:
+            single: &unmarried {status: available, value: 2050, unit: USD/year, evidence: *age}
+            head-of-household: *unmarried
+            married-filing-jointly: {status: available, value: 1650, unit: USD/year, evidence: *age}
+        enhanced-per-person: {status: available, value: 6000, unit: USD/year, evidence: &enhanced {sources: [p672-schedule-1a], vintage: "2026", basis: published, estimated: false}}
+        phaseout-start:
+          fields:
+            single: &singleStart {status: available, value: 75000, unit: USD/year, evidence: *enhanced}
+            head-of-household: *singleStart
+            married-filing-jointly: {status: available, value: 150000, unit: USD/year, evidence: *enhanced}
+        phaseout-rate: {status: available, value: 0.06, unit: fraction, evidence: *enhanced}
+        elderly-credit:
+          fields:
+            one-eligible: {status: available, value: 5000, unit: USD/year, evidence: &elderly {sources: [p672-schedule-r], vintage: "2026", basis: published, estimated: false}}
+            two-eligible: {status: available, value: 7500, unit: USD/year, evidence: *elderly}
+            income-from:
+              fields:
+                single: &singleR {status: available, value: 7500, unit: USD/year, evidence: *elderly}
+                head-of-household: *singleR
+                married-filing-jointly: {status: available, value: 10000, unit: USD/year, evidence: *elderly}
+            income-reduction: {status: available, value: 0.5, unit: fraction, evidence: *elderly}
+            credit-rate: {status: available, value: 0.15, unit: fraction, evidence: *elderly}
     - id: federal-eitc
       program: us-federal-eitc-v1
       stage: federal-income

@@ -1,0 +1,72 @@
+Title: Breadcrumbs
+URL: https://www.in.gov/dlgf/deductions-and-credits
+Fetched: 2026-12-06
+SHA-256 of the original: 5d3a330b7bf3995097e4c49b58fb99917bb9a0b6d1ea0e4f2973beb991d1efe8
+Publication date modified: 2026-09-21T11:11:40-04:00
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Deductions and Credits
+
+Deductions work by reducing the amount of assessed value a taxpayer pays on a given parcel of property. Credits work by reducing the amount of property tax liability associated with a given parcel of property.
+
+Taxpayers do not need to reapply for deductions or credits annually. Reapplication should only occur if the property is sold or the title is changed.
+
+To obtain a new deduction or credit, a taxpayer must submit an application to the county auditor. Deductions and credits applied for before the annual deadlines will be applied to the next year’s tax bill. For example, a homeowner who completes the application on or before January 15, 2026, will see the deduction applied to their 2025 Pay 2026 tax bill.
+
+To learn about the state’s most common deductions and credits and the associated eligibility requirements of each, see the links below. The forms required to file the deductions and credits can also be found below. Personal property deduction forms can be found by clicking HERE.
+
+To learn more about property tax exemptions, click HERE.
+
+County auditors are the best point of contact for questions regarding deductions or credits and eligibility.
+
+## Deduction and Credit Forms
+
+- Indiana Property Tax Benefits
+
+- Homestead Deduction Form
+- Homestead Deduction Change of Use Form
+- Over 65 Credit and Over 65 Circuit Breaker Credit Form
+
+- Over 65 Circuit Breaker Income Threshold Calculation for Pay 2027 - [Legal] April 21, 2026
+
+- County Option Circuit Breaker Credit (MARION & ST. JOSEPH COUNTIES ONLY)
+- Disabled Veteran Deductions/Credit Form
+- Blind/Disabled Credit Form
+- Rehabilitated Property Deduction Form
+- Historical Rehabilitated Property Deduction Form
+- Heritage Barn Deduction Form
+
+## Investment Deductions
+
+- Enterprise Zone Investment Deduction Application (Form EZ-2)
+
+## Find Information
+
+- State Information Center Live Chat
+- Email State Information Center
+- Find an Agency
+- Call: 1-800-457-8283
+- Text: 1-888-311-1846
+
+## Quick Information
+
+- IN.gov User Survey
+- Advanced Search
+- Policies
+- Sitemap
+- IN.gov FAQs
+- State Employee Resources
+
+## State Information
+
+- Maps & Information
+- IN.gov News & Events
+- Email Updates
+- Indiana Code
+- Indiana Administrative Code
+- Awards
+
+- Report Accessibility Issues
+
+Copyright © 2026 State of Indiana - All rights reserved.

@@ -106,9 +106,14 @@ and retirement scenarios. The scope test is a 0.1 percentage point change in a h
 the gap between jurisdictions. Apply that test to US omissions using worked households. [Canadian scope][scope]
 
 Call the first release **estimated yearly tax on a wage household**. Assume full-year residence and work in the
-same jurisdiction, one ordinary private-sector covered job per earner, adults under 65 and one US tax unit. Enter
+same jurisdiction, one ordinary private-sector covered job per earner and one US tax unit. Enter
 each earner's gross pay before payroll deductions, filing status, ages, qualifying children and tenure. Show the
 selected defaults alongside the result. The engine derives separate income, Social Security and Medicare wage bases.
+
+For 2026, federal and Indiana returns accept senior and legally blind earners. Enter each adult's calendar age
+on December 31, January 1 birthday and legal blindness. A low-income Indiana claim can also require each spouse's
+Indiana residence months and prison days. Other destinations report incomplete senior coverage.
+[Worked returns and state list](verification/2026/us/p672-seniors.md) · [Coverage tracker][senior-coverage]
 
 **One household across every bar.** Resolve home value or rent, taxable spending, distance, fuel efficiency and
 employee premiums once from the home jurisdiction's defaults or the household's entries. Hold those quantities
@@ -649,3 +654,5 @@ back-fill issue in the History milestone then. The existing Canadian History mil
 [regions]: https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf
 [usps]: https://pe.usps.com/text/pub28/28apb.htm
 [post]: https://www.canadapost-postescanada.ca/cpc/en/support/articles/addressing-guidelines/symbols-and-abbreviations.page
+
+[senior-coverage]: https://github.com/yuorme/tax-visualizer/issues/696

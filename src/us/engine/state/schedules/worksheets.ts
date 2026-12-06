@@ -1,3 +1,4 @@
+import { outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { StateContext, StateTaxBase } from "../../../contracts/stages.ts";
 import { arkansasLowIncomeTax } from "./arkansas.ts";
 import { minnesotaMinimumTax } from "./minnesota.ts";
@@ -77,8 +78,8 @@ export function annualMarginalTax(p: Program, input: ScheduleInput): number {
   let income = input.base.taxableIncome;
   if (params["federal-return-required-for-tax"] === true) {
     // P3 has no mandatory-filing flag. Use the collector's independent under-65 wage-only threshold.
-    if (input.filingUnit.adults.some(a => a.age >= 65))
-      throw new ScheduleGap("Federal mandatory-filing test for older adults is not supplied");
+    if (input.filingUnit.adults.some(outsideWorkingAgeCoverage))
+      throw new ScheduleGap("Federal mandatory-filing test for a senior or blind filer needs verification (#696)");
     const threshold = number(
       fields(params["independent-under65-wages-only-filing-threshold"])[input.filingUnit.filingStatus],
     );

@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CoverageError } from "../../../src/us/engine/federal/parameters.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import golden from "./golden-ia-nd-relief.json" with { type: "json" };
 import { child, complete, household, near, year } from "./production.ts";
@@ -459,13 +458,6 @@ for (const g of golden.ndSenior) {
     const spouse = scenario.filingUnit.adults[1];
     spouse.age = g.age;
     spouse.januaryFirstBirthday = g.januaryFirst;
-    if (g.income === "CoverageError") {
-      assert.throws(
-        () => calculateHousehold(scenario, data),
-        e => e instanceof CoverageError && e.path === "filingUnit.adults[1].age" && e.message.includes("#673"),
-      );
-      return;
-    }
     const nd = calculateHousehold(scenario, data).results.find(bar => bar.jurisdiction === "US-ND");
     assert.ok(nd);
     assert.equal(nd.tax.lines.find(line => line.id === "property")?.amount, g.property);
@@ -475,7 +467,7 @@ for (const g of golden.ndSenior) {
       return;
     }
     assert.ok(nd?.incomeTax.status === "incomplete");
-    assert.ok(nd.incomeTax.gaps.some(g => g.path === "filingUnit.adults.age" && g.reason.includes("#672")));
+    assert.ok(nd.incomeTax.gaps.some(g => g.path === "filingUnit.adults.age" && g.reason.includes("#673")));
     assert.equal(nd.tax.netYearlyTax, null);
     assert.equal(nd.tax.knownTaxSubtotal, g.known);
   });

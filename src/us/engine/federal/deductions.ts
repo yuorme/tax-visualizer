@@ -1,4 +1,4 @@
-import { attainedAge, type FilingUnit, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
+import { attainedAge, type FilingUnit, type UsScenario } from "../../contracts/household.ts";
 import type { DeductionCandidate, WorkerWageBases } from "../../contracts/stages.ts";
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
@@ -15,6 +15,8 @@ import {
   resolve,
   rows,
 } from "./parameters.ts";
+
+import { seniorReturn } from "./seniors.ts";
 
 function excludedMedicalPremiums(unit: FilingUnit, medical: Fields): number {
   const premiums = unit.ohMedicalPremiums;
@@ -58,16 +60,14 @@ export function deductions(
   status: FilingStatus,
   workers: readonly WorkerWageBases[],
 ) {
-  if (
-    scenario.filingUnit.adults.some(
-      a => !filingUnitSchema.shape.adults.element.shape.age.safeParse(attainedAge(a)).success,
-    )
-  )
-    throw new CoverageError("filingUnit.adults.age", "Federal senior deductions are outside household coverage (#672)");
+  const senior = seniorReturn(scenario.filingUnit, data, agi);
   const p = program(data, "incomeTax", "us-federal-itemized-deductions-v1", status).params;
   const medical = group(p.medical, "medical");
   const excludedPremiums = excludedMedicalPremiums(scenario.filingUnit, medical);
   const ordinary = program(data, "incomeTax", "us-federal-ordinary-income-v1", status).params;
+  const standardDeduction = () =>
+    number(group(group(ordinary.schedules, "schedules")[status], status), "standard-deduction", "USD/year") +
+    (senior?.additionalStandard ?? 0);
   const charity = group(p.charity, "charity");
   const gifts = amount(resolve(scenario.household.annualCharitableGifts, data.defaults.annualCharitableGifts), "gifts");
   if (candidate.elections.federal === "standard") {
@@ -77,9 +77,8 @@ export function deductions(
       byStatus(charity, "nonitemizer-cash-limit", status),
     );
     return {
-      deduction:
-        number(group(group(ordinary.schedules, "schedules")[status], status), "standard-deduction", "USD/year") +
-        cashDeduction,
+      deduction: standardDeduction() + cashDeduction,
+      senior,
       allowedSalt: 0,
       propertyTaxRecovery: 0,
       saltCap: 0,
@@ -156,17 +155,13 @@ export function deductions(
   let propertyTaxRecovery = 0;
   if (candidate.priorYearPropertyTaxRefund) {
     // Pub. 525 Worksheets 2a and 2 use the proxy return before the recovery enters AGI.
-    const standard = number(
-      group(group(ordinary.schedules, "schedules")[status], status),
-      "standard-deduction",
-      "USD/year",
-    );
     const refund = Math.min(candidate.priorYearPropertyTaxRefund, propertyTax);
     const refundAfterSaltCap = decimalSum(refund, -totalSalt, allowedSalt);
-    propertyTaxRecovery = Math.max(0, Math.min(refundAfterSaltCap, decimalSum(deduction, -standard)));
+    propertyTaxRecovery = Math.max(0, Math.min(refundAfterSaltCap, decimalSum(deduction, -standardDeduction())));
   }
   return {
     deduction,
+    senior,
     allowedSalt,
     propertyTaxRecovery,
     saltCap,
