@@ -19,6 +19,13 @@ p669-me-quality-law:
   vintage: "2026"
   retrievedOn: 2026-12-06
   publicationStatus: final
+p669-nyc-care-phaseout:
+  label: New York City Administrative Code section 11-1706(e), dependent care credit and income phaseout
+  publisher: City of New York (American Legal Publishing)
+  url: https://files.amlegal.com/pdffiles/NewYorkCity/Admin/XML.zip
+  vintage: "2026"
+  retrievedOn: 2026-12-06
+  publicationStatus: final
 p669-nyc-care-law:
   label: Enacted budget, Part A section 4, New York City Administrative Code 11-1706(e)
   publisher: New York State Assembly

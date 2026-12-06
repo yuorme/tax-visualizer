@@ -100,7 +100,7 @@ test("NY applies December age, incapacity, support, custody, residence and the c
 });
 
 test("NYC city residency matters only for a positive rounded under-four allocation", () => {
-  for (const [wage, amount] of golden.nyc) {
+  for (const [wage, amount] of [...golden.nyc, ...golden.nycPhaseout]) {
     const s = scenario("NY", [wage], 3, 3000);
     if (amount) assert.match(reason(s, "nyc-dependent-care-inventory"), new RegExp(`\\$${amount}\\.`));
     else assert.equal(result(s).credit("nyc-dependent-care-inventory"), 0);
@@ -317,6 +317,26 @@ test("NYC excludes a released child and an incapable adult from its under-four s
   assert.equal(adult.credit("nyc-dependent-care-inventory"), 0);
 });
 
+test("NYC counts an under-four dependent claimed for CTC or ODC, including after a sibling's release", () => {
+  const s = scenario("NY", [25000], 2, 3000);
+  const released = s.filingUnit.dependents[0];
+  Object.assign(released, {
+    eitcQualifyingChild: true,
+    childTaxCreditQualifyingChild: false,
+    otherDependentCreditEligible: false,
+  });
+  const r = result(s);
+  assert.equal(r.credit(ids.NY), golden.nyReleasedChild.state);
+  assert.equal(r.credit("nyc-dependent-care-inventory"), golden.nyReleasedChild.city);
+
+  // Both bills qualify for the state and its $6,000 cap. Only the second goes in the city numerator.
+  s.filingUnit.dependents.push(
+    child(3, { eligibleSsn: false, childTaxCreditQualifyingChild: false, otherDependentCreditEligible: true }),
+  );
+  s.filingUnit.dependentCare?.persons.push({ personId: "child-3", ageAtCare: 3, netExpenses: 3000 });
+  assert.match(reason(s, "nyc-dependent-care-inventory"), /\$1181\./);
+});
+
 test("NY uses actual earnings for an incapable spouse under either federal month election", () => {
   const g = golden.nyIncapableSpouse;
   const s = scenario("NY", [24000, 1000], 5, 3000);
@@ -425,6 +445,23 @@ test("Maine bounds standalone adult bills independently of a zero federal award"
   assert.equal(calculate(i).status, "complete");
   i.federal.lines.additionalLines = { careQualifyingPersons: 1, dependentCareCredit: 0 };
   assert.equal(calculate(i).status, "incomplete");
+
+  // $8,500 of adult day care less $7,500 reimbursed can leave $1,000 unused on federal line 3.
+  const excluded = { careExcludedBenefits: 7500, careExpenseBasis: 0, dependentCareCredit: 0 };
+  i.federal.lines.additionalLines = excluded;
+  const missing = calculate(i);
+  assert.equal(missing.status, "incomplete");
+  assert.equal(missing.gaps[0].path, "me-adult-dependent-care");
+  assert.match(missing.gaps[0].reason, /issues\/700/);
+  i.federal.lines.additionalLines = { ...excluded, careNetExpenses: 1000, careQualifyingPersons: 1 };
+  const possible = calculate(i);
+  assert.equal(possible.status, "incomplete");
+  assert.equal(possible.gaps[0].path, "me-adult-dependent-care");
+  assert.ok(possible.gaps[0].reason.includes(`$${g.maximum}.`));
+  i.federal.lines.additionalLines = { ...excluded, careNetExpenses: 0 };
+  const reimbursed = calculate(i);
+  assert.equal(reimbursed.status, "complete");
+  assert.equal(reimbursed.value.returnLines["credit:me-adult-dependent-care:applied"], 0);
 });
 
 test("Maine uses service age for Star 5 and all federal recipients for Form 2441 line 3", () => {

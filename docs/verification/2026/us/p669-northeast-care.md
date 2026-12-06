@@ -29,6 +29,17 @@ payments. Neither §129 benefits nor deemed student earnings enter the state cei
   last band of the carried worksheet. A child released to the other parent counts for NY, but the city statute
   requires a dependent of this taxpayer. At $25,000, $3,000 paid solely for that child gives **$1,575** state
   and **$0** city, including when the filer claims a different ten-year-old. [City Code §11-1706(e)][ny-code]
+- Section 11-1706(e)(1) uses household federal AGI. Through $25,000 the city rate is 75%. From $25,000
+  to $30,000, multiply the allocated state award by 75% × ($30,000 − AGI) / $5,000 and round once.
+  At $29,801, $1,539 × 75% × 199 / 5,000 = $45.93915, or **$46**. At $29,999 the $1,538 state credit
+  gives $0.2307, or **$0**. The last positive rounded award on this bill is **$1** at $29,997.
+  The same formula corrects the three existing interior band cases. At $25,001 the state award is $1,575
+  and $4,999 of phaseout width remain. At $25,200 and $25,201 those inputs are $1,574 and $4,800,
+  and $1,573 and $4,799 respectively. [Cached city code][ny-code]
+- The custodial parent may list the released child on the roster for EITC. That child still counts on IT-216
+  and in the city denominator. Only expenses for the filer's own CTC or ODC dependent enter the city numerator.
+  At $25,000, equal $3,000 bills for a released two-year-old and a claimed three-year-old give $3,150 state
+  credit and a potential city credit of round($3,150 × ½ × 75%) = **$1,181**. [City dependency test][ny-code]
 - At NY AGI $80,000 and federal AGI $50,000, 55% − 65,000 × 0.00025 = 38.75%, giving **$1,163** on $3,000.
   At $758,000, the $160 reduction exhausts one person's $120 maximum. Two people could still receive $80.
   An unpaid ten-year-old sibling must meet the dependency and residence tests to raise the family's ceiling.
@@ -113,6 +124,10 @@ as is care known to have been provided in California or at a qualified DC facili
 - At $20,000 AGI a standalone return reports one recipient, $4,000 net and a $3,000 federal basis.
   At most $1,000 is unused. With a 24-year-old dependent, qualifying care could pay 25% × (47% × $1,000) =
   **$118** even when the federal award is **$0**. Recipient, service and line 3 facts determine the actual credit.
+- A filed $7,500 exclusion can also exhaust the federal ceiling. At the same $20,000 AGI, an $8,500 adult
+  day-care bill leaves $1,000 unreimbursed and $0 used on line 3. Maine can still pay **$118**. Fully reimbursed
+  bills leave **$0**. Where the standalone return omits net expenses, the worksheet asks for the missing facts.
+  [Adult worksheet][me-adult-form] · [Adult service facts][facts]
 
 Maine's adopted federal Code includes the amended §21 rate schedule. The 2025 adult worksheet's printed table
 predates that amendment. The latest child and adult worksheet mechanics carry forward pending final 2026 forms.
@@ -140,6 +155,9 @@ The new fixtures cover positive awards, exact boundaries, zero and excluded bene
 The existing all-state household gains three complete state credits at $50,000 and $3,000 of ordinary child care.
 Maine continues to require the provider share for that household. The only revised dollar expectation in
 round 1 is the NYC upper bound at $30,000, from $23 to $0 under §11-1706(e)(1)(B).
+Round 2 changes three existing NYC gap amounts inside the phaseout. All other existing dollar expectations hold.
+The regressions reject six mutations covering omitted filed benefits, EITC-only and ODC dependency, midpoint bands,
+income below the phaseout start, and premature percentage rounding.
 Collector input digests remain pinned alongside the updated production digests. [Fixtures][golden] · [Batch][tracking]
 
 The round-1 fixes rejected 22 isolated mutations, including filed-line activation, use of federal AGI on IT-216,
@@ -163,7 +181,7 @@ The original implementation rejected the following 41 mutations before review.
 [ny-law]: ../sources/p4-ne-fix-ny-budget-2026.txt
 [ny-wages]: ../sources/p669-ny-care-exclusion.txt
 [ny-city]: ../sources/p669-nyc-care-law.txt
-[ny-code]: https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-13608
+[ny-code]: ../sources/p669-nyc-care-phaseout.txt
 [sched-a]: https://www.irs.gov/instructions/i1040sca
 [tax-table]: ../sources/p672-tax-table.txt
 [ny-form]: ../sources/p4-ne-fix-ny-care-form.txt

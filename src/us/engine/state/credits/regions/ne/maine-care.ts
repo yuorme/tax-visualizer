@@ -2,6 +2,7 @@ import { netCareExpense, section21Expenses } from "../../../../federal/care.ts";
 import { byStatus, type Fields, group, program } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
+import { hasForm2441Lines } from "../../form-2441-match.ts";
 import { CoverageError, federalLines, number } from "../../shared.ts";
 import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
 import { filedCare } from "./care.ts";
@@ -133,7 +134,7 @@ function unusedAdultExpenses(env: CreditEnvironment, params: Fields) {
     const { careQualifyingPersons: count, careNetExpenses: net, careExpenseBasis: basis } = lines;
     if (count === 0 || net === 0) return 0;
     if (net === undefined) {
-      if (![count, basis, lines.careTentativeCredit, lines.dependentCareCredit].some(line => line > 0)) return 0;
+      if (!hasForm2441Lines(lines)) return 0;
       throw new CoverageError(
         "me-adult-dependent-care",
         `Identify recipients and unused Form 2441 expenses. See ${facts}.`,

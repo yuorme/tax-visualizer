@@ -6,7 +6,6 @@ import { gunzipSync } from "node:zlib";
 import { parse } from "yaml";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear, validateYear } from "../../../src/us/data/load.ts";
-import type { Parameter } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateFederalSubtraction } from "../../../src/us/engine/state/federal-deduction/index.ts";
 import households from "./households.json" with { type: "json" };
@@ -21,14 +20,6 @@ const original = validateYear({
   jurisdictions: pilot.jurisdictions.map(column => (column.jurisdiction === "US-NY" ? originalNy : column)),
 });
 const destinations = ["US-CA", "US-NY", "US-TX"] as const;
-
-function linkCityWorksheetEstimate(param: Parameter): void {
-  if (typeof param !== "object") return;
-  if (Array.isArray(param)) param.forEach(linkCityWorksheetEstimate);
-  else if ("fields" in param) Object.values(param.fields).forEach(linkCityWorksheetEstimate);
-  else if (param.status === "available" && param.evidence.estimated)
-    param.evidence.derivation += " See https://github.com/yuorme/tax-visualizer/issues/669.";
-}
 
 test("production NY includes every reviewed IT-213 and IT-214 parameter", () => {
   const expected = loadYear(2026, path.join(import.meta.dirname, "../p6c/inputs")).jurisdictions.find(
@@ -51,22 +42,43 @@ test("production NY includes every reviewed IT-213 and IT-214 parameter", () => 
       };
     }
     if (rule.id === "nyc-dependent-care-inventory") {
-      Object.values(rule.params).forEach(linkCityWorksheetEstimate);
-      const table = rule.params["percentage-table-over-through"];
-      assert.ok(Array.isArray(table));
-      for (const [index, percent] of [
-        [6, 55.5],
-        [15, 28.5],
+      // The enacted code replaces the prior form's midpoint table. Worksheet 2 still allocates expenses.
+      for (const key of [
+        "phaseout-agi-step",
+        "reduction-per-step-percentage-points",
+        "phaseout-start-percent",
+        "phaseout-instructions",
+        "percentage-table-over-through",
+        "full-credit-percent-through25000",
+        "zero-over-agi",
+        "under-four-expense-allocation",
+      ])
+        delete rule.params[key];
+      for (const key of [
+        "maximum-state-credit-percent",
+        "state-credit-percent-full-through-agi",
+        "federal-agi-cap",
+        "child-age-under",
       ]) {
-        const row: Parameter = table[index];
-        assert.ok(typeof row === "object" && "fields" in row);
-        const datum: Parameter = row.fields["state-credit-percent"];
+        const datum = rule.params[key];
         assert.ok(typeof datum === "object" && "status" in datum && datum.status === "available");
-        datum.value = percent;
+        datum.evidence = { sources: ["p669-nyc-care-phaseout"], vintage: "2026", basis: "published", estimated: false };
       }
+      rule.params.eligibility =
+        "Full-year NYC resident with qualifying expenses for the taxpayer's own dependent under four at year end.";
+      const precision = rule.params["under-four-expense-ratio-decimals"];
+      assert.ok(typeof precision === "object" && "status" in precision && precision.status === "available");
+      precision.evidence = {
+        ...precision.evidence,
+        derivation:
+          "IT-216-I Worksheet 2 rounds the under-four share to four decimal places before applying it to the state credit. Verify the 2026 worksheet at https://github.com/yuorme/tax-visualizer/issues/669.",
+      };
     }
     rule.evidence = {
-      sources: [...rule.evidence.sources, ...(rule.id === "nyc-dependent-care-inventory" ? ["p669-nyc-care-law"] : [])],
+      sources: [
+        ...rule.evidence.sources,
+        ...(rule.id === "nyc-dependent-care-inventory" ? ["p669-nyc-care-law", "p669-nyc-care-phaseout"] : []),
+      ],
       vintage: "2026 law and latest published worksheet",
       basis: "carry-forward",
       estimated: true,

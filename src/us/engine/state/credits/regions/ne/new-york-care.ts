@@ -4,14 +4,13 @@ import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import { hasForm2441Lines } from "../../form-2441-match.ts";
-import { CoverageError, federalLines, number, positive, requiredCredit, upperRow } from "../../shared.ts";
+import { CoverageError, federalLines, number, positive, requiredCredit } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
-import { roundedPercentOf } from "./common.ts";
+import { claimed, roundedPercentOf } from "./common.ts";
 
 const facts = "https://github.com/yuorme/tax-visualizer/issues/700";
 
-// A released dependent can appear only on the care claim. At the birthday boundary,
-// age during service alone establishes an upper bound on year-end eligibility.
+// For a recipient outside the roster, age during service bounds year-end eligibility.
 function expenses(unit: FilingUnit, ageUnder: number, halfYear: number, upper: boolean, childrenOnly = false) {
   if (unit.paScheduleDC) return upper ? unit.paScheduleDC.qualifyingExpenses : [];
   const people = unit.dependentCare?.persons ?? [];
@@ -22,9 +21,9 @@ function expenses(unit: FilingUnit, ageUnder: number, halfYear: number, upper: b
       if (spouse && (childrenOnly || unit.adults.length < 2 || !p.incapableOfSelfCare)) return false;
       const resident = p.residenceTestMet ?? (!child || child.age === 0 || child.monthsInHome > halfYear);
       if (!resident || child?.providedOverHalfOwnSupport) return false;
-      // NYC requires the taxpayer's own dependent. A care-only child released to the other parent
+      // NYC requires the taxpayer's own dependent. A child released to the other parent
       // still counts for the state credit and for the denominator of the city allocation.
-      if (childrenOnly && !child) return false;
+      if (childrenOnly && (!child || !claimed(child))) return false;
       if (!childrenOnly && p.incapableOfSelfCare) return true;
       return (child?.age ?? p.ageAtCare + (upper ? 0 : 1)) < ageUnder;
     })
@@ -100,7 +99,8 @@ export const newYorkCare: CreditRegistry = {
     calculate: (env, { params, id }) => {
       const agi = Math.round(federalLines(env.input).adjustedGrossIncome);
       // NYC Administrative Code §11-1706(e)(1)(B) reaches zero at the upper endpoint itself.
-      if (agi >= number(params, "federal-agi-cap", "USD/year")) return { amount: 0 };
+      const cutoff = number(params, "federal-agi-cap", "USD/year");
+      if (agi >= cutoff) return { amount: 0 };
       const state = requiredCredit(env.applied, "ny-dependent-care-2026");
       const unit = env.input.filingUnit;
       if (!state) return { amount: 0 };
@@ -117,19 +117,12 @@ export const newYorkCare: CreditRegistry = {
       );
       const scale = 10 ** number(params, "under-four-expense-ratio-decimals", "count");
       const share = roundShare(scale, young, total) / scale;
-      const row =
-        agi > number(params, "state-credit-percent-full-through-agi", "USD/year") &&
-        upperRow(params, "percentage-table-over-through", agi);
-      if (row === undefined) throw new CoverageError(id, "Missing NYC income band");
-      const rate = row
-        ? number(row, "state-credit-percent", "percent")
-        : number(params, "maximum-state-credit-percent", "percent");
-      const city = roundedPercentOf(roundProduct(state, share), rate);
+      const fullThrough = number(params, "state-credit-percent-full-through-agi", "USD/year");
+      const percent = number(params, "maximum-state-credit-percent", "percent");
+      const remaining = cutoff - Math.max(fullThrough, agi);
+      const city = roundShare(roundProduct(state, share), percent * remaining, 100 * (cutoff - fullThrough));
       if (city)
-        throw new CoverageError(
-          id,
-          `Confirm NYC residency and the under-four children claimed as dependents for a city care credit of up to $${city}. See ${facts}.`,
-        );
+        throw new CoverageError(id, `Confirm NYC residency for a city care credit of up to $${city}. See ${facts}.`);
       return { amount: 0 };
     },
   },
