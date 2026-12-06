@@ -30,6 +30,28 @@ The fixtures include the following independent checks. [Birth-year worksheet, pa
 - With two possible newborn enrollees and $50,000 of wages, enrollment can change the award from $600 to $1,200.
   An anonymous payment can also change step 5. Both cases retain the linked claim gap. [Claim facts][issue]
 
+For a sole newborn at $2,000/$0 wages, a filed $1,250 lower-earner line establishes combined earnings of at least
+$3,250. The $3,000 cap gives $1,050 at 35%. At age three the comparable fee still matters and the upper award
+is round($1,250 × 35%) = $438. A newborn with one month in the home at $50,000/$0 can give $0 for a January birth
+or $600 for a December birth. The residence test compares time at home with time alive. [M1CD][mn-form] ·
+[IRS Publication 503, qualifying person][irs-residence]
+
+At $50,000/$4,000, a newborn and an eight-year-old with $8,000 of payments and $3,000 of excluded benefits have
+$6,000 − $3,000 = $3,000 of residual ceiling. The newborn alone fills it. The $600 award leaves a $2,073 refund.
+With a sole newborn and an ordinary 16-year-old at $50,000, the ceiling after a $1,000 exclusion is $2,000 and
+the award is $400. If the teen may qualify through incapacity, the possible awards are $400 and $600.
+At $80,000 HOH a filed count of one limits the tentative amount to $600. The rounded $720 phaseout settles $0.
+[§290.067][mn-law] · [Review households][review-golden]
+
+The October 1 M1CD directs filers to the birth-year worksheet if newborn expenses or either parent's earnings are
+below $3,000. Section 290.067 subd. 2c(a)–(b) permits substituting the deemed amount for paid newborn expenses
+and exempts that substitute from the lower-earner limit. The estimator takes the larger allowable credit from the
+two separate calculations. At $25,000/$25,000 with $5,000 paid for the baby and $1,000 for the older child,
+ordinary expenses give $6,000 × 20% = $1,200. Substitution gives $4,000 × 20% = $800. At $49,000/$4,000 with
+$3,000/$2,500 paid, the draft's ordinary lines give $4,000 × 20% = $800. The statute permits electing
+($3,000 + $2,500) × 20% = $1,100. The tests include both sides of the draft's trigger.
+[§290.067 subd. 2c][mn-law] · [M1CD page 4][mn-form] · [Final-form checklist][issue]
+
 As of December 6, Minnesota lists the October 1 M1CD as a final draft. The birth-year worksheet carries estimated
 evidence pending verification against the filed form. [Minnesota draft forms][mn-index] · [Final-form follow-up][issue]
 
@@ -44,9 +66,23 @@ leaves the entitlement unspecified. [WI-2441 lines 6–14][wi-form] · [Form 1, 
 
 At $7,500/$7,500 with a five-year-old and fully reimbursed care, Form 1 tax before credits is $0. The applied
 care and married couple credits must both be $0. The Wisconsin EIC is $177 and yearly tax is −$5,156.50, even
-when the care recipient or spouse wage split is omitted. With positive available tax, the missing recipient can
-change the credit. The existing Schedule 2 regressions cover $210 versus $285 under opposite wage allocations.
+when the care recipient or spouse wage split is omitted. The $2,500 addback at 50% establishes a $1,250 entitlement.
+The existing Schedule 2 regressions cover $210 versus $285 under opposite wage allocations.
 [WI-2441 instructions][wi-instructions] · [Remaining claim facts][issue]
+
+At joint wages of $100,000/$6,001 the lower earner has five student months. Four recorded payments total $6,000
+in one month and $0 in the other three. The remaining dollar puts annual earnings with supplements at $7,000
+or $7,001. Both give $2,450 at 35% and $1,513 of state tax. At $90,000/$3,001, ten $300 months and one
+unallocated month give $3,250 or $3,251. Both round to $1,138 and leave $2,088 of state tax.
+[WI-2441 lines 7–14][wi-form] · [Review households][review-golden]
+
+An amount already excluded under §129 pays for qualifying care. At $30,000/$30,000 with $7,500 excluded and
+no net payments, the $2,500 addback fits either cap and both earners' wages. The credit is $875 even with no
+recipient row. At $90,000/$90,000 the five- and eight-year-old count even if only one has a payment. Line 6
+allows $12,000 + $2,500 = $14,500 against the $20,000 limit. At 27%, $3,915 applies and yearly tax is $35,634.
+On the existing $500 wage example an incapable spouse and a qualifying child establish a $500 monthly floor.
+Pay of $250 or $0 gives annual bases of $750 or $1,000 and rounded awards of $263 or $350.
+[WI-2441 instructions, line 2][wi-instructions] · [26 USC §129(e)(1)][us-benefits]
 
 ## Iowa
 
@@ -57,13 +93,19 @@ paid at five. Two possible dependents have a combined maximum of 2 × $1,000 × 
 of their expenses determine the actual refund. The shared care amounts do not establish those facts.
 [§422.12C(2)][ia-law] · [Iowa rule 701—304.31][ia-rule] · [Outstanding expense classification][issue]
 
+A filed current-year Form 2441 expense basis of $0 also settles the ordinary Iowa award. At $50,000 HOH the
+percentage applies to a $0 tentative credit even when the tentative line was omitted. [§422.12C(1)][ia-law]
+
+[review-golden]: ../../../../tests/us/p669-midwest/review-golden.json
+[irs-residence]: https://www.irs.gov/pub/irs-dft/p503--dft.pdf#page=4
+[us-benefits]: https://www.govinfo.gov/link/uscode/26/129
 [golden]: ../../../../tests/us/p669-midwest/followup-golden.json
 [issue]: https://github.com/yuorme/tax-visualizer/issues/692
 [mn-law]: https://www.revisor.mn.gov/statutes/cite/290.067
 [mn-form]: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cd-26.pdf#page=4
 [mn-index]: https://www.revenue.state.mn.us/mndor-pp/10376?type=html
 [wi-form]: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441f.pdf
-[wi-return]: https://www.revenue.wi.gov/TaxForms2026/2026-Form1f.pdf#page=2
+[wi-return]: https://www.revenue.wi.gov/TaxForms2026/2026-Form1.pdf#page=2
 [wi-instructions]: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441-Inst.pdf
 [ia-law]: https://www.legis.iowa.gov/docs/code/2026/422.12C.pdf
 [ia-rule]: https://www.legis.iowa.gov/docs/iac/chapter/04-15-2026.701.304.pdf#page=52

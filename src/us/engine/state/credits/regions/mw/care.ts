@@ -1,3 +1,4 @@
+import type { FilingUnit } from "../../../../../contracts/household.ts";
 import { careEarnedIncomeLimit, netCareExpense, section21Expenses } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
@@ -9,6 +10,43 @@ import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
 
 function rateReduction(income: number, start: number, width: number, step: number) {
   return decimalProduct(Math.ceil(Math.max(0, income - start) / width), step);
+}
+
+type Dependent = FilingUnit["dependents"][number];
+
+function careResidence(child: Dependent, halfYear: number, attested?: boolean) {
+  if (attested !== undefined) return attested;
+  if (child.monthsInHome > halfYear) return true;
+  if (child.age !== 0) return child.monthsInHome === halfYear ? undefined : false;
+  const birthMonth = child.dcChildCare?.birthMonth;
+  if (birthMonth === undefined) return undefined;
+  const monthsAlive = halfYear * 2 - birthMonth + 1;
+  if (child.monthsInHome >= monthsAlive) return true;
+  // Whole months can leave the more-than-half-of-life day count unresolved around the midpoint.
+  if (child.monthsInHome * 2 < monthsAlive - 1) return false;
+  if (child.monthsInHome * 2 > monthsAlive + 1) return true;
+  return undefined;
+}
+
+/** Count roster children absent from the named payments. A birthday or disability can make the upper count larger. */
+function unlistedCarePeople(unit: FilingUnit, params: Fields) {
+  const age = number(params, "qualifying-child-age-exclusive", "years");
+  const half = number(params, "ordinary-half-year-months", "months");
+  const unlisted = unit.dependents.filter(
+    d =>
+      !unit.dependentCare?.persons.some(p => p.personId === d.id) &&
+      !d.providedOverHalfOwnSupport &&
+      careResidence(d, half) !== false,
+  );
+  const possible = unlisted.filter(d => d.age <= age || d.permanentlyDisabled);
+  const known = possible.filter(
+    d =>
+      d.age < age &&
+      careResidence(d, half) === true &&
+      d.relationship !== "other" &&
+      (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible || d.eitcQualifyingChild),
+  );
+  return { known, possible };
 }
 
 function operatorCredit({ input, federalData }: CreditEnvironment, params: Fields, award: (basis: number) => number) {
@@ -31,17 +69,23 @@ function operatorCredit({ input, federalData }: CreditEnvironment, params: Field
     unit.paScheduleDC?.qualifyingExpenses.length ?? (filedOnly ? (filed.careQualifyingPersons ?? Infinity) : 0);
   if (!children.length && !outsideRoster && !anonymous) return; // Ordinary paid care can still qualify.
 
-  const roster = new Set([...unit.dependents.map(d => d.id), ...people.map(p => p.personId)]);
+  const unlisted = unlistedCarePeople(unit, params);
+  const halfYear = number(params, "ordinary-half-year-months", "months");
+  const young = number(params, "qualifying-child-age-exclusive", "years");
+  const named = people.filter(p => p.residenceTestMet !== false && (p.ageAtCare < young || p.incapableOfSelfCare));
+  const possibleCount = unlisted.possible.length + named.length + anonymous;
   const one = number(params, "expense-cap-one", "USD/year");
   const multiple = number(params, "expense-cap-multiple", "USD/year");
-  const maxCap = Math.max(roster.size + anonymous, filed.careQualifyingPersons ?? 0) > 1 ? multiple : one;
+  const maxCap = Math.max(possibleCount, filed.careQualifyingPersons ?? 0) > 1 ? multiple : one;
   const excluded = filed.careExcludedBenefits ?? (care ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
   const ceiling = (cap: number) => Math.max(0, cap - excluded);
   if (!award(ceiling(maxCap))) return { amount: 0 };
 
   // The election identifies at least one enrolled child, but does not say which of several children attended.
   const newborn = number(params, "birth-year-age", "years");
-  const earnings = input.workers.map(w => Math.round(w.federalIncomeWages));
+  const filedEarnings = filed.careEarnedIncomeLimit ?? unit.paScheduleDC?.earnedIncomeLimit ?? 0;
+  const wages = input.workers.map(w => Math.round(w.federalIncomeWages));
+  const earnings = wages.map(w => Math.max(w, filedEarnings));
   const mayHaveDeemedPay =
     unit.adults.length === 2 &&
     (care?.deemedEarningsMonths
@@ -67,6 +111,19 @@ function operatorCredit({ input, federalData }: CreditEnvironment, params: Field
   )
     throw gap;
 
+  for (const child of children) {
+    const resident = careResidence(child, halfYear, people.find(p => p.personId === child.id)?.residenceTestMet);
+    if (resident === undefined)
+      throw new CoverageError(
+        "residenceTestMet",
+        "Confirm residence for more than half the newborn's life on M1CD. https://github.com/yuorme/tax-visualizer/issues/692",
+      );
+    if (!resident) {
+      if (children.length === 1 && !anonymous && !people.some(p => p.personId !== child.id && netCareExpense(p) > 0))
+        return { amount: 0 };
+      throw gap;
+    }
+  }
   // Step 5 identifies the older children's payments. Legacy amounts have no recipient IDs.
   if (
     unit.paScheduleDC?.qualifyingExpenses.some(n => n > 0) ||
@@ -81,35 +138,59 @@ function operatorCredit({ input, federalData }: CreditEnvironment, params: Field
   const others = people.filter(p => !children.some(d => d.id === p.personId));
   const rule =
     federalData && program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
-  let otherCount = 0;
+  let otherCount = unlisted.known.filter(d => !children.includes(d)).length;
   let otherBasis = 0;
+  let otherNet = 0;
   if (care && others.length) {
     if (!rule) throw gap;
     const expenses = section21Expenses({ ...unit, dependentCare: { ...care, persons: others } }, rule.params);
-    otherCount = expenses.length;
-    const net = Math.round(decimalSum(...expenses));
+    otherCount += expenses.length;
+    otherNet = decimalSum(...expenses);
+    const newbornMinimum = Math.min(one, decimalSum(...earnings));
+    const net = Math.min(Math.round(otherNet), Math.max(0, ceiling(maxCap) - newbornMinimum));
     otherBasis = Math.min(
       net,
-      careEarnedIncomeLimit(unit, input.workers, otherCount + 1, rule.params, net, undefined, 692),
+      net <= filedEarnings
+        ? filedEarnings
+        : Math.max(
+            filedEarnings,
+            careEarnedIncomeLimit(unit, input.workers, otherCount + 1, rule.params, net, undefined, 692),
+          ),
     );
   }
 
   // Steps 3–4 use combined earnings for the newborn. The lower earner limits only the other expenses.
   let total = decimalSum(...earnings);
-  let maxTotal = mayHaveDeemedPay ? Infinity : total;
+  let maxTotal = mayHaveDeemedPay || filedEarnings > Math.min(...wages) ? Infinity : total;
   const newbornCap = children.length === 1 ? one : multiple;
   const needed = Math.min(newbornCap, Math.max(0, ceiling(maxCap) - otherBasis));
   if (children.length === 1 && mayHaveDeemedPay && total < needed && rule) {
     // Only request a spouse's missing monthly pay if the other spouse's earnings leave room on step 4.
     const individual = (i: number, limit: number) =>
       careEarnedIncomeLimit(unit, [input.workers[i]], otherCount + 1, rule.params, limit, undefined, 692);
-    const lower = input.workers.map((_, i) => individual(i, 0));
+    const lower = input.workers.map((_, i) => Math.max(filedEarnings, individual(i, 0)));
     total = decimalSum(...lower);
-    if (total < needed) total = decimalSum(...lower.map((n, i) => individual(i, needed - (total - n))));
+    if (total < needed)
+      total = decimalSum(...lower.map((n, i) => Math.max(filedEarnings, individual(i, needed - (total - n)))));
     maxTotal = total;
   }
-  const low = award(Math.min(ceiling(otherCount ? multiple : one), Math.min(total, one) + otherBasis));
-  const high = award(Math.min(ceiling(maxCap), Math.min(maxTotal, newbornCap) + otherBasis));
+  // The draft directs filers with sufficient actual newborn expenses and earnings to the ordinary lines.
+  // The statute also permits an elected deemed amount in lieu of those expenses (subd. 2c(b)).
+  const baby = children.length === 1 && people.find(p => p.personId === children[0].id);
+  let ordinary = 0;
+  if (baby && netCareExpense(baby) >= one && Math.min(...earnings) >= one) {
+    const actual = Math.min(ceiling(maxCap), Math.round(decimalSum(netCareExpense(baby), otherNet)));
+    const lesserEarnings =
+      filed.careEarnedIncomeLimit ??
+      (mayHaveDeemedPay && rule
+        ? careEarnedIncomeLimit(unit, input.workers, otherCount + 1, rule.params, actual, undefined, 692)
+        : Math.min(...earnings));
+    ordinary = Math.min(actual, lesserEarnings);
+  }
+  const low = award(
+    Math.min(ceiling(otherCount ? multiple : one), Math.max(ordinary, Math.min(total, one) + otherBasis)),
+  );
+  const high = award(Math.min(ceiling(maxCap), Math.max(ordinary, Math.min(maxTotal, newbornCap) + otherBasis)));
   if (low === high) return { amount: low };
   throw gap;
 }
@@ -120,35 +201,56 @@ function wisconsinEarnings(
   persons: number,
   earnings: number,
   limit: number,
+  recount: boolean,
 ) {
   const unit = input.filingUnit;
   const care = unit.dependentCare;
-  if (!care || unit.adults.length !== 2 || earnings >= limit) return { earnings };
-  const uncertainMonths = care.deemedEarningsMonths
-    ? care.deemedEarningsMonths.some(m => m.actualEarnedIncome === undefined)
+  if (!care || unit.adults.length !== 2 || earnings >= limit) return { lower: earnings, upper: earnings };
+  const months = care.deemedEarningsMonths;
+  const recheck = months
+    ? months.some(m => recount || m.actualEarnedIncome === undefined)
     : unit.adults.some(
         a =>
           a.careFullTimeStudent ||
           care.persons.some(p => p.personId === a.id && p.incapableOfSelfCare && p.residenceTestMet !== false),
       );
-  if (!uncertainMonths) return { earnings };
+  if (!recheck) return { lower: earnings, upper: earnings };
   if (!federalData)
     return {
-      earnings,
-      unresolvedEntitlement: {
+      lower: earnings,
+      upper: limit,
+      gap: {
         path: "federalData",
         reason: "WI-2441 needs the federal monthly earnings rules. https://github.com/yuorme/tax-visualizer/issues/692",
       },
     };
   const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
-  const earnedLimit = (basis: number) =>
-    careEarnedIncomeLimit(unit, input.workers, persons, rule.params, basis, undefined, 692);
+  const earnedLimit = (filingUnit: FilingUnit, basis: number) =>
+    careEarnedIncomeLimit(filingUnit, input.workers, persons, rule.params, basis, undefined, 692);
   try {
-    return { earnings: earnedLimit(limit) };
+    const exact = Math.max(earnings, earnedLimit(unit, limit));
+    return { lower: exact, upper: exact };
   } catch (error) {
     if (!(error instanceof CoverageError) || error.path !== "deemedEarningsMonths") throw error;
-    // At a zero ceiling the federal worksheet returns its guaranteed earnings and still validates monthly pay.
-    return { earnings: earnedLimit(0), unresolvedEntitlement: { path: error.path, reason: error.message } };
+    const lower = Math.max(earnings, earnedLimit(unit, 0)); // Still validates recorded pay against annual wages.
+    let upper = limit;
+    if (months) {
+      // Maximize the deemed supplement by placing the remaining wages outside the claimed months.
+      // If every month qualifies, concentrating those wages in one unknown month gives the maximum.
+      const completion = months.map(m => ({ ...m }));
+      for (const worker of input.workers) {
+        const entries = completion.filter(m => m.workerId === worker.workerId);
+        const unknown = entries.filter(m => m.actualEarnedIncome === undefined);
+        const remaining = decimalSum(worker.federalIncomeWages, ...entries.map(m => -(m.actualEarnedIncome ?? 0)));
+        for (const m of unknown) m.actualEarnedIncome = 0;
+        if (entries.length === 12 && unknown.length) unknown[0].actualEarnedIncome = remaining;
+      }
+      upper = Math.max(
+        lower,
+        earnedLimit({ ...unit, dependentCare: { ...care, deemedEarningsMonths: completion } }, limit),
+      );
+    }
+    return { lower, upper, gap: { path: error.path, reason: error.message } };
   }
 }
 
@@ -181,6 +283,23 @@ export const careCredits: CreditRegistry = {
         const elected = operatorCredit(environment, params, award);
         if (elected) return elected;
       }
+      const filed = federal.additionalLines;
+      const capBound = number(
+        params,
+        filed.careQualifyingPersons === 1 ? "expense-cap-one" : "expense-cap-multiple",
+        "USD/year",
+      );
+      if (
+        filed.careQualifyingPersons === 0 ||
+        !award(
+          Math.min(
+            Math.max(0, capBound - (filed.careExcludedBenefits ?? 0)),
+            Math.round(filed.careNetExpenses ?? Infinity),
+            filed.careEarnedIncomeLimit ?? Infinity,
+          ),
+        )
+      )
+        return { amount: 0 };
       const lines = careWorksheet(
         input,
         federalData,
@@ -222,32 +341,42 @@ export const careCredits: CreditRegistry = {
         return { amount: 0, unresolvedEntitlement: { path: error.path, reason: error.message } };
       }
       const addition = input.base.returnLines.careWageAddition ?? 0;
-      if (!lines.careQualifyingPersons) {
-        if (addition)
-          return {
-            amount: 0,
-            unresolvedEntitlement: {
-              path: "dependentCare.persons",
-              reason:
-                "Identify the qualifying persons for the reimbursed expenses on WI-2441. https://github.com/yuorme/tax-visualizer/issues/692",
-            },
-          };
-        return { amount: 0 };
-      }
-      const cap = number(
-        params,
-        lines.careQualifyingPersons === 1 ? "expense-cap-one" : "expense-cap-multiple",
-        "USD/year",
-      );
-      // WI-2441 subtracts line 4 before applying its unreduced expense ceiling on line 6.
-      const expenseLimit = Math.min(Math.round(lines.careNetExpenses) + addition, cap);
-      const { earnings, unresolvedEntitlement } = wisconsinEarnings(
-        environment,
-        lines.careQualifyingPersons,
-        lines.careEarnedIncomeLimit,
-        expenseLimit,
-      );
-      const basis = Math.min(expenseLimit, earnings);
+      const unit = input.filingUnit;
+      const filedCount = lines.careQualifyingPersons ?? 0;
+      // WI-2441 line 2 counts qualifying children even when all their care was reimbursed.
+      const excluded = lines.careExcludedBenefits ?? unit.dependentCare?.excludedDependentCareBenefits ?? 0;
+      const unlisted = unit.dependentCare ? unlistedCarePeople(unit, params) : { known: [], possible: [] };
+      const namedCount = unit.dependentCare ? section21Expenses(unit, params).length : 0;
+      // A filed section 129 exclusion attests to employment-related care for at least one qualifying person.
+      const lowCount = Math.max(filedCount, namedCount + unlisted.known.length, excluded > 0 ? 1 : 0);
+      const highCount = Math.max(lowCount, namedCount + unlisted.possible.length);
+      const personGap = {
+        path: "dependentCare.persons",
+        reason:
+          "Identify the qualifying persons for the reimbursed expenses on WI-2441. https://github.com/yuorme/tax-visualizer/issues/692",
+      };
+      const net = Math.round(lines.careNetExpenses ?? 0) + addition;
+      if (!net) return { amount: 0 };
+      if (!lowCount) return { amount: 0, unresolvedEntitlement: personGap };
+      const earnings =
+        lines.careEarnedIncomeLimit ?? Math.min(...input.workers.map(w => Math.round(w.federalIncomeWages)));
+      const basis = (count: number) => {
+        const cap = number(params, count === 1 ? "expense-cap-one" : "expense-cap-multiple", "USD/year");
+        const limit = Math.min(net, cap);
+        const bounds = wisconsinEarnings(environment, count, earnings, limit, count !== filedCount);
+        return { lower: Math.min(limit, bounds.lower), upper: Math.min(limit, bounds.upper), gap: bounds.gap };
+      };
+      const low = basis(lowCount);
+      const high = lowCount === 1 && highCount > 1 ? basis(highCount) : low;
+      // An unidentified recipient can be the incapable spouse. Their months matter only below line 6.
+      const unidentifiedSpouse =
+        !filedCount &&
+        !namedCount &&
+        !unlisted.known.length &&
+        excluded > 0 &&
+        unit.adults.length === 2 &&
+        !unit.dependentCare?.deemedEarningsMonths;
+      const upper = unidentifiedSpouse ? net : high.upper;
       const agi = Math.round(federal.adjustedGrossIncome);
       const joint = input.base.filingStatus === "married-filing-jointly" ? "joint" : "other";
       const step = number(params, "phaseout-rate-step", "fraction");
@@ -268,10 +397,10 @@ export const careCredits: CreditRegistry = {
         decimalSum(number(params, "initial-rate", "fraction"), -first),
       );
       const rate = Math.max(number(params, "minimum-rate", "fraction"), decimalSum(middle, -second));
-      const amount = roundProduct(basis, rate);
+      const amount = roundProduct(low.lower, rate);
       return {
         amount,
-        unresolvedEntitlement: amount < roundProduct(expenseLimit, rate) ? unresolvedEntitlement : undefined,
+        unresolvedEntitlement: amount < roundProduct(upper, rate) ? (low.gap ?? high.gap ?? personGap) : undefined,
       };
     },
   },
@@ -305,6 +434,16 @@ export const careCredits: CreditRegistry = {
           `The elected early childhood development credit allows up to $${maximum.toLocaleString("en-US")}. Identify each dependent's eligible expenses paid at the qualifying age. The election covers both spouses. https://github.com/yuorme/tax-visualizer/issues/692`,
         );
       }
+      const filed = federalLines(input).additionalLines;
+      if (
+        [
+          filed.careExpenseBasis,
+          filed.careNetExpenses,
+          filed.careQualifyingPersons,
+          filed.careEarnedIncomeLimit,
+        ].includes(0)
+      )
+        return { amount: 0 };
       const lines = careWorksheet(input, federalData, ["careTentativeCredit"], 692, true);
       return { amount: roundProduct(lines.careTentativeCredit ?? 0, rate) };
     },

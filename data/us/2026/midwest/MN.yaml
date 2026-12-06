@@ -743,6 +743,16 @@ incomeTax:
           basis: published
           estimated: false
         params:
+          qualifying-child-age-exclusive:
+            status: available
+            value: 13
+            unit: years
+            evidence: *a7
+          ordinary-half-year-months:
+            status: available
+            value: 6
+            unit: months
+            evidence: *a7
           operator-age-exclusive:
             status: available
             value: 6
