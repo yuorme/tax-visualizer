@@ -23,3 +23,5 @@ wv-homestead-excess-property-tax-credit:
       vintage: "2026"
       basis: published
       estimated: false
+wv-dependent-care-default:
+  coverage-trigger: qualifying-care-expenses

@@ -1,3 +1,5 @@
 # P6c's nonrefundable worksheet reduction, as shown on IA 1040 line 12 and worksheet 41-146.
 ia-single-reduction:
   refundable: false
+ia-dependent-care-deferred:
+  coverage-trigger: qualifying-care-expenses

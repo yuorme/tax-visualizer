@@ -3,6 +3,7 @@ import type { StateBaseCalculator, StateBaseInput, StateTaxBase } from "../../..
 import type { Covered } from "../../../contracts/values.ts";
 import { validateWorkerIds } from "../../federal/parameters.ts";
 import { iowaResidentProgram } from "../../household/iowa-surtax.ts";
+import { checkDeferredCare } from "./care-coverage.ts";
 import { pilotRules } from "./pilot.ts";
 import { rules as midwest } from "./regions/mw/index.ts";
 import { rules as northeast } from "./regions/ne/index.ts";
@@ -54,6 +55,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         "State and federal passes must agree; preliminary federal subtraction must be zero",
       );
     }
+    checkDeferredCare(input, options.federalData);
     const set = input.data.incomeTax.base;
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
     const ohio = set.status === "available" && set.programs.some(p => p.program === "oh-resident-income-v2");

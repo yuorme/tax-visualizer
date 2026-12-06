@@ -117,11 +117,11 @@ test("US 2026: Schedule 8812 requires CTC/ACTC qualifying SSNs before the deadli
   );
 });
 
-test("US 2026: enacted Form 2441 care-credit and dependent-care FSA parameters are retained but not yet modelled", () => {
+test("US 2026: Form 2441 uses enacted care-credit parameters and retains the dependent-care FSA plan limits", () => {
   // 26 USC 21(a)(2), (c): new rates apply after 2025; 2026 draft Form 2441 instructions, line 8, corroborate.
   // Final 2026 Publication 15-B, What's New and Table 2-1: $7,500 exclusion, $3,750 for separate returns.
   const care = (...keys: (string | number)[]) => value("federal-child-dependent-care-credit", ...keys);
-  assert.equal(parameter("federal-child-dependent-care-credit", "modelled"), false);
+  assert.equal(parameter("federal-child-dependent-care-credit", "modelled"), true);
   assert.equal(parameter("federal-child-dependent-care-credit", "refundability"), "nonrefundable");
   for (const [key, expected] of Object.entries({
     "expense-limit-one-person": 3000,
@@ -152,7 +152,7 @@ test("US 2026: section 21/129 deemed income requires five student months or over
   const residence =
     "Under 21(b)(1)(C), an incapable spouse must share the taxpayer's principal residence for more than half the tax year.";
   for (const id of ["federal-child-dependent-care-credit", "federal-dependent-care-fsa"]) {
-    assert.equal(parameter(id, "modelled"), false, id);
+    assert.equal(parameter(id, "modelled"), id === "federal-child-dependent-care-credit", id);
     const rule = parameter(id, "deemed-earned-income-rule");
     assert.equal(typeof rule, "string");
     assert.ok(String(rule).includes(student), `${id}: full-time enrollment in at least five calendar months`);

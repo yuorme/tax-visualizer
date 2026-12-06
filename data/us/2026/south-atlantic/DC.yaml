@@ -48405,8 +48405,8 @@ incomeTax:
               estimated: true
               derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
                 estimates, not verified absence of a program.
-          explanation: No qualifying actual care payments in input; conservatively zero for dependent-care credit and
-            Keeping Child Care Affordable credit.
+          coverage-trigger: qualifying-care-expenses
+          explanation: Assume no qualifying care expenses unless entered. Schedule ELC uses separate eligibility rules.
           federal-credit-percent:
             status: available
             value: 32
@@ -48416,10 +48416,8 @@ incomeTax:
           rule: 32% of federal IRC21 credit before federal tax-liability limitation; capped by DC tax, no carryforward;
             separate-on-combined return election does not duplicate eligible expenses.
           modelled-at-launch: false
-          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
-            later modelling.
-          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
-            zero statutory benefit."
+          not-modelled-reason: "The shared input supplies qualifying expenses. Pricing the separate 32% credit is
+            deferred under #669."
       - id: dc-keeping-child-care-affordable-credit
         program: dc-keeping-child-care-affordable-credit-v1
         stage: state-credit

@@ -159,7 +159,14 @@ test("PA Schedule DC uses each inclusive line 8 AGI ceiling, including fractiona
   );
   assert.equal(stage.federal.pass, "final");
   stage.federal.lines.taxBeforeCredits = 1000;
-  stage.filingUnit.paScheduleDC = { receivedFederalCredit: true, qualifyingExpenses: [100] };
+  stage.federal.lines.additionalLines = {
+    ...stage.federal.lines.additionalLines,
+    dependentCareCredit: 50,
+    careQualifyingPersons: 1,
+    careNetExpenses: 100,
+    careExcludedBenefits: 0,
+    careEarnedIncomeLimit: 45000,
+  };
   for (let i = 0; i < 15; i++) {
     const ceiling = 15000 + 2000 * i;
     const at = 35 - i;
@@ -173,6 +180,7 @@ test("PA Schedule DC uses each inclusive line 8 AGI ceiling, including fractiona
     }
   }
   stage.federal.lines.taxBeforeCredits = 0;
+  stage.federal.lines.additionalLines = { ...stage.federal.lines.additionalLines, dependentCareCredit: 0 };
   assert.equal(complete(calculateStateCredits(stage)).returnLines[`credit:${dc}:applied`], 0);
   stage.federal.lines.taxBeforeCredits = 1000;
   stage.base.filingStatus = "married-filing-separately";
