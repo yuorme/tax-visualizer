@@ -32,8 +32,10 @@ Form 540 line 40 follows exemption credits and precedes the renter credit on lin
   YCTC uses $31,000 earned, giving $1,229 − truncate($26.43 × $21.58, cents) = $658.65, rounded to **$659**.
   [EDD][edd] · [Form 3514 instructions][3514] · [2026 indexed amounts][ca-index]
 
-An affirmative California service-location entry covers all qualifying services. Wholly out-of-state services
-give zero. Positive potential amounts with unknown or mixed locations need an expense allocation. When more than
+For a full-year household living and working in one jurisdiction, we assume omitted service location means care
+in that jurisdiction. At $50,000 for the five-year-old and $3,000 paid, California gives $1,050 × 43% = $451.50,
+rounded to **$452** of entitlement. Exemptions exhaust tax, so **$0** applies. Explicit out-of-state care gives
+zero entitlement. Mixed locations with a positive potential credit need an expense allocation. When more than
 one person qualifies and the exclusion exceeds $5,000, final 2026 Part IV instructions are needed to reconcile
 California line 30 with federal Form 2441 line 31. These paths report coverage gaps. The line numbering and order
 use the final 2025 forms pending the 2026 versions. [Form and allocation follow-up][issue]
@@ -49,6 +51,16 @@ excluded benefits. The former separate low-income credit ended after 2025. [Stat
 - At $60,000 and $3,000 net expenses for one five-year-old, $3,000 × 35% × 70% = **$735**. At $60,001 the award
   is zero. At $50,000 with $1,000 excluded and $3,000 net expenses, the ceiling falls to $2,000. The award is
   $2,000 × 35% × 70% = **$490**, with no state wage addback.
+
+### Dated services for an incapable spouse
+
+Joint filers have one qualifying person, a co-resident spouse with zero annual earned income. A $1,000 March
+service entry for that spouse establishes one month at $250 even if the monthly earnings list is omitted.
+Two March payments count once. At $15,000 wages the tentative federal amount is $250 × 50% = **$125**.
+Federal tax is zero and Colorado refunds $125 × 70% = $87.50, rounded to **$88**. At $70,000 the federal credit
+is $250 × 35% = $87.50, rounded to **$88**. California applies $88 × 43% = $37.84, rounded to **$38**.
+Known annual pay of zero establishes zero actual pay in each service month. For a spouse with positive annual
+earnings, supply actual monthly earnings to compare with the minimum. [Form 2441 lines 4–5][fed-ins]
 
 ## Oregon
 
@@ -74,6 +86,17 @@ January 1 age and the greater of federal and Oregon AGI. Age at service controls
   row U gives 20% for the youngest child under three. Of $26,000 paid, $24,000 qualifies, yielding **$4,800**.
   If the second spouse earns $1,000, row L gives 66%, and the award is **$660**. One confirmed disability deemed
   month with zero actual pay adds $500 to this spouse's limit, giving **$990**. [Rate matrix][or-table] · [HHS][hhs]
+- At $40,000 + $1,000 with $5,000 in care for children aged one and five, five federal student months with zero
+  actual monthly pay raise the federal lower-earner limit to $3,500. With no school-related care, lines 20–21
+  remove $2,500 of student imputation before taking the smaller spouse amount. Row L gives **$660** on $1,000.
+  If $100 of wages fell in one student month and $200 in a sixth, incapacity month, the federal limit becomes
+  $1,000 + $2,400 + $300 = $3,700. Oregon retains the $300 disability supplement and pays **$858** on $1,300.
+  Legacy months without a reason need confirmation. [Student imputed income worksheets, page 7][or-ins]
+- For the final 2026 schedule, recheck line 16 under [#669][issue]. The 2025 form says “paid for care for” two
+  or more individuals. The instructions and OAR 150-315-0121(4)(b) count qualifying people. With $60,000 HOH
+  wages, $14,000 paid for a five-year-old and $0 for an infant, the latter reading gives a $24,000 ceiling.
+  Row R pays 40% × $14,000 = **$5,600**. Counting only people with payments would cap the basis at $12,000
+  and pay **$4,800**. [Schedule, line 16][or-form] · [Instructions][or-ins] · [Rule][or-rule]
 
 The 2026 dollar bands apply HHS guidelines to the 2025 DOR bands and rate matrix pending final 2026 tables.
 A January 1 birthday can change the age column. Missing age only blocks when the two possible rates differ.
@@ -83,15 +106,19 @@ and prior-year expenses are outside the shared current-year claim. [Oregon follo
 
 ## Regression and mutation checks
 
-The new fixture has 9 California, 8 Colorado and 7 Oregon households. The prior 51-state probe changes coverage
-for Colorado and Oregon at $50,000 with $3,000 care and for California with $7,500 fully reimbursed. California
-still needs the location for the first probe. No existing expected tax amount changed. The pilot manifest keeps
-the original California collector digest and pins the revised production packet separately. [Pin and gaps][issue]
+The West fixture has 9 California, 8 Colorado and 7 Oregon single-parent cases. The joint fixture adds one
+incapacity case each for California and Colorado, plus student-only and mixed-month cases for Oregon.
+The $50,000/$3,000 all-state probe now completes in all three states. California applies $0 of $452, Colorado
+refunds $735 and Oregon refunds $840. The $7,500 full-reimbursement probe now completes in California.
+For Oregon that same probe previously produced an unasserted $0 on main. It now locks the corrected **$1,260**,
+28% of the $4,500 reduced ceiling. No previously locked tax amount moves. Federal goldens are unchanged.
+The pilot manifest keeps the original California collector digest and pins the revised production packet
+separately. [Pin and gaps][issue]
 
 An isolated Node loader replaced one expression per process, ran the production household assertions, then
 discarded the change. The loader reused the three validated state packets to avoid re-parsing unrelated YAML.
 The first sweep rejected 37 of 38 mutations. Substituting the allowed federal credit for the tentative amount in
-California survived. The $15,000 California case now distinguishes the two. The final sweep rejected all 46:
+California survived. The $15,000 California case now distinguishes the two. The pre-review sweep caught all 46.
 
 - California tests rejected changed tier edges, rate, rounding, refundability, credit order, service location,
   two-person Part IV handling, tentative credit, PIT wage and addition lines, and both Form 3514 earned-income paths.
@@ -100,6 +127,13 @@ California survived. The $15,000 California case now distinguishes the two. The 
   January birthday, expenses, exclusion, ceilings, spouse earnings, student/disability and medical treatment,
   refundability and rounding. Shared tests rejected creating a no-claim ledger and silently accepting missing lines.
 
+The review regressions exercise student and disability supplements separately, the other spouse becoming
+the limiting earner, missing month reasons, dated incapacity, explicit monthly pay, repeated and zero-dollar
+services, medical overlap with the flag omitted, assumed California services and Oregon reimbursement.
+The follow-up sweep also restores the closed issue in each derivation and selects the paid-person reading of
+Oregon line 16. The all-state assertions cover the original probes with their original household inputs.
+
+[fed-ins]: https://www.irs.gov/pub/irs-dft/i2441--dft.pdf
 [ca-law]: ../sources/p669-ca-conformity.txt
 [edd]: ../sources/p669-ca-dependent-benefits.txt
 [3506]: ../sources/p4-w-ca-dependent-care.txt

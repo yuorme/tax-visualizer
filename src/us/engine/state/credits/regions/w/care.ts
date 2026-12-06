@@ -1,5 +1,5 @@
 import type { FilingUnit } from "../../../../../contracts/household.ts";
-import { section21Expenses } from "../../../../federal/care.ts";
+import { careEarnedIncomeLimit, section21Expenses } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { westCareWorksheet } from "../../../base/care-coverage.ts";
@@ -26,7 +26,7 @@ function california({ input, federalData }: CreditEnvironment, params: Fields) {
     careGap("ca-dependent-care", "Reconcile the federal and California benefit and expense lines on Form 3506.");
   const tentative = lines.careTentativeCredit ?? 0;
   if (!tentative) return 0;
-  if (care?.caServiceLocation !== "california")
+  if (care?.caServiceLocation === "mixed")
     careGap("ca-dependent-care", "Identify the care provided in California for Form 3506.");
   return roundProduct(tentative, arrayNumber(params, "fraction-of-notional-federal-credit", tier, "fraction"));
 }
@@ -53,10 +53,14 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   const unit = input.filingUnit;
   const care = unit.dependentCare;
   const excluded = (care ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
-  if (care?.orStudentCare || (care?.deemedEarningsMonths?.length && care.orStudentCare === undefined))
+  const months = care?.deemedEarningsMonths ?? [];
+  if (months.some(m => m.reason === undefined))
+    careGap("deemedEarningsMonths", "Identify student and incapacity months for Oregon lines 20 and 21.");
+  const studentMonths = months.some(m => m.reason === "student");
+  if (care?.orStudentCare || (studentMonths && care?.orStudentCare === undefined))
     careGap(
       "or-working-family-dependent-care",
-      "The Oregon student or disability earnings worksheet requires additional facts.",
+      "Confirm school-related care and complete Oregon's student worksheet if applicable.",
     );
   const lines = westCareWorksheet(input, federalData, ["careNetExpenses", "careEarnedIncomeLimit"]);
   if (!lines.careNetExpenses && !excluded) return 0;
@@ -111,7 +115,10 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
     careGap("orAgeOnJanuary1", "Enter January 1 age to select the Oregon percentage.");
   const expenses = Math.round(decimalSum(lines.careNetExpenses ?? 0, excluded));
   const cap = number(params, persons.length === 1 ? "expense-cap-one" : "expense-cap-two-or-more", "USD/year");
-  const basis = Math.min(expenses, Math.max(0, cap - excluded), lines.careEarnedIncomeLimit);
+  const earnings = studentMonths
+    ? careEarnedIncomeLimit(unit, input.workers, persons.length, rule.params, m => m.reason === "incapable")
+    : lines.careEarnedIncomeLimit;
+  const basis = Math.min(expenses, Math.max(0, cap - excluded), earnings);
   if (
     basis > 0 &&
     rate > 0 &&

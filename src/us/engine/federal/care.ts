@@ -48,6 +48,54 @@ export function section21Expenses(unit: FilingUnit, params: Fields) {
   return eligible?.map(netCareExpense) ?? unit.paScheduleDC?.qualifyingExpenses ?? [];
 }
 
+type DeemedMonth = NonNullable<NonNullable<FilingUnit["dependentCare"]>["deemedEarningsMonths"]>[number];
+
+function careMonths(unit: FilingUnit, workers: readonly WorkerWageBases[]) {
+  const care = unit.dependentCare;
+  const entered = care?.deemedEarningsMonths ?? [];
+  const months = [...entered];
+  for (const person of care?.persons ?? []) {
+    const worker = workers.find(w => w.workerId === person.personId);
+    if (!worker || workers.length !== 2 || !person.incapableOfSelfCare || person.residenceTestMet === false) continue;
+    if (!Array.isArray(person.netExpenses)) continue;
+    for (const month of new Set(person.netExpenses.filter(p => p.amountPaid > 0).map(p => p.serviceMonth))) {
+      // An explicit entry selects the spouse when both could use the same month.
+      if (entered.some(m => m.month === month)) continue;
+      if (worker.federalIncomeWages > 0 || months.some(m => m.month === month))
+        throw new CoverageError(
+          "deemedEarningsMonths",
+          "Identify the spouse and actual monthly earnings for dated incapacity care. See https://github.com/yuorme/tax-visualizer/issues/669.",
+        );
+      months.push({ workerId: worker.workerId, month, actualEarnedIncome: 0, reason: "incapable" });
+    }
+  }
+  return months;
+}
+
+export function careEarnedIncomeLimit(
+  unit: FilingUnit,
+  workers: readonly WorkerWageBases[],
+  personCount: number,
+  params: Fields,
+  includeMonth: (month: DeemedMonth) => boolean = () => true,
+) {
+  const months = careMonths(unit, workers);
+  const monthlyMinimum = number(
+    group(params["deemed-earned-income-monthly-minimum"], "deemed-earned-income-monthly-minimum"),
+    personCount === 1 ? "one-person" : "two-or-more-persons",
+    "USD/month",
+  );
+  return Math.min(
+    ...workers.map(worker => {
+      const entries = months.filter(m => m.workerId === worker.workerId);
+      if (decimalSum(...entries.map(m => m.actualEarnedIncome)) > worker.federalIncomeWages)
+        throw new CoverageError("deemedEarningsMonths", "Monthly earnings exceed the worker's annual earned income");
+      const supplements = entries.filter(includeMonth).map(m => Math.max(0, monthlyMinimum - m.actualEarnedIncome));
+      return Math.round(decimalSum(worker.federalIncomeWages, ...supplements));
+    }),
+  );
+}
+
 /** Part II, current-year services. Enter net payments; Part III line 28 separately reduces the ceiling. */
 export function form2441(
   unit: FilingUnit,
@@ -72,23 +120,7 @@ export function form2441(
   const excluded = (care ?? legacy)?.excludedDependentCareBenefits ?? 0;
   const category = expenses.length === 1 ? "one-person" : "two-or-more-persons";
   const cap = number(params, `expense-limit-${category}`, "USD/year");
-  const monthlyMinimum = number(
-    group(params["deemed-earned-income-monthly-minimum"], "deemed-earned-income-monthly-minimum"),
-    category,
-    "USD/month",
-  );
-  const earnings =
-    legacy?.earnedIncomeLimit ??
-    Math.min(
-      ...workers.map(worker => {
-        const months = care?.deemedEarningsMonths?.filter(m => m.workerId === worker.workerId) ?? [];
-        if (decimalSum(...months.map(m => m.actualEarnedIncome)) > worker.federalIncomeWages)
-          throw new CoverageError("deemedEarningsMonths", "Monthly earnings exceed the worker's annual earned income");
-        return Math.round(
-          decimalSum(worker.federalIncomeWages, ...months.map(m => Math.max(0, monthlyMinimum - m.actualEarnedIncome))),
-        );
-      }),
-    );
+  const earnings = legacy?.earnedIncomeLimit ?? careEarnedIncomeLimit(unit, workers, expenses.length, params);
   const basis = Math.min(Math.round(netExpenses), Math.max(0, cap - excluded), earnings);
   const rate = applicableRate(Math.round(agi), unit.filingStatus, params);
   const tentative = Math.round(decimalProduct(basis, rate));

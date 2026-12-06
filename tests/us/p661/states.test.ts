@@ -290,6 +290,12 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
     } else {
       const actual = stateResult(s, data);
       assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.federal, jurisdiction);
+      if (jurisdiction === "US-CA") {
+        assert.equal(actual.line("credit:ca-dependent-care:entitlement"), probe.caEntitlement);
+        assert.equal(actual.line("credit:ca-dependent-care:applied"), probe.caApplied);
+      }
+      if (jurisdiction === "US-CO") assert.equal(actual.credit("co-dependent-care"), probe.co);
+      if (jurisdiction === "US-OR") assert.equal(actual.credit("or-working-family-dependent-care"), probe.or);
       if (jurisdiction === "US-PA") assert.equal(actual.line("credit:pa-child-dependent-care:applied"), probe.pa);
       if (jurisdiction === "US-OH") assert.equal(actual.line("credit:oh-dependent-care:applied"), probe.oh);
     }
@@ -332,6 +338,8 @@ for (const probe of golden.stateCareProbes) {
       };
       const bar = calculateHousehold(s, data).results[0];
       assert.equal(calculate(s, candidate(), year.federal).additionalLines.dependentCareCredit ?? 0, probe.federal);
+      if (jurisdiction === "US-OR" && probe.or !== undefined)
+        assert.equal(stateResult(s, data).credit("or-working-family-dependent-care"), probe.or);
       if (probe.deferred.includes(jurisdiction.slice(3))) {
         assert.equal(bar.incomeTax.status, "incomplete", jurisdiction);
         assert.ok(

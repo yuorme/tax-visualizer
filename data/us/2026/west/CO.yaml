@@ -316,7 +316,7 @@ incomeTax:
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: "Common-case scope per orchestrator #425: No qualifying disability, senior
+          derivation: "Ordinary household after the #669 dependent-care calculation: No qualifying disability, senior
             eligibility, tuition, business, special investment or specially designated contribution credits;
             ordinary SSN wage household."
         params:
@@ -324,7 +324,7 @@ incomeTax:
           assumptions: No qualifying disability, senior eligibility, tuition, business, special
             investment or specially designated contribution credits; ordinary SSN wage household.
           inventory-note: "Other narrow-population parameters are retained in separately flagged
-            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            not-yet-modelled entries. Launch assumes those special facts/expenses absent; this
             assumption does not erase the inventory."
       - id: co-dependent-care
         program: co-dependent-care-v1

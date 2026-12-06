@@ -1,0 +1,10 @@
+{
+  "spouseCare": {
+    "CA": { "wages": 70000, "earnings": 250, "tentative": 88, "federal": 88, "state": 38 },
+    "CO": { "wages": 15000, "earnings": 250, "tentative": 125, "federal": 0, "state": 88 }
+  },
+  "oregon": {
+    "fiveStudentMonths": { "federalEarnings": 3500, "state": 660 },
+    "mixedMonths": { "federalEarnings": 3700, "state": 858 }
+  }
+}

@@ -503,7 +503,7 @@ incomeTax:
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: "Common-case scope per orchestrator #425: No political contributions,
+          derivation: "Ordinary household after the #669 dependent-care calculation: No political contributions,
             education/ABLEcontributions, adoption, disability, business, investments or prior carryovers.
             Kicker0 for taxyear2026 because biennial refund applies oddtaxyears; 2025refund paid2026 is
             not2026tax credit."
@@ -513,7 +513,7 @@ incomeTax:
             disability, business, investments or prior carryovers. Kicker0 for taxyear2026 because biennial
             refund applies oddtaxyears; 2025refund paid2026 is not2026tax credit.
           inventory-note: "Other narrow-population parameters are retained in separately flagged
-            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            not-yet-modelled entries. Launch assumes those special facts/expenses absent; this
             assumption does not erase the inventory."
       - id: or-working-family-dependent-care
         program: or-working-family-dependent-care-v1

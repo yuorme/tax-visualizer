@@ -53,7 +53,6 @@
     "deferred": [
       "AR",
       "AZ",
-      "CA",
       "DC",
       "DE",
       "GA",
@@ -79,6 +78,10 @@
       "WV"
     ],
     "federal": 1050,
+    "caEntitlement": 452,
+    "caApplied": 0,
+    "co": 735,
+    "or": 840,
     "pa": 600,
     "oh": 0,
     "dcElc": 0
@@ -91,6 +94,7 @@
       "netExpenses": 0,
       "excluded": 7500,
       "federal": 0,
+      "or": 1260,
       "deferred": ["MA", "NE", "NJ", "WI"]
     },
     { "wages": 18000, "age": 5, "netExpenses": null, "excluded": 0, "federal": 0, "deferred": ["NE"] }

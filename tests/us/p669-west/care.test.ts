@@ -3,6 +3,7 @@ import test from "node:test";
 import { westCareWorksheet } from "../../../src/us/engine/state/base/care-coverage.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
+import joint from "./joint-golden.json" with { type: "json" };
 
 type State = keyof typeof golden;
 const ids = { CA: "ca-dependent-care", CO: "co-dependent-care", OR: "or-working-family-dependent-care" };
@@ -41,7 +42,7 @@ for (const state of Object.keys(golden) as State[]) {
   }
 }
 
-test("CA Form 3506 applies after exemptions and needs a California service location", () => {
+test("CA Form 3506 defaults to local services and respects an explicit location", () => {
   const s = scenario("CA", [50000], 5, 3000);
   const r = result(s);
   assert.equal(r.line("credit:ca-dependent-care:entitlement"), 452);
@@ -51,7 +52,7 @@ test("CA Form 3506 applies after exemptions and needs a California service locat
   care.caServiceLocation = "outside-california";
   assert.equal(result(s).line("credit:ca-dependent-care:entitlement"), 0);
   delete care.caServiceLocation;
-  gap(s);
+  assert.equal(result(s).line("credit:ca-dependent-care:entitlement"), 452);
   care.caServiceLocation = "mixed";
   gap(s);
 });
@@ -137,7 +138,9 @@ test("OR caps two-person expenses, limits joint earnings, and flags student and 
   delete care.orStudentCare;
   care.deemedEarningsMonths = [{ workerId: "adult-1", month: 1, actualEarnedIncome: 0 }];
   gap(s);
-  care.orStudentCare = false; // The deemed month is for disability; two qualifying persons give a $500 floor.
+  care.orStudentCare = false;
+  gap(s); // A legacy month without a reason cannot establish Oregon earnings.
+  care.deemedEarningsMonths[0].reason = "incapable";
   assert.equal(result(s).credit(ids.OR), 990);
   delete s.filingUnit.dependentCare;
   s.filingUnit.paScheduleDC = { receivedFederalCredit: false, qualifyingExpenses: [1000] };
@@ -211,6 +214,7 @@ test("OR identifies medical overlap, unresolved relatives, and reimbursements wi
   const care = s.filingUnit.dependentCare;
   assert.ok(care);
   s.household.annualUnreimbursedMedical = 19000;
+  gap(s); // Itemized with medical expenses, overlap unknown.
   care.orCareAlsoClaimedAsMedical = true;
   gap(s);
   care.orCareAlsoClaimedAsMedical = false;
@@ -281,4 +285,91 @@ test("OR uses federal AGI before the Oregon charitable subtraction at the povert
   const r = result(s);
   assert.equal(r.income.stateReturn.bases[0].adjustedGrossIncome, 64821);
   assert.equal(r.credit(ids.OR), 0);
+});
+
+for (const state of ["CA", "CO"] as const) {
+  test(`${state} uses the dated month of incapacity for the spouse receiving care`, () => {
+    const { wages, earnings, tentative, federal, state: award } = joint.spouseCare[state];
+    const s = scenario(state, [wages, 0], 5, 0);
+    s.filingUnit.dependents = [];
+    const payment = { serviceMonth: 3, qualifiedDcFacility: false, amountPaid: 1000 };
+    const spouse = s.filingUnit.adults[1];
+    const person = {
+      personId: spouse.id,
+      ageAtCare: spouse.age,
+      incapableOfSelfCare: true,
+      residenceTestMet: true,
+      netExpenses: [payment],
+    };
+    s.filingUnit.dependentCare = { persons: [person] };
+    const r = result(s);
+    const lines = r.income.federal.additionalLines;
+    assert.equal(lines.careEarnedIncomeLimit, earnings);
+    assert.equal(lines.careTentativeCredit, tentative);
+    assert.equal(lines.dependentCareCredit, federal);
+    assert.equal(r.credit(ids[state]), award);
+    payment.amountPaid = 500;
+    person.netExpenses.push({ ...payment }, { ...payment, serviceMonth: 4, amountPaid: 0 });
+    assert.equal(result(s).income.federal.additionalLines.careEarnedIncomeLimit, earnings);
+    person.netExpenses[1].serviceMonth = 4;
+    assert.equal(result(s).income.federal.additionalLines.careEarnedIncomeLimit, earnings * 2);
+    spouse.grossAnnualWages = 100;
+    gap(s); // The dated services establish the months, but annual wages cannot allocate March and April pay.
+    s.filingUnit.dependentCare.deemedEarningsMonths = [
+      { workerId: spouse.id, month: 3, actualEarnedIncome: 60, reason: "incapable" },
+      { workerId: spouse.id, month: 4, actualEarnedIncome: 40, reason: "incapable" },
+    ];
+    assert.equal(result(s).income.federal.additionalLines.careEarnedIncomeLimit, earnings * 2);
+    delete s.filingUnit.dependentCare.deemedEarningsMonths;
+    person.residenceTestMet = false;
+    assert.equal(result(s).credit(ids[state]), 0);
+  });
+}
+
+test("OR lines 20 and 21 remove only student supplements from each worker's earnings", () => {
+  const s = scenario("OR", [40000, 1000], 5, 4000);
+  s.filingUnit.dependents.push(child(1));
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.persons.push({ personId: "child-1", ageAtCare: 1, netExpenses: 1000 });
+  care.deemedEarningsMonths = [1, 2, 3, 4, 5].map(month => ({
+    month,
+    workerId: "adult-1",
+    actualEarnedIncome: 0,
+    reason: "student",
+  }));
+  gap(s); // Confirm whether the separate Oregon student calculation applies.
+  care.orStudentCare = false;
+  function check(expected: typeof joint.oregon.fiveStudentMonths) {
+    const r = result(s);
+    assert.equal(r.income.federal.additionalLines.careEarnedIncomeLimit, expected.federalEarnings);
+    assert.equal(r.credit(ids.OR), expected.state);
+  }
+  check(joint.oregon.fiveStudentMonths);
+  s.filingUnit.adults.reverse();
+  check(joint.oregon.fiveStudentMonths);
+  care.deemedEarningsMonths[0].actualEarnedIncome = 100;
+  care.deemedEarningsMonths.push({ month: 6, workerId: "adult-1", actualEarnedIncome: 200, reason: "incapable" });
+  check(joint.oregon.mixedMonths);
+  // Form 2441 is now limited by the other spouse. Recompute the minimum after removing student income.
+  s.filingUnit.adults[1].grossAnnualWages = 2000;
+  const r = result(s);
+  assert.equal(r.income.federal.additionalLines.careEarnedIncomeLimit, 2000);
+  assert.equal(r.credit(ids.OR), 130); // Four-person row A, 10% of $1,300.
+});
+
+test("CO and OR ordinary wage assumptions point to the state care follow-up", () => {
+  for (const state of ["US-CO", "US-OR"]) {
+    const credits = year.jurisdictions.find(j => j.jurisdiction === state)?.incomeTax.credits;
+    assert.equal(credits?.status, "available");
+    const assumption = credits.programs.find(p => p.id === "ordinary-wage-coverage-assumptions");
+    assert.match(assumption?.evidence.derivation ?? "", /#669\b/);
+  }
+});
+
+test("OR line 16 counts a second qualifying child with no expenses", () => {
+  const s = scenario("OR", [60000], 5, 14000);
+  s.filingUnit.dependents.push(child(0));
+  s.filingUnit.dependentCare?.persons.push({ personId: "child-0", ageAtCare: 0, netExpenses: 0 });
+  assert.equal(result(s).credit(ids.OR), 5600);
 });

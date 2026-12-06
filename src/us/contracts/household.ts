@@ -58,7 +58,7 @@ const carePerson = z.strictObject({
 });
 const dependentCare = z.strictObject({
   persons: z.array(carePerson),
-  // Location of the qualifying services on FTB 3506.
+  // Full-year same-jurisdiction households default to California services on FTB 3506.
   caServiceLocation: z.enum(["california", "outside-california", "mixed"]).optional(),
   // Includes care to attend school under Oregon's separate student worksheet.
   orStudentCare: z.boolean().optional(),
@@ -72,6 +72,8 @@ const dependentCare = z.strictObject({
         workerId: z.string().min(1),
         month: z.int().min(1).max(12),
         actualEarnedIncome: nonnegativeSchema,
+        // Older federal claims did not distinguish the reason. Oregon needs it for lines 20–21.
+        reason: z.enum(["student", "incapable"]).optional(),
       }),
     )
     .optional(),
