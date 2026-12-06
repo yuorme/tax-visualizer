@@ -64,10 +64,16 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         "claimableAsDependent",
         "Resident dependent-filer treatment is verified only for Ohio (#664)",
       );
-    if (input.filingUnit.adults.some(a => a.annualQualifyingPension) && !ohio && !iowaResidentProgram(input.data)) {
+    const nd = set.status === "available" && set.programs.some(p => p.program === "nd-resident-income-v2");
+    if (
+      input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
+      !ohio &&
+      !nd &&
+      !iowaResidentProgram(input.data)
+    ) {
       throw new CoverageError(
         "annualQualifyingPension",
-        "Resident pension treatment is verified only for Iowa and ordinary private Ohio pensions",
+        "Resident pension treatment requires a verified pension program for this destination (#696)",
       );
     }
     if (set.status === "inapplicable") {
