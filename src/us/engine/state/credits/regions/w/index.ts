@@ -1,9 +1,10 @@
 import type { CreditInput, CreditRegistry } from "../../types.ts";
+import { careCredits } from "./care.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
 
 /** #463 owns West additions; CA pilot formulas are registered separately. */
-export const credits: CreditRegistry = { ...incomeCredits, ...housingCredits };
+export const credits: CreditRegistry = { ...careCredits, ...incomeCredits, ...housingCredits };
 
 /** Add jurisdictions only after this region implements and verifies all in-scope credit programs. */
 export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [

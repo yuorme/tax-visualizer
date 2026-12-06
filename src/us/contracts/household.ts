@@ -49,6 +49,8 @@ const carePerson = z.strictObject({
   // One record attests dependency (including the custodial-parent exceptions), residence, TIN and provider eligibility.
   personId: z.string().min(1),
   ageAtCare: nonnegativeSchema.int(),
+  // OR-WFHDC uses age on January 1 (zero for a newborn).
+  orAgeOnJanuary1: nonnegativeSchema.int().optional(),
   incapableOfSelfCare: z.boolean().optional(),
   // Actual day count or birth, death, temporary absence or custody exception to the ordinary month count.
   residenceTestMet: z.boolean().optional(),
@@ -56,6 +58,11 @@ const carePerson = z.strictObject({
 });
 const dependentCare = z.strictObject({
   persons: z.array(carePerson),
+  // Location of the qualifying services on FTB 3506.
+  caServiceLocation: z.enum(["california", "outside-california", "mixed"]).optional(),
+  // Includes care to attend school under Oregon's separate student worksheet.
+  orStudentCare: z.boolean().optional(),
+  orCareAlsoClaimedAsMedical: z.boolean().optional(),
   // Already excluded under section 129, with wages and net expenses entered after exclusion.
   excludedDependentCareBenefits: nonnegativeSchema.int().optional(),
   // Months meeting Form 2441's student/disability test. Only one spouse can use each month.
@@ -133,6 +140,8 @@ export const filingUnitSchema = z
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
           monthsInHome: nonnegativeSchema.int().max(12),
+          // Confirmed membership on Oregon Schedule OR-WFHDC lines 11–15 (custody, residence and relationship).
+          orWfhdcHouseholdMember: z.boolean().optional(),
           // IN-DEP boxes E/F. A prior allowable exemption counts even when nobody claimed it.
           inLegalGuardianship: z.enum(["first-eligible-year", "previously-eligible"]).optional(),
           relationship: z.enum(["child", "stepchild", "foster-child", "sibling", "descendant", "other"]),

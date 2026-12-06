@@ -1,0 +1,161 @@
+import type { FilingUnit } from "../../../../../contracts/household.ts";
+import { section21Expenses } from "../../../../federal/care.ts";
+import { type Fields, program } from "../../../../federal/parameters.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { westCareWorksheet } from "../../../base/care-coverage.ts";
+import { roundProduct } from "../../../federal-deduction/rounding.ts";
+import { amount, CoverageError, number, regularLiability, rows, section24Dependent } from "../../shared.ts";
+import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
+import { arrayNumber, datumArray, federalAgi, payrollEvidence } from "./common.ts";
+
+function careGap(path: string, reason: string): never {
+  throw new CoverageError(path, `${reason} See https://github.com/yuorme/tax-visualizer/issues/669.`);
+}
+
+function california({ input, federalData }: CreditEnvironment, params: Fields) {
+  const agi = federalAgi(input);
+  const tier = datumArray(params, "california-agi-upper").findIndex(
+    (_, i) => agi <= arrayNumber(params, "california-agi-upper", i, "USD/year"),
+  );
+  if (tier < 0) return 0;
+  const care = input.filingUnit.dependentCare;
+  if (care?.caServiceLocation === "outside-california") return 0;
+  const lines = westCareWorksheet(input, federalData, ["careTentativeCredit", "careQualifyingPersons"]);
+  // State PIT excludes less than federal. With multiple persons, Form 3506 Part IV can retain basis.
+  if (input.base.returnLines.dependentCareWageAddback && lines.careQualifyingPersons > 1)
+    careGap("ca-dependent-care", "Reconcile the federal and California benefit and expense lines on Form 3506.");
+  const tentative = lines.careTentativeCredit ?? 0;
+  if (!tentative) return 0;
+  if (care?.caServiceLocation !== "california")
+    careGap("ca-dependent-care", "Identify the care provided in California for Form 3506.");
+  return roundProduct(tentative, arrayNumber(params, "fraction-of-notional-federal-credit", tier, "fraction"));
+}
+
+type CarePerson = NonNullable<FilingUnit["dependentCare"]>["persons"][number];
+
+// A birthday on January 1 is the exception to December age minus one. Age at service can narrow the range.
+function januaryAges(unit: FilingUnit, person: CarePerson) {
+  const member = [...unit.adults, ...unit.dependents].find(member => member.id === person.personId);
+  const lower = Math.max(0, (member?.age ?? person.ageAtCare) - 1);
+  const upper = person.ageAtCare;
+  const adult = unit.adults.find(a => a.id === person.personId);
+  const knownAge =
+    adult?.januaryFirstBirthday === undefined
+      ? undefined
+      : Math.max(0, adult.age - (adult.januaryFirstBirthday ? 0 : 1));
+  const age = person.orAgeOnJanuary1 ?? knownAge;
+  if (age !== undefined && (age < lower || age > upper || (knownAge !== undefined && knownAge !== age)))
+    careGap("orAgeOnJanuary1", "January age must agree with age at service and year end.");
+  return [age ?? lower, age ?? upper];
+}
+
+function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
+  const unit = input.filingUnit;
+  const care = unit.dependentCare;
+  const excluded = (care ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+  if (care?.orStudentCare || (care?.deemedEarningsMonths?.length && care.orStudentCare === undefined))
+    careGap(
+      "or-working-family-dependent-care",
+      "The Oregon student or disability earnings worksheet requires additional facts.",
+    );
+  const lines = westCareWorksheet(input, federalData, ["careNetExpenses", "careEarnedIncomeLimit"]);
+  if (!lines.careNetExpenses && !excluded) return 0;
+  if (!care?.persons.length || !federalData)
+    careGap("or-working-family-dependent-care", "Identify the qualifying people and expenses for Schedule OR-WFHDC.");
+  const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
+  const persons = care.persons.filter(
+    person => section21Expenses({ ...unit, dependentCare: { ...care, persons: [person] } }, rule.params).length > 0,
+  );
+  if (!persons.length || (excluded && persons.length !== care.persons.length))
+    careGap("or-working-family-dependent-care", "Identify the people whose care the excluded benefits paid for.");
+  const halfYear = number(rule.params, "ordinary-half-year-months", "months");
+  const members = new Set([...unit.adults.map(a => a.id), ...persons.map(p => p.personId)]);
+  for (const dependent of unit.dependents) {
+    if (members.has(dependent.id)) continue;
+    if (dependent.orWfhdcHouseholdMember !== undefined) {
+      if (dependent.orWfhdcHouseholdMember) members.add(dependent.id);
+      continue;
+    }
+    const record = care.persons.find(p => p.personId === dependent.id);
+    if (record?.residenceTestMet === undefined && dependent.age > 0 && dependent.monthsInHome === halfYear)
+      careGap("orWfhdcHouseholdMember", "Confirm Oregon household membership for a dependent present for six months.");
+    if (!(record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome > halfYear))) continue;
+    if (
+      !section24Dependent(dependent) ||
+      dependent.relationship === "other" ||
+      dependent.relationship === "foster-child"
+    )
+      careGap(
+        "orWfhdcHouseholdMember",
+        "Confirm household membership under the Oregon custody and relationship rules.",
+      );
+    members.add(dependent.id);
+  }
+  const size = Math.min(members.size, number(params, "maximum-household-size", "count"));
+  const poverty = arrayNumber(params, "poverty-guidelines-household-two-through-eight", size - 2, "USD/year");
+  const agi = Math.max(federalAgi(input), input.base.adjustedGrossIncome);
+  const thresholds = datumArray(params, "fpl-ratio-upper-a-through-x");
+  const band = thresholds.findIndex(limit => agi <= roundProduct(poverty, number({ limit }, "limit", "multiplier")));
+  if (band < 0) return 0;
+  const table = rows(params["percentage-matrix-a-through-y"], "percentage-matrix-a-through-y");
+  const row = table[band];
+  if (!row) throw new CoverageError("percentage-matrix-a-through-y", "Missing Oregon income row");
+  const ages = persons.map(person => januaryAges(unit, person));
+  const limits = datumArray(params, "age-group-upper-exclusive");
+  function rateFor(age: number) {
+    const index = limits.findIndex(limit => age < number({ limit }, "limit", "years"));
+    return arrayNumber(row, "rates", index === -1 ? limits.length : index, "fraction");
+  }
+  const rate = rateFor(Math.min(...ages.map(([low]) => low)));
+  if (rate !== rateFor(Math.min(...ages.map(([, high]) => high))))
+    careGap("orAgeOnJanuary1", "Enter January 1 age to select the Oregon percentage.");
+  const expenses = Math.round(decimalSum(lines.careNetExpenses ?? 0, excluded));
+  const cap = number(params, persons.length === 1 ? "expense-cap-one" : "expense-cap-two-or-more", "USD/year");
+  const basis = Math.min(expenses, Math.max(0, cap - excluded), lines.careEarnedIncomeLimit);
+  if (
+    basis > 0 &&
+    rate > 0 &&
+    input.elections.state === "itemized" &&
+    amount(input.quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical") > 0 &&
+    care.orCareAlsoClaimedAsMedical !== false
+  )
+    careGap(
+      "or-working-family-dependent-care",
+      "Confirm whether care was also claimed as an Oregon medical deduction; overlapping expenses need the OR-17 worksheet.",
+    );
+  return roundProduct(basis, rate);
+}
+
+export const careCredits: CreditRegistry = {
+  "ca-dependent-care-v1": {
+    order: 15,
+    scope: "filing-unit",
+    calculate: (environment, { params }) => ({
+      amount: california(environment, params),
+      liabilityLimit: regularLiability(environment.input),
+      evidence: payrollEvidence(environment.input),
+    }),
+  },
+  "co-dependent-care-v1": {
+    order: 120,
+    scope: "filing-unit",
+    calculate: ({ input, federalData }, { params }) => ({
+      amount:
+        federalAgi(input) <= number(params, "agi-maximum", "USD/year")
+          ? roundProduct(
+              westCareWorksheet(input, federalData, ["careTentativeCredit"]).careTentativeCredit ?? 0,
+              number(params, "fraction-of-federal-eligible-credit", "fraction"),
+            )
+          : 0,
+      evidence: payrollEvidence(input),
+    }),
+  },
+  "or-working-family-dependent-care-v1": {
+    order: 120,
+    scope: "filing-unit",
+    calculate: (environment, { params }) => ({
+      amount: oregon(environment, params),
+      evidence: payrollEvidence(environment.input),
+    }),
+  },
+};

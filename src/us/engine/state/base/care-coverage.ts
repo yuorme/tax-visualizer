@@ -6,6 +6,28 @@ import { grossWages } from "../credits/regions/w/common.ts";
 import { claimedDependents, unmodelled } from "../credits/shared.ts";
 import { federalLines } from "./shared.ts";
 
+/** CA and CO use the tentative line; Oregon also needs net expenses and the lower earner.
+ * Standalone state-stage callers can supply a return without the deciding Form 2441 lines. */
+export function westCareWorksheet(
+  input: Pick<StateBaseInput, "filingUnit" | "federal">,
+  federal: FederalData | undefined,
+  required: readonly string[],
+) {
+  const unit = input.filingUnit;
+  const lines = (input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt)
+    .additionalLines;
+  if (!unit.paScheduleDC && !unit.dependentCare?.persons.length) return lines;
+  if (required.every(field => Number.isFinite(lines[field]))) return lines;
+  if (federal) {
+    const rule = program(federal, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
+    if (!section21Expenses(unit, rule.params).length) return lines;
+  }
+  throw new CoverageError(
+    "dependentCare",
+    "The state worksheet requires the federal Form 2441 lines. See https://github.com/yuorme/tax-visualizer/issues/669.",
+  );
+}
+
 function possibleNewMexicoCare(input: StateBaseInput, params: Fields) {
   if (grossWages(input) > number(params, "modified-gross-income-maximum", "USD/year")) return false;
   const unit = input.filingUnit;

@@ -503,20 +503,20 @@ incomeTax:
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: "Common-case scope per orchestrator #425: No paid dependent care, political contributions,
+          derivation: "Common-case scope per orchestrator #425: No political contributions,
             education/ABLEcontributions, adoption, disability, business, investments or prior carryovers.
             Kicker0 for taxyear2026 because biennial refund applies oddtaxyears; 2025refund paid2026 is
             not2026tax credit."
         params:
           model-enabled: false
-          assumptions: No paid dependent care, political contributions, education/ABLEcontributions, adoption,
+          assumptions: No political contributions, education/ABLEcontributions, adoption,
             disability, business, investments or prior carryovers. Kicker0 for taxyear2026 because biennial
             refund applies oddtaxyears; 2025refund paid2026 is not2026tax credit.
-          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+          inventory-note: "Other narrow-population parameters are retained in separately flagged
             not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
             assumption does not erase the inventory."
-      - id: or-working-family-dependent-care-credit-unmodelled
-        program: or-working-family-dependent-care-credit-unmodelled
+      - id: or-working-family-dependent-care
+        program: or-working-family-dependent-care-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -529,18 +529,17 @@ incomeTax:
           sources:
             - p4-w-or-care-tables
             - p4-w-or-fpl-2026
+            - p669-or-rule
+            - p669-or-wfhdc
+            - p4-w-or-sb1507
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: 2026WFHDCpublicationunavailable. Apply2026officialHHScontiguousFPL byhouseholdsize
-            to2025officialFPL-ratiointervals; retain2025nonindexedpercentagematrix. This is
-            derived2026estimate,notfinalDOR2026table. Householdsizecapped8as2025instructions.
+          derivation: >-
+            Apply the 2025 schedule's FPL bands to the 2026 HHS guidelines.
+            Verify against the final 2026 schedule. https://github.com/yuorme/tax-visualizer/issues/669
         params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: dependent-care
-          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
-            #425; do not compute this entry."
+          requires-care-claim: true
           expense-cap-one:
             status: available
             value: 12000
@@ -552,9 +551,9 @@ incomeTax:
               vintage: "2025"
               basis: derived
               estimated: true
-              derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
-                statutory change identified. This is an explicit continuity estimate, not published2026
-                parameters.
+              derivation: >-
+                Carry the 2025 schedule's fixed amounts and rate matrix into 2026.
+                Verify against the final 2026 schedule. https://github.com/yuorme/tax-visualizer/issues/669
           expense-cap-two-or-more:
             status: available
             value: 24000
@@ -653,9 +652,9 @@ incomeTax:
                 vintage: "2026"
                 basis: derived
                 estimated: true
-                derivation: 2026WFHDCpublicationunavailable. Apply2026officialHHScontiguousFPL byhouseholdsize
-                  to2025officialFPL-ratiointervals; retain2025nonindexedpercentagematrix. This is
-                  derived2026estimate,notfinalDOR2026table. Householdsizecapped8as2025instructions.
+                derivation: >-
+                  Apply the 2025 schedule's FPL bands to the 2026 HHS guidelines.
+                  Verify against the final 2026 schedule. https://github.com/yuorme/tax-visualizer/issues/669
             - status: available
               value: 1.5
               unit: multiplier
@@ -791,9 +790,9 @@ incomeTax:
                       vintage: "2025"
                       basis: derived
                       estimated: true
-                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
-                        statutory change identified. This is an explicit continuity estimate, not
-                        published2026 parameters.
+                      derivation: >-
+                        Carry the 2025 schedule's fixed amounts and rate matrix into 2026.
+                        Verify against the final 2026 schedule. https://github.com/yuorme/tax-visualizer/issues/669
                   - status: available
                     value: 0.35
                     unit: fraction
@@ -892,9 +891,9 @@ incomeTax:
                       vintage: "2025"
                       basis: derived
                       estimated: true
-                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
-                        statutory change identified. This is an explicit continuity estimate, not
-                        published2026 parameters.
+                      derivation: >-
+                        Carry the 2025 schedule's fixed amounts and rate matrix into 2026.
+                        Verify against the final 2026 schedule. https://github.com/yuorme/tax-visualizer/issues/669
                   - status: available
                     value: 0.6
                     unit: fraction
@@ -993,9 +992,9 @@ incomeTax:
                       vintage: "2025"
                       basis: derived
                       estimated: true
-                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
-                        statutory change identified. This is an explicit continuity estimate, not
-                        published2026 parameters.
+                      derivation: >-
+                        Carry the 2025 schedule's fixed amounts and rate matrix into 2026.
+                        Verify against the final 2026 schedule. https://github.com/yuorme/tax-visualizer/issues/669
                   - status: available
                     value: 0.61
                     unit: fraction
@@ -1094,9 +1093,9 @@ incomeTax:
                       vintage: "2025"
                       basis: derived
                       estimated: true
-                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
-                        statutory change identified. This is an explicit continuity estimate, not
-                        published2026 parameters.
+                      derivation: >-
+                        Carry the 2025 schedule's fixed amounts and rate matrix into 2026.
+                        Verify against the final 2026 schedule. https://github.com/yuorme/tax-visualizer/issues/669
                   - status: available
                     value: 0.42
                     unit: fraction
@@ -1195,9 +1194,9 @@ incomeTax:
                       vintage: "2025"
                       basis: derived
                       estimated: true
-                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
-                        statutory change identified. This is an explicit continuity estimate, not
-                        published2026 parameters.
+                      derivation: >-
+                        Carry the 2025 schedule's fixed amounts and rate matrix into 2026.
+                        Verify against the final 2026 schedule. https://github.com/yuorme/tax-visualizer/issues/669
                   - status: available
                     value: 0.25
                     unit: fraction
@@ -1296,9 +1295,9 @@ incomeTax:
                       vintage: "2025"
                       basis: derived
                       estimated: true
-                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
-                        statutory change identified. This is an explicit continuity estimate, not
-                        published2026 parameters.
+                      derivation: >-
+                        Carry the 2025 schedule's fixed amounts and rate matrix into 2026.
+                        Verify against the final 2026 schedule. https://github.com/yuorme/tax-visualizer/issues/669
                   - status: available
                     value: 0.04
                     unit: fraction
@@ -1348,11 +1347,7 @@ incomeTax:
               unit: years
               evidence: *r9
           refundable: true
-          rule: "Resident: federalAGI(or greaterORAGI) atmost300%applicableFPL; annualexpensesnetexcludedbenefits
-            andearned-incomelimits; canincludejobsearch/school andimputedstudent/disabledincome.
-            ChooseA-XFPLintervalwithstrictlower/inclusiveupper; above300%Y0.
-            Percentagecolumns:youngestindividual ageJan1 under3,3–5,6–12,disabled13–17,disabled18+.
-            Householdsize>8uses8table. Fullmatrixretained; expenses/providersabsentatlaunch."
+          rule: Full-year residents use Schedule OR-WFHDC lines 10 and 16–24 and the January 1 age column.
       - id: or-severe-disability-credit-unmodelled
         program: or-severe-disability-credit-unmodelled
         stage: state-credit

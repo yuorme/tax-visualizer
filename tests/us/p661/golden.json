@@ -54,7 +54,6 @@
       "AR",
       "AZ",
       "CA",
-      "CO",
       "DC",
       "DE",
       "GA",
@@ -72,7 +71,6 @@
       "NJ",
       "NY",
       "OK",
-      "OR",
       "RI",
       "SC",
       "VA",
@@ -93,7 +91,7 @@
       "netExpenses": 0,
       "excluded": 7500,
       "federal": 0,
-      "deferred": ["CA", "MA", "NE", "NJ", "WI"]
+      "deferred": ["MA", "NE", "NJ", "WI"]
     },
     { "wages": 18000, "age": 5, "netExpenses": null, "excluded": 0, "federal": 0, "deferred": ["NE"] }
   ],
