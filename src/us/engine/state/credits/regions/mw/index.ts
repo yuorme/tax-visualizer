@@ -16,6 +16,7 @@ export const credits: CreditRegistry = {
   ...familyCredits,
   ...housingCredits,
   "nd-homestead-and-renter-relief": northDakotaRelief,
+  "nd-homestead-and-renter-relief-v2": northDakotaRelief,
   "mn-homestead-refund-v1": minnesotaHomesteadRefund,
   ...worksheetCredits,
   ...wisconsinCredits,

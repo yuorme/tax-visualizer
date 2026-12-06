@@ -1,0 +1,117 @@
+Title: North Dakota Century Code §57-55-03, mobile home tax payments
+URL: https://ndlegis.gov/cencode/t57c55.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: f16688a7f0e7e09f121bcf52824cb0be332b732e5e5a2ed272a34d36bd1c77de
+Publication date modified: 2026-02-03
+PDF pages: 1-2 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 5 ---
+
+CHAPTER 57-55
+MOBILE HOMES TAXES
+57-55-01. Definition.
+For the purposes of this chapter, "mobile home" means a structure, either single or
+multisectional, which is built on a permanent chassis, ordinarily designed for human living
+quarters, either on a temporary or permanent basis, owned or used as a residence or place of
+business of the owner or occupant, which is either attached to utility services or is twenty-seven
+feet [8.23 meters] or more in length, and includes a manufactured home as defined in section
+41-09-02 other than a manufactured home with respect to which the requirements of
+subsections 1 through 3 of section 39-05-35, as applicable, have been satisfied. For purposes
+of this chapter, "utility services" means services purchased by the occupant from a utility
+company under the jurisdiction of the public service commission, a rural electric cooperative, or
+a political subdivision of the state.
+57-55-01.1. Taxation and tax permits for mobile homes.
+The owner of each mobile home is subject to taxes as determined under this chapter and
+shall file an application for a mobile home tax permit with the director of tax equalization in the
+county in which the mobile home is located within ten days after the mobile home is acquired,
+moved, or first brought into this state. Application must be made on forms approved by the tax
+commissioner and furnished by the county director of tax equalization and must contain the
+necessary information to carry out the provisions of this chapter. A mobile home tax permit may
+not be issued unless the owner pays the tax and any penalties in full to the county treasurer.
+Upon payment of the tax, a mobile home tax permit must be issued to the owner of the mobile
+home. The tax permit is valid throughout the state for the mobile home during the period for
+which it was issued.
+57-55-01.2. Statements of full consideration to be filed with application for title to
+mobile homes - Sales ratio study - Penalty.
+Any person who has purchased a mobile home and is applying for a title under section
+39-18-03 shall present, with the application, a certified statement of the full consideration paid
+for the mobile home. The director of the department of transportation may not issue a certificate
+of title to the mobile home until the certified statement is received. The director of the
+department of transportation shall accumulate and at least monthly forward to the state board of
+equalization a report containing the information filed in the director's office pursuant to this
+section. The state board of equalization shall prescribe the necessary forms for the statements
+and reports to be used in carrying out the purposes of this section, and the forms must contain a
+space for the explanation of special circumstances which may have contributed to the amount of
+the consideration. The state board of equalization shall furnish this information to the state tax
+commissioner who shall conduct a sales ratio study to determine the proper assessment values
+of mobile homes under this chapter. Any person who, in the statement provided for in this
+section, willfully falsifies the consideration paid for the transferred mobile home is guilty of a
+class B misdemeanor.
+57-55-02. Application for taxing - Form - Contents.
+Repealed by S.L. 1995, ch. 582, § 2.
+57-55-03. When taxes become due and delinquent - Penalty.
+1. a. The tax imposed in this chapter is due and payable on January tenth of each year
+or ten days after the mobile home is purchased or first moved into this state. If the
+tax due for the entire year is paid in full by February fifteenth, the county treasurer
+shall allow a five percent discount. The discount must be applied before a primary
+residence credit under section 57-02-08.9 is applied.
+b. If the tax imposed by this chapter is paid in full within thirty days after the mobile
+home is purchased or moved into this state, the county treasurer shall allow a five
+Page No. 1
+
+--- PDF page 2 of 5 ---
+
+percent discount. However, if the tax is not paid within forty days it is subject to a
+penalty and interest. The penalty is one percent of the tax. The interest is one-half
+percent of the tax for each full and fractional month of delay.
+2. Except as provided in subdivision b of subsection 1, the tax imposed by this chapter
+may be paid in two equal installments if the amount of the tax due is forty dollars or
+more. The first installment is due on January tenth and becomes delinquent on March
+first and is then subject to a penalty of two percent, and on April first an additional
+penalty of two percent, and on May first an additional penalty of two percent, and on
+June first an additional penalty of two percent. The second installment is due June first
+and is delinquent on July first and is then subject to a penalty of two percent, and on
+August first an additional penalty of two percent, and on September first an additional
+penalty of two percent, and on October first an additional penalty of two percent. If any
+tax remains due after January first of the next year, interest is due at the monthly rate
+of one-half percent of the tax due for each month or fraction of a month until the tax
+and penalties have been paid in full.
+57-55-04. Taxes - How determined - Disbursement.
+The director of tax equalization shall determine the tax for each mobile home by placing an
+evaluation on the mobile home based upon its assessed value and by adjusting the valuation of
+the mobile home by the percentage provided in section 57-02-27 to determine its taxable
+valuation under standards and guides determined by the state tax commissioner and applying
+that evaluation to the preceding year's total mill levies applying to property within the taxing
+district in which the mobile home is located. The county treasurer shall provide a tax statement
+for each mobile home subject to taxation under this chapter, including three columns showing,
+for the taxable year to which the tax statement applies and the two immediately preceding
+taxable years, the property tax levy in dollars against the mobile home by the county and school
+district and any city or township that levied taxes against the mobile home. If a mobile home is
+acquired or moved into this state during the calendar year and a tax permit has not been
+previously issued for such mobile home in this state for such year, the tax is determined by
+computing the remaining number of months of the current year to the nearest full month and
+multiplying that number by one-twelfth of the amount which would be due for the full year. The
+taxes collected under this chapter must be disbursed in the same year they are collected and in
+the same manner as real estate taxes for the preceding year are disbursed.
+57-55-04.1. Procedure for abatement, refund, or compromise of tax.
+Any person having any estate, right, title, or interest in or lien upon any mobile home which
+has been assessed for taxation purposes pursuant to this chapter may apply for abatement,
+refund, or compromise, as the case may be, pursuant to chapter 57-23. The application must be
+made in writing on the form prescribed by the tax commissioner and must be filed in triplicate
+with the county auditor of the county where the mobile home was assessed. The county auditor
+shall promptly serve the county director of tax equalization with one copy of the application. The
+abatement or compromise must be granted by the county commissioners if the facts upon which
+the application is based establish that the assessment contains error, or that the value placed
+upon the mobile home by the county director of tax equalization was excessive, or that the
+mobile home is exempt from taxation pursuant to section 57-55-10. The decision of the county
+commissioners may be appealed in the manner provided by law.
+57-55-05. Taxes in lieu of other property taxes.
+The taxes provided for in this chapter are in lieu of all property taxes upon such mobile
+homes for the calendar year for which the tax permit is valid. However, such taxes may in no
+way be construed as exempting any mobile home owner from the requirements of registering
+such mobile home with the director of the department of transportation or securing license
+plates entitling such mobile home to be hauled upon the state's highways pursuant to section
+39-18-03.
+Page No. 2

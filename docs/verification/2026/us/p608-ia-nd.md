@@ -89,6 +89,17 @@ qualifying pension is excluded. The younger recipient's $6,000 stays in Iowa inc
 round(($66,000 − $32,200) × 3.8%) − $80 = $1,204.
 [Schedule 1 line 7](../sources/p414-ia-schedule1.txt) · [Retirement guidance](../sources/p414-ia-retirement.txt)
 
+When both spouses qualify (ages 55 and 56), the full $10,000 + $6,000 leaves Iowa income.
+Joint Iowa tax is round(($76,000 − $16,000 − $32,200) × 3.8%) − $80 = **$976**.
+The obsolete $12,000 cap would leave $31,800 taxable and charge $1,128.
+[Iowa retirement guidance](../sources/p414-ia-retirement.txt)
+
+A single 55-year-old with $19,000 wages and $999.99 of pension has $19,999.99 of spending-table income.
+For a family of one, the IRS cell is $401. At exactly $20,000 the cell is $551. Divide each by the table's 6%
+heading rate to recover spending, then multiply by Iowa's 6.94% combined rate. Sales tax to cents goes from
+$463.82 to **$637.32** with the last cent of pension.
+[Iowa spending cells and sales rates](../../../../data/us/2026/midwest/IA.yaml)
+
 Pensions count for AGI, including the spending-table income lookup. Earned-income credits and FICA use wages.
 With $1,800 deferrals per spouse and one $1,000 distribution, Form 8880 reduces both contributions to $800.
 At $57,400 joint AGI, 10% gives $160. With only a $10,000 pension, both EITC and the earned-income ACTC are zero.
@@ -119,8 +130,8 @@ At 200 mills the tax saving is $9,000 × 200 / 1,000 = $1,800. The approved prim
 the remaining $2,200 on a $4,000 bill by $1,600. Schedule A therefore uses $600. At $40,001 income the 50%
 tier stops at $4,500, saving $900 before the primary-residence credit. The partial tier includes $70,000.
 For $8,001 of taxable value, round half of that value to $4,001 before applying the mills, yielding $800.20.
-The primary credit alone can cover the full tax on a $1,500 bill. Credit amounts appear once in the household
-ledger as separate benefits against the gross bill. Only net property tax reaches the federal deduction.
+The primary credit alone can cover the full tax on a $1,500 bill. Credit amounts reduce the property line.
+Only net property tax paid reaches the federal deduction.
 [Assessment examples, pp. 4–6](../sources/p414-nd-homestead.txt) · [Mill conversion](../sources/p608-nd-mills.txt) ·
 [Primary-residence approval and priority](../sources/p414-nd-primary-residence.txt)
 
@@ -129,3 +140,44 @@ subsidies. The Commissioner's example gives $9,600 × 20% − $35,000 × 4% = $5
 $7,001 gives a positive excess of $0.20 and a $5 award, and $10,000 reaches $600. The model keeps fractional
 refunds to cents. This separate payment reduces yearly burden and leaves the ND-1 payment for Schedule A intact.
 [Renter instructions and worked example, p. 7](../sources/p414-nd-homestead.txt)
+
+### Early payment, leased lots and the ND-1 breakdown
+
+For a pre-relief bill, enter the eligible annual tax before homestead relief, the early-payment discount and
+the primary-residence credit (PRC). Exclude special assessments. Set `paidInFullByDiscountDeadline` when the
+full payment qualifies for the county discount. The ordinary real estate deadline is February 15, subject
+to the applicable extensions. Mobile homes can also qualify within 30 days of purchase or moving into the state.
+For a bill entered as already relieved, enter the amount actually paid after all credits and discounts.
+[Real estate, §57-20-09](../sources/p649-nd-early-payment.txt) ·
+[Mobile homes, §57-55-03](../sources/p649-nd-mobile-home.txt)
+
+On the $4,000 bill above, $1,800 of homestead relief leaves $2,200 of general tax. Early payment saves
+$2,200 × 5% = $110 before the $1,600 PRC. The owner pays **$490**, or $600 without the discount.
+At 200.1 mills the homestead saves $1,800.90. The $109.955 discount rounds to $109.96 at bill precision,
+leaving $489.14. With only the PRC and discount, bills of $1,684.21 and $1,684.22 both earn $84.21 off.
+The PRC covers all the first bill's balance and leaves one cent on the second.
+
+Guideline item 42 lets a mobile-home owner apply separately for the home and for qualifying rented land.
+Enter the PRC approved for the bill year. The regular 2026 application for a mobile home on leased land
+applies to 2027, while the earlier special application could cover 2026. Enter the lot applicant's own rent,
+income and eligibility facts. At $9,600 eligible lot rent and $35,000 income, the separate $520 refund
+brings the $490 payment to **−$30** on the property line. Schedule A still uses $490 and ND-1 still owes $0
+on $30,000 wages. Entering the $490 as already paid gives the same result. With only a $1,500 bill and an
+approved PRC, both property and state income tax are $0. The old breakdown showed $1,500 and −$1,500.
+[Guideline items 42, 45–46](../sources/p414-nd-homestead.txt) · [PRC timing](../sources/p414-nd-primary-residence.txt)
+
+An applicant aged 65 on a property worksheet can belong to a household with a working-age income filer.
+An income filer who has attained 65 needs federal senior deductions before ND-1 can use federal taxable income.
+The 2026 federal instructions include those born January 1, 1962. The ND income calculation reports this gap
+for either spouse. [Federal 1040-ES, pp. 1–3](../sources/p4-fed-irs-estimated-tax.txt) ·
+[Senior ND-1 follow-up #673](https://github.com/yuorme/tax-visualizer/issues/673)
+
+### Mutation runs for #649
+
+Each mutation ran alone against the production household tests with the Iowa and North Dakota columns.
+Omitting pension from the spending lookup gave $463.82 at the $20,000 boundary. Restoring the joint cap
+excluded $12,000 on the two-recipient return. Both failed their new Iowa assertions.
+
+The North Dakota tests failed independently when the discount was omitted or applied after the PRC, the
+lot refund was dropped or deducted on Schedule A, the old income-tax breakdown was restored, or the senior
+coverage check was removed. All eight mutations failed assertions. The restored rules passed the same file.

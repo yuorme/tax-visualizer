@@ -1,3 +1,5 @@
+import { attainedAge } from "../../../../../contracts/household.ts";
+import { requireNorthDakotaWorkingAgeReturn } from "../../../../household/north-dakota.ts";
 import type { StateBaseRegistry } from "../../types.ts";
 import { kansas, minnesota, nebraska } from "./deductions.ts";
 import { indianaResident } from "./indiana.ts";
@@ -16,7 +18,10 @@ export const rules: StateBaseRegistry = {
   "agi-minus-personal-and-dependent-exemptions": personalExemptions,
   "mn-agi-deductions-and-exemptions": minnesota,
   "mo-combined-return-proportional-deductions": missouri,
-  "federal-taxable-income-with-modifications": federalTaxable,
+  "federal-taxable-income-with-modifications": context => {
+    requireNorthDakotaWorkingAgeReturn(context.input.filingUnit.adults.map(attainedAge));
+    return federalTaxable(context);
+  },
   "ne-adjusted-gross-income-deductions": nebraska,
   "agi-less-income-tiered-exemptions-and-medical": ohio,
   "oh-resident-income-v2": ohioResident,

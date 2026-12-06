@@ -9,7 +9,26 @@
       "agi": 76000,
       "excluded": 10000,
       "state": 1204
+    },
+    {
+      "ages": [55, 56],
+      "wages": [30000, 30000],
+      "pensions": [10000, 6000],
+      "agi": 76000,
+      "excluded": 16000,
+      "state": 976
     }
+  ],
+  "pensionSpending": [{ "pension": 999.99, "salesCents": 46382 }, { "pension": 1000, "salesCents": 63732 }],
+  "ndPropertyPayments": [
+    { "bill": 1500, "mills": 0, "early": false, "lotRent": null, "alreadyNet": false, "paid": 0, "refund": 0 },
+    { "bill": 1500, "mills": 0, "early": false, "lotRent": 9600, "alreadyNet": false, "paid": 0, "refund": 520 },
+    { "bill": 4000, "mills": 200, "early": false, "lotRent": null, "alreadyNet": false, "paid": 600, "refund": 0 },
+    { "bill": 4000, "mills": 200, "early": true, "lotRent": 9600, "alreadyNet": false, "paid": 490, "refund": 520 },
+    { "bill": 490, "mills": 200, "early": true, "lotRent": 9600, "alreadyNet": true, "paid": 490, "refund": 520 },
+    { "bill": 4000, "mills": 200.1, "early": true, "lotRent": 7000, "alreadyNet": false, "paid": 489.14, "refund": 0 },
+    { "bill": 1684.21, "mills": 0, "early": true, "lotRent": null, "alreadyNet": false, "paid": 0, "refund": 0 },
+    { "bill": 1684.22, "mills": 0, "early": true, "lotRent": null, "alreadyNet": false, "paid": 0.01, "refund": 0 }
   ],
   "surtax": [
     { "wages": 9000, "children": 0, "line18": 0, "city": 0, "county": 0, "payment": 0 },

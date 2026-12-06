@@ -198,13 +198,19 @@ const ndClaim = z.strictObject({
   permanentlyTotallyDisabled: z.boolean(),
   adjustedHouseholdIncome: nonnegativeSchema,
 });
+const ndRentRefund = ndClaim.extend({ annualEligibleRent: nonnegativeSchema });
 const ndRelief = z.discriminatedUnion("tenure", [
   z.strictObject({
     tenure: z.literal("owner"),
+    // Approval applying to this tax bill (mobile homes on leased lots pay in advance).
     primaryResidenceApproved: z.boolean(),
+    // The pre-relief bill is eligible general tax, paid in full within the applicable county discount period.
+    paidInFullByDiscountDeadline: z.boolean().optional(),
     homestead: ndClaim.extend({ taxableAssessedValue: nonnegativeSchema, millRate: nonnegativeSchema }).optional(),
+    // Separate application for eligible rent on the lot beneath the owned mobile home.
+    mobileHomeLotRefund: ndRentRefund.optional(),
   }),
-  ndClaim.extend({ tenure: z.literal("renter"), annualEligibleRent: nonnegativeSchema }),
+  ndRentRefund.extend({ tenure: z.literal("renter") }),
 ]);
 // M1PR-SR line 7 is net of the previous special refund. Line 2 uses Worksheet 3's whole percent.
 const mnSpecialRefund = z.strictObject({

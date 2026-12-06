@@ -32,30 +32,36 @@ function ownerRelief(input: Pick<PropertyBillReliefInput, "jurisdictionInputs">,
     // One mill is one dollar per thousand taxable dollars. The property bill is denominated in cents.
     relief = roundProduct(value, decimalProduct(h.millRate, 100 / 1000)) / 100;
   }
-  if (claim.primaryResidenceApproved) relief += number(p, "primary-residence-maximum", "USD/year");
+  if (claim.paidInFullByDiscountDeadline) {
+    const assessedTax = Math.max(0, decimalSum(bill, -relief));
+    const discount = roundProduct(assessedTax, decimalProduct(number(p, "early-payment-discount", "fraction"), 100));
+    relief = decimalSum(relief, discount / 100);
+  }
+  if (claim.primaryResidenceApproved) relief = decimalSum(relief, number(p, "primary-residence-maximum", "USD/year"));
   return Math.min(bill, relief);
+}
+
+function renterRefund(claim: Claim & { annualEligibleRent: number }, p: Fields) {
+  if (!eligible(claim, p)) return 0;
+  const excess = decimalSum(
+    decimalProduct(claim.annualEligibleRent, number(p, "renter-rent-fraction", "fraction")),
+    -decimalProduct(claim.adjustedHouseholdIncome, number(p, "renter-income-fraction", "fraction")),
+  );
+  return excess <= 0
+    ? 0
+    : Math.min(
+        number(p, "renter-refund-maximum", "USD/year"),
+        Math.max(number(p, "renter-minimum-positive-refund", "USD/year"), roundProduct(excess, 100) / 100),
+      );
 }
 
 export const northDakotaRelief: CreditComponentDefinition = {
   scope: "filing-unit",
   order: 120,
   propertyBillRelief: (input, { params }) => ({ amount: ownerRelief(input, params) }),
-  calculate: ({ input }, { params: p }) => {
+  calculate: ({ input }, { params }) => {
     const claim = input.jurisdictionInputs.ndPropertyRelief;
-    if (claim?.tenure !== "renter") return { amount: ownerRelief(input, p) };
-    if (!eligible(claim, p)) return { amount: 0 };
-    const excess = decimalSum(
-      decimalProduct(claim.annualEligibleRent, number(p, "renter-rent-fraction", "fraction")),
-      -decimalProduct(claim.adjustedHouseholdIncome, number(p, "renter-income-fraction", "fraction")),
-    );
-    return {
-      amount:
-        excess <= 0
-          ? 0
-          : Math.min(
-              number(p, "renter-refund-maximum", "USD/year"),
-              Math.max(number(p, "renter-minimum-positive-refund", "USD/year"), roundProduct(excess, 100) / 100),
-            ),
-    };
+    const rent = claim?.tenure === "owner" ? claim.mobileHomeLotRefund : claim;
+    return { amount: decimalSum(ownerRelief(input, params), rent ? renterRefund(rent, params) : 0) };
   },
 };
