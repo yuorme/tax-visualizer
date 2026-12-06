@@ -5,8 +5,8 @@
     {
       "path": "data/us/2026/midwest/MN.yaml",
       "sha256": "99258e807f93f205c0ce0c4aa1748c49b7533dab45f408901e9ccf543e90742c",
-      "productionSha256": "732ce88d15e6121fd14d7989244c61ed6dde3381d29d37a1807db4c711dc8db0",
-      "change": "Production review: Record M1's $90,000 table boundary and printed schedule bases, model current- and prior-bill M1PR receipts, cite the federal treatment of employee Paid Leave and employer pickup, and restore seven exact M1RENT worksheet decimals. Apply the state care worksheet (https://github.com/yuorme/tax-visualizer/issues/669)."
+      "productionSha256": "4bc04a73c05282fee6241df8fe782e5410a2c8be4738ad961f79ad36f8358600",
+      "change": "Production review: Record M1's $90,000 table boundary and printed schedule bases, model current- and prior-bill M1PR receipts, cite the federal treatment of employee Paid Leave and employer pickup, and restore seven exact M1RENT worksheet decimals. Apply the state care worksheet (https://github.com/yuorme/tax-visualizer/issues/669). Apply election age limits (https://github.com/yuorme/tax-visualizer/issues/692)."
     },
     {
       "path": "data/us/2026/midwest/WI.yaml",
