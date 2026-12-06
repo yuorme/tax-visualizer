@@ -30,7 +30,7 @@ function possiblePeriods(unit: FilingUnit, ageLimit: number, year: number): Care
   return (unit.dependentCare?.persons ?? []).flatMap(person => {
     if (unit.adults.some(a => a.id === person.personId)) return [];
     const member = unit.dependents.find(d => d.id === person.personId);
-    if ((member?.age ?? person.ageAtCare) >= ageLimit) return [];
+    if (member?.providedOverHalfOwnSupport || (member?.age ?? person.ageAtCare) >= ageLimit) return [];
     const firstMonth = member?.age === 0 ? (member.dcChildCare?.birthMonth ?? 1) : 1;
     if (typeof person.netExpenses === "number") return [annual(person.netExpenses, firstMonth)];
     const byMonth = new Map<number, number>();

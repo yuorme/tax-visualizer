@@ -23,7 +23,9 @@ The joint federal, separate state combination is ineligible on either branch. [2
 - At $15,000 of wages with one eight-year-old and $3,000 of care, federal income tax is zero. Nebraska
   refunds $3,000 × 50% × 100% = **$1,500**. At $22,000, $1,000 of care yields $460. At $22,001 the state
   rate falls to 90%, giving **$414**. With $4,000 net paid and $2,000 excluded, the remaining ceiling is
-  $1,000, so the same $414 applies. At $25,000, $5 of care gives round($2.25) × 70% = **$1** after rounding.
+  $1,000, so the same $414 applies. At $25,000, line 10 enters $5 × 45% = $2.25 as $2.
+  Line 11 applies 70% to the entered $2 and rounds $1.40 to **$1**. [2441N lines 10–11][ne-form] ·
+  [DOR whole-dollar instructions][ne-round]
 - At $29,000, $1,000 × 43% × 30% gives **$129 refundable**. At $29,001, $100 × 42% gives $42 allowed
   federally and $10.50 rounds to **$11 nonrefundable**. At $50,000 with $3,000 of care the corresponding
   nonrefundable amount is $1,050 × 25% = **$263**. Fully reimbursed care at $7,500 gives zero.
@@ -32,9 +34,11 @@ The joint federal, separate state combination is ineligible on either branch. [2
   ($15,960 + $5,680 = $21,640). The amount is **$2,000 if approved**, including without any care expense.
   At $21,641 and confirmed absence of qualifying enrollment the award is zero. An enrolled five-year-old
   qualifies for up to $2,000 at $75,000 or $1,000 at $75,001 through $150,000. Children aged six are outside
-  the program. The annual authorization limit can affect payment. Missing enrollment above poverty or
-  DOR certification raises a gap even when the shared claim is empty. The staff-credit certificate is a
-  different approval. [§77-7203][parent-law] · [DOR application][parent-form] · [HHS guidelines][hhs] ·
+  the program. Above poverty, a child without a care claim defaults to unenrolled. A head of household earning
+  $60,000 with a three-year-old and no claim therefore owes $7,637 across payroll ($4,590), federal ($1,751)
+  and state ($1,296) taxes. A claim naming the child can require confirmation of qualifying enrollment.
+  Either eligibility route still needs a DOR reservation and approved amount. [§77-7203][parent-law] ·
+  [DOR application][parent-form] · [HHS guidelines][hhs] ·
   [Certification and eligibility follow-up][facts]
 
 ## Kansas
@@ -54,6 +58,16 @@ contract's eligible adult SSN represents full-year validity. A dependent can qua
   Kansas takes $683 × 50% = **$342**. At $18,000 of wages for a head of household federal tax and the
   match are both zero. A separate state-stage case caps a $151 entitlement at $40 of Kansas tax.
   [Federal care instructions][irs-care] · [Federal tax table layout][irs-table]
+- A saved declaration of no federal receipt gives a zero match on K-40 and Nebraska 1040N line 23. At $50,000
+  with an eight-year-old and $3,000 of care, adding back the respective $525 and $263 discounts gives yearly
+  taxes of $4,095 + $525 = **$4,620** and $3,655 + $263 = **$3,918**. In the $25,000 legacy case, the same
+  declaration removes the $43 Kansas match. Nebraska's refundable worksheet still pays $315 ($450 × 70%).
+  Standalone returns with only the filed lines retain $525 in Kansas and $1,500 refundable in Nebraska.
+  A partial worksheet that leaves the deciding line unknown raises a [coverage gap][facts].
+- On a $33,000 joint return, one qualifying month for an incapable spouse guarantees $250 × 41% = $103
+  after rounding. Federal liability caps the credit at $81 and K-40 rounds half to **$41**. One and twelve
+  recorded months both give −$3,832.50 yearly tax. Omitting the months currently stops the federal worksheet
+  before the liability cap. [Federal bounds follow-up][months]
 
 ## New Mexico
 
@@ -75,6 +89,12 @@ PIT-RC ceiling of $30,160 is carried to 2026 pending the final instructions. [St
   the tax is known even without service dates. Monthly entries share the days in that calendar month.
   An explicitly qualifying DC facility is in the District. A December newborn has at most 31 days of care.
   [DOR worked examples][nm-inst] · [DC facility definition][dc-facility]
+- At $25,000 for a head of household with an eight-year-old, $215 of expenses gives a PIT-RC maximum of
+  $215 × 40% = $86. The $97 tentative federal credit is capped by $86 of tax. The exact offset leaves **$0**.
+  A single filer whose 14-year-old paid over half their own support also receives **$0** on $800 of care.
+  The child fails the dependency support test, including the parental-support requirement of the custody exception.
+  The resulting yearly tax is $1,921.50 payroll less $3,353 federal and $1,003 state refunds, or **−$2,434.50**.
+  [3.3.13.9(A) NMAC][nm-law] · [IRC §152(c), (e)][support]
 - PIT-RC includes nonmedical employee-plan distributions in household modified gross income. Entering
   $25,000 post-exclusion wages and $5,160 of benefits reaches the ceiling. Another dollar establishes zero.
   Only net payments qualify. The exclusion does not increase state taxable wages. Sections 2, 4 and 5 use the
@@ -100,6 +120,13 @@ offset one dollar over the rebate and two smaller same-month payments expose bot
 all 54 changes with assertion failures. A 55th mutation dropping the standalone 2441N reconstruction
 also failed. The restored tests passed.
 
+Round 1 adds five 2026 household goldens: the two unclaimed matches, the Nebraska no-claim default, and
+the New Mexico self-support and exact-offset zeros. The existing Nebraska $5 case distinguishes the line 10
+rounding order. The Kansas legacy assertion moves from $43 to $0 for the recorded nonreceipt.
+The fix-round mutations exercise both receipt paths, standalone filed and partial worksheets with absent or empty
+payment lists, zero federal tax without parameters, enrollment and poverty, the formatted maximum, self-support,
+offset equality and intermediate rounding.
+
 | Test group | Examples of rejected changes |
 | --- | --- |
 | Kansas | Obsolete match rate, incomplete SSN checks, tentative credit, ignoring the remaining tax. |
@@ -110,10 +137,12 @@ also failed. The restored tests passed.
 
 [batch]: https://github.com/yuorme/tax-visualizer/issues/669
 [facts]: https://github.com/yuorme/tax-visualizer/issues/693
+[months]: https://github.com/yuorme/tax-visualizer/issues/693#issuecomment-7456420650
 [payroll]: https://github.com/yuorme/tax-visualizer/issues/667
 [golden]: ../../../../tests/us/p669-ne-ks-nm/golden.json
 [ne-form]: ../sources/p414-ne-2441n.txt
 [ne-book]: ../sources/p4-mw-ne-book.txt
+[ne-round]: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf#page=6
 [ne-law]: ../sources/p4-mw-ne-credit-law.txt
 [parent-form]: ../sources/p669-ne-7203-instructions.txt
 [parent-law]: ../sources/p669-ne-7203-law.txt
@@ -123,6 +152,7 @@ also failed. The restored tests passed.
 [ks-form]: ../sources/p4-mw-ks-instructions.txt
 [ks-id]: ../sources/p4-mw-r1-ks-faq.txt
 [nm-law]: ../sources/p669-nm-day-care-law.txt
+[support]: https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section152&num=0&edition=prelim
 [nm-inst]: ../sources/p4-w-nm-rc.txt
 [nm-form]: ../sources/p4-w-nm-rc-form.txt
 [dc-facility]: ../sources/p622-dc-filing-faq.txt

@@ -6,6 +6,7 @@ import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
 
 // A missing federal line cannot change a nonrefundable award once earlier credits exhaust the tax.
 function nonrefundableMatch(env: CreditEnvironment, rate: number) {
+  if (env.input.filingUnit.paScheduleDC?.receivedFederalCredit === false) return { amount: 0 };
   try {
     return { amount: roundProduct(federalCareLine(env, "dependentCareCredit"), rate) };
   } catch (error) {
@@ -81,7 +82,9 @@ export const plainsCareCredits: CreditRegistry = {
       const possible = children.filter(
         child =>
           child.age <= number(params, "child-age-through", "years") &&
-          (povertyRoute || child.neQualifyingCareProgram !== false),
+          (povertyRoute ||
+            (child.neQualifyingCareProgram ??
+              input.filingUnit.dependentCare?.persons.some(p => p.personId === child.id))),
       );
       if (!possible.length) return { amount: 0 };
       const tier = income <= number(params, "first-income-ceiling", "USD/year") ? "first" : "second";
@@ -89,7 +92,7 @@ export const plainsCareCredits: CreditRegistry = {
       const missingEnrollment = !povertyRoute && possible.some(child => child.neQualifyingCareProgram === undefined);
       throw new CoverageError(
         id,
-        `Form 7203 allows up to $${maximum}. Confirm ${missingEnrollment ? "qualifying enrollment and " : ""}the parent's or guardian's DOR reservation and approved amount. See https://github.com/yuorme/tax-visualizer/issues/693.`,
+        `Form 7203 allows up to $${maximum.toLocaleString("en-US")}. Confirm ${missingEnrollment ? "qualifying enrollment and " : ""}the parent's or guardian's DOR reservation and approved amount. See https://github.com/yuorme/tax-visualizer/issues/693.`,
       );
     },
   },
