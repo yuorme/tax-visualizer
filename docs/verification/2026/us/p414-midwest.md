@@ -1128,7 +1128,8 @@ earnings floor, cap, MAGI cutoff, four joint rates, EITC share, weighted sales a
   [Retirement statute][oh-retirement] · [Joint credit statute][oh-joint] · [Deferred credit handling][oh-deferred] ·
   [Engine follow-up #633][oh-engine-issue]
 - **Other deferred credits.** The training, home education, scholarship and nonchartered tuition credits
-  require separate household facts and registered formulas. The care credit likewise needs Form 2441.
+  require separate household facts and registered formulas. The care worksheet now uses the federal return.
+  [Form 2441](p661-federal-care.md)
   At $25,000 MAGI and $400 of allowed Form 2441 credit, the worksheet entitlement is $100. A wage filer at that
   income has $0 of Ohio tax before credits, so $0 applies. [Draft credit instructions][oh-credits] ·
   [Draft worksheets][oh-credit-tables] · [Deferred credit handling][oh-deferred] ·

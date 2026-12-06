@@ -183,7 +183,15 @@ for (const [id, expected] of Object.entries(golden.DC)) {
 }
 
 function owner(wages: number, bill = 0, options: Partial<Parameters<typeof household>[1]> = {}) {
-  return household(home, { wages: [wages], tenure: "owner", overrides: { annualPropertyBill: bill }, ...options });
+  const input = household(home, {
+    wages: [wages],
+    tenure: "owner",
+    overrides: { annualPropertyBill: bill },
+    ...options,
+  });
+  // These saved Schedule ELC examples claim only District payments.
+  if (input.filingUnit.dependents.some(child => child.dcChildCare)) input.filingUnit.dependentCare = { persons: [] };
+  return input;
 }
 
 function renter(

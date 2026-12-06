@@ -1,6 +1,6 @@
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { ohioExemptions } from "../../../base/regions/mw/ohio.ts";
-import { CoverageError, number, requiredCredit, rows } from "../../shared.ts";
+import { CoverageError, federalLines, number, requiredCredit, rows } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
 
 export const ohioCredits: CreditRegistry = {
@@ -77,6 +77,23 @@ export const ohioCredits: CreditRegistry = {
       return { amount: unit.ohPriorLumpSumDistributionCredit ? 0 : number(params, "amount", "USD/year") };
     },
   },
+  "oh-dependent-care-v1": {
+    order: 6,
+    scope: "filing-unit",
+    calculate: ({ input }, { params }) => {
+      const magi = input.base.adjustedGrossIncome;
+      if (magi >= number(params, "income-through-exclusive", "USD/year")) return { amount: 0 };
+      const lines = federalLines(input).additionalLines;
+      const low = magi < number(params, "full-rate-income-through-exclusive", "USD/year");
+      const credit = low ? lines.careTentativeCredit : lines.dependentCareCredit;
+      const rate = number(
+        params,
+        low ? "low-income-federal-tentative-rate" : "middle-income-federal-allowed-rate",
+        "fraction",
+      );
+      return { amount: Math.round(decimalProduct(credit ?? 0, rate)) };
+    },
+  },
   "oh-exemption-credit-v2": {
     order: 10,
     scope: "state-unit",
@@ -108,6 +125,7 @@ export const ohioCredits: CreditRegistry = {
         requiredCredit(applied, "oh-retirement-income-v1") -
         requiredCredit(applied, "oh-annual-lump-sum-carryforward-v1") -
         requiredCredit(applied, "oh-senior-credit-v1") -
+        (applied.get("oh-dependent-care-v1") ?? 0) -
         requiredCredit(applied, "oh-exemption-credit-v2");
       return {
         amount: Math.min(

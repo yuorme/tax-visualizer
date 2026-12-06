@@ -2,6 +2,7 @@ ne-federal-liability-cap:
   # Form 1040N applies the federal liability ceiling before the refundable credits on page 2.
   refundable: false
 ne-dependent-care-deferred:
+  coverage-trigger: qualifying-care-expenses
   one-person-expense-cap:
     status: available
     value: 3000
@@ -23,3 +24,19 @@ ne-dependent-care-deferred:
     evidence: *expenses
   refundable-rate-table: Use Form 2441N line 8 federal factor for federal AGI through $29,000 and line 9 state
     match. Limit qualifying expenses to the smaller of the capped expenses and each spouse's earned income.
+ne-childcare-parent-deferred:
+  coverage-trigger: ne-parent-care
+  poverty-first-person:
+    status: available
+    value: 15960
+    unit: USD/year
+    evidence: &poverty
+      sources: [p607-hhs-poverty, p4-mw-r1-ne-care]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  poverty-additional-person:
+    status: available
+    value: 5680
+    unit: USD/year
+    evidence: *poverty

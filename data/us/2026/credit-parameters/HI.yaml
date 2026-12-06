@@ -42,3 +42,5 @@ hi-low-income-renter-credit:
     value: 65
     unit: years
     evidence: *a2
+hi-dependent-care-credit-unmodelled:
+  coverage-trigger: qualifying-care-expenses
