@@ -11,6 +11,7 @@ import {
   claudeWindowKeys,
   maxClaudeAgeMs,
   minuteMs,
+  readClaudeProbeLog,
   readClaudeProbeReadings,
   recordClaudeAgents,
   refreshReservedClaudeLimits,
@@ -85,6 +86,7 @@ function readClaudeLimits() {
   const status = readJson(claudeLimitsPath);
   const readings = readClaudeProbeReadings();
   const unreadable = readings.includes(null);
+  const probeEnabled = canProbeClaude();
   const now = Date.now();
   const windows = assessClaudeReading(status, now);
   for (const reading of readings) {
@@ -112,7 +114,10 @@ function readClaudeLimits() {
   for (const key of claudeWindowKeys) {
     const window = windows[key];
     if (unreadable) claude.unknown_reasons[key] = "a Claude probe observation is unreadable";
-    else if (window.reason) claude.unknown_reasons[key] = window.reason;
+    else if (probeEnabled && window.rank === Infinity) {
+      claude.unknown_reasons[key] =
+        `no Claude probe reading for ${key} in the last ${maxClaudeAgeMs / minuteMs} minutes`;
+    } else if (window.reason) claude.unknown_reasons[key] = window.reason;
     else claude[key] = window.usage;
   }
   return { claude, windows, now };
@@ -130,8 +135,9 @@ export function claudeRefreshState() {
   const dueInMs = Math.min(
     ...claudeWindowKeys.map(key => {
       if (!claude[key]) return 0;
-      const remainingMs = intervalMs - windows[key].readingAge + (count ? 0 : 1);
-      if (remainingMs <= 0) overdue.push(key);
+      const remainingMs = intervalMs - windows[key].readingAge;
+      // Idle readings remain usable up to the age limit even when a refresh is due.
+      if (count && remainingMs <= 0) overdue.push(key);
       return Math.max(0, Math.min(remainingMs, claude[key].resets_at * 1000 - now));
     }),
   );
@@ -220,18 +226,23 @@ export async function printLimits(json = false, claude = claudeLimits()) {
   );
 }
 
-async function showLimits(args) {
+async function showLimits(args, signal) {
   let state = claudeRefreshState();
   let reason;
   const force = args.includes("--refresh");
   if (canProbeClaude() && (force || state.dueInMs === 0)) {
     const reservation = reserveClaudeRefresh(state.intervalMs, force);
     reason = reservation.claim
-      ? await refreshReservedClaudeLimits(reservation)
+      ? await refreshReservedClaudeLimits(reservation, signal)
       : (reservation.error ?? reservation.reason);
+    if (signal.aborted) return;
     state = claudeRefreshState();
   }
-  await printLimits(args.includes("--json"), claudeRefreshResult(state, reason));
+  const json = args.includes("--json");
+  await printLimits(json, claudeRefreshResult(state, reason));
+  if (!json) {
+    for (const outcome of readClaudeProbeLog()) console.log(`Claude probe: ${outcome}`);
+  }
 }
 
 async function watchLimits() {
@@ -285,7 +296,21 @@ if (import.meta.main) {
     process.exitCode = 1;
   }
   if (!process.exitCode) {
-    if (args.includes("--watch")) await watchLimits();
-    else await showLimits(args);
+    if (args.includes("--watch")) {
+      await watchLimits();
+    } else {
+      const stop = new AbortController();
+      const interrupt = () => stop.abort(130);
+      const terminate = () => stop.abort(143);
+      process.on("SIGINT", interrupt);
+      process.on("SIGTERM", terminate);
+      try {
+        await showLimits(args, stop.signal);
+      } finally {
+        process.off("SIGINT", interrupt);
+        process.off("SIGTERM", terminate);
+        if (stop.signal.aborted) process.exitCode = stop.signal.reason;
+      }
+    }
   }
 }
