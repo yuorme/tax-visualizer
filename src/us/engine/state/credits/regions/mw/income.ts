@@ -139,6 +139,7 @@ export const incomeCredits: CreditRegistry = {
               0,
               input.schedule.taxBeforeCredits -
                 requiredCredit(applied, "per-person-nonrefundable-credit") -
+                (applied.get("ne-dependent-care-v1:nonrefundable") ?? 0) -
                 federalLines(input).taxBeforeCredits,
             )
           : 0,

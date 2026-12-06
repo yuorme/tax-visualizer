@@ -2,9 +2,15 @@ import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { careCredits } from "./care.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
+import { newMexicoDayCare } from "./new-mexico-care.ts";
 
 /** #463 owns West additions; CA pilot formulas are registered separately. */
-export const credits: CreditRegistry = { ...careCredits, ...incomeCredits, ...housingCredits };
+export const credits: CreditRegistry = {
+  ...careCredits,
+  ...incomeCredits,
+  ...housingCredits,
+  "nm-child-day-care-v1": newMexicoDayCare,
+};
 
 /** Add jurisdictions only after this region implements and verifies all in-scope credit programs. */
 export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [

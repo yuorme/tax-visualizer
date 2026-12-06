@@ -17,8 +17,8 @@
     {
       "path": "data/us/2026/midwest/NE.yaml",
       "sha256": "fb016ffd203c9083aaa2f5f20d02011ce3d2400ca4c81aa7176c0260433b5c22",
-      "productionSha256": "02865445e6ca2006c2239ab83a82d070136589ba23ad6018fa26224eb1b124e1",
-      "change": "Production review: Keep whole-dollar electronic Form 1040N line 15 and use the published 2026 School Readiness staff amounts. Activate the approved staff classification credit."
+      "productionSha256": "0eb4ef9dfb11e0d4453cc66c6de9e2b0bc36edcd20c1786a5777226451f76534",
+      "change": "Production review: Keep whole-dollar electronic Form 1040N line 15 and use the published 2026 School Readiness staff amounts. Activate the approved staff classification credit. Activate the care credits (https://github.com/yuorme/tax-visualizer/issues/669)."
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",

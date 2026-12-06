@@ -1,0 +1,443 @@
+Title: New Mexico Income Tax Act and regulations, income and child day care
+URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/856ebf4b-3814-49dd-8631-ebe579d6a42b/Personal%20Income%20Tax.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 2a11e072926ccad58bfff9ccb4dd9b9ccf03cc6613c0a90280d172f03ea174fc
+Publication date modified: 2023-06-20
+PDF pages: 17-19,25-27,77-79 of 257
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 17 of 257 ---
+
+3.3 NMAC Page 5
+T. "secretary" means the secretary of taxation and revenue or the
+secretary's delegate;
+U. "state" means any state of the United States, the District of
+Columbia, the commonwealth of Puerto Rico, any territory or possession of
+the United States or any political subdivision of a foreign country;
+V. "state or local bond" means a bond issued by a state other than
+New Mexico or by a local government other than one of New Mexico's
+political subdivisions, the interest from which is excluded from income for
+federal income tax purposes under Section 103 of the Internal Revenue Code,
+as that section may be amended or renumbered;
+W. "surviving spouse" means "surviving spouse" as generally defined
+for federal income tax purposes;
+X. "taxable income" means net income less any lump-sum amount;
+Y. "taxable year" means the calendar year or fiscal year upon the
+basis of which the net income is computed under the Income Tax Act and
+includes, in the case of the return made for a fractional part of a year under
+the provisions of the Income Tax Act, the period for which the return is
+made; and
+Z. "taxpayer" means any individual subject to the tax imposed by the
+Income Tax Act.
+(Laws 2023, Chapter 159, Section 1)
+7-2-2. DEFINITIONS.-- For the purpose of the Income Tax Act and unless
+the context requires otherwise:
+A. "adjusted gross income" means adjusted gross income as defined
+in Section 62 of the Internal Revenue Code, as that section may be amended
+or renumbered;
+B. "base income":
+(1) means, for estates and trusts, that part of the estate's or
+trust's income defined as taxable income and upon which the federal income
+tax is calculated in the Internal Revenue Code for income tax purposes plus,
+for taxable years beginning on or after January 1, 1991, the amount of the
+net operating loss deduction allowed by Section 172(a) of the Internal
+Revenue Code, as that section may be amended or renumbered, and taken by
+the taxpayer for that year;
+(2) means, for taxpayers other than estates or trusts, that part
+of the taxpayer's income defined as adjusted gross income plus, for taxable
+years beginning on or after January 1, 1991, the amount of the net operating
+loss deduction allowed by Section 172(a) of the Internal Revenue Code, as
+that section may be amended or renumbered, and taken by the taxpayer for
+that year;
+(3) includes, for all taxpayers, any other income of the taxpayer
+not included in adjusted gross income but upon which a federal tax is
+calculated pursuant to the Internal Revenue Code for income tax purposes,
+except amounts for which a calculation of tax is made pursuant to Section 55
+of the Internal Revenue Code, as that section may be amended or
+
+--- PDF page 18 of 257 ---
+
+3.3 NMAC Page 6
+renumbered; "base income" also includes interest received on a state or local
+bond;
+(4) includes, for all taxpayers, an amount deducted pursuant to
+Section 7-2-32 NMSA 1978 in a prior taxable year if:
+(a) such amount is transferred to another qualified
+tuition program, as defined in Section 529 of the Internal Revenue Code, not
+authorized in the Education Trust Act; or
+(b) a distribution or refund is made for any reason
+other than: 1) to pay for federally allowable qualified higher education
+expenses, set out in Section 529 of the Internal Revenue Code, including
+other expenses allowed pursuant to that section as qualified expenses; or 2)
+upon the beneficiary's death, disability or receipt of a scholarship; and
+(5) excludes, for a taxpayer who conducts a lawful business
+pursuant to the laws of the state, an amount equal to any expenditure that is
+eligible to be claimed as a federal income tax deduction but is disallowed by
+Section 280E of the Internal Revenue Code, as that section may be amended
+or renumbered;
+C. "compensation" means wages, salaries, commissions and any other
+form of remuneration paid to employees for personal services;
+D. "department" means the taxation and revenue department, the
+secretary or any employee of the department exercising authority lawfully
+delegated to that employee by the secretary;
+E. "fiduciary" means a guardian, trustee, executor, administrator,
+committee, conservator, receiver, individual or corporation acting in any
+fiduciary capacity;
+F. "filing status" means "married filing joint returns", "married
+filing separate returns", "head of household", "surviving spouse" and
+"single", as those terms are generally defined for federal tax purposes;
+G. "fiscal year" means any accounting period of twelve months
+ending on the last day of any month other than December;
+H. "head of household" means "head of household" as generally
+defined for federal income tax purposes;
+I. "individual" means a natural person, an estate, a trust or a
+fiduciary acting for a natural person, trust or estate;
+J. "Internal Revenue Code" means the United States Internal
+Revenue Code of 1986, as amended;
+K. "lump-sum amount" means, for the purpose of determining
+liability for federal income tax, an amount that was not included in adjusted
+gross income but upon which the five-year-averaging or the ten-year-
+averaging method of tax computation provided in Section 402 of the Internal
+Revenue Code, as that section may be amended or renumbered, was applied;
+L. "modified gross income" means all income of the taxpayer and, if
+any, the taxpayer's spouse and dependents, undiminished by losses and from
+whatever source, including:
+(1) compensation;
+(2) net profit from business;
+(3) gains from dealings in property;
+(4) interest;
+
+--- PDF page 19 of 257 ---
+
+3.3 NMAC Page 7
+(5) net rents;
+(6) royalties;
+(7) dividends;
+(8) alimony and separate maintenance payments;
+(9) annuities;
+(10) income from life insurance and endowment contracts;
+(11) pensions;
+(12) discharge of indebtedness;
+(13) distributive share of partnership income;
+(14) income in respect of a decedent;
+(15) income from an interest in an estate or a trust;
+(16) social security benefits;
+(17) unemployment compensation benefits;
+(18) workers' compensation benefits;
+(19) public assistance and welfare benefits;
+(20) cost-of-living allowances; and
+(21) gifts;
+M. "modified gross income" excludes:
+(1) payments for hospital, dental, medical or drug expenses to
+or on behalf of the taxpayer;
+(2) the value of room and board provided by federal, state or
+local governments or by private individuals or agencies based upon financial
+need and not as a form of compensation;
+(3) payments pursuant to a federal, state or local government
+program directly or indirectly to a third party on behalf of the taxpayer
+when identified to a particular use or invoice by the payer; or
+(4) payments for credits and rebates pursuant to the Income
+Tax Act and made for a credit pursuant to Section 7-3-9 NMSA 1978;
+N. "net income" means, for estates and trusts, base income adjusted
+to exclude amounts that the state is prohibited from taxing because of the
+laws or constitution of this state or the United States and means, for
+taxpayers other than estates or trusts, base income adjusted to exclude:
+(1) an amount equal to the standard deduction allowed the
+taxpayer for the taxpayer's taxable year by Section 63 of the Internal
+Revenue Code, as that section may be amended or renumbered;
+(2) an amount equal to the itemized deductions defined in
+Section 63 of the Internal Revenue Code, as that section may be amended or
+renumbered, allowed the taxpayer for the taxpayer's taxable year less the
+amount excluded pursuant to Paragraph (1) of this subsection and less the
+amount of state and local income and sales taxes included in the taxpayer's
+itemized deductions;
+(3) an amount equal to the product of the exemption amount
+allowed for the taxpayer's taxable year by Section 151 of the Internal
+Revenue Code, as that section may be amended or renumbered, multiplied
+by the number of personal exemptions allowed for federal income tax
+purposes;
+(4) income from obligations of the United States of America
+less expenses incurred to earn that income;
+
+--- PDF page 25 of 257 ---
+
+3.3 NMAC Page 13
+F's presence in New Mexico under military orders is not sufficient to establish New Mexico
+residency or domicile, his conduct in 2003 is sufficient to establish domicile. In 2003 F must file
+as a part-year resident of New Mexico. He will be treated as a non-resident for income tax
+purposes for that period of 2003 prior to establishing domicile in New Mexico.
+(8) G is a Native American who lives and works on his tribe's pueblo in New
+Mexico. Federal law prohibits the state from taxing income earned by a Native American who
+lives and works on his tribe's territory. G joins the marines and is stationed outside New Mexico.
+Because G's domicile remains unchanged during his military service, G's income from military
+service is treated as income earned on the tribe's territory by a tribal member living on the tribe's
+territory, and is not taxable by New Mexico.
+[10/23/85, 12/29/89, 3/16/92, 6/24/93, 1/15/97; 3.3.1.9 NMAC - Rn & A, 3 NMAC 3.1.9,
+12/14/00, A, 4/29/05; A, 4/28/06; A, 12/15/10]
+3.3.1.10 - MODIFIED GROSS INCOME
+A. Modified gross income definitions.
+(1) The following definitions apply in determining the amount of modified
+gross income for each taxable year:
+(a) "Social Security Benefits" means only cash payments made
+pursuant to Title II of the Social Security Act for old age, survivors and disability benefits,
+including any amount deducted for part B coverage.
+(b) "Unemployment Compensation Benefits" means cash benefits paid
+through the employment security division of the New Mexico department of labor or any similar
+state agency of another state or any private income substitution program.
+(c) "Workers' Compensation Benefits" means cash payments to the
+worker made by the employer or any insurance company providing workers' compensation
+coverage where such payments are based on the worker's average weekly wage, but does not
+include payments for medical or rehabilitative services, whether made directly to the provider or
+made to the worker for reimbursement of such expenses.
+(d) "Public Assistance and Welfare Benefits" means unrestricted cash
+payments made under the supplemental security income program, the aid to families with
+dependent children program, general assistance or similar programs. It does not include medical
+payments or reimbursements under medicaid, medicare, hospital indigency programs, department
+of vocational rehabilitation programs, V.A. medical assistance, CHAMPUS or other such
+programs. It does not include housing subsidies or payments.
+(e) "Cost of Living Allowances" or "Gifts" do not include provision of
+free room and board to persons when that room is provided based on financial need or
+noncommercial considerations. "Costs of living allowances" does include provision of room or
+compensation for room made during an employer-employee relationship or other commercial
+situation.
+(f) "Income From Discharge of Indebtedness" means income which
+becomes available because of the forgiveness of a debt. It does not include debts which are
+discharged by bankruptcy or when the discharge fails to result in the availability of cash
+resources.
+(g) "Gains Derived From Dealings in Property" mean "gains derived
+from dealings in property" as defined in 26 C.F.R. (Internal Revenue Service Income Tax
+Regulation) 1.61-6, as amended or renumbered.
+(h) "Interest" means "interest" as defined in 26 C.F.R. (Internal
+Revenue Service Income Tax Regulation) 1.61-7, as amended or renumbered.
+
+--- PDF page 26 of 257 ---
+
+3.3 NMAC Page 14
+(i) "Net Rents" means cash income derived from the rental of real or
+personal property over and above all expenditures related to the rented property, including but
+not limited to mortgage payments, management expenses, housekeeping, property taxes,
+brokerage fees, special assessments and other operating charges.
+(j) "Annuities" and "Income From Life Insurance and Endowment
+Contracts" mean "annuities" and "certain proceeds of endowment and life insurance contracts" as
+defined in 26 U.S.C. Section 72 (Internal Revenue Code of 1986), as amended or renumbered,
+and regulations promulgated thereunder.
+(2) Scholarships, grants, fellowships or similar payments, made either to the
+taxpayer or to an educational institution or to both, which do not have to be repaid are modified
+gross income.
+(3) Modified gross income does not include:
+(a) payments made for hospital, dental, medical or drug expenses,
+whether the payment is made directly to the insured/recipient or to a third party provider, and
+regardless of whether a premium is paid or not.
+(b) the value of room and board provided by federal, state or local
+government or by private individuals or agencies when the assistance is based upon financial
+need or other noncommercial considerations, and not as a form of compensation.
+(c) debts that have been discharged by a United States bankruptcy
+court.
+(d) gifts or gratuities which are not cash or which have no market
+value or only negligible market value.
+(e) any additional benefits or payments made pursuant to a
+government program made directly or indirectly to a third party, when identified to a particular
+use or invoice, such as housing rehabilitation grants for low income housing, housing subsidies
+or payments, weatherization payments and energy crisis intervention payments pursuant to the
+Home Energy Assistance Act of 1980 (Title III of Public Law 96-223).
+(f) payments made to New Mexico residents pursuant to the foster
+grandparent program under the National Older American Volunteer Act (42 U.S.C. Section
+5011).
+(g) the value of food stamp coupons under the Food Stamp Act, 7
+U.S.C. § 2016c.
+(h) monies received during the taxable year as comprehensive low
+income, food, medical, low income food and medical or property tax rebates.
+(i) proceeds from loans which the taxpayer is legally obligated to
+repay.
+(4) Example 1: G has two children and receives $2,796 per year AFDC (Aid
+to Families with Dependent Children) from the human services department. The monthly rate is
+$233 per month. G lives in a Section VIII rent subsidy house for which G pays $50 a month rent
+and the housing authority pays the owner an additional $150 per month. During the year the
+human services department pays $550 for health and medical expenses for G and G's children
+under the medicaid program. G's modified gross income is $2,796. Neither the rent subsidy nor
+medicaid is includable as modified gross income.
+(5) Example 2: A is 75 years old and receives a total of $238 per month from
+social security and supplemental security income ($170 per month social security and $68 per
+month SSI). A lives in a trailer which A's daughter and son-in-law own and in which A has
+permission to remain until A dies. A also received two tanks of bottled gas under the community
+action energy crisis program. A's modified gross income is $2,856 ($238 a month times 12
+
+--- PDF page 27 of 257 ---
+
+3.3 NMAC Page 15
+months). The rental value of the trailer is not included in modified gross income since it was
+provided upon noncommercial considerations and to a person in need. The utility assistance A
+received is also not included.
+(6) Example 3: B is a retired person. B has medical bills of $600 for which B's
+insurance will reimburse B after B pays the doctor. B also received approximately $1,500 in
+housing rehabilitation benefits, which were paid in one check made payable to B and the housing
+contractor. Later on B was given a check for $200 by the housing rehabilitation agency to pay for
+materials which B had purchased on credit as part of the rehabilitation program. B is living on a
+savings account which earns interest. B's modified gross income is only the amount of interest
+earned by the savings account. The insurance payment is not modified gross income because it is
+an indirect medical payment and identified to a particular expense. The same reasoning applies to
+the $200 payment made for the materials. Finally, the weatherization or rehabilitation benefits
+are not modified gross income.
+(7) Example 4: M is an elderly person who lives alone and receives $500 per
+month ($6,000 per year) social security payments. Periodically, M receives gifts of food and used
+clothing from community sources. M is given a used pickup truck, valued at $1,000, and jewelry
+valued at $3,000 by a relative. M's modified gross income is $6,000 plus $1,000, plus $3,000, for
+a total of $10,000. The car and jewelry are included since they are gifts which are tangible
+marketable items. The food and clothing do not represent cash or marketable items and so are not
+included in modified gross income.
+B. Impact of losses on modified gross income. "Modified gross income" may not
+be diminished by deductions or offset by losses which may be allowed under the New Mexico
+Income Tax Act or under the Internal Revenue Code of 1986, as amended or renumbered.
+Despite any loss occurring from any transaction, or any expense connected therewith, zero is the
+lowest amount which may be reported for any item in computing "modified gross income". The
+loss from one business or activity shall not reduce the income from another business or activity.
+If a business incurs a loss during the taxable year, the amount of income to be included in
+modified gross income from that business is zero (-0-) for that taxable year.
+C. Sick pay included in modified gross income. "Sick pay", payments received for
+damages for personal injury or illness and disability payments from whatever source are
+"modified gross income".
+D. Settlement of claims included in modified gross income. Amounts received in
+settlement of a claim or as a result of a judgment are "modified gross income".
+[1/18/82, 12/29/89, 7/20/90, 3/16/92, 1/15/97; 3.3.1.10 NMAC - Rn, 3 NMAC 3.1.10, 12/14/00]
+3.3.1.11 - REQUIREMENTS FOR CLAIMING DEPENDENTS AS PERSONAL
+EXEMPTIONS
+A. Except as otherwise provided by 3.3.1.11 NMAC, each dependent claimed as a
+personal exemption for New Mexico income tax purposes must meet the tests of dependency in
+Section 152 of the Internal Revenue Code as amended or renumbered. The taxpayer shall provide
+the name of each dependent and the social security number for any dependent who is two years
+of age or older when required to do so by the instructions to the New Mexico income tax return.
+The personal exemption amount claimed for a dependent may be disallowed if the dependent
+does not meet the tests of dependency or if required information is not provided.
+B. For purposes of claiming a tax rebate or credit for which eligibility is determined
+by the amount of modified gross income, a dependent must meet all tests of dependency required
+by Section 152 of the Internal Revenue Code except the requirement that public assistance
+provide less than half of the dependent's total support.
+
+--- PDF page 77 of 257 ---
+
+3.3 NMAC Page 65
+7-2-18.1. CREDIT FOR EXPENSES FOR DEPENDENT CHILD DAY
+CARE NECESSARY TO ENABLE GAINFUL EMPLOYMENT TO
+PREVENT INDIGENCY.--
+A. As used in this section:
+(1) "caregiver" means a corporation or an individual eighteen
+years of age or over who receives compensation from a resident for providing
+direct care, supervision and guidance to a qualifying dependent of the
+resident for less than twenty-four hours daily and includes related
+individuals of the resident but does not include a dependent of the resident;
+(2) "cost of maintaining a household" means the expenses
+incurred for the mutual benefit of the occupants thereof by reason of its
+operation as the principal place of abode of such occupants, including
+property taxes, mortgage interest, rent, utility charges, upkeep and repairs,
+property insurance and food consumed on the premises. "Cost of
+maintaining a household" shall not include expenses otherwise incurred,
+including cost of clothing, education, medical treatment, vacations, life
+insurance, transportation and mortgages;
+(3) "dependent" means "dependent" as defined by Section 152
+of the Internal Revenue Code, as that section may be amended or
+renumbered, but also includes any minor child or stepchild of the resident
+who would be a dependent for federal income tax purposes if the public
+assistance contributing to the support of the child or stepchild was
+considered to have been contributed by the resident;
+(4) "disabled person" means a person who has a medically
+determinable physical or mental impairment, as certified by a licensed
+physician or an advanced practice registered nurse, certified nurse-midwife
+or physician assistant working within that person's scope of practice, that
+renders such person unable to engage in gainful employment;
+(5) "gainfully employed" means working for remuneration for
+others, either full time or part time, or self-employment in a business or
+partnership; and
+(6) "qualifying dependent" means a dependent under the age
+of fifteen at the end of the taxable year who receives the services of a
+caregiver.
+B. Any resident who files an individual New Mexico income tax return
+and who is not a dependent of another taxpayer may claim a credit for child
+day care expenses incurred and paid to a caregiver in New Mexico during the
+taxable year by such resident if the resident:
+(1) singly or together with a spouse furnishes over half the cost
+of maintaining the household for one or more qualifying dependents for any
+period in the taxable year for which the credit is claimed;
+(2) is gainfully employed for any period for which the credit is
+claimed or, if a joint return is filed, both spouses are gainfully employed or
+one is disabled for any period for which the credit is claimed;
+(3) compensates a caregiver for child day care for a qualifying
+dependent to enable such resident together with the resident's spouse, if any
+and if not disabled, to be gainfully employed;
+
+--- PDF page 78 of 257 ---
+
+3.3 NMAC Page 66
+(4) is not a recipient of public assistance under a program of
+aid to families with dependent children, a program under the New Mexico
+Works Act or any successor program during any period for which the credit
+provided by this section is claimed; and
+(5) has a modified gross income, including child support
+payments, if any, of not more than the annual income that would be derived
+from earnings at double the federal minimum wage.
+C. The credit provided for in this section shall be forty percent of the
+actual compensation paid to a caregiver by the resident for a qualifying
+dependent not to exceed four hundred eighty dollars ($480) for each
+qualifying dependent or a total of one thousand two hundred dollars ($1,200)
+for all qualifying dependents for a taxable year. For the purposes of
+computing the credit, actual compensation shall not exceed eight dollars
+($8.00) per day for each qualifying dependent.
+D. The caregiver shall furnish the resident with a signed statement of
+compensation paid by the resident to the caregiver for day care services.
+Such statements shall specify the dates and the total number of days for
+which payment has been made.
+E. If the resident taxpayer has a federal tax liability, the taxpayer
+shall claim from the state not more than the difference between the amount
+of the state child care credit for which the taxpayer is eligible and the federal
+credit for child and dependent care expenses the taxpayer is able to deduct
+from federal tax liability for the same taxable year; provided, for first year
+residents only, the amount of the federal credit for child and dependent care
+expenses may be reduced to an amount equal to the amount of federal credit
+for child and dependent care expenses the resident is able to deduct from
+federal tax liability multiplied by the ratio of the number of days of residence
+in New Mexico during the resident's taxable year to the total number of days
+in the resident's taxable year.
+F. The credit provided for in this section may be deducted from the
+taxpayer's New Mexico income tax liability for the taxable year. If the credit
+exceeds the taxpayer's income tax liability, the excess shall be refunded to the
+taxpayer.
+G. A husband and wife maintaining a household for one or more
+qualifying dependents and filing separate returns for a taxable year for
+which they could have filed a joint return:
+(1) may each claim only one-half of the credit that would have
+been claimed on a joint return; and
+(2) are eligible for the credit provided in this section only if
+their joint modified gross income, including child support payments, if any,
+is not more than the annual income that would be derived from earnings at
+double the federal minimum wage.
+(Laws 2015, Chapter 116, Section 1)
+3.3.13.9 - CREDIT FOR EXPENSES FOR DEPENDENT CHILD DAY CARE
+NECESSARY TO ENABLE GAINFUL EMPLOYMENT TO PREVENT INDIGENCY
+A. Definition of "dependent" for purposes of the child care credit. "Dependent" for
+
+--- PDF page 79 of 257 ---
+
+3.3 NMAC Page 67
+purposes of Section 7-2-18.1 NMSA 1978 is a "dependent" as defined in Section 152 of the
+Internal Revenue Code, as amended or renumbered, and includes a child of divorced or legally
+separated parents when the taxpayer meets all the requirements of Section 44A(f)(5) and Section
+152(E) of the Internal Revenue Code, as amended or renumbered.
+B. "Gainfully employed" defined. As used in Section 7-2-18.1 NMSA 1978, a
+resident who is "gainfully employed" includes any resident who is working for wages, salary,
+commissions or any other form of employee remuneration or any resident who engages in any
+business activity as a proprietor or partner and who is required to report and pay taxes under the
+provisions of the federal Self-Employment Contributions Act.
+C. Period of gainful employment.
+(1) The credit for expenses for dependent child day care may only be claimed
+for expenses which occur during periods in which the taxpayer is gainfully employed. A taxpayer
+may not include child care expenses incurred during periods in which the taxpayer is not
+gainfully employed.
+(2) Example: X, a single parent who provides over 50% of the support of a ten
+year old dependent child, attended school and was not employed during the months of January
+through May of the taxable year. On June 1, X began a career and was employed for the
+remainder of the year. X incurred child care expenses during the whole year. X can claim the
+credit for child care computed on only those expenses which were incurred during those months
+in which X was gainfully employed, June through December. X may not include the expenses for
+child care during the months of January through May in computing the amount of the credit.
+[11/10/83, 10/24/89, 12/29/89, 3/16/92, 1/15/97; 3.3.13.9 NMAC - Rn & A, 3 NMAC 3.13.9,
+12/14/00]
