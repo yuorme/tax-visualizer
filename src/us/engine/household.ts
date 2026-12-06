@@ -74,6 +74,18 @@ function totals(lines: readonly TaxLine[]): TaxTotals {
     : { status: "complete", knownTaxSubtotal, netYearlyTax: knownTaxSubtotal, eligibleForRanking: true };
 }
 
+function lakeElectionTax(lines: readonly TaxLine[]): number {
+  let total = 0;
+  for (const line of lines) {
+    // Compare the federal, IT-40 and CT-40 amounts in whole dollars. City tax is identical on both returns.
+    if (line.category === "income" || line.id === "county-income") {
+      const amount = line.amount ?? 0;
+      total += Math.sign(amount) * Math.round(Math.abs(amount));
+    }
+  }
+  return total;
+}
+
 function programEvidence(sets: readonly ProgramSet[]): Evidence[] {
   return sets.flatMap(set =>
     set.status === "available"
@@ -241,7 +253,7 @@ function calculateBar(
       quantities,
       actual,
     );
-    if (deduction.incomeTax.status === "incomplete" || deduction.incomeTax.value.score < incomeTax.value.score)
+    if (deduction.incomeTax.status === "incomplete" || lakeElectionTax(deduction.tax.lines) < lakeElectionTax(lines))
       return deduction;
   }
   return {

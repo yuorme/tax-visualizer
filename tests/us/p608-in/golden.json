@@ -49,6 +49,28 @@
         "score": 1903.3448
       }
     ],
+    "filedTies": [
+      {
+        "wages": 19558,
+        "county": "009",
+        "cityRate": 0.2775911705781,
+        "cityTax": 54.291281141664798,
+        "federal": 348,
+        "credit": 21,
+        "claim": { "state": 526, "county": 464 },
+        "deduction": { "state": 536, "county": 454 }
+      },
+      {
+        "wages": 19564,
+        "county": "089",
+        "cityRate": 1.2180893959948,
+        "cityTax": 238.307009432422672,
+        "federal": 348,
+        "credit": 18,
+        "claim": { "state": 530, "county": 278 },
+        "deduction": { "state": 536, "county": 272 }
+      }
+    ],
     "itemized": { "payment": 808, "taxable": 1999, "regular": 199, "score": 1007 }
   },
   "jointElderlyAt999": [

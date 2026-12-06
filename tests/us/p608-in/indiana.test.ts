@@ -199,6 +199,61 @@ for (const row of golden.lakeElection.fractionalTies) {
   });
 }
 
+function lakeOwner(wages: number, county: string | undefined, cityRate: number, claim: boolean) {
+  return complete(
+    household("US-IN", {
+      wages: [wages],
+      adultAge: 24,
+      tenure: "owner",
+      overrides: {
+        annualPropertyBill: 400,
+        inCountyFips: county,
+        cityEffectivePercentOfGross: cityRate,
+        inLakeResidentialCreditClaimed: claim,
+      },
+    }),
+    data,
+  );
+}
+
+for (const row of golden.lakeElection.filedTies) {
+  test(`Lake retains the $${row.credit} credit with a ${row.cityRate}% city override`, () => {
+    for (const claim of [false, true]) {
+      const result = lakeOwner(row.wages, row.county, row.cityRate, claim);
+      const expected = claim ? row.claim : row.deduction;
+      assert.equal(result.credit("in-lake-county"), claim ? row.credit : 0);
+      assert.equal(result.tax("federal-income"), row.federal);
+      assert.equal(result.tax("state-income"), expected.state);
+      assert.equal(result.tax("county-income"), expected.county);
+      assert.equal(result.tax("city-income"), row.cityTax);
+    }
+  });
+}
+
+test("The same city charge preserves a filed tie across override precisions", () => {
+  for (const row of golden.lakeElection.filedTies) {
+    // Keep the standard deduction optimal while varying both the rate and its decimal precision.
+    for (let places = 0; places <= 15; places++) {
+      for (const rate of [row.cityRate, Math.PI, 1 / 7]) {
+        const cityRate = Number(rate.toFixed(places));
+        const result = lakeOwner(row.wages, row.county, cityRate, true);
+        assert.equal(result.credit("in-lake-county"), row.credit, `${row.county}, ${cityRate}%`);
+      }
+    }
+  }
+});
+
+test("Rounding the estimated county line preserves the $19 credit on a sub-dollar tie", () => {
+  for (const claim of [false, true]) {
+    const result = lakeOwner(19562, undefined, 0.00006, claim);
+    assert.equal(result.credit("in-lake-county"), claim ? 19 : 0);
+    assert.equal(result.tax("federal-income"), 348);
+    assert.equal(result.tax("state-income"), claim ? 529 : 536);
+    assert.equal(result.tax("county-income"), (claim ? 2269756284 : 2220878919) / 6973333);
+    assert.equal(result.tax("city-income"), 0.0117372);
+  }
+});
+
 test("Indiana's 10% EIC match has published 2026 Schedule 5 evidence", () => {
   assert.ok(state && state.incomeTax.credits.status === "available");
   const program = state.incomeTax.credits.programs.find(p => p.id === "in-eitc");
@@ -337,6 +392,15 @@ test("Schedule 5 distinguishes the claimant's prison days from joint table eligi
       assert.equal(result.status, "complete");
       assert.equal(result.value.refundableCredits.find(c => c.programId === "in-elderly")?.amount, row.award);
     }
+  }
+});
+
+test("A known senior claimant needs the other senior's residence to choose Table A or B", () => {
+  const claimant = { residentMonths: 6, prisonDays: 179 };
+  for (const missing of [0, 1]) {
+    const result = elderly(999, [65, 66], missing === 0 ? [undefined, claimant] : [claimant, undefined]);
+    assert.equal(result.status, "incomplete");
+    assert.ok(result.gaps.some(g => g.path === `adult-${missing}.inElderlyClaim` && g.reason.includes("#672")));
   }
 });
 
