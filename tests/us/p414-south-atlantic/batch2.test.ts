@@ -17,7 +17,7 @@ import { filedSeniorState } from "../filed-senior-state.ts";
 import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-sa/reference-values.json" with { type: "json" };
 import households from "../p8b/households.json" with { type: "json" };
-import { child, complete, household, moved, near, year } from "../p414-south-central/production.ts";
+import { child, complete, household, incomplete, moved, near, year } from "../p414-south-central/production.ts";
 import golden from "./golden-batch2.json" with { type: "json" };
 import imports from "./imports-batch2.json" with { type: "json" };
 
@@ -417,7 +417,7 @@ test(`${label} VA age deduction worksheet and the January 1 birthday`, () => {
   const result = complete(parseScenario(atAge(gap.ageAtYearEnd)));
   assert.equal(result.income.stateReturn.bases[0].taxableIncome, gap.laterBirthday.taxable);
   assert.deepEqual(scheduleAmounts(result, "VA"), [gap.laterBirthday.state]);
-  assert.throws(() => parseScenario(atAge(minimumAge)), /age/);
+  assert.ok(incomplete(parseScenario(atAge(minimumAge)), year).some(g => g.reason.includes("#696")));
   const january = atAge(gap.ageAtYearEnd);
   const birthday = filedSeniorState(
     parseScenario({

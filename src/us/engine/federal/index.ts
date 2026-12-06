@@ -5,6 +5,7 @@ import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
 import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
 import { calculateFederalPayroll } from "./payroll.ts";
+import { seniorProgram } from "./seniors.ts";
 import { earnedIncomeCredit, regularIncomeTax } from "./tables.ts";
 
 export { calculateFederalPayroll } from "./payroll.ts";
@@ -13,6 +14,7 @@ export { calculateWageBases } from "./wages.ts";
 /** Integration/UI coverage copy. None of these assumptions are represented as published tax parameters. */
 export const federalCoverage = {
   assumptions: [
+    "Senior wage returns cover wages and entered taxable qualified pensions, with no Social Security, nontaxable benefits or disability retirement income.",
     "Every household member has a timely TIN; eligibleSsn means an employment-valid SSN issued before the deadline, otherwise a timely ITIN.",
     "Adults are assumed independent unless claimability is established. No full-time student or saver-credit distributions beyond any entered qualifying pension.",
     "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
@@ -27,6 +29,7 @@ export const federalCoverage = {
 } as const;
 
 const supportedIncomePrograms = new Set([
+  seniorProgram,
   "us-federal-ordinary-income-v1",
   "us-federal-eitc-v1",
   "us-federal-child-credits-v1",
@@ -61,11 +64,12 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     const wages = totalIncomeWages(workers);
     const wagesAndPensions = decimalSum(wages, ...filingUnit.adults.map(a => a.annualQualifyingPension ?? 0));
     const baseAgi = decimalSum(wagesAndPensions, candidate.taxablePropertyTaxRecovery ?? 0);
-    const proxy = deductions(scenario, candidate, baseAgi, data, filingUnit.filingStatus, workers);
+    const returnScenario = { ...scenario, filingUnit };
+    const proxy = deductions(returnScenario, candidate, baseAgi, data, filingUnit.filingStatus, workers);
     const agi = proxy.propertyTaxRecovery ? decimalSum(baseAgi, proxy.propertyTaxRecovery) : baseAgi;
     const deduction = proxy.propertyTaxRecovery
       ? deductions(
-          scenario,
+          returnScenario,
           { ...candidate, priorYearPropertyTaxRefund: 0 },
           agi,
           data,
@@ -74,15 +78,17 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
         )
       : proxy;
     // Keep fractional cents through the recovery and its offsetting deduction at tax-table boundaries.
+    const enhanced = deduction.senior?.enhanced ?? 0;
     const taxableIncome = Math.max(
       0,
-      proxy.propertyTaxRecovery
-        ? decimalSum(baseAgi, proxy.propertyTaxRecovery, -deduction.deduction)
+      proxy.propertyTaxRecovery || enhanced
+        ? decimalSum(baseAgi, proxy.propertyTaxRecovery, -deduction.deduction, -enhanced)
         : agi - deduction.deduction,
     );
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
     const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
     // Form 6251 line 2b removes taxable property-tax recoveries from regular AGI.
+    // Form 6251 adds back both the standard deduction and the Schedule 1-A senior deduction.
     const amti =
       decimalSum(agi, -(candidate.taxablePropertyTaxRecovery ?? 0), -proxy.propertyTaxRecovery) -
       deduction.amtDeduction;
@@ -113,20 +119,25 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     };
     const care = form2441(filingUnit, workers, agi, taxBeforeCredits, data);
     const afterCare = taxBeforeCredits - (care?.dependentCareCredit ?? 0);
-    // Schedule 3 line 3 reduces the liability available to Form 8880 and Schedule 8812 in each election.
-    const educationCredit = Math.min(afterCare, filingUnit.nonrefundableEducationCredit ?? 0);
+    // Schedule R takes the liability after care. Education, Form 8880 and Schedule 8812 follow.
+    const elderlyCredit = Math.min(afterCare, deduction.senior?.elderlyCredit ?? 0);
+    const educationCredit = Math.min(afterCare - elderlyCredit, filingUnit.nonrefundableEducationCredit ?? 0);
     const credits = federalCredits(
       filingUnit,
       workers,
       agi,
-      afterCare - educationCredit,
+      afterCare - elderlyCredit - educationCredit,
       earned,
       employeeFica,
       data,
       wages,
     );
     const nonrefundableCredits =
-      (care?.dependentCareCredit ?? 0) + educationCredit + credits.saversCredit + credits.childTaxCredit;
+      (care?.dependentCareCredit ?? 0) +
+      elderlyCredit +
+      educationCredit +
+      credits.saversCredit +
+      credits.childTaxCredit;
     const refundableAmericanOpportunityCredit = filingUnit.refundableAmericanOpportunityCredit ?? 0;
     const refundableCredits = earned + credits.additionalChildTaxCredit + refundableAmericanOpportunityCredit;
     return {
@@ -145,6 +156,12 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       otherRefundableCredits: refundableAmericanOpportunityCredit,
       netIncomeTax: taxBeforeCredits - nonrefundableCredits - refundableCredits,
       additionalLines: {
+        ...(deduction.senior && {
+          additionalStandardDeduction:
+            candidate.elections.federal === "standard" ? deduction.senior.additionalStandard : 0,
+          enhancedSeniorDeduction: enhanced,
+          elderlyCredit,
+        }),
         ...(educationCredit && { nonrefundableEducationCredit: educationCredit }),
         ...(refundableAmericanOpportunityCredit && { refundableAmericanOpportunityCredit }),
         ...(candidate.priorYearPropertyTaxRefund && { schedule1Line8z: proxy.propertyTaxRecovery }),

@@ -6,6 +6,9 @@ not built yet" records scope choices that roadmap items will implement. Open que
 The calculator aims to be a quick, see-what-you-get estimate of a household's yearly tax burden, not a
 line-by-line tax return. Simpler and slightly less precise is acceptable where it keeps the inputs easy.
 
+US senior wage-household returns cover federal and Indiana tax for 2026. The
+[worked returns and jurisdiction list](verification/2026/us/p672-seniors.md) describe the required claim facts.
+
 ## Included
 
 **Income, per adult**

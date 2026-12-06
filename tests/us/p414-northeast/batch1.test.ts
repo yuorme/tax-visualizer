@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { parseScenario } from "../../../src/us/contracts/household.ts";
 import type { Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
@@ -366,13 +365,10 @@ test("ME published PFML examples, wage cap, childless and child EITC", () => {
   }
 });
 
-test("ME working households age 65 and later are outside the scenario contract", () => {
+test("ME senior wage returns identify the outstanding state coverage", () => {
   const scenario = household("US-ME", { wages: [10000] });
-  const olderWorker = { ...scenario.filingUnit.adults[0], age: 65 };
-  assert.throws(
-    () => parseScenario({ ...scenario, filingUnit: { ...scenario.filingUnit, adults: [olderWorker] } }),
-    /expected number to be <=64/,
-  );
+  scenario.filingUnit.adults[0].age = 65;
+  assert.ok(incomplete(scenario, forState("US-ME")).some(g => g.reason.includes("#696")));
 });
 
 test("ME indexed sales fairness steps and dependent columns, including separate exclusion", () => {

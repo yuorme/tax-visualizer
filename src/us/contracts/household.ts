@@ -3,9 +3,11 @@ import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchem
 
 const workerSchema = z.strictObject({
   id: z.string().min(1),
-  age: nonnegativeSchema.int().max(64),
-  // Calendar age on December 31. Omitted on existing saves and ordinary UI entries.
+  // Actual age on December 31. Federal age tests may count the day before a January 1 birthday.
+  age: nonnegativeSchema.int(),
   januaryFirstBirthday: z.boolean().optional(),
+  // Meets the legal blindness test at year end. Older wage scenarios assumed no blindness.
+  legallyBlind: z.boolean().optional(),
   inElderlyClaim: z
     .strictObject({ residentMonths: nonnegativeSchema.int().max(12), prisonDays: nonnegativeSchema.int().max(366) })
     .optional(),
@@ -54,6 +56,11 @@ const workerSchema = z.strictObject({
 
 export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean }) =>
   adult.age + (adult.januaryFirstBirthday ? 1 : 0);
+
+// Older return programs accepted attained ages through 64 and assumed no blindness.
+export const outsideWorkingAgeCoverage = (
+  adult: Pick<z.infer<typeof workerSchema>, "age" | "januaryFirstBirthday" | "legallyBlind">,
+) => attainedAge(adult) > 64 || adult.legallyBlind === true;
 
 // A positive Ohio attestation establishes federal dependency. A negative one can reflect Ohio's MAGI limit.
 export const federallyClaimable = (adult: z.infer<typeof workerSchema>) =>

@@ -1,4 +1,3 @@
-import { filingUnitSchema } from "../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { Evidence, FilingStatus, ResolvedInput } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
@@ -7,17 +6,6 @@ import { combineEvidence, trackEvidence } from "../state/credits/evidence.ts";
 import { northDakotaCredits } from "../state/credits/regions/mw/north-dakota.ts";
 import { dataRefundability, unmodelled } from "../state/credits/shared.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
-
-const maximumFilerAge = filingUnitSchema.shape.adults.element.shape.age.maxValue ?? Infinity;
-
-export function requireNorthDakotaWorkingAgeReturn(ages: readonly number[]) {
-  const index = ages.findIndex(age => age > maximumFilerAge);
-  if (index >= 0)
-    throw new CoverageError(
-      `filingUnit.adults[${index}].age`,
-      "The North Dakota income return requires federal senior deductions (#673)",
-    );
-}
 
 /** The bill and any separate lot/renter refund depend solely on the property application, including when ND-1 is missing. */
 export function northDakotaPropertyTax(

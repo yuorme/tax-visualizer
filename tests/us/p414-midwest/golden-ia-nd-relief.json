@@ -155,7 +155,15 @@
       "property": -30,
       "known": 2265
     },
-    { "age": 65, "januaryFirst": false, "bill": 1500, "mobile": false, "income": "CoverageError" }
+    {
+      "age": 65,
+      "januaryFirst": false,
+      "bill": 1500,
+      "mobile": false,
+      "income": "incomplete",
+      "property": 0,
+      "known": 2295
+    }
   ],
   "ndPropertyPayments": [
     {

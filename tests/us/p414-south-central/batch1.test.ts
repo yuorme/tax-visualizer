@@ -207,7 +207,7 @@ for (const expected of oklahoma.childlessAge) {
         ...year,
         jurisdictions: year.jurisdictions.filter(d => d.jurisdiction === "US-OK"),
       });
-      assert.ok(gaps.some(gap => gap.reason.includes("#672")));
+      assert.ok(gaps.some(gap => gap.reason.includes("#696")));
       const { base, tax } = filedSeniorState(scenario, 8000, 614);
       assert.equal(base.adjustedGrossIncome, 8000);
       assert.equal(tax.returnLines["credit:ok-eitc:applied"], expected.stateEitc);

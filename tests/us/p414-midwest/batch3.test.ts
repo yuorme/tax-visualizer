@@ -801,7 +801,8 @@ test("MO statutory circuit-breaker boundaries are collected and the claimant pat
       overrides: { annualPropertyBill: 1550 },
     });
   assert.equal(stateResult(owner(64)).credit("mo-ordinary-housing-credit"), 0);
-  assert.throws(() => owner(65), /age/);
+  const senior = calculateHousehold(owner(65), { ...year, jurisdictions: [column("US-MO")] }).results[0];
+  assert.ok(senior.incomeTax.status === "incomplete" && senior.incomeTax.gaps.some(g => g.reason.includes("#696")));
   assert.match(String(params.qualification), /100% service-connected disability/);
   assert.doesNotMatch(String(params.qualification), /137\.106/);
   assert.match(source("p4-mw-r1-mo-property-law"), /midpoints of each increment/);
