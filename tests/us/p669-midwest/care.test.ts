@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { input as creditInput } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
 
@@ -43,6 +45,75 @@ for (const state of ["MN", "WI", "IA"] as const) {
       assert.ok(ledger.some(c => c.programId === id && c.amount === row.credit));
     }
   });
+  test(`${state} needs the missing incapacity months when they can change the joint award`, () => {
+    const s = scenario(state, [60000, 0], [3000]);
+    const care = s.filingUnit.dependentCare;
+    assert.ok(care);
+    const spouse = s.filingUnit.adults[1];
+    care.persons = [{ personId: spouse.id, ageAtCare: spouse.age, incapableOfSelfCare: true, netExpenses: 3000 }];
+    assert.ok(gaps(s).some(g => g.path === "deemedEarningsMonths" && g.reason.includes("/issues/669")));
+    care.deemedEarningsMonths = Array.from({ length: 12 }, (_, i) => ({
+      workerId: spouse.id,
+      month: i + 1,
+      reason: "incapable",
+    }));
+    const full = result(s);
+    assert.equal(full.income.federal.additionalLines.dependentCareCredit, 1050);
+    assert.equal(full.credit(id), { MN: 600, WI: 1050, IA: 525 }[state]);
+    care.deemedEarningsMonths = [];
+    assert.equal(result(s).credit(id), 0);
+    delete care.deemedEarningsMonths;
+    care.persons[0].netExpenses = 200; // A single guaranteed month already covers the entire expense.
+    assert.equal(result(s).credit(id), { MN: 40, WI: 70, IA: 35 }[state]);
+  });
+
+  test(`${state} standalone credit stage requires each deciding Form 2441 line`, () => {
+    const s = scenario(state, [50000], [3000]);
+    const input = {
+      ...creditInput(
+        {
+          id: "missing-2441",
+          jurisdiction: s.home,
+          income: 50000,
+          taxable: 25850,
+          tax: 5000,
+          status: "head-of-household",
+          childAges: [5],
+          expected: {},
+          net: 0,
+        },
+        year,
+      ),
+      filingUnit: s.filingUnit,
+    };
+    const federal = result(s).income.federal;
+    const calculate = createStateCreditCalculator({ federalData: year.federal });
+    const run = (lines: Record<string, number>) =>
+      calculate({ ...input, federal: { pass: "final", lines: { ...federal, additionalLines: lines } } });
+    const full = run(federal.additionalLines);
+    assert.equal(full.status, "complete");
+    assert.equal(full.value.returnLines[`credit:${id}:applied`], { MN: 600, WI: 1050, IA: 525 }[state]);
+    const required =
+      state === "IA"
+        ? ["careTentativeCredit"]
+        : [
+            "careQualifyingPersons",
+            "careNetExpenses",
+            "careEarnedIncomeLimit",
+            ...(state === "MN" ? ["careExcludedBenefits"] : []),
+          ];
+    for (const field of required) {
+      const lines = { ...federal.additionalLines };
+      delete lines[field];
+      const partial = run(lines);
+      assert.equal(partial.status, "incomplete", field);
+      assert.ok(
+        partial.gaps.some(g => g.path === "dependentCare" && g.reason.includes("/issues/692")),
+        field,
+      );
+    }
+  });
+
   test(`${state} uses age at service, residence and incapacity with a timely ITIN`, () => {
     const s = scenario(state, [50000], [3000]);
     const dependent = s.filingUnit.dependents[0];
@@ -71,10 +142,10 @@ test("Minnesota and Iowa flag separately elected worksheets even without payment
   delete s.filingUnit.dependentCare;
   assert.equal(result(s).credit("mn-dependent-care"), 0);
   s.filingUnit.mnClaimsLicensedDayCareExpenses = true;
-  assert.ok(gaps(s).some(g => g.path === "mnClaimsLicensedDayCareExpenses" && g.reason.includes("/issues/669")));
+  assert.ok(gaps(s).some(g => g.path === "mnClaimsLicensedDayCareExpenses" && g.reason.includes("/issues/692")));
   const ia = scenario("IA", [50000], [3000]);
   ia.filingUnit.iaClaimsEarlyChildhoodDevelopment = true;
-  assert.ok(gaps(ia).some(g => g.path === "iaClaimsEarlyChildhoodDevelopment" && g.reason.includes("/issues/669")));
+  assert.ok(gaps(ia).some(g => g.path === "iaClaimsEarlyChildhoodDevelopment" && g.reason.includes("/issues/692")));
 });
 
 test("Wisconsin's addback reprices the state deduction and EIC; WI-2441 still uses federal AGI", () => {
@@ -96,7 +167,9 @@ test("Wisconsin's addback reprices the state deduction and EIC; WI-2441 still us
 
 test("Wisconsin allocates taxable benefits to married wages while leaving WI-2441 earnings federal", () => {
   const s = scenario("WI", [70000, 7000], [12000], 7500);
-  assert.ok(gaps(s).some(g => g.path === "wiFirstSpouseCareWageAddition" && g.reason.includes("/issues/669")));
+  const capped = result(s);
+  assert.equal(capped.line("credit:wi-married-couple-credit:entitlement"), undefined);
+  assert.equal(capped.credit("wi-married-couple-credit"), 77); // $2,527 tax less $2,450 WI-2441.
   for (const [first, expected] of [
     [0, 285],
     [1000, 255],
@@ -106,6 +179,16 @@ test("Wisconsin allocates taxable benefits to married wages while leaving WI-244
     const r = result(s);
     assert.equal(r.line("credit:wi-married-couple-credit:entitlement"), expected);
     assert.equal(r.line("credit:wi-dependent-care:entitlement"), 2450);
+    assert.equal(r.credit("wi-married-couple-credit"), capped.credit("wi-married-couple-credit"));
+  }
+  const material = scenario("WI", [100000, 7000], [0], 7500);
+  assert.ok(gaps(material).some(g => g.path === "wiFirstSpouseCareWageAddition" && g.reason.includes("/issues/692")));
+  for (const [first, applied] of [
+    [0, 285],
+    [2500, 210],
+  ]) {
+    material.filingUnit.wiFirstSpouseCareWageAddition = first;
+    assert.equal(result(material).credit("wi-married-couple-credit"), applied);
   }
   s.filingUnit.wiFirstSpouseCareWageAddition = 2501;
   assert.ok(gaps(s).some(g => g.path === "wiFirstSpouseCareWageAddition"));
@@ -169,5 +252,107 @@ test("MN, WI and IA include deemed earnings for an eligible spouse with no wages
 
 test("Wisconsin needs the reimbursed person's qualification when excess benefits remain", () => {
   const s = scenario("WI", [50000], [], 7500);
-  assert.ok(gaps(s).some(g => g.path === "dependentCare.persons" && g.reason.includes("/issues/669")));
+  assert.ok(gaps(s).some(g => g.path === "dependentCare.persons" && g.reason.includes("/issues/692")));
+});
+
+test("The Minnesota and Iowa elections stay within their own jurisdiction", () => {
+  const wi = scenario("WI", [50000], [3000]);
+  const original = result(wi);
+  for (const field of ["mnClaimsLicensedDayCareExpenses", "iaClaimsEarlyChildhoodDevelopment"] as const) {
+    wi.filingUnit[field] = true;
+    const elected = result(wi);
+    assert.equal(elected.credit("wi-dependent-care"), 1050);
+    assert.equal(elected.bar.tax.netYearlyTax, original.bar.tax.netYearlyTax);
+    delete wi.filingUnit[field];
+  }
+});
+
+test("Minnesota and Iowa income limits settle ineligible alternative elections", () => {
+  for (const state of ["MN", "IA"] as const) {
+    const s = scenario(state, [150000], [3000]);
+    s.filingUnit.mnClaimsLicensedDayCareExpenses = true;
+    s.filingUnit.iaClaimsEarlyChildhoodDevelopment = true;
+    const r = result(s);
+    assert.equal(r.credit(`${state.toLowerCase()}-dependent-care`), 0);
+    if (state === "IA") assert.equal(r.income.stateReturn.bases[0].taxableIncome, 125850);
+  }
+  const mn = scenario("MN", [77610], [3000]);
+  mn.filingUnit.mnClaimsLicensedDayCareExpenses = true;
+  assert.equal(result(mn).credit("mn-dependent-care"), 0);
+  mn.filingUnit.dependents.push(child(3)); // An operator may have a second child outside Form 2441.
+  assert.ok(gaps(mn).some(g => g.path === "mnClaimsLicensedDayCareExpenses"));
+});
+
+test("Wisconsin checks unresolved earnings against WI-2441 after its own benefits exclusion", () => {
+  const s = scenario("WI", [60000, 0], [0], 7500);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  const spouse = s.filingUnit.adults[1];
+  care.persons = [{ personId: spouse.id, ageAtCare: spouse.age, incapableOfSelfCare: true, netExpenses: 0 }];
+  s.filingUnit.wiFirstSpouseCareWageAddition = 2500;
+  assert.ok(gaps(s).some(g => g.path === "deemedEarningsMonths" && g.reason.includes("/issues/692")));
+  care.deemedEarningsMonths = Array.from({ length: 10 }, (_, i) => ({
+    workerId: spouse.id,
+    month: i + 1,
+    reason: "incapable",
+  }));
+  const full = result(s);
+  assert.equal(full.income.federal.additionalLines.careExpenseBasis, 0);
+  assert.equal(full.credit("wi-dependent-care"), 875);
+  delete care.deemedEarningsMonths;
+  care.excludedDependentCareBenefits = 5250;
+  s.filingUnit.wiFirstSpouseCareWageAddition = 250;
+  assert.equal(result(s).credit("wi-dependent-care"), 88);
+  spouse.grossAnnualWages = 500;
+  care.excludedDependentCareBenefits = 7500;
+  care.deemedEarningsMonths = [{ workerId: spouse.id, month: 1, reason: "incapable" }];
+  assert.ok(gaps(s).some(g => g.path === "deemedEarningsMonths" && g.reason.includes("/issues/692")));
+  for (const [pay, credit] of [
+    [250, 175],
+    [0, 263],
+  ]) {
+    care.deemedEarningsMonths[0].actualEarnedIncome = pay;
+    assert.equal(result(s).credit("wi-dependent-care"), credit);
+  }
+});
+
+test("Wisconsin needs the wage split only if the married couple credit applied can change", () => {
+  const s = scenario("WI", [7500, 7500], [0], 7500);
+  for (const first of [undefined, 0, 1250, 2500]) {
+    s.filingUnit.wiFirstSpouseCareWageAddition = first;
+    const r = result(s);
+    assert.equal(r.credit("wi-married-couple-credit"), 0);
+    assert.equal(r.income.stateTaxes[0].netIncomeTax, -177);
+    assert.equal(r.bar.tax.netYearlyTax, -5156.5);
+    if (first === undefined) assert.equal(r.line("credit:wi-married-couple-credit:entitlement"), undefined);
+  }
+  const atCap = scenario("WI", [90000, 15999], [0], 7500);
+  assert.equal(result(atCap).line("credit:wi-married-couple-credit:entitlement"), 480);
+  const equalWages = scenario("WI", [10016, 10016], [0], 5001);
+  assert.equal(result(equalWages).line("credit:wi-married-couple-credit:entitlement"), 300);
+});
+
+test("Schedule 2 requests a split one dollar above the guaranteed applied credit", () => {
+  const input = creditInput(
+    {
+      id: "schedule-2-cap",
+      jurisdiction: "US-WI",
+      programs: ["lesser-earner-credit"],
+      income: 107000,
+      wages: [100000, 7000],
+      status: "married-filing-jointly",
+      tax: 210,
+      net: 0,
+      expected: {},
+    },
+    year,
+  );
+  input.base = { ...input.base, returnLines: { ...input.base.returnLines, careWageAddition: 2500 } };
+  const calculate = createStateCreditCalculator();
+  const capped = calculate(input);
+  assert.equal(capped.status, "complete");
+  assert.equal(capped.value.returnLines["credit:wi-married-couple-credit:applied"], 210);
+  assert.equal(capped.value.returnLines["credit:wi-married-couple-credit:entitlement"], undefined);
+  input.schedule.taxBeforeCredits++;
+  assert.equal(calculate(input).status, "incomplete");
 });

@@ -111,26 +111,30 @@ export const wisconsinCredits: CreditRegistry = {
     calculate: ({ input }, { params }) => {
       const cap = number(params, "maximum-eligible-earnings", "USD/year");
       const excess = input.base.returnLines.careWageAddition ?? 0;
-      let lesser = lesserEarnings(input);
-      if (excess && lesser < cap) {
-        const first = input.filingUnit.wiFirstSpouseCareWageAddition;
-        if (first === undefined || first > excess)
-          throw new CoverageError(
-            "wiFirstSpouseCareWageAddition",
-            "Enter the first spouse's share of the Wisconsin wage addition for Schedule 2. https://github.com/yuorme/tax-visualizer/issues/669",
-          );
-        lesser = Math.min(
-          ...input.workers.map(w =>
-            Math.round(w.federalIncomeWages + (w.workerId === input.filingUnit.adults[0].id ? first : excess - first)),
-          ),
+      const lesser = lesserEarnings(input);
+      const rate = number(params, "rate", "fraction");
+      const maximum = number(params, "maximum", "USD/year");
+      const award = (earnings: number) => Math.min(maximum, roundProduct(Math.min(earnings, cap), rate));
+      const low = award(lesser);
+      if (!excess || lesser >= cap) return { amount: low };
+      const first = input.filingUnit.wiFirstSpouseCareWageAddition;
+      if (first !== undefined && first <= excess) {
+        const wages = input.workers.map(
+          w =>
+            Math.round(w.federalIncomeWages) + (w.workerId === input.filingUnit.adults[0].id ? first : excess - first),
         );
+        return { amount: award(Math.min(...wages)) };
       }
-      return {
-        amount: Math.min(
-          number(params, "maximum", "USD/year"),
-          roundProduct(Math.min(lesser, cap), number(params, "rate", "fraction")),
-        ),
+      const gap = {
+        path: "wiFirstSpouseCareWageAddition",
+        reason:
+          "Enter the first spouse's share of the Wisconsin wage addition for Schedule 2. https://github.com/yuorme/tax-visualizer/issues/692",
       };
+      if (first !== undefined) throw new CoverageError(gap.path, gap.reason);
+      // Allocate to the lower earner until wages meet, then split the remaining whole dollars evenly.
+      const total = input.workers.reduce((sum, w) => sum + Math.round(w.federalIncomeWages), excess);
+      const high = award(Math.min(lesser + excess, Math.floor(total / 2)));
+      return low === high ? { amount: low } : { amount: low, unresolvedEntitlement: gap };
     },
   },
   "federal-eitc-match-by-children": {
@@ -148,7 +152,7 @@ export const wisconsinCredits: CreditRegistry = {
         if (!federalData)
           throw new CoverageError(
             "federalData",
-            "Schedule I Part III needs the federal EIC table. https://github.com/yuorme/tax-visualizer/issues/669",
+            "Schedule I Part III needs the federal EIC table. https://github.com/yuorme/tax-visualizer/issues/692",
           );
         eitc = earnedIncomeCredit(
           input.filingUnit,

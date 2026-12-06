@@ -6,12 +6,12 @@ import { grossWages } from "../credits/regions/w/common.ts";
 import { claimedDependents, unmodelled } from "../credits/shared.ts";
 import { federalLines } from "./shared.ts";
 
-/** CA and CO use the tentative line; Oregon also needs net expenses and the lower earner.
- * Standalone state-stage callers can supply a return without the deciding Form 2441 lines. */
-export function westCareWorksheet(
+/** Standalone state-stage callers can supply a return without the deciding Form 2441 lines. */
+export function careWorksheet(
   input: Pick<StateBaseInput, "filingUnit" | "federal">,
   federal: FederalData | undefined,
   required: readonly string[],
+  issue = 669,
 ) {
   const unit = input.filingUnit;
   const lines = (input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt)
@@ -24,7 +24,7 @@ export function westCareWorksheet(
   }
   throw new CoverageError(
     "dependentCare",
-    "The state worksheet requires the federal Form 2441 lines. See https://github.com/yuorme/tax-visualizer/issues/669.",
+    `The state worksheet requires the federal Form 2441 lines. See https://github.com/yuorme/tax-visualizer/issues/${issue}.`,
   );
 }
 
@@ -62,16 +62,6 @@ function possibleNebraskaParentCredit(input: StateBaseInput, params: Fields) {
 export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) {
   const unit = input.filingUnit;
   const claim = unit.dependentCare ?? unit.paScheduleDC;
-  if (input.data.jurisdiction === "US-MN" && unit.mnClaimsLicensedDayCareExpenses)
-    throw new CoverageError(
-      "mnClaimsLicensedDayCareExpenses",
-      "The licensed operator election needs the separate M1CD deemed-expense worksheet. https://github.com/yuorme/tax-visualizer/issues/669",
-    );
-  if (input.data.jurisdiction === "US-IA" && unit.iaClaimsEarlyChildhoodDevelopment)
-    throw new CoverageError(
-      "iaClaimsEarlyChildhoodDevelopment",
-      "The elected early childhood development credit requires separately classified expenses and precludes the care credit. https://github.com/yuorme/tax-visualizer/issues/669",
-    );
   const excluded = claim?.excludedDependentCareBenefits ?? 0;
   if (excluded && ["US-IA", "US-MN", "US-WI"].includes(input.data.jurisdiction) && federal) {
     const fsa = program(federal, "incomeTax", "us-federal-dependent-care-fsa-v1", unit.filingStatus);

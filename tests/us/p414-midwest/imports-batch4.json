@@ -5,7 +5,7 @@
     {
       "path": "data/us/2026/midwest/MN.yaml",
       "sha256": "99258e807f93f205c0ce0c4aa1748c49b7533dab45f408901e9ccf543e90742c",
-      "productionSha256": "7059b9ba52c948e4c54e85c3f33b3955f8560c32ac703516d947b4549ef820a6",
+      "productionSha256": "732ce88d15e6121fd14d7989244c61ed6dde3381d29d37a1807db4c711dc8db0",
       "change": "Production review: Record M1's $90,000 table boundary and printed schedule bases, model current- and prior-bill M1PR receipts, cite the federal treatment of employee Paid Leave and employer pickup, and restore seven exact M1RENT worksheet decimals. Apply the state care worksheet (https://github.com/yuorme/tax-visualizer/issues/669)."
     },
     {

@@ -791,7 +791,7 @@ incomeTax:
           refundable: true
           eligibility: Section 21 qualifying persons and earned income. M1CD uses federal AGI and
             Minnesota’s own percentage and phaseout. The separate licensed operator election is tracked in
-            https://github.com/yuorme/tax-visualizer/issues/669.
+            https://github.com/yuorme/tax-visualizer/issues/692.
       - id: mn-long-term-care-deferred
         program: deferred-credit-parameters
         stage: state-credit

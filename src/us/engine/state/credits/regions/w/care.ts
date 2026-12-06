@@ -2,7 +2,7 @@ import type { FilingUnit } from "../../../../../contracts/household.ts";
 import { careEarnedIncomeLimit, section21Expenses } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
-import { westCareWorksheet } from "../../../base/care-coverage.ts";
+import { careWorksheet } from "../../../base/care-coverage.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { amount, CoverageError, number, regularLiability, rows, section24Dependent } from "../../shared.ts";
 import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
@@ -20,7 +20,7 @@ function california({ input, federalData }: CreditEnvironment, params: Fields) {
   if (tier < 0) return 0;
   const care = input.filingUnit.dependentCare;
   if (care?.caServiceLocation === "outside-california") return 0;
-  const lines = westCareWorksheet(input, federalData, ["careTentativeCredit", "careQualifyingPersons"]);
+  const lines = careWorksheet(input, federalData, ["careTentativeCredit", "careQualifyingPersons"]);
   // State PIT excludes less than federal. With multiple persons, Form 3506 Part IV can retain basis.
   if (input.base.returnLines.dependentCareWageAddback && lines.careQualifyingPersons > 1)
     careGap("ca-dependent-care", "Reconcile the federal and California benefit and expense lines on Form 3506.");
@@ -60,7 +60,7 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
       "or-working-family-dependent-care",
       "Confirm school-related care and complete Oregon's student worksheet if applicable.",
     );
-  const lines = westCareWorksheet(input, federalData, ["careNetExpenses", "careEarnedIncomeLimit"]);
+  const lines = careWorksheet(input, federalData, ["careNetExpenses", "careEarnedIncomeLimit"]);
   if (!lines.careNetExpenses && !excluded) return 0;
   if (!care?.persons.length || !federalData)
     careGap("or-working-family-dependent-care", "Identify the qualifying people and expenses for Schedule OR-WFHDC.");
@@ -147,7 +147,7 @@ export const careCredits: CreditRegistry = {
       amount:
         federalAgi(input) <= number(params, "agi-maximum", "USD/year")
           ? roundProduct(
-              westCareWorksheet(input, federalData, ["careTentativeCredit"]).careTentativeCredit ?? 0,
+              careWorksheet(input, federalData, ["careTentativeCredit"]).careTentativeCredit ?? 0,
               number(params, "fraction-of-federal-eligible-credit", "fraction"),
             )
           : 0,

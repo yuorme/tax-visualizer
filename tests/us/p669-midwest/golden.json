@@ -7,6 +7,7 @@
     { "wages": [65620], "expenses": [4000], "excluded": 0, "credit": 599 },
     { "wages": [77610], "expenses": [3000], "excluded": 0, "credit": 0 },
     { "wages": [77610], "expenses": [7000, 0], "excluded": 0, "credit": 600 },
+    { "wages": [100000], "expenses": [3000], "excluded": 0, "credit": 0 },
     { "wages": [89610], "expenses": [7000, 0], "excluded": 0, "credit": 0 },
     { "wages": [50000], "expenses": [4000], "excluded": 2000, "credit": 200 },
     { "wages": [50000], "expenses": [4000, 0], "excluded": 2000, "credit": 800 },

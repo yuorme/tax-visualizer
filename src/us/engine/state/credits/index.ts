@@ -209,7 +209,9 @@ export function createStateCreditCalculator(
           ? bill.entitlement.status === "complete"
             ? bill.entitlement.value
             : undefined
-          : result.amount;
+          : result.unresolvedEntitlement
+            ? undefined
+            : result.amount;
         if (
           !Number.isFinite(result.amount) ||
           result.amount < 0 ||
@@ -219,9 +221,12 @@ export function createStateCreditCalculator(
         )
           throw new CoverageError(program.id, "Credit formula returned an invalid amount or liability limit");
         const liability = Math.min(input.schedule.taxBeforeCredits, result.liabilityLimit ?? Infinity);
-        const amount = refundable ? result.amount : Math.min(result.amount, Math.max(0, liability - usedNonrefundable));
+        const remaining = Math.max(0, liability - usedNonrefundable);
+        const gap = result.unresolvedEntitlement;
+        if (gap && (refundable || remaining > result.amount)) throw new CoverageError(gap.path, gap.reason);
+        const amount = refundable ? result.amount : Math.min(result.amount, remaining);
         // Earlier offsets are evidence dependencies only when they reduce this award below its own cap.
-        if (!refundable && amount < Math.min(result.amount, Math.max(0, liability)))
+        if (!refundable && amount < Math.min(gap ? Infinity : result.amount, Math.max(0, liability)))
           for (const prior of offsetEvidence) used.add(prior);
         const key = id ? `${program.program}:${id}` : program.program;
         const programId = id ? `${program.id}:${id}` : program.id;

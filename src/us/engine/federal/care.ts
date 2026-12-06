@@ -81,6 +81,7 @@ export function careEarnedIncomeLimit(
   params: Fields,
   expenseLimit: number,
   reason?: "incapable",
+  issue = 669,
 ) {
   const care = unit.dependentCare;
   const months = care?.deemedEarningsMonths;
@@ -123,7 +124,7 @@ export function careEarnedIncomeLimit(
       (months
         ? "Complete the monthly pay or month reason that affects the care expense basis."
         : "Enter the full list of qualifying student or incapacity months to determine the care expense basis.") +
-        " See https://github.com/yuorme/tax-visualizer/issues/669.",
+        ` See https://github.com/yuorme/tax-visualizer/issues/${issue}.`,
     );
   // When the expense ceiling binds, the lower bound suffices. States with a different ceiling check their own basis.
   return lower;
