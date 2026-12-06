@@ -1,6 +1,7 @@
-import { execFile, spawn } from "node:child_process";
+import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import {
+  appendFileSync,
   linkSync,
   lstatSync,
   mkdirSync,
@@ -15,18 +16,26 @@ import {
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { createInterface } from "node:readline";
-import { fileURLToPath } from "node:url";
+import { setTimeout as sleep } from "node:timers/promises";
 
 export const claudeWindowKeys = ["five_hour", "seven_day"];
 export const claudeLimitsPath = join(process.env.TAX_LIMITS_HOME ?? homedir(), ".claude/rate-limits.json");
 export const minuteMs = 60_000;
-export const maxClaudeAgeMs = 10 * minuteMs;
+export const maxClaudeAgeMs = 15 * minuteMs;
+const idleClaudeProbeIntervalMs = 10 * minuteMs;
 const agentsPath = join(dirname(claudeLimitsPath), "rate-limits-agents.json");
 const probeDir = join(dirname(claudeLimitsPath), "rate-limits-probes");
+const probeLogPath = join(probeDir, "log.jsonl");
+const maxProbeLogBytes = 16 * 1024;
 const readingsDir = join(dirname(claudeLimitsPath), "rate-limits-readings");
 const readingName = /^(\d+)-[\da-f-]+\.json$/;
 const cooldownMs = 2 * minuteMs;
 const agentsLifetimeMs = 60 * minuteMs;
+const probeTimeoutMs = 60_000;
+const probeCleanupMs = 200;
+const hookTimeoutCooldownMs = 5_000;
+const hookTimeoutReason = "Claude probe timed out in the hook";
+const probeCancelledReason = "Claude probe was cancelled";
 
 function readJson(path) {
   try {
@@ -83,7 +92,7 @@ export function activeClaudeAgents(now) {
 }
 
 export function claudeProbeInterval(activeAgents, fiveHourUsed) {
-  if (!activeAgents) return maxClaudeAgeMs;
+  if (!activeAgents) return idleClaudeProbeIntervalMs;
   if (fiveHourUsed == null || fiveHourUsed >= 80) return cooldownMs;
   return (fiveHourUsed >= 50 ? 3 : 5) * minuteMs;
 }
@@ -166,11 +175,11 @@ function storeWindows(windows) {
 }
 
 async function refreshClaudeLimits(signal) {
-  if (!canProbeClaude()) return null;
+  const timeout = AbortSignal.timeout(probeTimeoutMs);
+  const stop = signal ? AbortSignal.any([signal, timeout]) : timeout;
   const env = { ...process.env };
   delete env.CLAUDECODE; // The usage guard can launch this from a Claude Code session.
-  const { promise: exit, resolve } = Promise.withResolvers();
-  const probe = execFile(
+  const probe = spawn(
     env.TAX_LIMITS_CLAUDE || "claude",
     [
       "-p",
@@ -190,32 +199,110 @@ async function refreshClaudeLimits(signal) {
       "--",
       "hi",
     ],
-    {
-      cwd: tmpdir(),
-      env,
-      timeout: 60_000,
-      killSignal: "SIGKILL",
-      signal,
-    },
-    error => resolve(error),
+    { cwd: tmpdir(), env, detached: true, stdio: ["ignore", "pipe", "pipe"] },
   );
-  probe.stdin.end();
-  const parsed = parseWindows(probe.stdout).catch(() => ({ reason: "Claude probe failed" }));
-  const error = await exit;
-  if (signal?.aborted) return null;
-  if (error?.code === "ENOENT") return "claude is not on PATH or the configured executable is missing";
-  if (error?.killed && error.signal === "SIGKILL") return "Claude probe timed out";
-  if (error) return "Claude probe failed";
+  const { promise: exit, resolve } = Promise.withResolvers();
+  let spawnError;
+  probe.once("error", error => {
+    spawnError = error.code;
+  });
+  probe.once("close", (code, terminatingSignal) => resolve(terminatingSignal ?? code ?? spawnError ?? null));
+  probe.stderr.resume();
+  let cleanup;
+  const abort = () => {
+    if (probe.pid) {
+      try {
+        // A child can keep the group alive after the probe process exits.
+        process.kill(-probe.pid, "SIGKILL");
+      } catch (error) {
+        if (error.code !== "ESRCH") probe.kill("SIGKILL");
+      }
+    }
+    probe.stdout.destroy();
+    probe.stderr.destroy();
+    probe.unref();
+    // Allow the OS to report the real exit status without holding up the hook.
+    cleanup = setTimeout(() => resolve(probe.signalCode ?? probe.exitCode), probeCleanupMs);
+  };
+  stop.addEventListener("abort", abort, { once: true });
+  if (stop.aborted) abort();
+  const parsed = parseWindows(probe.stdout)
+    .catch(() => ({ reason: "Claude probe failed" }))
+    .finally(() => probe.stdout.resume());
+  const exitStatus = await exit;
+  const result = exitStatus === 0 && !stop.aborted ? await parsed : null;
+  stop.removeEventListener("abort", abort);
+  clearTimeout(cleanup);
+  if (signal?.aborted) {
+    const reason = signal.reason?.name === "TimeoutError" ? hookTimeoutReason : probeCancelledReason;
+    return { reason, exit: exitStatus };
+  }
+  if (timeout.aborted) return { reason: "Claude probe timed out", exit: exitStatus };
+  if (spawnError === "ENOENT") {
+    return { reason: "claude is not on PATH or the configured executable is missing", exit: exitStatus };
+  }
+  if (!result) return { reason: "Claude probe failed", exit: exitStatus };
 
-  const { windows, reason } = await parsed;
-  if (signal?.aborted) return null;
-  if (reason) return reason;
+  const { windows, reason } = result;
+  if (reason) return { reason, exit: exitStatus };
   try {
     storeWindows(windows);
   } catch {
-    return "Claude probe could not save its rate-limit reading";
+    return { reason: "Claude probe could not save its rate-limit reading", exit: exitStatus };
   }
-  return claudeWindowKeys.every(key => windows[key]) ? null : "Claude probe returned only one valid rate-limit window";
+  return {
+    reason: claudeWindowKeys.every(key => windows[key])
+      ? null
+      : "Claude probe returned only one valid rate-limit window",
+    exit: exitStatus,
+  };
+}
+
+function probeLogArchives() {
+  const slots = readdirSync(probeDir)
+    .flatMap(name => {
+      const match = /^log\.(\d+)\.jsonl$/.exec(name);
+      return match ? [Number(match[1])] : [];
+    })
+    .sort((a, b) => b - a);
+  return slots.map(slot => join(probeDir, `log.${slot}.jsonl`));
+}
+
+function appendProbeOutcome(slot, outcome) {
+  try {
+    if (statSync(probeLogPath, { throwIfNoEntry: false })?.size >= maxProbeLogBytes) {
+      try {
+        // A unique archive name keeps concurrent rotations from overwriting one another.
+        renameSync(probeLogPath, join(probeDir, `log.${slot}.jsonl`));
+      } catch (error) {
+        if (error.code !== "ENOENT") throw error;
+      }
+      for (const old of probeLogArchives().slice(2)) rmSync(old, { force: true });
+    }
+    appendFileSync(probeLogPath, `${JSON.stringify({ at: new Date().toISOString(), slot, ...outcome })}\n`, {
+      mode: 0o600,
+    });
+  } catch {
+    // A failed diagnostic write does not change the outcome of the probe.
+  }
+}
+
+export function readClaudeProbeLog() {
+  const recent = [];
+  try {
+    for (const path of [probeLogPath, ...probeLogArchives()]) {
+      try {
+        const lines = readFileSync(path, "utf8").trim().split("\n").filter(Boolean);
+        recent.unshift(...lines.slice(-(3 - recent.length)));
+      } catch {
+        // A log can rotate between listing and reading.
+      }
+      if (recent.length === 3) break;
+    }
+  } catch {
+    // The probe directory may not exist yet.
+  }
+  return recent;
 }
 
 function savedClaims() {
@@ -236,15 +323,21 @@ export function reserveClaudeRefresh(intervalMs, force = false) {
       const last = readJson(lastPath);
       const started_at = Date.now();
       const lastStart = last?.started_at ?? statSync(lastPath, { throwIfNoEntry: false })?.mtimeMs;
-      if (!force && started_at - lastStart < intervalMs) return { reason: last?.reason ?? recent };
+      const elapsed = started_at - lastStart;
+      const cooldown = last?.reason === hookTimeoutReason ? hookTimeoutCooldownMs : intervalMs;
+      if (!force && last?.reason !== probeCancelledReason && elapsed < cooldown) {
+        if (last?.pending && elapsed < probeTimeoutMs + probeCleanupMs) {
+          return { pendingClaim: lastPath, reason: recent };
+        }
+        return { reason: last?.reason ?? recent };
+      }
 
       // All callers that see the same latest attempt contend for the same next
       // filename, even if their wall clocks disagree about the current time.
       const slot = latest + 1;
       const claim = join(probeDir, `${slot}.json`);
-      const reason = last?.reason;
       try {
-        writeJsonAtomically(claim, { started_at, reason }, true);
+        writeJsonAtomically(claim, { started_at, pending: true }, true);
       } catch (error) {
         if (error.code !== "EEXIST") throw error;
         continue;
@@ -257,7 +350,7 @@ export function reserveClaudeRefresh(intervalMs, force = false) {
       for (const old of claims) {
         if (old < latest) rmSync(join(probeDir, `${old}.json`), { force: true });
       }
-      return { claim, started_at, slot, reason };
+      return { claim, started_at, slot };
     }
     return { reason: recent };
   } catch (error) {
@@ -265,32 +358,27 @@ export function reserveClaudeRefresh(intervalMs, force = false) {
   }
 }
 
-export function startClaudeRefresh(intervalMs) {
-  const { claim, reason, error, slot } = reserveClaudeRefresh(intervalMs);
-  if (!claim) return error ?? reason;
-  const worker = spawn(process.execPath, [fileURLToPath(import.meta.url), String(slot)], {
-    detached: true,
-    stdio: "ignore",
-  });
-  worker.on("error", () => {});
-  worker.unref();
-  return ["Claude probe started in the background", reason].filter(Boolean).join(". ");
-}
-
-export async function refreshReservedClaudeLimits({ claim, started_at }, signal) {
-  const reason = await refreshClaudeLimits(signal);
-  if (!signal?.aborted) {
-    try {
-      writeJsonAtomically(claim, { started_at, reason });
-    } catch {
-      // A failed status write does not change the outcome of the probe.
+export async function waitForClaudeRefresh(claim, signal) {
+  try {
+    while (!signal.aborted) {
+      const attempt = readJson(claim);
+      // A completed claim is published after its reading is saved.
+      if (attempt && !attempt.pending) return attempt.reason;
+      await sleep(50, undefined, { signal });
     }
+  } catch (error) {
+    if (error.name !== "AbortError") throw error;
   }
-  return reason;
+  return "Claude probe did not finish before the hook deadline";
 }
 
-if (import.meta.main && /^\d+$/.test(process.argv[2])) {
-  const claim = join(probeDir, `${process.argv[2]}.json`);
-  const record = readJson(claim);
-  if (record) await refreshReservedClaudeLimits({ claim, started_at: record.started_at });
+export async function refreshReservedClaudeLimits({ claim, started_at, slot }, signal) {
+  const outcome = await refreshClaudeLimits(signal);
+  try {
+    writeJsonAtomically(claim, { started_at, reason: outcome.reason });
+  } catch {
+    // A failed status write does not change the outcome of the probe.
+  }
+  appendProbeOutcome(slot, outcome);
+  return outcome.reason;
 }
