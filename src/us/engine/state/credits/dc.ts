@@ -12,7 +12,6 @@ import {
   number,
   percentage,
   qualifyingChildren,
-  resolvedEvidence,
   rows,
   section24Dependent,
 } from "./shared.ts";
@@ -272,11 +271,16 @@ export const districtCredits: CreditRegistry = {
     calculate: ({ input }, { params, effective }) => {
       const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
       const facts = input.jurisdictionInputs.dcScheduleH;
-      const senior = scheduleHSenior(input, params);
-      if (income > number(params, senior ? "senior-income-cap" : "non-senior-income-cap", "USD/year"))
-        return { amount: 0 };
       const renter = input.quantities.tenure === "renter";
       if (renter && facts?.taxablePrivateRental === false) return { amount: 0 };
+      const ordinaryCap = number(params, "non-senior-income-cap", "USD/year");
+      if (
+        income > ordinaryCap &&
+        (params["senior-minimum-age"] === undefined || income > number(params, "senior-income-cap", "USD/year"))
+      )
+        return { amount: 0 };
+      const senior = scheduleHSenior(input, params);
+      if (income > (senior ? number(params, "senior-income-cap", "USD/year") : ordinaryCap)) return { amount: 0 };
       const entireYear = Number(effective.through.slice(5, 7)) - Number(effective.from.slice(5, 7)) + 1;
       const tax =
         input.quantities.tenure === "owner"
@@ -296,14 +300,7 @@ export const districtCredits: CreditRegistry = {
       const excess = decimalSum(tax, -decimalProduct(income, rate));
       const credit = Math.round(Math.min(number(params, "maximum", "USD/year"), Math.max(0, excess)));
       const supplement = renter ? Math.round(facts?.annualRentalSupplement ?? 0) : 0;
-      return {
-        amount: Math.max(0, credit - supplement),
-        evidence: resolvedEvidence(
-          input.quantities.tenure === "owner"
-            ? input.jurisdictionInputs.annualOwnerTax
-            : input.jurisdictionInputs.annualQualifyingRent,
-        ),
-      };
+      return { amount: Math.max(0, credit - supplement) };
     },
   },
 };

@@ -631,6 +631,18 @@ test(`${label} ELC reports unresolved employer benefits for a potentially eligib
   assert.equal(dc(input).credit(careId), golden.childCare.atLimit);
 });
 
+test(`${label} a legacy Schedule DC employer benefit leaves the District ELC claim unranked`, () => {
+  const s = owner(60000, 0, { dependents: [child(3)] });
+  s.filingUnit.paScheduleDC = {
+    qualifyingExpenses: [0],
+    receivedFederalCredit: false,
+    excludedDependentCareBenefits: 5000,
+  };
+  const [gap] = incomplete(s, dcYear);
+  assert.equal(gap.path, golden.childCare.legacyEmployerBenefitGap);
+  assert.match(gap.reason, /issues\/679/);
+});
+
 test(`${label} the three estimated EITC inputs identify the final-form verification issue`, () => {
   const n = params(column.incomeTax.credits, noncustodialId);
   const childless = params(column.incomeTax.credits, childlessEitcId);
@@ -821,12 +833,30 @@ test(`${label} removing the selected spouse leaves only the DC claim incomplete`
   s.filingUnit.adults.pop();
   const [district, michigan] = calculateHousehold(s, dcAndMichigan).results;
   assert.equal(district.incomeTax.status, "incomplete");
-  assert.equal(district.incomeTax.gaps[0].path, "dcScheduleH.claimantId");
+  assert.equal(district.incomeTax.gaps[0].path, golden.scheduleH.removedSpouseGap);
   assert.equal(district.tax.netYearlyTax, null);
   assert.equal(district.tax.eligibleForRanking, false);
   const baseline = calculateHousehold(owner(50000, 3000), dcAndMichigan).results[1];
   assert.equal(michigan.tax.eligibleForRanking, true);
   assert.deepEqual(michigan.tax, baseline.tax);
+});
+
+test(`${label} a stale Schedule H claimant matters only through the inclusive upper income limit`, () => {
+  const stale = (income: number) => scheduleH(owner(income, 3000), { claimantId: "removed-spouse" });
+  assert.equal(incomplete(stale(92100), dcYear)[0].path, golden.scheduleH.removedSpouseGap);
+  const expected = golden.scheduleH.aboveBothIncomeCaps;
+  assertScheduleH(stale(92101), expected.credit);
+  const result = dc(stale(100000));
+  assert.equal(result.credit(housingId), expected.credit);
+  assert.equal(result.bar.tax.netYearlyTax, expected.netYearlyTax);
+  assert.deepEqual(result.bar.tax, dc(owner(100000, 3000)).bar.tax);
+});
+
+test(`${label} a tax-exempt rental is ineligible even with a stale claimant`, () => {
+  assertScheduleH(
+    scheduleH(renter(50000, 1500), { claimantId: "removed-spouse", taxablePrivateRental: false }),
+    golden.scheduleH.ineligible,
+  );
 });
 
 test(`${label} Schedule H keeps the lease gap until the final term is entered`, () => {
@@ -868,6 +898,52 @@ test(`${label} the DC final lease preserves Michigan's full-year paid rent`, () 
     golden.scheduleH.michiganCreditWithFullYearRent,
   );
   assert.deepEqual(michigan.tax, calculateHousehold(input, dcAndMichigan).results[1].tax);
+});
+
+test(`${label} an explicit twelve-month DC lease prices both sides of the Michigan crossover`, () => {
+  const expected = golden.scheduleH.twelveMonthDcLease;
+  for (const [sharedMonths, michiganCredit] of [
+    [10, expected.michiganTenMonthCredit],
+    [12, expected.michiganFullYearCredit],
+  ]) {
+    const [district, michigan] = calculateHousehold(
+      scheduleH(renter(50000, 1500, sharedMonths), { finalDcRentalMonths: 12 }),
+      dcAndMichigan,
+    ).results;
+    assert.equal(district.incomeTax.status, "complete");
+    assert.equal(michigan.incomeTax.status, "complete");
+    assert.ok(district.tax.eligibleForRanking && district.tax.netYearlyTax !== null);
+    assert.ok(michigan.tax.eligibleForRanking && michigan.tax.netYearlyTax !== null);
+    assert.equal(
+      michigan.incomeTax.value.stateTaxes[0].returnLines["credit:mi-homestead-credit:applied"],
+      michiganCredit,
+    );
+    const dcCredit = district.incomeTax.value.stateTaxes[0].returnLines[`credit:${housingId}:applied`];
+    if (sharedMonths === 10)
+      assert.deepEqual(
+        { dcCredit, districtTaxIsLower: district.tax.netYearlyTax < michigan.tax.netYearlyTax },
+        { dcCredit: expected.dcCredit, districtTaxIsLower: true },
+      );
+    else assert.equal(dcCredit, expected.dcCredit);
+  }
+});
+
+test(`${label} explicit DC lease evidence follows the monthly rent used by Schedule H`, () => {
+  const input = scheduleH(renter(50000, 1500), { finalDcRentalMonths: 12 });
+  const credit = () => {
+    const result = dc(input).income.stateTaxes[0].refundableCredits.find(c => c.programId === housingId);
+    assert.ok(result);
+    return result;
+  };
+  const entered = credit();
+  assert.equal(entered.amount, golden.scheduleH.twelveMonthDcLease.dcCredit);
+  assert.equal(entered.evidence.estimated, golden.scheduleH.twelveMonthDcLease.estimatedWithEnteredRent);
+  delete input.household.qualifyingRentMonths;
+  assert.deepEqual(credit(), entered);
+  delete input.household.monthlyQualifyingRent;
+  const proxy = credit();
+  assert.equal(proxy.evidence.estimated, true);
+  assert.ok(proxy.evidence.sources.includes("p4-sa-acs-housing"));
 });
 
 test(`${label} Schedule H annualizes the last DC lease and subtracts supplements after the cap`, () => {

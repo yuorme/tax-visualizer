@@ -73,6 +73,11 @@ payments could change the award, Schedule ELC reports a gap. A child receiving a
 $0, and independently documented net care reaching the cap still yields $1,225.
 [Statute][elc-law] · [Schedule ELC, note 3][elc-form] · [Payment declarations #679][care-inputs]
 
+A saved Pennsylvania Schedule DC claim can also contain $0 net expenses and $5,000 of excluded employer
+benefits. With the same $60,000 filer and three-year-old, those saved amounts leave the same possible $1,225
+DC award. The comparison reports the employer-benefit gap and excludes the household from ranking.
+[Schedule ELC, note 3][elc-form] · [Legacy payment declarations #679][care-inputs]
+
 At $199,300 wages the single $15,000 deduction leaves D-40 line 19 at $184,300. One eligible three-year-old's
 $2,000 of qualifying August services gives the lesser of $2,000 and $1,225, or **$1,225**, up from $0.
 At $184,301 the credit is $0. The same-return spouses on $114,000 and $100,300 deduct $30,000 together and get
@@ -102,6 +107,13 @@ gap. Other jurisdictions can still complete the comparison. At age 69 with a Jan
 uses calendar age. Confirm the day-before convention for the Schedule H age-70 test before enabling this
 household. [DC follow-up #683][senior] · [Shared dependency #672][federal-senior] · [Schedule H statute][h-law]
 
+At $92,100 AGI the missing spouse's identity can still affect eligibility. At $92,101, every claimant exceeds
+the income ceiling. For the single owner earning $100,000 with a $3,000 bill, Schedule H is therefore $0 even
+with a stale claimant ID. The $85,000 DC taxable row gives $5,626. The $83,900 federal taxable row gives
+$5,800 + 22% × ($83,925 − $50,400) = $13,175.50, rounded to $13,176. Adding $7,650 payroll and the property
+bill gives **$29,452**. The comparison with a valid claimant gives the same total.
+[OTR income limits][notice] · [D-40 tax table](../sources/p4-sa-dc-tax-table.txt) · [Federal brackets][irs-cache]
+
 Worksheet line 3 gives 3% × $80,050 = $2,401.50. Line 4 gives $2,550 − $2,401.50 = $148.50. The cap on line 5
 does not bind, and line 6 rounds to **$149**. At $80,049 and $80,051 the excesses are $148.53 and $148.47,
 giving $149 and $148. A working-age owner at $52,010 gets $2,750 − 5% × $52,010 = $149.50, rounded to $150.
@@ -121,6 +133,14 @@ The final lease term belongs to DC's claim. The comparison still has 12 paid mon
 Michigan therefore gives 60% × (23% × $18,000 − 3.2% × $50,000) = **$1,524**. Using the 11-month final term
 for Michigan would give $1,317. Older claims with prior leases require the DC term even when they contain a
 shared month count. [MI-1040CR worksheet](../sources/p4-mw-mi-homestead-formula.txt) · [DC Schedule H][h-form]
+
+A full 12-month DC lease at $1,500 also gives $1,475 on $50,000 AGI. If the shared qualifying period is
+10 months, Michigan uses $15,000 of rent. Its credit is 60% × (23% × $15,000 − $1,600) = **$1,110**.
+DC still uses $18,000, and its yearly tax is lower. Using the shared rent on the DC worksheet would give
+20% × $15,000 − $2,000 = **$1,000** and reverse the ranking. With 12 shared months Michigan keeps $1,524.
+The explicit DC lease and monthly rent give a credit calculated from entered facts. Omitting the shared term
+does not change its evidence. Using the ACS monthly rent adds the housing proxy to the credit's sources.
+[MI-1040CR worksheet](../sources/p4-mw-mi-homestead-formula.txt) · [DC Schedule H][h-form]
 
 For a taxable private rental with an $800 annual Title III supplement, subtract the supplement after the cap,
 giving **$675**. A $1,476 supplement reduces the award to $0. Public or tax-exempt housing yields $0.
@@ -152,6 +172,12 @@ during parsing, advancing the Schedule H birthday, and advancing an ordinary 24-
 Three employer-benefit mutations dropped the gap, missed an unallocated benefit, or imposed a gap at the cap.
 Replacing each of the three final-form issue links with closed #622 also failed. The clean file passed all
 63 tests. [Batch-3 probes][tests] · [Final-form check #686][final-forms]
+
+The round-two run caught seven independent scratch mutations. Replacing the full-year DC lease with the
+shared rent gave $1,000 and put DC above Michigan. Ignoring legacy employer benefits completed an unresolved
+claim. Ignoring a removed spouse, checking the claimant before either definitive exclusion, making the senior
+income ceiling exclusive, and adding unused shared rent evidence each failed its targeted assertion. All 68
+clean DC tests passed. [Batch-3 probes][tests] · [Employer benefits #679][care-inputs]
 
 [tests]: ../../../../tests/us/p414-south-atlantic/batch3.test.ts
 [goldens]: ../../../../tests/us/p414-south-atlantic/golden-batch3.json
