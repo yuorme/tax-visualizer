@@ -3220,7 +3220,7 @@ incomeTax:
             unit: years
             evidence: *nyc-care-code
           refundable: true
-          eligibility: Full-year NYC resident with qualifying expenses for the taxpayer's own dependent under four at year end.
+          eligibility: Full-year or part-year NYC resident with qualifying expenses for the taxpayer's own dependent under four at year end.
           uses-filed-care-lines: true
           requires-care-claim: true
           allocate-state-credit-by-under-four-expenses: true

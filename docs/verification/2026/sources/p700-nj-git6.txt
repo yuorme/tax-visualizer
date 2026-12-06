@@ -1,0 +1,26 @@
+Title: New Jersey GIT-6, child and dependent care credit (May 2026)
+URL: https://www.nj.gov/treasury/taxation/pdf/pubs/tgi-ee/git6.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: 2697c9d40928311e4627ca56b69c222df5c4fd72b71cc61a6a89dd3ebc37131a
+Publication date modified: 2026-05-12
+PDF pages: 18 of 40
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 40 ---
+
+18
+Part-Year Residents and Nonresidents
+Understanding Income Tax
+GIT-6
+May 2026
+15. Pass-Through Business Alternative Income Tax Credit (line 63). For more information on the Pass-
+Through Business Alternative Income Tax Credit, visit our website.
+16. Child and Dependent Care Credit (line 64). This credit is available to certain taxpayers who have taxable
+income, shown on line 42, of $150,000 or less, and paid someone to care for a qualifying person so they can
+work or look for work. To qualify, you must be allowed a federal credit for child and dependent care expenses.
+If your filing status is married, filing separately, you are only eligible for the credit if you meet certain
+exceptions for federal purposes.
+PRORATING THE CREDIT ALLOWANCE:
+Total Credit Amount × Months of NJ Residence
+12 = Credit Amount

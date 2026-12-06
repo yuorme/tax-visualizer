@@ -91,6 +91,8 @@ const carePerson = z.strictObject({
   ageAtCare: nonnegativeSchema.int(),
   // OR-WFHDC uses age on January 1 (zero for a newborn).
   orAgeOnJanuary1: nonnegativeSchema.int().optional(),
+  // December 31 age for an IT-216 recipient outside the dependent roster.
+  nyAgeAtYearEnd: nonnegativeSchema.int().optional(),
   incapableOfSelfCare: z.boolean().optional(),
   // Actual day count or birth, death, temporary absence or custody exception to the ordinary month count.
   residenceTestMet: z.boolean().optional(),
@@ -152,6 +154,38 @@ export const filingUnitSchema = z
     // Annual amount from the original election worksheet under R.C. 5747.055(D), before liability limits.
     ohAnnualLumpSumCarryforward: nonnegativeSchema.int().optional(),
     ohPriorLumpSumDistributionCredit: z.boolean().optional(),
+    // Complete IT-216 qualifying-person count (including unpaid people) and net qualifying payments.
+    // The optional city numerator includes only the filer's own year-end under-four dependents.
+    nyCareWorksheet: z
+      .strictObject({
+        qualifyingPersons: nonnegativeSchema.int(),
+        netExpenses: nonnegativeSchema,
+        underFourDependentExpenses: nonnegativeSchema.optional(),
+      })
+      .refine(
+        w => (w.qualifyingPersons > 0 || w.netExpenses === 0) && (w.underFourDependentExpenses ?? 0) <= w.netExpenses,
+      )
+      .optional(),
+    // Claimant's NYC status (lower-taxable-income spouse when city returns must be calculated separately).
+    nycCareResidence: z
+      .union([
+        z.enum(["full-year", "nonresident"]),
+        z.strictObject({
+          status: z.literal("part-year"),
+          cityTax: nonnegativeSchema.int().optional(),
+          residentIncomeShare: z.number().min(0).max(1).optional(),
+        }),
+      ])
+      .optional(),
+    // TB-39(R) taxable portion for income tax. Payroll includes the entire federal exclusion.
+    njTaxableCareBenefits: nonnegativeSchema.int().optional(),
+    njFirstWorkerExcludedCareBenefits: nonnegativeSchema.int().optional(),
+    // Federal Form 2441 line 2(d) payments entered in the Maine worksheet's two columns.
+    meCareProviderExpenses: z
+      .strictObject({ regular: nonnegativeSchema.int(), star5: nonnegativeSchema.int() })
+      .optional(),
+    // Complete worksheet column C, one entry per qualifying adult, excluding all bills used on federal line 3.
+    meAdultCareExpenses: z.array(nonnegativeSchema).optional(),
     // Schedule SP Part B relationship for a claimed descendant, keyed by the shared dependent ID.
     paDescendantRelationships: z.record(z.string().min(1), z.enum(["grandchild", "other-descendant"])).optional(),
     // State-only elections and W-2 allocation accompany the shared current-year care claim.
