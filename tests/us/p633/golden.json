@@ -12,5 +12,10 @@
   "municipal": { "state": 2038, "indianHill": 450, "wages": 500, "adjusted": 445 },
   "priorRetirement": { "before": 1014, "annual": 26, "state": 988 },
   "parent": { "exemptions": 3800, "district": 962, "state": 2261 },
+  "indianHillCutoff": { "at": 0, "above": 25, "afterExemption": 20 },
+  "highIncomeCarryforward": { "noElection": 2533, "priorElection": 2507 },
+  "dependentEitc": { "credit": 0, "federal": 41 },
+  "ncPremiums": { "standard": 3481, "itemized": 3172 },
+  "ohioOnlyPremiums": { "state": 2203, "medical": 0, "federal": 11383 },
   "halfDollar": 144
 }

@@ -1,0 +1,59 @@
+Title: Indian Hill return instructions, line 3
+URL: https://storage.googleapis.com/proudcity/indianhilloh/2026/01/7423ff3d-tax-form-2025-with-instructions.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 70ccf058e802bd0b03840c480db413ab79e7e7a471c3f6fe26a97d804d71a7e3
+Publication date modified: 2026-01-05
+PDF pages: 2 of 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 2 ---
+
+INSTRUCTION FOR PREPARING VILLAGE OF INDIAN HILL, OHIO INCOME TAX RETURNS
+WHO MUST FILE
+Every INDIVIDUAL who resided* during any part of the period January 1st to December 31st, and files a State of Ohio Individual Income Tax Return, whether or not tax is
+owed. Residents who are not required to file a State of Ohio return, must complete the Information Form at the bottom of the tax form and return to the Indian Hill Tax
+Office.
+* For definition of reside, please see the FAQ section at www.indianhill.gov/tax
+C CORPORATIONS and TRUSTS that were resident during the same period
+Individuals who receive tax forms need to respond either with a tax filing or by completing the information form, whichever is appropriate.
+Pass through entities (including S corporations, LLC's, partnerships, and other disregarded entities) do not need to file a tax return for the entity.
+JOINT AND SEPARATE RETURNS
+If a joint return is filed with the State of Ohio, a joint return must be filed with Indian Hill.
+INCOME SUBJECT TO TAX - INDIVIDUALS
+For the purposed of the Indian Hill Income Tax, the amount to be reported on Line 1 of the Indian Hill Tax Return shall be the Ohio Adjusted Gross Income (Line 3 of the Ohio
+IT1040).
+A copy of the taxpayer's State of Ohio Tax Return Form IT1040 and all schedules and all W-2’s must accompany the Indian Hill return.
+INCOME SUBJECT TO TAX-OTHER ENTITIES
+Resident C Corporations - For the purposes of the Indian Hill Income Tax, the amount to be reported on Line 1 of the Indian Hill return shall be the Federal Taxable Income
+from Federal Form 1120. A copy of page 1 of Form 1120 must accompany the Indian Hill return.
+Resident Trusts - report the taxable income from Ohio form IT1041 on line 1 of the Indian Hill tax return.
+EXTENSION OF TIME TO FILE
+Extensions may be requested by completing the Declaration of Estimated Tax form or by sending a copy of the Federal Extension Request prior to the due date of the
+return. Payment of at least 80% of the estimated tax must accompany the request for extension to avoid the late payment penalty. This is an extension to file the return not
+an extension to pay. Interest may be charged on any tax not paid by the income tax due date.
+INTEREST
+All taxes imposed and all moneys withheld or required to be withheld by employers under the provisions of this chapter and remaining unpaid after they become due shall
+bear interest at the minimum rate permitted under R.C. § 718.27 per annum, or fraction thereof. (Interest rate for 2026 calendar year is 9% per annum.)
+PENALTY
+In addition to interest, penalties based on the unpaid tax are hereby imposed as follows: (1) For failure to pay taxes due, other than taxes withheld, the penalty permitted by
+R.C. § 718.27(C)(2)(a), as amended from time to time. (Penalty rate for 2025 tax year is 15 %.) (2) For failure to remit taxes withheld from employees, the penalty permitted
+by R.C. § 718.27(C)(2)(b), as amended from time to time.
+COMPUTATION OF TAX
+LINE 1. Individuals enter Ohio Adjusted Gross Income (Line 3 of Ohio IT1040).
+C corporations use taxable income from Federal Form 1120 and attach page 1 of Form 1120.
+Trusts enter Ohio taxable income (Line 3 of Ohio IT1041) and attach IT1041.
+LINE 2. Add amount of business income deduction that was deducted on Ohio Schedule of Adjustments line 13.
+LINE 3. Add lines 1 and 2. If line 3 is $5,000.00 or less, no tax is due, but the return must still be filed with Indian Hill (see Information Form at bottom of tax return). If an
+Ohio Tax Return is filed, then an Indian Hill return is required.
+LINE 4. (A) This income may be deducted in full to the extent that it is included in line 1. A copy of the 1099-R must be attached.
+LINE 4. (B) Other retirement income (Annuities, or distributions from pension plans, IRA, or profit sharing plans RECEIVED ON ACCOUNT OF RETIREMENT) that is included
+in Line 1 (MAXIMUM $4,000.00). Only retirement income which qualifies for a retirement credit on the Ohio Tax Form IT1040 may be deducted.
+LINE 4. (C) Military pay not previously deducted from the Ohio AGI and included in line 1. (W-2 required)
+LINE 6. If you moved into or out of Indian Hill from or to another OHIO location, this amount is computed by multiplying Line 5 by the percentage of time during the year
+(number on months of non-residency divided by 12) you were a non-resident. OR if you moved into or out of Indian Hill from an OUT-OF-STATE location, line 6
+equals the amount reported to the State of Ohio as income not received in Ohio on the IT1040 2024 IT NRC (Ohio Nonresident Credit Calculations) WHICH MUST
+BE INCLUDED WITH YOUR RETURN, Line 18, plus the portion of the business income deduction that was not earned in Ohio.
+LINE 9. Amount previously paid through estimated payments, carryover from prior year(s), W-2 withholding (copy of W-2 must be attached).
+Line 13. If the amount on Line 13 is less than $10.00 payment need not be made, nor will a refund be given.
+*Checks should be made payable to VILLAGE OF INDIAN HILL

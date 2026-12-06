@@ -1812,3 +1812,17 @@ p414-oh-sdit-rates:
   vintage: "2026"
   retrievedOn: 2026-12-05
   publicationStatus: final
+p633-oh-indian-hill-code:
+  label: Indian Hill Code §93.03(A), imposition of tax
+  publisher: Village of Indian Hill
+  url: https://codelibrary.amlegal.com/codes/indianhill/latest/indianh_oh/0-0-0-4824
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p633-oh-indian-hill-cutoff:
+  label: Indian Hill resident return instructions, lines 1–5
+  publisher: Village of Indian Hill
+  url: https://storage.googleapis.com/proudcity/indianhilloh/2026/01/7423ff3d-tax-form-2025-with-instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final

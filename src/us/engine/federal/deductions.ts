@@ -1,43 +1,53 @@
-import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
+import { attainedAge, type FilingUnit, type UsScenario } from "../../contracts/household.ts";
 import type { DeductionCandidate, WorkerWageBases } from "../../contracts/stages.ts";
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
-import { amount, byStatus, CoverageError, group, number, positive, program, resolve } from "./parameters.ts";
+import {
+  amount,
+  byStatus,
+  CoverageError,
+  type Fields,
+  group,
+  number,
+  positive,
+  program,
+  resolve,
+  rows,
+} from "./parameters.ts";
 
-export function excessLongTermCarePremiums(unit: FilingUnit): number {
+function excludedMedicalPremiums(unit: FilingUnit, medical: Fields): number {
   const premiums = unit.ohMedicalPremiums;
-  if (!premiums?.longTermCare) return 0;
+  if (!premiums) return 0;
+  if (premiums.withoutMedicareOrEmployerPlan && premiums.federalEligibleLine1 === undefined)
+    throw new CoverageError("federalEligibleLine1", "Enter the portion of Ohio line 1 eligible for Schedule A (#666)");
+  const excludedHealth = decimalSum(premiums.withoutMedicareOrEmployerPlan, -(premiums.federalEligibleLine1 ?? 0));
+  if (!premiums.longTermCare) return excludedHealth;
   if (
     premiums.federalEligibleLongTermCare === undefined ||
     premiums.federalEligibleLongTermCare > premiums.longTermCare
   )
     throw new CoverageError(
       "federalEligibleLongTermCare",
-      "Enter Schedule A eligible premiums after the per-insured age limits (#666)",
+      "Enter the federally qualifying portion of the long-term care premiums paid (#666)",
     );
-  return decimalSum(premiums.longTermCare, -premiums.federalEligibleLongTermCare);
-}
-
-/** Allocate the two fully deductible Ohio lines between already-entered payroll and nonpayroll costs. */
-export function classifiedPayrollPremiums(
-  split: FilingUnit["ohMedicalPremiums"],
-  payroll: number,
-  other: number,
-): number {
-  if (!split) return 0;
-  const fromPayroll = decimalSum(
-    split.withoutMedicareOrEmployerPlan,
-    split.longTermCare,
-    -split.includedInOtherMedical,
+  if (!premiums.federalEligibleLongTermCare) return decimalSum(excludedHealth, premiums.longTermCare);
+  const people = [...unit.adults, ...unit.dependents];
+  const insured =
+    premiums.longTermCareInsuredId === undefined && people.length === 1
+      ? people[0]
+      : people.find(person => person.id === premiums.longTermCareInsuredId);
+  if (!insured)
+    throw new CoverageError(
+      "longTermCareInsuredId",
+      "Identify the sole federally eligible insured; multiple insureds need separate limits (#666)",
+    );
+  const tier = rows(medical["long-term-care-age-limits"], "long-term-care-age-limits").find(
+    row => !row["age-through"] || attainedAge(insured) <= number(row, "age-through", "years"),
   );
-  if (
-    fromPayroll < 0 ||
-    fromPayroll > payroll ||
-    decimalSum(split.includedInOtherMedical, split.line3IncludedInOtherMedical ?? 0) > other
-  )
-    throw new CoverageError("ohMedicalPremiums", "Premium categories must reconcile to the entered after-tax costs");
-  return fromPayroll;
+  if (!tier) throw new CoverageError("long-term-care-age-limits", "Missing Schedule A age limit");
+  const eligible = Math.min(premiums.federalEligibleLongTermCare, number(tier, "limit", "USD/year"));
+  return decimalSum(excludedHealth, premiums.longTermCare, -eligible);
 }
 
 export function deductions(
@@ -49,6 +59,8 @@ export function deductions(
   workers: readonly WorkerWageBases[],
 ) {
   const p = program(data, "incomeTax", "us-federal-itemized-deductions-v1", status).params;
+  const medical = group(p.medical, "medical");
+  const excludedPremiums = excludedMedicalPremiums(scenario.filingUnit, medical);
   const ordinary = program(data, "incomeTax", "us-federal-ordinary-income-v1", status).params;
   const charity = group(p.charity, "charity");
   const gifts = amount(resolve(scenario.household.annualCharitableGifts, data.defaults.annualCharitableGifts), "gifts");
@@ -66,6 +78,7 @@ export function deductions(
       propertyTaxRecovery: 0,
       saltCap: 0,
       medicalDeduction: 0,
+      excludedPremiums,
       charityDeduction: cashDeduction,
       mortgageDeduction: 0,
       itemizedBeforeLimitation: 0,
@@ -112,11 +125,15 @@ export function deductions(
     "unreimbursedMedical",
   );
   const premiums = scenario.filingUnit.ohMedicalPremiums;
-  if (premiums?.longTermCare) classifiedPayrollPremiums(premiums, afterTaxPremiums, otherMedical);
+  if (
+    premiums &&
+    decimalSum(premiums.longTermCare, premiums.withoutMedicareOrEmployerPlan) >
+      decimalSum(otherMedical, afterTaxPremiums)
+  )
+    throw new CoverageError("ohMedicalPremiums", "Premiums exceed the entered after-tax medical payments");
   const medicalDeduction = Math.max(
     0,
-    decimalSum(otherMedical, afterTaxPremiums, -excessLongTermCarePremiums(scenario.filingUnit)) -
-      agi * number(group(p.medical, "medical"), "agi-floor-rate", "fraction"),
+    decimalSum(otherMedical, afterTaxPremiums, -excludedPremiums) - agi * number(medical, "agi-floor-rate", "fraction"),
   );
   const charityDeduction = Math.max(
     0,
@@ -148,6 +165,7 @@ export function deductions(
     propertyTaxRecovery,
     saltCap,
     medicalDeduction,
+    excludedPremiums,
     charityDeduction,
     mortgageDeduction,
     itemizedBeforeLimitation,

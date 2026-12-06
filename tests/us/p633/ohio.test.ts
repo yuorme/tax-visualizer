@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../src/us/engine/household.ts";
 import { ohioLocalReturn } from "../../../src/us/engine/state/base/regions/mw/ohio.ts";
 import { calculateStateCredits } from "../../../src/us/engine/state/credits/index.ts";
 import { input as creditInput } from "../p6c-mw/helpers.ts";
@@ -142,6 +142,7 @@ test("Medical worksheet lines 1 and 2 bypass the floor once, and resident MAGI c
   gap(scenario, "ohMedicalPremiums");
   scenario.filingUnit.ohMedicalPremiums = {
     withoutMedicareOrEmployerPlan: 600,
+    federalEligibleLine1: 600,
     longTermCare: 400,
     federalEligibleLongTermCare: 400,
     includedInOtherMedical: 400,
@@ -167,6 +168,7 @@ test("Medical worksheet lines 1 and 2 bypass the floor once, and resident MAGI c
   assert.equal(complete(scenario, data).income.stateReturn.bases[0].adjustedGrossIncome, 40000);
   scenario.filingUnit.adults[0].healthPremiumTreatment = "section125";
   scenario.filingUnit.ohMedicalPremiums.withoutMedicareOrEmployerPlan = 600;
+  scenario.filingUnit.ohMedicalPremiums.federalEligibleLine1 = 600;
   gap(scenario, "ohMedicalPremiums");
 });
 
@@ -185,6 +187,7 @@ test("Periodic pensions qualify each spouse independently for the joint credit, 
   delete spouse.ohRetirementIncome;
   gap(scenario, "ohRetirementIncome");
   spouse.ohRetirementIncome = 8001;
+  delete scenario.filingUnit.ohPriorLumpSumRetirementCredit;
   gap(scenario, "ohPriorLumpSumRetirementCredit");
   scenario.filingUnit.ohPriorLumpSumRetirementCredit = false;
   const result = complete(scenario, data);
@@ -333,6 +336,10 @@ test("Ohio deducts full qualified care premiums while Schedule A uses the age-li
     assert.equal(result.income.federal.additionalLines.medicalDeduction, expected.medical);
     assert.equal(result.income.federal.taxableIncome, expected.taxable);
     assert.equal(result.income.federal.regularIncomeTax, expected.federal);
+    scenario.filingUnit.ohMedicalPremiums.federalEligibleLongTermCare = 3000;
+    const overstated = complete(scenario, data);
+    assert.equal(overstated.income.federal.additionalLines.medicalDeduction, expected.medical);
+    assert.equal(overstated.income.federal.regularIncomeTax, expected.federal);
     const otherState = year.jurisdictions.find(column => column.jurisdiction === "US-NC");
     assert.ok(otherState);
     const texas = year.jurisdictions.find(column => column.jurisdiction === "US-TX");
@@ -343,16 +350,18 @@ test("Ohio deducts full qualified care premiums while Schedule A uses the age-li
     }).results;
     assert.equal(zeroState.incomeTax.status, "complete", JSON.stringify(zeroState.incomeTax));
     assert.equal(zeroState.incomeTax.value.federal.additionalLines.medicalDeduction, expected.medical);
-    assert.equal(comparison.incomeTax.status, "incomplete");
-    assert.ok(
-      comparison.incomeTax.gaps.some(g => g.reason.includes("#666")),
-      JSON.stringify(comparison.incomeTax.gaps),
-    );
+    assert.equal(comparison.incomeTax.status, "complete", JSON.stringify(comparison.incomeTax));
+    assert.equal(comparison.incomeTax.value.federal.additionalLines.medicalDeduction, expected.medical);
     scenario.filingUnit.ohMedicalPremiums.includedInOtherMedical = 3001;
-    const [, invalid] = calculateHousehold(scenario, { ...year, jurisdictions: [ohio, texas] }).results;
-    assert.equal(invalid.incomeTax.status, "incomplete");
-    assert.ok(
-      invalid.incomeTax.gaps.some(g => g.path === "ohMedicalPremiums" || g.reason.includes("ohMedicalPremiums")),
+    gap(scenario, "ohMedicalPremiums");
+    const [, comparisonWithInvalidOhioAllocation] = calculateHousehold(scenario, {
+      ...year,
+      jurisdictions: [ohio, texas],
+    }).results;
+    assert.equal(comparisonWithInvalidOhioAllocation.incomeTax.status, "complete");
+    assert.equal(
+      comparisonWithInvalidOhioAllocation.incomeTax.value.federal.additionalLines.medicalDeduction,
+      expected.medical,
     );
   }
 });
@@ -367,6 +376,7 @@ test("Net marketplace premiums and ordinary expenses give different Ohio and Ath
   const split = {
     longTermCare: 0,
     withoutMedicareOrEmployerPlan: 4000,
+    federalEligibleLine1: 4000,
     includedInOtherMedical: 4000,
     line3IncludedInOtherMedical: 0,
   };
@@ -375,6 +385,7 @@ test("Net marketplace premiums and ordinary expenses give different Ohio and Ath
   assert.equal(result.tax("state-income"), golden.marketplace.state);
   assert.equal(result.tax("county-income"), golden.marketplace.district);
   split.withoutMedicareOrEmployerPlan = 0;
+  split.federalEligibleLine1 = 0;
   split.includedInOtherMedical = 0;
   result = complete(scenario, data);
   assert.equal(result.tax("state-income"), golden.marketplace.ordinaryState);
@@ -396,8 +407,14 @@ test("Indian Hill starts with Ohio AGI and reconciles exempt income and deductio
   assert.ok(overrides);
   gap(scenario, "ohMunicipalBase");
   for (const [method, city] of [
-    [{ kind: "ohio-agi", exemptIncome: 0, deductionAddbacks: 0 }, golden.municipal.indianHill],
-    [{ kind: "ohio-agi", exemptIncome: 2000, deductionAddbacks: 1000 }, golden.municipal.adjusted],
+    [
+      { kind: "ohio-agi", municipality: "indian-hill", exemptIncome: 0, deductionAddbacks: 0 },
+      golden.municipal.indianHill,
+    ],
+    [
+      { kind: "ohio-agi", municipality: "indian-hill", exemptIncome: 2000, deductionAddbacks: 1000 },
+      golden.municipal.adjusted,
+    ],
     [{ kind: "qualifying-wages" }, golden.municipal.wages],
   ] as const) {
     overrides.ohMunicipalBase = method;
@@ -484,6 +501,162 @@ test("Either senior spouse earns one credit and the joint credit follows the car
     assert.equal(result.value.returnLines["credit:oh-senior:applied"], senior);
     assert.equal(result.value.returnLines["credit:oh-joint-credit:applied"], joint);
   }
+});
+
+test("Schedule A selects the insured person's age tier and gaps an unidentified insured in a family", () => {
+  const scenario = household("US-OH", {
+    wages: [100000],
+    dependents: [child(40)],
+    tenure: "owner",
+    entries: { annualUnreimbursedMedical: 15500, annualMortgageInterest: 20000 },
+    overrides: { ...zero, annualPropertyBill: 2000 },
+  });
+  scenario.filingUnit.ohMedicalPremiums = {
+    withoutMedicareOrEmployerPlan: 0,
+    longTermCare: 8000,
+    federalEligibleLongTermCare: 8000,
+    includedInOtherMedical: 8000,
+  };
+  gap(scenario, "longTermCareInsuredId");
+  scenario.filingUnit.ohMedicalPremiums.longTermCareInsuredId = scenario.filingUnit.dependents[0].id;
+  for (const [age, limit] of [
+    [40, 500],
+    [41, 930],
+    [50, 930],
+    [51, 1860],
+    [60, 1860],
+    [61, 4960],
+    [70, 4960],
+    [71, 6200],
+  ]) {
+    scenario.filingUnit.dependents[0].age = age;
+    assert.equal(complete(scenario, data).income.federal.additionalLines.medicalDeduction, limit);
+  }
+});
+
+test("Indian Hill checks line 3 before line 4 exemptions, including both sides of the cutoff", () => {
+  const scenario = household("US-OH", {
+    wages: [5000],
+    overrides: {
+      countyEffectivePercentOfGross: 0,
+      ohMunicipalRatePercent: 0.5,
+      ohMunicipalBase: { kind: "ohio-agi", exemptIncome: 0, deductionAddbacks: 0 },
+    },
+  });
+  const method = scenario.homeOverrides?.ohMunicipalBase;
+  assert.ok(method?.kind === "ohio-agi");
+  gap(scenario, "ohMunicipalBase.municipality");
+  method.municipality = "indian-hill";
+  assert.equal(complete(scenario, data).tax("city-income"), golden.indianHillCutoff.at);
+  scenario.filingUnit.adults[0].grossAnnualWages++;
+  assert.equal(complete(scenario, data).tax("city-income"), golden.indianHillCutoff.above);
+  method.exemptIncome = 1000;
+  assert.equal(complete(scenario, data).tax("city-income"), golden.indianHillCutoff.afterExemption);
+  scenario.filingUnit.adults[0].grossAnnualWages--;
+  method.deductionAddbacks = 1;
+  assert.equal(complete(scenario, data).tax("city-income"), golden.indianHillCutoff.afterExemption);
+});
+
+test("Missing retirement history cannot zero a carryforward above the annual income cutoff", () => {
+  const scenario = single(100000);
+  Object.assign(scenario.filingUnit.adults[0], { age: 62, annualQualifyingPension: 8001, ohRetirementIncome: 8001 });
+  delete scenario.filingUnit.ohPriorLumpSumRetirementCredit;
+  gap(scenario, "ohPriorLumpSumRetirementCredit");
+  scenario.filingUnit.ohPriorLumpSumRetirementCredit = false;
+  assert.equal(complete(scenario, data).tax("state-income"), golden.highIncomeCarryforward.noElection);
+  scenario.filingUnit.ohPriorLumpSumRetirementCredit = true;
+  scenario.filingUnit.ohAnnualLumpSumCarryforward = 26;
+  assert.equal(complete(scenario, data).tax("state-income"), golden.highIncomeCarryforward.priorElection);
+  delete scenario.filingUnit.ohPriorLumpSumRetirementCredit;
+  delete scenario.filingUnit.ohAnnualLumpSumCarryforward;
+  delete scenario.filingUnit.adults[0].annualQualifyingPension;
+  delete scenario.filingUnit.adults[0].ohRetirementIncome;
+  gap(scenario, "ohPriorLumpSumRetirementCredit");
+});
+
+test("Federal dependency excludes childless EITC whichever return allows the Ohio exemption", () => {
+  const scenario = single(16500);
+  const adult = scenario.filingUnit.adults[0];
+  adult.age = 26;
+  adult.ohExemptionAllowableToAnother = true;
+  for (const ohioExemption of [true, false]) {
+    adult.ohExemptionAllowableToAnother = ohioExemption;
+    if (!ohioExemption) {
+      gap(scenario, "claimableAsDependent");
+      adult.claimableAsDependent = true;
+    }
+    const { income } = complete(scenario, data);
+    assert.equal(income.federal.earnedIncomeCredit, golden.dependentEitc.credit);
+    assert.equal(income.federal.netIncomeTax, golden.dependentEitc.federal);
+  }
+  adult.claimableAsDependent = false;
+  adult.ohExemptionAllowableToAnother = true;
+  assert.throws(() => parseScenario(scenario));
+});
+
+test("A specified premium split preserves standard and itemized North Carolina comparisons", () => {
+  const nc = year.jurisdictions.find(j => j.jurisdiction === "US-NC");
+  assert.ok(nc);
+  const scenario = single(100000);
+  scenario.filingUnit.ohMedicalPremiums = {
+    longTermCare: 3000,
+    federalEligibleLongTermCare: 500,
+    withoutMedicareOrEmployerPlan: 0,
+    includedInOtherMedical: 3000,
+  };
+  for (const [ordinary, state] of [
+    [0, golden.ncPremiums.standard],
+    [27500, golden.ncPremiums.itemized],
+  ]) {
+    scenario.household.annualUnreimbursedMedical = ordinary + 3000;
+    const [, comparison]: readonly HouseholdJurisdictionResult[] = calculateHousehold(scenario, {
+      ...year,
+      jurisdictions: [ohio, nc],
+    }).results;
+    assert.equal(comparison.tax.eligibleForRanking, true, JSON.stringify(comparison.incomeTax));
+    assert.equal(comparison.tax.lines.find(l => l.id === "state-income")?.amount, state);
+  }
+  delete scenario.filingUnit.ohPriorLumpSumRetirementCredit;
+  const [home, comparison] = calculateHousehold(scenario, { ...year, jurisdictions: [ohio, nc] }).results;
+  assert.equal(home.tax.eligibleForRanking, false);
+  assert.equal(comparison.tax.eligibleForRanking, true);
+});
+
+test("Ohio line 1 premiums for a parent outside federal medical eligibility stay off Schedule A", () => {
+  const scenario = household("US-OH", {
+    wages: [100000],
+    tenure: "owner",
+    entries: { annualMortgageInterest: 20000, annualUnreimbursedMedical: 11500 },
+    overrides: { ...zero, annualPropertyBill: 2000 },
+  });
+  scenario.filingUnit.ohMedicalPremiums = {
+    withoutMedicareOrEmployerPlan: 4000,
+    longTermCare: 0,
+    includedInOtherMedical: 4000,
+  };
+  gap(scenario, "federalEligibleLine1");
+  scenario.filingUnit.ohMedicalPremiums.federalEligibleLine1 = 0;
+  const result = complete(scenario, data);
+  assert.equal(result.tax("state-income"), golden.ohioOnlyPremiums.state);
+  assert.equal(result.income.federal.additionalLines.medicalDeduction, golden.ohioOnlyPremiums.medical);
+  assert.equal(result.income.federal.netIncomeTax, golden.ohioOnlyPremiums.federal);
+  scenario.filingUnit.ohMedicalPremiums.federalEligibleLine1 = 4001;
+  assert.throws(() => parseScenario(scenario));
+});
+
+test("Combined line 1 and line 3 allocations cannot exceed the nonpayroll expense", () => {
+  const scenario = single(41000);
+  scenario.household.annualUnreimbursedMedical = 4000;
+  scenario.filingUnit.ohMedicalPremiums = {
+    withoutMedicareOrEmployerPlan: 3800,
+    federalEligibleLine1: 3800,
+    longTermCare: 0,
+    includedInOtherMedical: 3800,
+    line3IncludedInOtherMedical: 400,
+  };
+  gap(scenario, "ohMedicalPremiums");
+  scenario.filingUnit.ohMedicalPremiums.line3IncludedInOtherMedical = 200;
+  assert.equal(complete(scenario, data).income.stateReturn.bases[0].adjustedGrossIncome, 37200);
 });
 
 test("Ohio statutory evidence includes the enacted medical floor and the batch-5 note identifies its historical scope", () => {

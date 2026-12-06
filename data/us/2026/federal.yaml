@@ -611,6 +611,21 @@ incomeTax:
                 unit: fraction,
                 evidence: { sources: [ p4-fed-usc-213 ], vintage: "2026", basis: published, estimated: false }
               }
+            long-term-care-age-limits:
+              - fields:
+                  age-through: { status: available, value: 40, unit: years, evidence: &ltc { sources: [ p4-fed-irs-inflation ], vintage: "2026", basis: published, estimated: false } }
+                  limit: { status: available, value: 500, unit: USD/year, evidence: *ltc }
+              - fields:
+                  age-through: { status: available, value: 50, unit: years, evidence: *ltc }
+                  limit: { status: available, value: 930, unit: USD/year, evidence: *ltc }
+              - fields:
+                  age-through: { status: available, value: 60, unit: years, evidence: *ltc }
+                  limit: { status: available, value: 1860, unit: USD/year, evidence: *ltc }
+              - fields:
+                  age-through: { status: available, value: 70, unit: years, evidence: *ltc }
+                  limit: { status: available, value: 4960, unit: USD/year, evidence: *ltc }
+              - fields:
+                  limit: { status: available, value: 6200, unit: USD/year, evidence: *ltc }
             exclude-section125-premiums: true
         charity:
           fields:

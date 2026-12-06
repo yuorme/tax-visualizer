@@ -1,8 +1,13 @@
-import { attainedAge, type FilingUnit, filingUnitSchema, type UsScenario } from "../../../../../contracts/household.ts";
+import {
+  attainedAge,
+  type FilingUnit,
+  federallyClaimable,
+  filingUnitSchema,
+  type UsScenario,
+} from "../../../../../contracts/household.ts";
 import type { SharedHouseholdQuantities, WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Evidence, ResolvedInput } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
-import { classifiedPayrollPremiums } from "../../../../federal/deductions.ts";
 import {
   amount,
   CoverageError,
@@ -35,6 +40,23 @@ export function ohioExemptions(unit: FilingUnit) {
     throw new CoverageError("ohDependentExemption", "Confirm Ohio dependent eligibility under IRC section 152");
   });
   return filers.length + dependents.length;
+}
+
+/** Allocate the two fully deductible Ohio lines between already-entered payroll and nonpayroll costs. */
+function classifiedPayrollPremiums(split: FilingUnit["ohMedicalPremiums"], payroll: number, other: number): number {
+  if (!split) return 0;
+  const fromPayroll = decimalSum(
+    split.withoutMedicareOrEmployerPlan,
+    split.longTermCare,
+    -split.includedInOtherMedical,
+  );
+  if (
+    fromPayroll < 0 ||
+    fromPayroll > payroll ||
+    decimalSum(split.includedInOtherMedical, split.line3IncludedInOtherMedical ?? 0) > other
+  )
+    throw new CoverageError("ohMedicalPremiums", "Premium categories must reconcile to the entered after-tax costs");
+  return fromPayroll;
 }
 
 function residentLines(
@@ -93,7 +115,7 @@ export const ohioResident: StateBaseFormula = context => {
       "filingUnit.adults.age",
       "Household comparisons require verified federal senior deductions (#664)",
     );
-  if (context.options.federalData && input.filingUnit.adults.some(a => a.claimableAsDependent)) {
+  if (context.options.federalData && input.filingUnit.adults.some(federallyClaimable)) {
     const status = input.filingUnit.filingStatus;
     const federal = federalLines(input);
     const params = federalProgram(
@@ -178,8 +200,17 @@ export function ohioLocalReturn(
     const wages = totalIncomeWages(workers);
     const agi = Math.round(decimalSum(wages, ...unit.adults.map(a => a.annualQualifyingPension ?? 0)));
     const { magi, exemptions } = residentLines(unit, workers, resolved, agi, params);
-    if (kind === "municipal" && municipal?.kind === "ohio-agi")
-      return filedTax(decimalSum(magi, Math.round(municipal.deductionAddbacks), -Math.round(municipal.exemptIncome)));
+    if (kind === "municipal" && municipal?.kind === "ohio-agi") {
+      const cutoffs = group(params["municipal-agi-cutoffs"], "municipal-agi-cutoffs");
+      if (!municipal.municipality || !Object.hasOwn(cutoffs, municipal.municipality))
+        throw new CoverageError(
+          "ohMunicipalBase.municipality",
+          "Select a municipality with a verified income cutoff (#420)",
+        );
+      const line3 = decimalSum(magi, Math.round(municipal.deductionAddbacks));
+      if (line3 <= number(cutoffs, municipal.municipality, "USD/year")) return 0;
+      return filedTax(decimalSum(line3, -Math.round(municipal.exemptIncome)));
+    }
     const taxable = district?.base === "traditional" ? magi - exemptions : Math.min(Math.round(wages), magi);
     const senior = unit.adults.some(a => a.age >= number(params, "district-senior-age", "years"));
     return Math.max(0, filedTax(taxable) - (senior ? number(params, "district-senior-credit", "USD/year") : 0));

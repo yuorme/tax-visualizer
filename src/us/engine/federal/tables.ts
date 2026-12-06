@@ -1,4 +1,4 @@
-import { attainedAge, type FilingUnit } from "../../contracts/household.ts";
+import { attainedAge, type FilingUnit, federallyClaimable } from "../../contracts/household.ts";
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { byStatus, CoverageError, group, number, positive, program, rows } from "./parameters.ts";
@@ -43,6 +43,7 @@ export function earnedIncomeCredit(unit: FilingUnit, earned: number, agi: number
   if (Math.floor(earned) <= 0 || !unit.adults.every(a => a.eligibleSsn)) return 0;
   // The explicit qualifying-child fact supplies the relationship, age, student, disability and residence tests.
   const qualifyingChildren = unit.dependents.filter(d => d.eitcQualifyingChild);
+  if (!qualifyingChildren.length && unit.adults.some(federallyClaimable)) return 0;
   const children = qualifyingChildren.filter(d => d.eligibleSsn).length;
   if (
     !qualifyingChildren.length &&

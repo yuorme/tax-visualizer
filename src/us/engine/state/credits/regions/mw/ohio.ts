@@ -9,6 +9,11 @@ export const ohioCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }) => {
       const unit = input.filingUnit;
+      if (unit.ohPriorLumpSumRetirementCredit === undefined && input.schedule.taxBeforeCredits > 0)
+        throw new CoverageError(
+          "ohPriorLumpSumRetirementCredit",
+          "Confirm prior retirement election history for the annual carryforward (#664)",
+        );
       if (!unit.ohPriorLumpSumRetirementCredit) return { amount: 0 };
       if (unit.ohAnnualLumpSumCarryforward === undefined)
         throw new CoverageError(

@@ -73,6 +73,7 @@ export function household(
     filingUnit: {
       filingStatus: options.status ?? "single",
       eligibleForFilingStatus: true,
+      ...(home === "US-OH" && { ohPriorLumpSumRetirementCredit: false }),
       adults: options.wages.map((wages, index) => ({
         id: `adult-${index}`,
         age: options.adultAge ?? 40,

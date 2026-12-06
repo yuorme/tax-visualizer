@@ -1,6 +1,6 @@
+import { federallyClaimable } from "../../../contracts/household.ts";
 import type { StateBaseCalculator, StateBaseInput, StateTaxBase } from "../../../contracts/stages.ts";
 import type { Covered } from "../../../contracts/values.ts";
-import { excessLongTermCarePremiums } from "../../federal/deductions.ts";
 import { validateWorkerIds } from "../../federal/parameters.ts";
 import { pilotRules } from "./pilot.ts";
 import { rules as midwest } from "./regions/mw/index.ts";
@@ -56,17 +56,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     const set = input.data.incomeTax.base;
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
     const ohio = set.status === "available" && set.programs.some(p => p.program === "oh-resident-income-v2");
-    if (
-      !ohio &&
-      set.status === "available" &&
-      set.programs.some(p => p.program !== "verified-zero") &&
-      excessLongTermCarePremiums(input.filingUnit) > 0
-    )
-      throw new CoverageError(
-        "longTermCare",
-        "State treatment of premiums above the federal limit awaits verification (#666)",
-      );
-    if (input.filingUnit.adults.some(a => a.claimableAsDependent) && !ohio)
+    if (input.filingUnit.adults.some(federallyClaimable) && !ohio)
       throw new CoverageError(
         "claimableAsDependent",
         "Resident dependent-filer treatment is verified only for Ohio (#664)",

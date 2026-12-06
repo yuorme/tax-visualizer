@@ -5,7 +5,7 @@
     {
       "path": "data/us/2026/midwest/OH.yaml",
       "sha256": "ce6d6d3f478e1f2353755d3129d59a414b9b46233c2758e17c7bd63003494e07",
-      "productionSha256": "4e8e76ac7ed82ca34d24c464694a96d87098c04c41057fa5e8844f7474c1a6fc",
+      "productionSha256": "58d1d5d7961633c7f32ebc19c7a799fd7c7dc7b8397cded4c7cdec46df5a6a24",
       "change": "Production review: Use the existing whole-dollar table and worksheet schedule, cite H.B. 96 for the enacted exemption freeze, update medical, retirement and gasoline evidence, and apply resident, local and annual credit rules and lump-sum carryforward verified in #633."
     },
     {

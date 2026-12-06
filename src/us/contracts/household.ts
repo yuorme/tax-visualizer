@@ -35,6 +35,10 @@ const workerSchema = z.strictObject({
 export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean }) =>
   adult.age + (adult.januaryFirstBirthday ? 1 : 0);
 
+// A positive Ohio attestation establishes federal dependency. A negative one can reflect Ohio's MAGI limit.
+export const federallyClaimable = (adult: z.infer<typeof workerSchema>) =>
+  adult.claimableAsDependent ?? adult.ohExemptionAllowableToAnother === true;
+
 export const filingUnitSchema = z
   .strictObject({
     filingStatus: filingStatusSchema,
@@ -44,9 +48,13 @@ export const filingUnitSchema = z
     ohMedicalPremiums: z
       .strictObject({
         withoutMedicareOrEmployerPlan: nonnegativeSchema,
+        // Portion of Ohio line 1 paid for people eligible under IRC §213.
+        federalEligibleLine1: nonnegativeSchema.optional(),
         longTermCare: nonnegativeSchema,
-        // Schedule A qualified premiums after applying the annual limit separately to each insured person.
+        // Federally qualifying portion of the payment. Schedule A independently limits it by the insured’s age.
         federalEligibleLongTermCare: nonnegativeSchema.optional(),
+        // Person receiving all federally eligible LTC coverage. Implicit only for a one-person unit.
+        longTermCareInsuredId: z.string().min(1).optional(),
         includedInOtherMedical: nonnegativeSchema,
         // Additional nonpayroll premiums on worksheet line 3 (Medicare or employer-plan eligible).
         line3IncludedInOtherMedical: nonnegativeSchema.optional(),
@@ -134,11 +142,20 @@ export const filingUnitSchema = z
     ),
   })
   .superRefine((u, ctx) => {
+    const split = u.ohMedicalPremiums;
+    if (split && (split.federalEligibleLine1 ?? 0) > split.withoutMedicareOrEmployerPlan)
+      ctx.addIssue({ code: "custom", message: "Federal eligible line 1 premiums exceed the amount paid" });
     if ((u.ohMedicalPremiums?.federalEligibleLongTermCare ?? 0) > (u.ohMedicalPremiums?.longTermCare ?? 0))
       ctx.addIssue({ code: "custom", message: "Federal eligible long-term care premiums exceed the amount paid" });
     if (u.ohAnnualLumpSumCarryforward !== undefined && !u.ohPriorLumpSumRetirementCredit)
       ctx.addIssue({ code: "custom", message: "A retirement carryforward requires a prior Ohio election" });
     for (const [i, adult] of u.adults.entries()) {
+      if (adult.ohExemptionAllowableToAnother && adult.claimableAsDependent === false)
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "claimableAsDependent"],
+          message: "An exemption allowable on another Ohio return requires federal claimability",
+        });
       if ((adult.ohRetirementIncome ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({
           code: "custom",
@@ -212,6 +229,7 @@ export const homeOverridesSchema = z
         z.strictObject({ kind: z.literal("qualifying-wages") }),
         z.strictObject({
           kind: z.literal("ohio-agi"),
+          municipality: z.string().min(1).optional(),
           exemptIncome: nonnegativeSchema,
           deductionAddbacks: nonnegativeSchema,
         }),

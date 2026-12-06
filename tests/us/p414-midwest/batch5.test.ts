@@ -97,6 +97,7 @@ test("Ohio collector packets reproduce housing, driving and IRS spending", () =>
 for (const [id, expected] of Object.entries(golden.OH)) {
   test(`Ohio production P8b household ${id} with zero local taxes entered`, () => {
     const scenario = moved(id, home);
+    scenario.filingUnit.ohPriorLumpSumRetirementCredit = false;
     assert.equal(scenario.homeOverrides, undefined);
     const { bar, income } = complete(
       { ...scenario, homeOverrides: { home, year: 2026, ...localOverrides } },
@@ -224,6 +225,7 @@ function firstJointTier(data = ohio) {
       expected: {},
       net: 0,
     });
+    fixture.filingUnit.ohPriorLumpSumRetirementCredit = false;
     const calculated = calculate({ ...fixture, data });
     assert.equal(calculated.status, "complete", JSON.stringify(calculated));
     assert.equal(calculated.value.returnLines["credit:oh-joint-credit:applied"], expected, "joint first tier");
