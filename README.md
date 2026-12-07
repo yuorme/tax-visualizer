@@ -35,6 +35,7 @@ open dist/index.html
 | `npm run check` | Full lint, typecheck, Node tests, build, inventory and browser smoke |
 | `npm run check:us` | Full lint, typecheck, build and inventory with US and cross-country Node tests |
 | `npm run check:ca` | Full lint, typecheck, build and inventory with Canadian and cross-country Node tests and smoke |
+| `npm run test:shard -- timings` | Times every Node test file and rewrites `scripts/test-shard-timings.json`, which CI uses to balance its Node test shards. Refresh it when CI's Node shards finish far apart or new slow suites land; files not yet timed weigh the mean |
 | `npm run lint` | Biome lint and formatting check, and no Markdown prose line over 120 characters |
 | `npm run format` | Applies Biome's formatting and safe lint fixes |
 | `npm run typecheck` | TypeScript checks for the engine, data schema, tests and scripts |

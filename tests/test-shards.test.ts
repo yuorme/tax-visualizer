@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { test } from "node:test";
+import { type TestContext, test } from "node:test";
 import { assertShardCoverage, discoverTests, planShards, readTimings, shardNames } from "../scripts/test-shards.ts";
 
 test("the longest measured files run in separate, deterministic shards and new files are assigned", () => {
@@ -45,6 +45,68 @@ test("the timings file holds only positive durations", t => {
     assert.throws(() => readTimings(path), /Invalid test timing for tests\/a\.test\.ts/);
   }
   assert.ok(readTimings().size > 0);
+});
+
+// A test process can't start nested Node test runs, so each refresh runs in its own process.
+const refreshDriver = `import { writeFileSync } from "node:fs";
+const [script, files, failWrite] = process.argv.slice(2);
+const { measureTimings } = await import(script);
+const write = (path, data) => {
+  writeFileSync(path, data.slice(0, 5));
+  throw Object.assign(new Error("File too large"), { code: "EFBIG" });
+};
+const options = { output: "timings.json", concurrency: 2, log: () => {} };
+await measureTimings(files.split(","), failWrite ? { ...options, write } : options);
+`;
+
+function timingsFixture(t: TestContext) {
+  const root = mkdtempSync(join(tmpdir(), "tax-test-timings-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, "tests"));
+  writeFileSync(join(root, "tests/pass.test.ts"), 'import { test } from "node:test";\ntest("passes", () => {});\n');
+  writeFileSync(
+    join(root, "tests/fail.test.ts"),
+    'import { test } from "node:test";\ntest("fails", () => {\n  throw new Error("expected");\n});\n',
+  );
+  writeFileSync(join(root, "tests/refresh.mjs"), refreshDriver);
+  const output = join(root, "timings.json");
+  const previous = '{\n  "tests/old.test.ts": 7\n}\n';
+  writeFileSync(output, previous);
+  const refresh = (files: string[], failWrite = false) => {
+    const { NODE_TEST_CONTEXT: _, ...env } = process.env;
+    const script = new URL("../scripts/test-shards.ts", import.meta.url).href;
+    const args = ["tests/refresh.mjs", script, files.join(","), ...(failWrite ? ["fail-write"] : [])];
+    return spawnSync(process.execPath, args, { cwd: root, env, encoding: "utf8" });
+  };
+  const unchanged = () => {
+    assert.equal(readFileSync(output, "utf8"), previous);
+    assert.deepEqual(readdirSync(root).sort(), ["tests", "timings.json"]);
+  };
+  return { root, output, refresh, unchanged };
+}
+
+test("a timings refresh with a failing test file exits nonzero and keeps the previous file", t => {
+  const { refresh, unchanged } = timingsFixture(t);
+  const result = refresh(["tests/pass.test.ts", "tests/fail.test.ts"]);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Timings not written\. Failing test files:\ntests\/fail\.test\.ts\n/);
+  unchanged();
+});
+
+test("a timings refresh whose write fails exits nonzero and keeps the previous file", t => {
+  const { refresh, unchanged } = timingsFixture(t);
+  const result = refresh(["tests/pass.test.ts"], true);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /File too large/);
+  unchanged();
+});
+
+test("a passing timings refresh replaces the file with every measured file", t => {
+  const { root, output, refresh } = timingsFixture(t);
+  const result = refresh(["tests/pass.test.ts"]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual([...readTimings(output).keys()], ["tests/pass.test.ts"]);
+  assert.deepEqual(readdirSync(root).sort(), ["tests", "timings.json"]);
 });
 
 test("unmeasured files weigh the mean measured file", () => {

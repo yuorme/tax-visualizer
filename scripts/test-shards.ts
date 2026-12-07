@@ -1,9 +1,10 @@
-import { globSync, readFileSync, writeFileSync } from "node:fs";
+import { globSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
-import { resolve, sep } from "node:path";
+import { basename, dirname, join, resolve, sep } from "node:path";
 import { finished } from "node:stream/promises";
 import { run } from "node:test";
 import { spec } from "node:test/reporters";
+import { fileURLToPath } from "node:url";
 import { type BuildResult, buildSync } from "esbuild";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
@@ -118,27 +119,56 @@ export function planShards(files: readonly string[], timings: ReadonlyMap<string
   return shards;
 }
 
-// Time each file in its own run, as many at once as a shard runs, and rewrite the timings file if all pass.
-async function measureTimings(files: readonly string[]) {
+interface MeasureOptions {
+  cwd?: string;
+  output?: string | URL;
+  concurrency?: number;
+  write?: (path: string, data: string) => void;
+  log?: (line: string) => void;
+}
+
+// Time each file in its own run, as many at once as a shard runs. If every file passes, write the timings to a
+// temporary file beside the output and rename it into place, so a failed write leaves the previous file intact.
+export async function measureTimings(
+  files: readonly string[],
+  {
+    cwd = process.cwd(),
+    output = timingsPath,
+    concurrency = Math.max(1, availableParallelism() - 1),
+    write = writeFileSync,
+    log = console.log,
+  }: MeasureOptions = {},
+) {
   const queue = files.toSorted();
   const timings: Record<string, number> = {};
   const failed: string[] = [];
+  // Resolve tsx from this script so files under any working directory load the same way.
+  const execArgv = ["--import", import.meta.resolve("tsx")];
   const measure = async () => {
     for (let file = queue.shift(); file; file = queue.shift()) {
       const start = performance.now();
-      const stream = run({ files: [file], execArgv: ["--import", "tsx"] });
+      const stream = run({ files: [file], cwd, execArgv });
       stream.on("test:summary", summary => {
         if (!summary.file && !summary.success) failed.push(file);
       });
       await finished(stream.resume());
-      timings[file] = Math.round((performance.now() - start) / 100) / 10;
-      console.log(`${timings[file].toFixed(1)}s ${file}`);
+      // Tenths of a second, never zero, which readTimings rejects.
+      timings[file] = Math.max(1, Math.round((performance.now() - start) / 100)) / 10;
+      log(`${timings[file].toFixed(1)}s ${file}`);
     }
   };
-  await Promise.all(Array.from({ length: Math.max(1, availableParallelism() - 1) }, measure));
+  await Promise.all(Array.from({ length: concurrency }, measure));
   if (failed.length) throw new Error(`Timings not written. Failing test files:\n${failed.sort().join("\n")}`);
   const sorted = Object.fromEntries(Object.entries(timings).sort(([a], [b]) => (a < b ? -1 : 1)));
-  writeFileSync(timingsPath, `${JSON.stringify(sorted, null, 2)}\n`);
+  const destination = typeof output === "string" ? resolve(cwd, output) : fileURLToPath(output);
+  const temporary = join(dirname(destination), `.${basename(destination)}.${process.pid}.tmp`);
+  try {
+    write(temporary, `${JSON.stringify(sorted, null, 2)}\n`);
+    renameSync(temporary, destination);
+  } catch (error) {
+    rmSync(temporary, { force: true });
+    throw error;
+  }
 }
 
 if (import.meta.main) {
