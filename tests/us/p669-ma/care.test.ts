@@ -179,6 +179,9 @@ test("MA identifies unresolved recipients and spouses, while retaining known zer
   s.filingUnit.dependentCare.deemedEarningsMonths = [{ workerId: "adult-1", month: 1, reason: "incapable" }];
   gap(s, /spouse/);
   s.filingUnit.dependentCare.deemedEarningsMonths[0].reason = "student";
+  gap(s, /spouse/);
+  assert.ok(s.filingUnit.maForm1.people);
+  s.filingUnit.maForm1.people["adult-1"] = { incapableAtYearEnd: false };
   assert.equal(result(s).credit(id), 0);
   delete s.filingUnit.dependentCare;
   s.filingUnit.paScheduleDC = { qualifyingExpenses: [100], receivedFederalCredit: false };

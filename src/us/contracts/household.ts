@@ -212,6 +212,7 @@ export const filingUnitSchema = z
                 .optional(),
               // Supply age for people outside the roster. Existing dependents already have a December 31 age.
               ageAtYearEnd: nonnegativeSchema.int().optional(),
+              permanentlyDisabled: z.boolean().optional(),
               incapableAtYearEnd: z.boolean().optional(),
               memberAtYearEnd: z.boolean().optional(),
               principalHomeOverHalfYear: z.boolean().optional(),

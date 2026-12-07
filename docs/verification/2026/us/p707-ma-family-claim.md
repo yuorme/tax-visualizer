@@ -68,31 +68,67 @@ Round-one review findings tightened five claim-fact boundaries without changing 
   $9,473 yearly tax; confirming year-end incapacity gives $440 and $9,033. The same rule applies to an incapable spouse
   entered on the federal care roster. [DOR eligibility][dor] · [Form 2441 instructions][i2441]
 - **Unlabelled deemed months for a student spouse.** On a $50,000/$0 joint return with a full-time student spouse and
-  an unlabelled February deemed month, line 46 stays incomplete because the month can involve both student status and
-  incapacity. Labelling the month as a student month or confirming capability at year end gives $0; confirming
-  year-end incapacity and shared residence gives $440.
-- **Filed Form 2441 totals and Part III exclusions.** Standalone filed totals that do not reproduce the household care
-  claim (such as a $200 filed expense total alongside one five-year-old with $100 entered) or a positive Part III
-  exclusion with no named care recipients ($5,000 exclusion alone, or an empty care roster with a positive exclusion)
-  require `filedCarePersonIds` or `allQualifyingPeopleIdentified`. Identifying an additional co-resident incapable
-  65-year-old dependent parent raises the single $50,000 filer's line 46 from $440 to $880; identifying an unnamed
-  five-year-old on a $5,000 Part III return raises line 46 from $0 to $440. [Form 2441, Part III][i2441]
+  a deemed month, line 46 stays incomplete until December incapacity is answered (see round-two fixes below).
+- **Filed Form 2441 totals and Part III exclusions.** Standalone filed Form 2441 lines (whether totals match or
+  differ) and positive Part III exclusions with no named care recipients require `filedCarePersonIds` or
+  `allQualifyingPeopleIdentified`. Identifying an additional co-resident incapable 65-year-old dependent parent raises
+  the single $50,000 filer's line 46 from $440 to $880; identifying an unnamed five-year-old on a $5,000 Part III
+  return raises line 46 from $0 to $440. [Form 2441, Part III][i2441]
 - **Complete Massachusetts roster with federal-only IDs.** When `allQualifyingPeopleIdentified` attests that all MA
   qualifying people are in the household roster, adding a federal-only ID such as a child released to the other parent
-  preserves the settled $440 without asking for redundant state facts.
-- **Partial-year stay and December membership.** Seven months in the home (January through July) does not establish
-  December 31 household membership for a 65-year-old dependent or an incapable adult dependent. Without
-  `memberAtYearEnd`, a seven-month stay remains incomplete; confirming departure gives $0 and confirming December
-  membership gives $440. Confirming `memberAtYearEnd: false` also gives $0 for an ordinary five-year-old or an
-  incapable spouse.
+  or a listed adult dependent preserves the settled state count without asking for redundant state facts.
+- **Partial-year stay and December membership.** Months in the home below 12 (including stays under one month,
+  `monthsInHome: 0`, and seven-month stays) do not establish December 31 household membership for a 65-year-old
+  dependent or an incapable adult dependent. Without `memberAtYearEnd`, line 46 remains incomplete across both
+  dependent-roster and unlisted entries; confirming departure gives $0 and confirming December membership gives $440.
+  Confirming `memberAtYearEnd: false` also gives $0 for an ordinary five-year-old or an incapable spouse.
+
+## Round-two review fixes
+
+Round-two review removed the remaining cross-path inferences so every fact that can change line 46 (recipient
+identity, December household membership, December incapacity, disabled-§152-dependent status) is read only from an
+explicit answer, preserving all prior golden fixtures and adding four golden groups:
+
+- **Independently filed Form 2441 totals.** Deleted `filedLinesMatchCareClaim` so matching federal totals never
+  substitute for recipient identities. On a standalone state return (with or without `federalData`) where a single
+  $50,000 filer has a five-year-old signed-release child in a $100 care worksheet alongside independently filed Form
+  2441 lines reproducing all seven federal fields (`dependentCareCredit = $35`), omitting `filedCarePersonIds` and
+  `allQualifyingPeopleIdentified` raises the linked coverage gap. Confirming `child-0` or the complete roster gives
+  $440; identifying a co-resident incapable 65-year-old parent gives $880. When the household pipeline computes Form
+  2441 directly from `dependentCare`, those named identities carry forward through the bound stage. [Form 2441][i2441]
+- **Consistent December membership, including stays under one month.** Deleted the `monthsInHome === 0` non-member
+  inference and the unlisted `disabledMember` default. For a single $50,000 filer with a claimed 65-year-old parent
+  who moved in December 20 (`monthsInHome: 0`, no care), federal tax after $500 ODC is $3,323 (`$3,823 − $500`), FICA
+  is $3,825, MA PFML is $230, and MA 5% tax on $42,600 (`$50,000 − $2,000 − $5,400`) is $2,130. Omitting
+  `memberAtYearEnd` gaps; `memberAtYearEnd: false` gives $0 on line 46 and $9,508 yearly tax; `memberAtYearEnd: true`
+  gives $440 and $9,068 yearly tax. A named 30-year-old §21-only recipient with incapacity and seven months of
+  residence asks for `memberAtYearEnd` identically whether entered in `dependents` or outside the roster ($0 vs $440).
+  [DOR eligibility][dor]
+- **Student-labelled deemed months do not settle December incapacity.** Removed the `reason !== "student"` bypass in
+  `spouseCount`. On a $50,000/$0 joint return with a five-year-old child, $100 care and student-labelled deemed months
+  in January–April and December, federal regular tax on $17,800 (`$50,000 − $32,200`) is $1,783, Form 2441 credit is
+  $35 (`35% × $100`), CTC/ACTC is $2,200 (`$1,748` nonrefundable + `$452` refundable), and one-child MFJ EITC at table
+  midpoint $50,025 is $1,412 (`$4,427 − 0.1598 × ($50,025 − $31,160)`), giving net federal tax −$1,864; FICA is $3,825,
+  MA PFML is $230, MA 5% tax on $38,200 (`$50,000 − $2,000 − $9,800`) is $1,910, and MA EITC is $565
+  (`40% × $1,412`). Omitting spouse year-end incapacity gaps; confirming capability gives $440 on line 46 and $3,096
+  yearly tax; confirming December incapacity and shared residence gives $880 and $2,656 yearly tax with federal care
+  unchanged at $35. [Form 2441, lines 4–5][i2441]
+- **Independent §6(x)(iii) disabled §152 dependent route.** Modeled disabled §152 dependents alongside the age-65 route
+  without the §21 half-year residence test, with optional `maForm1.people[id].permanentlyDisabled` for unlisted
+  recipients. A single $50,000 filer with a permanently disabled 60-year-old §152 dependent parent who moved in
+  October (`monthsInHome: 3`) gaps until year-end incapacity and December membership are confirmed, then gets $440 on
+  line 46 and $9,068 yearly tax (`$9,508` when absent or capable). A `section-21-only` entry with three months stays
+  $0 because it lacks §152 dependency and fails the §21 half-year test. [Statute §6(x)(iii)][law] ·
+  [2025 instructions, line 46][instructions]
 
 ## Mutation and self-break checks
 
-The original scratch sweep caught 30 of 31 changes. Round-one regression tests close the four remaining gaps:
-`memberAtYearEnd: false` on an ordinary child under 13 and on an incapable spouse, filed-only incapacity evidence for
-a listed co-resident adult dependent, and an explicit empty `filedCarePersonIds` contradicting a federal
-qualifying-person count. Reverting each of the five round-one fixes and each of the four gap branches one at a time
-fails targeted tests in [claim-facts.test.ts][tests]. [Earlier MA review][review]
+The original scratch sweep caught 30 of 31 changes. Round-one regression tests closed four gaps, and round-two
+regressions added coverage for a complete attestation with a listed adult dependent named only in `filedCarePersonIds`
+and for standalone calculations without `federalData` (including inconsistent `careExpenseBasis`). Reverting each
+round-two fix and regression guard one at a time in scratch space killed all 9 non-equivalent mutations (1 remaining
+mutation on `status === "signed-release"` is equivalent on ages under 65) against [claim-facts.test.ts][tests] and
+[care.test.ts][care-tests]. [Earlier MA review][review]
 
 [legacy]: https://github.com/yuorme/tax-visualizer/commit/26d597f6
 [catalog]: https://www.mass.gov/info-details/personal-income-tax-forms-and-instructions
@@ -109,6 +145,7 @@ fails targeted tests in [claim-facts.test.ts][tests]. [Earlier MA review][review
 [i2441]: https://www.irs.gov/pub/irs-dft/i2441--dft.pdf
 [ordinary]: p6c-ne.md#ordinary-assumptions-and-genuine-limits
 [tests]: ../../../../tests/us/p669-ma/claim-facts.test.ts
+[care-tests]: ../../../../tests/us/p669-ma/care.test.ts
 [golden]: ../../../../tests/us/p669-ma/claim-facts-golden.json
 [664]: https://github.com/yuorme/tax-visualizer/issues/664
 [669]: https://github.com/yuorme/tax-visualizer/issues/669

@@ -35,5 +35,42 @@
     "noPeople": 0,
     "unnamedChild": 440
   },
-  "completeRosterWithFiledId": { "wages": 50000, "childAge": 5, "savedExpenses": 100, "award": 440, "addedAward": 880 }
+  "completeRosterWithFiledId": { "wages": 50000, "childAge": 5, "savedExpenses": 100, "award": 440, "addedAward": 880 },
+  "matchingFiledTotals": {
+    "wages": 50000,
+    "childAge": 5,
+    "carePaid": 100,
+    "federalCredit": 35,
+    "samePerson": 440,
+    "withParent": 880
+  },
+  "underOneMonthSenior": {
+    "wages": 50000,
+    "age": 65,
+    "months": 0,
+    "notMemberAward": 0,
+    "memberAward": 440,
+    "notMemberTax": 9508,
+    "memberTax": 9068
+  },
+  "studentDeemedMonths": {
+    "wages": [50000, 0],
+    "childAge": 5,
+    "carePaid": 100,
+    "months": [1, 2, 3, 4, 12],
+    "federalCredit": 35,
+    "capableAward": 440,
+    "incapableAward": 880,
+    "capableTax": 3096,
+    "incapableTax": 2656
+  },
+  "disabledSection152": {
+    "wages": 50000,
+    "age": 60,
+    "months": 3,
+    "notMemberAward": 0,
+    "memberAward": 440,
+    "notMemberTax": 9508,
+    "memberTax": 9068
+  }
 }
