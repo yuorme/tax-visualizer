@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { type TestContext, test } from "node:test";
@@ -47,8 +56,19 @@ test("the timings file holds only positive durations", t => {
   assert.ok(readTimings().size > 0);
 });
 
+test("the timings file must be an object of file paths to seconds", t => {
+  const root = mkdtempSync(join(tmpdir(), "tax-test-shards-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const path = join(root, "timings.json");
+  for (const contents of ["[]", "[1, 2]", "5", "true", "null", '"tests/a.test.ts"']) {
+    writeFileSync(path, contents);
+    assert.throws(() => readTimings(path), /expected an object of file paths to seconds/, contents);
+  }
+});
+
 // A test process can't start nested Node test runs, so each refresh runs in its own process.
 const refreshDriver = `import { writeFileSync } from "node:fs";
+import { Readable } from "node:stream";
 const [script, files, mode] = process.argv.slice(2);
 const { measureTimings } = await import(script);
 const write = (path, data) => {
@@ -58,7 +78,9 @@ const write = (path, data) => {
 const options = { output: "timings.json", concurrency: 2, log: () => {} };
 if (mode === "fail-write") options.write = write;
 if (mode === "frozen-clock") options.now = () => 0;
-await measureTimings(files.split(","), options);
+// A run that ends without reporting a summary, as a crashed or cut-off runner would.
+if (mode === "no-summary") options.runFile = () => Readable.from([]);
+await measureTimings(files ? files.split(",") : [], options);
 `;
 
 function timingsFixture(t: TestContext) {
@@ -110,6 +132,43 @@ test("a passing timings refresh replaces the file, storing at least a tenth of a
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(readFileSync(output, "utf8")), { "tests/pass.test.ts": 0.1 });
   assert.deepEqual(readdirSync(root).sort(), ["tests", "timings.json"]);
+});
+
+test("a timings refresh with no test files exits nonzero and keeps the previous file", t => {
+  const { refresh, unchanged } = timingsFixture(t);
+  const result = refresh([]);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Timings not written\. No test files were found\./);
+  unchanged();
+});
+
+test("a timings refresh whose run ends without a summary counts the file as failing", t => {
+  const { refresh, unchanged } = timingsFixture(t);
+  const result = refresh(["tests/pass.test.ts"], "no-summary");
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Timings not written\. Failing test files:\ntests\/pass\.test\.ts\n/);
+  unchanged();
+});
+
+test("the timings command measures the repository's tests when run from a subdirectory", t => {
+  // A scratch repository holding a copy of the script, its installed packages and one test file.
+  const root = mkdtempSync(join(tmpdir(), "tax-test-timings-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const repo = join(import.meta.dirname, "..");
+  for (const dir of ["scripts", "tests/nested"]) mkdirSync(join(root, dir), { recursive: true });
+  copyFileSync(join(repo, "scripts/test-shards.ts"), join(root, "scripts/test-shards.ts"));
+  symlinkSync(join(repo, "node_modules"), join(root, "node_modules"), "dir");
+  writeFileSync(join(root, "tests/pass.test.ts"), 'import { test } from "node:test";\ntest("passes", () => {});\n');
+  const output = join(root, "scripts/test-shard-timings.json");
+  writeFileSync(output, '{\n  "tests/old.test.ts": 7\n}\n');
+  const { NODE_TEST_CONTEXT: _, ...env } = process.env;
+  const result = spawnSync(process.execPath, ["../../scripts/test-shards.ts", "timings"], {
+    cwd: join(root, "tests/nested"),
+    env,
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual([...readTimings(output).keys()], ["tests/pass.test.ts"]);
 });
 
 test("unmeasured files weigh the mean measured file", () => {

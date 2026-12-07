@@ -1,6 +1,7 @@
 import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { basename, dirname, join, resolve, sep } from "node:path";
+import type { Readable } from "node:stream";
 import { finished } from "node:stream/promises";
 import { run } from "node:test";
 import { spec } from "node:test/reporters";
@@ -18,7 +19,11 @@ const selectionGuards = new Set(["tests/check-scope.test.ts", "tests/test-shards
 const timingsPath = new URL("./test-shard-timings.json", import.meta.url);
 
 export function readTimings(path: string | URL = timingsPath): ReadonlyMap<string, number> {
-  const timings = Object.entries(JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>);
+  const parsed: unknown = JSON.parse(readFileSync(path, "utf8"));
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    throw new Error(`Invalid test timings in ${path}: expected an object of file paths to seconds`);
+  }
+  const timings = Object.entries(parsed);
   for (const [file, seconds] of timings) {
     if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds <= 0)
       throw new Error(`Invalid test timing for ${file}: ${seconds}`);
@@ -126,7 +131,10 @@ interface MeasureOptions {
   write?: (path: string, data: string) => void;
   log?: (line: string) => void;
   now?: () => number;
+  runFile?: (file: string, cwd: string, execArgv: string[]) => Readable;
 }
+
+const runFileTests = (file: string, cwd: string, execArgv: string[]) => run({ files: [file], cwd, execArgv });
 
 // Time each file in its own run, as many at once as a shard runs. If every file passes, write the timings to a
 // temporary file beside the output and rename it into place, so a failed write leaves the previous file intact.
@@ -139,8 +147,10 @@ export async function measureTimings(
     write = writeFileSync,
     log = console.log,
     now = () => performance.now(),
+    runFile = runFileTests,
   }: MeasureOptions = {},
 ) {
+  if (!files.length) throw new Error("Timings not written. No test files were found.");
   const queue = files.toSorted();
   const timings: Record<string, number> = {};
   const failed: string[] = [];
@@ -149,11 +159,14 @@ export async function measureTimings(
   const measure = async () => {
     for (let file = queue.shift(); file; file = queue.shift()) {
       const start = now();
-      const stream = run({ files: [file], cwd, execArgv });
-      stream.on("test:summary", summary => {
-        if (!summary.file && !summary.success) failed.push(file);
+      const stream = runFile(file, cwd, execArgv);
+      // A file passes only with a successful run summary; a run that ends without one counts as failing.
+      let passed = false;
+      stream.on("test:summary", (summary: { file?: string; success: boolean }) => {
+        if (!summary.file) passed = summary.success;
       });
       await finished(stream.resume());
+      if (!passed) failed.push(file);
       // Tenths of a second, never zero, which readTimings rejects.
       timings[file] = Math.max(1, Math.round((now() - start) / 100)) / 10;
       log(`${timings[file].toFixed(1)}s ${file}`);
@@ -177,7 +190,9 @@ export async function measureTimings(
 if (import.meta.main) {
   const [name, scope = "shared", ...extra] = process.argv.slice(2);
   if (name === "timings" && process.argv.length === 3) {
-    await measureTimings(discoverTests());
+    // Measure the repository's tests wherever this runs from, since the timings file sits beside this script.
+    const root = fileURLToPath(new URL("..", import.meta.url));
+    await measureTimings(discoverTests(root), { cwd: root });
     process.exit();
   }
   if ((name !== "all" && !shardNames.includes(name)) || extra.length) {
