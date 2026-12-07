@@ -73,4 +73,5 @@ The user chose to adopt all the recommendations, more than the usual three:
 5. **One jurisdiction per review follow-up issue** (about 600k Astra tokens per multi-state follow-up).
 
 Tracked elsewhere: shard rebalancing in #713 (drop if the next median is under 10 minutes) and the instruction budget
-in #621 (`AGENTS.md` plus `CLAUDE.md` is 230 lines against 200 after this PR; `orchestrator.md` is 121 against about 100).
+in #621 (after this PR, `AGENTS.md` plus `CLAUDE.md` is 230 lines against 200, and `orchestrator.md` is 121
+against about 100).
