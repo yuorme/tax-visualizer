@@ -110,10 +110,11 @@ higher class if unsure. Retros report class, model and effort per issue.
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
 needed. If a limit resets within a few hours and nothing is waiting on the work, wait instead. Apply outage rules
-after selecting an eligible model by class or usage. Stay on the same agent where possible and record the fallback:
-- Standard work, including Standard reviews, moves up to Strong;
-- coding may step down from Strong to Standard;
-- if the selected reviewer is out, take the next eligible reviewer in the order above, or wait.
+after selecting an eligible model by class or usage. Record any fallback; for coding, stay on the same agent where
+possible:
+- Standard coding moves up to Strong, and Strong coding may step down to Standard;
+- if the selected reviewer is out, reselect from the top of the reviewer order above among available eligible models
+  (subject to paired-slot rules), or wait.
 
 ## Running agents
 The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents

@@ -7,7 +7,8 @@ Before you start:
   you expect to touch and stay inside that set. Tests and helpers that encode the behaviour you're changing are in
   scope: edit them and list them in the pull request. For anything else outside it, report back.
 - In the first round, follow AGENTS.md's Validation section and run `check:auto` against the PR base once before
-  pushing; reviewers rely on CI for the same head rather than rerunning it.
+  pushing; reviewers rely on CI for the same head rather than rerunning it. In a fix round, first merge
+  `origin/<base>` (if behind) as its own commit before making fix edits.
 - For US engine changes, follow the [US engine checklist](us-engine.md) before opening the pull request.
 
 While working:
@@ -22,7 +23,7 @@ While working:
 - For UI work, check the page at 375 px, 430 px and desktop width, in light and dark mode
   (`npm run compare -- origin/main` shows what changed in text and control state).
 - Throwaway scripts go in files under `$TMPDIR`, not heredocs.
-- After merging `origin/main`, reassess the scope and run `npm ci` again for application checks.
+- After merging `origin/<base>`, reassess the scope and run `npm ci` again for application checks.
 
 Before reporting, check:
 - every new data field has a source;
@@ -34,9 +35,9 @@ Before reporting, check:
   checks after your last edit, including edits to notes, and report the final results.
 
 When done:
-- In the first round, run all checks required by AGENTS.md. In a fix round, run the checks that cover your edits,
-  and first try to break your own fix: find a household or input it gets wrong, and add it as a test.
-  Make sure the checks pass.
+- In the first round, run all checks required by AGENTS.md. In a fix round, for engine, rule or calculation edits,
+  first try to break your own fix with a counterexample household or input; if one fails, fix it and add a
+  regression test. Run the checks that cover your edits and make sure they pass.
 - Commit on your branch with a short message explaining what changed and, for result changes, why. For a GitHub
   issue, put `Closes #<issue>` on its own line before any trailers, or `Refs #<issue>` if the issue is only
   partly done.

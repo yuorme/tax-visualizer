@@ -66,22 +66,24 @@ The milestone was long, so the user asked for up to ten changes instead of the u
 
 1. **Sol is the first reviewer, then Opus `high`, then Astra `high`** (8/8 vs 2/8 blockers; 3.8 vs 0.13 per dollar).
    Replaces the Opus-first order in AGENTS.md.
-2. **Coders try to break their own fix before pushing a fix round** (six round-2 blockers came from round-1 fixes).
-   Merged into `coder.md`'s fix-round checks line.
-3. **The round-1 fix merges `origin/main` first**, so round 2 reviews a current head (three ~80k conflict rounds).
-4. **Before each review, confirm the reviewer didn't author the branch; at session start, list PRs with no review and
-   stale drafts** (#663 twice, #590 for 15 hours, drafts #444, #445 and #450–#452 untouched since December 3). Merged
-   into the existing dispatch and worktree lines.
+2. **Coders try to break engine, rule or calculation fixes before pushing a fix round** (six round-2 blockers came
+   from round-1 fixes). Merged into `coder.md`'s fix-round checks line.
+3. **The round-1 fix merges `origin/<base>` as its own commit first**, so round 2 reviews a current head and diffs from
+   that merge when present (three ~80k conflict rounds).
+4. **Before each review, confirm the reviewer didn't author the branch; at session start, list PRs with no verdict
+   comment on the current head and stale drafts** (#663 twice, #590 for 15 hours, drafts #444, #445 and #450–#452
+   untouched since December 3). Merged into the existing dispatch and worktree lines.
 5. **One jurisdiction per review follow-up issue** (about 600k Astra tokens per multi-state follow-up).
-6. **A bug class found twice gets a sweep issue for the other jurisdictions, and later batch briefs probe for it.**
-   Student dependents took four PRs over eight states; the SALT rounding bug hit five batches before the brief named it.
-7. **Merge cross-cutting federal changes before state work that tests the same households**, or name the in-flight PR in
-   the brief. #668's care gate conflicted with #676, and #678's January-1 senior gap broke #676's tests after merge.
-8. **Prefer the simplest rule that is never wrong; add a "confirm X" gap only if the UI can supply X** (in
-   `us-engine.md`). Round-1 inference created round-2 blockers on #668, #676 and #685; #699's round-2 fix made every
-   saver's-credit household incomplete.
-9. **Merge and update-branch loops stop at the first failed check** and send it to the author. #676 sat on a red check
-   for about an hour.
+6. **A failure mode found in a second PR or jurisdiction gets a sweep tracking issue (1–3-jurisdiction issues), and
+   later batch briefs probe for it.** Student dependents took four PRs over eight states; the SALT rounding bug hit five
+   batches before the brief named it.
+7. **Merge cross-cutting federal changes before state work that tests the same households**, or stack on the in-flight
+   PR. #668's care gate conflicted with #676, and #678's January-1 senior gap broke #676's tests after merge.
+8. **Prefer the simplest rule that is never wrong; apply "confirm X" gates only to UI-collectible facts** (in
+   `us-engine.md`; uncollected amount-changing facts still need a linked gap). Round-1 inference created round-2
+   blockers on #668, #676 and #685; #699's round-2 fix made every saver's-credit household incomplete.
+9. **Stop updating a pull request on its first failed check** and send it to the author while other PRs keep moving.
+   #676 sat on a red check for about an hour.
 10. **Fix rounds move to a fresh session past 300k tokens, not 400k.** Fresh late-round sessions cost 102–105k and came
     back clean (#678, #685); reused sessions grew past 950k.
 

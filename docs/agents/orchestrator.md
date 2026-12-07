@@ -22,9 +22,9 @@ Dispatching:
   state is split out so the reviewed remainder merges. Keep shared calculations together. Before dispatching split
   integration work, name each child's files in the parent issue. Stack UI issues one new interaction pattern per
   issue. Give each review follow-up issue one jurisdiction. Only one open pull request may change existing goldens.
-  When a review finds a bug class a second time, file one sweep issue for the other jurisdictions, and later
-  batch briefs probe for it. Merge cross-cutting federal changes before dispatching state work that tests the same
-  households, or name the in-flight pull request in the brief.
+  When reviews find the same failure mode in a second pull request or jurisdiction, file a sweep tracking issue split
+  into 1–3-jurisdiction issues (or one shared-code issue), and later batch briefs probe for it. Merge cross-cutting
+  federal changes before dispatching state work that tests the same households, or stack on that pull request.
 - Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm its blockers have merged or
   closed. Run `npm run limits` to print the newest Sol and Astra slugs and select the model under AGENTS.md.
   Before each review, confirm the reviewer's model authored no part of the branch.
@@ -55,8 +55,8 @@ Reading results:
   fixes (wrapping, citations, wording, index rows) always go to a fresh session at `medium` (Milestone 10 retro).
 - Scope re-reviews to the fix delta and what it touches. File new test gaps elsewhere as follow-ups unless they
   hide a wrong value. Keep fix rounds on the PR's validation path. Defer or drop unrelated nits on Markdown PRs.
-  The round-1 fix brief has the author merge `origin/main` first, so round 2 reviews a current head and diffs
-  from that merge.
+  The round-1 fix brief has the author merge `origin/<base>` (if behind) as its own commit first, so round 2 diffs
+  from that merge commit when present (else the last reviewed head) and checks any conflict resolutions.
 - **Pre-launch US (until #640).** For [US pull requests](reviewer.md#pre-launch-us-until-640), merge once no
   blocking finding remains. File should-fix and minor findings in one follow-up issue per pull request and
   jurisdiction, and assign it to a milestone. Limit each pull request to two review rounds. If a wrong value
@@ -73,7 +73,8 @@ Worktrees: lock each worktree you create while its agent is active (`git worktre
 and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
 checkouts (except `rev-codex`) and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for
 follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`),
-and run `gh pr list` for pull requests with no review and drafts untouched for a day; act on or report each.
+and check `gh pr list --json number,isDraft,headRefOid,updatedAt,comments` for pull requests with no posted verdict
+comment on the current head and drafts untouched for a day; act on or report each.
 See README.md's Worktree lifecycle for safeguards, paused work and preview cleanup. Merging follows AGENTS.md.
 
 Report to the user per issue: outcome, pull request, open blockers, anything waiting on them; keep it short.
@@ -119,7 +120,7 @@ After queueing, push nothing except `gh pr update-branch N`: extra commits would
 to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
 stays (the user prefers testing every combination; a merge queue would need a GitHub organization), so a queued pull
 request stalls when another merges first; `gh pr update-branch N` brings it current and it merges after CI. A failed
-check leaves it open; a merge or update-branch loop stops at the first failure and sends it to the author.
+check leaves it open; stop updating that pull request until fixed and send it to the author (other PRs keep moving).
 Dependabot opens monthly update pull requests; each gets a reviewer pass and is then queued
 the same way, treated like an upgrade branch (see Toolchain).
 
