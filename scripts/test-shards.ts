@@ -1,29 +1,34 @@
-import { globSync } from "node:fs";
-import { resolve, sep } from "node:path";
+import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
+import { basename, dirname, join, resolve, sep } from "node:path";
+import { finished } from "node:stream/promises";
 import { run } from "node:test";
 import { spec } from "node:test/reporters";
+import { fileURLToPath } from "node:url";
 import { type BuildResult, buildSync } from "esbuild";
 
-const shardNames = ["node-tests-1", "node-tests-2", "node-tests-3"];
+// CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
+export const shardNames = Array.from({ length: 8 }, (_, index) => `node-tests-${index + 1}`);
 // These tests guard membership itself, including paths discovered from the filesystem.
 const selectionGuards = new Set(["tests/check-scope.test.ts", "tests/test-shards.test.ts"]);
 
-// Rounded file durations from the Node 26 baseline in #383. Small and new files use one second.
-const measuredSeconds = new Map([
-  ["tests/check-scope.test.ts", 52],
-  ["tests/gis-pension-history.test.ts", 60],
-  ["tests/golden-features.test.ts", 73],
-  ["tests/golden.test.ts", 8],
-  ["tests/invariants.test.ts", 121],
-  ["tests/notes.test.ts", 5],
-  ["tests/pension-splitting.test.ts", 18],
-  ["tests/qc-health-fund.test.ts", 10],
-  ["tests/qc-living-alone.test.ts", 5],
-  ["tests/qc-provincial-net-income.test.ts", 4],
-  ["tests/quebec-pension-search.test.ts", 61],
-  ["tests/senior-credits-history.test.ts", 45],
-  ["tests/worktree-cleanup.test.ts", 11],
-]);
+// Each test file's wall time in seconds, written by `npm run test:shard -- timings`. Only the ratios matter, so
+// a refresh on any machine keeps the plan balanced. Files missing from it weigh the mean measured file, the
+// expected cost of a file nobody has timed yet.
+const timingsPath = new URL("./test-shard-timings.json", import.meta.url);
+
+export function readTimings(path: string | URL = timingsPath): ReadonlyMap<string, number> {
+  const timings = Object.entries(JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>);
+  for (const [file, seconds] of timings) {
+    if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds <= 0)
+      throw new Error(`Invalid test timing for ${file}: ${seconds}`);
+  }
+  return new Map(timings as [string, number][]);
+}
+
+function mean(values: readonly number[]) {
+  return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 1;
+}
 
 export function discoverTests(cwd = process.cwd(), scope = "shared") {
   const files = globSync("tests/**/*.test.ts", { cwd, exclude: ["**/node_modules"] }).map(file =>
@@ -96,9 +101,11 @@ export function assertShardCoverage(files: readonly string[], shards: readonly (
   if (remaining.size > 0) throw new Error(`Unassigned Node test files:\n${[...remaining].sort().join("\n")}`);
 }
 
-export function planShards(files: readonly string[]) {
+// Assign the longest files first, each to the shard with the least measured time so far.
+export function planShards(files: readonly string[], timings: ReadonlyMap<string, number> = readTimings()) {
   const shards = shardNames.map(name => ({ name, files: [] as string[], estimatedSeconds: 0 }));
-  const estimate = (file: string) => measuredSeconds.get(file) ?? 1;
+  const unmeasured = mean([...timings.values()]);
+  const estimate = (file: string) => timings.get(file) ?? unmeasured;
   const longestFirst = files.toSorted().sort((a, b) => estimate(b) - estimate(a));
   for (const file of longestFirst) {
     const lightest = shards.reduce((best, next) => (next.estimatedSeconds < best.estimatedSeconds ? next : best));
@@ -112,14 +119,76 @@ export function planShards(files: readonly string[]) {
   return shards;
 }
 
+interface MeasureOptions {
+  cwd?: string;
+  output?: string | URL;
+  concurrency?: number;
+  write?: (path: string, data: string) => void;
+  log?: (line: string) => void;
+  now?: () => number;
+}
+
+// Time each file in its own run, as many at once as a shard runs. If every file passes, write the timings to a
+// temporary file beside the output and rename it into place, so a failed write leaves the previous file intact.
+export async function measureTimings(
+  files: readonly string[],
+  {
+    cwd = process.cwd(),
+    output = timingsPath,
+    concurrency = Math.max(1, availableParallelism() - 1),
+    write = writeFileSync,
+    log = console.log,
+    now = () => performance.now(),
+  }: MeasureOptions = {},
+) {
+  const queue = files.toSorted();
+  const timings: Record<string, number> = {};
+  const failed: string[] = [];
+  // Resolve tsx from this script so files under any working directory load the same way.
+  const execArgv = ["--import", import.meta.resolve("tsx")];
+  const measure = async () => {
+    for (let file = queue.shift(); file; file = queue.shift()) {
+      const start = now();
+      const stream = run({ files: [file], cwd, execArgv });
+      stream.on("test:summary", summary => {
+        if (!summary.file && !summary.success) failed.push(file);
+      });
+      await finished(stream.resume());
+      // Tenths of a second, never zero, which readTimings rejects.
+      timings[file] = Math.max(1, Math.round((now() - start) / 100)) / 10;
+      log(`${timings[file].toFixed(1)}s ${file}`);
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, measure));
+  if (failed.length) throw new Error(`Timings not written. Failing test files:\n${failed.sort().join("\n")}`);
+  const sorted = Object.fromEntries(Object.entries(timings).sort(([a], [b]) => (a < b ? -1 : 1)));
+  const destination = typeof output === "string" ? resolve(cwd, output) : fileURLToPath(output);
+  // A private staging directory, so no other writer or planted link can share the temporary file.
+  const staging = mkdtempSync(join(dirname(destination), `.${basename(destination)}-`));
+  try {
+    const temporary = join(staging, basename(destination));
+    write(temporary, `${JSON.stringify(sorted, null, 2)}\n`);
+    renameSync(temporary, destination);
+  } finally {
+    rmSync(staging, { recursive: true, force: true });
+  }
+}
+
 if (import.meta.main) {
   const [name, scope = "shared", ...extra] = process.argv.slice(2);
+  if (name === "timings" && process.argv.length === 3) {
+    await measureTimings(discoverTests());
+    process.exit();
+  }
   if ((name !== "all" && !shardNames.includes(name)) || extra.length) {
-    throw new Error(`Usage: npm run test:shard -- <all | ${shardNames.join(" | ")}> [us | ca | shared]`);
+    const shards = `all | ${shardNames.join(" | ")}`;
+    throw new Error(`Usage: npm run test:shard -- <${shards}> [us | ca | shared], or npm run test:shard -- timings`);
   }
   const selected = discoverTests(process.cwd(), scope);
-  const files = name === "all" ? selected : planShards(selected)[shardNames.indexOf(name)].files;
-  console.log(`${scope}: ${files.length} test files in ${name}`);
+  const shard = name === "all" ? undefined : planShards(selected)[shardNames.indexOf(name)];
+  const files = shard?.files ?? selected;
+  const estimate = shard ? ` (${Math.round(shard.estimatedSeconds)}s of measured file time)` : "";
+  console.log(`${scope}: ${files.length} test files in ${name}${estimate}`);
   if (files.length === 0) process.exit(0);
   const stream = run({ files, execArgv: ["--import", "tsx"], concurrency: true });
   stream.on("test:summary", summary => {
