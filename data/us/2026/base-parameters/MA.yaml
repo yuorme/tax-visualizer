@@ -1,4 +1,13 @@
 ma-wage-base:
+  dependent-care-exclusion-maximum-separate:
+    status: available
+    value: 2500
+    unit: USD/year
+    evidence:
+      sources: [p669-ma-fringe]
+      vintage: "2026"
+      basis: published
+      estimated: false
   dependent-care-exclusion-maximum:
     status: available
     value: 5000
