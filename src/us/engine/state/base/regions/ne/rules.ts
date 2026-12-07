@@ -1,5 +1,6 @@
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
 import { newJerseyPropertyCredit, newJerseyPropertyTaxPaid } from "../../../credits/regions/ne/housing.ts";
+import { massachusettsExclusions } from "../../care-coverage.ts";
 import {
   amount,
   CoverageError,
@@ -127,13 +128,10 @@ export const massachusettsCareBase: StateBaseFormula = context => {
     program: { params: p },
   } = context;
   // Both input forms report benefits already excluded from federal wages under §129.
-  const claim = input.filingUnit.dependentCare ?? input.filingUnit.paScheduleDC;
-  const filed = federalLines(input).additionalLines.careExcludedBenefits;
-  const entered = claim?.excludedDependentCareBenefits;
-  const excluded = entered ?? filed ?? 0;
-  const limit = excluded || filed ? number(p, "dependent-care-exclusion-maximum", "USD/year") : 0;
+  const [excluded, other] = massachusettsExclusions(input);
+  const limit = excluded || other ? number(p, "dependent-care-exclusion-maximum", "USD/year") : 0;
   const careAddback = excess(excluded, limit);
-  if (entered !== undefined && filed !== undefined && excess(filed, limit) !== careAddback)
+  if (other !== undefined && excess(other, limit) !== careAddback)
     throw new CoverageError(
       "excludedDependentCareBenefits",
       "Reconcile the entered and filed exclusions that change Massachusetts wages. See https://github.com/yuorme/tax-visualizer/issues/707.",

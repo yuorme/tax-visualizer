@@ -1,0 +1,16 @@
+{
+  "rate": 440,
+  "noncustodial": [
+    { "age": 5, "months": 1, "wages": 0, "incapable": false, "award": 440 },
+    { "age": 8, "months": 0, "wages": 1200000, "incapable": true, "award": 440 },
+    { "age": 15, "months": 2, "wages": 50000, "incapable": true, "award": 440 },
+    { "age": 15, "months": 2, "wages": 50000, "incapable": false, "award": 0 }
+  ],
+  "senior": { "age": 65, "months": 3, "notMember": 0, "member": 440 },
+  "saved": { "wages": 50000, "childAge": 5, "expenses": 100, "samePerson": 440, "additionalPerson": 880 },
+  "spouses": { "wages": [50000, 0], "noClaim": 0, "oneAllowed": 440, "twoAllowed": 880 },
+  "exclusions": [
+    { "entered": 4999, "filed": 5000, "householdAddition": 0, "filedAddition": 0 },
+    { "entered": 5001, "filed": 7500, "householdAddition": 1, "filedAddition": 2500 }
+  ]
+}

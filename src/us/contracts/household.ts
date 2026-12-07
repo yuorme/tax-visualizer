@@ -186,6 +186,40 @@ export const filingUnitSchema = z
       .optional(),
     // Complete worksheet column C, one entry per qualifying adult, excluding all bills used on federal line 3.
     meAdultCareExpenses: z.array(nonnegativeSchema).optional(),
+    // Massachusetts Form 1 line 46. Keys identify the same person across the return and both worksheets.
+    maForm1: z
+      .strictObject({
+        paidOverHalfHomeUpkeep: z.boolean().optional(),
+        // Number of spouses DOR allowed on this joint return, when available from an assessed claim.
+        assessedSpouseCount: z.int().min(0).max(2).optional(),
+        // Reconciled W-2 evidence identifies which reported §129 exclusion is correct.
+        exclusionSource: z.enum(["filed", "household"]).optional(),
+        // All MA qualifying people and their qualifying conditions are represented in the named household facts.
+        // An unnamed federal care recipient therefore cannot add to line 46a.
+        allQualifyingPeopleIdentified: z.literal(true).optional(),
+        // Complete identities on a saved or filed Form 2441, including recipients released to another parent.
+        filedCarePersonIds: z
+          .array(z.string().min(1))
+          .refine(ids => new Set(ids).size === ids.length)
+          .optional(),
+        people: z
+          .record(
+            z.string().min(1),
+            z.strictObject({
+              // Section 21 dependency disregards §21(e)(5). A signed release includes attachment to this return.
+              dependency: z
+                .enum(["dependent", "section-21-only", "signed-release", "released-to-other-parent", "ineligible"])
+                .optional(),
+              // Supply age for people outside the roster. Existing dependents already have a December 31 age.
+              ageAtYearEnd: nonnegativeSchema.int().optional(),
+              incapableAtYearEnd: z.boolean().optional(),
+              memberAtYearEnd: z.boolean().optional(),
+              principalHomeOverHalfYear: z.boolean().optional(),
+            }),
+          )
+          .optional(),
+      })
+      .optional(),
     // Schedule SP Part B relationship for a claimed descendant, keyed by the shared dependent ID.
     paDescendantRelationships: z.record(z.string().min(1), z.enum(["grandchild", "other-descendant"])).optional(),
     // State-only elections and W-2 allocation accompany the shared current-year care claim.

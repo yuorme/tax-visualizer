@@ -158,6 +158,8 @@ test("MA identifies unresolved recipients and spouses, while retaining known zer
   p.ageAtCare = 64;
   gap(s, /unlisted/);
   p.residenceTestMet = false;
+  gap(s, /unlisted/); // A December arrival can turn 65 after care and still belong to the home at year end.
+  s.filingUnit.maForm1 = { people: { unlisted: { memberAtYearEnd: false } } };
   assert.equal(result(s).credit(id), 0);
   s.filingUnit.dependentCare.deemedEarningsMonths = [{ workerId: "adult-1", month: 1, reason: "incapable" }];
   gap(s, /spouse/);
@@ -194,6 +196,10 @@ test("MA respects a separate state return and distinguishes positive filed claim
   const saved = calc(i);
   assert.equal(saved.status, "incomplete");
   assert.match(saved.gaps[0].reason, /issues\/707/);
+  i.filingUnit.maForm1 = { filedCarePersonIds: ["child-0"] };
+  const identified = calc(i);
+  assert.equal(identified.status, "complete");
+  assert.equal(identified.value.returnLines[`credit:${id}:applied`], 440);
   i.base.filingStatus = "married-filing-separately";
   lines.careQualifyingPersons = 1;
   const r = calc(i);
