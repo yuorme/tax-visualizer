@@ -160,13 +160,17 @@ export async function measureTimings(
     for (let file = queue.shift(); file; file = queue.shift()) {
       const start = now();
       const stream = runFile(file, cwd, execArgv);
-      // A file passes only with a successful run summary; a run that ends without one counts as failing.
+      // A file passes only when the file's own process reports a successful summary (it ran to the end) and the
+      // run's overall summary is successful too. The runner reports an overall success for a file that exits early
+      // with code 0, so the overall summary alone doesn't show that every test ran.
+      let reported = false;
       let passed = false;
       stream.on("test:summary", (summary: { file?: string; success: boolean }) => {
-        if (!summary.file) passed = summary.success;
+        if (summary.file) reported = summary.success;
+        else passed = summary.success;
       });
       await finished(stream.resume());
-      if (!passed) failed.push(file);
+      if (!reported || !passed) failed.push(file);
       // Tenths of a second, never zero, which readTimings rejects.
       timings[file] = Math.max(1, Math.round((now() - start) / 100)) / 10;
       log(`${timings[file].toFixed(1)}s ${file}`);
