@@ -163,17 +163,38 @@ export const salesRelief = (eitcProgram: string, actualReceipts = false): Credit
     const received = actualReceipts && input.federal.pass === "final" ? input.filingUnit.okEitcReceived : undefined;
     const federal = received?.federal ?? Math.round(federalLines(input).earnedIncomeCredit);
     const oklahoma = received?.oklahoma ?? requiredCredit(applied, eitcProgram);
-    const income = wages + Math.round(decimalSum(federal, oklahoma));
+    // Form 538-S lines 4 and 14 include all Social Security and Tier 1 railroad benefits (taxable and nontaxable).
+    let minBenefits = 0;
+    let maxBenefits = 0;
+    let missingPath = "";
+    for (const [i, adult] of input.filingUnit.adults.entries()) {
+      for (const kind of ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const) {
+        const statement = adult[kind];
+        if (!statement) continue;
+        if (statement.nontaxable !== undefined) {
+          minBenefits = decimalSum(minBenefits, statement.taxable, statement.nontaxable);
+          maxBenefits = decimalSum(maxBenefits, statement.taxable, statement.nontaxable);
+        } else {
+          minBenefits = decimalSum(minBenefits, statement.taxable);
+          maxBenefits = decimalSum(maxBenefits, statement.gross);
+          if (statement.gross > statement.taxable) missingPath ||= `filingUnit.adults[${i}].${kind}.nontaxable`;
+        }
+      }
+    }
+    const baseIncome = wages + Math.round(decimalSum(federal, oklahoma));
     const maximum = number(
       params,
       dependents ? "gross-household-income-with-dependent-maximum" : "gross-household-income-maximum",
       "USD/year",
     );
-    return {
-      amount:
-        income <= maximum
-          ? (input.filingUnit.adults.length + dependents) * number(params, "amount-per-exemption", "USD/year")
-          : 0,
-    };
+    const full = (input.filingUnit.adults.length + dependents) * number(params, "amount-per-exemption", "USD/year");
+    const minAward = baseIncome + Math.round(maxBenefits) <= maximum ? full : 0;
+    const maxAward = baseIncome + Math.round(minBenefits) <= maximum ? full : 0;
+    if (minAward !== maxAward && missingPath)
+      throw new CoverageError(
+        missingPath,
+        "Enter the nontaxable benefits for Form 538-S gross household income (#717)",
+      );
+    return { amount: minAward };
   },
 });

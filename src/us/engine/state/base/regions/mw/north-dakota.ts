@@ -8,10 +8,16 @@ export const northDakota: StateBaseFormula = context => {
   const { input } = context;
   requireElection(input.elections.state, [input.elections.federal === "standard" ? "standard" : "itemized"]);
   const pensions = input.filingUnit.adults.map(ndPensionExclusions);
-  // Combine spouses within each filed line before rounding the three separate subtractions.
-  const exclusions = (["railroad", "peaceOfficer", "military"] as const).map(key =>
-    Math.round(decimalSum(...pensions.map(p => p[key] ?? 0))),
-  );
+  const ssBenefits = input.filingUnit.adults.map(a => a.socialSecurityBenefits?.taxable ?? 0);
+  const rrBenefits = input.filingUnit.adults.map(a => a.railroadEquivalentBenefits?.taxable ?? 0);
+  // Combine spouses within each filed line before rounding: line 8 (railroad), line 9 (peace officer),
+  // line 14 (military), and line 15 (Social Security).
+  const exclusions = [
+    Math.round(decimalSum(...pensions.map(p => p.railroad ?? 0), ...rrBenefits)),
+    Math.round(decimalSum(...pensions.map(p => p.peaceOfficer ?? 0))),
+    Math.round(decimalSum(...pensions.map(p => p.military ?? 0))),
+    Math.round(decimalSum(...ssBenefits)),
+  ];
   const federal = federalLines(input);
   // ND-1 line 1b requests the signed Form 1040 line 15, even when the federal return displays zero.
   const signedIncome =

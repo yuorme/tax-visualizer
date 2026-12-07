@@ -569,6 +569,28 @@ function bestElection(inputs: ElectionInputs) {
   return { winner, gaps: [...gaps.values()] };
 }
 
+const nontaxableBenefitPath =
+  /^filingUnit\.adults\[\d+\]\.(socialSecurityBenefits|railroadEquivalentBenefits)\.nontaxable$/;
+
+function fillUnknownNontaxable(scenario: UsScenario, bound: "low" | "high"): UsScenario {
+  return {
+    ...scenario,
+    filingUnit: {
+      ...scenario.filingUnit,
+      adults: scenario.filingUnit.adults.map(adult => {
+        const next = { ...adult };
+        for (const kind of ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const) {
+          const b = next[kind];
+          if (b && b.nontaxable === undefined) {
+            next[kind] = { ...b, nontaxable: bound === "low" ? 0 : decimalSum(b.gross, -b.taxable) };
+          }
+        }
+        return next;
+      }),
+    },
+  };
+}
+
 export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   const property = propertyTaxForDeductions({ ...inputs, filingUnit: inputs.scenario.filingUnit });
   if (property.status === "incomplete") return property;
@@ -603,6 +625,21 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
         const alternate = bestElection({ ...electionInputs, creditRegistry });
         // ND has one state filing arrangement per federal election. bestElection retains the first tie.
         return !alternate.gaps.length && alternate.winner?.elections.federal === winner.elections.federal;
+      });
+      if (alwaysWins) return { status: "complete", value: winner };
+    }
+    if (winner && gaps.every(g => nontaxableBenefitPath.test(g.path))) {
+      const alwaysWins = (["low", "high"] as const).every(bound => {
+        const alternate = bestElection({
+          ...electionInputs,
+          scenario: fillUnknownNontaxable(inputs.scenario, bound),
+        });
+        return (
+          !alternate.gaps.length &&
+          alternate.winner?.elections.federal === winner.elections.federal &&
+          alternate.winner?.elections.state === winner.elections.state &&
+          alternate.winner?.score === winner.score
+        );
       });
       if (alwaysWins) return { status: "complete", value: winner };
     }

@@ -2,9 +2,11 @@ import { z } from "zod";
 import workingAgeCoverage from "../../../data/us/working-age-coverage.json" with { type: "json" };
 import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchema, taxYearSchema } from "./values.ts";
 
-// Each entry covers this recipient's annual benefits of one kind. Gross is before Medicare and
-// repayments and includes workers' compensation offsets. Taxable is the filed line 6b portion.
-// Nontaxable is the amount includible on Schedule R line 13a. Repayments can reduce the total.
+// Each entry covers this recipient's annual benefits of one kind. Gross is before Medicare
+// premiums and repayments and includes workers' compensation offsets (so SSA-1099/RRB-1099 Box 5
+// net benefits after repayments and before Medicare premiums cannot exceed gross). Taxable is the
+// filed Form 1040 line 6b portion. Nontaxable is the Schedule R line 13a amount (generally Box 5
+// minus taxable; repayments can reduce it below gross minus taxable).
 const statementAmount = nonnegativeSchema.multipleOf(0.01);
 const benefitStatement = z
   .strictObject({

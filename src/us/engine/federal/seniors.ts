@@ -13,8 +13,21 @@ export const seniorProgram = "us-federal-senior-return-v2";
 
 const benefitKinds = ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const;
 
+export function benefitStatements(unit: FilingUnit) {
+  return unit.adults.flatMap(a => benefitKinds.flatMap(kind => a[kind] ?? []));
+}
+
+export function taxableBenefitTotal(unit: FilingUnit) {
+  const statements = benefitStatements(unit);
+  return statements.length ? decimalSum(...statements.map(b => b.taxable)) : 0;
+}
+
+export function hasBenefitStatements(unit: FilingUnit) {
+  return benefitStatements(unit).some(b => b.gross > 0);
+}
+
 export function taxableSocialSecurityBenefits(unit: FilingUnit, data: FederalData) {
-  const statements = unit.adults.flatMap(a => benefitKinds.flatMap(kind => a[kind] ?? []));
+  const statements = benefitStatements(unit);
   if (!statements.length) return 0;
   if (data.incomeTax.status !== "available" || !data.incomeTax.programs.some(rule => rule.program === seniorProgram))
     throw new CoverageError("filingUnit.adults", "Benefit statements require current federal data (#717)");
@@ -64,12 +77,14 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
     elderlyCredit(taxLimit: number) {
       if (!creditBase || !taxLimit) return 0;
       let known = 0;
+      let totalTaxable = 0;
       let unknownMaximum = 0;
       let missingPath = "";
       for (const [i, adult] of unit.adults.entries()) {
         for (const kind of benefitKinds) {
           const statement = adult[kind];
           if (!statement) continue;
+          totalTaxable = decimalSum(totalTaxable, statement.taxable);
           if (statement.nontaxable !== undefined) {
             known = decimalSum(known, statement.nontaxable);
           } else if (statement.gross > statement.taxable) {
@@ -78,11 +93,48 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
           }
         }
       }
+      let unknownMinimum = 0;
+      if (unknownMaximum && totalTaxable > 0 && p["social-security-taxability"]) {
+        const ss = group(p["social-security-taxability"], "social-security-taxability");
+        const weight = number(ss, "provisional-benefit-weight", "fraction");
+        const lowerRate = number(ss, "lower-rate", "fraction");
+        const upperRate = number(ss, "upper-rate", "fraction");
+        const baseAmount = byStatus(ss, "base-amount", unit.filingStatus);
+        const adjustedBase = byStatus(ss, "adjusted-base-amount", unit.filingStatus);
+        // IRC §86(a)(2): taxable benefits never exceed 85% of net (Box 5) benefits.
+        let minBox5 = totalTaxable / upperRate;
+        const otherIncome = decimalSum(agi, -totalTaxable);
+        const maxBox5 = decimalSum(totalTaxable, known, unknownMaximum);
+        const maxProvisional = otherIncome + weight * maxBox5;
+        const tier1Cap = lowerRate * (adjustedBase - baseAmount);
+        const maxModeledTaxable =
+          maxProvisional <= baseAmount
+            ? 0
+            : maxProvisional <= adjustedBase
+              ? Math.min(lowerRate * maxBox5, lowerRate * (maxProvisional - baseAmount))
+              : Math.min(
+                  upperRate * maxBox5,
+                  upperRate * (maxProvisional - adjustedBase) + Math.min(tier1Cap, lowerRate * maxBox5),
+                );
+        // When the modeled return's income can produce the filed taxable amount, invert IRC §86(c).
+        if (maxModeledTaxable >= totalTaxable) {
+          const fromProvisional =
+            totalTaxable <= tier1Cap
+              ? Math.max(totalTaxable / lowerRate, (totalTaxable / lowerRate + baseAmount - otherIncome) / weight)
+              : Math.max(
+                  totalTaxable / upperRate,
+                  ((totalTaxable - tier1Cap) / upperRate + adjustedBase - otherIncome) / weight,
+                );
+          minBox5 = Math.max(minBox5, fromProvisional);
+        }
+        const minTotalNontaxable = Math.max(0, minBox5 - totalTaxable);
+        unknownMinimum = Math.min(unknownMaximum, Math.max(0, minTotalNontaxable - known));
+      }
       const rate = number(credit, "credit-rate", "fraction");
       const applied = (unknown: number) =>
         Math.min(taxLimit, decimalProduct(Math.max(0, decimalSum(creditBase, -known, -unknown)), rate));
-      const upper = applied(0);
-      if (unknownMaximum && upper !== applied(unknownMaximum))
+      const upper = applied(unknownMinimum);
+      if (unknownMaximum > unknownMinimum && upper !== applied(unknownMaximum))
         throw new CoverageError(missingPath, "Enter the nontaxable benefits for Schedule R line 13a (#717)");
       return upper;
     },
