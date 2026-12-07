@@ -92,8 +92,9 @@ compared numerically (6.10 > 6.9). Record the exact ID used.
 | Complex | complicated UI changes | Codex Astra `xhigh` |
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
-reviews. Sol and Astra are distinct models. Consider Opus `high` only below both Claude usage cutoffs (95% five-hour,
-90% seven-day). Choose Opus `high`, then Sol, then Astra `high`. Wait if none qualifies. Sol uses `high` for round-2
+reviews. Sol and Astra are distinct models. Choose Sol, then Opus `high` (only below both Claude usage cutoffs: 95%
+five-hour, 90% seven-day), then Astra `high` ([M11 part 2](docs/retros/milestone-11-part-2.md)). Wait if none
+qualifies. Sol uses `high` for round-2
 deltas and Data, scripts and docs PRs, `max` for Complex round 1, and `xhigh` for Normal engine-rule round 1.
 
 Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent

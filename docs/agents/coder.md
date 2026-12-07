@@ -34,7 +34,8 @@ Before reporting, check:
   checks after your last edit, including edits to notes, and report the final results.
 
 When done:
-- In the first round, run all checks required by AGENTS.md. In a fix round, run the checks that cover your edits.
+- In the first round, run all checks required by AGENTS.md. In a fix round, run the checks that cover your edits,
+  and first try to break your own fix: find a household or input it gets wrong, and add it as a test.
   Make sure the checks pass.
 - Commit on your branch with a short message explaining what changed and, for result changes, why. For a GitHub
   issue, put `Closes #<issue>` on its own line before any trailers, or `Refs #<issue>` if the issue is only

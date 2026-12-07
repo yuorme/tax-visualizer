@@ -21,9 +21,10 @@ Dispatching:
 - Scope jurisdiction-specific engine rules to 1–3 jurisdictions per issue; a hard state gets its own, and a stuck
   state is split out so the reviewed remainder merges. Keep shared calculations together. Before dispatching split
   integration work, name each child's files in the parent issue. Stack UI issues one new interaction pattern per
-  issue. Only one open pull request may change existing goldens at a time.
+  issue. Give each review follow-up issue one jurisdiction. Only one open pull request may change existing goldens.
 - Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm its blockers have merged or
   closed. Run `npm run limits` to print the newest Sol and Astra slugs and select the model under AGENTS.md.
+  Before each review, confirm the reviewer's model authored no part of the branch.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
@@ -51,6 +52,7 @@ Reading results:
   fixes (wrapping, citations, wording, index rows) always go to a fresh session at `medium` (Milestone 10 retro).
 - Scope re-reviews to the fix delta and what it touches. File new test gaps elsewhere as follow-ups unless they
   hide a wrong value. Keep fix rounds on the PR's validation path. Defer or drop unrelated nits on Markdown PRs.
+  The round-1 fix brief has the author merge `origin/main` first, so round 2 reviews a current head.
 - **Pre-launch US (until #640).** For [US pull requests](reviewer.md#pre-launch-us-until-640), merge once no
   blocking finding remains. File should-fix and minor findings in one follow-up issue per pull request and assign
   it to a milestone. Limit each pull request to two review rounds. If a wrong value remains after round two,
@@ -66,7 +68,8 @@ Reading results:
 Worktrees: lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
 and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
 checkouts (except `rev-codex`) and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for
-follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`).
+follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`),
+and run `gh pr list` for pull requests with no review and drafts untouched for a day; act on or report each.
 See README.md's Worktree lifecycle for safeguards, paused work and preview cleanup. Merging follows AGENTS.md.
 
 Report to the user per issue: outcome, pull request, open blockers, anything waiting on them; keep it short.
