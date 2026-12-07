@@ -1,4 +1,4 @@
-import { globSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { finished } from "node:stream/promises";
@@ -125,6 +125,7 @@ interface MeasureOptions {
   concurrency?: number;
   write?: (path: string, data: string) => void;
   log?: (line: string) => void;
+  now?: () => number;
 }
 
 // Time each file in its own run, as many at once as a shard runs. If every file passes, write the timings to a
@@ -137,6 +138,7 @@ export async function measureTimings(
     concurrency = Math.max(1, availableParallelism() - 1),
     write = writeFileSync,
     log = console.log,
+    now = () => performance.now(),
   }: MeasureOptions = {},
 ) {
   const queue = files.toSorted();
@@ -146,14 +148,14 @@ export async function measureTimings(
   const execArgv = ["--import", import.meta.resolve("tsx")];
   const measure = async () => {
     for (let file = queue.shift(); file; file = queue.shift()) {
-      const start = performance.now();
+      const start = now();
       const stream = run({ files: [file], cwd, execArgv });
       stream.on("test:summary", summary => {
         if (!summary.file && !summary.success) failed.push(file);
       });
       await finished(stream.resume());
       // Tenths of a second, never zero, which readTimings rejects.
-      timings[file] = Math.max(1, Math.round((performance.now() - start) / 100)) / 10;
+      timings[file] = Math.max(1, Math.round((now() - start) / 100)) / 10;
       log(`${timings[file].toFixed(1)}s ${file}`);
     }
   };
@@ -161,13 +163,14 @@ export async function measureTimings(
   if (failed.length) throw new Error(`Timings not written. Failing test files:\n${failed.sort().join("\n")}`);
   const sorted = Object.fromEntries(Object.entries(timings).sort(([a], [b]) => (a < b ? -1 : 1)));
   const destination = typeof output === "string" ? resolve(cwd, output) : fileURLToPath(output);
-  const temporary = join(dirname(destination), `.${basename(destination)}.${process.pid}.tmp`);
+  // A private staging directory, so no other writer or planted link can share the temporary file.
+  const staging = mkdtempSync(join(dirname(destination), `.${basename(destination)}-`));
   try {
+    const temporary = join(staging, basename(destination));
     write(temporary, `${JSON.stringify(sorted, null, 2)}\n`);
     renameSync(temporary, destination);
-  } catch (error) {
-    rmSync(temporary, { force: true });
-    throw error;
+  } finally {
+    rmSync(staging, { recursive: true, force: true });
   }
 }
 

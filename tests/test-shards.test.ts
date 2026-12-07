@@ -49,14 +49,16 @@ test("the timings file holds only positive durations", t => {
 
 // A test process can't start nested Node test runs, so each refresh runs in its own process.
 const refreshDriver = `import { writeFileSync } from "node:fs";
-const [script, files, failWrite] = process.argv.slice(2);
+const [script, files, mode] = process.argv.slice(2);
 const { measureTimings } = await import(script);
 const write = (path, data) => {
   writeFileSync(path, data.slice(0, 5));
   throw Object.assign(new Error("File too large"), { code: "EFBIG" });
 };
 const options = { output: "timings.json", concurrency: 2, log: () => {} };
-await measureTimings(files.split(","), failWrite ? { ...options, write } : options);
+if (mode === "fail-write") options.write = write;
+if (mode === "frozen-clock") options.now = () => 0;
+await measureTimings(files.split(","), options);
 `;
 
 function timingsFixture(t: TestContext) {
@@ -72,10 +74,10 @@ function timingsFixture(t: TestContext) {
   const output = join(root, "timings.json");
   const previous = '{\n  "tests/old.test.ts": 7\n}\n';
   writeFileSync(output, previous);
-  const refresh = (files: string[], failWrite = false) => {
+  const refresh = (files: string[], mode = "") => {
     const { NODE_TEST_CONTEXT: _, ...env } = process.env;
     const script = new URL("../scripts/test-shards.ts", import.meta.url).href;
-    const args = ["tests/refresh.mjs", script, files.join(","), ...(failWrite ? ["fail-write"] : [])];
+    const args = ["tests/refresh.mjs", script, files.join(","), mode];
     return spawnSync(process.execPath, args, { cwd: root, env, encoding: "utf8" });
   };
   const unchanged = () => {
@@ -95,17 +97,18 @@ test("a timings refresh with a failing test file exits nonzero and keeps the pre
 
 test("a timings refresh whose write fails exits nonzero and keeps the previous file", t => {
   const { refresh, unchanged } = timingsFixture(t);
-  const result = refresh(["tests/pass.test.ts"], true);
+  const result = refresh(["tests/pass.test.ts"], "fail-write");
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /File too large/);
   unchanged();
 });
 
-test("a passing timings refresh replaces the file with every measured file", t => {
+test("a passing timings refresh replaces the file, storing at least a tenth of a second per file", t => {
   const { root, output, refresh } = timingsFixture(t);
-  const result = refresh(["tests/pass.test.ts"]);
+  // The frozen clock measures zero seconds, which readTimings would reject.
+  const result = refresh(["tests/pass.test.ts"], "frozen-clock");
   assert.equal(result.status, 0, result.stderr);
-  assert.deepEqual([...readTimings(output).keys()], ["tests/pass.test.ts"]);
+  assert.deepEqual(JSON.parse(readFileSync(output, "utf8")), { "tests/pass.test.ts": 0.1 });
   assert.deepEqual(readdirSync(root).sort(), ["tests", "timings.json"]);
 });
 
