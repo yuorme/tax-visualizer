@@ -22,8 +22,8 @@ Dispatching:
   state is split out so the reviewed remainder merges. Keep shared calculations together. Before dispatching split
   integration work, name each child's files in the parent issue. Stack UI issues one new interaction pattern per
   issue. Give each review follow-up issue one jurisdiction. Only one open pull request may change existing goldens.
-  When a review finds a bug class a second time, the fix brief greps every jurisdiction for it and later batch
-  briefs probe for it. Merge cross-cutting federal changes before dispatching state work that tests the same
+  When a review finds a bug class a second time, file one sweep issue for the other jurisdictions, and later
+  batch briefs probe for it. Merge cross-cutting federal changes before dispatching state work that tests the same
   households, or name the in-flight pull request in the brief.
 - Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm its blockers have merged or
   closed. Run `npm run limits` to print the newest Sol and Astra slugs and select the model under AGENTS.md.
@@ -55,11 +55,12 @@ Reading results:
   fixes (wrapping, citations, wording, index rows) always go to a fresh session at `medium` (Milestone 10 retro).
 - Scope re-reviews to the fix delta and what it touches. File new test gaps elsewhere as follow-ups unless they
   hide a wrong value. Keep fix rounds on the PR's validation path. Defer or drop unrelated nits on Markdown PRs.
-  The round-1 fix brief has the author merge `origin/main` first, so round 2 reviews a current head.
+  The round-1 fix brief has the author merge `origin/main` first, so round 2 reviews a current head and diffs
+  from that merge.
 - **Pre-launch US (until #640).** For [US pull requests](reviewer.md#pre-launch-us-until-640), merge once no
-  blocking finding remains. File should-fix and minor findings in one follow-up issue per pull request and assign
-  it to a milestone. Limit each pull request to two review rounds. If a wrong value remains after round two,
-  have it fixed and check the delta yourself.
+  blocking finding remains. File should-fix and minor findings in one follow-up issue per pull request and
+  jurisdiction, and assign it to a milestone. Limit each pull request to two review rounds. If a wrong value
+  remains after round two, have it fixed and check the delta yourself.
 - Watch fix-round CI in the background with `gh run watch <id> --exit-status` under `timeout`.
   Send failures back to the coder.
 - Log each dispatch's agent, model, effort, tokens and round. Auto-compaction comes without warning. After each

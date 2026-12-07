@@ -113,8 +113,7 @@ needed. If a limit resets within a few hours and nothing is waiting on the work,
 after selecting an eligible model by class or usage. Stay on the same agent where possible and record the fallback:
 - Standard work, including Standard reviews, moves up to Strong;
 - coding may step down from Strong to Standard;
-- if the selected Strong reviewer is out, use another eligible Strong reviewer or wait (Sol at the Claude cutoff is
-  the normal assignment).
+- if the selected reviewer is out, take the next eligible reviewer in the order above, or wait.
 
 ## Running agents
 The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents
