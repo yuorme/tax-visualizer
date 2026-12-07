@@ -15,6 +15,7 @@ so rules go there. Use `coder` as the fallback for Codex's coder rows, `data-col
 `reviewer` for Claude's reviews. Pass `model` and `effort` on every Agent call under AGENTS.md's model rules.
 
 ## Dispatching Codex
+_Orchestrator only; reviewers and coders skip this section._
 Create and lock the worktree (`git worktree add .claude/worktrees/<name> -b <branch> origin/main`), write the brief to
 `<scratchpad>/<name>.md`, and start Codex in a `run_in_background` Bash call so you're notified on exit, never polling:
 `fnm exec --using=26 codex exec --approve-for-me -m <id> -c model_reasoning_effort='"<level>"'
@@ -33,6 +34,7 @@ command for issue work or reviews; `/codex:rescue` is for an ad-hoc second opini
 When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash call so its exit wakes the session.
 
 ## Usage limits
+_Orchestrator only; reviewers and coders skip this section._
 At the start of each orchestration run, run `npm run limits`. Use `CronCreate` with `recurring: false` and local
 time to schedule a session check-in one minute after Claude's five-hour `resets_at`. When Codex weekly usage
 blocks work, also schedule a one-shot for one minute after its weekly reset. Before scheduling, use `CronList`
