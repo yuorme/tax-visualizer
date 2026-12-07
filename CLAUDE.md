@@ -67,7 +67,6 @@ For short Claude waits, use one background `npm run wait:limits` if the wake tim
 The cron one-shot covers longer waits. Recheck both windows on wake before resuming.
 
 ## Permissions
-_Orchestrator only; reviewers and coders skip this section._
 `.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user rather
 than working around it; you may not edit your own permissions. Committing that file on a branch and switching back
 to `main` drops the rule from the working copy until that pull request merges.

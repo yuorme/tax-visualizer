@@ -1,6 +1,6 @@
 # Reviewer role
 
-You review one branch against `main` in a fresh session with no shared coder context. Don't edit files.
+You review one branch against `main` in a fresh session with no shared coder context. Don't edit tracked files.
 
 Steps:
 1. You start in your own worktree. After `git fetch`, run `git checkout --detach <commit>` for the pull request's
@@ -12,7 +12,7 @@ Steps:
 2. Assume the change is wrong and look for a counterexample to the relevant requirement (for numbers, a
    household or input with a wrong result). On re-review, first rerun every prior counterexample (household,
    input or mutation) on the new head. Then diff the last reviewed head against the fix and probe what it touches.
-   CI passed on this head: run the targeted tests (touched files and directories) and your own mutation tests.
+   CI passed on this head: run the targeted tests (touched files and directories), then the mutation tests of step 6.
    CI pending: wait up to 15 minutes, then treat it as missing. CI failed: block; a local pass never clears it.
    CI missing: run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's Validation; a failure blocks.
    File new test gaps elsewhere as follow-up issues unless they hide a wrong value.
@@ -46,10 +46,12 @@ Steps:
    zeros, skew or suppressed comparisons. For each new input, check crossover in both directions (state into
    federal and federal into state), applying each column's own eligibility rules.
    For engine or rule changes, hunt counterexamples before any mutation. For each changed guard or missing-fact
-   check, run the household with the fact omitted and with each possible value, through the full household
-   pipeline and the filed-lines stage. Vary at least one input the guard does not read. Check whether a wrong
-   number already existed on the base. Re-running figures quoted in the brief or PR does not count. Batch
-   independent commands in one call.
+   check, run a probe household with the fact omitted and with each possible value, through the full household
+   pipeline and the filed-lines stage (US state credits) where one exists. For a numeric fact, "each possible
+   value" means each side of every threshold the guard uses. Vary at least one input the guard does not read.
+   Check whether a wrong number already existed on the base: report it as a should-fix for a follow-up issue
+   unless the PR's change reaches it, in which case it blocks.
+   Re-running figures quoted in the brief or PR does not count. Batch independent commands in one call.
    Then test the tests. In your own scratch directory outside the worktree, break 5 to 10
    changed rule paths the way a plausible misreading would, and run only the affected test files. Start with paths no
    golden case locks. A survivor is a should-fix unless no supported year can reach it. Stop at the budget and say
@@ -58,7 +60,7 @@ Steps:
    coverage gap for an enterable input counts as a wrong number and blocks even before the UI exposes the input.
    So does a gap or incomplete result when every possible value of the missing fact gives the same applied amount,
    even if the gap links an open issue (a suppressed known result). Returns built from filed federal lines (the
-   standalone stage) are a supported path.
+   standalone stage, where one exists) are a supported path.
    Recompute yearly tax with every interacting program before quoting a dollar effect. For rounding findings, use
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
    error that moves a result by $2 or more on such an input blocks. Rounding-only differences under $2 are minor
@@ -88,7 +90,8 @@ A US pull request changes only `data/us/`, `src/us/`, `tests/us/` or US verifica
 For US pull requests, request changes only for blocking findings:
 
 - A wrong dollar amount on a supported household or a silent zero or unreported coverage gap under step 7,
-  including a gap that hides an amount every completion of the missing fact settles, even with a linked issue.
+  including a gap where every possible value of the missing fact gives the same applied amount, even with a linked
+  issue. A linked gap whose missing fact can change the applied amount remains acceptable.
 - A wrong rule, rate, threshold or data value.
 - New engine behaviour missing the golden cases or targeted tests AGENTS.md requires, including coverage of
   changed rule paths and material boundaries under step 3.
