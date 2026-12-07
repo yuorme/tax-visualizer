@@ -75,8 +75,11 @@ to `main` drops the rule from the working copy until that pull request merges.
 
 ## Session length
 _Orchestrator only; reviewers and coders skip this section._
-Count your auto-compactions, including each "This session is being continued…" summary, in your handoff notes. After
-the third, dispatch nothing new (no issues, coders, or reviews of new pull requests). Finish in-flight work only:
-running reviews, fix rounds already started and merges. Then write the handoff (retro draft, dispatch log, notes)
-and tell the user to start a fresh session. Coder and reviewer sessions keep the 300k rule in
-`docs/agents/orchestrator.md`.
+Count every compaction, auto or manual, including each "This session is being continued…" summary, and update the
+count in your handoff notes as soon as one appears. A fresh user-started session counts from 0 (old counts: history).
+After the third, start nothing new: no issues, coders, fix rounds or reviews (round 2 included). Agent jobs already
+running finish, but their results (a new PR, a verdict) get no follow-up dispatch. Collect them, merge or queue PRs
+already approved with green CI, and clean finished worktrees. Put the rest in the handoff (unstarted fix rounds and
+reviews, `needs-human` PRs awaiting merge, the `watch:prs` watcher), each PR with its current head and next action,
+then tell the user to start a fresh session. Coder fix-round sessions keep the 300k rule in
+`docs/agents/orchestrator.md`; reviewer sessions always start fresh.
