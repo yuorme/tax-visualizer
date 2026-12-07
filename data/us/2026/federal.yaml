@@ -156,6 +156,8 @@ incomeTax:
                 married-filing-jointly: {status: available, value: 10000, unit: USD/year, evidence: *elderly}
             income-reduction: {status: available, value: 0.5, unit: fraction, evidence: *elderly}
             credit-rate: {status: available, value: 0.15, unit: fraction, evidence: *elderly}
+            nontaxable-benefits-reduction: Subtract nontaxable Social Security and Tier 1 railroad retirement benefits
+              (Schedule R line 13a) with excess AGI (line 17) on line 18 before the 15% credit rate on lines 19–20.
     - id: federal-eitc
       program: us-federal-eitc-v1
       stage: federal-income

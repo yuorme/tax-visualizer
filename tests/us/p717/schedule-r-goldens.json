@@ -1,0 +1,76 @@
+[
+  {
+    "name": "Single senior with nontaxable Social Security benefits reduces credit",
+    "status": "single",
+    "wages": [15000],
+    "ages": [65],
+    "socialSecurity": [{ "gross": 500, "taxable": 0, "nontaxable": 500 }],
+    "regularTax": 903,
+    "elderlyCredit": 112.5,
+    "netIncomeTax": 790.5
+  },
+  {
+    "name": "Single senior derives nontaxable Social Security from gross minus taxable",
+    "status": "single",
+    "wages": [15000],
+    "ages": [65],
+    "socialSecurity": [{ "gross": 500, "taxable": 0 }],
+    "regularTax": 903,
+    "elderlyCredit": 112.5,
+    "netIncomeTax": 790.5
+  },
+  {
+    "name": "Joint couple with two seniors combines Social Security and Tier 1 railroad benefits",
+    "status": "married-filing-jointly",
+    "wages": [10000, 5500],
+    "ages": [65, 64],
+    "january": 1,
+    "itin": 0,
+    "socialSecurity": [{ "nontaxable": 1000 }, null],
+    "railroad": [null, { "gross": 1500, "taxable": 0 }],
+    "regularTax": 953,
+    "elderlyCredit": 337.5,
+    "netIncomeTax": 615.5
+  },
+  {
+    "name": "Single senior nontaxable benefits at exact elimination boundary",
+    "status": "single",
+    "wages": [15000],
+    "ages": [65],
+    "socialSecurity": [{ "gross": 1250, "taxable": 0, "nontaxable": 1250 }],
+    "regularTax": 903,
+    "elderlyCredit": 0,
+    "netIncomeTax": 903
+  },
+  {
+    "name": "Single senior nontaxable benefits one dollar below elimination boundary",
+    "status": "single",
+    "wages": [15000],
+    "ages": [65],
+    "socialSecurity": [{ "nontaxable": 1249 }],
+    "regularTax": 903,
+    "elderlyCredit": 0.15,
+    "netIncomeTax": 902.85
+  },
+  {
+    "name": "Single senior nontaxable benefits above elimination boundary floor at zero",
+    "status": "single",
+    "wages": [15000],
+    "ages": [65],
+    "socialSecurity": [{ "nontaxable": 2500 }],
+    "regularTax": 903,
+    "elderlyCredit": 0,
+    "netIncomeTax": 903
+  },
+  {
+    "name": "Joint couple nontaxable benefits eliminate the two-senior credit",
+    "status": "married-filing-jointly",
+    "wages": [10000, 5500],
+    "ages": [65, 65],
+    "socialSecurity": [{ "nontaxable": 3000 }, null],
+    "railroad": [null, { "nontaxable": 2000 }],
+    "regularTax": 353,
+    "elderlyCredit": 0,
+    "netIncomeTax": 353
+  }
+]

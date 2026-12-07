@@ -14,7 +14,7 @@ export { calculateWageBases } from "./wages.ts";
 /** Integration/UI coverage copy. None of these assumptions are represented as published tax parameters. */
 export const federalCoverage = {
   assumptions: [
-    "Senior wage returns cover wages and entered taxable qualified pensions, with no Social Security, nontaxable benefits or disability retirement income.",
+    "Senior wage returns cover wages, entered taxable qualified pensions, and Schedule R line 13a nontaxable Social Security and Tier 1 railroad benefits, with no line 13b nontaxable pensions or disability retirement income. Taxable Social Security and Tier 1 railroad benefits in AGI remain pending (#703).",
     "Every household member has a timely TIN; eligibleSsn means an employment-valid SSN issued before the deadline, otherwise a timely ITIN.",
     "Adults are assumed independent unless claimability is established. Form 8880 assumes adults are nonstudents unless the household reports full-time enrollment. A contributor's deemed care month with no reason requires a student answer if it changes the credit (#696). Distributions are limited to entered qualifying pensions.",
     "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
@@ -120,7 +120,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     const care = form2441(filingUnit, workers, agi, taxBeforeCredits, data);
     const afterCare = taxBeforeCredits - (care?.dependentCareCredit ?? 0);
     // Schedule R takes the liability after care. Education, Form 8880 and Schedule 8812 follow.
-    const elderlyCredit = Math.min(afterCare, deduction.senior?.elderlyCredit ?? 0);
+    const elderlyCredit = deduction.senior?.elderlyCredit(afterCare) ?? 0;
     const educationCredit = Math.min(afterCare - elderlyCredit, filingUnit.nonrefundableEducationCredit ?? 0);
     const credits = federalCredits(
       filingUnit,

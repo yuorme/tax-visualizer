@@ -2,6 +2,30 @@ import { z } from "zod";
 import workingAgeCoverage from "../../../data/us/working-age-coverage.json" with { type: "json" };
 import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchema, taxYearSchema } from "./values.ts";
 
+// Form SSA-1099 or RRB-1099 Tier 1 social security equivalent benefit statement.
+// Gross is before Medicare premiums; taxable and nontaxable must sum to gross when all three are entered.
+const benefitStatementSchema = z
+  .strictObject({
+    gross: nonnegativeSchema.optional(),
+    taxable: nonnegativeSchema.optional(),
+    nontaxable: nonnegativeSchema.optional(),
+  })
+  .superRefine((b, ctx) => {
+    if (b.gross !== undefined) {
+      if (b.taxable !== undefined && b.taxable > b.gross)
+        ctx.addIssue({ code: "custom", path: ["taxable"], message: "Taxable benefits cannot exceed gross benefits" });
+      if (b.nontaxable !== undefined && b.nontaxable > b.gross)
+        ctx.addIssue({
+          code: "custom",
+          path: ["nontaxable"],
+          message: "Nontaxable benefits cannot exceed gross benefits",
+        });
+      if (b.taxable !== undefined && b.nontaxable !== undefined && Math.abs(b.taxable + b.nontaxable - b.gross) > 1e-6)
+        ctx.addIssue({ code: "custom", message: "Taxable and nontaxable benefits must sum to gross benefits" });
+    }
+  });
+export type BenefitStatement = z.infer<typeof benefitStatementSchema>;
+
 const workerSchema = z.strictObject({
   id: z.string().min(1),
   // Actual age on December 31. Federal age tests may count the day before a January 1 birthday.
@@ -16,6 +40,10 @@ const workerSchema = z.strictObject({
   // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
   // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  // Form SSA-1099 benefits before Medicare premiums, excluding lump-sum death and guardian child benefits.
+  socialSecurityBenefits: benefitStatementSchema.optional(),
+  // Form RRB-1099 Tier 1 social security equivalent benefits treated as social security on Schedule R line 13a.
+  railroadRetirementBenefits: benefitStatementSchema.optional(),
   // Classifies this recipient's entire taxable periodic pension. An empty object attests no ND exclusions.
   // Enter eligible portions for ND-1 lines 8 (pension portion only), 9 and 14. SSA and Tier 1 social
   // security equivalent benefits are outside annualQualifyingPension (#703).
