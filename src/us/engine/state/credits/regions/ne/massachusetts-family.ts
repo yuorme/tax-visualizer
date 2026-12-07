@@ -1,96 +1,191 @@
-import { federallyClaimable } from "../../../../../contracts/household.ts";
+import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
+import { hasForm2441Lines } from "../../form-2441-match.ts";
 import { CoverageError, federalLines, number } from "../../shared.ts";
-import type { CreditComponentDefinition } from "../../types.ts";
+import type { CreditComponentDefinition, CreditEnvironment } from "../../types.ts";
 import { claimed } from "./common.ts";
 
-const facts = "https://github.com/yuorme/tax-visualizer/issues/707";
 function missing(detail: string): never {
-  throw new CoverageError("ma-child-family", `${detail} See ${facts}.`);
+  throw new CoverageError("ma-child-family", `${detail} See https://github.com/yuorme/tax-visualizer/issues/707.`);
 }
 
-/** Resident Form 1 line 46 counts people on the return, including a qualifying spouse outside Schedule DI. */
+type Dependent = FilingUnit["dependents"][number];
+type CarePerson = NonNullable<FilingUnit["dependentCare"]>["persons"][number];
+type PersonFacts = NonNullable<NonNullable<FilingUnit["maForm1"]>["people"]>[string];
+
+interface AgeTests {
+  young: number;
+  senior: number;
+  months: number;
+  newborn: number;
+}
+
+function dependentQualifies(
+  d: Dependent | undefined,
+  care: CarePerson | undefined,
+  facts: PersonFacts | undefined,
+  filedRecipient: boolean,
+  { young, senior, months, newborn }: AgeTests,
+) {
+  const status = facts?.dependency;
+  if (d?.providedOverHalfOwnSupport || status === "released-to-other-parent" || status === "ineligible") return false;
+  const age = d?.age ?? facts?.ageAtYearEnd;
+  const youngest = age ?? care?.ageAtCare ?? 0;
+  const oldest = age ?? (care ? care.ageAtCare + 1 : Infinity);
+  const dependent = status ? status === "dependent" : d ? claimed(d) || d.ohDependentExemption === true : undefined;
+  const residence =
+    facts?.principalHomeOverHalfYear ??
+    care?.residenceTestMet ??
+    (d ? d.age === newborn || d.monthsInHome >= months : care ? true : undefined);
+  const member = facts?.memberAtYearEnd ?? (d && (d.monthsInHome === 12 || d.age === newborn) ? true : undefined);
+  const disabledDependent = facts?.permanentlyDisabled ?? d?.permanentlyDisabled;
+  const possibleIncapacity =
+    Boolean(care?.incapableOfSelfCare) ||
+    Boolean(disabledDependent) ||
+    (filedRecipient && (!care || (care.ageAtCare >= young && care.incapableOfSelfCare !== false))) ||
+    (!d && !care && Boolean(facts));
+  const incapable = facts?.incapableAtYearEnd ?? (possibleIncapacity ? undefined : false);
+  const possibleRelease = d
+    ? dependent && !d.eitcQualifyingChild && ["child", "stepchild", "foster-child"].includes(d.relationship)
+    : true;
+  const release = status ? status === "signed-release" : possibleRelease ? undefined : false;
+  // Section 21 has a wider dependency test for an incapable person, but MA removes its custody exception.
+  const section21 = status
+    ? status === "section-21-only" || status === "dependent"
+    : dependent || (dependent === undefined || care || filedRecipient || facts?.incapableAtYearEnd ? undefined : false);
+
+  // Evaluate the two ends of each unresolved year-end test. An independent qualifying route fixes the count.
+  function qualifies(possible: boolean) {
+    const child = (possible ? youngest : oldest) < young;
+    const elderly = (possible ? oldest : youngest) >= senior;
+    const disabled = incapable ?? possible;
+    return (
+      ((release ?? possible) && (child || disabled)) ||
+      ((dependent ?? possible) && child && (facts?.memberAtYearEnd ?? residence ?? possible)) ||
+      ((dependent ?? possible) && (elderly || ((disabledDependent ?? possible) && disabled)) && (member ?? possible)) ||
+      ((section21 ?? possible) && disabled && (residence ?? possible) && (member ?? possible))
+    );
+  }
+  if (qualifies(false)) return true;
+  if (!qualifies(true)) return false;
+  if (!d)
+    missing(
+      "Identify the unlisted recipient's year-end age, dependency, residence, household membership and release status.",
+    );
+  if (
+    member === undefined &&
+    (youngest >= senior || (incapable && ((dependent && disabledDependent !== false) || residence !== false)))
+  )
+    missing(
+      youngest >= senior
+        ? "Confirm year-end household membership for the senior dependent."
+        : "Confirm year-end household membership for the dependent.",
+    );
+  if (incapable === undefined) missing("Confirm year-end inability to provide self-care for the dependent.");
+  if (release === undefined && (youngest < young || incapable)) missing("Confirm the signed dependency release.");
+  missing("Confirm dependency without the federal custodial-parent exception and household residence.");
+}
+
+function spouseCount(unit: FilingUnit, filedIds: readonly string[]) {
+  if (unit.maForm1?.assessedSpouseCount !== undefined) return unit.maForm1.assessedSpouseCount;
+  let count = 0;
+  for (const adult of unit.adults) {
+    const facts = unit.maForm1?.people?.[adult.id];
+    const p = unit.dependentCare?.persons.find(p => p.personId === adult.id);
+    const possibleIncapacity =
+      filedIds.includes(adult.id) ||
+      Boolean(p?.incapableOfSelfCare) ||
+      Boolean(unit.dependentCare?.deemedEarningsMonths?.some(m => m.workerId === adult.id));
+    const incapable = facts?.incapableAtYearEnd ?? (possibleIncapacity || facts ? undefined : false);
+    const resident = facts?.principalHomeOverHalfYear ?? p?.residenceTestMet ?? (p ? true : undefined);
+    if (incapable === false || resident === false || facts?.memberAtYearEnd === false) continue;
+    if (incapable === undefined || resident === undefined)
+      missing("Confirm year-end incapacity and residence for the spouse.");
+    count++;
+  }
+  if (count > 1) missing("Confirm DOR's treatment of both filers on the single spouse oval.");
+  return count;
+}
+
+function checkFiledRecipients(env: CreditEnvironment, namedRecipients: number) {
+  const unit = env.input.filingUnit;
+  const lines = federalLines(env.input).additionalLines;
+  const legacy = unit.paScheduleDC;
+  const positiveLine = [
+    lines.careNetExpenses,
+    lines.careExcludedBenefits,
+    lines.careExpenseBasis,
+    lines.careTentativeCredit,
+    lines.dependentCareCredit,
+    unit.dependentCare?.excludedDependentCareBenefits,
+    legacy?.excludedDependentCareBenefits,
+  ].some(n => (n ?? 0) > 0);
+  // Older saves have one entry per qualifying federal person, including people with zero net expenses.
+  const minimum = Math.max(
+    legacy?.qualifyingExpenses.length ?? 0,
+    lines.careQualifyingPersons ?? 0,
+    Number(positiveLine),
+  );
+  if (!minimum) return;
+  const filedIds = unit.maForm1?.filedCarePersonIds;
+  const knownRecipients =
+    filedIds !== undefined
+      ? filedIds.length
+      : !hasForm2441Lines(lines) || (Boolean(env.selectedUnits) && Boolean(unit.dependentCare))
+        ? namedRecipients
+        : 0;
+  if (minimum > knownRecipients) missing("Identify the persons on the saved Form 2441 to determine the Form 1 count.");
+}
+
+/** Form 1 line 46 counts distinct people, including a qualifying spouse outside Schedule DI. */
 export const massachusettsFamily: CreditComponentDefinition = {
   order: 110,
   scope: "filing-unit",
-  calculate: ({ input }, { params }) => {
+  calculate: (env, { params }) => {
+    const { input } = env;
     const unit = input.filingUnit;
-    const care = unit.dependentCare;
-    const people = care?.persons ?? [];
-    const young = number(params, "child-age-under", "years");
-    const senior = number(params, "dependent-minimum-age", "years");
-    const months = number(params, "child-residence-minimum-months", "months");
-    const newborn = number(params, "birth-year-age", "years");
-    let count = 0;
-    for (const d of unit.dependents) {
-      if (d.providedOverHalfOwnSupport) continue;
-      const person = people.find(p => p.personId === d.id);
-      const dependent = claimed(d) || d.ohDependentExemption === true;
-      const resident = person?.residenceTestMet ?? (d.age === newborn || d.monthsInHome >= months);
-      const ageQualifies = d.age < young || d.age >= senior;
-      if (resident && dependent && (ageQualifies || person?.incapableOfSelfCare)) {
-        count++;
-        continue;
-      }
-      // A senior qualifying relative can join the household late in the year. A short stay
-      // alone does not tell us whether this was still the dependent's home on December 31.
-      if (dependent && d.age >= senior && d.monthsInHome > 0 && !resident)
-        missing("Confirm year-end household membership for the senior dependent.");
-      // A noncustodial parent can have the signed §152(e) exemption release but cannot claim the child's EITC.
-      const possibleRelease =
-        dependent && !d.eitcQualifyingChild && ["child", "stepchild", "foster-child"].includes(d.relationship);
-      if (!resident && possibleRelease && (d.age < young || person?.incapableOfSelfCare))
-        missing("Confirm the noncustodial parent's signed dependency release for Form 1 line 46.");
+    const claim = unit.maForm1;
+    if (claim?.paidOverHalfHomeUpkeep === false) return { amount: 0 };
+    const tests = {
+      young: number(params, "child-age-under", "years"),
+      senior: number(params, "dependent-minimum-age", "years"),
+      months: number(params, "child-residence-minimum-months", "months"),
+      newborn: number(params, "birth-year-age", "years"),
+    };
+    const people = unit.dependentCare?.persons ?? [];
+    const eligibleCare = people.filter(p => {
+      const d = unit.dependents.find(d => d.id === p.personId);
+      const resident = p.residenceTestMet ?? (!d || d.age === tests.newborn || d.monthsInHome >= tests.months);
+      if (!resident || d?.providedOverHalfOwnSupport) return false;
+      return unit.adults.some(a => a.id === p.personId)
+        ? unit.filingStatus === "married-filing-jointly" && p.incapableOfSelfCare
+        : p.incapableOfSelfCare || p.ageAtCare < tests.young;
+    });
+    if (!claim?.allQualifyingPeopleIdentified) checkFiledRecipients(env, eligibleCare.length);
+
+    const filedIds = claim?.allQualifyingPeopleIdentified ? [] : (claim?.filedCarePersonIds ?? []);
+    let count = input.base.filingStatus === "married-filing-jointly" ? spouseCount(unit, filedIds) : 0;
+    const ids = new Set([
+      ...unit.dependents.map(d => d.id),
+      ...Object.keys(claim?.people ?? {}),
+      ...(claim?.allQualifyingPeopleIdentified ? [] : [...people.map(p => p.personId), ...filedIds]),
+    ]);
+    for (const id of ids) {
+      if (unit.adults.some(a => a.id === id)) continue;
       if (
-        dependent &&
-        d.permanentlyDisabled &&
-        person?.incapableOfSelfCare === undefined &&
-        (resident || possibleRelease)
+        dependentQualifies(
+          unit.dependents.find(d => d.id === id),
+          people.find(p => p.personId === id),
+          claim?.people?.[id],
+          filedIds.includes(id),
+          tests,
+        )
       )
-        missing("Confirm whether the disabled dependent is incapable of self-care.");
-      if (!dependent && resident && person?.incapableOfSelfCare)
-        missing(
-          "Confirm whether the care recipient qualifies under section 21 without the custodial-parent exception.",
-        );
+        count++;
     }
-    let spouseCount = 0;
-    for (const p of people) {
-      if (unit.dependents.some(d => d.id === p.personId) || p.residenceTestMet === false) continue;
-      if (unit.adults.some(a => a.id === p.personId)) {
-        if (unit.filingStatus === "married-filing-jointly" && p.incapableOfSelfCare) spouseCount++;
-      } else if (p.incapableOfSelfCare || p.ageAtCare < young || p.ageAtCare + 1 >= senior) {
-        missing("Identify the unlisted care recipient's year-end age and Massachusetts dependency or release status.");
-      }
-    }
-    if (spouseCount > 1) missing("Confirm the disability claim for both filers on the single spouse oval.");
-    count += spouseCount;
-    if (
-      unit.filingStatus === "married-filing-jointly" &&
-      care?.deemedEarningsMonths?.some(
-        m =>
-          (m.reason === "incapable" ||
-            (m.reason === undefined && !unit.adults.find(a => a.id === m.workerId)?.careFullTimeStudent)) &&
-          !people.some(
-            p => p.personId === m.workerId && (p.incapableOfSelfCare !== undefined || p.residenceTestMet === false),
-          ),
-      )
-    )
-      missing("Confirm year-end incapacity and residence for the spouse with deemed earnings.");
-    // An anonymous filed worksheet can include a person outside the dependent roster. A zero allowed
-    // federal credit can still have qualifying people. The FSA exclusion alone identifies no new person.
-    const lines = federalLines(input).additionalLines;
-    if (
-      lines.careQualifyingPersons > people.length ||
-      (!people.length &&
-        (unit.paScheduleDC ||
-          lines.careNetExpenses > 0 ||
-          lines.dependentCareCredit > 0 ||
-          lines.careTentativeCredit > 0 ||
-          lines.careExpenseBasis > 0))
-    )
-      missing("Identify the persons on the saved Form 2441 to determine the Form 1 count.");
     if (
       count &&
-      unit.filingStatus !== "head-of-household" &&
+      claim?.paidOverHalfHomeUpkeep === undefined &&
+      input.base.filingStatus !== "head-of-household" &&
       (input.quantities.housingSubsidyStatus === "subsidized" || unit.adults.some(federallyClaimable))
     )
       missing("Confirm that the filer and spouse paid over half the cost of maintaining the home.");

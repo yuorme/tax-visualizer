@@ -5,6 +5,22 @@ import { CoverageError, number, program } from "../../federal/parameters.ts";
 import { hasForm2441Lines } from "../credits/form-2441-match.ts";
 import { federalLines, unmodelled } from "../credits/shared.ts";
 
+/** A reconciled W-2 identifies the correct exclusion when a saved entry and the filed line disagree. */
+export function massachusettsExclusions(input: StateBaseInput) {
+  const unit = input.filingUnit;
+  const entered = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits;
+  const filed = federalLines(input).additionalLines.careExcludedBenefits;
+  if (entered === undefined || filed === undefined) return [entered ?? filed ?? 0];
+  switch (unit.maForm1?.exclusionSource) {
+    case "household":
+      return [entered];
+    case "filed":
+      return [filed];
+    default:
+      return [entered, filed];
+  }
+}
+
 /** Standalone state-stage callers can supply a return without the deciding Form 2441 lines. */
 export function careWorksheet(
   input: Pick<StateBaseInput, "filingUnit" | "federal">,
@@ -34,10 +50,13 @@ export function careWorksheet(
 export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) {
   const unit = input.filingUnit;
   const claim = unit.dependentCare ?? unit.paScheduleDC;
-  const excluded = Math.max(
-    claim?.excludedDependentCareBenefits ?? 0,
-    federalLines(input).additionalLines.careExcludedBenefits ?? 0,
-  );
+  const excluded =
+    input.data.jurisdiction === "US-MA"
+      ? Math.max(...massachusettsExclusions(input))
+      : Math.max(
+          claim?.excludedDependentCareBenefits ?? 0,
+          federalLines(input).additionalLines.careExcludedBenefits ?? 0,
+        );
   if (
     excluded &&
     ["US-IA", "US-KS", "US-MA", "US-ME", "US-MN", "US-NE", "US-NJ", "US-NM", "US-NY", "US-VT", "US-WI"].includes(
