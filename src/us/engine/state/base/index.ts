@@ -31,15 +31,9 @@ export type {
   StateBaseRuleWithCandidates,
 } from "./types.ts";
 
-const verifiedTaxableBenefitBases = new Set([
+const basesExcludingTaxableBenefits = new Set([
   "verified-zero",
   "fl-no-income-base-v1",
-  "nd-resident-income-v2",
-  "in-resident-income-v2",
-  "agi-less-personal-dependent-and-housing-deductions",
-  "ca-resident-base",
-  "dc-resident-base-2026-v1",
-  "dc-resident-base-2026-v2",
   "ma-wage-base",
   "ma-care-wage-base-v1",
   "nj-gross-income-wage-base",
@@ -112,15 +106,11 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       if (rule !== "component") bases.push({ program, rule });
     }
     if (bases.length !== 1) throw new CoverageError("incomeTax.base", "Expected exactly one applicable base rule");
-    if (taxableBenefitTotal(input.filingUnit) > 0 && !verifiedTaxableBenefitBases.has(bases[0].program.program)) {
-      if (input.data.jurisdiction === "US-ND")
-        throw new CoverageError(
-          "filingUnit.adults",
-          "ND-1 Social Security and railroad benefit subtractions require the current resident program (#703)",
-        );
+    if (taxableBenefitTotal(input.filingUnit) > 0 && !basesExcludingTaxableBenefits.has(bases[0].program.program)) {
+      const issue = input.data.jurisdiction === "US-ND" ? "#703" : "#724";
       throw new CoverageError(
         "filingUnit.adults",
-        "State treatment of taxable Social Security or railroad benefits is unverified for this destination (#717)",
+        `State treatment of taxable Social Security or railroad benefits is unverified for this destination (${issue})`,
       );
     }
     const rule = bases[0].rule;

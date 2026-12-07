@@ -1,0 +1,62 @@
+Title: 2026 Publication 505, Worksheet 2-2
+URL: https://www.irs.gov/pub/irs-prior/p505--2026.pdf
+Fetched: 2026-12-07
+SHA-256 of the original: c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621
+Publication date modified: 2026-04-03
+PDF pages: 33 of 48
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 33 of 48 ---
+
+2026 Estimated Tax Worksheet—Line 1
+Estimated Taxable Social Security and Railroad Retirement
+Benefits
+Worksheet 2-2.
+Keep for Your Records
+Note: If you are using this worksheet to estimate your taxable social security or railroad retirement benefits for Worksheet 2-9, 2026
+Annualized Estimated Tax Worksheet, multiply the expected amount of benefits for each period by the annualization amount shown on
+Worksheet 2-9, line 2, for the same period before entering it on line 1 below.
+1. Enter your expected social security and railroad retirement benefits . . . . . . . . . . . . . . . . 1.
+2. Enter one-half of line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+3. Enter your expected total income. Don’t include any social security and railroad
+retirement benefits, nontaxable interest income, nontaxable IRA distributions, or
+nontaxable pension distributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+4. Enter your expected nontaxable interest income . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+5. Enter (as a positive amount) the total of any expected exclusions or deductions for:
+• U.S. savings bond interest used for higher education expenses (Form 8815)
+• Employer-provided adoption benefits (Form 8839)
+• Foreign earned income or housing (Form 2555)
+• Income by bona fide residents of American Samoa (Form 4563) or Puerto
+Rico . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+6. Add lines 2, 3, 4, and 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+7. Enter your expected adjustments to income. Don’t include any student loan
+interest deduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+8. Subtract line 7 from line 6. If zero or less, stop here.
+Note: Don’t include any social security or railroad retirement benefits in the amount on
+line 1 of your 2026 Estimated Tax Worksheet (Worksheet 2-1) (or Annualized Estimated
+Tax Worksheet (Worksheet 2-9)) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+9. Enter $25,000 ($32,000 if you expect to file Married filing jointly; $0 if you expect to file
+Married filing separately and expect to live with your spouse at any time during the
+year) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+10. Subtract line 9 from line 8. If zero or less, stop here.
+Note: Don’t include any social security or railroad retirement benefits in the amount on
+line 1 of your Worksheet 2-1 (or Annualized Estimated Tax Worksheet (Worksheet
+2-9)) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10.
+11. Enter $9,000 ($12,000 if you expect to file Married filing jointly; $0 if you expect to file
+Married filing separately and expect to live with your spouse at any time during the
+year) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+12. Subtract line 11 from line 10. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+13. Enter the smaller of line 10 or line 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+14. Enter one-half of line 13 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14.
+15. Enter the smaller of line 2 or line 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15.
+16. Multiply line 12 by 85% (0.85). If line 12 is zero, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . 16.
+17. Add lines 15 and 16 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17.
+18. Multiply line 1 by 85% (0.85) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18.
+19. Enter the smaller of line 17 or line 18 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19.
+20. Expected taxable social security and railroad retirement benefits for the period.
+Divide line 19 by the annualization amount shown on Worksheet 2-9, line 2, for the same
+period and enter here. Include this amount in the total on line 1 of your 2026 Estimated
+Tax Worksheet (Worksheet 2-1) (or Annualized Estimated Tax Worksheet (Worksheet
+2-9)) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20.
+Publication 505 (2026) Chapter 2 Estimated Tax for 2026 33

@@ -13,6 +13,8 @@ export const seniorProgram = "us-federal-senior-return-v2";
 
 const benefitKinds = ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const;
 
+export type NontaxableBenefitBound = "low" | "high";
+
 export function benefitStatements(unit: FilingUnit) {
   return unit.adults.flatMap(a => benefitKinds.flatMap(kind => a[kind] ?? []));
 }
@@ -74,7 +76,7 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
   return {
     additionalStandard,
     enhanced,
-    elderlyCredit(taxLimit: number) {
+    elderlyCredit(taxLimit: number, bound?: NontaxableBenefitBound) {
       if (!creditBase || !taxLimit) return 0;
       let known = 0;
       let totalTaxable = 0;
@@ -101,8 +103,10 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
         const upperRate = number(ss, "upper-rate", "fraction");
         const baseAmount = byStatus(ss, "base-amount", unit.filingStatus);
         const adjustedBase = byStatus(ss, "adjusted-base-amount", unit.filingStatus);
+        // Form 1040 line 6b can round an exact half-dollar up. A cents entry gives the exact amount.
+        const minTaxable = Number.isInteger(totalTaxable) ? totalTaxable - 0.5 : totalTaxable;
         // IRC §86(a)(2): taxable benefits never exceed 85% of net (Box 5) benefits.
-        let minBox5 = totalTaxable / upperRate;
+        let minBox5 = minTaxable / upperRate;
         const otherIncome = decimalSum(agi, -totalTaxable);
         const maxBox5 = decimalSum(totalTaxable, known, unknownMaximum);
         const maxProvisional = otherIncome + weight * maxBox5;
@@ -116,14 +120,14 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
                   upperRate * maxBox5,
                   upperRate * (maxProvisional - adjustedBase) + Math.min(tier1Cap, lowerRate * maxBox5),
                 );
-        // When the modeled return's income can produce the filed taxable amount, invert IRC §86(c).
-        if (maxModeledTaxable >= totalTaxable) {
+        // When modeled income can reach the filed amount, invert §86 at the bottom of its rounding interval.
+        if (maxModeledTaxable >= minTaxable) {
           const fromProvisional =
-            totalTaxable <= tier1Cap
-              ? Math.max(totalTaxable / lowerRate, (totalTaxable / lowerRate + baseAmount - otherIncome) / weight)
+            minTaxable <= tier1Cap
+              ? Math.max(minTaxable / lowerRate, (minTaxable / lowerRate + baseAmount - otherIncome) / weight)
               : Math.max(
-                  totalTaxable / upperRate,
-                  ((totalTaxable - tier1Cap) / upperRate + adjustedBase - otherIncome) / weight,
+                  minTaxable / upperRate,
+                  ((minTaxable - tier1Cap) / upperRate + adjustedBase - otherIncome) / weight,
                 );
           minBox5 = Math.max(minBox5, fromProvisional);
         }
@@ -133,10 +137,13 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
       const rate = number(credit, "credit-rate", "fraction");
       const applied = (unknown: number) =>
         Math.min(taxLimit, decimalProduct(Math.max(0, decimalSum(creditBase, -known, -unknown)), rate));
-      const upper = applied(unknownMinimum);
-      if (unknownMaximum > unknownMinimum && upper !== applied(unknownMaximum))
+      const highestCredit = applied(unknownMinimum);
+      if (bound === "low") return highestCredit;
+      const lowestCredit = applied(unknownMaximum);
+      if (bound === "high") return lowestCredit;
+      if (highestCredit !== lowestCredit)
         throw new CoverageError(missingPath, "Enter the nontaxable benefits for Schedule R line 13a (#717)");
-      return upper;
+      return highestCredit;
     },
   };
 }

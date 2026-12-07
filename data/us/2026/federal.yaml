@@ -161,6 +161,9 @@ incomeTax:
             provisional-benefit-weight: {status: available, value: 0.5, unit: fraction, evidence: &ssTax {sources: [p4-fed-irs-p505-worksheets], vintage: "2026", basis: published, estimated: false}}
             lower-rate: {status: available, value: 0.5, unit: fraction, evidence: *ssTax}
             upper-rate: {status: available, value: 0.85, unit: fraction, evidence: *ssTax}
+            # IRC §86(c)(1) and (2) define the base and adjusted base amounts.
+            # https://uscode.house.gov/us/usc/119-118/t26/s86/
+            # Publication 505 Worksheet 2-2, page 33, gives the base and difference on lines 9 and 11.
             base-amount:
               fields:
                 single: &singleSsBase {status: available, value: 25000, unit: USD/year, evidence: *ssTax}

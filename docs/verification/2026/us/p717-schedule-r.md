@@ -41,38 +41,42 @@ $51 after rounding. The line 19 base before benefits is $1,250. A statement with
 reduce line 20 to ($1,250 − $910) × 15% = $51, so every possible line 22 result is $51. At $911 gross (or two unknown
 $500 statements totaling $1,000), line 20 can drop to $50.85 (or $37.50), so the engine requests the missing portion.
 
-When `taxable > 0` and `nontaxable` is omitted, the engine applies statutory lower bounds from IRC §86 and
-[Publication 505][cached-p505]: net Box 5 benefits are at least `taxable / 0.85` unconditionally, and when the modeled
-return's non-benefit income can produce `taxable` under the §86 provisional-income thresholds ($25,000/$34,000 single
-and head of household; $32,000/$44,000 joint), Box 5 also meets the inverted §86 lower bound. For a single 65-year-old
-with $15,600 wages, $24,800 gross and $1,500 taxable, line 17 is $4,800 (leaving $200) while the 85% cap guarantees
-at least $1,500 × 15 ÷ 85 = $264.71 nontaxable, so the credit is determinately $0. On household elections, a missing
-`nontaxable` amount on a losing itemized candidate does not block a complete standard return when replaying both
-endpoints yields the same optimal election and score.
+For positive filed taxable benefits, let `T` be the lowest amount consistent with Form 1040 line 6b. A whole-dollar
+entry can represent an amount $0.50 below the filed dollars under the [Form 1040 rounding instructions][rounding].
+A cents entry uses the stated amount. The [§86(a)(2) ceiling][section-86] requires Box 5 of at least `T / 0.85`.
+If the modeled return can reach `T`, [Publication 505 Worksheet 2-2][cached-p505] and §86(c) also bound Box 5 using
+provisional income. The base and adjusted base amounts are $25,000 and $34,000 for single and head-of-household
+filers and $32,000 and $44,000 jointly. Gross benefits bound Box 5 from above because repayments only reduce it.
 
-## State base and credit interactions
+- At $15,600 wages, $24,800 gross and $1,500 taxable, AGI is $17,100 and line 17 leaves $200 after the $5,000
+  initial amount. The 85% ceiling alone guarantees at least `$1,499.50 ÷ 0.85 − $1,500`, about $264.12 on
+  line 13a. The credit is $0.
+- At $15,400 wages and $25,198 gross, provisional income can reach $27,999. Half of the $2,999 above the
+  $25,000 base is $1,499.50, which can be filed as $1,500. Inversion requires Box 5 of at least $25,198, so
+  `$25,198 − $1,500 = $23,698` on line 13a exceeds the $300 left after line 17. The credit is $0. At $25,197
+  gross the modeled maximum is $1,499.25, so the 85% ceiling alone applies and the result has a [#717][issue717] gap.
+- For a Texas renter with $17,200 wages, $200 filed taxable and $18,565 medical expenses, AGI is $17,400 and the
+  medical deduction is $17,260 after the 7.5% floor. Itemized taxable income is $140 and regular tax is $14.
+  With $300 gross, modeled provisional income cannot explain the filed split and the 85% ceiling guarantees about
+  $34.71 on line 13a. At most `($50 − $34.71) × 15%`, about $2.29, can offset the $14 itemized tax. A zero
+  endpoint would give a $7.50 credit and price itemized at $6.50. The tested itemized bounds are about $11.71 to $14.
+  Both exceed the $7 standard cost in the reviewed DC example. The Texas replay confirms the complete $0 standard
+  federal return at the election stage, independent of Texas senior comparison coverage under [#696][issue696].
 
-Verified full subtractions for federally taxable Social Security and Tier 1 railroad benefits are applied in:
-- **North Dakota**: ND-1 line 15 (Social Security) and line 8 (railroad, combined with railroad pensions before
-  rounding). For a single 65-year-old renter with $70,000 wages and $10,200 taxable Social Security, ND-1 line 1b is
-  $56,362 and line 15 reduces ND-1 line 18 to $46,162 ($0 state tax; $12,470 yearly tax). Tracked in
-  [#703](https://github.com/yuorme/tax-visualizer/issues/703).
-- **Indiana**: IT-40 Schedule 2 line 5 (IC 6-3-2-3.7), while keeping Federal AGI for Schedule 3 line 5's $40,000
-  additional age-65 exemption test.
-- **California**: Schedule CA (540) Part I, Section A, line 6b column B.
-- **District of Columbia**: D-40 Schedule I, Calculation B.
+## State coverage
 
-Massachusetts, New Jersey and Pennsylvania start from gross wages (fully exempting Social Security and Tier 1
-railroad), and the nine no-income-tax states have zero income tax base. All other income-tax states raise a linked
-coverage gap ([#717](https://github.com/yuorme/tax-visualizer/issues/717)) when `taxable > 0`.
+Federal AGI includes the taxable portions, so the shared state-base stage gaps on positive taxable benefits for
+income-tax routes that need state treatment. [#724][issue724] tracks those returns and [#703][issue703] tracks
+North Dakota. Zero-income-tax bases and the gross-wage bases in Massachusetts, New Jersey and Pennsylvania
+retain their prior behavior.
 
-For state credits counting nontaxable benefits in household income, **Oklahoma Form 538-S** (`ok-sales-tax-relief*`)
-includes Social Security and Tier 1 railroad benefits (e.g. $19,000 wages + $3,000 nontaxable SSA = $22,000 > $20,000
-cap -> $0 relief, state net tax $311 instead of $271) and gaps only if an omitted `nontaxable` crosses the cap. Other
-household-income state credits (DC Schedule H, MI-1040CR/CR-7, NY IT-214, MN M1PR, WI Schedule H, ME/NH/PA/VT/MD/MT/
-NM/WA/WY relief credits) raise a linked coverage gap ([#702](https://github.com/yuorme/tax-visualizer/issues/702) for
-DC Schedule H; [#717](https://github.com/yuorme/tax-visualizer/issues/717) otherwise) when benefits are present and the
-credit would otherwise award a positive amount.
+A positive credit whose household-income test counts these benefits requires coverage under [#724][issue724].
+DC Schedule H retains [#702][issue702]. For [Oklahoma Form 538-S][ok538], $19,000 of wages and zero EITC
+receipts would otherwise yield $40. Lines 4 and 14 count $3,000 of Social Security, bringing income to $22,000
+against the $20,000 limit. The engine gaps pending the state rule. At $25,000 wages the existing award is already
+$0. [New York IT-214][ny214] uses federal AGI on line 8. For a 64-year-old with $7,000 AGI, $400 monthly rent
+gives $1,200 of rent-equivalent tax against a $315 income-based share. The $70 credit still applies when the
+benefits are wholly nontaxable.
 
 [form]: https://www.irs.gov/pub/irs-prior/f1040sr--2026.pdf#page=2
 [instructions]: https://www.irs.gov/instructions/i1040sr
@@ -80,4 +84,13 @@ credit would otherwise award a positive amount.
 [cached-instructions]: ../sources/p672-schedule-r-instructions.txt
 [cached-table]: ../sources/p672-tax-table.txt
 [cached-s1a]: ../sources/p672-schedule-1a.txt
-[cached-p505]: ../sources/p4-fed-irs-p505-worksheets.txt
+[cached-p505]: ../sources/p717-p505-worksheet-2-2.txt
+[section-86]: https://uscode.house.gov/us/usc/119-118/t26/s86/
+[rounding]: https://www.irs.gov/instructions/i1040gi
+[issue717]: https://github.com/yuorme/tax-visualizer/issues/717
+[issue724]: https://github.com/yuorme/tax-visualizer/issues/724
+[issue703]: https://github.com/yuorme/tax-visualizer/issues/703
+[issue702]: https://github.com/yuorme/tax-visualizer/issues/702
+[issue696]: https://github.com/yuorme/tax-visualizer/issues/696
+[ok538]: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/538-S.pdf#page=3
+[ny214]: ../sources/p4-ne-ny-it214-form-2025.txt

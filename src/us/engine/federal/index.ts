@@ -5,7 +5,12 @@ import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
 import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
 import { calculateFederalPayroll } from "./payroll.ts";
-import { legacySeniorProgram, seniorProgram, taxableSocialSecurityBenefits } from "./seniors.ts";
+import {
+  legacySeniorProgram,
+  type NontaxableBenefitBound,
+  seniorProgram,
+  taxableSocialSecurityBenefits,
+} from "./seniors.ts";
 import { earnedIncomeCredit, regularIncomeTax } from "./tables.ts";
 
 export { calculateFederalPayroll } from "./payroll.ts";
@@ -44,7 +49,10 @@ const supportedIncomePrograms = new Set([
 ]);
 
 /** Calculate one candidate. Election minimization and preliminary state/local SALT estimation belong to P8b. */
-export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data, scenario, candidate }) =>
+export const calculateFederal = (
+  { filingUnit, workers, data, scenario, candidate }: Parameters<FederalCalculator>[0],
+  nontaxableBenefitBound?: NontaxableBenefitBound,
+): ReturnType<FederalCalculator> =>
   covered(() => {
     if (data.incomeTax.status !== "available") throw new CoverageError("incomeTax", data.incomeTax.reason);
     for (const rule of data.incomeTax.programs) {
@@ -125,7 +133,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     const care = form2441(filingUnit, workers, agi, taxBeforeCredits, data);
     const afterCare = taxBeforeCredits - (care?.dependentCareCredit ?? 0);
     // Schedule R takes the liability after care. Education, Form 8880 and Schedule 8812 follow.
-    const elderlyCredit = deduction.senior?.elderlyCredit(afterCare) ?? 0;
+    const elderlyCredit = deduction.senior?.elderlyCredit(afterCare, nontaxableBenefitBound) ?? 0;
     const educationCredit = Math.min(afterCare - elderlyCredit, filingUnit.nonrefundableEducationCredit ?? 0);
     const credits = federalCredits(
       filingUnit,
@@ -192,23 +200,29 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
   });
 
 /** Breaks the first-pass SALT dependency explicitly; sales/property SALT remain available to that election. */
-export const calculateFederalProvisional: FederalProvisionalCalculator = input => {
-  const result = calculateFederal({
-    ...input,
-    candidate: {
-      ...input.candidate,
-      estimatedStateLocalIncomeTaxPaid: {
-        status: "complete",
-        value: {
-          value: 0,
-          unit: "USD/year",
-          estimated: true,
-          method: "preliminary-liabilities-federal-subtraction-disabled",
-          evidence: [],
+export const calculateFederalProvisional = (
+  input: Parameters<FederalProvisionalCalculator>[0],
+  nontaxableBenefitBound?: NontaxableBenefitBound,
+): ReturnType<FederalProvisionalCalculator> => {
+  const result = calculateFederal(
+    {
+      ...input,
+      candidate: {
+        ...input.candidate,
+        estimatedStateLocalIncomeTaxPaid: {
+          status: "complete",
+          value: {
+            value: 0,
+            unit: "USD/year",
+            estimated: true,
+            method: "preliminary-liabilities-federal-subtraction-disabled",
+            evidence: [],
+          },
         },
       },
     },
-  });
+    nontaxableBenefitBound,
+  );
   return result.status === "complete"
     ? { status: "complete", value: { pass: "preliminary", linesBeforeIncomeTaxSalt: result.value } }
     : result;

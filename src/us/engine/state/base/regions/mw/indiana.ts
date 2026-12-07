@@ -12,7 +12,6 @@ import type {
 import type { Evidence } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
 import { amount, CoverageError, covered, group, number, type Program } from "../../../../federal/parameters.ts";
-import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalProduct, decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { trackEvidence } from "../../../credits/evidence.ts";
 import { claimedDependents, itemizationCredit } from "../../../credits/shared.ts";
@@ -70,9 +69,8 @@ function residentLines(
   data: JurisdictionData,
   rule: Program,
   agi: number,
-  federalAgi = agi,
 ) {
-  const exempt = exemptions(unit, rule, federalAgi);
+  const exempt = exemptions(unit, rule, agi);
   const standard = number(rule.params, "standard-deduction", "USD/year");
   const renter = tenure === "renter";
   const paid = Math.round(amount(renter ? inputs.annualQualifyingRent : inputs.annualOwnerTax, "housingPayment"));
@@ -105,19 +103,15 @@ function residentLines(
 export const indianaResident: StateBaseFormula = context => {
   const { input, program } = context;
   requireElection(input.elections.state, ["no-deduction"]);
-  const federalAgi = income(context).adjustedGrossIncome;
-  // IT-40 Schedule 2 line 5 deducts federally taxable Social Security and Tier 1 railroad benefits (IC 6-3-2-3.7).
-  const benefitSubtraction = Math.round(taxableBenefitTotal(input.filingUnit));
   const lines = residentLines(
     input.filingUnit,
     input.quantities.tenure,
     input.jurisdictionInputs,
     input.data,
     program,
-    federalAgi - benefitSubtraction,
-    federalAgi,
+    income(context).adjustedGrossIncome,
   );
-  const result = base(context, lines.standard, lines.exempt, decimalSum(lines.housing, benefitSubtraction));
+  const result = base(context, lines.standard, lines.exempt, lines.housing);
   if (input.jurisdictionInputs.inLakeResidentialCreditClaimed)
     result.returnLines = { ...result.returnLines, lakeResidentialCredit: lines.lakeCredit };
   return [result];
@@ -147,18 +141,13 @@ export function resolveIndianaCountyTax(
       throw new CoverageError("workers", "CT-40 requires household taxable wages");
     if (scenario.filingUnit.adults.some(a => a.annualQualifyingPension))
       throw new CoverageError("annualQualifyingPension", "Indiana pension adjustments require the pension type (#696)");
-    const wages = Math.round(totalIncomeWages(quantities.workers.value));
-    const federalAgi = Math.round(
-      decimalSum(totalIncomeWages(quantities.workers.value), taxableBenefitTotal(scenario.filingUnit)),
-    );
     const line7 = residentLines(
       scenario.filingUnit,
       quantities.tenure,
       trackEvidence(inputs, used),
       sources,
       countyRule,
-      wages,
-      federalAgi,
+      Math.round(totalIncomeWages(quantities.workers.value)),
     ).taxable;
     const rates = group(countyRule.params["county-rates"], "county-rates");
     const filed = (area: string) => Math.round(decimalProduct(line7, number(rates, area, "fraction")));

@@ -2,7 +2,6 @@ import { outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../contracts/stages.ts";
 import type { StateFilingStatus } from "../../../contracts/values.ts";
 import { program as federalProgram } from "../../federal/parameters.ts";
-import { taxableBenefitTotal } from "../../federal/seniors.ts";
 import { newYorkPropertyCredit } from "../credits/ny.ts";
 import { itemizationCredit } from "../credits/shared.ts";
 import {
@@ -41,10 +40,6 @@ function california({ input, program }: BaseRuleContext): readonly StateTaxBase[
     traditional401k: flag(p, "traditional401k-excluded"),
     roth401k: flag(p, "roth401k-excluded"),
   });
-  // Schedule CA (540) Part I, Section A, line 6b col. B subtracts federally taxable Social Security and Tier 1 railroad.
-  const benefitSubtraction = Math.round(taxableBenefitTotal(input.filingUnit));
-  income.subtractions += benefitSubtraction;
-  income.adjustedGrossIncome -= benefitSubtraction;
   const claim = input.filingUnit.dependentCare ?? input.filingUnit.paScheduleDC;
   const excluded = claim?.excludedDependentCareBenefits ?? 0;
   const careAddback = excluded ? excess(excluded, number(p, "dependent-care-exclusion-maximum", "USD/year")) : 0;
@@ -235,10 +230,6 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
     throw new CoverageError("filing", "Separate on one return requires the joint federal unit and Calculation J");
   }
   const income = conformWages(input, conforming);
-  // D-40 Schedule I, Calculation B subtracts federally taxable Social Security and Tier 1 railroad benefits.
-  const benefitSubtraction = Math.round(taxableBenefitTotal(input.filingUnit));
-  income.subtractions += benefitSubtraction;
-  income.adjustedGrossIncome -= benefitSubtraction;
   const federal = federalLines(input);
   // DC retains its basic deduction and conforms to the two separate federal senior lines.
   const { additionalStandardDeduction, enhancedSeniorDeduction } = federal.additionalLines;

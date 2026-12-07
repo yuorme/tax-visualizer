@@ -47,7 +47,6 @@ export const stateCreditCoverage = {
 const benefitsSensitiveCredits = new Set([
   "dc-schedule-h-v1",
   "dc-schedule-h-v2",
-  "ny-real-property-credit",
   "mi-home-heating-credit",
   "mi-homestead-circuit-breaker",
   "mn-renter-income-copay-schedule",
@@ -66,6 +65,9 @@ const benefitsSensitiveCredits = new Set([
   "nm-county-low-income-property-rebate",
   "nm-low-income-comprehensive-rebate",
   "nm-child-day-care-v1",
+  "ok-sales-tax-relief",
+  "ok-sales-tax-relief-511-eic",
+  "ok-sales-tax-relief-receipts",
   "wa-senior-property-exemption",
   "wy-property-tax-refund",
 ]);
@@ -86,7 +88,7 @@ function checkBenefitsSensitiveCredit(
     input.jurisdictionInputs.vtHomestead?.householdIncomeLineZ !== undefined
   )
     return;
-  const issue = program.program.startsWith("dc-schedule-h") ? "#702" : "#717";
+  const issue = program.program.startsWith("dc-schedule-h") ? "#702" : "#724";
   throw new CoverageError(
     program.id,
     `Social Security and railroad benefits affect this state credit's household income test (${issue})`,
@@ -272,7 +274,6 @@ export function createStateCreditCalculator(
         const claimant =
           component.scope === "state-unit" || input.base.adultIds.includes(input.filingUnit.adults[0].id);
         const result = claimant ? component.calculate(environment, trackedProgram) : { amount: 0 };
-        checkBenefitsSensitiveCredit(program, result.amount, input);
         const bill = result.deferredPropertyBill;
         const entitlement = bill
           ? bill.entitlement.status === "complete"
@@ -294,6 +295,7 @@ export function createStateCreditCalculator(
         const gap = result.unresolvedEntitlement;
         if (gap && (refundable || remaining > result.amount)) throw new CoverageError(gap.path, gap.reason);
         const amount = refundable ? result.amount : Math.min(result.amount, remaining);
+        checkBenefitsSensitiveCredit(program, amount, input);
         // Earlier offsets are evidence dependencies only when they reduce this award below its own cap.
         if (!refundable && amount < Math.min(gap ? Infinity : result.amount, Math.max(0, liability)))
           for (const prior of offsetEvidence) used.add(prior);
