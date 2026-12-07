@@ -5,7 +5,7 @@ import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
 import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
 import { calculateFederalPayroll } from "./payroll.ts";
-import { seniorProgram } from "./seniors.ts";
+import { legacySeniorProgram, seniorProgram, taxableSocialSecurityBenefits } from "./seniors.ts";
 import { earnedIncomeCredit, regularIncomeTax } from "./tables.ts";
 
 export { calculateFederalPayroll } from "./payroll.ts";
@@ -14,7 +14,7 @@ export { calculateWageBases } from "./wages.ts";
 /** Integration/UI coverage copy. None of these assumptions are represented as published tax parameters. */
 export const federalCoverage = {
   assumptions: [
-    "Senior wage returns cover wages and entered taxable qualified pensions, with no Social Security, nontaxable benefits or disability retirement income.",
+    "Senior returns cover wages, taxable qualified pensions, Social Security and equivalent tier 1 benefits. Omitted statements mean no benefits of that kind. Schedule R assumes no line 13b benefits or disability retirement income.",
     "Every household member has a timely TIN; eligibleSsn means an employment-valid SSN issued before the deadline, otherwise a timely ITIN.",
     "Adults are assumed independent unless claimability is established. Form 8880 assumes adults are nonstudents unless the household reports full-time enrollment. A contributor's deemed care month with no reason requires a student answer if it changes the credit (#696). Distributions are limited to entered qualifying pensions.",
     "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
@@ -29,6 +29,7 @@ export const federalCoverage = {
 } as const;
 
 const supportedIncomePrograms = new Set([
+  legacySeniorProgram,
   seniorProgram,
   "us-federal-ordinary-income-v1",
   "us-federal-eitc-v1",
@@ -63,7 +64,11 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       );
     const wages = totalIncomeWages(workers);
     const wagesAndPensions = decimalSum(wages, ...filingUnit.adults.map(a => a.annualQualifyingPension ?? 0));
-    const baseAgi = decimalSum(wagesAndPensions, candidate.taxablePropertyTaxRecovery ?? 0);
+    const baseAgi = decimalSum(
+      wagesAndPensions,
+      taxableSocialSecurityBenefits(filingUnit, data),
+      candidate.taxablePropertyTaxRecovery ?? 0,
+    );
     const returnScenario = { ...scenario, filingUnit };
     const proxy = deductions(returnScenario, candidate, baseAgi, data, filingUnit.filingStatus, workers);
     const agi = proxy.propertyTaxRecovery ? decimalSum(baseAgi, proxy.propertyTaxRecovery) : baseAgi;
@@ -120,7 +125,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     const care = form2441(filingUnit, workers, agi, taxBeforeCredits, data);
     const afterCare = taxBeforeCredits - (care?.dependentCareCredit ?? 0);
     // Schedule R takes the liability after care. Education, Form 8880 and Schedule 8812 follow.
-    const elderlyCredit = Math.min(afterCare, deduction.senior?.elderlyCredit ?? 0);
+    const elderlyCredit = deduction.senior?.elderlyCredit(afterCare) ?? 0;
     const educationCredit = Math.min(afterCare - elderlyCredit, filingUnit.nonrefundableEducationCredit ?? 0);
     const credits = federalCredits(
       filingUnit,

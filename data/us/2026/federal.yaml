@@ -126,7 +126,7 @@ incomeTax:
         bracket-boundary-convention: Each income-from is a marginal lower bound; the final row is unbounded.
           Tax-at-lower-bound is the published cumulative tax, not an additional levy.
     - id: federal-senior-return
-      program: us-federal-senior-return-v1
+      program: us-federal-senior-return-v2
       stage: federal-income
       effective: {from: 2026-01-01, through: 2026-12-31}
       filingStatuses: *a2
