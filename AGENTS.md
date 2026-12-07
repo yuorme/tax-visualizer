@@ -92,8 +92,9 @@ compared numerically (6.10 > 6.9). Record the exact ID used.
 | Complex | complicated UI changes | Codex Astra `xhigh` |
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
-reviews. Sol and Astra are distinct models. Consider Opus `high` only below both Claude usage cutoffs (95% five-hour,
-90% seven-day). Choose Opus `high`, then Sol, then Astra `high`. Wait if none qualifies. Sol uses `high` for round-2
+reviews. Sol and Astra are distinct models. Choose Sol, then Opus `high` (only below both Claude usage cutoffs: 95%
+five-hour, 90% seven-day), then Astra `high` ([M11 part 2](docs/retros/milestone-11-part-2.md)). Wait if none
+qualifies. Sol uses `high` for round-2
 deltas and Data, scripts and docs PRs, `max` for Complex round 1, and `xhigh` for Normal engine-rule round 1.
 
 Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent
@@ -109,19 +110,20 @@ higher class if unsure. Retros report class, model and effort per issue.
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
 needed. If a limit resets within a few hours and nothing is waiting on the work, wait instead. Apply outage rules
-after selecting an eligible model by class or usage. Stay on the same agent where possible and record the fallback:
-- Standard work, including Standard reviews, moves up to Strong;
-- coding may step down from Strong to Standard;
-- if the selected Strong reviewer is out, use another eligible Strong reviewer or wait (Sol at the Claude cutoff is
-  the normal assignment).
+after selecting an eligible model by class or usage. Record any fallback; for coding, stay on the same agent where
+possible:
+- Standard coding moves up to Strong, and Strong coding may step down to Standard;
+- if the selected reviewer is out, reselect from the top of the reviewer order above among available eligible models
+  (subject to paired-slot rules), or wait.
 
 ## Running agents
 The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents
 on the same file at once, counting every session's open pull requests (`gh pr list`). `tests/golden/*.json` count as one
 file across provinces, so only one open pull request changes existing goldens. Exception: new fields or program entries
 in `src/data/schema.ts` need no exclusive ownership (editing existing ones does). Each agent, whatever the tool, works
-in its own git worktree under `.claude/worktrees/`, branched from `origin/main`, never in the main checkout another
-session may be using. Every branch gets a reviewer pass before it merges; give it the PR number from the coder's report.
+in its own git worktree under `.claude/worktrees/`, branched from `origin/main` (or the stack parent), never in the main
+checkout another session may be using. Every branch gets a reviewer pass before it merges; give it the PR number from
+the coder's report.
 
 See [Running agents](docs/agents/orchestrator.md#running-agents) for worktrees, stacked branches, and data splits.
 

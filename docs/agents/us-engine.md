@@ -8,7 +8,9 @@ For each changed credit, check the published form and instructions for:
 - Whether the limit uses the spouses' combined liability.
 - Whether the evidence establishes a zero. Record an unmodelled or unverified case as a coverage gap.
 - Whether every possible value of the missing fact gives the same applied amount; if so, compute it instead of
-  gapping. A linked gap whose missing fact can change the applied amount remains acceptable.
+  gapping. When a missing fact X can change the applied amount and the UI cannot collect X, a linked coverage gap is
+  still required. Prefer the simplest rule that is never wrong over inference, and apply a "confirm X" gate only to
+  facts the UI can collect; otherwise it suppresses every household that needs X.
 - Where the form rounds. Test an exact half reachable with whole-dollar inputs, including floating-point intermediates.
 
 Before opening the PR, hand-compute golden expectations from the forms. Put one worked calculation per affected

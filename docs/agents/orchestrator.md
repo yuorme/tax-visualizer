@@ -21,9 +21,14 @@ Dispatching:
 - Scope jurisdiction-specific engine rules to 1–3 jurisdictions per issue; a hard state gets its own, and a stuck
   state is split out so the reviewed remainder merges. Keep shared calculations together. Before dispatching split
   integration work, name each child's files in the parent issue. Stack UI issues one new interaction pattern per
-  issue. Only one open pull request may change existing goldens at a time.
-- Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm its blockers have merged or
-  closed. Run `npm run limits` to print the newest Sol and Astra slugs and select the model under AGENTS.md.
+  issue. Give each review follow-up issue (outside a sweep) one jurisdiction. Only one open pull request may change
+  existing goldens. When reviews find the same defect class in two distinct jurisdictions (replacement pull requests for
+  the same jurisdiction don't count), file a sweep tracking issue whose children follow the 1–3-jurisdiction cap (or one
+  shared-code issue), and later batch briefs probe for it. Merge cross-cutting federal changes before dispatching state
+  work that tests the same households, or stack on that pull request.
+- Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm every blocker other than a named
+  stack parent has merged or closed. Run `npm run limits` to print the newest Sol and Astra slugs and select the model
+  under AGENTS.md. Before each review, confirm the reviewer's model authored no part of the branch.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
@@ -46,15 +51,18 @@ Dispatching:
 Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
   open a file only when the report has a gap or contradicts itself.
-- Send review findings back to the author's session where the tool allows, until its running total passes 400k
+- Send review findings back to the author's session where the tool allows, until its running total passes 300k
   tokens; then use a fresh session of the same agent and model, which reads the verdict and the branch. Mechanical
   fixes (wrapping, citations, wording, index rows) always go to a fresh session at `medium` (Milestone 10 retro).
 - Scope re-reviews to the fix delta and what it touches. File new test gaps elsewhere as follow-ups unless they
   hide a wrong value. Keep fix rounds on the PR's validation path. Defer or drop unrelated nits on Markdown PRs.
+  The round-1 fix brief has the author merge `origin/<base>` (if behind) as its own commit first, so round 2 first
+  checks base changes since the last reviewed head touching relied-on files, inputs or outputs (plus conflict
+  resolutions), then diffs from that merge commit when present (else the last reviewed head).
 - **Pre-launch US (until #640).** For [US pull requests](reviewer.md#pre-launch-us-until-640), merge once no
-  blocking finding remains. File should-fix and minor findings in one follow-up issue per pull request and assign
-  it to a milestone. Limit each pull request to two review rounds. If a wrong value remains after round two,
-  have it fixed and check the delta yourself.
+  blocking finding remains. File should-fix and minor findings in one follow-up issue per pull request and
+  jurisdiction, and assign it to a milestone. Limit each pull request to two review rounds. If a wrong value
+  remains after round two, have it fixed and check the delta yourself.
 - Watch fix-round CI in the background with `gh run watch <id> --exit-status` under `timeout`.
   Send failures back to the coder.
 - Log each dispatch's agent, model, effort, tokens and round. Auto-compaction comes without warning. After each
@@ -66,7 +74,9 @@ Reading results:
 Worktrees: lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
 and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
 checkouts (except `rev-codex`) and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for
-follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`).
+follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`),
+and check `gh pr list --json number,isDraft,headRefOid,updatedAt,comments` for pull requests missing any required
+current-head verdict comment (both in a pair) and drafts untouched for a day; act on or report each.
 See README.md's Worktree lifecycle for safeguards, paused work and preview cleanup. Merging follows AGENTS.md.
 
 Report to the user per issue: outcome, pull request, open blockers, anything waiting on them; keep it short.
@@ -75,7 +85,9 @@ Report to the user per issue: outcome, pull request, open blockers, anything wai
 
 The orchestrator locks and cleans up worktrees (`docs/agents/orchestrator.md`).
 When one issue needs another's unmerged work, branch from that branch (stacked), open the pull request against it
-(GitHub retargets it to `main` when the parent merges), and say so in "Blocked by".
+(GitHub retargets it to `main` when the parent merges), and name the stack parent in "Blocked by". Dispatch and review
+may run early, but hold a stacked child out of the merge queue (no `gh pr merge`, `--auto` or update-branch) until its
+parent has merged and the child targets `main`.
 
 Split data collection one collector per jurisdiction (each province, territory, state or DC, plus one federal
 collector), each owning its own files, branch and draft pull request, reviewed on its own; group a large set's
@@ -112,7 +124,8 @@ After queueing, push nothing except `gh pr update-branch N`: extra commits would
 to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
 stays (the user prefers testing every combination; a merge queue would need a GitHub organization), so a queued pull
 request stalls when another merges first; `gh pr update-branch N` brings it current and it merges after CI. A failed
-check leaves it open. Dependabot opens monthly update pull requests; each gets a reviewer pass and is then queued
+check leaves it open; stop updating that pull request until fixed and send it to the author (other PRs keep moving).
+Dependabot opens monthly update pull requests; each gets a reviewer pass and is then queued
 the same way, treated like an upgrade branch (see Toolchain).
 
 See [Toolchain](../toolchain.md) for upgrade branches.
