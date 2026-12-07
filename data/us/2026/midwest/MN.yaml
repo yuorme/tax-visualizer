@@ -743,6 +743,32 @@ incomeTax:
           basis: published
           estimated: false
         params:
+          qualifying-child-age-exclusive:
+            status: available
+            value: 13
+            unit: years
+            evidence: *a7
+          ordinary-half-year-months:
+            status: available
+            value: 6
+            unit: months
+            evidence: *a7
+          operator-age-exclusive:
+            status: available
+            value: 6
+            unit: years
+            evidence: *a7
+          birth-year-age:
+            status: available
+            value: 0
+            unit: years
+            evidence:
+              sources: [p669-mn-care-law, p4-mw-r1-mn-care2026]
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Section 290.067 subd. 2c sets the birth-year rule. The earned-income worksheet follows
+                the October final draft pending final M1CD verification (https://github.com/yuorme/tax-visualizer/issues/692).
           expense-cap-one:
             status: available
             value: 3000

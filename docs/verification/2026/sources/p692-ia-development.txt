@@ -1,0 +1,119 @@
+Title: Iowa Administrative Code 701—304.31, Early Childhood Development Tax Credit
+URL: https://www.legis.iowa.gov/docs/iac/chapter/04-15-2026.701.304.pdf
+Fetched: 2026-12-06
+SHA-256 of the original: af38a61b0581f591eb611b90e4f362c289bb3801be510dc4d9917a8a809f5d72
+Publication date modified: 2026-01-20
+PDF pages: 52-53 of 104
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 52 of 104 ---
+
+If a taxpayer is a partnership, limited liability company, S corporation, or an estate or trust electing to
+have the income taxed directly to the individual, an individual may claim the credit. The amount claimed
+by an individual must be based on the individual’s pro rata share of the individual’s earnings of the
+partnership, limited liability company, S corporation, or estate or trust.
+This rule is intended to implement Iowa Code sections 15E.232 and 422.11K as amended by 2010 Iowa
+Acts, Senate File 2380.
+[ARC 8702B, IAB 4/21/10, effective 5/26/10; ARC 9104B, IAB 9/22/10, effective 10/27/10; Editorial change: IAC Supplement
+11/2/22]
+701—304.31(422) Early childhood development tax credit. Taxpayers may claim a tax credit equal to 25
+percent of the first $1,000 of expenses paid to others for early childhood development for each dependent
+three to five years of age. The credit is available only to taxpayers whose net income is less than $90,000.
+If a taxpayer claims the early childhood development tax credit, the taxpayer cannot claim the child and
+dependent care credit described in rule 701—304.15(422). The early childhood development tax credit is
+refundable to the extent that the credit exceeds the taxpayer’s income tax liability.
+For married taxpayers who elect to file separately on a combined form or elect to file separate returns
+for Iowa tax purposes, the combined net income of the taxpayers must be less than $90,000 to be eligible
+for the credit. If the combined net income is less than $90,000, the early childhood development tax credit
+shall be prorated to each spouse in the proportion that each spouse’s respective net income bears to the total
+combined net income.
+Nonresidents and part-year residents who have income from Iowa sources in the tax year may claim
+the early childhood development tax credit on their Iowa returns. If the taxpayer’s all-source net income is
+$90,000 or higher, the taxpayer will not qualify for the credit. Nonresidents or part-year residents of Iowa
+must determine the early childhood development tax credit in the ratio of their Iowa-source net income to
+their all-source net income. In addition, if nonresidents or part-year residents of Iowa are married and elect
+to file separate returns or to file separately on a combined Iowa return, the early childhood development tax
+credit must be allocated between the spouses in the ratio of each spouse’s Iowa-source net income to their
+combined Iowa-source net income.
+304.31(1) Expenses eligible for the credit. The following expenses qualify for the early childhood
+development tax credit, to the extent they are paid during the time period that a dependent is either three,
+four, or five years of age:
+a. Expenses for services provided by a preschool, as defined in Iowa Code section 237A.1. The
+preschool may only provide services for periods of time not exceeding three hours per day.
+b. Books that improve child development, including textbooks, music books, art books, teacher
+editions, and reading books.
+c. Expenses paid for instructional materials required to be used in a child development or educational
+lesson activity. These materials include, but are not limited to, paper, notebooks, pencils, and art supplies.
+In addition, software and toys which are directly and primarily used for educational or learning purposes
+are considered instructional materials.
+d. Expenses paid for lesson plans and curricula.
+e. Expenses paid for child development and educational activities outside the home. These activities
+include, but are not limited to, drama, art, music, and museum activities, including the entrance fees for
+such activities.
+304.31(2) Expenses not eligible for the credit. The following expenses do not qualify for the early
+childhood development tax credit:
+a. Any expenses, including expenses paid to a preschool, once a dependent reaches the age of six.
+b. Expenses relating to food, lodging, membership fees, or other nonacademic expenses relating to
+child development and educational activities outside the home.
+c. Expenses related to services, materials, or activities for the teaching of religious tenets, doctrines,
+or worship, in cases where the purpose of the teaching is to inculcate the religious tenets, doctrines, or
+worship.
+This rule is intended to implement Iowa Code section 422.12C.
+Revenue[701]Ch 304, p.52 IAC 1/21/26
+
+--- PDF page 53 of 104 ---
+
+[ARC 8702B, IAB 4/21/10, effective 5/26/10; ARC 6149C, IAB 1/12/22, effective 2/16/22; Editorial change: IAC Supplement
+11/2/22; Editorial change: IAC Supplement 10/18/23]
+701—304.32(422) School tuition organization tax credit. For tax years beginning prior to January 1,
+2021, a school tuition organization tax credit is available which is equal to 65 percent of the amount of
+voluntary cash or noncash contributions made by a taxpayer to a school tuition organization. For tax years
+beginning on or after January 1, 2021, the tax credit is equal to 75 percent of the amount of voluntary cash
+or noncash contributions made by a taxpayer to a school tuition organization. There are numerous federal
+revenue regulations, rulings, court cases and other provisions relating to the determination of the value of
+a noncash contribution, and these are equally applicable to the determination of the amount of a school
+tuition organization tax credit.
+304.32(1) Definitions. The following definitions are applicable to this rule:
+“Certified enrollment” means the enrollment at schools served by school tuition organizations as of
+October 1, or the first Monday in October if October 1 falls on a Saturday or Sunday, of the appropriate
+year.
+“Contribution” means a voluntary cash or noncash contribution to a school tuition organization that
+is not used for the direct benefit of any dependent of the taxpayer or any other student designated by the
+taxpayer.
+“Eligible student” means a student residing in Iowa who is a member of a household whose total
+annual income during the calendar year prior to the school year in which the student receives a tuition
+grant from a school tuition organization does not exceed an amount equal to four times the most recently
+published federal poverty guidelines in the Federal Register by the United States Department of Health and
+Human Services.
+“Qualified school” means a nonpublic elementary or secondary school in Iowa which is accredited
+under Iowa Code section 256.11, including a prekindergarten program for students who are five years of
+age by September 15 of the appropriate year, and adheres to the provisions of the federal Civil Rights Act
+of 1964 and Iowa Code chapter 216, and which is represented by only one school tuition organization.
+“School tuition organization” means a charitable organization in Iowa that is exempt from federal
+taxation under Section 501(c)(3) of the Internal Revenue Code and that does all of the following:
+1. Allocates at least 90 percent of its annual revenue in tuition grants for children to allow them to
+attend a qualified school of their parents’ choice.
+2. Awards tuition grants only to children who reside in Iowa.
+3. Provides tuition grants to students without limiting availability to students of only one school.
+4. Provides tuition grants only to eligible students.
+5. Prepares an annual financial statement certified by a public accounting firm.
+“Tuition grant” means a grant to a student to cover all or part of the student’s tuition at a qualified
+school.
+304.32(2) Initial registration. In order for contributions to a school tuition organization to qualify
+for the credit, the school tuition organization must initially register with the department. The following
+information must be provided with this initial registration:
+a. Verification from the Internal Revenue Service that Section 501(c)(3) status was granted and that
+the school tuition organization is exempt from federal income tax.
+b. A list of all qualified schools that the school tuition organization serves.
+c. The names and addresses of all the members of the board of directors of the school tuition
+organization.
+Once the school tuition organization is registered with the department, it is not required to subsequently
+register unless there is a change in the qualified schools that the organization serves. The school tuition
+organization must notify the department in writing of any changes in the qualified schools it serves.
+304.32(3) Participation forms. Each qualified school that is served by a school tuition organization
+must annually submit a participation form to the department by November 1. The following information
+must be provided with this participation form:
+a. The certified enrollment of the qualified school as of October 1, or the first Monday in October if
+October 1 falls on a Saturday or Sunday.
+Revenue[701]IAC 1/21/26 Ch 304, p.53
