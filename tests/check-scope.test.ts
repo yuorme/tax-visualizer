@@ -6,7 +6,7 @@ import path from "node:path";
 import { type TestContext, test } from "node:test";
 import vm from "node:vm";
 import { parse } from "yaml";
-import { discoverTests, planShards } from "../scripts/test-shards.ts";
+import { discoverTests, planShards, shardNames } from "../scripts/test-shards.ts";
 import "./us-source-capture-guard.ts";
 
 const script = path.resolve(import.meta.dirname, "../scripts/check-scope.mjs");
@@ -539,7 +539,7 @@ const ci = parse(fs.readFileSync(new URL("../.github/workflows/ci.yml", import.m
   jobs: Record<string, Job>;
 };
 const shards = ["features", "desktop", "responsive"];
-const nodeShardJobs = ["node-tests-1", "node-tests-2", "node-tests-3"];
+const nodeShardJobs = shardNames;
 const appJobs = ["node-static", ...nodeShardJobs, ...shards.map(shard => `e2e-${shard}`)];
 const dependencies = ["scope", "docs", ...appJobs];
 const mainRef = "refs/heads/main";
