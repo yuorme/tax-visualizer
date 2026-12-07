@@ -122,23 +122,33 @@ test("MA care during the year and permanent disability do not decide a supplied 
   }
 });
 
-test("MA distinguishes a student's unspecified deemed month from possible year-end incapacity", () => {
+test("MA keeps the spouse gap for an unlabelled deemed month even when the spouse is a full-time student", () => {
   const s = scenario(g.spouses.wages);
   const adult = s.filingUnit.adults[1];
-  s.filingUnit.dependentCare = { persons: [], deemedEarningsMonths: [{ workerId: adult.id, month: 2 }] };
+  const month: { workerId: string; month: number; reason?: "student" | "incapable" } = {
+    workerId: adult.id,
+    month: 2,
+  };
+  s.filingUnit.dependentCare = { persons: [], deemedEarningsMonths: [month] };
   adult.careFullTimeStudent = true;
-  assert.equal(award(s), 0);
-  adult.careFullTimeStudent = false;
   gap(s, /spouse/);
-  for (const resident of switches)
-    for (const incapable of switches) {
-      s.filingUnit.maForm1 = {
-        people: { [adult.id]: { principalHomeOverHalfYear: resident, incapableAtYearEnd: incapable } },
-      };
-      if (incapable === false || resident === false) assert.equal(award(s), 0);
-      else if (incapable && resident) assert.equal(award(s), g.spouses.oneAllowed);
-      else gap(s, /spouse/);
-    }
+  month.reason = "student";
+  assert.equal(award(s), 0);
+  delete month.reason;
+  for (const student of [true, false]) {
+    adult.careFullTimeStudent = student;
+    delete s.filingUnit.maForm1;
+    gap(s, /spouse/);
+    for (const resident of switches)
+      for (const incapable of switches) {
+        s.filingUnit.maForm1 = {
+          people: { [adult.id]: { principalHomeOverHalfYear: resident, incapableAtYearEnd: incapable } },
+        };
+        if (incapable === false || resident === false) assert.equal(award(s), 0);
+        else if (incapable && resident) assert.equal(award(s), g.spouses.oneAllowed);
+        else gap(s, /spouse/);
+      }
+  }
   delete s.filingUnit.dependentCare;
   assert.equal(award(s), g.spouses.oneAllowed);
 });
@@ -401,7 +411,7 @@ test("MA applies the selected state filing status and upkeep before the assessed
   }
 });
 
-test("MA a dependent who moved out before year end fails the incapacity route after seven months at home", () => {
+test("MA a dependent after seven months at home needs December membership for the incapacity route", () => {
   const s = scenario([50000], 30);
   const d = s.filingUnit.dependents[0];
   d.monthsInHome = 7;
@@ -409,7 +419,8 @@ test("MA a dependent who moved out before year end fails the incapacity route af
     s.filingUnit.maForm1 = {
       people: { [d.id]: { dependency: "dependent", incapableAtYearEnd: true, memberAtYearEnd: member } },
     };
-    assert.equal(award(s), member === false ? 0 : g.rate);
+    if (member === undefined) gap(s, /year-end household/);
+    else assert.equal(award(s), member ? g.rate : 0);
   }
 });
 
@@ -462,4 +473,211 @@ test("MA preserves the complete state count across anonymous federal claims, inc
   gap(s, /saved Form 2441/);
   s.filingUnit.maForm1.allQualifyingPeopleIdentified = true;
   assert.equal(award(s), 0);
+});
+
+test("MA requires year-end incapacity confirmation when a dependent or spouse had care-time incapacity", () => {
+  const f = g.recovery;
+  const s = scenario([f.wages], f.dependentAge);
+  const d = s.filingUnit.dependents[0];
+  s.filingUnit.dependentCare = {
+    persons: [{ personId: d.id, ageAtCare: f.dependentAge, netExpenses: f.carePaid, incapableOfSelfCare: true }],
+  };
+  gap(s, /self-care/);
+  s.filingUnit.maForm1 = { people: { [d.id]: { incapableAtYearEnd: false } } };
+  const recovered = complete(parseScenario(s), data);
+  assert.equal(recovered.line(line), f.recoveredAward);
+  assert.equal(recovered.income.federal.additionalLines.dependentCareCredit, f.federalCredit);
+  assert.equal(recovered.bar.tax.netYearlyTax, f.recoveredTax);
+  s.filingUnit.maForm1 = { people: { [d.id]: { incapableAtYearEnd: true } } };
+  const incapable = complete(parseScenario(s), data);
+  assert.equal(incapable.line(line), f.incapableAward);
+  assert.equal(incapable.income.federal.additionalLines.dependentCareCredit, f.federalCredit);
+  assert.equal(incapable.bar.tax.netYearlyTax, f.incapableTax);
+
+  const joint = scenario(g.spouses.wages);
+  const spouse = joint.filingUnit.adults[1];
+  joint.filingUnit.dependentCare = {
+    persons: [
+      {
+        personId: spouse.id,
+        ageAtCare: spouse.age,
+        netExpenses: f.carePaid,
+        incapableOfSelfCare: true,
+        residenceTestMet: true,
+      },
+    ],
+  };
+  gap(joint, /spouse/);
+  joint.filingUnit.maForm1 = { people: { [spouse.id]: { incapableAtYearEnd: false } } };
+  assert.equal(award(joint), g.spouses.noClaim);
+  joint.filingUnit.maForm1 = { people: { [spouse.id]: { incapableAtYearEnd: true } } };
+  assert.equal(award(joint), g.spouses.oneAllowed);
+});
+
+test("MA treats mismatched filed Form 2441 totals and standalone Part III exclusions as unnamed recipients", () => {
+  const f = g.filedTotals;
+  const i = stage();
+  assert.equal(i.federal.pass, "final");
+  i.filingUnit.dependentCare = {
+    persons: [{ personId: "child-0", ageAtCare: f.childAge, netExpenses: f.householdExpenses }],
+  };
+  i.federal.lines.additionalLines = { careQualifyingPersons: 1, careNetExpenses: f.filedExpenses };
+  const mismatch = calculate(i);
+  assert.equal(mismatch.status, "incomplete");
+  assert.match(mismatch.gaps[0].reason, /saved Form 2441.*issues\/707/);
+  i.filingUnit.maForm1 = { filedCarePersonIds: ["child-0"] };
+  assert.equal(stageAward(i), f.samePerson);
+  i.filingUnit.maForm1 = { allQualifyingPeopleIdentified: true };
+  assert.equal(stageAward(i), f.samePerson);
+  i.filingUnit.maForm1 = {
+    filedCarePersonIds: ["parent-65"],
+    people: {
+      "parent-65": {
+        dependency: "dependent",
+        ageAtYearEnd: 65,
+        incapableAtYearEnd: true,
+        principalHomeOverHalfYear: true,
+        memberAtYearEnd: true,
+      },
+    },
+  };
+  assert.equal(stageAward(i), f.withParent);
+
+  const part3 = stage();
+  part3.filingUnit.dependents = [];
+  assert.equal(part3.federal.pass, "final");
+  part3.federal.lines.additionalLines = { careExcludedBenefits: f.part3Exclusion };
+  const missingPart3 = calculate(part3);
+  assert.equal(missingPart3.status, "incomplete");
+  assert.match(missingPart3.gaps[0].reason, /saved Form 2441.*issues\/707/);
+  part3.filingUnit.maForm1 = { allQualifyingPeopleIdentified: true };
+  assert.equal(stageAward(part3), f.noPeople);
+  part3.filingUnit.maForm1 = {
+    filedCarePersonIds: ["child-5"],
+    people: {
+      "child-5": {
+        dependency: "dependent",
+        ageAtYearEnd: f.childAge,
+        principalHomeOverHalfYear: true,
+        memberAtYearEnd: true,
+      },
+    },
+  };
+  assert.equal(stageAward(part3), f.unnamedChild);
+});
+
+test("MA preserves an attested complete state roster when a federal-only ID is added", () => {
+  const f = g.completeRosterWithFiledId;
+  const s = scenario([f.wages], f.childAge);
+  s.filingUnit.paScheduleDC = { qualifyingExpenses: [f.savedExpenses], receivedFederalCredit: false };
+  s.filingUnit.maForm1 = { allQualifyingPeopleIdentified: true };
+  assert.equal(award(s), f.award);
+  s.filingUnit.maForm1.filedCarePersonIds = ["released-child"];
+  assert.equal(award(s), f.award);
+  delete s.filingUnit.maForm1.allQualifyingPeopleIdentified;
+  gap(s, /unlisted/);
+  s.filingUnit.maForm1 = {
+    allQualifyingPeopleIdentified: true,
+    filedCarePersonIds: ["released-child"],
+    people: { "released-child": { dependency: "signed-release", ageAtYearEnd: f.childAge } },
+  };
+  assert.equal(award(s), f.addedAward);
+});
+
+test("MA requires December membership confirmation for a seven-month senior stay", () => {
+  const f = g.partialYearSenior;
+  const s = scenario([f.wages], f.age);
+  const d = s.filingUnit.dependents[0];
+  d.relationship = "other";
+  d.monthsInHome = f.months;
+  gap(s, /year-end household/);
+  s.filingUnit.maForm1 = { people: { [d.id]: { memberAtYearEnd: false } } };
+  assert.equal(award(s), f.left);
+  s.filingUnit.maForm1 = { people: { [d.id]: { memberAtYearEnd: true } } };
+  assert.equal(award(s), f.stayed);
+  d.monthsInHome = 12;
+  delete s.filingUnit.maForm1;
+  assert.equal(award(s), f.stayed);
+  s.filingUnit.maForm1 = { people: { [d.id]: { memberAtYearEnd: false } } };
+  assert.equal(award(s), f.left);
+});
+
+test("MA honors memberAtYearEnd false for an ordinary child under 13 and an incapable spouse", () => {
+  for (const months of [7, 8]) {
+    const s = scenario([50000], 5);
+    const d = s.filingUnit.dependents[0];
+    d.monthsInHome = months;
+    assert.equal(award(s), g.rate);
+    s.filingUnit.maForm1 = { people: { [d.id]: { memberAtYearEnd: false } } };
+    assert.equal(award(s), 0);
+  }
+  const joint = scenario(g.spouses.wages);
+  const spouse = joint.filingUnit.adults[1];
+  joint.filingUnit.maForm1 = {
+    people: { [spouse.id]: { incapableAtYearEnd: true, principalHomeOverHalfYear: true, memberAtYearEnd: false } },
+  };
+  assert.equal(award(joint), g.spouses.noClaim);
+  assert.ok(joint.filingUnit.maForm1.people);
+  joint.filingUnit.maForm1.people[spouse.id].memberAtYearEnd = true;
+  assert.equal(award(joint), g.spouses.oneAllowed);
+});
+
+test("MA requires year-end incapacity for a listed adult dependent named only in filed care IDs", () => {
+  const i = creditInput({
+    id: credit,
+    jurisdiction: "US-MA",
+    income: 50000,
+    tax: 0,
+    expected: {},
+    net: 0,
+    childAges: [30],
+    childrenQualify: false,
+    otherDependents: [true],
+  });
+  i.data = data.jurisdictions[0];
+  assert.equal(i.federal.pass, "final");
+  i.federal.lines.additionalLines = { careQualifyingPersons: 1 };
+  i.filingUnit.maForm1 = { filedCarePersonIds: ["child-0"] };
+  const missingIncapacity = calculate(i);
+  assert.equal(missingIncapacity.status, "incomplete");
+  assert.match(missingIncapacity.gaps[0].reason, /self-care.*issues\/707/);
+  i.filingUnit.maForm1.people = { "child-0": { incapableAtYearEnd: false } };
+  assert.equal(stageAward(i), 0);
+  i.filingUnit.maForm1.people = { "child-0": { incapableAtYearEnd: true } };
+  assert.equal(stageAward(i), g.rate);
+
+  const teen = creditInput({
+    id: credit,
+    jurisdiction: "US-MA",
+    income: 50000,
+    tax: 0,
+    expected: {},
+    net: 0,
+    childAges: [15],
+  });
+  teen.data = data.jurisdictions[0];
+  assert.equal(teen.federal.pass, "final");
+  teen.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 15, netExpenses: 0 }] };
+  teen.federal.lines.additionalLines = { careQualifyingPersons: 1, careNetExpenses: 1000 };
+  teen.filingUnit.maForm1 = { filedCarePersonIds: ["child-0"] };
+  const missingTeen = calculate(teen);
+  assert.equal(missingTeen.status, "incomplete");
+  assert.match(missingTeen.gaps[0].reason, /self-care.*issues\/707/);
+});
+
+test("MA rejects an explicit empty filedCarePersonIds contradicting a federal qualifying-person count", () => {
+  const i = stage();
+  assert.equal(i.federal.pass, "final");
+  i.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 5, netExpenses: 100 }] };
+  i.federal.lines.additionalLines = { careQualifyingPersons: 1 };
+  i.filingUnit.maForm1 = { filedCarePersonIds: [] };
+  const r = calculate(i);
+  assert.equal(r.status, "incomplete");
+  assert.match(r.gaps[0].reason, /saved Form 2441.*issues\/707/);
+
+  const s = scenario([50000], 5);
+  s.filingUnit.dependentCare = { persons: [{ personId: "child-5", ageAtCare: 5, netExpenses: 100 }] };
+  assert.equal(award(s), g.rate);
+  s.filingUnit.maForm1 = { filedCarePersonIds: [] };
+  gap(s, /saved Form 2441/);
 });

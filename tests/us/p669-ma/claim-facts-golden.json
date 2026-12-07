@@ -12,5 +12,28 @@
   "exclusions": [
     { "entered": 4999, "filed": 5000, "householdAddition": 0, "filedAddition": 0 },
     { "entered": 5001, "filed": 7500, "householdAddition": 1, "filedAddition": 2500 }
-  ]
+  ],
+  "recovery": {
+    "wages": 50000,
+    "dependentAge": 30,
+    "carePaid": 100,
+    "federalCredit": 35,
+    "recoveredAward": 0,
+    "incapableAward": 440,
+    "recoveredTax": 9473,
+    "incapableTax": 9033
+  },
+  "partialYearSenior": { "wages": 50000, "age": 65, "months": 7, "left": 0, "stayed": 440 },
+  "filedTotals": {
+    "wages": 50000,
+    "childAge": 5,
+    "householdExpenses": 100,
+    "filedExpenses": 200,
+    "samePerson": 440,
+    "withParent": 880,
+    "part3Exclusion": 5000,
+    "noPeople": 0,
+    "unnamedChild": 440
+  },
+  "completeRosterWithFiledId": { "wages": 50000, "childAge": 5, "savedExpenses": 100, "award": 440, "addedAward": 880 }
 }

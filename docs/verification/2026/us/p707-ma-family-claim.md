@@ -56,13 +56,43 @@ source gives exactly $50,000 in MA wages. The state ceiling is per return. The s
 in the data. The supported MA household base uses single, head or joint status. [DOR fringe guide][fringe] ·
 [2026 federal conformity][conformity] · [Final 2026 form verification][669]
 
-## Mutation checks
+## Round-one review fixes
 
-The first scratch sweep caught 30 of 31 changes. Dropping an ID that appeared only on the filed worksheet
-survived. A filed-only recipient outside both rosters now requires state facts and reproduces that failure.
-The final sweep tests the six paths from the earlier review, the selected state filing status, year-end residence,
-zero-dollar federal entries, the complete MA roster and W-2 reconciliation.
-[MA regressions][tests] · [Earlier MA review][review]
+Round-one review findings tightened five claim-fact boundaries without changing any existing golden fixture:
+
+- **Care-time versus December 31 incapacity.** Form 2441 tests inability to self-care during the care period, whereas
+  Form 1 line 46 tests household eligibility at year end. A single $50,000 filer paying $100 for February care of a
+  co-resident 30-year-old dependent keeps the $35 federal care credit (`35% × $100`) and $500 other-dependent credit
+  (net federal tax $3,288, FICA $3,825, MA PFML $230). At $42,600 MA taxable income (`$50,000 − $2,000 − $5,400`),
+  5% tax is $2,130. Without a year-end answer, line 46 stays incomplete. Confirming recovery gives $0 on line 46 and
+  $9,473 yearly tax; confirming year-end incapacity gives $440 and $9,033. The same rule applies to an incapable spouse
+  entered on the federal care roster. [DOR eligibility][dor] · [Form 2441 instructions][i2441]
+- **Unlabelled deemed months for a student spouse.** On a $50,000/$0 joint return with a full-time student spouse and
+  an unlabelled February deemed month, line 46 stays incomplete because the month can involve both student status and
+  incapacity. Labelling the month as a student month or confirming capability at year end gives $0; confirming
+  year-end incapacity and shared residence gives $440.
+- **Filed Form 2441 totals and Part III exclusions.** Standalone filed totals that do not reproduce the household care
+  claim (such as a $200 filed expense total alongside one five-year-old with $100 entered) or a positive Part III
+  exclusion with no named care recipients ($5,000 exclusion alone, or an empty care roster with a positive exclusion)
+  require `filedCarePersonIds` or `allQualifyingPeopleIdentified`. Identifying an additional co-resident incapable
+  65-year-old dependent parent raises the single $50,000 filer's line 46 from $440 to $880; identifying an unnamed
+  five-year-old on a $5,000 Part III return raises line 46 from $0 to $440. [Form 2441, Part III][i2441]
+- **Complete Massachusetts roster with federal-only IDs.** When `allQualifyingPeopleIdentified` attests that all MA
+  qualifying people are in the household roster, adding a federal-only ID such as a child released to the other parent
+  preserves the settled $440 without asking for redundant state facts.
+- **Partial-year stay and December membership.** Seven months in the home (January through July) does not establish
+  December 31 household membership for a 65-year-old dependent or an incapable adult dependent. Without
+  `memberAtYearEnd`, a seven-month stay remains incomplete; confirming departure gives $0 and confirming December
+  membership gives $440. Confirming `memberAtYearEnd: false` also gives $0 for an ordinary five-year-old or an
+  incapable spouse.
+
+## Mutation and self-break checks
+
+The original scratch sweep caught 30 of 31 changes. Round-one regression tests close the four remaining gaps:
+`memberAtYearEnd: false` on an ordinary child under 13 and on an incapable spouse, filed-only incapacity evidence for
+a listed co-resident adult dependent, and an explicit empty `filedCarePersonIds` contradicting a federal
+qualifying-person count. Reverting each of the five round-one fixes and each of the four gap branches one at a time
+fails targeted tests in [claim-facts.test.ts][tests]. [Earlier MA review][review]
 
 [legacy]: https://github.com/yuorme/tax-visualizer/commit/26d597f6
 [catalog]: https://www.mass.gov/info-details/personal-income-tax-forms-and-instructions
@@ -76,6 +106,7 @@ zero-dollar federal entries, the complete MA roster and W-2 reconciliation.
 [instructions]: ../sources/p4-ne-ma-form-instructions-2025.txt
 [fringe]: ../sources/p669-ma-fringe.txt
 [conformity]: ../sources/p4-ne-ma-conformity-2026.txt
+[i2441]: https://www.irs.gov/pub/irs-dft/i2441--dft.pdf
 [ordinary]: p6c-ne.md#ordinary-assumptions-and-genuine-limits
 [tests]: ../../../../tests/us/p669-ma/claim-facts.test.ts
 [golden]: ../../../../tests/us/p669-ma/claim-facts-golden.json

@@ -44,6 +44,8 @@ test("MA restores only the excess §129 exclusion to AGI and taxable income, inc
   for (const { excluded, addback, agi, taxable, award } of g.exclusion) {
     const s = scenario([50000], [5]);
     s.filingUnit.dependentCare = { persons: [], excludedDependentCareBenefits: excluded };
+    gap(s, /saved Form 2441/);
+    s.filingUnit.maForm1 = { allQualifyingPeopleIdentified: true };
     const r = result(s);
     const base = r.income.stateReturn.bases[0];
     assert.equal(r.income.federal.adjustedGrossIncome, 50000);
@@ -96,14 +98,24 @@ test("MA counts an incapable spouse, an incapable dependent, a senior and a newb
     residenceTestMet: true,
   }));
   s.filingUnit.dependentCare = { persons };
+  gap(s, /spouse|self-care/);
+  const people = {
+    [adult.id]: { incapableAtYearEnd: true },
+    [senior.id]: { incapableAtYearEnd: true },
+    [s.filingUnit.adults[1].id]: { incapableAtYearEnd: true },
+  };
+  s.filingUnit.maForm1 = { people };
   assert.equal(result(s).credit(id), g.joint.award);
   persons[2].residenceTestMet = false;
   assert.equal(result(s).credit(id), 1320);
   persons[0].incapableOfSelfCare = false;
+  people[adult.id].incapableAtYearEnd = false;
   assert.equal(result(s).credit(id), 880);
   persons[1].incapableOfSelfCare = false;
+  people[senior.id].incapableAtYearEnd = false;
   assert.equal(result(s).credit(id), 880);
   delete s.filingUnit.dependentCare;
+  delete s.filingUnit.maForm1;
   assert.equal(result(s).credit(id), 880);
 });
 
@@ -140,9 +152,12 @@ test("MA disability is material only when the dependent has no independent age r
   d.age = 30;
   const person = { personId: d.id, ageAtCare: d.age, netExpenses: 0, incapableOfSelfCare: false };
   s.filingUnit.dependentCare = { persons: [person] };
+  gap(s, /self-care/);
+  s.filingUnit.maForm1 = { people: { [d.id]: { incapableAtYearEnd: false } } };
   assert.equal(result(s).credit(id), 0);
   d.otherDependentCreditEligible = false;
   person.incapableOfSelfCare = true;
+  s.filingUnit.maForm1 = { people: { [d.id]: { incapableAtYearEnd: true } } };
   gap(s, /custodial-parent/);
   d.providedOverHalfOwnSupport = true;
   assert.equal(result(s).credit(id), 0);
@@ -262,6 +277,10 @@ test("MA does not count the single filer as their own spouse or certify two disp
       netExpenses: 0,
       incapableOfSelfCare: true,
     })),
+  };
+  gap(joint, /spouse/);
+  joint.filingUnit.maForm1 = {
+    people: Object.fromEntries(joint.filingUnit.adults.map(a => [a.id, { incapableAtYearEnd: true }])),
   };
   gap(joint, /both filers/);
 });
