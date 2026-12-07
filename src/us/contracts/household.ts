@@ -2,6 +2,23 @@ import { z } from "zod";
 import workingAgeCoverage from "../../../data/us/working-age-coverage.json" with { type: "json" };
 import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchema, taxYearSchema } from "./values.ts";
 
+// Each entry covers this recipient's annual benefits of one kind. Gross is before Medicare
+// premiums and repayments and includes workers' compensation offsets (so SSA-1099/RRB-1099 Box 5
+// net benefits after repayments and before Medicare premiums cannot exceed gross). Taxable is the
+// filed Form 1040 line 6b portion. Nontaxable is the Schedule R line 13a amount (generally Box 5
+// minus taxable; repayments can reduce it below gross minus taxable).
+const statementAmount = nonnegativeSchema.multipleOf(0.01);
+const benefitStatement = z
+  .strictObject({
+    gross: statementAmount,
+    taxable: statementAmount,
+    nontaxable: statementAmount.optional(),
+  })
+  .refine(
+    b => Math.round(b.taxable * 100) + Math.round((b.nontaxable ?? 0) * 100) <= Math.round(b.gross * 100),
+    "Benefit portions cannot exceed gross benefits",
+  );
+
 const workerSchema = z.strictObject({
   id: z.string().min(1),
   // Actual age on December 31. Federal age tests may count the day before a January 1 birthday.
@@ -16,6 +33,10 @@ const workerSchema = z.strictObject({
   // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
   // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  // Omitted statements retain the wage scenario's assumption of no such income.
+  socialSecurityBenefits: benefitStatement.optional(),
+  // Only the Social Security equivalent portion of tier 1. Pension payments are entered separately.
+  railroadEquivalentBenefits: benefitStatement.optional(),
   // Classifies this recipient's entire taxable periodic pension. An empty object attests no ND exclusions.
   // Enter eligible portions for ND-1 lines 8 (pension portion only), 9 and 14. SSA and Tier 1 social
   // security equivalent benefits are outside annualQualifyingPension (#703).

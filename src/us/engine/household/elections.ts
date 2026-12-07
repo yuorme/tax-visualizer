@@ -15,6 +15,7 @@ import type { CoverageGap, Covered, Evidence, FilingStatus, ResolvedInput } from
 import type { FederalData } from "../../data/schema.ts";
 import { calculateFederal, calculateFederalProvisional } from "../federal/index.ts";
 import { CoverageError, covered, group, number, positive, program, rows } from "../federal/parameters.ts";
+import type { NontaxableBenefitBound } from "../federal/seniors.ts";
 import { calculateEmployeePayroll } from "../payroll/index.ts";
 import {
   calculateStateBase,
@@ -50,6 +51,7 @@ interface Inputs extends Omit<StateContext, "elections" | "filingUnit"> {
 
 interface ElectionInputs extends Inputs {
   creditRegistry?: CreditRegistry;
+  nontaxableBenefitBound?: NontaxableBenefitBound;
   iowaLocal?: ReturnType<typeof iowaSurtax>;
   deductibleLocalTax: number;
   deductibleRealPropertyTax: DeductionCandidate["deductibleRealPropertyTax"];
@@ -365,23 +367,26 @@ function priceRoute(
     decimalSum(Math.max(0, statePayment), localTotal(preliminary.value, inputs.deductibleLocalTax));
   const payment = estimatedPayment(inputs, first, incomeTaxPaid);
   if (payment.status === "incomplete") return payment;
-  const federal = calculateFederal({
-    scenario,
-    data: federalData,
-    filingUnit: first.filingUnit,
-    workers: first.workers,
-    candidate: {
-      elections: first.elections,
-      eligibleGeneralSalesTax,
-      taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
-      deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
-      estimatedStateLocalIncomeTaxPaid: payment,
-      priorYearPropertyTaxRefund: preliminary.value.reduce(
-        (sum, unit) => sum + (unit.returnLines.priorYearPropertyTaxRefund ?? 0),
-        0,
-      ),
+  const federal = calculateFederal(
+    {
+      scenario,
+      data: federalData,
+      filingUnit: first.filingUnit,
+      workers: first.workers,
+      candidate: {
+        elections: first.elections,
+        eligibleGeneralSalesTax,
+        taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
+        deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
+        estimatedStateLocalIncomeTaxPaid: payment,
+        priorYearPropertyTaxRefund: preliminary.value.reduce(
+          (sum, unit) => sum + (unit.returnLines.priorYearPropertyTaxRefund ?? 0),
+          0,
+        ),
+      },
     },
-  });
+    inputs.nontaxableBenefitBound,
+  );
   return federal.status === "complete"
     ? { status: "complete", value: { federal: federal.value, payment, preliminaryStateTax } }
     : federal;
@@ -491,18 +496,21 @@ function* scorePair(
     stateUsesSalesTax && eligibleGeneralSalesTax.status === "available" ? eligibleGeneralSalesTax.value : 0;
   for (const state of ["standard", "itemized", "no-deduction"] as const) {
     const elections = { federal, state };
-    const provisional = calculateFederalProvisional({
-      filingUnit,
-      workers,
-      scenario,
-      data: federalData,
-      candidate: {
-        elections,
-        eligibleGeneralSalesTax,
-        taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
-        deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
+    const provisional = calculateFederalProvisional(
+      {
+        filingUnit,
+        workers,
+        scenario,
+        data: federalData,
+        candidate: {
+          elections,
+          eligibleGeneralSalesTax,
+          taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
+          deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
+        },
       },
-    });
+      inputs.nontaxableBenefitBound,
+    );
     if (provisional.status === "incomplete") {
       yield provisional;
       return;
@@ -569,6 +577,9 @@ function bestElection(inputs: ElectionInputs) {
   return { winner, gaps: [...gaps.values()] };
 }
 
+const nontaxableBenefitPath =
+  /^filingUnit\.adults\[\d+\]\.(socialSecurityBenefits|railroadEquivalentBenefits)\.nontaxable$/;
+
 export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   const property = propertyTaxForDeductions({ ...inputs, filingUnit: inputs.scenario.filingUnit });
   if (property.status === "incomplete") return property;
@@ -603,6 +614,19 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
         const alternate = bestElection({ ...electionInputs, creditRegistry });
         // ND has one state filing arrangement per federal election. bestElection retains the first tie.
         return !alternate.gaps.length && alternate.winner?.elections.federal === winner.elections.federal;
+      });
+      if (alwaysWins) return { status: "complete", value: winner };
+    }
+    if (winner && gaps.every(g => nontaxableBenefitPath.test(g.path))) {
+      // Price each candidate at both Schedule R bounds, using that pass's AGI and the original statements.
+      const alwaysWins = (["low", "high"] as const).every(nontaxableBenefitBound => {
+        const alternate = bestElection({ ...electionInputs, nontaxableBenefitBound });
+        return (
+          !alternate.gaps.length &&
+          alternate.winner?.elections.federal === winner.elections.federal &&
+          alternate.winner?.elections.state === winner.elections.state &&
+          alternate.winner?.score === winner.score
+        );
       });
       if (alwaysWins) return { status: "complete", value: winner };
     }

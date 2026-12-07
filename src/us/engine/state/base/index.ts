@@ -2,6 +2,7 @@ import { federallyClaimable } from "../../../contracts/household.ts";
 import type { StateBaseCalculator, StateBaseInput, StateTaxBase } from "../../../contracts/stages.ts";
 import type { Covered } from "../../../contracts/values.ts";
 import { validateWorkerIds } from "../../federal/parameters.ts";
+import { taxableBenefitTotal } from "../../federal/seniors.ts";
 import { iowaResidentProgram } from "../../household/iowa-surtax.ts";
 import { checkDeferredCare } from "./care-coverage.ts";
 import { pilotRules } from "./pilot.ts";
@@ -29,6 +30,15 @@ export type {
   StateBaseRule,
   StateBaseRuleWithCandidates,
 } from "./types.ts";
+
+const basesExcludingTaxableBenefits = new Set([
+  "verified-zero",
+  "fl-no-income-base-v1",
+  "ma-wage-base",
+  "ma-care-wage-base-v1",
+  "nj-gross-income-wage-base",
+  "pa-gross-compensation",
+]);
 
 function verifiedZero(input: StateBaseInput): readonly StateTaxBase[] {
   requireElection(input.elections.state, ["no-deduction"]);
@@ -96,6 +106,13 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       if (rule !== "component") bases.push({ program, rule });
     }
     if (bases.length !== 1) throw new CoverageError("incomeTax.base", "Expected exactly one applicable base rule");
+    if (taxableBenefitTotal(input.filingUnit) > 0 && !basesExcludingTaxableBenefits.has(bases[0].program.program)) {
+      const issue = input.data.jurisdiction === "US-ND" ? "#703" : "#724";
+      throw new CoverageError(
+        "filingUnit.adults",
+        `State treatment of taxable Social Security or railroad benefits is unverified for this destination (${issue})`,
+      );
+    }
     const rule = bases[0].rule;
     if (options.filing === "independent-returns" && (typeof rule === "function" || !rule.independentReturns)) {
       throw new CoverageError("filing", "Independent returns are unavailable for this state base");

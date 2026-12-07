@@ -7,6 +7,7 @@ import type {
 import type { Evidence } from "../../../contracts/values.ts";
 import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
+import { hasBenefitStatements } from "../../federal/seniors.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { hasForm2441Lines } from "./form-2441-match.ts";
@@ -42,6 +43,58 @@ export const stateCreditCoverage = {
     "California Form 3506, Colorado DR 0347, DC line 21 and Schedule ELC, Maryland Forms 502 and 502CR, Ohio Schedule of Credits line 6, Oregon Schedule OR-WFHDC and Pennsylvania Schedule DC use entered care expenses. Narrow-population programs remain inventory only.",
 } as const;
 
+/** Credits whose statutory household/modified income counts Social Security or railroad benefits. */
+const benefitsSensitiveCredits = new Set([
+  "dc-schedule-h-v1",
+  "dc-schedule-h-v2",
+  "mi-home-heating-credit",
+  "mi-homestead-circuit-breaker",
+  "mn-renter-income-copay-schedule",
+  "mn-homestead-refund-v1",
+  "wi-homestead-tables",
+  "me-property-fairness",
+  "me-sales-fairness",
+  "nh-low-moderate-property-relief",
+  "pa-property-tax-rent-rebate",
+  "vt-owner-property-credit",
+  "vt-renter-credit",
+  "md-homeowners-credit-v1",
+  "md-renters-credit-v1",
+  "mt-property-tax-assistance",
+  "mt-elderly-homeowner-renter-credit",
+  "nm-county-low-income-property-rebate",
+  "nm-low-income-comprehensive-rebate",
+  "nm-child-day-care-v1",
+  "ok-sales-tax-relief",
+  "ok-sales-tax-relief-511-eic",
+  "ok-sales-tax-relief-receipts",
+  "wa-senior-property-exemption",
+  "wy-property-tax-refund",
+]);
+
+function checkBenefitsSensitiveCredit(
+  program: Program,
+  amount: number,
+  input: Pick<StateContext, "filingUnit" | "jurisdictionInputs">,
+) {
+  if (amount <= 0 || !benefitsSensitiveCredits.has(program.program) || !hasBenefitStatements(input.filingUnit)) return;
+  if (
+    program.program === "pa-property-tax-rent-rebate" &&
+    input.jurisdictionInputs.pa1000?.householdIncomeLine13 !== undefined
+  )
+    return;
+  if (
+    program.program === "vt-owner-property-credit" &&
+    input.jurisdictionInputs.vtHomestead?.householdIncomeLineZ !== undefined
+  )
+    return;
+  const issue = program.program.startsWith("dc-schedule-h") ? "#702" : "#724";
+  throw new CoverageError(
+    program.id,
+    `Social Security and railroad benefits affect this state credit's household income test (${issue})`,
+  );
+}
+
 /** Bill relief is determined by household facts before SALT. Keep the gross bill for pricing the credits. */
 export function propertyTaxForDeductions(input: Omit<StateContext, "elections">) {
   return covered(() => {
@@ -69,6 +122,7 @@ export function propertyTaxForDeductions(input: Omit<StateContext, "elections">)
         trackEvidence(rule, evidence),
       );
       if (award.amount > 0) {
+        checkBenefitsSensitiveCredit(rule, award.amount, input);
         rebate = decimalSum(rebate, award.amount);
         evidence.add(rule.evidence);
         for (const item of award.evidence ?? []) evidence.add(item);
@@ -241,6 +295,7 @@ export function createStateCreditCalculator(
         const gap = result.unresolvedEntitlement;
         if (gap && (refundable || remaining > result.amount)) throw new CoverageError(gap.path, gap.reason);
         const amount = refundable ? result.amount : Math.min(result.amount, remaining);
+        checkBenefitsSensitiveCredit(program, amount, input);
         // Earlier offsets are evidence dependencies only when they reduce this award below its own cap.
         if (!refundable && amount < Math.min(gap ? Infinity : result.amount, Math.max(0, liability)))
           for (const prior of offsetEvidence) used.add(prior);

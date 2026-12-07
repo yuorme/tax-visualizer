@@ -120,6 +120,7 @@ try {
       assert.match(await page.textContent("#us-form-error"), /age for earner 2 from 0 to 120/);
       assert.equal(await copy.isDisabled(), true);
       await page.fill("#us-age-2", "120");
+      await page.locator(".us-total").waitFor();
       assert.equal(draft().filingUnit.adults[1].age, 120);
       await page.fill("#us-age-2", "40");
       await total("$13,870");
