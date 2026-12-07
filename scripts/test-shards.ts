@@ -154,6 +154,7 @@ export async function measureTimings(
   const queue = files.toSorted();
   const timings: Record<string, number> = {};
   const failed: string[] = [];
+  const unreported: string[] = [];
   // Resolve tsx from this script so files under any working directory load the same way.
   const execArgv = ["--import", import.meta.resolve("tsx")];
   const measure = async () => {
@@ -163,21 +164,26 @@ export async function measureTimings(
       // A file passes only when the file's own process reports a successful summary (it ran to the end) and the
       // run's overall summary is successful too. The runner reports an overall success for a file that exits early
       // with code 0, so the overall summary alone doesn't show that every test ran.
-      let reported = false;
+      let reported: boolean | undefined;
       let passed = false;
       stream.on("test:summary", (summary: { file?: string; success: boolean }) => {
         if (summary.file) reported = summary.success;
         else passed = summary.success;
       });
       await finished(stream.resume());
-      if (!reported || !passed) failed.push(file);
+      if (passed && reported === undefined) unreported.push(file);
+      else if (!reported || !passed) failed.push(file);
       // Tenths of a second, never zero, which readTimings rejects.
       timings[file] = Math.max(1, Math.round((now() - start) / 100)) / 10;
       log(`${timings[file].toFixed(1)}s ${file}`);
     }
   };
   await Promise.all(Array.from({ length: concurrency }, measure));
-  if (failed.length) throw new Error(`Timings not written. Failing test files:\n${failed.sort().join("\n")}`);
+  const problems = [
+    ...(failed.length ? [`Failing test files:\n${failed.sort().join("\n")}`] : []),
+    ...unreported.sort().map(file => `${file} reported no test results; files must use node:test and run to the end`),
+  ];
+  if (problems.length) throw new Error(`Timings not written. ${problems.join("\n")}`);
   const sorted = Object.fromEntries(Object.entries(timings).sort(([a], [b]) => (a < b ? -1 : 1)));
   const destination = typeof output === "string" ? resolve(cwd, output) : fileURLToPath(output);
   // A private staging directory, so no other writer or planted link can share the temporary file.

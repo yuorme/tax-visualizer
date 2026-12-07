@@ -83,6 +83,8 @@ const partialRuns = {
   "no-summary": [],
   "file-summary-only": [{ file: "tests/pass.test.ts", success: true }],
   "overall-summary-only": [{ success: true }],
+  "file-passed-overall-failed": [{ file: "tests/pass.test.ts", success: true }, { success: false }],
+  "file-failed-overall-passed": [{ file: "tests/pass.test.ts", success: false }, { success: true }],
 };
 if (mode in partialRuns) {
   options.runFile = () => {
@@ -156,12 +158,21 @@ test("a timings refresh with no test files exits nonzero and keeps the previous 
   unchanged();
 });
 
-test("a timings refresh whose run lacks the file's or the overall summary counts the file as failing", t => {
-  for (const mode of ["no-summary", "file-summary-only", "overall-summary-only"]) {
+test("a timings refresh needs both the file's and the overall summary, each successful", t => {
+  const failing = /Timings not written\. Failing test files:\ntests\/pass\.test\.ts\n/;
+  const unreported =
+    /Timings not written\. tests\/pass\.test\.ts reported no test results; files must use node:test and run to the end\n/;
+  for (const [mode, message] of [
+    ["no-summary", failing],
+    ["file-summary-only", failing],
+    ["overall-summary-only", unreported],
+    ["file-passed-overall-failed", failing],
+    ["file-failed-overall-passed", failing],
+  ] as const) {
     const { refresh, unchanged } = timingsFixture(t);
     const result = refresh(["tests/pass.test.ts"], mode);
     assert.notEqual(result.status, 0, mode);
-    assert.match(result.stderr, /Timings not written\. Failing test files:\ntests\/pass\.test\.ts\n/, mode);
+    assert.match(result.stderr, message, mode);
     unchanged();
   }
 });
@@ -208,7 +219,10 @@ test("the timings command treats a test file that exits early with code 0 as fai
   });
   const result = timings();
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /Timings not written\. Failing test files:\ntests\/exit\.test\.ts\n/);
+  assert.match(
+    result.stderr,
+    /Timings not written\. tests\/exit\.test\.ts reported no test results; files must use node:test and run to the end\n/,
+  );
   assert.equal(readFileSync(output, "utf8"), previous);
 });
 
