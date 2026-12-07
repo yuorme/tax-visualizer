@@ -22,6 +22,9 @@ Dispatching:
   state is split out so the reviewed remainder merges. Keep shared calculations together. Before dispatching split
   integration work, name each child's files in the parent issue. Stack UI issues one new interaction pattern per
   issue. Give each review follow-up issue one jurisdiction. Only one open pull request may change existing goldens.
+  When a review finds a bug class a second time, the fix brief greps every jurisdiction for it and later batch
+  briefs probe for it. Merge cross-cutting federal changes before dispatching state work that tests the same
+  households, or name the in-flight pull request in the brief.
 - Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm its blockers have merged or
   closed. Run `npm run limits` to print the newest Sol and Astra slugs and select the model under AGENTS.md.
   Before each review, confirm the reviewer's model authored no part of the branch.
@@ -47,7 +50,7 @@ Dispatching:
 Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
   open a file only when the report has a gap or contradicts itself.
-- Send review findings back to the author's session where the tool allows, until its running total passes 400k
+- Send review findings back to the author's session where the tool allows, until its running total passes 300k
   tokens; then use a fresh session of the same agent and model, which reads the verdict and the branch. Mechanical
   fixes (wrapping, citations, wording, index rows) always go to a fresh session at `medium` (Milestone 10 retro).
 - Scope re-reviews to the fix delta and what it touches. File new test gaps elsewhere as follow-ups unless they
@@ -115,7 +118,8 @@ After queueing, push nothing except `gh pr update-branch N`: extra commits would
 to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
 stays (the user prefers testing every combination; a merge queue would need a GitHub organization), so a queued pull
 request stalls when another merges first; `gh pr update-branch N` brings it current and it merges after CI. A failed
-check leaves it open. Dependabot opens monthly update pull requests; each gets a reviewer pass and is then queued
+check leaves it open; a merge or update-branch loop stops at the first failure and sends it to the author.
+Dependabot opens monthly update pull requests; each gets a reviewer pass and is then queued
 the same way, treated like an upgrade branch (see Toolchain).
 
 See [Toolchain](../toolchain.md) for upgrade branches.

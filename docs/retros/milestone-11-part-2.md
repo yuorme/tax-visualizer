@@ -60,7 +60,7 @@ while `node-tests-1` took 78s. Filed as #713.
 
 ## Process changes
 
-The user chose to adopt all the recommendations, more than the usual three:
+The milestone was long, so the user asked for up to ten changes instead of the usual three:
 
 1. **Sol is the first reviewer, then Opus `high`, then Astra `high`** (8/8 vs 2/8 blockers; 3.8 vs 0.13 per dollar).
    Replaces the Opus-first order in AGENTS.md.
@@ -71,7 +71,18 @@ The user chose to adopt all the recommendations, more than the usual three:
    and stale drafts** (#663 twice, #590 for 15 hours, drafts #444–#452 untouched since December 3). Merged into the
    existing dispatch and worktree lines.
 5. **One jurisdiction per review follow-up issue** (about 600k Astra tokens per multi-state follow-up).
+6. **A bug class found twice is grepped across every jurisdiction, and later batch briefs probe for it.** Student
+   dependents took four PRs over eight states; the SALT rounding bug hit five batches before the brief named it.
+7. **Merge cross-cutting federal changes before state work that tests the same households**, or name the in-flight
+   PR in the brief. #668's care gate and #678's January-1 senior gap broke #676 after merge.
+8. **Prefer the simplest rule that is never wrong; add a "confirm X" gap only if the UI can supply X** (in
+   `us-engine.md`). Round-1 inference created round-2 blockers on #668, #676 and #685; #699's fix made every
+   saver's-credit household incomplete.
+9. **Merge and update-branch loops stop at the first failed check** and send it to the author. #676 sat on a red
+   check for about an hour.
+10. **Fix rounds move to a fresh session past 300k tokens, not 400k.** Fresh late-round sessions cost 102–105k and
+    came back clean (#678, #685); reused sessions grew past 950k.
 
 Tracked elsewhere: shard rebalancing in #713 (drop if the next median is under 10 minutes) and the instruction budget
-in #621 (after this PR, `AGENTS.md` plus `CLAUDE.md` is 230 lines against 200, and `orchestrator.md` is 121
+in #621 (after this PR, `AGENTS.md` plus `CLAUDE.md` is 230 lines against 200, and `orchestrator.md` is 125
 against about 100).
