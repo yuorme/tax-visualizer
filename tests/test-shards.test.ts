@@ -4,10 +4,13 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { assertShardCoverage, discoverTests, planShards } from "../scripts/test-shards.ts";
+import { assertShardCoverage, discoverTests, planShards, readTimings, shardNames } from "../scripts/test-shards.ts";
 
-test("the longest files run in separate, deterministic shards and new files are assigned", () => {
-  const longest = ["tests/invariants.test.ts", "tests/golden-features.test.ts", "tests/quebec-pension-search.test.ts"];
+test("the longest measured files run in separate, deterministic shards and new files are assigned", () => {
+  const longest = [...readTimings()]
+    .sort(([a, x], [b, y]) => y - x || (a < b ? -1 : 1))
+    .slice(0, shardNames.length)
+    .map(([file]) => file);
   const files = [...longest, "tests/nested/new.test.ts", "tests/other.test.ts"];
   const plan = planShards(files);
   assert.deepEqual(plan, planShards(files.toReversed()));
@@ -16,6 +19,42 @@ test("the longest files run in separate, deterministic shards and new files are 
     longest,
   );
   assert.deepEqual(plan.flatMap(shard => shard.files).sort(), files.toSorted());
+});
+
+test("shards balance measured time rather than file counts", () => {
+  // Weights 2n down to 1 pair up so that every shard measures 2n + 1 seconds.
+  const n = shardNames.length;
+  const timings = new Map(Array.from({ length: 2 * n }, (_, index) => [`tests/f${index}.test.ts`, index + 1]));
+  const plan = planShards([...timings.keys()], timings);
+  assert.deepEqual(
+    plan.map(shard => shard.name),
+    shardNames,
+  );
+  for (const shard of plan) {
+    assert.equal(shard.files.length, 2, shard.name);
+    assert.equal(shard.estimatedSeconds, 2 * n + 1, shard.name);
+  }
+});
+
+test("the timings file holds only positive durations", t => {
+  const root = mkdtempSync(join(tmpdir(), "tax-test-shards-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const path = join(root, "timings.json");
+  for (const seconds of [0, -1, "5", null]) {
+    writeFileSync(path, JSON.stringify({ "tests/a.test.ts": seconds }));
+    assert.throws(() => readTimings(path), /Invalid test timing for tests\/a\.test\.ts/);
+  }
+  assert.ok(readTimings().size > 0);
+});
+
+test("unmeasured files weigh the mean measured file", () => {
+  const timings = new Map([
+    ["tests/a.test.ts", 90],
+    ["tests/b.test.ts", 20],
+    ["tests/c.test.ts", 10],
+  ]);
+  const plan = planShards(["tests/new.test.ts"], timings);
+  assert.deepEqual(plan.map(shard => shard.estimatedSeconds).filter(Boolean), [40]);
 });
 
 test("test discovery matches the whole suite's recursive TypeScript test glob", t => {
