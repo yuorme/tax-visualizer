@@ -68,15 +68,15 @@ The milestone was long, so the user asked for up to ten changes instead of the u
    Replaces the Opus-first order in AGENTS.md.
 2. **Coders try to break engine, rule or calculation fixes before pushing a fix round** (six round-2 blockers came
    from round-1 fixes). Merged into `coder.md`'s fix-round checks line.
-3. **The round-1 fix merges `origin/<base>` as its own commit first**, so round 2 reviews a current head and diffs from
-   that merge when present (three ~80k conflict rounds).
+3. **The round-1 fix merges `origin/<base>` (if behind) as its own commit first**, so round 2 checks relied-on base
+   changes and conflicts, then diffs from that merge or the last reviewed head (three ~80k conflict rounds).
 4. **Before each review, confirm the reviewer didn't author the branch; at session start, list PRs with no verdict
    comment on the current head and stale drafts** (#663 twice, #590 for 15 hours, drafts #444, #445 and #450–#452
    untouched since December 3). Merged into the existing dispatch and worktree lines.
 5. **One jurisdiction per review follow-up issue** (about 600k Astra tokens per multi-state follow-up).
-6. **A failure mode found in a second PR or jurisdiction gets a sweep tracking issue (1–3-jurisdiction issues), and
-   later batch briefs probe for it.** Student dependents took four PRs over eight states; the SALT rounding bug hit five
-   batches before the brief named it.
+6. **The same defect class in two distinct jurisdictions gets a sweep tracking issue (1–3-jurisdiction children or
+   one shared-code issue), and later batch briefs probe for it.** Student dependents took four PRs over eight states;
+   the SALT rounding bug hit five batches before the brief named it.
 7. **Merge cross-cutting federal changes before state work that tests the same households**, or stack on the in-flight
    PR. #668's care gate conflicted with #676, and #678's January-1 senior gap broke #676's tests after merge.
 8. **Prefer the simplest rule that is never wrong; apply "confirm X" gates only to UI-collectible facts** (in

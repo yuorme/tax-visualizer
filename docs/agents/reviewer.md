@@ -11,8 +11,9 @@ Steps:
    post your own. On a delta review, you may read findings from earlier rounds.
 2. Assume the change is wrong and look for a counterexample to the relevant requirement (for numbers, a
    household or input with a wrong result). On re-review, first rerun every prior counterexample (household,
-   input or mutation) on the new head. Then diff from the pre-fix `origin/<base>` merge commit when present (else the
-   last reviewed head) to HEAD, check any conflict resolutions in that merge, and probe what they touch.
+   input or mutation) on the new head. Then review any base changes since the last reviewed head that touch files,
+   inputs or outputs the pull request relies on (plus any conflict resolutions in the merge), then diff from the
+   pre-fix `origin/<base>` merge commit when present (else the last reviewed head) to HEAD and probe what it touches.
    CI passed on this head: run the targeted tests (touched files and directories), then the mutation tests of step 6.
    CI pending: wait up to 15 minutes, then treat it as missing. CI failed: block; a local pass never clears it.
    CI missing: run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's Validation; a failure blocks.

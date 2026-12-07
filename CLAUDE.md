@@ -16,8 +16,9 @@ so rules go there. Use `coder` as the fallback for Codex's coder rows, `data-col
 
 ## Dispatching Codex
 _Orchestrator only; reviewers and coders skip this section._
-Create and lock the worktree (`git worktree add .claude/worktrees/<name> -b <branch> origin/main`), write the brief to
-`<scratchpad>/<name>.md`, and start Codex in a `run_in_background` Bash call so you're notified on exit, never polling:
+Create and lock the worktree (`git worktree add .claude/worktrees/<name> -b <branch> <base>`, `origin/main` or the
+stack parent), write the brief to `<scratchpad>/<name>.md`, and start Codex in a `run_in_background` Bash call so
+you're notified on exit, never polling:
 `fnm exec --using=26 codex exec --approve-for-me -m <id> -c model_reasoning_effort='"<level>"'
 -c model_auto_compact_token_limit=350000 -c sandbox_workspace_write.network_access=true -C <worktree>
 -o <scratchpad>/<name>.out - < <scratchpad>/<name>.md > <scratchpad>/<name>.log 2>&1`, with the model and effort
@@ -60,6 +61,7 @@ Run `npm run limits` before each dispatch and fix round. Follow Claude's five-ho
   Acknowledge notifications in one line and handle them after reset.
 
 Near the top, start only short jobs: a running subagent keeps going into credits.
+Claude's five-hour ladder gates Claude agents and orchestrator dispatch; Codex and Gemini are gated by their own limits.
 
 At 95% or higher Codex weekly usage, hold Codex dispatches and fix rounds.
 
