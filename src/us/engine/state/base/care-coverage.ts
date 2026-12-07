@@ -2,6 +2,7 @@ import type { StateBaseInput } from "../../../contracts/stages.ts";
 import type { FederalData } from "../../../data/schema.ts";
 import { netCareExpense, section21Expenses } from "../../federal/care.ts";
 import { CoverageError, number, program } from "../../federal/parameters.ts";
+import { hasForm2441Lines } from "../credits/form-2441-match.ts";
 import { federalLines, unmodelled } from "../credits/shared.ts";
 
 /** Standalone state-stage callers can supply a return without the deciding Form 2441 lines. */
@@ -10,15 +11,18 @@ export function careWorksheet(
   federal: FederalData | undefined,
   required: readonly string[],
   issue = 669,
+  useFiledLines = false,
 ) {
   const unit = input.filingUnit;
   const lines = (input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt)
     .additionalLines;
-  if (!unit.paScheduleDC && !unit.dependentCare?.persons.length) return lines;
   if (required.every(field => Number.isFinite(lines[field]))) return lines;
-  if (federal) {
-    const rule = program(federal, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
-    if (!section21Expenses(unit, rule.params).length) return lines;
+  if (!useFiledLines || !hasForm2441Lines(lines)) {
+    if (!unit.paScheduleDC && !unit.dependentCare?.persons.length) return lines;
+    if (federal) {
+      const rule = program(federal, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
+      if (!section21Expenses(unit, rule.params).length) return lines;
+    }
   }
   throw new CoverageError(
     "dependentCare",

@@ -412,6 +412,26 @@ incomeTax:
           basis: published
           estimated: false
         params:
+          development-rate: &developmentRate
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a4
+          development-expense-cap-per-child: &developmentExpenseCap
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a4
+          development-minimum-age: &developmentMinimumAge
+            status: available
+            value: 3
+            unit: years
+            evidence: *a4
+          development-maximum-age: &developmentMaximumAge
+            status: available
+            value: 5
+            unit: years
+            evidence: *a4
           income-through-exclusive:
             - status: available
               value: 10000
@@ -484,26 +504,10 @@ incomeTax:
         params:
           not-yet-modelled: true
           launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
-          rate:
-            status: available
-            value: 0.25
-            unit: fraction
-            evidence: *a4
-          expense-cap-per-child:
-            status: available
-            value: 1000
-            unit: USD/year
-            evidence: *a4
-          minimum-age:
-            status: available
-            value: 3
-            unit: years
-            evidence: *a4
-          maximum-age:
-            status: available
-            value: 5
-            unit: years
-            evidence: *a4
+          rate: *developmentRate
+          expense-cap-per-child: *developmentExpenseCap
+          minimum-age: *developmentMinimumAge
+          maximum-age: *developmentMaximumAge
           income-through-exclusive:
             status: available
             value: 90000

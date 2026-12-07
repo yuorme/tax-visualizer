@@ -1,0 +1,18 @@
+{
+  "mnNonresident": [
+    { "wages": [50000, 4000], "olderPayment": 8000, "credit": 600, "stateTax": -2073 },
+    { "wages": [40000, 10000], "olderPayment": 2000, "credit": 400 }
+  ],
+  "mnMonths": { "wages": [1000, 0], "newbornPayment": 200, "one": 788, "two": 1050 },
+  "mnUnlisted": { "wages": [50000, 4000], "excluded": 3000, "one": 0, "two": 600 },
+  "wiCount": {
+    "wages": [90000, 90000],
+    "net": 12000,
+    "one": 2700,
+    "two": 3240,
+    "twoWithAddback": 3915,
+    "yearlyOneWithAddback": 39087,
+    "yearlyTwoWithAddback": 37872
+  },
+  "wiFiledExclusion": { "wages": [30000, 2000], "excluded": 7500, "entitlement": 1025, "applied": 292 }
+}

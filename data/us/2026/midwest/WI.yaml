@@ -9847,6 +9847,16 @@ incomeTax:
           basis: published
           estimated: false
         params:
+          qualifying-child-age-exclusive:
+            status: available
+            value: 13
+            unit: years
+            evidence: *a48
+          ordinary-half-year-months:
+            status: available
+            value: 6
+            unit: months
+            evidence: *a48
           expense-cap-one:
             status: available
             value: 10000

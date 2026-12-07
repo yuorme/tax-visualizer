@@ -1,0 +1,26 @@
+{
+  "mnFiled": { "wages": [2000, 0], "net": 200, "earnings": 1250, "credit": 1050 },
+  "mnResidence": { "wages": [50000, 0], "months": 1, "january": 0, "december": 600 },
+  "mnResidual": { "wages": [50000, 4000], "olderNet": 8000, "excluded": 3000, "credit": 600, "stateTax": -2073 },
+  "mnAlternatives": [
+    { "wages": [25000, 25000], "expenses": [5000, 1000], "credit": 1200 },
+    { "wages": [49000, 4000], "expenses": [3000, 2500], "credit": 1100 },
+    { "wages": [49000, 3000], "expenses": [3000, 2500], "credit": 1100 },
+    { "wages": [49000, 2999], "expenses": [3000, 2500], "credit": 1100 },
+    { "wages": [49000, 4000], "expenses": [2999, 2500], "credit": 1100 }
+  ],
+  "mnTeen": { "wages": [50000], "excluded": 1000, "credit": 400 },
+  "partial": { "mnIncome": 80000, "iaIncome": 50000, "credit": 0 },
+  "wiMonthly": [
+    { "wages": [100000, 6001], "net": 8000, "pay": [6000, 0, 0, 0], "credit": 2450, "stateTax": 1513 },
+    {
+      "wages": [90000, 3001],
+      "net": 5000,
+      "pay": [300, 300, 300, 300, 300, 300, 300, 300, 300, 300],
+      "credit": 1138,
+      "stateTax": 2088
+    }
+  ],
+  "wiOmitted": { "wages": [30000, 30000], "excluded": 7500, "credit": 875 },
+  "wiTwo": { "wages": [90000, 90000], "net": 12000, "excluded": 7500, "credit": 3915, "yearlyTax": 35634 }
+}
