@@ -85,7 +85,9 @@ Report to the user per issue: outcome, pull request, open blockers, anything wai
 
 The orchestrator locks and cleans up worktrees (`docs/agents/orchestrator.md`).
 When one issue needs another's unmerged work, branch from that branch (stacked), open the pull request against it
-(GitHub retargets it to `main` when the parent merges), and name the stack parent in "Blocked by".
+(GitHub retargets it to `main` when the parent merges), and name the stack parent in "Blocked by". Dispatch and review
+may run early, but hold a stacked child out of the merge queue (no `gh pr merge`, `--auto` or update-branch) until its
+parent has merged and the child targets `main`.
 
 Split data collection one collector per jurisdiction (each province, territory, state or DC, plus one federal
 collector), each owning its own files, branch and draft pull request, reviewed on its own; group a large set's
