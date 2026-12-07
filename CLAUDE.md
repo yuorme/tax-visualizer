@@ -72,3 +72,11 @@ The cron one-shot covers longer waits. Recheck both windows on wake before resum
 `.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user rather
 than working around it; you may not edit your own permissions. Committing that file on a branch and switching back
 to `main` drops the rule from the working copy until that pull request merges.
+
+## Session length
+_Orchestrator only; reviewers and coders skip this section._
+Count your auto-compactions, including each "This session is being continued…" summary, in your handoff notes. After
+the third, dispatch nothing new (no issues, coders, or reviews of new pull requests). Finish in-flight work only:
+running reviews, fix rounds already started and merges. Then write the handoff (retro draft, dispatch log, notes)
+and tell the user to start a fresh session. Coder and reviewer sessions keep the 300k rule in
+`docs/agents/orchestrator.md`.
