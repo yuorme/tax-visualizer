@@ -7,6 +7,7 @@ For each changed credit, check the published form and instructions for:
 - Which dependents qualify with an ITIN and which need an SSN.
 - Whether the limit uses the spouses' combined liability.
 - Whether the evidence establishes a zero. Record an unmodelled or unverified case as a coverage gap.
+- Whether a gap hides an amount every completion of the missing fact settles; if so, compute it instead of gapping.
 - Where the form rounds. Test an exact half reachable with whole-dollar inputs, including floating-point intermediates.
 
 Before opening the PR, hand-compute golden expectations from the forms. Put one worked calculation per affected
