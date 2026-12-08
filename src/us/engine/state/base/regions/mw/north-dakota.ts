@@ -1,10 +1,10 @@
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { calculateStateCredits } from "../../../credits/index.ts";
 import {
-  ndAdmissiblePensionExclusions,
-  ndBenefitLines,
+  invariantAcrossNdPensionClassifications,
   ndPensionClassification,
   ndPensionExclusions,
+  ndSubtractions,
 } from "../../../north-dakota-pension.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { CoverageError, federalLines, requireElection } from "../../shared.ts";
@@ -43,15 +43,9 @@ export const northDakotaV2: StateBaseFormula = context => {
 
 function ndBaseForAdults(context: BaseRuleContext, adults: readonly Adult[], line1b: number) {
   const { input } = context;
-  const classified = adults.map(adult => ndPensionClassification(adult));
-  const railroadPension = decimalSum(...classified.map(c => c.exclusions.railroad ?? 0));
-  const { line8, line15 } = ndBenefitLines(adults, railroadPension);
-  // Combine spouses within each filed line before rounding the separate subtractions.
-  const line9 = Math.round(decimalSum(...classified.map(c => c.exclusions.peaceOfficer ?? 0)));
-  const line14 = Math.round(decimalSum(...classified.map(c => c.exclusions.military ?? 0)));
-  const subtractions = decimalSum(line8, line9, line14, line15);
+  const { line8, line15, total } = ndSubtractions(adults);
   const federal = federalLines(input);
-  const result = base(context, Math.round(federal.adjustedGrossIncome) - line1b, 0, subtractions);
+  const result = base(context, Math.round(federal.adjustedGrossIncome) - line1b, 0, total);
   return {
     ...result,
     returnLines: {
@@ -63,18 +57,7 @@ function ndBaseForAdults(context: BaseRuleContext, adults: readonly Adult[], lin
   };
 }
 
-function adultClassifications(adults: readonly Adult[]): Adult[][] {
-  let combinations: Adult[][] = [[]];
-  for (const adult of adults) {
-    const options = ndAdmissiblePensionExclusions(adult);
-    combinations = combinations.flatMap(prefix =>
-      options.map(exclusions => [...prefix, { ...adult, ndPensionExclusions: exclusions }]),
-    );
-  }
-  return combinations;
-}
-
-function outcomeKey(context: BaseRuleContext, adults: Adult[], line1b: number): string | undefined {
+function outcomeKey(context: BaseRuleContext, adults: Adult[], line1b: number) {
   const candidateBase = ndBaseForAdults(context, adults, line1b);
   const candidateInput = {
     ...context.input,
@@ -85,12 +68,15 @@ function outcomeKey(context: BaseRuleContext, adults: Adult[], line1b: number): 
   const credits = calculateStateCredits({ ...candidateInput, base: candidateBase, schedule: schedule.value });
   if (credits.status !== "complete") return undefined;
   const { netIncomeTax, taxBeforeCredits, nonrefundableCredits, refundableCredits } = credits.value;
-  return JSON.stringify({
-    netIncomeTax,
+  return {
     taxBeforeCredits,
-    nonrefundable: nonrefundableCredits.map(c => [c.programId, c.amount]),
-    refundable: refundableCredits.map(c => [c.programId, c.amount]),
-  });
+    key: JSON.stringify({
+      netIncomeTax,
+      taxBeforeCredits,
+      nonrefundable: nonrefundableCredits.map(c => [c.programId, c.amount]),
+      refundable: refundableCredits.map(c => [c.programId, c.amount]),
+    }),
+  };
 }
 
 /** Current v3 formula (#703): adds ND-1 lines 8 and 15 and checks unclassified pensions against the real schedule. */
@@ -104,12 +90,15 @@ export const northDakota: StateBaseFormula = context => {
   const line1b = ndFederalLine1b(input);
   const unclassified = classified.find(c => c.unclassified);
   if (unclassified) {
-    const combinations = adultClassifications(input.filingUnit.adults);
-    const baseline = outcomeKey(context, combinations[0], line1b);
-    if (
-      baseline === undefined ||
-      combinations.slice(1).some(candidate => outcomeKey(context, candidate, line1b) !== baseline)
-    ) {
+    const invariant = invariantAcrossNdPensionClassifications({
+      adults: input.filingUnit.adults,
+      workers: input.workers,
+      evaluate: candidate => outcomeKey(context, candidate, line1b),
+      same: (a, b) => a.key === b.key,
+      skipPartial: baseline =>
+        input.filingUnit.filingStatus !== "married-filing-jointly" || baseline.taxBeforeCredits === 0,
+    });
+    if (!invariant) {
       throw new CoverageError(
         "annualQualifyingPension",
         `Classify ${unclassified.adult.id}'s ND-1 pension exclusions (#703)`,

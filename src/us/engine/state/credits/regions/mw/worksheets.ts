@@ -1,9 +1,10 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import {
-  ndAdmissiblePensionExclusions,
+  invariantAcrossNdPensionClassifications,
   ndPensionClassification,
   ndPensionExclusions,
+  ndSubtractions,
   ndWorksheetBenefitAdjustments,
 } from "../../../north-dakota-pension.ts";
 import { minnesotaMinimumTax } from "../../../schedules/minnesota.ts";
@@ -12,8 +13,12 @@ import { CoverageError, federalLines, number, positive } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { lesserEarnings, worksheetTax } from "./helpers.ts";
 
-function ndMarriageCredit(input: CreditInput, params: Fields, lesser: number) {
-  const taxable = Math.round(input.base.taxableIncome);
+function ndMarriageCredit(
+  input: CreditInput,
+  params: Fields,
+  lesser: number,
+  taxable = Math.round(input.base.taxableIncome),
+) {
   if (
     taxable <= number(params, "joint-taxable-income-above", "USD/year") ||
     lesser <= number(params, "lower-spouse-qualified-income-above", "USD/year")
@@ -82,10 +87,11 @@ export function ndMarriageWorksheet(reading?: "worksheet" | "statute"): CreditCo
         return worker;
       });
       const benefitAdjustments = ndWorksheetBenefitAdjustments(adults);
-      const score = (exclusionsList: readonly NonNullable<(typeof adults)[number]["ndPensionExclusions"]>[]) => {
-        const incomes = adults.map((adult, i) => {
+      const ordinarySubtractions = ndSubtractions(adults).total;
+      const score = (candidateAdults: readonly (typeof adults)[number][], taxable: number) => {
+        const incomes = candidateAdults.map((adult, i) => {
           const pension = adult.annualQualifyingPension ?? 0;
-          const exclusions = exclusionsList[i];
+          const exclusions = adult.ndPensionExclusions ?? {};
           const railroad = exclusions.railroad ?? 0;
           // Printed worksheet adds Form 1040 line 6b and subtracts ND-1 lines 8 and 15.
           const worksheet = decimalSum(workers[i].federalIncomeWages, pension, -railroad, benefitAdjustments[i]);
@@ -99,33 +105,50 @@ export function ndMarriageWorksheet(reading?: "worksheet" | "statute"): CreditCo
           );
           return { worksheet: Math.round(worksheet), statute: Math.round(statute) };
         });
-        const amount = ndMarriageCredit(input, params, Math.min(...incomes.map(i => i.worksheet)));
-        const statutoryCredit = ndMarriageCredit(input, params, Math.min(...incomes.map(i => i.statute)));
+        const amount = ndMarriageCredit(input, params, Math.min(...incomes.map(i => i.worksheet)), taxable);
+        const statutoryCredit = ndMarriageCredit(input, params, Math.min(...incomes.map(i => i.statute)), taxable);
         return { amount, statutoryCredit };
       };
       const unclassified = classified.find(c => c.unclassified);
       if (unclassified) {
-        let combinations: NonNullable<(typeof adults)[number]["ndPensionExclusions"]>[][] = [[]];
-        for (const adult of adults) {
-          const options = ndAdmissiblePensionExclusions(adult);
-          combinations = combinations.flatMap(prefix => options.map(opt => [...prefix, opt]));
-        }
-        const first = score(combinations[0]);
-        const target = reading === "statute" ? first.statutoryCredit : first.amount;
-        const invariant = combinations.every(combo => {
-          const r = score(combo);
-          if (reading === "worksheet") return r.amount === target;
-          if (reading === "statute") return r.statutoryCredit === target;
-          return r.amount === target && r.statutoryCredit === target;
+        const cap = input.schedule.taxBeforeCredits;
+        const line1b = input.base.returnLines.ndFederalTaxableIncome;
+        const gap = {
+          path: "annualQualifyingPension",
+          reason: `Classify ${unclassified.adult.id}'s ND-1 pension exclusions (#703)`,
+        };
+        const invariant = invariantAcrossNdPensionClassifications({
+          adults,
+          workers: input.workers,
+          evaluate: candidateAdults => {
+            const sub = ndSubtractions(candidateAdults).total;
+            const taxable =
+              line1b !== undefined
+                ? Math.max(0, line1b - sub)
+                : Math.max(0, Math.round(input.base.taxableIncome) - (sub - ordinarySubtractions));
+            const { amount, statutoryCredit } = score(candidateAdults, taxable);
+            if (reading === "worksheet") return { applied: Math.min(amount, cap), min: amount, max: amount };
+            if (reading === "statute")
+              return { applied: Math.min(statutoryCredit, cap), min: statutoryCredit, max: statutoryCredit };
+            const wsApplied = Math.min(amount, cap);
+            const stApplied = Math.min(statutoryCredit, cap);
+            if (wsApplied !== stApplied) return undefined;
+            return {
+              applied: wsApplied,
+              min: Math.min(amount, statutoryCredit),
+              max: Math.max(amount, statutoryCredit),
+            };
+          },
+          same: (a, b) => a.applied === b.applied,
+          skipPartial: () => cap === 0,
         });
-        if (!invariant)
-          throw new CoverageError(
-            "annualQualifyingPension",
-            `Classify ${unclassified.adult.id}'s ND-1 pension exclusions (#703)`,
-          );
-        return { amount: target };
+        if (!invariant) throw new CoverageError(gap.path, gap.reason);
+        const min = Math.min(...invariant.outcomes.map(o => o.min));
+        const max = Math.max(...invariant.outcomes.map(o => o.max));
+        if (min === max) return { amount: min };
+        return { amount: min, unresolvedEntitlement: gap };
       }
-      const { amount, statutoryCredit } = score(classified.map(c => c.exclusions));
+      const { amount, statutoryCredit } = score(adults, Math.round(input.base.taxableIncome));
       if (reading === "worksheet") return { amount };
       if (reading === "statute") return { amount: statutoryCredit };
       if (statutoryCredit === amount) return { amount };

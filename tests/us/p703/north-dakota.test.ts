@@ -370,7 +370,15 @@ test("joint Social Security and Railroad benefits combine spouses before whole-d
   rrbCouple.filingUnit.adults[0].ndPensionExclusions = { railroad: 100.5 };
   rrbCouple.filingUnit.adults[1].railroadEquivalentBenefits = { gross: 200, taxable: 100.5, nontaxable: 99.5 };
   assert.equal(complete(rrbCouple, nd).income.stateReturn.bases[0].returnLines.ndRailroadBenefitsExclusion, 201);
-  assert.equal(filedRun(rrbCouple).base.returnLines.ndRailroadBenefitsExclusion, 201);
+  // Mixed SSA + RRB Tier 1 + fractional railroad pension combines railroad pension and Tier 1 before rounding line 8.
+  const mixedFrac = household("US-ND", { wages: [70000, 60000], status: "married-filing-jointly", adultAge: 65 });
+  mixedFrac.filingUnit.adults[0].socialSecurityBenefits = { gross: 600, taxable: 301.5, nontaxable: 298.5 };
+  mixedFrac.filingUnit.adults[1].railroadEquivalentBenefits = { gross: 200, taxable: 100.5, nontaxable: 99.5 };
+  mixedFrac.filingUnit.adults[1].annualQualifyingPension = 100.5;
+  mixedFrac.filingUnit.adults[1].ndPensionExclusions = { railroad: 100.5 };
+  assert.equal(complete(mixedFrac, nd).income.stateReturn.bases[0].returnLines.ndRailroadBenefitsExclusion, 201);
+  assert.equal(complete(mixedFrac, nd).income.stateReturn.bases[0].returnLines.ndSocialSecurityExclusion, 302);
+  assert.equal(filedRun(mixedFrac).base.returnLines.ndRailroadBenefitsExclusion, 201);
 });
 
 test("archived ND base programs preserve prior behavior while v3 handles taxable benefits and unclassified pensions", () => {
@@ -387,13 +395,312 @@ test("archived ND base programs preserve prior behavior while v3 handles taxable
   // Archived v2 base still gaps on an unclassified pension inside the zero-tax band.
   const v2Nd = structuredClone(ndData);
   assert.equal(v2Nd.incomeTax.base.status, "available");
+  assert.equal(v2Nd.incomeTax.credits.status, "available");
   v2Nd.incomeTax.base.programs[0].program = "nd-resident-income-v2";
+  v2Nd.incomeTax.credits.programs[0].program = "nd-marriage-penalty-worksheet-v2";
+  const v2Year = { ...year, jurisdictions: [v2Nd] };
   const unclassified = household("US-ND", { wages: [20000], status: "single", adultAge: 64 });
   unclassified.filingUnit.adults[0].annualQualifyingPension = 1000;
-  const v2Result = calculateHousehold(unclassified, { ...year, jurisdictions: [v2Nd] }).results[0].incomeTax;
+  const v2Result = calculateHousehold(unclassified, v2Year).results[0].incomeTax;
   assert.ok(
     v2Result.status === "incomplete" &&
       v2Result.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
   );
   assert.equal(complete(unclassified, nd).tax("state-income"), 0);
+
+  // Archived v2 credit still awards positive marriage credit ($287 schedule less $111 credit = $176).
+  const v2CreditCouple = household("US-ND", { wages: [90000, 55000], status: "married-filing-jointly", adultAge: 65 });
+  const v2CreditResult = complete(v2CreditCouple, v2Year);
+  assert.equal(v2CreditResult.credit("nd-marriage-credit"), 111);
+  assert.equal(v2CreditResult.tax("state-income"), 176);
+
+  // Archived v2 credit rejects an unclassified pension even when ND taxable income is below $82,875.
+  const v2UnclassifiedCredit = household("US-ND", {
+    wages: [20000, 20000],
+    status: "married-filing-jointly",
+    adultAge: 64,
+  });
+  v2UnclassifiedCredit.filingUnit.adults[1].annualQualifyingPension = 1000;
+  const v3LowFiled = filedRun(v2UnclassifiedCredit);
+  const {
+    quantities: lowQ,
+    results: [lowRow],
+  } = calculateHousehold(v2UnclassifiedCredit, nd);
+  assert.equal(lowRow.incomeTax.status, "complete");
+  assert.equal(lowQ.workers.status, "complete");
+  const v2LowCredits = calculateStateCredits({
+    data: v2Nd,
+    quantities: lowQ,
+    filingUnit: v2UnclassifiedCredit.filingUnit,
+    workers: lowQ.workers.value,
+    jurisdictionInputs: lowRow.inputs,
+    elections: lowRow.incomeTax.value.elections,
+    federal: { pass: "final", lines: lowRow.incomeTax.value.federal },
+    base: v3LowFiled.base,
+    schedule: v3LowFiled.schedule,
+  });
+  assert.ok(
+    v2LowCredits.status === "incomplete" &&
+      v2LowCredits.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+  );
+
+  // Sol 5: archived v2 gaps without an initial winner on age-66 owners with no benefits; v3 resolves via replay.
+  const v2ReplayOwner = household("US-ND", {
+    wages: [85900, 50400],
+    status: "married-filing-jointly",
+    adultAge: 66,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 40399, propertyReliefAlreadyIncluded: true },
+  });
+  v2ReplayOwner.filingUnit.adults[1].annualQualifyingPension = 10000;
+  v2ReplayOwner.filingUnit.adults[1].ndPensionExclusions = { military: 10000 };
+  const v2ReplayResult = calculateHousehold(v2ReplayOwner, v2Year).results[0].incomeTax;
+  assert.ok(
+    v2ReplayResult.status === "incomplete" &&
+      v2ReplayResult.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#703")),
+  );
+  const v3ReplayResult = complete(v2ReplayOwner, nd);
+  assert.equal(v3ReplayResult.income.elections.federal, "itemized-income-tax");
+  assert.equal(v3ReplayResult.credit("nd-marriage-credit"), 21);
+  assert.equal(v3ReplayResult.tax("state-income"), 1);
+  near(v3ReplayResult.bar.tax.netYearlyTax, 61601.95, "v3 yearly tax for age-66 owners without benefits");
+
+  // Archived v2 replay still completes when an initial winner (standard) dominates a disputed itemized election.
+  const v2WinnerReplay = household("US-ND", {
+    wages: [60000, 45000],
+    status: "married-filing-jointly",
+    adultAge: 64,
+  });
+  v2WinnerReplay.filingUnit.adults[1].annualQualifyingPension = 10000;
+  v2WinnerReplay.filingUnit.adults[1].ndPensionExclusions = { military: 10000 };
+  const v2WinResult = complete(v2WinnerReplay, v2Year);
+  assert.equal(v2WinResult.income.elections.federal, "standard");
+  assert.equal(v2WinResult.tax("state-income"), 0);
+});
+
+test("partial pension exclusions at marriage-credit boundaries trigger a gap in all paths", () => {
+  // Sol 1: Joint age-64 renters, $68,880/$49,373 wages, $4 pension on higher earner.
+  // Ordinary and fully exempt give $63 ND tax ($18,942.3545 yearly); a $3 exclusion gives $64 ($18,943.3545 yearly).
+  const baseScenario = (exclusions?: { military?: number }) => {
+    const s = household("US-ND", { wages: [68880, 49373], status: "married-filing-jointly", adultAge: 64 });
+    s.filingUnit.adults[0].annualQualifyingPension = 4;
+    if (exclusions !== undefined) s.filingUnit.adults[0].ndPensionExclusions = exclusions;
+    return s;
+  };
+  for (const [label, exclusions, expectedCredit, expectedNd, expectedYearly] of [
+    ["ordinary", {}, 1, 63, 18942.3545],
+    ["fully exempt", { military: 4 }, 1, 63, 18942.3545],
+    ["partially exempt ($3)", { military: 3 }, 0, 64, 18943.3545],
+  ] as const) {
+    const s = baseScenario(exclusions);
+    const r = complete(s, nd);
+    assert.equal(r.credit("nd-marriage-credit"), expectedCredit, label);
+    assert.equal(r.tax("state-income"), expectedNd, label);
+    near(r.bar.tax.netYearlyTax, expectedYearly, label);
+    assert.equal(filedRun(s).credits.netIncomeTax, expectedNd, `${label} filed-lines`);
+  }
+
+  // Unclassified $4 pension must gap in household, standalone base (credits in outcomeKey), and standalone credits.
+  const unclassified = baseScenario();
+  const hh = calculateHousehold(unclassified, nd).results[0].incomeTax;
+  assert.ok(
+    hh.status === "incomplete" && hh.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+  );
+  const ordinary = baseScenario({});
+  const {
+    quantities,
+    results: [ordRow],
+  } = calculateHousehold(ordinary, nd);
+  assert.equal(ordRow.incomeTax.status, "complete");
+  assert.equal(quantities.workers.status, "complete");
+  const ordFiled = filedRun(ordinary);
+  const standaloneInput = {
+    data: ndData,
+    quantities,
+    filingUnit: unclassified.filingUnit,
+    workers: quantities.workers.value,
+    jurisdictionInputs: ordRow.inputs,
+    elections: ordRow.incomeTax.value.elections,
+    pass: "final" as const,
+    federal: { pass: "final" as const, lines: ordRow.incomeTax.value.federal },
+    federalTaxSubtraction: 0,
+  };
+  const standaloneBase = calculateStateBase(standaloneInput, { federalData: year.federal });
+  assert.ok(
+    standaloneBase.status === "incomplete" &&
+      standaloneBase.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+  );
+  const standaloneCredits = calculateStateCredits({
+    ...standaloneInput,
+    base: ordFiled.base,
+    schedule: ordFiled.schedule,
+  });
+  assert.ok(
+    standaloneCredits.status === "incomplete" &&
+      standaloneCredits.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+  );
+});
+
+test("losing election with an unclassified pension does not suppress a determinable standard return", () => {
+  // Sol 2: Joint age-64 renters, $60,000/$30,049 wages, $1 unclassified pension on spouse 1.
+  const joint = household("US-ND", { wages: [60000, 30049], status: "married-filing-jointly", adultAge: 64 });
+  joint.filingUnit.adults[0].annualQualifyingPension = 1;
+  const jr = complete(joint, nd);
+  assert.equal(jr.income.elections.federal, "standard");
+  assert.equal(jr.credit("nd-marriage-credit"), 0);
+  assert.equal(jr.tax("state-income"), 0);
+  near(jr.bar.tax.netYearlyTax, 13337.7485, "Sol 2 yearly tax");
+  assert.equal(filedRun(joint).credits.netIncomeTax, 0);
+
+  // Hydrogen 1: Single age-64 renter, $65,649 wages, $1 unclassified pension, $10,000/$8,500 SSA.
+  const single = household("US-ND", { wages: [65649], status: "single", adultAge: 64 });
+  single.filingUnit.adults[0].annualQualifyingPension = 1;
+  single.filingUnit.adults[0].socialSecurityBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
+  const sr = complete(single, nd);
+  assert.equal(sr.income.elections.federal, "standard");
+  assert.equal(sr.tax("state-income"), 0);
+  near(sr.income.federal.netIncomeTax, 7489, "Hydrogen 1 federal tax");
+  near(sr.bar.tax.netYearlyTax, 12511.1485, "Hydrogen 1 yearly tax");
+  assert.equal(filedRun(single).credits.netIncomeTax, 0);
+});
+
+test("marriage worksheet scores each unclassified pension on its own taxable base and applied credit cap", () => {
+  // Sol 3: Joint age-64 renters, $66,828/$49,373 wages, $1 unclassified pension on lower earner.
+  const sol3 = household("US-ND", { wages: [66828, 49373], status: "married-filing-jointly", adultAge: 64 });
+  sol3.filingUnit.adults[1].annualQualifyingPension = 1;
+  const r3 = complete(sol3, nd);
+  assert.equal(r3.credit("nd-marriage-credit"), 1);
+  assert.equal(r3.tax("state-income"), 23);
+  near(r3.bar.tax.netYearlyTax, 18499.3765, "Sol 3 yearly tax");
+  const f3 = filedRun(sol3);
+  assert.equal(f3.credits.nonrefundableCredits.find(c => c.programId === "nd-marriage-credit")?.amount, 1);
+  assert.equal(f3.credits.netIncomeTax, 23);
+
+  // Hydrogen 2: Joint age-64 renters, $65,700/$49,848 wages, $1 unclassified pension on lower earner ($11 capped to $10).
+  const hyd2 = household("US-ND", { wages: [65700, 49848], status: "married-filing-jointly", adultAge: 64 });
+  hyd2.filingUnit.adults[1].annualQualifyingPension = 1;
+  const r2 = complete(hyd2, nd);
+  assert.equal(r2.credit("nd-marriage-credit"), 10);
+  assert.equal(r2.tax("state-income"), 0);
+  near(r2.bar.tax.netYearlyTax, 18342.422, "Hydrogen 2 yearly tax");
+  const f2 = filedRun(hyd2);
+  assert.equal(f2.credits.nonrefundableCredits.find(c => c.programId === "nd-marriage-credit")?.amount, 10);
+  assert.equal(f2.credits.netIncomeTax, 0);
+
+  // Differing uncapped entitlements ($11 ordinary vs $10 exempt) both capped to $10 liability -> complete in both paths.
+  const cappedDiff = household("US-ND", { wages: [65690, 49848], status: "married-filing-jointly", adultAge: 64 });
+  cappedDiff.filingUnit.adults[1].annualQualifyingPension = 1;
+  const rc = complete(cappedDiff, nd);
+  assert.equal(rc.credit("nd-marriage-credit"), 10);
+  assert.equal(rc.tax("state-income"), 0);
+  assert.equal(filedRun(cappedDiff).credits.netIncomeTax, 0);
+});
+
+test("single-benefit-type joint returns use each recipient's own taxable amount on the marriage worksheet", () => {
+  // Sol 4: SSA-only return with unequal taxable shares ($8,500/$1,700 on $10,000 gross each).
+  const ssaOnly = household("US-ND", { wages: [90000, 50000], status: "married-filing-jointly", adultAge: 64 });
+  ssaOnly.filingUnit.adults[0].socialSecurityBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
+  ssaOnly.filingUnit.adults[1].socialSecurityBenefits = { gross: 10000, taxable: 1700, nontaxable: 8300 };
+  const rs = complete(ssaOnly, nd);
+  assert.equal(rs.credit("nd-marriage-credit"), 14);
+  assert.equal(rs.tax("state-income"), 474);
+  near(rs.bar.tax.netYearlyTax, 26568, "Sol 4 SSA-only yearly tax");
+  const fs = filedRun(ssaOnly);
+  assert.equal(fs.base.returnLines.ndSocialSecurityExclusion, 10200);
+  assert.equal(fs.credits.nonrefundableCredits.find(c => c.programId === "nd-marriage-credit")?.amount, 14);
+  assert.equal(fs.credits.netIncomeTax, 474);
+
+  // Mirror RRB Tier 1-only return with unequal taxable shares ($8,500/$1,700 on $10,000 gross each).
+  const rrbOnly = household("US-ND", { wages: [90000, 50000], status: "married-filing-jointly", adultAge: 64 });
+  rrbOnly.filingUnit.adults[0].railroadEquivalentBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
+  rrbOnly.filingUnit.adults[1].railroadEquivalentBenefits = { gross: 10000, taxable: 1700, nontaxable: 8300 };
+  const rr = complete(rrbOnly, nd);
+  assert.equal(rr.credit("nd-marriage-credit"), 14);
+  assert.equal(rr.tax("state-income"), 474);
+  near(rr.bar.tax.netYearlyTax, 26568, "RRB-only yearly tax");
+  const fr = filedRun(rrbOnly);
+  assert.equal(fr.base.returnLines.ndRailroadBenefitsExclusion, 10200);
+  assert.equal(fr.credits.netIncomeTax, 474);
+});
+
+test("unclassified pension checks keep military and peace-officer classifications and election replay checks elections and tax splits", () => {
+  // Ordinary and railroad both yield $0 credit ($24 ND tax), while military/peace-officer dispute the credit inside the same $50 table row.
+  const milDispute = household("US-ND", { wages: [66829, 49373], status: "married-filing-jointly", adultAge: 64 });
+  milDispute.filingUnit.adults[1].annualQualifyingPension = 1;
+  const hhDispute = calculateHousehold(milDispute, nd).results[0].incomeTax;
+  assert.ok(
+    hhDispute.status === "incomplete" &&
+      hhDispute.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+  );
+  const ordSame = structuredClone(milDispute);
+  ordSame.filingUnit.adults[1].ndPensionExclusions = {};
+  assert.equal(complete(ordSame, nd).tax("state-income"), 24);
+  const rrSame = structuredClone(milDispute);
+  rrSame.filingUnit.adults[1].ndPensionExclusions = { railroad: 1 };
+  assert.equal(complete(rrSame, nd).tax("state-income"), 24);
+  const {
+    quantities: dq,
+    results: [dRow],
+  } = calculateHousehold(ordSame, nd);
+  assert.equal(dRow.incomeTax.status, "complete");
+  assert.equal(dq.workers.status, "complete");
+  const dFiled = filedRun(ordSame);
+  const dInput = {
+    data: ndData,
+    quantities: dq,
+    filingUnit: milDispute.filingUnit,
+    workers: dq.workers.value,
+    jurisdictionInputs: dRow.inputs,
+    elections: dRow.incomeTax.value.elections,
+    pass: "final" as const,
+    federal: { pass: "final" as const, lines: dRow.incomeTax.value.federal },
+    federalTaxSubtraction: 0,
+  };
+  assert.equal(calculateStateBase(dInput, { federalData: year.federal }).status, "incomplete");
+  assert.equal(calculateStateCredits({ ...dInput, base: dFiled.base, schedule: dFiled.schedule }).status, "incomplete");
+
+  // Fractional spouse exclusions distinguish military (line 14) from peace-officer (line 9) rounding individually.
+  for (const kind of ["peaceOfficer", "military"] as const) {
+    const frac = household("US-ND", { wages: [70000, 45199], status: "married-filing-jointly", adultAge: 64 });
+    frac.filingUnit.adults[0].annualQualifyingPension = 100.4;
+    frac.filingUnit.adults[0].ndPensionExclusions = { [kind]: 100.4 };
+    frac.filingUnit.adults[1].annualQualifyingPension = 0.4;
+    const r = calculateHousehold(frac, nd).results[0].incomeTax;
+    assert.ok(
+      r.status === "incomplete" && r.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+      `fractional ${kind} must gap`,
+    );
+  }
+
+  // Election replay rejects tied scores when federal/state tax split differs ($10,673/$6 vs $10,679/$0, both score $10,679).
+  const taxSplitTie = household("US-ND", {
+    wages: [80075, 45000],
+    status: "married-filing-jointly",
+    adultAge: 64,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 2000, propertyReliefAlreadyIncluded: true },
+    entries: { annualMortgageInterest: 39949 },
+  });
+  taxSplitTie.filingUnit.adults[1].annualQualifyingPension = 9975;
+  taxSplitTie.filingUnit.adults[1].ndPensionExclusions = { military: 9975 };
+  const tst = calculateHousehold(taxSplitTie, nd).results[0].incomeTax;
+  assert.ok(
+    tst.status === "incomplete" && tst.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#703")),
+  );
+
+  // Election replay rejects tied score/federal/ND taxes when federal election differs (itemized-sales-tax vs itemized-income-tax).
+  const electionTie = household("US-ND", {
+    wages: [78275, 45000],
+    status: "married-filing-jointly",
+    adultAge: 64,
+    tenure: "owner",
+    entries: { annualTaxableSpending: undefined },
+    overrides: { annualPropertyBill: 40399, propertyReliefAlreadyIncluded: true },
+  });
+  electionTie.filingUnit.adults[1].annualQualifyingPension = 9974;
+  electionTie.filingUnit.adults[1].ndPensionExclusions = { military: 9974 };
+  const et = calculateHousehold(electionTie, nd).results[0].incomeTax;
+  assert.ok(
+    et.status === "incomplete" && et.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#703")),
+  );
 });
