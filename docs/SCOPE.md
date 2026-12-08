@@ -7,9 +7,12 @@ The calculator aims to be a quick, see-what-you-get estimate of a household's ye
 line-by-line tax return. Simpler and slightly less precise is acceptable where it keeps the inputs easy.
 
 US senior wage-household returns cover federal, Indiana and North Dakota tax for 2026.
-North Dakota covers wages and classified taxable pensions. Social Security and Railroad Tier 1 equivalent benefits
-are unmodelled and must not be entered as pensions. [Benefit inputs](https://github.com/yuorme/tax-visualizer/issues/703)
-[Federal and Indiana](verification/2026/us/p672-seniors.md) · [North Dakota](verification/2026/us/p673-nd-seniors.md)
+North Dakota covers wages, classified taxable pensions, Social Security (ND-1 line 15), and Railroad Tier 1
+equivalent benefits (ND-1 line 8). Marriage-credit differences between the printed worksheet and NDCC
+§57-38-01.28(4)(a) remain [tracked for final 2026 forms](https://github.com/yuorme/tax-visualizer/issues/703).
+[Federal and Indiana](verification/2026/us/p672-seniors.md) ·
+[North Dakota seniors](verification/2026/us/p673-nd-seniors.md) ·
+[North Dakota retirement](verification/2026/us/p703-nd-retirement.md)
 
 ## Included
 

@@ -1,14 +1,24 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
-import { ndPensionExclusions } from "../../../north-dakota-pension.ts";
+import {
+  invariantAcrossNdPensionClassifications,
+  ndPensionClassification,
+  ndPensionExclusions,
+  ndSubtractions,
+  ndWorksheetBenefitAdjustments,
+} from "../../../north-dakota-pension.ts";
 import { minnesotaMinimumTax } from "../../../schedules/minnesota.ts";
 import { round, ScheduleGap } from "../../../schedules/parameters.ts";
 import { CoverageError, federalLines, number, positive } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { lesserEarnings, worksheetTax } from "./helpers.ts";
 
-function ndMarriageCredit(input: CreditInput, params: Fields, lesser: number) {
-  const taxable = Math.round(input.base.taxableIncome);
+function ndMarriageCredit(
+  input: CreditInput,
+  params: Fields,
+  lesser: number,
+  taxable = Math.round(input.base.taxableIncome),
+) {
   if (
     taxable <= number(params, "joint-taxable-income-above", "USD/year") ||
     lesser <= number(params, "lower-spouse-qualified-income-above", "USD/year")
@@ -25,10 +35,11 @@ function ndMarriageCredit(input: CreditInput, params: Fields, lesser: number) {
 
 export const ndMarriageGap = {
   path: "nd-marriage-credit",
-  reason: "Exempt military or peace-officer pension changes the credit between the statute and worksheet (#703)",
+  reason: "Exempt pension or benefit treatment changes the credit between the statute and worksheet (#703)",
 };
 
-export function ndMarriageWorksheet(reading?: "worksheet" | "statute"): CreditComponentDefinition {
+/** Archived v2 formula (#673): wages and classified pensions without Social Security or Tier 1 benefits. */
+export function ndMarriageWorksheetV2(reading?: "worksheet" | "statute"): CreditComponentDefinition {
   return {
     order: 10,
     scope: "state-unit",
@@ -46,10 +57,99 @@ export function ndMarriageWorksheet(reading?: "worksheet" | "statute"): CreditCo
       });
       const lesser = Math.min(...incomes.map(i => i.worksheet));
       const amount = ndMarriageCredit(input, params, lesser);
-      // The printed worksheet removes lines 8 and 15. NDCC 57-38-01.28(4) limits pensions to ND-taxable income.
+      // The printed worksheet removes line 8. NDCC 57-38-01.28(4) limits pensions to ND-taxable income.
       const statutoryLesser = Math.min(...incomes.map(i => i.statute));
       if (reading === "worksheet" || statutoryLesser === lesser) return { amount };
       const statutoryCredit = ndMarriageCredit(input, params, statutoryLesser);
+      if (reading === "statute") return { amount: statutoryCredit };
+      if (statutoryCredit === amount) return { amount };
+      return {
+        amount: Math.min(statutoryCredit, amount),
+        unresolvedEntitlement: ndMarriageGap,
+      };
+    },
+  };
+}
+
+/** Current v3 formula (#703): separates printed benefit reallocation from statutory NDCC §57-38-01.28(4)(a) income. */
+export function ndMarriageWorksheet(reading?: "worksheet" | "statute"): CreditComponentDefinition {
+  return {
+    order: 10,
+    scope: "state-unit",
+    calculate: ({ input }, { params }) => {
+      const adults = input.filingUnit.adults;
+      const classified = adults.map(adult => ({ adult, ...ndPensionClassification(adult) }));
+      if (Math.round(input.base.taxableIncome) <= number(params, "joint-taxable-income-above", "USD/year"))
+        return { amount: 0 };
+      const workers = adults.map(adult => {
+        const worker = input.workers.find(w => w.workerId === adult.id);
+        if (!worker) throw new CoverageError("workers", "Missing ND-1 spouse wages");
+        return worker;
+      });
+      const benefitAdjustments = ndWorksheetBenefitAdjustments(adults);
+      const ordinarySubtractions = ndSubtractions(adults).total;
+      const score = (candidateAdults: readonly (typeof adults)[number][], taxable: number) => {
+        const incomes = candidateAdults.map((adult, i) => {
+          const pension = adult.annualQualifyingPension ?? 0;
+          const exclusions = adult.ndPensionExclusions ?? {};
+          const railroad = exclusions.railroad ?? 0;
+          // Printed worksheet adds Form 1040 line 6b and subtracts ND-1 lines 8 and 15.
+          const worksheet = decimalSum(workers[i].federalIncomeWages, pension, -railroad, benefitAdjustments[i]);
+          // NDCC §57-38-01.28(4)(a) counts only income included in ND taxable income (exempt benefits = $0).
+          const statute = decimalSum(
+            workers[i].federalIncomeWages,
+            pension,
+            -railroad,
+            -(exclusions.military ?? 0),
+            -(exclusions.peaceOfficer ?? 0),
+          );
+          return { worksheet: Math.round(worksheet), statute: Math.round(statute) };
+        });
+        const amount = ndMarriageCredit(input, params, Math.min(...incomes.map(i => i.worksheet)), taxable);
+        const statutoryCredit = ndMarriageCredit(input, params, Math.min(...incomes.map(i => i.statute)), taxable);
+        return { amount, statutoryCredit };
+      };
+      const unclassified = classified.find(c => c.unclassified);
+      if (unclassified) {
+        const cap = input.schedule.taxBeforeCredits;
+        const line1b = input.base.returnLines.ndFederalTaxableIncome;
+        const gap = {
+          path: "annualQualifyingPension",
+          reason: `Classify ${unclassified.adult.id}'s ND-1 pension exclusions (#703)`,
+        };
+        const invariant = invariantAcrossNdPensionClassifications({
+          adults,
+          workers: input.workers,
+          evaluate: candidateAdults => {
+            const sub = ndSubtractions(candidateAdults).total;
+            const taxable =
+              line1b !== undefined
+                ? Math.max(0, line1b - sub)
+                : Math.max(0, Math.round(input.base.taxableIncome) - (sub - ordinarySubtractions));
+            const { amount, statutoryCredit } = score(candidateAdults, taxable);
+            if (reading === "worksheet") return { applied: Math.min(amount, cap), min: amount, max: amount };
+            if (reading === "statute")
+              return { applied: Math.min(statutoryCredit, cap), min: statutoryCredit, max: statutoryCredit };
+            const wsApplied = Math.min(amount, cap);
+            const stApplied = Math.min(statutoryCredit, cap);
+            if (wsApplied !== stApplied) return undefined;
+            return {
+              applied: wsApplied,
+              min: Math.min(amount, statutoryCredit),
+              max: Math.max(amount, statutoryCredit),
+            };
+          },
+          same: (a, b) => a.applied === b.applied,
+          skipPartial: () => cap === 0,
+        });
+        if (!invariant) throw new CoverageError(gap.path, gap.reason);
+        const min = Math.min(...invariant.outcomes.map(o => o.min));
+        const max = Math.max(...invariant.outcomes.map(o => o.max));
+        if (min === max) return { amount: min };
+        return { amount: min, unresolvedEntitlement: gap };
+      }
+      const { amount, statutoryCredit } = score(adults, Math.round(input.base.taxableIncome));
+      if (reading === "worksheet") return { amount };
       if (reading === "statute") return { amount: statutoryCredit };
       if (statutoryCredit === amount) return { amount };
       return {
@@ -107,7 +207,8 @@ export const worksheetCredits: CreditRegistry = {
       return { amount: ndMarriageCredit(input, params, lesser) };
     },
   },
-  "nd-marriage-penalty-worksheet-v2": ndMarriageWorksheet(),
+  "nd-marriage-penalty-worksheet-v2": ndMarriageWorksheetV2(),
+  "nd-marriage-penalty-worksheet-v3": ndMarriageWorksheet(),
   "mn-alternative-minimum-tax": {
     order: 0,
     scope: "state-unit",

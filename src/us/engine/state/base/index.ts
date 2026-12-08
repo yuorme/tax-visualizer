@@ -36,6 +36,7 @@ const basesExcludingTaxableBenefits = new Set([
   "fl-no-income-base-v1",
   "ma-wage-base",
   "ma-care-wage-base-v1",
+  "nd-resident-income-v3",
   "nj-gross-income-wage-base",
   "pa-gross-compensation",
 ]);
@@ -74,7 +75,9 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         "claimableAsDependent",
         "Resident dependent-filer treatment is verified only for Ohio (#664)",
       );
-    const nd = set.status === "available" && set.programs.some(p => p.program === "nd-resident-income-v2");
+    const nd =
+      set.status === "available" &&
+      set.programs.some(p => p.program === "nd-resident-income-v2" || p.program === "nd-resident-income-v3");
     if (
       input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
       !ohio &&

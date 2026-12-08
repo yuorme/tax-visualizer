@@ -39,7 +39,7 @@ const workerSchema = z.strictObject({
   railroadEquivalentBenefits: benefitStatement.optional(),
   // Classifies this recipient's entire taxable periodic pension. An empty object attests no ND exclusions.
   // Enter eligible portions for ND-1 lines 8 (pension portion only), 9 and 14. SSA and Tier 1 social
-  // security equivalent benefits are outside annualQualifyingPension (#703).
+  // security equivalent benefits are entered on socialSecurityBenefits and railroadEquivalentBenefits.
   ndPensionExclusions: z
     .strictObject({
       railroad: nonnegativeSchema.optional(),

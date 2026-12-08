@@ -165,8 +165,12 @@ test("IA pension enters AGI and both Form 8880 columns, while earned-income cred
   assert.equal(federal.earnedIncomeCredit, 0);
   assert.equal(federal.additionalChildTaxCredit, 0);
   const nd = calculateHousehold(onlyPension, data).results.find(r => r.jurisdiction === "US-ND");
-  assert.ok(nd?.incomeTax.status === "incomplete");
-  assert.ok(nd.incomeTax.gaps.some(gap => gap.path === "annualQualifyingPension"));
+  assert.equal(nd?.incomeTax.status, "complete");
+  assert.equal(nd.tax.lines.find(line => line.id === "state-income")?.amount, 0);
+  onlyPension.filingUnit.adults[0].annualQualifyingPension = 70000;
+  const ndAboveZeroBand = calculateHousehold(onlyPension, data).results.find(r => r.jurisdiction === "US-ND");
+  assert.ok(ndAboveZeroBand?.incomeTax.status === "incomplete");
+  assert.ok(ndAboveZeroBand.incomeTax.gaps.some(gap => gap.path === "annualQualifyingPension"));
 });
 
 test("IA survivor entries share a recipient's taxable pension and round once on line 7", () => {

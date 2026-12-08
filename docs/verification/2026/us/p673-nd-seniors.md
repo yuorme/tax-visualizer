@@ -12,15 +12,16 @@ and eligible SSN enter the federal calculation. North Dakota adds no age exempti
 For each recipient with a federally taxable periodic pension, enter the portions eligible for ND-1 lines 8,
 9 and 14. An explicit empty classification means the whole payment is taxable in ND. Combine spouses within
 each line and round each line to whole dollars. Pension payments enter federal AGI and the senior phaseout.
-Employee FICA applies to wages. Social Security and Railroad Tier 1 equivalent benefits are unmodelled.
-Do not enter them as pensions. [Benefit inputs][benefits]
+Employee FICA applies to wages. Social Security (ND-1 line 15) and Railroad Tier 1 equivalent benefits
+(ND-1 line 8) are entered via their benefit statements rather than as pensions; see
+[North Dakota retirement returns](p703-nd-retirement.md).
 
 | ND-1 line | Treatment |
 | --- | --- |
 | 8 | Subtract the federally taxable railroad pension portion. |
 | 9 | Subtract qualifying employer-plan benefits for a licensed peace officer with 20 years' service or a qualifying disability retirement. |
 | 14 | Subtract qualifying military retirement, including eligible surviving spouses and dual-status technicians. |
-| 15 | Subtract federally taxable Social Security. The household lacks gross benefits and federal line 6b. Social Security and Tier 1 social-security equivalent benefits remain [outside coverage][benefits]. |
+| 15 | Subtract federally taxable Social Security (or the SSA gross-benefit share of line 6b when combined with Tier 1 RRB-1099); see [ND retirement returns](p703-nd-retirement.md). |
 
 The archived ND base continues to cover its original working-age returns. The current US data supports 2026 only.
 Prior-year form layout and whole-dollar precision are carried onto published 2026 brackets. The marriage worksheet
