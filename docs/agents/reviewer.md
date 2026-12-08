@@ -32,7 +32,8 @@ Steps:
    - New data years have reference tests from outside sources.
    - Every estimate, pin and coverage note in docs, test comments and the PR body must link an open issue. Verify
      with `gh issue view N --json state`. A closed issue or missing link blocks. A pin without evidence that
-     correct data can't fix the gap also blocks. A data error always blocks.
+     correct data can't fix the gap also blocks. A data error always blocks
+     (US-only pull requests: subject to the pre-launch rule below).
    - List findings in data the engine doesn't use yet (flagged not modelled) as deferred, unless a value is plainly
      wrong. Deferred findings don't block approval; the pull request that first uses that data must resolve them
      (Milestone 10 retro).
@@ -87,24 +88,32 @@ to the heading. If your verdict is optional for merge, say so in the comment.
 
 ## Pre-launch US (until #640)
 
-A US pull request changes only `data/us/`, `src/us/`, `tests/us/` or US verification notes under
-`docs/verification/<year>/us/`. Use the standard rules for any pull request touching shared or Canadian paths.
+This section applies only to a US-only pull request: every changed path is a US path as `scripts/check-scope.mjs`
+defines it (`data/us/`, `src/us/`, `tests/us/`, US source captures) or a US verification note under
+`docs/verification/<year>/us/`. Shared and Canadian pull requests, and any mix, keep the standard rules, including
+step 7's $2 test.
 
-For US pull requests, request changes only for blocking findings. Measure each dollar finding by what it
-moves in a supported household's total yearly tax (a [launch profile](../SCOPE.md#us-launch-scope); married filing
-separately is not one). This threshold replaces step 7's $2 and any-amount tests. A finding that cannot exceed $15
-is minor and is not filed; one that can is blocking if listed below, otherwise should-fix.
+Request changes only for blocking findings. Measure each dollar finding by the absolute difference in the signed
+annual total tax (USD) that it makes to a supported household in one jurisdiction and tax year
+([definition and launch profiles](../SCOPE.md#us-launch-scope); married filing separately is not one). This replaces
+step 3's "data error always blocks" and step 7's $2 and any-amount tests. Test the combined effect: findings and
+common-case assumptions that each come to $15 or less but together move one household, jurisdiction and year by more
+than $15 count as one finding above $15. A dollar finding that cannot exceed $15 is minor and is not filed; one that
+can is blocking if listed below, otherwise should-fix.
 
 - A result off by more than $15 on a supported household, or a silent zero or unreported coverage gap whose
   missing fact can move that household's total yearly tax by more than $15 (step 7). A linked gap whose missing
-  fact can move it by more than $15 remains acceptable. A "gap" whose possible values differ by $15 or less is not
-  a gap: the code assumes the common case and the tooltip or notes disclose it.
-- A wrong rule, rate, threshold or data value that can exceed $15 for an ordinary household (for example at a
+  fact can move it by more than $15 remains acceptable in an interim review; a launch fixture with an incomplete
+  result fails launch acceptance.
+- A gap or incomplete result emitted for a missing fact whose possible values, singly and combined, differ by $15 or
+  less. The engine assumes the common case and the tooltip or notes disclose it; an unneeded gap blocks.
+- A wrong rule, rate, threshold or data value that can exceed $15 for a supported household (for example at a
   phase-out boundary); a smaller one is minor.
 - New engine behaviour missing the golden cases or targeted tests AGENTS.md requires, including coverage of
   changed rule paths and material boundaries under step 3.
-- A missing or closed issue link, or a pin without the evidence required by step 3.
+- A missing or closed issue link on a real gap, estimate or pin, or a pin without the evidence required by step 3.
+  An immaterial assumption needs disclosure only.
 - A script that misreports state used for decisions.
 
 A mutation survivor in a rule with the required coverage is a should-fix. If there are no blocking findings,
-approve and list should-fix findings for the follow-up issue; minor findings need none.
+approve and list should-fix findings for the follow-up issue. Minor dollar findings of $15 or less need none.
