@@ -2,9 +2,10 @@
 
 This note covers 2026 North Dakota resident returns with Social Security (`socialSecurityBenefits`),
 Railroad Retirement Tier 1 Social Security equivalent benefits (`railroadEquivalentBenefits`), and
-older saved pensions without an ND exclusion classification. Coverage is 2026 only; older tax years
-remain outside this change, and the legacy `federal-taxable-income-with-modifications` base continues
-to raise a linked coverage gap (`#703`) on taxable benefits.
+older saved pensions without an ND exclusion classification. Coverage is 2026 only via versioned
+programs `nd-resident-income-v3` and `nd-marriage-penalty-worksheet-v3`; older tax years and the
+archived `federal-taxable-income-with-modifications`, `nd-resident-income-v2`, and
+`nd-marriage-penalty-worksheet-v2` formulas preserve their prior behavior.
 
 ## Rules and sources
 
@@ -22,89 +23,89 @@ to raise a linked coverage gap (`#703`) on taxable benefits.
   [ND-1 instructions, printed p. 13](../sources/p4-mw-nd-book.txt)
 - **Older saved pensions (`annualQualifyingPension` without `ndPensionExclusions`):** Validate any
   supplied `ndPensionExclusions` unconditionally (rejecting exclusions exceeding the taxable pension).
-  When a positive pension is unclassified, raise the linked `#703` gap only when remaining ND taxable
-  income after known subtractions exceeds the filing status's guaranteed zero-tax band
-  (`firstPositiveBracketFrom - ceil(bandWidth / 2)` from `data/us/2026/midwest/ND.yaml`, i.e. $49,550
-  single / $82,775 joint). Within the zero-tax band, ND income tax and the marriage penalty credit are
-  provably $0 under every possible pension classification.
+  When a positive pension is unclassified, evaluate the real ND schedule (using the carried $50 table
+  band width from `data/us/2026/schedule-parameters/ND.yaml` and published 2026 brackets from
+  `data/us/2026/midwest/ND.yaml`, with carried table and credit thresholds tracked under [#434][issue434])
+  and credits across all admissible classifications (ordinary, railroad, peace-officer, military). Raise
+  the linked `#703` gap only when any admissible classification is incomplete or changes the applied ND
+  tax or credits.
   [2026 ND brackets](../sources/p4-mw-nd-estimated.txt) ·
-  [ND resident table layout](../sources/p600-nd-resident-table.txt)
-- **Marriage penalty credit worksheet (Form ND-1, line 22):** Under both the printed instructions
-  (add Form 1040 lines 4b, 5b, and 6b; subtract ND-1 lines 8 and 15) and NDCC §57-38-01.28(4)(a)
-  (qualifying income included in ND taxable income), Social Security and Railroad Tier 1 equivalent
-  benefits contribute $0 to each spouse's qualified income. The existing linked `#703` coverage gap is
-  retained for exempt military (line 14) and licensed peace-officer (line 9) pensions whenever the
-  printed worksheet and statutory readings produce different applied credits, pending final 2026 ND-1
-  forms.
+  [ND resident table layout](../sources/p600-nd-resident-table.txt) ·
+  [Carried table and credit thresholds][issue434]
+- **Marriage penalty credit worksheet (Form ND-1, line 22):** Under the printed instructions (add Form
+  1040 lines 4b, 5b, and 6b; subtract ND-1 lines 8 and 15), allocate ND-1 line 15 by SSA gross share and
+  line 8's Tier 1 portion by RRB gross share. Under NDCC §57-38-01.28(4)(a) (qualifying income included
+  in ND taxable income), exempt Social Security, Tier 1, railroad, military, and licensed peace-officer
+  pensions contribute $0. When the printed worksheet and statutory readings produce different credits,
+  retain the linked `#703` coverage gap; election selection replays both readings through both passes
+  (even without an initial winner) and accepts the result when both readings choose the same elections
+  and final applied tax.
   [Marriage worksheet, printed pp. 14–15](../sources/p4-mw-nd-book.txt) ·
   [NDCC §57-38-01.28](../sources/p4-mw-r1-nd-credit-law.txt) ·
   [Open issue][issue703]
 
 ## Hand-computed 2026 households
 
-All households are full-year ND renters with zero health premiums, taxable spending, and mileage.
-Federal tax uses the 2026 IRS tax table ($50 midpoint) below $100,000 taxable income and the rate
-schedule at or above $100,000; ND tax uses the carried $50 midpoint table below $100,000 and the
-2026 rate schedule at or above $100,000.
+All households are full-year ND renters with zero health premiums, taxable spending, and mileage unless
+noted. Federal tax uses the 2026 IRS tax table ($50 midpoint) below $100,000 taxable income and the rate
+schedule at or above $100,000; ND tax uses the carried $50 midpoint table below $100,000 and the 2026
+rate schedule at or above $100,000 ([#434][issue434]).
 
-- **Single Social Security recipient (positive ND tax).** Age 65, $80,000 wages, SSA-1099 gross
-  $20,000 / taxable $17,000 / nontaxable $3,000. Federal AGI is $97,000; standard deduction is
-  $16,100 + $2,050 = $18,150; Schedule 1-A Part V enhanced deduction is
-  $6,000 − 6% × ($97,000 − $75,000) = $4,680; federal taxable income is $74,170. Federal table row
-  $74,150–$74,200 (midpoint $74,175) gives round($5,800 + 22% × ($74,175 − $50,400)) = **$11,031**.
-  ND-1 line 1b is $74,170, line 15 is $17,000, and line 18 is $57,170. ND table midpoint $57,175
-  gives round(($57,175 − $49,575) × 1.95%) = **$148** (versus $480 without line 15). Employee FICA
-  is $80,000 × 7.65% = $6,120, for **$17,299** yearly tax. Verified in both household and filed-lines
-  paths.
-- **Single Social Security recipient where line 15 takes ND tax to $0 (zero-rate bracket).** Age 65,
-  $65,000 wages, SSA-1099 gross $20,000 / taxable $17,000 / nontaxable $3,000. Federal AGI is
-  $82,000; standard deduction is $18,150; enhanced deduction is $6,000 − 6% × $7,000 = $5,580;
-  federal taxable income is $58,270. Federal table midpoint $58,275 gives
-  round($5,800 + 22% × $7,875) = **$7,533**. ND-1 line 1b is $58,270 (which would owe $170 without
-  line 15); subtracting $17,000 on line 15 leaves $41,270 (below the $49,575 zero-rate bracket), so
-  ND tax is **$0**. FICA is $4,972.50, for **$12,505.50** yearly tax.
-- **Single Social Security recipient where line 15 floors ND line 18 at $0.** Age 65, $15,000 wages,
-  SSA-1099 gross $25,000 / taxable $15,000 / nontaxable $10,000. Federal AGI is $30,000; deductions
-  are $18,150 + $6,000 = $24,150; federal taxable income is $5,850 (midpoint $5,875 -> **$588**
-  federal tax). ND-1 line 1b is $5,850, line 15 is $15,000, line 18 floors at **$0**, and ND tax is
-  **$0**. FICA is $1,147.50, for **$1,735.50** yearly tax.
-- **Joint couple with Railroad Tier 1 benefits on one spouse.** Both age 65, wages $90,000 and
-  $55,000, spouse 2 RRB-1099 Tier 1 gross $20,000 / taxable $17,000 / nontaxable $3,000. Federal AGI
-  is $162,000; standard deduction is $35,500; enhanced deduction is
-  2 × ($6,000 − 6% × $12,000) = $10,560; federal taxable income is $115,940. Federal schedule gives
-  $11,600 + 22% × ($115,940 − $100,800) = **$14,930.80**. ND-1 line 1b is $115,940, line 8 is
-  $17,000, line 15 is $0, and line 18 is $98,940. ND table midpoint $98,925 gives
-  round(($98,925 − $82,800) × 1.95%) = $314 tax before credit. On the marriage worksheet, Tier 1
-  cancels out (+$17,000 line 6b − $17,000 line 8), so lesser qualified income is $55,000; split is
-  $55,000 − $16,100 = $38,900 (single tax $0) and $98,940 − $38,900 = $60,040 (single tax
-  round($10,465 × 1.95%) = $204); joint schedule tax on $98,940 is round($16,140 × 1.95%) = $315;
-  credit is $315 − $204 = **$111**, leaving **$203** ND tax. FICA is $11,092.50, for **$26,226.30**
-  yearly tax. Identical when spouse order is reversed and in the filed-lines path.
-- **Combined SSA-1099 + RRB-1099 gross-ratio split and railroad pension.** Both age 65, wages
-  $100,000 and $60,000, spouse 1 SSA-1099 gross $10,000 / taxable $1,001 / nontaxable $0, spouse 2
-  RRB-1099 gross $10,000 / taxable $0 / nontaxable $0 and $5,000 railroad pension. Federal AGI is
-  $166,001; standard is $35,500; enhanced is 2 × ($6,000 − 6% × $16,001) = $10,079.88; federal
-  taxable is $120,421.12 -> **$15,916.6464** federal tax. ND-1 line 1b is $120,421. Line 6b ($1,001)
-  splits 50/50 by gross benefits ($500.50 each): line 8 is round($5,000 + $500.50) = **$5,501**,
-  line 15 is round($500.50) = **$501**, total subtractions $6,002, and line 18 is $114,419. ND
-  schedule tax is round(($114,419 − $82,800) × 1.95%) = $617. Marriage credit uses lesser qualified
-  income $60,000 (split $43,900 -> $0; remainder $70,519 -> $408), giving $617 − $408 = **$209**
-  credit and **$408** ND tax. FICA is $12,240, for **$28,564.6464** yearly tax.
-- **Marriage-credit gap with exempt military pension and Social Security.** Joint age 65, wages
-  $90,000 and $40,000, spouse 1 SSA-1099 gross $10,000 / taxable $8,500 / nontaxable $1,500, spouse
-  2 $30,000 pension ($20,000 military). ND line 18 is $94,720; printed worksheet gives $148 credit
-  and NDCC §57-38-01.28(4)(a) gives $13, so the linked `#703` gap fires. When both readings agree
-  at the $319 cap or line 14 + line 15 push ND taxable income below $82,875 ($77,920 -> $0 credit),
-  no gap fires.
+- **Single Social Security recipients with enhanced senior deduction.**
+  - Age 65, $80,000 wages, SSA-1099 gross $20,000 / taxable $17,000 / nontaxable $3,000. Federal AGI is
+    $97,000; standard deduction is $18,150; enhanced deduction is $4,680; federal taxable income is
+    $74,170 (**$11,031** federal tax). ND-1 line 1b is $74,170, line 15 is $17,000, and line 18 is
+    $57,170. ND table midpoint $57,175 gives round(($57,175 − $49,575) × 1.95%) = **$148**. FICA is
+    $6,120, for **$17,299** yearly tax.
+  - Age 67, $100,000 wages, SSA-1099 gross $12,000 / taxable $10,200 / nontaxable $1,800. Federal AGI is
+    $110,200; standard deduction is $18,150; enhanced deduction is $6,000 − 6% × ($110,200 − $75,000) =
+    $3,888; line 1b is $88,162; line 15 leaves $77,962 (midpoint $77,975 -> **$554** ND tax).
+- **Single Social Security recipients at zero ND tax.**
+  - Age 65, $65,000 wages, SSA-1099 $20,000/$17,000: line 1b $58,270 less $17,000 leaves $41,270 ->
+    **$0** ND tax, **$7,533** federal, **$12,505.50** yearly.
+  - Age 65, $15,000 wages, SSA-1099 $25,000/$15,000: line 1b $5,850 less $15,000 floors at **$0** ->
+    **$0** ND tax, **$588** federal, **$1,735.50** yearly.
+- **Joint couple with Railroad Tier 1 benefits on one spouse.** Both age 65, wages $90,000 and $55,000,
+  spouse 2 RRB-1099 Tier 1 $20,000/$17,000. Federal taxable is $115,940 (**$14,930.80** federal tax).
+  ND-1 line 8 is $17,000, line 18 is $98,940 ($314 table tax before credit). Lesser qualified income is
+  $55,000 under both readings, giving **$111** marriage credit, **$203** ND tax, and **$26,226.30**
+  yearly tax.
+- **Unequal SSA-1099 + RRB-1099 gross-ratio split and railroad pension.** Both age 65, wages $100,000
+  and $60,000, spouse 1 SSA-1099 gross $30,000 / taxable $751.50, spouse 2 RRB-1099 gross $10,000 /
+  taxable $250.50 and $5,000 railroad pension. Line 6b ($1,002) splits 75%/25% by gross benefits: line 15
+  is round($751.50) = **$752** and line 8 is round($5,000 + $250.50) = **$5,251** (total $6,003). Line
+  1b is $120,422; line 18 is $114,419; marriage credit is **$209**, ND tax is **$408**, and yearly tax is
+  **$28,564.8928**.
+- **Unclassified saved pension evaluated under the real ND table.** Single age 64, $1 unclassified
+  pension, SSA $10,000/$8,500:
+  - At $65,679 wages, every classification gives $49,579–$49,580 (midpoint $49,575 -> **$0** ND tax,
+    **$12,513.44** yearly).
+  - At $66,124 wages, every classification gives $50,024–$50,025 (midpoint $50,025 -> **$9** ND tax,
+    **$12,655.49** yearly).
+  - At $66,099 wages, $50,000 ($9) vs $49,999 ($8) crosses a table row -> linked `#703` gap fires.
+- **Marriage-credit benefit split and election replay.**
+  - Joint age 64, wages $90,000/$50,000, spouse 1 $10,000/$8,000 SSA, spouse 2 $10,000/$2,000 Tier 1:
+    lines 8 and 15 are $5,000 each and ND taxable income is $107,800 ($488 tax). Printed worksheet leaves
+    $47,000 ($0 credit) while NDCC §57-38-01.28(4)(a) leaves $50,000 ($14 credit) -> `#703` gap fires.
+  - Joint age 66 ND owners, wages $85,900/$50,400, spouse 2 $10,000 military pension and $1,000/$850 SSA,
+    $40,399 net property tax: preliminary credits of $21/$20 leave $1/$2 payments that both hit the
+    $40,400 SALT cap; both replays select `itemized-income-tax` with **$21** final credit, **$1** ND tax,
+    and **$61,703.95** yearly tax.
+  - Joint age 64, wages $59,058/$48,751, SSA $5,000/$4,250 each, spouse 1 Tier 1 $10,000/$3,502, no
+    itemizable expenses: losing itemized hits the marriage gap, while `standard` wins under both readings
+    at $75,609 ND taxable income, **$0** ND tax, and **$18,266.39** yearly tax.
 
 ## Mutation sweep
 
-Twelve single-rule mutations in scratch space outside the repository were tested against
-`tests/us/p703/north-dakota.test.ts` with passing positive controls before and after: **12/12 caught**.
-The mutations dropped the ND base-guard entry, dropped line 15, dropped line 8 Tier 1, replaced the
-gross-benefit ratio with raw per-statement taxable amounts, rounded lines 8 and 15 together, rounded
-Social Security per spouse before combining, unconditionally gapped or never gapped on unclassified
-pensions, shifted the zero-rate ceiling by $1, removed the marriage-worksheet early exit, added Tier 1
-to marriage qualified income, and dropped the `#703` marriage-credit dispute gap.
+Fourteen single-rule mutations in scratch space outside the repository were tested against
+`tests/us/p703/north-dakota.test.ts` with passing positive controls before and after: **14/14 caught**.
+The mutations dropped `nd-resident-income-v3` from the taxable-benefits guard, reversed SSA/RRB gross
+shares, dropped line 9 when SSA is present, skipped the marriage gap when Tier 1 is present, made the
+statutory marriage reading inherit printed benefit adjustments, removed printed benefit adjustments,
+required an initial winner in election replay, disabled election replay, unconditionally gapped or never
+gapped on unclassified pensions, skipped line 15 for enhanced-senior-deduction recipients, rounded
+railroad pension and Tier 1 separately on line 8, gated statutory peace-officer exclusions on taxable
+benefits, and rounded lines 8 and 15 together.
 
+[issue434]: https://github.com/yuorme/tax-visualizer/issues/434
 [issue703]: https://github.com/yuorme/tax-visualizer/issues/703

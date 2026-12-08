@@ -60,3 +60,30 @@ export function ndBenefitLines(adults: readonly Adult[], railroadPension: number
       : Math.round(railroadPension + (line6b * rrbGross) / decimalSum(ssGross, rrbGross));
   return { line8, line15 };
 }
+
+/** Admissible corner ND pension classifications for an adult with an unclassified pension. */
+export function ndAdmissiblePensionExclusions(adult: Adult): readonly PensionExclusions[] {
+  const { exclusions, unclassified } = ndPensionClassification(adult);
+  if (!unclassified) return [exclusions];
+  const pension = adult.annualQualifyingPension ?? 0;
+  return [{}, { railroad: pension }, { peaceOfficer: pension }, { military: pension }];
+}
+
+/**
+ * Per-spouse net adjustment from adding Form 1040 line 6b and subtracting ND-1 lines 8 (Tier 1 share)
+ * and 15 on the printed Marriage Penalty Credit Worksheet.
+ */
+export function ndWorksheetBenefitAdjustments(adults: readonly Adult[]): readonly number[] {
+  const ssGross = decimalSum(...adults.map(a => a.socialSecurityBenefits?.gross ?? 0));
+  const rrbGross = decimalSum(...adults.map(a => a.railroadEquivalentBenefits?.gross ?? 0));
+  const { line8: tier1Line8, line15 } = ndBenefitLines(adults, 0);
+  return adults.map(adult => {
+    const taxable = decimalSum(
+      adult.socialSecurityBenefits?.taxable ?? 0,
+      adult.railroadEquivalentBenefits?.taxable ?? 0,
+    );
+    const ssShare = ssGross > 0 ? (line15 * (adult.socialSecurityBenefits?.gross ?? 0)) / ssGross : 0;
+    const rrbShare = rrbGross > 0 ? (tier1Line8 * (adult.railroadEquivalentBenefits?.gross ?? 0)) / rrbGross : 0;
+    return decimalSum(taxable, -ssShare, -rrbShare);
+  });
+}

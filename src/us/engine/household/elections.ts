@@ -32,7 +32,7 @@ import {
   propertyTaxForDeductions,
   stateCreditRegistry,
 } from "../state/credits/index.ts";
-import { ndMarriageGap, ndMarriageWorksheet } from "../state/credits/regions/mw/worksheets.ts";
+import { ndMarriageGap, ndMarriageWorksheet, ndMarriageWorksheetV2 } from "../state/credits/regions/mw/worksheets.ts";
 import { marylandLocalTaxes } from "../state/credits/regions/sa/maryland-local.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
@@ -603,19 +603,38 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   };
   const { winner, gaps } = bestElection(electionInputs);
   if (gaps.length) {
-    // A fully priced ND election can dominate every disputed candidate. Replay both readings through both
-    // passes: the preliminary marriage award also determines the income tax deducted on Schedule A.
-    if (winner && inputs.data.jurisdiction === "US-ND" && gaps.every(g => g.path === ndMarriageGap.path)) {
-      const alwaysWins = (["worksheet", "statute"] as const).every(reading => {
+    // Replay both ND marriage-credit readings through both passes even when every preliminary candidate
+    // gaps: the preliminary credit also sets the state income tax deducted on Schedule A.
+    if (inputs.data.jurisdiction === "US-ND" && gaps.every(g => g.path === ndMarriageGap.path)) {
+      const [worksheet, statute] = (["worksheet", "statute"] as const).map(reading => {
         const creditRegistry = {
           ...stateCreditRegistry,
-          "nd-marriage-penalty-worksheet-v2": ndMarriageWorksheet(reading),
+          "nd-marriage-penalty-worksheet-v2": ndMarriageWorksheetV2(reading),
+          "nd-marriage-penalty-worksheet-v3": ndMarriageWorksheet(reading),
         };
-        const alternate = bestElection({ ...electionInputs, creditRegistry });
-        // ND has one state filing arrangement per federal election. bestElection retains the first tie.
-        return !alternate.gaps.length && alternate.winner?.elections.federal === winner.elections.federal;
+        return bestElection({ ...electionInputs, creditRegistry });
       });
-      if (alwaysWins) return { status: "complete", value: winner };
+      if (
+        !worksheet.gaps.length &&
+        !statute.gaps.length &&
+        worksheet.winner &&
+        statute.winner &&
+        worksheet.winner.elections.federal === statute.winner.elections.federal &&
+        worksheet.winner.elections.state === statute.winner.elections.state &&
+        worksheet.winner.score === statute.winner.score &&
+        worksheet.winner.federal.netIncomeTax === statute.winner.federal.netIncomeTax &&
+        worksheet.winner.stateTaxes.length === statute.winner.stateTaxes.length &&
+        worksheet.winner.stateTaxes.every((u, i) => u.netIncomeTax === statute.winner?.stateTaxes[i].netIncomeTax)
+      ) {
+        const agreed =
+          winner &&
+          winner.elections.federal === worksheet.winner.elections.federal &&
+          winner.elections.state === worksheet.winner.elections.state &&
+          winner.score === worksheet.winner.score
+            ? winner
+            : worksheet.winner;
+        return { status: "complete", value: agreed };
+      }
     }
     if (winner && gaps.every(g => nontaxableBenefitPath.test(g.path))) {
       // Price each candidate at both Schedule R bounds, using that pass's AGI and the original statements.

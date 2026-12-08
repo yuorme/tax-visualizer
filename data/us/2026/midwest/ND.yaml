@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: nd-base
-        program: nd-resident-income-v2
+        program: nd-resident-income-v3
         stage: state-base
         effective:
           from: 2026-01-01
@@ -249,7 +249,7 @@ incomeTax:
     status: available
     programs:
       - id: nd-marriage-credit
-        program: nd-marriage-penalty-worksheet-v2
+        program: nd-marriage-penalty-worksheet-v3
         stage: state-credit
         effective:
           from: 2026-01-01

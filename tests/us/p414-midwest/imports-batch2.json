@@ -17,8 +17,8 @@
     {
       "path": "data/us/2026/midwest/ND.yaml",
       "sha256": "30837a2b67479cd79682bf7bffce6a624b21732f0cb2283cfbe90358870cac5d",
-      "productionSha256": "bf32f8f4fe10ae48dcf6c78c71e57315bb15f7b9c695fca3ab730e04d37bb989",
-      "change": "#600 review r2: corrected the deferred college contribution cap. #600 review: resident-table projection and whole-dollar return schedule using published bracket bases. #608: Enable the separate property relief program. #649: Include early payment and leased mobile-home lots. #673: ND-1 senior and pension base and marriage worksheet."
+      "productionSha256": "d830292d933d73cc3cf439a4cbfa8b56210b6e21ae9825e40b58a9dfa14fc767",
+      "change": "#600 review r2: corrected the deferred college contribution cap. #600 review: resident-table projection and whole-dollar return schedule using published bracket bases. #608: Enable the separate property relief program. #649: Include early payment and leased mobile-home lots. #673: ND-1 senior and pension base and marriage worksheet. #703: Version ND-1 base (v3) and marriage worksheet (v3) for Social Security and Railroad Tier 1 benefits."
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",

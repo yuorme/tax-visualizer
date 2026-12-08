@@ -5,7 +5,7 @@ import { kansas, minnesota, nebraska } from "./deductions.ts";
 import { indianaResident } from "./indiana.ts";
 import { iowa, iowaAgeBased } from "./iowa.ts";
 import { missouri } from "./missouri.ts";
-import { northDakota } from "./north-dakota.ts";
+import { northDakota, northDakotaV2 } from "./north-dakota.ts";
 import { ohioResident } from "./ohio.ts";
 import { federalTaxable, ohio, personalExemptions, wisconsin, wisconsinResident } from "./simple.ts";
 
@@ -28,7 +28,8 @@ export const rules: StateBaseRegistry = {
       );
     return federalTaxable(context);
   },
-  "nd-resident-income-v2": northDakota,
+  "nd-resident-income-v2": northDakotaV2,
+  "nd-resident-income-v3": northDakota,
   "ne-adjusted-gross-income-deductions": nebraska,
   "agi-less-income-tiered-exemptions-and-medical": ohio,
   "oh-resident-income-v2": ohioResident,
