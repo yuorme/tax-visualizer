@@ -1,6 +1,6 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
-import { ndPensionExclusions } from "../../../north-dakota-pension.ts";
+import { ndPensionClassification, ndPensionExclusions } from "../../../north-dakota-pension.ts";
 import { minnesotaMinimumTax } from "../../../schedules/minnesota.ts";
 import { round, ScheduleGap } from "../../../schedules/parameters.ts";
 import { CoverageError, federalLines, number, positive } from "../../shared.ts";
@@ -33,11 +33,15 @@ export function ndMarriageWorksheet(reading?: "worksheet" | "statute"): CreditCo
     order: 10,
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
+      for (const adult of input.filingUnit.adults) ndPensionClassification(adult);
+      if (Math.round(input.base.taxableIncome) <= number(params, "joint-taxable-income-above", "USD/year"))
+        return { amount: 0 };
       const incomes = input.filingUnit.adults.map(adult => {
         const worker = input.workers.find(w => w.workerId === adult.id);
         if (!worker) throw new CoverageError("workers", "Missing ND-1 spouse wages");
         const pension = adult.annualQualifyingPension ?? 0;
         const exclusions = ndPensionExclusions(adult);
+        // Form 1040 line 6b benefits are added and then removed by ND-1 lines 8 and 15 under both readings.
         const worksheet = decimalSum(worker.federalIncomeWages, pension, -(exclusions.railroad ?? 0));
         return {
           worksheet: Math.round(worksheet),

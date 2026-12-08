@@ -36,6 +36,7 @@ const basesExcludingTaxableBenefits = new Set([
   "fl-no-income-base-v1",
   "ma-wage-base",
   "ma-care-wage-base-v1",
+  "nd-resident-income-v2",
   "nj-gross-income-wage-base",
   "pa-gross-compensation",
 ]);

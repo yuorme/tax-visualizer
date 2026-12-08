@@ -279,7 +279,7 @@ function filedStateInput(s: UsScenario) {
 test("taxable benefits gap for income-tax bases and pass through no-income-tax and gross-wage states", () => {
   for (const [home, issue] of [
     ["US-IL", "#724"],
-    ["US-ND", "#703"],
+    ["US-ND", undefined],
     ["US-CA", "#724"],
     ["US-DC", "#724"],
     ["US-TX", undefined],
