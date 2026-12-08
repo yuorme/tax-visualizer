@@ -98,8 +98,10 @@ annual total tax (USD) that it makes to a supported household in one jurisdictio
 ([definition and launch profiles](../SCOPE.md#us-launch-scope); married filing separately is not one). This replaces
 step 3's "data error always blocks" and step 7's $2 and any-amount tests. Test the combined effect: findings and
 common-case assumptions that each come to $15 or less but together move one household, jurisdiction and year by more
-than $15 count as one finding above $15. A dollar finding that cannot exceed $15 is minor and is not filed; one that
-can is blocking if listed below, otherwise should-fix.
+than $15 count as one finding above $15. A dollar finding that cannot exceed $15 is minor; one that can is blocking
+if listed below, otherwise should-fix. List minor findings above $2 (including a disclosed common-case assumption
+that can exceed $2) separately in the verdict for the Minor Errors milestone; findings of $2 or less are rounding
+and are not filed.
 
 - A result off by more than $15 on a supported household, or a silent zero or unreported coverage gap whose
   missing fact can move that household's total yearly tax by more than $15 (step 7). A linked gap whose missing
@@ -116,4 +118,4 @@ can is blocking if listed below, otherwise should-fix.
 - A script that misreports state used for decisions.
 
 A mutation survivor in a rule with the required coverage is a should-fix. If there are no blocking findings,
-approve and list should-fix findings for the follow-up issue. Minor dollar findings of $15 or less need none.
+approve and list should-fix findings for the follow-up issue. The separate minor list goes in its own issue.

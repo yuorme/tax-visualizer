@@ -19,7 +19,8 @@ equivalent benefits (ND-1 line 8). Marriage-credit differences between the print
 All 51 jurisdictions compared with the provinces, for every household profile except married filing separately:
 single, MFJ and head of household; with and without children; child and dependent care credit; seniors; Social
 Security and pensions; renters and owners; low income with EITC; high income with itemized deductions. Married filing
-separately is post-launch (backlog). These are the supported households that the pre-launch review rules refer to.
+separately is post-launch, tracked in milestone "18 · US married filing separately (backlog)". These are
+the supported households that the pre-launch review rules refer to.
 
 Acceptance: each launch profile matches hand-worked or table-based expectations and a pinned PolicyEngine run within
 the $15 [materiality threshold](../AGENTS.md#rules-that-keep-the-numbers-trustworthy). The measure is the absolute
