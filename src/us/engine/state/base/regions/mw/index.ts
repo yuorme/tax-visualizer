@@ -29,6 +29,7 @@ export const rules: StateBaseRegistry = {
     return federalTaxable(context);
   },
   "nd-resident-income-v2": northDakota,
+  "nd-resident-income-v3": northDakota,
   "ne-adjusted-gross-income-deductions": nebraska,
   "agi-less-income-tiered-exemptions-and-medical": ohio,
   "oh-resident-income-v2": ohioResident,
@@ -40,7 +41,7 @@ export const midwestBaseCoverage = {
   year: "2026 only; collector projections and carried/draft rules retain their evidence flags",
   assumptions: [
     "Full-year ordinary private-sector wages. Iowa also supports taxable qualified pensions, including age, disability and survivor exclusions under §422.7(19).",
-    "ND covers wages and classified taxable pensions. Social Security and Railroad Tier 1 equivalent benefits are unmodelled and must not be entered as pensions (#703).",
+    "ND covers wages, classified taxable pensions and separate Social Security and railroad equivalent benefit statements.",
     "CTC/ODC flags attest federal dependent eligibility; newborn age establishes current-year birth. Older first-time claims/adoptions are not inferred.",
     "Indiana additional foster-child exemption requires the supplied residence months to cover the entire calendar year.",
     "Federal married-separate returns and their spouse-match rules are outside P3 launch filing statuses.",

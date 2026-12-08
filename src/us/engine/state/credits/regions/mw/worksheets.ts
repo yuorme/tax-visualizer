@@ -1,6 +1,6 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
-import { ndPensionExclusions } from "../../../north-dakota-pension.ts";
+import { ndPensionExclusions, ndRetirementLines, ndWorksheetBenefits } from "../../../north-dakota-pension.ts";
 import { minnesotaMinimumTax } from "../../../schedules/minnesota.ts";
 import { round, ScheduleGap } from "../../../schedules/parameters.ts";
 import { CoverageError, federalLines, number, positive } from "../../shared.ts";
@@ -33,29 +33,46 @@ export function ndMarriageWorksheet(reading?: "worksheet" | "statute"): CreditCo
     order: 10,
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
-      const incomes = input.filingUnit.adults.map(adult => {
+      const { adults } = input.filingUnit;
+      const unknown = adults.some(a => a.annualQualifyingPension && !a.ndPensionExclusions);
+      // If any filed pension line can vary, the return already needs this classification.
+      // Otherwise each unclassified payment is below one dollar, so its endpoints span every rounded income.
+      if (unknown) ndRetirementLines(input.filingUnit);
+      const incomes = adults.map(adult => {
         const worker = input.workers.find(w => w.workerId === adult.id);
         if (!worker) throw new CoverageError("workers", "Missing ND-1 spouse wages");
         const pension = adult.annualQualifyingPension ?? 0;
-        const exclusions = ndPensionExclusions(adult);
-        const worksheet = decimalSum(worker.federalIncomeWages, pension, -(exclusions.railroad ?? 0));
+        const exclusions = ndPensionExclusions(adult, false);
+        const worksheet = decimalSum(worker.federalIncomeWages, pension);
         return {
-          worksheet: Math.round(worksheet),
-          statute: Math.round(decimalSum(worksheet, -(exclusions.military ?? 0), -(exclusions.peaceOfficer ?? 0))),
+          worksheet,
+          statute: decimalSum(worksheet, -(exclusions.military ?? 0), -(exclusions.peaceOfficer ?? 0)),
+          unknown: adult.ndPensionExclusions ? 0 : pension,
         };
       });
-      const lesser = Math.min(...incomes.map(i => i.worksheet));
-      const amount = ndMarriageCredit(input, params, lesser);
-      // The printed worksheet removes lines 8 and 15. NDCC 57-38-01.28(4) limits pensions to ND-taxable income.
-      const statutoryLesser = Math.min(...incomes.map(i => i.statute));
-      if (reading === "worksheet" || statutoryLesser === lesser) return { amount };
-      const statutoryCredit = ndMarriageCredit(input, params, statutoryLesser);
-      if (reading === "statute") return { amount: statutoryCredit };
-      if (statutoryCredit === amount) return { amount };
-      return {
-        amount: Math.min(statutoryCredit, amount),
-        unresolvedEntitlement: ndMarriageGap,
-      };
+      function awards(rule: "worksheet" | "statute", adjustments: number[]) {
+        const lesser = Math.min(...incomes.map((i, n) => Math.round(decimalSum(i[rule], adjustments[n]))));
+        const amount = ndMarriageCredit(input, params, lesser);
+        const low = Math.min(...incomes.map((i, n) => Math.round(decimalSum(i[rule], adjustments[n], -i.unknown))));
+        return low === lesser ? [amount] : [amount, ndMarriageCredit(input, params, low)];
+      }
+      const adjustments = ndWorksheetBenefits(input.filingUnit);
+      const rules = reading ? [reading] : (["worksheet", "statute"] as const);
+      const byRule = rules.map(rule => adjustments.map(column => awards(rule, column)));
+      const amounts = byRule.flat(2);
+      const amount = Math.min(...amounts);
+      if (amount === Math.max(...amounts)) return { amount };
+      const classificationChangesCredit = byRule.flat().some(credits => credits.some(value => value !== credits[0]));
+      const allocationChangesCredit = byRule.some(columns => columns.some(c => c[0] !== columns[0][0]));
+      const gap = classificationChangesCredit
+        ? { path: "annualQualifyingPension", reason: "Classify the pension that can change ND qualified income (#703)" }
+        : allocationChangesCredit
+          ? {
+              path: "ndBenefitAllocation",
+              reason: "Spouse allocation of the rounded ND-1 benefit lines changes the credit (#703)",
+            }
+          : ndMarriageGap;
+      return { amount, unresolvedEntitlement: gap };
     },
   };
 }

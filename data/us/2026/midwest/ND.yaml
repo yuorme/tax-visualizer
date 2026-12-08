@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: nd-base
-        program: nd-resident-income-v2
+        program: nd-resident-income-v3
         stage: state-base
         effective:
           from: 2026-01-01
@@ -17,14 +17,16 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a1
+        evidence:
           sources:
             - p4-mw-nd-income
             - p4-mw-nd-book
             - p4-mw-nd-estimated
-          vintage: "2026"
-          basis: published
-          estimated: false
+          vintage: "2025; 2026"
+          basis: derived
+          estimated: true
+          derivation: Carry the ND-1 retirement line layout and gross-benefit ratio onto the 2026 estimated return
+            pending the final booklet (https://github.com/yuorme/tax-visualizer/issues/434).
         params:
           starting-point: federal-taxable-income
           section125: follows-federal-w2
@@ -35,7 +37,11 @@ incomeTax:
             status: available
             value: 0
             unit: USD/year
-            evidence: *a1
+            evidence: &a1
+              sources: [p4-mw-nd-income, p4-mw-nd-book, p4-mw-nd-estimated]
+              vintage: "2026"
+              basis: published
+              estimated: false
   schedule:
     status: available
     programs:
@@ -290,9 +296,9 @@ incomeTax:
             taxable amount and joint taxable income minus it. Credit is positive joint schedule tax less these
             two single taxes, capped at maximum and remaining tax; round whole dollars. The qualified-income
             eligibility cutoff is not the deduction.
-          qualified-income: Compute separately for each spouse from taxable wages and pensions. The worksheet
-            removes railroad benefits. Verify the result under the statutory taxable-income limit when
-            military or peace-officer exclusions apply (https://github.com/yuorme/tax-visualizer/issues/703).
+          qualified-income: Compute separately for each spouse from wages, taxable pensions and federal line 6b.
+            Remove the spouse's share of ND-1 lines 8 and 15. Verify the statutory taxable-income limit when military or
+            peace-officer exclusions apply (https://github.com/yuorme/tax-visualizer/issues/703).
           lower-spouse-standard-deduction:
             status: available
             value: 16100

@@ -1,0 +1,538 @@
+Title: ND-1 retirement subtractions and marriage-credit worksheet
+URL: https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf
+Fetched: 2026-12-07
+SHA-256 of the original: cea20eda0416339cdd2b049c67c772ca62665eafe2f0384795204c4197b4d75b
+Publication date modified: 2026-04-15
+PDF pages: 14-17 of 31
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 14 of 31 ---
+
+North DakotaLine 2 ‑ Contribution adjustment
+Enter on this line the amount, if any,
+from Schedule ND-1PG, line 15,
+or Schedule ND-1QEC, line 16.
+However, if you are claiming a credit
+on both Schedule ND-1PG, line 7, and
+Schedule ND-1QEC, line 5, or you are
+claiming an endowment credit from a
+North Dakota Schedule K-1, obtain and
+complete the Contribution Adjustment
+Worksheet to calculate the amount to enter
+on this line. The worksheet is available
+online at tax.nd.gov. Include a copy of the
+worksheet.
+If you claimed the standard deduction on
+your 2025 Form 1040 or 1040-SR, line 12,
+you do not have to make an adjustment on
+this line unless you are claiming a credit on
+Schedule ND-1QEC based on a contribution
+you made from an individual retirement
+account under I.R.C. § 408(d). See the
+instructions to Schedule ND-1QEC, line 13.
+If you are only claiming an unused planned
+gift or endowment credit carried over from a
+prior tax year, and none of the contribution
+on which it is based was carried over and
+deducted on your 2025 Form 1040 or
+1040-SR, no adjustment is required on this
+line.
+Line 5 ‑ U.S. obligation interest
+Enter the following on this line:
+• Interest income from U.S. obligations.
+• Interest income from other securities that
+is specifically exempted from state income
+tax by federal statute.
+• The portion of dividend income from a
+mutual fund attributable to investment
+in U.S. obligations and other securities
+the interest from which is exempted from
+state income tax by federal statute.
+Common sources of interest income that may
+be entered on this line include:
+• U.S. savings bonds and Treasury bills and
+notes.
+• Securities issued by:
+Banks for cooperatives
+Commodity Credit Corporation
+Federal Deposit Insurance Corporation
+Federal Farm Credit System
+Federal Home Loan Banks
+Federal Intermediate Credit Banks
+Federal Land Banks
+Federal Savings & Loan Insurance
+Corporations
+Student Loan Marketing Association
+Do not enter on this line interest income
+from securities of the Federal Home Loan
+Mortgage Corporation (Freddie Mac), Federal
+National Mortgage Association (Fannie
+Mae), and Government National Mortgage
+Association (Ginnie Mae), nor from a federal
+income tax refund or repurchase agreement.
+Line 6 ‑ Net long‑term capital gain
+exclusion
+If your federal taxable income includes a net
+long-term capital gain (including a capital
+gain distribution from a mutual fund), you
+may be able to exclude 40 percent of the gain
+from your North Dakota taxable income. If
+you were a full-year nonresident or a part-
+year resident of North Dakota for the year,
+only a net long-term capital gain reportable
+to North Dakota is eligible for the exclusion.
+A net long-term capital gain included in an
+amount entered on line 7, or 16 of Form ND-1
+is not eligible for the exclusion.
+Complete the worksheet on page 13 to
+calculate the amount to enter on this line.
+Line 7 ‑ Native American’s exempt
+income
+If you are an enrolled member of a federally-
+recognized Indian tribe who lived on any
+Indian reservation in North Dakota for all of
+2025, enter on this line income you derived
+from sources on any Indian reservation in
+North Dakota. This includes the portion of
+the Standing Rock and Lake Traverse Indian
+Reservations situated in South Dakota.
+Do not enter income derived from non-
+reservation sources in North Dakota. If you
+lived in North Dakota in 2025, but you did
+not reside on an Indian reservation for part
+or all of 2025, do not enter income earned or
+received while living off the reservation.
+Line 8 ‑ U.S. Railroad Retirement
+Board benefits
+Enter on this line the portion of any
+unemployment, sick pay, or retirement
+benefits received from the U.S. Railroad
+Retirement Board that are taxable on your
+federal income tax return. The U.S. Railroad
+Retirement Board will be shown as the
+payer or employer on the Form 1099-G
+(unemployment), Form W-2 (sick pay),
+or Forms RRB-1099 and RRB-1099-R
+(retirement) issued to you.
+Line 9 - Licensed peace officer
+retirement benefits exclusion
+Certain retirement benefits of a licensed
+peace officer are excludable from
+North Dakota taxable income. The exclusion
+is allowable for a retired licensed peace
+officer with a minimum of 20 years of service
+or that was retired disabled. If allowable, enter
+on this line the amount of taxable retirement
+benefits included in federal taxable income on
+Form 1040 or Form 1040-SR, line 5b. Only
+include benefits issued by your employer’s
+retirement plan, generally found on Form
+1099-R, box 2a. Attach Form 1099-R to your
+return.
+For the first tax year claiming this exclusion,
+also provide the following with your return:
+• If having at least 20 years of licensed
+status in North Dakota:
+O Attach page 1 of your Peace Officer
+Standards and Training (POST)
+board training profile document.
+A copy may be obtained from the
+POST board.
+• If meeting 20 years of licensed status
+attributable to service other states:
+O Attach documentation from each
+official licensing board or jurisdiction
+to reflect the years or term of
+licensed service, totaling at least 20
+years.
+• For retired disabled:
+O Attach the documentation from
+the employer’s plan or medical
+documentation to substantiate the
+individual became medically or
+physically disabled while employed
+as a licensed peace officer and
+unable to discharge the person’s
+duties.
+For additional information, please see
+Guideline – Income Tax: Licensed Peace
+Officer Retirement Exclusion on our
+website.
+Line 10 ‑ Servicemember Civil
+Relief Act adjustment
+If you were a full-year nonresident of North
+Dakota for the tax year, enter on this line
+compensation received for active duty in
+the U.S. armed forces or the commissioned
+corps of the Public Health Service or National
+Oceanic and Atmospheric Administration. If
+a part-year resident, only enter the amount
+received for service while a nonresident of
+North Dakota. Include a copy of Form W‑2
+showing the military pay.
+12
+
+--- PDF page 15 of 31 ---
+
+North DakotaLine 11 ‑ Military pay exclusion
+Enter on this line the military pay you received
+as a member of the U.S. armed forces on
+active and reserve duty and a member of
+the national guard. The deduction is allowed
+to the extent the military pay is included
+in federal taxable income. Military pay for
+purposes of this deduction is all military pay,
+including federal pay for training, education,
+mobilization, and bonuses and state pay
+when called to state active duty. Include a
+copy of Form W‑2 showing the military
+pay.
+If you included wages as a Dual Status
+Technician on line 11, include a copy of
+Standard Form 50 (SF-50), Notification of
+Personnel Action.
+If you included income on line 10 for federal
+active duty pay under the Servicemember
+Civil Relief Act, do not include that income on
+line 11.
+Line 12 ‑ ND College SAVE
+contribution deduction
+If you made a contribution during the tax year
+to a North Dakota College SAVE account
+administered by the Bank of North Dakota,
+you are allowed a deduction for the
+contribution, up to a maximum of $5,000
+($10,000, if married filing jointly). You are
+allowed the deduction regardless of whether
+you or someone else owns the account. A
+rollover of funds from another I.R.C. § 529
+college savings plan into a North Dakota
+College SAVE account does not qualify.
+Line 13 - Qualified dividend
+exclusion
+If you were a full-year resident of North
+Dakota during the tax year, multiply the
+qualified dividends from Form 1040 or
+1040-SR, line 3a, by 40 percent and enter the
+result.
+If you were a part-year resident or full-year
+nonresident of North Dakota during the tax
+year, multiply the portion of the qualified
+dividends from Form 1040 or 1040-SR,
+line 3a, that are reported to North Dakota by
+40% and enter the result.
+Note: Only include dividends that are
+reported on Schedule ND-1NR, line 2,
+column B.
+Line 14 - Military retirement benefit
+exclusion
+If you are a retired military service member,
+or a surviving spouse of a deceased retired
+military service member, enter on this line
+the amount of taxable military retirement
+benefits that you reported on Form 1040
+or Form 1040-SR, line 5b. Include benefits
+received as a retired member of the U.S.
+armed forces or its reserve components, Army
+National Guard, or Air Force National Guard.
+“U.S. armed forces” means the Army, Navy,
+Air Force, Marine Corps, and Coast Guard.
+Retirement benefits received for federal civil
+service employment as a dual status military
+technician under Title 32 or Title 10 are also
+eligible for this deduction. Include a copy of
+Form 1099‑R.
+Line 15 - Social security benefit
+exclusion
+Enter on this line the taxable portion of
+your Social Security benefit`s reported on
+Form 1040 or 1040-SR, line 6b.
+Do not enter on this line taxable Tier 1 Social
+Security equivalent benefits reported on
+a Form RRB-1099 from the U.S. Railroad
+Retirement Board; instead, enter the taxable
+portion of these benefits on Form ND-1, line
+8.
+If you receive both Tier 1 benefits
+(Form RRB-1099) and social security benefits
+(Form SSA-1099) determine the amount
+to enter on Form ND-1, lines 8 and 15,
+respectively, by multiplying the amount from
+Form 1040 or 1040-SR, line 6b, by a ratio
+equal to the gross amount of each type of
+benefit divided by the gross amount of both
+benefits combined.
+13
+Worksheet For Net Long‑Term Capital Gain Exclusion (Form ND‑1, Line 6)
+Capital gain distribution — If you reported capital gain distributions on Form 1040 or 1040-SR, line 7 (and you did not have to complete
+Schedule D), skip lines 1 and 2 and enter the distributions on line 3 of this worksheet.
+1. Enter amount from 2025 Schedule D (Form 1040), line 15. If zero or less, stop here; no exclusion is allowed .................................1 _____________
+2. Enter amount from 2025 Schedule D (Form 1040), line 16. If zero or less, stop here; no exclusion is allowed .................................2 _____________
+3. Enter the smaller of line 1 or line 2......................................................................................................................................................3 _____________
+• If a full-year resident, enter the amount from line 3 on line 5 and go to line 6.
+• If a full-year nonresident or part-year resident, go to line 4.
+4. Complete lines 4a through 4d using only the capital gains and losses reportable to North Dakota:
+a. North Dakota net short-term capital gain (loss) .............................................................................................................................4a _____________
+b. North Dakota net long-term capital gain (loss) ..............................................................................................................................4b _____________
+c. Combine lines 4a and 4b. If zero or less, enter -0- .......................................................................................................................4c _____________
+d. Enter the smaller of line 4b or line 4c ............................................................................................................................................4d _____________
+5. If a full-year resident, enter amount from line 3. Otherwise, enter smaller of line 3 or line 4d ............................................................5 _____________
+6. Portion of line 5 included in an amount entered on Form ND-1, line 7, or 16 .....................................................................................6 _____________
+7. Subtract line 6 from line 5 ...................................................................................................................................................................7 _____________
+8. Multiply line 7 by 40% (.40). Enter this amount on Form ND-1, line 6 ................................................................................................8 _____________
+
+--- PDF page 16 of 31 ---
+
+North DakotaLine 16 ‑ Other additions/
+subtractions
+See the instructions to Schedule ND-1SA for
+information about the following:
+• Lump sum distribution from Federal
+Form 4972
+• Loss from S corporation taxed as
+C corporation
+• Renaissance zone income exemption
+• New or expanding business income
+exemption
+• Human organ donor deduction
+• Employee workforce recruitment exclusion
+• Stillborn child deduction
+• College expense reimbursement
+deduction
+• Income from S corporation taxed as
+C corporation
+Enter on this line the total subtractions from
+Schedule ND-1SA.
+Include Schedule ND‑1SA.
+Line 20 ‑ Tax
+If you were a full‑year resident for the
+tax year, use the Tax Table on page 20 to
+calculate your tax. This also applies if you are
+married filing jointly and both you and your
+spouse were full-year residents for the tax
+year.
+If you were a full‑year nonresident or a
+part‑year resident for the tax year, you must
+complete Schedule ND-1NR to calculate your
+tax. This also applies if you are married filing
+jointly and either you or your spouse was
+a nonresident for part or all of the tax year.
+Include Schedule ND‑1NR.
+Farm income averaging — If you have farm
+income and used Schedule J (Form 1040) to
+calculate your federal income tax for 2025,
+you may be able to lower your North Dakota
+income tax by completing Schedule ND-1FA.
+Include Schedule ND‑1FA.
+Sale of tax credit — If you received any
+proceeds from the sale of a North Dakota
+research expense tax credit to another
+taxpayer, you must obtain and complete
+Schedule ND-1CS to calculate your tax.
+Include Schedule ND‑1CS.
+Line 21 ‑ Credit for income tax paid
+to another state
+If you were a full-year resident or part-year
+resident of North Dakota who paid income
+tax to another state or local jurisdiction in that
+state, you may be eligible for an income tax
+credit. Obtain Schedule ND-1CR for more
+information. Include Schedule ND‑1CR.
+Line 22 ‑ Marriage penalty credit
+You may be eligible for a tax credit if all of the
+following apply:
+• You are married and filing a joint return
+with your spouse.
+• Your joint North Dakota taxable income
+on line 18 of Form ND-1 is more than
+$81,036.
+• Both you and your spouse have qualified
+income. See “What’s included in qualified
+income?” below.
+• The qualified income of the spouse with
+the lower qualified income is more than
+$47,550.
+Although you meet all of the above conditions,
+your fact situation may not produce a credit
+under the calculation formula prescribed by
+law. Complete the worksheet on page 14 to
+calculate the credit amount, if any, allowed to
+you.
+14
+Marriage Penalty Credit Worksheet
+Complete this worksheet to determine the amount to enter on Form ND-1, line 22.
+1. Is your filing status Married filing jointly?
+ No. Stop; you do not qualify for the credit.
+ Yes. Enter your taxable income from Form ND-1, line 18 ...................... 1 ___________
+2. Is the amount on line 1 more than $81,036?
+ No. Stop; you do not qualify for the credit.
+ Yes. Go to line 3.
+3. a. Enter your qualified income ....................................... 3a __________
+b. Enter your spouse’s qualified income ........................ 3b __________
+4. Enter the smaller of line 3a or line 3b ........................................................... 4 __________
+5. Is the amount on line 4 more than $47,550?
+ No. Stop; you do not qualify for the credit.
+ Yes. Go to line 6 ..................................................................................... 5 __________
+6. Subtract line 5 from line 4 ............................................................................. 6 __________
+7. Calculate the tax on the amount on line 6 using the
+Single tax rate schedule on page 27 ........................................................... 7 __________
+8. Subtract line 6 from line 1 ...........................................8 ___________
+9. Calculate the tax on the amount on line 8 using the
+Single tax rate schedule on page 27 ........................................................... 9 __________
+10. Calculate the tax on the amount on line 1
+using the Married filing jointly tax rate
+schedule on page 27 ................................................10 ___________
+11. Add lines 7 and 9 ........................................................................................ 11 __________
+12. Subtract line 11 from line 10. If result is zero or less,
+stop; you do not qualify for the credit.......................................................... 12 __________
+13. Maximum credit .......................................................................................... 13 __________
+14. Enter smaller of line 12 or line 13 ............................................................... 14 __________
+ If you and your spouse are full-year residents, enter amount from
+line 14 on Form ND-1, line 22. Do not complete lines 15 and 16.
+ If you completed Schedule ND-1NR, complete lines 15 and 16.
+15. Enter ratio from Schedule ND-1NR, line 20...............................................15 __________
+16. Multiply line 14 by line 15. Enter this amount on
+Form ND-1, line 22 ..................................................................................... 16 __________
+312.00
+15,750.00
+
+--- PDF page 17 of 31 ---
+
+North DakotaCalculate qualified income for lines 3a and
+3b of the worksheet by adding the following
+amounts separately for you and your spouse:
+• Wages, salaries, tips, etc. reported on
+Form 1040 or 1040-SR, line 1z.
+• Net self-employment income reported on
+Schedule SE (Form 1040 or 1040-SR),
+line 3, reduced by the self-employment
+tax deduction reported on Form 1040 or
+1040-SR, Schedule 1, line 15.
+• Taxable portion of IRAs, pensions,
+annuities, and social security benefits
+reported on Form 1040 or 1040-SR, lines
+4b, 5b, and 6b.
+Reduce this total by amounts entered
+on Form ND‑1, lines 8 and 15.
+Line 23 ‑ Other credits
+For other credits that may apply to you, see
+Schedule ND-1TC and its instructions. Enter
+on this line the total credits from Schedule
+ND-1TC. Include Schedule ND‑1TC.
+Line 26 ‑ Withholding
+Enter the North Dakota income tax
+withholding shown on a 2025 Form W-2,
+Form 1099, or North Dakota Schedule K-1.
+Also enter North Dakota income tax
+withholding shown on a 2024 North Dakota
+Schedule K-1 if the tax year of the
+partnership, S corporation, estate, or trust
+shown on the Schedule K-1 is a fiscal year
+ending in your 2025 tax year.
+Be sure the state identified on the Form W-2
+or Form 1099 is North Dakota. Do not
+enter on this line North Dakota extraction
+or production taxes withheld from mineral
+interest income, such as an oil or gas royalty,
+because they are not income taxes. Include
+a copy of the Form W‑2, Form 1099, or
+North Dakota Schedule K‑1.
+Line 27 ‑ Estimated tax payment
+Enter on this line any estimated income tax
+payments made on a 2025 Form ND-1ES
+or Form ND-1EXT. Also enter the amount of
+an overpayment on your 2024 North Dakota
+income tax return that you elected to leave on
+deposit as an estimated payment for 2025.
+Do not enter on this line North Dakota
+income tax withheld from a Form W‑2,
+Form 1099, or North Dakota Schedule K‑1;
+enter withheld tax on line 26.
+Line 30 ‑ Application of
+overpayment to 2026
+If you have an overpayment on line 29,
+you may elect to apply part or all of it as an
+estimated payment toward your 2026 income
+tax liability. Once made, the election or the
+amount cannot be changed after you file your
+return.
+Line 31 ‑ Voluntary contribution of
+overpayment
+If you have an overpayment on line 29, you
+may make a voluntary contribution of part
+or all of it to any of the three funds on this
+line. Enter the amount you wish to contribute
+on the line to the right of the fund name. If
+contributing, you must contribute at least
+$1.00. A contribution will reduce your refund.
+Line 32 ‑ Direct deposit of refund
+If you want us to deposit your refund directly
+into your bank account, complete items a, b,
+and c below line 32. Check with your financial
+institution to see if it will accept direct deposit
+and to obtain the correct routing and account
+numbers.
+Routing number (Item b)—Enter the 9-digit
+routing number. The first two digits must
+be within the range of 01 through 12 or 21
+through 32.
+Account number (Item c)—Enter the
+account number. It may have up to 17 digits
+(both letters and numbers). Include hyphens,
+but omit special symbols.
+If depositing into a checking account, see
+the sample check on this page for where
+to find the routing and account numbers. If
+depositing into a savings account without
+a check writing feature, ask your financial
+institution for the correct account number to
+use.
+Please note:
+• Do not use the number on a deposit slip
+for the routing or account number.
+• You will not receive notification of when
+the deposit is made by our office. Contact
+your bank or check your bank statement
+to verify the deposit.
+• If the routing or account number is
+incorrect, or if your bank does not accept
+the direct deposit, a paper check will be
+issued.
+• Due to changes in the electronic
+banking rules, the Office of State Tax
+Commissioner will not allow a direct
+deposit to or through a foreign financial
+institution. In this case, a paper check will
+be issued.
+Line 34 ‑ Penalty and interest
+Our office will notify you of any penalty and
+interest owed for late filing or late payment, or
+interest owed on tax due during an extension
+period. However, you may calculate the
+amount of penalty, interest, or both, that you
+owe and pay it with your return. See “Penalty
+and interest” on page 7 for how to calculate
+penalty and interest.
+Line 35 ‑ Voluntary contribution
+If you have a tax due on line 33, you may
+make a voluntary contribution to any of the
+three funds on this line. Enter the amount
+you wish to contribute on the line to the
+right of the fund name. If contributing, you
+must contribute at least $1.00 to a fund. A
+contribution will increase your balance due.
+15
+Sample check for direct deposit (line 32)
+Taxpayer(s) Name(s) 9999
+9999 Main Ave.
+Anytown, ND 99999 15-0000/0000
+Pay to
+Order of __________________________________________ $ __________
+________________________________________________________ Dollars
+Your Bank
+Anytown, ND USA 99999
+Memo _______________________ ___________________________
+: 123456789 : 12345678912345678 • 9999
+Routing number Account number Do not include the check number
+(Item b) (Item c) as part of the account number.
