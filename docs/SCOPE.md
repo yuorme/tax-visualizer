@@ -14,6 +14,21 @@ equivalent benefits (ND-1 line 8). Marriage-credit differences between the print
 [North Dakota seniors](verification/2026/us/p673-nd-seniors.md) ·
 [North Dakota retirement](verification/2026/us/p703-nd-retirement.md)
 
+## US launch scope
+
+All 51 jurisdictions compared with the provinces, for every household profile except married filing separately:
+single, MFJ and head of household; with and without children; child and dependent care credit; seniors; Social
+Security and pensions; renters and owners; low income with EITC; high income with itemized deductions. Married filing
+separately is post-launch (backlog). These are the supported households that the pre-launch review rules refer to.
+
+Acceptance: each launch profile matches hand-worked or table-based expectations and a pinned PolicyEngine run within
+the $15 [materiality threshold](../AGENTS.md#rules-that-keep-the-numbers-trustworthy). The measure is the absolute
+difference in the signed annual total tax in USD for the same household, jurisdiction and tax year, with identical
+inputs: a $9 refund shown as $9 owed is an $18 error. Compare PolicyEngine only on the components it models; sales,
+property, gasoline and other lines it does not model are verified independently. A launch fixture with an incomplete
+result (an open coverage gap) fails acceptance, even though a linked gap above $15 can pass an interim review.
+Official state test suites are not public answer keys, so the project builds this acceptance set itself.
+
 ## Included
 
 **US District of Columbia, 2026.** Senior wage households can compare the D-40 and Schedule H. The credit uses

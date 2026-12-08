@@ -6,11 +6,16 @@ For each changed credit, check the published form and instructions for:
 - How the birth year affects eligibility and how the residence test counts a newborn's time in the household.
 - Which dependents qualify with an ITIN and which need an SSN.
 - Whether the limit uses the spouses' combined liability.
-- Whether the evidence establishes a zero. Record an unmodelled or unverified case as a coverage gap.
-- Whether every possible value of the missing fact gives the same applied amount; if so, compute it instead of
-  gapping. When a missing fact X can change the applied amount and the UI cannot collect X, a linked coverage gap is
-  still required. Prefer the simplest rule that is never wrong over inference, and apply a "confirm X" gate only to
-  facts the UI can collect; otherwise it suppresses every household that needs X.
+- Whether the evidence establishes a zero. Record an unmodelled or unverified case as a coverage gap, except
+  where the $15 rule in the next item applies.
+- US-only pull requests: whether the missing facts, taken together, can move a launch-profile household's total
+  yearly tax by more than $15 across their possible values (one household, jurisdiction and year; assumptions that
+  are each $15 or less still count together). If not, assume the common case, compute it and disclose it in the
+  tooltip or notes; emit no gap or incomplete result and no issue is needed. If they can and the UI cannot collect
+  X, a linked coverage gap is required. Prefer the simplest rule that is never wrong by more than $15 over
+  inference, and apply a "confirm X" gate only to facts the UI can collect; otherwise it suppresses every
+  household that needs X. Other pull requests record every unmodelled or unverified case as a gap, per the line above.
+  The [US-only definition and $15 rule](reviewer.md#pre-launch-us-until-640) govern.
 - Where the form rounds. Test an exact half reachable with whole-dollar inputs, including floating-point intermediates.
 
 Before opening the PR, hand-compute golden expectations from the forms. Put one worked calculation per affected
