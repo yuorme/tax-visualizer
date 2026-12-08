@@ -54,6 +54,10 @@ Agent shells use `fnm exec --using=26 <cmd>` (system Node v16). Install exact pi
 - **New engine features (e.g. seniors) cover only the latest two tax years.** State coverage; don't imply older years
   are complete. At merge, the coder or orchestrator files a separate back-fill issue in the History milestone as fits.
   Corrections to existing rules are not new features and may span affected years.
+- **Materiality: $15 per household per year in total yearly tax** (US pre-launch, until #640). Acceptance, review
+  findings, coverage gaps and follow-up issues all use it; never a silently wrong result above it. Launch scope:
+  [docs/SCOPE.md](docs/SCOPE.md#us-launch-scope). Rules: [reviewer](docs/agents/reviewer.md#pre-launch-us-until-640),
+  [US engine checklist](docs/agents/us-engine.md), [orchestrator](docs/agents/orchestrator.md).
 - **New years need reference tests** from figures published outside this project (top marginal rates at minimum).
 - **The engine never touches the DOM**, and the UI never computes tax.
 

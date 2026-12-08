@@ -7,10 +7,11 @@ For each changed credit, check the published form and instructions for:
 - Which dependents qualify with an ITIN and which need an SSN.
 - Whether the limit uses the spouses' combined liability.
 - Whether the evidence establishes a zero. Record an unmodelled or unverified case as a coverage gap.
-- Whether every possible value of the missing fact gives the same applied amount; if so, compute it instead of
-  gapping. When a missing fact X can change the applied amount and the UI cannot collect X, a linked coverage gap is
-  still required. Prefer the simplest rule that is never wrong over inference, and apply a "confirm X" gate only to
-  facts the UI can collect; otherwise it suppresses every household that needs X.
+- Whether a missing fact X can move a launch-profile household's total yearly tax by more than $15 across its
+  possible values. If not, assume the common case, compute it and disclose the assumption in the tooltip or notes;
+  record no gap. If it can and the UI cannot collect X, a linked coverage gap is required. Prefer the simplest rule
+  that is never wrong by more than $15 over inference, and apply a "confirm X" gate only to facts the UI can collect;
+  otherwise it suppresses every household that needs X.
 - Where the form rounds. Test an exact half reachable with whole-dollar inputs, including floating-point intermediates.
 
 Before opening the PR, hand-compute golden expectations from the forms. Put one worked calculation per affected

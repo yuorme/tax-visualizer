@@ -67,6 +67,7 @@ Steps:
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
    error that moves a result by $2 or more on such an input blocks. Rounding-only differences under $2 are minor
    (a rounding difference is not a wrong rule, rate, threshold or data value, which blocks at any amount).
+   US pull requests under the pre-launch rule below use its $15 threshold instead of the $2 and any-amount tests.
    Findings that require a fractional-dollar US money input are out of scope.
    Display rounding is minor unless it reorders a comparison.
 
@@ -89,16 +90,21 @@ to the heading. If your verdict is optional for merge, say so in the comment.
 A US pull request changes only `data/us/`, `src/us/`, `tests/us/` or US verification notes under
 `docs/verification/<year>/us/`. Use the standard rules for any pull request touching shared or Canadian paths.
 
-For US pull requests, request changes only for blocking findings:
+For US pull requests, request changes only for blocking findings. Measure each dollar finding by what it
+moves in a supported household's total yearly tax (a [launch profile](../SCOPE.md#us-launch-scope); married filing
+separately is not one). This threshold replaces step 7's $2 and any-amount tests. A finding that cannot exceed $15
+is minor and is not filed; one that can is blocking if listed below, otherwise should-fix.
 
-- A wrong dollar amount on a supported household or a silent zero or unreported coverage gap under step 7,
-  including a gap where every possible value of the missing fact gives the same applied amount, even with a linked
-  issue. A linked gap whose missing fact can change the applied amount remains acceptable.
-- A wrong rule, rate, threshold or data value.
+- A result off by more than $15 on a supported household, or a silent zero or unreported coverage gap whose
+  missing fact can move that household's total yearly tax by more than $15 (step 7). A linked gap whose missing
+  fact can move it by more than $15 remains acceptable. A "gap" whose possible values differ by $15 or less is not
+  a gap: the code assumes the common case and the tooltip or notes disclose it.
+- A wrong rule, rate, threshold or data value that can exceed $15 for an ordinary household (for example at a
+  phase-out boundary); a smaller one is minor.
 - New engine behaviour missing the golden cases or targeted tests AGENTS.md requires, including coverage of
   changed rule paths and material boundaries under step 3.
 - A missing or closed issue link, or a pin without the evidence required by step 3.
 - A script that misreports state used for decisions.
 
 A mutation survivor in a rule with the required coverage is a should-fix. If there are no blocking findings,
-approve and list should-fix and minor findings for the follow-up issue.
+approve and list should-fix findings for the follow-up issue; minor findings need none.
