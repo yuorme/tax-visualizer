@@ -13,9 +13,10 @@ Before you start:
 
 While working:
 - Keep amounts, rates and thresholds in `data/years/`, never in code. Add sources; mark estimates `estimated: true`.
-- Every estimate, pin and coverage note in docs, test comments and the PR body must link an open issue. In a
-  US-only pull request, an assumption that stays within the $15 rule (reviewer.md, pre-launch US) is
-  disclosed in the tooltip or notes; it needs no issue unless it can exceed $2 (a minor finding).
+- Every real gap, estimate and pin in docs, test comments and the PR body must link an open issue. In a
+  US-only pull request, an assumption that stays within the $15 rule (reviewer.md, pre-launch US) is only disclosed
+  in the tooltip or notes; link no issue. The reviewer lists any above $2 as minor findings, and the orchestrator
+  files those in milestone "19 · Minor Errors (backlog)".
 - Follow AGENTS.md's golden-baseline policy: diagnose failures, preserve existing cases and add separate fixtures.
 - For golden changes, the PR body gives changed cell and case counts by year and province, reasons, a few
   before/after examples and rule-to-golden mapping. Identify cells combining two changes and explain how they
