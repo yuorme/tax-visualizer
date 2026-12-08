@@ -62,8 +62,9 @@ Reading results:
 - **Pre-launch US (until #640).** For [US pull requests](reviewer.md#pre-launch-us-until-640), merge once no
   blocking finding remains. File should-fix findings in one follow-up
   issue per pull request and jurisdiction, and assign it to a milestone. File the verdict's minor findings above $2
-  in one issue per pull request, in milestone "19 · Minor Errors (backlog)" with the `backlog` label. Limit each pull request to two review
-  rounds. If a wrong value above $15 remains after round two, have it fixed and check the delta yourself.
+  in one issue per pull request, in milestone "19 · Minor Errors (backlog)" with the `backlog` label. Limit each
+  pull request to two review rounds. If a wrong value above $15 remains after round two, have it fixed and check
+  the delta yourself.
 - Watch fix-round CI in the background with `gh run watch <id> --exit-status` under `timeout`.
   Send failures back to the coder.
 - Log each dispatch's agent, model, effort, tokens and round. Auto-compaction comes without warning. After each
