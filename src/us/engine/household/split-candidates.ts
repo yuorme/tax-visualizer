@@ -13,18 +13,20 @@ export interface SplitCandidates extends Iterable<StateBaseCandidate> {
 }
 
 export function splitCandidates(
-  leading: readonly StateBaseCandidate[],
+  leading: () => readonly StateBaseCandidate[],
   count: number,
   taxable: SplitCandidates["taxable"],
   candidate: SplitCandidates["candidate"],
 ): SplitCandidates {
   return {
-    leading,
+    get leading() {
+      return leading();
+    },
     count,
     taxable,
     candidate,
     *[Symbol.iterator]() {
-      yield* leading;
+      yield* leading();
       for (let k = 0; k < count; k++) yield candidate(k);
     },
   };

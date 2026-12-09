@@ -229,7 +229,7 @@ export const mississippi: StateBaseRuleWithCandidates = {
     // The household search reads each candidate's taxable incomes by index (#734).
     const signed = seed.map(() => 0);
     return splitCandidates(
-      [joint],
+      () => [{ ...joint }],
       total + 1,
       (first, into) => {
         const { d, e } = shares(first);

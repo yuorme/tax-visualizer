@@ -101,10 +101,18 @@ export function columnScheduleTax(input: StateBaseInput, base: StateTaxBase): Sc
     const layout = dcTableLayout(input);
     if (!layout || base.filingStatus !== "married-filing-separately") return undefined;
     const { width, ceiling } = layout;
-    // dcTableLayout proved row i covers whole dollars i * width through the next row's start (or the ceiling) with
-    // no holes, so P6b's table lookup for a whole-dollar income at or below the ceiling returns that row's tax.
     const table = tableColumn(params["tax-table-rows"]);
-    if (!table) return undefined;
+    if (
+      !table ||
+      !Number.isSafeInteger(width) ||
+      !Number.isSafeInteger(ceiling) ||
+      ceiling < 0 ||
+      table.length !== Math.floor(ceiling / width) + 1 ||
+      !Number.isSafeInteger(table.length * width)
+    )
+      return undefined;
+    // dcTableLayout proved safe-integer bin width, ceiling and starts i * width through min((i + 1) * width - 1,
+    // ceiling) with no holes, so P6b's lookup for a whole-dollar income at or below ceiling matches floor(income / width).
     return income => {
       if (!valid(income)) return undefined;
       if (income > ceiling) return bracketed(income);

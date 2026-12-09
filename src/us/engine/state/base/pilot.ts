@@ -328,7 +328,7 @@ function districtCandidates(context: BaseRuleContext): Iterable<StateBaseCandida
     Math.max(0, base.adjustedGrossIncome - base.federalTaxSubtraction - base.exemptions - allocation);
   // The household search reads each candidate's taxable incomes by index (#734).
   return splitCandidates(
-    [{ filing: "federal-unit" as const, bases: joint }],
+    () => [{ filing: "federal-unit" as const, bases: joint }],
     total + 1,
     (first, into) => {
       for (let i = 0; i < separate.length; i++) into[i] = taxable(separate[i], i === 0 ? first : total - first);

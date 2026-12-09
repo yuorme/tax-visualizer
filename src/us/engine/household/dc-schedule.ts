@@ -14,12 +14,20 @@ export function dcTableLayout(input: StateBaseInput): { width: number; ceiling: 
   const programs = schedule.programs.filter(p => p.filingStatuses.includes("married-filing-separately"));
   if (programs.length !== 1 || programs[0].program !== "dc-resident-schedule-v1") return undefined;
 
-  // Use the actual published intervals. If the table has a hole or a different layout, P6b handles each income.
+  // Use the actual published intervals. If the table has a hole, fractional bins or unsafe starts, P6b handles it.
   const layout = covered(() => {
     const p = programs[0].params;
     const width = positive(p, "table-bin", "USD/year");
     const ceiling = number(p, "table-through", "USD/year");
     const table = rows(p["tax-table-rows"], "tax-table-rows");
+    if (
+      !Number.isSafeInteger(width) ||
+      !Number.isSafeInteger(ceiling) ||
+      ceiling < 0 ||
+      table.length !== Math.floor(ceiling / width) + 1 ||
+      !Number.isSafeInteger(table.length * width)
+    )
+      return undefined;
     const regular = table.every(
       (row, i) =>
         !row.below &&
@@ -27,7 +35,7 @@ export function dcTableLayout(input: StateBaseInput): { width: number; ceiling: 
         number(row, "from", "USD/year") === i * width &&
         number(row, "through", "USD/year") === Math.min((i + 1) * width - 1, ceiling),
     );
-    return regular && table.length === Math.floor(ceiling / width) + 1 ? { width, ceiling } : undefined;
+    return regular ? { width, ceiling } : undefined;
   });
   return layout.status === "complete" ? layout.value : undefined;
 }

@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { StateBaseInput } from "../../../src/us/contracts/stages.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
+import { type JurisdictionData, jurisdictionDataSchema, type Parameter } from "../../../src/us/data/schema.ts";
 import type { Fields } from "../../../src/us/engine/federal/parameters.ts";
+import { dcTableLayout } from "../../../src/us/engine/household/dc-schedule.ts";
 import { isSplitCandidates } from "../../../src/us/engine/household/split-candidates.ts";
 import { columnScheduleTax } from "../../../src/us/engine/household/split-scan.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
@@ -113,6 +115,106 @@ test("DC columns price every table row and bracket income as P6b does", () => {
   // A fractional income inside the table falls back to P6b.
   const column = columnScheduleTax(input, splitsFor(splitCases[3]).candidates.candidate(0).bases[0]);
   assert.equal(column?.(100.5), undefined);
+});
+
+function withDcFractionalBins(baseDc: JurisdictionData, separateOnly: boolean, appendUnreachableRow: boolean) {
+  const dc = structuredClone(baseDc);
+  assert.equal(dc.incomeTax.schedule.status, "available");
+  const index = dc.incomeTax.schedule.programs.findIndex(p => p.filingStatuses.includes("married-filing-separately"));
+  assert.ok(index >= 0);
+  const original = dc.incomeTax.schedule.programs[index];
+  const width = 50.5;
+  const ceiling = 100000;
+  const originalRows = original.params["tax-table-rows"] as { fields: Record<string, Parameter> }[];
+  const sampleRow = originalRows[0].fields;
+  const evidence = (sampleRow.from as { evidence: unknown }).evidence;
+  const amount = (value: number) => ({ status: "available" as const, value, unit: "USD/year" as const, evidence });
+  const rowCount = Math.floor(ceiling / width) + 1;
+  const tableRows = Array.from({ length: rowCount }, (_, i) => ({
+    fields: {
+      from: amount(i * width),
+      through: amount(Math.min((i + 1) * width - 1, ceiling)),
+      tax: amount(500),
+    },
+  }));
+  if (appendUnreachableRow) {
+    tableRows.push({
+      fields: {
+        from: amount(ceiling + 1),
+        through: amount(ceiling + 1),
+        tax: amount(0),
+      },
+    });
+  }
+  const fractional = structuredClone(original);
+  fractional.params["table-bin"] = amount(width) as Parameter;
+  fractional.params["table-through"] = amount(ceiling) as Parameter;
+  fractional.params["tax-table-rows"] = tableRows as Parameter;
+  if (separateOnly) {
+    original.filingStatuses = original.filingStatuses.filter(s => s !== "married-filing-separately");
+    fractional.id = `${original.id}-mfs-fractional`;
+    fractional.filingStatuses = ["married-filing-separately"];
+    dc.incomeTax.schedule.programs.push(fractional);
+  } else {
+    dc.incomeTax.schedule.programs[index] = fractional;
+  }
+  return jurisdictionDataSchema.parse(dc);
+}
+
+test("DC fractional-bin table ($50.50) falls back to P6b row search and preserves coverage gaps", () => {
+  const baseDc = data.jurisdictions.find(j => j.jurisdiction === "US-DC");
+  assert.ok(baseDc);
+  const mfjOwner = budgetCases.find(c => c.label === "US-DC:mfj-no-children/owner");
+  assert.ok(mfjOwner);
+  for (const separateOnly of [false, true]) {
+    const dcHead = withDcFractionalBins(baseDc, separateOnly, false);
+    const dcFallback = withDcFractionalBins(baseDc, separateOnly, true);
+    const fractionalInput = inputFor(splitCases[3], { ...data, jurisdictions: [dcHead] });
+    const separateBase = complete(stateBaseCandidates(fractionalInput, { federalData: data.federal }));
+    assert.ok(isSplitCandidates(separateBase));
+    assert.equal(dcTableLayout(fractionalInput), undefined);
+    assert.equal(columnScheduleTax(fractionalInput, separateBase.candidate(0).bases[0]), undefined);
+
+    const headOutput = calculateHousehold(mfjOwner.scenario, { ...data, jurisdictions: [dcHead] });
+    const fallbackOutput = calculateHousehold(mfjOwner.scenario, { ...data, jurisdictions: [dcFallback] });
+    assert.deepEqual(headOutput, fallbackOutput);
+    const [result] = headOutput.results;
+    assert.equal(result.incomeTax.status, "incomplete");
+    assert.ok(
+      result.incomeTax.gaps.some(gap => gap.reason.includes("No tax-table row for taxable income")),
+      `separateOnly=${separateOnly}: expected missing table row gap`,
+    );
+    assert.equal(result.tax.status, "incomplete");
+  }
+});
+
+test("iterating DC and MS split candidates yields a fresh candidate wrapper each time", () => {
+  for (const c of [splitCases[3], splitCases[0]]) {
+    const { candidates } = splitsFor(c);
+    const firstIter = candidates[Symbol.iterator]();
+    const first = firstIter.next();
+    const second = firstIter.next();
+    assert.ok(!first.done && !second.done);
+    assert.equal(first.value.filing, "federal-unit");
+    assert.equal(second.value.filing, "separate-on-one-return");
+    (first.value as { filing: string }).filing = "independent-returns";
+    (second.value as { filing: string }).filing = "independent-returns";
+
+    const nextIter = candidates[Symbol.iterator]();
+    const nextFirst = nextIter.next();
+    const nextSecond = nextIter.next();
+    assert.ok(!nextFirst.done && !nextSecond.done);
+    assert.equal(nextFirst.value.filing, "federal-unit");
+    assert.notEqual(nextFirst.value, first.value);
+    assert.equal(nextSecond.value.filing, "separate-on-one-return");
+    assert.notEqual(nextSecond.value, second.value);
+
+    (candidates.leading[0] as { filing: string }).filing = "independent-returns";
+    assert.equal(candidates.leading[0].filing, "federal-unit");
+    const afterLeading = candidates[Symbol.iterator]().next();
+    assert.ok(!afterLeading.done);
+    assert.equal(afterLeading.value.filing, "federal-unit");
+  }
 });
 
 /** The search before #734: inspect every Star 5 payment the worksheet can reach. */
