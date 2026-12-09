@@ -1,6 +1,7 @@
 import { CoverageError } from "../../shared.ts";
 import type { StateBaseFormula, StateBaseRegistry } from "../../types.ts";
 import { arizona, hawaii, idaho, newMexico, oregon, utah } from "./agi.ts";
+import { california } from "./california.ts";
 import { colorado, montana } from "./taxable.ts";
 
 function ordinary(rule: StateBaseFormula): StateBaseFormula {
@@ -16,6 +17,7 @@ function ordinary(rule: StateBaseFormula): StateBaseFormula {
 
 export const rules: StateBaseRegistry = {
   "az-resident-base": ordinary(arizona),
+  "ca-resident-base-v2": california,
   "co-federal-taxable-base": ordinary(colorado),
   "hi-resident-base": ordinary(hawaii),
   "id-resident-base": ordinary(idaho),
@@ -56,5 +58,6 @@ export const westBaseCoverage = {
     "ID/OR carry the last section 68 tax-removal worksheets with four-/three-place ratios pending final forms. ID charity covers ordinary under-65, nonblind, nondependent filers.",
     "HI Announcement 2026-06 confirms charitable conformity; N-11 rejects ordinary below-standard itemization. Imported carried-form metadata remains estimated pending final instructions.",
     "UT base is AGI; the qualified-exempt threshold is forwarded for the schedule/credit stages, without subtracting it from income.",
+    "California Schedule CA (540) Part I, Section A, line 6b, column B subtracts federally taxable Social Security and equivalent Tier 1 railroad retirement benefits from Form 540 line 13 (federal AGI) to form California AGI (line 17).",
   ],
 } as const;

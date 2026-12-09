@@ -57,6 +57,7 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
   let base: UsScenario;
   let defaults: Set<string>;
   let generation = 0;
+  let dirtyAgeEl: HTMLInputElement | null = null;
 
   async function calculate(scenario: UsScenario, region: Region, current: number) {
     results.textContent = "Calculating…";
@@ -140,15 +141,49 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
     }
   }
 
-  form.addEventListener("submit", e => e.preventDefault());
+  const isCareMemberAge = (el: EventTarget | null): el is HTMLInputElement => {
+    if (!(el instanceof HTMLInputElement)) return false;
+    const carePersons = base?.filingUnit.dependentCare?.persons;
+    if (!carePersons?.length) return false;
+    if (el.name.startsWith("dependent-age-")) {
+      const idx = Number(el.name.slice("dependent-age-".length)) - 1;
+      const id = base.filingUnit.dependents[idx]?.id;
+      return id !== undefined && carePersons.some(p => p.personId === id);
+    }
+    if (el.name.startsWith("age-")) {
+      const idx = Number(el.name.slice("age-".length)) - 1;
+      const id = base.filingUnit.adults[idx]?.id;
+      return id !== undefined && carePersons.some(p => p.personId === id);
+    }
+    return false;
+  };
+  const commitAgeInput = (el: HTMLInputElement) => {
+    dirtyAgeEl = null;
+    defaults.delete(el.name);
+    update();
+  };
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (dirtyAgeEl && document.activeElement === dirtyAgeEl) commitAgeInput(dirtyAgeEl);
+  });
   form.addEventListener("input", event => {
     const el = event.target;
     if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement)) return;
+    // Defer year-end age commits for care members to change/blur so multi-digit typing (e.g. 12 -> 13) keeps compatible care ages.
+    if (isCareMemberAge(el)) {
+      dirtyAgeEl = el;
+      return;
+    }
     defaults.delete(el.name);
     update();
   });
   form.addEventListener("change", event => {
     const el = event.target;
+    if (el instanceof HTMLInputElement && (el === dirtyAgeEl || isCareMemberAge(el))) {
+      commitAgeInput(el);
+      return;
+    }
     if (
       el instanceof HTMLInputElement &&
       el.hasAttribute("data-money") &&
@@ -157,9 +192,14 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
     )
       el.value = wageDollars(el.value).toLocaleString("en-US");
   });
+  form.addEventListener("focusout", event => {
+    const el = event.target;
+    if (el instanceof HTMLInputElement && el === dirtyAgeEl) commitAgeInput(el);
+  });
 
   return {
     restore(draft: WageDraft) {
+      dirtyAgeEl = null;
       base = wholeDollarScenario(draft.scenario);
       defaults = new Set(draft.defaults);
       topics.restore(draft.view, defaults.has("tenure"));

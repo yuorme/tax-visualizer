@@ -1,5 +1,6 @@
 import { $, must } from "../../../ui/dom.ts";
 import { type FilingUnit, filingUnitSchema } from "../../contracts/household.ts";
+import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
 
 type Adult = FilingUnit["adults"][number];
 type Dependent = FilingUnit["dependents"][number];
@@ -177,5 +178,6 @@ export function readFilingUnit(base: FilingUnit): FilingUnit {
   });
   const unit = { ...base, filingStatus, adults, dependents };
   if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
+  syncDependentCareWithFilingUnit(base, unit);
   return unit;
 }
