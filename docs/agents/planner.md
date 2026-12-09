@@ -19,8 +19,7 @@ The orchestrator passes:
   - **Claude Code:** protect **35% of 5-hour** (`< 65%` ceiling) and **15% of 7-day** (`< 85%` ceiling) as the
     orchestrator reserve. Never run two Opus subagents concurrently.
   - **Codex:** protect **15% of weekly** (`<= 85%` ceiling) so cheap Sol reviews stay available all week.
-  - **Gemini** (`"Gemini Models"` via `agy`) and **Agy Claude** (`"Claude and GPT models"` via `agy`): **0% reserve**
-    (target `< 100%` at reset).
+  - **Gemini** (`"Gemini Models"` via `agy`): **0% reserve** (target `< 100%` at reset).
 - **Claude 95%/100% safety:** at `95–99%` 5h, allow merges/finished results only (no new tasks). At `>= 100%`
   (extra-usage credits), hold ALL new dispatches across every provider (`wait-until <Claude 5h reset>`).
 - **Pool ceiling:** hold all jobs on any pool whose window is at `>= 100%`.
@@ -40,10 +39,9 @@ For each candidate window of a pool, add the task's estimated cost (`% of window
   `projected_at_reset` + task cost stay `< 100%` (`ok`). If adding a Neon coder would push either window to `DRY`
   (`>= 100%`), shift coders off Gemini and keep Gemini for Hydrogen reviews, Simple tasks or planner checks that stay
   `< 100%`. Always start fresh `agy` sessions.
-- **Agy Claude (`"Claude and GPT models"` via `agy`: `claude-opus-5-5-*`, `claude-sonnet-5-5-*`; 5h + 7d):** separate
-  quota pool from both Claude Code and Gemini Models; running Claude through `agy` does **not** spend the Claude Code
-  plan (though Claude Code `5h >= 100%` still pauses all dispatches). Pace both 5h and 7d so current + task cost and
-  `projected_at_reset` + task cost stay `< 100%` (`ok`; note `resets_at` is `null` while unused at `0%`).
+- **Agy Claude (`"Claude and GPT models"` via `agy`):** report-only (still include its usage line in the output),
+  never assign work to this pool; Gemini 4 models currently give better intelligence per price (the user may lift
+  this).
 
 ## Free quota resets
 - **Claude:** restores usage without moving the weekly reset time; mark worth using immediately when blocked.
@@ -57,11 +55,10 @@ Pick ONLY among the models and efforts that AGENTS.md (and any orchestrator-supp
 eligible for the task or review; never relax authorship exclusions or invent new review-pairing defaults:
 - **Coders / non-review work:** prefer AGENTS.md's default tool when its windows have reserve and burn-rate headroom; if
   not, shift to an eligible alternative pool whose current + projected burn + task cost stays within its ceiling (`Neon`
-  or `Hydrogen` on Gemini, `Agy Claude`, or Claude Code within its reserve).
+  or `Hydrogen` on Gemini, or Claude Code within its reserve).
 - **Reviews:** follow AGENTS.md's review eligibility, model order and pairing rules. When an eligible Opus slot is
-  needed and Claude Code lacks reserve headroom, pick `Agy Claude` (`claude-opus-5-5-high`) if it has headroom (or
-  Claude Code `Opus high` when within Claude Code's reserve); otherwise pick another eligible model with headroom under
-  AGENTS.md.
+  needed, use Claude Code `Opus high` only when within Claude Code's reserve; otherwise pick another eligible model
+  with headroom under AGENTS.md.
 - **Blocked:** when no eligible model has capacity within reserve and pacing limits, set Action to
   `wait-until <ISO reset time>` (the earliest reset restoring eligible capacity).
 

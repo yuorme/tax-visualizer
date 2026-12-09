@@ -72,7 +72,7 @@ The **orchestrator** (the main session) scopes issues, dispatches, runs reviews,
 A **coder** or **data-collector** implements one issue on its own branch; a **reviewer** judges a finished branch
 cold; a **planner** assigns models and pacing ([planner](docs/agents/planner.md)). Role files: `docs/agents/<role>.md`.
 This table sets each role's default tool; edit it to change defaults. The planner may shift work between eligible
-agents by quota, including agy's Gemini and "Claude and GPT models" pools.
+agents by quota, including agy's Gemini pool.
 
 | Work | Role | Agent | Fallback |
 | --- | --- | --- | --- |
