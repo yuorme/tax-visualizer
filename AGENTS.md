@@ -72,7 +72,8 @@ The **orchestrator** (the main session) scopes issues, dispatches, runs reviews,
 A **coder** or **data-collector** implements one issue on its own branch; a **reviewer** judges a finished branch
 cold; a **planner** assigns models and pacing ([planner](docs/agents/planner.md)). Role files: `docs/agents/<role>.md`.
 This table sets each role's default tool; edit it to change defaults. The planner may shift work between eligible
-agents by quota, including agy's Gemini pool. Codex is the default pool; the user may restrict it per session.
+agents by quota: Codex and agy's Gemini form one worker pool, and Claude Code orchestrates first. The user may
+restrict a pool per session.
 
 | Work | Role | Agent | Fallback |
 | --- | --- | --- | --- |

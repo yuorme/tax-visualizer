@@ -14,10 +14,10 @@ Access comes first:
 - For other permission denials, failed access checks or unavailable tools (`gh`, git, `npm`, network, browser or model),
   stop orchestrating. Keep the blocked steps with their assigned agent.
   Tell the user what is blocked, the exact error and the fix, then wait for their go-ahead. Outages follow AGENTS.md.
-- At a usage limit, AGENTS.md and the [planner](planner.md) decide between waiting and shifting to an eligible pool
-  (such as Gemini); Claude Code takes over Codex work only for in-flight issues, fix rounds and reviews within its
-  reserve, never new ones. Hand off only once the running round has pushed. To wait, re-check after the reset,
-  resume, and tell the user when.
+- At a usage limit, AGENTS.md and the [planner](planner.md) decide between waiting and shifting to an eligible pool.
+  Codex and Gemini are one worker pool; Claude Code takes worker jobs only where the plan orders it (quota that would
+  otherwise expire, within `room_5h`). Hand off only once the running round has pushed. To wait, re-check after the
+  reset, resume, and tell the user when.
 
 Dispatching:
 - Scope jurisdiction-specific engine rules to 1–3 jurisdictions per issue; a hard state gets its own, and a stuck
