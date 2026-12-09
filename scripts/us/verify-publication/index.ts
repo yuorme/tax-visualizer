@@ -137,9 +137,10 @@ if (args.has("--write")) {
     console.error(error instanceof Error ? error.message : error);
   }
   if (!committed || !isDeepStrictEqual(committed, computed)) {
-    const changed = codes.filter(
-      code => !isDeepStrictEqual(committed?.jurisdictions[code], computed.jurisdictions[code]),
-    );
+    const changed = [
+      ...(!isDeepStrictEqual(committed?.launchBlockers, computed.launchBlockers) ? ["launchBlockers"] : []),
+      ...codes.filter(code => !isDeepStrictEqual(committed?.jurisdictions[code], computed.jurisdictions[code])),
+    ];
     console.error(
       `${file} is stale${changed.length ? ` for ${changed.join(", ")}` : ""}. Review the change and run with --write.`,
     );

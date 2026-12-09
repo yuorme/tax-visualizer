@@ -166,7 +166,14 @@ test("a jurisdiction without findings stays withheld until acceptance and the ed
   assert.equal(entry.status, "withheld");
   const accepted = { ...launch, pendingAcceptance: undefined };
   assert.deepEqual(jurisdictionStatus(clean, accepted, []), { status: "published", blockers: [] });
-  assert.equal(jurisdictionStatus(clean, accepted, status.launchBlockers).status, "withheld");
+  const launchBlocker = {
+    check: "editable-inputs" as const,
+    path: "filingUnit.dependentCare",
+    issues: [730],
+    reason: "The US editor cannot enter filingUnit.dependentCare (#730)",
+    profiles: ["hoh-child-care/owner"],
+  };
+  assert.equal(jurisdictionStatus(clean, accepted, [launchBlocker]).status, "withheld");
 });
 
 test("the status schema publishes only a jurisdiction without blockers while no launch blocker remains", () => {
@@ -255,6 +262,37 @@ test("a property line may be negative only where a refundable housing program pa
     resultFindings(result, context).map(f => [f.check, f.path]),
     [["line-sign", "property"]],
   );
+  // checkJurisdiction derives refundSources from the home's refundable housing programs, not non-refundable ones.
+  const refundEdit = {
+    id: "nd-renter-refund",
+    label: "ND renter refund",
+    tenure: "renter",
+    homeOverrides: { ndPropertyRelief: claim } as never,
+    effects: [{ path: "inputs.annualOwnerTax", value: 0 }],
+  } as PublicationEdit;
+  const ndCheck = checkJurisdiction(data, only(["single"], [refundEdit]), "US-ND");
+  assert.deepEqual(
+    ndCheck.findings.filter(f => f.check === "line-sign"),
+    [],
+  );
+  const nonRefundable = structuredClone(data);
+  const tx = column("US-TX", nonRefundable);
+  assert.equal(tx.housing.ownerEffectiveRate.status, "available");
+  if (tx.housing.ownerEffectiveRate.status === "available") {
+    tx.housing.ownerEffectiveRate.value = -0.01;
+    tx.housingCredits = {
+      status: "available",
+      programs: [
+        {
+          ...nd.programs[0],
+          evidence: structuredClone(tx.housing.ownerEffectiveRate.evidence),
+          params: { refundable: false },
+        },
+      ],
+    };
+  }
+  const nonRefundCheck = checkJurisdiction(nonRefundable, only(["single"]), "US-TX");
+  assert.ok(nonRefundCheck.findings.some(f => f.check === "line-sign" && f.path === "property"));
 });
 
 test("an Ohio wage household is incomplete while the Ohio local data (#420) is not merged", () => {
@@ -361,6 +399,18 @@ test("signs, non-finite amounts and unknown source IDs are reported on any line 
     changed(r => set(r, 1e-9)),
     [],
   );
+  // Residue within floating-point tolerance is accepted on non-negative lines and strict totals too.
+  assert.deepEqual(
+    changed(r => {
+      const line = r.tax.lines.find(l => l.id === "sales");
+      assert.ok(line?.status === "calculated" || line?.status === "estimated");
+      line.amount = -1e-9;
+    }),
+    [],
+  );
+  const strictZero = structuredClone(base);
+  (strictZero.tax as { netYearlyTax: number }).netYearlyTax = -1e-9;
+  assert.deepEqual(resultFindings(strictZero, { netRefundPossible: false, sources: data.sources }), []);
   // NaN fails every comparison, so only the finiteness rule catches it.
   for (const amount of [Number.NaN, Number.POSITIVE_INFINITY])
     assert.deepEqual(
@@ -522,15 +572,8 @@ test("blockers group by check, path and issue, sort canonically and map replaced
 });
 
 test("the editor scan reads only the input modules, without comments, and covers every entry's fields", () => {
-  // Today's editor lacks exactly the three launch inputs linked to #730.
-  assert.deepEqual(
-    editorBlockers(launch, editorSource()).map(b => [b.path, b.issues]),
-    [
-      ["filingUnit.adults.annualQualifyingPension", [730]],
-      ["filingUnit.adults.socialSecurityBenefits", [730]],
-      ["filingUnit.dependentCare", [730]],
-    ],
-  );
+  // With Social Security, pension and dependent care controls in the editor (#742), no launch blocker remains.
+  assert.deepEqual(editorBlockers(launch, editorSource()), []);
   const one = { ...only(["hoh-child-care"]), issueLinks: { "filingUnit.dependentCare": 730 } };
   const without =
     "filingStatus adults dependents age eligibleSsn grossAnnualWages " +

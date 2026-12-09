@@ -556,7 +556,7 @@ export const publicationProfilesFileSchema = z
       profiles: z.array(identifierSchema).min(1),
       edits: z.array(publicationEditSchema).min(1),
     }),
-    // Offline performance: the slowest single-jurisdiction estimate in Node must finish within this budget.
+    // Offline performance: diagnostic budget reported by verify:publication (never a status.yaml blocker).
     performance: z.strictObject({ maxBarMilliseconds: z.number().positive() }),
     // Open issues for blockers whose reason cites none, keyed by "<jurisdiction>:<path>" or path: launch inputs the
     // editor cannot collect (launchInputPaths() paths) and engine gaps that name no issue themselves.

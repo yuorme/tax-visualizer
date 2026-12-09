@@ -2,43 +2,7 @@
 # A jurisdiction is published only when it has no blockers and launchBlockers is empty.
 
 year: 2026
-launchBlockers:
-  - check: editable-inputs
-    path: filingUnit.adults.annualQualifyingPension
-    issues:
-      - 730
-    reason: The US editor cannot enter filingUnit.adults.annualQualifyingPension (#730)
-    profiles:
-      - mfj-senior-retired/owner
-      - mfj-senior-retired/renter
-      - single-senior-retired/owner
-      - single-senior-retired/renter
-      - single-senior-working-pension/owner
-      - single-senior-working-pension/renter
-  - check: editable-inputs
-    path: filingUnit.adults.socialSecurityBenefits
-    issues:
-      - 730
-    reason: The US editor cannot enter filingUnit.adults.socialSecurityBenefits (#730)
-    profiles:
-      - mfj-senior-retired/owner
-      - mfj-senior-retired/renter
-      - mfj-senior-working/owner
-      - mfj-senior-working/renter
-      - single-senior-retired/owner
-      - single-senior-retired/renter
-      - single-senior-working-pension/owner
-      - single-senior-working-pension/renter
-  - check: editable-inputs
-    path: filingUnit.dependentCare
-    issues:
-      - 730
-    reason: The US editor cannot enter filingUnit.dependentCare (#730)
-    profiles:
-      - hoh-child-care/owner
-      - hoh-child-care/renter
-      - mfj-child-care/owner
-      - mfj-child-care/renter
+launchBlockers: []
 jurisdictions:
   US-AL:
     status: withheld
@@ -528,13 +492,6 @@ jurisdictions:
           - single-senior-retired/renter
           - single-senior-working-pension/owner
           - single-senior-working-pension/renter
-      - check: complete
-        path: filingUnit.adults
-        issues:
-          - 724
-        reason: State treatment of taxable Social Security or railroad benefits is unverified for this destination (#724)
-        profiles:
-          - mfj-senior-working/renter
       - check: complete
         path: property
         issues:

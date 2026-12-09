@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { PublicationBlocker, PublicationProfilesFile } from "../../../src/us/data/schema.ts";
+import { compareBlockers } from "../../../src/us/publication/check.ts";
 import { launchInputPaths } from "../../../src/us/publication/inputs.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
@@ -69,5 +70,5 @@ export function editorBlockers(launch: PublicationProfilesFile, source: string):
       if (!names(source, field.split(".").at(-1) ?? field) && !blockers.some(b => b.path === field))
         add(field, [`edit:${edit.id}`]);
   }
-  return blockers.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+  return blockers.sort(compareBlockers);
 }

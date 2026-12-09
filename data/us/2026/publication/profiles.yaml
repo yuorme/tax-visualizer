@@ -5,8 +5,9 @@
 #
 # These are household inputs, not tax parameters: wages, ages, care payments and benefit statements a user
 # would enter. Omitted household entries resolve to each home's defaults. The taxable Social Security amounts are
-# the Form 1040 line 6b results of the IRS Social Security Benefits Worksheet (2025 Form 1040 instructions,
-# lines 1-18; https://www.irs.gov/pub/irs-pdf/i1040gi.pdf), whose base amounts ($25,000 and $34,000 single;
+# the Form 1040 line 6b results of the IRS Social Security Benefits Worksheet (cached 2026 IRS Pub. 505 Worksheet 2-2
+# in docs/verification/2026/sources/p717-p505-worksheet-2-2.txt; 2025 Form 1040 instructions, p. 32,
+# https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=32), whose base amounts ($25,000 and $34,000 single;
 # $32,000 and $44,000 joint) are fixed in IRC §86(c) and not indexed. The arithmetic is in
 # docs/verification/2026/us/p10.md. Benefit statements leave nontaxable as gross minus taxable (no repayments).
 #
@@ -31,10 +32,6 @@ replacedIssues:
 
 # Open issues for blockers whose own reason names none, keyed by "<jurisdiction>:<path>" or by path alone.
 issueLinks:
-  # Launch inputs the editor cannot enter.
-  filingUnit.adults.socialSecurityBenefits: 730
-  filingUnit.adults.annualQualifyingPension: 730
-  filingUnit.dependentCare: 730
   # Engine gaps whose fact no scenario field or editor control supplies.
   US-MS:filingUnit.mississippiMaritalStatus: 731
   US-NH:nh-low-moderate-property-relief: 732
