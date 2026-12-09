@@ -5,18 +5,23 @@ Shared rules are in `AGENTS.md` above. This file holds only what is specific to 
 
 ## Your part
 Fill the roles the Roles table gives Claude Code; as orchestrator, dispatch the rest to the agent it names, even
-when the work looks quick enough to do yourself. Use the fallback column only when that agent is unavailable, and
-say so in the dispatch.
+when the work looks quick enough to do yourself, except Codex jobs (coding, reviews, fix rounds) start only when the
+user explicitly asks. Use the fallback column (or planner-shifted eligible pools) when an agent is unavailable or
+unauthorized, and say so in the dispatch.
 
 ## Claude subagents
 `.claude/agents/` registers `coder`, `data-collector` and `reviewer` (each gets its own worktree, so the brief names the
 base branch and you don't create one) plus `planner` (read-only fallback, no worktree). Their bodies and
 `.claude/skills/` only point at `docs/agents/`, so rules go there. Use `coder` as the fallback for Codex's coder rows,
-`data-collector` for the data fallback, `reviewer` for Claude's reviews, and `planner` only if `agy` is unavailable.
-Pass `model` and `effort` on every Agent call under AGENTS.md's model rules.
+`data-collector` for the data fallback, `reviewer` for Claude's reviews, and `planner` only if `agy` is unavailable or
+Gemini lacks capacity (within Claude's reserve). Pass `model` and `effort` on every Agent call under AGENTS.md's model
+rules.
 
 ## Dispatching Codex
 _Orchestrator only; reviewers and coders skip this section._
+Codex jobs (coding, reviews, fix rounds) start only when the user explicitly asks; never run `codex exec` or
+`codex exec resume` without explicit user authorization for that scope, and tell the planner whether Codex is
+authorized and for what scope.
 Create and lock the worktree (`git worktree add .claude/worktrees/<name> -b <branch> <base>`, `origin/main` or the
 stack parent), write the brief to `<scratchpad>/<name>.md`, and start Codex in a `run_in_background` Bash call so
 you're notified on exit, never polling:
@@ -37,20 +42,24 @@ When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash 
 
 ## Usage limits
 _Orchestrator only; reviewers and coders skip this section._
-At startup and before each dispatch or fix round, ask the `planner` (`docs/agents/planner.md`) and follow its table.
-Dispatch it via `agy -p --model gemini-4-hydrogen-medium` (runs on Gemini quota, spends no Claude quota); use Claude
-Code's `planner` subagent (`haiku`/`medium`) only if `agy` is unavailable.
+Before launching the planner or any new job, run `npm run limits -- --json` (use `--refresh` if Claude is stale) and
+check Claude's 95%/100% safety limit and Gemini's capacity first:
+- At 100% Claude five-hour (extra-usage credits), pause all new tasks, including Codex and `agy` dispatches; wait for
+  reset and acknowledge notifications in one line.
+- From 95% to below 100% Claude five-hour, handle merges and finished results only; save the handoff and wait for the
+  reset.
+- Below 95% Claude five-hour, ask the `planner` (`docs/agents/planner.md`) before startup dispatch, each new batch, or
+  each fix round (passing items, classes, excluded authors, any explicit Codex authorization scope, and the
+  measured-costs log path), then follow its table (near 95%, start only short jobs: a running subagent enters credits).
+  Dispatch the planner via `agy -p --model gemini-4-hydrogen-medium` when `agy` is available and Gemini has capacity
+  (`< 100%` on both windows); when Gemini lacks capacity or `agy` is unavailable, fall back to Claude Code's `planner`
+  subagent (`haiku`/`medium`) only while Claude Code remains within its reserve (`< 65%` 5h and `< 85%` 7d), otherwise
+  wait for the earliest reset.
 
 Schedule `CronCreate` one-shots (`recurring: false`, local time, +1 min after `resets_at`) for Claude five-hour and
 any blocking reset; reuse pending jobs in `CronList`, re-arm on wake, and re-schedule after a restart. For short
 Claude waits (`<= 2h`), one background `npm run wait:limits` may replace cron. On wake, recheck `npm run limits`
 (use `--refresh` if Claude is stale; ask the user only if a reset stays unknown) before resuming.
-
-The orchestrator itself runs only Claude's 95%/100% safety check:
-- Below 95% five-hour, follow the planner's table (near 95%, start only short jobs: a running subagent enters credits).
-- From 95% to below 100%, handle merges and finished results only; save the handoff and wait for the reset.
-- At 100% (extra-usage credits), pause all new tasks, including Codex and `agy` dispatches; wait for reset and
-  acknowledge notifications in one line.
 
 ## Permissions
 `.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user rather

@@ -252,7 +252,8 @@ test("burn rate computes %/h, projection at reset, runs_dry, and uses recent spa
   const f = fixture(t);
   const t0 = f.now;
   const fiveReset = t0 + 4 * 3600;
-  const weeklyReset = t0 + 5 * 86400;
+  const geminiWeeklyReset = t0 + 5 * 86400;
+  const agyClaudeWeeklyReset = t0 + 6 * 86400;
 
   f.mockAgy(`
     const rem = Number(process.env.MOCK_GEM_REM ?? "0.8");
@@ -266,15 +267,35 @@ test("burn rate computes %/h, projection at reset, runs_dry, and uses recent spa
             {
               name: "Gemini Models",
               buckets: [
-                { id: "gemini-weekly", window: "weekly", remaining_fraction: 0.9, reset_time: ${JSON.stringify(new Date(weeklyReset * 1000).toISOString())} },
-                { id: "gemini-5h", window: "5h", remaining_fraction: rem, reset_time: ${JSON.stringify(new Date(fiveReset * 1000).toISOString())} },
+                {
+                  id: "gemini-weekly",
+                  window: "weekly",
+                  remaining_fraction: 0.9,
+                  reset_time: ${JSON.stringify(new Date(geminiWeeklyReset * 1000).toISOString())},
+                },
+                {
+                  id: "gemini-5h",
+                  window: "5h",
+                  remaining_fraction: rem,
+                  reset_time: ${JSON.stringify(new Date(fiveReset * 1000).toISOString())},
+                },
               ],
             },
             {
               name: "Claude and GPT models",
               buckets: [
-                { id: "3p-weekly", window: "weekly", remaining_fraction: 0.95, reset_time: ${JSON.stringify(new Date(weeklyReset * 1000).toISOString())} },
-                { id: "3p-5h", window: "5h", remaining_fraction: agyClaudeRem, reset_time: ${JSON.stringify(new Date(fiveReset * 1000).toISOString())} },
+                {
+                  id: "3p-weekly",
+                  window: "weekly",
+                  remaining_fraction: 0.95,
+                  reset_time: ${JSON.stringify(new Date(agyClaudeWeeklyReset * 1000).toISOString())},
+                },
+                {
+                  id: "3p-5h",
+                  window: "5h",
+                  remaining_fraction: agyClaudeRem,
+                  reset_time: ${JSON.stringify(new Date(fiveReset * 1000).toISOString())},
+                },
               ],
             },
           ],
@@ -284,8 +305,8 @@ test("burn rate computes %/h, projection at reset, runs_dry, and uses recent spa
   `);
 
   // Reading 1 at t0: no prior span
-  f.setClaude(10, fiveReset, 10, weeklyReset, t0);
-  f.setCodex(20, weeklyReset);
+  f.setClaude(10, fiveReset, 10, geminiWeeklyReset, t0);
+  f.setCodex(20, geminiWeeklyReset);
   f.env.MOCK_GEM_REM = "0.8"; // 20% used
   f.env.MOCK_3P_REM = "0.9"; // 10% used
   let out = JSON.parse(f.runLimits(["--json"], t0));
@@ -300,8 +321,8 @@ test("burn rate computes %/h, projection at reset, runs_dry, and uses recent spa
 
   // Reading 3 at t0 + 3h (1h left until fiveReset): slow burn earlier (10% -> 20% in 3h)
   const t1 = t0 + 3 * 3600;
-  f.setClaude(20, fiveReset, 13, weeklyReset, t1);
-  f.setCodex(23, weeklyReset);
+  f.setClaude(20, fiveReset, 13, geminiWeeklyReset, t1);
+  f.setCodex(23, geminiWeeklyReset);
   f.env.MOCK_GEM_REM = "0.7"; // 30% used
   f.env.MOCK_3P_REM = "0.8"; // 20% used
   f.runLimits(["--json"], t1);
@@ -309,8 +330,8 @@ test("burn rate computes %/h, projection at reset, runs_dry, and uses recent spa
   // Reading 4 at t0 + 3.5h (0.5h left): rapid recent spike on Claude (20% -> 70% in 0.5h = 100%/h)
   // Because target span for 5h windows is 2h, it uses t1 (0.5h ago) instead of t0 (3.5h ago).
   const t2 = t0 + 3.5 * 3600;
-  f.setClaude(70, fiveReset, 14, weeklyReset, t2);
-  f.setCodex(23.5, weeklyReset);
+  f.setClaude(70, fiveReset, 14, geminiWeeklyReset, t2);
+  f.setCodex(23.5, geminiWeeklyReset);
   f.env.MOCK_GEM_REM = "0.65"; // 35% used (30 -> 35 in 0.5h = 10%/h, 0.5h left => proj 40%, ok)
   f.env.MOCK_3P_REM = "0.7"; // 30% used (20 -> 30 in 0.5h = 20%/h, 0.5h left => proj 40%, ok)
   out = JSON.parse(f.runLimits(["--json"], t2));
@@ -327,6 +348,9 @@ test("burn rate computes %/h, projection at reset, runs_dry, and uses recent spa
   assert.equal(out.burn.agy_claude.five_hour.burn_rate_per_hour, 20);
   assert.equal(out.burn.agy_claude.five_hour.projected_at_reset, 40);
   assert.equal(out.burn.agy_claude.five_hour.runs_dry, false);
+  assert.equal(out.burn.gemini.seven_day.resets_at, geminiWeeklyReset);
+  assert.equal(out.burn.agy_claude.seven_day.resets_at, agyClaudeWeeklyReset);
+  assert.ok(out.burn.agy_claude.seven_day.hours_to_reset - out.burn.gemini.seven_day.hours_to_reset > 23);
 
   // Weekly window span target is 24h, so t0 -> t2 (3.5h) uses t0: Codex 20 -> 23.5 in 3.5h = 1%/h
   assert.equal(out.burn.codex.weekly.burn_rate_per_hour, 1);
@@ -438,14 +462,17 @@ test("unchanged polls coalesce flat plateaus without evicting the burn baseline"
          const claude = { five_hour: null, seven_day: null };
          const gemini = { five_hour: null, seven_day: null };
          const agy_claude = { five_hour: null, seven_day: null };
-         updateBurnHistory({ claude, codex: { weekly: { used_percentage: 20, resets_at: ${weeklyReset} } }, gemini, agy_claude }, ${t0 * 1000});
-         updateBurnHistory({ claude, codex: { weekly: { used_percentage: 50, resets_at: ${weeklyReset} } }, gemini, agy_claude }, ${t1 * 1000});
+         const snap = (used, resets_at) => ({
+           claude,
+           codex: { weekly: { used_percentage: used, resets_at } },
+           gemini,
+           agy_claude,
+         });
+         updateBurnHistory(snap(20, ${weeklyReset}), ${t0 * 1000});
+         updateBurnHistory(snap(50, ${weeklyReset}), ${t1 * 1000});
          let last;
          for (let i = 1; i <= 105; i++) {
-           last = updateBurnHistory(
-             { claude, codex: { weekly: { used_percentage: 50, resets_at: ${weeklyReset} } }, gemini, agy_claude },
-             (${t1} + i * 15) * 1000,
-           );
+           last = updateBurnHistory(snap(50, ${weeklyReset}), (${t1} + i * 15) * 1000);
          }
          console.log(JSON.stringify(last.codex.weekly));`,
       ],
@@ -543,9 +570,231 @@ test("targeted burn edge cases: partial drop, unused-to-active agy, single-sampl
     f.setClaude(10, reset, 5, t0 + 86400, t1);
     f.mockAgy(`console.log(${JSON.stringify(agyPayload(0.0136, new Date(reset * 1000).toISOString(), 1, null))});`);
     const out = JSON.parse(f.runLimits(["--json"], t1));
-    assert.equal(out.burn.gemini.five_hour.projected_at_reset, 99.6);
+    assert.ok(Math.abs(out.burn.gemini.five_hour.projected_at_reset - 99.6) < 1e-9);
     assert.equal(out.burn.gemini.five_hour.runs_dry, false);
     const text = f.runLimits([], t1);
     assert.match(text, /Gemini five-hour: 98\.64% \(resets .*\) \| 4\.0h left \| 0\.2%\/h, proj 99% \(ok\)/);
   }
+});
+
+test("elapsed reset without usage drop or large reset jump triggers reset_detected", t => {
+  const f = fixture(t);
+  const t0 = f.now;
+  const limitsUrl = new URL("../scripts/limits.mjs", import.meta.url).href;
+  const out = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { updateBurnHistory } from ${JSON.stringify(limitsUrl)};
+         const empty = { five_hour: null, seven_day: null };
+         const snap = resets_at => ({
+           claude: empty,
+           codex: { weekly: { used_percentage: 50, resets_at } },
+           gemini: empty,
+           agy_claude: empty,
+         });
+         updateBurnHistory(snap(${t0 + 100}), ${t0 * 1000});
+         const second = updateBurnHistory(snap(${t0 + 300}), ${(t0 + 200) * 1000});
+         console.log(JSON.stringify(second.codex.weekly));`,
+      ],
+      { env: f.env, encoding: "utf8", timeout: 5000 },
+    ),
+  );
+  assert.equal(out.reset_detected, true);
+  assert.equal(out.samples, 1);
+  assert.equal(out.burn_rate_per_hour, null);
+});
+
+test("cached Claude observations use source_at for burn and poll time for time left", t => {
+  const f = fixture(t);
+  const t0 = f.now;
+  const reset = t0 + 3600; // 49m left when polled at t0 + 660
+  f.setClaude(40, reset, 10, t0 + 86400, t0);
+  f.runLimits(["--json"], t0);
+
+  // Observed 2m after t0, polled 11m after t0 (within 15m maxClaudeAgeMs)
+  f.setClaude(41, reset, 10, t0 + 86400, t0 + 120);
+  const out = JSON.parse(f.runLimits(["--json"], t0 + 660));
+  assert.equal(out.burn.claude.five_hour.burn_rate_per_hour, 30);
+  assert.equal(out.burn.claude.five_hour.span_minutes, 2);
+  assert.ok(Math.abs(out.burn.claude.five_hour.hours_to_reset - 49 / 60) < 0.01);
+  assert.equal(out.burn.claude.five_hour.projected_at_reset, 65.5);
+});
+
+test("burn JSON exposes unrounded projected_at_reset above 99.6", t => {
+  const f = fixture(t);
+  const t0 = f.now;
+  const t1 = t0 + 3600;
+  const reset = t0 + 5 * 3600; // 4h left at t1
+  f.setClaude(10, reset, 5, t0 + 86400, t0);
+  f.mockAgy(`console.log(${JSON.stringify(agyPayload(0.0161, new Date(reset * 1000).toISOString(), 1, null))});`);
+  f.runLimits(["--json"], t0);
+  f.setClaude(10, reset, 5, t0 + 86400, t1);
+  f.mockAgy(`console.log(${JSON.stringify(agyPayload(0.0136, new Date(reset * 1000).toISOString(), 1, null))});`);
+  const out = JSON.parse(f.runLimits(["--json"], t1));
+  assert.ok(out.burn.gemini.five_hour.projected_at_reset > 99.63);
+  assert.ok(out.burn.gemini.five_hour.projected_at_reset < 99.65);
+  assert.equal(out.burn.gemini.five_hour.runs_dry, false);
+  assert.match(f.runLimits([], t1), /proj 99% \(ok\)/);
+});
+
+test("reset-time jitter coalesces flat plateaus and preserves the latest reset", t => {
+  const f = fixture(t);
+  const t0 = f.now;
+  const t1 = t0 + 4 * 3600;
+  const weeklyReset = t0 + 5 * 86400;
+  const limitsUrl = new URL("../scripts/limits.mjs", import.meta.url).href;
+
+  const result = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { updateBurnHistory } from ${JSON.stringify(limitsUrl)};
+         const empty = { five_hour: null, seven_day: null };
+         const snap = (used, resets_at) => ({
+           claude: empty,
+           codex: { weekly: { used_percentage: used, resets_at } },
+           gemini: empty,
+           agy_claude: empty,
+         });
+         updateBurnHistory(snap(20, ${weeklyReset}), ${t0 * 1000});
+         updateBurnHistory(snap(50, ${weeklyReset}), ${t1 * 1000});
+         let last;
+         for (let i = 1; i <= 105; i++) {
+           const jitter = i === 105 ? 2 : i % 2 === 0 ? 1 : -1;
+           last = updateBurnHistory(snap(50, ${weeklyReset} + jitter), (${t1} + i * 15) * 1000);
+         }
+         const sub10 = updateBurnHistory(snap(50, ${weeklyReset} + 3), (${t1} + 105 * 15 + 5) * 1000);
+         console.log(JSON.stringify({ last: last.codex.weekly, sub10: sub10.codex.weekly }));`,
+      ],
+      { env: f.env, encoding: "utf8", timeout: 5000 },
+    ),
+  );
+
+  assert.equal(f.readHistory().codex_weekly.length, 3);
+  assert.equal(result.last.samples, 3);
+  assert.equal(result.last.burn_rate_per_hour, 6.76);
+  assert.equal(result.last.runs_dry, true);
+  assert.equal(result.last.resets_at, weeklyReset + 2);
+  assert.equal(result.sub10.samples, 3);
+  assert.equal(result.sub10.resets_at, weeklyReset + 3);
+});
+
+test("interleaved and delayed burn history updates do not overwrite newer samples", t => {
+  const f = fixture(t);
+  const t0 = f.now;
+  const t1 = t0 + 1800;
+  const reset = t0 + 4 * 3600;
+  const limitsUrl = new URL("../scripts/limits.mjs", import.meta.url).href;
+
+  // 1. Delayed older observation (curr.at < prev.at with nowSec >= prev.at) folds chronologically.
+  const folded = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { updateBurnHistory } from ${JSON.stringify(limitsUrl)};
+         const empty = { five_hour: null, seven_day: null };
+         const snap = (used, source_at) => ({
+           claude: { five_hour: { used_percentage: used, resets_at: ${reset}, source_at }, seven_day: null },
+           codex: { weekly: null },
+           gemini: empty,
+           agy_claude: empty,
+         });
+         updateBurnHistory(snap(50, ${t1}), ${t1 * 1000});
+         const out = updateBurnHistory(snap(40, ${t0}), ${(t1 + 60) * 1000});
+         console.log(JSON.stringify(out.claude.five_hour));`,
+      ],
+      { env: f.env, encoding: "utf8", timeout: 5000 },
+    ),
+  );
+  assert.equal(folded.samples, 2);
+  assert.equal(folded.used_percentage, 50);
+  assert.equal(folded.burn_rate_per_hour, 20);
+  assert.equal(folded.reset_detected, false);
+
+  // 2. Re-entrant write pause falls back to pending obs and merges on the next read.
+  const f2 = fixture(t);
+  const historyFile = join(f2.home, ".claude/rate-limits-history.json");
+  const t2 = f2.now + 3600;
+  f2.setClaude(40, f2.now + 7200, 10, f2.now + 86400, f2.now);
+  f2.runLimits(["--json"], f2.now);
+  const pauseHook = f2.write(
+    "pause-history.cjs",
+    `
+    const fs = require("node:fs");
+    const { execFileSync } = require("node:child_process");
+    const rename = fs.renameSync;
+    let triggered = false;
+    Date.now = () => ${t2 * 1000};
+    fs.renameSync = (from, to) => {
+      if (!triggered && to === ${JSON.stringify(historyFile)}) {
+        triggered = true;
+        fs.writeFileSync(
+          ${JSON.stringify(join(f2.home, ".claude/rate-limits.json"))},
+          JSON.stringify({
+            updated: ${t2 + 120},
+            source_at: ${t2 + 120},
+            five_hour: { used_percentage: 60, resets_at: ${f2.now + 7200}, source_at: ${t2 + 120} },
+            seven_day: { used_percentage: 10, resets_at: ${f2.now + 86400}, source_at: ${t2 + 120} },
+          }),
+        );
+        execFileSync(
+          process.execPath,
+          [
+            "--require",
+            ${JSON.stringify(f2.write("newer-clock.cjs", `Date.now = () => ${(t2 + 120) * 1000};`))},
+            ${JSON.stringify(resolve(import.meta.dirname, "../scripts/limits.mjs"))},
+            "--json",
+          ],
+          { env: process.env, timeout: 5000 },
+        );
+      }
+      return rename(from, to);
+    };
+    require("node:module").syncBuiltinESMExports();
+    `,
+  );
+  f2.setClaude(50, f2.now + 7200, 10, f2.now + 86400, t2);
+  f2.runLimits(["--json"], undefined, pauseHook);
+  f2.setClaude(60, f2.now + 7200, 10, f2.now + 86400, t2 + 120);
+  const merged = JSON.parse(f2.runLimits(["--json"], t2 + 180));
+  assert.equal(merged.burn.claude.five_hour.used_percentage, 60);
+  assert.equal(merged.burn.claude.five_hour.samples, 3);
+});
+
+test("printLimits revalidates Claude readings after async probes cross reset", t => {
+  const f = fixture(t);
+  const t0 = f.now;
+  const reset = t0 + 10;
+  f.setClaude(100, reset, 5, t0 + 86400, t0);
+  const limitsUrl = new URL("../scripts/limits.mjs", import.meta.url).href;
+
+  const out = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { claudeLimits, printLimits } from ${JSON.stringify(limitsUrl)};
+         let nowMs = ${t0 * 1000};
+         Date.now = () => nowMs;
+         const claude = claudeLimits();
+         const fetchAgy = async () => {
+           nowMs = ${(reset + 5) * 1000};
+           return { ok: true, data: ${agyPayload(0.8, new Date((reset + 3600) * 1000).toISOString(), 1, null)} };
+         };
+         await printLimits(true, claude, undefined, fetchAgy);`,
+      ],
+      { env: f.env, encoding: "utf8", timeout: 5000 },
+    ),
+  );
+  assert.equal(out.claude.five_hour, null);
+  assert.equal(out.claude.unknown_reasons.five_hour, "five_hour reading is stale after reset");
+  assert.equal(out.burn.claude.five_hour, null);
 });

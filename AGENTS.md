@@ -73,6 +73,7 @@ A **coder** or **data-collector** implements one issue on its own branch; a **re
 cold; a **planner** assigns models and pacing ([planner](docs/agents/planner.md)). Role files: `docs/agents/<role>.md`.
 This table sets each role's default tool; edit it to change defaults. The planner may shift work between eligible
 agents by quota, including agy's Gemini pool.
+Codex jobs (coding, reviews, fix rounds) start only when the user explicitly asks.
 
 | Work | Role | Agent | Fallback |
 | --- | --- | --- | --- |
@@ -125,13 +126,14 @@ possible:
   (subject to paired-slot rules), or wait.
 
 ## Running agents
-The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents
-on the same file at once, counting every session's open pull requests (`gh pr list`). `tests/golden/*.json` count as one
-file across provinces, so only one open pull request changes existing goldens. Exception: new fields or program entries
-in `src/data/schema.ts` need no exclusive ownership (editing existing ones does). Each agent, whatever the tool, works
-in its own git worktree under `.claude/worktrees/`, branched from `origin/main` (or the stack parent), never in the main
-checkout another session may be using. Every branch gets a reviewer pass before it merges; give it the PR number from
-the coder's report.
+The orchestrator gives each agent working on a branch one issue, its role file and an explicit list of files it owns;
+never run two agents on the same file at once, counting every session's open pull requests (`gh pr list`).
+`tests/golden/*.json` count as one file across provinces, so only one open pull request changes existing goldens.
+Exception: new fields or program entries in `src/data/schema.ts` need no exclusive ownership (editing existing ones
+does). Each branch-writing agent, whatever the tool, works in its own git worktree under `.claude/worktrees/`, branched
+from `origin/main` (or the stack parent), never in the main checkout another session may be using (read-only agents
+such as the planner need no worktree and may handle a batch). Every branch gets a reviewer pass before it merges; give
+it the PR number from the coder's report.
 
 See [Running agents](docs/agents/orchestrator.md#running-agents) for worktrees, stacked branches, and data splits.
 

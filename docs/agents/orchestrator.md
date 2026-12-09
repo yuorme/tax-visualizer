@@ -15,9 +15,9 @@ Access comes first:
   stop orchestrating. Keep the blocked steps with their assigned agent.
   Tell the user what is blocked, the exact error and the fix, then wait for their go-ahead. Outages follow AGENTS.md.
 - At a usage limit, AGENTS.md and the [planner](planner.md) decide between waiting and shifting to an eligible pool
-  (such as Gemini or agy's "Claude and GPT models" pool); Claude Code takes over Codex work only for in-flight issues,
-  fix rounds and reviews within its reserve, never new ones. Hand off only once the running round has pushed. To wait,
-  re-check after the reset, resume, and tell the user when.
+  (such as Gemini); Claude Code takes over Codex work only for in-flight issues, fix rounds and reviews within its
+  reserve, never new ones. Hand off only once the running round has pushed. To wait, re-check after the reset,
+  resume, and tell the user when.
 
 Dispatching:
 - Scope jurisdiction-specific engine rules to 1–3 jurisdictions per issue; a hard state gets its own, and a stuck
@@ -30,8 +30,10 @@ Dispatching:
   work that tests the same households, or stack on that pull request.
 - Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm every blocker other than a named
   stack parent has merged or closed. Before dispatching or each fix round, ask the [planner](planner.md) (passing items,
-  classes, excluded authors and the measured-costs log path) and follow its table; the orchestrator itself only runs
-  the Claude 95%/100% safety check. Before each review, confirm the reviewer's model authored no part of the branch.
+  classes, excluded authors, any explicit user Codex authorization scope, and the measured-costs log path) and follow
+  its table; the orchestrator enforces Claude's 95%/100% safety check and never launches Codex (coding, reviews, or
+  fix rounds) unless the user explicitly asked. Before each review, confirm the reviewer's model authored no part of
+  the branch.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch

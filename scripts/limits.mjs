@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -23,6 +24,12 @@ import {
 
 const home = process.env.TAX_LIMITS_HOME ?? homedir();
 const historyPath = join(dirname(claudeLimitsPath), "rate-limits-history.json");
+const historyLockPath = `${historyPath}.lock`;
+const historyObsDir = join(dirname(claudeLimitsPath), "rate-limits-history-obs");
+const lockSleepView = new Int32Array(new SharedArrayBuffer(4));
+const claudeObservedAt = new WeakMap();
+const claudeValidUntil = new WeakMap();
+const codexObservedAt = new WeakMap();
 const agyTimeoutMs = 10_000;
 const minBurnSpanSec = 60;
 const resetJumpToleranceSec = 300;
@@ -73,11 +80,14 @@ function assessClaudeReading(data, now) {
     else if (reason) rank = Infinity;
     // A reset invalidates an older observation of the same window as well.
     if (!reason && usage.resets_at * 1000 <= now) reason = `${key} reading is stale after reset`;
+    const readingAge = Math.max(updatedAge, sourceAge, age);
     windows[key] = {
       rank,
       age,
+      sourceAt: window?.source_at ?? null,
       updatedAge: updatedAge < 0 ? null : updatedAge,
-      readingAge: Math.max(updatedAge, sourceAge, age),
+      readingAge,
+      validUntil: !reason && usage ? Math.min(usage.resets_at * 1000, now - readingAge + maxClaudeAgeMs) : null,
       usage,
       reason,
     };
@@ -114,6 +124,8 @@ function readClaudeLimits() {
     updated_age_minutes: Number.isFinite(updatedAge) ? Math.floor(updatedAge / minuteMs) : null,
     unknown_reasons: {},
   };
+  const observed = {};
+  const validUntil = {};
   for (const key of claudeWindowKeys) {
     const window = windows[key];
     if (unreadable) claude.unknown_reasons[key] = "a Claude probe observation is unreadable";
@@ -121,8 +133,14 @@ function readClaudeLimits() {
       claude.unknown_reasons[key] =
         `no Claude probe reading for ${key} in the last ${maxClaudeAgeMs / minuteMs} minutes`;
     } else if (window.reason) claude.unknown_reasons[key] = window.reason;
-    else claude[key] = window.usage;
+    else {
+      claude[key] = window.usage;
+      observed[key] = window.sourceAt;
+      validUntil[key] = window.validUntil;
+    }
   }
+  claudeObservedAt.set(claude, observed);
+  claudeValidUntil.set(claude, validUntil);
   return { claude, windows, now };
 }
 
@@ -165,6 +183,7 @@ async function codexWeekly() {
   let newest;
   let newestTime = -Infinity;
   let weekly = null;
+  let observedAt = null;
   try {
     for (const file of fs.globSync("**/rollout-*.jsonl", { cwd })) {
       const path = join(cwd, file);
@@ -178,24 +197,29 @@ async function codexWeekly() {
     const lines = createInterface({ input: fs.createReadStream(newest), crlfDelay: Infinity });
     for await (const line of lines) {
       if (!line.includes('"rate_limits"')) continue;
-      let limits;
+      let parsed;
       try {
-        limits = JSON.parse(line)?.payload?.rate_limits;
+        parsed = JSON.parse(line);
       } catch {
         continue; // The session may still be writing its last record.
       }
+      const limits = parsed?.payload?.rate_limits;
       const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === 10080);
       if (w) {
         weekly = windowUsage(w.used_percent, w.resets_at);
+        const ts = Date.parse(parsed?.timestamp);
+        observedAt = Number.isFinite(ts) && ts > 0 ? ts / 1000 : null;
         if (weekly && weekly.resets_at * 1000 <= Date.now()) {
           weekly.used_percentage = 0;
           weekly.resets_at = null;
+          observedAt = null;
         }
       }
     }
   } catch {
     return null;
   }
+  if (weekly && observedAt !== null) codexObservedAt.set(weekly, observedAt);
   return weekly;
 }
 
@@ -403,8 +427,7 @@ export function computeWindowBurn(samples, kind, nowSec, resetDetected = false) 
     if (hoursToReset !== null) {
       const projected = curr.used + rate * hoursToReset;
       runsDry = curr.used >= 100 || projected >= 100;
-      const rounded = Math.round(projected * 10) / 10;
-      projectedAtReset = runsDry ? rounded : Math.min(99.9, rounded);
+      projectedAtReset = projected;
     } else {
       projectedAtReset = null;
       runsDry = curr.used >= 100;
@@ -423,8 +446,13 @@ export function computeWindowBurn(samples, kind, nowSec, resetDetected = false) 
   };
 }
 
+function sameReset(a, b) {
+  if (a === b) return true;
+  return a !== null && b !== null && Math.abs(a - b) <= resetJumpToleranceSec;
+}
+
 function samePlateau(a, b) {
-  return Boolean(a && b && a.used === b.used && a.resets_at === b.resets_at);
+  return Boolean(a && b && a.used === b.used && sameReset(a.resets_at, b.resets_at));
 }
 
 function validSample(s, oldestAt) {
@@ -438,62 +466,184 @@ function validSample(s, oldestAt) {
   );
 }
 
-export function updateBurnHistory(snapshots, nowMs = Date.now()) {
-  const nowSec = nowMs / 1000;
-  const raw = readJson(historyPath);
-  const prevHistory = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
-  const nextHistory = {};
-  const burn = {
-    claude: { five_hour: null, seven_day: null },
-    codex: { weekly: null },
-    gemini: { five_hour: null, seven_day: null },
-    agy_claude: { five_hour: null, seven_day: null },
-  };
-  const entries = [
-    ["claude_five_hour", "claude", "five_hour", snapshots.claude?.five_hour, "five_hour"],
-    ["claude_seven_day", "claude", "seven_day", snapshots.claude?.seven_day, "seven_day"],
-    ["codex_weekly", "codex", "weekly", snapshots.codex?.weekly, "weekly"],
-    ["gemini_five_hour", "gemini", "five_hour", snapshots.gemini?.five_hour, "five_hour"],
-    ["gemini_seven_day", "gemini", "seven_day", snapshots.gemini?.seven_day, "seven_day"],
-    ["agy_claude_five_hour", "agy_claude", "five_hour", snapshots.agy_claude?.five_hour, "five_hour"],
-    ["agy_claude_seven_day", "agy_claude", "seven_day", snapshots.agy_claude?.seven_day, "seven_day"],
-  ];
-  for (const [key, provider, slot, window, kind] of entries) {
-    const oldestAt = nowSec - (maxHistoryAgeSec[kind] ?? 8 * 86400);
-    const existing = Array.isArray(prevHistory[key]) ? prevHistory[key].filter(s => validSample(s, oldestAt)) : [];
-    if (!window) {
-      if (existing.length) nextHistory[key] = existing.slice(-maxHistorySamples);
-      continue;
+function appendBurnSample(existing, curr) {
+  const prev = existing.at(-1);
+  if (!prev) return { samples: [curr], resetDetected: false };
+  if (isWindowReset(prev, curr)) return { samples: [curr], resetDetected: true };
+  if (samePlateau(prev, curr)) {
+    if (curr.at - prev.at < 10) {
+      // Keep prev.at so rapid polls cannot slide timestamps, while keeping the latest reset time.
+      const samples =
+        curr.resets_at === prev.resets_at
+          ? existing
+          : [...existing.slice(0, -1), { ...prev, resets_at: curr.resets_at }];
+      return { samples, resetDetected: false };
     }
-    const curr = { at: nowSec, used: window.used_percentage, resets_at: window.resets_at };
-    const prev = existing.at(-1);
-    const resetDetected = isWindowReset(prev, curr);
-    let samples;
-    if (resetDetected || !prev) {
-      samples = [curr];
-    } else if (samePlateau(prev, curr)) {
-      if (curr.at - prev.at < 10) {
-        samples = existing;
-      } else if (samePlateau(existing.at(-2), prev)) {
-        // Coalesce flat plateaus to first + latest so polling never evicts older change points.
-        samples = [...existing.slice(0, -1), curr];
-      } else {
-        samples = [...existing, curr];
-      }
-    } else {
-      samples = [...existing, curr];
+    if (samePlateau(existing.at(-2), prev) && samePlateau(existing.at(-2), curr)) {
+      // Coalesce flat plateaus to first + latest so polling never evicts older change points.
+      return { samples: [...existing.slice(0, -1), curr], resetDetected: false };
     }
-    samples = samples.slice(-maxHistorySamples);
-    nextHistory[key] = samples;
-    burn[provider][slot] = computeWindowBurn(samples, kind, nowSec, resetDetected);
   }
+  return { samples: [...existing, curr], resetDetected: false };
+}
+
+function foldBurnSample(existing, curr, nowSec) {
+  const prev = existing.at(-1);
+  if (prev && curr.at < prev.at && nowSec >= prev.at) {
+    // Delayed older observation: merge chronologically without discarding newer samples.
+    const merged = [...existing, curr].sort((a, b) => a.at - b.at);
+    let samples = [];
+    for (const sample of merged) {
+      samples = appendBurnSample(samples, sample).samples;
+    }
+    return { samples, resetDetected: false };
+  }
+  return appendBurnSample(existing, curr);
+}
+
+function acquireHistoryLock() {
+  const deadline = performance.now() + 500;
+  while (true) {
+    try {
+      const fd = fs.openSync(historyLockPath, "wx", 0o600);
+      try {
+        fs.writeFileSync(fd, `${process.pid}\n`);
+      } finally {
+        fs.closeSync(fd);
+      }
+      return true;
+    } catch (error) {
+      if (error.code !== "EEXIST") return false;
+      try {
+        const pid = Number.parseInt(fs.readFileSync(historyLockPath, "utf8"), 10);
+        if (Number.isInteger(pid) && pid > 0) {
+          try {
+            process.kill(pid, 0);
+          } catch (killErr) {
+            if (killErr.code === "ESRCH") {
+              fs.rmSync(historyLockPath, { force: true });
+              continue;
+            }
+          }
+        }
+      } catch {
+        // Lock file may have just been released or not yet populated.
+      }
+      if (performance.now() >= deadline) return false;
+      Atomics.wait(lockSleepView, 0, 0, 10);
+    }
+  }
+}
+
+function readPendingHistoryObs() {
+  const files = [];
+  const byKey = {};
+  try {
+    for (const name of fs.readdirSync(historyObsDir)) {
+      if (!name.endsWith(".json")) continue;
+      const path = join(historyObsDir, name);
+      const data = readJson(path);
+      if (!data?.observations || typeof data.observations !== "object") continue;
+      files.push(path);
+      for (const [key, sample] of Object.entries(data.observations)) {
+        byKey[key] ??= [];
+        byKey[key].push(sample);
+      }
+    }
+  } catch {
+    // Pending observation directory may not exist yet.
+  }
+  return { files, byKey };
+}
+
+function observedSampleAt(provider, slot, window, snapshots, observedAt, nowSec) {
+  const raw =
+    observedAt?.[provider]?.[slot] ??
+    (provider === "claude"
+      ? claudeObservedAt.get(snapshots.claude)?.[slot]
+      : provider === "codex"
+        ? codexObservedAt.get(window)
+        : null) ??
+    window.source_at;
+  return Number.isFinite(raw) && raw > 0 && raw <= nowSec ? raw : nowSec;
+}
+
+export function updateBurnHistory(snapshots, nowMs = Date.now(), observedAt = {}) {
+  const nowSec = nowMs / 1000;
   try {
     fs.mkdirSync(dirname(historyPath), { recursive: true, mode: 0o700 });
-    writeJsonAtomically(historyPath, nextHistory);
   } catch {
     // History persistence is best-effort so read-only environments still report current limits.
   }
-  return burn;
+  const locked = acquireHistoryLock();
+  try {
+    const raw = readJson(historyPath);
+    const prevHistory = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    const pending = readPendingHistoryObs();
+    const nextHistory = {};
+    const currentObs = {};
+    const burn = {
+      claude: { five_hour: null, seven_day: null },
+      codex: { weekly: null },
+      gemini: { five_hour: null, seven_day: null },
+      agy_claude: { five_hour: null, seven_day: null },
+    };
+    const entries = [
+      ["claude_five_hour", "claude", "five_hour", snapshots.claude?.five_hour, "five_hour"],
+      ["claude_seven_day", "claude", "seven_day", snapshots.claude?.seven_day, "seven_day"],
+      ["codex_weekly", "codex", "weekly", snapshots.codex?.weekly, "weekly"],
+      ["gemini_five_hour", "gemini", "five_hour", snapshots.gemini?.five_hour, "five_hour"],
+      ["gemini_seven_day", "gemini", "seven_day", snapshots.gemini?.seven_day, "seven_day"],
+      ["agy_claude_five_hour", "agy_claude", "five_hour", snapshots.agy_claude?.five_hour, "five_hour"],
+      ["agy_claude_seven_day", "agy_claude", "seven_day", snapshots.agy_claude?.seven_day, "seven_day"],
+    ];
+    for (const [key, provider, slot, window, kind] of entries) {
+      const oldestAt = nowSec - (maxHistoryAgeSec[kind] ?? 8 * 86400);
+      let samples = Array.isArray(prevHistory[key]) ? prevHistory[key].filter(s => validSample(s, oldestAt)) : [];
+      const pendingForKey = (pending.byKey[key] ?? []).filter(s => validSample(s, oldestAt));
+      const curr = window
+        ? {
+            at: observedSampleAt(provider, slot, window, snapshots, observedAt, nowSec),
+            used: window.used_percentage,
+            resets_at: window.resets_at,
+          }
+        : null;
+      if (curr) currentObs[key] = curr;
+      let resetDetected = false;
+      if (pendingForKey.length) {
+        const queued = [
+          ...pendingForKey.map(s => ({ s, isCurr: false })),
+          ...(curr ? [{ s: curr, isCurr: true }] : []),
+        ];
+        queued.sort((a, b) => a.s.at - b.s.at);
+        for (const item of queued) {
+          const res = foldBurnSample(samples, item.s, nowSec);
+          samples = res.samples.slice(-maxHistorySamples);
+          if (item.isCurr) resetDetected = res.resetDetected;
+        }
+      } else if (curr) {
+        const res = foldBurnSample(samples, curr, nowSec);
+        samples = res.samples.slice(-maxHistorySamples);
+        resetDetected = res.resetDetected;
+      }
+      if (samples.length) nextHistory[key] = samples;
+      if (curr) burn[provider][slot] = computeWindowBurn(samples, kind, nowSec, resetDetected);
+    }
+    try {
+      if (locked) {
+        writeJsonAtomically(historyPath, nextHistory);
+        for (const path of pending.files) fs.rmSync(path, { force: true });
+      } else if (Object.keys(currentObs).length) {
+        fs.mkdirSync(historyObsDir, { recursive: true, mode: 0o700 });
+        writeJsonAtomically(join(historyObsDir, `${nowMs}-${randomUUID()}.json`), { observations: currentObs });
+      }
+    } catch {
+      // History persistence is best-effort so read-only environments still report current limits.
+    }
+    return burn;
+  } finally {
+    if (locked) fs.rmSync(historyLockPath, { force: true });
+  }
 }
 
 export function displayWindow(w, reason, burn) {
@@ -526,12 +676,46 @@ export function displayWindow(w, reason, burn) {
   return parts.length ? `${base} | ${parts.join(" | ")}` : base;
 }
 
+function revalidateClaude(claude, now) {
+  const validUntil = claudeValidUntil.get(claude);
+  for (const key of claudeWindowKeys) {
+    const usage = claude[key];
+    if (!usage) continue;
+    if (usage.resets_at * 1000 <= now) {
+      claude[key] = null;
+      claude.unknown_reasons[key] = `${key} reading is stale after reset`;
+    } else if (validUntil?.[key] != null && now > validUntil[key]) {
+      claude[key] = null;
+      claude.unknown_reasons[key] = `${key} reading is stale`;
+    }
+  }
+}
+
+function revalidateAgyGroup(group, label, now) {
+  for (const key of claudeWindowKeys) {
+    const usage = group[key];
+    if (usage && usage.resets_at !== null && usage.resets_at * 1000 <= now) {
+      group[key] = null;
+      group.unknown_reasons[key] = `${label} ${key} reading is stale after reset`;
+    }
+  }
+}
+
 export async function printLimits(json = false, claude = claudeLimits(), signal, fetchAgyUsage = runAgyUsage) {
   const [weekly, { gemini, agy_claude }] = await Promise.all([codexWeekly(), agyLimits(signal, fetchAgyUsage)]);
   if (signal?.aborted) return;
+  const now = Date.now();
+  revalidateClaude(claude, now);
+  if (weekly && weekly.resets_at !== null && weekly.resets_at * 1000 <= now) {
+    weekly.used_percentage = 0;
+    weekly.resets_at = null;
+    codexObservedAt.delete(weekly);
+  }
+  revalidateAgyGroup(gemini, "gemini", now);
+  revalidateAgyGroup(agy_claude, "agy_claude", now);
   const models = newestModels();
   const codex = { weekly, models };
-  const burn = updateBurnHistory({ claude, codex, gemini, agy_claude });
+  const burn = updateBurnHistory({ claude, codex, gemini, agy_claude }, now);
   if (json) {
     console.log(JSON.stringify({ claude, codex, gemini, agy_claude, burn }));
     return;
@@ -542,13 +726,17 @@ export async function printLimits(json = false, claude = claudeLimits(), signal,
   );
   if (claude.updated_age_minutes !== null) console.log(`Claude status: updated ${claude.updated_age_minutes} min ago`);
   if (claude.refresh_error) console.log(`Claude refresh: ${claude.refresh_error}`);
+  const gem5 = displayWindow(gemini.five_hour, gemini.unknown_reasons.five_hour, burn.gemini.five_hour);
+  const gem7 = displayWindow(gemini.seven_day, gemini.unknown_reasons.seven_day, burn.gemini.seven_day);
+  const agy5 = displayWindow(agy_claude.five_hour, agy_claude.unknown_reasons.five_hour, burn.agy_claude.five_hour);
+  const agy7 = displayWindow(agy_claude.seven_day, agy_claude.unknown_reasons.seven_day, burn.agy_claude.seven_day);
   console.log(
     `Codex weekly: ${displayWindow(weekly, undefined, burn.codex.weekly)}\n` +
       `Codex models: Sol ${models.sol ?? "unknown"}, Astra ${models.astra ?? "unknown"}\n` +
-      `Gemini five-hour: ${displayWindow(gemini.five_hour, gemini.unknown_reasons.five_hour, burn.gemini.five_hour)}\n` +
-      `Gemini seven-day: ${displayWindow(gemini.seven_day, gemini.unknown_reasons.seven_day, burn.gemini.seven_day)}\n` +
-      `Agy Claude five-hour: ${displayWindow(agy_claude.five_hour, agy_claude.unknown_reasons.five_hour, burn.agy_claude.five_hour)}\n` +
-      `Agy Claude seven-day: ${displayWindow(agy_claude.seven_day, agy_claude.unknown_reasons.seven_day, burn.agy_claude.seven_day)}`,
+      `Gemini five-hour: ${gem5}\n` +
+      `Gemini seven-day: ${gem7}\n` +
+      `Agy Claude five-hour: ${agy5}\n` +
+      `Agy Claude seven-day: ${agy7}`,
   );
 }
 
