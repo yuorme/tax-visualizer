@@ -33,7 +33,8 @@
     "golden:capture": "node --import tsx tests/golden/capture.ts",
     "golden:capture-legacy": "node tests/golden/capture-legacy.mjs",
     "year-diff": "node --import tsx scripts/year-diff.ts",
-    "fetch-source": "node --import tsx scripts/fetch-source.ts"
+    "fetch-source": "node --import tsx scripts/fetch-source.ts",
+    "verify:publication": "node --import tsx scripts/us/verify-publication/index.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

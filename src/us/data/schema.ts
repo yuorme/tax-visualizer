@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { filingUnitSchema, householdEntriesSchema } from "../contracts/household.ts";
 import {
   type Datum,
   datumSchema,
@@ -483,3 +484,127 @@ export const yearDataSchema = z
     walk(year.jurisdictions, ["jurisdictions"]);
   });
 export type UsYearData = z.infer<typeof yearDataSchema>;
+
+// Publication check (#434). Launch households are entered inputs, not tax parameters. Each profile is computed
+// for every listed tenure with each jurisdiction as home, and again as a non-home column.
+export const publicationProfileSchema = z.strictObject({
+  id: identifierSchema,
+  label: z.string().min(1),
+  tenures: z.array(z.enum(["owner", "renter"])).min(1),
+  // Refundable credits can exceed this household's taxes, so a negative yearly total is plausible.
+  netRefundPossible: z.boolean(),
+  filingUnit: filingUnitSchema,
+  household: householdEntriesSchema,
+  // Merged into household for owners only (mortgage interest is an owner entry).
+  ownerHousehold: householdEntriesSchema.optional(),
+});
+export type PublicationProfile = z.infer<typeof publicationProfileSchema>;
+
+// One editor entry applied to a launch profile at home. The scenario schema decides where an entry is offered:
+// an edit it rejects for a home (such as a county rate in DC) is skipped there. takesEffect, when given, names
+// the resolved input that must then report User-entered.
+export const publicationEditSchema = z.strictObject({
+  id: identifierSchema,
+  label: z.string().min(1),
+  tenure: z.enum(["owner", "renter"]).optional(),
+  household: householdEntriesSchema.optional(),
+  homeOverrides: z
+    .strictObject({
+      combinedSalesPercent: nonnegativeSchema.optional(),
+      countyEffectivePercentOfGross: nonnegativeSchema.optional(),
+      cityEffectivePercentOfGross: nonnegativeSchema.optional(),
+      paCityIncomeTaxPercentOfGross: nonnegativeSchema.optional(),
+      annualPropertyBill: nonnegativeSchema.optional(),
+      propertyReliefAlreadyIncluded: z.boolean().optional(),
+    })
+    .optional(),
+  housingSubsidyStatus: z.enum(["subsidized", "unsubsidized", "unknown"]).optional(),
+  // Applied to every adult in the filing unit.
+  adults: z
+    .strictObject({
+      annualHealthPremium: nonnegativeSchema.optional(),
+      healthPremiumTreatment: z.enum(["section125", "after-tax"]).optional(),
+      traditional401kAnnual: nonnegativeSchema.optional(),
+      roth401kAnnual: nonnegativeSchema.optional(),
+    })
+    .optional(),
+  takesEffect: z
+    .string()
+    .regex(/^(?:inputs|quantities|workers)\.[A-Za-z0-9]+$/)
+    .optional(),
+  // Tax lines priced from this entry alone. They show the entered amount and cite no source.
+  userEnteredLines: z.array(identifierSchema).optional(),
+});
+export type PublicationEdit = z.infer<typeof publicationEditSchema>;
+
+export const publicationProfilesFileSchema = z
+  .strictObject({
+    year: taxYearSchema,
+    profiles: z.array(publicationProfileSchema).min(1),
+    editableInputs: z.strictObject({
+      profiles: z.array(identifierSchema).min(1),
+      edits: z.array(publicationEditSchema).min(1),
+    }),
+    // Offline performance: the slowest single-jurisdiction estimate in Node must finish within this budget.
+    performance: z.strictObject({ maxBarMilliseconds: z.number().positive() }),
+    // Open issues for blockers whose reason cites none, keyed by blocker path: launch inputs the editor cannot
+    // collect (launchInputPaths() paths) and engine gaps or checks that name no issue themselves.
+    issueLinks: z.record(z.string().min(1), z.int().positive()).optional(),
+  })
+  .superRefine((file, ctx) => {
+    const ids = file.profiles.map(p => p.id);
+    if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", path: ["profiles"], message: "duplicate id" });
+    for (const id of file.editableInputs.profiles)
+      if (!ids.includes(id))
+        ctx.addIssue({ code: "custom", path: ["editableInputs", "profiles"], message: `unknown profile ${id}` });
+    const edits = file.editableInputs.edits.map(e => e.id);
+    if (new Set(edits).size !== edits.length)
+      ctx.addIssue({ code: "custom", path: ["editableInputs", "edits"], message: "duplicate edit id" });
+  });
+export type PublicationProfilesFile = z.infer<typeof publicationProfilesFileSchema>;
+
+export const publicationCheckSchema = z.enum([
+  "complete",
+  "negative-total",
+  "line-sign",
+  "references",
+  "editable-inputs",
+  "calculation-error",
+  "performance",
+]);
+export type PublicationCheck = z.infer<typeof publicationCheckSchema>;
+export const publicationBlockerSchema = z.strictObject({
+  check: publicationCheckSchema,
+  path: z.string().min(1),
+  // Issue numbers cited by the reason. Empty means the blocker links no issue.
+  issues: z.array(z.int().positive()),
+  reason: z.string().min(1),
+  // Profile IDs with tenure, such as single/owner.
+  profiles: z.array(z.string().min(1)).min(1),
+});
+export type PublicationBlocker = z.infer<typeof publicationBlockerSchema>;
+
+export const publicationStatusFileSchema = z
+  .strictObject({
+    year: taxYearSchema,
+    // Blockers that hold every jurisdiction, such as a launch input the editor cannot collect.
+    launchBlockers: z.array(publicationBlockerSchema),
+    jurisdictions: z.record(
+      jurisdictionSchema,
+      z.strictObject({ status: z.enum(["published", "withheld"]), blockers: z.array(publicationBlockerSchema) }),
+    ),
+  })
+  .superRefine((file, ctx) => {
+    for (const code of jurisdictionSchema.options) {
+      const entry = file.jurisdictions[code];
+      if (!entry) continue;
+      const passes = entry.blockers.length === 0 && file.launchBlockers.length === 0;
+      if ((entry.status === "published") !== passes)
+        ctx.addIssue({
+          code: "custom",
+          path: ["jurisdictions", code, "status"],
+          message: "published requires no jurisdiction or launch blockers",
+        });
+    }
+  });
+export type PublicationStatusFile = z.infer<typeof publicationStatusFileSchema>;

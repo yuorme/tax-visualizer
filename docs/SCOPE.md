@@ -30,6 +30,12 @@ property, gasoline and other lines it does not model are verified independently.
 result (an open coverage gap) fails acceptance, even though a linked gap above $15 can pass an interim review.
 Official state test suites are not public answer keys, so the project builds this acceptance set itself.
 
+Publication: `npm run verify:publication` computes the launch profiles in `data/us/2026/publication/profiles.yaml`
+for each jurisdiction and records the result in `status.yaml` beside it. A jurisdiction is published only when every
+profile is complete, sourced and sign-consistent as home and as a column, every editor entry reaches the estimate,
+each home estimate fits the offline budget, and the editor can enter every launch input.
+[Check and current results](verification/2026/us/p10.md)
+
 ## Included
 
 **US District of Columbia, 2026.** Senior wage households can compare the D-40 and Schedule H. The credit uses
