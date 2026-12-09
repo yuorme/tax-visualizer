@@ -72,8 +72,7 @@ The **orchestrator** (the main session) scopes issues, dispatches, runs reviews,
 A **coder** or **data-collector** implements one issue on its own branch; a **reviewer** judges a finished branch
 cold; a **planner** assigns models and pacing ([planner](docs/agents/planner.md)). Role files: `docs/agents/<role>.md`.
 This table sets each role's default tool; edit it to change defaults. The planner may shift work between eligible
-agents by quota, including agy's Gemini pool.
-Codex jobs (coding, reviews, fix rounds) start only when the user explicitly asks.
+agents by quota, including agy's Gemini pool. Codex is the default pool; the user may restrict it per session.
 
 | Work | Role | Agent | Fallback |
 | --- | --- | --- | --- |
@@ -101,8 +100,8 @@ compared numerically (6.10 > 6.9). Record the exact ID used.
 | Complex | complicated UI changes | Codex Astra `xhigh` |
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
-reviews. Sol and Astra are distinct models. Choose Sol, then Opus `high` (subject to the planner's Claude reserve and
-Claude Code's 95% five-hour, 90% seven-day cutoffs), then Astra `high`
+reviews. Sol and Astra are distinct models. Choose Sol, then Opus `high` (only below Claude's 95% five-hour and
+90% seven-day cutoffs and within the planner's Claude floor), then Astra `high`
 ([M11 part 2](docs/retros/milestone-11-part-2.md)). Wait if none qualifies. Sol uses `high` for round-2
 deltas and Data, scripts and docs PRs, `max` for Complex round 1, and `xhigh` for Normal engine-rule round 1.
 

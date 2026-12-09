@@ -105,6 +105,7 @@ export function canProbeClaude() {
 
 async function parseWindows(output) {
   const windows = {};
+  let overage = null;
   let sawEvent = false;
   for await (const line of createInterface({ input: output, crlfDelay: Infinity })) {
     if (!line.trim()) continue;
@@ -118,6 +119,16 @@ async function parseWindows(output) {
     if (event?.type !== "rate_limit_event") continue;
     sawEvent = true;
     const source_at = Date.now() / 1000;
+    const info = event.rate_limit_info ?? {};
+    // Extra usage (purchased credits): the event reports its state but no balance.
+    if (typeof info.overageStatus === "string" || typeof info.isUsingOverage === "boolean") {
+      overage = {
+        status: typeof info.overageStatus === "string" ? info.overageStatus : null,
+        using: typeof info.isUsingOverage === "boolean" ? info.isUsingOverage : null,
+        disabled_reason: typeof info.overageDisabledReason === "string" ? info.overageDisabledReason : null,
+        source_at,
+      };
+    }
     for (const key of claudeWindowKeys) {
       const { utilization, resetsAt } = event.rate_limit_info?.unifiedWindows?.[key] ?? {};
       if (
@@ -132,7 +143,7 @@ async function parseWindows(output) {
       }
     }
   }
-  if (Object.keys(windows).length) return { windows };
+  if (Object.keys(windows).length) return { windows, overage };
   return {
     reason: sawEvent
       ? "Claude probe returned no valid rate-limit windows"
@@ -152,13 +163,13 @@ export function writeJsonAtomically(path, data, exclusive = false) {
   }
 }
 
-function storeWindows(windows) {
+function storeWindows(windows, overage) {
   mkdirSync(readingsDir, { recursive: true, mode: 0o700 });
   const now = Date.now();
   const source_at = Math.max(...Object.values(windows).map(window => window.source_at));
   const path = join(readingsDir, `${now}-${randomUUID()}.json`);
   // Each probe commits its own observation. Readers can merge without a shared writer lock.
-  writeJsonAtomically(path, { ...windows, updated: now / 1000, source_at });
+  writeJsonAtomically(path, { ...windows, ...(overage ? { overage } : {}), updated: now / 1000, source_at });
   const oldest = now - maxClaudeAgeMs;
   for (const name of readdirSync(readingsDir)) {
     const stamp = readingName.exec(name)?.[1];
@@ -243,10 +254,10 @@ async function refreshClaudeLimits(signal) {
   }
   if (!result) return { reason: "Claude probe failed", exit: exitStatus };
 
-  const { windows, reason } = result;
+  const { windows, overage, reason } = result;
   if (reason) return { reason, exit: exitStatus };
   try {
-    storeWindows(windows);
+    storeWindows(windows, overage);
   } catch {
     return { reason: "Claude probe could not save its rate-limit reading", exit: exitStatus };
   }

@@ -163,6 +163,35 @@ console.error("secret");
   assert.equal(f.calls().length, 3);
 });
 
+test("the probe keeps the extra-usage (credits) state of the rate-limit event", t => {
+  const f = fixture(t);
+  const reset = f.now + 1800;
+  const event = JSON.stringify({
+    type: "rate_limit_event",
+    rate_limit_info: {
+      status: "allowed",
+      overageStatus: "allowed",
+      isUsingOverage: true,
+      unifiedWindows: {
+        five_hour: { utilization: 1, resetsAt: reset },
+        seven_day: { utilization: 0.5, resetsAt: reset },
+      },
+    },
+  });
+  f.mockClaude(`console.log(${JSON.stringify(event)});`);
+  const output = JSON.parse(f.run("limits", ["--json"]));
+  const [file] = f.probeReadings();
+  assert.deepEqual(file.overage, { status: "allowed", using: true, disabled_reason: null, source_at: file.source_at });
+  assert.deepEqual(output.credits.claude, {
+    known: true,
+    balance: null,
+    overage_status: "allowed",
+    disabled_reason: null,
+    drawing: true,
+  });
+  assert.match(f.run("limits"), /Credits: Claude extra usage allowed DRAWING/);
+});
+
 test("failed probes explain unknown windows and leave the cache untouched", t => {
   const f = fixture(t);
   f.claude(86, f.reset, f.now - 901);

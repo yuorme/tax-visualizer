@@ -30,10 +30,9 @@ Dispatching:
   work that tests the same households, or stack on that pull request.
 - Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm every blocker other than a named
   stack parent has merged or closed. Before dispatching or each fix round, ask the [planner](planner.md) (passing items,
-  classes, excluded authors, any explicit user Codex authorization scope, and the measured-costs log path) and follow
-  its table; the orchestrator enforces Claude's 95%/100% safety check and never launches Codex (coding, reviews, or
-  fix rounds) unless the user explicitly asked. Before each review, confirm the reviewer's model authored no part of
-  the branch.
+  classes, excluded authors and any pool the user restricted this session) and follow its table; the orchestrator
+  enforces Claude's 95%/100% safety check. To override a planner row, record the reason in the brief. Before each
+  review, confirm the reviewer's model authored no part of the branch.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch

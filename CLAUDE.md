@@ -5,9 +5,8 @@ Shared rules are in `AGENTS.md` above. This file holds only what is specific to 
 
 ## Your part
 Fill the roles the Roles table gives Claude Code; as orchestrator, dispatch the rest to the agent it names, even
-when the work looks quick enough to do yourself, except Codex jobs (coding, reviews, fix rounds) start only when the
-user explicitly asks. Use the fallback column (or planner-shifted eligible pools) when an agent is unavailable or
-unauthorized, and say so in the dispatch.
+when the work looks quick enough to do yourself. Use the fallback column (or planner-shifted eligible pools) when an
+agent is unavailable or the user restricted it this session, and say so in the dispatch.
 
 ## Claude subagents
 `.claude/agents/` registers `coder`, `data-collector` and `reviewer` (each gets its own worktree, so the brief names the
@@ -19,9 +18,6 @@ rules.
 
 ## Dispatching Codex
 _Orchestrator only; reviewers and coders skip this section._
-Codex jobs (coding, reviews, fix rounds) start only when the user explicitly asks; never run `codex exec` or
-`codex exec resume` without explicit user authorization for that scope, and tell the planner whether Codex is
-authorized and for what scope.
 Create and lock the worktree (`git worktree add .claude/worktrees/<name> -b <branch> <base>`, `origin/main` or the
 stack parent), write the brief to `<scratchpad>/<name>.md`, and start Codex in a `run_in_background` Bash call so
 you're notified on exit, never polling:
@@ -49,12 +45,12 @@ check Claude's 95%/100% safety limit and Gemini's capacity first:
 - From 95% to below 100% Claude five-hour, handle merges and finished results only; save the handoff and wait for the
   reset.
 - Below 95% Claude five-hour, ask the `planner` (`docs/agents/planner.md`) before startup dispatch, each new batch, or
-  each fix round (passing items, classes, excluded authors, any explicit Codex authorization scope, and the
-  measured-costs log path), then follow its table (near 95%, start only short jobs: a running subagent enters credits).
+  each fix round (passing items, classes, excluded authors and any pool the user restricted this session), then
+  follow its table (near 95%, start only short jobs: a running subagent enters credits). After each job, log its
+  measured cost with `npm run limits -- --log-job '<json>'` (format in the planner role).
   Dispatch the planner via `agy -p --model gemini-4-hydrogen-medium` when `agy` is available and Gemini has capacity
-  (`< 100%` on both windows); when Gemini lacks capacity or `agy` is unavailable, fall back to Claude Code's `planner`
-  subagent (`haiku`/`medium`) only while Claude Code remains within its reserve (`< 65%` 5h and `< 85%` 7d), otherwise
-  wait for the earliest reset.
+  (`< 100%` on both windows); otherwise fall back to Claude Code's `planner` subagent (`haiku`/`medium`) while
+  `plan.claude_orchestrator.room_5h` covers it, or wait for the earliest reset.
 
 Schedule `CronCreate` one-shots (`recurring: false`, local time, +1 min after `resets_at`) for Claude five-hour and
 any blocking reset; reuse pending jobs in `CronList`, re-arm on wake, and re-schedule after a restart. For short

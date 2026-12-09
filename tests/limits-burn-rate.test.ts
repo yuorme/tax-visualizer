@@ -164,7 +164,7 @@ test("limits normalizes Gemini and Agy Claude groups and handles missing reset_t
   assert.match(text, /Gemini five-hour: 66\.09% \(resets /);
   assert.match(text, /Gemini seven-day: 0%\n/);
   assert.match(text, /Agy Claude five-hour: 25% \(resets /);
-  assert.match(text, /Agy Claude seven-day: 0%\n?$/);
+  assert.match(text, /Agy Claude seven-day: 0%\n/);
 
   // Stubbing the agy runner directly fails soft on thrown errors and parses valid data without spawning.
   const limitsUrl = new URL("../scripts/limits.mjs", import.meta.url).href;
@@ -354,13 +354,17 @@ test("burn rate computes %/h, projection at reset, runs_dry, and uses recent spa
 
   // Weekly window span target is 24h, so t0 -> t2 (3.5h) uses t0: Codex 20 -> 23.5 in 3.5h = 1%/h
   assert.equal(out.burn.codex.weekly.burn_rate_per_hour, 1);
-  assert.equal(out.burn.codex.weekly.runs_dry, true); // 23.5 + 1 * ~116.5h > 100
+  // A linear 1%/h would project ~140%; without three measured active windows there is no weekly projection.
+  assert.equal(out.burn.codex.weekly.projected_at_reset, null);
+  assert.equal(out.burn.codex.weekly.runs_dry, null);
+  assert.equal(out.burn.codex.weekly.projection_basis, "default");
 
   const text = f.runLimits([], t2);
   assert.match(text, /Claude five-hour: 70% \(resets .*\) \| 0\.5h left \| 100\.0%\/h, proj 120% \(DRY\)/);
   assert.match(text, /Gemini five-hour: 35% \(resets .*\) \| 0\.5h left \| 10\.0%\/h, proj 40% \(ok\)/);
   assert.match(text, /Agy Claude five-hour: 30% \(resets .*\) \| 0\.5h left \| 20\.0%\/h, proj 40% \(ok\)/);
-  assert.match(text, /Codex weekly: 23\.5% \(resets .*\) \| 4\.9d left \| 1\.0%\/h, proj 140% \(DRY\)/);
+  // Weekly projections come only from measured 5h-window burn, never the 1%/h slope of a few hours.
+  assert.match(text, /Codex weekly: 23\.5% \(resets .*\) \| 4\.9d left \| 1\.0%\/h, no window history\n/);
 });
 
 test("burn history resets on usage drop (Claude free reset) and reset-time jump (Codex free reset)", t => {
@@ -483,8 +487,9 @@ test("unchanged polls coalesce flat plateaus without evicting the burn baseline"
   assert.equal(f.readHistory().codex_weekly.length, 3);
   assert.equal(result.samples, 3);
   assert.ok(result.burn_rate_per_hour > 6);
-  assert.equal(result.runs_dry, true);
-  assert.ok(result.projected_at_reset > 100);
+  // Weekly projections wait for measured 5h windows; the slope above shows the baseline survived.
+  assert.equal(result.projection_basis, "default");
+  assert.equal(result.projected_at_reset, null);
 });
 
 test("targeted burn edge cases: partial drop, unused-to-active agy, single-sample 100%, backward clock", t => {
@@ -678,7 +683,6 @@ test("reset-time jitter coalesces flat plateaus and preserves the latest reset",
   assert.equal(f.readHistory().codex_weekly.length, 3);
   assert.equal(result.last.samples, 3);
   assert.equal(result.last.burn_rate_per_hour, 6.76);
-  assert.equal(result.last.runs_dry, true);
   assert.equal(result.last.resets_at, weeklyReset + 2);
   assert.equal(result.sub10.samples, 3);
   assert.equal(result.sub10.resets_at, weeklyReset + 3);
@@ -797,4 +801,136 @@ test("printLimits revalidates Claude readings after async probes cross reset", t
   assert.equal(out.claude.five_hour, null);
   assert.equal(out.claude.unknown_reasons.five_hour, "five_hour reading is stale after reset");
   assert.equal(out.burn.claude.five_hour, null);
+});
+
+test("limits reports credits, the free-reset inventory, the plan and weekly archive across a reset", t => {
+  const f = fixture(t);
+  const fiveReset = f.now + 3 * 3600;
+  const weeklyReset = f.now + 6 * 86400;
+  f.setClaude(20, fiveReset, 10, weeklyReset);
+  // Codex rollout: weekly exhausted and the credit balance falling, so new work draws on purchased credits.
+  const rateLine = (balance: string) =>
+    JSON.stringify({
+      timestamp: new Date(f.now * 1000).toISOString(),
+      payload: {
+        rate_limits: {
+          primary: { used_percent: 100, window_minutes: 10080, resets_at: weeklyReset },
+          secondary: null,
+          credits: { has_credits: true, unlimited: false, balance },
+        },
+      },
+    });
+  f.write(".codex/sessions/rollout-1.jsonl", `${rateLine("1758.19")}\n${rateLine("1729.62")}\n`);
+  f.write(
+    `.claude/rate-limits-readings/${f.now * 1000}-0a.json`,
+    JSON.stringify({
+      five_hour: { used_percentage: 20, resets_at: fiveReset, source_at: f.now },
+      seven_day: { used_percentage: 10, resets_at: weeklyReset, source_at: f.now },
+      overage: { status: "rejected", using: false, disabled_reason: "org_level_disabled", source_at: f.now },
+      updated: f.now,
+      source_at: f.now,
+    }),
+  );
+  f.write(
+    ".claude/rate-limits-free-resets.json",
+    JSON.stringify([
+      { provider: "claude", remaining: 1, expires_at: new Date((f.now + 5 * 86400) * 1000).toISOString() },
+      { provider: "codex", remaining: 1, expires_at: null, anchor_effect: "re-anchors" },
+      { provider: "nobody", remaining: 1 },
+      { provider: "gemini", remaining: 1, expires_at: "2000-01-01T00:00:00Z" },
+    ]),
+  );
+
+  const out = JSON.parse(f.runLimits(["--json"], f.now));
+  assert.deepEqual(out.credits.codex, {
+    known: true,
+    has_credits: true,
+    unlimited: false,
+    balance: 1729.62,
+    spent_in_session: 28.57,
+    drawing: true,
+  });
+  assert.deepEqual(out.credits.claude, {
+    known: true,
+    balance: null,
+    overage_status: "rejected",
+    disabled_reason: "org_level_disabled",
+    drawing: false,
+  });
+  assert.equal(out.credits.gemini.known, false);
+  assert.match(out.credits.gemini.reason, /no credit balance/);
+  // Unknown providers and expired entries are dropped; a missing anchor_effect reads as unknown.
+  assert.deepEqual(
+    out.free_resets.entries.map((e: { provider: string; anchor_effect: string }) => [e.provider, e.anchor_effect]),
+    [
+      ["claude", "unknown"],
+      ["codex", "re-anchors"],
+    ],
+  );
+  assert.equal(out.plan.pools.claude.free_resets, 1);
+  assert.equal(out.plan.pools.claude.free_reset_capacity, 100);
+  assert.equal(out.plan.pools.codex.remaining, 0);
+  assert.deepEqual(out.plan.order.code, ["claude"]); // Codex is out of quota and Gemini is unknown here
+  assert.equal(out.plan.claude_orchestrator.source, "default");
+  assert.equal(out.burn.codex.weekly.projection_basis, "default");
+  const text = f.runLimits([], f.now);
+  assert.match(text, /Credits: Claude extra usage rejected \| Codex balance 1729\.62 DRAWING \| Gemini not exposed/);
+  assert.match(text, /Plan claude: 90\.0% left, 28\.8 windows .* free resets 1/);
+
+  // Missing or corrupt files fail soft.
+  f.write(".claude/rate-limits-free-resets.json", "{ not json");
+  f.write(".codex/sessions/rollout-1.jsonl", "");
+  const soft = JSON.parse(f.runLimits(["--json"], f.now));
+  assert.equal(soft.free_resets.known, false);
+  assert.equal(soft.credits.codex.known, false);
+
+  // Completed 5h slots are archived and survive a weekly reset that clears the samples.
+  f.setCodex(10, weeklyReset);
+  f.runLimits(["--json"], f.now);
+  f.setCodex(20, weeklyReset);
+  f.runLimits(["--json"], f.now + 5 * 3600);
+  f.setCodex(30, weeklyReset);
+  f.runLimits(["--json"], f.now + 10 * 3600);
+  // Slots end at weeklyReset - k * 5h, i.e. now + 4h, now + 9h: one slot is fully observed (10 -> 30 linear).
+  assert.deepEqual(
+    f.readHistory().archive.codex_weekly.map((s: { burn: number }) => s.burn),
+    [10],
+  );
+  f.setCodex(0, weeklyReset + 7 * 86400);
+  f.runLimits(["--json"], f.now + 10 * 3600 + 60);
+  const history = f.readHistory();
+  assert.equal(history.codex_weekly.length, 1);
+  assert.equal(history.archive.codex_weekly.length, 1);
+});
+
+test("weekly projection uses the median of measured 5h windows once three are active", t => {
+  const f = fixture(t);
+  const weeklyReset = f.now + 6 * 86400; // slot ends fall at now + 4h + k * 5h
+  for (const [step, used] of [0, 4, 6, 14, 18].entries()) {
+    f.setCodex(used, weeklyReset);
+    f.runLimits(["--json"], f.now + step * 5 * 3600);
+  }
+  f.setCodex(20, weeklyReset);
+  const at = f.now + 20 * 3600 + 60;
+  const out = JSON.parse(f.runLimits(["--json"], at));
+  // Linear slots: [4h,9h] 4 * 0.2 + 2 * 0.8 = 2.4, [9h,14h] 2 * 0.2 + 8 * 0.8 = 6.8, [14h,19h] 8 * 0.2 + 4 * 0.8 = 4.8
+  assert.deepEqual(
+    f.readHistory().archive.codex_weekly.map((s: { burn: number }) => s.burn),
+    [2.4, 6.8, 4.8],
+  );
+  assert.equal(out.burn.codex.weekly.projection_basis, "history");
+  assert.equal(out.plan.pools.codex.burn_per_active_window, 4.8);
+  const windowsLeft = (weeklyReset - at) / (5 * 3600);
+  assert.ok(Math.abs(out.burn.codex.weekly.projected_at_reset - (20 + 4.8 * windowsLeft)) < 1e-6);
+});
+
+test("--log-job appends a validated job to the measured cost log", t => {
+  const f = fixture(t);
+  const job = '{"pool":"codex","kind":"review","model":"gpt-6.2-sol","effort":"high","pct_week":1.5}';
+  const logged = JSON.parse(f.runLimits(["--log-job", job]));
+  assert.equal(logged.pool, "codex");
+  assert.ok(Number.isFinite(logged.at));
+  const lines = readFileSync(join(f.home, ".claude/rate-limits-jobs.jsonl"), "utf8").trim().split("\n");
+  assert.equal(lines.length, 1);
+  assert.throws(() => f.runLimits(["--log-job", '{"pool":"aws","kind":"review","model":"x"}']), /pool/);
 });

@@ -9,3 +9,5 @@ playwright-report/
 .preview/
 .claude/settings.local.json
 .claude/rate-limits-history.json
+.claude/rate-limits-jobs.jsonl
+.claude/rate-limits-free-resets.json

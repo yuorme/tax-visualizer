@@ -21,11 +21,26 @@ import {
   reserveClaudeRefresh,
   writeJsonAtomically,
 } from "./refresh-limits.mjs";
+import {
+  allocationOrder,
+  claudeFloor,
+  mergeArchive,
+  planDefaults,
+  poolPlan,
+  readJobs,
+  slotBurns,
+  validateJob,
+  windowBurnStats,
+  windowSec,
+} from "./usage-plan.mjs";
 
 const home = process.env.TAX_LIMITS_HOME ?? homedir();
 const historyPath = join(dirname(claudeLimitsPath), "rate-limits-history.json");
 const historyLockPath = `${historyPath}.lock`;
 const historyObsDir = join(dirname(claudeLimitsPath), "rate-limits-history-obs");
+export const jobsPath = join(dirname(claudeLimitsPath), "rate-limits-jobs.jsonl");
+const historyFor = new WeakMap();
+const weeklyArchiveKeys = { claude_seven_day: "claude", codex_weekly: "codex", gemini_seven_day: "gemini" };
 const lockSleepView = new Int32Array(new SharedArrayBuffer(4));
 const claudeObservedAt = new WeakMap();
 const claudeValidUntil = new WeakMap();
@@ -34,7 +49,7 @@ const agyTimeoutMs = 10_000;
 const minBurnSpanSec = 60;
 const resetJumpToleranceSec = 300;
 const usageDropTolerance = 0.05;
-const maxHistorySamples = 100;
+const maxHistorySamples = { five_hour: 100, seven_day: 400, weekly: 400 };
 const burnTargetSpanSec = { five_hour: 2 * 3600, seven_day: 24 * 3600, weekly: 24 * 3600 };
 const maxHistoryAgeSec = { five_hour: 12 * 3600, seven_day: 8 * 86400, weekly: 8 * 86400 };
 
@@ -178,12 +193,38 @@ export function claudeRefreshResult({ claude, overdue }, reason) {
   return claude;
 }
 
+// Codex rate_limits carry a credits block: has_credits, unlimited and balance (a decimal string).
+export function codexCredits(first, last, weekly) {
+  if (!last || typeof last !== "object") return { known: false, reason: "no credits block in the newest rollout" };
+  const balance = Number.parseFloat(last.balance);
+  const startBalance = Number.parseFloat(first?.balance);
+  const known = typeof last.has_credits === "boolean";
+  if (!known) return { known: false, reason: "credits block has no has_credits flag" };
+  return {
+    known: true,
+    has_credits: last.has_credits,
+    unlimited: last.unlimited === true,
+    balance: Number.isFinite(balance) ? balance : null,
+    spent_in_session:
+      Number.isFinite(balance) && Number.isFinite(startBalance)
+        ? Math.round((startBalance - balance) * 100) / 100
+        : null,
+    // Plan quota is gone and the account holds credits, so new work draws on them.
+    drawing: Boolean(weekly && weekly.used_percentage >= 100 && last.has_credits && last.unlimited !== true),
+  };
+}
+
+let lastCodexCredits = { first: null, last: null };
+
 async function codexWeekly() {
+  lastCodexCredits = { first: null, last: null };
   const cwd = join(home, ".codex/sessions");
   let newest;
   let newestTime = -Infinity;
   let weekly = null;
   let observedAt = null;
+  let firstCredits = null;
+  let lastCredits = null;
   try {
     for (const file of fs.globSync("**/rollout-*.jsonl", { cwd })) {
       const path = join(cwd, file);
@@ -204,6 +245,10 @@ async function codexWeekly() {
         continue; // The session may still be writing its last record.
       }
       const limits = parsed?.payload?.rate_limits;
+      if (limits?.credits && typeof limits.credits === "object") {
+        firstCredits ??= limits.credits;
+        lastCredits = limits.credits;
+      }
       const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === 10080);
       if (w) {
         weekly = windowUsage(w.used_percent, w.resets_at);
@@ -220,7 +265,64 @@ async function codexWeekly() {
     return null;
   }
   if (weekly && observedAt !== null) codexObservedAt.set(weekly, observedAt);
+  lastCodexCredits = { first: firstCredits, last: lastCredits };
   return weekly;
+}
+
+function claudeCredits(nowMs = Date.now()) {
+  // Probe readings keep the rate_limit_event overage fields; the status line exposes none, and no balance exists.
+  const readings = readClaudeProbeReadings().filter(
+    r => r?.overage && Number.isFinite(r.overage.source_at) && nowMs - r.overage.source_at * 1000 <= maxClaudeAgeMs,
+  );
+  const newest = readings.sort((a, b) => b.overage.source_at - a.overage.source_at)[0]?.overage;
+  if (!newest) return { known: false, reason: "no recent Claude probe reading with overage fields" };
+  return {
+    known: true,
+    balance: null,
+    overage_status: newest.status,
+    disabled_reason: newest.disabled_reason,
+    drawing: newest.using === true,
+  };
+}
+
+function geminiCredits() {
+  const settings = readJson(join(home, ".gemini/antigravity-cli/settings.json"));
+  return {
+    known: false,
+    reason: "agy usage --json exposes no credit balance or overage state",
+    use_g1_credits: typeof settings?.useG1Credits === "boolean" ? settings.useG1Credits : null,
+  };
+}
+
+export const freeResetsPath = join(dirname(claudeLimitsPath), "rate-limits-free-resets.json");
+const anchorEffects = ["keeps", "re-anchors", "unknown"];
+
+// User-maintained inventory: [{ provider, remaining, expires_at, anchor_effect }]; providers expose no count.
+export function readFreeResets(path = freeResetsPath, nowMs = Date.now()) {
+  const data = readJson(path);
+  if (data === null) return { known: false, reason: "no free-reset inventory file", entries: [] };
+  const list = Array.isArray(data) ? data : data?.resets;
+  if (!Array.isArray(list)) return { known: false, reason: "free-reset inventory is not a list", entries: [] };
+  const entries = [];
+  for (const item of list) {
+    const expires = item?.expires_at == null ? null : Date.parse(item.expires_at);
+    if (
+      !["claude", "codex", "gemini"].includes(item?.provider) ||
+      !Number.isInteger(item.remaining) ||
+      item.remaining < 0 ||
+      (expires !== null && !Number.isFinite(expires))
+    ) {
+      continue;
+    }
+    if (expires !== null && expires <= nowMs) continue;
+    entries.push({
+      provider: item.provider,
+      remaining: item.remaining,
+      expires_at: expires === null ? null : Math.floor(expires / 1000),
+      anchor_effect: anchorEffects.includes(item.anchor_effect) ? item.anchor_effect : "unknown",
+    });
+  }
+  return { known: true, entries };
 }
 
 function newestModels() {
@@ -501,6 +603,54 @@ function foldBurnSample(existing, curr, nowSec) {
   return appendBurnSample(existing, curr);
 }
 
+// Completed 5h slots of each weekly window and the peak of each Claude 5h window, kept across resets.
+function updateArchive(previous, history, nowSec) {
+  const prev = previous && typeof previous === "object" && !Array.isArray(previous) ? previous : {};
+  const archive = {};
+  for (const key of Object.keys(weeklyArchiveKeys)) {
+    const samples = history[key] ?? [];
+    archive[key] = mergeArchive(prev[key], slotBurns(samples, samples.at(-1)?.resets_at), nowSec);
+  }
+  const five = history.claude_five_hour ?? [];
+  const reset = five.at(-1)?.resets_at;
+  const peak = Number.isFinite(reset)
+    ? [{ resets_at: reset, peak: Math.max(...five.filter(s => s.resets_at === reset).map(s => s.used)) }]
+    : [];
+  archive.claude_five_hour_peaks = mergeArchive(prev.claude_five_hour_peaks, peak, nowSec, "resets_at");
+  return archive;
+}
+
+// Weekly projections come from the median burn of active 5h windows, not the latest hours' slope.
+function applyWindowProjections(burn, archive, nowSec) {
+  for (const [key, pool] of Object.entries(weeklyArchiveKeys)) {
+    const window = pool === "codex" ? burn.codex.weekly : burn[pool].seven_day;
+    if (!window) continue;
+    if (window.resets_at === null) {
+      window.projection_basis = null;
+      continue;
+    }
+    const stats = windowBurnStats(archive[key], planDefaults.pools[pool]);
+    window.projection_basis = stats.source;
+    if (stats.source !== "history") {
+      // Until three active windows are measured, a weekly projection would be a guess: report none.
+      window.projected_at_reset = null;
+      window.runs_dry = window.used_percentage >= 100 ? true : null;
+      continue;
+    }
+    const windowsLeft = Math.max(0, window.resets_at - nowSec) / windowSec;
+    const projected = window.used_percentage + stats.burn_per_active_window * stats.active_share * windowsLeft;
+    window.projected_at_reset = projected;
+    window.runs_dry = window.used_percentage >= 100 || projected >= 100;
+  }
+  const agyWeekly = burn.agy_claude.seven_day;
+  if (agyWeekly) {
+    // Report-only pool: no window history is planned for it, so no weekly projection.
+    agyWeekly.projected_at_reset = null;
+    agyWeekly.runs_dry = agyWeekly.used_percentage >= 100;
+    agyWeekly.projection_basis = null;
+  }
+}
+
 function acquireHistoryLock() {
   const deadline = performance.now() + 500;
   while (true) {
@@ -618,17 +768,21 @@ export function updateBurnHistory(snapshots, nowMs = Date.now(), observedAt = {}
         queued.sort((a, b) => a.s.at - b.s.at);
         for (const item of queued) {
           const res = foldBurnSample(samples, item.s, nowSec);
-          samples = res.samples.slice(-maxHistorySamples);
+          samples = res.samples.slice(-maxHistorySamples[kind]);
           if (item.isCurr) resetDetected = res.resetDetected;
         }
       } else if (curr) {
         const res = foldBurnSample(samples, curr, nowSec);
-        samples = res.samples.slice(-maxHistorySamples);
+        samples = res.samples.slice(-maxHistorySamples[kind]);
         resetDetected = res.resetDetected;
       }
       if (samples.length) nextHistory[key] = samples;
       if (curr) burn[provider][slot] = computeWindowBurn(samples, kind, nowSec, resetDetected);
     }
+    const archive = updateArchive(prevHistory.archive, nextHistory, nowSec);
+    nextHistory.archive = archive;
+    applyWindowProjections(burn, archive, nowSec);
+    historyFor.set(burn, nextHistory);
     try {
       if (locked) {
         writeJsonAtomically(historyPath, nextHistory);
@@ -666,9 +820,15 @@ export function displayWindow(w, reason, burn) {
       const projPct = burn.runs_dry
         ? burn.projected_at_reset.toFixed(0)
         : Math.min(99, Math.round(burn.projected_at_reset));
-      parts.push(`${burn.burn_rate_per_hour.toFixed(1)}%/h, proj ${projPct}% (${burn.runs_dry ? "DRY" : "ok"})`);
+      const basis = burn.projection_basis
+        ? `; ${burn.projection_basis === "history" ? "window median" : "default"}`
+        : "";
+      parts.push(
+        `${burn.burn_rate_per_hour.toFixed(1)}%/h, proj ${projPct}% (${burn.runs_dry ? "DRY" : "ok"}${basis})`,
+      );
     } else {
-      parts.push(`${burn.burn_rate_per_hour.toFixed(1)}%/h${burn.runs_dry ? " (DRY)" : ""}`);
+      const pending = burn.projection_basis === "default" ? ", no window history" : "";
+      parts.push(`${burn.burn_rate_per_hour.toFixed(1)}%/h${burn.runs_dry ? " (DRY)" : ""}${pending}`);
     }
   } else if (burn.runs_dry === true) {
     parts.push("DRY");
@@ -716,8 +876,15 @@ export async function printLimits(json = false, claude = claudeLimits(), signal,
   const models = newestModels();
   const codex = { weekly, models };
   const burn = updateBurnHistory({ claude, codex, gemini, agy_claude }, now);
+  const free_resets = readFreeResets(freeResetsPath, now);
+  const credits = {
+    claude: claudeCredits(now),
+    codex: codexCredits(lastCodexCredits.first, lastCodexCredits.last, weekly),
+    gemini: geminiCredits(),
+  };
+  const plan = buildPlan({ claude, codex, gemini }, historyFor.get(burn), readJobs(jobsPath), free_resets, now / 1000);
   if (json) {
-    console.log(JSON.stringify({ claude, codex, gemini, agy_claude, burn }));
+    console.log(JSON.stringify({ claude, codex, gemini, agy_claude, burn, plan, credits, free_resets }));
     return;
   }
   console.log(
@@ -738,6 +905,72 @@ export async function printLimits(json = false, claude = claudeLimits(), signal,
       `Agy Claude five-hour: ${agy5}\n` +
       `Agy Claude seven-day: ${agy7}`,
   );
+  for (const line of planLines(plan)) console.log(line);
+  console.log(`Credits: ${creditsLine(credits)}`);
+}
+
+export function buildPlan({ claude, codex, gemini }, history, jobs, freeResets, nowSec) {
+  const archive = history?.archive ?? {};
+  const weekly = { claude: claude.seven_day, codex: codex.weekly, gemini: gemini.seven_day };
+  const fiveHour = { claude: claude.five_hour, codex: null, gemini: gemini.five_hour };
+  const entries = freeResets?.entries ?? [];
+  const pools = {};
+  for (const [key, pool] of Object.entries(weeklyArchiveKeys)) {
+    pools[pool] = poolPlan({
+      pool,
+      weekly: weekly[pool],
+      samples: history?.[key] ?? [],
+      archive: archive[key] ?? [],
+      jobs,
+      nowSec,
+      defaults: planDefaults.pools[pool],
+      freeResets: entries,
+      fiveHour: fiveHour[pool],
+    });
+  }
+  const orchestrator = claudeFloor({ fiveHour: claude.five_hour, peaks: archive.claude_five_hour_peaks, jobs, nowSec });
+  const fiveUsed = { claude: claude.five_hour?.used_percentage, gemini: gemini.five_hour?.used_percentage };
+  const order = kind => allocationOrder(pools, { kind, claude: orchestrator, fiveHour: fiveUsed });
+  return { pools, claude_orchestrator: orchestrator, order: { code: order("code"), review: order("review") } };
+}
+
+const fixed = (value, digits = 1) => (value === null || value === undefined ? "?" : value.toFixed(digits));
+
+export function planLines(plan) {
+  const lines = [];
+  for (const [pool, p] of Object.entries(plan.pools)) {
+    if (!p.known) {
+      lines.push(`Plan ${pool}: unknown`);
+      continue;
+    }
+    const resets = p.free_resets ? ` | free resets ${p.free_resets}${p.use_free_reset_now ? " (use now)" : ""}` : "";
+    if (p.hours_to_reset === null) {
+      lines.push(`Plan ${pool}: ${fixed(p.remaining)}% left, weekly window not started${resets}`);
+      continue;
+    }
+    lines.push(
+      `Plan ${pool}: ${fixed(p.remaining)}% left, ${fixed(p.windows_left)} windows | burn ` +
+        `${fixed(p.burn_per_active_window)}%/active window (${p.source}) | spend-down ${fixed(p.spend_down)}% | ` +
+        `review reserve ${fixed(p.review_reserve)}% | target ${fixed(p.target_per_window)}%/window${resets}`,
+    );
+  }
+  const o = plan.claude_orchestrator;
+  lines.push(
+    `Plan Claude floor: orchestrator ${fixed(o.floor_5h)}% of 5h (${o.source}), job ceiling ` +
+      `${fixed(o.job_ceiling_5h)}% | order code ${plan.order.code.join(" > ") || "none"}, ` +
+      `review ${plan.order.review.join(" > ") || "none"}`,
+  );
+  return lines;
+}
+
+export function creditsLine(credits) {
+  const claude = credits.claude.known
+    ? `Claude extra usage ${credits.claude.overage_status ?? "?"}${credits.claude.drawing ? " DRAWING" : ""}`
+    : "Claude unknown";
+  const codex = credits.codex.known
+    ? `Codex balance ${credits.codex.balance?.toFixed(2) ?? "?"}${credits.codex.drawing ? " DRAWING" : ""}`
+    : "Codex unknown";
+  return `${claude} | ${codex} | Gemini not exposed`;
 }
 
 async function showLimits(args, signal) {
@@ -802,15 +1035,38 @@ async function watchLimits() {
   }
 }
 
+// Append one finished job's measured cost to the gitignored job log the planner calibrates from.
+export function logJob(text, path = jobsPath, nowMs = Date.now()) {
+  let job;
+  try {
+    job = JSON.parse(text ?? "");
+  } catch {
+    throw new Error("--log-job expects a JSON object.");
+  }
+  const entry = validateJob(job, nowMs / 1000);
+  fs.mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+  fs.appendFileSync(path, `${JSON.stringify(entry)}\n`, { mode: 0o600 });
+  return entry;
+}
+
 if (import.meta.main) {
   const args = process.argv.slice(2);
+  const logFlag = args.indexOf("--log-job");
+  if (logFlag >= 0) {
+    try {
+      console.log(JSON.stringify(logJob(args[logFlag + 1])));
+    } catch (error) {
+      console.error(error.message);
+      process.exitCode = 1;
+    }
+  }
   try {
-    recordClaudeAgents(args);
+    if (logFlag < 0) recordClaudeAgents(args);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
   }
-  if (!process.exitCode) {
+  if (!process.exitCode && logFlag < 0) {
     if (args.includes("--watch")) {
       await watchLimits();
     } else {
