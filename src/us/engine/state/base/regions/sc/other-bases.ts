@@ -1,4 +1,5 @@
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
+import { splitCandidates } from "../../../../household/split-candidates.ts";
 import {
   byStatus,
   CoverageError,
@@ -172,17 +173,20 @@ function mississippiBase(context: BaseRuleContext, amounts: ReturnType<typeof mi
 }
 
 /** Line 17 combines opposite signed columns and taxes a positive net in Column A only. */
+function mississippiTaxable(signed: readonly number[], into: number[]): void {
+  if (signed.some(value => value < 0)) {
+    into[0] = Math.max(
+      0,
+      signed.reduce((sum, value) => sum + value, 0),
+    );
+    into[1] = 0;
+  } else for (let i = 0; i < signed.length; i++) into[i] = signed[i];
+}
+
 function reconcileMississippi(bases: readonly StateTaxBase[]): readonly StateTaxBase[] {
   const signed = bases.map(base => base.adjustedGrossIncome - base.deduction - base.exemptions);
-  const taxable = signed.some(value => value < 0)
-    ? [
-        Math.max(
-          0,
-          signed.reduce((sum, value) => sum + value, 0),
-        ),
-        0,
-      ]
-    : signed;
+  const taxable: number[] = [];
+  mississippiTaxable(signed, taxable);
   return bases.map((base, i) => ({
     ...base,
     taxableIncome: taxable[i],
@@ -218,24 +222,37 @@ export const mississippi: StateBaseRuleWithCandidates = {
     // avoiding the equivalent Cartesian product of deduction and exemption shares.
     const total = amounts.deduction + amounts.exemptions;
     const seed = splitBases(context, incomes, [amounts.deduction, 0], [amounts.exemptions, 0]);
-    return {
-      *[Symbol.iterator]() {
-        yield joint;
-        for (let first = 0; first <= total; first++) {
-          const d = Math.min(first, amounts.deduction);
-          const e = first - d;
-          yield {
-            filing: "separate-on-one-return" as const,
-            bases: reconcileMississippi(
-              seed.map((base, i) => ({
-                ...base,
-                deduction: i === 0 ? d : amounts.deduction - d,
-                exemptions: i === 0 ? e : amounts.exemptions - e,
-              })),
-            ),
-          };
-        }
-      },
+    const shares = (first: number) => {
+      const d = Math.min(first, amounts.deduction);
+      return { d, e: first - d };
     };
+    // The household search reads each candidate's taxable incomes by index (#734).
+    const signed = seed.map(() => 0);
+    return splitCandidates(
+      [joint],
+      total + 1,
+      (first, into) => {
+        const { d, e } = shares(first);
+        for (let i = 0; i < seed.length; i++)
+          signed[i] =
+            seed[i].adjustedGrossIncome -
+            (i === 0 ? d : amounts.deduction - d) -
+            (i === 0 ? e : amounts.exemptions - e);
+        mississippiTaxable(signed, into);
+      },
+      first => {
+        const { d, e } = shares(first);
+        return {
+          filing: "separate-on-one-return" as const,
+          bases: reconcileMississippi(
+            seed.map((base, i) => ({
+              ...base,
+              deduction: i === 0 ? d : amounts.deduction - d,
+              exemptions: i === 0 ? e : amounts.exemptions - e,
+            })),
+          ),
+        };
+      },
+    );
   },
 };

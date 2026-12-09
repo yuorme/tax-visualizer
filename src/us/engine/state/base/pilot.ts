@@ -2,6 +2,7 @@ import { outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../contracts/stages.ts";
 import type { StateFilingStatus } from "../../../contracts/values.ts";
 import { program as federalProgram } from "../../federal/parameters.ts";
+import { splitCandidates } from "../../household/split-candidates.ts";
 import { newYorkPropertyCredit } from "../credits/ny.ts";
 import { itemizationCredit } from "../credits/shared.ts";
 import {
@@ -323,25 +324,27 @@ function districtCandidates(context: BaseRuleContext): Iterable<StateBaseCandida
   if (!allowsSeparate) return [{ filing: "federal-unit", bases: joint }];
   const separate = district({ ...context, options: { ...context.options, filing: "separate-on-one-return" } });
   const total = separate.reduce((sum, base) => sum + base.deduction, 0);
-  return {
-    *[Symbol.iterator]() {
-      yield { filing: "federal-unit" as const, bases: joint };
-      for (let first = 0; first <= total; first++) {
-        const allocation = [first, total - first];
-        yield {
-          filing: "separate-on-one-return" as const,
-          bases: separate.map((base, i) => ({
-            ...base,
-            deduction: allocation[i],
-            taxableIncome: Math.max(
-              0,
-              base.adjustedGrossIncome - base.federalTaxSubtraction - base.exemptions - allocation[i],
-            ),
-          })),
-        };
-      }
+  const taxable = (base: StateTaxBase, allocation: number) =>
+    Math.max(0, base.adjustedGrossIncome - base.federalTaxSubtraction - base.exemptions - allocation);
+  // The household search reads each candidate's taxable incomes by index (#734).
+  return splitCandidates(
+    [{ filing: "federal-unit" as const, bases: joint }],
+    total + 1,
+    (first, into) => {
+      for (let i = 0; i < separate.length; i++) into[i] = taxable(separate[i], i === 0 ? first : total - first);
     },
-  };
+    first => {
+      const allocation = [first, total - first];
+      return {
+        filing: "separate-on-one-return" as const,
+        bases: separate.map((base, i) => ({
+          ...base,
+          deduction: allocation[i],
+          taxableIncome: taxable(base, allocation[i]),
+        })),
+      };
+    },
+  );
 }
 
 export const pilotRules: StateBaseRegistry = {
