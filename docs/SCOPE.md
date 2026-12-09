@@ -31,9 +31,10 @@ result (an open coverage gap) fails acceptance, even though a linked gap above $
 Official state test suites are not public answer keys, so the project builds this acceptance set itself.
 
 Publication: `npm run verify:publication` computes the launch profiles in `data/us/2026/publication/profiles.yaml`
-for each jurisdiction and records the result in `status.yaml` beside it. A jurisdiction is published only when every
-profile is complete, sourced and sign-consistent as home and as a column, every editor entry reaches the estimate,
-each home estimate fits the offline budget, and the editor can enter every launch input.
+for each jurisdiction and records the result in `status.yaml` beside it; a Node test fails CI when that file is stale.
+A jurisdiction is published only when every profile is complete and sign-consistent as home and as a column, every
+amount cites known source IDs, every editor entry reaches the estimate with its exact value, the editor can enter
+every launch input, and the acceptance comparisons above exist (#736). Source IDs prove citation, not amounts.
 [Check and current results](verification/2026/us/p10.md)
 
 ## Included

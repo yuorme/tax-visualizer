@@ -13,6 +13,8 @@ launchBlockers:
       - mfj-senior-retired/renter
       - single-senior-retired/owner
       - single-senior-retired/renter
+      - single-senior-working-pension/owner
+      - single-senior-working-pension/renter
   - check: editable-inputs
     path: filingUnit.adults.socialSecurityBenefits
     issues:
@@ -25,6 +27,8 @@ launchBlockers:
       - mfj-senior-working/renter
       - single-senior-retired/owner
       - single-senior-retired/renter
+      - single-senior-working-pension/owner
+      - single-senior-working-pension/renter
   - check: editable-inputs
     path: filingUnit.dependentCare
     issues:
@@ -39,6 +43,13 @@ jurisdictions:
   US-AL:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -51,9 +62,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-AK:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -66,9 +86,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-AZ:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: az-dependent-care-subtraction-unmodelled
         issues:
@@ -91,9 +120,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-AR:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: ar-unused-dependent-care
         issues:
@@ -116,9 +154,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-CA:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -131,9 +178,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-CO:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -146,9 +202,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-CT:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -161,9 +226,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-DE:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: de-dependent-care
         issues:
@@ -186,9 +260,64 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-DC:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
+      - check: complete
+        path: annualPropertyBill
+        issues:
+          - 702
+        reason: Enter the actual DC property bill after applicable owner relief (#702)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-working/owner
+          - single-senior-retired/owner
+          - single-senior-working-pension/owner
+      - check: complete
+        path: annualQualifyingPension
+        issues:
+          - 702
+        reason: DC pension and survivor exclusions need the pension type (#702)
+        profiles:
+          - mfj-senior-retired/renter
+          - single-senior-retired/renter
+          - single-senior-working-pension/renter
+      - check: complete
+        path: dcChildCare
+        issues:
+          - 733
+        reason: Enter the child's birth month, subsidy and claimant facts for Schedule ELC
+        profiles:
+          - hoh-child-care/owner
+          - hoh-child-care/renter
+          - mfj-child-care/owner
+          - mfj-child-care/renter
+      - check: complete
+        path: filingUnit.adults
+        issues:
+          - 724
+        reason: State treatment of taxable Social Security or railroad benefits is unverified for this destination (#724)
+        profiles:
+          - mfj-senior-working/renter
+      - check: complete
+        path: property
+        issues:
+          - 702
+        reason: Enter the actual DC property bill after applicable owner relief (#702)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-working/owner
+          - single-senior-retired/owner
+          - single-senior-working-pension/owner
       - check: complete
         path: quantities.housingSubsidyStatus
         issues:
@@ -201,58 +330,22 @@ jurisdictions:
           - single-eitc/renter
           - single/renter
       - check: complete
-        path: dcChildCare
-        issues:
-          - 733
-        reason: Enter the child's birth month, subsidy and claimant facts for Schedule ELC
-        profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
-      - check: performance
-        path: estimate
-        issues:
-          - 734
-        reason: A home estimate exceeds the 100 ms offline budget
-        profiles:
-          - any
-      - check: complete
-        path: annualPropertyBill
+        path: quantities.qualifyingRentMonths
         issues:
           - 702
-        reason: Enter the actual DC property bill after applicable owner relief (#702)
+        reason: Enter the final lease and earlier DC housing history (#702)
         profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-      - check: complete
-        path: property
-        issues:
-          - 702
-        reason: Enter the actual DC property bill after applicable owner relief (#702)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 702
-        reason: DC pension and survivor exclusions need the pension type (#702)
-        profiles:
-          - mfj-senior-retired/renter
-          - single-senior-retired/renter
-      - check: complete
-        path: filingUnit.adults
-        issues:
-          - 724
-        reason: State treatment of taxable Social Security or railroad benefits is unverified for this destination (#724)
-        profiles:
-          - mfj-senior-working/renter
+          - single/renter
   US-FL:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -265,19 +358,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-GA:
     status: withheld
     blockers:
-      - check: complete
-        path: ga-dependent-care
+      - check: acceptance
+        path: launch-profiles
         issues:
-          - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
         profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -290,11 +382,10 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
-  US-HI:
-    status: withheld
-    blockers:
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
       - check: complete
-        path: hi-dependent-care-credit-unmodelled
+        path: ga-dependent-care
         issues:
           - 669
         reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
@@ -303,6 +394,16 @@ jurisdictions:
           - hoh-child-care/renter
           - mfj-child-care/owner
           - mfj-child-care/renter
+  US-HI:
+    status: withheld
+    blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -315,11 +416,10 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
-  US-ID:
-    status: withheld
-    blockers:
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
       - check: complete
-        path: id-dependent-care-deduction-unmodelled
+        path: hi-dependent-care-credit-unmodelled
         issues:
           - 669
         reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
@@ -328,6 +428,16 @@ jurisdictions:
           - hoh-child-care/renter
           - mfj-child-care/owner
           - mfj-child-care/renter
+  US-ID:
+    status: withheld
+    blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -340,9 +450,28 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: complete
+        path: id-dependent-care-deduction-unmodelled
+        issues:
+          - 669
+        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+        profiles:
+          - hoh-child-care/owner
+          - hoh-child-care/renter
+          - mfj-child-care/owner
+          - mfj-child-care/renter
   US-IL:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -355,9 +484,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-IN:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: annualPropertyBill
         issues:
@@ -367,6 +505,16 @@ jurisdictions:
           - mfj-senior-retired/owner
           - mfj-senior-working/owner
           - single-senior-retired/owner
+          - single-senior-working-pension/owner
+      - check: complete
+        path: annualQualifyingPension
+        issues:
+          - 696
+        reason: Indiana pension adjustments require the pension type (#696)
+        profiles:
+          - mfj-senior-retired/renter
+          - single-senior-retired/renter
+          - single-senior-working-pension/renter
       - check: complete
         path: county-income
         issues:
@@ -378,6 +526,15 @@ jurisdictions:
           - mfj-senior-working/owner
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: complete
+        path: filingUnit.adults
+        issues:
+          - 724
+        reason: State treatment of taxable Social Security or railroad benefits is unverified for this destination (#724)
+        profiles:
+          - mfj-senior-working/renter
       - check: complete
         path: property
         issues:
@@ -387,48 +544,17 @@ jurisdictions:
           - mfj-senior-retired/owner
           - mfj-senior-working/owner
           - single-senior-retired/owner
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 696
-        reason: Indiana pension adjustments require the pension type (#696)
-        profiles:
-          - mfj-senior-retired/renter
-          - single-senior-retired/renter
-      - check: complete
-        path: filingUnit.adults
-        issues:
-          - 724
-        reason: State treatment of taxable Social Security or railroad benefits is unverified for this destination (#724)
-        profiles:
-          - mfj-senior-working/renter
+          - single-senior-working-pension/owner
   US-IA:
     status: withheld
     blockers:
-      - check: complete
-        path: filingUnit.adults.age
+      - check: acceptance
+        path: launch-profiles
         issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-IA (#696)
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
         profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-      - check: complete
-        path: county-income
-        issues:
-          - 696
-        reason: "Iowa surtax requires IA 1040 line 18 (follows the income election: #696)"
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
+          - every launch profile
       - check: complete
         path: city-income
         issues:
@@ -441,9 +567,46 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: complete
+        path: county-income
+        issues:
+          - 696
+        reason: "Iowa surtax requires IA 1040 line 18 (follows the income election: #696)"
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-retired/renter
+          - mfj-senior-working/owner
+          - mfj-senior-working/renter
+          - single-senior-retired/owner
+          - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: complete
+        path: filingUnit.adults.age
+        issues:
+          - 696
+        reason: Senior or blind household return is unverified for US-IA (#696)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-retired/renter
+          - mfj-senior-working/owner
+          - mfj-senior-working/renter
+          - single-senior-retired/owner
+          - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-KS:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -456,19 +619,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-KY:
     status: withheld
     blockers:
-      - check: complete
-        path: ky-unused-dependent-care
+      - check: acceptance
+        path: launch-profiles
         issues:
-          - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
         profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -481,11 +643,10 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
-  US-LA:
-    status: withheld
-    blockers:
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
       - check: complete
-        path: la-unused-dependent-care
+        path: ky-unused-dependent-care
         issues:
           - 669
         reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
@@ -494,6 +655,16 @@ jurisdictions:
           - hoh-child-care/renter
           - mfj-child-care/owner
           - mfj-child-care/renter
+  US-LA:
+    status: withheld
+    blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -506,26 +677,28 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
-  US-ME:
-    status: withheld
-    blockers:
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
       - check: complete
-        path: me-child-dependent-care
+        path: la-unused-dependent-care
         issues:
-          - 700
-        reason: The Maine care credit before the tax limit is $260 to $519. Enter the Star 5 provider expenses. See https://github.com/yuorme/tax-visualizer/issues/700.
+          - 669
+        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
         profiles:
           - hoh-child-care/owner
           - hoh-child-care/renter
           - mfj-child-care/owner
           - mfj-child-care/renter
-      - check: performance
-        path: estimate
+  US-ME:
+    status: withheld
+    blockers:
+      - check: acceptance
+        path: launch-profiles
         issues:
-          - 734
-        reason: A home estimate exceeds the 100 ms offline budget
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
         profiles:
-          - any
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -538,9 +711,28 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: complete
+        path: me-child-dependent-care
+        issues:
+          - 700
+        reason: The Maine care credit before the tax limit is $260 to $519. Enter the Star 5 provider expenses. See https://github.com/yuorme/tax-visualizer/issues/700.
+        profiles:
+          - hoh-child-care/owner
+          - hoh-child-care/renter
+          - mfj-child-care/owner
+          - mfj-child-care/renter
   US-MD:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -553,9 +745,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-MA:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -568,9 +769,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-MI:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -583,9 +793,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-MN:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -598,9 +817,32 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-MS:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
+      - check: complete
+        path: filingUnit.adults.age
+        issues:
+          - 696
+        reason: Senior or blind household return is unverified for US-MS (#696)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-retired/renter
+          - mfj-senior-working/owner
+          - mfj-senior-working/renter
+          - single-senior-retired/owner
+          - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
       - check: complete
         path: filingUnit.mississippiMaritalStatus
         issues:
@@ -621,28 +863,16 @@ jurisdictions:
           - hoh-child-care/renter
           - mfj-child-care/owner
           - mfj-child-care/renter
-      - check: performance
-        path: estimate
-        issues:
-          - 734
-        reason: A home estimate exceeds the 100 ms offline budget
-        profiles:
-          - any
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-MS (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
   US-MO:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -655,9 +885,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-MT:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -670,9 +909,32 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-NE:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
+      - check: complete
+        path: filingUnit.adults.age
+        issues:
+          - 696
+        reason: Senior or blind household return is unverified for US-NE (#696)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-retired/renter
+          - mfj-senior-working/owner
+          - mfj-senior-working/renter
+          - single-senior-retired/owner
+          - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
       - check: complete
         path: ne-childcare-parent
         issues:
@@ -687,21 +949,16 @@ jurisdictions:
           - mfj-child-care/renter
           - mfj-eitc-two-children/owner
           - mfj-eitc-two-children/renter
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-NE (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
   US-NV:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -714,19 +971,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-NH:
     status: withheld
     blockers:
-      - check: complete
-        path: nh-low-moderate-property-relief
+      - check: acceptance
+        path: launch-profiles
         issues:
-          - 732
-        reason: DP-8 requires the net assessment, qualifying homestead share, and the town's equalization ratio and state education tax rate
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
         profiles:
-          - hoh-child-care/owner
-          - hoh-eitc-two-children/owner
-          - mfj-eitc-two-children/owner
-          - single-eitc/owner
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -739,9 +995,28 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: complete
+        path: nh-low-moderate-property-relief
+        issues:
+          - 732
+        reason: DP-8 requires the net assessment, qualifying homestead share, and the town's equalization ratio and state education tax rate
+        profiles:
+          - hoh-child-care/owner
+          - hoh-eitc-two-children/owner
+          - mfj-eitc-two-children/owner
+          - single-eitc/owner
   US-NJ:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -754,19 +1029,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-NM:
     status: withheld
     blockers:
-      - check: complete
-        path: nm-child-day-care
+      - check: acceptance
+        path: launch-profiles
         issues:
-          - 693
-        reason: PIT-RC could refund up to $960. Confirm eligible days and fees on the PIT-CG statements. See https://github.com/yuorme/tax-visualizer/issues/693.
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
         profiles:
-          - hoh-eitc-two-children/owner
-          - hoh-eitc-two-children/renter
-          - mfj-eitc-two-children/owner
-          - mfj-eitc-two-children/renter
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -779,9 +1053,28 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: complete
+        path: nm-child-day-care
+        issues:
+          - 693
+        reason: PIT-RC could refund up to $960. Confirm eligible days and fees on the PIT-CG statements. See https://github.com/yuorme/tax-visualizer/issues/693.
+        profiles:
+          - hoh-eitc-two-children/owner
+          - hoh-eitc-two-children/renter
+          - mfj-eitc-two-children/owner
+          - mfj-eitc-two-children/renter
   US-NY:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -794,9 +1087,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-NC:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -809,42 +1111,36 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-ND:
     status: withheld
-    blockers: []
+    blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
+      - check: complete
+        path: annualQualifyingPension
+        issues:
+          - 739
+        reason: Classify adult-1's ND-1 pension exclusions (#703)
+        profiles:
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-OH:
     status: withheld
     blockers:
-      - check: complete
-        path: county-income
+      - check: acceptance
+        path: launch-profiles
         issues:
-          - 420
-        reason: "Ohio local income is owned by #420; merge its local supplement."
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
         profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - hoh-eitc-two-children/owner
-          - hoh-eitc-two-children/renter
-          - hoh-one-child/owner
-          - hoh-one-child/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
-          - mfj-eitc-two-children/owner
-          - mfj-eitc-two-children/renter
-          - mfj-high-itemizing/owner
-          - mfj-high-itemizing/renter
-          - mfj-no-children/owner
-          - mfj-no-children/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - mfj-two-children/owner
-          - mfj-two-children/renter
-          - single-eitc/owner
-          - single-eitc/renter
-          - single-high-itemizing/owner
-          - single-high-itemizing/renter
-          - single/owner
-          - single/renter
+          - every launch profile
       - check: complete
         path: city-income
         issues:
@@ -873,6 +1169,40 @@ jurisdictions:
           - single-eitc/renter
           - single-high-itemizing/owner
           - single-high-itemizing/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+          - single/owner
+          - single/renter
+      - check: complete
+        path: county-income
+        issues:
+          - 420
+        reason: "Ohio local income is owned by #420; merge its local supplement."
+        profiles:
+          - hoh-child-care/owner
+          - hoh-child-care/renter
+          - hoh-eitc-two-children/owner
+          - hoh-eitc-two-children/renter
+          - hoh-one-child/owner
+          - hoh-one-child/renter
+          - mfj-child-care/owner
+          - mfj-child-care/renter
+          - mfj-eitc-two-children/owner
+          - mfj-eitc-two-children/renter
+          - mfj-high-itemizing/owner
+          - mfj-high-itemizing/renter
+          - mfj-no-children/owner
+          - mfj-no-children/renter
+          - mfj-senior-working/owner
+          - mfj-senior-working/renter
+          - mfj-two-children/owner
+          - mfj-two-children/renter
+          - single-eitc/owner
+          - single-eitc/renter
+          - single-high-itemizing/owner
+          - single-high-itemizing/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
           - single/owner
           - single/renter
       - check: complete
@@ -887,21 +1217,23 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
-      - check: references
-        path: county-income
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: source-ids
+        path: city-income
         issues:
           - 420
-        reason: Line shows an amount without sources
+        reason: Line shows an amount without source IDs
         profiles:
           - mfj-senior-retired/owner
           - mfj-senior-retired/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
-      - check: references
-        path: city-income
+      - check: source-ids
+        path: county-income
         issues:
           - 420
-        reason: Line shows an amount without sources
+        reason: Line shows an amount without source IDs
         profiles:
           - mfj-senior-retired/owner
           - mfj-senior-retired/renter
@@ -910,16 +1242,13 @@ jurisdictions:
   US-OK:
     status: withheld
     blockers:
-      - check: complete
-        path: ok-unused-dependent-care
+      - check: acceptance
+        path: launch-profiles
         issues:
-          - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
         profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -932,9 +1261,28 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: complete
+        path: ok-unused-dependent-care
+        issues:
+          - 669
+        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+        profiles:
+          - hoh-child-care/owner
+          - hoh-child-care/renter
+          - mfj-child-care/owner
+          - mfj-child-care/renter
   US-OR:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -947,9 +1295,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-PA:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -962,19 +1319,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-RI:
     status: withheld
     blockers:
-      - check: complete
-        path: ri-child-dependent-care
+      - check: acceptance
+        path: launch-profiles
         issues:
-          - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
         profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -987,11 +1343,10 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
-  US-SC:
-    status: withheld
-    blockers:
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
       - check: complete
-        path: sc-dependent-care
+        path: ri-child-dependent-care
         issues:
           - 669
         reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
@@ -1000,6 +1355,16 @@ jurisdictions:
           - hoh-child-care/renter
           - mfj-child-care/owner
           - mfj-child-care/renter
+  US-SC:
+    status: withheld
+    blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -1012,9 +1377,28 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: complete
+        path: sc-dependent-care
+        issues:
+          - 669
+        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+        profiles:
+          - hoh-child-care/owner
+          - hoh-child-care/renter
+          - mfj-child-care/owner
+          - mfj-child-care/renter
   US-SD:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -1027,9 +1411,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-TN:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -1042,9 +1435,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-TX:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -1057,9 +1459,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-UT:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -1072,9 +1483,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-VT:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -1087,19 +1507,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-VA:
     status: withheld
     blockers:
-      - check: complete
-        path: va-dependent-care-deduction
+      - check: acceptance
+        path: launch-profiles
         issues:
-          - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
         profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -1112,9 +1531,28 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: complete
+        path: va-dependent-care-deduction
+        issues:
+          - 669
+        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+        profiles:
+          - hoh-child-care/owner
+          - hoh-child-care/renter
+          - mfj-child-care/owner
+          - mfj-child-care/renter
   US-WA:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -1127,19 +1565,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-WV:
     status: withheld
     blockers:
-      - check: complete
-        path: wv-dependent-care-default
+      - check: acceptance
+        path: launch-profiles
         issues:
-          - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
         profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -1152,9 +1589,28 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
+      - check: complete
+        path: wv-dependent-care-default
+        issues:
+          - 669
+        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+        profiles:
+          - hoh-child-care/owner
+          - hoh-child-care/renter
+          - mfj-child-care/owner
+          - mfj-child-care/renter
   US-WI:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -1167,9 +1623,18 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter
   US-WY:
     status: withheld
     blockers:
+      - check: acceptance
+        path: launch-profiles
+        issues:
+          - 736
+        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        profiles:
+          - every launch profile
       - check: complete
         path: filingUnit.adults.age
         issues:
@@ -1182,3 +1647,5 @@ jurisdictions:
           - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
+          - single-senior-working-pension/owner
+          - single-senior-working-pension/renter

@@ -500,14 +500,21 @@ export const publicationProfileSchema = z.strictObject({
 });
 export type PublicationProfile = z.infer<typeof publicationProfileSchema>;
 
-// One editor entry applied to a launch profile at home. The scenario schema decides where an entry is offered:
-// an edit it rejects for a home (such as a county rate in DC) is skipped there. takesEffect, when given, names
-// the resolved input that must then report User-entered.
+// One editor entry applied to a launch profile at home. notOfferedIn and onlyIn mirror where the editor offers it;
+// anywhere else the scenario schema must accept it, or the fixture is reported as invalid. Each effect names a
+// resolved value (dotted path under inputs, quantities or each worker) that must then equal the entry; a resolved
+// input must also report User-entered. Entries under homeOverrides must leave every other column unchanged.
+const effectValueSchema = z.union([z.number(), z.string(), z.boolean()]);
 export const publicationEditSchema = z.strictObject({
   id: identifierSchema,
   label: z.string().min(1),
   tenure: z.enum(["owner", "renter"]).optional(),
+  // Limits the entry to these launch profiles (for example a second earner as premium payer).
+  profiles: z.array(identifierSchema).optional(),
+  notOfferedIn: z.array(jurisdictionSchema).optional(),
+  onlyIn: z.array(jurisdictionSchema).optional(),
   household: householdEntriesSchema.optional(),
+  filingUnit: z.strictObject({ defaultPremiumPayerId: z.string().min(1) }).optional(),
   homeOverrides: z
     .strictObject({
       combinedSalesPercent: nonnegativeSchema.optional(),
@@ -528,10 +535,14 @@ export const publicationEditSchema = z.strictObject({
       roth401kAnnual: nonnegativeSchema.optional(),
     })
     .optional(),
-  takesEffect: z
-    .string()
-    .regex(/^(?:inputs|quantities|workers)\.[A-Za-z0-9]+$/)
-    .optional(),
+  effects: z
+    .array(
+      z.strictObject({
+        path: z.string().regex(/^(?:inputs|quantities|workers)(?:\.[A-Za-z0-9]+)+$/),
+        value: effectValueSchema,
+      }),
+    )
+    .min(1),
   // Tax lines priced from this entry alone. They show the entered amount and cite no source.
   userEnteredLines: z.array(identifierSchema).optional(),
 });
@@ -547,9 +558,13 @@ export const publicationProfilesFileSchema = z
     }),
     // Offline performance: the slowest single-jurisdiction estimate in Node must finish within this budget.
     performance: z.strictObject({ maxBarMilliseconds: z.number().positive() }),
-    // Open issues for blockers whose reason cites none, keyed by blocker path: launch inputs the editor cannot
-    // collect (launchInputPaths() paths) and engine gaps or checks that name no issue themselves.
+    // Open issues for blockers whose reason cites none, keyed by "<jurisdiction>:<path>" or path: launch inputs the
+    // editor cannot collect (launchInputPaths() paths) and engine gaps that name no issue themselves.
     issueLinks: z.record(z.string().min(1), z.int().positive()).optional(),
+    // Closed or repurposed issues that engine messages still cite, mapped to the open issue that now tracks them.
+    replacedIssues: z.record(z.string().regex(/^\d+$/), z.int().positive()).optional(),
+    // Until independent comparisons exist (docs/SCOPE.md acceptance), every jurisdiction carries this blocker.
+    pendingAcceptance: z.strictObject({ issue: z.int().positive() }).optional(),
   })
   .superRefine((file, ctx) => {
     const ids = file.profiles.map(p => p.id);
@@ -567,10 +582,12 @@ export const publicationCheckSchema = z.enum([
   "complete",
   "negative-total",
   "line-sign",
-  "references",
+  // Each shown amount cites a source ID that exists. This proves citation, not that the amount is right.
+  "source-ids",
   "editable-inputs",
   "calculation-error",
-  "performance",
+  // Independent hand/table and PolicyEngine comparisons are still missing.
+  "acceptance",
 ]);
 export type PublicationCheck = z.infer<typeof publicationCheckSchema>;
 export const publicationBlockerSchema = z.strictObject({

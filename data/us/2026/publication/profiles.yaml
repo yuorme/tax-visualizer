@@ -16,9 +16,18 @@
 year: 2026
 
 # Offline performance: the US worker computes each chart column in the browser with no server, again on every
-# edit. Each home estimate (one bar, timed in Node on every launch profile) must stay within this budget. A phone
-# runs several times slower than Node on a laptop, so 100 ms keeps one column to roughly half a second there.
+# edit. npm run verify:publication times each home estimate in Node against this budget and reports it; the timing
+# is a diagnostic and never a blocker, since it varies by machine. Measuring cold start and edit-to-chart in the
+# browser worker is #734.
 performance: { maxBarMilliseconds: 100 }
+
+# Every jurisdiction stays withheld until independent hand/table and pinned PolicyEngine comparisons exist for
+# each launch profile (docs/SCOPE.md). The checks here prove completeness, signs and source IDs, not the amounts.
+pendingAcceptance: { issue: 736 }
+
+# Engine messages that still cite a closed issue, and the open issue that now tracks the work.
+replacedIssues:
+  "703": 739
 
 # Open issues for blockers whose own reason names none, keyed by "<jurisdiction>:<path>" or by path alone.
 issueLinks:
@@ -30,102 +39,126 @@ issueLinks:
   US-MS:filingUnit.mississippiMaritalStatus: 731
   US-NH:nh-low-moderate-property-relief: 732
   US-DC:dcChildCare: 733
-  # Home estimates over the offline budget.
-  estimate: 734
   # With Ohio's local rates missing (#420), a household without wages shows $0 county and city lines that cite
   # no source, although Ohio school district tax on the traditional base reaches pension income.
   US-OH:county-income: 420
   US-OH:city-income: 420
 
 # Editable inputs: each entry the Household, Home, Driving and Retirement editors write, applied one at a time
-# to these profiles at home. The result must stay complete and report the entry as User-entered.
+# to these profiles at home. The result must stay complete, and each effect must resolve to exactly the entered
+# value (a resolved input must also report User-entered). At least one effect must differ from the default.
+# Entries under homeOverrides are also computed beside the neighbouring column, which must not change.
+# notOfferedIn and onlyIn mirror where the editor offers an entry; anywhere else the scenario schema must accept it.
 editableInputs:
   profiles: [single, mfj-two-children]
   edits:
     - id: taxable-spending
       label: Annual taxable spending
       household: { annualTaxableSpending: 30000 }
-      takesEffect: quantities.annualTaxableSpending
+      effects: [{ path: quantities.annualTaxableSpending, value: 30000 }]
     - id: sales-rate
       label: Home combined sales tax
       homeOverrides: { combinedSalesPercent: 9 }
-      takesEffect: inputs.combinedSalesPercent
+      effects: [{ path: inputs.combinedSalesPercent, value: 9 }]
+    # DC has no county or city layer, so the editor offers neither rate there.
     - id: county-rate
       label: County effective rate
+      notOfferedIn: [US-DC]
       homeOverrides: { countyEffectivePercentOfGross: 1 }
-      takesEffect: inputs.countyEffectivePercentOfGross
+      effects: [{ path: inputs.countyEffectivePercentOfGross, value: 1 }]
       userEnteredLines: [county-income]
     - id: city-rate
       label: City effective rate
+      notOfferedIn: [US-DC]
       homeOverrides: { cityEffectivePercentOfGross: 1.5 }
-      takesEffect: inputs.cityEffectivePercentOfGross
+      effects: [{ path: inputs.cityEffectivePercentOfGross, value: 1.5 }]
       userEnteredLines: [city-income]
+    # Pennsylvania splits a city rate into its earned income tax portion; the scenario schema refuses it elsewhere.
     - id: city-income-portion
       label: City income tax portion (Pennsylvania)
+      onlyIn: [US-PA]
       homeOverrides: { cityEffectivePercentOfGross: 1.5, paCityIncomeTaxPercentOfGross: 1 }
-      takesEffect: inputs.cityEffectivePercentOfGross
+      effects:
+        - { path: inputs.cityEffectivePercentOfGross, value: 1.5 }
+        - { path: inputs.paCityIncomeTaxPercentOfGross, value: 1 }
       userEnteredLines: [city-income]
     - id: charitable-gifts
       label: Annual charitable gifts
       household: { annualCharitableGifts: 8000 }
-      takesEffect: quantities.annualCharitableGifts
+      effects: [{ path: quantities.annualCharitableGifts, value: 8000 }]
     - id: medical-expenses
       label: Annual unreimbursed medical expenses
       household: { annualUnreimbursedMedical: 15000 }
-      takesEffect: quantities.annualUnreimbursedMedical
+      effects: [{ path: quantities.annualUnreimbursedMedical, value: 15000 }]
     - id: health-premium
       label: Health premium paid after tax
       adults: { annualHealthPremium: 3000, healthPremiumTreatment: after-tax }
-      takesEffect: workers.healthPremium
+      effects: [{ path: workers.healthPremium, value: 3000 }]
+    # The second earner pays the household's health premium.
+    - id: premium-payer
+      label: Health premium payer
+      profiles: [mfj-two-children]
+      filingUnit: { defaultPremiumPayerId: adult-2 }
+      effects: [{ path: quantities.premiumPayer.workerId, value: adult-2 }]
     - id: home-value
       label: Home value
       tenure: owner
       household: { homeValue: 500000 }
-      takesEffect: quantities.homeValue
+      effects: [{ path: quantities.homeValue, value: 500000 }]
     - id: mortgage-interest
       label: Annual deductible mortgage interest
       tenure: owner
       household: { annualMortgageInterest: 15000 }
-      takesEffect: quantities.annualMortgageInterest
+      effects: [{ path: quantities.annualMortgageInterest, value: 15000 }]
     - id: property-bill
       label: Actual annual property tax bill
       tenure: owner
       homeOverrides: { annualPropertyBill: 6000 }
-      takesEffect: inputs.annualOwnerTax
+      # An entered bill is taken as already net of relief unless the next entry says otherwise.
+      effects:
+        - { path: inputs.annualOwnerTax, value: 6000 }
+        - { path: inputs.propertyReliefAlreadyIncluded, value: true }
       userEnteredLines: [property]
     - id: property-bill-before-relief
       label: Actual property tax bill before relief
       tenure: owner
       homeOverrides: { annualPropertyBill: 6000, propertyReliefAlreadyIncluded: false }
-      takesEffect: inputs.annualOwnerTax
+      effects:
+        - { path: inputs.annualOwnerTax, value: 6000 }
+        - { path: inputs.propertyReliefAlreadyIncluded, value: false }
       userEnteredLines: [property]
+    # Ten months, not the default twelve, so the months entry is seen to take effect.
     - id: rent
       label: Monthly qualifying rent and months
       tenure: renter
-      household: { monthlyQualifyingRent: 1800, qualifyingRentMonths: 12 }
-      takesEffect: quantities.monthlyQualifyingRent
+      household: { monthlyQualifyingRent: 1800, qualifyingRentMonths: 10 }
+      effects:
+        - { path: quantities.monthlyQualifyingRent, value: 1800 }
+        - { path: quantities.qualifyingRentMonths, value: 10 }
+        - { path: inputs.annualQualifyingRent, value: 18000 }
     - id: housing-subsidy
       label: Unsubsidized rental housing
       tenure: renter
       housingSubsidyStatus: unsubsidized
+      effects: [{ path: quantities.housingSubsidyStatus, value: unsubsidized }]
     - id: driving-distance
       label: Annual driving distance
       household: { annualMiles: 15000 }
-      takesEffect: quantities.annualMiles
+      effects: [{ path: quantities.annualMiles, value: 15000 }]
     - id: no-gasoline
       label: Zero fuel consumption
       household: { litresPer100Km: 0 }
-      takesEffect: quantities.litresPer100Km
+      effects: [{ path: quantities.litresPer100Km, value: 0 }]
       # No fuel, so no gasoline tax: the zero lines follow from the entry alone.
       userEnteredLines: [federal-gasoline, state-gasoline]
     - id: traditional-401k
       label: Traditional 401(k)
       adults: { traditional401kAnnual: 10000 }
-      takesEffect: workers.traditional401k
+      effects: [{ path: workers.traditional401k, value: 10000 }]
     - id: roth-401k
       label: Roth 401(k)
       adults: { roth401kAnnual: 6000 }
-      takesEffect: workers.roth401k
+      effects: [{ path: workers.roth401k, value: 6000 }]
 
 profiles:
   - id: single
@@ -436,6 +469,27 @@ profiles:
           grossAnnualWages: 0
           annualQualifyingPension: 12000
           socialSecurityBenefits: { gross: 16000, taxable: 4440, nontaxable: 11560 }
+      dependents: []
+    household: {}
+
+  # A senior whose state return taxes the pension. Premium entered as zero so wages equal AGI for the worksheet:
+  # benefits 24,000 (half 12,000) plus wages 100,000 and pension 20,000 gives 132,000, far over 34,000:
+  # min(0.85 × 98,000 + min(4,500, 12,000), 0.85 × 24,000) = min(87,800, 20,400) = 20,400.
+  - id: single-senior-working-pension
+    label: Single senior with wages, a taxable pension and Social Security
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: single
+      eligibleForFilingStatus: true
+      adults:
+        - id: adult-1
+          age: 70
+          eligibleSsn: true
+          grossAnnualWages: 100000
+          annualHealthPremium: 0
+          annualQualifyingPension: 20000
+          socialSecurityBenefits: { gross: 24000, taxable: 20400, nontaxable: 3600 }
       dependents: []
     household: {}
 
