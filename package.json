@@ -17,7 +17,7 @@
     "lint": "biome check --error-on-warnings && node scripts/check-docs.mjs",
     "format": "biome check --write",
     "e2e": "node tests/e2e/smoke.mjs",
-    "e2e:country-links": "node tests/us/p2/legacy-link.mjs && node tests/us/p9a/switch-country.mjs && node tests/us/p9b/edit-household.mjs && node tests/us/p9c/edit-topics.mjs && node tests/us/p9d/select-region.mjs",
+    "e2e:country-links": "node tests/us/p2/legacy-link.mjs && node tests/us/p9a/switch-country.mjs && node tests/us/p9b/edit-household.mjs && node tests/us/p9c/edit-topics.mjs && node tests/us/p9d/select-region.mjs && node tests/e2e/us/730/retirement-care.mjs",
     "e2e:inventory": "node tests/e2e/check-inventory.mjs",
     "compare": "node tests/e2e/compare.mjs",
     "preview": "node scripts/preview.mjs",
