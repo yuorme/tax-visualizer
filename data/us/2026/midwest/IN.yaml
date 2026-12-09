@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: in-base
-        program: in-resident-income-v2
+        program: in-resident-income-v3
         stage: state-base
         effective:
           from: 2026-01-01

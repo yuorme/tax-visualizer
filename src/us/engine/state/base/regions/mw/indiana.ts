@@ -12,6 +12,7 @@ import type {
 import type { Evidence } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
 import { amount, CoverageError, covered, group, number, type Program } from "../../../../federal/parameters.ts";
+import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalProduct, decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { trackEvidence } from "../../../credits/evidence.ts";
 import { claimedDependents, itemizationCredit } from "../../../credits/shared.ts";
@@ -40,7 +41,8 @@ function exemptions(unit: FilingUnit, rule: Program, agi: number) {
     throw new CoverageError("in-base", "Senior or blind Indiana return requires Schedule 3 parameters (#696)");
   }
   for (const d of dependents) {
-    const guardian = rule.program === "in-resident-income-v2" && d.inLegalGuardianship;
+    const guardian =
+      (rule.program === "in-resident-income-v2" || rule.program === "in-resident-income-v3") && d.inLegalGuardianship;
     const child =
       ["child", "stepchild"].includes(d.relationship) ||
       (d.relationship === "foster-child" && d.monthsInHome === 12) ||
@@ -69,7 +71,9 @@ function residentLines(
   data: JurisdictionData,
   rule: Program,
   agi: number,
+  benefits = 0,
 ) {
+  // Schedule 3 line 5 tests Form IT-40 line 1 (federal AGI) before Schedule 2 deductions.
   const exempt = exemptions(unit, rule, agi);
   const standard = number(rule.params, "standard-deduction", "USD/year");
   const renter = tenure === "renter";
@@ -87,7 +91,7 @@ function residentLines(
     const credit = itemizationCredit(data.incomeTax.credits, "in-lake-residential-credit", unit.filingStatus);
     if (!credit) throw new CoverageError("in-lake-county", "Missing Lake County worksheet");
     const p = credit.params;
-    const modified = Math.max(0, agi - standard - exempt - housing) + housing;
+    const modified = Math.max(0, agi - benefits - standard - exempt - housing) + housing;
     const headroom = number(p, "income-ceiling", "USD/year") - modified;
     lakeCredit = Math.min(
       paid,
@@ -97,12 +101,13 @@ function residentLines(
     );
     if (lakeCredit > 0) housing = 0;
   }
-  return { exempt, standard, housing, lakeCredit, taxable: Math.max(0, agi - standard - exempt - housing) };
+  return { exempt, standard, housing, lakeCredit, taxable: Math.max(0, agi - benefits - standard - exempt - housing) };
 }
 
 export const indianaResident: StateBaseFormula = context => {
   const { input, program } = context;
   requireElection(input.elections.state, ["no-deduction"]);
+  const benefits = program.program === "in-resident-income-v3" ? Math.round(taxableBenefitTotal(input.filingUnit)) : 0;
   const lines = residentLines(
     input.filingUnit,
     input.quantities.tenure,
@@ -110,8 +115,10 @@ export const indianaResident: StateBaseFormula = context => {
     input.data,
     program,
     income(context).adjustedGrossIncome,
+    benefits,
   );
-  const result = base(context, lines.standard, lines.exempt, lines.housing);
+  const result = base(context, lines.standard, lines.exempt, lines.housing + benefits);
+  if (benefits > 0) result.returnLines = { ...result.returnLines, socialSecurityDeduction: benefits };
   if (input.jurisdictionInputs.inLakeResidentialCreditClaimed)
     result.returnLines = { ...result.returnLines, lakeResidentialCredit: lines.lakeCredit };
   return [result];
@@ -124,7 +131,9 @@ export function resolveIndianaCountyTax(
   data: JurisdictionData,
 ): JurisdictionInputs["inCountyTax"] {
   const set = data.incomeTax.base;
-  const rule = set.status === "available" && set.programs.find(p => p.program === "in-resident-income-v2");
+  const rule =
+    set.status === "available" &&
+    set.programs.find(p => p.program === "in-resident-income-v3" || p.program === "in-resident-income-v2");
   if (!rule) return undefined;
   const selected = data.jurisdiction === scenario.home && scenario.homeOverrides?.inCountyFips;
   const grossRate = inputs.countyEffectivePercentOfGross;
@@ -141,13 +150,22 @@ export function resolveIndianaCountyTax(
       throw new CoverageError("workers", "CT-40 requires household taxable wages");
     if (scenario.filingUnit.adults.some(a => a.annualQualifyingPension))
       throw new CoverageError("annualQualifyingPension", "Indiana pension adjustments require the pension type (#696)");
+    const taxableBenefits = taxableBenefitTotal(scenario.filingUnit);
+    if (taxableBenefits > 0 && rule.program !== "in-resident-income-v3")
+      throw new CoverageError(
+        "filingUnit.adults",
+        "State treatment of taxable Social Security or railroad benefits is unverified for this destination (#724)",
+      );
+    const federalAgi = Math.round(decimalSum(totalIncomeWages(quantities.workers.value), taxableBenefits));
+    const benefits = Math.round(taxableBenefits);
     const line7 = residentLines(
       scenario.filingUnit,
       quantities.tenure,
       trackEvidence(inputs, used),
       sources,
       countyRule,
-      Math.round(totalIncomeWages(quantities.workers.value)),
+      federalAgi,
+      benefits,
     ).taxable;
     const rates = group(countyRule.params["county-rates"], "county-rates");
     const filed = (area: string) => Math.round(decimalProduct(line7, number(rates, area, "fraction")));

@@ -280,7 +280,7 @@ test("taxable benefits gap for income-tax bases and pass through no-income-tax a
   for (const [home, issue] of [
     ["US-IL", "#724"],
     ["US-ND", undefined],
-    ["US-CA", "#724"],
+    ["US-CA", undefined],
     ["US-DC", "#724"],
     ["US-TX", undefined],
     ["US-AK", undefined],

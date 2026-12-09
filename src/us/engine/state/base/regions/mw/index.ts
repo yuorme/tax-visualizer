@@ -11,6 +11,7 @@ import { federalTaxable, ohio, personalExemptions, wisconsin, wisconsinResident 
 
 export const rules: StateBaseRegistry = {
   "in-resident-income-v2": indianaResident,
+  "in-resident-income-v3": indianaResident,
   "ia-resident-income-v2": iowaAgeBased,
   "ia-resident-income-v3": iowa,
   "federal-taxable-income-with-iowa-adjustments": federalTaxable,
@@ -42,6 +43,7 @@ export const midwestBaseCoverage = {
   assumptions: [
     "Full-year ordinary private-sector wages. Iowa also supports taxable qualified pensions, including age, disability and survivor exclusions under §422.7(19).",
     "ND covers wages, classified taxable pensions, Social Security (line 15), and Railroad Tier 1 equivalent benefits (line 8).",
+    "Indiana IT-40 Schedule 2 line 5 subtracts federally taxable Social Security and Tier 1 railroad benefits (Form 1040 line 6b), while Schedule 3 line 5 and Schedule 5 line 5 retain federal AGI (IT-40 line 1).",
     "CTC/ODC flags attest federal dependent eligibility; newborn age establishes current-year birth. Older first-time claims/adoptions are not inferred.",
     "Indiana additional foster-child exemption requires the supplied residence months to cover the entire calendar year.",
     "Federal married-separate returns and their spouse-match rules are outside P3 launch filing statuses.",
