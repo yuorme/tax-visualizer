@@ -33,7 +33,9 @@ export type {
 
 const basesExcludingTaxableBenefits = new Set([
   "verified-zero",
+  "ca-resident-base-v2",
   "fl-no-income-base-v1",
+  "in-resident-income-v3",
   "ma-wage-base",
   "ma-care-wage-base-v1",
   "nd-resident-income-v3",

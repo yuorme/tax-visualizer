@@ -1,0 +1,488 @@
+{
+  "year": 2026,
+  "issue": "https://github.com/yuorme/tax-visualizer/issues/743",
+  "method": "Hand-computed from 2026 Indiana IT-40 Booklet (pp. 5, 17, 30-32, 52-54), 2026 Schedule 3, 2026 CT-40, 2025 California Form 540 / Schedule CA / Schedule P / Form 3514 / Form 3506 instructions carried with 2026 FTB indexing, and 2026 IRS tables; no engine output captured.",
+  "indiana": [
+    {
+      "id": "in-single-65-tier0-ssa",
+      "description": "Single senior age 65 in 0% federal Social Security taxability tier (Hamilton County 1.1%)",
+      "filingStatus": "single",
+      "countyFips": "057",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 65,
+          "wages": 12000,
+          "socialSecurityBenefits": { "gross": 10000, "taxable": 0, "nontaxable": 10000 },
+          "inElderlyClaim": { "residentMonths": 12, "prisonDays": 0 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 12000,
+        "federalIncomeTax": 0,
+        "federalPayroll": 918,
+        "stateAgi": 9000,
+        "stateSubtractions": 3000,
+        "stateExemptions": 2500,
+        "stateTaxable": 6500,
+        "stateIncomeTax": 192,
+        "countyTax": 72,
+        "elderlyCredit": 0,
+        "netYearlyTax": 1182
+      }
+    },
+    {
+      "id": "in-single-65-tier50-ssa",
+      "description": "Single senior age 65 in 50% federal Social Security tier (provisional $29,000, $2,000 taxable)",
+      "filingStatus": "single",
+      "countyFips": "057",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 65,
+          "wages": 24000,
+          "socialSecurityBenefits": { "gross": 10000, "taxable": 2000, "nontaxable": 8000 },
+          "inElderlyClaim": { "residentMonths": 12, "prisonDays": 0 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 26000,
+        "federalIncomeTax": 186,
+        "federalPayroll": 1836,
+        "stateAgi": 21000,
+        "stateSubtractions": 5000,
+        "socialSecurityDeduction": 2000,
+        "stateExemptions": 2500,
+        "stateTaxable": 18500,
+        "stateIncomeTax": 546,
+        "countyTax": 204,
+        "elderlyCredit": 0,
+        "netYearlyTax": 2772
+      }
+    },
+    {
+      "id": "in-single-65-tier85-agi-39999",
+      "description": "Single senior age 65 in 85% Tier 1 railroad tier, $1 below Schedule 3 line 5 $40,000 federal AGI cutoff",
+      "filingStatus": "single",
+      "countyFips": "057",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 65,
+          "wages": 38299,
+          "railroadEquivalentBenefits": { "gross": 2000, "taxable": 1700, "nontaxable": 300 },
+          "inElderlyClaim": { "residentMonths": 12, "prisonDays": 0 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 39999,
+        "federalIncomeTax": 1651,
+        "federalPayroll": 2929.8735,
+        "stateAgi": 35299,
+        "stateSubtractions": 4700,
+        "socialSecurityDeduction": 1700,
+        "stateExemptions": 2500,
+        "stateTaxable": 32799,
+        "stateIncomeTax": 968,
+        "countyTax": 361,
+        "elderlyCredit": 0,
+        "netYearlyTax": 5909.8735
+      }
+    },
+    {
+      "id": "in-single-65-tier85-agi-40000",
+      "description": "PR #722 round-2 example: single senior age 65 at $40,000 federal AGI loses $500 Schedule 3 exemption on IT-40 and CT-40",
+      "filingStatus": "single",
+      "countyFips": "057",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 65,
+          "wages": 38300,
+          "railroadEquivalentBenefits": { "gross": 2000, "taxable": 1700, "nontaxable": 300 },
+          "inElderlyClaim": { "residentMonths": 12, "prisonDays": 0 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 40000,
+        "federalIncomeTax": 1657,
+        "federalPayroll": 2929.95,
+        "stateAgi": 35300,
+        "stateSubtractions": 4700,
+        "socialSecurityDeduction": 1700,
+        "stateExemptions": 2000,
+        "stateTaxable": 33300,
+        "stateIncomeTax": 982,
+        "countyTax": 366,
+        "elderlyCredit": 0,
+        "netYearlyTax": 5934.95
+      }
+    },
+    {
+      "id": "in-mfj-both65-agi-40000",
+      "description": "MFJ both age 65 with SSA and Tier 1 RRB reaching $40,000 federal AGI lose both $500 additional exemptions (Marion County 2.02%)",
+      "filingStatus": "married-filing-jointly",
+      "countyFips": "097",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 65,
+          "wages": 35000,
+          "socialSecurityBenefits": { "gross": 4000, "taxable": 3000, "nontaxable": 1000 },
+          "inElderlyClaim": { "residentMonths": 12, "prisonDays": 0 }
+        },
+        {
+          "age": 65,
+          "wages": 0,
+          "railroadEquivalentBenefits": { "gross": 3000, "taxable": 2000, "nontaxable": 1000 },
+          "inElderlyClaim": { "residentMonths": 12, "prisonDays": 0 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 40000,
+        "federalIncomeTax": 0,
+        "federalPayroll": 2677.5,
+        "stateAgi": 32000,
+        "stateSubtractions": 8000,
+        "socialSecurityDeduction": 5000,
+        "stateExemptions": 4000,
+        "stateTaxable": 28000,
+        "stateIncomeTax": 826,
+        "countyTax": 566,
+        "elderlyCredit": 0,
+        "netYearlyTax": 4069.5
+      }
+    },
+    {
+      "id": "in-elderly-credit-agi-9999",
+      "description": "Schedule 5 line 5 Unified Elderly Credit retains federal AGI (IT-40 line 1): $9,999 grants $40",
+      "filingStatus": "single",
+      "countyFips": "057",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 65,
+          "wages": 7999,
+          "socialSecurityBenefits": { "gross": 4000, "taxable": 2000, "nontaxable": 2000 },
+          "inElderlyClaim": { "residentMonths": 12, "prisonDays": 0 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 9999,
+        "federalIncomeTax": 0,
+        "federalPayroll": 611.9235,
+        "stateAgi": 4999,
+        "stateSubtractions": 5000,
+        "socialSecurityDeduction": 2000,
+        "stateExemptions": 2500,
+        "stateTaxable": 2499,
+        "stateIncomeTax": 34,
+        "countyTax": 27,
+        "elderlyCredit": 40,
+        "netYearlyTax": 672.9235
+      }
+    },
+    {
+      "id": "in-elderly-credit-agi-10000",
+      "description": "Schedule 5 line 5 Unified Elderly Credit stops at $10,000 federal AGI even though Indiana AGI is $5,000",
+      "filingStatus": "single",
+      "countyFips": "057",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 65,
+          "wages": 8000,
+          "socialSecurityBenefits": { "gross": 4000, "taxable": 2000, "nontaxable": 2000 },
+          "inElderlyClaim": { "residentMonths": 12, "prisonDays": 0 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 10000,
+        "federalIncomeTax": 0,
+        "federalPayroll": 612,
+        "stateAgi": 5000,
+        "stateSubtractions": 5000,
+        "socialSecurityDeduction": 2000,
+        "stateExemptions": 2500,
+        "stateTaxable": 2500,
+        "stateIncomeTax": 74,
+        "countyTax": 28,
+        "elderlyCredit": 0,
+        "netYearlyTax": 714
+      }
+    },
+    {
+      "id": "in-lake-county-excludes-ss",
+      "description": "Schedule 5 line 7 Lake County credit starts from IT-40 line 7 (excludes Schedule 2 line 5 SS): Worksheet B awards $200",
+      "filingStatus": "single",
+      "countyFips": "089",
+      "tenure": "owner",
+      "annualPropertyBill": 1200,
+      "inLakeResidentialCreditClaimed": true,
+      "adults": [
+        {
+          "age": 65,
+          "wages": 20700,
+          "socialSecurityBenefits": { "gross": 15000, "taxable": 3000, "nontaxable": 12000 },
+          "inElderlyClaim": { "residentMonths": 12, "prisonDays": 0 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 23700,
+        "federalIncomeTax": 0,
+        "federalPayroll": 1583.55,
+        "stateAgi": 20700,
+        "stateSubtractions": 3000,
+        "socialSecurityDeduction": 3000,
+        "stateExemptions": 2500,
+        "stateTaxable": 18200,
+        "stateIncomeTax": 337,
+        "countyTax": 273,
+        "lakeCredit": 200,
+        "netYearlyTax": 3393.55
+      }
+    }
+  ],
+  "california": [
+    {
+      "id": "ca-single-64-tier0-ssa",
+      "description": "Single renter age 64 on exact 0% federal SS tier boundary (provisional $25,000, $0 taxable)",
+      "filingStatus": "single",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 64,
+          "wages": 20000,
+          "socialSecurityBenefits": { "gross": 10000, "taxable": 0, "nontaxable": 10000 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 20000,
+        "federalIncomeTax": 393,
+        "federalPayroll": 1530,
+        "stateAgi": 20000,
+        "stateSubtractions": 0,
+        "stateTaxable": 14100,
+        "caRegularTax": 167,
+        "caAmt": 0,
+        "exemptionCredit": 158,
+        "renterCredit": 9,
+        "calEitc": 130,
+        "stateIncomeTax": -130,
+        "caSdi": 260,
+        "netYearlyTax": 2053
+      }
+    },
+    {
+      "id": "ca-single-64-tier50-caleitc-fed-agi",
+      "description": "Single renter age 64 in 50% federal SS tier: CA AGI $24,000 qualifies for Renter Credit while CalEITC second lookup uses Federal AGI $26,000 ($75 vs $93)",
+      "filingStatus": "single",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 64,
+          "wages": 24000,
+          "socialSecurityBenefits": { "gross": 10000, "taxable": 2000, "nontaxable": 8000 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 26000,
+        "federalIncomeTax": 993,
+        "federalPayroll": 1836,
+        "stateAgi": 24000,
+        "stateSubtractions": 2000,
+        "socialSecuritySubtraction": 2000,
+        "stateTaxable": 18100,
+        "caRegularTax": 247,
+        "caAmt": 0,
+        "exemptionCredit": 158,
+        "renterCredit": 60,
+        "calEitc": 75,
+        "stateIncomeTax": -46,
+        "caSdi": 312,
+        "netYearlyTax": 3095
+      }
+    },
+    {
+      "id": "ca-single-64-tier85-rrb-pr722",
+      "description": "PR #722 round-2 California railroad probe (85% tier): $72,500 wages + $11,900 taxable Tier 1 -> $84,400 federal AGI, $72,500 CA AGI, $66,600 CA taxable",
+      "filingStatus": "single",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 64,
+          "wages": 72500,
+          "railroadEquivalentBenefits": { "gross": 14000, "taxable": 11900, "nontaxable": 2100 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 84400,
+        "federalIncomeTax": 9744,
+        "federalPayroll": 5546.25,
+        "stateAgi": 72500,
+        "stateSubtractions": 11900,
+        "socialSecuritySubtraction": 11900,
+        "stateTaxable": 66600,
+        "caRegularTax": 2623,
+        "caAmt": 0,
+        "exemptionCredit": 158,
+        "renterCredit": 0,
+        "calEitc": 0,
+        "stateIncomeTax": 2465,
+        "caSdi": 942.5,
+        "netYearlyTax": 18697.75
+      }
+    },
+    {
+      "id": "ca-renter-credit-agi-55830",
+      "description": "Single renter with Federal AGI $65,830 (> $55,830) and CA AGI $55,830 (<= $55,830) receives $60 Renter Credit",
+      "filingStatus": "single",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 64,
+          "wages": 55830,
+          "socialSecurityBenefits": { "gross": 12000, "taxable": 10000, "nontaxable": 2000 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 65830,
+        "stateAgi": 55830,
+        "stateSubtractions": 10000,
+        "socialSecuritySubtraction": 10000,
+        "stateTaxable": 49930,
+        "caRegularTax": 1479,
+        "caAmt": 0,
+        "exemptionCredit": 158,
+        "renterCredit": 60,
+        "stateIncomeTax": 1261
+      }
+    },
+    {
+      "id": "ca-renter-credit-agi-55831",
+      "description": "Single renter $1 over $55,830 CA AGI limit receives $0 Renter Credit",
+      "filingStatus": "single",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 64,
+          "wages": 55831,
+          "socialSecurityBenefits": { "gross": 12000, "taxable": 10000, "nontaxable": 2000 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 65831,
+        "stateAgi": 55831,
+        "stateSubtractions": 10000,
+        "socialSecuritySubtraction": 10000,
+        "stateTaxable": 49931,
+        "caRegularTax": 1479,
+        "caAmt": 0,
+        "exemptionCredit": 158,
+        "renterCredit": 0,
+        "stateIncomeTax": 1321
+      }
+    },
+    {
+      "id": "ca-mfj-renter-credit-111660",
+      "description": "MFJ renter with Federal AGI $121,660 and CA AGI $111,660 receives $120 Renter Credit",
+      "filingStatus": "married-filing-jointly",
+      "tenure": "renter",
+      "monthlyRent": 1000,
+      "adults": [
+        {
+          "age": 64,
+          "wages": 111660,
+          "socialSecurityBenefits": { "gross": 12000, "taxable": 10000, "nontaxable": 2000 }
+        },
+        {
+          "age": 64,
+          "wages": 0
+        }
+      ],
+      "expected": {
+        "federalAgi": 121660,
+        "stateAgi": 111660,
+        "stateSubtractions": 10000,
+        "socialSecuritySubtraction": 10000,
+        "stateTaxable": 99860,
+        "caRegularTax": 2964,
+        "caAmt": 0,
+        "exemptionCredit": 316,
+        "renterCredit": 120,
+        "stateIncomeTax": 2528
+      }
+    },
+    {
+      "id": "ca-amt-no-double-subtraction",
+      "description": "Schedule P (540) AMT fix: $150,000 wages + $30,000 taxable SS + $75,000 property tax -> $150,000 AMTI and $492 CA AMT (not $0)",
+      "filingStatus": "single",
+      "tenure": "owner",
+      "annualPropertyBill": 75000,
+      "adults": [
+        {
+          "age": 64,
+          "wages": 150000,
+          "socialSecurityBenefits": { "gross": 36000, "taxable": 30000, "nontaxable": 6000 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 180000,
+        "federalIncomeTax": 26102,
+        "federalPayroll": 11475,
+        "stateAgi": 150000,
+        "stateSubtractions": 30000,
+        "socialSecuritySubtraction": 30000,
+        "stateTaxable": 75000,
+        "caRegularTax": 3295,
+        "caAmtIncome": 150000,
+        "caAmt": 492,
+        "exemptionCredit": 158,
+        "stateIncomeTax": 3629,
+        "caSdi": 1950,
+        "netYearlyTax": 118156
+      }
+    },
+    {
+      "id": "ca-exemption-itemized-phaseout-federal-agi",
+      "description": "Exemption credit phaseout, 7.5% medical floor, and line 29 itemized reduction all use Form 540 line 13 (federal AGI $265,000 > $260,778) while CA AGI is $255,000",
+      "filingStatus": "single",
+      "tenure": "owner",
+      "annualPropertyBill": 15000,
+      "mortgage": 10000,
+      "medical": 25000,
+      "adults": [
+        {
+          "age": 64,
+          "wages": 255000,
+          "socialSecurityBenefits": { "gross": 12000, "taxable": 10000, "nontaxable": 2000 }
+        }
+      ],
+      "expected": {
+        "federalAgi": 265000,
+        "stateAgi": 255000,
+        "stateSubtractions": 10000,
+        "socialSecuritySubtraction": 10000,
+        "medicalDeduction": 5125,
+        "itemizedReduction": 253,
+        "stateTaxable": 225128,
+        "caRegularTax": 17254,
+        "caAmt": 0,
+        "exemptionCredit": 146,
+        "stateIncomeTax": 17108
+      }
+    }
+  ]
+}
