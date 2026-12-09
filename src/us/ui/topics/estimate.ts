@@ -9,6 +9,37 @@ export interface EstimateRequest {
   chartMembers?: readonly Jurisdiction[];
 }
 
+export interface FederalTopicLimits {
+  careQualifyingChildAgeExclusive?: number;
+  socialSecurityMaxTaxableRate?: number;
+}
+
+export function federalTopicLimits(federal: UsYearData["federal"]): FederalTopicLimits {
+  if (federal.incomeTax.status !== "available") return {};
+  const seniorParams = federal.incomeTax.programs.find(p => p.program === "us-federal-senior-return-v2")?.params;
+  const ssGroup = seniorParams?.["social-security-taxability"];
+  const ssRate =
+    ssGroup && typeof ssGroup === "object" && "fields" in ssGroup ? ssGroup.fields["upper-rate"] : undefined;
+  const socialSecurityMaxTaxableRate =
+    ssRate && typeof ssRate === "object" && "status" in ssRate && ssRate.status === "available"
+      ? ssRate.value
+      : undefined;
+
+  const careParams = federal.incomeTax.programs.find(
+    p => p.program === "us-federal-child-dependent-care-credit-v1",
+  )?.params;
+  const ageField = careParams?.["qualifying-child-age-exclusive"];
+  const careQualifyingChildAgeExclusive =
+    ageField && typeof ageField === "object" && "status" in ageField && ageField.status === "available"
+      ? ageField.value
+      : undefined;
+
+  return {
+    ...(careQualifyingChildAgeExclusive !== undefined && { careQualifyingChildAgeExclusive }),
+    ...(socialSecurityMaxTaxableRate !== undefined && { socialSecurityMaxTaxableRate }),
+  };
+}
+
 /** One P8b call resolves shared quantities from home and applies the relevant overrides to each column. */
 export function topicEstimate({ scenario, destination, chartMembers = [] }: EstimateRequest, data: UsYearData) {
   const requested = new Set([scenario.home, destination, ...chartMembers]);
@@ -77,6 +108,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     benchmark,
     basicLocalRate,
     aboveBenchmark,
+    federalLimits: federalTopicLimits(data.federal),
   };
 }
 export type TopicEstimate = ReturnType<typeof topicEstimate>;
