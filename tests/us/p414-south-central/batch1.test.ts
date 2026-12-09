@@ -193,7 +193,7 @@ for (const expected of probes.okStudent) {
   });
 }
 
-// These saved households omit receipts and use the current-year awards (https://github.com/yuorme/tax-visualizer/issues/434).
+// These saved households omit receipts and use the current-year awards (https://github.com/yuorme/tax-visualizer/issues/738).
 for (const expected of oklahoma.childlessAge) {
   test(`OK childless EITC at age ${expected.age}, January 1 birthday ${expected.januaryFirstBirthday}`, () => {
     const scenario = household("US-OK", { wages: [19360] });

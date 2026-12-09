@@ -1,0 +1,597 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { editorBlockers, editorSource, withoutComments } from "../../../scripts/us/verify-publication/editor.ts";
+import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
+import { loadYear } from "../../../src/us/data/load.ts";
+import {
+  type PublicationEdit,
+  type PublicationProfilesFile,
+  publicationStatusFileSchema,
+  type UsYearData,
+} from "../../../src/us/data/schema.ts";
+import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../src/us/engine/household.ts";
+import {
+  blockers,
+  checkJurisdiction,
+  citedIssues,
+  editedScenario,
+  type Finding,
+  type JurisdictionCheck,
+  offered,
+  profileScenario,
+  resultFindings,
+  resultGaps,
+} from "../../../src/us/publication/check.ts";
+import { launchInputPaths } from "../../../src/us/publication/inputs.ts";
+import { loadProfiles, loadStatus } from "../../../src/us/publication/load.ts";
+import { jurisdictionStatus } from "../../../src/us/publication/status.ts";
+
+const data = loadYear(2026);
+const launch = loadProfiles(2026);
+const status = loadStatus(2026);
+const profile = (id: string) => {
+  const found = launch.profiles.find(p => p.id === id);
+  assert.ok(found, id);
+  return found;
+};
+const edit = (id: string) => {
+  const found = launch.editableInputs.edits.find(e => e.id === id);
+  assert.ok(found, id);
+  return found;
+};
+// A launch file with only the named profiles and the given editor entries keeps targeted checks fast.
+const only = (ids: string[], edits: PublicationEdit[] = []): PublicationProfilesFile => ({
+  ...launch,
+  profiles: ids.map(profile),
+  editableInputs: { profiles: edits.length ? [ids[0]] : [], edits },
+});
+function column(code: string, source = data) {
+  const found = source.jurisdictions.find(j => j.jurisdiction === code);
+  assert.ok(found, code);
+  return found;
+}
+function home(code: string, id: string, tenure: "owner" | "renter", source: UsYearData = data) {
+  return calculateHousehold(profileScenario(profile(id), tenure, code as never), {
+    ...source,
+    jurisdictions: [column(code, source)],
+  }).results[0];
+}
+const summary = (findings: readonly Finding[]) => [...new Set(findings.map(f => `${f.check} ${f.view} ${f.path}`))];
+
+test("issue citations read #N and issue URLs, once each and in order", () => {
+  assert.deepEqual(
+    citedIssues("See #669 (https://github.com/yuorme/tax-visualizer/issues/669); (#696); see …/issues/693."),
+    [669, 693, 696],
+  );
+  assert.deepEqual(citedIssues("DP-8 requires the net assessment, not issues 12 or #x"), []);
+});
+
+// IRC §86(c) base amounts are fixed in the statute and not indexed: $25,000 and $34,000 for a single return,
+// $32,000 and $44,000 for a joint return. This is the IRS Social Security Benefits Worksheet, written out here
+// independently of both the profile file and the engine.
+function taxableBenefits(benefits: number, otherIncome: number, joint: boolean) {
+  const [base, adjusted, cap] = joint ? [32000, 44000, 6000] : [25000, 34000, 4500];
+  const provisional = otherIncome + benefits / 2;
+  if (provisional <= base) return 0;
+  if (provisional <= adjusted) return Math.min((provisional - base) / 2, benefits / 2);
+  return Math.min(0.85 * (provisional - adjusted) + Math.min(cap, benefits / 2), 0.85 * benefits);
+}
+
+test("launch benefit statements carry the worksheet's taxable Social Security", () => {
+  const withBenefits = launch.profiles.filter(p => p.filingUnit.adults.some(a => a.socialSecurityBenefits));
+  assert.deepEqual(
+    withBenefits.map(p => p.id),
+    ["single-senior-retired", "mfj-senior-retired", "single-senior-working-pension", "mfj-senior-working"],
+  );
+  // The worksheet's other income is AGI before benefits; no traditional 401(k) default reduces it.
+  assert.equal(
+    data.federal.defaults.traditional401kAnnual.status === "available" &&
+      data.federal.defaults.traditional401kAnnual.value,
+    0,
+  );
+  for (const p of withBenefits) {
+    const adults = p.filingUnit.adults;
+    for (const adult of adults) if (adult.grossAnnualWages) assert.equal(adult.annualHealthPremium, 0, p.id);
+    const benefits = adults.reduce((sum, a) => sum + (a.socialSecurityBenefits?.gross ?? 0), 0);
+    const other = adults.reduce((sum, a) => sum + a.grossAnnualWages + (a.annualQualifyingPension ?? 0), 0);
+    const expected = taxableBenefits(benefits, other, adults.length === 2);
+    const statements = adults.flatMap(a => (a.socialSecurityBenefits ? [a.socialSecurityBenefits] : []));
+    assert.equal(
+      statements.reduce((sum, s) => sum + s.taxable, 0),
+      expected,
+      p.id,
+    );
+    for (const s of statements) assert.equal(s.nontaxable, s.gross - s.taxable, p.id);
+  }
+  // Spot values from the worked note: 3,500 single; 11,100 joint retirees; 20,400 and 25,500 at the 85% ceiling.
+  assert.deepEqual(
+    [
+      taxableBenefits(24000, 20000, false),
+      taxableBenefits(40000, 30000, true),
+      taxableBenefits(24000, 120000, false),
+      taxableBenefits(30000, 55000, true),
+    ],
+    [3500, 11100, 20400, 25500],
+  );
+});
+
+test("launch profiles cover every SCOPE.md household and no separate returns", () => {
+  const units = launch.profiles.map(p => p.filingUnit);
+  assert.deepEqual(
+    new Set(units.map(u => u.filingStatus)),
+    new Set(["single", "head-of-household", "married-filing-jointly"]),
+  );
+  assert.ok(units.some(u => u.dependents.length) && units.some(u => !u.dependents.length));
+  assert.ok(units.some(u => u.dependentCare?.persons.length));
+  assert.ok(units.some(u => u.adults.some(a => a.age >= 65 && a.socialSecurityBenefits && a.annualQualifyingPension)));
+  assert.ok(launch.profiles.every(p => p.tenures.includes("owner") && p.tenures.includes("renter")));
+  assert.ok(launch.profiles.some(p => p.id.includes("eitc") && p.netRefundPossible));
+  assert.ok(launch.profiles.some(p => p.ownerHousehold?.annualMortgageInterest && p.household.annualCharitableGifts));
+  assert.deepEqual(
+    [
+      "filingUnit.adults.annualQualifyingPension",
+      "filingUnit.adults.socialSecurityBenefits",
+      "filingUnit.dependentCare",
+    ].filter(path => !launchInputPaths(launch.profiles).includes(path)),
+    [],
+  );
+});
+
+test("the status file lists all 51 jurisdictions, links every blocker and holds each for acceptance", () => {
+  assert.deepEqual(Object.keys(status.jurisdictions).sort(), [...jurisdictionSchema.options].sort());
+  for (const blocker of [...status.launchBlockers, ...Object.values(status.jurisdictions).flatMap(j => j.blockers)])
+    assert.ok(blocker.issues.length, `${blocker.check} ${blocker.path} links no issue`);
+  assert.equal(launch.pendingAcceptance?.issue, 736);
+  for (const code of jurisdictionSchema.options)
+    assert.deepEqual(
+      status.jurisdictions[code].blockers.filter(b => b.check === "acceptance").map(b => b.issues),
+      [[736]],
+      code,
+    );
+});
+
+test("a jurisdiction without findings stays withheld until acceptance and the editor's launch inputs land", () => {
+  const clean: JurisdictionCheck = {
+    jurisdiction: "US-TX",
+    findings: [],
+    runs: [],
+    barMilliseconds: [],
+    skippedEdits: 0,
+  };
+  const entry = jurisdictionStatus(clean, launch, []);
+  assert.deepEqual(
+    entry.blockers.map(b => [b.check, b.issues]),
+    [["acceptance", [736]]],
+  );
+  assert.equal(entry.status, "withheld");
+  const accepted = { ...launch, pendingAcceptance: undefined };
+  assert.deepEqual(jurisdictionStatus(clean, accepted, []), { status: "published", blockers: [] });
+  const launchBlocker = {
+    check: "editable-inputs" as const,
+    path: "filingUnit.dependentCare",
+    issues: [730],
+    reason: "The US editor cannot enter filingUnit.dependentCare (#730)",
+    profiles: ["hoh-child-care/owner"],
+  };
+  assert.equal(jurisdictionStatus(clean, accepted, [launchBlocker]).status, "withheld");
+});
+
+test("the status schema publishes only a jurisdiction without blockers while no launch blocker remains", () => {
+  const blocker = { check: "complete", path: "x", issues: [1], reason: "r (#1)", profiles: ["single/owner"] } as const;
+  const file = (launchBlockers: unknown[], entry: unknown) => ({
+    year: 2026,
+    launchBlockers,
+    jurisdictions: Object.fromEntries(jurisdictionSchema.options.map(code => [code, entry])),
+  });
+  assert.ok(publicationStatusFileSchema.safeParse(file([], { status: "published", blockers: [] })).success);
+  assert.ok(!publicationStatusFileSchema.safeParse(file([], { status: "published", blockers: [blocker] })).success);
+  assert.ok(!publicationStatusFileSchema.safeParse(file([blocker], { status: "published", blockers: [] })).success);
+  assert.ok(!publicationStatusFileSchema.safeParse(file([], { status: "withheld", blockers: [] })).success);
+  const partial = file([], { status: "published", blockers: [] });
+  delete (partial.jurisdictions as Record<string, unknown>)["US-WY"];
+  assert.ok(!publicationStatusFileSchema.safeParse(partial).success);
+});
+
+test("North Dakota runs every profile at home and beside its neighbour, and only a taxable pension is missing", () => {
+  const check = checkJurisdiction(data, launch, "US-ND");
+  // The previous jurisdiction in data order is the home for the column view.
+  const index = data.jurisdictions.findIndex(j => j.jurisdiction === "US-ND");
+  const neighbour = data.jurisdictions[index - 1].jurisdiction;
+  for (const p of launch.profiles)
+    for (const tenure of p.tenures) {
+      const name = `${p.id}/${tenure}`;
+      assert.deepEqual(
+        check.runs.filter(r => r.profile === name && !r.view.startsWith("edit:")),
+        [
+          { profile: name, view: "home", home: "US-ND" },
+          { profile: name, view: `column:${neighbour}`, home: neighbour },
+        ],
+      );
+    }
+  // Four profile and tenure pairs with 19 entries, less 18 not offered: 8 owner-only and 4 renter-only entries on
+  // the other tenure, the premium payer for the single profile twice, and the Pennsylvania portion four times.
+  assert.equal(check.skippedEdits, 18);
+  assert.equal(check.runs.filter(r => r.view.startsWith("edit:")).length, 4 * 19 - 18);
+  assert.ok(check.runs.filter(r => r.view.startsWith("edit:")).every(r => r.home === "US-ND"));
+  // Taxable pension at age 70: ND-1 needs the pension exclusions classified, which no editor input supplies.
+  assert.deepEqual(summary(check.findings), [
+    "complete home annualQualifyingPension",
+    `complete column:${neighbour} annualQualifyingPension`,
+  ]);
+  assert.deepEqual(
+    new Set(check.findings.map(f => f.profile)),
+    new Set(["single-senior-working-pension/owner", "single-senior-working-pension/renter"]),
+  );
+  assert.deepEqual(
+    blockers(check.findings, launch, "US-ND").map(b => b.issues),
+    [[739]],
+  );
+});
+
+// North Dakota's renter refund (N.D.C.C. 57-02-08.1(2)(c)): 20% of the year's rent counts as property tax, and the
+// part above 4% of income is refunded up to $600. At $9,600 rent and $35,000 income: 1,920 - 1,400 = 520. The
+// renter has no property bill, so the property line is -520 (tests/us/p414-midwest/golden-ia-nd-relief.json).
+test("a property line may be negative only where a refundable housing program pays more than the bill", () => {
+  const base = profileScenario(profile("single"), "renter", "US-ND");
+  const claim = {
+    tenure: "renter",
+    applicantAge: 65,
+    permanentlyTotallyDisabled: false,
+    adjustedHouseholdIncome: 35000,
+    annualEligibleRent: 9600,
+  } as const;
+  const scenario = editedScenario(base, {
+    id: "nd-renter-refund",
+    label: "ND renter refund",
+    homeOverrides: { ndPropertyRelief: claim } as never,
+    effects: [{ path: "inputs.annualOwnerTax", value: 0 }],
+  });
+  assert.ok(!("invalid" in scenario));
+  const result = calculateHousehold(scenario, { ...data, jurisdictions: [column("US-ND")] }).results[0];
+  const property = result.tax.lines.find(l => l.id === "property");
+  assert.equal(property?.amount, -(0.2 * 9600 - 0.04 * 35000));
+  const nd = column("US-ND").housingCredits;
+  assert.ok(nd.status === "available");
+  const refundSources = new Set(nd.programs.filter(p => p.params.refundable === true).flatMap(p => p.evidence.sources));
+  const context = { netRefundPossible: false, sources: data.sources };
+  assert.deepEqual(
+    resultFindings(result, { ...context, refundSources }).filter(f => f.check === "line-sign"),
+    [],
+  );
+  assert.deepEqual(
+    resultFindings(result, context).map(f => [f.check, f.path]),
+    [["line-sign", "property"]],
+  );
+  // checkJurisdiction derives refundSources from the home's refundable housing programs, not non-refundable ones.
+  const refundEdit = {
+    id: "nd-renter-refund",
+    label: "ND renter refund",
+    tenure: "renter",
+    homeOverrides: { ndPropertyRelief: claim } as never,
+    effects: [{ path: "inputs.annualOwnerTax", value: 0 }],
+  } as PublicationEdit;
+  const ndCheck = checkJurisdiction(data, only(["single"], [refundEdit]), "US-ND");
+  assert.deepEqual(
+    ndCheck.findings.filter(f => f.check === "line-sign"),
+    [],
+  );
+  const nonRefundable = structuredClone(data);
+  const tx = column("US-TX", nonRefundable);
+  assert.equal(tx.housing.ownerEffectiveRate.status, "available");
+  if (tx.housing.ownerEffectiveRate.status === "available") {
+    tx.housing.ownerEffectiveRate.value = -0.01;
+    tx.housingCredits = {
+      status: "available",
+      programs: [
+        {
+          ...nd.programs[0],
+          evidence: structuredClone(tx.housing.ownerEffectiveRate.evidence),
+          params: { refundable: false },
+        },
+      ],
+    };
+  }
+  const nonRefundCheck = checkJurisdiction(nonRefundable, only(["single"]), "US-TX");
+  assert.ok(nonRefundCheck.findings.some(f => f.check === "line-sign" && f.path === "property"));
+});
+
+test("an Ohio wage household is incomplete while the Ohio local data (#420) is not merged", () => {
+  assert.equal(column("US-OH").localIncome.status, "missing");
+  const gaps = resultGaps(home("US-OH", "single", "owner"));
+  assert.deepEqual(
+    gaps.map(g => [g.path, citedIssues(g.reason)]),
+    [
+      ["county-income", [420]],
+      ["city-income", [420]],
+    ],
+  );
+  // The same gap holds Ohio as a column beside the previous jurisdiction's home (New York in code order).
+  const views = new Set(checkJurisdiction(data, only(["single"]), "US-OH").findings.map(f => f.view));
+  assert.deepEqual(views, new Set(["home", "column:US-NY"]));
+});
+
+test("the income election's gaps are kept, and a line waiting for it names the election's issues", () => {
+  // Texas has no income tax return, so the senior household's only gap is the federal senior return (#696).
+  const texas = resultGaps(home("US-TX", "single-senior-retired", "owner"));
+  assert.deepEqual(
+    texas.map(g => [g.path, citedIssues(g.reason)]),
+    [["filingUnit.adults.age", [696]]],
+  );
+  // Iowa's school and EMS surtax is priced from IA 1040 line 18, which the senior return (#696) cannot reach.
+  const gaps = resultGaps(home("US-IA", "single-senior-retired", "owner"));
+  const local = gaps.filter(g => g.path === "county-income" || g.path === "city-income");
+  assert.equal(local.length, 2);
+  for (const gap of local) assert.deepEqual(citedIssues(gap.reason), [696]);
+});
+
+test("the care profiles reach the engine with their care records", () => {
+  const scenario = profileScenario(profile("hoh-child-care"), "owner", "US-ME");
+  assert.ok(scenario.filingUnit.dependentCare?.persons.length);
+  // Maine's credit needs the Star 5 provider split (#700), so both care profiles stop there, home and column.
+  const check = checkJurisdiction(data, only(["hoh-child-care", "mfj-child-care"]), "US-ME");
+  const care = check.findings.filter(f => f.path === "me-child-dependent-care");
+  assert.equal(new Set(care.map(f => `${f.profile} ${f.view}`)).size, 8);
+  assert.ok(care.every(f => citedIssues(f.reason).includes(700)));
+});
+
+// Texas has no wage income tax, so at $24,000 with two children the federal refundable credits (EITC near its
+// $7,316 maximum and up to $3,225 of ACTC at 15% of earnings over $2,500) exceed payroll, sales, property and
+// gasoline taxes. A household whose total goes negative must be one marked netRefundPossible.
+test("a negative yearly total fails unless the profile allows a net refund", () => {
+  const refund = only(["hoh-eitc-two-children"]);
+  const total = home("US-TX", "hoh-eitc-two-children", "renter").tax;
+  assert.ok(total.status === "complete" && total.netYearlyTax < 0);
+  assert.deepEqual(checkJurisdiction(data, refund, "US-TX").findings, []);
+  const strict = { ...refund, profiles: [{ ...refund.profiles[0], netRefundPossible: false }] };
+  const findings = checkJurisdiction(data, strict, "US-TX").findings;
+  assert.ok(findings.length >= 2 && findings.every(f => f.check === "negative-total" && f.path === "netYearlyTax"));
+});
+
+test("signs, non-finite amounts and unknown source IDs are reported on any line or input", () => {
+  const broken = structuredClone(data);
+  const texas = column("US-TX", broken);
+  assert.equal(texas.sales.combinedRate.status, "available");
+  if (texas.sales.combinedRate.status === "available") texas.sales.combinedRate.value = -5;
+  const signs = checkJurisdiction(broken, only(["single"]), "US-TX").findings;
+  assert.ok(
+    signs.some(f => f.check === "line-sign" && f.path === "sales"),
+    JSON.stringify(signs),
+  );
+
+  const unsourced = structuredClone(data);
+  const cited = home("US-TX", "single", "owner").tax.lines.find(l => l.id === "sales");
+  const id = cited && "evidence" in cited ? cited.evidence?.[0]?.sources[0] : undefined;
+  assert.ok(id);
+  delete unsourced.sources[id];
+  const ids = checkJurisdiction(unsourced, only(["single"]), "US-TX").findings;
+  assert.ok(ids.some(f => f.check === "source-ids" && f.path === id));
+
+  // Synthetic results: each change alone must be reported.
+  const context = { netRefundPossible: true, sources: data.sources };
+  const base = home("US-TX", "hoh-eitc-two-children", "renter");
+  assert.deepEqual(resultFindings(base, context), []);
+  const changed = (change: (r: HouseholdJurisdictionResult) => void) => {
+    const result = structuredClone(base);
+    change(result);
+    return resultFindings(result, context).map(f => [f.check, f.path]);
+  };
+  // A refundable local supplement (as in Iowa) is a negative line; here one is added with a sourced evidence.
+  const sales = base.tax.lines.find(l => l.id === "sales");
+  assert.ok(sales?.status === "calculated" || sales?.status === "estimated");
+  const creditId = "synthetic-credit";
+  const set = (r: HouseholdJurisdictionResult, amount: number) => {
+    (r.tax.lines as (typeof sales)[]).push({
+      ...structuredClone(sales),
+      category: "refundable-credit",
+      id: creditId,
+      amount,
+    });
+  };
+  assert.deepEqual(
+    changed(r => set(r, -250)),
+    [],
+  );
+  assert.deepEqual(
+    changed(r => set(r, 5)),
+    [["line-sign", creditId]],
+  );
+  assert.deepEqual(
+    changed(r => set(r, 1e-9)),
+    [],
+  );
+  // Residue within floating-point tolerance is accepted on non-negative lines and strict totals too.
+  assert.deepEqual(
+    changed(r => {
+      const line = r.tax.lines.find(l => l.id === "sales");
+      assert.ok(line?.status === "calculated" || line?.status === "estimated");
+      line.amount = -1e-9;
+    }),
+    [],
+  );
+  const strictZero = structuredClone(base);
+  (strictZero.tax as { netYearlyTax: number }).netYearlyTax = -1e-9;
+  assert.deepEqual(resultFindings(strictZero, { netRefundPossible: false, sources: data.sources }), []);
+  // NaN fails every comparison, so only the finiteness rule catches it.
+  for (const amount of [Number.NaN, Number.POSITIVE_INFINITY])
+    assert.deepEqual(
+      changed(r => set(r, amount)),
+      [["line-sign", creditId]],
+    );
+  for (const total of [Number.NaN, Number.NEGATIVE_INFINITY])
+    assert.deepEqual(
+      changed(r => {
+        (r.tax as { netYearlyTax: number }).netYearlyTax = total;
+      }),
+      [["line-sign", "netYearlyTax"]],
+    );
+  assert.deepEqual(
+    changed(r => {
+      const rate = r.inputs.combinedSalesPercent;
+      assert.ok(rate.status === "available" && rate.origin === "Default");
+      rate.evidence = { ...rate.evidence, sources: ["not-a-source"] };
+    }),
+    [["source-ids", "not-a-source"]],
+  );
+});
+
+test("an engine exception is a calculation error, not a pass", () => {
+  const broken = structuredClone(data);
+  delete (column("US-TX", broken) as Partial<UsYearData["jurisdictions"][number]>).sales;
+  const findings = checkJurisdiction(broken, only(["single"]), "US-TX").findings;
+  assert.ok(findings.length && findings.every(f => f.check === "calculation-error"));
+});
+
+test("the launch file says where each entry is offered, and an invalid fixture is reported apart", () => {
+  const county = edit("county-rate");
+  const portion = edit("city-income-portion");
+  assert.equal(offered(county, "single", "owner", "US-DC"), false);
+  assert.equal(offered(county, "single", "owner", "US-TX"), true);
+  assert.equal(offered(portion, "single", "owner", "US-TX"), false);
+  assert.equal(offered(portion, "single", "owner", "US-PA"), true);
+  assert.equal(offered(edit("premium-payer"), "single", "owner", "US-TX"), false);
+  assert.equal(offered(edit("rent"), "single", "owner", "US-TX"), false);
+  // DC's scenario schema refuses a county rate: offering it there is a fixture error, not a missing control.
+  const dc = checkJurisdiction(data, only(["single"], [{ ...county, notOfferedIn: undefined }]), "US-DC");
+  assert.deepEqual(summary(dc.findings.filter(f => f.view.startsWith("edit:"))), [
+    "editable-inputs edit:county-rate fixture:county-rate",
+  ]);
+  assert.equal(checkJurisdiction(data, only(["single"], [county]), "US-DC").skippedEdits, 2);
+});
+
+test("each entry must reach the estimate with its exact value and change only the home", () => {
+  // Pennsylvania's city portion, the second earner as premium payer, rent months and the subsidy all take effect.
+  const pa = checkJurisdiction(data, only(["mfj-two-children"], launch.editableInputs.edits), "US-PA");
+  assert.deepEqual(pa.findings, []);
+  assert.equal(pa.runs.filter(r => r.view.startsWith("edit:")).length, 2 * 19 - 6);
+
+  const miles = edit("driving-distance");
+  const wrong = (id: string, effects: PublicationEdit["effects"]) => ({ ...miles, id, effects });
+  const tx = checkJurisdiction(
+    data,
+    only(
+      ["single"],
+      [
+        wrong("other-value", [{ path: "quantities.annualMiles", value: 14999 }]),
+        wrong("other-path", [{ path: "quantities.annualTaxableSpending", value: 15000 }]),
+        // The fuel default equals 9 but is not User-entered, so the second effect fails on its origin.
+        wrong("default-origin", [
+          { path: "quantities.annualMiles", value: 15000 },
+          { path: "quantities.litresPer100Km", value: 9 },
+        ]),
+        {
+          ...edit("no-gasoline"),
+          id: "default-only",
+          household: { litresPer100Km: 9 },
+          effects: [{ path: "quantities.litresPer100Km", value: 9 }],
+        },
+        {
+          ...edit("sales-rate"),
+          id: "not-home-only",
+          household: { annualTaxableSpending: 30000 },
+          // Entered spending at an entered rate prices the sales line from the entries alone.
+          userEnteredLines: ["sales"],
+        },
+      ],
+    ),
+    "US-TX",
+  );
+  const neighbour = data.jurisdictions[data.jurisdictions.findIndex(j => j.jurisdiction === "US-TX") - 1].jurisdiction;
+  assert.deepEqual(summary(tx.findings), [
+    "editable-inputs edit:other-value quantities.annualMiles",
+    "editable-inputs edit:other-path quantities.annualTaxableSpending",
+    "editable-inputs edit:default-origin quantities.litresPer100Km",
+    "editable-inputs edit:default-only fixture:default-only",
+    `editable-inputs edit:not-home-only column:${neighbour}`,
+  ]);
+  // A wrong Pennsylvania portion is caught as well.
+  const portion = edit("city-income-portion");
+  const off = { ...portion, effects: [{ path: "inputs.paCityIncomeTaxPercentOfGross", value: 2 }] };
+  assert.deepEqual(summary(checkJurisdiction(data, only(["single"], [off]), "US-PA").findings), [
+    "editable-inputs edit:city-income-portion inputs.paCityIncomeTaxPercentOfGross",
+  ]);
+
+  // An entered county rate prices the line alone; without that declaration the line cites no source ID.
+  const undeclared = { ...edit("county-rate"), userEnteredLines: undefined };
+  assert.deepEqual(summary(checkJurisdiction(data, only(["single"], [undeclared]), "US-TX").findings), [
+    "source-ids edit:county-rate county-income",
+  ]);
+});
+
+test("home estimates are timed for diagnosis only; a slow one keeps its fastest retry", () => {
+  let now = 0;
+  const slow = checkJurisdiction(data, only(["single"]), "US-TX", { clock: () => (now += 600) });
+  assert.deepEqual(slow.barMilliseconds, [600, 600]);
+  assert.deepEqual(slow.findings, []);
+  // First timing 600 ms, retries 300 and 400 ms: 300 stands. A first timing within budget is not retried.
+  const steps = [0, 600, 1000, 1300, 2000, 2400, 3000, 3005];
+  const paused = checkJurisdiction(data, only(["single"]), "US-TX", { clock: () => steps.shift() ?? 0 });
+  assert.deepEqual(paused.barMilliseconds, [300, 5]);
+  assert.deepEqual(checkJurisdiction(data, only(["single"]), "US-TX").barMilliseconds, []);
+});
+
+test("blockers group by check, path and issue, sort canonically and map replaced issues", () => {
+  const finding = (profile: string, path: string, reason: string): Finding => ({
+    check: "complete",
+    profile,
+    view: "home",
+    path,
+    reason,
+  });
+  const grouped = blockers(
+    [
+      { ...finding("a/renter", "zeta", "No issue"), check: "source-ids" },
+      finding("b/owner", "gap", "Needs a fact (#9)"),
+      finding("a/owner", "gap", "Needs a fact (#9) again"),
+      finding("a/owner", "gap", "Needs a fact (#9)"),
+      finding("a/renter", "plain", "No issue named"),
+      finding("a/renter", "other", "No issue named"),
+      finding("a/renter", "old", "Closed work (#703)"),
+    ],
+    { issueLinks: { "US-TX:plain": 5, plain: 6, gap: 7 }, replacedIssues: { "703": 739 } },
+    "US-TX",
+  );
+  assert.deepEqual(
+    grouped.map(b => [b.check, b.path, b.issues, b.profiles]),
+    [
+      ["complete", "gap", [9], ["a/owner", "b/owner"]],
+      ["complete", "old", [739], ["a/renter"]],
+      ["complete", "other", [], ["a/renter"]],
+      ["complete", "plain", [5], ["a/renter"]],
+      ["source-ids", "zeta", [], ["a/renter"]],
+    ],
+  );
+  // The same findings in another order give the same blockers.
+  const reversed = blockers(
+    [finding("a/renter", "plain", "No issue named"), finding("b/owner", "gap", "Needs a fact (#9)")],
+    {},
+  );
+  assert.deepEqual(
+    reversed.map(b => b.path),
+    ["gap", "plain"],
+  );
+});
+
+test("the editor scan reads only the input modules, without comments, and covers every entry's fields", () => {
+  // With Social Security, pension and dependent care controls in the editor (#742), no launch blocker remains.
+  assert.deepEqual(editorBlockers(launch, editorSource()), []);
+  const one = { ...only(["hoh-child-care"]), issueLinks: { "filingUnit.dependentCare": 730 } };
+  const without =
+    "filingStatus adults dependents age eligibleSsn grossAnnualWages " +
+    "monthsInHome relationship fullTimeStudent permanentlyDisabled eitcQualifyingChild " +
+    "childTaxCreditQualifyingChild otherDependentCreditEligible personId ageAtCare netExpenses";
+  const found = editorBlockers(one, without);
+  assert.deepEqual(
+    found.map(b => [b.path, b.issues, b.profiles]),
+    [["filingUnit.dependentCare", [730], ["hoh-child-care/owner", "hoh-child-care/renter"]]],
+  );
+  assert.deepEqual(editorBlockers(one, `${without} dependentCare`), []);
+  // A field named only in a comment is not a control.
+  for (const comment of ["// dependentCare", "/* dependentCare */", "x; // dependentCare"])
+    assert.equal(editorBlockers(one, `${without}\n${withoutComments(comment)}`).length, 1, comment);
+  // An entry's field without a control is reported against that entry.
+  const rent = { ...one, editableInputs: { profiles: [], edits: [edit("rent")] } };
+  assert.deepEqual(
+    editorBlockers(rent, `${without} dependentCare monthlyQualifyingRent`).map(b => [b.path, b.profiles]),
+    [["household.qualifyingRentMonths", ["edit:rent"]]],
+  );
+});

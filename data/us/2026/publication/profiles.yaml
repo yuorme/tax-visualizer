@@ -1,0 +1,515 @@
+# Launch households for the 2026 US publication check (#434). docs/SCOPE.md "US launch scope" lists the profiles:
+# single, married filing jointly and head of household; with and without children; child and dependent care;
+# seniors with Social Security and pensions; renters and owners; low income with EITC; high income itemizing.
+# Married filing separately is excluded. Every jurisdiction is computed as home for each profile and tenure.
+#
+# These are household inputs, not tax parameters: wages, ages, care payments and benefit statements a user
+# would enter. Omitted household entries resolve to each home's defaults. The taxable Social Security amounts are
+# the Form 1040 line 6b results of the IRS Social Security Benefits Worksheet (cached 2026 IRS Pub. 505 Worksheet 2-2
+# in docs/verification/2026/sources/p717-p505-worksheet-2-2.txt; 2025 Form 1040 instructions, p. 32,
+# https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=32), whose base amounts ($25,000 and $34,000 single;
+# $32,000 and $44,000 joint) are fixed in IRC §86(c) and not indexed. The arithmetic is in
+# docs/verification/2026/us/p10.md. Benefit statements leave nontaxable as gross minus taxable (no repayments).
+#
+# netRefundPossible marks profiles whose refundable credits can legitimately exceed the household's taxes, so a
+# negative yearly total is allowed. For every other profile a negative total fails the check.
+
+year: 2026
+
+# Offline performance: the US worker computes each chart column in the browser with no server, again on every
+# edit. npm run verify:publication times each home estimate in Node against this budget and reports it; the timing
+# is a diagnostic and never a blocker, since it varies by machine. Measuring cold start and edit-to-chart in the
+# browser worker is #734.
+performance: { maxBarMilliseconds: 100 }
+
+# Every jurisdiction stays withheld until independent hand/table and pinned PolicyEngine comparisons exist for
+# each launch profile (docs/SCOPE.md). The checks here prove completeness, signs and source IDs, not the amounts.
+pendingAcceptance: { issue: 736 }
+
+# Engine messages that still cite a closed issue, and the open issue that now tracks the work.
+replacedIssues:
+  "703": 739
+
+# Open issues for blockers whose own reason names none, keyed by "<jurisdiction>:<path>" or by path alone.
+issueLinks:
+  # Engine gaps whose fact no scenario field or editor control supplies.
+  US-MS:filingUnit.mississippiMaritalStatus: 731
+  US-NH:nh-low-moderate-property-relief: 732
+  US-DC:dcChildCare: 733
+  # With Ohio's local rates missing (#420), a household without wages shows $0 county and city lines that cite
+  # no source, although Ohio school district tax on the traditional base reaches pension income.
+  US-OH:county-income: 420
+  US-OH:city-income: 420
+
+# Editable inputs: each entry the Household, Home, Driving and Retirement editors write, applied one at a time
+# to these profiles at home. The result must stay complete, and each effect must resolve to exactly the entered
+# value (a resolved input must also report User-entered). At least one effect must differ from the default.
+# Entries under homeOverrides are also computed beside the neighbouring column, which must not change.
+# notOfferedIn and onlyIn mirror where the editor offers an entry; anywhere else the scenario schema must accept it.
+editableInputs:
+  profiles: [single, mfj-two-children]
+  edits:
+    - id: taxable-spending
+      label: Annual taxable spending
+      household: { annualTaxableSpending: 30000 }
+      effects: [{ path: quantities.annualTaxableSpending, value: 30000 }]
+    - id: sales-rate
+      label: Home combined sales tax
+      homeOverrides: { combinedSalesPercent: 9 }
+      effects: [{ path: inputs.combinedSalesPercent, value: 9 }]
+    # DC has no county or city layer, so the editor offers neither rate there.
+    - id: county-rate
+      label: County effective rate
+      notOfferedIn: [US-DC]
+      homeOverrides: { countyEffectivePercentOfGross: 1 }
+      effects: [{ path: inputs.countyEffectivePercentOfGross, value: 1 }]
+      userEnteredLines: [county-income]
+    - id: city-rate
+      label: City effective rate
+      notOfferedIn: [US-DC]
+      homeOverrides: { cityEffectivePercentOfGross: 1.5 }
+      effects: [{ path: inputs.cityEffectivePercentOfGross, value: 1.5 }]
+      userEnteredLines: [city-income]
+    # Pennsylvania splits a city rate into its earned income tax portion; the scenario schema refuses it elsewhere.
+    - id: city-income-portion
+      label: City income tax portion (Pennsylvania)
+      onlyIn: [US-PA]
+      homeOverrides: { cityEffectivePercentOfGross: 1.5, paCityIncomeTaxPercentOfGross: 1 }
+      effects:
+        - { path: inputs.cityEffectivePercentOfGross, value: 1.5 }
+        - { path: inputs.paCityIncomeTaxPercentOfGross, value: 1 }
+      userEnteredLines: [city-income]
+    - id: charitable-gifts
+      label: Annual charitable gifts
+      household: { annualCharitableGifts: 8000 }
+      effects: [{ path: quantities.annualCharitableGifts, value: 8000 }]
+    - id: medical-expenses
+      label: Annual unreimbursed medical expenses
+      household: { annualUnreimbursedMedical: 15000 }
+      effects: [{ path: quantities.annualUnreimbursedMedical, value: 15000 }]
+    - id: health-premium
+      label: Health premium paid after tax
+      adults: { annualHealthPremium: 3000, healthPremiumTreatment: after-tax }
+      effects: [{ path: workers.healthPremium, value: 3000 }]
+    # The second earner pays the household's health premium.
+    - id: premium-payer
+      label: Health premium payer
+      profiles: [mfj-two-children]
+      filingUnit: { defaultPremiumPayerId: adult-2 }
+      effects: [{ path: quantities.premiumPayer.workerId, value: adult-2 }]
+    - id: home-value
+      label: Home value
+      tenure: owner
+      household: { homeValue: 500000 }
+      effects: [{ path: quantities.homeValue, value: 500000 }]
+    - id: mortgage-interest
+      label: Annual deductible mortgage interest
+      tenure: owner
+      household: { annualMortgageInterest: 15000 }
+      effects: [{ path: quantities.annualMortgageInterest, value: 15000 }]
+    - id: property-bill
+      label: Actual annual property tax bill
+      tenure: owner
+      homeOverrides: { annualPropertyBill: 6000 }
+      # An entered bill is taken as already net of relief unless the next entry says otherwise.
+      effects:
+        - { path: inputs.annualOwnerTax, value: 6000 }
+        - { path: inputs.propertyReliefAlreadyIncluded, value: true }
+      userEnteredLines: [property]
+    - id: property-bill-before-relief
+      label: Actual property tax bill before relief
+      tenure: owner
+      homeOverrides: { annualPropertyBill: 6000, propertyReliefAlreadyIncluded: false }
+      effects:
+        - { path: inputs.annualOwnerTax, value: 6000 }
+        - { path: inputs.propertyReliefAlreadyIncluded, value: false }
+      userEnteredLines: [property]
+    # Ten months, not the default twelve, so the months entry is seen to take effect.
+    - id: rent
+      label: Monthly qualifying rent and months
+      tenure: renter
+      household: { monthlyQualifyingRent: 1800, qualifyingRentMonths: 10 }
+      effects:
+        - { path: quantities.monthlyQualifyingRent, value: 1800 }
+        - { path: quantities.qualifyingRentMonths, value: 10 }
+        - { path: inputs.annualQualifyingRent, value: 18000 }
+    - id: housing-subsidy
+      label: Unsubsidized rental housing
+      tenure: renter
+      housingSubsidyStatus: unsubsidized
+      effects: [{ path: quantities.housingSubsidyStatus, value: unsubsidized }]
+    - id: driving-distance
+      label: Annual driving distance
+      household: { annualMiles: 15000 }
+      effects: [{ path: quantities.annualMiles, value: 15000 }]
+    - id: no-gasoline
+      label: Zero fuel consumption
+      household: { litresPer100Km: 0 }
+      effects: [{ path: quantities.litresPer100Km, value: 0 }]
+      # No fuel, so no gasoline tax: the zero lines follow from the entry alone.
+      userEnteredLines: [federal-gasoline, state-gasoline]
+    - id: traditional-401k
+      label: Traditional 401(k)
+      adults: { traditional401kAnnual: 10000 }
+      effects: [{ path: workers.traditional401k, value: 10000 }]
+    - id: roth-401k
+      label: Roth 401(k)
+      adults: { roth401kAnnual: 6000 }
+      effects: [{ path: workers.roth401k, value: 6000 }]
+
+profiles:
+  - id: single
+    label: Single, no children, middle income
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: single
+      eligibleForFilingStatus: true
+      adults:
+        - { id: adult-1, age: 35, eligibleSsn: true, grossAnnualWages: 60000 }
+      dependents: []
+    household: {}
+
+  - id: single-eitc
+    label: Single, no children, low income with EITC
+    tenures: [owner, renter]
+    netRefundPossible: true
+    filingUnit:
+      filingStatus: single
+      eligibleForFilingStatus: true
+      adults:
+        - { id: adult-1, age: 30, eligibleSsn: true, grossAnnualWages: 15000 }
+      dependents: []
+    household: {}
+
+  - id: single-high-itemizing
+    label: Single, no children, high income itemizing
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: single
+      eligibleForFilingStatus: true
+      adults:
+        - { id: adult-1, age: 45, eligibleSsn: true, grossAnnualWages: 300000 }
+      dependents: []
+    household: { annualCharitableGifts: 20000 }
+    ownerHousehold: { annualMortgageInterest: 25000 }
+
+  - id: hoh-one-child
+    label: Head of household, one child, middle income
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: head-of-household
+      eligibleForFilingStatus: true
+      adults:
+        - { id: adult-1, age: 38, eligibleSsn: true, grossAnnualWages: 55000 }
+      dependents:
+        - id: child-1
+          age: 8
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+    household: {}
+
+  - id: hoh-eitc-two-children
+    label: Head of household, two children, low income with EITC
+    tenures: [owner, renter]
+    netRefundPossible: true
+    filingUnit:
+      filingStatus: head-of-household
+      eligibleForFilingStatus: true
+      adults:
+        - { id: adult-1, age: 29, eligibleSsn: true, grossAnnualWages: 24000 }
+      dependents:
+        - id: child-1
+          age: 3
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+        - id: child-2
+          age: 6
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+    household: {}
+
+  - id: hoh-child-care
+    label: Head of household, one child in paid care
+    tenures: [owner, renter]
+    netRefundPossible: true
+    filingUnit:
+      filingStatus: head-of-household
+      eligibleForFilingStatus: true
+      adults:
+        - { id: adult-1, age: 33, eligibleSsn: true, grossAnnualWages: 42000 }
+      dependents:
+        - id: child-1
+          age: 4
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+      dependentCare:
+        persons:
+          - { personId: child-1, ageAtCare: 4, netExpenses: 6000 }
+    household: {}
+
+  - id: mfj-no-children
+    label: Married filing jointly, two earners, no children
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: married-filing-jointly
+      eligibleForFilingStatus: true
+      adults:
+        - { id: adult-1, age: 45, eligibleSsn: true, grossAnnualWages: 70000 }
+        - { id: adult-2, age: 43, eligibleSsn: true, grossAnnualWages: 50000 }
+      dependents: []
+    household: {}
+
+  - id: mfj-two-children
+    label: Married filing jointly, two children, middle income
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: married-filing-jointly
+      eligibleForFilingStatus: true
+      adults:
+        - { id: adult-1, age: 40, eligibleSsn: true, grossAnnualWages: 60000 }
+        - { id: adult-2, age: 38, eligibleSsn: true, grossAnnualWages: 40000 }
+      dependents:
+        - id: child-1
+          age: 7
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+        - id: child-2
+          age: 11
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+    household: {}
+
+  - id: mfj-child-care
+    label: Married filing jointly, two children in paid care
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: married-filing-jointly
+      eligibleForFilingStatus: true
+      adults:
+        - { id: adult-1, age: 36, eligibleSsn: true, grossAnnualWages: 65000 }
+        - { id: adult-2, age: 35, eligibleSsn: true, grossAnnualWages: 45000 }
+      dependents:
+        - id: child-1
+          age: 2
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+        - id: child-2
+          age: 5
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+      dependentCare:
+        persons:
+          - { personId: child-1, ageAtCare: 2, netExpenses: 7000 }
+          - { personId: child-2, ageAtCare: 5, netExpenses: 5000 }
+    household: {}
+
+  - id: mfj-eitc-two-children
+    label: Married filing jointly, two children, low income with EITC
+    tenures: [owner, renter]
+    netRefundPossible: true
+    filingUnit:
+      filingStatus: married-filing-jointly
+      eligibleForFilingStatus: true
+      adults:
+        - { id: adult-1, age: 32, eligibleSsn: true, grossAnnualWages: 28000 }
+        - { id: adult-2, age: 30, eligibleSsn: true, grossAnnualWages: 0 }
+      dependents:
+        - id: child-1
+          age: 2
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+        - id: child-2
+          age: 7
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+    household: {}
+
+  - id: mfj-high-itemizing
+    label: Married filing jointly, two children, high income itemizing
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: married-filing-jointly
+      eligibleForFilingStatus: true
+      adults:
+        - { id: adult-1, age: 50, eligibleSsn: true, grossAnnualWages: 280000 }
+        - { id: adult-2, age: 48, eligibleSsn: true, grossAnnualWages: 170000 }
+      dependents:
+        - id: child-1
+          age: 12
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+        - id: child-2
+          age: 15
+          eligibleSsn: true
+          monthsInHome: 12
+          relationship: child
+          fullTimeStudent: false
+          permanentlyDisabled: false
+          eitcQualifyingChild: true
+          childTaxCreditQualifyingChild: true
+          otherDependentCreditEligible: false
+    household: { annualCharitableGifts: 30000 }
+    ownerHousehold: { annualMortgageInterest: 36000 }
+
+  # Worksheet: line 1 benefits 24,000; line 2 half 12,000; line 3 pension 20,000; line 5 = 32,000.
+  # Line 6 base 25,000 leaves 7,000; it is below 34,000, so taxable = min(7,000 / 2, 12,000) = 3,500.
+  - id: single-senior-retired
+    label: Single senior with Social Security and a pension
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: single
+      eligibleForFilingStatus: true
+      adults:
+        - id: adult-1
+          age: 70
+          eligibleSsn: true
+          grossAnnualWages: 0
+          annualQualifyingPension: 20000
+          socialSecurityBenefits: { gross: 24000, taxable: 3500, nontaxable: 20500 }
+      dependents: []
+    household: {}
+
+  # Worksheet: benefits 40,000 (half 20,000) plus pensions 30,000 gives 50,000. Over the 44,000 adjusted base:
+  # min(0.85 × 6,000 + min(6,000, 20,000), 0.85 × 40,000) = 5,100 + 6,000 = 11,100. Each statement carries its
+  # share of the joint result in proportion to gross benefits: 24/40 → 6,660 and 16/40 → 4,440.
+  - id: mfj-senior-retired
+    label: Senior couple with Social Security and pensions
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: married-filing-jointly
+      eligibleForFilingStatus: true
+      adults:
+        - id: adult-1
+          age: 68
+          eligibleSsn: true
+          grossAnnualWages: 0
+          annualQualifyingPension: 18000
+          socialSecurityBenefits: { gross: 24000, taxable: 6660, nontaxable: 17340 }
+        - id: adult-2
+          age: 66
+          eligibleSsn: true
+          grossAnnualWages: 0
+          annualQualifyingPension: 12000
+          socialSecurityBenefits: { gross: 16000, taxable: 4440, nontaxable: 11560 }
+      dependents: []
+    household: {}
+
+  # A senior whose state return taxes the pension. Premium entered as zero so wages equal AGI for the worksheet:
+  # benefits 24,000 (half 12,000) plus wages 100,000 and pension 20,000 gives 132,000, far over 34,000:
+  # min(0.85 × 98,000 + min(4,500, 12,000), 0.85 × 24,000) = min(87,800, 20,400) = 20,400.
+  - id: single-senior-working-pension
+    label: Single senior with wages, a taxable pension and Social Security
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: single
+      eligibleForFilingStatus: true
+      adults:
+        - id: adult-1
+          age: 70
+          eligibleSsn: true
+          grossAnnualWages: 100000
+          annualHealthPremium: 0
+          annualQualifyingPension: 20000
+          socialSecurityBenefits: { gross: 24000, taxable: 20400, nontaxable: 3600 }
+      dependents: []
+    household: {}
+
+  # The working spouse's premium is entered as zero so wages equal AGI for the worksheet: benefits 30,000 (half
+  # 15,000) plus wages 55,000 gives 70,000. min(0.85 × 26,000 + min(6,000, 15,000), 0.85 × 30,000)
+  # = min(28,100, 25,500) = 25,500.
+  - id: mfj-senior-working
+    label: Senior couple, one on Social Security and one working
+    tenures: [owner, renter]
+    netRefundPossible: false
+    filingUnit:
+      filingStatus: married-filing-jointly
+      eligibleForFilingStatus: true
+      adults:
+        - id: adult-1
+          age: 67
+          eligibleSsn: true
+          grossAnnualWages: 0
+          socialSecurityBenefits: { gross: 30000, taxable: 25500, nontaxable: 4500 }
+        - id: adult-2
+          age: 62
+          eligibleSsn: true
+          grossAnnualWages: 55000
+          annualHealthPremium: 0
+      dependents: []
+    household: {}
