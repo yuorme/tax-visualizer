@@ -33,14 +33,14 @@ test("the #734 launch households keep their exact home estimates", () => {
 });
 
 type SplitCase = Omit<GoldenCase, "expected" | "id">;
-const high = {
+const high: Omit<SplitCase, "jurisdiction"> = {
   wages: [280000, 170000],
   federalElection: "itemized-income-tax",
   stateElection: "itemized",
   mortgage: 36000,
   gifts: 30000,
   preliminary: true,
-} as const;
+};
 const splitCases: SplitCase[] = [
   { jurisdiction: "US-MS", wages: [70000, 50000], preliminary: true },
   // Small columns cross Mississippi's zero band and the line 17 negative-column reconciliation.
@@ -111,10 +111,7 @@ test("DC columns price every table row and bracket income as P6b does", () => {
   // Every dollar across the bracket schedule, through DC's top bracket.
   assertColumnsMatch(input, [...rows, ...range(ceiling + 1, 1200000)], "US-DC");
   // A fractional income inside the table falls back to P6b.
-  const column = columnScheduleTax(
-    input,
-    complete(stateBaseCandidates(input, { federalData: data.federal })).candidate(0).bases[0],
-  );
+  const column = columnScheduleTax(input, splitsFor(splitCases[3]).candidates.candidate(0).bases[0]);
   assert.equal(column?.(100.5), undefined);
 });
 
