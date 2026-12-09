@@ -59,102 +59,21 @@ function shellCommands(input) {
   return redirect || needsCommand ? [] : [...commands, args];
 }
 
-function unquoteDelimiter(raw) {
-  let quoted = false;
-  const delimiter = raw.replace(/'([^']*)'|"([^"]*)"|\\([\s\S])/g, (_, single, double, escaped) => {
-    quoted = true;
-    return single ?? double ?? (escaped === "\n" ? "" : escaped);
-  });
-  return { delimiter, quoted };
-}
-
-// Strip heredoc bodies whose text is inert stdin so body mentions like `codex exec` are allowed,
-// while preserving unquoted bodies that contain command substitutions and any lines after the delimiter.
-function stripHeredocs(input) {
-  if (!input.includes("<<")) return input;
-  const delimWord = /(?:'[^']*'|"[^"]*"|\\[\s\S]|[^ \t\n'"\\;&|<>()])+/y;
-  let out = "";
-  const pending = [];
-  for (let i = 0; i < input.length; ) {
-    const ch = input[i];
-    if (ch === "\\") {
-      const len = i + 1 < input.length ? 2 : 1;
-      out += input.slice(i, i + len);
-      i += len;
-      continue;
-    }
-    if (ch === "'" || ch === '"') {
-      let j = i + 1;
-      while (j < input.length && input[j] !== ch) {
-        if (ch === '"' && input[j] === "\\") j += 2;
-        else j++;
-      }
-      if (j < input.length) j++;
-      out += input.slice(i, j);
-      i = j;
-      continue;
-    }
-    if (ch === "#" && (i === 0 || /[\s;&|()<>]/.test(input[i - 1]))) {
-      const end = input.indexOf("\n", i);
-      const stop = end === -1 ? input.length : end;
-      out += input.slice(i, stop);
-      i = stop;
-      continue;
-    }
-    if (ch === "<" && input[i + 1] === "<") {
-      if (input[i + 2] === "<") {
-        out += "<<<";
-        i += 3;
-        continue;
-      }
-      let j = i + 2;
-      const stripTabs = input[j] === "-";
-      if (stripTabs) j++;
-      while (j < input.length && (input[j] === " " || input[j] === "\t")) j++;
-      delimWord.lastIndex = j;
-      const rawDelim = delimWord.exec(input)?.[0];
-      if (!rawDelim) return input;
-      pending.push({ ...unquoteDelimiter(rawDelim), stripTabs });
-      out += input.slice(i, j + rawDelim.length);
-      i = j + rawDelim.length;
-      continue;
-    }
-    out += ch;
-    i++;
-    if (ch === "\n" && pending.length) {
-      for (const { delimiter, stripTabs, quoted } of pending) {
-        const bodyStart = i;
-        let bodyEnd = input.length;
-        while (i < input.length) {
-          const lineEnd = input.indexOf("\n", i);
-          const end = lineEnd === -1 ? input.length : lineEnd;
-          const line = input.slice(i, end);
-          const candidate = stripTabs ? line.replace(/^\t+/, "") : line;
-          if (candidate === delimiter) {
-            bodyEnd = i;
-            i = lineEnd === -1 ? input.length : lineEnd + 1;
-            break;
-          }
-          i = lineEnd === -1 ? input.length : lineEnd + 1;
-        }
-        const body = input.slice(bodyStart, bodyEnd);
-        if (!quoted && /\$\(|`/.test(body)) out += input.slice(bodyStart, i);
-      }
-      pending.length = 0;
-    }
-  }
-  return out;
-}
+const launchPattern = /\bcodex\s+(?:exec|e)(?=$|[\s;&|()<>`])/;
 
 function matchesCodexExec(input) {
   if (typeof input !== "string" || !input.trim()) return false;
-  const text = stripHeredocs(input);
-  const commands = shellCommands(text);
-  if (commands.length) return commands.some(isCodexExec);
+  const commands = shellCommands(input);
+  if (commands.some(isCodexExec)) return true;
+
+  // Never strip or mask heredoc text: when a heredoc operator (`<<`, not `<<<`) is present,
+  // check the raw command text so delimiter edge cases or `bash -s <<'EOF'` cannot hide a launch.
+  if (/(?<!<)<<(?!<)/.test(input)) return launchPattern.test(input);
+  if (commands.length) return false;
 
   // Outside the simple-command grammar, look for a literal launch in unquoted, uncommented text.
-  const masked = text.replace(/\\[\s\S]|'[^']*(?:'|$)|"(?:\\[\s\S]|[^"\\])*(?:"|$)|(?<![^\s;&|()<>])#[^\n]*/g, "\0");
-  return /\bcodex\s+(?:exec|e)(?=$|[\s;&|()<>])/.test(masked);
+  const masked = input.replace(/\\[\s\S]|'[^']*(?:'|$)|"(?:\\[\s\S]|[^"\\])*(?:"|$)|(?<![^\s;&|()<>])#[^\n]*/g, "\0");
+  return launchPattern.test(masked);
 }
 
 // Options with a separate operand. Attached values and flags occupy a single word.

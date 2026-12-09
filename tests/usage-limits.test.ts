@@ -1355,6 +1355,22 @@ test("Bash guard identifies Codex exec by command and subcommand", t => {
     "cat <<EOF\n$(codex exec)\nEOF",
     'echo "<<"\ncodex exec',
     "(fnm exec --using=26 codex exec - <<'EOF' > log 2>&1\nbody\nEOF\n)",
+    "bash -s <<'EOF'\ncodex exec\nEOF",
+    "cat <<- \"E\\$OF\" <<'NEXT'\n\tfirst\n\tE$OF\nsecond\nNEXT\ncodex exec",
+    "cat <<EO\\\nF\n$(printf '%s' $(codex exec))\nEOF",
+    "bash -c 'echo $((1 << 2))\ncodex exec'",
+    "cat <<EOF\n`codex exec`\nEOF",
+    "echo `codex exec`",
+    // Conservative trade-off: when `<<` is present, any `codex exec`/`e` pattern in the command
+    // text (including heredoc bodies) is denied; over-denial at the usage limit is cheap, bypasses are not.
+    "cat <<EOF\ncodex exec is mentioned in text\nEOF",
+    "cat <<'EOF'\ncodex exec is mentioned in text\nEOF",
+    "cat <<'EOF'\n$(codex exec)\nEOF",
+    "(cat <<EOF)\ncodex exec is mentioned in text\nEOF",
+    "git commit -m \"$(cat <<'EOF'\ncodex exec is mentioned\nEOF\n)\"",
+    "cat <<EOF\nIt's only text\nEOF\n(echo codex exec)",
+    // Keeps main's conservative group fallback behavior when no heredoc is present.
+    "(echo codex exec)",
     'codex exec "$(cat brief.md)"',
     "codex exec x &",
     "(cd wt && codex exec x)",
@@ -1402,12 +1418,9 @@ test("Bash guard identifies Codex exec by command and subcommand", t => {
     "sudo sh -c 'echo \"codex exec\"'",
     "bash -c 'npm run wait:limits # codex exec later'",
     "bash script.sh -c 'codex exec'",
-    // Heredoc body text is stdin rather than executed commands, so body mentions of `codex exec` are allowed.
-    "cat <<EOF\ncodex exec is mentioned in text\nEOF",
-    "cat <<'EOF'\ncodex exec is mentioned in text\nEOF",
-    "cat <<'EOF'\n$(codex exec)\nEOF",
-    "(cat <<EOF)\ncodex exec is mentioned in text\nEOF",
-    "git commit -m \"$(cat <<'EOF'\ncodex exec is mentioned\nEOF\n)\"",
+    "cat <<EOF\nIt's only text\nEOF",
+    "cat <<< 'codex exec'",
+    "git commit -m \"$(cat <<'EOF'\nFix parser bug\nEOF\n)\"",
   ];
   for (const command of [...denied, ...allowed]) {
     const output = f.run("usage-guard", [], JSON.stringify({ tool_name: "Bash", tool_input: { command } }));
