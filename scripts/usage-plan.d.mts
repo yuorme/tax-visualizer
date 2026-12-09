@@ -28,6 +28,8 @@ export interface PoolDefaults {
   reviews_per_day: number;
   review_cost: number;
   job_cost: number;
+  review_cost_5h: number;
+  job_cost_5h: number;
 }
 export interface FreeReset {
   provider: string;
@@ -37,27 +39,48 @@ export interface FreeReset {
 }
 // Field meanings are documented in docs/agents/planner.md.
 export interface Plan {
-  [field: string]: number | boolean | string | null | undefined;
-  remaining: number;
-  headroom: number;
-  review_cost: number;
-  review_reserve: number;
-  spend_down: number;
-  free_reset_capacity: number;
+  // biome-ignore lint/suspicious/noExplicitAny: plan rows are loose records shared with the JSON output
+  [field: string]: any;
+}
+export interface Window {
+  used_percentage: number;
+  resets_at: number | null;
+}
+export interface PendingJob {
+  id?: string;
+  kind: string;
+  eligible?: string[];
+}
+export interface Assignment {
+  id: string | null;
+  kind: string;
+  pool: string | null;
+  cost_week?: number;
+  cost_5h?: number;
+  wait_until?: string | null;
+  action: string;
 }
 
 export const windowSec: number;
+export const workerPools: string[];
 export const planDefaults: {
   pools: Record<"codex" | "claude" | "gemini", PoolDefaults>;
-  claude: { orchestrator_5h: number; orchestrator_margin_5h: number; safety_5h: number; job_cost_5h: number };
+  claude: { orchestrator_5h: number; orchestrator_margin_5h: number; safety_5h: number };
 };
 export const freeResetRules: Record<string, string>;
 export const jobKinds: string[];
 export const jobPools: string[];
+export function usdPerPct(planUsd: number): number;
 export function median(values: number[]): number | null;
 export function usageAt(samples: Sample[], t: number): number | null;
 export function slotBurns(samples: Sample[], resetsAt: number, options?: { maxGapSec?: number }): Slot[];
-export function mergeArchive<T extends object>(archive: unknown, fresh: T[], nowSec: number, keyField?: string): T[];
+export function mergeArchive<T extends object>(
+  archive: unknown,
+  fresh: T[],
+  nowSec: number,
+  keyField?: string,
+  options?: { tolerance?: number; combine?: (old: T, fresh: T) => T },
+): T[];
 export function windowBurnStats(
   slots: Slot[],
   defaults: PoolDefaults,
@@ -71,13 +94,20 @@ export function reviewStats(
   nowSec: number,
   defaults: PoolDefaults,
 ): { reviews_per_day: number; review_cost: number; rate_source: string; cost_source: string };
-export function jobCost(jobs: Job[], pool: string, nowSec: number, fallback: number): number;
+export function jobCost(
+  jobs: Job[],
+  pool: string,
+  nowSec: number,
+  fallback: number,
+  options?: { field?: "pct_week" | "pct_5h"; review?: boolean },
+): number;
 export function reviewReserve(input: {
   remaining: number | null;
   hoursToReset: number | null;
   reviewsPerDay: number;
   reviewCost: number;
 }): number | null;
+export function pacingRate(input: { remaining: number; hoursToReset: number; expiryHours?: number[] }): number;
 export function freeResetPlan(input: {
   entries?: FreeReset[];
   pool: string;
@@ -85,34 +115,42 @@ export function freeResetPlan(input: {
   nowSec: number;
   remaining: number;
   reviewCost: number;
-  fiveHourUsed?: number;
+  fiveHourUsed?: number | null;
   safety5h: number;
 }): Plan;
+export function creditVeto(input: {
+  credits?: Record<string, unknown> | null;
+  weeklyUsed?: number;
+  fiveHourUsed?: number | null;
+}): string | null;
 export function poolPlan(input: {
   pool: string;
-  weekly: { used_percentage: number; resets_at: number | null } | null;
+  weekly: Window | null;
   samples?: Sample[];
   archive?: Slot[];
   jobs?: Job[];
   nowSec: number;
   defaults: PoolDefaults;
   freeResets?: FreeReset[];
-  fiveHour?: { used_percentage: number; resets_at: number | null } | null;
+  fiveHour?: Window | null;
+  credits?: Record<string, unknown> | null;
   safety5h?: number;
 }): Plan;
+export function workerPool(pools: Record<string, Plan>, names?: string[]): Plan;
 export function claudeFloor(input: {
-  fiveHour?: { used_percentage: number; resets_at: number | null } | null;
+  fiveHour?: Window | null;
   peaks?: { resets_at: number; peak: number }[];
   jobs?: Job[];
   nowSec: number;
-  defaults?: { orchestrator_5h: number; orchestrator_margin_5h: number; safety_5h: number; job_cost_5h: number };
+  defaults?: { orchestrator_5h: number; orchestrator_margin_5h: number; safety_5h: number };
 }): Plan;
-export function allocationOrder(
-  plan: Record<string, Record<string, unknown>>,
-  options?: {
-    kind?: string;
-    eligible?: string[];
-    claude?: { room_5h: number | null; job_cost_5h: number };
-    fiveHour?: Record<string, number | undefined>;
-  },
-): string[];
+export function blockReason(plan: Plan, pool: string, kind?: string): string | null;
+export function allocationOrder(plan: Plan, options?: { kind?: string; eligible?: string[] }): string[];
+export function assignJobs(plan: Plan, jobs?: PendingJob[]): Assignment[];
+export function plannerChoice(plan: Plan): "gemini" | "claude" | "direct";
+export function buildPoolsPlan(input: {
+  pools: Record<string, Plan>;
+  claude_orchestrator: Plan;
+  claude_five_hour_resets_at?: number | null;
+  jobs?: PendingJob[];
+}): Plan;

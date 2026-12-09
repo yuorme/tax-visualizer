@@ -264,7 +264,10 @@ export function freeResetPlan({ entries = [], pool, resetsAt, nowSec, remaining,
   const count = own.reduce((sum, entry) => sum + entry.remaining, 0);
   if (!count) return { free_resets: 0, free_reset_capacity: 0, free_reset_expiries: [], use_free_reset_now: false };
   const counted = own.filter(
-    entry => entry.anchor_effect === "keeps" && entry.expires_at !== null && (resetsAt === null || entry.expires_at <= resetsAt),
+    entry =>
+      entry.anchor_effect === "keeps" &&
+      entry.expires_at !== null &&
+      (resetsAt === null || entry.expires_at <= resetsAt),
   );
   const expiries = counted.flatMap(entry => Array(entry.remaining).fill(entry.expires_at));
   const used = 100 - remaining;
@@ -415,9 +418,10 @@ export function poolPlan({
 }
 
 // The worker pool (Codex + Gemini) planned as one budget in plan dollars: weekly % × monthly plan USD × 12/52.
-// Each provider's own windows and credit veto still gate admission; this sums what the pool can spend.
+// Members are the known worker pools without a credit veto. Each provider's own windows still gate admission;
+// this sums what the pool can spend.
 export function workerPool(pools, names = workerPools) {
-  const members = names.filter(name => pools[name]?.known);
+  const members = names.filter(name => pools[name]?.known && !pools[name].credit_veto);
   const sum = field =>
     round(
       members.reduce((total, name) => total + (pools[name][field] ?? 0) * pools[name].usd_per_pct, 0),
@@ -452,7 +456,10 @@ export function claudeFloor({ fiveHour, peaks = [], jobs = [], nowSec, defaults 
   const usage = peaks
     .filter(
       peak =>
-        Number.isFinite(peak.resets_at) && peak.resets_at <= nowSec && peak.resets_at >= nowSec - lookbackSec && peak.peak > 0,
+        Number.isFinite(peak.resets_at) &&
+        peak.resets_at <= nowSec &&
+        peak.resets_at >= nowSec - lookbackSec &&
+        peak.peak > 0,
     )
     .map(peak => {
       const start = peak.resets_at - windowSec;
@@ -503,7 +510,8 @@ export function blockReason(plan, pool, kind = "code") {
     return null;
   }
   if (pool === "gemini" && entry.five_hour_used === null) return "five-hour window unknown";
-  if (entry.five_hour_used !== null && entry.five_hour_used + cost.five > 100) return "five-hour window cannot fit the job";
+  if (entry.five_hour_used !== null && entry.five_hour_used + cost.five > 100)
+    return "five-hour window cannot fit the job";
   // Reviews may spend the pooled review reserve; other work keeps it.
   if (kind !== "review" && (plan.workers?.headroom_usd ?? 0) < cost.week * entry.usd_per_pct) {
     return "worker pool review reserve";

@@ -877,7 +877,9 @@ export function displayWindow(w, reason, burn) {
     }
   } else if (burn.projected_at_reset !== null && burn.projection_basis === "history") {
     // First sample after a reset: no slope yet, but the window median still projects the week.
-    const projPct = burn.runs_dry ? burn.projected_at_reset.toFixed(0) : Math.min(99, Math.round(burn.projected_at_reset));
+    const projPct = burn.runs_dry
+      ? burn.projected_at_reset.toFixed(0)
+      : Math.min(99, Math.round(burn.projected_at_reset));
     parts.push(`proj ${projPct}% (${burn.runs_dry ? "DRY" : "ok"}; window median)`);
   } else if (burn.runs_dry === true) {
     parts.push("DRY");
@@ -1040,7 +1042,9 @@ export function planLines(plan) {
       `review ${plan.order.review.join(" > ") || "none"} | planner ${plan.planner}`,
   );
   for (const a of plan.assignments ?? []) {
-    lines.push(`Plan job ${a.id ?? "?"} (${a.kind}): ${a.pool ? `${a.pool}, start now` : `wait until ${a.wait_until ?? "?"}`}`);
+    lines.push(
+      `Plan job ${a.id ?? "?"} (${a.kind}): ${a.pool ? `${a.pool}, start now` : `wait until ${a.wait_until ?? "?"}`}`,
+    );
   }
   return lines;
 }
@@ -1052,7 +1056,8 @@ export function creditsLine(credits) {
   const codex = credits.codex.known
     ? `Codex balance ${credits.codex.balance?.toFixed(2) ?? "?"}${credits.codex.drawing ? " DRAWING" : ""}`
     : "Codex unknown";
-  const g1 = credits.gemini.use_g1_credits === null ? "" : `, G1 credits ${credits.gemini.use_g1_credits ? "on" : "off"}`;
+  const g1 =
+    credits.gemini.use_g1_credits === null ? "" : `, G1 credits ${credits.gemini.use_g1_credits ? "on" : "off"}`;
   return `${claude} | ${codex} | Gemini not exposed${g1}${credits.gemini.drawing ? " DRAWING" : ""}`;
 }
 

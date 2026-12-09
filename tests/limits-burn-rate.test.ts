@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { type TestContext, test } from "node:test";
@@ -891,7 +891,10 @@ test("limits reports credits, the free-reset inventory, the plan and weekly arch
   assert.match(text, /Plan claude: 90\.0% left, 28\.8 windows .* free resets 1/);
   assert.match(text, /Plan VETO codex: drawing credits; start nothing new there/);
   const assigned = JSON.parse(
-    f.runLimits(["--json", "--jobs", '[{"id":"#1","kind":"code","eligible":["codex"]},{"id":"#2","kind":"review"}]'], f.now),
+    f.runLimits(
+      ["--json", "--jobs", '[{"id":"#1","kind":"code","eligible":["codex"]},{"id":"#2","kind":"review"}]'],
+      f.now,
+    ),
   );
   assert.deepEqual(
     assigned.plan.assignments.map((a: { id: string; pool: string | null; wait_until?: string }) => [
@@ -952,6 +955,97 @@ test("weekly projection uses the median of measured 5h windows once three are ac
   assert.equal(out.plan.pools.codex.burn_per_active_window, 4.8);
   const windowsLeft = (weeklyReset - at) / (5 * 3600);
   assert.ok(Math.abs(out.burn.codex.weekly.projected_at_reset - (20 + 4.8 * windowsLeft)) < 1e-6);
+});
+
+test("blocker 1: Codex draws credits on five-hour exhaustion or a falling balance, not on pre-reset drops", t => {
+  const f = fixture(t);
+  const weeklyReset = f.now + 3 * 86400;
+  const line = (five: number, weekly: number, balance: string) =>
+    JSON.stringify({
+      timestamp: new Date(f.now * 1000).toISOString(),
+      payload: {
+        rate_limits: {
+          primary: { used_percent: five, window_minutes: 300, resets_at: f.now + 3600 },
+          secondary: { used_percent: weekly, window_minutes: 10080, resets_at: weeklyReset },
+          credits: { has_credits: true, unlimited: false, balance },
+        },
+      },
+    });
+  // Five-hour at 100%, weekly at 50%, balance 10 -> 9.
+  f.write(".codex/sessions/rollout-1.jsonl", `${line(90, 50, "10")}\n${line(100, 50, "9")}\n`);
+  const out = JSON.parse(f.runLimits(["--json"], f.now));
+  assert.equal(out.codex.five_hour.used_percentage, 100);
+  assert.equal(out.credits.codex.drawing, true);
+  assert.equal(out.plan.vetoes.codex, "drawing credits");
+  assert.ok(!out.plan.order.code.includes("codex"));
+  assert.ok(!out.plan.order.review.includes("codex"));
+  // The balance fell before the five-hour window reset and has been flat since: not drawing now.
+  f.write(
+    ".codex/sessions/rollout-1.jsonl",
+    `${line(99, 50, "10")}\n${line(99, 50, "9")}\n${line(5, 51, "9")}\n${line(8, 52, "9")}\n`,
+  );
+  const after = JSON.parse(f.runLimits(["--json"], f.now));
+  assert.equal(after.credits.codex.spent_in_session, 0);
+  assert.equal(after.credits.codex.drawing, false);
+  assert.equal(after.plan.vetoes.codex, undefined);
+  assert.deepEqual(after.plan.order.code, ["codex"]);
+});
+
+test("blocker 6: reset-time jitter keeps one archive slot per window and one Claude peak per 5h window", t => {
+  const f = fixture(t);
+  const weeklyReset = f.now + 6 * 86400; // slot ends fall at now + 4h + k * 5h
+  const fiveReset = f.now + 4 * 3600;
+  const limitsUrl = new URL("../scripts/limits.mjs", import.meta.url).href;
+  const out = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { updateBurnHistory } from ${JSON.stringify(limitsUrl)};
+         const none = { five_hour: null, seven_day: null };
+         const snap = (used, reset, five, fiveReset) => ({
+           claude: { five_hour: five === null ? null : { used_percentage: five, resets_at: fiveReset }, seven_day: null },
+           codex: { weekly: { used_percentage: used, resets_at: reset } },
+           gemini: none,
+           agy_claude: none,
+         });
+         const h = 3600;
+         // Two real slots (burns 6 and 9), then flat usage read with a reset one second later each poll.
+         for (const [step, used] of [0, 6, 15, 15].entries()) {
+           updateBurnHistory(snap(used, ${weeklyReset}, null), (${f.now} + 4 * h + step * 5 * h) * 1000);
+         }
+         let last;
+         for (let i = 1; i <= 4; i++) {
+           last = updateBurnHistory(snap(15, ${weeklyReset} + i, null), (${f.now} + 19 * h + i * 60) * 1000);
+         }
+         // Four jittered readings of one Claude 5h window.
+         for (const [i, five] of [30, 40, 40, 40].entries()) {
+           updateBurnHistory(snap(15, ${weeklyReset}, five, ${fiveReset} + i), (${f.now} + i * 60) * 1000);
+         }
+         console.log(JSON.stringify(last.codex.weekly));`,
+      ],
+      { env: f.env, encoding: "utf8", timeout: 5000 },
+    ),
+  );
+  const archive = f.readHistory().archive;
+  assert.deepEqual(
+    archive.codex_weekly.map((s: { burn: number }) => s.burn),
+    [6, 9, 0],
+  );
+  // Two active windows plus an idle one: still not enough history for a projection.
+  assert.equal(out.projection_basis, "default");
+  assert.equal(out.projected_at_reset, null);
+  assert.deepEqual(archive.claude_five_hour_peaks, [{ resets_at: fiveReset, peak: 40 }]);
+});
+
+test("a stale empty history lock is recovered instead of blocking history writes", t => {
+  const f = fixture(t);
+  const lock = f.write(".claude/rate-limits-history.json.lock", "");
+  utimesSync(lock, f.now - 60, f.now - 60);
+  f.setCodex(10, f.now + 86400);
+  f.runLimits(["--json"]);
+  assert.equal(f.readHistory().codex_weekly.length, 1);
 });
 
 test("--log-job appends a validated job to the measured cost log", t => {
