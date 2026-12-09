@@ -5,6 +5,14 @@ import type { TopicEstimate } from "./estimate.ts";
 import { evidenceText } from "./evidence.ts";
 import type { Topic, TopicView } from "./view.ts";
 
+export class FieldError extends Error {
+  readonly fieldId: string;
+  constructor(fieldId: string, message: string) {
+    super(message);
+    this.fieldId = fieldId;
+  }
+}
+
 export interface TopicField {
   id: string;
   label: string;
@@ -15,12 +23,80 @@ export interface TopicField {
   hint?: string;
   choices?: [string, string][];
   alwaysEditable?: boolean;
+  clearGroup?: readonly string[];
   set?: (text: string) => void;
 }
 
 const round = (n: number, digits: number) => Number(n.toFixed(digits)).toString();
+const formatCents = (n: number) => round(n, 2);
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+const validNumber = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 type NumericKind = "money" | "percent" | "months" | "distance" | "efficiency";
+
+function parseCents(raw: string, label: string, fieldId: string): number {
+  const n = Number(raw);
+  if (!validNumber.test(raw) || !Number.isFinite(n) || !Number.isSafeInteger(Math.round(n * 100))) {
+    throw new FieldError(fieldId, `Enter ${label.toLowerCase()} as a nonnegative dollar amount, or clear the field.`);
+  }
+  return Math.round(n * 100) / 100;
+}
+
+const socialSecurityIds = (n: number) =>
+  [`socialSecurityGross-${n}`, `socialSecurityTaxable-${n}`, `socialSecurityNontaxable-${n}`] as const;
+
+export function applySocialSecurity(
+  adult: UsScenario["filingUnit"]["adults"][number],
+  n: number,
+  pending: ReadonlyMap<string, string>,
+) {
+  const [grossId, taxableId, nontaxableId] = socialSecurityIds(n);
+  if (!pending.has(grossId) && !pending.has(taxableId) && !pending.has(nontaxableId)) return;
+  const existing = adult.socialSecurityBenefits;
+  const rawGross = pending.get(grossId) ?? (existing === undefined ? "" : formatCents(existing.gross));
+  const rawTaxable = pending.get(taxableId) ?? (existing === undefined ? "" : formatCents(existing.taxable));
+  const rawNontaxable =
+    pending.get(nontaxableId) ?? (existing?.nontaxable === undefined ? "" : formatCents(existing.nontaxable));
+
+  if (rawGross === "" && rawTaxable === "" && rawNontaxable === "") {
+    delete adult.socialSecurityBenefits;
+    return;
+  }
+  if (rawGross === "") {
+    throw new FieldError(
+      grossId,
+      `Enter earner ${n} gross Social Security benefits (SSA-1099), or clear taxable and nontaxable benefits.`,
+    );
+  }
+  const gross = parseCents(rawGross, `earner ${n} gross Social Security benefits`, grossId);
+  if (rawTaxable === "") {
+    throw new FieldError(
+      taxableId,
+      `Enter earner ${n} taxable Social Security benefits (Form 1040 line 6b), or clear gross benefits.`,
+    );
+  }
+  const taxable = parseCents(rawTaxable, `earner ${n} taxable Social Security benefits`, taxableId);
+  const nontaxable =
+    rawNontaxable === ""
+      ? undefined
+      : parseCents(rawNontaxable, `earner ${n} nontaxable Social Security benefits`, nontaxableId);
+  if (Math.round(taxable * 100) + Math.round((nontaxable ?? 0) * 100) > Math.round(gross * 100)) {
+    const targetId =
+      pending.has(nontaxableId) && nontaxable !== undefined
+        ? nontaxableId
+        : pending.has(taxableId)
+          ? taxableId
+          : pending.has(grossId)
+            ? grossId
+            : nontaxable !== undefined
+              ? nontaxableId
+              : taxableId;
+    throw new FieldError(
+      targetId,
+      `Earner ${n} taxable and nontaxable Social Security benefits cannot exceed gross benefits.`,
+    );
+  }
+  adult.socialSecurityBenefits = nontaxable === undefined ? { gross, taxable } : { gross, taxable, nontaxable };
+}
 
 function setOptional<T, K extends keyof T>(object: T, key: K, value: T[K] | undefined) {
   if (value === undefined) delete object[key];
@@ -319,19 +395,129 @@ export function fieldsFor(
       effective:
         gallons?.status === "complete" ? round(gallons.value, 2) : (gallons?.gaps.map(g => g.reason).join(" ") ?? ""),
     });
-  } else {
-    for (const [i, adult] of adults.entries())
+  } else if (topic === "Retirement") {
+    for (const [i, adult] of adults.entries()) {
+      const n = i + 1;
       for (const key of ["traditional401kAnnual", "roth401kAnnual"] as const) {
         const traditional = key === "traditional401kAnnual";
         numeric(
-          `${key}-${i + 1}`,
-          `Earner ${i + 1} annual ${traditional ? "traditional" : "Roth"} 401(k) (USD)`,
+          `${key}-${n}`,
+          `Earner ${n} annual ${traditional ? "traditional" : "Roth"} 401(k) (USD)`,
           "money",
           adult[key],
           traditional ? workers[i]?.traditional401k : workers[i]?.roth401k,
-          n => setOptional(adult, key, n),
+          value => setOptional(adult, key, value),
         );
       }
+      const pension = adult.annualQualifyingPension;
+      const pensionId = `annualQualifyingPension-${n}`;
+      fields.push({
+        id: pensionId,
+        label: `Earner ${n} annual qualifying pension (USD)`,
+        entered: pension !== undefined,
+        entry: pension === undefined ? "" : String(Math.round(pension)),
+        effective: pension === undefined ? "0" : String(Math.round(pension)),
+        hint: "Federally taxable periodic qualified retirement payments, including individual retirement annuities, with no early-distribution penalty. Leave blank for the default of $0.",
+        set(raw) {
+          if (raw === "") {
+            if (adult.ohRetirementIncome !== undefined && adult.ohRetirementIncome > 0) {
+              throw new FieldError(
+                pensionId,
+                `Earner ${n} annual qualifying pension must be at least Ohio retirement credit income (${adult.ohRetirementIncome}).`,
+              );
+            }
+            delete adult.annualQualifyingPension;
+            return;
+          }
+          const parsed = Number(raw);
+          if (!validNumber.test(raw) || !Number.isFinite(parsed) || !Number.isSafeInteger(Math.round(parsed))) {
+            throw new FieldError(
+              pensionId,
+              `Enter earner ${n} annual qualifying pension (usd) as a nonnegative number, or clear the field for its default.`,
+            );
+          }
+          const rounded = Math.round(parsed);
+          if (adult.ohRetirementIncome !== undefined && rounded < adult.ohRetirementIncome) {
+            throw new FieldError(
+              pensionId,
+              `Earner ${n} annual qualifying pension must be at least Ohio retirement credit income (${adult.ohRetirementIncome}).`,
+            );
+          }
+          adult.annualQualifyingPension = rounded;
+        },
+      });
+      const ss = adult.socialSecurityBenefits;
+      const [grossId, taxableId, nontaxableId] = socialSecurityIds(n);
+      fields.push(
+        {
+          id: grossId,
+          label: `Earner ${n} gross Social Security benefits (USD)`,
+          entered: ss !== undefined,
+          entry: ss === undefined ? "" : formatCents(ss.gross),
+          effective: ss === undefined ? "0" : formatCents(ss.gross),
+          hint: "Annual gross Social Security benefits from SSA-1099 before Medicare premiums and repayments, including workers' compensation offsets. Enter the taxable portion from Form 1040 line 6b below; the engine uses the entered statement rather than computing taxability from gross benefits alone. Leave blank for no Social Security benefits.",
+          clearGroup: socialSecurityIds(n),
+          set(raw) {
+            applySocialSecurity(adult, n, new Map([[grossId, raw]]));
+          },
+        },
+        {
+          id: taxableId,
+          label: `Earner ${n} taxable Social Security benefits (USD)`,
+          entered: ss !== undefined,
+          entry: ss === undefined ? "" : formatCents(ss.taxable),
+          effective: ss === undefined ? "0" : formatCents(ss.taxable),
+          hint: "Federally taxable Social Security benefits from Form 1040 line 6b (IRS Social Security Benefits Worksheet). Required whenever gross benefits are entered; cannot exceed gross benefits.",
+          set(raw) {
+            applySocialSecurity(adult, n, new Map([[taxableId, raw]]));
+          },
+        },
+        {
+          id: nontaxableId,
+          label: `Earner ${n} nontaxable Social Security benefits (USD)`,
+          entered: ss?.nontaxable !== undefined,
+          entry: ss?.nontaxable === undefined ? "" : formatCents(ss.nontaxable),
+          effective: ss?.nontaxable !== undefined ? formatCents(ss.nontaxable) : ss ? "Not entered" : "0",
+          hint: "Optional nontaxable Social Security benefits for Schedule R line 13a (generally SSA-1099 Box 5 net benefits minus the taxable portion; repayments can reduce it below gross minus taxable). Taxable plus nontaxable benefits cannot exceed gross benefits. Leave blank if Schedule R does not apply.",
+          set(raw) {
+            applySocialSecurity(adult, n, new Map([[nontaxableId, raw]]));
+          },
+        },
+      );
+    }
   }
   return fields;
+}
+
+export function applyTopicPending(
+  topic: Topic,
+  s: UsScenario,
+  view: TopicView,
+  pending: ReadonlyMap<string, string>,
+  defaultTenure = false,
+) {
+  const fields = fieldsFor(topic, s, view, undefined, defaultTenure);
+  const ssFieldIds = new Set<string>();
+  if (topic === "Retirement") {
+    for (const [i, adult] of s.filingUnit.adults.entries()) {
+      const n = i + 1;
+      for (const id of socialSecurityIds(n)) ssFieldIds.add(id);
+      applySocialSecurity(adult, n, pending);
+    }
+  }
+  for (const field of fields) {
+    if (ssFieldIds.has(field.id)) continue;
+    const text = pending.get(field.id);
+    if (text === undefined) continue;
+    // Switching tenure can hide an owner field while its invalid entry is still pending.
+    if (s.tenure === "renter" && ["annualPropertyBill", "relief", "annualMortgageInterest"].includes(field.id))
+      continue;
+    if (field.id === "relief" && s.homeOverrides?.annualPropertyBill === undefined) continue;
+    try {
+      field.set?.(text);
+    } catch (error) {
+      if (error instanceof FieldError) throw error;
+      throw new FieldError(field.id, error instanceof Error ? error.message : "Check the household entries.");
+    }
+  }
 }
