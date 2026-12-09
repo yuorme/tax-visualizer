@@ -170,3 +170,11 @@ to $87 and refunds $799. [§58.1-324(C)(5)][va-separate] · [Form 760 and Schedu
 [va-ai]: ../sources/p4-sa-fix-va-schedule-a.txt
 [va-760]: ../sources/p4-sa-fix-va-resident.txt
 [eic]: ../sources/p612-irs-eic-age.txt
+
+## Maryland poverty credit follow-up (#671)
+
+Checked on 2026-12-08: `https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2026/resident-booklet.pdf`
+and 2026 Form 502 / 502CR PDFs still return HTTP 404, and the Comptroller's [2026 forms page][forms-2026] still lists
+only payment vouchers (`PV`). The 2026 Worksheet 18B remains unpublished, so `maryland.ts` retains `<=` under
+[§10-709][poverty-law]. Additional stage tests separating AGI from earned income at the threshold and isolating
+`marylandLocalTaxes` (`statePoverty.amount > 0`) are documented in [p671](p671.md).
