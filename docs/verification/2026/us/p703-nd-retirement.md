@@ -25,7 +25,7 @@ archived `federal-taxable-income-with-modifications`, `nd-resident-income-v2`, a
   supplied `ndPensionExclusions` unconditionally (rejecting exclusions exceeding the taxable pension).
   When a positive pension is unclassified, evaluate the real ND schedule (using the carried $50 table
   band width from `data/us/2026/schedule-parameters/ND.yaml` and published 2026 brackets from
-  `data/us/2026/midwest/ND.yaml`, with carried table and credit thresholds tracked under [#434][issue434])
+  `data/us/2026/midwest/ND.yaml`, with carried table and credit thresholds tracked under [#737][issue737])
   and credits across all admissible classifications, including corners (ordinary, railroad, peace-officer,
   military) and partial exclusions at marriage-credit award boundaries, via one shared helper
   (`invariantAcrossNdPensionClassifications`). Each classification is scored on its own ND taxable income
@@ -35,7 +35,7 @@ archived `federal-taxable-income-with-modifications`, `nd-resident-income-v2`, a
   when all classifications agree on elections and final applied taxes and credits.
   [2026 ND brackets](../sources/p4-mw-nd-estimated.txt) ·
   [ND resident table layout](../sources/p600-nd-resident-table.txt) ·
-  [Carried table and credit thresholds][issue434]
+  [Carried table and credit thresholds][issue737]
 - **Marriage penalty credit worksheet (Form ND-1, line 22):** Under the printed instructions (add Form
   1040 lines 4b, 5b, and 6b; subtract ND-1 lines 8 and 15), when only one benefit type (SSA-only or
   RRB Tier 1-only) is present, each recipient's own taxable benefit cancels with their own subtraction.
@@ -56,7 +56,7 @@ archived `federal-taxable-income-with-modifications`, `nd-resident-income-v2`, a
 All households are full-year ND renters with zero health premiums, taxable spending, and mileage unless
 noted. Federal tax uses the 2026 IRS tax table ($50 midpoint) below $100,000 taxable income and the rate
 schedule at or above $100,000; ND tax uses the carried $50 midpoint table below $100,000 and the 2026
-rate schedule at or above $100,000 ([#434][issue434]).
+rate schedule at or above $100,000 ([#737][issue737]).
 
 - **Single Social Security recipients with enhanced senior deduction.**
   - Age 65, $80,000 wages, SSA-1099 gross $20,000 / taxable $17,000 / nontaxable $3,000. Federal AGI is
@@ -135,5 +135,5 @@ always zeroing worksheet benefit adjustments, dropping `nd-resident-income-v3` f
 swapping gross shares, dropping lines 9/14/15, rounding line 8 separately, and skipping excess-exclusion
 validation.
 
-[issue434]: https://github.com/yuorme/tax-visualizer/issues/434
+[issue737]: https://github.com/yuorme/tax-visualizer/issues/737
 [issue703]: https://github.com/yuorme/tax-visualizer/issues/703

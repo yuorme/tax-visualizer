@@ -2,7 +2,7 @@ import { z } from "zod";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import { regions } from "../../data/load.ts";
 
-export const topicNames = ["Household", "Home", "Driving", "Retirement"] as const;
+export const topicNames = ["Household", "Home", "Driving", "Retirement", "Dependent care"] as const;
 export type Topic = (typeof topicNames)[number];
 export type Region = keyof typeof regions;
 export const regionSchema = z.enum(Object.keys(regions) as Region[]);

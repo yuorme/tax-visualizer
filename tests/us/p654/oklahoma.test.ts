@@ -61,7 +61,7 @@ test("511-EIC requests a missing prior line only when it could improve the award
   ] as const) {
     scenario.filingUnit.okPriorYearEic = entry;
     const gaps = incomplete(scenario, okYear);
-    assert.ok(gaps.some(gap => gap.path === `okPriorYearEic.${field}` && gap.reason.includes("/issues/434")));
+    assert.ok(gaps.some(gap => gap.path === `okPriorYearEic.${field}` && gap.reason.includes("/issues/738")));
   }
   for (const entry of [{ earnedIncome: 0 }, { agi: 47440 }]) {
     scenario.filingUnit.okPriorYearEic = entry;
