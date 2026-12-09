@@ -5,8 +5,8 @@
     "files": [
       {
         "path": "data/us/2026/west/CA.yaml",
-        "productionSha256": "f13fecf97bde7bea951b5884888293054260d2c1233dbc992e6022b8c3ff2573",
-        "change": "https://github.com/yuorme/tax-visualizer/issues/669 — activate Form 3506 using FTB 2026 conformity",
+        "productionSha256": "003f02fb6336a41f9a99afca89b15ea302891bbe204d823ebbdb3a8a65e2f677",
+        "change": "https://github.com/yuorme/tax-visualizer/issues/669 — activate Form 3506 using FTB 2026 conformity; https://github.com/yuorme/tax-visualizer/issues/743 — version Form 540 base (ca-resident-base-v2) for Schedule CA line 6b Social Security and Tier 1 railroad subtraction",
         "sha256": "a687c05de11fc7c773c46cf04b0667c72b41ba32e019e5f62de1e602c322921d"
       },
       {

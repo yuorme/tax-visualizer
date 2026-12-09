@@ -256,12 +256,10 @@ export function minimumTax(p: Program, input: ScheduleInput, regular: number) {
       round(Math.min(medical, Math.max(0, federalAgi) * rate(params["medical-addback-agi-rate"]))) -
       returnLine(lines, "itemizedReduction");
   }
-  // Reconstruct the unfloored taxable line before Schedule P addbacks; large deductions can make it negative.
+  // Reconstruct the unfloored Form 540 line 19 before Schedule P addbacks; adjustedGrossIncome already reflects Schedule CA adjustments.
   const income = Math.max(
     0,
-    input.base.adjustedGrossIncome +
-      input.base.additions -
-      input.base.subtractions -
+    input.base.adjustedGrossIncome -
       input.base.federalTaxSubtraction -
       input.base.deduction -
       input.base.exemptions +
