@@ -20,6 +20,13 @@ export interface CareDraftRow {
   itemizedSumText?: string;
 }
 
+export interface CareDraft {
+  rows: CareDraftRow[];
+  excludedBenefits: string;
+  /** True while a saved legacy paScheduleDC claim remains active pending replacement entries. */
+  legacyPending?: boolean;
+}
+
 const OTHER_SENTINEL = "__other__";
 
 export function isOtherSentinel(value: string) {
@@ -61,22 +68,65 @@ export function uniqueCarePersonId(unit: FilingUnit, used: ReadonlySet<string>) 
   return `care-person-${n}`;
 }
 
-export function nextCarePerson(unit: FilingUnit, existing: readonly CareDraftRow[]): CareDraftRow {
+export function nextCarePerson(
+  unit: FilingUnit,
+  existing: readonly CareDraftRow[],
+  blankExpenses = false,
+): CareDraftRow {
   const used = new Set(existing.map(r => r.personId));
   const unusedDependent = unit.dependents.find(d => !used.has(d.id));
+  const netExpenses = blankExpenses ? "" : "0";
   if (unusedDependent) {
     return {
       personId: unusedDependent.id,
       ageAtCare: String(unusedDependent.age),
-      netExpenses: "0",
+      netExpenses,
       incapableOfSelfCare: false,
     };
   }
   return {
     personId: uniqueCarePersonId(unit, used),
     ageAtCare: "",
-    netExpenses: "0",
+    netExpenses,
     incapableOfSelfCare: false,
+  };
+}
+
+/** Reassign a care row to another person and clear all person-specific facts from the previous selection. */
+export function reassignCareDraftRow(
+  unit: FilingUnit,
+  rows: readonly CareDraftRow[],
+  index: number,
+  chosen: string,
+): CareDraftRow[] {
+  const next = rows.map(row => ({ ...row }));
+  const row = next[index];
+  if (!row) return next;
+  if (!isOtherSentinel(chosen) && chosen === row.personId) return next;
+  delete row.extra;
+  delete row.itemizedExpenses;
+  delete row.itemizedSumText;
+  row.incapableOfSelfCare = false;
+  if (isOtherSentinel(chosen)) {
+    const used = new Set(next.filter((_, j) => j !== index).map(r => r.personId));
+    row.personId = uniqueCarePersonId(unit, used);
+    row.ageAtCare = "";
+  } else {
+    row.personId = chosen;
+    const member = memberById(unit, chosen);
+    row.ageAtCare = member ? String(member.member.age) : "";
+  }
+  return next;
+}
+
+export function legacyCareSummary(unit: FilingUnit) {
+  const legacy = unit.paScheduleDC;
+  if (!legacy) return undefined;
+  const total = Math.round(legacy.qualifyingExpenses.reduce((sum, amount) => sum + amount, 0));
+  return {
+    count: legacy.qualifyingExpenses.length,
+    total,
+    excluded: legacy.excludedDependentCareBenefits,
   };
 }
 
@@ -107,15 +157,19 @@ export function careDraftsFromScenario(unit: FilingUnit): CareDraftRow[] {
   });
 }
 
+export function careDraftFromScenario(unit: FilingUnit): CareDraft {
+  const excluded = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits;
+  return {
+    rows: careDraftsFromScenario(unit),
+    excludedBenefits: excluded === undefined ? "" : String(Math.round(excluded)),
+  };
+}
+
 function hasExtraCareFields(claim: CareClaim) {
   return Object.keys(claim).some(key => key !== "persons" && claim[key as keyof CareClaim] !== undefined);
 }
 
-export function applyCareDrafts(unit: FilingUnit, rows: readonly CareDraftRow[], clearClaim = false) {
-  if (clearClaim) {
-    delete unit.dependentCare;
-    return;
-  }
+function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): CarePerson[] {
   if (rows.length > maxCarePersons) {
     throw new FieldError("care-add", `Enter at most ${maxCarePersons} care persons.`);
   }
@@ -184,14 +238,78 @@ export function applyCareDrafts(unit: FilingUnit, rows: readonly CareDraftRow[],
       netExpenses,
     });
   }
+  return persons;
+}
 
-  if (persons.length > 0) {
+function personExpenseTotal(person: CarePerson): number {
+  return typeof person.netExpenses === "number"
+    ? person.netExpenses
+    : person.netExpenses.reduce((sum, item) => sum + item.amountPaid, 0);
+}
+
+export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = false) {
+  if (clearClaim) {
+    delete unit.dependentCare;
     delete unit.paScheduleDC;
-    unit.dependentCare = { ...unit.dependentCare, persons };
-  } else if (unit.dependentCare) {
-    if (hasExtraCareFields(unit.dependentCare)) unit.dependentCare = { ...unit.dependentCare, persons: [] };
-    else delete unit.dependentCare;
+    return;
   }
+
+  const excludedText = draft.excludedBenefits.trim();
+  let excluded: number | undefined;
+  if (excludedText !== "") {
+    const parsed = Number(excludedText);
+    if (!validNumber.test(excludedText) || !Number.isFinite(parsed) || !Number.isSafeInteger(Math.round(parsed))) {
+      throw new FieldError(
+        "care-excluded",
+        "Enter excluded employer dependent care benefits as a nonnegative dollar amount, or clear the field.",
+      );
+    }
+    excluded = Math.round(parsed);
+  }
+
+  if (unit.paScheduleDC) {
+    const legacy = unit.paScheduleDC;
+    const awaitingReplacement =
+      draft.rows.length === 0 || (Boolean(draft.legacyPending) && draft.rows.every(r => r.netExpenses.trim() === ""));
+    if (awaitingReplacement) {
+      if (excluded === undefined) delete legacy.excludedDependentCareBenefits;
+      else legacy.excludedDependentCareBenefits = excluded;
+      return;
+    }
+    const persons = parseCarePersons(unit, draft.rows);
+    const hasPositiveLegacy = legacy.qualifyingExpenses.some(amount => amount > 0);
+    const replacementTotal = persons.reduce((sum, person) => sum + personExpenseTotal(person), 0);
+    if (hasPositiveLegacy && replacementTotal === 0) {
+      throw new FieldError(
+        "care-expenses-1",
+        "Enter replacement care expenses above $0, or use Clear dependent care to remove the saved claim.",
+      );
+    }
+    delete unit.paScheduleDC;
+    unit.dependentCare = excluded === undefined ? { persons } : { persons, excludedDependentCareBenefits: excluded };
+    return;
+  }
+
+  const persons = parseCarePersons(unit, draft.rows);
+  if (persons.length > 0 || excluded !== undefined || unit.dependentCare) {
+    const updated: CareClaim = { ...unit.dependentCare, persons };
+    if (excluded === undefined) delete updated.excludedDependentCareBenefits;
+    else updated.excludedDependentCareBenefits = excluded;
+    if (updated.persons.length === 0 && !hasExtraCareFields(updated)) delete unit.dependentCare;
+    else unit.dependentCare = updated;
+  }
+}
+
+export function applyCareDrafts(unit: FilingUnit, rows: readonly CareDraftRow[], clearClaim = false) {
+  const excluded = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits;
+  applyCareDraft(
+    unit,
+    {
+      rows: [...rows],
+      excludedBenefits: excluded === undefined ? "" : String(Math.round(excluded)),
+    },
+    clearClaim,
+  );
 }
 
 /** Keep saved dependent care entries valid when household members are removed or their year-end ages change. */
@@ -201,9 +319,10 @@ export function syncDependentCareWithFilingUnit(previous: FilingUnit, next: Fili
   const previousMemberIds = new Set([...previous.adults.map(a => a.id), ...previous.dependents.map(d => d.id)]);
   const nextMemberIds = new Set([...next.adults.map(a => a.id), ...next.dependents.map(d => d.id)]);
   const removedIds = new Set([...previousMemberIds].filter(id => !nextMemberIds.has(id)));
+  const disallowedAdultIds = next.adults.length !== 2 ? new Set(next.adults.map(a => a.id)) : new Set<string>();
   const updatedPersons: CarePerson[] = [];
   for (const person of care.persons) {
-    if (removedIds.has(person.personId)) continue;
+    if (removedIds.has(person.personId) || disallowedAdultIds.has(person.personId)) continue;
     const found = memberById(next, person.personId);
     if (found && (person.ageAtCare > found.member.age || person.ageAtCare < found.member.age - 1)) {
       updatedPersons.push({ ...person, ageAtCare: found.member.age });
@@ -226,5 +345,6 @@ export function syncCareDraftRows(
   const previousMemberIds = new Set([...previous.adults.map(a => a.id), ...previous.dependents.map(d => d.id)]);
   const nextMemberIds = new Set([...next.adults.map(a => a.id), ...next.dependents.map(d => d.id)]);
   const removedIds = new Set([...previousMemberIds].filter(id => !nextMemberIds.has(id)));
-  return rows.filter(row => !removedIds.has(row.personId));
+  const disallowedAdultIds = next.adults.length !== 2 ? new Set(next.adults.map(a => a.id)) : new Set<string>();
+  return rows.filter(row => !removedIds.has(row.personId) && !disallowedAdultIds.has(row.personId));
 }

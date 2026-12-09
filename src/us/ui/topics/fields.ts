@@ -1,7 +1,7 @@
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
 import type { UsScenario } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
-import type { TopicEstimate } from "./estimate.ts";
+import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import { evidenceText } from "./evidence.ts";
 import type { Topic, TopicView } from "./view.ts";
 
@@ -24,6 +24,8 @@ export interface TopicField {
   choices?: [string, string][];
   alwaysEditable?: boolean;
   clearGroup?: readonly string[];
+  clearLabel?: string;
+  hideClear?: boolean;
   set?: (text: string) => void;
 }
 
@@ -96,6 +98,49 @@ export function applySocialSecurity(
     );
   }
   adult.socialSecurityBenefits = nontaxable === undefined ? { gross, taxable } : { gross, taxable, nontaxable };
+}
+
+export function validateCombinedSocialSecurity(
+  adults: UsScenario["filingUnit"]["adults"],
+  pending: ReadonlyMap<string, string>,
+  maxTaxableRate?: number,
+) {
+  if (maxTaxableRate === undefined) return;
+  let totalGrossCents = 0;
+  let totalTaxableCents = 0;
+  for (const adult of adults) {
+    for (const statement of [adult.socialSecurityBenefits, adult.railroadEquivalentBenefits]) {
+      if (!statement) continue;
+      totalGrossCents += Math.round(statement.gross * 100);
+      totalTaxableCents += Math.round(statement.taxable * 100);
+    }
+  }
+  const maxTaxableCents = Math.round(totalGrossCents * maxTaxableRate);
+  if (totalTaxableCents <= maxTaxableCents) return;
+  let targetId = "socialSecurityTaxable-1";
+  for (let i = adults.length - 1; i >= 0; i--) {
+    const ss = adults[i].socialSecurityBenefits;
+    if (!ss) continue;
+    const n = i + 1;
+    if (pending.has(`socialSecurityTaxable-${n}`)) {
+      targetId = `socialSecurityTaxable-${n}`;
+      break;
+    }
+    if (pending.has(`socialSecurityGross-${n}`)) {
+      targetId = `socialSecurityGross-${n}`;
+      break;
+    }
+    if (ss.taxable > 0) {
+      targetId = `socialSecurityTaxable-${n}`;
+    }
+  }
+  const pct = round(maxTaxableRate * 100, 2);
+  const capText = usd(maxTaxableCents / 100);
+  const message =
+    adults.length > 1
+      ? `Combined taxable Social Security benefits cannot exceed ${pct}% of combined gross benefits (${capText}) on Form 1040 line 6b. Split the joint line 6b total between spouses instead of entering it twice.`
+      : `Taxable Social Security benefits cannot exceed ${pct}% of gross benefits (${capText}) on Form 1040 line 6b.`;
+  throw new FieldError(targetId, message);
 }
 
 function setOptional<T, K extends keyof T>(object: T, key: K, value: T[K] | undefined) {
@@ -411,22 +456,22 @@ export function fieldsFor(
       }
       const pension = adult.annualQualifyingPension;
       const pensionId = `annualQualifyingPension-${n}`;
+      const pensionHint =
+        "Federally taxable periodic qualified retirement payments, including individual retirement annuities, with no early-distribution penalty. Leave blank for the default of $0." +
+        (adult.ohRetirementIncome !== undefined
+          ? " Clearing this field also clears the saved Ohio retirement credit income."
+          : "");
       fields.push({
         id: pensionId,
         label: `Earner ${n} annual qualifying pension (USD)`,
         entered: pension !== undefined,
         entry: pension === undefined ? "" : String(Math.round(pension)),
         effective: pension === undefined ? "0" : String(Math.round(pension)),
-        hint: "Federally taxable periodic qualified retirement payments, including individual retirement annuities, with no early-distribution penalty. Leave blank for the default of $0.",
+        hint: pensionHint,
         set(raw) {
           if (raw === "") {
-            if (adult.ohRetirementIncome !== undefined && adult.ohRetirementIncome > 0) {
-              throw new FieldError(
-                pensionId,
-                `Earner ${n} annual qualifying pension must be at least Ohio retirement credit income (${adult.ohRetirementIncome}).`,
-              );
-            }
             delete adult.annualQualifyingPension;
+            delete adult.ohRetirementIncome;
             return;
           }
           const parsed = Number(raw);
@@ -440,7 +485,7 @@ export function fieldsFor(
           if (adult.ohRetirementIncome !== undefined && rounded < adult.ohRetirementIncome) {
             throw new FieldError(
               pensionId,
-              `Earner ${n} annual qualifying pension must be at least Ohio retirement credit income (${adult.ohRetirementIncome}).`,
+              `Earner ${n} annual qualifying pension must be at least Ohio retirement credit income (${adult.ohRetirementIncome}). Clear the field to reset both.`,
             );
           }
           adult.annualQualifyingPension = rounded;
@@ -455,8 +500,9 @@ export function fieldsFor(
           entered: ss !== undefined,
           entry: ss === undefined ? "" : formatCents(ss.gross),
           effective: ss === undefined ? "0" : formatCents(ss.gross),
-          hint: "Annual gross Social Security benefits from SSA-1099 before Medicare premiums and repayments, including workers' compensation offsets. Enter the taxable portion from Form 1040 line 6b below; the engine uses the entered statement rather than computing taxability from gross benefits alone. Leave blank for no Social Security benefits.",
+          hint: "This recipient's own annual gross Social Security benefits from SSA-1099 before Medicare premiums and repayments, including workers' compensation offsets. Enter their share of Form 1040 line 6b taxable benefits below; leave blank if this earner has no Social Security benefits.",
           clearGroup: socialSecurityIds(n),
+          clearLabel: `Clear earner ${n} social security benefits`,
           set(raw) {
             applySocialSecurity(adult, n, new Map([[grossId, raw]]));
           },
@@ -467,7 +513,9 @@ export function fieldsFor(
           entered: ss !== undefined,
           entry: ss === undefined ? "" : formatCents(ss.taxable),
           effective: ss === undefined ? "0" : formatCents(ss.taxable),
-          hint: "Federally taxable Social Security benefits from Form 1040 line 6b (IRS Social Security Benefits Worksheet). Required whenever gross benefits are entered; cannot exceed gross benefits.",
+          hint: "This recipient's share of federally taxable Social Security benefits from Form 1040 line 6b (IRS Social Security Benefits Worksheet). On a joint return, split the joint line 6b total between spouses so both shares add up to line 6b—do not enter the joint total twice. Required whenever gross benefits are entered.",
+          clearGroup: socialSecurityIds(n),
+          hideClear: true,
           set(raw) {
             applySocialSecurity(adult, n, new Map([[taxableId, raw]]));
           },
@@ -478,7 +526,7 @@ export function fieldsFor(
           entered: ss?.nontaxable !== undefined,
           entry: ss?.nontaxable === undefined ? "" : formatCents(ss.nontaxable),
           effective: ss?.nontaxable !== undefined ? formatCents(ss.nontaxable) : ss ? "Not entered" : "0",
-          hint: "Optional nontaxable Social Security benefits for Schedule R line 13a (generally SSA-1099 Box 5 net benefits minus the taxable portion; repayments can reduce it below gross minus taxable). Taxable plus nontaxable benefits cannot exceed gross benefits. Leave blank if Schedule R does not apply.",
+          hint: "Optional per-recipient share of nontaxable Social Security benefits for Schedule R line 13a (generally this recipient's SSA-1099 Box 5 net benefits minus their taxable share; on a joint return, both spouses' shares add up to Schedule R line 13a). Taxable plus nontaxable benefits cannot exceed this recipient's gross benefits. Leave blank if Schedule R does not apply.",
           set(raw) {
             applySocialSecurity(adult, n, new Map([[nontaxableId, raw]]));
           },
@@ -495,15 +543,22 @@ export function applyTopicPending(
   view: TopicView,
   pending: ReadonlyMap<string, string>,
   defaultTenure = false,
+  limits?: FederalTopicLimits,
 ) {
   const fields = fieldsFor(topic, s, view, undefined, defaultTenure);
   const ssFieldIds = new Set<string>();
   if (topic === "Retirement") {
+    let ssTouched = false;
     for (const [i, adult] of s.filingUnit.adults.entries()) {
       const n = i + 1;
-      for (const id of socialSecurityIds(n)) ssFieldIds.add(id);
+      const ids = socialSecurityIds(n);
+      for (const id of ids) {
+        ssFieldIds.add(id);
+        if (pending.has(id)) ssTouched = true;
+      }
       applySocialSecurity(adult, n, pending);
     }
+    if (ssTouched) validateCombinedSocialSecurity(s.filingUnit.adults, pending, limits?.socialSecurityMaxTaxableRate);
   }
   for (const field of fields) {
     if (ssFieldIds.has(field.id)) continue;
