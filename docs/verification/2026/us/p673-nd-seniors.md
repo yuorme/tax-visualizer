@@ -135,7 +135,7 @@ Rejecting every disputed option lost the two verified winners. Discarding all di
 election switches. Trying just one interpretation missed the switch in the opposite direction.
 
 [benefits]: https://github.com/yuorme/tax-visualizer/issues/703
-[forms]: https://github.com/yuorme/tax-visualizer/issues/434
+[forms]: https://github.com/yuorme/tax-visualizer/issues/737
 [salt]: https://github.com/yuorme/tax-visualizer/issues/523
 [other]: https://github.com/yuorme/tax-visualizer/issues/696
 [property]: p608-ia-nd.md#early-payment-leased-lots-and-the-nd-1-breakdown
