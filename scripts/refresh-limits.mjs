@@ -37,7 +37,7 @@ const hookTimeoutCooldownMs = 5_000;
 const hookTimeoutReason = "Claude probe timed out in the hook";
 const probeCancelledReason = "Claude probe was cancelled";
 
-function readJson(path) {
+export function readJson(path) {
   try {
     return JSON.parse(readFileSync(path, "utf8"));
   } catch {
@@ -140,7 +140,7 @@ async function parseWindows(output) {
   };
 }
 
-function writeJsonAtomically(path, data, exclusive = false) {
+export function writeJsonAtomically(path, data, exclusive = false) {
   const temp = mkdtempSync(join(dirname(path), ".rate-limits-"));
   try {
     const staged = join(temp, "reading.json");

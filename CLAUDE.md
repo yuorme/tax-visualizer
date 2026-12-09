@@ -36,37 +36,20 @@ When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash 
 
 ## Usage limits
 _Orchestrator only; reviewers and coders skip this section._
-At the start of each orchestration run, run `npm run limits`. Use `CronCreate` with `recurring: false` and local
-time to schedule a session check-in one minute after Claude's five-hour `resets_at`. When Codex weekly usage
-blocks work, also schedule a one-shot for one minute after its weekly reset. Before scheduling, use `CronList`
-and reuse any pending check-in for the same window and reset time.
+At startup and before each dispatch or fix round, ask the `planner` (`docs/agents/planner.md`) and follow its table.
+Dispatch it via `agy -p --model gemini-4-hydrogen-medium` (runs on Gemini quota, spends no Claude quota); use Claude
+Code's `planner` subagent (`haiku`/`medium`) only if `agy` is unavailable.
 
-If Claude's reset is unknown or stale, refresh it with `npm run limits -- --refresh` once #610 merges. Until then,
-ask the user for the reset time. If the Codex weekly reset is unknown or stale, read the weekly `resets_at` from
-the most recently modified rollout file under `~/.codex/sessions`, as `npm run limits` does. If that yields no
-current reset time, ask the user.
+Schedule `CronCreate` one-shots (`recurring: false`, local time, +1 min after `resets_at`) for Claude five-hour and
+any blocking reset; reuse pending jobs in `CronList`, re-arm on wake, and re-schedule after a restart. For short
+Claude waits (`<= 2h`), one background `npm run wait:limits` may replace cron. On wake, recheck `npm run limits`
+(use `--refresh` if Claude is stale; ask the user only if a reset stays unknown) before resuming.
 
-When any check-in fires, run `npm run limits` and apply Claude's usage ladder below before handling finished
-results or dispatching. While the run is active, re-arm the Claude one-shot for the next reset. Re-arm the Codex
-one-shot if weekly usage still blocks work.
-
-Use only reset-timed check-ins. Cron jobs are session-only and fire when the session is idle. Schedule them
-again at startup after a restart.
-
-Run `npm run limits` before each dispatch and fix round. Follow Claude's five-hour usage:
-
-- Below 95%, continue normally. Opus reviews also require seven-day usage below 90%.
-- From 95% to below 100%, handle merges and finished results only. Save the handoff and wait for the reset.
-- At 100% (extra-usage credits), pause all new tasks, including Codex dispatches and fix rounds. Wait for the reset.
-  Acknowledge notifications in one line and handle them after reset.
-
-Near the top, start only short jobs: a running subagent keeps going into credits.
-Claude's five-hour ladder gates Claude agents and orchestrator dispatch; Codex and Gemini are gated by their own limits.
-
-At 95% or higher Codex weekly usage, hold Codex dispatches and fix rounds.
-
-For short Claude waits, use one background `npm run wait:limits` if the wake time fits Bash's two-hour cap.
-The cron one-shot covers longer waits. Recheck both windows on wake before resuming.
+The orchestrator itself runs only Claude's 95%/100% safety check:
+- Below 95% five-hour, follow the planner's table (near 95%, start only short jobs: a running subagent enters credits).
+- From 95% to below 100%, handle merges and finished results only; save the handoff and wait for the reset.
+- At 100% (extra-usage credits), pause all new tasks, including Codex and `agy` dispatches; wait for reset and
+  acknowledge notifications in one line.
 
 ## Permissions
 `.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user rather

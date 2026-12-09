@@ -70,13 +70,15 @@ Agent shells use `fnm exec --using=26 <cmd>` (system Node v16). Install exact pi
 ## Roles
 The **orchestrator** (the main session) scopes issues, dispatches, runs reviews, queues merges and writes retros.
 A **coder** or **data-collector** implements one issue on its own branch; a **reviewer** judges a finished branch
-cold. Role files: `docs/agents/<role>.md`. This table is the only place that assigns tools; edit it to reassign.
+cold; a **planner** assigns models and pacing ([planner](docs/agents/planner.md)). Role files: `docs/agents/<role>.md`.
+This table is the only place that assigns tools; edit it to reassign.
 
 | Work | Role | Agent | Fallback |
 | --- | --- | --- | --- |
 | Planning, dispatch, merge decisions, retros | orchestrator | Claude Code | Codex |
 | Code: engine, rules, schema, scripts, tests, UI, debugging | coder | Codex | Claude Code |
 | A year's or a program's figures | data-collector | Codex | Claude Code |
+| Usage planning: model and effort per task, pacing | planner | Gemini (agy, Hydrogen medium) | Claude Code |
 
 Split mixed UI and engine issues into stacked branches (engine first), or assign the issue to whoever owns most of it.
 

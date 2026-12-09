@@ -8,3 +8,4 @@ playwright-report/
 .claude/worktrees/
 .preview/
 .claude/settings.local.json
+.claude/rate-limits-history.json

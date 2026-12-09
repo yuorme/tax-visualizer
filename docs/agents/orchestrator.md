@@ -27,8 +27,9 @@ Dispatching:
   shared-code issue), and later batch briefs probe for it. Merge cross-cutting federal changes before dispatching state
   work that tests the same households, or stack on that pull request.
 - Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm every blocker other than a named
-  stack parent has merged or closed. Run `npm run limits` to print the newest Sol and Astra slugs and select the model
-  under AGENTS.md. Before each review, confirm the reviewer's model authored no part of the branch.
+  stack parent has merged or closed. Before dispatching or each fix round, ask the [planner](planner.md) (passing items,
+  classes, excluded authors and the measured-costs log path) and follow its table; the orchestrator itself only runs
+  the Claude 95%/100% safety check. Before each review, confirm the reviewer's model authored no part of the branch.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
