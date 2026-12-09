@@ -9,10 +9,11 @@ when the work looks quick enough to do yourself. Use the fallback column only wh
 say so in the dispatch.
 
 ## Claude subagents
-`.claude/agents/` registers `coder`, `data-collector` and `reviewer`; the harness gives each its own worktree, so the
-brief names the base branch and you don't create one. Their bodies and `.claude/skills/` only point at `docs/agents/`,
-so rules go there. Use `coder` as the fallback for Codex's coder rows, `data-collector` for the data fallback and
-`reviewer` for Claude's reviews. Pass `model` and `effort` on every Agent call under AGENTS.md's model rules.
+`.claude/agents/` registers `coder`, `data-collector` and `reviewer` (each gets its own worktree, so the brief names the
+base branch and you don't create one) plus `planner` (read-only fallback, no worktree). Their bodies and
+`.claude/skills/` only point at `docs/agents/`, so rules go there. Use `coder` as the fallback for Codex's coder rows,
+`data-collector` for the data fallback, `reviewer` for Claude's reviews, and `planner` only if `agy` is unavailable.
+Pass `model` and `effort` on every Agent call under AGENTS.md's model rules.
 
 ## Dispatching Codex
 _Orchestrator only; reviewers and coders skip this section._

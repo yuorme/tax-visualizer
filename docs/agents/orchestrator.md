@@ -9,12 +9,14 @@ Access comes first:
   and each agent's CLI starts and is logged in (`codex login status`).
 - At startup, including after a restart, schedule reset-timed one-shots per
   [Usage limits](../../CLAUDE.md#usage-limits).
-- On an expected usage-guard denial, follow the usage ladder and use its reset wait instructions.
+- On an expected usage-guard denial, follow [Usage limits](../../CLAUDE.md#usage-limits) and ask the
+  [planner](planner.md) whether to wait or shift.
 - For other permission denials, failed access checks or unavailable tools (`gh`, git, `npm`, network, browser or model),
   stop orchestrating. Keep the blocked steps with their assigned agent.
   Tell the user what is blocked, the exact error and the fix, then wait for their go-ahead. Outages follow AGENTS.md.
-- At a usage limit, AGENTS.md decides between waiting and the fallback; at Codex's, Claude takes over only in-flight
-  issues, fix rounds and reviews, never new ones. Hand off only once the running round has pushed. To wait,
+- At a usage limit, AGENTS.md and the [planner](planner.md) decide between waiting and shifting to an eligible pool
+  (such as Gemini or agy's "Claude and GPT models" pool); Claude Code takes over Codex work only for in-flight issues,
+  fix rounds and reviews within its reserve, never new ones. Hand off only once the running round has pushed. To wait,
   re-check after the reset, resume, and tell the user when.
 
 Dispatching:

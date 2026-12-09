@@ -187,7 +187,10 @@ async function codexWeekly() {
       const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === 10080);
       if (w) {
         weekly = windowUsage(w.used_percent, w.resets_at);
-        if (weekly && weekly.resets_at * 1000 <= Date.now()) weekly.used_percentage = 0;
+        if (weekly && weekly.resets_at * 1000 <= Date.now()) {
+          weekly.used_percentage = 0;
+          weekly.resets_at = null;
+        }
       }
     }
   } catch {
@@ -262,7 +265,7 @@ const agyGroupSpecs = {
 export async function runAgyUsage(signal) {
   if (!canProbeGemini()) {
     const reason =
-      process.env.CI && process.env.CI !== "false" ? "Gemini check skipped in CI" : "Gemini check skipped in tests";
+      process.env.CI && process.env.CI !== "false" ? "agy check skipped in CI" : "agy check skipped in tests";
     return { ok: false, reason };
   }
   const timeout = AbortSignal.timeout(agyTimeoutMs);
@@ -308,7 +311,7 @@ export async function runAgyUsage(signal) {
   const status = await exit;
   stop.removeEventListener("abort", abort);
   clearTimeout(cleanup);
-  if (signal?.aborted) return { ok: false, reason: "Gemini check was cancelled" };
+  if (signal?.aborted) return { ok: false, reason: "agy check was cancelled" };
   if (timeout.aborted) return { ok: false, reason: "agy usage timed out" };
   if (spawnError === "ENOENT") return { ok: false, reason: "agy is not on PATH or missing" };
   if (status !== 0) return { ok: false, reason: `agy usage failed (exit ${status})` };
@@ -348,7 +351,7 @@ export async function agyLimits(signal, fetchAgyUsage = runAgyUsage) {
   }
   const groups = result.data?.command?.data?.groups;
   if (result.data?.status !== "SUCCESS" || !Array.isArray(groups)) {
-    const reason = "agy usage returned no Gemini quota data";
+    const reason = "agy usage returned no quota data";
     return { gemini: agyUnknown(reason), agy_claude: agyUnknown(reason) };
   }
   const now = Date.now();
@@ -386,7 +389,7 @@ export function computeWindowBurn(samples, kind, nowSec, resetDetected = false) 
   const hoursToReset = curr.resets_at !== null ? Math.max(0, (curr.resets_at - nowSec) / 3600) : null;
   const eligible = samples.slice(0, -1).filter(s => curr.at - s.at >= minBurnSpanSec);
   let burnRate = null;
-  let projectedAtReset = curr.used >= 100 ? 100 : null;
+  let projectedAtReset = hoursToReset !== null && curr.used >= 100 ? 100 : null;
   let runsDry = curr.used >= 100 ? true : curr.resets_at === null ? false : null;
   let spanMinutes = null;
   if (eligible.length) {
@@ -399,8 +402,9 @@ export function computeWindowBurn(samples, kind, nowSec, resetDetected = false) 
     spanMinutes = Math.round((curr.at - base.at) / 60);
     if (hoursToReset !== null) {
       const projected = curr.used + rate * hoursToReset;
-      projectedAtReset = Math.round(projected * 10) / 10;
       runsDry = curr.used >= 100 || projected >= 100;
+      const rounded = Math.round(projected * 10) / 10;
+      projectedAtReset = runsDry ? rounded : Math.min(99.9, rounded);
     } else {
       projectedAtReset = null;
       runsDry = curr.used >= 100;
@@ -417,6 +421,10 @@ export function computeWindowBurn(samples, kind, nowSec, resetDetected = false) 
     samples: samples.length,
     reset_detected: resetDetected,
   };
+}
+
+function samePlateau(a, b) {
+  return Boolean(a && b && a.used === b.used && a.resets_at === b.resets_at);
 }
 
 function validSample(s, oldestAt) {
@@ -461,11 +469,19 @@ export function updateBurnHistory(snapshots, nowMs = Date.now()) {
     const prev = existing.at(-1);
     const resetDetected = isWindowReset(prev, curr);
     let samples;
-    if (resetDetected) samples = [curr];
-    else if (!prev || curr.at - prev.at >= 10 || curr.used !== prev.used || curr.resets_at !== prev.resets_at) {
-      samples = [...existing, curr];
+    if (resetDetected || !prev) {
+      samples = [curr];
+    } else if (samePlateau(prev, curr)) {
+      if (curr.at - prev.at < 10) {
+        samples = existing;
+      } else if (samePlateau(existing.at(-2), prev)) {
+        // Coalesce flat plateaus to first + latest so polling never evicts older change points.
+        samples = [...existing.slice(0, -1), curr];
+      } else {
+        samples = [...existing, curr];
+      }
     } else {
-      samples = existing;
+      samples = [...existing, curr];
     }
     samples = samples.slice(-maxHistorySamples);
     nextHistory[key] = samples;
@@ -497,11 +513,12 @@ export function displayWindow(w, reason, burn) {
   }
   if (burn.burn_rate_per_hour !== null) {
     if (burn.projected_at_reset !== null) {
-      parts.push(
-        `${burn.burn_rate_per_hour.toFixed(1)}%/h, proj ${burn.projected_at_reset.toFixed(0)}% (${burn.runs_dry ? "DRY" : "ok"})`,
-      );
+      const projPct = burn.runs_dry
+        ? burn.projected_at_reset.toFixed(0)
+        : Math.min(99, Math.round(burn.projected_at_reset));
+      parts.push(`${burn.burn_rate_per_hour.toFixed(1)}%/h, proj ${projPct}% (${burn.runs_dry ? "DRY" : "ok"})`);
     } else {
-      parts.push(`${burn.burn_rate_per_hour.toFixed(1)}%/h`);
+      parts.push(`${burn.burn_rate_per_hour.toFixed(1)}%/h${burn.runs_dry ? " (DRY)" : ""}`);
     }
   } else if (burn.runs_dry === true) {
     parts.push("DRY");

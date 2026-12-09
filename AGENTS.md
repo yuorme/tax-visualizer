@@ -71,7 +71,8 @@ Agent shells use `fnm exec --using=26 <cmd>` (system Node v16). Install exact pi
 The **orchestrator** (the main session) scopes issues, dispatches, runs reviews, queues merges and writes retros.
 A **coder** or **data-collector** implements one issue on its own branch; a **reviewer** judges a finished branch
 cold; a **planner** assigns models and pacing ([planner](docs/agents/planner.md)). Role files: `docs/agents/<role>.md`.
-This table is the only place that assigns tools; edit it to reassign.
+This table sets each role's default tool; edit it to change defaults. The planner may shift work between eligible
+agents by quota, including agy's Gemini and "Claude and GPT models" pools.
 
 | Work | Role | Agent | Fallback |
 | --- | --- | --- | --- |
@@ -99,9 +100,9 @@ compared numerically (6.10 > 6.9). Record the exact ID used.
 | Complex | complicated UI changes | Codex Astra `xhigh` |
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
-reviews. Sol and Astra are distinct models. Choose Sol, then Opus `high` (only below both Claude usage cutoffs: 95%
-five-hour, 90% seven-day), then Astra `high` ([M11 part 2](docs/retros/milestone-11-part-2.md)). Wait if none
-qualifies. Sol uses `high` for round-2
+reviews. Sol and Astra are distinct models. Choose Sol, then Opus `high` (subject to the planner's Claude reserve and
+Claude Code's 95% five-hour, 90% seven-day cutoffs), then Astra `high`
+([M11 part 2](docs/retros/milestone-11-part-2.md)). Wait if none qualifies. Sol uses `high` for round-2
 deltas and Data, scripts and docs PRs, `max` for Complex round 1, and `xhigh` for Normal engine-rule round 1.
 
 Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent

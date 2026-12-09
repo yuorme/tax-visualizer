@@ -205,9 +205,16 @@ test("limits reports Gemini unknown without crashing on missing binary, failures
   for (const [code, pattern] of [
     ["process.exit(1);", /agy usage failed \(exit 1\)/],
     ['console.log("{bad json");', /invalid JSON/],
-    ['console.log(JSON.stringify({ status: "ERROR" }));', /no Gemini quota data/],
+    ['console.log(JSON.stringify({ status: "ERROR" }));', /agy usage returned no quota data/],
     [
-      `console.log(${JSON.stringify(agyPayload(0.5, new Date((f.now - 10) * 1000).toISOString(), 1.5, null))});`,
+      `console.log(${JSON.stringify(
+        agyPayload(0.5, new Date((f.now - 10) * 1000).toISOString(), 1.5, null, {
+          fiveRemaining: 0.5,
+          fiveResetIso: new Date((f.now - 10) * 1000).toISOString(),
+          weeklyRemaining: 1.5,
+          weeklyResetIso: null,
+        }),
+      )});`,
       /stale after reset/,
     ],
   ] as const) {
@@ -215,9 +222,19 @@ test("limits reports Gemini unknown without crashing on missing binary, failures
     const json = JSON.parse(f.runLimits(["--json"], f.now));
     assert.equal(json.gemini.five_hour, null);
     assert.match(json.gemini.unknown_reasons.five_hour, pattern);
+    assert.equal(json.agy_claude.five_hour, null);
+    assert.match(json.agy_claude.unknown_reasons.five_hour, pattern);
+    assert.doesNotMatch(json.agy_claude.unknown_reasons.five_hour, /Gemini/);
     const text = f.runLimits([], f.now);
     assert.match(text, /Gemini five-hour: unknown \(/);
   }
+
+  // CI skip wording should be pool-neutral on both gemini and agy_claude.
+  f.env.CI = "true";
+  const ciOut = JSON.parse(f.runLimits(["--json"], f.now));
+  assert.equal(ciOut.gemini.unknown_reasons.five_hour, "agy check skipped in CI");
+  assert.equal(ciOut.agy_claude.unknown_reasons.five_hour, "agy check skipped in CI");
+  delete f.env.CI;
 
   // Timeout check (shorten 10s agy timeout via AbortSignal.timeout preload)
   const shortTimeout = f.write(
@@ -383,4 +400,152 @@ test("corrupt burn history file recovers cleanly without crashing", t => {
   const out = JSON.parse(f.runLimits(["--json"], f.now));
   assert.equal(out.burn.claude.five_hour.used_percentage, 25);
   assert.equal(out.burn.claude.five_hour.samples, 1);
+});
+
+test("expired Codex weekly reset zeroes usage, clears resets_at, and avoids repeated reset_detected", t => {
+  const f = fixture(t);
+  f.setClaude(10, f.now + 3600, 5, f.now + 86400);
+  f.setCodex(80, f.now - 3600);
+  f.mockAgy(`console.log(${JSON.stringify(agyPayload(0.9, null, 1, null))});`);
+
+  const first = JSON.parse(f.runLimits(["--json"], f.now));
+  assert.deepEqual(first.codex.weekly, { used_percentage: 0, resets_at: null });
+  assert.equal(first.burn.codex.weekly.hours_to_reset, null);
+  assert.equal(first.burn.codex.weekly.reset_detected, false);
+
+  const text = f.runLimits([], f.now);
+  assert.match(text, /Codex weekly: 0%\n/);
+  assert.doesNotMatch(text, /0\.0h left/);
+
+  const second = JSON.parse(f.runLimits(["--json"], f.now + 120));
+  assert.equal(second.burn.codex.weekly.reset_detected, false);
+});
+
+test("unchanged polls coalesce flat plateaus without evicting the burn baseline", t => {
+  const f = fixture(t);
+  const t0 = f.now;
+  const t1 = t0 + 4 * 3600;
+  const weeklyReset = t0 + 5 * 86400;
+  const limitsUrl = new URL("../scripts/limits.mjs", import.meta.url).href;
+
+  const result = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { updateBurnHistory } from ${JSON.stringify(limitsUrl)};
+         const claude = { five_hour: null, seven_day: null };
+         const gemini = { five_hour: null, seven_day: null };
+         const agy_claude = { five_hour: null, seven_day: null };
+         updateBurnHistory({ claude, codex: { weekly: { used_percentage: 20, resets_at: ${weeklyReset} } }, gemini, agy_claude }, ${t0 * 1000});
+         updateBurnHistory({ claude, codex: { weekly: { used_percentage: 50, resets_at: ${weeklyReset} } }, gemini, agy_claude }, ${t1 * 1000});
+         let last;
+         for (let i = 1; i <= 105; i++) {
+           last = updateBurnHistory(
+             { claude, codex: { weekly: { used_percentage: 50, resets_at: ${weeklyReset} } }, gemini, agy_claude },
+             (${t1} + i * 15) * 1000,
+           );
+         }
+         console.log(JSON.stringify(last.codex.weekly));`,
+      ],
+      { env: f.env, encoding: "utf8", timeout: 5000 },
+    ),
+  );
+
+  assert.equal(f.readHistory().codex_weekly.length, 3);
+  assert.equal(result.samples, 3);
+  assert.ok(result.burn_rate_per_hour > 6);
+  assert.equal(result.runs_dry, true);
+  assert.ok(result.projected_at_reset > 100);
+});
+
+test("targeted burn edge cases: partial drop, unused-to-active agy, single-sample 100%, backward clock", t => {
+  // 1. Partial usage drop (87% -> 10%) without reset_time change
+  {
+    const f = fixture(t);
+    const reset = f.now + 4 * 86400;
+    f.setClaude(10, f.now + 3600, 87, reset, f.now);
+    f.runLimits(["--json"], f.now);
+    f.setClaude(10, f.now + 3600, 10, reset, f.now + 1800);
+    const out = JSON.parse(f.runLimits(["--json"], f.now + 1800));
+    assert.equal(out.burn.claude.seven_day.reset_detected, true);
+    assert.equal(out.burn.claude.seven_day.samples, 1);
+    assert.equal(out.burn.claude.seven_day.burn_rate_per_hour, null);
+  }
+
+  // 2. Unused -> active agy transition (resets_at: null, used: 0 -> resets_at != null, used > 0)
+  {
+    const f = fixture(t);
+    f.setClaude(10, f.now + 3600, 5, f.now + 86400, f.now);
+    f.mockAgy(`console.log(${JSON.stringify(agyPayload(1, null, 1, null))});`);
+    f.runLimits(["--json"], f.now);
+
+    const t1 = f.now + 3600;
+    const gemReset = new Date((t1 + 5 * 3600) * 1000).toISOString();
+    f.setClaude(10, f.now + 3600, 5, f.now + 86400, t1);
+    f.mockAgy(`console.log(${JSON.stringify(agyPayload(0.8, gemReset, 1, null))});`);
+    const out = JSON.parse(f.runLimits(["--json"], t1));
+    assert.equal(out.burn.gemini.five_hour.reset_detected, true);
+    assert.equal(out.burn.gemini.five_hour.samples, 1);
+    assert.equal(out.burn.gemini.five_hour.burn_rate_per_hour, null);
+  }
+
+  // 3. Single-sample 100% (DRY) with and without resets_at, plus multi-sample resets_at === null consistency
+  {
+    const f = fixture(t);
+    f.setClaude(100, f.now + 3600, 10, f.now + 86400, f.now);
+    f.mockAgy(`console.log(${JSON.stringify(agyPayload(0, null, 1, null))});`);
+    const out1 = JSON.parse(f.runLimits(["--json"], f.now));
+    assert.equal(out1.burn.claude.five_hour.samples, 1);
+    assert.equal(out1.burn.claude.five_hour.runs_dry, true);
+    assert.equal(out1.burn.claude.five_hour.projected_at_reset, 100);
+    assert.equal(out1.burn.gemini.five_hour.samples, 1);
+    assert.equal(out1.burn.gemini.five_hour.runs_dry, true);
+    assert.equal(out1.burn.gemini.five_hour.projected_at_reset, null);
+
+    const text1 = f.runLimits([], f.now);
+    assert.match(text1, /Claude five-hour: 100% \(resets .*\) \| 1\.0h left \| DRY/);
+    assert.match(text1, /Gemini five-hour: 100% \| DRY/);
+
+    const t1 = f.now + 120;
+    f.setClaude(100, f.now + 3600, 10, f.now + 86400, t1);
+    const out2 = JSON.parse(f.runLimits(["--json"], t1));
+    assert.equal(out2.burn.gemini.five_hour.samples, 2);
+    assert.equal(out2.burn.gemini.five_hour.runs_dry, true);
+    assert.equal(out2.burn.gemini.five_hour.projected_at_reset, null);
+    assert.match(f.runLimits([], t1), /Gemini five-hour: 100% \| 0\.0%\/h \(DRY\)/);
+  }
+
+  // 4. Backward clock step (curr.at < prev.at)
+  {
+    const f = fixture(t);
+    const t1 = f.now + 3600;
+    const reset = f.now + 4 * 3600;
+    f.setClaude(20, reset, 10, f.now + 86400, t1);
+    f.runLimits(["--json"], t1);
+    f.setClaude(20, reset, 10, f.now + 86400, f.now);
+    const out = JSON.parse(f.runLimits(["--json"], f.now));
+    assert.equal(out.burn.claude.five_hour.reset_detected, true);
+    assert.equal(out.burn.claude.five_hour.samples, 1);
+    assert.equal(out.burn.claude.five_hour.burn_rate_per_hour, null);
+  }
+
+  // 5. Projected 99.5 <= p < 100 never formats as "proj 100% (ok)"
+  {
+    const f = fixture(t);
+    const t0 = f.now;
+    const t1 = t0 + 3600;
+    const reset = t0 + 5 * 3600; // 4h left at t1
+    f.setClaude(10, reset, 5, t0 + 86400, t0);
+    f.mockAgy(`console.log(${JSON.stringify(agyPayload(0.016, new Date(reset * 1000).toISOString(), 1, null))});`);
+    f.runLimits(["--json"], t0);
+    f.setClaude(10, reset, 5, t0 + 86400, t1);
+    f.mockAgy(`console.log(${JSON.stringify(agyPayload(0.0136, new Date(reset * 1000).toISOString(), 1, null))});`);
+    const out = JSON.parse(f.runLimits(["--json"], t1));
+    assert.equal(out.burn.gemini.five_hour.projected_at_reset, 99.6);
+    assert.equal(out.burn.gemini.five_hour.runs_dry, false);
+    const text = f.runLimits([], t1);
+    assert.match(text, /Gemini five-hour: 98\.64% \(resets .*\) \| 4\.0h left \| 0\.2%\/h, proj 99% \(ok\)/);
+  }
 });
