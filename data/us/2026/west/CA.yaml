@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: ca-resident-base
-        program: ca-resident-base
+        program: ca-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01

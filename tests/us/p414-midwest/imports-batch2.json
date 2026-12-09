@@ -11,8 +11,8 @@
     {
       "path": "data/us/2026/midwest/IN.yaml",
       "sha256": "1a3522a1bdf3968bfd91b3d5b57d377875a30c94fca75eccd7bb792544f9fada",
-      "productionSha256": "de63487e5859001a375320d6c44dc2ecc6d63933131e8cd2b3638525b17ce979",
-      "change": "#600 review r2: corrected the CC-40 liability limit and added final 2026 evidence for child eligibility and ABLE. #600 review: whole-dollar IT-40, annual CT-40 benchmark, deferred credit and fuel evidence corrections. #608: Household CT-40 rates, guardianship and Schedule 5 credits. #662: Final EIC evidence and elderly claimant eligibility."
+      "productionSha256": "fce3af7935e3d4aacfa2433fd4a997ef0af704e8062feefa1a9ffb14c3ffc719",
+      "change": "#600 review r2: corrected the CC-40 liability limit and added final 2026 evidence for child eligibility and ABLE. #600 review: whole-dollar IT-40, annual CT-40 benchmark, deferred credit and fuel evidence corrections. #608: Household CT-40 rates, guardianship and Schedule 5 credits. #662: Final EIC evidence and elderly claimant eligibility. #743: Version IT-40 base (in-resident-income-v3) for Schedule 2 line 5 Social Security and Tier 1 railroad benefit deductions."
     },
     {
       "path": "data/us/2026/midwest/ND.yaml",
