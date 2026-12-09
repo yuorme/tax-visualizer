@@ -39,7 +39,41 @@ export function childCareAward(federal: number, total: number, quality: number, 
     roundedPercentOf(roundShare(federal, roundShare(scale, paid, total), scale), percent);
   return column(total - quality, rate) + column(quality, qualityRate);
 }
-function childCareRange(federal: number, total: number, possibleQuality: number, params: Fields) {
+/**
+ * The largest childCareAward over Star 5 payments quality(0) <= quality(1) <= ... <= quality(last). Each column
+ * rounds a nondecreasing function of its own payment, so over indexes i..j the award is at most the regular column
+ * at quality(i) plus the Star 5 column at quality(j). Ranges whose bound cannot beat the maximum are skipped (#734);
+ * the maximum is the same as inspecting every payment.
+ */
+function largestAward(
+  federal: number,
+  total: number,
+  last: number,
+  quality: (index: number) => number,
+  maximum: number,
+  params: Fields,
+) {
+  const scale = 10 ** number(params, "expense-share-decimals", "count");
+  const rate = number(params, "federal-credit-percent", "percent");
+  const qualityRate = rate * number(params, "quality-provider-multiplier", "multiplier");
+  const column = (paid: number, percent: number) =>
+    roundedPercentOf(roundShare(federal, roundShare(scale, paid, total), scale), percent);
+  // Search the higher half first: the Star 5 column has the larger rate, so its maximum tends to sit there.
+  const ranges: [number, number][] = [[0, last]];
+  for (let range = ranges.pop(); range; range = ranges.pop()) {
+    const [low, high] = range;
+    const bound = column(total - quality(low), rate) + column(quality(high), qualityRate);
+    if (bound <= maximum) continue;
+    if (low === high) maximum = bound;
+    else {
+      const middle = Math.floor((low + high) / 2);
+      ranges.push([low, middle], [middle + 1, high]);
+    }
+  }
+  return maximum;
+}
+
+export function childCareRange(federal: number, total: number, possibleQuality: number, params: Fields) {
   const scale = 10 ** number(params, "expense-share-decimals", "count");
   const rate = number(params, "federal-credit-percent", "percent");
   const ordinary = roundedPercentOf(federal, rate);
@@ -48,15 +82,25 @@ function childCareRange(federal: number, total: number, possibleQuality: number,
     const award = childCareAward(federal, total, quality, params);
     maximum = Math.max(maximum, award);
   };
+  // Every column below is defined for these payments, so skipping one cannot skip a coverage error.
+  const bounded = Number.isSafeInteger(total) && total > 0 && federal > 0 && Number.isFinite(federal);
   if (possibleQuality <= scale) {
-    for (let q = 1; q <= possibleQuality; q++) inspect(q);
+    if (bounded && Number.isSafeInteger(possibleQuality) && possibleQuality >= 1 && possibleQuality <= total)
+      maximum = largestAward(federal, total, possibleQuality - 1, i => i + 1, maximum, params);
+    else for (let q = 1; q <= possibleQuality; q++) inspect(q);
   } else {
     // The first whole-dollar payment at each rounded Star 5 share maximizes its regular column.
-    for (let share = 0; share <= scale; share++) {
-      const first = Math.max(0, Math.ceil(((share - 0.5) * total) / scale));
-      if (first > possibleQuality) break;
-      inspect(first);
-    }
+    const first = (share: number) => Math.max(0, Math.ceil(((share - 0.5) * total) / scale));
+    if (bounded) {
+      // first() never decreases, so the shares inspected are 0 through the last one within possibleQuality.
+      let last = scale;
+      while (last >= 0 && first(last) > possibleQuality) last--;
+      if (last >= 0) maximum = largestAward(federal, total, last, first, maximum, params);
+    } else
+      for (let share = 0; share <= scale; share++) {
+        if (first(share) > possibleQuality) break;
+        inspect(first(share));
+      }
   }
   // Rounded federal columns sum to at least the federal award. On whole-dollar columns the
   // rounded 50% credit covers any loss from moving those dollars out of the 25% column.

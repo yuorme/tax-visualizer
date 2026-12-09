@@ -44,7 +44,7 @@ export function electedEic(
     const field = earned === undefined ? "earnedIncome" : "agi";
     throw new CoverageError(
       `okPriorYearEic.${field}`,
-      `Enter prior-year ${field === "agi" ? "AGI" : "earned income"} for Form 511-EIC. See https://github.com/yuorme/tax-visualizer/issues/434.`,
+      `Enter prior-year ${field === "agi" ? "AGI" : "earned income"} for Form 511-EIC. See https://github.com/yuorme/tax-visualizer/issues/738.`,
     );
   }
   return award;
