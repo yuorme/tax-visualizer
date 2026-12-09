@@ -1369,6 +1369,10 @@ test("Bash guard identifies Codex exec by command and subcommand", t => {
     "(cat <<EOF)\ncodex exec is mentioned in text\nEOF",
     "git commit -m \"$(cat <<'EOF'\ncodex exec is mentioned\nEOF\n)\"",
     "cat <<EOF\nIt's only text\nEOF\n(echo codex exec)",
+    // Known over-denials accepted by the conservative heredoc rule (#748): only applied at the usage limit.
+    "printf '%s\\n' '<<' 'codex exec is mentioned'",
+    "echo done # << codex exec is mentioned",
+    "echo `echo codex exec`",
     // Keeps main's conservative group fallback behavior when no heredoc is present.
     "(echo codex exec)",
     'codex exec "$(cat brief.md)"',
