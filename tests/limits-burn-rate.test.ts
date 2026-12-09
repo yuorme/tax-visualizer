@@ -834,8 +834,15 @@ test("limits reports credits, the free-reset inventory, the plan and weekly arch
   f.write(
     ".claude/rate-limits-free-resets.json",
     JSON.stringify([
-      { provider: "claude", remaining: 1, expires_at: new Date((f.now + 5 * 86400) * 1000).toISOString() },
+      {
+        provider: "claude",
+        remaining: 1,
+        expires_at: new Date((f.now + 5 * 86400) * 1000).toISOString(),
+        anchor_effect: "keeps",
+      },
+      { provider: "gemini", remaining: 1, expires_at: new Date((f.now + 86400) * 1000).toISOString() },
       { provider: "codex", remaining: 1, expires_at: null, anchor_effect: "re-anchors" },
+      { provider: "codex", remaining: 1, expires_at: 1_900_000_000 },
       { provider: "nobody", remaining: 1 },
       { provider: "gemini", remaining: 1, expires_at: "2000-01-01T00:00:00Z" },
     ]),
@@ -859,29 +866,52 @@ test("limits reports credits, the free-reset inventory, the plan and weekly arch
   });
   assert.equal(out.credits.gemini.known, false);
   assert.match(out.credits.gemini.reason, /no credit balance/);
-  // Unknown providers and expired entries are dropped; a missing anchor_effect reads as unknown.
+  // Unknown providers, non-string expiries and expired entries are dropped; a missing anchor_effect reads as
+  // unknown, and an unknown anchor adds no capacity.
   assert.deepEqual(
     out.free_resets.entries.map((e: { provider: string; anchor_effect: string }) => [e.provider, e.anchor_effect]),
     [
-      ["claude", "unknown"],
+      ["claude", "keeps"],
+      ["gemini", "unknown"],
       ["codex", "re-anchors"],
     ],
   );
   assert.equal(out.plan.pools.claude.free_resets, 1);
   assert.equal(out.plan.pools.claude.free_reset_capacity, 100);
   assert.equal(out.plan.pools.codex.remaining, 0);
-  assert.deepEqual(out.plan.order.code, ["claude"]); // Codex is out of quota and Gemini is unknown here
+  // Codex is at 100% with a falling balance: a hard veto, not just a table flag. Gemini is unknown here, so only
+  // Claude's spare capacity that would otherwise expire (its free reset) can take work.
+  assert.deepEqual(out.plan.vetoes, { codex: "drawing credits" });
+  assert.deepEqual(out.plan.order.code, ["claude"]);
+  assert.equal(out.plan.planner, "claude");
   assert.equal(out.plan.claude_orchestrator.source, "default");
   assert.equal(out.burn.codex.weekly.projection_basis, "default");
   const text = f.runLimits([], f.now);
   assert.match(text, /Credits: Claude extra usage rejected \| Codex balance 1729\.62 DRAWING \| Gemini not exposed/);
   assert.match(text, /Plan claude: 90\.0% left, 28\.8 windows .* free resets 1/);
+  assert.match(text, /Plan VETO codex: drawing credits; start nothing new there/);
+  const assigned = JSON.parse(
+    f.runLimits(["--json", "--jobs", '[{"id":"#1","kind":"code","eligible":["codex"]},{"id":"#2","kind":"review"}]'], f.now),
+  );
+  assert.deepEqual(
+    assigned.plan.assignments.map((a: { id: string; pool: string | null; wait_until?: string }) => [
+      a.id,
+      a.pool,
+      a.wait_until ?? null,
+    ]),
+    [
+      ["#1", null, new Date(weeklyReset * 1000).toISOString()],
+      ["#2", "claude", null],
+    ],
+  );
+  assert.throws(() => f.runLimits(["--json", "--jobs", '[{"kind":"nap"}]'], f.now), /kind/);
 
   // Missing or corrupt files fail soft.
   f.write(".claude/rate-limits-free-resets.json", "{ not json");
   f.write(".codex/sessions/rollout-1.jsonl", "");
   const soft = JSON.parse(f.runLimits(["--json"], f.now));
   assert.equal(soft.free_resets.known, false);
+  assert.match(soft.free_resets.reason, /not valid JSON/);
   assert.equal(soft.credits.codex.known, false);
 
   // Completed 5h slots are archived and survive a weekly reset that clears the samples.

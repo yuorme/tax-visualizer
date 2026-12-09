@@ -999,8 +999,10 @@ test("limits selects the last weekly window from the rollout with the newest mti
   assert.equal(state.claude.five_hour, null);
   assert.match(state.claude.unknown_reasons.five_hour, /stale after reset/);
   assert.deepEqual(state.claude.seven_day, { used_percentage: 90, resets_at: f.reset });
+  // The five-hour window (300 minutes) is read too: it gates admission and the credit veto.
   assert.deepEqual(state.codex, {
     weekly: { used_percentage: 19, resets_at: f.reset },
+    five_hour: { used_percentage: 99, resets_at: f.reset },
     models: { sol: "gpt-6.10-sol", astra: "gpt-6.1-astra" },
   });
   assert.ok(f.run("limits").includes(`Codex weekly: 19% (resets ${new Date(f.reset * 1000).toISOString()})`));

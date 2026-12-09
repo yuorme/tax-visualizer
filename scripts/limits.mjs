@@ -22,8 +22,10 @@ import {
   writeJsonAtomically,
 } from "./refresh-limits.mjs";
 import {
-  allocationOrder,
+  buildPoolsPlan,
   claudeFloor,
+  jobKinds,
+  jobPools,
   mergeArchive,
   planDefaults,
   poolPlan,
@@ -48,6 +50,7 @@ const codexObservedAt = new WeakMap();
 const agyTimeoutMs = 10_000;
 const minBurnSpanSec = 60;
 const resetJumpToleranceSec = 300;
+const staleEmptyLockMs = 2_000;
 const usageDropTolerance = 0.05;
 const maxHistorySamples = { five_hour: 100, seven_day: 400, weekly: 400 };
 const burnTargetSpanSec = { five_hour: 2 * 3600, seven_day: 24 * 3600, weekly: 24 * 3600 };
@@ -193,35 +196,37 @@ export function claudeRefreshResult({ claude, overdue }, reason) {
   return claude;
 }
 
-// Codex rate_limits carry a credits block: has_credits, unlimited and balance (a decimal string).
-export function codexCredits(first, last, weekly) {
+// Codex rate_limits carry a credits block: has_credits, unlimited and balance (a decimal string). `first` is the
+// first block after the newest window reset in the rollout, so a balance drop from before a reset is not counted.
+export function codexCredits(first, last, windows = {}) {
   if (!last || typeof last !== "object") return { known: false, reason: "no credits block in the newest rollout" };
   const balance = Number.parseFloat(last.balance);
   const startBalance = Number.parseFloat(first?.balance);
   const known = typeof last.has_credits === "boolean";
   if (!known) return { known: false, reason: "credits block has no has_credits flag" };
+  const spent =
+    Number.isFinite(balance) && Number.isFinite(startBalance) ? Math.round((startBalance - balance) * 100) / 100 : null;
+  const full = [windows.weekly, windows.five_hour].some(w => w && w.used_percentage >= 100);
   return {
     known: true,
     has_credits: last.has_credits,
     unlimited: last.unlimited === true,
     balance: Number.isFinite(balance) ? balance : null,
-    spent_in_session:
-      Number.isFinite(balance) && Number.isFinite(startBalance)
-        ? Math.round((startBalance - balance) * 100) / 100
-        : null,
-    // Plan quota is gone and the account holds credits, so new work draws on them.
-    drawing: Boolean(weekly && weekly.used_percentage >= 100 && last.has_credits && last.unlimited !== true),
+    spent_in_session: spent,
+    // A window is exhausted while the account holds credits, or the balance is falling: new work draws on them.
+    drawing: Boolean((full && last.has_credits && last.unlimited !== true) || (spent !== null && spent > 0)),
   };
 }
 
-let lastCodexCredits = { first: null, last: null };
+const codexWindowMinutes = { weekly: 10080, five_hour: 300 };
 
-async function codexWeekly() {
-  lastCodexCredits = { first: null, last: null };
+// The newest rollout's weekly and five-hour windows, plus its credits blocks since the newest window reset.
+export async function codexReading() {
+  const empty = { weekly: null, five_hour: null, credits: { first: null, last: null } };
   const cwd = join(home, ".codex/sessions");
   let newest;
   let newestTime = -Infinity;
-  let weekly = null;
+  const windows = { weekly: null, five_hour: null };
   let observedAt = null;
   let firstCredits = null;
   let lastCredits = null;
@@ -234,7 +239,7 @@ async function codexWeekly() {
         newestTime = stat.mtimeMs;
       }
     }
-    if (!newest) return null;
+    if (!newest) return empty;
     const lines = createInterface({ input: fs.createReadStream(newest), crlfDelay: Infinity });
     for await (const line of lines) {
       if (!line.includes('"rate_limits"')) continue;
@@ -245,52 +250,64 @@ async function codexWeekly() {
         continue; // The session may still be writing its last record.
       }
       const limits = parsed?.payload?.rate_limits;
+      let reset = false;
+      for (const [key, minutes] of Object.entries(codexWindowMinutes)) {
+        const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === minutes);
+        if (!w) continue;
+        const usage = windowUsage(w.used_percent, w.resets_at);
+        const prev = windows[key];
+        if (prev && usage && usage.used_percentage < prev.used_percentage - usageDropTolerance) reset = true;
+        windows[key] = usage;
+        if (key === "weekly") {
+          const ts = Date.parse(parsed?.timestamp);
+          observedAt = Number.isFinite(ts) && ts > 0 ? ts / 1000 : null;
+        }
+      }
       if (limits?.credits && typeof limits.credits === "object") {
+        if (reset) firstCredits = null;
         firstCredits ??= limits.credits;
         lastCredits = limits.credits;
       }
-      const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === 10080);
-      if (w) {
-        weekly = windowUsage(w.used_percent, w.resets_at);
-        const ts = Date.parse(parsed?.timestamp);
-        observedAt = Number.isFinite(ts) && ts > 0 ? ts / 1000 : null;
-        if (weekly && weekly.resets_at * 1000 <= Date.now()) {
-          weekly.used_percentage = 0;
-          weekly.resets_at = null;
-          observedAt = null;
-        }
-      }
     }
   } catch {
-    return null;
+    return empty;
   }
-  if (weekly && observedAt !== null) codexObservedAt.set(weekly, observedAt);
-  lastCodexCredits = { first: firstCredits, last: lastCredits };
-  return weekly;
+  if (windows.weekly && windows.weekly.resets_at * 1000 <= Date.now()) {
+    windows.weekly = { used_percentage: 0, resets_at: null };
+    observedAt = null;
+  }
+  if (windows.five_hour && windows.five_hour.resets_at * 1000 <= Date.now()) windows.five_hour = null;
+  if (windows.weekly && observedAt !== null) codexObservedAt.set(windows.weekly, observedAt);
+  return { ...windows, credits: { first: firstCredits, last: lastCredits } };
 }
 
-function claudeCredits(nowMs = Date.now()) {
+function claudeCredits(nowMs = Date.now(), claude = {}) {
   // Probe readings keep the rate_limit_event overage fields; the status line exposes none, and no balance exists.
-  const readings = readClaudeProbeReadings().filter(
-    r => r?.overage && Number.isFinite(r.overage.source_at) && nowMs - r.overage.source_at * 1000 <= maxClaudeAgeMs,
-  );
+  const full = [claude.five_hour, claude.seven_day].some(w => w && w.used_percentage >= 100);
+  const readings = readClaudeProbeReadings().filter(r => {
+    const age = nowMs - r?.overage?.source_at * 1000;
+    return Number.isFinite(age) && age >= 0 && age <= maxClaudeAgeMs;
+  });
   const newest = readings.sort((a, b) => b.overage.source_at - a.overage.source_at)[0]?.overage;
-  if (!newest) return { known: false, reason: "no recent Claude probe reading with overage fields" };
+  if (!newest) return { known: false, reason: "no recent Claude probe reading with overage fields", drawing: full };
   return {
     known: true,
     balance: null,
     overage_status: newest.status,
     disabled_reason: newest.disabled_reason,
-    drawing: newest.using === true,
+    // Extra usage in use, or a window at 100%: treated as drawing so no new work starts.
+    drawing: newest.using === true || full,
   };
 }
 
-function geminiCredits() {
+function geminiCredits(gemini = {}) {
   const settings = readJson(join(home, ".gemini/antigravity-cli/settings.json"));
   return {
     known: false,
     reason: "agy usage --json exposes no credit balance or overage state",
     use_g1_credits: typeof settings?.useG1Credits === "boolean" ? settings.useG1Credits : null,
+    // No balance is exposed, so a window at 100% counts as drawing.
+    drawing: [gemini.five_hour, gemini.seven_day].some(w => w && w.used_percentage >= 100),
   };
 }
 
@@ -299,15 +316,26 @@ const anchorEffects = ["keeps", "re-anchors", "unknown"];
 
 // User-maintained inventory: [{ provider, remaining, expires_at, anchor_effect }]; providers expose no count.
 export function readFreeResets(path = freeResetsPath, nowMs = Date.now()) {
-  const data = readJson(path);
-  if (data === null) return { known: false, reason: "no free-reset inventory file", entries: [] };
+  let text;
+  try {
+    text = fs.readFileSync(path, "utf8");
+  } catch {
+    return { known: false, reason: "no free-reset inventory file", entries: [] };
+  }
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return { known: false, reason: "free-reset inventory is not valid JSON", entries: [] };
+  }
   const list = Array.isArray(data) ? data : data?.resets;
   if (!Array.isArray(list)) return { known: false, reason: "free-reset inventory is not a list", entries: [] };
   const entries = [];
   for (const item of list) {
-    const expires = item?.expires_at == null ? null : Date.parse(item.expires_at);
+    const expires = typeof item?.expires_at === "string" ? Date.parse(item.expires_at) : null;
     if (
       !["claude", "codex", "gemini"].includes(item?.provider) ||
+      (item.expires_at != null && typeof item.expires_at !== "string") ||
       !Number.isInteger(item.remaining) ||
       item.remaining < 0 ||
       (expires !== null && !Number.isFinite(expires))
@@ -603,20 +631,30 @@ function foldBurnSample(existing, curr, nowSec) {
   return appendBurnSample(existing, curr);
 }
 
-// Completed 5h slots of each weekly window and the peak of each Claude 5h window, kept across resets.
-function updateArchive(previous, history, nowSec) {
+// Completed 5h slots of each weekly window and the peak of each Claude 5h window, kept across resets. Reset times
+// jitter by up to resetJumpToleranceSec between readings of one window, so slots are anchored on the window's
+// first reset reading and archive keys within that tolerance are one entry.
+export function updateArchive(previous, history, nowSec) {
   const prev = previous && typeof previous === "object" && !Array.isArray(previous) ? previous : {};
   const archive = {};
+  const tolerance = resetJumpToleranceSec;
   for (const key of Object.keys(weeklyArchiveKeys)) {
     const samples = history[key] ?? [];
-    archive[key] = mergeArchive(prev[key], slotBurns(samples, samples.at(-1)?.resets_at), nowSec);
+    const anchor = samples.find(s => Number.isFinite(s.resets_at))?.resets_at;
+    archive[key] = mergeArchive(prev[key], slotBurns(samples, anchor), nowSec, "start", {
+      tolerance,
+      combine: (old, fresh) => ({ ...fresh, end: old.end }),
+    });
   }
   const five = history.claude_five_hour ?? [];
   const reset = five.at(-1)?.resets_at;
   const peak = Number.isFinite(reset)
-    ? [{ resets_at: reset, peak: Math.max(...five.filter(s => s.resets_at === reset).map(s => s.used)) }]
+    ? [{ resets_at: reset, peak: Math.max(...five.filter(s => sameReset(s.resets_at, reset)).map(s => s.used)) }]
     : [];
-  archive.claude_five_hour_peaks = mergeArchive(prev.claude_five_hour_peaks, peak, nowSec, "resets_at");
+  archive.claude_five_hour_peaks = mergeArchive(prev.claude_five_hour_peaks, peak, nowSec, "resets_at", {
+    tolerance,
+    combine: (old, fresh) => ({ ...fresh, peak: Math.max(old.peak, fresh.peak) }),
+  });
   return archive;
 }
 
@@ -666,7 +704,14 @@ function acquireHistoryLock() {
       if (error.code !== "EEXIST") return false;
       try {
         const pid = Number.parseInt(fs.readFileSync(historyLockPath, "utf8"), 10);
-        if (Number.isInteger(pid) && pid > 0) {
+        if (!Number.isInteger(pid)) {
+          // The holder writes its pid right after creating the lock; an empty lock older than that is stale.
+          const stat = fs.statSync(historyLockPath, { throwIfNoEntry: false });
+          if (stat && Date.now() - stat.mtimeMs > staleEmptyLockMs) {
+            fs.rmSync(historyLockPath, { force: true });
+            continue;
+          }
+        } else if (pid > 0) {
           try {
             process.kill(pid, 0);
           } catch (killErr) {
@@ -830,6 +875,10 @@ export function displayWindow(w, reason, burn) {
       const pending = burn.projection_basis === "default" ? ", no window history" : "";
       parts.push(`${burn.burn_rate_per_hour.toFixed(1)}%/h${burn.runs_dry ? " (DRY)" : ""}${pending}`);
     }
+  } else if (burn.projected_at_reset !== null && burn.projection_basis === "history") {
+    // First sample after a reset: no slope yet, but the window median still projects the week.
+    const projPct = burn.runs_dry ? burn.projected_at_reset.toFixed(0) : Math.min(99, Math.round(burn.projected_at_reset));
+    parts.push(`proj ${projPct}% (${burn.runs_dry ? "DRY" : "ok"}; window median)`);
   } else if (burn.runs_dry === true) {
     parts.push("DRY");
   }
@@ -861,28 +910,44 @@ function revalidateAgyGroup(group, label, now) {
   }
 }
 
-export async function printLimits(json = false, claude = claudeLimits(), signal, fetchAgyUsage = runAgyUsage) {
-  const [weekly, { gemini, agy_claude }] = await Promise.all([codexWeekly(), agyLimits(signal, fetchAgyUsage)]);
+export async function printLimits(
+  json = false,
+  claude = claudeLimits(),
+  signal,
+  fetchAgyUsage = runAgyUsage,
+  pendingJobs = [],
+) {
+  const [reading, { gemini, agy_claude }] = await Promise.all([codexReading(), agyLimits(signal, fetchAgyUsage)]);
   if (signal?.aborted) return;
   const now = Date.now();
   revalidateClaude(claude, now);
+  const weekly = reading.weekly;
   if (weekly && weekly.resets_at !== null && weekly.resets_at * 1000 <= now) {
     weekly.used_percentage = 0;
     weekly.resets_at = null;
     codexObservedAt.delete(weekly);
   }
+  const codexFive = reading.five_hour && reading.five_hour.resets_at * 1000 > now ? reading.five_hour : null;
   revalidateAgyGroup(gemini, "gemini", now);
   revalidateAgyGroup(agy_claude, "agy_claude", now);
   const models = newestModels();
-  const codex = { weekly, models };
+  const codex = { weekly, five_hour: codexFive, models };
   const burn = updateBurnHistory({ claude, codex, gemini, agy_claude }, now);
   const free_resets = readFreeResets(freeResetsPath, now);
   const credits = {
-    claude: claudeCredits(now),
-    codex: codexCredits(lastCodexCredits.first, lastCodexCredits.last, weekly),
-    gemini: geminiCredits(),
+    claude: claudeCredits(now, claude),
+    codex: codexCredits(reading.credits.first, reading.credits.last, { weekly, five_hour: codexFive }),
+    gemini: geminiCredits(gemini),
   };
-  const plan = buildPlan({ claude, codex, gemini }, historyFor.get(burn), readJobs(jobsPath), free_resets, now / 1000);
+  const plan = buildPlan(
+    { claude, codex, gemini },
+    historyFor.get(burn),
+    readJobs(jobsPath),
+    free_resets,
+    now / 1000,
+    credits,
+    pendingJobs,
+  );
   if (json) {
     console.log(JSON.stringify({ claude, codex, gemini, agy_claude, burn, plan, credits, free_resets }));
     return;
@@ -897,6 +962,7 @@ export async function printLimits(json = false, claude = claudeLimits(), signal,
   const gem7 = displayWindow(gemini.seven_day, gemini.unknown_reasons.seven_day, burn.gemini.seven_day);
   const agy5 = displayWindow(agy_claude.five_hour, agy_claude.unknown_reasons.five_hour, burn.agy_claude.five_hour);
   const agy7 = displayWindow(agy_claude.seven_day, agy_claude.unknown_reasons.seven_day, burn.agy_claude.seven_day);
+  if (codexFive) console.log(`Codex five-hour: ${displayWindow(codexFive)}`);
   console.log(
     `Codex weekly: ${displayWindow(weekly, undefined, burn.codex.weekly)}\n` +
       `Codex models: Sol ${models.sol ?? "unknown"}, Astra ${models.astra ?? "unknown"}\n` +
@@ -909,10 +975,10 @@ export async function printLimits(json = false, claude = claudeLimits(), signal,
   console.log(`Credits: ${creditsLine(credits)}`);
 }
 
-export function buildPlan({ claude, codex, gemini }, history, jobs, freeResets, nowSec) {
+export function buildPlan({ claude, codex, gemini }, history, jobs, freeResets, nowSec, credits = {}, pending = []) {
   const archive = history?.archive ?? {};
   const weekly = { claude: claude.seven_day, codex: codex.weekly, gemini: gemini.seven_day };
-  const fiveHour = { claude: claude.five_hour, codex: null, gemini: gemini.five_hour };
+  const fiveHour = { claude: claude.five_hour, codex: codex.five_hour ?? null, gemini: gemini.five_hour };
   const entries = freeResets?.entries ?? [];
   const pools = {};
   for (const [key, pool] of Object.entries(weeklyArchiveKeys)) {
@@ -926,18 +992,25 @@ export function buildPlan({ claude, codex, gemini }, history, jobs, freeResets, 
       defaults: planDefaults.pools[pool],
       freeResets: entries,
       fiveHour: fiveHour[pool],
+      credits: credits[pool],
     });
   }
   const orchestrator = claudeFloor({ fiveHour: claude.five_hour, peaks: archive.claude_five_hour_peaks, jobs, nowSec });
-  const fiveUsed = { claude: claude.five_hour?.used_percentage, gemini: gemini.five_hour?.used_percentage };
-  const order = kind => allocationOrder(pools, { kind, claude: orchestrator, fiveHour: fiveUsed });
-  return { pools, claude_orchestrator: orchestrator, order: { code: order("code"), review: order("review") } };
+  return buildPoolsPlan({
+    pools,
+    claude_orchestrator: orchestrator,
+    claude_five_hour_resets_at: claude.five_hour?.resets_at ?? null,
+    jobs: pending,
+  });
 }
 
 const fixed = (value, digits = 1) => (value === null || value === undefined ? "?" : value.toFixed(digits));
 
 export function planLines(plan) {
   const lines = [];
+  for (const [pool, veto] of Object.entries(plan.vetoes ?? {})) {
+    lines.push(`Plan VETO ${pool}: ${veto}; start nothing new there (purchased credits are never planned)`);
+  }
   for (const [pool, p] of Object.entries(plan.pools)) {
     if (!p.known) {
       lines.push(`Plan ${pool}: unknown`);
@@ -954,23 +1027,53 @@ export function planLines(plan) {
         `review reserve ${fixed(p.review_reserve)}% | target ${fixed(p.target_per_window)}%/window${resets}`,
     );
   }
+  const w = plan.workers;
+  lines.push(
+    `Plan workers (${w.members.join(" + ") || "none"}, plan $): ${fixed(w.remaining_usd, 2)} left | ` +
+      `spend-down ${fixed(w.spend_down_usd, 2)} | reserve ${fixed(w.review_reserve_usd, 2)} | ` +
+      `target ${fixed(w.target_usd_per_window, 2)}/window`,
+  );
   const o = plan.claude_orchestrator;
   lines.push(
     `Plan Claude floor: orchestrator ${fixed(o.floor_5h)}% of 5h (${o.source}), job ceiling ` +
       `${fixed(o.job_ceiling_5h)}% | order code ${plan.order.code.join(" > ") || "none"}, ` +
-      `review ${plan.order.review.join(" > ") || "none"}`,
+      `review ${plan.order.review.join(" > ") || "none"} | planner ${plan.planner}`,
   );
+  for (const a of plan.assignments ?? []) {
+    lines.push(`Plan job ${a.id ?? "?"} (${a.kind}): ${a.pool ? `${a.pool}, start now` : `wait until ${a.wait_until ?? "?"}`}`);
+  }
   return lines;
 }
 
 export function creditsLine(credits) {
   const claude = credits.claude.known
     ? `Claude extra usage ${credits.claude.overage_status ?? "?"}${credits.claude.drawing ? " DRAWING" : ""}`
-    : "Claude unknown";
+    : `Claude unknown${credits.claude.drawing ? " DRAWING" : ""}`;
   const codex = credits.codex.known
     ? `Codex balance ${credits.codex.balance?.toFixed(2) ?? "?"}${credits.codex.drawing ? " DRAWING" : ""}`
     : "Codex unknown";
-  return `${claude} | ${codex} | Gemini not exposed`;
+  const g1 = credits.gemini.use_g1_credits === null ? "" : `, G1 credits ${credits.gemini.use_g1_credits ? "on" : "off"}`;
+  return `${claude} | ${codex} | Gemini not exposed${g1}${credits.gemini.drawing ? " DRAWING" : ""}`;
+}
+
+// --jobs '<json array>': pending jobs [{ id, kind, eligible? }] for plan.assignments.
+export function parsePendingJobs(text) {
+  let jobs;
+  try {
+    jobs = JSON.parse(text ?? "");
+  } catch {
+    throw new Error("--jobs expects a JSON array.");
+  }
+  if (!Array.isArray(jobs)) throw new Error("--jobs expects a JSON array.");
+  for (const job of jobs) {
+    if (!job || typeof job !== "object" || !jobKinds.includes(job.kind)) {
+      throw new Error(`Each job needs a kind: ${jobKinds.join(", ")}.`);
+    }
+    if (job.eligible !== undefined && !(Array.isArray(job.eligible) && job.eligible.every(p => jobPools.includes(p)))) {
+      throw new Error(`Job eligible must list pools from ${jobPools.join(", ")}.`);
+    }
+  }
+  return jobs;
 }
 
 async function showLimits(args, signal) {
@@ -986,7 +1089,9 @@ async function showLimits(args, signal) {
     state = claudeRefreshState();
   }
   const json = args.includes("--json");
-  await printLimits(json, claudeRefreshResult(state, reason), signal);
+  const jobsFlag = args.indexOf("--jobs");
+  const pending = jobsFlag >= 0 ? parsePendingJobs(args[jobsFlag + 1]) : [];
+  await printLimits(json, claudeRefreshResult(state, reason), signal, runAgyUsage, pending);
   if (signal.aborted) return;
   if (!json) {
     for (const outcome of readClaudeProbeLog()) console.log(`Claude probe: ${outcome}`);
@@ -1062,6 +1167,7 @@ if (import.meta.main) {
   }
   try {
     if (logFlag < 0) recordClaudeAgents(args);
+    if (args.includes("--jobs")) parsePendingJobs(args[args.indexOf("--jobs") + 1]);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
