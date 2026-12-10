@@ -213,3 +213,34 @@ test("round 3 blocker 4: no planner run takes the only slot a pending review nee
   assert.equal(roomy.planner_model, "haiku");
   assert.equal(roomy.assignments[0].pool, "gemini");
 });
+
+test("round 3 blocker 5: flexible coding goes to the pool that keeps a queued Codex-only review runnable", t => {
+  const f = fixture(t);
+  f.setClaude(30, 100);
+  // Codex 94% weekly with a day left: its last 6 points fit either the coding job or the review, not both.
+  f.writeCodex(f.codexLine(f.now, 94, f.now + D, 5, f.now + H));
+  f.setGemini(20, 20);
+  const { plan } = f.read([job("code", "code", "codex", "gemini"), job("review", "review", "codex")]);
+  assert.deepEqual(
+    plan.assignments.map((a: { pool: string | null }) => a.pool),
+    ["gemini", "codex"],
+  );
+  // With no review queued, coding still leaves Codex's own review need in place.
+  const alone = f.read([job("code", "code", "codex", "gemini")]).plan;
+  assert.equal(alone.assignments[0].pool, "gemini");
+});
+
+test("round 3 blocker 5: a reserve-blocked job wakes at the next worker reset that restores shared headroom", t => {
+  const f = fixture(t);
+  f.setClaude(30, 100);
+  // Codex 85% with six days left holds its review need; Gemini at 85% resets in one hour.
+  f.writeCodex(f.codexLine(f.now, 85, f.now + 6 * D, 5, f.now + 2 * H));
+  f.setGemini(90, 85, f.now + 5 * H, f.now + H);
+  const before = f.read([job("work", "code", "codex")]);
+  assert.equal(before.plan.assignments[0].pool, null);
+  assert.equal(before.plan.assignments[0].wait_until, iso(f.now + H));
+  // Replaying Gemini's reset: the same job starts.
+  f.setGemini(90, 0, f.now + 5 * H, null);
+  const after = f.read([job("work", "code", "codex")], f.now + H + 60);
+  assert.equal(after.plan.assignments[0].pool, "codex");
+});

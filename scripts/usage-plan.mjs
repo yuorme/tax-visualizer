@@ -595,7 +595,7 @@ function blockInfo(plan, pool, kind) {
   }
   // Reviews may spend the pooled review reserve and planner runs are orchestration; other work keeps it.
   if (isPaced(kind) && (plan.workers?.headroom_usd ?? 0) < cost.week * entry.usd_per_pct) {
-    return { reason: "worker pool review reserve", window: "weekly" };
+    return { reason: "worker pool review reserve", window: "reserve" };
   }
   // Pacing: coding starts while the current window's paced budget has anything left.
   if (isPaced(kind) && Number.isFinite(entry.window_budget_left) && entry.window_budget_left <= 0) {
@@ -646,6 +646,8 @@ function nextCapacityAt(plan, pool, kind) {
       return five;
     case "pacing":
       return finite(entry.window_ends_at);
+    case "reserve":
+      return reserveWakeAt(plan);
     case "next": {
       const times = [five, weekly].filter(value => value !== null);
       return times.length ? Math.min(...times) : null;
@@ -653,6 +655,18 @@ function nextCapacityAt(plan, pool, kind) {
     default:
       return null;
   }
+}
+
+// The pooled reserve frees up at the first reset that adds worker headroom: any worker's weekly reset, or the
+// moment a credit-vetoed worker's veto lifts and its quota rejoins the pool.
+function reserveWakeAt(plan) {
+  const times = workerPools.flatMap(name => {
+    const entry = plan.pools[name];
+    if (!entry?.known) return [];
+    const lift = entry.credit_veto ? nextCapacityAt(plan, name, "review") : null;
+    return [entry.weekly_resets_at, lift].filter(Number.isFinite);
+  });
+  return times.length ? Math.min(...times) : null;
 }
 
 function charge(plan, pool, kind) {
@@ -680,6 +694,41 @@ function charge(plan, pool, kind) {
   plan.workers = workerPool(plan.pools);
 }
 
+function placeJob(state, job, rest, lookahead) {
+  const kind = jobKinds.includes(job?.kind) ? job.kind : "code";
+  const eligible = Array.isArray(job?.eligible) ? job.eligible.filter(pool => jobPools.includes(pool)) : jobPools;
+  const order = allocationOrder(state, { kind, eligible });
+  // Among the pools that can take a job, prefer the one that lets the most later jobs start, then (for coding)
+  // one that still holds its own review need, so a provider-only review is not stranded; ties keep the order.
+  let pool = order[0] ?? null;
+  if (lookahead && order.length > 1) {
+    let best = -1;
+    for (const candidate of order) {
+      const trial = structuredClone(state);
+      charge(trial, candidate, kind);
+      const started = runJobs(trial, rest, false).filter(a => a.pool).length;
+      const entry = trial.pools[candidate];
+      const keeps = !isPaced(kind) || entry.remaining >= (entry.review_need ?? 0) ? 1 : 0;
+      if (started * 2 + keeps > best) {
+        best = started * 2 + keeps;
+        pool = candidate;
+      }
+    }
+  }
+  if (pool) {
+    const cost = jobCosts(state.pools[pool], kind);
+    charge(state, pool, kind);
+    return { id: job?.id ?? null, kind, pool, cost_week: cost.week, cost_5h: cost.five, action: "start now" };
+  }
+  const times = eligible.map(name => nextCapacityAt(state, name, kind)).filter(Number.isFinite);
+  const waitUntil = times.length ? new Date(Math.min(...times) * 1000).toISOString() : null;
+  return { id: job?.id ?? null, kind, pool: null, wait_until: waitUntil, action: waitUntil ? "wait" : "hold" };
+}
+
+function runJobs(state, jobs, lookahead) {
+  return jobs.map((job, i) => placeJob(state, job, jobs.slice(i + 1), lookahead));
+}
+
 // Assign pending jobs in order, charging each job's cost to every window of its pool before the next one. The
 // planner's own run is charged first. jobs: [{ id, kind, eligible?: pools }]. A job no pool can take gets the
 // earliest time an eligible pool frees up.
@@ -688,19 +737,7 @@ export function assignJobs(plan, jobs = [], { planner = plan.planner } = {}) {
   if (jobPools.includes(planner) && blockReason(state, planner, "plan") === null) {
     charge(state, planner, "plan");
   }
-  return jobs.map(job => {
-    const kind = jobKinds.includes(job?.kind) ? job.kind : "code";
-    const eligible = Array.isArray(job?.eligible) ? job.eligible.filter(pool => jobPools.includes(pool)) : jobPools;
-    const pool = allocationOrder(state, { kind, eligible })[0] ?? null;
-    if (pool) {
-      const cost = jobCosts(state.pools[pool], kind);
-      charge(state, pool, kind);
-      return { id: job?.id ?? null, kind, pool, cost_week: cost.week, cost_5h: cost.five, action: "start now" };
-    }
-    const times = eligible.map(name => nextCapacityAt(state, name, kind)).filter(Number.isFinite);
-    const waitUntil = times.length ? new Date(Math.min(...times) * 1000).toISOString() : null;
-    return { id: job?.id ?? null, kind, pool: null, wait_until: waitUntil, action: waitUntil ? "wait" : "hold" };
-  });
+  return runJobs(state, jobs, true);
 }
 
 // The planner is Claude's planner subagent on Haiku (Sonnet when Haiku is unavailable); `direct` means the

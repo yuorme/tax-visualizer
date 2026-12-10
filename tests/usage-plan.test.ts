@@ -606,9 +606,11 @@ test("round 2 priority 2: coding never spends the pooled review reserve, which i
   const spent80 = a80.reduce((sum, a) => sum + usd(p80, a), 0);
   assert.ok(spent80 <= 5.36, `spent ${spent80}`);
   assert.ok(p80.workers.remaining_usd - spent80 >= 7.57);
+  // Round 3: coding goes to Gemini while it can, because Codex's 20 points barely hold its own 16.4-point review
+  // need; Codex takes coding only once Gemini's five-hour window is full.
   assert.deepEqual(
     a80.map(a => a.pool),
-    ["codex", "gemini", "gemini", "gemini", null, null],
+    ["gemini", "gemini", "gemini", "codex", null, null],
   );
   // Sol: Codex 90% ($4.62 left) + Gemini 20% / 10% five-hour: the $7.57 need is not clipped to Codex's $4.62.
   const p90 = plan({ codex: pool("codex", 90, 6 * day), gemini });
