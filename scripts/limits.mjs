@@ -275,10 +275,13 @@ export function expireCodexWindows(reading, nowMs) {
 // Rollouts tried, newest first: a newer session may hold only metadata, with no quota record yet.
 const maxRolloutsTried = 20;
 
-// One rollout's last weekly and five-hour windows, plus its credits blocks since the newest window reset.
+// One rollout's last weekly and five-hour windows, plus its credits blocks since the newest window reset. `lastAt` is
+// its last quota record and `resetSeen` says whether a window reset inside it.
 async function readRollout(path) {
   const windows = { weekly: null, five_hour: null };
   let observedAt = null;
+  let lastAt = null;
+  let resetSeen = false;
   let firstCredits = null;
   let lastCredits = null;
   const lines = createInterface({ input: fs.createReadStream(path), crlfDelay: Infinity });
@@ -293,6 +296,7 @@ async function readRollout(path) {
     const limits = parsed?.payload?.rate_limits;
     const ts = Date.parse(parsed?.timestamp);
     const recordAt = Number.isFinite(ts) && ts > 0 ? ts / 1000 : null;
+    if (recordAt !== null) lastAt = recordAt;
     for (const [key, minutes] of Object.entries(codexWindowMinutes)) {
       // A record past a window's reset starts a fresh window and credit baseline even when it omits that window,
       // so a draw after the reset is measured from the first block after it.
@@ -300,13 +304,17 @@ async function readRollout(path) {
       if (recordAt !== null && prev && prev.resets_at !== null && prev.resets_at <= recordAt) {
         windows[key] = { used_percentage: 0, resets_at: null };
         firstCredits = null;
+        resetSeen = true;
         if (key === "weekly") observedAt = null;
       }
       const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === minutes);
       if (!w) continue;
       const usage = codexWindowUsage(w.used_percent, w.resets_at);
       // A reset starts a new credit baseline even when this record carries no credits block.
-      if (codexWindowReset(windows[key], usage, recordAt)) firstCredits = null;
+      if (codexWindowReset(windows[key], usage, recordAt)) {
+        firstCredits = null;
+        resetSeen = true;
+      }
       windows[key] = usage;
       if (key === "weekly") observedAt = recordAt;
     }
@@ -315,13 +323,17 @@ async function readRollout(path) {
       lastCredits = limits.credits;
     }
   }
-  return { windows, observedAt, firstCredits, lastCredits };
+  return { windows, observedAt, lastAt, resetSeen, firstCredits, lastCredits };
 }
 
-// The most recent rollout with a quota window: its windows and credits blocks since its newest window reset.
+// The most recent rollout with a quota window: its windows and credits blocks since its newest window reset. A newer
+// rollout may omit a window: each one it omits is carried forward from the newest older rollout that holds it while
+// that window's reset is still ahead. When no reset separates the rollouts, the older credit baseline is carried
+// too, so a draw seen there still counts.
 export async function codexReading() {
   const empty = { weekly: null, five_hour: null, credits: { first: null, last: null } };
   const cwd = join(home, ".codex/sessions");
+  const nowMs = Date.now();
   let files;
   try {
     files = fs
@@ -337,19 +349,47 @@ export async function codexReading() {
   } catch {
     return empty;
   }
-  for (const { path } of files) {
+  const keys = Object.keys(codexWindowMinutes);
+  let merged = null;
+  for (const { path, mtimeMs } of files) {
+    if (merged) {
+      // A rollout last written longer ago than every missing window's length holds no unreset window.
+      const missing = keys.filter(key => !merged.windows[key]);
+      if (!missing.length) break;
+      if (mtimeMs < nowMs - Math.max(...missing.map(key => codexWindowMinutes[key])) * minuteMs) break;
+    }
     let rollout;
     try {
       rollout = await readRollout(path);
     } catch {
       continue;
     }
-    const { windows, observedAt, firstCredits, lastCredits } = rollout;
+    const { windows, observedAt, lastAt, resetSeen, firstCredits, lastCredits } = rollout;
     if (!windows.weekly && !windows.five_hour) continue;
-    if (windows.weekly && observedAt !== null) codexObservedAt.set(windows.weekly, observedAt);
-    return expireCodexWindows({ ...windows, credits: { first: firstCredits, last: lastCredits } }, Date.now());
+    if (!merged) {
+      merged = { windows: { ...windows }, observedAt, lastAt, linked: !resetSeen, first: firstCredits, last: lastCredits };
+      continue;
+    }
+    // No reset separates this older rollout from the newer ones when every window both hold continues.
+    const linked =
+      merged.linked &&
+      keys.every(
+        key => !windows[key] || !merged.windows[key] || !codexWindowReset(windows[key], merged.windows[key], merged.lastAt),
+      );
+    for (const key of keys) {
+      const w = windows[key];
+      if (merged.windows[key] || !w || w.resets_at === null || w.resets_at * 1000 <= nowMs) continue;
+      merged.windows[key] = w;
+      if (key === "weekly") merged.observedAt = observedAt;
+    }
+    if (linked && firstCredits) merged.first = firstCredits;
+    merged.last ??= lastCredits;
+    merged.linked = linked && !resetSeen;
   }
-  return empty;
+  if (!merged) return empty;
+  const { windows, observedAt, first, last } = merged;
+  if (windows.weekly && observedAt !== null) codexObservedAt.set(windows.weekly, observedAt);
+  return expireCodexWindows({ ...windows, credits: { first, last } }, nowMs);
 }
 
 function claudeCredits(nowMs = Date.now(), claude = {}) {

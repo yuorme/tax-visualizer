@@ -348,3 +348,56 @@ test("round 4 blocker 1: a future-dated probe cannot erase the last valid observ
   writeProbe(f, f.now - 5 * 60, 40, f.now + 4 * H, "bbbbbb");
   assert.equal(f.read(pending, f.now, "--refresh").plan.stop, undefined);
 });
+
+test("round 4 blocker 2: a newer weekly-only rollout keeps the older unreset five-hour window and credit draw", t => {
+  const f = fixture(t);
+  f.setClaude(30, 100);
+  const pending = [job("codex-only", "review", "codex")];
+  // Older rollout: five-hour at 100% with an hour to reset, balance falling from 10 to 9.
+  const older = f.writeCodex(
+    f.codexLine(f.now - 120, 40, f.now + 6 * D, 100, f.now + H, 10),
+    f.codexLine(f.now - 60, 40, f.now + 6 * D, 100, f.now + H, 9),
+  );
+  const newerRollout = (five: number | undefined, week: number, balance: number) => {
+    const file = f.write(
+      ".codex/sessions/rollout-2.jsonl",
+      `${f.codexLine(f.now - 30, week, f.now + 6 * D, five, five === undefined ? undefined : f.now + H, balance)}\n`,
+    );
+    utimesSync(file, f.now - 30, f.now - 30);
+    utimesSync(older, f.now - 60, f.now - 60);
+  };
+  newerRollout(undefined, 40, 9);
+  const out = f.read(pending);
+  assert.deepEqual(out.codex.five_hour, { used_percentage: 100, resets_at: f.now + H });
+  assert.equal(out.credits.codex.spent_in_session, 1);
+  assert.equal(out.plan.vetoes.codex, "drawing credits");
+  assert.deepEqual(
+    out.plan.assignments.map((a: Assignment) => [a.pool, a.wait_until]),
+    [[null, iso(f.now + H)]],
+  );
+  // The draw alone, with the older five-hour window not full, still vetoes: the baseline is carried forward.
+  f.writeCodex(f.codexLine(f.now - 60, 40, f.now + 6 * D, 50, f.now + H, 10));
+  newerRollout(undefined, 40, 9);
+  const draw = f.read(pending);
+  assert.equal(draw.codex.five_hour.used_percentage, 50);
+  assert.equal(draw.credits.codex.spent_in_session, 1);
+  assert.equal(draw.plan.vetoes.codex, "drawing credits");
+  // A weekly reset between the rollouts ends the older baseline: the balance it saw says nothing about now.
+  newerRollout(undefined, 5, 9);
+  const reset = f.read(pending);
+  assert.equal(reset.credits.codex.spent_in_session, 0);
+  assert.equal(reset.plan.vetoes.codex, undefined);
+  assert.equal(reset.plan.assignments[0].pool, "codex");
+  // An older five-hour window whose reset has passed is not carried.
+  f.writeCodex(f.codexLine(f.now - 60, 40, f.now + 6 * D, 100, f.now - 10, 9));
+  newerRollout(undefined, 40, 9);
+  const passed = f.read(pending);
+  assert.equal(passed.codex.five_hour, null);
+  assert.equal(passed.plan.assignments[0].pool, "codex");
+  // A newer rollout that holds both windows is read on its own, as before.
+  f.writeCodex(f.codexLine(f.now - 60, 40, f.now + 6 * D, 100, f.now + H, 10));
+  newerRollout(20, 40, 10);
+  const full = f.read(pending);
+  assert.equal(full.codex.five_hour.used_percentage, 20);
+  assert.equal(full.plan.assignments[0].pool, "codex");
+});
