@@ -685,7 +685,7 @@ function charge(plan, pool, kind) {
 // earliest time an eligible pool frees up.
 export function assignJobs(plan, jobs = [], { planner = plan.planner } = {}) {
   const state = structuredClone(plan);
-  if ((planner === "gemini" || planner === "claude") && blockReason(state, planner, "plan") === null) {
+  if (jobPools.includes(planner) && blockReason(state, planner, "plan") === null) {
     charge(state, planner, "plan");
   }
   return jobs.map(job => {
@@ -703,12 +703,19 @@ export function assignJobs(plan, jobs = [], { planner = plan.planner } = {}) {
   });
 }
 
-// Which planner runs: Gemini (agy) when it can take a light job, else Claude's planner subagent when the
-// orchestrator floor, weekly window and credit state allow, else the orchestrator applies this plan directly.
-export function plannerChoice(plan) {
-  if (blockReason(plan, "gemini", "plan") === null) return "gemini";
-  if (blockReason(plan, "claude", "plan") === null) return "claude";
-  return "direct";
+// The planner is Claude's planner subagent on Haiku (Sonnet when Haiku is unavailable); `direct` means the
+// orchestrator applies the plan itself.
+export const plannerModels = { claude: "haiku", fallback: "sonnet" };
+
+// Which planner runs: Claude's planner subagent when the orchestrator floor, weekly window and credit state allow,
+// else direct. With pending jobs, a planner run that would hold back any job that starts on the direct path is
+// skipped: the orchestrator goes direct rather than stall ready work.
+export function plannerChoice(plan, jobs = []) {
+  if (blockReason(plan, "claude", "plan") !== null) return "direct";
+  if (!jobs.length) return "claude";
+  const direct = assignJobs(plan, jobs, { planner: "direct" });
+  const delegated = assignJobs(plan, jobs, { planner: "claude" });
+  return direct.every((a, i) => !a.pool || delegated[i].pool) ? "claude" : "direct";
 }
 
 // CLAUDE.md's global stop: at Claude five-hour 100% (extra usage) nothing new starts on any pool; from the 95%
@@ -756,7 +763,8 @@ export function buildPoolsPlan({
       .map(([pool, entry]) => [pool, entry.credit_veto]),
   );
   plan.order = { code: allocationOrder(plan, { kind: "code" }), review: allocationOrder(plan, { kind: "review" }) };
-  plan.planner = plannerChoice(plan);
+  plan.planner = plannerChoice(plan, jobs);
+  plan.planner_model = plan.planner === "claude" ? plannerModels.claude : null;
   if (jobs.length) plan.assignments = assignJobs(plan, jobs);
   return plan;
 }

@@ -1085,7 +1085,8 @@ export function planLines(plan) {
   lines.push(
     `Plan Claude floor: orchestrator ${fixed(o.floor_5h)}% of 5h (${o.source}), job ceiling ` +
       `${fixed(o.job_ceiling_5h)}% | order code ${plan.order.code.join(" > ") || "none"}, ` +
-      `review ${plan.order.review.join(" > ") || "none"} | planner ${plan.planner}`,
+      `review ${plan.order.review.join(" > ") || "none"} | planner ${plan.planner}` +
+      (plan.planner_model ? ` (${plan.planner_model})` : ""),
   );
   for (const a of plan.assignments ?? []) {
     const action = a.pool

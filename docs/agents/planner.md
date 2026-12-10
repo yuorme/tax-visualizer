@@ -32,6 +32,8 @@ pool the user restricted for this session.
      falling credit balance. Start nothing new there unless a standing user instruction allows credits. None does
      today.
    - AGENTS.md's Claude seven-day cutoff for Opus reviews, and the usage-guard hook.
+   - When the Claude five-hour reading is stale or unknown, the last reading's stop still holds until its reset or
+     a valid newer reading (`plan.stop` says how old it is).
 3. Use `plan.assignments`: one row per job, in your order. The planner's own run (`plan_cost`) is charged first,
    then each job's cost to every window of its pool before the next job. A job with no pool gets `wait_until`, the
    reset of the window that blocks it (five-hour for a five-hour stop or credit draw); `hold` means that window is
@@ -76,7 +78,9 @@ All per-pool numbers are a percentage of that pool's weekly window.
   review cost).
 - `plan.workers`: the worker pool's members (known, not vetoed), `remaining_usd`, `spend_down_usd`, `expiring_usd`,
   `review_reserve_usd`, `headroom_usd` and `target_usd_per_window`.
-- `plan.planner`: who plans the next batch (`gemini`, `claude` or `direct`; see CLAUDE.md).
+- `plan.planner`: who plans the next batch: `claude` (this role on `plan.planner_model`, Haiku; Sonnet when Haiku is
+  unavailable) or `direct`. Gemini never plans. With `--jobs`, a planner run that would hold back any job that
+  starts without it gives `direct`.
 
 ## Measured job log
 After each job, the orchestrator runs `npm run limits -- --log-job '<json>'`. This appends to the gitignored

@@ -196,3 +196,20 @@ test("round 3 blocker 3: a batch that fills Codex's five-hour window admits no z
     ],
   );
 });
+
+test("round 3 blocker 4: no planner run takes the only slot a pending review needs", t => {
+  const f = fixture(t);
+  // Codex and Claude vetoed; Gemini at 95% weekly can take the one 4-point review, and Gemini never plans.
+  f.setClaude(30, 100);
+  f.writeCodex(f.codexLine(f.now, 100, f.now + 6 * D));
+  f.setGemini(0, 95);
+  const { plan } = f.read([job("review", "review", "gemini")]);
+  assert.equal(plan.planner, "direct");
+  assert.equal(plan.assignments[0].pool, "gemini");
+  // Claude with room for its planner run: Haiku plans.
+  f.setClaude(30, 20);
+  const roomy = f.read([job("review", "review", "gemini")]).plan;
+  assert.equal(roomy.planner, "claude");
+  assert.equal(roomy.planner_model, "haiku");
+  assert.equal(roomy.assignments[0].pool, "gemini");
+});
