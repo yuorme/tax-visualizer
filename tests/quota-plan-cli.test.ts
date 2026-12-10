@@ -2,7 +2,7 @@
 // `scripts/limits.mjs --json --jobs` against a fixture home with a fixed clock.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { type TestContext, test } from "node:test";
@@ -37,7 +37,12 @@ function fixture(t: TestContext) {
         seven_day: { used_percentage: week, resets_at: now + 6 * D, source_at: at },
       }),
     );
-  const setGemini = (five: number, week: number, fiveReset: number | null = now + 5 * H, weekReset = now + 6 * D) => {
+  const setGemini = (
+    five: number,
+    week: number,
+    fiveReset: number | null = now + 5 * H,
+    weekReset: number | null = now + 6 * D,
+  ) => {
     const bucket = (id: string, used: number, at: number | null) => ({
       id,
       remaining_fraction: (100 - used) / 100,
@@ -96,7 +101,7 @@ function fixture(t: TestContext) {
       }),
     );
   };
-  return { now, write, setClaude, setGemini, codexLine, writeCodex, read };
+  return { home, now, write, setClaude, setGemini, codexLine, writeCodex, read };
 }
 
 test("round 3 blocker 1: Claude's global stop holds through a failed refresh until reset or a valid newer reading", t => {
@@ -274,4 +279,29 @@ test("round 3 blocker 6: a Claude overage flag from before a confirmed reset no 
   assert.equal(drawing.credits.claude.drawing, true);
   assert.equal(drawing.plan.vetoes.claude, "drawing credits");
   assert.equal(drawing.plan.assignments[0].wait_until, iso(f.now + 5 * H));
+});
+
+test("round 3 blocker 7: a newer metadata-only rollout falls back to the most recent quota observation", t => {
+  const f = fixture(t);
+  // The Dec 12 wake: Codex weekly at 100% and drawing until its reset.
+  const reset = f.now + H;
+  f.writeCodex(
+    f.codexLine(f.now, 100, reset, undefined, undefined, 1758.19),
+    f.codexLine(f.now + 60, 100, reset, undefined, undefined, 1729.62),
+  );
+  f.setClaude(20, 10, reset - 60, reset + H);
+  const codexJob = job("work", "code", "codex");
+  const before = f.read([codexJob], reset - 60);
+  assert.equal(before.plan.vetoes.codex, "drawing credits");
+  assert.equal(before.plan.assignments[0].wait_until, iso(reset));
+  const after = f.read([codexJob], reset + 60);
+  assert.equal(after.plan.assignments[0].pool, "codex");
+  // A newer session that has written only its metadata.
+  const meta = f.write(".codex/sessions/rollout-2.jsonl", `${JSON.stringify({ type: "session_meta" })}\n`);
+  utimesSync(meta, reset, reset);
+  utimesSync(join(f.home, ".codex/sessions/rollout-1.jsonl"), f.now + 60, f.now + 60);
+  const hidden = f.read([codexJob], reset + 60);
+  assert.deepEqual(hidden.codex.weekly, { used_percentage: 0, resets_at: null });
+  assert.equal(hidden.plan.assignments[0].pool, "codex");
+  assert.equal(f.read([codexJob], reset - 60).plan.vetoes.codex, "drawing credits");
 });

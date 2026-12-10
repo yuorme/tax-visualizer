@@ -263,65 +263,84 @@ export function expireCodexWindows(reading, nowMs) {
   return reading;
 }
 
-// The newest rollout's weekly and five-hour windows, plus its credits blocks since the newest window reset.
-export async function codexReading() {
-  const empty = { weekly: null, five_hour: null, credits: { first: null, last: null } };
-  const cwd = join(home, ".codex/sessions");
-  let newest;
-  let newestTime = -Infinity;
+// Rollouts tried, newest first: a newer session may hold only metadata, with no quota record yet.
+const maxRolloutsTried = 20;
+
+// One rollout's last weekly and five-hour windows, plus its credits blocks since the newest window reset.
+async function readRollout(path) {
   const windows = { weekly: null, five_hour: null };
   let observedAt = null;
   let firstCredits = null;
   let lastCredits = null;
+  const lines = createInterface({ input: fs.createReadStream(path), crlfDelay: Infinity });
+  for await (const line of lines) {
+    if (!line.includes('"rate_limits"')) continue;
+    let parsed;
+    try {
+      parsed = JSON.parse(line);
+    } catch {
+      continue; // The session may still be writing its last record.
+    }
+    const limits = parsed?.payload?.rate_limits;
+    const ts = Date.parse(parsed?.timestamp);
+    const recordAt = Number.isFinite(ts) && ts > 0 ? ts / 1000 : null;
+    for (const [key, minutes] of Object.entries(codexWindowMinutes)) {
+      // A record past a window's reset starts a fresh window and credit baseline even when it omits that window,
+      // so a draw after the reset is measured from the first block after it.
+      const prev = windows[key];
+      if (recordAt !== null && prev && prev.resets_at !== null && prev.resets_at <= recordAt) {
+        windows[key] = { used_percentage: 0, resets_at: null };
+        firstCredits = null;
+        if (key === "weekly") observedAt = null;
+      }
+      const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === minutes);
+      if (!w) continue;
+      const usage = codexWindowUsage(w.used_percent, w.resets_at);
+      // A reset starts a new credit baseline even when this record carries no credits block.
+      if (codexWindowReset(windows[key], usage, recordAt)) firstCredits = null;
+      windows[key] = usage;
+      if (key === "weekly") observedAt = recordAt;
+    }
+    if (limits?.credits && typeof limits.credits === "object") {
+      firstCredits ??= limits.credits;
+      lastCredits = limits.credits;
+    }
+  }
+  return { windows, observedAt, firstCredits, lastCredits };
+}
+
+// The most recent rollout with a quota window: its windows and credits blocks since its newest window reset.
+export async function codexReading() {
+  const empty = { weekly: null, five_hour: null, credits: { first: null, last: null } };
+  const cwd = join(home, ".codex/sessions");
+  let files;
   try {
-    for (const file of fs.globSync("**/rollout-*.jsonl", { cwd })) {
-      const path = join(cwd, file);
-      const stat = fs.statSync(path, { throwIfNoEntry: false });
-      if (stat?.isFile() && stat.mtimeMs > newestTime) {
-        newest = path;
-        newestTime = stat.mtimeMs;
-      }
-    }
-    if (!newest) return empty;
-    const lines = createInterface({ input: fs.createReadStream(newest), crlfDelay: Infinity });
-    for await (const line of lines) {
-      if (!line.includes('"rate_limits"')) continue;
-      let parsed;
-      try {
-        parsed = JSON.parse(line);
-      } catch {
-        continue; // The session may still be writing its last record.
-      }
-      const limits = parsed?.payload?.rate_limits;
-      const ts = Date.parse(parsed?.timestamp);
-      const recordAt = Number.isFinite(ts) && ts > 0 ? ts / 1000 : null;
-      for (const [key, minutes] of Object.entries(codexWindowMinutes)) {
-        // A record past a window's reset starts a fresh window and credit baseline even when it omits that window,
-        // so a draw after the reset is measured from the first block after it.
-        const prev = windows[key];
-        if (recordAt !== null && prev && prev.resets_at !== null && prev.resets_at <= recordAt) {
-          windows[key] = { used_percentage: 0, resets_at: null };
-          firstCredits = null;
-          if (key === "weekly") observedAt = null;
-        }
-        const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === minutes);
-        if (!w) continue;
-        const usage = codexWindowUsage(w.used_percent, w.resets_at);
-        // A reset starts a new credit baseline even when this record carries no credits block.
-        if (codexWindowReset(windows[key], usage, recordAt)) firstCredits = null;
-        windows[key] = usage;
-        if (key === "weekly") observedAt = recordAt;
-      }
-      if (limits?.credits && typeof limits.credits === "object") {
-        firstCredits ??= limits.credits;
-        lastCredits = limits.credits;
-      }
-    }
+    files = fs
+      .globSync("**/rollout-*.jsonl", { cwd })
+      .map(file => {
+        const path = join(cwd, file);
+        const stat = fs.statSync(path, { throwIfNoEntry: false });
+        return stat?.isFile() ? { path, mtimeMs: stat.mtimeMs } : null;
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.mtimeMs - a.mtimeMs)
+      .slice(0, maxRolloutsTried);
   } catch {
     return empty;
   }
-  if (windows.weekly && observedAt !== null) codexObservedAt.set(windows.weekly, observedAt);
-  return expireCodexWindows({ ...windows, credits: { first: firstCredits, last: lastCredits } }, Date.now());
+  for (const { path } of files) {
+    let rollout;
+    try {
+      rollout = await readRollout(path);
+    } catch {
+      continue;
+    }
+    const { windows, observedAt, firstCredits, lastCredits } = rollout;
+    if (!windows.weekly && !windows.five_hour) continue;
+    if (windows.weekly && observedAt !== null) codexObservedAt.set(windows.weekly, observedAt);
+    return expireCodexWindows({ ...windows, credits: { first: firstCredits, last: lastCredits } }, Date.now());
+  }
+  return empty;
 }
 
 function claudeCredits(nowMs = Date.now(), claude = {}) {
