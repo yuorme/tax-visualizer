@@ -80,41 +80,39 @@ restrict a pool per session.
 | Planning, dispatch, merge decisions, retros | orchestrator | Claude Code | Codex |
 | Code: engine, rules, schema, scripts, tests, UI, debugging | coder | Codex | Claude Code |
 | A year's or a program's figures | data-collector | Codex | Claude Code |
-| Usage planning: model and effort per task, pacing | planner | Gemini (agy, Hydrogen medium) | Claude Code |
+| Usage planning: model and effort per task, pacing | planner | Gemini (agy, Neon low) | Claude Code |
 
 Split mixed UI and engine issues into stacked branches (engine first), or assign the issue to whoever owns most of it.
 
 ### Models and effort
-The orchestrator classes each issue, selects the coder by class and the reviewer by usage, and records model and effort
-in the brief; frontmatter and tool defaults are only fallbacks. Standard: Claude `sonnet`/Sol; Strong: Claude
-`opus`/Astra. Always use each family's newest version: the Claude aliases resolve to it. For `codex -m`, take the
-slug in `~/.codex/models_cache.json` matching exactly `gpt-<version>-sol` (or `-astra`) with the highest version,
-compared numerically (6.10 > 6.9). Record the exact ID used.
+The orchestrator classes each issue (pick the higher class if unsure), selects models by class and usage, and records
+the exact model and effort in the brief; frontmatter and tool defaults are only fallbacks. Simple: mechanical work,
+Markdown, one-area fixes, small UI tweaks; Complex: engine refactors, complicated UI. For `codex -m`, take the slug in
+`~/.codex/models_cache.json` matching exactly `gpt-<version>-sol` (or `-astra`) with the highest version, compared
+numerically (6.10 > 6.9); Claude aliases resolve to the newest. Standard is Sol and Strong is Astra: distinct models.
+Model choices: AA leaderboard and project review data, 2026-12-09.
 
-| Class | Examples | Coder |
+| Role / class | Primary (Codex) | Gemini (agy) when Codex is out or vetoed |
 | --- | --- | --- |
-| Simple | mechanical work, Markdown, one-area fixes, small UI tweaks | Codex Sol `high` |
-| Data | a year's or a program's figures | Codex Sol `xhigh` |
-| Normal | engine rules | Codex Astra `high` |
-| Normal | schema, scripts, tests, ordinary UI | Codex Sol `xhigh` |
-| Complex | engine refactors | Codex Astra `high` |
-| Complex | complicated UI changes | Codex Astra `xhigh` |
+| Coder Simple | Sol `high` | Neon `medium` (trial) |
+| Coder Normal engine rules | Astra `high` | Neon `high` |
+| Coder Normal schema/scripts/tests/UI | Sol `xhigh` | Neon `high` |
+| Coder Complex | Astra `xhigh` | Neon `high` |
+| Data collector | Sol `high` | Neon `high`; every value must trace to a quoted source |
+| Review round 1 | Sol `xhigh` (`max` Complex); pair with Neon `high` (or `medium`, trial) on Normal/Complex code | Neon `high`, never the sole approval on Normal/Complex code |
+| Review round 2 | Sol `high` | Neon `medium` |
+| Planner | the limits script's direct plan, or Sol `low` | Neon `low` |
+
+Claude Opus orchestrates and takes worker jobs (delta reviews, docs) only from quota that would otherwise expire; no
+Sonnet reviews. Hydrogen is no longer a default: Neon dominates it at equal cost. Effort is as listed; elsewhere it
+defaults to `high`, with `medium` only for Markdown or mechanical work.
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
-reviews. Sol and Astra are distinct models. Choose Sol, then Opus `high` (only below Claude's 95% five-hour and
-90% seven-day cutoffs and within the planner's Claude floor), then Astra `high`
-([M11 part 2](docs/retros/milestone-11-part-2.md)). Wait if none qualifies. Sol uses `high` for round-2
-deltas and Data, scripts and docs PRs, `max` for Complex round 1, and `xhigh` for Normal engine-rule round 1.
-
-Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent
-rule paths or add a household input shared across jurisdictions. Other PRs and every round 2 get one reviewer.
-Use distinct models in a pair, preferably one Claude and one Codex. For either slot, prefer a fallback in that slot's
-family, excluding the other reviewer's model even for a same-family pair. Wait for a usage-paused slot. Require both
-posted verdicts. The orchestrator rules on ranking disagreements and records the ruling in the fix brief. After a paired
-round 1, prefer the reviewer whose findings drove the fix for round 2 if still eligible. Otherwise choose one from
-the remaining eligible models in the order above. Reserve Opus for reviews and outage fallbacks. Effort defaults to
-`high` and is capped there except where listed above. Use `medium` only for Markdown or mechanical work. Pick the
-higher class if unsure. Retros report class, model and effort per issue.
+reviews; wait if none qualifies. Every review is adversarial. A pair uses distinct models; for either slot, prefer a
+fallback in that slot's family, excluding the other reviewer's model. Wait for a usage-paused slot. Require both
+posted verdicts. The orchestrator rules on ranking disagreements and records the ruling in the fix brief. For round 2,
+prefer the reviewer whose findings drove the fix if still eligible, else the next eligible model in the table.
+Retros report class, model and effort per issue.
 
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
@@ -122,7 +120,7 @@ needed. If a limit resets within a few hours and nothing is waiting on the work,
 after selecting an eligible model by class or usage. Record any fallback; for coding, stay on the same agent where
 possible:
 - Standard coding moves up to Strong, and Strong coding may step down to Standard;
-- if the selected reviewer is out, reselect from the top of the reviewer order above among available eligible models
+- if the selected reviewer is out, reselect from the review rows above among available eligible models
   (subject to paired-slot rules), or wait.
 
 ## Running agents

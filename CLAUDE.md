@@ -47,7 +47,7 @@ check Claude's 95%/100% safety limit and Gemini's capacity first:
   each fix round (passing items, classes, excluded authors and any pool the user restricted this session), then
   follow its table (near 95%, start only short jobs: a running subagent enters credits). After each job, log its
   measured cost with `npm run limits -- --log-job '<json>'` (format in the planner role).
-  `plan.planner` names the planner: `gemini` (`agy -p --model gemini-4-hydrogen-medium`), `claude` (the `planner`
+  `plan.planner` names the planner: `gemini` (`agy -p --model gemini-4-neon-low`), `claude` (the `planner`
   subagent, `haiku`/`medium`), or `direct`, when neither can start: then apply `plan.assignments` from
   `npm run limits -- --json --jobs '<json>'` yourself rather than wait. `plan.vetoes` is a hard stop in every case.
 
