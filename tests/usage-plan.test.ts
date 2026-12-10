@@ -892,3 +892,35 @@ test("round 2: the worker pool reports no window budget unless every member has 
   });
   assert.equal(workerPool({ codex: unused } as Record<string, Plan>).window_budget_left_usd, null);
 });
+
+test("round 3 blocker 3: a weekly window or Claude room filled by the batch admits no zero-cost job", () => {
+  const now = R - 6 * day;
+  const at = now - 60;
+  // Codex at 96% weekly: coding costs 4 weekly points, reviews 0. The coding job fills the window to 100%.
+  const jobs = [
+    { at, pool: "codex", kind: "code", model: "m", pct_week: 4 },
+    { at, pool: "codex", kind: "review", model: "m", pct_week: 0 },
+  ] as Job[];
+  const codex = pool("codex", 96, 6 * day, { jobs });
+  assert.equal(codex.job_cost, 4);
+  assert.equal(codex.review_cost, 0);
+  const p = plan({ codex });
+  assert.equal(blockReason(p, "codex", "review"), null);
+  const a = assignJobs(p, [...codeJobs(1, ["codex"]), { id: "r", kind: "review", eligible: ["codex"] }]);
+  assert.deepEqual(
+    a.map(x => [x.pool, x.wait_until ?? null]),
+    [
+      ["codex", null],
+      [null, iso(R)],
+    ],
+  );
+  // Claude's room spent to zero by the batch: a job logged at zero five-hour points still waits.
+  const claudeJobs = [{ at, pool: "claude", kind: "review", model: "m", pct_week: 1, pct_5h: 0 }] as Job[];
+  const claude = pool("claude", 20, 6 * day, {
+    jobs: claudeJobs,
+    freeResets: [{ provider: "claude", remaining: 1, expires_at: R - day, anchor_effect: "keeps" }],
+  });
+  const c = plan({ claude }, { used_percentage: 50, resets_at: now + W });
+  c.claude_orchestrator.room_5h = 0;
+  assert.equal(blockReason(c, "claude", "review"), "Claude five-hour room is kept for the orchestrator");
+});

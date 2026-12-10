@@ -173,3 +173,26 @@ test("round 3 blocker 2: a 100% Codex five-hour window with a null reset keeps i
   assert.equal(out.plan.assignments[0].pool, null);
   assert.equal(out.plan.assignments[0].action, "hold");
 });
+
+test("round 3 blocker 3: a batch that fills Codex's five-hour window admits no zero-cost review after it", t => {
+  const f = fixture(t);
+  f.setClaude(30, 100);
+  f.writeCodex(f.codexLine(f.now, 40, f.now + 6 * D, 75, f.now + H));
+  // A logged Codex review that moved the five-hour window by zero points.
+  f.write(
+    ".claude/rate-limits-jobs.jsonl",
+    `${JSON.stringify({ at: f.now - 60, pool: "codex", kind: "review", model: "fixture", pct_week: 2, pct_5h: 0 })}\n`,
+  );
+  const { plan } = f.read([job("work", "code", "codex"), job("review", "review", "codex")]);
+  assert.equal(plan.pools.codex.five_hour_used, 75);
+  assert.deepEqual(
+    plan.assignments.map((a: { pool: string | null; cost_5h?: number; wait_until?: string }) => [
+      a.pool,
+      a.cost_5h ?? a.wait_until,
+    ]),
+    [
+      ["codex", 25],
+      [null, iso(f.now + H)],
+    ],
+  );
+});

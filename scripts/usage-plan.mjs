@@ -571,11 +571,17 @@ function blockInfo(plan, pool, kind) {
   if (plan.stop) return { reason: plan.stop.reason, window: "stop" };
   if (entry.credit_veto) return { reason: entry.credit_veto, window: vetoWindow(entry) };
   const cost = jobCosts(entry, kind);
-  if (entry.remaining < cost.week) return { reason: "weekly window cannot fit the job", window: "weekly" };
+  // Hard caps apply to the charged state too: a window that earlier jobs in the batch fill admits nothing more,
+  // even a job whose logged cost there is zero.
+  if (entry.remaining <= 0 || entry.remaining < cost.week) {
+    return { reason: "weekly window cannot fit the job", window: "weekly" };
+  }
   if (pool === "claude") {
     const room = plan.claude_orchestrator?.room_5h;
     if (room === null || room === undefined) return { reason: "Claude five-hour unknown", window: null };
-    if (room < cost.five) return { reason: "Claude five-hour room is kept for the orchestrator", window: "five_hour" };
+    if (room <= 0 || room < cost.five) {
+      return { reason: "Claude five-hour room is kept for the orchestrator", window: "five_hour" };
+    }
     // Planner runs are orchestration; worker jobs only use Claude quota that would otherwise expire.
     if (kind !== "plan" && jobDeadline(entry, cost.week) === null) {
       return { reason: "no spare Claude quota that would expire", window: "weekly" };
@@ -584,7 +590,7 @@ function blockInfo(plan, pool, kind) {
   }
   if (entry.five_hour_used === null) {
     if (pool === "gemini") return { reason: "five-hour window unknown", window: null };
-  } else if (entry.five_hour_used + cost.five > 100) {
+  } else if (entry.five_hour_used >= 100 || entry.five_hour_used + cost.five > 100) {
     return { reason: "five-hour window cannot fit the job", window: "five_hour" };
   }
   // Reviews may spend the pooled review reserve and planner runs are orchestration; other work keeps it.
