@@ -228,6 +228,14 @@ export function codexCredits(first, last, windows = {}) {
 
 const codexWindowMinutes = { weekly: 10080, five_hour: 300 };
 
+// A Codex window keeps its known usage when the reset is missing: a 100% window with no reset is still full.
+function codexWindowUsage(percentage, reset) {
+  if (reset === null || reset === undefined) {
+    return Number.isFinite(percentage) ? { used_percentage: percentage, resets_at: null } : null;
+  }
+  return windowUsage(percentage, reset);
+}
+
 // A rollout record starts a new window when usage drops, the reset time jumps forward on a window that was in use,
 // or the previous reset time has passed by the record's own timestamp.
 export function codexWindowReset(prev, curr, recordAtSec) {
@@ -288,9 +296,17 @@ export async function codexReading() {
       const ts = Date.parse(parsed?.timestamp);
       const recordAt = Number.isFinite(ts) && ts > 0 ? ts / 1000 : null;
       for (const [key, minutes] of Object.entries(codexWindowMinutes)) {
+        // A record past a window's reset starts a fresh window and credit baseline even when it omits that window,
+        // so a draw after the reset is measured from the first block after it.
+        const prev = windows[key];
+        if (recordAt !== null && prev && prev.resets_at !== null && prev.resets_at <= recordAt) {
+          windows[key] = { used_percentage: 0, resets_at: null };
+          firstCredits = null;
+          if (key === "weekly") observedAt = null;
+        }
         const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === minutes);
         if (!w) continue;
-        const usage = windowUsage(w.used_percent, w.resets_at);
+        const usage = codexWindowUsage(w.used_percent, w.resets_at);
         // A reset starts a new credit baseline even when this record carries no credits block.
         if (codexWindowReset(windows[key], usage, recordAt)) firstCredits = null;
         windows[key] = usage;

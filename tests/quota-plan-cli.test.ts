@@ -133,3 +133,43 @@ test("round 3 follow-up: the CLI stops at exactly 95% Claude five-hour, not only
   f.setClaude(94.9, 10);
   assert.equal(f.read([job("work", "code", "gemini")]).plan.stop, undefined);
 });
+
+test("round 3 blocker 2: a balance drop after a passed reset still vetoes Codex, measured from the first block after it", t => {
+  const f = fixture(t);
+  const shortReset = f.now + H;
+  f.setClaude(30, 100, f.now + 2 * H, f.now + 5 * H);
+  // The five-hour row expires at shortReset; two later weekly-only rows report balance 10, then 9.
+  f.writeCodex(
+    f.codexLine(shortReset - 60, 95, f.now + 6 * D, 100, shortReset, 10),
+    f.codexLine(shortReset + 50, 95, f.now + 6 * D, undefined, undefined, 10),
+    f.codexLine(shortReset + 700, 95, f.now + 6 * D, undefined, undefined, 9),
+  );
+  const later = f.read([job("review", "review", "codex")], f.now + 2 * H);
+  assert.equal(later.credits.codex.spent_in_session, 1);
+  assert.equal(later.credits.codex.drawing, true);
+  assert.equal(later.plan.vetoes.codex, "drawing credits");
+  assert.equal(later.plan.assignments[0].pool, null);
+  // Control: a draw before the reset (10 -> 9 before shortReset) is still cleared by it.
+  f.writeCodex(
+    f.codexLine(shortReset - 120, 95, f.now + 6 * D, 100, shortReset, 10),
+    f.codexLine(shortReset - 60, 95, f.now + 6 * D, 100, shortReset, 9),
+    f.codexLine(shortReset + 700, 95, f.now + 6 * D, undefined, undefined, 9),
+  );
+  const cleared = f.read([job("review", "review", "codex")], f.now + 2 * H);
+  assert.equal(cleared.credits.codex.spent_in_session, 0);
+  assert.equal(cleared.plan.vetoes.codex, undefined);
+  assert.equal(cleared.plan.assignments[0].pool, "codex");
+});
+
+test("round 3 blocker 2: a 100% Codex five-hour window with a null reset keeps its usage and vetoes", t => {
+  const f = fixture(t);
+  f.setClaude(30, 100, f.now + 2 * H, f.now + 5 * H);
+  f.writeCodex(f.codexLine(f.now, 15, f.now + 6 * D, 100, null, 9));
+  const out = f.read([job("work", "code", "codex")], f.now + 2 * H);
+  assert.deepEqual(out.codex.five_hour, { used_percentage: 100, resets_at: null });
+  assert.equal(out.plan.pools.codex.five_hour_used, 100);
+  assert.equal(out.plan.vetoes.codex, "drawing credits");
+  // The blocking window's reset is unknown: hold and re-read, never a guessed wait.
+  assert.equal(out.plan.assignments[0].pool, null);
+  assert.equal(out.plan.assignments[0].action, "hold");
+});
