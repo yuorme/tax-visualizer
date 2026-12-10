@@ -12,15 +12,41 @@
         "displayCurrency": "USD",
         "usFilingStatus": "single",
         "eligibleForUsFilingStatus": true,
-        "adults": [{ "id": "a", "age": 40, "eligibleSsn": true, "grossAnnualWages": 100000, "annualHealthPremium": 0 }],
+        "adults": [
+          {
+            "id": "a",
+            "age": 40,
+            "eligibleSsn": true,
+            "grossAnnualWages": 100000,
+            "annualHealthPremium": 0
+          }
+        ],
         "children": [],
         "tenure": "renter",
-        "household": { "annualTaxableSpending": 20000, "monthlyRent": 2000, "annualDistance": 0, "distanceUnit": "km" }
+        "household": {
+          "annualTaxableSpending": 20000,
+          "monthlyRent": 2000,
+          "annualDistance": 0,
+          "distanceUnit": "km"
+        }
       },
       "expected": {
-        "wages": [{ "id": "a", "usd": 100000, "cad": 142880 }],
-        "spending": { "usd": 20000, "cad": 28576 },
-        "housing": { "kind": "monthly-rent", "usd": 2000, "cad": 2858 },
+        "wages": [
+          {
+            "id": "a",
+            "usd": 100000,
+            "cad": 142880
+          }
+        ],
+        "spending": {
+          "usd": 20000,
+          "cad": 28576
+        },
+        "housing": {
+          "kind": "monthly-rent",
+          "usd": 2000,
+          "cad": 2858
+        },
         "us": {
           "byCategory": {
             "income": 18087,
@@ -58,17 +84,52 @@
         "usFilingStatus": "married-filing-jointly",
         "eligibleForUsFilingStatus": true,
         "adults": [
-          { "id": "a", "age": 45, "eligibleSsn": true, "grossAnnualWages": 120000, "annualHealthPremium": 0 },
-          { "id": "b", "age": 43, "eligibleSsn": true, "grossAnnualWages": 60000, "annualHealthPremium": 0 }
+          {
+            "id": "a",
+            "age": 45,
+            "eligibleSsn": true,
+            "grossAnnualWages": 120000,
+            "annualHealthPremium": 0
+          },
+          {
+            "id": "b",
+            "age": 43,
+            "eligibleSsn": true,
+            "grossAnnualWages": 60000,
+            "annualHealthPremium": 0
+          }
         ],
         "children": [],
         "tenure": "renter",
-        "household": { "annualTaxableSpending": 40000, "monthlyRent": 2500, "annualDistance": 0, "distanceUnit": "km" }
+        "household": {
+          "annualTaxableSpending": 40000,
+          "monthlyRent": 2500,
+          "annualDistance": 0,
+          "distanceUnit": "km"
+        }
       },
       "expected": {
-        "wages": [{ "id": "a", "usd": 83987, "cad": 120000 }, { "id": "b", "usd": 41993, "cad": 60000 }],
-        "spending": { "usd": 27996, "cad": 40000 },
-        "housing": { "kind": "monthly-rent", "usd": 1750, "cad": 2500 },
+        "wages": [
+          {
+            "id": "a",
+            "usd": 83987,
+            "cad": 120000
+          },
+          {
+            "id": "b",
+            "usd": 41993,
+            "cad": 60000
+          }
+        ],
+        "spending": {
+          "usd": 27996,
+          "cad": 40000
+        },
+        "housing": {
+          "kind": "monthly-rent",
+          "usd": 1750,
+          "cad": 2500
+        },
         "us": {
           "byCategory": {
             "income": 14262,
@@ -95,6 +156,177 @@
         "grossAnnualWageDenominator": 180000,
         "healthCostDisplay": 0
       }
+    },
+    {
+      "id": "ab-family-owner-usd-in-cad-out",
+      "scenario": {
+        "year": 2026,
+        "province": "AB",
+        "inputCurrency": "USD",
+        "displayCurrency": "CAD",
+        "usFilingStatus": "married-filing-jointly",
+        "eligibleForUsFilingStatus": true,
+        "adults": [
+          {
+            "id": "a",
+            "age": 40,
+            "birthMonth": 6,
+            "eligibleSsn": true,
+            "grossAnnualWages": 90000,
+            "annualHealthPremium": 3000,
+            "healthPremiumTreatment": "after-tax"
+          },
+          {
+            "id": "b",
+            "age": 38,
+            "birthMonth": 6,
+            "eligibleSsn": true,
+            "grossAnnualWages": 60000,
+            "annualHealthPremium": 0
+          }
+        ],
+        "children": [
+          {
+            "id": "k",
+            "age": 4,
+            "eligibleSsn": true
+          }
+        ],
+        "tenure": "owner",
+        "household": {
+          "annualTaxableSpending": 30000,
+          "homeValue": 500000,
+          "annualDistance": 10000,
+          "distanceUnit": "miles",
+          "litresPer100Km": 9
+        }
+      },
+      "expected": {
+        "wages": [
+          {
+            "id": "a",
+            "usd": 90000,
+            "cad": 128592
+          },
+          {
+            "id": "b",
+            "usd": 60000,
+            "cad": 85728
+          }
+        ],
+        "spending": {
+          "usd": 30000,
+          "cad": 42864
+        },
+        "housing": {
+          "kind": "home-value",
+          "usd": 500000,
+          "cad": 714400
+        },
+        "us": {
+          "byCategory": {
+            "income": 17979,
+            "employee-payroll": 13425,
+            "sales": 2697,
+            "property": 3520.308714740625,
+            "gasoline": 317.3574143178479,
+            "credits-and-benefits": 0
+          },
+          "nativeTotal": 37938.666129058474
+        },
+        "canada": {
+          "byCategory": {
+            "income": 44484.6512,
+            "employee-payroll": 11539.04,
+            "sales": 2143.2,
+            "property": 4750.68856,
+            "gasoline": 184.08690779178085,
+            "credits-and-benefits": -898.992
+          },
+          "nativeTotal": 62202.67466779178
+        },
+        "difference": -7995.908502593033,
+        "grossAnnualWageDenominator": 214320,
+        "healthCostDisplay": 4286.4
+      }
+    },
+    {
+      "id": "yt-single-parent-renter-refundable-usd",
+      "scenario": {
+        "year": 2026,
+        "province": "YT",
+        "inputCurrency": "USD",
+        "displayCurrency": "USD",
+        "usFilingStatus": "head-of-household",
+        "eligibleForUsFilingStatus": true,
+        "adults": [
+          {
+            "id": "a",
+            "age": 30,
+            "birthMonth": 6,
+            "eligibleSsn": true,
+            "grossAnnualWages": 20000,
+            "annualHealthPremium": 0
+          }
+        ],
+        "children": [
+          {
+            "id": "c",
+            "age": 2,
+            "eligibleSsn": true
+          }
+        ],
+        "tenure": "renter",
+        "household": {
+          "annualTaxableSpending": 10000,
+          "monthlyRent": 1000,
+          "annualDistance": 0,
+          "distanceUnit": "km"
+        }
+      },
+      "expected": {
+        "wages": [
+          {
+            "id": "a",
+            "usd": 20000,
+            "cad": 28576
+          }
+        ],
+        "spending": {
+          "usd": 10000,
+          "cad": 14288
+        },
+        "housing": {
+          "kind": "monthly-rent",
+          "usd": 1000,
+          "cad": 1429
+        },
+        "us": {
+          "byCategory": {
+            "income": 0,
+            "employee-payroll": 1790,
+            "sales": 899,
+            "property": 0,
+            "gasoline": 0,
+            "credits-and-benefits": -7779
+          },
+          "nativeTotal": -5090
+        },
+        "canada": {
+          "byCategory": {
+            "income": 0,
+            "employee-payroll": 1957.8108,
+            "sales": 714.4,
+            "property": 0,
+            "gasoline": 0,
+            "credits-and-benefits": -13116
+          },
+          "nativeTotal": -10443.7892
+        },
+        "difference": 2219.4829227323617,
+        "grossAnnualWageDenominator": 20000,
+        "healthCostDisplay": 0
+      }
     }
   ],
   "mappings": [
@@ -108,13 +340,39 @@
         "usFilingStatus": "married-filing-jointly",
         "eligibleForUsFilingStatus": true,
         "adults": [
-          { "id": "a", "age": 38, "eligibleSsn": true, "grossAnnualWages": 90000 },
-          { "id": "b", "age": 36, "eligibleSsn": true, "grossAnnualWages": 30000 }
+          {
+            "id": "a",
+            "age": 38,
+            "eligibleSsn": true,
+            "grossAnnualWages": 90000
+          },
+          {
+            "id": "b",
+            "age": 36,
+            "eligibleSsn": true,
+            "grossAnnualWages": 30000
+          }
         ],
-        "children": [{ "id": "k1", "age": 5, "eligibleSsn": true }, { "id": "k2", "age": 6, "eligibleSsn": true }],
+        "children": [
+          {
+            "id": "k1",
+            "age": 5,
+            "eligibleSsn": true
+          },
+          {
+            "id": "k2",
+            "age": 6,
+            "eligibleSsn": true
+          }
+        ],
         "tenure": "owner",
-        "household": { "annualTaxableSpending": 30000 },
-        "actualPropertyBill": { "side": "US", "annualAmount": 9000 }
+        "household": {
+          "annualTaxableSpending": 30000
+        },
+        "actualPropertyBill": {
+          "side": "US",
+          "annualAmount": 9000
+        }
       },
       "us": {
         "country": "US",
@@ -127,8 +385,18 @@
           "filingStatus": "married-filing-jointly",
           "eligibleForFilingStatus": true,
           "adults": [
-            { "id": "a", "age": 38, "eligibleSsn": true, "grossAnnualWages": 90000 },
-            { "id": "b", "age": 36, "eligibleSsn": true, "grossAnnualWages": 30000 }
+            {
+              "id": "a",
+              "age": 38,
+              "eligibleSsn": true,
+              "grossAnnualWages": 90000
+            },
+            {
+              "id": "b",
+              "age": 36,
+              "eligibleSsn": true,
+              "grossAnnualWages": 30000
+            }
           ],
           "dependents": [
             {
@@ -157,11 +425,28 @@
             }
           ]
         },
-        "household": { "annualTaxableSpending": 30000 },
-        "homeOverrides": { "home": "US-CA", "year": 2026, "annualPropertyBill": 9000 }
+        "household": {
+          "annualTaxableSpending": 30000
+        },
+        "homeOverrides": {
+          "home": "US-CA",
+          "year": 2026,
+          "annualPropertyBill": 9000
+        }
       },
       "canada": {
-        "people": [128592, 42864],
+        "people": [
+          {
+            "ord": 128592,
+            "age": 38,
+            "birthMonth": 1
+          },
+          {
+            "ord": 42864,
+            "age": 36,
+            "birthMonth": 1
+          }
+        ],
         "active": 0,
         "spouse": true,
         "adults": 2,
@@ -174,14 +459,21 @@
         "homeValue": 1101176,
         "rent": 0,
         "monthlySpending": 3572,
-        "driving": { "km": 32635.41005731417, "lPer100km": 9 }
+        "driving": {
+          "km": 32635.41005731417,
+          "lPer100km": 9
+        }
       },
       "provenance": {
         "spending": "User-entered",
         "housing": "Default",
         "distance": "Default",
         "litresPer100Km": "Default",
-        "premium": { "origin": "Default", "usd": 7471, "cad": 10674.5648 }
+        "premium": {
+          "origin": "Default",
+          "usd": 7471,
+          "cad": 10674.5648
+        }
       },
       "grossAnnualWageDenominator": 171456
     },
@@ -204,7 +496,13 @@
             "healthPremiumTreatment": "after-tax"
           }
         ],
-        "children": [{ "id": "c", "age": 16, "eligibleSsn": false }],
+        "children": [
+          {
+            "id": "c",
+            "age": 16,
+            "eligibleSsn": false
+          }
+        ],
         "tenure": "owner",
         "household": {
           "homeValue": 500000,
@@ -212,7 +510,10 @@
           "distanceUnit": "miles",
           "litresPer100Km": 7.5
         },
-        "actualPropertyBill": { "side": "CA", "annualAmount": 4200 }
+        "actualPropertyBill": {
+          "side": "CA",
+          "annualAmount": 4200
+        }
       },
       "us": {
         "country": "US",
@@ -249,10 +550,20 @@
             }
           ]
         },
-        "household": { "homeValue": 349944, "annualMiles": 8000, "litresPer100Km": 7.5 }
+        "household": {
+          "homeValue": 349944,
+          "annualMiles": 8000,
+          "litresPer100Km": 7.5
+        }
       },
       "canada": {
-        "people": [85000],
+        "people": [
+          {
+            "ord": 85000,
+            "age": 50,
+            "birthMonth": 1
+          }
+        ],
         "active": 0,
         "spouse": false,
         "adults": 1,
@@ -264,16 +575,25 @@
         "useCredits": true,
         "homeValue": 500000,
         "rent": 0,
-        "monthlySpending": null,
-        "propertyTaxBills": { "QC": 4200 },
-        "driving": { "km": 12874.752, "lPer100km": 7.5 }
+        "monthlySpending": 1422.25,
+        "propertyTaxBills": {
+          "QC": 4200
+        },
+        "driving": {
+          "km": 12874.752,
+          "lPer100km": 7.5
+        }
       },
       "provenance": {
         "spending": "Default",
         "housing": "User-entered",
         "distance": "User-entered",
         "litresPer100Km": "User-entered",
-        "premium": { "origin": "User-entered", "usd": 2100, "cad": 3000.48 }
+        "premium": {
+          "origin": "User-entered",
+          "usd": 2100,
+          "cad": 3000.48
+        }
       },
       "grossAnnualWageDenominator": 59490.48152295632
     }

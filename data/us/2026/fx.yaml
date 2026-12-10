@@ -11,7 +11,7 @@ cadPerUsd:
   evidence:
     sources: [p11-boc-fxusdcad-daily]
     vintage: "2026-12-09"
-    basis: carry-forward
+    basis: derived
     estimated: true
     derivation: Bank of Canada FXUSDCAD daily average for 2026-12-09 (1.4288 CAD per USD), the latest
       observation when collected on 2026-12-09, stands in for the 2026 calendar-year average that the Bank
