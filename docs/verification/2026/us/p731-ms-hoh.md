@@ -69,8 +69,10 @@ Beyond federal Head of Household (`26 U.S.C. § 2(b)` and `§ 7703(b)`), Mississ
    Mississippi tax under both Head of Family and Single (choosing the better of standard vs. itemized for each
    status) and emits `filingUnit.mississippiHeadOfFamilyResidence` ([#755][issue755]) only when
    `|Single − Head of Family| > $15` (or when schedule/credit data are unavailable to price the difference).
-   When the difference is `$15` or less, it completes with the lower-risk default (Single, which is also the
-   tie-breaker under the strict reading of the full-year rule when both statuses give the same tax). Following
+   The `$15` is project policy, not a Mississippi amount; it is read from `head-of-family-residence-gap-materiality`
+   in `data/us/2026/base-parameters/MS.yaml` (`estimated: true`). When the difference is `$15` or less, it completes
+   with the higher-tax status, which is Single in every case found; Single also breaks a tie, as the strict
+   reading of the full-year rule. Following
    Alabama and Arkansas in the same region, short residence of an older dependent (`age > 0`,
    `monthsInHome < 12`) assumes a full year of life and falls back to Single. Tracked in [#755][issue755].
 3. **Marital status:** For an unmarried (single, divorced, legally separated, or widowed) federal Head of
@@ -237,12 +239,14 @@ file restoration: **18/18 killed, 0 survived**:
 17. Dropping the separately housed parent `filingUnit.headOfFamilyMaintenance` guard — killed.
 18. Changing `d.monthsInHome < 12` to `<= 12` in the separately housed parent guard — killed.
 
-Round-2 fix sweep (13 isolated mutations on the materiality check, age boundary, tie-breaker, optimal
-standard/itemized pricing, fail-closed guard, and round-1 survivors) against
-`tests/us/p731/mississippi-hoh.test.ts` with positive controls before and after and SHA-256 restoration:
-**13/13 killed, 0 survived** (`age <= 1`, `>= 15`, threshold `14`, threshold `16`, tie-to-HoH,
-immaterial-to-HoH, standard-only pricing, `Math.max` instead of `Math.min`, fail-open on missing
-schedule/credits, unconditional throw, never throw, `monthsInHome === 12 || age === 0`, foster exclusion).
+Round-2 fix sweep (19 isolated mutations on the age boundary, materiality comparison, data threshold, status
+default, standard/itemized pricing and fail-closed guard, plus round-1 survivors) against
+`tests/us/p731/mississippi-hoh.test.ts` and `tests/us/p578/mississippi.test.ts`, with passing controls before
+and after and byte-exact restoration: **19/19 killed**. Mutants: `age <= 1`, no age guard, `>=` instead of `>`,
+data threshold `0`, `14`, `16` and `200`, signed instead of absolute difference, tie to Head of Family, immaterial
+to Head of Family, immaterial to the lower tax, standard-only pricing, `Math.max` instead of `Math.min`, fail-open
+on missing schedule or credit data, always throw, never throw, Head of Family priced as Single,
+`monthsInHome === 12 || age === 0`, and the other-dependent credit dropped from the birth-year guard.
 
 [ms-statute]: ../sources/p731-ms-27-7-21.txt
 [ms-return]: ../sources/p4-sc-ms-return.txt

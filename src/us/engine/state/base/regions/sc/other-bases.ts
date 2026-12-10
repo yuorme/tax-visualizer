@@ -100,10 +100,6 @@ export const oklahoma: StateBaseFormula = context => {
   ];
 };
 
-// Pre-launch US materiality policy (AGENTS.md / docs/SCOPE.md, until #640), not a statutory tax parameter.
-// No shared materiality helper or data value exists in src/ or data/ yet; extract if another rule needs it.
-const US_PRELAUNCH_MATERIALITY_USD = 15;
-
 function mississippiAmountsForStatus(
   context: BaseRuleContext,
   filingStatus: StateFilingStatus,
@@ -227,14 +223,15 @@ function mississippiAmounts(context: BaseRuleContext) {
     if (
       singleTax === undefined ||
       hohTax === undefined ||
-      Math.abs(singleTax - hohTax) > US_PRELAUNCH_MATERIALITY_USD
+      Math.abs(singleTax - hohTax) >
+        number(context.program.params, "head-of-family-residence-gap-materiality", "USD/year")
     ) {
       throw new CoverageError(
         "filingUnit.mississippiHeadOfFamilyResidence",
         "Mississippi Head of Family does not specify whether a child born during the year meets the full-year residence test (#755)",
       );
     }
-    // Lower-risk default when the difference is within the materiality threshold; Single breaks ties.
+    // Within the pre-launch materiality threshold (#640) either status is acceptable; use the higher tax, Single on a tie.
     filingStatus = singleTax >= hohTax ? "single" : "head-of-household";
   }
   return mississippiAmountsForStatus(context, filingStatus, itemized);
