@@ -161,7 +161,7 @@
         "homeOverrides": { "home": "US-CA", "year": 2026, "annualPropertyBill": 9000 }
       },
       "canada": {
-        "people": [128592, 42864],
+        "people": [{ "ord": 128592, "age": 38, "birthMonth": 1 }, { "ord": 42864, "age": 36, "birthMonth": 1 }],
         "active": 0,
         "spouse": true,
         "adults": 2,
@@ -252,7 +252,7 @@
         "household": { "homeValue": 349944, "annualMiles": 8000, "litresPer100Km": 7.5 }
       },
       "canada": {
-        "people": [85000],
+        "people": [{ "ord": 85000, "age": 50, "birthMonth": 1 }],
         "active": 0,
         "spouse": false,
         "adults": 1,
@@ -264,7 +264,7 @@
         "useCredits": true,
         "homeValue": 500000,
         "rent": 0,
-        "monthlySpending": null,
+        "monthlySpending": 1422.25,
         "propertyTaxBills": { "QC": 4200 },
         "driving": { "km": 12874.752, "lPer100km": 7.5 }
       },

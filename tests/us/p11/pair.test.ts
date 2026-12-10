@@ -14,6 +14,7 @@ import {
   type PairData,
   type PairResult,
   pairScenarioSchema,
+  SENIOR_ONLY_UNMODELLED_RELIEF,
 } from "../../../src/us/engine/pair/index.ts";
 import { loadFx } from "../../../src/us/engine/pair/load.ts";
 
@@ -31,7 +32,7 @@ interface Mapping {
   id: string;
   scenario: Record<string, unknown>;
   us: UsScenario;
-  canada: Omit<Household, "people" | "monthlySpending"> & { people: number[]; monthlySpending: number | null };
+  canada: Omit<Household, "people"> & { people: { ord: number; age: number; birthMonth: number }[] };
   provenance: {
     spending: string;
     housing: string;
@@ -128,20 +129,24 @@ for (const m of golden.mappings) {
     const r = calculatePair(m.scenario, data);
     assert.deepEqual(r.inputs.us, m.us);
     const direct = calculateHousehold(m.us, caOnly);
-    const spending = direct.quantities.annualTaxableSpending;
-    assert.equal(spending.status, "available");
-    const monthlySpending =
-      m.canada.monthlySpending ??
-      (spending.status === "available" ? Math.round(spending.value * golden.cadPerUsd) / 12 : 0);
-    const household: Household = { ...m.canada, people: m.canada.people.map(blank), monthlySpending };
+    const household: Household = {
+      ...m.canada,
+      people: m.canada.people.map(p => ({ ...blank(p.ord), age: p.age, birthMonth: p.birthMonth })),
+    };
     assert.deepEqual(r.inputs.canada, household);
+    assert.deepEqual(r.canada.gaps, []);
 
     assert.equal(r.inputs.annualTaxableSpending.origin, m.provenance.spending);
     assert.equal(r.inputs.housing.origin, m.provenance.housing);
     assert.equal(r.inputs.driving.distance.origin, m.provenance.distance);
     assert.equal(r.inputs.driving.litresPer100Km.origin, m.provenance.litresPer100Km);
-    for (const shared of [r.inputs.annualTaxableSpending, r.inputs.housing, r.inputs.driving.distance])
-      assert.equal(shared.evidence !== undefined, shared.origin === "Default");
+    for (const shared of [
+      r.inputs.annualTaxableSpending,
+      r.inputs.housing,
+      r.inputs.driving.distance,
+      r.inputs.driving.litresPer100Km,
+    ])
+      assert.equal("evidence" in shared && shared.evidence !== undefined, shared.origin === "Default");
 
     // Native results are exactly the single-country engines' own answers for those inputs.
     const usDirect = direct.results[0];
@@ -288,7 +293,11 @@ test("an unpriced US line suppresses the difference but keeps both known subtota
   const r = calculatePair(base, { ...data, us: broken });
   assert.equal(r.matched.status, "incomplete");
   assert.equal(r.matched.difference, null);
-  assert.ok(r.matched.status === "incomplete" && r.matched.gaps.length > 0);
+  assert.deepEqual(r.matched.status === "incomplete" && r.matched.gaps, [
+    { path: "sales", reason: "test: rate withheld" },
+    { path: "income-election", reason: "eligibleGeneralSalesTax: test: rate withheld" },
+  ]);
+  assert.deepEqual(r.canada.gaps, []);
   assert.equal(r.us.nativeTotal, r.us.result.tax.knownTaxSubtotal);
   near(r.canada.nativeTotal, golden.cases[0].expected.canada.nativeTotal, "Canada unaffected");
 });
@@ -304,8 +313,10 @@ test("only the supported shared profile is accepted", () => {
   reject({ usFilingStatus: "head-of-household" });
   reject({ usFilingStatus: "married-filing-separately" });
   reject({ adults: [{ ...adult("a"), age: 65 }] });
-  reject({ adults: [{ ...adult("a"), age: 17 }] });
-  reject({ children: [{ id: "c", age: 17, eligibleSsn: true }] });
+  // The Canadian engine does not price the year CPP contributions start (age 18).
+  reject({ adults: [{ ...adult("a"), age: 18 }] });
+  reject({ adults: [{ ...adult("a"), birthMonth: 13 }] });
+  reject({ children: [{ id: "c", age: 18, eligibleSsn: true }] });
   reject({ children: [{ id: "a", age: 3, eligibleSsn: true }] });
   reject({ tenure: "owner", household: { monthlyRent: 1 } });
   reject({ household: { homeValue: 1 } });
@@ -324,4 +335,196 @@ test("only the supported shared profile is accepted", () => {
     true,
   );
   assert.throws(() => calculatePair(base, { ...data, fx: { ...fx, year: 2025 as 2026 } }), /one tax year/);
+});
+
+// Review round 1 (#752): concrete households the reviewer found priced as complete or with a dropped program.
+const cadSingle = (province: string, wages: number, extra: Record<string, unknown> = {}) => ({
+  year: 2026,
+  province,
+  inputCurrency: "CAD",
+  displayCurrency: "CAD",
+  usFilingStatus: "single",
+  eligibleForUsFilingStatus: true,
+  adults: [{ id: "a", age: 40, eligibleSsn: true, grossAnnualWages: wages }],
+  children: [],
+  tenure: "owner",
+  ...extra,
+});
+const gapPaths = (r: PairResult) => (r.matched.status === "incomplete" ? r.matched.gaps.map(g => g.path) : []);
+
+test("Canadian property relief the engine cannot price leaves the pair incomplete", () => {
+  const noKm = { annualDistance: 0, distanceUnit: "km" };
+  const mbHousehold = { homeValue: 400000, annualTaxableSpending: 20000, ...noKm };
+  const winnipeg = calculatePair(cadSingle("MB", 80000, { household: mbHousehold }), data);
+  assert.equal(winnipeg.matched.status, "complete");
+  const mbBill = calculatePair(
+    cadSingle("MB", 80000, { household: mbHousehold, actualPropertyBill: { side: "CA", annualAmount: 5286 } }),
+    data,
+  );
+  assert.deepEqual(gapPaths(mbBill), ["canada.propertyRelief.mb-homeowners-school-tax-credit"]);
+  assert.equal(mbBill.matched.difference, null);
+  const halifax = calculatePair(cadSingle("NS", 30000, { household: { homeValue: 88106, ...noKm } }), data);
+  assert.deepEqual(gapPaths(halifax), ["canada.propertyRelief.halifax-low-income-property-exemption"]);
+  const bcZero = calculatePair(
+    cadSingle("BC", 80000, {
+      household: { homeValue: 0, ...noKm },
+      actualPropertyBill: { side: "CA", annualAmount: 3000 },
+    }),
+    data,
+  );
+  assert.deepEqual(gapPaths(bcZero), [
+    "canada.propertyRelief.bc-home-owner-grant",
+    "canada.propertyRelief.bc-low-income-grant-supplement",
+  ]);
+  assert.deepEqual(
+    bcZero.canada.gaps.map(g => g.path),
+    gapPaths(bcZero),
+  );
+});
+
+test("senior-only unmodelled relief is excluded only by its exact current name", () => {
+  for (const [code, name] of Object.entries(SENIOR_ONLY_UNMODELLED_RELIEF)) {
+    const province = canada.provinces.find(p => p.code === code);
+    assert.ok(
+      province?.propertyRelief?.some(r => r.name === name),
+      `${code} still declares ${name}`,
+    );
+  }
+  const nunavut = calculatePair(cadSingle("NU", 60000, { household: {} }), data);
+  assert.equal(nunavut.matched.status, "complete");
+});
+
+test("adult ages reach Canada: Manitoba 55 PLUS pays ages 55 to 64, by birth quarter at 55", () => {
+  const renter = {
+    tenure: "renter",
+    household: { annualTaxableSpending: 6000, monthlyRent: 800, annualDistance: 0, distanceUnit: "km" },
+  };
+  const at = (adults: Record<string, unknown>[], status = "single") =>
+    calculatePair({ ...cadSingle("MB", 0, renter), usFilingStatus: status, adults }, data);
+  const person = (id: string, age: number, wages: number, birthMonth?: number) => ({
+    id,
+    age,
+    eligibleSsn: true,
+    grossAnnualWages: wages,
+    ...(birthMonth && { birthMonth }),
+  });
+  // Reviewer's independent figures: without the age, Manitoba's total was 647.20 and 1,391.20 too high.
+  near(at([person("a", 56, 8000)]).canada.nativeTotal, -1949.05, "single 56", 0.005);
+  near(
+    at([person("a", 58, 7000), person("b", 56, 7000)], "married-filing-jointly").canada.nativeTotal,
+    -4410.5,
+    "couple",
+    0.005,
+  );
+  near(at([person("a", 54, 8000)]).canada.nativeTotal, -1301.85, "54 is outside", 0.005);
+  const unknownMonth = at([person("a", 55, 8000)]);
+  assert.deepEqual(unknownMonth.matched.status === "incomplete" && unknownMonth.matched.gaps, [
+    { path: "adults.0.birthMonth", reason: "The MB result depends on the birth month at age 55" },
+  ]);
+  // One quarter of 647.20 is 161.80: born January to March, all four quarters; October to December, one.
+  near(at([person("a", 55, 8000, 3)]).canada.nativeTotal, -1949.05, "Q1", 0.005);
+  near(at([person("a", 55, 8000, 4)]).canada.nativeTotal, -1787.25, "Q2", 0.005);
+  near(at([person("a", 55, 8000, 12)]).canada.nativeTotal, -1463.65, "Q4", 0.005);
+  assert.equal(at([person("a", 55, 8000, 12)]).matched.status, "complete");
+});
+
+test("an unresolved California default becomes a gap on both sides, and zero distance needs no efficiency", () => {
+  const broken = structuredClone(us);
+  const column = broken.jurisdictions.find(j => j.jurisdiction === "US-CA");
+  assert.ok(column);
+  column.sales.spending = { method: "missing", reason: "test: spending withheld" };
+  const r = calculatePair({ ...base, household: {} }, { ...data, us: broken });
+  assert.deepEqual(r.inputs.annualTaxableSpending, {
+    origin: "Missing",
+    usd: null,
+    cad: null,
+    reason: "test: spending withheld",
+  });
+  assert.equal(r.inputs.canada.monthlySpending, 0);
+  assert.deepEqual(gapPaths(r), ["sales", "income-election", "canada.household.annualTaxableSpending"]);
+
+  const noEfficiency = structuredClone(us);
+  noEfficiency.federal.defaults.drivingEfficiency = {
+    status: "missing",
+    unit: "L/100km",
+    reason: "test: efficiency withheld",
+  };
+  const withoutEfficiency = { ...data, us: noEfficiency };
+  const parked = calculatePair({ ...base, household: { annualDistance: 0, distanceUnit: "km" } }, withoutEfficiency);
+  assert.equal(parked.matched.status, "complete");
+  assert.equal(parked.inputs.driving.litresPer100Km.origin, "Missing");
+  const driven = calculatePair({ ...base, household: { annualDistance: 10, distanceUnit: "km" } }, withoutEfficiency);
+  assert.deepEqual(gapPaths(driven), ["federal-gasoline", "state-gasoline", "canada.household.litresPer100Km"]);
+});
+
+test("a missing default premium leaves the health cost incomplete and outside the tax comparison", () => {
+  const broken = structuredClone(us);
+  broken.federal.defaults.health.singleAnnualPremium = {
+    status: "missing",
+    unit: "USD/year",
+    reason: "test: premium withheld",
+  };
+  const adults = [{ id: "a", age: 40, eligibleSsn: true, grossAnnualWages: 100000 }];
+  const r = calculatePair({ ...base, adults }, { ...data, us: broken });
+  const health = r.healthCost.us;
+  assert.equal(health.status, "incomplete");
+  assert.ok(health.status === "incomplete" && health.gaps.some(g => /premium withheld/.test(g.reason)));
+  assert.deepEqual(r.healthCost.canada, { annualEmployeePremium: 0, display: 0, basis: "public-coverage" });
+});
+
+test("US refundable credits sit beside Canada's credits and benefits, not in income tax", () => {
+  const r = calculatePair(
+    {
+      ...base,
+      province: "ON",
+      usFilingStatus: "head-of-household",
+      adults: [{ id: "a", age: 30, eligibleSsn: true, grossAnnualWages: 20000, annualHealthPremium: 0 }],
+      children: [{ id: "c", age: 2, eligibleSsn: true }],
+    },
+    data,
+  );
+  const election = r.us.result.incomeTax;
+  assert.ok(election.status === "complete");
+  const { federal, stateTaxes } = election.value;
+  const refundable =
+    federal.earnedIncomeCredit +
+    federal.additionalChildTaxCredit +
+    federal.otherRefundableCredits +
+    stateTaxes.flatMap(t => t.refundableCredits).reduce((a, c) => a + c.amount, 0);
+  assert.ok(federal.earnedIncomeCredit > 0 && federal.additionalChildTaxCredit > 0);
+  near(r.us.byCategory["credits-and-benefits"], -refundable, "US refundable");
+  const incomeLines = r.us.result.tax.lines.filter(l => l.category === "income" || l.category === "local-income");
+  near(r.us.byCategory.income, incomeLines.reduce((a, l) => a + (l.amount ?? 0), 0) + refundable, "US income");
+  assert.ok(r.canada.byCategory["credits-and-benefits"] < 0);
+});
+
+test("a 17-year-old is an other dependent in the US and a child for Canadian benefits", () => {
+  const withChild = (age: number) =>
+    calculatePair(
+      { ...base, usFilingStatus: "head-of-household", children: [{ id: "c", age, eligibleSsn: true }] },
+      data,
+    );
+  const r = withChild(17);
+  const [child] = r.inputs.us.filingUnit.dependents;
+  assert.equal(child.childTaxCreditQualifyingChild, false);
+  assert.equal(child.otherDependentCreditEligible, true);
+  assert.equal(child.eitcQualifyingChild, true);
+  assert.equal(withChild(16).inputs.us.filingUnit.dependents[0].childTaxCreditQualifyingChild, true);
+  assert.equal(r.inputs.canada.kids, 1);
+  assert.deepEqual(r.inputs.canada.childAges, [17]);
+});
+
+test("a US bill stays in USD when the other entries are in CAD", () => {
+  const r = calculatePair(
+    {
+      ...golden.cases[1].scenario,
+      tenure: "owner",
+      household: { homeValue: 500000 },
+      actualPropertyBill: { side: "US", annualAmount: 9000 },
+    },
+    data,
+  );
+  assert.equal(r.inputs.us.homeOverrides?.annualPropertyBill, 9000);
+  assert.equal(r.us.byCategory.property, 9000);
+  assert.equal(r.inputs.us.household.homeValue, 349944);
 });
