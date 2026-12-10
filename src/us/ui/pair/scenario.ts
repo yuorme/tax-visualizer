@@ -2,7 +2,6 @@
 // The pair compares two alternative residences for the same household, so anything that only one engine models
 // (US-only claims, itemized deductions, retirement income, local overrides) keeps the household out of the pair
 // instead of silently dropping from one side.
-import workingAgeCoverage from "../../../../data/us/working-age-coverage.json" with { type: "json" };
 import type { UsScenario } from "../../contracts/household.ts";
 import type { Currency } from "../../engine/pair/fx.ts";
 import type { PairScenario } from "../../engine/pair/index.ts";
@@ -29,6 +28,8 @@ export const provinceName = (code: Province) => provinces.find(([c]) => c === co
 export interface PairChoice {
   province: Province;
   displayCurrency: Currency;
+  /** Entered only when the Canadian result turns on an earner's birthday; keyed by adult ID. */
+  birthMonths: Record<string, number>;
 }
 
 export type PairProfile = { status: "ready"; scenario: PairScenario } | { status: "outside"; reasons: string[] };
@@ -78,8 +79,6 @@ export function pairProfile(us: UsScenario, choice: PairChoice): PairProfile {
     reasons.push("Remove care, education and other US-only filing entries; the pair has no Canadian match for them.");
   for (const [i, adult] of unit.adults.entries()) {
     const n = i + 1;
-    if (adult.age < 18 || adult.age > workingAgeCoverage.maximumAttainedAge)
-      reasons.push(`Earner ${n} must be 18 to ${workingAgeCoverage.maximumAttainedAge} at year end.`);
     if (extra(adult, adultKeys).length)
       reasons.push(`Earner ${n} has retirement, 401(k) or other entries the pair does not model in Canada.`);
   }
@@ -88,17 +87,12 @@ export function pairProfile(us: UsScenario, choice: PairChoice): PairProfile {
     const ownChild =
       child.relationship === "child" &&
       child.monthsInHome === 12 &&
-      child.age <= 16 &&
       !child.fullTimeStudent &&
       !child.permanentlyDisabled &&
       child.eitcQualifyingChild &&
-      child.childTaxCreditQualifyingChild &&
-      !child.otherDependentCreditEligible &&
       extra(child, childKeys).length === 0;
     if (!ownChild)
-      reasons.push(
-        `Dependent ${n} must be your own child, 16 or younger, at home all 12 months and qualifying for the child tax credit and EITC.`,
-      );
+      reasons.push(`Dependent ${n} must be your own child, at home all 12 months and an EITC qualifying child.`);
   }
   if (us.housingSubsidyStatus !== undefined) reasons.push("Clear the housing subsidy entry; it is US-only.");
   if (extra(us.household, householdKeys).length)
@@ -122,6 +116,7 @@ export function pairProfile(us: UsScenario, choice: PairChoice): PairProfile {
     adults: unit.adults.map(a => ({
       id: a.id,
       age: a.age,
+      ...(choice.birthMonths[a.id] !== undefined && { birthMonth: choice.birthMonths[a.id] }),
       eligibleSsn: a.eligibleSsn,
       grossAnnualWages: a.grossAnnualWages,
       ...(a.annualHealthPremium !== undefined && { annualHealthPremium: a.annualHealthPremium }),

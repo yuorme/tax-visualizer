@@ -48,11 +48,11 @@ export function pairModel(answer: PairAnswer) {
     us: money(answer.us.byCategory[category], "USD"),
     canada: money(answer.canada.byCategory[category], "CAD"),
   }));
-  const usComplete = answer.matched.status === "complete";
+  const partial = (gaps: readonly unknown[]) => (gaps.length ? " (partial)" : "");
   const total: PairCell = {
     label: "Total tax",
-    us: `${money(answer.us.nativeTotal, "USD")}${usComplete ? "" : " (partial)"}`,
-    canada: money(answer.canada.nativeTotal, "CAD"),
+    us: `${money(answer.us.nativeTotal, "USD")}${partial(answer.usGaps)}`,
+    canada: `${money(answer.canada.nativeTotal, "CAD")}${partial(answer.canadaGaps)}`,
   };
   const inDisplay: PairCell = {
     label: `Total in ${display}`,
@@ -66,7 +66,9 @@ export function pairModel(answer: PairAnswer) {
     canada: denominator > 0 ? percent.format(answer.canada.displayTotal / denominator) : "–",
   };
 
-  let difference: { status: "complete"; amount: string; text: string } | { status: "incomplete"; text: string };
+  let difference:
+    | { status: "complete"; amount: string; text: string }
+    | { status: "incomplete"; text: string; reasons: string[] };
   if (answer.matched.status === "complete") {
     const value = Math.round(answer.matched.difference);
     const amount = `${value > 0 ? "+" : ""}${money(value, display)}`;
@@ -76,10 +78,15 @@ export function pairModel(answer: PairAnswer) {
         : `California's tax is ${money(Math.abs(value), display)} ${value > 0 ? "more" : "less"} than ${name}'s.`;
     difference = { status: "complete", amount, text };
   } else {
-    const gaps = answer.matched.gaps.map(gap => gap.reason).join(" ");
+    // Each side's gaps, labelled by side; a birth-month gap names the earner it needs.
+    const reasons = [
+      ...answer.usGaps.map(gap => `California: ${gap.reason}`),
+      ...answer.canadaGaps.map(gap => `${name}: ${earner(gap.path)}${gap.reason}`),
+    ];
     difference = {
       status: "incomplete",
-      text: `No difference is shown because California is missing a required tax line. ${gaps}`.trim(),
+      text: "No difference is shown because a required amount is missing:",
+      reasons,
     };
   }
 
@@ -102,6 +109,14 @@ export function pairModel(answer: PairAnswer) {
   const { shared, sources } = answer;
   const tip = (evidence?: Parameters<typeof evidenceText>[0]) => (evidence ? evidenceText(evidence, sources) : "");
   const housing = shared.housing;
+  const missing = (item: { origin: string; reason?: string }) =>
+    item.origin === "Missing" ? `Missing: ${item.reason ?? "no default for this home"}` : "";
+  const amounts = (item: { usd: number | null; cad: number | null }, suffix = "") =>
+    item.usd === null || item.cad === null
+      ? "Not available"
+      : `${money(item.usd, "USD")} · ${money(item.cad, "CAD")}${suffix}`;
+  const evidenceTip = (item: object) => ("evidence" in item ? tip(item.evidence as Parameters<typeof tip>[0]) : "");
+  const { distance, litresPer100Km } = shared.driving;
   const sharedRows = [
     ...shared.grossAnnualWages.map((wage, i) => ({
       label: shared.grossAnnualWages.length > 1 ? `Earner ${i + 1} gross wages` : "Gross wages",
@@ -111,27 +126,33 @@ export function pairModel(answer: PairAnswer) {
     })),
     {
       label: "Taxable spending",
-      value: `${money(shared.annualTaxableSpending.usd, "USD")} · ${money(shared.annualTaxableSpending.cad, "CAD")} a year`,
-      origin: shared.annualTaxableSpending.origin,
-      tip: tip(shared.annualTaxableSpending.evidence),
+      value: amounts(shared.annualTaxableSpending, " a year"),
+      origin: missing(shared.annualTaxableSpending) || shared.annualTaxableSpending.origin,
+      tip: evidenceTip(shared.annualTaxableSpending),
     },
     {
       label: housing.kind === "home-value" ? "Home value" : "Monthly rent",
-      value: `${money(housing.usd, "USD")} · ${money(housing.cad, "CAD")}`,
-      origin: housing.origin,
-      tip: tip(housing.evidence),
+      value: amounts(housing),
+      origin: missing(housing) || housing.origin,
+      tip: evidenceTip(housing),
     },
     {
       label: "Driving",
-      value: `${whole.format(shared.driving.distance.miles)} miles · ${whole.format(shared.driving.distance.km)} km a year`,
-      origin: shared.driving.distance.origin,
-      tip: tip(shared.driving.distance.evidence),
+      value:
+        distance.miles === null
+          ? "Not available"
+          : `${whole.format(distance.miles)} miles · ${whole.format(distance.km)} km a year`,
+      origin: missing(distance) || distance.origin,
+      tip: evidenceTip(distance),
     },
     {
       label: "Fuel use",
-      value: `${decimal.format(shared.driving.litresPer100Km.value)} L/100 km`,
-      origin: shared.driving.litresPer100Km.origin,
-      tip: tip(shared.driving.litresPer100Km.evidence),
+      value: litresPer100Km.value === null ? "Not available" : `${decimal.format(litresPer100Km.value)} L/100 km`,
+      origin:
+        litresPer100Km.value === null && distance.miles === 0
+          ? "Not needed without driving"
+          : missing(litresPer100Km) || litresPer100Km.origin,
+      tip: evidenceTip(litresPer100Km),
     },
   ];
 
@@ -173,6 +194,12 @@ export function pairModel(answer: PairAnswer) {
   };
 }
 export type PairModel = ReturnType<typeof pairModel>;
+
+/** "adults.1.birthMonth" names earner 2, so the reason reads as a question for that person. */
+function earner(path: string) {
+  const match = /^adults\.(\d+)\.birthMonth$/.exec(path);
+  return match ? `earner ${Number(match[1]) + 1}'s birth month is needed. ` : "";
+}
 
 function origins(inputs: readonly { status: string; origin?: string }[]) {
   const labels = new Set(inputs.map(input => (input.status === "available" ? input.origin : "Missing")));

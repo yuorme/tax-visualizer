@@ -47,8 +47,23 @@ const family = {
   tenure: "owner",
   household: {},
 };
+// At 17 the pair reads the other-dependent credit from US data, so a child-tax-credit answer is sent back to the editor.
 const outside = structuredClone(family);
 outside.filingUnit.dependents[1] = child("child-2", 17);
+const adultChild = structuredClone(family);
+adultChild.filingUnit.dependents[1] = { ...child("child-2", 18), childTaxCreditQualifyingChild: false };
+// Manitoba 55 PLUS turns on the birthday at 55 (P11), so the pair needs this earner's birth month.
+const manitoba55 = {
+  ...family,
+  filingUnit: {
+    filingStatus: "single",
+    eligibleForFilingStatus: true,
+    adults: [{ id: "adult-1", age: 55, eligibleSsn: true, grossAnnualWages: 5600 }],
+    dependents: [],
+  },
+  tenure: "renter",
+  household: { annualTaxableSpending: 4200, monthlyQualifyingRent: 560, annualMiles: 0 },
+};
 const newYork = structuredClone(family);
 newYork.home = "US-NY";
 
@@ -96,7 +111,7 @@ async function exercise(page, width, theme) {
 
   // The California column is the same engine result the US editor shows for this household.
   const [usTotal, onTotal] = await cells("Total tax");
-  assert.equal(amount(usTotal), amount(await page.locator("#us-estimate .us-total").innerText()));
+  assert.equal(amount(usTotal), amount(await page.locator("#us-estimate .us-total").textContent()));
   assert.match(usTotal, /^US\$/);
   assert.match(onTotal, /^C\$/);
   // In USD display, California's converted total is its native total.
@@ -107,7 +122,7 @@ async function exercise(page, width, theme) {
   // The difference is US minus Canada in the display currency, and the health cost never enters it.
   const difference = page.locator("#us-pair-difference");
   assert.equal(await difference.getAttribute("data-status"), "complete");
-  const signed = amount(await difference.locator(".cp-amount").innerText());
+  const signed = amount(await difference.locator(".cp-amount").textContent());
   assert.ok(Math.abs(signed - (amount(usDisplay) - amount(onDisplay))) <= 1, "difference = US − Canada (±$1 rounding)");
   const health = await page.locator("#us-pair-health td").allInnerTexts();
   assert.match(health[0], /^US\$[\d,]+\n/);
@@ -116,16 +131,16 @@ async function exercise(page, width, theme) {
   assert.ok(!labels.some(l => /premium|health/i.test(l)), "health cost stays out of the tax table");
 
   // Shared inputs: both native units and their provenance.
-  const shared = await page.locator("#us-pair-shared").innerText();
-  assert.match(shared, /Earner 1 gross wages\s+US\$90,000 · C\$[\d,]+\s+User-entered/);
-  assert.match(shared, /Taxable spending( i)?\s+US\$[\d,]+ · C\$[\d,]+ a year\s+Default/);
-  assert.match(shared, /Home value( i)?\s+US\$[\d,]+ · C\$[\d,]+\s+Default/);
-  assert.match(shared, /Driving( i)?\s+[\d,]+ miles · [\d,]+ km a year\s+Default/);
-  assert.match(await page.locator("#us-pair-denominator").innerText(), /US\$150,000/);
+  const shared = await page.locator("#us-pair-shared").textContent();
+  assert.match(shared, /Earner 1 gross wages\s*US\$90,000 · C\$[\d,]+\s*User-entered/);
+  assert.match(shared, /Taxable spending( i)?\s*US\$[\d,]+ · C\$[\d,]+ a year\s*Default/);
+  assert.match(shared, /Home value( i)?\s*US\$[\d,]+ · C\$[\d,]+\s*Default/);
+  assert.match(shared, /Driving( i)?\s*[\d,]+ miles · [\d,]+ km a year\s*Default/);
+  assert.match(await page.locator("#us-pair-denominator").textContent(), /US\$150,000/);
 
   // FX: dated, provisional, with its source in the tooltip.
   const fx = page.locator("#us-pair-fx");
-  assert.match(await fx.innerText(), /US\$1 = C\$1\.4288 · daily rate, 2026-12-09\s+Provisional/);
+  assert.match(await fx.textContent(), /US\$1 = C\$1\.4288 · daily rate, 2026-12-09\s*Provisional/);
   assert.match(
     await fx.locator("button.info").getAttribute("data-tip"),
     /annual average is not yet published.*Bank of Canada/s,
@@ -148,8 +163,8 @@ async function exercise(page, width, theme) {
   const [usCad, bcCad] = await cells("Total in CAD");
   assert.match(usCad, /^C\$/);
   assert.equal(amount(bcCad), amount((await cells("Total tax"))[1]));
-  assert.match(await difference.locator(".cp-amount").innerText(), /C\$/);
-  assert.match((await page.locator("#us-pair-health td").first().innerText()).split("\n")[1], /^C\$/);
+  assert.match(await difference.locator(".cp-amount").textContent(), /C\$/);
+  assert.match(await page.locator("#us-pair-health td small").first().textContent(), /^C\$/);
 
   // The choice is remembered on this device.
   await page.reload();
@@ -171,14 +186,36 @@ async function exercise(page, width, theme) {
   // Households outside the profile are explained, not computed.
   await page.goto(link(outside));
   await ready(page, "outside");
-  assert.match(await card.innerText(), /Dependent 2 must be your own child, 16 or younger/);
+  assert.match(await card.textContent(), /Dependent 2 should be marked eligible for the other dependent credit/);
+  assert.equal(await page.locator("#us-pair-table").count(), 0);
+  await page.goto(link(adultChild));
+  await ready(page, "outside");
+  assert.match(await card.textContent(), /Dependent 2 must be 17 or younger at year end/);
   assert.equal(await page.locator("#us-pair-table").count(), 0);
   await page.goto(link(newYork));
   await ready(page, "outside");
-  assert.match(await card.innerText(), /Choose California as the home jurisdiction/);
+  assert.match(await card.textContent(), /Choose California as the home jurisdiction/);
   // Changing the editor's home back to California brings the pair back.
   await page.locator("#us-home").selectOption("US-CA");
   await ready(page, "complete");
+
+  // A Canadian result that turns on the birthday lists the gap and asks for the month in the card.
+  await province.selectOption("MB");
+  await page.goto(link(manitoba55));
+  await ready(page, "incomplete");
+  assert.equal(await difference.getAttribute("data-status"), "incomplete");
+  assert.equal(await difference.locator(".cp-amount").count(), 0);
+  assert.match(
+    await difference.locator("li").first().textContent(),
+    /^Manitoba: earner 1's birth month is needed\. The MB result depends on the birth month at age 55$/,
+  );
+  assert.match((await cells("Total tax"))[1], /\(partial\)$/);
+  if (capture) await difference.screenshot({ path: fileURLToPath(new URL(`gap-${width}-${theme}.png`, screenshots)) });
+  await page.getByRole("combobox", { name: "Earner 1 birth month" }).selectOption("3");
+  await ready(page, "complete");
+  assert.match(await difference.locator(".cp-amount").textContent(), /US\$/);
+  assert.doesNotMatch((await cells("Total tax"))[1], /partial/);
+  await page.evaluate(() => localStorage.removeItem("taxcmp-us-pair"));
 }
 
 const browser = await chromium.launch();
