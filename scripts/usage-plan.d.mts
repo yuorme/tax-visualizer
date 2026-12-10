@@ -99,8 +99,13 @@ export function jobCost(
   pool: string,
   nowSec: number,
   fallback: number,
-  options?: { field?: "pct_week" | "pct_5h"; review?: boolean },
+  options?: { field?: "pct_week" | "pct_5h"; group?: "review" | "plan" | "code" },
 ): number;
+export function reviewNeed(input: {
+  hoursToReset: number | null;
+  reviewsPerDay: number;
+  reviewCost: number;
+}): number | null;
 export function reviewReserve(input: {
   remaining: number | null;
   hoursToReset: number | null;
@@ -108,6 +113,18 @@ export function reviewReserve(input: {
   reviewCost: number;
 }): number | null;
 export function pacingRate(input: { remaining: number; hoursToReset: number; expiryHours?: number[] }): number;
+export interface Deadline {
+  hours: number;
+  at_risk: number;
+}
+export function quotaAtRisk(input: {
+  remaining: number;
+  headroom: number;
+  burnPerHour: number;
+  hoursToReset: number;
+  expiryHours?: number[];
+}): Deadline[];
+export function jobDeadline(entry: Plan, cost: number): number | null;
 export function freeResetPlan(input: {
   entries?: FreeReset[];
   pool: string;
@@ -115,8 +132,6 @@ export function freeResetPlan(input: {
   nowSec: number;
   remaining: number;
   reviewCost: number;
-  fiveHourUsed?: number | null;
-  safety5h: number;
 }): Plan;
 export function creditVeto(input: {
   credits?: Record<string, unknown> | null;
@@ -134,7 +149,6 @@ export function poolPlan(input: {
   freeResets?: FreeReset[];
   fiveHour?: Window | null;
   credits?: Record<string, unknown> | null;
-  safety5h?: number;
 }): Plan;
 export function workerPool(pools: Record<string, Plan>, names?: string[]): Plan;
 export function claudeFloor(input: {
@@ -144,13 +158,20 @@ export function claudeFloor(input: {
   nowSec: number;
   defaults?: { orchestrator_5h: number; orchestrator_margin_5h: number; safety_5h: number };
 }): Plan;
+export function claudeStop(input: {
+  fiveHourUsed: number | null;
+  resetsAt: number | null;
+  safety?: number;
+}): { reason: string; until: number | null } | null;
 export function blockReason(plan: Plan, pool: string, kind?: string): string | null;
 export function allocationOrder(plan: Plan, options?: { kind?: string; eligible?: string[] }): string[];
-export function assignJobs(plan: Plan, jobs?: PendingJob[]): Assignment[];
+export function assignJobs(plan: Plan, jobs?: PendingJob[], options?: { planner?: string }): Assignment[];
 export function plannerChoice(plan: Plan): "gemini" | "claude" | "direct";
 export function buildPoolsPlan(input: {
   pools: Record<string, Plan>;
   claude_orchestrator: Plan;
   claude_five_hour_resets_at?: number | null;
+  claude_five_hour_used?: number | null;
+  now_sec?: number | null;
   jobs?: PendingJob[];
 }): Plan;

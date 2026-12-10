@@ -19,6 +19,8 @@ const minWindowsLeft = 1;
 const freeResetUseLeadSec = windowSec;
 // Expiring pools whose deadlines fall within one window of each other are equally urgent; Codex is the default.
 const urgencyTieHours = 5;
+// Reset times within this many seconds of each other are one reset seen through jitter.
+export const resetToleranceSec = 300;
 // Plan prices are monthly; one weekly window is 12/52 of a month.
 const weeksPerMonth = 52 / 12;
 
@@ -189,8 +191,10 @@ export function readJobs(path) {
 
 export const jobKinds = ["review", "code", "fix", "data", "plan"];
 export const jobPools = ["claude", "codex", "gemini"];
-// Reviews and planner runs are light jobs; the rest cost a coding job.
-const isLight = kind => kind === "review" || kind === "plan";
+// Reviews, planner runs and coding work (code, fix, data) are measured and charged apart.
+const jobGroup = kind => (kind === "review" || kind === "plan" ? kind : "code");
+// Coding work is paced against each worker's window budget; reviews and planner runs are not.
+const isPaced = kind => jobGroup(kind) === "code";
 
 export function validateJob(job, nowSec) {
   if (!job || typeof job !== "object") throw new Error("Job must be a JSON object.");
@@ -222,21 +226,27 @@ export function reviewStats(jobs, pool, nowSec, defaults) {
   };
 }
 
-// Median logged cost of one kind of job on one pool over the last seven days, or the fallback. `field` is
-// pct_week (weekly window) or pct_5h (five-hour window); review selects reviews, otherwise every other kind.
-export function jobCost(jobs, pool, nowSec, fallback, { field = "pct_week", review = false } = {}) {
+// Median logged cost of one group of jobs on one pool over the last seven days, or the fallback. `field` is
+// pct_week (weekly window) or pct_5h (five-hour window); `group` is review, plan or code (code, fix and data).
+export function jobCost(jobs, pool, nowSec, fallback, { field = "pct_week", group = "code" } = {}) {
   const costs = recentJobs(jobs, nowSec)
-    .filter(job => job.pool === pool && (job.kind === "review") === review)
+    .filter(job => job.pool === pool && jobGroup(job.kind) === group)
     .map(job => job[field])
     .filter(Number.isFinite);
   return costs.length ? median(costs) : fallback;
 }
 
-// Review reserve: reviews expected before reset at the measured rate and cost, plus one review of margin.
+// Review need: reviews expected before reset at the measured rate and cost, plus one review of margin. Uncapped,
+// so the worker pool can hold one member's need in another member's quota.
+export function reviewNeed({ hoursToReset, reviewsPerDay, reviewCost }) {
+  if (hoursToReset === null) return null;
+  return ((reviewsPerDay * hoursToReset) / dayHours) * reviewCost + (reviewsPerDay > 0 ? reviewCost : 0);
+}
+
+// Review reserve: the review need this pool's own quota can hold.
 export function reviewReserve({ remaining, hoursToReset, reviewsPerDay, reviewCost }) {
   if (remaining === null || hoursToReset === null) return null;
-  const expected = (reviewsPerDay * hoursToReset) / dayHours;
-  return Math.min(remaining, expected * reviewCost + (reviewsPerDay > 0 ? reviewCost : 0));
+  return Math.min(remaining, reviewNeed({ hoursToReset, reviewsPerDay, reviewCost }));
 }
 
 // Pacing against every deadline: each anchor-keeping free reset must find the current budget spent by its expiry
@@ -253,10 +263,39 @@ export function pacingRate({ remaining, hoursToReset, expiryHours = [] }) {
   return Math.max(rate, cumulative / Math.max(minHours, hoursToReset));
 }
 
+// Quota at risk at each deadline at the pool's typical pace: every counted free-reset expiry, then the weekly
+// reset. Budgets run in sequence (remaining, then 100 per reset); what one budget leaves unspent at its deadline
+// is lost there, and a shortfall is covered from the next budget. The first budget keeps the review reserve and
+// the last is capped like spend-down.
+export function quotaAtRisk({ remaining, headroom, burnPerHour, hoursToReset, expiryHours = [] }) {
+  const deadlines = [...expiryHours].sort((a, b) => a - b);
+  const result = [];
+  let budget = remaining;
+  let cap = headroom;
+  let shortfall = 0;
+  let previous = 0;
+  for (const hours of [...deadlines, hoursToReset]) {
+    const left = budget - shortfall - burnPerHour * Math.max(0, hours - previous);
+    result.push({ hours: round(hours), at_risk: round(Math.max(0, Math.min(left, cap))) });
+    shortfall = Math.max(0, -left);
+    previous = Math.max(previous, hours);
+    budget = 100;
+    cap = 100;
+  }
+  return result;
+}
+
+// The first deadline whose quota at risk covers a job of `cost` weekly points: the deadline that job saves.
+export function jobDeadline(entry, cost) {
+  const found = (entry?.expiring_deadlines ?? []).find(d => d.at_risk > 0 && d.at_risk >= cost);
+  return found ? found.hours : null;
+}
+
 // Free resets from the user's inventory, evaluated per entry. Only an anchor-keeping reset that expires before
 // the weekly reset adds capacity (a full window). A re-anchoring reset (Codex) never does; an unknown anchor adds
-// none until verified. Any reset is used when the pool is blocked, or when it is about to expire unused.
-export function freeResetPlan({ entries = [], pool, resetsAt, nowSec, remaining, reviewCost, fiveHourUsed, safety5h }) {
+// none until verified. A reset is used when the weekly window cannot fit a review, or when it is about to expire
+// with anything used. A five-hour stop alone never spends a weekly reset: that window comes back within hours.
+export function freeResetPlan({ entries = [], pool, resetsAt, nowSec, remaining, reviewCost }) {
   const own = entries
     .filter(entry => entry.provider === pool && entry.remaining > 0)
     .filter(entry => entry.expires_at === null || entry.expires_at > nowSec)
@@ -271,14 +310,14 @@ export function freeResetPlan({ entries = [], pool, resetsAt, nowSec, remaining,
   );
   const expiries = counted.flatMap(entry => Array(entry.remaining).fill(entry.expires_at));
   const used = 100 - remaining;
-  const blocked = remaining <= 0 || (Number.isFinite(fiveHourUsed) && fiveHourUsed >= safety5h);
+  const exhausted = remaining < reviewCost;
   const useNow = own.some(entry => {
     const imminent = entry.expires_at !== null && entry.expires_at - nowSec <= freeResetUseLeadSec && used > 0;
     if (imminent) return true;
     if (entry.anchor_effect === "re-anchors") {
-      return remaining < reviewCost && resetsAt !== null && resetsAt - nowSec >= 86400;
+      return exhausted && resetsAt !== null && resetsAt - nowSec >= 86400;
     }
-    return blocked;
+    return exhausted;
   });
   return {
     free_resets: count,
@@ -300,6 +339,30 @@ export function creditVeto({ credits, weeklyUsed, fiveHourUsed }) {
   return null;
 }
 
+// The window whose reset lifts a credit veto: weekly at 100%, else five-hour at 100%, else (a falling balance
+// with no window full) whichever window resets next.
+function vetoWindow(entry) {
+  if (entry.used >= 100) return "weekly";
+  if (Number.isFinite(entry.five_hour_used) && entry.five_hour_used >= 100) return "five_hour";
+  return "next";
+}
+
+// The reset the current 5h slots are anchored on: the first reading of this window, when the latest reading is
+// the same reset seen through jitter. Matches the archive's anchor in scripts/limits.mjs.
+function canonicalReset(samples, resetsAt) {
+  const first = samples.find(
+    s => Number.isFinite(s?.resets_at) && Math.abs(s.resets_at - resetsAt) <= resetToleranceSec,
+  );
+  return first ? first.resets_at : resetsAt;
+}
+
+function refreshExpiring(entry, usdPerPctValue) {
+  const first = entry.expiring_deadlines.find(d => d.at_risk > 0);
+  entry.expiring = first ? first.at_risk : 0;
+  entry.deadline_hours = first ? first.hours : null;
+  entry.expiring_usd_per_hour = round(first ? (first.at_risk * usdPerPctValue) / Math.max(1, first.hours) : 0, 4);
+}
+
 export function poolPlan({
   pool,
   weekly,
@@ -311,7 +374,6 @@ export function poolPlan({
   freeResets = [],
   fiveHour = null,
   credits = null,
-  safety5h = planDefaults.claude.safety_5h,
 }) {
   if (!weekly) return { pool, known: false, credit_veto: creditVeto({ credits }) };
   const used = weekly.used_percentage;
@@ -327,8 +389,6 @@ export function poolPlan({
     nowSec,
     remaining,
     reviewCost: review.review_cost,
-    fiveHourUsed,
-    safety5h,
   });
   const base = {
     pool,
@@ -342,57 +402,61 @@ export function poolPlan({
     ...stats,
     ...review,
     job_cost: jobCost(jobs, pool, nowSec, defaults.job_cost),
-    review_cost_5h: jobCost(jobs, pool, nowSec, defaults.review_cost_5h, { field: "pct_5h", review: true }),
+    review_cost_5h: jobCost(jobs, pool, nowSec, defaults.review_cost_5h, { field: "pct_5h", group: "review" }),
     job_cost_5h: jobCost(jobs, pool, nowSec, defaults.job_cost_5h, { field: "pct_5h" }),
+    // Planner runs are measured on their own; until logged they cost what a review costs.
+    plan_cost: jobCost(jobs, pool, nowSec, review.review_cost, { group: "plan" }),
     five_hour_used: fiveHourUsed,
     five_hour_resets_at: fiveHour?.resets_at ?? null,
     credit_veto: creditVeto({ credits, weeklyUsed: used, fiveHourUsed }),
     free_reset_rule: freeResetRules[pool],
     ...resets,
   };
+  base.plan_cost_5h = jobCost(jobs, pool, nowSec, base.review_cost_5h, { field: "pct_5h", group: "plan" });
   if (hoursToReset === null) {
     // Unused window: the reset is anchored at first use, so the full week is ahead.
     return {
       ...base,
       hours_to_reset: null,
       windows_left: null,
+      review_need: 0,
       review_reserve: 0,
       headroom: remaining,
       spend_down: 0,
       expiring: 0,
+      expiring_deadlines: [],
       deadline_hours: null,
       expiring_usd_per_hour: 0,
+      window_budget_left: null,
+      window_ends_at: null,
     };
   }
   const windowsLeft = hoursToReset / 5;
   const capacity = resets.free_reset_capacity;
+  const burnPerHour = (stats.burn_per_active_window * stats.active_share) / (windowSec / 3600);
   // Uncapped: a value above `remaining` means the pool runs dry before reset at its typical pace.
-  const expectedBurn = stats.burn_per_active_window * stats.active_share * windowsLeft;
-  const reserve = reviewReserve({
-    remaining,
-    hoursToReset,
-    reviewsPerDay: review.reviews_per_day,
-    reviewCost: review.review_cost,
-  });
+  const expectedBurn = burnPerHour * hoursToReset;
+  const need = reviewNeed({ hoursToReset, reviewsPerDay: review.reviews_per_day, reviewCost: review.review_cost });
+  const reserve = Math.min(remaining, need);
   const spendDown = remaining + capacity - expectedBurn;
   const headroom = remaining - reserve;
-  const expiring = Math.max(0, Math.min(spendDown, headroom + capacity));
   const expiryHours = resets.free_reset_expiries.map(at => Math.max(0, (at - nowSec) / 3600));
-  // Unused quota is first lost at the earliest counted free-reset expiry, otherwise at the weekly reset.
-  const deadlineHours = expiring > 0 ? Math.min(hoursToReset, ...expiryHours) : null;
-  // Pace from the start of the current slot so this window's spend is charged once.
-  const slotStart = weekly.resets_at - Math.ceil((weekly.resets_at - nowSec) / windowSec) * windowSec;
+  const deadlines = quotaAtRisk({ remaining, headroom, burnPerHour, hoursToReset, expiryHours });
+  // Pace from the start of the current slot so this window's spend is charged once; slots hang off the window's
+  // canonical reset so reset-time jitter cannot move the slot start.
+  const anchor = canonicalReset(samples, weekly.resets_at);
+  const slotStart = anchor - Math.ceil((anchor - nowSec) / windowSec) * windowSec;
   const startUsage = usageAt(samples, slotStart);
   const paceFrom = startUsage === null ? nowSec : slotStart;
   const paceRemaining = startUsage === null ? remaining : Math.max(0, 100 - startUsage);
   const rate = pacingRate({
     remaining: paceRemaining,
-    hoursToReset: (weekly.resets_at - paceFrom) / 3600,
+    hoursToReset: (anchor - paceFrom) / 3600,
     expiryHours: resets.free_reset_expiries.map(at => Math.max(0, (at - paceFrom) / 3600)),
   });
   const targetPerWindow = rate * (windowSec / 3600);
   const windowSpent = startUsage === null ? null : Math.max(0, used - startUsage);
-  return {
+  const entry = {
     ...base,
     hours_to_reset: round(hoursToReset),
     windows_left: round(windowsLeft),
@@ -400,26 +464,26 @@ export function poolPlan({
     // A weekly projection from default burn would be a guess: report none until history is measured.
     projected_at_reset: stats.source === "history" ? round(used + expectedBurn) : null,
     spend_down: round(spendDown),
+    review_need: round(need),
     review_reserve: round(reserve),
     headroom: round(headroom),
-    expiring: round(expiring),
-    deadline_hours: round(deadlineHours),
-    expiring_usd_per_hour: round(
-      deadlineHours === null ? 0 : (expiring * usdPerPct(defaults.plan_usd)) / Math.max(1, deadlineHours),
-      4,
-    ),
+    expiring_deadlines: deadlines,
     target_per_window: round(targetPerWindow),
     // Hours the current remaining quota should last at the paced rate: with one anchor-keeping free reset
     // and an unused window this is half the time to reset.
     pacing_hours: rate > 0 ? round(remaining / rate) : null,
     window_spent: round(windowSpent),
     window_budget_left: windowSpent === null ? null : round(targetPerWindow - windowSpent),
+    window_ends_at: slotStart + windowSec,
   };
+  refreshExpiring(entry, usdPerPct(defaults.plan_usd));
+  return entry;
 }
 
 // The worker pool (Codex + Gemini) planned as one budget in plan dollars: weekly % × monthly plan USD × 12/52.
-// Members are the known worker pools without a credit veto. Each provider's own windows still gate admission;
-// this sums what the pool can spend.
+// Members are the known worker pools without a credit veto. The review reserve is pooled: the members' summed
+// review need, held in whatever the pool has left, so one member's quota may hold another's reviews. Each
+// provider's own windows still gate admission.
 export function workerPool(pools, names = workerPools) {
   const members = names.filter(name => pools[name]?.known && !pools[name].credit_veto);
   const sum = field =>
@@ -431,7 +495,9 @@ export function workerPool(pools, names = workerPools) {
     members.reduce((total, name) => total + pools[name].free_reset_capacity * pools[name].usd_per_pct, 0),
   );
   const remaining = sum("remaining");
-  const reserve = sum("review_reserve");
+  const need = sum("review_need");
+  const reserve = round(Math.min(remaining, need));
+  const paced = members.length > 0 && members.every(name => Number.isFinite(pools[name].window_budget_left));
   return {
     members,
     unit: "plan_usd",
@@ -440,12 +506,11 @@ export function workerPool(pools, names = workerPools) {
     expected_burn_usd: sum("expected_burn"),
     spend_down_usd: sum("spend_down"),
     expiring_usd: sum("expiring"),
+    review_need_usd: need,
     review_reserve_usd: reserve,
     headroom_usd: round(remaining - reserve),
     target_usd_per_window: sum("target_per_window"),
-    window_budget_left_usd: members.every(name => pools[name].window_budget_left !== null)
-      ? sum("window_budget_left")
-      : null,
+    window_budget_left_usd: paced ? sum("window_budget_left") : null,
   };
 }
 
@@ -488,81 +553,135 @@ export function claudeFloor({ fiveHour, peaks = [], jobs = [], nowSec, defaults 
   };
 }
 
-const jobCosts = (entry, kind) =>
-  isLight(kind)
-    ? { week: entry.review_cost, five: entry.review_cost_5h }
-    : { week: entry.job_cost, five: entry.job_cost_5h };
+const jobCosts = (entry, kind) => {
+  const group = jobGroup(kind);
+  if (group === "review") return { week: entry.review_cost, five: entry.review_cost_5h };
+  if (group === "plan") {
+    return { week: entry.plan_cost ?? entry.review_cost, five: entry.plan_cost_5h ?? entry.review_cost_5h };
+  }
+  return { week: entry.job_cost, five: entry.job_cost_5h };
+};
 
-// Why a pool cannot take one job now, or null when it can. Checks the job's cost against every window the pool
-// has, the credit veto, the pooled review reserve and, for Claude, the orchestrator floor and spare capacity.
-export function blockReason(plan, pool, kind = "code") {
+// Why a pool cannot take one job now and which window's reset lifts it, or null when it can. Checks Claude's
+// global stop, the credit veto, the job's cost against every window the pool has, for Claude the orchestrator
+// floor and spare capacity, and for workers the pooled review reserve and the current window's pacing budget.
+function blockInfo(plan, pool, kind) {
   const entry = plan.pools[pool];
-  if (!entry?.known) return "weekly window unknown";
-  if (entry.credit_veto) return entry.credit_veto;
+  if (!entry?.known) return { reason: "weekly window unknown", window: null };
+  if (plan.stop) return { reason: plan.stop.reason, window: "stop" };
+  if (entry.credit_veto) return { reason: entry.credit_veto, window: vetoWindow(entry) };
   const cost = jobCosts(entry, kind);
-  if (entry.remaining < cost.week) return "weekly window cannot fit the job";
+  if (entry.remaining < cost.week) return { reason: "weekly window cannot fit the job", window: "weekly" };
   if (pool === "claude") {
     const room = plan.claude_orchestrator?.room_5h;
-    if (room === null || room === undefined) return "Claude five-hour unknown";
-    if (room < cost.five) return "Claude five-hour room is kept for the orchestrator";
+    if (room === null || room === undefined) return { reason: "Claude five-hour unknown", window: null };
+    if (room < cost.five) return { reason: "Claude five-hour room is kept for the orchestrator", window: "five_hour" };
     // Planner runs are orchestration; worker jobs only use Claude quota that would otherwise expire.
-    if (kind !== "plan" && entry.expiring < cost.week) return "no spare Claude quota that would expire";
+    if (kind !== "plan" && jobDeadline(entry, cost.week) === null) {
+      return { reason: "no spare Claude quota that would expire", window: "weekly" };
+    }
     return null;
   }
-  if (pool === "gemini" && entry.five_hour_used === null) return "five-hour window unknown";
-  if (entry.five_hour_used !== null && entry.five_hour_used + cost.five > 100)
-    return "five-hour window cannot fit the job";
-  // Reviews may spend the pooled review reserve; other work keeps it.
-  if (kind !== "review" && (plan.workers?.headroom_usd ?? 0) < cost.week * entry.usd_per_pct) {
-    return "worker pool review reserve";
+  if (entry.five_hour_used === null) {
+    if (pool === "gemini") return { reason: "five-hour window unknown", window: null };
+  } else if (entry.five_hour_used + cost.five > 100) {
+    return { reason: "five-hour window cannot fit the job", window: "five_hour" };
+  }
+  // Reviews may spend the pooled review reserve and planner runs are orchestration; other work keeps it.
+  if (isPaced(kind) && (plan.workers?.headroom_usd ?? 0) < cost.week * entry.usd_per_pct) {
+    return { reason: "worker pool review reserve", window: "weekly" };
+  }
+  // Pacing: coding starts while the current window's paced budget has anything left.
+  if (isPaced(kind) && Number.isFinite(entry.window_budget_left) && entry.window_budget_left <= 0) {
+    return { reason: "pacing budget for this window is spent", window: "pacing" };
   }
   return null;
 }
 
-// Pool order for one kind of job among the pools AGENTS.md makes eligible. Pools with quota that will expire
-// unused come first, earliest deadline first; deadlines within one window tie, and ties go to workers before
-// Claude, Codex before Gemini. Pools with nothing expiring follow, Codex first.
-export function allocationOrder(plan, { kind = "code", eligible = jobPools } = {}) {
-  const rank = pool => ["codex", "gemini", "claude"].indexOf(pool);
-  const ready = eligible.filter(pool => blockReason(plan, pool, kind) === null);
-  return ready.sort((a, b) => {
-    const da = plan.pools[a].deadline_hours;
-    const db = plan.pools[b].deadline_hours;
-    const ea = da !== null && da !== undefined && plan.pools[a].expiring >= jobCosts(plan.pools[a], kind).week;
-    const eb = db !== null && db !== undefined && plan.pools[b].expiring >= jobCosts(plan.pools[b], kind).week;
-    if (ea !== eb) return ea ? -1 : 1;
-    if (ea && Math.abs(da - db) > urgencyTieHours) return da - db;
-    return rank(a) - rank(b);
-  });
+export function blockReason(plan, pool, kind = "code") {
+  return blockInfo(plan, pool, kind)?.reason ?? null;
 }
 
-// When a blocked pool next gains capacity: its five-hour reset when that window blocks, else its weekly reset.
+// Pool order for one kind of job among the pools AGENTS.md makes eligible. Pools whose quota at risk covers the
+// job come first, by the first deadline the job can save: the earliest such deadline opens a band one window
+// wide, ordered workers before Claude and Codex before Gemini, and the next band starts at the earliest deadline
+// left. Pools with nothing expiring follow, Codex first. The result does not depend on the order of `eligible`.
+export function allocationOrder(plan, { kind = "code", eligible = jobPools } = {}) {
+  const rank = pool => ["codex", "gemini", "claude"].indexOf(pool);
+  const byRank = (a, b) => rank(a) - rank(b);
+  const ready = [...new Set(eligible)].filter(pool => blockReason(plan, pool, kind) === null);
+  const deadline = pool => jobDeadline(plan.pools[pool], jobCosts(plan.pools[pool], kind).week);
+  let expiring = ready.filter(pool => deadline(pool) !== null);
+  const order = [];
+  while (expiring.length) {
+    const earliest = Math.min(...expiring.map(deadline));
+    const band = expiring.filter(pool => deadline(pool) - earliest <= urgencyTieHours).sort(byRank);
+    order.push(...band);
+    expiring = expiring.filter(pool => !band.includes(pool));
+  }
+  return [...order, ...ready.filter(pool => deadline(pool) === null).sort(byRank)];
+}
+
+// When a blocked pool next gains capacity: the reset of the window that blocks it. Null when the blocking window
+// is unknown, so the orchestrator re-reads rather than waiting on a guess.
 function nextCapacityAt(plan, pool, kind) {
   const entry = plan.pools[pool];
-  const reason = blockReason(plan, pool, kind);
-  if (!entry?.known || reason === null) return null;
-  const five = pool === "claude" ? plan.claude_five_hour_resets_at : entry.five_hour_resets_at;
-  if (/five-hour/.test(reason) && Number.isFinite(five)) return five;
-  return Number.isFinite(entry.weekly_resets_at) ? entry.weekly_resets_at : null;
+  const info = blockInfo(plan, pool, kind);
+  if (!entry?.known || info === null) return null;
+  const finite = value => (Number.isFinite(value) ? value : null);
+  const five = finite(pool === "claude" ? plan.claude_five_hour_resets_at : entry.five_hour_resets_at);
+  const weekly = finite(entry.weekly_resets_at);
+  switch (info.window) {
+    case "stop":
+      return finite(plan.stop.until);
+    case "weekly":
+      return weekly;
+    case "five_hour":
+      return five;
+    case "pacing":
+      return finite(entry.window_ends_at);
+    case "next": {
+      const times = [five, weekly].filter(value => value !== null);
+      return times.length ? Math.min(...times) : null;
+    }
+    default:
+      return null;
+  }
 }
 
 function charge(plan, pool, kind) {
   const entry = plan.pools[pool];
   const cost = jobCosts(entry, kind);
   entry.remaining = Math.max(0, entry.remaining - cost.week);
-  if (kind === "review") entry.review_reserve = Math.max(0, (entry.review_reserve ?? 0) - cost.week);
-  entry.review_reserve = Math.min(entry.review_reserve ?? 0, entry.remaining);
+  // Only reviews spend the review need; coding never shrinks it.
+  if (kind === "review") entry.review_need = Math.max(0, (entry.review_need ?? 0) - cost.week);
+  entry.review_reserve = Math.min(entry.review_need ?? 0, entry.remaining);
   entry.headroom = entry.remaining - entry.review_reserve;
-  entry.expiring = Math.max(0, (entry.expiring ?? 0) - cost.week);
+  if (Array.isArray(entry.expiring_deadlines)) {
+    // Spending now lowers the quota at risk at every later deadline.
+    for (const d of entry.expiring_deadlines) d.at_risk = Math.max(0, d.at_risk - cost.week);
+    refreshExpiring(entry, entry.usd_per_pct);
+  }
+  if (Number.isFinite(entry.window_budget_left)) entry.window_budget_left -= cost.week;
   if (pool === "claude") plan.claude_orchestrator.room_5h -= cost.five;
-  else if (entry.five_hour_used !== null) entry.five_hour_used += cost.five;
+  else if (entry.five_hour_used !== null) {
+    entry.five_hour_used += cost.five;
+    // A fresh five-hour window is anchored by its first use.
+    if (entry.five_hour_resets_at === null && Number.isFinite(plan.now_sec)) {
+      entry.five_hour_resets_at = plan.now_sec + windowSec;
+    }
+  }
   plan.workers = workerPool(plan.pools);
 }
 
-// Assign pending jobs in order, charging each job's cost to every window of its pool before the next one.
-// jobs: [{ id, kind, eligible?: pools }]. A job no pool can take gets the earliest time an eligible pool frees up.
-export function assignJobs(plan, jobs = []) {
+// Assign pending jobs in order, charging each job's cost to every window of its pool before the next one. The
+// planner's own run is charged first. jobs: [{ id, kind, eligible?: pools }]. A job no pool can take gets the
+// earliest time an eligible pool frees up.
+export function assignJobs(plan, jobs = [], { planner = plan.planner } = {}) {
   const state = structuredClone(plan);
+  if ((planner === "gemini" || planner === "claude") && blockReason(state, planner, "plan") === null) {
+    charge(state, planner, "plan");
+  }
   return jobs.map(job => {
     const kind = jobKinds.includes(job?.kind) ? job.kind : "code";
     const eligible = Array.isArray(job?.eligible) ? job.eligible.filter(pool => jobPools.includes(pool)) : jobPools;
@@ -586,8 +705,30 @@ export function plannerChoice(plan) {
   return "direct";
 }
 
-export function buildPoolsPlan({ pools, claude_orchestrator, claude_five_hour_resets_at = null, jobs = [] }) {
-  const plan = { pools, claude_orchestrator, claude_five_hour_resets_at };
+// CLAUDE.md's global stop: at Claude five-hour 100% (extra usage) nothing new starts on any pool; from the 95%
+// safety stop, merges and finished results only. Both lift at the five-hour reset.
+export function claudeStop({ fiveHourUsed, resetsAt, safety = planDefaults.claude.safety_5h }) {
+  if (!Number.isFinite(fiveHourUsed)) return null;
+  const until = Number.isFinite(resetsAt) ? resetsAt : null;
+  if (fiveHourUsed >= 100)
+    return { reason: "Claude five-hour at 100% (extra usage): start nothing on any pool", until };
+  if (fiveHourUsed >= safety) {
+    return { reason: "Claude five-hour at the 95% stop: merges and finished results only", until };
+  }
+  return null;
+}
+
+export function buildPoolsPlan({
+  pools,
+  claude_orchestrator,
+  claude_five_hour_resets_at = null,
+  claude_five_hour_used = null,
+  now_sec = null,
+  jobs = [],
+}) {
+  const plan = { pools, claude_orchestrator, claude_five_hour_resets_at, now_sec };
+  const stop = claudeStop({ fiveHourUsed: claude_five_hour_used, resetsAt: claude_five_hour_resets_at });
+  if (stop) plan.stop = stop;
   plan.workers = workerPool(pools);
   plan.vetoes = Object.fromEntries(
     Object.entries(pools)

@@ -30,6 +30,7 @@ import {
   planDefaults,
   poolPlan,
   readJobs,
+  resetToleranceSec,
   slotBurns,
   validateJob,
   windowBurnStats,
@@ -49,7 +50,7 @@ const claudeValidUntil = new WeakMap();
 const codexObservedAt = new WeakMap();
 const agyTimeoutMs = 10_000;
 const minBurnSpanSec = 60;
-const resetJumpToleranceSec = 300;
+const resetJumpToleranceSec = resetToleranceSec;
 const staleEmptyLockMs = 2_000;
 const usageDropTolerance = 0.05;
 const maxHistorySamples = { five_hour: 100, seven_day: 400, weekly: 400 };
@@ -1017,6 +1018,8 @@ export function buildPlan({ claude, codex, gemini }, history, jobs, freeResets, 
     pools,
     claude_orchestrator: orchestrator,
     claude_five_hour_resets_at: claude.five_hour?.resets_at ?? null,
+    claude_five_hour_used: claude.five_hour?.used_percentage ?? null,
+    now_sec: nowSec,
     jobs: pending,
   });
 }
@@ -1025,6 +1028,10 @@ const fixed = (value, digits = 1) => (value === null || value === undefined ? "?
 
 export function planLines(plan) {
   const lines = [];
+  if (plan.stop) {
+    const until = plan.stop.until === null ? "" : ` until ${new Date(plan.stop.until * 1000).toISOString()}`;
+    lines.push(`Plan STOP: ${plan.stop.reason}${until}`);
+  }
   for (const [pool, veto] of Object.entries(plan.vetoes ?? {})) {
     lines.push(`Plan VETO ${pool}: ${veto}; start nothing new there (purchased credits are never planned)`);
   }
@@ -1057,9 +1064,12 @@ export function planLines(plan) {
       `review ${plan.order.review.join(" > ") || "none"} | planner ${plan.planner}`,
   );
   for (const a of plan.assignments ?? []) {
-    lines.push(
-      `Plan job ${a.id ?? "?"} (${a.kind}): ${a.pool ? `${a.pool}, start now` : `wait until ${a.wait_until ?? "?"}`}`,
-    );
+    const action = a.pool
+      ? `${a.pool}, start now`
+      : a.wait_until
+        ? `wait until ${a.wait_until}`
+        : "hold (blocking window unknown; re-read limits)";
+    lines.push(`Plan job ${a.id ?? "?"} (${a.kind}): ${action}`);
   }
   return lines;
 }

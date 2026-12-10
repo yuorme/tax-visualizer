@@ -7,9 +7,11 @@ import {
   blockReason,
   buildPoolsPlan,
   claudeFloor,
+  claudeStop,
   creditVeto,
   freeResetPlan,
   jobCost,
+  jobDeadline,
   median,
   mergeArchive,
   pacingRate,
@@ -17,6 +19,7 @@ import {
   planDefaults,
   plannerChoice,
   poolPlan,
+  quotaAtRisk,
   reviewReserve,
   reviewStats,
   slotBurns,
@@ -68,6 +71,7 @@ function plan(pools: Partial<Record<Pool, Plan>>, claudeFive: Window = null, now
     pools: all,
     claude_orchestrator: claudeFloor({ fiveHour: claudeFive, nowSec }),
     claude_five_hour_resets_at: claudeFive?.resets_at ?? null,
+    claude_five_hour_used: claudeFive?.used_percentage ?? null,
   });
 }
 
@@ -295,11 +299,20 @@ test("job costs come from the last seven days of the log, weekly and five-hour, 
   ];
   assert.equal(jobCost(jobs, "claude", R, 4), 12);
   assert.equal(jobCost(jobs, "claude", R, 10, { field: "pct_5h" }), 18);
-  assert.equal(jobCost(jobs, "claude", R, 10, { field: "pct_5h", review: true }), 20);
+  assert.equal(jobCost(jobs, "claude", R, 10, { field: "pct_5h", group: "review" }), 20);
   assert.equal(jobCost([], "claude", R, 4), 4);
   const p = pool("claude", 20, 6 * day, { nowSec: R, jobs });
   assert.equal(p.job_cost, 12);
   assert.equal(p.review_cost_5h, 20);
+  // Until planner runs are logged they cost a review; once logged, their own median, apart from coding.
+  assert.equal(p.plan_cost, 3);
+  assert.equal(p.plan_cost_5h, 20);
+  const planned = [...jobs, { at: R - hour, pool: "claude", kind: "plan", model: "haiku", pct_week: 0.5, pct_5h: 2 }];
+  const q = pool("claude", 20, 6 * day, { nowSec: R, jobs: planned });
+  assert.equal(q.plan_cost, 0.5);
+  assert.equal(q.plan_cost_5h, 2);
+  assert.equal(q.job_cost, 12); // planner runs no longer enter the coding median
+  assert.equal(q.job_cost_5h, 18);
 });
 
 test("blocker 2: a job is admitted only when its cost fits every window of the pool", () => {
@@ -401,7 +414,7 @@ test("blocker 4: quota that expires sooner unused is routed first; Codex leads a
 
 test("free resets are evaluated per entry: only anchor-keeping resets add capacity, in any inventory order", () => {
   const nowSec = R - 6 * day;
-  const base = { pool: "claude", resetsAt: R, nowSec, reviewCost: 3, safety5h: 95 };
+  const base = { pool: "claude", resetsAt: R, nowSec, reviewCost: 3 };
   const keeps = { provider: "claude", remaining: 1, expires_at: R - day, anchor_effect: "keeps" };
   const unknown = { provider: "claude", remaining: 1, expires_at: R - day, anchor_effect: "unknown" };
   const reanchor = { provider: "claude", remaining: 1, expires_at: null, anchor_effect: "re-anchors" };
@@ -417,8 +430,9 @@ test("free resets are evaluated per entry: only anchor-keeping resets add capaci
     assert.equal(a.use_free_reset_now, b.use_free_reset_now);
     assert.equal(a.use_free_reset_now, remaining === 0);
   }
-  // Blocked by the 5h safety stop during a work block: use it now.
-  assert.equal(freeResetPlan({ ...base, entries: [keeps], remaining: 80, fiveHourUsed: 96 }).use_free_reset_now, true);
+  // Weekly exhausted means less than one review left: use it now.
+  assert.equal(freeResetPlan({ ...base, entries: [keeps], remaining: 2 }).use_free_reset_now, true);
+  assert.equal(freeResetPlan({ ...base, entries: [keeps], remaining: 3 }).use_free_reset_now, false);
   // Codex re-anchors to +7d: never capacity, used only near empty with a long wait ahead.
   const codex = (remaining: number, resetsAt: number) =>
     freeResetPlan({
@@ -428,7 +442,6 @@ test("free resets are evaluated per entry: only anchor-keeping resets add capaci
       nowSec,
       remaining,
       reviewCost: 2,
-      safety5h: 95,
     });
   assert.equal(codex(1, R).free_reset_capacity, 0);
   assert.equal(codex(1, R).use_free_reset_now, true);
@@ -508,12 +521,17 @@ test("the worker pool sums Codex and Gemini in plan dollars", () => {
   assert.equal(w.remaining_usd, 25.66);
   assert.equal(w.review_reserve_usd, 2.03); // Codex's 4.4 points
   assert.equal(w.headroom_usd, 23.63);
-  // The reserve is held by the pool: Codex at 90% with all its quota reserved may still code while Gemini's
-  // quota covers the reviews; without Gemini it may not.
+  // The reserve is held by the pool, uncapped by any one member: Codex at 90% needs 16.4 points ($7.57) of
+  // reviews but holds only $4.62, so Gemini's $3.69 holds the rest. Pool headroom is 8.31 − 7.57 = $0.74: a
+  // $2.77 Codex job does not fit, a $0.37 Gemini job does.
   const tight = pool("codex", 90, 6 * day);
   assert.equal(tight.headroom, 0);
+  assert.equal(tight.review_need, 16.4);
   const roomyGemini = pool("gemini", 20, 6 * day, { fiveHour: geminiFive(10) });
-  assert.deepEqual(plan({ codex: tight, gemini: roomyGemini }).order.code, ["codex", "gemini"]);
+  const both = plan({ codex: tight, gemini: roomyGemini });
+  assert.equal(both.workers.review_reserve_usd, 7.57);
+  assert.equal(both.workers.headroom_usd, 0.74);
+  assert.deepEqual(both.order.code, ["gemini"]);
   assert.deepEqual(plan({ codex: tight }).order.code, []);
   assert.deepEqual(plan({ codex: tight }).order.review, ["codex"]);
 });
@@ -526,7 +544,8 @@ test("Claude orchestrates first: worker jobs only from spare quota that would ot
   assert.equal(busy.expiring, 0);
   assert.deepEqual(plan({ claude: busy }, five).order.code, []);
   assert.equal(plan({ claude: busy }, five).planner, "claude"); // planning is orchestration, not a worker job
-  // A free reset expiring before the reset is spare quota: Claude takes worker jobs, behind ready workers.
+  // A free reset expiring before the reset is spare quota: Claude takes worker jobs, and ranks ahead of a ready
+  // worker with nothing expiring (Codex at 50% with six days left runs dry at its pace).
   const spare = pool("claude", 60, 6 * day, {
     freeResets: [{ provider: "claude", remaining: 1, expires_at: R - day, anchor_effect: "keeps" }],
   });
@@ -558,4 +577,308 @@ test("the Claude orchestrator floor is measured per 5h window over seven days an
   assert.equal(fresh.source, "default");
   assert.equal(fresh.floor_5h, 30);
   assert.equal(fresh.job_ceiling_5h, 65);
+});
+
+// Fix round 2 (Sol and Neon round-2 verdicts on 21f5a3ef).
+const iso = (sec: number) => new Date(sec * 1000).toISOString();
+const usd = (p: Plan, a: { pool: string | null; cost_week?: number }) =>
+  a.pool ? (a.cost_week ?? 0) * p.pools[a.pool].usd_per_pct : 0;
+const codeJobs = (n: number, eligible?: Pool[]) =>
+  Array.from({ length: n }, (_, i) => ({ id: `#${i}`, kind: "code", ...(eligible ? { eligible } : {}) }));
+// Measured burn: three active 5h slots of `burn` weekly points each, every slot active.
+const measured = (burn: number) =>
+  [0, 1, 2].map(i => ({ start: R - (40 - i) * W, end: R - (39 - i) * W, burn, gap: false }));
+
+test("round 2 priority 2: coding never spends the pooled review reserve, which is carried uncapped", () => {
+  const now = R - 6 * day;
+  const gemini = pool("gemini", 20, 6 * day, { fiveHour: geminiFive(10) });
+  // Neon: Codex 80% ($9.23 left, 16.4 points = $7.57 of reviews) + Gemini 20% ($3.69): $5.36 headroom.
+  const p80 = plan({ codex: pool("codex", 80, 6 * day), gemini });
+  assert.equal(p80.workers.review_reserve_usd, 7.57);
+  assert.equal(p80.workers.headroom_usd, 5.36);
+  const a80 = assignJobs(p80, codeJobs(6));
+  const plannerUsd = p80.pools.gemini.plan_cost * p80.pools.gemini.usd_per_pct;
+  const spent80 = a80.reduce((sum, a) => sum + usd(p80, a), 0) + plannerUsd;
+  assert.ok(spent80 <= 5.36, `spent ${spent80}`);
+  assert.ok(p80.workers.remaining_usd - spent80 >= 7.57);
+  assert.deepEqual(
+    a80.map(a => a.pool),
+    ["codex", "gemini", "gemini", null, null, null],
+  );
+  // Sol: Codex 90% ($4.62 left) + Gemini 20% / 10% five-hour: the $7.57 need is not clipped to Codex's $4.62.
+  const p90 = plan({ codex: pool("codex", 90, 6 * day), gemini });
+  const a90 = assignJobs(p90, codeJobs(4));
+  assert.ok(!a90.some(a => a.pool === "codex"));
+  const spent90 = a90.reduce((sum, a) => sum + usd(p90, a), 0) + plannerUsd;
+  assert.ok(p90.workers.remaining_usd - spent90 >= 7.57);
+  // Reviews do spend it: Codex at 90% still takes reviews.
+  const reviews = assignJobs(p90, [
+    { id: "r1", kind: "review", eligible: ["codex"] },
+    { id: "r2", kind: "review", eligible: ["codex"] },
+  ]);
+  assert.deepEqual(
+    reviews.map(a => a.pool),
+    ["codex", "codex"],
+  );
+  assert.equal(now, R - 6 * day);
+});
+
+test("round 2: each assigned job is charged to the weekly window too (M5) and Codex five-hour fit is checked (M7)", () => {
+  // Codex 96% weekly: two 2-point reviews fit, a third does not, and it waits for the weekly reset.
+  const codex = pool("codex", 96, day);
+  const reviews = assignJobs(plan({ codex }, null, R - day), [
+    { id: "a", kind: "review" },
+    { id: "b", kind: "review" },
+    { id: "c", kind: "review" },
+  ]);
+  assert.deepEqual(
+    reviews.map(a => [a.pool, a.wait_until ?? null]),
+    [
+      ["codex", null],
+      ["codex", null],
+      [null, iso(R)],
+    ],
+  );
+  // Codex five-hour at 80% with weekly room: a 25-point job overflows it and waits for the five-hour reset.
+  const now = R - 6 * day;
+  const busy = pool("codex", 50, 6 * day, { fiveHour: { used_percentage: 80, resets_at: now + hour } });
+  const p = plan({ codex: busy });
+  assert.equal(blockReason(p, "codex", "code"), "five-hour window cannot fit the job");
+  assert.equal(blockReason(p, "codex", "review"), null);
+  assert.equal(assignJobs(p, codeJobs(1))[0].wait_until, iso(now + hour));
+});
+
+test("round 2 priority 3: a credit or five-hour veto waits for the window that blocks, not the weekly reset", () => {
+  const now = R - 6 * day;
+  const fiveFull = { used_percentage: 100, resets_at: now + 30 * 60 };
+  // Gemini 100% five-hour, 20% weekly: drawing credits until the five-hour reset 30 minutes out.
+  const gemini = pool("gemini", 20, 6 * day, { fiveHour: fiveFull, credits: { drawing: true } });
+  const g = assignJobs(plan({ gemini }), codeJobs(1, ["gemini"]));
+  assert.equal(g[0].wait_until, iso(now + 30 * 60));
+  // Codex 100% five-hour, 50% weekly, balance falling: the same.
+  const codex = pool("codex", 50, 6 * day, { fiveHour: fiveFull, credits: { drawing: true, spent_in_session: 1 } });
+  assert.equal(assignJobs(plan({ codex }), codeJobs(1, ["codex"]))[0].wait_until, iso(now + 30 * 60));
+  // A falling balance with no window full: re-check at the earlier of the two resets.
+  const falling = pool("codex", 50, 6 * day, {
+    fiveHour: { used_percentage: 40, resets_at: now + 2 * hour },
+    credits: { spent_in_session: 1 },
+  });
+  assert.equal(assignJobs(plan({ codex: falling }), codeJobs(1, ["codex"]))[0].wait_until, iso(now + 2 * hour));
+  // Weekly at 100%: the weekly reset.
+  const weekly = pool("codex", 100, 6 * day, { fiveHour: { used_percentage: 10, resets_at: now + hour } });
+  assert.equal(assignJobs(plan({ codex: weekly }), codeJobs(1, ["codex"]))[0].wait_until, iso(R));
+  // Blocked only by an unknown Gemini five-hour window: hold and re-read, never a guessed weekly wait.
+  const unknown = pool("gemini", 20, 6 * day, { fiveHour: null });
+  const held = assignJobs(plan({ gemini: unknown }), codeJobs(1, ["gemini"]))[0];
+  assert.equal(held.wait_until, null);
+  assert.equal(held.action, "hold");
+});
+
+test("round 2 priority 4: batch admission charges the planner first and anchors a fresh five-hour window", () => {
+  const now = R - 6 * day;
+  // Sol: Claude at 50% five-hour with a 65% ceiling has 15 points of room. The Claude planner (10) runs first,
+  // so a 10-point Claude job no longer fits and waits for the five-hour reset.
+  const claude = pool("claude", 20, 6 * day, {
+    freeResets: [{ provider: "claude", remaining: 1, expires_at: R - day, anchor_effect: "keeps" }],
+  });
+  const p = plan({ claude }, { used_percentage: 50, resets_at: now + W });
+  assert.equal(p.claude_orchestrator.room_5h, 15);
+  assert.equal(p.planner, "claude");
+  assert.deepEqual(p.order.code, ["claude"]);
+  const a = assignJobs(p, codeJobs(1, ["claude"]));
+  assert.equal(a[0].pool, null);
+  assert.equal(a[0].wait_until, iso(now + W));
+  // Without the planner charge the job would fit: the planner is what fills the room.
+  assert.equal(assignJobs(p, codeJobs(1, ["claude"]), { planner: "direct" })[0].pool, "claude");
+  // Codex's five-hour window just reset: fresh (0%, anchored at first use) is not absent. Four 25-point jobs fill
+  // it and the fifth waits five hours from the first start.
+  const fresh = (fiveHour: Window) =>
+    buildPoolsPlan({
+      pools: {
+        codex: pool("codex", 0, 7 * day, { nowSec: now, fiveHour }),
+        claude: { pool: "claude", known: false, credit_veto: null },
+        gemini: { pool: "gemini", known: false, credit_veto: null },
+      },
+      claude_orchestrator: claudeFloor({ fiveHour: null, nowSec: now }),
+      now_sec: now,
+      jobs: codeJobs(5, ["codex"]),
+    });
+  assert.deepEqual(
+    fresh({ used_percentage: 0, resets_at: null }).assignments.map((x: { pool: string | null }) => x.pool),
+    ["codex", "codex", "codex", "codex", null],
+  );
+  assert.equal(fresh({ used_percentage: 0, resets_at: null }).assignments[4].wait_until, iso(now + W));
+  assert.equal(fresh(null).assignments.filter((x: { pool: string | null }) => x.pool).length, 5);
+});
+
+test("round 2 priority 4: Claude's global stop holds every pool until the Claude five-hour reset", () => {
+  const now = R - 6 * day;
+  const codex = pool("codex", 50, 6 * day, { fiveHour: { used_percentage: 10, resets_at: now + hour } });
+  const gemini = pool("gemini", 20, 6 * day, { fiveHour: geminiFive(10) });
+  for (const [used, reason] of [
+    [100, /100%.*start nothing on any pool/],
+    [96, /95% stop: merges and finished results only/],
+  ] as const) {
+    const p = plan({ codex, gemini }, { used_percentage: used, resets_at: now + 2 * hour });
+    assert.match(p.stop.reason, reason);
+    assert.deepEqual(p.order, { code: [], review: [] });
+    assert.equal(p.planner, "direct");
+    const a = assignJobs(p, [...codeJobs(1), { id: "r", kind: "review" }]);
+    assert.deepEqual(
+      a.map(x => [x.pool, x.wait_until]),
+      [
+        [null, iso(now + 2 * hour)],
+        [null, iso(now + 2 * hour)],
+      ],
+    );
+  }
+  assert.equal(plan({ codex, gemini }, { used_percentage: 94, resets_at: now + 2 * hour }).stop, undefined);
+  assert.equal(claudeStop({ fiveHourUsed: null, resetsAt: null }), null);
+});
+
+test("round 2 priority 4: coding on the direct path is paced by the current window's budget", () => {
+  const now = R - 6 * day;
+  const slotStart = R - 29 * W; // one hour before now
+  const codexAt = (usedNow: number) =>
+    poolPlan({
+      pool: "codex",
+      weekly: { used_percentage: usedNow, resets_at: R },
+      samples: [
+        { at: slotStart, used: 50, resets_at: R },
+        { at: now, used: usedNow, resets_at: R },
+      ],
+      nowSec: now,
+      defaults: planDefaults.pools.codex,
+    });
+  // 50 points from the slot start over 145 h: 1.72 points per window. 8 spent already: coding waits for the next
+  // slot, reviews still start.
+  const spent = codexAt(58);
+  assert.equal(spent.target_per_window, 1.72);
+  assert.equal(spent.window_budget_left, -6.28);
+  assert.equal(spent.window_ends_at, slotStart + W);
+  const p = plan({ codex: spent });
+  assert.equal(blockReason(p, "codex", "code"), "pacing budget for this window is spent");
+  assert.equal(blockReason(p, "codex", "review"), null);
+  assert.equal(assignJobs(p, codeJobs(1))[0].wait_until, iso(slotStart + W));
+  // One point spent: one job starts in this window and the next waits for the next slot.
+  const a = assignJobs(plan({ codex: codexAt(51) }), codeJobs(2));
+  assert.deepEqual(
+    a.map(x => [x.pool, x.wait_until ?? null]),
+    [
+      ["codex", null],
+      [null, iso(slotStart + W)],
+    ],
+  );
+});
+
+test("round 2: deadline bands are grouped from the earliest deadline, whatever the eligible order", () => {
+  const now = R - 6 * day;
+  // Claude's free reset expires in 20 h, Gemini's week ends in 24 h and Codex's in 28 h; all have quota at risk.
+  const claude = pool("claude", 20, 6 * day, {
+    freeResets: [{ provider: "claude", remaining: 1, expires_at: now + 20 * hour, anchor_effect: "keeps" }],
+  });
+  const gemini = pool("gemini", 44, day, { nowSec: now, fiveHour: geminiFive(10) });
+  const codex = pool("codex", 30, 28 * hour, { nowSec: now });
+  assert.deepEqual([claude.deadline_hours, gemini.deadline_hours, codex.deadline_hours], [20, 24, 28]);
+  const p = plan({ claude, gemini, codex }, { used_percentage: 20, resets_at: now + W });
+  const orders = new Set<string>();
+  for (const eligible of [
+    ["claude", "gemini", "codex"],
+    ["codex", "gemini", "claude"],
+    ["gemini", "claude", "codex"],
+    ["codex", "claude", "gemini"],
+  ] as Pool[][]) {
+    orders.add(allocationOrder(p, { kind: "code", eligible }).join(" > "));
+  }
+  // Band one: Claude (20 h) and Gemini (24 h), workers first; Codex (28 h) is more than a window later.
+  assert.deepEqual([...orders], ["gemini > claude > codex"]);
+});
+
+test("round 2: quota at risk is computed at each deadline, so an early free-reset expiry is not hidden", () => {
+  const now = R - 6 * day;
+  const reset = [{ provider: "claude", remaining: 1, expires_at: now + day, anchor_effect: "keeps" }];
+  // Sol: 20% used, measured 2 points per hour, reset expiring in 24 h: 80 − 48 = 32 points lost at the expiry,
+  // although the full week burns more than 180.
+  const sol = pool("claude", 20, 6 * day, { archive: measured(10), freeResets: reset });
+  assert.ok(sol.spend_down < 0);
+  assert.deepEqual(sol.expiring_deadlines, [
+    { hours: 24, at_risk: 32 },
+    { hours: 144, at_risk: 0 },
+  ]);
+  assert.equal(sol.expiring, 32);
+  assert.equal(sol.deadline_hours, 24);
+  const p = plan({ claude: sol, codex: pool("codex", 50, 6 * day) }, { used_percentage: 20, resets_at: now + W });
+  assert.equal(blockReason(p, "claude", "code"), null);
+  assert.deepEqual(p.order.code, ["claude", "codex"]);
+  // Neon: 80 left, 6.5 points per window, the same expiry: 80 − 31.2 = 48.8 lost at 24 h.
+  const neon = pool("claude", 20, 6 * day, { archive: measured(6.5), freeResets: reset });
+  assert.equal(neon.expiring, 48.8);
+  assert.equal(neon.deadline_hours, 24);
+  // A shortfall before one deadline is covered from the next budget.
+  assert.deepEqual(quotaAtRisk({ remaining: 10, headroom: 10, burnPerHour: 1, hoursToReset: 100, expiryHours: [20] }), [
+    { hours: 20, at_risk: 0 },
+    { hours: 100, at_risk: 10 },
+  ]);
+  // Spending lowers the risk at every later deadline.
+  const charged = assignJobs(p, codeJobs(1, ["claude"]), { planner: "direct" });
+  assert.equal(charged[0].pool, "claude");
+});
+
+test("round 2: Claude takes worker jobs only when the risk at some deadline covers the job (M6)", () => {
+  const now = R - 6 * day;
+  // 80 points left, default burn 0.48 points per hour, 159.375 h to reset: 3.5 points at risk.
+  const claude = pool("claude", 20, 159.375 * hour, { nowSec: now });
+  assert.equal(claude.expiring, 3.5);
+  assert.equal(jobDeadline(claude, 4), null);
+  assert.equal(jobDeadline(claude, 3), 159.38);
+  const p = plan({ claude }, { used_percentage: 20, resets_at: now + W });
+  assert.equal(blockReason(p, "claude", "code"), "no spare Claude quota that would expire");
+  assert.equal(blockReason(p, "claude", "review"), null);
+});
+
+test("round 2: a free reset is spent on weekly exhaustion or imminent expiry, never on a five-hour stop", () => {
+  const now = R - 6 * day;
+  const later = [{ provider: "claude", remaining: 1, expires_at: R - day, anchor_effect: "keeps" }];
+  // Claude at 20% weekly and 96% five-hour: the five-hour window returns within hours; keep the weekly reset.
+  const claude = pool("claude", 20, 6 * day, { fiveHour: { used_percentage: 96, resets_at: now + hour } });
+  assert.equal(claude.use_free_reset_now, false);
+  assert.equal(pool("claude", 20, 6 * day, { freeResets: later }).use_free_reset_now, false);
+  // Gemini at 96% five-hour is not under Claude's 95% safety stop either.
+  const gemini = pool("gemini", 20, 6 * day, {
+    fiveHour: geminiFive(96),
+    freeResets: [{ provider: "gemini", remaining: 1, expires_at: R - day, anchor_effect: "unknown" }],
+  });
+  assert.equal(gemini.use_free_reset_now, false);
+  // Imminent expiry (M4): used anything → use it; an unused window loses nothing by letting it lapse.
+  const soon = [{ provider: "claude", remaining: 1, expires_at: now + hour, anchor_effect: "keeps" }];
+  assert.equal(pool("claude", 1, 6 * day, { freeResets: soon }).use_free_reset_now, true);
+  assert.equal(pool("claude", 0, 6 * day, { freeResets: soon }).use_free_reset_now, false);
+});
+
+test("round 2: a one-second backward reset shift keeps the canonical slot anchor", () => {
+  const samples = [
+    { at: R - W, used: 95, resets_at: R },
+    { at: R - 4 * hour, used: 97, resets_at: R },
+  ];
+  const p = poolPlan({
+    pool: "codex",
+    weekly: { used_percentage: 97, resets_at: R - 1 },
+    samples,
+    nowSec: R - 4 * hour,
+    defaults: planDefaults.pools.codex,
+  });
+  assert.equal(p.target_per_window, 5);
+  assert.equal(p.window_budget_left, 3);
+  assert.equal(p.window_ends_at, R);
+});
+
+test("round 2: the worker pool reports no window budget unless every member has one", () => {
+  assert.equal(workerPool({}).window_budget_left_usd, null);
+  const unused = poolPlan({
+    pool: "codex",
+    weekly: { used_percentage: 0, resets_at: null },
+    nowSec: R,
+    defaults: planDefaults.pools.codex,
+  });
+  assert.equal(workerPool({ codex: unused } as Record<string, Plan>).window_budget_left_usd, null);
 });

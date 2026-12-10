@@ -1187,3 +1187,31 @@ test("round 2 priority 1: printLimits clears the credit draw when the async prob
   assert.equal(out.credits.codex.drawing, false);
   assert.equal(out.plan.vetoes.codex, undefined);
 });
+
+test("round 2 priorities 3 and 4: the CLI waits on the blocking window and prints Claude's global stop", t => {
+  const f = fixture(t);
+  const fiveReset = f.now + 1800;
+  const weekly: [number, number] = [50, f.now + 6 * 86400];
+  // Codex five-hour at 100% and drawing, weekly at 50% resetting in six days: wait 30 minutes, not six days.
+  f.write(
+    ".codex/sessions/rollout-1.jsonl",
+    [codexLine(f.now, [90, fiveReset], weekly, "10"), codexLine(f.now, [100, fiveReset], weekly, "9"), ""].join("\n"),
+  );
+  f.setClaude(20, f.now + 3 * 3600, 10, f.now + 6 * 86400);
+  const jobs = '[{"id":"#1","kind":"code","eligible":["codex"]},{"id":"#2","kind":"code","eligible":["gemini"]}]';
+  const out = JSON.parse(f.runLimits(["--json", "--jobs", jobs], f.now));
+  assert.equal(out.plan.vetoes.codex, "drawing credits");
+  assert.equal(out.plan.assignments[0].wait_until, new Date(fiveReset * 1000).toISOString());
+  // Gemini is unknown here (no agy): hold and re-read rather than a guessed wait.
+  assert.equal(out.plan.assignments[1].action, "hold");
+  const text = f.runLimits(["--jobs", jobs], f.now);
+  assert.match(text, /Plan job #2 \(code\): hold \(blocking window unknown; re-read limits\)/);
+  assert.doesNotMatch(text, /wait until \?/);
+  // Claude five-hour at 100%: the plan stops every pool until the Claude reset.
+  f.setClaude(100, f.now + 3 * 3600, 10, f.now + 6 * 86400);
+  const stopped = JSON.parse(f.runLimits(["--json", "--jobs", jobs], f.now));
+  assert.match(stopped.plan.stop.reason, /start nothing on any pool/);
+  assert.equal(stopped.plan.planner, "direct");
+  assert.equal(stopped.plan.assignments[0].wait_until, new Date((f.now + 3 * 3600) * 1000).toISOString());
+  assert.match(f.runLimits([], f.now), /Plan STOP: Claude five-hour at 100% \(extra usage\): start nothing/);
+});
