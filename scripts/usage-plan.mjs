@@ -501,7 +501,8 @@ function workerTotals(pools, names = workerPools) {
   const remaining = sum("remaining");
   // A returning worker's own quota holds what it can of its reviews; the members hold the rest.
   const shortfall = returning.reduce(
-    (total, name) => total + Math.max(0, (pools[name].review_need ?? 0) - pools[name].remaining) * pools[name].usd_per_pct,
+    (total, name) =>
+      total + Math.max(0, (pools[name].review_need ?? 0) - pools[name].remaining) * pools[name].usd_per_pct,
     0,
   );
   const need = sum("review_need") + shortfall;
@@ -697,7 +698,8 @@ function charge(plan, pool, kind) {
     for (const d of entry.expiring_deadlines) d.at_risk = Math.max(0, d.at_risk - cost.week);
     refreshExpiring(entry, entry.usd_per_pct);
   }
-  if (Number.isFinite(entry.window_budget_left)) entry.window_budget_left = settle(entry.window_budget_left - cost.week);
+  if (Number.isFinite(entry.window_budget_left))
+    entry.window_budget_left = settle(entry.window_budget_left - cost.week);
   if (pool === "claude") plan.claude_orchestrator.room_5h = settle(plan.claude_orchestrator.room_5h - cost.five);
   else if (entry.five_hour_used !== null) {
     entry.five_hour_used = settle(entry.five_hour_used + cost.five);

@@ -367,14 +367,22 @@ export async function codexReading() {
     const { windows, observedAt, lastAt, resetSeen, firstCredits, lastCredits } = rollout;
     if (!windows.weekly && !windows.five_hour) continue;
     if (!merged) {
-      merged = { windows: { ...windows }, observedAt, lastAt, linked: !resetSeen, first: firstCredits, last: lastCredits };
+      merged = {
+        windows: { ...windows },
+        observedAt,
+        lastAt,
+        linked: !resetSeen,
+        first: firstCredits,
+        last: lastCredits,
+      };
       continue;
     }
     // No reset separates this older rollout from the newer ones when every window both hold continues.
     const linked =
       merged.linked &&
       keys.every(
-        key => !windows[key] || !merged.windows[key] || !codexWindowReset(windows[key], merged.windows[key], merged.lastAt),
+        key =>
+          !windows[key] || !merged.windows[key] || !codexWindowReset(windows[key], merged.windows[key], merged.lastAt),
       );
     for (const key of keys) {
       const w = windows[key];
@@ -1164,7 +1172,9 @@ export function planLines(plan) {
     `Plan Claude floor: orchestrator ${fixed(o.floor_5h)}% of 5h (${o.source}), job ceiling ` +
       `${fixed(o.job_ceiling_5h)}% | order code ${plan.order.code.join(" > ") || "none"}, ` +
       `review ${plan.order.review.join(" > ") || "none"} | planner ${plan.planner}` +
-      (plan.planner_model ? ` (${plan.planner_model})` : ""),
+      (plan.planner_model ? ` (${plan.planner_model})` : "") +
+      // Without the pending jobs the choice cannot see a job the planner's run would hold back.
+      (plan.planner === "claude" && !plan.assignments ? "; confirm with --jobs before launching" : ""),
   );
   for (const a of plan.assignments ?? []) {
     const action = a.pool

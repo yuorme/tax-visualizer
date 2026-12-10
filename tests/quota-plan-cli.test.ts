@@ -461,6 +461,32 @@ test("round 4 blocker 5: two flexible reviews leave the Codex five-hour slot to 
   assert.deepEqual(pools(f.read([flex("flex1"), flex("flex2")]).plan), ["codex", "gemini"]);
 });
 
+test("round 4 blocker 4: the preflight with pending jobs keeps Haiku off the only Claude slot", async t => {
+  const f = fixture(t);
+  const { planLines } = await import(new URL("../scripts/limits.mjs", import.meta.url).href);
+  const plannerLine = (plan: object) => (planLines(plan) as string[]).find(line => line.includes("| planner "));
+  // Claude 50% five-hour leaves about 15 points of room: one 10-point run, planner or review, not both.
+  f.setClaude(50, 20, f.now, f.now + 5 * H);
+  const pending = [job("claude-only", "review", "claude")];
+  // Without the pending jobs the preflight cannot see the review, which is why CLAUDE.md passes them; the text
+  // output says to confirm.
+  const blind = f.read([]).plan;
+  assert.equal(blind.planner, "claude");
+  assert.match(plannerLine(blind) ?? "", /planner claude \(haiku\); confirm with --jobs before launching$/);
+  const preflight = f.read(pending).plan;
+  assert.match(plannerLine(preflight) ?? "", /planner direct$/);
+  assert.equal(preflight.stop, undefined);
+  assert.equal(preflight.planner, "direct");
+  assert.equal(preflight.planner_model, null);
+  assert.equal(preflight.assignments[0].pool, "claude");
+  // At the stop the preflight says so before any planner run: direct, and every job waits.
+  f.setClaude(96, 20, f.now, f.now + 5 * H);
+  const stopped = f.read(pending).plan;
+  assert.match(stopped.stop.reason, /95% stop/);
+  assert.equal(stopped.planner, "direct");
+  assert.equal(stopped.assignments[0].wait_until, iso(f.now + 5 * H));
+});
+
 test("round 4 follow-up: an explicit planner job never starts on Gemini or Codex", t => {
   const f = fixture(t);
   f.setClaude(30, 100);

@@ -5,7 +5,7 @@ possible before they expire, without stalling the orchestrator and without spend
 Judge every choice against that goal.
 
 You assign a pool, model, effort and start time to each pending job. Read AGENTS.md first: it decides which models are
-eligible for a job, reviewer order, effort, pairing and authorship exclusions. You never relax those rules. You only
+eligible for a job, review rules, effort, pairing and authorship exclusions. You never relax those rules. You only
 choose among eligible candidates by quota. The numbers come from `scripts/limits.mjs` and `scripts/usage-plan.mjs`.
 Apply them. Don't recompute them.
 
@@ -33,18 +33,20 @@ pool the user restricted for this session.
      today.
    - AGENTS.md's Claude seven-day cutoff for Opus reviews, and the usage-guard hook.
    - When the Claude five-hour reading is stale or unknown, the last reading's stop still holds until its reset or
-     a valid newer reading (`plan.stop` says how old it is).
+     a valid newer reading (`plan.stop` says how old it is). A future-dated probe reading is neither.
 3. Use `plan.assignments`: one row per job, in your order. The planner's own run (`plan_cost`) is charged first,
    then each job's cost to every window of its pool before the next job. A job with no pool gets `wait_until`, the
    reset of the window that blocks it (five-hour for a five-hour stop or credit draw; for the pooled review
    reserve, the first worker weekly reset or veto lift); `hold` means that window is unknown, so re-read limits
    rather than guess. Without `--jobs`, take the first eligible pool in `plan.order.code` (or `plan.order.review`)
-   and do the same. A window the batch fills admits nothing more, even a job logged at zero cost there.
+   and do the same. A window the batch fills admits nothing more, even a job logged at zero cost there; charges and
+   admission compare at a millionth of a point, so a fractional cost leaves no residue.
 4. The order puts pools whose quota at risk covers the job first, by the first deadline the job can save. The
    earliest such deadline opens a band one 5h window wide, ordered workers before Claude and Codex before Gemini;
    the next band starts at the earliest deadline left. Pools with nothing expiring follow, Codex first. In a batch,
-   a job more than one pool can take goes where the most later jobs still start, then, for coding, to a pool that
-   still holds its own review need; ties keep the order.
+   a job more than one pool can take goes where the most later jobs can still start, counting every placement of
+   the later flexible jobs (exact up to six later jobs, then fewest-pools-first), so a provider-only job keeps its
+   slot. Then, for coding, it prefers a pool that still holds its own review need; ties keep the order.
 5. Pacing: aim each pool at `target_per_window` (weekly % per 5h window); `window_budget_left` is what is left of it
    in the current window. Worker coding starts only while that is above zero, and otherwise waits for the next slot
    (`window_ends_at`); reviews and planner runs are not paced. A negative `spend_down` means the pool would run dry
@@ -65,7 +67,8 @@ All per-pool numbers are a percentage of that pool's weekly window.
   `review_reserve` is the part the pool's own quota holds. With the defaults, Codex at 50% needs 16.4 points with six
   days left and 4.4 with one day left. The worker pool holds its members' summed need in whatever it has left
   (`plan.workers.review_reserve_usd`), so Gemini's quota can hold Codex's reviews. Only reviews spend it; coding and
-  planner runs never shrink it, and a coding job needs `plan.workers.headroom_usd` for its cost.
+  planner runs never shrink it, and a coding job needs `plan.workers.headroom_usd` for its cost (compared unrounded;
+  the report rounds it to cents).
 - `expiring_deadlines`: quota at risk at each counted free-reset expiry and at the weekly reset, at the typical
   pace. Budgets run in sequence (remaining, then 100 per reset); what one leaves unspent at its deadline is lost, and
   a shortfall is covered from the next. `expiring` and `deadline_hours` are the first deadline with quota at risk.
@@ -82,8 +85,9 @@ All per-pool numbers are a percentage of that pool's weekly window.
 - `plan.workers`: the worker pool's members (known, not vetoed), `remaining_usd`, `spend_down_usd`, `expiring_usd`,
   `review_reserve_usd`, `headroom_usd` and `target_usd_per_window`.
 - `plan.planner`: who plans the next batch: `claude` (this role on `plan.planner_model`, Haiku; Sonnet when Haiku is
-  unavailable) or `direct`. Gemini never plans. With `--jobs`, a planner run that would hold back any job that
-  starts without it gives `direct`.
+  unavailable) or `direct`. Gemini never plans, and a `plan` job in `--jobs` goes to Claude only. With `--jobs`, a
+  planner run that would hold back any job that starts without it gives `direct`; without `--jobs` the choice cannot
+  see that, and the text output says to confirm with `--jobs`.
 
 ## Measured job log
 After each job, the orchestrator runs `npm run limits -- --log-job '<json>'`. This appends to the gitignored
@@ -104,7 +108,9 @@ What each provider exposes locally:
 - **Codex:** rollout `rate_limits.credits` carries `has_credits`, `unlimited` and `balance` (a decimal string).
   `drawing` means a window (weekly or five-hour) is at 100% while credits remain, or the balance fell since the
   newest window reset (`spent_in_session`). A reset is a usage drop, a reset-time jump on a window in use, a record
-  past the previous reset, or a reset that passed before the read; the baseline restarts at each.
+  past the previous reset, or a reset that passed before the read; the baseline restarts at each. A newer rollout
+  that omits a window keeps the older rollout's window while its reset is ahead, and keeps the older baseline when
+  no reset separates the two.
 - **Gemini (`agy`):** `agy usage --json` exposes no credit balance or overage state. The `useG1Credits` setting is
   reported (`null` when unset), and `drawing` means a window at 100%.
 

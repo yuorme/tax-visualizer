@@ -37,8 +37,9 @@ When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash 
 
 ## Usage limits
 _Orchestrator only; reviewers and coders skip this section._
-Before launching the planner or any new job, run `npm run limits -- --json` (use `--refresh` if Claude is stale) and
-check Claude's 95%/100% safety limit and Gemini's capacity first:
+Before launching the planner or any new job, run the preflight `npm run limits -- --json --jobs '<json>'` with the
+pending jobs (use `--refresh` if Claude is stale). Without them it can't see a job the planner's run would hold back.
+Check `plan.stop` (Claude's 95%/100% safety limit) first, then Gemini's capacity:
 - At 100% Claude five-hour (extra-usage credits), pause all new tasks, including Codex and `agy` dispatches; wait for
   reset and acknowledge notifications in one line.
 - From 95% to below 100% Claude five-hour, handle merges and finished results only; save the handoff and wait for the
@@ -47,10 +48,10 @@ check Claude's 95%/100% safety limit and Gemini's capacity first:
   each fix round (passing items, classes, excluded authors and any pool the user restricted this session), then
   follow its table (near 95%, start only short jobs: a running subagent enters credits). After each job, log its
   measured cost with `npm run limits -- --log-job '<json>'` (format in the planner role).
-  `plan.planner` names the planner: `claude` (the `planner` subagent on `plan.planner_model`, `haiku`/`medium`;
-  `sonnet` when Haiku is unavailable) or `direct`, when it can't start or its run would hold back a pending job: then
-  apply `plan.assignments` from `npm run limits -- --json --jobs '<json>'` yourself rather than wait.
-  `plan.vetoes` is a hard stop in every case.
+  The preflight's `plan.planner` names the planner: `claude` (the `planner` subagent on `plan.planner_model`,
+  `haiku`/`medium`; `sonnet` when Haiku is unavailable) or `direct`, when it can't start or its run would take a slot
+  a pending job needs. Launch the planner only on `claude` with no `plan.stop`; on `direct`, apply the preflight's
+  `plan.assignments` yourself rather than wait. `plan.vetoes` is a hard stop in every case.
 
 Schedule `CronCreate` one-shots (`recurring: false`, local time, +1 min after `resets_at`) for Claude five-hour and
 any blocking reset; reuse pending jobs in `CronList`, re-arm on wake, and re-schedule after a restart. For short
