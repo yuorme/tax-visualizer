@@ -121,6 +121,9 @@ test("round 3 blocker 1: Claude's global stop holds through a failed refresh unt
   // The same reading after its reset proves nothing: no stop.
   f.setClaude(97, 10, f.now - 16 * 60, f.now - 60);
   assert.equal(f.read([job("work", "code", "gemini")], f.now, "--refresh").plan.stop, undefined);
+  // A future-dated reading (after a backward clock step) proves nothing either.
+  f.setClaude(97, 10, f.now + 10 * 60);
+  assert.equal(f.read([job("work", "code", "gemini")], f.now, "--refresh").plan.stop, undefined);
   // A valid newer reading below 95% lifts it.
   f.setClaude(40, 10);
   const fresh = f.read([job("work", "code", "gemini")]);
@@ -279,6 +282,10 @@ test("round 3 blocker 6: a Claude overage flag from before a confirmed reset no 
   assert.equal(drawing.credits.claude.drawing, true);
   assert.equal(drawing.plan.vetoes.claude, "drawing credits");
   assert.equal(drawing.plan.assignments[0].wait_until, iso(f.now + 5 * H));
+  // A flag read with a window whose reset is still ahead, while the current reading shows another reset: a reset
+  // (for example a free one) came in between, so the flag no longer applies.
+  writeFileSync(observation, JSON.stringify(overage(f.now + 30 * 60)));
+  assert.equal(f.read([claudeJob]).credits.claude.drawing, false);
 });
 
 test("round 3 blocker 7: a newer metadata-only rollout falls back to the most recent quota observation", t => {

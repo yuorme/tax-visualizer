@@ -970,3 +970,16 @@ test("round 3 follow-up: a worker vetoed until its five-hour reset keeps the rev
   const weeklyVetoed = pool("codex", 100, 6 * day, { fiveHour: { used_percentage: 10, resets_at: now + hour } });
   assert.equal(plan({ codex: weeklyVetoed, gemini }).workers.review_need_usd, 0);
 });
+
+test("round 3 blocker 5: the pooled reserve also wakes when a vetoed worker's veto lifts", () => {
+  const now = R - 6 * day;
+  // Codex 85% with six days left holds its whole 15 points for reviews; Gemini, at 100% five-hour, rejoins in an hour.
+  const codex = pool("codex", 85, 6 * day, { fiveHour: { used_percentage: 5, resets_at: now + 2 * hour } });
+  const gemini = pool("gemini", 20, 6 * day, {
+    fiveHour: { used_percentage: 100, resets_at: now + hour },
+    credits: { drawing: true },
+  });
+  const p = plan({ codex, gemini });
+  assert.equal(blockReason(p, "codex", "code"), "worker pool review reserve");
+  assert.equal(assignJobs(p, codeJobs(1, ["codex"]))[0].wait_until, iso(now + hour));
+});
