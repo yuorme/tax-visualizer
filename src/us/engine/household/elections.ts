@@ -39,8 +39,9 @@ import { invariantAcrossNdPensionClassifications, ndPensionClassification } from
 import { calculateStateSchedule } from "../state/schedules/index.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { splitSchedule } from "./dc-schedule.ts";
-
 import { type IowaLocalTax, iowaSurtax } from "./iowa-surtax.ts";
+import { isSplitCandidates, type SplitCandidates } from "./split-candidates.ts";
+import { columnScheduleTax, SplitRecord } from "./split-scan.ts";
 
 interface Inputs extends Omit<StateContext, "elections" | "filingUnit"> {
   scenario: UsScenario;
@@ -148,6 +149,64 @@ function splitPriceWindow(data: FederalData, status: FilingStatus, low: number, 
   return window.status === "complete" ? window.value : Infinity;
 }
 
+/**
+ * Record every split as the candidate loop would, pricing each column with columnScheduleTax, then build and
+ * price with P6b only the splits the record keeps. Returns undefined, so the caller prices every split, when a
+ * column's schedule is outside the fast path or a kept split's P6b subtotal differs from the scan's.
+ */
+function scanSplits(
+  first: FirstPass,
+  splits: SplitCandidates,
+  calculate: StateScheduleCalculator,
+  incomeElection: boolean,
+  subtotalOf: (units: readonly SelectedUnit[]) => number,
+): SplitRecord<PreliminaryRoute> | undefined {
+  if (!splits.count) return new SplitRecord(incomeElection);
+  const template = splits.candidate(0).bases;
+  const columns = template.map(base => columnScheduleTax(first, base));
+  if (!columns.every(column => column !== undefined)) return undefined;
+  const taxable = template.map(() => 0);
+  const scanned = new SplitRecord<number>(incomeElection);
+  const subtotals: number[] = [];
+  for (let k = 0; k < splits.count; k++) {
+    splits.taxable(k, taxable);
+    let subtotal = 0;
+    for (let i = 0; i < columns.length; i++) {
+      const tax = columns[i](taxable[i]);
+      if (tax === undefined) return undefined;
+      subtotal += tax;
+    }
+    subtotals[k] = subtotal;
+    scanned.add(subtotal, k);
+  }
+  const routes = new Map<number, PreliminaryRoute>();
+  const route = (k: number | undefined): PreliminaryRoute | undefined | false => {
+    if (k === undefined) return undefined;
+    const known = routes.get(k);
+    if (known) return known;
+    const candidate = splits.candidate(k);
+    const units = scheduleUnits(first, candidate, calculate);
+    if (units.status === "incomplete" || subtotalOf(units.value) !== subtotals[k]) return false;
+    const built = { first, candidate, units: units.value };
+    routes.set(k, built);
+    return built;
+  };
+  const record = new SplitRecord<PreliminaryRoute>(incomeElection);
+  for (const [subtotal, k] of scanned.payments) {
+    const built = route(k);
+    if (!built) return undefined;
+    record.payments.set(subtotal, built);
+  }
+  const best = route(scanned.best);
+  const largest = route(scanned.largest);
+  if (best === false || largest === false) return undefined;
+  record.best = best;
+  record.largest = largest;
+  record.lowest = scanned.lowest;
+  record.highest = scanned.highest;
+  return record;
+}
+
 /** DC household refunds and MS's verified-zero credits are invariant across spouse allocations.
  * DC's nonrefundable credits currently default to zero. Revisit this shortcut when dependent care can offset unit 0. */
 function* preliminaryRoutes(
@@ -156,18 +215,23 @@ function* preliminaryRoutes(
   candidates: Iterable<StateBaseCandidate>,
 ): Generator<Covered<PreliminaryRoute>> {
   const incomeElection = first.elections.federal === "itemized-income-tax";
-  const distinctPayments = new Map<number, PreliminaryRoute>();
   // A changing federal section 68 reduction can change DC's final deduction pool.
   const stableSplit =
     first.data.jurisdiction === "US-MS" ||
     (first.data.jurisdiction === "US-DC" &&
       (!incomeElection || first.federal.linesBeforeIncomeTaxSalt.additionalLines.section68Reduction === 0));
-  let bestSplit: PreliminaryRoute | undefined;
-  let largest: PreliminaryRoute | undefined;
-  let lowestSubtotal = Infinity;
-  let highestSubtotal = -Infinity;
   const calculate = splitSchedule(first);
-  for (const candidate of candidates) {
+  const subtotalOf = (units: readonly SelectedUnit[]) =>
+    units.reduce((sum, unit) => sum + unit.schedule.taxBeforeCredits, 0);
+  // Leading candidates are other arrangements; every split comes from the index.
+  const indexed =
+    stableSplit &&
+    isSplitCandidates(candidates) &&
+    candidates.leading.every(candidate => candidate.filing !== "separate-on-one-return")
+      ? candidates
+      : undefined;
+  let record = new SplitRecord<PreliminaryRoute>(incomeElection);
+  for (const candidate of indexed ? indexed.leading : candidates) {
     const units = scheduleUnits(first, candidate, calculate);
     if (units.status === "incomplete") {
       yield units;
@@ -178,17 +242,26 @@ function* preliminaryRoutes(
       yield { status: "complete", value: route };
       continue;
     }
-    const subtotal = units.value.reduce((sum, unit) => sum + unit.schedule.taxBeforeCredits, 0);
-    if (incomeElection && !distinctPayments.has(subtotal)) distinctPayments.set(subtotal, route);
-    if (subtotal > highestSubtotal) {
-      highestSubtotal = subtotal;
-      largest = route;
-    }
-    if (subtotal < lowestSubtotal) {
-      lowestSubtotal = subtotal;
-      bestSplit = route;
+    record.add(subtotalOf(units.value), route);
+  }
+  if (indexed) {
+    const scanned = scanSplits(first, indexed, calculate, incomeElection, subtotalOf);
+    if (scanned) record = scanned;
+    else {
+      // Price every split as P6b would when the fast scan cannot match it.
+      for (let k = 0; k < indexed.count; k++) {
+        const candidate = indexed.candidate(k);
+        const units = scheduleUnits(first, candidate, calculate);
+        if (units.status === "incomplete") {
+          yield units;
+          return;
+        }
+        record.add(subtotalOf(units.value), { first, candidate, units: units.value });
+      }
     }
   }
+  const { payments: distinctPayments, largest, lowest: lowestSubtotal } = record;
+  let bestSplit = record.best;
   // The largest payment gives the lowest taxable income and exercises any conditional refundable-credit
   // payroll lookup. Between it and the provisional return, SALT cannot reduce taxable income by more than d.
   if (distinctPayments.size > 1 && largest) {

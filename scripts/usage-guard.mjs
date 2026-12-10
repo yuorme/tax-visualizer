@@ -14,7 +14,7 @@ const hookProbeBudgetMs = 3_500;
 function shellCommands(input) {
   if (typeof input !== "string") return [];
   const word = /(?:'[^']*'|"(?:\\[\s\S]|[^"\\`$]|\$(?!\())*"|\\[\s\S]|[^ \t\n'"\\;&|<>()`])+/y;
-  const punctuation = /[ \t]+|#[^\n]*|\\\n|&&|\|\||[;|\n]|\d*(?:>>|[<>]&?)/y;
+  const punctuation = /[ \t]+|#[^\n]*|\\\n|&&|\|\||[;|\n]|\d*(?:<<-?|>>|[<>]&?)/y;
   const commands = [];
   let args = [];
   let redirect = false;
@@ -59,14 +59,21 @@ function shellCommands(input) {
   return redirect || needsCommand ? [] : [...commands, args];
 }
 
+const launchPattern = /\bcodex\s+(?:exec|e)(?=$|[\s;&|()<>`])/;
+
 function matchesCodexExec(input) {
   if (typeof input !== "string" || !input.trim()) return false;
   const commands = shellCommands(input);
-  if (commands.length) return commands.some(isCodexExec);
+  if (commands.some(isCodexExec)) return true;
+
+  // Never strip or mask heredoc text: when a heredoc operator (`<<`, not `<<<`) is present,
+  // check the raw command text so delimiter edge cases or `bash -s <<'EOF'` cannot hide a launch.
+  if (/(?<!<)<<(?!<)/.test(input)) return launchPattern.test(input);
+  if (commands.length) return false;
 
   // Outside the simple-command grammar, look for a literal launch in unquoted, uncommented text.
   const masked = input.replace(/\\[\s\S]|'[^']*(?:'|$)|"(?:\\[\s\S]|[^"\\])*(?:"|$)|(?<![^\s;&|()<>])#[^\n]*/g, "\0");
-  return /\bcodex\s+(?:exec|e)(?=$|[\s;&|()<>])/.test(masked);
+  return launchPattern.test(masked);
 }
 
 // Options with a separate operand. Attached values and flags occupy a single word.
