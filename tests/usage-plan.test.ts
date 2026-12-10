@@ -381,7 +381,11 @@ test("blocker 3: with no planner pool available the orchestrator applies the pla
   const roomy = { used_percentage: 20, resets_at: now + W };
   assert.equal(plan({ gemini, claude: pool("claude", 20, 6 * day) }, roomy).planner, "claude");
   assert.equal(plan({ gemini, claude: pool("claude", 100, 6 * day) }, roomy).planner, "direct");
-  assert.equal(plan({ gemini: pool("gemini", 20, 6 * day, { fiveHour: geminiFive(10) }) }, roomy).planner, "gemini");
+  // User decision 2026-12-10: Claude (Haiku) plans; Gemini never does, so a free Gemini pool alone means direct.
+  const geminiOnly = plan({ gemini: pool("gemini", 20, 6 * day, { fiveHour: geminiFive(10) }) }, roomy);
+  assert.equal(geminiOnly.planner, "direct");
+  assert.equal(geminiOnly.planner_model, null);
+  assert.equal(plan({ gemini, claude: pool("claude", 20, 6 * day) }, roomy).planner_model, "haiku");
 });
 
 test("blocker 4: quota that expires sooner unused is routed first; Codex leads among equally urgent pools", () => {
@@ -596,20 +600,23 @@ test("round 2 priority 2: coding never spends the pooled review reserve, which i
   const p80 = plan({ codex: pool("codex", 80, 6 * day), gemini });
   assert.equal(p80.workers.review_reserve_usd, 7.57);
   assert.equal(p80.workers.headroom_usd, 5.36);
+  // Claude is unknown here, so the plan is applied directly and no planner run is charged.
+  assert.equal(p80.planner, "direct");
   const a80 = assignJobs(p80, codeJobs(6));
-  const plannerUsd = p80.pools.gemini.plan_cost * p80.pools.gemini.usd_per_pct;
-  const spent80 = a80.reduce((sum, a) => sum + usd(p80, a), 0) + plannerUsd;
+  const spent80 = a80.reduce((sum, a) => sum + usd(p80, a), 0);
   assert.ok(spent80 <= 5.36, `spent ${spent80}`);
   assert.ok(p80.workers.remaining_usd - spent80 >= 7.57);
+  // Round 3: coding goes to Gemini while it can, because Codex's 20 points barely hold its own 16.4-point review
+  // need; Codex takes coding only once Gemini's five-hour window is full.
   assert.deepEqual(
     a80.map(a => a.pool),
-    ["codex", "gemini", "gemini", null, null, null],
+    ["gemini", "gemini", "gemini", "codex", null, null],
   );
   // Sol: Codex 90% ($4.62 left) + Gemini 20% / 10% five-hour: the $7.57 need is not clipped to Codex's $4.62.
   const p90 = plan({ codex: pool("codex", 90, 6 * day), gemini });
   const a90 = assignJobs(p90, codeJobs(4));
   assert.ok(!a90.some(a => a.pool === "codex"));
-  const spent90 = a90.reduce((sum, a) => sum + usd(p90, a), 0) + plannerUsd;
+  const spent90 = a90.reduce((sum, a) => sum + usd(p90, a), 0);
   assert.ok(p90.workers.remaining_usd - spent90 >= 7.57);
   // Reviews do spend it: Codex at 90% still takes reviews.
   const reviews = assignJobs(p90, [
@@ -690,6 +697,19 @@ test("round 2 priority 4: batch admission charges the planner first and anchors 
   assert.equal(a[0].wait_until, iso(now + W));
   // Without the planner charge the job would fit: the planner is what fills the room.
   assert.equal(assignJobs(p, codeJobs(1, ["claude"]), { planner: "direct" })[0].pool, "claude");
+  // Round 3 blocker 4: given the pending job, the plan skips the planner run and goes direct, so the job starts.
+  const withJobs = buildPoolsPlan({
+    pools: { ...p.pools },
+    claude_orchestrator: claudeFloor({ fiveHour: { used_percentage: 50, resets_at: now + W }, nowSec: now }),
+    claude_five_hour_resets_at: now + W,
+    claude_five_hour_used: 50,
+    jobs: codeJobs(1, ["claude"]),
+  });
+  assert.equal(withJobs.planner, "direct");
+  assert.equal(withJobs.assignments[0].pool, "claude");
+  assert.equal(plannerChoice(p, codeJobs(1, ["claude"])), "direct");
+  // A planner run that holds nothing back still runs.
+  assert.equal(plannerChoice(p, codeJobs(1, ["codex"])), "claude");
   // Codex's five-hour window just reset: fresh (0%, anchored at first use) is not absent. Four 25-point jobs fill
   // it and the fifth waits five hours from the first start.
   const fresh = (fiveHour: Window) =>
@@ -891,4 +911,75 @@ test("round 2: the worker pool reports no window budget unless every member has 
     defaults: planDefaults.pools.codex,
   });
   assert.equal(workerPool({ codex: unused } as Record<string, Plan>).window_budget_left_usd, null);
+});
+
+test("round 3 blocker 3: a weekly window or Claude room filled by the batch admits no zero-cost job", () => {
+  const now = R - 6 * day;
+  const at = now - 60;
+  // Codex at 96% weekly: coding costs 4 weekly points, reviews 0. The coding job fills the window to 100%.
+  const jobs = [
+    { at, pool: "codex", kind: "code", model: "m", pct_week: 4 },
+    { at, pool: "codex", kind: "review", model: "m", pct_week: 0 },
+  ] as Job[];
+  const codex = pool("codex", 96, 6 * day, { jobs });
+  assert.equal(codex.job_cost, 4);
+  assert.equal(codex.review_cost, 0);
+  const p = plan({ codex });
+  assert.equal(blockReason(p, "codex", "review"), null);
+  const a = assignJobs(p, [...codeJobs(1, ["codex"]), { id: "r", kind: "review", eligible: ["codex"] }]);
+  assert.deepEqual(
+    a.map(x => [x.pool, x.wait_until ?? null]),
+    [
+      ["codex", null],
+      [null, iso(R)],
+    ],
+  );
+  // Claude's room spent to zero by the batch: a job logged at zero five-hour points still waits.
+  const claudeJobs = [{ at, pool: "claude", kind: "review", model: "m", pct_week: 1, pct_5h: 0 }] as Job[];
+  const claude = pool("claude", 20, 6 * day, {
+    jobs: claudeJobs,
+    freeResets: [{ provider: "claude", remaining: 1, expires_at: R - day, anchor_effect: "keeps" }],
+  });
+  const c = plan({ claude }, { used_percentage: 50, resets_at: now + W });
+  c.claude_orchestrator.room_5h = 0;
+  assert.equal(blockReason(c, "claude", "review"), "Claude five-hour room is kept for the orchestrator");
+});
+
+test("round 3 follow-up: at a known Claude stop, an unknown worker waits for the stop's reset instead of holding", () => {
+  const now = R - 6 * day;
+  const p = plan({}, { used_percentage: 96, resets_at: now + 2 * hour });
+  assert.equal(blockReason(p, "codex", "code"), p.stop.reason);
+  const a = assignJobs(p, codeJobs(1, ["codex"]));
+  assert.equal(a[0].action, "wait");
+  assert.equal(a[0].wait_until, iso(now + 2 * hour));
+});
+
+test("round 3 follow-up: a worker vetoed until its five-hour reset keeps the review need its own quota cannot hold", () => {
+  const now = R - 6 * day;
+  const gemini = pool("gemini", 20, 6 * day, { fiveHour: geminiFive(10) });
+  // Codex 90% weekly, six days left: 10 points hold 10 of its 16.4-point need; 6.4 points ($2.95) fall to Gemini.
+  const fiveVetoed = pool("codex", 90, 6 * day, {
+    fiveHour: { used_percentage: 100, resets_at: now + hour },
+    credits: { drawing: true },
+  });
+  const p = plan({ codex: fiveVetoed, gemini });
+  assert.deepEqual(p.workers.members, ["gemini"]);
+  assert.equal(p.workers.review_need_usd, 2.95);
+  assert.equal(p.workers.headroom_usd, 0.75); // Gemini $3.70 (80 points at $0.0462) less $2.95
+  // A weekly veto lasts until the weekly reset: its demand leaves the pool with it.
+  const weeklyVetoed = pool("codex", 100, 6 * day, { fiveHour: { used_percentage: 10, resets_at: now + hour } });
+  assert.equal(plan({ codex: weeklyVetoed, gemini }).workers.review_need_usd, 0);
+});
+
+test("round 3 blocker 5: the pooled reserve also wakes when a vetoed worker's veto lifts", () => {
+  const now = R - 6 * day;
+  // Codex 85% with six days left holds its whole 15 points for reviews; Gemini, at 100% five-hour, rejoins in an hour.
+  const codex = pool("codex", 85, 6 * day, { fiveHour: { used_percentage: 5, resets_at: now + 2 * hour } });
+  const gemini = pool("gemini", 20, 6 * day, {
+    fiveHour: { used_percentage: 100, resets_at: now + hour },
+    credits: { drawing: true },
+  });
+  const p = plan({ codex, gemini });
+  assert.equal(blockReason(p, "codex", "code"), "worker pool review reserve");
+  assert.equal(assignJobs(p, codeJobs(1, ["codex"]))[0].wait_until, iso(now + hour));
 });

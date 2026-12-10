@@ -32,14 +32,19 @@ pool the user restricted for this session.
      falling credit balance. Start nothing new there unless a standing user instruction allows credits. None does
      today.
    - AGENTS.md's Claude seven-day cutoff for Opus reviews, and the usage-guard hook.
+   - When the Claude five-hour reading is stale or unknown, the last reading's stop still holds until its reset or
+     a valid newer reading (`plan.stop` says how old it is).
 3. Use `plan.assignments`: one row per job, in your order. The planner's own run (`plan_cost`) is charged first,
    then each job's cost to every window of its pool before the next job. A job with no pool gets `wait_until`, the
-   reset of the window that blocks it (five-hour for a five-hour stop or credit draw); `hold` means that window is
-   unknown, so re-read limits rather than guess. Without `--jobs`, take the first eligible pool in `plan.order.code`
-   (or `plan.order.review`) and do the same.
+   reset of the window that blocks it (five-hour for a five-hour stop or credit draw; for the pooled review
+   reserve, the first worker weekly reset or veto lift); `hold` means that window is unknown, so re-read limits
+   rather than guess. Without `--jobs`, take the first eligible pool in `plan.order.code` (or `plan.order.review`)
+   and do the same. A window the batch fills admits nothing more, even a job logged at zero cost there.
 4. The order puts pools whose quota at risk covers the job first, by the first deadline the job can save. The
    earliest such deadline opens a band one 5h window wide, ordered workers before Claude and Codex before Gemini;
-   the next band starts at the earliest deadline left. Pools with nothing expiring follow, Codex first.
+   the next band starts at the earliest deadline left. Pools with nothing expiring follow, Codex first. In a batch,
+   a job more than one pool can take goes where the most later jobs still start, then, for coding, to a pool that
+   still holds its own review need; ties keep the order.
 5. Pacing: aim each pool at `target_per_window` (weekly % per 5h window); `window_budget_left` is what is left of it
    in the current window. Worker coding starts only while that is above zero, and otherwise waits for the next slot
    (`window_ends_at`); reviews and planner runs are not paced. A negative `spend_down` means the pool would run dry
@@ -76,7 +81,9 @@ All per-pool numbers are a percentage of that pool's weekly window.
   review cost).
 - `plan.workers`: the worker pool's members (known, not vetoed), `remaining_usd`, `spend_down_usd`, `expiring_usd`,
   `review_reserve_usd`, `headroom_usd` and `target_usd_per_window`.
-- `plan.planner`: who plans the next batch (`gemini`, `claude` or `direct`; see CLAUDE.md).
+- `plan.planner`: who plans the next batch: `claude` (this role on `plan.planner_model`, Haiku; Sonnet when Haiku is
+  unavailable) or `direct`. Gemini never plans. With `--jobs`, a planner run that would hold back any job that
+  starts without it gives `direct`.
 
 ## Measured job log
 After each job, the orchestrator runs `npm run limits -- --log-job '<json>'`. This appends to the gitignored

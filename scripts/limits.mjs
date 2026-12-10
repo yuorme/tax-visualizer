@@ -47,6 +47,8 @@ const weeklyArchiveKeys = { claude_seven_day: "claude", codex_weekly: "codex", g
 const lockSleepView = new Int32Array(new SharedArrayBuffer(4));
 const claudeObservedAt = new WeakMap();
 const claudeValidUntil = new WeakMap();
+// The newest Claude five-hour observation whatever its age, kept so the global stop outlives a failed refresh.
+const claudeLastFive = new WeakMap();
 const codexObservedAt = new WeakMap();
 const agyTimeoutMs = 10_000;
 const minBurnSpanSec = 60;
@@ -160,6 +162,11 @@ function readClaudeLimits() {
   }
   claudeObservedAt.set(claude, observed);
   claudeValidUntil.set(claude, validUntil);
+  // A stale or overdue reading still proves the stop until its reset; a future-dated one proves nothing.
+  const five = windows.five_hour;
+  if (five.usage && five.rank !== -Infinity && Number.isFinite(five.readingAge) && five.readingAge >= 0) {
+    claudeLastFive.set(claude, { ...five.usage, age_minutes: Math.floor(five.readingAge / minuteMs) });
+  }
   return { claude, windows, now };
 }
 
@@ -221,6 +228,14 @@ export function codexCredits(first, last, windows = {}) {
 
 const codexWindowMinutes = { weekly: 10080, five_hour: 300 };
 
+// A Codex window keeps its known usage when the reset is missing: a 100% window with no reset is still full.
+function codexWindowUsage(percentage, reset) {
+  if (reset === null || reset === undefined) {
+    return Number.isFinite(percentage) ? { used_percentage: percentage, resets_at: null } : null;
+  }
+  return windowUsage(percentage, reset);
+}
+
 // A rollout record starts a new window when usage drops, the reset time jumps forward on a window that was in use,
 // or the previous reset time has passed by the record's own timestamp.
 export function codexWindowReset(prev, curr, recordAtSec) {
@@ -248,65 +263,102 @@ export function expireCodexWindows(reading, nowMs) {
   return reading;
 }
 
-// The newest rollout's weekly and five-hour windows, plus its credits blocks since the newest window reset.
-export async function codexReading() {
-  const empty = { weekly: null, five_hour: null, credits: { first: null, last: null } };
-  const cwd = join(home, ".codex/sessions");
-  let newest;
-  let newestTime = -Infinity;
+// Rollouts tried, newest first: a newer session may hold only metadata, with no quota record yet.
+const maxRolloutsTried = 20;
+
+// One rollout's last weekly and five-hour windows, plus its credits blocks since the newest window reset.
+async function readRollout(path) {
   const windows = { weekly: null, five_hour: null };
   let observedAt = null;
   let firstCredits = null;
   let lastCredits = null;
+  const lines = createInterface({ input: fs.createReadStream(path), crlfDelay: Infinity });
+  for await (const line of lines) {
+    if (!line.includes('"rate_limits"')) continue;
+    let parsed;
+    try {
+      parsed = JSON.parse(line);
+    } catch {
+      continue; // The session may still be writing its last record.
+    }
+    const limits = parsed?.payload?.rate_limits;
+    const ts = Date.parse(parsed?.timestamp);
+    const recordAt = Number.isFinite(ts) && ts > 0 ? ts / 1000 : null;
+    for (const [key, minutes] of Object.entries(codexWindowMinutes)) {
+      // A record past a window's reset starts a fresh window and credit baseline even when it omits that window,
+      // so a draw after the reset is measured from the first block after it.
+      const prev = windows[key];
+      if (recordAt !== null && prev && prev.resets_at !== null && prev.resets_at <= recordAt) {
+        windows[key] = { used_percentage: 0, resets_at: null };
+        firstCredits = null;
+        if (key === "weekly") observedAt = null;
+      }
+      const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === minutes);
+      if (!w) continue;
+      const usage = codexWindowUsage(w.used_percent, w.resets_at);
+      // A reset starts a new credit baseline even when this record carries no credits block.
+      if (codexWindowReset(windows[key], usage, recordAt)) firstCredits = null;
+      windows[key] = usage;
+      if (key === "weekly") observedAt = recordAt;
+    }
+    if (limits?.credits && typeof limits.credits === "object") {
+      firstCredits ??= limits.credits;
+      lastCredits = limits.credits;
+    }
+  }
+  return { windows, observedAt, firstCredits, lastCredits };
+}
+
+// The most recent rollout with a quota window: its windows and credits blocks since its newest window reset.
+export async function codexReading() {
+  const empty = { weekly: null, five_hour: null, credits: { first: null, last: null } };
+  const cwd = join(home, ".codex/sessions");
+  let files;
   try {
-    for (const file of fs.globSync("**/rollout-*.jsonl", { cwd })) {
-      const path = join(cwd, file);
-      const stat = fs.statSync(path, { throwIfNoEntry: false });
-      if (stat?.isFile() && stat.mtimeMs > newestTime) {
-        newest = path;
-        newestTime = stat.mtimeMs;
-      }
-    }
-    if (!newest) return empty;
-    const lines = createInterface({ input: fs.createReadStream(newest), crlfDelay: Infinity });
-    for await (const line of lines) {
-      if (!line.includes('"rate_limits"')) continue;
-      let parsed;
-      try {
-        parsed = JSON.parse(line);
-      } catch {
-        continue; // The session may still be writing its last record.
-      }
-      const limits = parsed?.payload?.rate_limits;
-      const ts = Date.parse(parsed?.timestamp);
-      const recordAt = Number.isFinite(ts) && ts > 0 ? ts / 1000 : null;
-      for (const [key, minutes] of Object.entries(codexWindowMinutes)) {
-        const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === minutes);
-        if (!w) continue;
-        const usage = windowUsage(w.used_percent, w.resets_at);
-        // A reset starts a new credit baseline even when this record carries no credits block.
-        if (codexWindowReset(windows[key], usage, recordAt)) firstCredits = null;
-        windows[key] = usage;
-        if (key === "weekly") observedAt = recordAt;
-      }
-      if (limits?.credits && typeof limits.credits === "object") {
-        firstCredits ??= limits.credits;
-        lastCredits = limits.credits;
-      }
-    }
+    files = fs
+      .globSync("**/rollout-*.jsonl", { cwd })
+      .map(file => {
+        const path = join(cwd, file);
+        const stat = fs.statSync(path, { throwIfNoEntry: false });
+        return stat?.isFile() ? { path, mtimeMs: stat.mtimeMs } : null;
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.mtimeMs - a.mtimeMs)
+      .slice(0, maxRolloutsTried);
   } catch {
     return empty;
   }
-  if (windows.weekly && observedAt !== null) codexObservedAt.set(windows.weekly, observedAt);
-  return expireCodexWindows({ ...windows, credits: { first: firstCredits, last: lastCredits } }, Date.now());
+  for (const { path } of files) {
+    let rollout;
+    try {
+      rollout = await readRollout(path);
+    } catch {
+      continue;
+    }
+    const { windows, observedAt, firstCredits, lastCredits } = rollout;
+    if (!windows.weekly && !windows.five_hour) continue;
+    if (windows.weekly && observedAt !== null) codexObservedAt.set(windows.weekly, observedAt);
+    return expireCodexWindows({ ...windows, credits: { first: firstCredits, last: lastCredits } }, Date.now());
+  }
+  return empty;
 }
 
 function claudeCredits(nowMs = Date.now(), claude = {}) {
   // Probe readings keep the rate_limit_event overage fields; the status line exposes none, and no balance exists.
   const full = [claude.five_hour, claude.seven_day].some(w => w && w.used_percentage >= 100);
+  // An overage observation is bound to the windows it was read with: once one of them has reset, or a current
+  // reading shows a different reset, it says nothing about now.
+  const bound = r =>
+    claudeWindowKeys.every(key => {
+      const w = r[key];
+      if (!w || !Number.isFinite(w.resets_at)) return true;
+      if (w.resets_at * 1000 <= nowMs) return false;
+      const current = claude[key];
+      return !current || Math.abs(current.resets_at - w.resets_at) <= resetToleranceSec;
+    });
   const readings = readClaudeProbeReadings().filter(r => {
     const age = nowMs - r?.overage?.source_at * 1000;
-    return Number.isFinite(age) && age >= 0 && age <= maxClaudeAgeMs;
+    return Number.isFinite(age) && age >= 0 && age <= maxClaudeAgeMs && bound(r);
   });
   const newest = readings.sort((a, b) => b.overage.source_at - a.overage.source_at)[0]?.overage;
   if (!newest) return { known: false, reason: "no recent Claude probe reading with overage fields", drawing: full };
@@ -1019,6 +1071,7 @@ export function buildPlan({ claude, codex, gemini }, history, jobs, freeResets, 
     claude_orchestrator: orchestrator,
     claude_five_hour_resets_at: claude.five_hour?.resets_at ?? null,
     claude_five_hour_used: claude.five_hour?.used_percentage ?? null,
+    claude_last_five_hour: claude.five_hour ? null : (claudeLastFive.get(claude) ?? null),
     now_sec: nowSec,
     jobs: pending,
   });
@@ -1061,7 +1114,8 @@ export function planLines(plan) {
   lines.push(
     `Plan Claude floor: orchestrator ${fixed(o.floor_5h)}% of 5h (${o.source}), job ceiling ` +
       `${fixed(o.job_ceiling_5h)}% | order code ${plan.order.code.join(" > ") || "none"}, ` +
-      `review ${plan.order.review.join(" > ") || "none"} | planner ${plan.planner}`,
+      `review ${plan.order.review.join(" > ") || "none"} | planner ${plan.planner}` +
+      (plan.planner_model ? ` (${plan.planner_model})` : ""),
   );
   for (const a of plan.assignments ?? []) {
     const action = a.pool

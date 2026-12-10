@@ -163,15 +163,21 @@ export function claudeStop(input: {
   resetsAt: number | null;
   safety?: number;
 }): { reason: string; until: number | null } | null;
+export function lastReadingStop(
+  last: { used_percentage: number; resets_at: number | null; age_minutes?: number } | null,
+  nowSec: number | null,
+): { reason: string; until: number | null } | null;
 export function blockReason(plan: Plan, pool: string, kind?: string): string | null;
 export function allocationOrder(plan: Plan, options?: { kind?: string; eligible?: string[] }): string[];
 export function assignJobs(plan: Plan, jobs?: PendingJob[], options?: { planner?: string }): Assignment[];
-export function plannerChoice(plan: Plan): "gemini" | "claude" | "direct";
+export const plannerModels: { claude: string; fallback: string };
+export function plannerChoice(plan: Plan, jobs?: PendingJob[]): "claude" | "direct";
 export function buildPoolsPlan(input: {
   pools: Record<string, Plan>;
   claude_orchestrator: Plan;
   claude_five_hour_resets_at?: number | null;
   claude_five_hour_used?: number | null;
+  claude_last_five_hour?: { used_percentage: number; resets_at: number | null; age_minutes?: number } | null;
   now_sec?: number | null;
   jobs?: PendingJob[];
 }): Plan;

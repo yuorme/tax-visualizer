@@ -2,7 +2,8 @@
 name: planner
 description: >-
   Reads usage limits, burn rates and measured costs to assign models, effort and start/wait times per task.
-  Fallback planner when Gemini (agy) is unavailable or lacks capacity under AGENTS.md.
+  Runs on Haiku (Sonnet when Haiku is unavailable) when `plan.planner` is `claude`; otherwise the orchestrator
+  applies the plan directly.
 tools: Read, Grep, Glob, Bash
 model: haiku
 effort: medium

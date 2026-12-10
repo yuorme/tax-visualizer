@@ -88,9 +88,10 @@ Report to the user per issue: outcome, pull request, open blockers, anything wai
 
 ## Shadow mode
 For the first orchestration run after the quota planner merges, dispatch by AGENTS.md and the usage ladder, not the
-plan. Before each dispatch, run `npm run limits -- --json --jobs '<json>'` and log its plan beside the actual dispatch
-in the handoff notes. The retro reports divergences, stalls the plan would have caused or avoided, and quota left
-unused at each reset. Follow the plan from the next run unless that retro shows it would stall work.
+plan's choices; its hard stops still apply (`plan.stop` and `plan.vetoes`). Before each dispatch, run
+`npm run limits -- --json --jobs '<json>'` and log its plan beside the actual dispatch in the handoff notes. The retro
+reports divergences, stalls the plan would have caused or avoided, and quota left unused at each reset. Follow the
+plan from the next run unless that retro shows it would stall work.
 
 ## Running agents
 
