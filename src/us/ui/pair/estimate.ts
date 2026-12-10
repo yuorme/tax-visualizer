@@ -48,6 +48,10 @@ function profileReasons(pair: PairScenario, result: PairResult | null, childCred
 export function pairEstimate({ pair, canada, childCredits }: PairRequest, us: UsYearData, fx: Fx) {
   const early = profileReasons(pair, null, childCredits);
   if (early.length) return { status: "outside" as const, reasons: early };
+  // Anything else P11's profile rejects is a reason too, never a failed calculation.
+  const parsed = pairScenarioSchema.safeParse(pair);
+  if (!parsed.success)
+    return { status: "outside" as const, reasons: parsed.error.issues.map(issue => `${issue.message}.`) };
   const result = calculatePair(pair, { us, canada, fx });
   const late = profileReasons(pair, result, childCredits);
   if (late.length) return { status: "outside" as const, reasons: late };
@@ -70,6 +74,8 @@ export function pairEstimate({ pair, canada, childCredits }: PairRequest, us: Us
   return {
     status: "ready" as const,
     year: result.year,
+    tenure: pair.tenure,
+    propertyBill: pair.actualPropertyBill?.side ?? null,
     province: result.canada.province,
     adultIds: pair.adults.map(a => a.id),
     usFilingStatus: inputs.us.filingUnit.filingStatus,

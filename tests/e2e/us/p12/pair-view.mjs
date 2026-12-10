@@ -124,7 +124,7 @@ async function exercise(page, width, theme) {
   assert.equal(await difference.getAttribute("data-status"), "complete");
   const signed = amount(await difference.locator(".cp-amount").textContent());
   assert.ok(Math.abs(signed - (amount(usDisplay) - amount(onDisplay))) <= 1, "difference = US − Canada (±$1 rounding)");
-  const health = await page.locator("#us-pair-health td").allInnerTexts();
+  const health = await page.locator("#us-pair-health tbody td").allInnerTexts();
   assert.match(health[0], /^US\$[\d,]+\n/);
   assert.match(health[0], /Default/);
   assert.match(health[1], /^C\$0\n.*Public coverage/s);
@@ -164,7 +164,7 @@ async function exercise(page, width, theme) {
   assert.match(usCad, /^C\$/);
   assert.equal(amount(bcCad), amount((await cells("Total tax"))[1]));
   assert.match(await difference.locator(".cp-amount").textContent(), /C\$/);
-  assert.match(await page.locator("#us-pair-health td small").first().textContent(), /^C\$/);
+  assert.match(await page.locator("#us-pair-health tbody td small").first().textContent(), /^C\$/);
 
   // The choice is remembered on this device.
   await page.reload();
@@ -209,12 +209,58 @@ async function exercise(page, width, theme) {
     await difference.locator("li").first().textContent(),
     /^Manitoba: earner 1's birth month is needed\. The MB result depends on the birth month at age 55$/,
   );
-  assert.match((await cells("Total tax"))[1], /\(partial\)$/);
-  if (capture) await difference.screenshot({ path: fileURLToPath(new URL(`gap-${width}-${theme}.png`, screenshots)) });
-  await page.getByRole("combobox", { name: "Earner 1 birth month" }).selectOption("3");
+  // Every total built on Manitoba's subtotal is marked, and the marks wrap inside the phone width (both reviewers).
+  for (const label of ["Total tax", "Total in USD", "Share of gross wages"]) {
+    const [us, mb] = await cells(label);
+    assert.match(mb, /partial$/, label);
+    assert.doesNotMatch(us, /partial/, label);
+  }
+  const gapOverflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  assert.ok(gapOverflow <= 0, `Page overflow ${gapOverflow}px with a gap at ${width}px ${theme}`);
+  if (capture) {
+    await card.scrollIntoViewIfNeeded();
+    await card.screenshot({ path: fileURLToPath(new URL(`gap-${width}-${theme}.png`, screenshots)) });
+  }
+  const month = page.getByRole("combobox", { name: "Earner 1 birth month" });
+  await month.selectOption("3");
   await ready(page, "complete");
-  assert.match(await difference.locator(".cp-amount").textContent(), /US\$/);
+  const march = amount(await difference.locator(".cp-amount").textContent());
   assert.doesNotMatch((await cells("Total tax"))[1], /partial/);
+  // The applied month stays visible and can be corrected (Neon). December leaves one 55 PLUS quarter instead of four,
+  // so Manitoba's tax rises and California minus Manitoba falls.
+  assert.equal(await month.inputValue(), "3");
+  const before = (await difference.locator(".cp-amount").textContent()).trim();
+  await month.selectOption("12");
+  await page.waitForFunction(
+    text => document.querySelector("#us-pair-difference .cp-amount")?.textContent.trim() !== text,
+    before,
+  );
+  assert.ok(amount(await difference.locator(".cp-amount").textContent()) < march, "December pays fewer quarters");
+  assert.equal(await month.inputValue(), "12");
+  // Another household never inherits the month (Sol's US$339 case): edit the wages, then reload the page.
+  await page.locator("#us-wages-1").fill("6040");
+  await ready(page, "incomplete");
+  assert.equal(await month.inputValue(), "");
+  await month.selectOption("3");
+  await ready(page, "complete");
+  await page.reload();
+  await ready(page, "incomplete");
+  assert.equal(await page.getByRole("combobox", { name: "Earner 1 birth month" }).inputValue(), "");
+
+  // Invalid editor entries drop the comparison instead of leaving another household's numbers (both reviewers).
+  await page.locator("#us-wages-1").fill("");
+  await ready(page, "stale");
+  assert.equal(await page.locator("#us-pair-table").count(), 0);
+  await page.locator("#us-wages-1").fill("6040");
+  await ready(page, "incomplete");
+
+  // Editor states P11 rejects are listed, never an error (Neon): head of household without a child, and an owner's
+  // home value left behind after switching to renting.
+  await page.goto(link({ ...manitoba55, filingUnit: { ...manitoba55.filingUnit, filingStatus: "head-of-household" } }));
+  await ready(page, "outside");
+  assert.match(await card.textContent(), /Head of household needs a dependent child/);
+  await page.goto(link({ ...manitoba55, household: { ...manitoba55.household, homeValue: 800000 } }));
+  await ready(page, "incomplete");
   await page.evaluate(() => localStorage.removeItem("taxcmp-us-pair"));
 }
 

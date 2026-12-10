@@ -7,7 +7,7 @@ import type { UsScenario } from "../../contracts/household.ts";
 import type { PairAnswer, PairReply, PairRequest } from "./estimate.ts";
 import { type PairCell, type PairModel, pairModel } from "./model.ts";
 import css from "./pair.css" with { type: "text" };
-import { type PairChoice, pairProfile, provinces } from "./scenario.ts";
+import { householdKey, type PairChoice, pairProfile, provinces } from "./scenario.ts";
 
 const STORAGE_KEY = "taxcmp-us-pair";
 
@@ -26,35 +26,35 @@ function info(label: string, text: string) {
   return button;
 }
 
-function savedChoice(): PairChoice {
+type Settings = Omit<PairChoice, "birthMonths">;
+
+/** Only the province and currency are kept on the device; birth months belong to one household and are not stored. */
+function savedSettings(): Settings {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
     const province = provinces.find(([code]) => code === raw?.province)?.[0];
     const displayCurrency = raw?.displayCurrency === "CAD" ? "CAD" : "USD";
-    const birthMonths = Object.fromEntries(
-      Object.entries(raw?.birthMonths ?? {}).filter(
-        (entry): entry is [string, number] =>
-          Number.isInteger(entry[1]) && Number(entry[1]) >= 1 && Number(entry[1]) <= 12,
-      ),
-    );
-    return { province: province ?? "ON", displayCurrency, birthMonths };
+    return { province: province ?? "ON", displayCurrency };
   } catch {
-    return { province: "ON", displayCurrency: "USD", birthMonths: {} };
+    return { province: "ON", displayCurrency: "USD" };
   }
 }
 
-function row(cell: PairCell, className?: string) {
+function cell(text: string, note?: string) {
+  const td = element("td", text);
+  if (note) td.append(element("small", note, "cp-origin"));
+  return td;
+}
+
+function row(item: PairCell, className?: string) {
   const tr = element("tr", undefined, className);
-  tr.append(element("th", cell.label), element("td", cell.us), element("td", cell.canada));
-  tr.firstElementChild?.setAttribute("scope", "row");
+  const th = element("th", item.label);
+  th.scope = "row";
+  tr.append(th, cell(item.us, item.usNote), cell(item.canada, item.canadaNote));
   return tr;
 }
 
-function table(model: PairModel) {
-  const t = element("table", undefined, "cp-table");
-  t.id = "us-pair-table";
-  const caption = element("caption", `${model.columns.map(c => `${c.name} (${c.code}) in ${c.currency}`).join(", ")}`);
-  caption.className = "cp-sr";
+function columnHeads(model: PairModel) {
   const head = element("tr");
   head.append(element("td"));
   for (const column of model.columns) {
@@ -66,10 +66,18 @@ function table(model: PairModel) {
   }
   const thead = element("thead");
   thead.append(head);
+  return thead;
+}
+
+function table(model: PairModel) {
+  const t = element("table", undefined, "cp-table");
+  t.id = "us-pair-table";
+  const caption = element("caption", `${model.columns.map(c => `${c.name} (${c.code}) in ${c.currency}`).join(", ")}`);
+  caption.className = "cp-sr";
   const body = element("tbody");
-  for (const cell of model.rows) body.append(row(cell));
+  for (const item of model.rows) body.append(row(item));
   body.append(row(model.total, "cp-total"), row(model.inDisplay), row(model.share));
-  t.append(caption, thead, body);
+  t.append(caption, columnHeads(model), body);
   return t;
 }
 
@@ -80,7 +88,9 @@ function healthTable(model: PairModel) {
   caption.className = "cp-sr";
   const usCell = element("td", model.health.us);
   if (model.health.usDisplay) usCell.append(element("small", model.health.usDisplay));
-  usCell.append(element("small", model.health.usOrigin, "cp-origin"));
+  const origin = element("small", model.health.usOrigin, "cp-origin");
+  if (model.health.tip) origin.append(" ", info("Source for the US employee premium", model.health.tip));
+  usCell.append(origin);
   const canadaCell = element("td", model.health.canada);
   canadaCell.append(element("small", "Public coverage", "cp-origin"));
   const tr = element("tr");
@@ -89,14 +99,15 @@ function healthTable(model: PairModel) {
   tr.append(th, usCell, canadaCell);
   const body = element("tbody");
   body.append(tr);
-  t.append(caption, body);
+  const heads = columnHeads(model);
+  heads.className = "cp-sr";
+  t.append(caption, heads, body);
   return t;
 }
 
 /** Mounts after the editor's result card and follows its committed household. */
 export function pairView(root: HTMLElement) {
   root.innerHTML = `<style>${css}</style><div class="lbl-row"><h2 id="us-pair-title">California and a province</h2></div>
-    <p class="cp-lead">The same household living all year in California or in a Canadian province.</p>
     <div class="cp-controls">
       <label>Province <select id="us-pair-province"></select></label>
       <label>Show totals in <select id="us-pair-currency"><option value="USD">US dollars</option><option value="CAD">Canadian dollars</option></select></label>
@@ -107,32 +118,33 @@ export function pairView(root: HTMLElement) {
     ?.append(
       info(
         "About the California–province comparison",
-        "Both sides use the household above, entered in US dollars, and the same spending, home and driving amounts. Tax covers income, employee payroll, sales, property and gasoline taxes less refundable family credits and benefits. Health premiums are shown apart and never count as tax.",
+        "The same household living all year in California or in a Canadian province. Both sides use the household above, entered in US dollars, and the same spending, home and driving amounts. Tax covers income, employee payroll, sales, property and gasoline taxes less refundable family credits and benefits. Health premiums are shown apart and never count as tax.",
       ),
     );
   const province = root.querySelector<HTMLSelectElement>("#us-pair-province") as HTMLSelectElement;
   const currency = root.querySelector<HTMLSelectElement>("#us-pair-currency") as HTMLSelectElement;
   const result = root.querySelector<HTMLElement>("#us-pair-result") as HTMLElement;
   for (const [code, name] of provinces) province.add(new Option(name, code));
-  let choice = savedChoice();
-  province.value = choice.province;
-  currency.value = choice.displayCurrency;
+  let settings = savedSettings();
+  province.value = settings.province;
+  currency.value = settings.displayCurrency;
+  // Birth months entered for the current household only, keyed by adult ID; any household change clears them.
+  let months = { household: "", byAdult: new Map<string, number>() };
   const calculator = new CalculationClient<PairRequest, PairReply>(workerSource);
   let scenario: UsScenario | null = null;
   let generation = 0;
 
   function onChange() {
-    choice = {
+    settings = {
       province: provinces.find(([code]) => code === province.value)?.[0] ?? "ON",
       displayCurrency: currency.value === "CAD" ? "CAD" : "USD",
-      birthMonths: choice.birthMonths,
     };
-    save();
-  }
-  function save() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(choice));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
     } catch {}
+    recalculate();
+  }
+  function recalculate() {
     if (scenario) void calculate(scenario);
   }
   province.addEventListener("change", onChange);
@@ -147,7 +159,9 @@ export function pairView(root: HTMLElement) {
 
   async function calculate(us: UsScenario) {
     const current = ++generation;
-    const profile = pairProfile(us, choice);
+    const household = householdKey(us);
+    if (months.household !== household) months = { household, byAdult: new Map() };
+    const profile = pairProfile(us, { ...settings, birthMonths: months.byAdult });
     if (profile.status === "outside") {
       calculator.cancel();
       outside(profile.reasons);
@@ -158,7 +172,7 @@ export function pairView(root: HTMLElement) {
       result.textContent = `No ${profile.scenario.year} Canadian data is installed.`;
       return;
     }
-    const canada = { ...year, provinces: year.provinces.filter(p => p.code === choice.province) };
+    const canada = { ...year, provinces: year.provinces.filter(p => p.code === settings.province) };
     result.textContent = "Calculating…";
     root.dataset.state = "calculating";
     try {
@@ -193,24 +207,22 @@ export function pairView(root: HTMLElement) {
     const box = element("div", undefined, "cp-controls");
     box.id = "us-pair-birth-months";
     for (const [i, id] of answer.adultIds.entries()) {
-      if (!needed.has(i) && choice.birthMonths[id] === undefined) continue;
+      if (!needed.has(i) && !months.byAdult.has(id)) continue;
       const label = element("label", `Earner ${i + 1} birth month`);
       const select = element("select");
       select.add(new Option("Not entered", ""));
       for (let m = 1; m <= 12; m++)
         select.add(new Option(new Date(2000, m - 1, 1).toLocaleString("en-US", { month: "long" }), String(m)));
-      select.value = String(choice.birthMonths[id] ?? "");
+      select.value = String(months.byAdult.get(id) ?? "");
       select.addEventListener("change", () => {
-        const birthMonths = { ...choice.birthMonths };
-        if (select.value) birthMonths[id] = Number(select.value);
-        else delete birthMonths[id];
-        choice = { ...choice, birthMonths };
-        save();
+        if (select.value) months.byAdult.set(id, Number(select.value));
+        else months.byAdult.delete(id);
+        recalculate();
       });
       label.append(select);
       box.append(label);
     }
-    return box;
+    return box.childElementCount ? [box] : [];
   }
 
   function show(model: PairModel, answer: PairAnswer) {
@@ -236,8 +248,10 @@ export function pairView(root: HTMLElement) {
     if (model.difference.status === "incomplete") {
       const reasons = element("ul");
       for (const reason of model.difference.reasons) reasons.append(element("li", reason));
-      difference.append(reasons, birthMonthControls(answer));
+      difference.append(reasons);
     }
+    // Shown whenever a month is needed or entered, so an applied month can always be changed or cleared.
+    difference.append(...birthMonthControls(answer));
 
     const healthHead = element("h3", "Health cost (not tax)");
     healthHead.append(
@@ -288,6 +302,14 @@ export function pairView(root: HTMLElement) {
     suspend() {
       generation++;
       calculator.cancel();
+    },
+    /** The editor's entries are invalid: drop the last comparison rather than show it for a different household. */
+    stale() {
+      generation++;
+      calculator.cancel();
+      scenario = null;
+      root.dataset.state = "stale";
+      result.textContent = "Complete the household entries above to see the comparison.";
     },
   };
 }

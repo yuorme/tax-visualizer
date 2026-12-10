@@ -8,7 +8,6 @@
   font-weight: 600;
   margin: 1.25rem 0 0.4rem;
 }
-.cp-lead,
 .cp-note {
   color: var(--muted);
   font-size: 0.9rem;
@@ -59,6 +58,9 @@
   letter-spacing: normal;
   color: var(--ink);
   width: 40%;
+}
+.cp-table td {
+  white-space: normal;
 }
 .cp-table td,
 .cp-table th[scope="col"] {

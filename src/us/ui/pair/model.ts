@@ -34,7 +34,13 @@ export interface PairCell {
   label: string;
   us: string;
   canada: string;
+  /** A short qualifier shown under the amount, such as "partial" or where the amount came from. */
+  usNote?: string;
+  canadaNote?: string;
 }
+
+/** A signed share with a true minus, like money(). */
+const share = (value: number) => percent.format(value).replace("-", "−");
 
 export function pairModel(answer: PairAnswer) {
   const name = provinceName(answer.province);
@@ -43,27 +49,36 @@ export function pairModel(answer: PairAnswer) {
     { code: "CA", name: "California", currency: "USD" as const },
     { code: answer.province, name, currency: "CAD" as const },
   ];
+  // An owner's property tax is the home side's actual bill when entered, otherwise each side's estimate.
+  const propertyNote = (side: "US" | "CA") =>
+    answer.tenure !== "owner" ? undefined : answer.propertyBill === side ? "User-entered bill" : "Default estimate";
   const rows: PairCell[] = (Object.keys(categoryLabels) as PairCategory[]).map(category => ({
     label: categoryLabels[category],
     us: money(answer.us.byCategory[category], "USD"),
     canada: money(answer.canada.byCategory[category], "CAD"),
+    ...(category === "property" && { usNote: propertyNote("US"), canadaNote: propertyNote("CA") }),
   }));
-  const partial = (gaps: readonly unknown[]) => (gaps.length ? " (partial)" : "");
+  // A side with a gap is a known subtotal: every total derived from it says so.
+  const partial = (gaps: readonly unknown[]) => (gaps.length ? "partial" : undefined);
+  const notes = { usNote: partial(answer.usGaps), canadaNote: partial(answer.canadaGaps) };
   const total: PairCell = {
     label: "Total tax",
-    us: `${money(answer.us.nativeTotal, "USD")}${partial(answer.usGaps)}`,
-    canada: `${money(answer.canada.nativeTotal, "CAD")}${partial(answer.canadaGaps)}`,
+    us: money(answer.us.nativeTotal, "USD"),
+    canada: money(answer.canada.nativeTotal, "CAD"),
+    ...notes,
   };
   const inDisplay: PairCell = {
     label: `Total in ${display}`,
     us: money(answer.us.displayTotal, display),
     canada: money(answer.canada.displayTotal, display),
+    ...notes,
   };
   const denominator = answer.grossAnnualWageDenominator;
-  const share: PairCell = {
+  const shares: PairCell = {
     label: "Share of gross wages",
-    us: denominator > 0 ? percent.format(answer.us.displayTotal / denominator) : "–",
-    canada: denominator > 0 ? percent.format(answer.canada.displayTotal / denominator) : "–",
+    us: denominator > 0 ? share(answer.us.displayTotal / denominator) : "–",
+    canada: denominator > 0 ? share(answer.canada.displayTotal / denominator) : "–",
+    ...notes,
   };
 
   let difference:
@@ -97,12 +112,22 @@ export function pairModel(answer: PairAnswer) {
           us: money(usHealth.value.native.annualEmployeePremium, "USD"),
           usDisplay: display === "USD" ? "" : money(usHealth.value.display, display),
           usOrigin: origins(usHealth.value.native.payments.map(p => p.premium)),
+          tip: [
+            ...new Set(
+              usHealth.value.native.payments.flatMap(({ premium }) =>
+                premium.status === "available" && "evidence" in premium
+                  ? [evidenceText(premium.evidence, answer.sources)]
+                  : [],
+              ),
+            ),
+          ].join(" "),
           canada: money(answer.healthCost.canada.annualEmployeePremium, "CAD"),
         }
       : {
           us: "Not available",
           usDisplay: "",
           usOrigin: usHealth.gaps.map(gap => gap.reason).join(" "),
+          tip: "",
           canada: money(answer.healthCost.canada.annualEmployeePremium, "CAD"),
         };
 
@@ -183,7 +208,7 @@ export function pairModel(answer: PairAnswer) {
     rows,
     total,
     inDisplay,
-    share,
+    share: shares,
     difference,
     denominator: money(denominator, display),
     health,

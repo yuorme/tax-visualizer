@@ -70,6 +70,12 @@ export function countrySwitcher(linkedUs: UsScenario | null) {
             card.setAttribute("aria-labelledby", "us-pair-title");
             qs(usPanel, ".us-workspace").append(card);
             pair = pairView(card);
+            // The editor commits only valid households; after its own handlers run, an error means none was.
+            for (const type of ["input", "change", "focusout"])
+              usPanel.addEventListener(type, event => {
+                if (!card.contains(event.target as Node) && document.getElementById("us-form-error")?.isConnected)
+                  pair?.stale();
+              });
           }
           editor.restore(draft);
         } else {

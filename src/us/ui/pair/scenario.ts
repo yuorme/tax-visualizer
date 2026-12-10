@@ -28,9 +28,15 @@ export const provinceName = (code: Province) => provinces.find(([c]) => c === co
 export interface PairChoice {
   province: Province;
   displayCurrency: Currency;
-  /** Entered only when the Canadian result turns on an earner's birthday; keyed by adult ID. */
-  birthMonths: Record<string, number>;
+  /**
+   * Entered only when the Canadian result turns on an earner's birthday, keyed by adult ID. The view keeps these for
+   * one household (see householdKey) and never stores them, so a month cannot reach another household.
+   */
+  birthMonths: ReadonlyMap<string, number>;
 }
+
+/** Identifies the editor's household: any change to it starts without entered birth months. */
+export const householdKey = (us: UsScenario) => JSON.stringify(us);
 
 export type PairProfile = { status: "ready"; scenario: PairScenario } | { status: "outside"; reasons: string[] };
 
@@ -63,18 +69,25 @@ const householdKeys = new Set([
   "annualMiles",
   "litresPer100Km",
 ]);
-const overrideKeys = new Set(["home", "year", "annualPropertyBill"]);
+// propertyReliefAlreadyIncluded is checked on its own: the pair sends only the bill, which the engine then reads as
+// including relief (the editor's default), so only an explicit "No" changes California's result.
+const overrideKeys = new Set(["home", "year", "annualPropertyBill", "propertyReliefAlreadyIncluded"]);
 const extra = (value: object, allowed: Set<string>) =>
   Object.entries(value)
     // An absent entry or a false attestation claims nothing.
     .filter(([key, entry]) => entry !== undefined && entry !== false && !allowed.has(key))
     .map(([key]) => key);
 
-/** Explain each part of the household that the pair cannot place on both sides. */
+/**
+ * Explain each part of the household that the pair cannot place on both sides. Ages and the child credits are checked
+ * in the worker against P11's own schema and mapping, and anything else the schema rejects comes back as a reason.
+ */
 export function pairProfile(us: UsScenario, choice: PairChoice): PairProfile {
   const reasons: string[] = [];
   if (us.home !== PAIR_HOME) reasons.push("Choose California as the home jurisdiction.");
   const unit = us.filingUnit;
+  if (unit.filingStatus === "head-of-household" && unit.dependents.length === 0)
+    reasons.push("Head of household needs a dependent child in the pair; choose single or add the child.");
   if (extra(unit, unitKeys).length)
     reasons.push("Remove care, education and other US-only filing entries; the pair has no Canadian match for them.");
   for (const [i, adult] of unit.adults.entries()) {
@@ -97,14 +110,21 @@ export function pairProfile(us: UsScenario, choice: PairChoice): PairProfile {
   if (us.housingSubsidyStatus !== undefined) reasons.push("Clear the housing subsidy entry; it is US-only.");
   if (extra(us.household, householdKeys).length)
     reasons.push("Clear mortgage interest, charitable gifts and medical costs; the pair does not itemize them.");
-  if (us.household.qualifyingRentMonths !== undefined && us.household.qualifyingRentMonths !== 12)
+  // Entries for the other tenure stay in the editor after a switch, but neither engine reads them.
+  const owner = us.tenure === "owner";
+  if (!owner && us.household.qualifyingRentMonths !== undefined && us.household.qualifyingRentMonths !== 12)
     reasons.push("Rent must cover all 12 months.");
   if (us.homeOverrides && extra(us.homeOverrides, overrideKeys).length)
     reasons.push("Clear California local overrides other than an actual property bill.");
+  if (us.homeOverrides?.propertyReliefAlreadyIncluded === false)
+    reasons.push(
+      "Set “Property relief included in bill” back to its default; the pair assumes the bill includes relief.",
+    );
   if (reasons.length) return { status: "outside", reasons };
 
   const h = us.household;
-  const bill = us.homeOverrides?.annualPropertyBill;
+  const bill = owner ? us.homeOverrides?.annualPropertyBill : undefined;
+  const month = (id: string) => choice.birthMonths.get(id);
   const scenario: PairScenario = {
     year: us.year,
     province: choice.province,
@@ -116,7 +136,7 @@ export function pairProfile(us: UsScenario, choice: PairChoice): PairProfile {
     adults: unit.adults.map(a => ({
       id: a.id,
       age: a.age,
-      ...(choice.birthMonths[a.id] !== undefined && { birthMonth: choice.birthMonths[a.id] }),
+      ...(month(a.id) !== undefined && { birthMonth: month(a.id) }),
       eligibleSsn: a.eligibleSsn,
       grossAnnualWages: a.grossAnnualWages,
       ...(a.annualHealthPremium !== undefined && { annualHealthPremium: a.annualHealthPremium }),
@@ -126,8 +146,8 @@ export function pairProfile(us: UsScenario, choice: PairChoice): PairProfile {
     tenure: us.tenure,
     household: {
       ...(h.annualTaxableSpending !== undefined && { annualTaxableSpending: h.annualTaxableSpending }),
-      ...(h.homeValue !== undefined && { homeValue: h.homeValue }),
-      ...(h.monthlyQualifyingRent !== undefined && { monthlyRent: h.monthlyQualifyingRent }),
+      ...(owner && h.homeValue !== undefined && { homeValue: h.homeValue }),
+      ...(!owner && h.monthlyQualifyingRent !== undefined && { monthlyRent: h.monthlyQualifyingRent }),
       ...(h.annualMiles !== undefined && { annualDistance: h.annualMiles, distanceUnit: "miles" as const }),
       ...(h.litresPer100Km !== undefined && { litresPer100Km: h.litresPer100Km }),
     },

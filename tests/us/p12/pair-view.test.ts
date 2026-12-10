@@ -17,7 +17,7 @@ const fx = loadFx(2026);
 const choice = (province: PairChoice["province"] = "ON", displayCurrency: "USD" | "CAD" = "USD"): PairChoice => ({
   province,
   displayCurrency,
-  birthMonths: {},
+  birthMonths: new Map(),
 });
 
 const child = (id: string, age: number, ctc = true) => ({
@@ -113,7 +113,7 @@ test("an in-profile household maps to the pair with US-dollar entries and a Cali
     household: { annualDistance: 10000, distanceUnit: "miles" },
     actualPropertyBill: { side: "US", annualAmount: 8000 },
   });
-  const withMonth = pairProfile(family(), { ...choice(), birthMonths: { "adult-2": 7 } });
+  const withMonth = pairProfile(family(), { ...choice(), birthMonths: new Map([["adult-2", 7]]) });
   assert.equal(withMonth.status === "ready" && withMonth.scenario.adults[1].birthMonth, 7);
 });
 
@@ -135,7 +135,10 @@ test("entries one side cannot model keep the household out of the pair, each wit
   outside(s => (s.filingUnit.dependents[1].eitcQualifyingChild = false), /Dependent 2/);
   outside(s => (s.household.annualMortgageInterest = 10000), /mortgage interest/);
   outside(s => (s.housingSubsidyStatus = "unsubsidized"), /housing subsidy/);
-  outside(s => (s.household.qualifyingRentMonths = 6), /12 months/);
+  outside(
+    s => Object.assign(s, { tenure: "renter", homeOverrides: undefined, household: { qualifyingRentMonths: 6 } }),
+    /12 months/,
+  );
   outside(s => {
     s.homeOverrides = { home: "US-CA", year: 2026, cityEffectivePercentOfGross: 1 };
   }, /local overrides/);
@@ -242,9 +245,12 @@ test("a Canadian birth-month gap hides the difference and names the earner; a mo
   assert.deepEqual(model.difference.status === "incomplete" && model.difference.reasons, [
     "Manitoba: earner 1's birth month is needed. The MB result depends on the birth month at age 55",
   ]);
-  assert.match(model.total.canada, /\(partial\)$/);
-  assert.doesNotMatch(model.total.us, /partial/);
-  const known = ready(single55(), { ...choice("MB"), birthMonths: { "adult-1": 3 } });
+  // Every total built on Manitoba's subtotal says so (reviewers' 375 px overflow case); California's are complete.
+  for (const cell of [model.total, model.inDisplay, model.share]) {
+    assert.equal(cell.canadaNote, "partial", cell.label);
+    assert.equal(cell.usNote, undefined, cell.label);
+  }
+  const known = ready(single55(), { ...choice("MB"), birthMonths: new Map([["adult-1", 3]]) });
   assert.equal(pairModel(known).difference.status, "complete");
 });
 
@@ -267,16 +273,166 @@ test("missing shared amounts and either side's gaps are listed, never priced as 
   const spending = missing.shared.find(r => r.label === "Taxable spending");
   assert.deepEqual(spending && [spending.value, spending.origin], ["Not available", "Missing: no spending default"]);
   assert.equal(missing.shared.find(r => r.label === "Driving")?.value, "Not available");
+  const fuel = missing.shared.find(r => r.label === "Fuel use");
+  assert.deepEqual(fuel && [fuel.value, fuel.origin], ["Not available", "Missing: no efficiency default"]);
+  // With no driving P11 needs no fuel efficiency, so a missing one is not a gap.
+  const parked = pairModel({
+    ...answer,
+    shared: {
+      ...answer.shared,
+      driving: {
+        distance: { origin: "User-entered", miles: 0, km: 0 },
+        litresPer100Km: { origin: "Missing", value: null, reason: "no efficiency default" },
+      },
+    },
+  });
+  assert.equal(parked.shared.find(r => r.label === "Fuel use")?.origin, "Not needed without driving");
   assert.deepEqual(missing.difference.status === "incomplete" && missing.difference.reasons, [
     "California: sales tax rate missing",
     "Ontario: no spending default",
   ]);
-  assert.match(missing.total.us, /\(partial\)$/);
-  assert.match(missing.total.canada, /\(partial\)$/);
+  assert.equal(missing.total.usNote, "partial");
+  assert.equal(missing.share.canadaNote, "partial");
 });
 
 test("money keeps whole units, a true minus sign and the country prefix", () => {
   assert.equal(money(1234.5, "USD"), "US$1,235");
   assert.equal(money(-2222.6, "CAD"), "−C$2,223");
   assert.equal(money(-0.4, "CAD"), "C$0");
+});
+
+test("reachable editor households that P11 rejects become reasons, never errors (Neon)", () => {
+  const outside = (s: UsScenario, pattern: RegExp) => {
+    const profile = pairProfile(s, choice());
+    assert.equal(profile.status, "outside");
+    assert.match(profile.status === "outside" ? profile.reasons.join(" ") : "", pattern);
+  };
+  const hoh = family();
+  hoh.filingUnit = {
+    ...hoh.filingUnit,
+    filingStatus: "head-of-household",
+    adults: [hoh.filingUnit.adults[0]],
+    dependents: [],
+  };
+  outside(hoh, /Head of household needs a dependent child/);
+  for (const flag of ["fullTimeStudent", "permanentlyDisabled"] as const) {
+    const s = family();
+    s.filingUnit.dependents[0][flag] = true;
+    outside(s, /Dependent 1 must be your own child/);
+  }
+  // An explicit zero override is an entry the pair would drop.
+  const zero = family();
+  zero.homeOverrides = { home: "US-CA", year: 2026, cityEffectivePercentOfGross: 0 };
+  outside(zero, /local overrides/);
+  // The engine reads a bill as including relief, so "Yes" is the pair's own reading and "No" is not.
+  const reliefNo = family();
+  reliefNo.homeOverrides = {
+    home: "US-CA",
+    year: 2026,
+    annualPropertyBill: 8000,
+    propertyReliefAlreadyIncluded: false,
+  };
+  outside(reliefNo, /Property relief included in bill/);
+  const reliefYes = family();
+  reliefYes.homeOverrides = {
+    home: "US-CA",
+    year: 2026,
+    annualPropertyBill: 8000,
+    propertyReliefAlreadyIncluded: true,
+  };
+  assert.equal(pairProfile(reliefYes, choice()).status, "ready");
+
+  // A tenure switch leaves the other tenure's entries in the editor; neither engine reads them.
+  const renter = family();
+  renter.tenure = "renter";
+  renter.homeOverrides = undefined;
+  renter.household = { homeValue: 800000, monthlyQualifyingRent: 2500 };
+  const r = pairProfile(renter, choice());
+  assert.deepEqual(r.status === "ready" && r.scenario.household, { monthlyRent: 2500 });
+  assert.equal(pairEstimate(request(renter), us, fx).status, "ready");
+  const owner = family();
+  owner.household = { homeValue: 800000, monthlyQualifyingRent: 2500, qualifyingRentMonths: 6 };
+  const o = pairProfile(owner, choice());
+  assert.deepEqual(o.status === "ready" && o.scenario.household, { homeValue: 800000 });
+  assert.equal(pairEstimate(request(owner), us, fx).status, "ready");
+
+  // Anything else P11's schema rejects is listed by the worker rather than thrown.
+  const req = request(family());
+  const bad = pairEstimate(
+    {
+      ...req,
+      pair: { ...req.pair, usFilingStatus: "head-of-household", adults: [req.pair.adults[0]], children: [] },
+      childCredits: [],
+    },
+    us,
+    fx,
+  );
+  assert.deepEqual(bad, { status: "outside", reasons: ["Head of household needs a child."] });
+});
+
+test("a 17-year-old with neither credit marked is sent back to the editor", () => {
+  const s = family();
+  s.filingUnit.dependents[1] = {
+    ...child("child-2", 17),
+    childTaxCreditQualifyingChild: false,
+    otherDependentCreditEligible: false,
+  };
+  const answer = pairEstimate(request(s), us, fx);
+  assert.equal(answer.status, "outside");
+  assert.match(
+    answer.status === "outside" ? answer.reasons.join(" ") : "",
+    /Dependent 2 should be marked eligible for the other dependent credit/,
+  );
+});
+
+test("shares use display totals over the display denominator, so they do not depend on the currency", () => {
+  const usd = pairModel(ready(family()));
+  const cad = pairModel(ready(family(), choice("ON", "CAD")));
+  assert.deepEqual([cad.share.us, cad.share.canada], [usd.share.us, usd.share.canada]);
+  const answer = ready(family());
+  const pct = (v: number) => `${(Math.round(v * 1000) / 10).toFixed(1).replace(/\.0$/, "")}%`;
+  assert.equal(usd.share.us, pct(answer.us.nativeTotal / 150000));
+  // A negative share keeps the true minus used for money.
+  const refund = pairModel({ ...answer, canada: { ...answer.canada, displayTotal: -3000 } });
+  assert.equal(refund.share.canada, "−2%");
+});
+
+test("the converted premium is the native premium at the dated rate, with its source", () => {
+  const answer = ready(family(), choice("ON", "CAD"));
+  const model = pairModel(answer);
+  const premium =
+    answer.healthCost.us.status === "complete" ? answer.healthCost.us.value.native.annualEmployeePremium : 0;
+  assert.equal(amount(model.health.usDisplay), Math.round(premium * fx.cadPerUsd.value));
+  assert.notEqual(amount(model.health.usDisplay), Math.round(premium));
+  assert.match(model.health.tip, /Employer Health Benefits Survey/);
+});
+
+test("a California-only gap marks only California partial and lists only California", () => {
+  const broken = structuredClone(us);
+  const column = broken.jurisdictions.find(j => j.jurisdiction === "US-CA");
+  assert.ok(column);
+  column.sales.combinedRate = { status: "missing", unit: "percent", reason: "test: rate withheld" };
+  const answer = pairEstimate(request(family()), broken, fx);
+  assert.equal(answer.status, "ready");
+  if (answer.status !== "ready") return;
+  assert.deepEqual(answer.canadaGaps, []);
+  assert.ok(answer.usGaps.length > 0);
+  const model = pairModel(answer);
+  assert.equal(model.difference.status, "incomplete");
+  assert.ok(
+    model.difference.status === "incomplete" && model.difference.reasons.every(r => r.startsWith("California: ")),
+  );
+  assert.deepEqual([model.total.usNote, model.total.canadaNote], ["partial", undefined]);
+});
+
+test("property tax says which side's amount is an entered bill and which is an estimate", () => {
+  const property = (scenario: UsScenario) => pairModel(ready(scenario)).rows.find(r => r.label === "Property tax");
+  const billed = property(family());
+  assert.deepEqual([billed?.usNote, billed?.canadaNote], ["User-entered bill", "Default estimate"]);
+  const estimated = family();
+  estimated.homeOverrides = undefined;
+  const e = property(estimated);
+  assert.deepEqual([e?.usNote, e?.canadaNote], ["Default estimate", "Default estimate"]);
+  const renter = property(single55());
+  assert.deepEqual([renter?.usNote, renter?.canadaNote], [undefined, undefined]);
 });
