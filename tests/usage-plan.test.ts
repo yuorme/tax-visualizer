@@ -834,6 +834,16 @@ test("round 2: Claude takes worker jobs only when the risk at some deadline cove
   const p = plan({ claude }, { used_percentage: 20, resets_at: now + W });
   assert.equal(blockReason(p, "claude", "code"), "no spare Claude quota that would expire");
   assert.equal(blockReason(p, "claude", "review"), null);
+  // Each job spends the quota at risk: 79 − 0.48 × 150 = 7 points cover one 4-point job, not two.
+  const seven = pool("claude", 21, 150 * hour, { nowSec: now });
+  assert.equal(seven.expiring, 7);
+  const a = assignJobs(plan({ claude: seven }, { used_percentage: 20, resets_at: now + W }), codeJobs(2), {
+    planner: "direct",
+  });
+  assert.deepEqual(
+    a.map(x => x.pool),
+    ["claude", null],
+  );
 });
 
 test("round 2: a free reset is spent on weekly exhaustion or imminent expiry, never on a five-hour stop", () => {

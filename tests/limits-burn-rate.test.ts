@@ -1117,9 +1117,9 @@ test("round 2 priority 1: in-rollout resets restart the credit baseline without 
   const f = fixture(t);
   const t1 = f.now + 3600;
   const weekly: [number, number] = [50, f.now + 3 * 86400];
-  const run = (lines: string[]) => {
+  const run = (lines: string[], at = t1 + 600) => {
     f.write(".codex/sessions/rollout-1.jsonl", `${lines.join("\n")}\n`);
-    return JSON.parse(f.runLimits(["--json"], t1 + 600)).credits.codex;
+    return JSON.parse(f.runLimits(["--json"], at)).credits.codex;
   };
   // The reset record carries no credits block: the next block is the new baseline.
   const noCredits = run([
@@ -1137,12 +1137,15 @@ test("round 2 priority 1: in-rollout resets restart the credit baseline without 
     codexLine(f.now + 120, [60, t1 + 5 * 3600], weekly, "9"),
   ]);
   assert.equal(jumped.spent_in_session, 0);
-  // Usage and reset time flat (jitter only), but the record is past the previous reset.
-  const elapsed = run([
-    codexLine(f.now, [60, t1], weekly, "10"),
-    codexLine(f.now + 60, [60, t1], weekly, "9"),
-    codexLine(t1 + 10, [60, t1 + 200], weekly, "9"),
-  ]);
+  // Usage and reset time flat (jitter only), but the record is past the previous reset; read before the new reset.
+  const elapsed = run(
+    [
+      codexLine(f.now, [60, t1], weekly, "10"),
+      codexLine(f.now + 60, [60, t1], weekly, "9"),
+      codexLine(t1 + 10, [60, t1 + 250], weekly, "9"),
+    ],
+    t1 + 100,
+  );
   assert.equal(elapsed.spent_in_session, 0);
   // Control: the same draw with no reset is still a falling balance.
   const control = run([
@@ -1174,6 +1177,8 @@ test("round 2 priority 1: printLimits clears the credit draw when the async prob
          Date.now = () => nowMs;
          const claude = { five_hour: null, seven_day: null, unknown_reasons: {}, updated_age_minutes: null };
          const fetchAgy = async () => {
+           // The rollout is read first; the reset passes while the probe is still out.
+           await new Promise(resolve => setTimeout(resolve, 300));
            nowMs = ${(reset + 5) * 1000};
            return { ok: false, reason: "offline" };
          };

@@ -27,20 +27,23 @@ pool the user restricted for this session.
    `--refresh` only if Claude is stale. Never guess an unknown window.
 2. **Pre-dispatch checks, in order. Each one is a hard stop.**
    - At Claude five-hour `>= 100%` (extra usage), start nothing on any pool. From 95% to below 100%, allow merges and
-     finished results only.
+     finished results only. `plan.stop` carries both, with `until` the Claude five-hour reset, and every job waits.
    - `plan.vetoes` lists every pool that would draw on purchased credits: a window at 100%, a provider flag, or a
      falling credit balance. Start nothing new there unless a standing user instruction allows credits. None does
      today.
    - AGENTS.md's Claude seven-day cutoff for Opus reviews, and the usage-guard hook.
-3. Use `plan.assignments`: one row per job, in your order, with each job's cost already charged to every window of
-   its pool before the next job. A job with no pool gets `wait_until`, the earliest time an eligible pool frees up.
-   Without `--jobs`, take the first eligible pool in `plan.order.code` (or `plan.order.review`) and do the same.
-4. The order puts pools whose quota will expire unused first (`expiring` covers the job), earliest `deadline_hours`
-   first. Deadlines within one 5h window tie, and ties go to workers before Claude and Codex before Gemini. Pools
-   with nothing expiring follow, Codex first.
+3. Use `plan.assignments`: one row per job, in your order. The planner's own run (`plan_cost`) is charged first,
+   then each job's cost to every window of its pool before the next job. A job with no pool gets `wait_until`, the
+   reset of the window that blocks it (five-hour for a five-hour stop or credit draw); `hold` means that window is
+   unknown, so re-read limits rather than guess. Without `--jobs`, take the first eligible pool in `plan.order.code`
+   (or `plan.order.review`) and do the same.
+4. The order puts pools whose quota at risk covers the job first, by the first deadline the job can save. The
+   earliest such deadline opens a band one 5h window wide, ordered workers before Claude and Codex before Gemini;
+   the next band starts at the earliest deadline left. Pools with nothing expiring follow, Codex first.
 5. Pacing: aim each pool at `target_per_window` (weekly % per 5h window); `window_budget_left` is what is left of it
-   in the current window. A negative `spend_down` means the pool would run dry before reset at its typical pace: pace
-   it by `target_per_window` and `headroom`, don't idle it.
+   in the current window. Worker coding starts only while that is above zero, and otherwise waits for the next slot
+   (`window_ends_at`); reviews and planner runs are not paced. A negative `spend_down` means the pool would run dry
+   before reset at its typical pace: pace it by `target_per_window` and `headroom`, don't idle it.
 6. If a row says `use free reset`, tell the orchestrator before any job on that pool.
 7. Return the table.
 
@@ -53,11 +56,15 @@ All per-pool numbers are a percentage of that pool's weekly window.
 - `expected_burn` = median × `active_share` × `windows_left`, uncapped. `spend_down` = remaining + free-reset
   capacity − expected burn. Positive is quota that will expire unused; negative is a shortfall.
   `projected_at_reset` stays `null` until history is measured.
-- `review_reserve` = expected reviews before reset × measured cost per review, plus one review of margin. With the
-  defaults, Codex at 50% holds 16.4 points with six days left and 4.4 with one day left. The worker pool holds the
-  sum of its members' reserves (`plan.workers.review_reserve_usd`): reviews may spend it, other work keeps it.
-- `expiring` = the part of `spend_down` within `headroom` + free-reset capacity. `deadline_hours` is when it is first
-  lost: the earliest counted free-reset expiry, else the weekly reset.
+- `review_need` = expected reviews before reset × measured cost per review, plus one review of margin, uncapped;
+  `review_reserve` is the part the pool's own quota holds. With the defaults, Codex at 50% needs 16.4 points with six
+  days left and 4.4 with one day left. The worker pool holds its members' summed need in whatever it has left
+  (`plan.workers.review_reserve_usd`), so Gemini's quota can hold Codex's reviews. Only reviews spend it; coding and
+  planner runs never shrink it, and a coding job needs `plan.workers.headroom_usd` for its cost.
+- `expiring_deadlines`: quota at risk at each counted free-reset expiry and at the weekly reset, at the typical
+  pace. Budgets run in sequence (remaining, then 100 per reset); what one leaves unspent at its deadline is lost, and
+  a shortfall is covered from the next. `expiring` and `deadline_hours` are the first deadline with quota at risk.
+- `plan_cost`: the measured cost of a planner run, a review's cost until logged.
 - `target_per_window` and `pacing_hours`: the paced rate meets every deadline. Each counted free reset needs the
   budget before it spent by its expiry, and everything needs spending by the weekly reset. `pacing_hours` is how
   long the current remaining quota should last at that rate. With one counted free reset and an unused window it is
@@ -89,7 +96,8 @@ What each provider exposes locally:
   `isUsingOverage`, but no balance. `drawing` is `isUsingOverage` or a window at 100%.
 - **Codex:** rollout `rate_limits.credits` carries `has_credits`, `unlimited` and `balance` (a decimal string).
   `drawing` means a window (weekly or five-hour) is at 100% while credits remain, or the balance fell since the
-  newest window reset in the rollout (`spent_in_session`).
+  newest window reset (`spent_in_session`). A reset is a usage drop, a reset-time jump on a window in use, a record
+  past the previous reset, or a reset that passed before the read; the baseline restarts at each.
 - **Gemini (`agy`):** `agy usage --json` exposes no credit balance or overage state. The `useG1Credits` setting is
   reported (`null` when unset), and `drawing` means a window at 100%.
 
@@ -110,8 +118,8 @@ each entry on its own expiry. Dates come only from this file and the providers' 
 - **`unknown`** (Gemini today): adds no capacity until its behaviour is verified. Use it when blocked, then re-read
   `reset_time`.
 
-`use_free_reset_now` turns true when the pool is blocked (weekly at 100% or five-hour at the 95% stop), under the
-Codex rule above, or when a reset expires within one 5h window and the pool has used anything.
+`use_free_reset_now` turns true when the weekly window cannot fit a review, under the Codex rule above, or when a
+reset expires within one 5h window and the pool has used anything. A five-hour stop alone never spends one.
 
 ## Overrides
 The orchestrator may override a row when it has a reason, such as a user restriction or a dependency the table
