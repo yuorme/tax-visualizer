@@ -175,6 +175,83 @@
       }
     },
     {
+      "id": "ms-hoh-full-year-foster-child",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 10, "relationship": "foster-child", "monthsInHome": 12 }],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 9500,
+        "taxableIncome": 37100,
+        "stateTax": 1084
+      }
+    },
+    {
+      "id": "ms-hoh-full-year-newborn-12-months",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 12 }],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 9500,
+        "taxableIncome": 37100,
+        "stateTax": 1084
+      }
+    },
+    {
+      "id": "ms-hoh-full-year-child-and-five-month-newborn",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [
+        { "age": 8, "relationship": "child", "monthsInHome": 12 },
+        { "age": 0, "relationship": "child", "monthsInHome": 5 }
+      ],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 11000,
+        "taxableIncome": 35600,
+        "stateTax": 1024
+      }
+    },
+    {
+      "id": "ms-hoh-newborn-eitc-only-nondependent",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [
+        {
+          "age": 0,
+          "relationship": "child",
+          "monthsInHome": 5,
+          "childTaxCreditQualifyingChild": false,
+          "otherDependentCreditEligible": false,
+          "eitcQualifyingChild": true
+        }
+      ],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 6000,
+        "taxableIncome": 41700,
+        "stateTax": 1268
+      }
+    },
+    {
+      "id": "ms-single-five-month-newborn",
+      "wages": 50000,
+      "status": "single",
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 40200,
+        "stateTax": 1208
+      }
+    },
+    {
       "id": "ms-single-child-11-months-resolves-single",
       "wages": 50000,
       "status": "single",

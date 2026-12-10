@@ -7,15 +7,23 @@ and `hoh-eitc-two-children`).
 
 ## Primary sources
 
-1. **Miss. Code Ann. § 27-7-21(d)–(e)** (personal exemptions, Head of Family definition):
-   > The term "head of family" means an individual who is single, or married but not living with his spouse for
-   > the entire taxable year, who maintains a household which constitutes the principal place of abode of
-   > himself and one or more individuals who are dependents under the provisions of Section 152(a) of the
-   > Internal Revenue Code of 1954, as amended.
+1. **Miss. Code Ann. § 27-7-21(d) and (n)** (personal exemptions, Head of Family definition and status rule;
+   [cached extract][ms-statute], lines 138 and 164):
+   > **(d) Head of family individuals.** ... The term "head of family" means an individual who is single, or
+   > married but not living with his spouse for the entire taxable year, who maintains a household which
+   > constitutes the principal place of abode of himself and one or more individuals who are dependents under
+   > the provisions of Section 152(a) of the Internal Revenue Code of 1954, as amended. The head of family
+   > individual shall be entitled to the additional dependent exemption as provided in subsection (e) of this
+   > section only to the extent of dependents in excess of the one (1) dependent needed to qualify as head of
+   > family.
+   >
+   > **(n) Status.** The status on the last day of the taxable year, except in the case of the head of family
+   > as provided in subsection (d) of this section, shall determine the right to the exemptions provided in
+   > this section; provided, that a taxpayer shall be entitled to such exemptions, otherwise allowable, if the
+   > husband or wife or dependent has died during the taxable year.
 2. **2025 Mississippi Form 80-100 (Resident, Non-Resident and Part-Year Resident Income Tax Instructions for
-   Forms 80-105 and 80-205, Rev. 12/25), p. 6** ([cached extract](../sources/p4-sc-ms-return.txt), lines
-   381–408; carried forward for 2026 in `data/us/2026/south-central/MS.yaml` since 2026 Form 80-100 is not yet
-   published):
+   Forms 80-105 and 80-205, Rev. 12/25), p. 6** ([cached extract][ms-return], lines 381–408; carried forward
+   for 2026 in `data/us/2026/south-central/MS.yaml` since 2026 Form 80-100 is not yet published):
    > **Line 4: Head of Family** — A Head of Family individual is a taxpayer who is single and who maintains a
    > household which constitutes the principal place of abode for himself or herself AND one or more
    > dependents. A married individual must live apart from his/her spouse for the entire year to qualify for
@@ -28,14 +36,14 @@ and `hoh-eitc-two-children`).
    >
    > **Line 5: Single** — A single taxpayer status is allowed for a person who is not married or who is married
    > but legally separated from his/her spouse on the last day of the tax year.
-3. **Mississippi DOR Individual Income Tax FAQ** ([cached extract](../sources/p4-sc-ms-faq.txt), lines
-   228–233):
+3. **Mississippi DOR Individual Income Tax FAQ** ([cached extract][ms-faq], lines 228–233):
    > Head of Family is an individual who is single and maintains a household which constitutes the principle
    > place of abode for himself/herself and has one or more dependent(s) living in the home.
    >
    > A married individual must live apart from his/her spouse for the entire year and have one or more
    > dependent(s) living in the home for the entire year to qualify as head of family.
-4. **2026 Mississippi tax rate, standard deduction and exemption amounts** ([cached DOR General Information](../sources/p4-sc-ms-general.txt)):
+4. **2026 Mississippi tax rate, standard deduction and exemption amounts** ([cached DOR General
+   Information][ms-general]):
    - Standard deduction: `$3,400` Head of Family, `$2,300` Single.
    - Personal exemption: `$8,000` Head of Family, `$6,000` Single; `$1,500` per IRC § 152 dependent.
    - 2026 income tax rate: `0%` on the first `$10,000` of taxable income, `4%` on the excess over `$10,000`,
@@ -45,36 +53,47 @@ and `hoh-eitc-two-children`).
 
 Beyond federal Head of Household (`26 U.S.C. § 2(b)` and `§ 7703(b)`), Mississippi requires:
 
-1. **A full-year resident IRC § 152(a) dependent (`monthsInHome === 12`)** living in the taxpayer's home. This
-   rule remains enforced by `residentDependent` in `src/us/engine/state/base/regions/sc/other-bases.ts`. A
-   federal Head of Household without a full-year resident dependent falls back to Mississippi **Single**
-   (`$2,300` standard deduction, `$6,000` personal exemption).
-2. **Marital status:** For an unmarried (single, divorced, legally separated, or widowed) federal Head of
+1. **A full-year resident IRC § 152(a) dependent (`monthsInHome === 12`)** living in the taxpayer's home
+   (including a qualifying foster child under `26 U.S.C. § 152(f)(1)(C)`). This rule remains enforced by
+   `residentDependent` in `src/us/engine/state/base/regions/sc/other-bases.ts`. A federal Head of Household
+   without a full-year resident dependent falls back to Mississippi **Single** (`$2,300` standard deduction,
+   `$6,000` personal exemption), subject to the birth-year coverage gap below.
+2. **Birth-year dependent (`age === 0`, `monthsInHome < 12`):** Neither Miss. Code Ann. § 27-7-21(d)/(n)
+   (which states a death exception only and carves out Head of Family from the year-end status rule) nor
+   Form 80-100 p. 6 nor the MS DOR FAQ nor Form 89-350 ([cached withholding guide][ms-guide], lines 861–876)
+   settles whether a dependent child born during the tax year who lived in the home from birth satisfies
+   Form 80-100's "living in the home with you for the entire year" requirement; the household contract also
+   lacks birth-date and residence-since-birth facts. Because Head of Family vs. Single changes annual tax by
+   `$124` (over the `$15` threshold), `other-bases.ts` emits a narrow coverage gap
+   (`filingUnit.mississippiHeadOfFamilyResidence`) for a federal Head of Household whose only qualifying
+   dependent has `age === 0` and `monthsInHome < 12` (this household was previously gapped on
+   `mississippiMaritalStatus`, so there is no regression). Following Alabama and Arkansas in the same region,
+   short residence of an older dependent (`age > 0`, `monthsInHome < 12`) assumes a full year of life and
+   falls back to Single. Follow-up tracking issue to be opened by the orchestrator (`gh issue create` was
+   denied in headless mode).
+3. **Marital status:** For an unmarried (single, divorced, legally separated, or widowed) federal Head of
    Household — and for a married taxpayer living apart from their spouse for the entire year with a full-year
-   dependent — Mississippi adds no marital requirement beyond federal Head of Household. The only marital
-   divergence is a married taxpayer qualifying federally as "considered unmarried" under `26 U.S.C. § 7703(b)`
-   who shared a home with their spouse during January–June (or lived apart all year without legal separation
-   and has no full-year resident dependent); Mississippi disqualifies them from Head of Family and Single and
-   requires a **Married** return (combined/joint or married filing separately).
+   dependent — Mississippi adds no marital requirement beyond federal Head of Household. Mississippi diverges
+   only for married taxpayers who shared a home with a spouse during January–June (federal "considered
+   unmarried" under `26 U.S.C. § 7703(b)`) or who lived apart all year without legal separation and have no
+   full-year dependent; both must file a **Married** return in Mississippi.
 
 Under the approved ruling (`docs/agents/us-engine.md` and `docs/SCOPE.md`):
 
 - **Assume an ordinary single-adult federal Head of Household is unmarried or legally separated**, matching
   Alabama's existing Head of Family applicant assumption (`src/us/engine/state/base/regions/sc/index.ts`).
-  Married-living-apart filers who shared a home with a spouse during part of the year must file a Married
-  return in Mississippi, which sits with married filing separately outside US launch scope
-  ([docs/SCOPE.md](../../../SCOPE.md#us-launch-scope)). For a married-living-apart filer who lived with a
-  spouse during January–June, Mississippi Head of Family vs. Single differs by `$3,100 × 4% = $124/year`
-  (and vs. Married Filing Separate with split exemptions by `$3,850 × 4% = $154/year` for one child or
-  `$4,600 × 4% = $184/year` for two children); this scope boundary is disclosed in
-  `src/us/engine/state/base/regions/sc/index.ts`.
+  Married-living-apart filers who must file a Married return in Mississippi sit with married filing
+  separately outside US launch scope ([docs/SCOPE.md][scope]). For such a filer, Mississippi Head of Family
+  vs. Single differs by `$3,100 × 4% = $124/year` (and vs. Married Filing Separate with split exemptions by
+  `$3,850 × 4% = $154/year` for one child or `$4,600 × 4% = $184/year` for two children); this scope boundary
+  is disclosed in `src/us/engine/state/base/regions/sc/index.ts`.
 - **Remove** `possibleMarriedHead` and the `filingUnit.mississippiMaritalStatus` gap from
   `src/us/engine/state/base/regions/sc/other-bases.ts`, and remove the dead `issueLinks` entry from
   `data/us/2026/publication/profiles.yaml`.
-- **Retain** `residentDependent` (`monthsInHome === 12` and `childTaxCreditQualifyingChild ||
-  otherDependentCreditEligible`), the Single fallback when `!residentDependent`, the federal-Single upkeep gap
-  (`filingUnit.headOfFamilyMaintenance`), and the separately housed parent + resident dependent upkeep gap
-  (`filingUnit.headOfFamilyMaintenance`, [#648][issue648]).
+- **Retain** `residentDependent`, the Single fallback when `!residentDependent` (except the narrow birth-year
+  residence gap above), the federal-Single upkeep gap (`filingUnit.headOfFamilyMaintenance`), and the
+  separately housed parent + resident dependent upkeep gap (`filingUnit.headOfFamilyMaintenance`,
+  [#648][issue648]).
 
 ## Hand-computed 2026 Mississippi calculations
 
@@ -105,12 +124,22 @@ deductions to exceed Mississippi's `$3,400` Head of Family standard deduction in
 - **Batch 4 own-child probe (`$40,000`, 1 full-year child age 8):** Head of Family, `$3,400` standard,
   `$8,000 + $1,500 = $9,500` exemptions, taxable `$40,000 − $3,400 − $9,500 = $27,100`, state tax
   `($27,100 − $10,000) × 4% =` **`$684`**.
-- **Full-year child vs. 11-month child boundary (`$50,000`, 1 child):**
+- **Full-year child vs. 11-month child boundary (`$50,000`, 1 child age 8):**
   - `monthsInHome: 12`: Head of Family, `$50,000 − $3,400 − $9,500 = $37,100` taxable, state tax
     `($37,100 − $10,000) × 4% =` **`$1,084`**.
   - `monthsInHome: 11` (and `7`, `6`, `0`; also `ms-foster-seven-months-spouse-status-unknown`): Single,
     `$50,000 − $2,300 − ($6,000 + $1,500) = $40,200` taxable, state tax `($40,200 − $10,000) × 4% =`
     **`$1,208`** (`+$124`).
+- **Full-year foster child (`$50,000`, 1 foster child age 10, `monthsInHome: 12`, CTC):** Qualifying dependent
+  under IRC § 152(f)(1)(C) living in the home all year -> Head of Family, `$3,400` standard, `$9,500`
+  exemptions, taxable `$37,100`, state tax **`$1,084`**.
+- **Birth-year child (`$50,000`, 1 child `age: 0`, `monthsInHome: 5`, CTC):** Conditional outcomes are Single
+  `$50,000 − $2,300 − $7,500 = $40,200` taxable (**`$1,208`** tax) vs. Head of Family
+  `$50,000 − $3,400 − $9,500 = $37,100` taxable (**`$1,084`** tax), a `$124` difference -> emits
+  `filingUnit.mississippiHeadOfFamilyResidence`. With `monthsInHome: 12` (or alongside a full-year older
+  child), `residentDependent` is true -> Head of Family (`$37,100` / `$1,084`, or `$35,600` / `$1,024` with
+  two dependents). An age-0 EITC-only non-dependent (`CTC=false`, `ODC=false`) is not an IRC § 152 dependent
+  -> Single (`$41,700` / `$1,268`).
 - **Full-year parent + second dependent (`$50,000`, `ms-parent-and-newborn-two-months`,
   `ms-parent-and-recent-foster-placement`, `ms-parent-and-autumn-adoption`, and the five sibling p6a-sc
   parent-plus-dependent cases):** Full-year resident parent establishes Head of Family (`monthsInHome: 12`,
@@ -151,7 +180,7 @@ all inputs were preserved and no golden file was re-captured:
     `ms-parent-and-december-adoption`, `ms-parent-and-december-foster-placement`,
     `ms-parent-and-five-completed-months-stepchild`, each `$35,600`).
   - 1 case without a full-year resident dependent (`ms-foster-seven-months-spouse-status-unknown`, 7-month
-    foster child) resolves to `single` (`$2,300` standard, `$7,500` exemptions, `$40,200` taxable).
+    age-10 foster child) resolves to `single` (`$2,300` standard, `$7,500` exemptions, `$40,200` taxable).
 - `tests/us/p6a-sc/base.test.ts`: updated the zero-month birth/placement test to assert the complete
   `head-of-household` base (`$35,600`) for those three full-year-parent cases.
 - `tests/us/p578/mississippi.test.ts`: updated the two released-claim tests (separately housed parent with
@@ -162,22 +191,36 @@ all inputs were preserved and no golden file was re-captured:
 
 ## Mutation sweep
 
-Ten isolated single-rule mutations of `mississippiAmounts` in
+Eighteen isolated single-rule mutations of `mississippiAmounts` in
 `src/us/engine/state/base/regions/sc/other-bases.ts` were executed in scratch space outside the worktree
 against `tests/us/p731/mississippi-hoh.test.ts` with passing positive controls before and after and byte-exact
-file restoration: **10/10 killed, 0 survived**:
+file restoration: **18/18 killed, 0 survived**:
 
 1. `monthsInHome >= 11` instead of `=== 12` in `residentDependent` — killed.
 2. `monthsInHome > 6` (federal rule) instead of `=== 12` — killed.
-3. Dropping `otherDependentCreditEligible` from `residentDependent` — killed.
-4. Dropping `childTaxCreditQualifyingChild` from `residentDependent` — killed.
-5. Accepting `eitcQualifyingChild` in `residentDependent` — killed.
-6. Dropping the `!residentDependent` fallback to `"single"` — killed.
-7. Mapping every federal `head-of-household` unconditionally to `"single"` — killed.
-8. Dropping the federal-`single` `filingUnit.headOfFamilyMaintenance` guard — killed.
-9. Dropping the separately housed parent `filingUnit.headOfFamilyMaintenance` guard — killed.
-10. Changing `d.monthsInHome < 12` to `<= 12` in the separately housed parent guard — killed.
+3. Round-1 survivor #1: `monthsInHome === 12 || d.age === 0` in `residentDependent` — killed.
+4. Round-1 survivor #2: `&& d.relationship !== "foster-child"` in `residentDependent` — killed.
+5. Dropping `otherDependentCreditEligible` from `residentDependent` — killed.
+6. Dropping `childTaxCreditQualifyingChild` from `residentDependent` — killed.
+7. Accepting `eitcQualifyingChild` in `residentDependent` — killed.
+8. Dropping the birth-year `filingUnit.mississippiHeadOfFamilyResidence` guard — killed.
+9. Dropping `!residentDependent` from the birth-year guard — killed.
+10. Dropping `federalStatus === "head-of-household"` from the birth-year guard — killed.
+11. Dropping the dependency test from the birth-year guard — killed.
+12. Dropping `otherDependentCreditEligible` from the birth-year guard — killed.
+13. Widening `d.age === 0` to `d.monthsInHome < 12` in the birth-year guard — killed.
+14. Dropping the `!residentDependent` fallback to `"single"` — killed.
+15. Mapping every federal `head-of-household` unconditionally to `"single"` — killed.
+16. Dropping the federal-`single` `filingUnit.headOfFamilyMaintenance` guard — killed.
+17. Dropping the separately housed parent `filingUnit.headOfFamilyMaintenance` guard — killed.
+18. Changing `d.monthsInHome < 12` to `<= 12` in the separately housed parent guard — killed.
 
+[ms-statute]: ../sources/p731-ms-27-7-21.txt
+[ms-return]: ../sources/p4-sc-ms-return.txt
+[ms-faq]: ../sources/p4-sc-ms-faq.txt
+[ms-general]: ../sources/p4-sc-ms-general.txt
+[ms-guide]: ../sources/p4-sc-ms-guide.txt
+[scope]: ../../../SCOPE.md#us-launch-scope
 [issue648]: https://github.com/yuorme/tax-visualizer/issues/648
 [issue731]: https://github.com/yuorme/tax-visualizer/issues/731
 [tests]: ../../../../tests/us/p731/mississippi-hoh.test.ts

@@ -133,6 +133,16 @@ function mississippiAmounts(context: BaseRuleContext) {
       "Mississippi needs to know whether the taxpayer maintains the home shared with the full-year dependent",
     );
   }
+  if (
+    federalStatus === "head-of-household" &&
+    !residentDependent &&
+    dependents.some(d => (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) && d.age === 0)
+  ) {
+    throw new CoverageError(
+      "filingUnit.mississippiHeadOfFamilyResidence",
+      "Mississippi Head of Family does not specify whether a child born during the year meets the full-year residence test",
+    );
+  }
   const filingStatus = federalStatus === "head-of-household" && !residentDependent ? "single" : federalStatus;
   const itemized = components
     ? highIncomeItemized(context, components.medical + components.charity + components.property + components.mortgage)

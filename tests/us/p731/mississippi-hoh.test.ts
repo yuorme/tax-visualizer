@@ -1,5 +1,6 @@
 // Targeted tests for #731: Mississippi Head of Family ordinary-unmarried federal HoH assumption.
-// All expectations are independently computed from Miss. Code Ann. § 27-7-21 and Form 80-100 (docs/verification/2026/us/p731-ms-hoh.md).
+// Expectations come from cached Miss. Code Ann. § 27-7-21 (p731-ms-27-7-21.txt) and Form 80-100 (p4-sc-ms-return.txt);
+// worked calculations are in docs/verification/2026/us/p731-ms-hoh.md.
 import assert from "node:assert/strict";
 import test from "node:test";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../src/us/engine/household.ts";
@@ -88,6 +89,46 @@ test("#731 Mississippi falls back to Single for HoH whose only dependent lived i
     assert.equal(base.exemptions, 7500, `monthsInHome=${monthsInHome}`);
     assert.equal(base.taxableIncome, 40200, `monthsInHome=${monthsInHome}`);
     assert.equal(full.tax("state-income"), 1208, `monthsInHome=${monthsInHome}`);
+  }
+});
+
+test("#731 Mississippi reports a narrow residence gap for HoH whose only qualifying dependent was born during the year", () => {
+  // Conditional outcomes at $50,000 wages: Single = $40,200 taxable ($1,208 tax) vs. HoH = $37,100 ($1,084 tax), a $124 difference.
+  for (const [label, dependent] of [
+    ["age-0 5-month CTC child", child(0, { monthsInHome: 5 })],
+    ["age-0 0-month December newborn", child(0, { monthsInHome: 0 })],
+    ["age-0 11-month newborn", child(0, { monthsInHome: 11 })],
+    [
+      "age-0 5-month ODC-only child",
+      child(0, { monthsInHome: 5, childTaxCreditQualifyingChild: false, otherDependentCreditEligible: true }),
+    ],
+  ] as const) {
+    const scenario = household("US-MS", {
+      status: "head-of-household",
+      wages: [50000],
+      dependents: [dependent],
+      entries: { annualTaxableSpending: 0, annualMiles: 0 },
+    });
+    assert.deepEqual(
+      incomplete(scenario, year).map(g => g.path),
+      ["filingUnit.mississippiHeadOfFamilyResidence"],
+      `${label} (full household)`,
+    );
+
+    const stateInput = inputFor({
+      jurisdiction: "US-MS",
+      wages: [50000],
+      status: "head-of-household",
+      dependentFacts: [dependent],
+    });
+    for (const result of [calculateStateBase(stateInput, baseOptions), stateBaseCandidates(stateInput, baseOptions)]) {
+      assert.equal(result.status, "incomplete", `${label} (state base)`);
+      assert.deepEqual(
+        result.gaps.map(g => g.path),
+        ["filingUnit.mississippiHeadOfFamilyResidence"],
+        `${label} (state base)`,
+      );
+    }
   }
 });
 
