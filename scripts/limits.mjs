@@ -47,6 +47,8 @@ const weeklyArchiveKeys = { claude_seven_day: "claude", codex_weekly: "codex", g
 const lockSleepView = new Int32Array(new SharedArrayBuffer(4));
 const claudeObservedAt = new WeakMap();
 const claudeValidUntil = new WeakMap();
+// The newest Claude five-hour observation whatever its age, kept so the global stop outlives a failed refresh.
+const claudeLastFive = new WeakMap();
 const codexObservedAt = new WeakMap();
 const agyTimeoutMs = 10_000;
 const minBurnSpanSec = 60;
@@ -160,6 +162,11 @@ function readClaudeLimits() {
   }
   claudeObservedAt.set(claude, observed);
   claudeValidUntil.set(claude, validUntil);
+  // A stale or overdue reading still proves the stop until its reset; a future-dated one proves nothing.
+  const five = windows.five_hour;
+  if (five.usage && five.rank !== -Infinity && Number.isFinite(five.readingAge) && five.readingAge >= 0) {
+    claudeLastFive.set(claude, { ...five.usage, age_minutes: Math.floor(five.readingAge / minuteMs) });
+  }
   return { claude, windows, now };
 }
 
@@ -1019,6 +1026,7 @@ export function buildPlan({ claude, codex, gemini }, history, jobs, freeResets, 
     claude_orchestrator: orchestrator,
     claude_five_hour_resets_at: claude.five_hour?.resets_at ?? null,
     claude_five_hour_used: claude.five_hour?.used_percentage ?? null,
+    claude_last_five_hour: claude.five_hour ? null : (claudeLastFive.get(claude) ?? null),
     now_sec: nowSec,
     jobs: pending,
   });

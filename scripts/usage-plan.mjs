@@ -718,16 +718,30 @@ export function claudeStop({ fiveHourUsed, resetsAt, safety = planDefaults.claud
   return null;
 }
 
+// The stop when the current Claude five-hour reading is unknown: the last observation, however old, still holds
+// until its reset. Only a valid newer reading (which the caller passes as the current one) or the reset lifts it.
+export function lastReadingStop(last, nowSec) {
+  if (!last || !Number.isFinite(last.resets_at) || !(last.resets_at > nowSec)) return null;
+  const stop = claudeStop({ fiveHourUsed: last.used_percentage, resetsAt: last.resets_at });
+  if (!stop) return null;
+  const age = Number.isFinite(last.age_minutes) ? `${last.age_minutes} min old` : "of unknown age";
+  return { ...stop, reason: `${stop.reason} (last reading ${age}; holds until reset or a valid newer reading)` };
+}
+
 export function buildPoolsPlan({
   pools,
   claude_orchestrator,
   claude_five_hour_resets_at = null,
   claude_five_hour_used = null,
+  claude_last_five_hour = null,
   now_sec = null,
   jobs = [],
 }) {
   const plan = { pools, claude_orchestrator, claude_five_hour_resets_at, now_sec };
-  const stop = claudeStop({ fiveHourUsed: claude_five_hour_used, resetsAt: claude_five_hour_resets_at });
+  const stop =
+    claude_five_hour_used === null
+      ? lastReadingStop(claude_last_five_hour, now_sec)
+      : claudeStop({ fiveHourUsed: claude_five_hour_used, resetsAt: claude_five_hour_resets_at });
   if (stop) plan.stop = stop;
   plan.workers = workerPool(pools);
   plan.vetoes = Object.fromEntries(

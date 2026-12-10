@@ -1,0 +1,135 @@
+// Fix round 3 regressions for the quota planner, built from the round-3 reviewer's CLI scenarios: each case runs
+// `scripts/limits.mjs --json --jobs` against a fixture home with a fixed clock.
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { type TestContext, test } from "node:test";
+
+const H = 3600;
+const D = 24 * H;
+const iso = (sec: number) => new Date(sec * 1000).toISOString();
+const cli = resolve(import.meta.dirname, "../scripts/limits.mjs");
+type Pool = "claude" | "codex" | "gemini";
+const job = (id: string, kind: string, ...eligible: Pool[]) => ({ id, kind, eligible });
+
+function fixture(t: TestContext) {
+  const home = mkdtempSync(join(tmpdir(), "tax-quota-r3-"));
+  t.after(() => rmSync(home, { recursive: true, force: true }));
+  const now = Math.floor(Date.now() / 1000);
+  const write = (rel: string, data: string) => {
+    const file = join(home, rel);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, data);
+    return file;
+  };
+  // A Claude probe that always fails, so --refresh cannot replace the status reading.
+  const failingProbe = write("no-claude", "#!/bin/sh\nexit 1\n");
+  chmodSync(failingProbe, 0o700);
+  const setClaude = (five: number, week: number, at = now, fiveReset = now + 4 * H) =>
+    write(
+      ".claude/rate-limits.json",
+      JSON.stringify({
+        updated: at,
+        source_at: at,
+        five_hour: { used_percentage: five, resets_at: fiveReset, source_at: at },
+        seven_day: { used_percentage: week, resets_at: now + 6 * D, source_at: at },
+      }),
+    );
+  const setGemini = (five: number, week: number, fiveReset: number | null = now + 5 * H, weekReset = now + 6 * D) => {
+    const bucket = (id: string, used: number, at: number | null) => ({
+      id,
+      remaining_fraction: (100 - used) / 100,
+      ...(at === null ? {} : { reset_time: iso(at) }),
+    });
+    const body = {
+      status: "SUCCESS",
+      command: {
+        data: {
+          groups: [
+            {
+              name: "Gemini Models",
+              buckets: [bucket("gemini-5h", five, fiveReset), bucket("gemini-weekly", week, weekReset)],
+            },
+          ],
+        },
+      },
+    };
+    chmodSync(write("agy", `#!/bin/sh\nprintf '%s\\n' '${JSON.stringify(body)}'\n`), 0o700);
+  };
+  // One rollout record: weekly window, optional five-hour window (reset may be null) and a credits balance.
+  const codexLine = (
+    at: number,
+    week: number,
+    weekReset: number,
+    five?: number,
+    fiveReset?: number | null,
+    balance = 10,
+  ) =>
+    JSON.stringify({
+      timestamp: iso(at),
+      payload: {
+        rate_limits: {
+          secondary: { used_percent: week, window_minutes: 10080, resets_at: weekReset },
+          primary: five === undefined ? null : { used_percent: five, window_minutes: 300, resets_at: fiveReset },
+          credits: { has_credits: true, unlimited: false, balance: String(balance) },
+        },
+      },
+    });
+  const writeCodex = (...lines: string[]) => write(".codex/sessions/rollout-1.jsonl", `${lines.join("\n")}\n`);
+  const read = (jobs: object[], at = now, ...flags: string[]) => {
+    const clock = write("clock.cjs", `Date.now = () => ${at * 1000};`);
+    const env: NodeJS.ProcessEnv = {
+      ...process.env,
+      TAX_LIMITS_HOME: home,
+      TAX_LIMITS_CLAUDE: failingProbe,
+      TAX_LIMITS_AGY: join(home, "agy"),
+    };
+    delete env.CI;
+    delete env.CLAUDE_AGENTS_ACTIVE;
+    return JSON.parse(
+      execFileSync(process.execPath, ["--require", clock, cli, "--json", "--jobs", JSON.stringify(jobs), ...flags], {
+        env,
+        encoding: "utf8",
+        timeout: 10_000,
+      }),
+    );
+  };
+  return { now, write, setClaude, setGemini, codexLine, writeCodex, read };
+}
+
+test("round 3 blocker 1: Claude's global stop holds through a failed refresh until reset or a valid newer reading", t => {
+  const f = fixture(t);
+  // 97% observed 16 minutes ago, reset four hours out, and the forced refresh fails.
+  f.setClaude(97, 10, f.now - 16 * 60);
+  f.setGemini(20, 20);
+  const stale = f.read([job("work", "code", "gemini")], f.now, "--refresh");
+  assert.equal(stale.claude.five_hour, null);
+  assert.match(stale.plan.stop.reason, /95% stop.*last reading 16 min old/);
+  assert.equal(stale.plan.stop.until, f.now + 4 * H);
+  assert.equal(stale.plan.planner, "direct");
+  assert.deepEqual(
+    stale.plan.assignments.map((a: { pool: string | null; wait_until: string }) => [a.pool, a.wait_until]),
+    [[null, iso(f.now + 4 * H)]],
+  );
+  // The same reading after its reset proves nothing: no stop.
+  f.setClaude(97, 10, f.now - 16 * 60, f.now - 60);
+  assert.equal(f.read([job("work", "code", "gemini")], f.now, "--refresh").plan.stop, undefined);
+  // A valid newer reading below 95% lifts it.
+  f.setClaude(40, 10);
+  const fresh = f.read([job("work", "code", "gemini")]);
+  assert.equal(fresh.plan.stop, undefined);
+  assert.equal(fresh.plan.assignments[0].pool, "gemini");
+});
+
+test("round 3 follow-up: the CLI stops at exactly 95% Claude five-hour, not only above it", t => {
+  const f = fixture(t);
+  f.setGemini(20, 20);
+  f.setClaude(95, 10);
+  const exact = f.read([job("work", "code", "gemini")]);
+  assert.match(exact.plan.stop.reason, /95% stop/);
+  assert.equal(exact.plan.assignments[0].wait_until, iso(f.now + 4 * H));
+  f.setClaude(94.9, 10);
+  assert.equal(f.read([job("work", "code", "gemini")]).plan.stop, undefined);
+});
