@@ -244,3 +244,34 @@ test("round 3 blocker 5: a reserve-blocked job wakes at the next worker reset th
   const after = f.read([job("work", "code", "codex")], f.now + H + 60);
   assert.equal(after.plan.assignments[0].pool, "codex");
 });
+
+test("round 3 blocker 6: a Claude overage flag from before a confirmed reset no longer vetoes Claude", t => {
+  const f = fixture(t);
+  const previous = f.now - 2 * 60;
+  const oldReset = f.now - 60;
+  // Fresh status: the five-hour window reset to 0%; a two-minute-old probe saw 100% and overage in use.
+  f.setClaude(0, 10, f.now, f.now + 5 * H);
+  const overage = (fiveReset: number) => ({
+    updated: previous,
+    source_at: previous,
+    five_hour: { used_percentage: 100, resets_at: fiveReset, source_at: previous },
+    overage: { using: true, status: "allowed", source_at: previous },
+  });
+  const observation = f.write(
+    `.claude/rate-limits-readings/${previous * 1000}-abcdef.json`,
+    JSON.stringify(overage(oldReset)),
+  );
+  const claudeJob = job("work", "plan", "claude");
+  const out = f.read([claudeJob]);
+  assert.equal(out.claude.five_hour.used_percentage, 0);
+  assert.equal(out.credits.claude.drawing, false);
+  assert.equal(out.plan.vetoes.claude, undefined);
+  assert.equal(out.plan.assignments[0].pool, "claude");
+  // Control: the same flag bound to the current window (same reset) still vetoes.
+  f.setClaude(40, 10, f.now, f.now + 5 * H);
+  writeFileSync(observation, JSON.stringify(overage(f.now + 5 * H)));
+  const drawing = f.read([claudeJob]);
+  assert.equal(drawing.credits.claude.drawing, true);
+  assert.equal(drawing.plan.vetoes.claude, "drawing credits");
+  assert.equal(drawing.plan.assignments[0].wait_until, iso(f.now + 5 * H));
+});

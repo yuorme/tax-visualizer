@@ -327,9 +327,19 @@ export async function codexReading() {
 function claudeCredits(nowMs = Date.now(), claude = {}) {
   // Probe readings keep the rate_limit_event overage fields; the status line exposes none, and no balance exists.
   const full = [claude.five_hour, claude.seven_day].some(w => w && w.used_percentage >= 100);
+  // An overage observation is bound to the windows it was read with: once one of them has reset, or a current
+  // reading shows a different reset, it says nothing about now.
+  const bound = r =>
+    claudeWindowKeys.every(key => {
+      const w = r[key];
+      if (!w || !Number.isFinite(w.resets_at)) return true;
+      if (w.resets_at * 1000 <= nowMs) return false;
+      const current = claude[key];
+      return !current || Math.abs(current.resets_at - w.resets_at) <= resetToleranceSec;
+    });
   const readings = readClaudeProbeReadings().filter(r => {
     const age = nowMs - r?.overage?.source_at * 1000;
-    return Number.isFinite(age) && age >= 0 && age <= maxClaudeAgeMs;
+    return Number.isFinite(age) && age >= 0 && age <= maxClaudeAgeMs && bound(r);
   });
   const newest = readings.sort((a, b) => b.overage.source_at - a.overage.source_at)[0]?.overage;
   if (!newest) return { known: false, reason: "no recent Claude probe reading with overage fields", drawing: full };
