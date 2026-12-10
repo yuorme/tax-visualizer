@@ -312,3 +312,39 @@ test("round 3 blocker 7: a newer metadata-only rollout falls back to the most re
   assert.equal(hidden.plan.assignments[0].pool, "codex");
   assert.equal(f.read([codexJob], reset - 60).plan.vetoes.codex, "drawing credits");
 });
+
+// Round 4 regressions, from the round-4 reviewer's CLI scenarios.
+type Assignment = { pool: string | null; wait_until?: string };
+const pools = (plan: { assignments: Assignment[] }) => plan.assignments.map(a => a.pool);
+
+// A Claude probe observation of the five-hour window, saved as the refresh helper saves it.
+function writeProbe(f: ReturnType<typeof fixture>, at: number, five: number, reset: number, tag: string) {
+  return f.write(
+    `.claude/rate-limits-readings/${at * 1000}-${tag}.json`,
+    JSON.stringify({
+      updated: at,
+      source_at: at,
+      five_hour: { used_percentage: five, resets_at: reset, source_at: at },
+    }),
+  );
+}
+
+test("round 4 blocker 1: a future-dated probe cannot erase the last valid observation's stop", t => {
+  const f = fixture(t);
+  // 97% observed 16 minutes ago, reset four hours out, and the forced refresh fails.
+  f.setClaude(97, 10, f.now - 16 * 60);
+  f.setGemini(20, 20);
+  const pending = [job("worker", "code", "gemini")];
+  writeProbe(f, f.now + 60, 20, f.now + 4 * H, "aaaaaa");
+  const out = f.read(pending, f.now, "--refresh");
+  assert.equal(out.claude.five_hour, null);
+  assert.match(out.plan.stop.reason, /95% stop.*last reading 16 min old/);
+  assert.equal(out.plan.stop.until, f.now + 4 * H);
+  assert.deepEqual(
+    out.plan.assignments.map((a: Assignment) => [a.pool, a.wait_until]),
+    [[null, iso(f.now + 4 * H)]],
+  );
+  // A valid observation newer than the stop still lifts it, with the future-dated probe present.
+  writeProbe(f, f.now - 5 * 60, 40, f.now + 4 * H, "bbbbbb");
+  assert.equal(f.read(pending, f.now, "--refresh").plan.stop, undefined);
+});

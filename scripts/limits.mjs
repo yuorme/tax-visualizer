@@ -104,6 +104,7 @@ function assessClaudeReading(data, now) {
     const readingAge = Math.max(updatedAge, sourceAge, age);
     windows[key] = {
       rank,
+      future,
       age,
       sourceAt: window?.source_at ?? null,
       updatedAge: updatedAge < 0 ? null : updatedAge,
@@ -123,9 +124,18 @@ function readClaudeLimits() {
   const probeEnabled = canProbeClaude();
   const now = Date.now();
   const windows = assessClaudeReading(status, now);
+  // The stop's evidence is chosen on its own: the newest observation that is not future-dated, whatever its age, so
+  // a future-dated probe that outranks it as the current reading cannot erase a known stop.
+  let lastFive = null;
+  const considerLast = five => {
+    if (!five.usage || five.future || !Number.isFinite(five.readingAge) || five.readingAge < 0) return;
+    if (!lastFive || five.readingAge < lastFive.readingAge) lastFive = five;
+  };
+  considerLast(windows.five_hour);
   for (const reading of readings) {
     if (reading === null) continue;
     const candidates = assessClaudeReading(reading, now);
+    if (reading.five_hour) considerLast(candidates.five_hour);
     for (const key of claudeWindowKeys) {
       if (!reading[key]) continue;
       const current = windows[key];
@@ -163,9 +173,8 @@ function readClaudeLimits() {
   claudeObservedAt.set(claude, observed);
   claudeValidUntil.set(claude, validUntil);
   // A stale or overdue reading still proves the stop until its reset; a future-dated one proves nothing.
-  const five = windows.five_hour;
-  if (five.usage && five.rank !== -Infinity && Number.isFinite(five.readingAge) && five.readingAge >= 0) {
-    claudeLastFive.set(claude, { ...five.usage, age_minutes: Math.floor(five.readingAge / minuteMs) });
+  if (lastFive) {
+    claudeLastFive.set(claude, { ...lastFive.usage, age_minutes: Math.floor(lastFive.readingAge / minuteMs) });
   }
   return { claude, windows, now };
 }
