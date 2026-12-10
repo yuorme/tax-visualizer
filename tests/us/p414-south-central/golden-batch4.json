@@ -162,6 +162,23 @@
       "state": 476
     },
     {
+      "name": "federal head of household with the taxpayer's own child",
+      "status": "head-of-household",
+      "wages": [40000],
+      "children": [8],
+      "bases": [
+        {
+          "filingStatus": "head-of-household",
+          "election": "standard",
+          "deduction": 3400,
+          "exemptions": 9500,
+          "taxableIncome": 27100,
+          "schedule": 684
+        }
+      ],
+      "state": 684
+    },
+    {
       "name": "head of family with a full-year resident sibling",
       "status": "head-of-household",
       "wages": [40000],
@@ -266,13 +283,6 @@
     }
   ],
   "gaps": [
-    {
-      "name": "federal head of household with the taxpayer's own child",
-      "status": "head-of-household",
-      "wages": [40000],
-      "children": [8],
-      "path": "filingUnit.mississippiMaritalStatus"
-    },
     {
       "name": "federal single filer with a full-year resident child",
       "wages": [40000],

@@ -33,7 +33,6 @@ replacedIssues:
 # Open issues for blockers whose own reason names none, keyed by "<jurisdiction>:<path>" or by path alone.
 issueLinks:
   # Engine gaps whose fact no scenario field or editor control supplies.
-  US-MS:filingUnit.mississippiMaritalStatus: 731
   US-NH:nh-low-moderate-property-relief: 732
   US-DC:dcChildCare: 733
   # With Ohio's local rates missing (#420), a household without wages shows $0 county and city lines that cite

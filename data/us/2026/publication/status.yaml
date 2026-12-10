@@ -801,16 +801,6 @@ jurisdictions:
           - single-senior-working-pension/owner
           - single-senior-working-pension/renter
       - check: complete
-        path: filingUnit.mississippiMaritalStatus
-        issues:
-          - 731
-        reason: Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year
-        profiles:
-          - hoh-eitc-two-children/owner
-          - hoh-eitc-two-children/renter
-          - hoh-one-child/owner
-          - hoh-one-child/renter
-      - check: complete
         path: ms-unused-dependent-care
         issues:
           - 669

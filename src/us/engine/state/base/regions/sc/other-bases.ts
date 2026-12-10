@@ -105,24 +105,8 @@ function mississippiAmounts(context: BaseRuleContext) {
     d => (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) && d.monthsInHome === 12,
   );
   const { filingStatus: federalStatus, dependents } = input.filingUnit;
-  // Pub. 501's married-living-apart test requires a resident child the taxpayer could claim,
-  // including a qualifying child whose dependency claim may have been released to the other parent.
-  const possibleMarriedHead = dependents.some(d => {
-    if (!["child", "stepchild", "foster-child"].includes(d.relationship)) return false;
-    // Only a biological or adoptive custodial parent can release a dependency claim (Pub. 501).
-    const possibleRelease = d.relationship === "child" && d.eitcQualifyingChild && !d.providedOverHalfOwnSupport;
-    if (!(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible || possibleRelease)) return false;
-    // A birth, adoption or foster placement can qualify even with zero completed months.
-    if (d.age === 0 || d.relationship === "child" || d.relationship === "foster-child") return true;
-    // July 1 through December 30 spans 183 nights but only five completed months.
-    return d.monthsInHome + 1 >= 12 / 2;
-  });
-  if (federalStatus === "head-of-household" && (!dependents.length || possibleMarriedHead)) {
-    throw new CoverageError(
-      "filingUnit.mississippiMaritalStatus",
-      "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year",
-    );
-  }
+  // Ordinary federal Head of Household filers are assumed unmarried or legally separated,
+  // matching Alabama's applicant assumption and US launch scope (married filing separately is deferred).
   if (federalStatus === "single" && residentDependent) {
     throw new CoverageError(
       "filingUnit.headOfFamilyMaintenance",
