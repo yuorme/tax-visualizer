@@ -106,8 +106,9 @@ for (const { id, scenario, expected } of golden.cases) {
     assert.equal(r.inputs.housing.cad, expected.housing.cad);
     // The US engine receives exactly the USD amounts reported as shared.
     assert.equal(r.inputs.us.household.annualTaxableSpending, expected.spending.usd);
-    assert.equal(r.inputs.us.household.monthlyQualifyingRent, expected.housing.usd);
-    assert.equal(r.inputs.canada.rent, expected.housing.cad);
+    const rent = expected.housing.kind === "monthly-rent";
+    assert.equal(r.inputs.us.household[rent ? "monthlyQualifyingRent" : "homeValue"], expected.housing.usd);
+    assert.equal(r.inputs.canada[rent ? "rent" : "homeValue"], expected.housing.cad);
     for (const side of ["us", "canada"] as const) {
       for (const [category, amount] of Object.entries(expected[side].byCategory))
         near(r[side].byCategory[category as PairCategory], amount, `${side} ${category}`);
