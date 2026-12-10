@@ -1,0 +1,130 @@
+#us-pair {
+  grid-column: 1 / -1;
+  border-top: 3px solid var(--accent);
+  overflow-wrap: anywhere;
+}
+#us-pair h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.4rem;
+}
+.cp-lead,
+.cp-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.4rem 0;
+}
+.cp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0.75rem 0;
+}
+.cp-controls label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.cp-controls select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.45rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  border-radius: 4px;
+  font: inherit;
+}
+.cp-table {
+  width: 100%;
+  max-width: 40rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+.cp-table th,
+.cp-table td {
+  padding: 0.35rem 0.25rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.cp-table th[scope="row"] {
+  text-align: left;
+  font-weight: 500;
+  font-size: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink);
+  width: 40%;
+}
+.cp-table td,
+.cp-table th[scope="col"] {
+  text-align: right;
+}
+.cp-table th[scope="col"] {
+  font-weight: 600;
+}
+.cp-table small {
+  display: block;
+  font-family: var(--font-body);
+  white-space: normal;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.cp-total th,
+.cp-total td {
+  font-weight: 600;
+  border-top: 2px solid var(--ink);
+}
+.cp-difference {
+  margin: 1rem 0 0;
+  max-width: 40rem;
+}
+.cp-difference p {
+  margin: 0.2rem 0;
+}
+.cp-label {
+  font-weight: 500;
+}
+.cp-amount {
+  font: 500 1.8rem / 1.2 var(--font-display);
+}
+.cp-shared {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.35rem 0.75rem;
+  max-width: 40rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.cp-shared dt {
+  font-weight: 500;
+}
+.cp-shared dd {
+  margin: 0;
+}
+.cp-origin {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.cp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 430px) {
+  .cp-shared {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cp-shared dd {
+    margin-bottom: 0.4rem;
+  }
+}

@@ -1,0 +1,202 @@
+// P12 (#436): the California–province card, offline at 375, 430 and 1280 px in light and dark themes.
+// Checks the profile gate, native columns, FX disclosure, matched difference and the separate health cost.
+// Pass --screenshots to save each width and theme under ./screenshots/.
+import assert from "node:assert/strict";
+import { mkdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import AxeBuilder from "@axe-core/playwright";
+import { chromium } from "playwright";
+
+const file = new URL("../../../../dist/index.html", import.meta.url).href;
+const screenshots = new URL("./screenshots/", import.meta.url);
+const capture = process.argv.includes("--screenshots");
+if (capture) mkdirSync(screenshots, { recursive: true });
+
+function link({ country, year, ...draft }) {
+  return `${file}#${new URLSearchParams({ s: "1", country, year: String(year), draft: JSON.stringify(draft) })}`;
+}
+
+const child = (id, age) => ({
+  id,
+  age,
+  eligibleSsn: true,
+  monthsInHome: 12,
+  relationship: "child",
+  fullTimeStudent: false,
+  permanentlyDisabled: false,
+  eitcQualifyingChild: true,
+  childTaxCreditQualifyingChild: true,
+  otherDependentCreditEligible: false,
+});
+// A two-earner California family in the pair profile, with every shared quantity left at its default.
+const family = {
+  country: "US",
+  year: 2026,
+  home: "US-CA",
+  residenceAndWork: "full-year-same-jurisdiction",
+  employment: "ordinary-covered-private-sector",
+  filingUnit: {
+    filingStatus: "married-filing-jointly",
+    eligibleForFilingStatus: true,
+    adults: [
+      { id: "adult-1", age: 40, eligibleSsn: true, grossAnnualWages: 90000 },
+      { id: "adult-2", age: 38, eligibleSsn: true, grossAnnualWages: 60000 },
+    ],
+    dependents: [child("child-1", 4), child("child-2", 9)],
+  },
+  tenure: "owner",
+  household: {},
+};
+const outside = structuredClone(family);
+outside.filingUnit.dependents[1] = child("child-2", 17);
+const newYork = structuredClone(family);
+newYork.home = "US-NY";
+
+const amount = text => {
+  const match = /(−|-)?(?:US\$|C\$|\$)([\d,]+)/.exec(text);
+  assert.ok(match, `No amount in ${text}`);
+  return (match[1] ? -1 : 1) * Number(match[2].replaceAll(",", ""));
+};
+
+async function ready(page, state) {
+  await page.locator(`#us-pair[data-state="${state}"]`).waitFor({ timeout: 30000 });
+}
+
+async function exercise(page, width, theme) {
+  const card = page.locator("#us-pair");
+  const province = page.locator("#us-pair-province");
+  const currency = page.locator("#us-pair-currency");
+  await page.goto(link(family));
+  await ready(page, "complete");
+  await page.locator("#us-estimate .us-total").waitFor();
+
+  // Native columns: California in USD, the province in CAD, the six matched groups and three total rows.
+  const head = await page.locator("#us-pair-table thead th").allInnerTexts();
+  assert.deepEqual(
+    head.map(t => t.replace(/\s+/g, " ").trim()),
+    ["CA USD", "ON CAD"],
+  );
+  const labels = await page.locator("#us-pair-table tbody th").allInnerTexts();
+  assert.deepEqual(labels, [
+    "Income tax",
+    "Employee payroll",
+    "Sales tax",
+    "Property tax",
+    "Gasoline tax",
+    "Credits and benefits",
+    "Total tax",
+    "Total in USD",
+    "Share of gross wages",
+  ]);
+  const cells = async label =>
+    page
+      .locator("#us-pair-table tbody tr", { has: page.getByRole("rowheader", { name: label, exact: true }) })
+      .locator("td")
+      .allInnerTexts();
+
+  // The California column is the same engine result the US editor shows for this household.
+  const [usTotal, onTotal] = await cells("Total tax");
+  assert.equal(amount(usTotal), amount(await page.locator("#us-estimate .us-total").innerText()));
+  assert.match(usTotal, /^US\$/);
+  assert.match(onTotal, /^C\$/);
+  // In USD display, California's converted total is its native total.
+  const [usDisplay, onDisplay] = await cells("Total in USD");
+  assert.equal(amount(usDisplay), amount(usTotal));
+  assert.match(onDisplay, /^US\$/);
+
+  // The difference is US minus Canada in the display currency, and the health cost never enters it.
+  const difference = page.locator("#us-pair-difference");
+  assert.equal(await difference.getAttribute("data-status"), "complete");
+  const signed = amount(await difference.locator(".cp-amount").innerText());
+  assert.ok(Math.abs(signed - (amount(usDisplay) - amount(onDisplay))) <= 1, "difference = US − Canada (±$1 rounding)");
+  const health = await page.locator("#us-pair-health td").allInnerTexts();
+  assert.match(health[0], /^US\$[\d,]+\n/);
+  assert.match(health[0], /Default/);
+  assert.match(health[1], /^C\$0\n.*Public coverage/s);
+  assert.ok(!labels.some(l => /premium|health/i.test(l)), "health cost stays out of the tax table");
+
+  // Shared inputs: both native units and their provenance.
+  const shared = await page.locator("#us-pair-shared").innerText();
+  assert.match(shared, /Earner 1 gross wages\s+US\$90,000 · C\$[\d,]+\s+User-entered/);
+  assert.match(shared, /Taxable spending( i)?\s+US\$[\d,]+ · C\$[\d,]+ a year\s+Default/);
+  assert.match(shared, /Home value( i)?\s+US\$[\d,]+ · C\$[\d,]+\s+Default/);
+  assert.match(shared, /Driving( i)?\s+[\d,]+ miles · [\d,]+ km a year\s+Default/);
+  assert.match(await page.locator("#us-pair-denominator").innerText(), /US\$150,000/);
+
+  // FX: dated, provisional, with its source in the tooltip.
+  const fx = page.locator("#us-pair-fx");
+  assert.match(await fx.innerText(), /US\$1 = C\$1\.4288 · daily rate, 2026-12-09\s+Provisional/);
+  assert.match(
+    await fx.locator("button.info").getAttribute("data-tip"),
+    /annual average is not yet published.*Bank of Canada/s,
+  );
+  assert.match(
+    await card.getByRole("button", { name: "About filing assumptions" }).getAttribute("data-tip"),
+    /US return: married filing jointly.*Ontario: each adult files individually/s,
+  );
+
+  // Another province and Canadian dollars.
+  await province.selectOption("BC");
+  await page.getByRole("heading", { name: "California and British Columbia" }).waitFor();
+  await ready(page, "complete");
+  assert.deepEqual(
+    (await page.locator("#us-pair-table thead th").allInnerTexts()).map(t => t.replace(/\s+/g, " ").trim()),
+    ["CA USD", "BC CAD"],
+  );
+  await currency.selectOption("CAD");
+  await page.getByRole("rowheader", { name: "Total in CAD", exact: true }).waitFor();
+  const [usCad, bcCad] = await cells("Total in CAD");
+  assert.match(usCad, /^C\$/);
+  assert.equal(amount(bcCad), amount((await cells("Total tax"))[1]));
+  assert.match(await difference.locator(".cp-amount").innerText(), /C\$/);
+  assert.match((await page.locator("#us-pair-health td").first().innerText()).split("\n")[1], /^C\$/);
+
+  // The choice is remembered on this device.
+  await page.reload();
+  await ready(page, "complete");
+  assert.equal(await province.inputValue(), "BC");
+  assert.equal(await currency.inputValue(), "CAD");
+
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  assert.ok(overflow <= 0, `Page overflow ${overflow}px at ${width}px ${theme}`);
+  const axe = await new AxeBuilder({ page }).include("#us-pair").analyze();
+  assert.deepEqual(axe.violations, [], `Axe violations on the pair card (${width}px ${theme})`);
+  if (capture) {
+    await card.scrollIntoViewIfNeeded();
+    await card.screenshot({ path: fileURLToPath(new URL(`pair-${width}-${theme}.png`, screenshots)) });
+  }
+  await currency.selectOption("USD");
+  await province.selectOption("ON");
+
+  // Households outside the profile are explained, not computed.
+  await page.goto(link(outside));
+  await ready(page, "outside");
+  assert.match(await card.innerText(), /Dependent 2 must be your own child, 16 or younger/);
+  assert.equal(await page.locator("#us-pair-table").count(), 0);
+  await page.goto(link(newYork));
+  await ready(page, "outside");
+  assert.match(await card.innerText(), /Choose California as the home jurisdiction/);
+  // Changing the editor's home back to California brings the pair back.
+  await page.locator("#us-home").selectOption("US-CA");
+  await ready(page, "complete");
+}
+
+const browser = await chromium.launch();
+try {
+  for (const width of [375, 430, 1280]) {
+    for (const colorScheme of ["light", "dark"]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme, offline: true });
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      await exercise(page, width, colorScheme);
+      assert.deepEqual(errors, [], `Errors at ${width}px ${colorScheme}`);
+      await context.close();
+    }
+  }
+  console.log(
+    "P12 pair card passed profile, FX, difference and health-cost checks at 375, 430 and 1280 px in both themes.",
+  );
+} finally {
+  await browser.close();
+}
