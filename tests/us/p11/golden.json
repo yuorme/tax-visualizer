@@ -1,0 +1,281 @@
+{
+  "year": 2026,
+  "expectations": "Authored from hand calculations in docs/verification/2026/us/p11.md at the provisional 1.4288 CAD/USD rate (#750); never captured from the engine. Totals are native; differences are US minus Canada in the display currency.",
+  "cadPerUsd": 1.4288,
+  "cases": [
+    {
+      "id": "ab-single-renter-usd",
+      "scenario": {
+        "year": 2026,
+        "province": "AB",
+        "inputCurrency": "USD",
+        "displayCurrency": "USD",
+        "usFilingStatus": "single",
+        "eligibleForUsFilingStatus": true,
+        "adults": [{ "id": "a", "age": 40, "eligibleSsn": true, "grossAnnualWages": 100000, "annualHealthPremium": 0 }],
+        "children": [],
+        "tenure": "renter",
+        "household": { "annualTaxableSpending": 20000, "monthlyRent": 2000, "annualDistance": 0, "distanceUnit": "km" }
+      },
+      "expected": {
+        "wages": [{ "id": "a", "usd": 100000, "cad": 142880 }],
+        "spending": { "usd": 20000, "cad": 28576 },
+        "housing": { "kind": "monthly-rent", "usd": 2000, "cad": 2858 },
+        "us": {
+          "byCategory": {
+            "income": 18087,
+            "employee-payroll": 8950,
+            "sales": 1798,
+            "property": 0,
+            "gasoline": 0,
+            "credits-and-benefits": 0
+          },
+          "nativeTotal": 28835
+        },
+        "canada": {
+          "byCategory": {
+            "income": 34209.3156,
+            "employee-payroll": 5769.52,
+            "sales": 1428.8,
+            "property": 0,
+            "gasoline": 0,
+            "credits-and-benefits": 0
+          },
+          "nativeTotal": 41407.6356
+        },
+        "difference": -145.70800671892357,
+        "grossAnnualWageDenominator": 100000,
+        "healthCostDisplay": 0
+      }
+    },
+    {
+      "id": "bc-couple-renter-cad",
+      "scenario": {
+        "year": 2026,
+        "province": "BC",
+        "inputCurrency": "CAD",
+        "displayCurrency": "CAD",
+        "usFilingStatus": "married-filing-jointly",
+        "eligibleForUsFilingStatus": true,
+        "adults": [
+          { "id": "a", "age": 45, "eligibleSsn": true, "grossAnnualWages": 120000, "annualHealthPremium": 0 },
+          { "id": "b", "age": 43, "eligibleSsn": true, "grossAnnualWages": 60000, "annualHealthPremium": 0 }
+        ],
+        "children": [],
+        "tenure": "renter",
+        "household": { "annualTaxableSpending": 40000, "monthlyRent": 2500, "annualDistance": 0, "distanceUnit": "km" }
+      },
+      "expected": {
+        "wages": [{ "id": "a", "usd": 83987, "cad": 120000 }, { "id": "b", "usd": 41993, "cad": 60000 }],
+        "spending": { "usd": 27996, "cad": 40000 },
+        "housing": { "kind": "monthly-rent", "usd": 1750, "cad": 2500 },
+        "us": {
+          "byCategory": {
+            "income": 14262,
+            "employee-payroll": 11275.21,
+            "sales": 2516.8404,
+            "property": 0,
+            "gasoline": 0,
+            "credits-and-benefits": 0
+          },
+          "nativeTotal": 28054.0504
+        },
+        "canada": {
+          "byCategory": {
+            "income": 33069.13058,
+            "employee-payroll": 10109.27,
+            "sales": 4800,
+            "property": 0,
+            "gasoline": 0,
+            "credits-and-benefits": 0
+          },
+          "nativeTotal": 47978.40058
+        },
+        "difference": -7894.773368479997,
+        "grossAnnualWageDenominator": 180000,
+        "healthCostDisplay": 0
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "id": "on-family-owner-defaults-usd-in-cad-out",
+      "scenario": {
+        "year": 2026,
+        "province": "ON",
+        "inputCurrency": "USD",
+        "displayCurrency": "CAD",
+        "usFilingStatus": "married-filing-jointly",
+        "eligibleForUsFilingStatus": true,
+        "adults": [
+          { "id": "a", "age": 38, "eligibleSsn": true, "grossAnnualWages": 90000 },
+          { "id": "b", "age": 36, "eligibleSsn": true, "grossAnnualWages": 30000 }
+        ],
+        "children": [{ "id": "k1", "age": 5, "eligibleSsn": true }, { "id": "k2", "age": 6, "eligibleSsn": true }],
+        "tenure": "owner",
+        "household": { "annualTaxableSpending": 30000 },
+        "actualPropertyBill": { "side": "US", "annualAmount": 9000 }
+      },
+      "us": {
+        "country": "US",
+        "year": 2026,
+        "home": "US-CA",
+        "residenceAndWork": "full-year-same-jurisdiction",
+        "employment": "ordinary-covered-private-sector",
+        "tenure": "owner",
+        "filingUnit": {
+          "filingStatus": "married-filing-jointly",
+          "eligibleForFilingStatus": true,
+          "adults": [
+            { "id": "a", "age": 38, "eligibleSsn": true, "grossAnnualWages": 90000 },
+            { "id": "b", "age": 36, "eligibleSsn": true, "grossAnnualWages": 30000 }
+          ],
+          "dependents": [
+            {
+              "id": "k1",
+              "age": 5,
+              "eligibleSsn": true,
+              "monthsInHome": 12,
+              "relationship": "child",
+              "fullTimeStudent": false,
+              "permanentlyDisabled": false,
+              "eitcQualifyingChild": true,
+              "childTaxCreditQualifyingChild": true,
+              "otherDependentCreditEligible": false
+            },
+            {
+              "id": "k2",
+              "age": 6,
+              "eligibleSsn": true,
+              "monthsInHome": 12,
+              "relationship": "child",
+              "fullTimeStudent": false,
+              "permanentlyDisabled": false,
+              "eitcQualifyingChild": true,
+              "childTaxCreditQualifyingChild": true,
+              "otherDependentCreditEligible": false
+            }
+          ]
+        },
+        "household": { "annualTaxableSpending": 30000 },
+        "homeOverrides": { "home": "US-CA", "year": 2026, "annualPropertyBill": 9000 }
+      },
+      "canada": {
+        "people": [128592, 42864],
+        "active": 0,
+        "spouse": true,
+        "adults": 2,
+        "kids": 2,
+        "under6": 1,
+        "childAges": [5, 6],
+        "useBpa": true,
+        "whRate": 0,
+        "useCredits": true,
+        "homeValue": 1101176,
+        "rent": 0,
+        "monthlySpending": 3572,
+        "driving": { "km": 32635.41005731417, "lPer100km": 9 }
+      },
+      "provenance": {
+        "spending": "User-entered",
+        "housing": "Default",
+        "distance": "Default",
+        "litresPer100Km": "Default",
+        "premium": { "origin": "Default", "usd": 7471, "cad": 10674.5648 }
+      },
+      "grossAnnualWageDenominator": 171456
+    },
+    {
+      "id": "qc-hoh-owner-cad-bill-miles-cad-in-usd-out",
+      "scenario": {
+        "year": 2026,
+        "province": "QC",
+        "inputCurrency": "CAD",
+        "displayCurrency": "USD",
+        "usFilingStatus": "head-of-household",
+        "eligibleForUsFilingStatus": true,
+        "adults": [
+          {
+            "id": "p",
+            "age": 50,
+            "eligibleSsn": false,
+            "grossAnnualWages": 85000,
+            "annualHealthPremium": 3000,
+            "healthPremiumTreatment": "after-tax"
+          }
+        ],
+        "children": [{ "id": "c", "age": 16, "eligibleSsn": false }],
+        "tenure": "owner",
+        "household": {
+          "homeValue": 500000,
+          "annualDistance": 8000,
+          "distanceUnit": "miles",
+          "litresPer100Km": 7.5
+        },
+        "actualPropertyBill": { "side": "CA", "annualAmount": 4200 }
+      },
+      "us": {
+        "country": "US",
+        "year": 2026,
+        "home": "US-CA",
+        "residenceAndWork": "full-year-same-jurisdiction",
+        "employment": "ordinary-covered-private-sector",
+        "tenure": "owner",
+        "filingUnit": {
+          "filingStatus": "head-of-household",
+          "eligibleForFilingStatus": true,
+          "adults": [
+            {
+              "id": "p",
+              "age": 50,
+              "eligibleSsn": false,
+              "grossAnnualWages": 59490,
+              "annualHealthPremium": 2100,
+              "healthPremiumTreatment": "after-tax"
+            }
+          ],
+          "dependents": [
+            {
+              "id": "c",
+              "age": 16,
+              "eligibleSsn": false,
+              "monthsInHome": 12,
+              "relationship": "child",
+              "fullTimeStudent": false,
+              "permanentlyDisabled": false,
+              "eitcQualifyingChild": true,
+              "childTaxCreditQualifyingChild": true,
+              "otherDependentCreditEligible": false
+            }
+          ]
+        },
+        "household": { "homeValue": 349944, "annualMiles": 8000, "litresPer100Km": 7.5 }
+      },
+      "canada": {
+        "people": [85000],
+        "active": 0,
+        "spouse": false,
+        "adults": 1,
+        "kids": 1,
+        "under6": 0,
+        "childAges": [16],
+        "useBpa": true,
+        "whRate": 0,
+        "useCredits": true,
+        "homeValue": 500000,
+        "rent": 0,
+        "monthlySpending": null,
+        "propertyTaxBills": { "QC": 4200 },
+        "driving": { "km": 12874.752, "lPer100km": 7.5 }
+      },
+      "provenance": {
+        "spending": "Default",
+        "housing": "User-entered",
+        "distance": "User-entered",
+        "litresPer100Km": "User-entered",
+        "premium": { "origin": "User-entered", "usd": 2100, "cad": 3000.48 }
+      },
+      "grossAnnualWageDenominator": 59490.48152295632
+    }
+  ]
+}
