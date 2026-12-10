@@ -393,6 +393,13 @@ test("senior-only unmodelled relief is excluded only by its exact current name",
   }
   const nunavut = calculatePair(cadSingle("NU", 60000, { household: {} }), data);
   assert.equal(nunavut.matched.status, "complete");
+  // Any other unmodelled relief is a gap: the same line under another name no longer matches the exclusion.
+  const renamed = structuredClone(canada);
+  const relief = renamed.provinces.find(p => p.code === "NU")?.propertyRelief?.find(r => r.name);
+  assert.ok(relief);
+  relief.name = "Nunavut property tax relief";
+  const other = calculatePair(cadSingle("NU", 60000, { household: {} }), { ...data, canada: renamed });
+  assert.deepEqual(gapPaths(other), ["canada.propertyRelief.property-relief-not-modelled"]);
 });
 
 test("adult ages reach Canada: Manitoba 55 PLUS pays ages 55 to 64, by birth quarter at 55", () => {
