@@ -944,3 +944,29 @@ test("round 3 blocker 3: a weekly window or Claude room filled by the batch admi
   c.claude_orchestrator.room_5h = 0;
   assert.equal(blockReason(c, "claude", "review"), "Claude five-hour room is kept for the orchestrator");
 });
+
+test("round 3 follow-up: at a known Claude stop, an unknown worker waits for the stop's reset instead of holding", () => {
+  const now = R - 6 * day;
+  const p = plan({}, { used_percentage: 96, resets_at: now + 2 * hour });
+  assert.equal(blockReason(p, "codex", "code"), p.stop.reason);
+  const a = assignJobs(p, codeJobs(1, ["codex"]));
+  assert.equal(a[0].action, "wait");
+  assert.equal(a[0].wait_until, iso(now + 2 * hour));
+});
+
+test("round 3 follow-up: a worker vetoed until its five-hour reset keeps the review need its own quota cannot hold", () => {
+  const now = R - 6 * day;
+  const gemini = pool("gemini", 20, 6 * day, { fiveHour: geminiFive(10) });
+  // Codex 90% weekly, six days left: 10 points hold 10 of its 16.4-point need; 6.4 points ($2.95) fall to Gemini.
+  const fiveVetoed = pool("codex", 90, 6 * day, {
+    fiveHour: { used_percentage: 100, resets_at: now + hour },
+    credits: { drawing: true },
+  });
+  const p = plan({ codex: fiveVetoed, gemini });
+  assert.deepEqual(p.workers.members, ["gemini"]);
+  assert.equal(p.workers.review_need_usd, 2.95);
+  assert.equal(p.workers.headroom_usd, 0.75); // Gemini $3.70 (80 points at $0.0462) less $2.95
+  // A weekly veto lasts until the weekly reset: its demand leaves the pool with it.
+  const weeklyVetoed = pool("codex", 100, 6 * day, { fiveHour: { used_percentage: 10, resets_at: now + hour } });
+  assert.equal(plan({ codex: weeklyVetoed, gemini }).workers.review_need_usd, 0);
+});

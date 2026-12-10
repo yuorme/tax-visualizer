@@ -486,6 +486,11 @@ export function poolPlan({
 // provider's own windows still gate admission.
 export function workerPool(pools, names = workerPools) {
   const members = names.filter(name => pools[name]?.known && !pools[name].credit_veto);
+  // A worker vetoed only until its five-hour reset returns within the week: its review demand stays in the reserve.
+  // Its quota is not spendable now, so the members hold whatever part of its need its own quota cannot.
+  const returning = names.filter(
+    name => pools[name]?.known && pools[name].credit_veto && vetoWindow(pools[name]) === "five_hour",
+  );
   const sum = field =>
     round(
       members.reduce((total, name) => total + (pools[name][field] ?? 0) * pools[name].usd_per_pct, 0),
@@ -495,7 +500,13 @@ export function workerPool(pools, names = workerPools) {
     members.reduce((total, name) => total + pools[name].free_reset_capacity * pools[name].usd_per_pct, 0),
   );
   const remaining = sum("remaining");
-  const need = sum("review_need");
+  // A returning worker's own quota holds what it can of its reviews; the members hold the rest.
+  const shortfall = returning.reduce(
+    (total, name) =>
+      total + Math.max(0, (pools[name].review_need ?? 0) - pools[name].remaining) * pools[name].usd_per_pct,
+    0,
+  );
+  const need = round(sum("review_need") + shortfall);
   const reserve = round(Math.min(remaining, need));
   const paced = members.length > 0 && members.every(name => Number.isFinite(pools[name].window_budget_left));
   return {
@@ -567,8 +578,8 @@ const jobCosts = (entry, kind) => {
 // floor and spare capacity, and for workers the pooled review reserve and the current window's pacing budget.
 function blockInfo(plan, pool, kind) {
   const entry = plan.pools[pool];
-  if (!entry?.known) return { reason: "weekly window unknown", window: null };
   if (plan.stop) return { reason: plan.stop.reason, window: "stop" };
+  if (!entry?.known) return { reason: "weekly window unknown", window: null };
   if (entry.credit_veto) return { reason: entry.credit_veto, window: vetoWindow(entry) };
   const cost = jobCosts(entry, kind);
   // Hard caps apply to the charged state too: a window that earlier jobs in the batch fill admits nothing more,
@@ -633,6 +644,7 @@ export function allocationOrder(plan, { kind = "code", eligible = jobPools } = {
 function nextCapacityAt(plan, pool, kind) {
   const entry = plan.pools[pool];
   const info = blockInfo(plan, pool, kind);
+  if (info?.window === "stop") return Number.isFinite(plan.stop.until) ? plan.stop.until : null;
   if (!entry?.known || info === null) return null;
   const finite = value => (Number.isFinite(value) ? value : null);
   const five = finite(pool === "claude" ? plan.claude_five_hour_resets_at : entry.five_hour_resets_at);
