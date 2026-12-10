@@ -72,9 +72,13 @@ Beyond federal Head of Household (`26 U.S.C. § 2(b)` and `§ 7703(b)`), Mississ
    The `$15` is project policy, not a Mississippi amount; it is read from `head-of-family-residence-gap-materiality`
    in `data/us/2026/base-parameters/MS.yaml` (`estimated: true`). When the difference is `$15` or less, it completes
    with the higher-tax status, which is Single in every case found; Single also breaks a tie, as the strict
-   reading of the full-year rule. Following
-   Alabama and Arkansas in the same region, short residence of an older dependent (`age > 0`,
-   `monthsInHome < 12`) assumes a full year of life and falls back to Single. Tracked in [#755][issue755].
+   reading of the full-year rule. Above `$15`, the household calculator (`resolveMississippiNewborn` in
+   `src/us/engine/household/elections.ts`) replays the whole return under each reading, through both passes, and
+   applies the threshold to the household's income taxes. This counts the federal Schedule A deduction of the
+   Mississippi tax (see "Round-3 coverage" below). A standalone state return keeps its supplied federal lines and
+   still gaps above `$15`. Following Alabama and Arkansas in the same region, short residence of an older
+   dependent (`age > 0`, `monthsInHome < 12`) assumes a full year of life and falls back to Single. Tracked in
+   [#755][issue755].
 3. **Marital status:** For an unmarried (single, divorced, legally separated, or widowed) federal Head of
    Household — and for a married taxpayer living apart from their spouse for the entire year with a full-year
    dependent — Mississippi adds no marital requirement beyond federal Head of Household. Mississippi diverges
@@ -185,6 +189,73 @@ deductions to exceed Mississippi's `$3,400` Head of Family standard deduction in
   Schedule A charity `$15,000 − 0.5% × $100,000 = $14,500` (beats `$3,400` standard), exemptions `$9,500`,
   taxable `$100,000 − $14,500 − $9,500 = $76,000`, state tax `($76,000 − $10,000) × 4% =` **`$2,640`**.
 
+## Round-3 coverage
+
+Removing the marital gap made several Mississippi Head of Family paths complete for the first time. The round-3
+review found three that came out silently wrong. A sweep of the other newly completed paths (seniors, blind,
+care, EITC-only, itemizers) found no further difference. Tests are in
+`tests/us/p731/mississippi-hoh-coverage.test.ts`.
+
+**Federal offset in the newborn threshold (#755).** The household is federal HoH with `$45,000` wages, one newborn
+who was in the home 5 months, `$27,100` mortgage interest, and no property tax, sales tax or miles. The federal
+return itemizes.
+- Mississippi Single itemized: `$45,000 − $27,100 − $7,500 = $10,400` taxable, so `$400 × 4% =` **`$16`** tax.
+- Mississippi Head of Family itemized: `$45,000 − $27,100 − $9,500 = $8,400` taxable, so **`$0`** tax.
+- Federal Schedule A includes the Mississippi tax:
+  - Single: `$27,100 + $16 = $27,116`, so federal taxable income is `$17,884`. The HoH tax table row
+    `$17,850–$17,900` is taxed at its `$17,875` midpoint: `$1,770 + 12% × ($17,875 − $17,700) =` **`$1,791`**.
+  - Head of Family: `$27,100`, so federal taxable income is `$17,900`. The row `$17,900–$17,950` gives
+    `$1,770 + 12% × ($17,925 − $17,700) =` **`$1,797`**.
+- Household difference: `$16 − $6 = $10`. That is within `$15`, so the household completes as Single ($16 state).
+- With `$27,105` of mortgage interest, the federal taxable incomes are `$17,879` and `$17,895`, the same table
+  row. The difference stays `$16`, so the household gaps.
+- Exact boundary, `$26,985` of mortgage interest:
+  - Mississippi: Single `$10,515` taxable, `$515 × 4% = $20.60`, which rounds to `$21`. Head of Family `$0`.
+  - Federal: Single `$17,994` taxable, so `$1,770 + 12% × ($17,975 − $17,700) = $1,803`. Head of Family `$18,015`,
+    so `$1,809`.
+  - Household difference: `$21 − $6 = $15`. Not above `$15`, so it completes as Single with `$21` of state tax.
+- With `$26,978`, the federal taxable incomes `$18,001` and `$18,022` share a row. The difference stays `$21`, so
+  the household gaps.
+
+Why the base can still settle differences of `$15` or less on its own: Single's extra state tax only adds to the
+federal Schedule A deduction. That lowers federal tax by at most the marginal rate times the state difference,
+plus one tax-table row (`$50 × 24% = $12`). So a state difference of `$0`–`$15` gives a household difference
+between `−$12` and `$15`, still within the threshold. Above `$15`, the household calculator prices both readings
+through both passes and compares the scores (federal, state and local income tax).
+
+**Age 65 and blind exemptions (#696).** Form 80-100 line 8 ([cached return][ms-return], lines 409–440) adds
+`$1,500` for each filer who is 65 or older or blind. Take a 66-year-old federal HoH with `$50,000` wages and one
+full-year child: `$50,000 − $3,400 − ($9,500 + $1,500) = $35,600` taxable, so **`$1,024`** tax. Without line 8
+the engine gave `$1,084`. The household estimate already gaps seniors under #696, but the standalone base now
+completed. The Mississippi base now raises `filingUnit.adults.age` (#696) for any adult outside working-age
+coverage, meaning age 65 or older or blind, under every filing status. At age 64 the base completes at `$37,100`
+taxable (`$1,084`).
+
+**Filed Form 2441 credit (#669).** Mississippi code 44 ([MS DOR FAQ][ms-faq], line 340) is a credit of 25% of
+the federal child and dependent care credit when AGI is `$50,000` or less. It is not modelled. Take a federal HoH
+with `$45,000` wages, a full-year five-year-old and a filed federal care credit of `$1,050`:
+- Without the credit: `$45,000 − $3,400 − $9,500 = $32,100` taxable, so `$884` tax.
+- With the credit: `25% × $1,050 = $262.50`, which rounds to `$263`, so the tax should be `$621`.
+
+The deferred-care guard used to return early when the household had no care claim. It now treats a positive
+filed Form 2441 line (credit, tentative credit, net expenses or expense basis) as a claim. That is a shared
+change, so it applies to every state with an unmodelled care program. Household estimates are unchanged,
+because their federal lines come from the household claim.
+
+**Sweep of the other newly completed paths.** Each is a federal HoH household priced through
+`calculateHousehold`, and each matched a hand calculation:
+- Age 64 with a full-year child, `$50,000`: Head of Family, `$37,100` taxable, `$1,084`.
+- Age 65, or blind at 40: `filingUnit.adults.age` (#696). A qualifying pension gives `annualQualifyingPension`.
+- A household care claim (`$3,000` for a five-year-old, `$45,000`): `ms-unused-dependent-care` (#669).
+- EITC-only full-year child, `$30,000`: not a dependent, so Single. `$30,000 − $2,300 − $6,000 = $21,700`
+  taxable, `$468`. Mississippi has no state EITC.
+- Itemizer, `$90,000` with `$15,000` mortgage, `$4,000` property tax, `$9,000` medical and `$3,000` gifts:
+  - Mississippi itemized: medical `$9,000 − 7.5% × $90,000 = $2,250`, charity `$3,000 − 0.5% × $90,000 = $2,550`,
+    plus `$4,000` and `$15,000`, for a total of `$23,800`.
+  - Taxable: `$90,000 − $23,800 − $9,500 = $56,700`, so `$1,868` tax.
+- Medical-only itemizer, `$40,000` with `$8,000` medical: `$5,000` deduction, `$25,500` taxable, `$620`.
+- Gifts-only itemizer, `$30,000` with `$6,000` gifts: `$5,850` deduction, `$14,650` taxable, `$186`.
+
 ## Existing golden and test changes
 
 Only Mississippi Head of Household cases whose `filingUnit.mississippiMaritalStatus` gap clears were updated;
@@ -247,6 +318,17 @@ data threshold `0`, `14`, `16` and `200`, signed instead of absolute difference,
 to Head of Family, immaterial to the lower tax, standard-only pricing, `Math.max` instead of `Math.min`, fail-open
 on missing schedule or credit data, always throw, never throw, Head of Family priced as Single,
 `monthsInHome === 12 || age === 0`, and the other-dependent credit dropped from the birth-year guard.
+
+Round-3 sweep: 20 isolated mutants against the two `tests/us/p731` files and `tests/us/p578/mississippi.test.ts`,
+with a passing control before and after and byte-exact restore. 19 were killed:
+- household replay: removed; `>=` instead of `>`; picks the lower tax; ignores the threshold; reading dropped
+  from the preliminary or the final pass; base ignores the forced reading; data threshold `9` or `16`;
+- senior and blind guard: removed; Head of Family only; age only, without blind;
+- filed care: ignored at the early return or in the trigger; `>= 0`; each of the four filed lines dropped.
+
+One mutant survived: the replay accepting a run that has a winner but also other gaps. It is equivalent in
+practice. The replay starts only when `#755` is the sole gap, and the two readings differ only in the Mississippi
+filing status. The check is kept as a guard.
 
 [ms-statute]: ../sources/p731-ms-27-7-21.txt
 [ms-return]: ../sources/p4-sc-ms-return.txt
