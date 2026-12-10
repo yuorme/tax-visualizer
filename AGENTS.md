@@ -92,7 +92,7 @@ Markdown, one-area fixes, small UI tweaks; Complex: engine refactors, complicate
 numerically (6.10 > 6.9); Claude aliases resolve to the newest. Standard is Sol and Strong is Astra: distinct models.
 Model choices: Artificial Analysis leaderboard and project review-pair data, 2026-12-09.
 
-| Role / class | Primary (Codex) | Gemini (agy) when Codex is out or vetoed |
+| Role / class | Primary | Gemini (agy) when Codex is out or vetoed |
 | --- | --- | --- |
 | Coder Simple | Sol `high` | Neon `medium` (trial) |
 | Coder Normal engine rules | Astra `high` | Neon `high` |
@@ -104,9 +104,9 @@ Model choices: Artificial Analysis leaderboard and project review-pair data, 202
 | Planner | Claude Haiku `medium` (Sonnet if Haiku is out); `direct`, the limits script's plan, needs no model | — |
 
 Claude Opus orchestrates and takes worker jobs (delta reviews, docs) only from quota that would otherwise expire; no
-Sonnet reviews. Opus jobs follow CLAUDE.md's usage ladder: no new dispatch at 65% five-hour or 90% seven-day.
-Hydrogen is no longer a default: Neon dominates it at equal cost. Effort defaults to `high` and is capped there except
-where listed; use `medium` only for Markdown or mechanical work.
+Sonnet reviews. No new Opus job at Claude 65% five-hour or 90% seven-day; CLAUDE.md's 95%/100% stops and the
+planner's Claude floor still apply. Hydrogen is no longer a default: Neon dominates it at equal cost. Effort defaults
+to `high` and is capped there except where listed; use `medium` only for Markdown or mechanical work.
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
 reviews. Every review is adversarial. Round 2 and other single reviews get one reviewer. If a pair slot's model is
