@@ -1,0 +1,27 @@
+# Exchange rate for the 2026 California–province pair (P11, #435). Quoted in Canadian dollars per US dollar.
+# PROVISIONAL: the Bank of Canada publishes the 2026 annual average on 31 December 2026. Until then this is the
+# latest published daily average, standing in for the annual average (user decision, 2026-12-10). #750 replaces
+# it with the annual average: change value, kind, observedOn, the source record and the evidence below.
+year: 2026
+cadPerUsd:
+  value: 1.4288
+  unit: CAD/USD
+  kind: daily-average
+  observedOn: "2026-12-09"
+  evidence:
+    sources: [p11-boc-fxusdcad-daily]
+    vintage: "2026-12-09"
+    basis: derived
+    estimated: true
+    derivation: Bank of Canada FXUSDCAD daily average for 2026-12-09 (1.4288 CAD per USD), the latest
+      observation when collected on 2026-12-09, stands in for the 2026 calendar-year average that the Bank
+      publishes on 2026-12-31 (#750).
+sources:
+  p11-boc-fxusdcad-daily:
+    label: Bank of Canada Valet series FXUSDCAD, daily average exchange rate of the US dollar in Canadian dollars
+    publisher: Bank of Canada
+    url: https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-12-09&end_date=2026-12-09
+    vintage: "2026-12-09"
+    publishedOn: "2026-12-09"
+    retrievedOn: "2026-12-09"
+    publicationStatus: final
