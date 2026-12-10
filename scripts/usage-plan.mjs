@@ -709,19 +709,57 @@ function charge(plan, pool, kind) {
   plan.workers = workerPool(plan.pools);
 }
 
-function placeJob(state, job, rest, lookahead) {
+// A pending job's kind and the pools it may use. Planner runs are Claude's planner subagent, so only Claude takes
+// one whatever pools the entry lists; logged planner runs on other pools still count in measured costs.
+function jobSpec(job) {
   const kind = jobKinds.includes(job?.kind) ? job.kind : "code";
   const eligible = Array.isArray(job?.eligible) ? job.eligible.filter(pool => jobPools.includes(pool)) : jobPools;
+  return { kind, eligible: kind === "plan" ? eligible.filter(pool => pool === "claude") : eligible };
+}
+
+// Batches up to this many later jobs are searched exactly when scoring a placement.
+const exactSearchJobs = 6;
+
+// The most of `jobs` that can start from `state`, where a job that some pool can take always starts there. The
+// search tries every pool for each flexible job, so a provider-only job later in the batch keeps its slot when
+// flexible jobs can go elsewhere. Longer batches are scored greedily, the jobs with the fewest pools first.
+function maxStarted(state, jobs) {
+  if (!jobs.length) return 0;
+  if (jobs.length > exactSearchJobs) {
+    const trial = structuredClone(state);
+    const specs = jobs.map(jobSpec).sort((a, b) => a.eligible.length - b.eligible.length);
+    return specs.filter(({ kind, eligible }) => {
+      const pool = allocationOrder(trial, { kind, eligible })[0];
+      if (pool) charge(trial, pool, kind);
+      return Boolean(pool);
+    }).length;
+  }
+  const [job, ...rest] = jobs;
+  const { kind, eligible } = jobSpec(job);
+  const order = allocationOrder(state, { kind, eligible });
+  if (!order.length) return maxStarted(state, rest);
+  let best = 0;
+  for (const candidate of order) {
+    const trial = structuredClone(state);
+    charge(trial, candidate, kind);
+    best = Math.max(best, 1 + maxStarted(trial, rest));
+    if (best === jobs.length) break;
+  }
+  return best;
+}
+
+function placeJob(state, job, rest) {
+  const { kind, eligible } = jobSpec(job);
   const order = allocationOrder(state, { kind, eligible });
   // Among the pools that can take a job, prefer the one that lets the most later jobs start, then (for coding)
   // one that still holds its own review need, so a provider-only review is not stranded; ties keep the order.
   let pool = order[0] ?? null;
-  if (lookahead && order.length > 1) {
+  if (order.length > 1) {
     let best = -1;
     for (const candidate of order) {
       const trial = structuredClone(state);
       charge(trial, candidate, kind);
-      const started = runJobs(trial, rest, false).filter(a => a.pool).length;
+      const started = maxStarted(trial, rest);
       const entry = trial.pools[candidate];
       const keeps = !isPaced(kind) || entry.remaining >= (entry.review_need ?? 0) ? 1 : 0;
       if (started * 2 + keeps > best) {
@@ -740,8 +778,8 @@ function placeJob(state, job, rest, lookahead) {
   return { id: job?.id ?? null, kind, pool: null, wait_until: waitUntil, action: waitUntil ? "wait" : "hold" };
 }
 
-function runJobs(state, jobs, lookahead) {
-  return jobs.map((job, i) => placeJob(state, job, jobs.slice(i + 1), lookahead));
+function runJobs(state, jobs) {
+  return jobs.map((job, i) => placeJob(state, job, jobs.slice(i + 1)));
 }
 
 // Assign pending jobs in order, charging each job's cost to every window of its pool before the next one. The
@@ -752,7 +790,7 @@ export function assignJobs(plan, jobs = [], { planner = plan.planner } = {}) {
   if (jobPools.includes(planner) && blockReason(state, planner, "plan") === null) {
     charge(state, planner, "plan");
   }
-  return runJobs(state, jobs, true);
+  return runJobs(state, jobs);
 }
 
 // The planner is Claude's planner subagent on Haiku (Sonnet when Haiku is unavailable); `direct` means the

@@ -445,3 +445,31 @@ test("round 4 blocker 6: admission uses unrounded worker headroom, so an exact-f
   logCodexJobs(f, ["review", 0, 10], ["code", 3.01, 25]);
   assert.equal(f.read([job("over", "code", "codex")]).plan.assignments[0].pool, null);
 });
+
+test("round 4 blocker 5: two flexible reviews leave the Codex five-hour slot to a Codex-only review", t => {
+  const f = fixture(t);
+  f.setClaude(30, 100);
+  f.setGemini(60, 20);
+  // Codex five-hour at 90% fits one 10-point review; Gemini fits both flexible ones.
+  f.writeCodex(f.codexLine(f.now, 94, f.now + D, 90, f.now + H));
+  const codexOnly = job("codex-only", "review", "codex");
+  const flex = (id: string) => job(id, "review", "codex", "gemini");
+  assert.deepEqual(pools(f.read([flex("flex1"), flex("flex2"), codexOnly]).plan), ["gemini", "gemini", "codex"]);
+  // Placement does not depend on where the provider-only job sits.
+  assert.deepEqual(pools(f.read([flex("flex1"), codexOnly, flex("flex2")]).plan), ["gemini", "codex", "gemini"]);
+  // With no Codex-only job queued, the first flexible review still goes to Codex first.
+  assert.deepEqual(pools(f.read([flex("flex1"), flex("flex2")]).plan), ["codex", "gemini"]);
+});
+
+test("round 4 follow-up: an explicit planner job never starts on Gemini or Codex", t => {
+  const f = fixture(t);
+  f.setClaude(30, 100);
+  f.setGemini(20, 20);
+  f.writeCodex(f.codexLine(f.now, 20, f.now + 6 * D, 5, f.now + H));
+  const out = f.read([job("explicit-planner", "plan", "gemini", "codex")]);
+  assert.equal(out.plan.assignments[0].pool, null);
+  assert.equal(out.plan.assignments[0].action, "hold");
+  // Listed with Claude, the planner job goes to Claude.
+  f.setClaude(30, 20);
+  assert.equal(f.read([job("planner", "plan", "gemini", "claude")]).plan.assignments[0].pool, "claude");
+});
