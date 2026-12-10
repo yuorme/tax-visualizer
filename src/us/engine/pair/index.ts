@@ -265,12 +265,14 @@ function canadaSide(
   result: Result,
   toDisplay: (cad: number) => number,
 ): PairResult["canada"] {
+  // No province charges consumer carbon in 2026. A charge, including its heating part, has no US counterpart.
+  if (result.carbon) throw new Error(`${province}: classify the carbon charge before pairing`);
   const byCategory: Record<PairCategory, number> = {
     income: result.incomeTax,
     "employee-payroll": result.payroll,
     sales: result.sales,
     property: result.property,
-    gasoline: (result.fuel?.total ?? 0) + (result.carbon?.total ?? 0),
+    gasoline: result.fuel?.total ?? 0,
     "credits-and-benefits": -result.benefits,
   };
   return {

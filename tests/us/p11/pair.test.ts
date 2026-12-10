@@ -103,6 +103,10 @@ for (const { id, scenario, expected } of golden.cases) {
     assert.equal(r.inputs.housing.kind, expected.housing.kind);
     assert.equal(r.inputs.housing.usd, expected.housing.usd);
     assert.equal(r.inputs.housing.cad, expected.housing.cad);
+    // The US engine receives exactly the USD amounts reported as shared.
+    assert.equal(r.inputs.us.household.annualTaxableSpending, expected.spending.usd);
+    assert.equal(r.inputs.us.household.monthlyQualifyingRent, expected.housing.usd);
+    assert.equal(r.inputs.canada.rent, expected.housing.cad);
     for (const side of ["us", "canada"] as const) {
       for (const [category, amount] of Object.entries(expected[side].byCategory))
         near(r[side].byCategory[category as PairCategory], amount, `${side} ${category}`);
@@ -211,9 +215,21 @@ test("every province is honoured, and the US side never depends on it", () => {
     const r = calculatePair({ ...golden.mappings[0].scenario, province: province.code }, data);
     assert.equal(r.canada.province, province.code);
     assert.equal(r.canada.nativeTotal, compute(canada, province, r.inputs.canada).total);
+    const sum = Object.values(r.canada.byCategory).reduce((a, b) => a + b, 0);
+    near(sum, r.canada.nativeTotal, `${province.code} category sum`);
     usTotals.add(r.us.nativeTotal);
   }
   assert.equal(usTotals.size, 1);
+});
+
+test("a provincial carbon charge must be classified before it can be paired", () => {
+  const withCarbon = structuredClone(canada);
+  const ontario = withCarbon.provinces.find(p => p.code === "ON");
+  const charge = loadCanadaYear(2024).provinces.find(p => p.code === "ON")?.carbon;
+  assert.ok(ontario && charge);
+  ontario.carbon = charge;
+  const scenario = { ...golden.mappings[0].scenario, province: "ON" };
+  assert.throws(() => calculatePair(scenario, { ...data, canada: withCarbon }), /carbon/);
 });
 
 test("a rate change moves converted entries and the difference, not either side's native-currency entries", () => {
@@ -237,9 +253,11 @@ test("a rate change moves converted entries and the difference, not either side'
 });
 
 test("kilometre and mile entries stay exact on their own side", () => {
-  const km = calculatePair({ ...base, household: { annualDistance: 16093.44, distanceUnit: "km" } }, data);
-  near(km.inputs.us.household.annualMiles ?? 0, 10000, "miles from km");
-  assert.equal(km.inputs.canada.driving?.km, 16093.44);
+  // 15000 km / 1.609344 × 1.609344 is 14999.999999999998 in binary floating point, so only the entry is exact.
+  const km = calculatePair({ ...base, household: { annualDistance: 15000, distanceUnit: "km" } }, data);
+  near(km.inputs.us.household.annualMiles ?? 0, 9320.567883560008, "miles from km");
+  assert.equal(km.inputs.canada.driving?.km, 15000);
+  assert.equal(km.inputs.driving.distance.km, 15000);
   const miles = calculatePair({ ...base, household: { annualDistance: 10000, distanceUnit: "miles" } }, data);
   assert.equal(miles.inputs.us.household.annualMiles, 10000);
   near(miles.inputs.canada.driving?.km ?? 0, 16093.44, "km from miles");
