@@ -78,8 +78,9 @@ export const freeResetRules = {
 const round = (value, digits = 2) =>
   value === null || value === undefined ? null : Math.round(value * 10 ** digits) / 10 ** digits;
 
-// Charged usage and admission compare at one precision, a millionth of a point (or plan dollar), so floating-point
-// residue left by fractional costs is never quota: 99.8% used plus a 0.2-point job is a full window.
+// Usage, job costs and every charge are settled to a millionth of a point, and dollar headroom is compared at the
+// same precision, so floating-point residue left by fractional costs is never quota (99.8% used plus a 0.2-point
+// job is a full window) and never hides quota (three 0.1-point jobs fit in 0.3 points).
 const settle = value => Math.round(value * 1e6) / 1e6;
 
 export const usdPerPct = planUsd => planUsd / weeksPerMonth / 100;
@@ -568,13 +569,19 @@ export function claudeFloor({ fiveHour, peaks = [], jobs = [], nowSec, defaults 
   };
 }
 
+// A job's weekly and five-hour cost, settled like the usage it is charged to (a median of two logged costs can
+// carry residue of its own).
 const jobCosts = (entry, kind) => {
   const group = jobGroup(kind);
-  if (group === "review") return { week: entry.review_cost, five: entry.review_cost_5h };
+  const settled = (week, five) => ({
+    week: Number.isFinite(week) ? settle(week) : week,
+    five: Number.isFinite(five) ? settle(five) : five,
+  });
+  if (group === "review") return settled(entry.review_cost, entry.review_cost_5h);
   if (group === "plan") {
-    return { week: entry.plan_cost ?? entry.review_cost, five: entry.plan_cost_5h ?? entry.review_cost_5h };
+    return settled(entry.plan_cost ?? entry.review_cost, entry.plan_cost_5h ?? entry.review_cost_5h);
   }
-  return { week: entry.job_cost, five: entry.job_cost_5h };
+  return settled(entry.job_cost, entry.job_cost_5h);
 };
 
 // Why a pool cannot take one job now and which window's reset lifts it, or null when it can. Checks Claude's
@@ -588,13 +595,13 @@ function blockInfo(plan, pool, kind) {
   const cost = jobCosts(entry, kind);
   // Hard caps apply to the charged state too: a window that earlier jobs in the batch fill admits nothing more,
   // even a job whose logged cost there is zero.
-  if (entry.remaining <= 0 || settle(entry.remaining - cost.week) < 0) {
+  if (entry.remaining <= 0 || entry.remaining < cost.week) {
     return { reason: "weekly window cannot fit the job", window: "weekly" };
   }
   if (pool === "claude") {
     const room = plan.claude_orchestrator?.room_5h;
     if (room === null || room === undefined) return { reason: "Claude five-hour unknown", window: null };
-    if (room <= 0 || settle(room - cost.five) < 0) {
+    if (room <= 0 || room < cost.five) {
       return { reason: "Claude five-hour room is kept for the orchestrator", window: "five_hour" };
     }
     // Planner runs are orchestration; worker jobs only use Claude quota that would otherwise expire.
@@ -605,7 +612,7 @@ function blockInfo(plan, pool, kind) {
   }
   if (entry.five_hour_used === null) {
     if (pool === "gemini") return { reason: "five-hour window unknown", window: null };
-  } else if (entry.five_hour_used >= 100 || settle(entry.five_hour_used + cost.five) > 100) {
+  } else if (entry.five_hour_used >= 100 || entry.five_hour_used + cost.five > 100) {
     return { reason: "five-hour window cannot fit the job", window: "five_hour" };
   }
   // Reviews may spend the pooled review reserve and planner runs are orchestration; other work keeps it.
@@ -690,7 +697,7 @@ function charge(plan, pool, kind) {
   const cost = jobCosts(entry, kind);
   entry.remaining = Math.max(0, settle(entry.remaining - cost.week));
   // Only reviews spend the review need; coding never shrinks it.
-  if (kind === "review") entry.review_need = Math.max(0, settle((entry.review_need ?? 0) - cost.week));
+  if (kind === "review") entry.review_need = Math.max(0, (entry.review_need ?? 0) - cost.week);
   entry.review_reserve = Math.min(entry.review_need ?? 0, entry.remaining);
   entry.headroom = entry.remaining - entry.review_reserve;
   if (Array.isArray(entry.expiring_deadlines)) {

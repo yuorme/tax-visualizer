@@ -344,7 +344,17 @@ test("round 4 blocker 1: a future-dated probe cannot erase the last valid observ
     out.plan.assignments.map((a: Assignment) => [a.pool, a.wait_until]),
     [[null, iso(f.now + 4 * H)]],
   );
-  // A valid observation newer than the stop still lifts it, with the future-dated probe present.
+  // A probe whose file timestamp alone is future-dated proves nothing either, though its reading looks newest.
+  f.write(
+    `.claude/rate-limits-readings/${(f.now - 60) * 1000}-cccccc.json`,
+    JSON.stringify({
+      updated: f.now + 60,
+      source_at: f.now - 60,
+      five_hour: { used_percentage: 20, resets_at: f.now + 4 * H, source_at: f.now - 60 },
+    }),
+  );
+  assert.match(f.read(pending, f.now, "--refresh").plan.stop.reason, /95% stop/);
+  // A valid observation newer than the stop still lifts it, with the future-dated probes present.
   writeProbe(f, f.now - 5 * 60, 40, f.now + 4 * H, "bbbbbb");
   assert.equal(f.read(pending, f.now, "--refresh").plan.stop, undefined);
 });
@@ -388,6 +398,23 @@ test("round 4 blocker 2: a newer weekly-only rollout keeps the older unreset fiv
   assert.equal(reset.credits.codex.spent_in_session, 0);
   assert.equal(reset.plan.vetoes.codex, undefined);
   assert.equal(reset.plan.assignments[0].pool, "codex");
+  // A reset inside the newer rollout (an unused weekly window re-anchored early) also ends the older baseline,
+  // though its last window alone does not show one.
+  f.writeCodex(f.codexLine(f.now - 60, 0, f.now + 6 * D, 50, f.now + H, 10));
+  const inside = f.write(
+    ".codex/sessions/rollout-2.jsonl",
+    `${[
+      f.codexLine(f.now - 50, 0, f.now + 6 * D, undefined, undefined, 10),
+      f.codexLine(f.now - 40, 3, f.now + 6 * D, undefined, undefined, 10),
+      f.codexLine(f.now - 30, 0, f.now + 7 * D, undefined, undefined, 9),
+    ].join("\n")}\n`,
+  );
+  utimesSync(inside, f.now - 30, f.now - 30);
+  utimesSync(older, f.now - 60, f.now - 60);
+  const insideReset = f.read(pending);
+  assert.equal(insideReset.codex.five_hour.used_percentage, 50);
+  assert.equal(insideReset.credits.codex.spent_in_session, 0);
+  assert.equal(insideReset.plan.assignments[0].pool, "codex");
   // An older five-hour window whose reset has passed is not carried.
   f.writeCodex(f.codexLine(f.now - 60, 40, f.now + 6 * D, 100, f.now - 10, 9));
   newerRollout(undefined, 40, 9);
@@ -459,6 +486,37 @@ test("round 4 blocker 5: two flexible reviews leave the Codex five-hour slot to 
   assert.deepEqual(pools(f.read([flex("flex1"), codexOnly, flex("flex2")]).plan), ["gemini", "codex", "gemini"]);
   // With no Codex-only job queued, the first flexible review still goes to Codex first.
   assert.deepEqual(pools(f.read([flex("flex1"), flex("flex2")]).plan), ["codex", "gemini"]);
+  // The search is exact, not fewest-pools-first: here every job may use both pools, but Gemini's five-hour window
+  // fits two reviews and no coding job, so the reviews go to Gemini and the coding job keeps Codex's slot.
+  f.write(
+    ".claude/rate-limits-jobs.jsonl",
+    `${(
+      [
+        ["codex", "review", 10],
+        ["codex", "code", 10],
+        ["gemini", "review", 10],
+        ["gemini", "code", 50],
+      ] as const
+    )
+      .map(([p, kind, five]) =>
+        JSON.stringify({ at: f.now - 60, pool: p, kind, model: "fixture", pct_week: 1, pct_5h: five }),
+      )
+      .join("\n")}\n`,
+  );
+  f.writeCodex(f.codexLine(f.now, 50, f.now + 6 * D, 90, f.now + H));
+  const mixed = f.read([flex("flex1"), flex("flex2"), job("code", "code", "codex", "gemini")]).plan;
+  assert.deepEqual(pools(mixed), ["gemini", "gemini", "codex"]);
+  f.writeCodex(f.codexLine(f.now, 94, f.now + D, 90, f.now + H));
+  f.write(".claude/rate-limits-jobs.jsonl", "");
+  // Past six later jobs the score is greedy, fewest pools first: five Claude-only reviews (Claude is vetoed) behind
+  // the Codex-only one still leave it its slot.
+  const claudeOnly = Array.from({ length: 5 }, (_, i) => job(`claude-${i}`, "review", "claude"));
+  assert.deepEqual(pools(f.read([flex("flex1"), flex("flex2"), codexOnly, ...claudeOnly]).plan), [
+    "gemini",
+    "gemini",
+    "codex",
+    ...claudeOnly.map(() => null),
+  ]);
 });
 
 test("round 4 blocker 4: the preflight with pending jobs keeps Haiku off the only Claude slot", async t => {

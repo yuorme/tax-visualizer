@@ -984,3 +984,82 @@ test("round 3 blocker 5: the pooled reserve also wakes when a vetoed worker's ve
   assert.equal(blockReason(p, "codex", "code"), "worker pool review reserve");
   assert.equal(assignJobs(p, codeJobs(1, ["codex"]))[0].wait_until, iso(now + hour));
 });
+
+// Round 4 blocker 3: usage, costs and charges are settled to a millionth of a point, so floating-point residue
+// neither admits a job into a full window nor holds back one that fits. Each case fails if one settle is removed.
+const codexReviews = (used: number, reviews: [number, number][], five = 10) => {
+  const now = R - 6 * day;
+  const jobs = reviews.map(([week, fiveCost]) => ({
+    at: now - 60,
+    pool: "codex",
+    kind: "review",
+    model: "fixture",
+    pct_week: week,
+    pct_5h: fiveCost,
+  }));
+  return plan({
+    codex: pool("codex", used, 6 * day, { jobs, fiveHour: { used_percentage: five, resets_at: now + hour } }),
+  });
+};
+const startedReviews = (p: Plan, n: number) =>
+  assignJobs(
+    p,
+    Array.from({ length: n }, (_, i) => ({ id: `r${i}`, kind: "review", eligible: ["codex"] })),
+    { planner: "direct" },
+  ).map(a => a.pool);
+
+test("round 4 blocker 3: settled usage and costs fit exactly, and a full window admits nothing", () => {
+  // 100 − 99.9 is 0.0999…94 unsettled: a 0.1-point review still fits.
+  assert.deepEqual(startedReviews(codexReviews(99.9, [[0.1, 0]]), 2), ["codex", null]);
+  // 0.3 − 0.1 − 0.1 leaves 0.0999…98 unsettled: all three 0.1-point reviews fit, the fourth waits.
+  assert.deepEqual(startedReviews(codexReviews(99.7, [[0.1, 0]]), 4), ["codex", "codex", "codex", null]);
+  // The median of 0.1 and 0.2 is 0.15000000000000002 unsettled: it fits the 0.15 points left.
+  assert.deepEqual(
+    startedReviews(
+      codexReviews(99.85, [
+        [0.1, 0],
+        [0.2, 0],
+      ]),
+      2,
+    ),
+    ["codex", null],
+  );
+  // Five-hour 90% plus 0.2-point reviews passes 100 early unsettled: fifty fit, the fifty-first waits.
+  const five = startedReviews(codexReviews(50, [[0, 0.2]], 90), 51);
+  assert.equal(five.filter(Boolean).length, 50);
+  assert.equal(five[50], null);
+});
+
+test("round 4 blocker 3: pacing budget and Claude room are charged at the same precision", () => {
+  const now = R - 6 * day;
+  const p = plan({ codex: pool("codex", 50, 6 * day, { fiveHour: { used_percentage: 10, resets_at: now + hour } }) });
+  Object.assign(p.pools.codex, { job_cost: 0.01, job_cost_5h: 0, review_need: 0, window_budget_left: 0.1 });
+  // 0.1 less ten 0.01 charges leaves 1e-17 unsettled: the eleventh job waits for the next slot.
+  const paced = assignJobs(p, codeJobs(11, ["codex"]), { planner: "direct" });
+  assert.equal(paced.filter(a => a.pool).length, 10);
+  assert.equal(paced[10].wait_until, iso(p.pools.codex.window_ends_at));
+  const planJobs = (n: number) =>
+    Array.from({ length: n }, (_, i) => ({ id: `p${i}`, kind: "plan", eligible: ["claude"] }));
+  const roomRuns = (room: number, cost: number, n: number) => {
+    const c = plan({ claude: pool("claude", 50, 6 * day) }, { used_percentage: 10, resets_at: now + 2 * hour });
+    Object.assign(c.pools.claude, { plan_cost: 0, plan_cost_5h: cost });
+    c.claude_orchestrator.room_5h = room;
+    return assignJobs(c, planJobs(n), { planner: "direct" }).map(a => a.pool);
+  };
+  // 0.3 − 0.1 − 0.1 leaves 0.0999…98 unsettled: the third 0.1-point run still fits, the fourth waits.
+  assert.deepEqual(roomRuns(0.3, 0.1, 4), ["claude", "claude", "claude", null]);
+  // A five-hour cost from a median of 0.1 and 0.2 (0.15000000000000002) fits 0.15 points of room.
+  assert.deepEqual(roomRuns(0.15, (0.1 + 0.2) / 2, 2), ["claude", null]);
+});
+
+test("round 4 blocker 6: worker headroom is compared unrounded at the same precision", () => {
+  const now = R - 6 * day;
+  const p = plan({ codex: pool("codex", 50, 6 * day, { fiveHour: { used_percentage: 10, resets_at: now + hour } }) });
+  // $0.13845 left less $0.04615 held for reviews: a 0.2-point ($0.0923) job fits exactly, though the float
+  // difference is 1e-17 short.
+  Object.assign(p.pools.codex, { remaining: 0.3, review_need: 0.1, job_cost: 0.2, job_cost_5h: 0 });
+  Object.assign(p.pools.codex, { window_budget_left: 10 });
+  assert.equal(blockReason(p, "codex", "code"), null);
+  p.pools.codex.job_cost = 0.20001;
+  assert.equal(blockReason(p, "codex", "code"), "worker pool review reserve");
+});
