@@ -63,14 +63,16 @@ Beyond federal Head of Household (`26 U.S.C. § 2(b)` and `§ 7703(b)`), Mississ
    Form 80-100 p. 6 nor the MS DOR FAQ nor Form 89-350 ([cached withholding guide][ms-guide], lines 861–876)
    settles whether a dependent child born during the tax year who lived in the home from birth satisfies
    Form 80-100's "living in the home with you for the entire year" requirement; the household contract also
-   lacks birth-date and residence-since-birth facts. Because Head of Family vs. Single changes annual tax by
-   `$124` (over the `$15` threshold), `other-bases.ts` emits a narrow coverage gap
-   (`filingUnit.mississippiHeadOfFamilyResidence`) for a federal Head of Household whose only qualifying
-   dependent has `age === 0` and `monthsInHome < 12` (this household was previously gapped on
-   `mississippiMaritalStatus`, so there is no regression). Following Alabama and Arkansas in the same region,
-   short residence of an older dependent (`age > 0`, `monthsInHome < 12`) assumes a full year of life and
-   falls back to Single. Follow-up tracking issue to be opened by the orchestrator (`gh issue create` was
-   denied in headless mode).
+   lacks birth-date and residence-since-birth facts. Under the pre-launch `$15` materiality rule
+   (`docs/agents/us-engine.md` and `docs/SCOPE.md`, until #640), when no dependent lived there all year and a
+   newborn (`age === 0` IRC § 152 dependent) is present, `other-bases.ts` prices the household's optimal
+   Mississippi tax under both Head of Family and Single (choosing the better of standard vs. itemized for each
+   status) and emits `filingUnit.mississippiHeadOfFamilyResidence` ([#755][issue755]) only when
+   `|Single − Head of Family| > $15` (or when schedule/credit data are unavailable to price the difference).
+   When the difference is `$15` or less, it completes with the lower-risk default (Single, which is also the
+   tie-breaker under the strict reading of the full-year rule when both statuses give the same tax). Following
+   Alabama and Arkansas in the same region, short residence of an older dependent (`age > 0`,
+   `monthsInHome < 12`) assumes a full year of life and falls back to Single. Tracked in [#755][issue755].
 3. **Marital status:** For an unmarried (single, divorced, legally separated, or widowed) federal Head of
    Household — and for a married taxpayer living apart from their spouse for the entire year with a full-year
    dependent — Mississippi adds no marital requirement beyond federal Head of Household. Mississippi diverges
@@ -133,13 +135,33 @@ deductions to exceed Mississippi's `$3,400` Head of Family standard deduction in
 - **Full-year foster child (`$50,000`, 1 foster child age 10, `monthsInHome: 12`, CTC):** Qualifying dependent
   under IRC § 152(f)(1)(C) living in the home all year -> Head of Family, `$3,400` standard, `$9,500`
   exemptions, taxable `$37,100`, state tax **`$1,084`**.
-- **Birth-year child (`$50,000`, 1 child `age: 0`, `monthsInHome: 5`, CTC):** Conditional outcomes are Single
-  `$50,000 − $2,300 − $7,500 = $40,200` taxable (**`$1,208`** tax) vs. Head of Family
-  `$50,000 − $3,400 − $9,500 = $37,100` taxable (**`$1,084`** tax), a `$124` difference -> emits
-  `filingUnit.mississippiHeadOfFamilyResidence`. With `monthsInHome: 12` (or alongside a full-year older
-  child), `residentDependent` is true -> Head of Family (`$37,100` / `$1,084`, or `$35,600` / `$1,024` with
-  two dependents). An age-0 EITC-only non-dependent (`CTC=false`, `ODC=false`) is not an IRC § 152 dependent
-  -> Single (`$41,700` / `$1,268`).
+- **Birth-year child (`age: 0`, `monthsInHome: 5`, CTC) and `$15` materiality boundary:**
+  - `$15,000` wages (1 newborn): Single `$15,000 − $2,300 − $7,500 = $5,200` taxable (**`$0`** tax) vs. Head
+    of Family `$15,000 − $3,400 − $9,500 = $2,100` taxable (**`$0`** tax). Difference `$0 <= $15` -> no gap;
+    tie defaults to Single (`$5,200` / `$0`).
+  - `$20,000` wages (1 newborn): Single `$20,000 − $2,300 − $7,500 = $10,200` taxable
+    (`round(($10,200 − $10,000) × 4%) =` **`$8`** tax) vs. Head of Family `$7,100` taxable (**`$0`** tax).
+    Difference `$8 <= $15` -> no gap; lower-risk default Single (`$10,200` / `$8`).
+  - `$20,187` wages (1 newborn, exact `$15` inclusive boundary): Single `$10,387` taxable
+    (`round($387 × 4%) = round($15.48) =` **`$15`** tax) vs. Head of Family `$7,287` (**`$0`** tax).
+    Difference `$15 <= $15` -> no gap; Single (`$10,387` / `$15`).
+  - `$20,188` wages (1 newborn, first dollar above `$15`): Single `$10,388` taxable
+    (`round($388 × 4%) = round($15.52) =` **`$16`** tax) vs. Head of Family `$7,288` (**`$0`** tax).
+    Difference `$16 > $15` -> emits `filingUnit.mississippiHeadOfFamilyResidence` ([#755][issue755]).
+  - `$25,000` wages + `$10,000` charitable gifts (1 newborn): Schedule A charity
+    `$10,000 − 0.5% × $25,000 = $9,875` beats both standard deductions; Single itemized `$7,625` taxable
+    (**`$0`**) vs. Head of Family itemized `$5,625` taxable (**`$0`**). Difference `$0 <= $15` -> no gap;
+    Single itemized (`$9,875` deduction, `$7,625` taxable, **`$0`** tax).
+  - `$50,000` wages (1 newborn, or 1 newborn alongside a 6-month age-8 child): Single `$40,200` taxable
+    (**`$1,208`**) vs. Head of Family `$37,100` (**`$1,084`**) — or `$38,700` (**`$1,148`**) vs. `$35,600`
+    (**`$1,024`**) with two dependents — a `$124` difference (`> $15`) -> emits
+    `filingUnit.mississippiHeadOfFamilyResidence` ([#755][issue755]). With `monthsInHome: 12` (or alongside a
+    full-year older child), `residentDependent` is true -> Head of Family (`$37,100` / `$1,084`, or `$35,600`
+    / `$1,024` with two dependents). An age-0 EITC-only non-dependent (`CTC=false`, `ODC=false`) is not an
+    IRC § 152 dependent -> Single (`$41,700` / `$1,268`).
+- **Age-1 child with 5 months in home (`$50,000`, 1 child `age: 1`, `monthsInHome: 5`, CTC):** Older than
+  birth-year (`age > 0`), so no birth-year gap applies -> Single, `$2,300` standard, `$7,500` exemptions,
+  taxable `$40,200`, state tax **`$1,208`**.
 - **Full-year parent + second dependent (`$50,000`, `ms-parent-and-newborn-two-months`,
   `ms-parent-and-recent-foster-placement`, `ms-parent-and-autumn-adoption`, and the five sibling p6a-sc
   parent-plus-dependent cases):** Full-year resident parent establishes Head of Family (`monthsInHome: 12`,
@@ -215,6 +237,13 @@ file restoration: **18/18 killed, 0 survived**:
 17. Dropping the separately housed parent `filingUnit.headOfFamilyMaintenance` guard — killed.
 18. Changing `d.monthsInHome < 12` to `<= 12` in the separately housed parent guard — killed.
 
+Round-2 fix sweep (13 isolated mutations on the materiality check, age boundary, tie-breaker, optimal
+standard/itemized pricing, fail-closed guard, and round-1 survivors) against
+`tests/us/p731/mississippi-hoh.test.ts` with positive controls before and after and SHA-256 restoration:
+**13/13 killed, 0 survived** (`age <= 1`, `>= 15`, threshold `14`, threshold `16`, tie-to-HoH,
+immaterial-to-HoH, standard-only pricing, `Math.max` instead of `Math.min`, fail-open on missing
+schedule/credits, unconditional throw, never throw, `monthsInHome === 12 || age === 0`, foster exclusion).
+
 [ms-statute]: ../sources/p731-ms-27-7-21.txt
 [ms-return]: ../sources/p4-sc-ms-return.txt
 [ms-faq]: ../sources/p4-sc-ms-faq.txt
@@ -223,5 +252,6 @@ file restoration: **18/18 killed, 0 survived**:
 [scope]: ../../../SCOPE.md#us-launch-scope
 [issue648]: https://github.com/yuorme/tax-visualizer/issues/648
 [issue731]: https://github.com/yuorme/tax-visualizer/issues/731
+[issue755]: https://github.com/yuorme/tax-visualizer/issues/755
 [tests]: ../../../../tests/us/p731/mississippi-hoh.test.ts
 [golden]: ../../../../tests/us/p731/golden.json

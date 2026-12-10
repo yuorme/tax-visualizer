@@ -1,8 +1,12 @@
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
+import type { StateFilingStatus } from "../../../../../contracts/values.ts";
 import { splitCandidates } from "../../../../household/split-candidates.ts";
+import { createStateCreditCalculator } from "../../../credits/index.ts";
+import { calculateStateSchedule } from "../../../schedules/index.ts";
 import {
   byStatus,
   CoverageError,
+  covered,
   dependentExemptions,
   excess,
   federalLines,
@@ -96,8 +100,74 @@ export const oklahoma: StateBaseFormula = context => {
   ];
 };
 
-function mississippiAmounts(context: BaseRuleContext) {
+// Pre-launch US materiality policy (AGENTS.md / docs/SCOPE.md, until #640), not a statutory tax parameter.
+// No shared materiality helper or data value exists in src/ or data/ yet; extract if another rule needs it.
+const US_PRELAUNCH_MATERIALITY_USD = 15;
+
+function mississippiAmountsForStatus(
+  context: BaseRuleContext,
+  filingStatus: StateFilingStatus,
+  itemized: { deduction: number; reduction: number } | undefined,
+) {
   const { input, program } = context;
+  return {
+    filingStatus,
+    ...wageIncome(input),
+    deduction: itemized?.deduction ?? standard(context, filingStatus),
+    itemizedReduction: itemized?.reduction ?? 0,
+    exemptions:
+      byStatus(program.params, "personal-exemption", filingStatus) +
+      dependentExemptions(input, number(program.params, "dependent-exemption", "USD/year")),
+  };
+}
+
+function mississippiBase(context: BaseRuleContext, amounts: ReturnType<typeof mississippiAmountsForStatus>) {
+  const { filingStatus, itemizedReduction, ...baseAmounts } = amounts;
+  return {
+    ...makeBase(context.input, baseAmounts, { itemizedReduction }),
+    filingStatus,
+  };
+}
+
+function mississippiTaxForElection(
+  context: BaseRuleContext,
+  election: "standard" | "itemized",
+  filingStatus: "single" | "head-of-household",
+  itemized: { deduction: number; reduction: number } | undefined,
+): number | undefined {
+  const candidateInput =
+    context.input.elections.state === election
+      ? context.input
+      : { ...context.input, elections: { ...context.input.elections, state: election } };
+  const candidateContext = candidateInput === context.input ? context : { ...context, input: candidateInput };
+  const base = mississippiBase(
+    candidateContext,
+    mississippiAmountsForStatus(candidateContext, filingStatus, election === "itemized" ? itemized : undefined),
+  );
+  const schedule = calculateStateSchedule({ ...candidateInput, base });
+  if (schedule.status !== "complete") return undefined;
+  const credits = createStateCreditCalculator({ federalData: context.options.federalData })({
+    ...candidateInput,
+    base,
+    schedule: schedule.value,
+  });
+  return credits.status === "complete" ? credits.value.netIncomeTax : undefined;
+}
+
+function mississippiOptimalTax(
+  context: BaseRuleContext,
+  filingStatus: "single" | "head-of-household",
+  itemized: { deduction: number; reduction: number } | undefined,
+): number | undefined {
+  const standardTax = mississippiTaxForElection(context, "standard", filingStatus, undefined);
+  if (standardTax === undefined) return undefined;
+  if (!itemized) return standardTax;
+  const itemizedTax = mississippiTaxForElection(context, "itemized", filingStatus, itemized);
+  return itemizedTax === undefined ? undefined : Math.min(standardTax, itemizedTax);
+}
+
+function mississippiAmounts(context: BaseRuleContext) {
+  const { input } = context;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const components = input.elections.state === "itemized" ? federalComponents(context) : undefined;
   // Twelve is the calendar conversion from years to months, not a monetary tax parameter.
@@ -133,37 +203,41 @@ function mississippiAmounts(context: BaseRuleContext) {
       "Mississippi needs to know whether the taxpayer maintains the home shared with the full-year dependent",
     );
   }
+  const itemized = components
+    ? highIncomeItemized(context, components.medical + components.charity + components.property + components.mortgage)
+    : undefined;
+  let filingStatus: StateFilingStatus =
+    federalStatus === "head-of-household" && !residentDependent ? "single" : federalStatus;
   if (
     federalStatus === "head-of-household" &&
     !residentDependent &&
     dependents.some(d => (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) && d.age === 0)
   ) {
-    throw new CoverageError(
-      "filingUnit.mississippiHeadOfFamilyResidence",
-      "Mississippi Head of Family does not specify whether a child born during the year meets the full-year residence test",
-    );
+    const optionalItemized =
+      itemized ??
+      (() => {
+        const computed = covered(() => {
+          const c = federalComponents(context);
+          return highIncomeItemized(context, c.medical + c.charity + c.property + c.mortgage);
+        });
+        return computed.status === "complete" ? computed.value : undefined;
+      })();
+    const singleTax = mississippiOptimalTax(context, "single", optionalItemized);
+    const hohTax = mississippiOptimalTax(context, "head-of-household", optionalItemized);
+    if (
+      singleTax === undefined ||
+      hohTax === undefined ||
+      Math.abs(singleTax - hohTax) > US_PRELAUNCH_MATERIALITY_USD
+    ) {
+      throw new CoverageError(
+        "filingUnit.mississippiHeadOfFamilyResidence",
+        "Mississippi Head of Family does not specify whether a child born during the year meets the full-year residence test (#755)",
+      );
+    }
+    // Lower-risk default when the difference is within the materiality threshold; Single breaks ties.
+    filingStatus = singleTax >= hohTax ? "single" : "head-of-household";
   }
-  const filingStatus = federalStatus === "head-of-household" && !residentDependent ? "single" : federalStatus;
-  const itemized = components
-    ? highIncomeItemized(context, components.medical + components.charity + components.property + components.mortgage)
-    : undefined;
-  return {
-    filingStatus,
-    ...wageIncome(input),
-    deduction: itemized?.deduction ?? standard(context, filingStatus),
-    itemizedReduction: itemized?.reduction ?? 0,
-    exemptions:
-      byStatus(program.params, "personal-exemption", filingStatus) +
-      dependentExemptions(input, number(program.params, "dependent-exemption", "USD/year")),
-  };
-}
-
-function mississippiBase(context: BaseRuleContext, amounts: ReturnType<typeof mississippiAmounts>) {
-  const { filingStatus, itemizedReduction, ...baseAmounts } = amounts;
-  return {
-    ...makeBase(context.input, baseAmounts, { itemizedReduction }),
-    filingStatus,
-  };
+  return mississippiAmountsForStatus(context, filingStatus, itemized);
 }
 
 /** Line 17 combines opposite signed columns and taxes a positive net in Column A only. */

@@ -11,10 +11,15 @@ import { complete as completeBase, inputFor, data as scData } from "../p6a-sc/he
 import { child, complete, type Dependent, household, incomplete, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const baseOptions = { federalData: scData.federal };
+const baseOptions = { federalData: year.federal };
 const launch = loadProfiles(2026);
 const msColumn = year.jurisdictions.find(j => j.jurisdiction === "US-MS");
 assert.ok(msColumn);
+const msData = msColumn;
+
+function msStateInput(params: Omit<Parameters<typeof inputFor>[0], "jurisdiction">) {
+  return { ...inputFor({ jurisdiction: "US-MS", ...params }), data: msData };
+}
 
 interface DirectCase {
   id: string;
@@ -53,8 +58,7 @@ for (const c of golden.direct as DirectCase[]) {
     assert.equal(full.tax("state-income"), c.expected.stateTax);
 
     // Also verify the standalone state-base stage and candidate generator directly.
-    const stateInput = inputFor({
-      jurisdiction: "US-MS",
+    const stateInput = msStateInput({
       wages: [c.wages],
       status: c.status,
       gifts: c.gifts,
@@ -92,21 +96,32 @@ test("#731 Mississippi falls back to Single for HoH whose only dependent lived i
   }
 });
 
-test("#731 Mississippi reports a narrow residence gap for HoH whose only qualifying dependent was born during the year", () => {
-  // Conditional outcomes at $50,000 wages: Single = $40,200 taxable ($1,208 tax) vs. HoH = $37,100 ($1,084 tax), a $124 difference.
-  for (const [label, dependent] of [
-    ["age-0 5-month CTC child", child(0, { monthsInHome: 5 })],
-    ["age-0 0-month December newborn", child(0, { monthsInHome: 0 })],
-    ["age-0 11-month newborn", child(0, { monthsInHome: 11 })],
+// Tracked at https://github.com/yuorme/tax-visualizer/issues/755 (#755).
+test("#731 Mississippi reports a narrow residence gap for HoH when no dependent lived there all year and a newborn is present (#755)", () => {
+  // Conditional outcomes above the $15 materiality threshold:
+  // - $20,188 wages + 1 newborn: Single = $10,388 taxable ($16 tax) vs. HoH = $7,288 ($0 tax), a $16 difference.
+  // - $50,000 wages + 1 newborn: Single = $40,200 taxable ($1,208 tax) vs. HoH = $37,100 ($1,084 tax), a $124 difference.
+  // - $50,000 wages + newborn + 6-month age-8 child: Single = $38,700 ($1,148) vs. HoH = $35,600 ($1,024), a $124 difference.
+  for (const [label, wages, dependents] of [
+    ["age-0 5-month CTC child at $20,188 ($16 diff)", 20188, [child(0, { monthsInHome: 5 })]],
+    ["age-0 5-month CTC child at $50,000", 50000, [child(0, { monthsInHome: 5 })]],
+    ["age-0 0-month December newborn at $50,000", 50000, [child(0, { monthsInHome: 0 })]],
+    ["age-0 11-month newborn at $50,000", 50000, [child(0, { monthsInHome: 11 })]],
     [
-      "age-0 5-month ODC-only child",
-      child(0, { monthsInHome: 5, childTaxCreditQualifyingChild: false, otherDependentCreditEligible: true }),
+      "age-0 5-month ODC-only child at $50,000",
+      50000,
+      [child(0, { monthsInHome: 5, childTaxCreditQualifyingChild: false, otherDependentCreditEligible: true })],
+    ],
+    [
+      "age-0 5-month newborn plus 6-month age-8 child at $50,000",
+      50000,
+      [child(0, { id: "newborn", monthsInHome: 5 }), child(8, { id: "older", monthsInHome: 6 })],
     ],
   ] as const) {
     const scenario = household("US-MS", {
       status: "head-of-household",
-      wages: [50000],
-      dependents: [dependent],
+      wages: [wages],
+      dependents: [...dependents],
       entries: { annualTaxableSpending: 0, annualMiles: 0 },
     });
     assert.deepEqual(
@@ -115,11 +130,10 @@ test("#731 Mississippi reports a narrow residence gap for HoH whose only qualify
       `${label} (full household)`,
     );
 
-    const stateInput = inputFor({
-      jurisdiction: "US-MS",
-      wages: [50000],
+    const stateInput = msStateInput({
+      wages: [wages],
       status: "head-of-household",
-      dependentFacts: [dependent],
+      dependentFacts: [...dependents],
     });
     for (const result of [calculateStateBase(stateInput, baseOptions), stateBaseCandidates(stateInput, baseOptions)]) {
       assert.equal(result.status, "incomplete", `${label} (state base)`);
@@ -130,6 +144,20 @@ test("#731 Mississippi reports a narrow residence gap for HoH whose only qualify
       );
     }
   }
+
+  // Without schedule/credit data (stripped P6a fixture), materiality cannot be proved so the guard fails closed.
+  const strippedInput = inputFor({
+    jurisdiction: "US-MS",
+    wages: [15000],
+    status: "head-of-household",
+    dependentFacts: [child(0, { monthsInHome: 5 })],
+  });
+  const strippedResult = calculateStateBase(strippedInput, { federalData: scData.federal });
+  assert.equal(strippedResult.status, "incomplete");
+  assert.deepEqual(
+    strippedResult.gaps.map(g => g.path),
+    ["filingUnit.mississippiHeadOfFamilyResidence"],
+  );
 });
 
 test("#731 Mississippi retains both headOfFamilyMaintenance coverage gaps", () => {

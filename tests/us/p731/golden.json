@@ -263,6 +263,72 @@
         "taxableIncome": 40200,
         "stateTax": 1208
       }
+    },
+    {
+      "id": "ms-hoh-newborn-five-months-15k",
+      "wages": 15000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 5200,
+        "stateTax": 0
+      }
+    },
+    {
+      "id": "ms-hoh-newborn-five-months-20k",
+      "wages": 20000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 10200,
+        "stateTax": 8
+      }
+    },
+    {
+      "id": "ms-hoh-newborn-five-months-20187-at-threshold",
+      "wages": 20187,
+      "status": "head-of-household",
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 10387,
+        "stateTax": 15
+      }
+    },
+    {
+      "id": "ms-hoh-newborn-five-months-itemized-25k",
+      "wages": 25000,
+      "status": "head-of-household",
+      "gifts": 10000,
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 9875,
+        "exemptions": 7500,
+        "taxableIncome": 7625,
+        "stateTax": 0
+      }
+    },
+    {
+      "id": "ms-hoh-age1-child-five-months-50k",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 1, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 40200,
+        "stateTax": 1208
+      }
     }
   ],
   "launchProfiles": [
