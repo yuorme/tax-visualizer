@@ -78,6 +78,10 @@ export const freeResetRules = {
 const round = (value, digits = 2) =>
   value === null || value === undefined ? null : Math.round(value * 10 ** digits) / 10 ** digits;
 
+// Charged usage and admission compare at one precision, a millionth of a point (or plan dollar), so floating-point
+// residue left by fractional costs is never quota: 99.8% used plus a 0.2-point job is a full window.
+const settle = value => Math.round(value * 1e6) / 1e6;
+
 export const usdPerPct = planUsd => planUsd / weeksPerMonth / 100;
 
 export function median(values) {
@@ -377,7 +381,7 @@ export function poolPlan({
 }) {
   if (!weekly) return { pool, known: false, credit_veto: creditVeto({ credits }) };
   const used = weekly.used_percentage;
-  const remaining = Math.max(0, 100 - used);
+  const remaining = Math.max(0, settle(100 - used));
   const hoursToReset = weekly.resets_at === null ? null : Math.max(0, (weekly.resets_at - nowSec) / 3600);
   const stats = windowBurnStats(archive, defaults);
   const review = reviewStats(jobs, pool, nowSec, defaults);
@@ -484,44 +488,43 @@ export function poolPlan({
 // Members are the known worker pools without a credit veto. The review reserve is pooled: the members' summed
 // review need, held in whatever the pool has left, so one member's quota may hold another's reviews. Each
 // provider's own windows still gate admission.
-export function workerPool(pools, names = workerPools) {
+
+// The worker pool's totals in plan dollars, unrounded: admission compares these; only the report rounds them.
+function workerTotals(pools, names = workerPools) {
   const members = names.filter(name => pools[name]?.known && !pools[name].credit_veto);
   // A worker vetoed only until its five-hour reset returns within the week: its review demand stays in the reserve.
   // Its quota is not spendable now, so the members hold whatever part of its need its own quota cannot.
   const returning = names.filter(
     name => pools[name]?.known && pools[name].credit_veto && vetoWindow(pools[name]) === "five_hour",
   );
-  const sum = field =>
-    round(
-      members.reduce((total, name) => total + (pools[name][field] ?? 0) * pools[name].usd_per_pct, 0),
-      2,
-    );
-  const capacity = round(
-    members.reduce((total, name) => total + pools[name].free_reset_capacity * pools[name].usd_per_pct, 0),
-  );
+  const sum = field => members.reduce((total, name) => total + (pools[name][field] ?? 0) * pools[name].usd_per_pct, 0);
   const remaining = sum("remaining");
   // A returning worker's own quota holds what it can of its reviews; the members hold the rest.
   const shortfall = returning.reduce(
-    (total, name) =>
-      total + Math.max(0, (pools[name].review_need ?? 0) - pools[name].remaining) * pools[name].usd_per_pct,
+    (total, name) => total + Math.max(0, (pools[name].review_need ?? 0) - pools[name].remaining) * pools[name].usd_per_pct,
     0,
   );
-  const need = round(sum("review_need") + shortfall);
-  const reserve = round(Math.min(remaining, need));
+  const need = sum("review_need") + shortfall;
+  const reserve = Math.min(remaining, need);
+  return { members, sum, remaining, need, reserve, headroom: remaining - reserve };
+}
+
+export function workerPool(pools, names = workerPools) {
+  const { members, sum, remaining, need, reserve, headroom } = workerTotals(pools, names);
   const paced = members.length > 0 && members.every(name => Number.isFinite(pools[name].window_budget_left));
   return {
     members,
     unit: "plan_usd",
-    remaining_usd: remaining,
-    budget_usd: round(remaining + capacity),
-    expected_burn_usd: sum("expected_burn"),
-    spend_down_usd: sum("spend_down"),
-    expiring_usd: sum("expiring"),
-    review_need_usd: need,
-    review_reserve_usd: reserve,
-    headroom_usd: round(remaining - reserve),
-    target_usd_per_window: sum("target_per_window"),
-    window_budget_left_usd: paced ? sum("window_budget_left") : null,
+    remaining_usd: round(remaining),
+    budget_usd: round(remaining + sum("free_reset_capacity")),
+    expected_burn_usd: round(sum("expected_burn")),
+    spend_down_usd: round(sum("spend_down")),
+    expiring_usd: round(sum("expiring")),
+    review_need_usd: round(need),
+    review_reserve_usd: round(reserve),
+    headroom_usd: round(headroom),
+    target_usd_per_window: round(sum("target_per_window")),
+    window_budget_left_usd: paced ? round(sum("window_budget_left")) : null,
   };
 }
 
@@ -584,13 +587,13 @@ function blockInfo(plan, pool, kind) {
   const cost = jobCosts(entry, kind);
   // Hard caps apply to the charged state too: a window that earlier jobs in the batch fill admits nothing more,
   // even a job whose logged cost there is zero.
-  if (entry.remaining <= 0 || entry.remaining < cost.week) {
+  if (entry.remaining <= 0 || settle(entry.remaining - cost.week) < 0) {
     return { reason: "weekly window cannot fit the job", window: "weekly" };
   }
   if (pool === "claude") {
     const room = plan.claude_orchestrator?.room_5h;
     if (room === null || room === undefined) return { reason: "Claude five-hour unknown", window: null };
-    if (room <= 0 || room < cost.five) {
+    if (room <= 0 || settle(room - cost.five) < 0) {
       return { reason: "Claude five-hour room is kept for the orchestrator", window: "five_hour" };
     }
     // Planner runs are orchestration; worker jobs only use Claude quota that would otherwise expire.
@@ -601,11 +604,11 @@ function blockInfo(plan, pool, kind) {
   }
   if (entry.five_hour_used === null) {
     if (pool === "gemini") return { reason: "five-hour window unknown", window: null };
-  } else if (entry.five_hour_used >= 100 || entry.five_hour_used + cost.five > 100) {
+  } else if (entry.five_hour_used >= 100 || settle(entry.five_hour_used + cost.five) > 100) {
     return { reason: "five-hour window cannot fit the job", window: "five_hour" };
   }
   // Reviews may spend the pooled review reserve and planner runs are orchestration; other work keeps it.
-  if (isPaced(kind) && (plan.workers?.headroom_usd ?? 0) < cost.week * entry.usd_per_pct) {
+  if (isPaced(kind) && settle(workerTotals(plan.pools).headroom - cost.week * entry.usd_per_pct) < 0) {
     return { reason: "worker pool review reserve", window: "reserve" };
   }
   // Pacing: coding starts while the current window's paced budget has anything left.
@@ -684,9 +687,9 @@ function reserveWakeAt(plan) {
 function charge(plan, pool, kind) {
   const entry = plan.pools[pool];
   const cost = jobCosts(entry, kind);
-  entry.remaining = Math.max(0, entry.remaining - cost.week);
+  entry.remaining = Math.max(0, settle(entry.remaining - cost.week));
   // Only reviews spend the review need; coding never shrinks it.
-  if (kind === "review") entry.review_need = Math.max(0, (entry.review_need ?? 0) - cost.week);
+  if (kind === "review") entry.review_need = Math.max(0, settle((entry.review_need ?? 0) - cost.week));
   entry.review_reserve = Math.min(entry.review_need ?? 0, entry.remaining);
   entry.headroom = entry.remaining - entry.review_reserve;
   if (Array.isArray(entry.expiring_deadlines)) {
@@ -694,10 +697,10 @@ function charge(plan, pool, kind) {
     for (const d of entry.expiring_deadlines) d.at_risk = Math.max(0, d.at_risk - cost.week);
     refreshExpiring(entry, entry.usd_per_pct);
   }
-  if (Number.isFinite(entry.window_budget_left)) entry.window_budget_left -= cost.week;
-  if (pool === "claude") plan.claude_orchestrator.room_5h -= cost.five;
+  if (Number.isFinite(entry.window_budget_left)) entry.window_budget_left = settle(entry.window_budget_left - cost.week);
+  if (pool === "claude") plan.claude_orchestrator.room_5h = settle(plan.claude_orchestrator.room_5h - cost.five);
   else if (entry.five_hour_used !== null) {
-    entry.five_hour_used += cost.five;
+    entry.five_hour_used = settle(entry.five_hour_used + cost.five);
     // A fresh five-hour window is anchored by its first use.
     if (entry.five_hour_resets_at === null && Number.isFinite(plan.now_sec)) {
       entry.five_hour_resets_at = plan.now_sec + windowSec;

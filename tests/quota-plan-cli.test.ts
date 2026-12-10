@@ -401,3 +401,47 @@ test("round 4 blocker 2: a newer weekly-only rollout keeps the older unreset fiv
   assert.equal(full.codex.five_hour.used_percentage, 20);
   assert.equal(full.plan.assignments[0].pool, "codex");
 });
+
+// Logged Codex jobs that set the measured costs: each entry is [kind, pct_week, pct_5h].
+function logCodexJobs(f: ReturnType<typeof fixture>, ...entries: [string, number, number][]) {
+  f.write(
+    ".claude/rate-limits-jobs.jsonl",
+    entries
+      .map(([kind, week, five]) =>
+        JSON.stringify({ at: f.now - 60, pool: "codex", kind, model: "fixture", pct_week: week, pct_5h: five }),
+      )
+      .join("\n") + "\n",
+  );
+}
+
+test("round 4 blocker 3: a fractional review that fills Codex weekly admits no zero-cost job after it", t => {
+  const f = fixture(t);
+  f.setClaude(30, 100);
+  f.writeCodex(f.codexLine(f.now, 99.8, f.now + D, 25, f.now + H));
+  logCodexJobs(f, ["review", 0.2, 0], ["code", 0, 0]);
+  const { plan } = f.read([job("last-review", "review", "codex"), job("zero", "code", "codex")]);
+  assert.equal(plan.pools.codex.remaining, 0.2);
+  assert.deepEqual(
+    plan.assignments.map((a: Assignment) => [a.pool, a.wait_until]),
+    [
+      ["codex", undefined],
+      [null, iso(f.now + D)],
+    ],
+  );
+});
+
+test("round 4 blocker 6: admission uses unrounded worker headroom, so an exact-fit coding job starts", t => {
+  const f = fixture(t);
+  f.setClaude(30, 100);
+  // Codex 97% weekly with six days left and no review need: a 3-point job fits exactly ($1.3845 of $1.3845).
+  f.writeCodex(f.codexLine(f.now, 97, f.now + 6 * D, 20, f.now + H));
+  logCodexJobs(f, ["review", 0, 10], ["code", 3, 25]);
+  const { plan } = f.read([job("exact-fit", "code", "codex")]);
+  assert.equal(plan.pools.codex.remaining, 3);
+  assert.equal(plan.pools.codex.review_need, 0);
+  assert.equal(plan.workers.headroom_usd, 1.38); // Displayed rounded.
+  assert.equal(plan.assignments[0].pool, "codex");
+  // A hundredth of a point more no longer fits and waits.
+  logCodexJobs(f, ["review", 0, 10], ["code", 3.01, 25]);
+  assert.equal(f.read([job("over", "code", "codex")]).plan.assignments[0].pool, null);
+});

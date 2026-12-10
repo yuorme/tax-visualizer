@@ -965,7 +965,8 @@ test("round 3 follow-up: a worker vetoed until its five-hour reset keeps the rev
   const p = plan({ codex: fiveVetoed, gemini });
   assert.deepEqual(p.workers.members, ["gemini"]);
   assert.equal(p.workers.review_need_usd, 2.95);
-  assert.equal(p.workers.headroom_usd, 0.75); // Gemini $3.70 (80 points at $0.0462) less $2.95
+  // Gemini $3.696 (80 points at $0.0462) less $2.9536 (6.4 at $0.4615), rounded once for display.
+  assert.equal(p.workers.headroom_usd, 0.74);
   // A weekly veto lasts until the weekly reset: its demand leaves the pool with it.
   const weeklyVetoed = pool("codex", 100, 6 * day, { fiveHour: { used_percentage: 10, resets_at: now + hour } });
   assert.equal(plan({ codex: weeklyVetoed, gemini }).workers.review_need_usd, 0);
