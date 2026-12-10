@@ -220,6 +220,33 @@ export function codexCredits(first, last, windows = {}) {
 
 const codexWindowMinutes = { weekly: 10080, five_hour: 300 };
 
+// A rollout record starts a new window when usage drops, the reset time jumps forward on a window that was in use,
+// or the previous reset time has passed by the record's own timestamp.
+export function codexWindowReset(prev, curr, recordAtSec) {
+  if (!prev || !curr) return false;
+  if (curr.used_percentage < prev.used_percentage - usageDropTolerance) return true;
+  if (prev.resets_at === null) return false;
+  if (Number.isFinite(recordAtSec) && prev.resets_at <= recordAtSec) return true;
+  return prev.used_percentage > 0 && curr.resets_at !== null && curr.resets_at - prev.resets_at > resetJumpToleranceSec;
+}
+
+// Windows whose reset has passed by `nowMs` are fresh: unused, with the reset anchored at first use. Credit spending
+// recorded before such a reset says nothing about now, so the credit baseline moves to the latest block. Applied at
+// read time and again after the async probes return.
+export function expireCodexWindows(reading, nowMs) {
+  let reset = false;
+  for (const key of Object.keys(codexWindowMinutes)) {
+    const w = reading[key];
+    if (w && w.resets_at !== null && w.resets_at * 1000 <= nowMs) {
+      codexObservedAt.delete(w);
+      reading[key] = { used_percentage: 0, resets_at: null };
+      reset = true;
+    }
+  }
+  if (reset && reading.credits) reading.credits = { ...reading.credits, first: reading.credits.last };
+  return reading;
+}
+
 // The newest rollout's weekly and five-hour windows, plus its credits blocks since the newest window reset.
 export async function codexReading() {
   const empty = { weekly: null, five_hour: null, credits: { first: null, last: null } };
@@ -250,21 +277,18 @@ export async function codexReading() {
         continue; // The session may still be writing its last record.
       }
       const limits = parsed?.payload?.rate_limits;
-      let reset = false;
+      const ts = Date.parse(parsed?.timestamp);
+      const recordAt = Number.isFinite(ts) && ts > 0 ? ts / 1000 : null;
       for (const [key, minutes] of Object.entries(codexWindowMinutes)) {
         const w = [limits?.primary, limits?.secondary].find(w => w?.window_minutes === minutes);
         if (!w) continue;
         const usage = windowUsage(w.used_percent, w.resets_at);
-        const prev = windows[key];
-        if (prev && usage && usage.used_percentage < prev.used_percentage - usageDropTolerance) reset = true;
+        // A reset starts a new credit baseline even when this record carries no credits block.
+        if (codexWindowReset(windows[key], usage, recordAt)) firstCredits = null;
         windows[key] = usage;
-        if (key === "weekly") {
-          const ts = Date.parse(parsed?.timestamp);
-          observedAt = Number.isFinite(ts) && ts > 0 ? ts / 1000 : null;
-        }
+        if (key === "weekly") observedAt = recordAt;
       }
       if (limits?.credits && typeof limits.credits === "object") {
-        if (reset) firstCredits = null;
         firstCredits ??= limits.credits;
         lastCredits = limits.credits;
       }
@@ -272,13 +296,8 @@ export async function codexReading() {
   } catch {
     return empty;
   }
-  if (windows.weekly && windows.weekly.resets_at * 1000 <= Date.now()) {
-    windows.weekly = { used_percentage: 0, resets_at: null };
-    observedAt = null;
-  }
-  if (windows.five_hour && windows.five_hour.resets_at * 1000 <= Date.now()) windows.five_hour = null;
   if (windows.weekly && observedAt !== null) codexObservedAt.set(windows.weekly, observedAt);
-  return { ...windows, credits: { first: firstCredits, last: lastCredits } };
+  return expireCodexWindows({ ...windows, credits: { first: firstCredits, last: lastCredits } }, Date.now());
 }
 
 function claudeCredits(nowMs = Date.now(), claude = {}) {
@@ -923,13 +942,9 @@ export async function printLimits(
   if (signal?.aborted) return;
   const now = Date.now();
   revalidateClaude(claude, now);
+  expireCodexWindows(reading, now);
   const weekly = reading.weekly;
-  if (weekly && weekly.resets_at !== null && weekly.resets_at * 1000 <= now) {
-    weekly.used_percentage = 0;
-    weekly.resets_at = null;
-    codexObservedAt.delete(weekly);
-  }
-  const codexFive = reading.five_hour && reading.five_hour.resets_at * 1000 > now ? reading.five_hour : null;
+  const codexFive = reading.five_hour;
   revalidateAgyGroup(gemini, "gemini", now);
   revalidateAgyGroup(agy_claude, "agy_claude", now);
   const models = newestModels();

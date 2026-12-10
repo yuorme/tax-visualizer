@@ -1058,3 +1058,132 @@ test("--log-job appends a validated job to the measured cost log", t => {
   assert.equal(lines.length, 1);
   assert.throws(() => f.runLimits(["--log-job", '{"pool":"aws","kind":"review","model":"x"}']), /pool/);
 });
+
+// Fix round 2: one rollout record with Codex five-hour and weekly windows and an optional credits block.
+function codexLine(
+  atSec: number,
+  five: [number, number] | null,
+  weekly: [number, number] | null,
+  balance: string | null,
+) {
+  return JSON.stringify({
+    timestamp: new Date(atSec * 1000).toISOString(),
+    payload: {
+      rate_limits: {
+        primary: five ? { used_percent: five[0], window_minutes: 300, resets_at: five[1] } : null,
+        secondary: weekly ? { used_percent: weekly[0], window_minutes: 10080, resets_at: weekly[1] } : null,
+        ...(balance === null ? {} : { credits: { has_credits: true, unlimited: false, balance } }),
+      },
+    },
+  });
+}
+
+test("round 2 priority 1: an elapsed weekly or five-hour reset clears the Codex credit draw at read time", t => {
+  const f = fixture(t);
+  // Weekly at 100% while the balance fell 1758.19 -> 1729.62; the weekly window then resets.
+  const weeklyReset = f.now + 3600;
+  f.write(
+    ".codex/sessions/rollout-1.jsonl",
+    [
+      codexLine(f.now, null, [100, weeklyReset], "1758.19"),
+      codexLine(f.now, null, [100, weeklyReset], "1729.62"),
+      "",
+    ].join("\n"),
+  );
+  assert.equal(JSON.parse(f.runLimits(["--json"], f.now)).plan.vetoes.codex, "drawing credits");
+  const after = JSON.parse(f.runLimits(["--json"], weeklyReset + 60));
+  assert.deepEqual(after.codex.weekly, { used_percentage: 0, resets_at: null });
+  assert.equal(after.credits.codex.spent_in_session, 0);
+  assert.equal(after.credits.codex.drawing, false);
+  assert.equal(after.plan.vetoes.codex, undefined);
+  assert.ok(after.plan.order.code.includes("codex"));
+  // Five-hour at 100% with weekly at 50% and the balance 10 -> 9; 60 s after the five-hour reset the window is
+  // fresh (0%, anchored at first use), not absent, and nothing is drawing.
+  const fiveReset = f.now + 3600;
+  const weekly: [number, number] = [50, f.now + 3 * 86400];
+  f.write(
+    ".codex/sessions/rollout-1.jsonl",
+    [codexLine(f.now, [90, fiveReset], weekly, "10"), codexLine(f.now, [100, fiveReset], weekly, "9"), ""].join("\n"),
+  );
+  assert.equal(JSON.parse(f.runLimits(["--json"], f.now)).plan.vetoes.codex, "drawing credits");
+  const fresh = JSON.parse(f.runLimits(["--json"], fiveReset + 60));
+  assert.deepEqual(fresh.codex.five_hour, { used_percentage: 0, resets_at: null });
+  assert.equal(fresh.credits.codex.drawing, false);
+  assert.equal(fresh.plan.pools.codex.five_hour_used, 0);
+  assert.equal(fresh.plan.vetoes.codex, undefined);
+});
+
+test("round 2 priority 1: in-rollout resets restart the credit baseline without credits or a usage drop", t => {
+  const f = fixture(t);
+  const t1 = f.now + 3600;
+  const weekly: [number, number] = [50, f.now + 3 * 86400];
+  const run = (lines: string[]) => {
+    f.write(".codex/sessions/rollout-1.jsonl", `${lines.join("\n")}\n`);
+    return JSON.parse(f.runLimits(["--json"], t1 + 600)).credits.codex;
+  };
+  // The reset record carries no credits block: the next block is the new baseline.
+  const noCredits = run([
+    codexLine(f.now, [100, t1], weekly, "10"),
+    codexLine(f.now + 60, [100, t1], weekly, "9"),
+    codexLine(t1 + 60, [5, t1 + 5 * 3600], weekly, null),
+    codexLine(t1 + 120, [8, t1 + 5 * 3600], weekly, "9"),
+  ]);
+  assert.equal(noCredits.spent_in_session, 0);
+  assert.equal(noCredits.drawing, false);
+  // Usage flat across the reset: the reset time jumped forward on a window in use.
+  const jumped = run([
+    codexLine(f.now, [60, t1], weekly, "10"),
+    codexLine(f.now + 60, [60, t1], weekly, "9"),
+    codexLine(f.now + 120, [60, t1 + 5 * 3600], weekly, "9"),
+  ]);
+  assert.equal(jumped.spent_in_session, 0);
+  // Usage and reset time flat (jitter only), but the record is past the previous reset.
+  const elapsed = run([
+    codexLine(f.now, [60, t1], weekly, "10"),
+    codexLine(f.now + 60, [60, t1], weekly, "9"),
+    codexLine(t1 + 10, [60, t1 + 200], weekly, "9"),
+  ]);
+  assert.equal(elapsed.spent_in_session, 0);
+  // Control: the same draw with no reset is still a falling balance.
+  const control = run([
+    codexLine(f.now, [60, t1 + 3600], weekly, "10"),
+    codexLine(f.now + 60, [60, t1 + 3600], weekly, "9"),
+  ]);
+  assert.equal(control.spent_in_session, 1);
+  assert.equal(control.drawing, true);
+});
+
+test("round 2 priority 1: printLimits clears the credit draw when the async probes cross a Codex reset", t => {
+  const f = fixture(t);
+  const t0 = f.now;
+  const reset = t0 + 10;
+  const weekly: [number, number] = [50, t0 + 3 * 86400];
+  f.write(
+    ".codex/sessions/rollout-1.jsonl",
+    [codexLine(t0, [90, reset], weekly, "10"), codexLine(t0, [100, reset], weekly, "9"), ""].join("\n"),
+  );
+  const limitsUrl = new URL("../scripts/limits.mjs", import.meta.url).href;
+  const out = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { printLimits } from ${JSON.stringify(limitsUrl)};
+         let nowMs = ${t0 * 1000};
+         Date.now = () => nowMs;
+         const claude = { five_hour: null, seven_day: null, unknown_reasons: {}, updated_age_minutes: null };
+         const fetchAgy = async () => {
+           nowMs = ${(reset + 5) * 1000};
+           return { ok: false, reason: "offline" };
+         };
+         await printLimits(true, claude, undefined, fetchAgy);`,
+      ],
+      { env: f.env, encoding: "utf8", timeout: 5000 },
+    ),
+  );
+  assert.deepEqual(out.codex.five_hour, { used_percentage: 0, resets_at: null });
+  assert.equal(out.credits.codex.spent_in_session, 0);
+  assert.equal(out.credits.codex.drawing, false);
+  assert.equal(out.plan.vetoes.codex, undefined);
+});
