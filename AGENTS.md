@@ -80,7 +80,7 @@ restrict a pool per session.
 | Planning, dispatch, merge decisions, retros | orchestrator | Claude Code | Codex |
 | Code: engine, rules, schema, scripts, tests, UI, debugging | coder | Codex | Claude Code |
 | A year's or a program's figures | data-collector | Codex | Claude Code |
-| Usage planning: model and effort per task, pacing | planner | Gemini (agy, Neon low) | Claude Code |
+| Usage planning: model and effort per task, pacing | planner | Claude Code (Haiku; Sonnet if Haiku is out) | `direct` (no model) |
 
 Split mixed UI and engine issues into stacked branches (engine first), or assign the issue to whoever owns most of it.
 
@@ -90,7 +90,7 @@ the exact model and effort in the brief; frontmatter and tool defaults are only 
 Markdown, one-area fixes, small UI tweaks; Complex: engine refactors, complicated UI. For `codex -m`, take the slug in
 `~/.codex/models_cache.json` matching exactly `gpt-<version>-sol` (or `-astra`) with the highest version, compared
 numerically (6.10 > 6.9); Claude aliases resolve to the newest. Standard is Sol and Strong is Astra: distinct models.
-Model choices: AA leaderboard and project review data, 2026-12-09.
+Model choices: Artificial Analysis leaderboard and project review-pair data, 2026-12-09.
 
 | Role / class | Primary (Codex) | Gemini (agy) when Codex is out or vetoed |
 | --- | --- | --- |
@@ -99,20 +99,22 @@ Model choices: AA leaderboard and project review data, 2026-12-09.
 | Coder Normal schema/scripts/tests/UI | Sol `xhigh` | Neon `high` |
 | Coder Complex | Astra `xhigh` | Neon `high` |
 | Data collector | Sol `high` | Neon `high`; every value must trace to a quoted source |
-| Review round 1 | Sol `xhigh` (`max` Complex); pair with Neon `high` (or `medium`, trial) on Normal/Complex code | Neon `high`, never the sole approval on Normal/Complex code |
+| Review round 1 | Sol `xhigh`; pair with Neon `high` (or `medium`, trial) on Normal/Complex code | Neon `high`, never the sole approval on Normal/Complex code |
 | Review round 2 | Sol `high` | Neon `medium` |
-| Planner | the limits script's direct plan, or Sol `low` | Neon `low` |
+| Planner | Claude Haiku `medium` (Sonnet if Haiku is out); `direct`, the limits script's plan, needs no model | — |
 
 Claude Opus orchestrates and takes worker jobs (delta reviews, docs) only from quota that would otherwise expire; no
-Sonnet reviews. Hydrogen is no longer a default: Neon dominates it at equal cost. Effort is as listed; elsewhere it
-defaults to `high`, with `medium` only for Markdown or mechanical work.
+Sonnet reviews. Opus jobs follow CLAUDE.md's usage ladder: no new dispatch at 65% five-hour or 90% seven-day.
+Hydrogen is no longer a default: Neon dominates it at equal cost. Effort defaults to `high` and is capped there except
+where listed; use `medium` only for Markdown or mechanical work.
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
-reviews; wait if none qualifies. Every review is adversarial. A pair uses distinct models; for either slot, prefer a
-fallback in that slot's family, excluding the other reviewer's model. Wait for a usage-paused slot. Require both
-posted verdicts. The orchestrator rules on ranking disagreements and records the ruling in the fix brief. For round 2,
-prefer the reviewer whose findings drove the fix if still eligible, else the next eligible model in the table.
-Retros report class, model and effort per issue.
+reviews. Every review is adversarial. Round 2 and other single reviews get one reviewer. If a pair slot's model is
+excluded, take it from the same family: Astra `high` for Codex, Opus `high` for Claude, Neon `high` for Gemini; Opus
+may still review Gemini-authored PRs from spare quota. Wait only when no family has an eligible model, or for a
+usage-paused slot. A pair uses distinct models; require both posted verdicts. The orchestrator rules on ranking
+disagreements in the fix brief. Round 2 prefers the reviewer whose findings drove the fix if still eligible, else the
+next eligible model in the table. Retros report class, model and effort per issue.
 
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
@@ -161,7 +163,7 @@ steps to any agent sent review fixes. Wrap every CI wait in `timeout` or a fixed
 
 ## Tool notes
 **Claude Code:** see `CLAUDE.md`. **Codex:** `.claude/` files don't configure Codex (tools, isolation,
-permissions); `.codex/hooks.json` does, and models come from the tier table. Create worktrees explicitly, follow
+permissions); `.codex/hooks.json` does, and models come from "Models and effort". Create worktrees explicitly, follow
 the active sandbox and approvals, and put your actual model and effort in review headers. Dispatched with network
 on, do your own `npm ci`, `gh` and push steps; `.git` stays read-only, so request escalation for `git commit`, the
 browser and the like; a sandbox denial is never a reason to stop.
