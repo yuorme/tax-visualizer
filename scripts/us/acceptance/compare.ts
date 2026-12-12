@@ -1,7 +1,17 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
+import type { PublicationProfilesFile } from "../../../src/us/data/schema.ts";
 import { launchCases } from "./cases.ts";
-import { handStates, localIncome, separateComponents, statePayroll } from "./scope.ts";
+import {
+  creditPrograms,
+  handStates,
+  localIncome,
+  payrollPrograms,
+  separateCredits,
+  separatePayrollPrograms,
+  statePayroll,
+} from "./scope.ts";
 
 const sources = new URL("../../../docs/verification/2026/sources/", import.meta.url);
 const keyFields = ["state", "profile", "tenure"];
@@ -11,11 +21,23 @@ export const differenceFields = [
   "federal",
   "stateTax",
   "local",
+  "localWage",
+  "occupational",
+  "localRefund",
   "payroll",
   "federalRefund",
   "stateRefund",
-  "matchedPayment",
+  "federalBeforeRefund",
+  "stateBeforeRefund",
+  "federalEitc",
+  "programCredit",
+  "socialSecurity",
+  "medicare",
+  "additionalMedicare",
+  "statePayrollTax",
+  "worstPayrollProgram",
 ] as const;
+type YieldOf<T> = T extends Iterable<infer R> ? R : never;
 type Row = Record<string, string>;
 function key(row: Row) {
   return keyFields.map(field => row[field]).join("/");
@@ -44,21 +66,46 @@ export function readTable(name: string) {
 
 function value(row: Row, field: string) {
   const cell = row[field];
-  assert.ok(cell && Number.isFinite(Number(cell)), `${key(row)} missing ${field}`);
+  assert.ok(cell?.trim() && Number.isFinite(Number(cell)), `${key(row)} missing ${field}`);
   return Number(cell);
 }
 
-export function* comparisons() {
-  const oracle = readTable("policyengine");
-  const hand = readTable("hand");
-  for (const { input, digest, result } of launchCases()) {
+export function validateExclusions(exclusions: Record<string, readonly [string, string]>) {
+  for (const [component, [reason, source]] of Object.entries(exclusions)) {
+    assert.ok(reason.trim(), `missing exclusion reason for ${component}`);
+    assert.ok(source.trim() && fs.statSync(new URL(source, sources)).isFile(), `missing source for ${component}`);
+  }
+}
+
+export function* comparisons(
+  oracle = readTable("policyengine"),
+  hand = readTable("hand"),
+  cases: Iterable<YieldOf<ReturnType<typeof launchCases>>> = launchCases(),
+) {
+  validateExclusions({ ...separatePayrollPrograms, ...separateCredits });
+  for (const { input, digest, result } of cases) {
     const { state, profile, tenure } = input;
     const id = [state, profile, tenure].join("/");
     const row = oracle.get(id);
-    assert.equal(row?.digest, digest, `${id}: recapture changed launch inputs`);
-    assert.ok(row);
+    const sheet = hand.get(id);
+    hand.delete(id);
+    if (!row) continue; // The jurisdiction coverage check requires this exact profile/tenure key.
+    assert.equal(row.digest, digest, `${id}: recapture changed launch inputs`);
     oracle.delete(id);
     const pe = (field: string) => value(row, field);
+    if (input.incomeTaxPayment !== null) {
+      const localPaid = Math.min(input.localPayment, input.incomeTaxPayment);
+      assert.ok(Math.abs(pe("local_income_tax") - localPaid) < 0.01, `${id} local payment`);
+      assert.ok(
+        Math.abs(pe("state_withheld_income_tax") - (input.incomeTaxPayment - localPaid)) < 0.01,
+        `${id} state payment`,
+      );
+      assert.ok(
+        Math.abs(pe("state_and_local_sales_or_income_tax") - Math.max(input.incomeTaxPayment, input.salesTax ?? 0)) <
+          0.01,
+        `${id} Schedule A payment`,
+      );
+    }
     const lines = result.tax.lines;
     const sum = (group: typeof lines) =>
       group.reduce((n, l) => n + (l.status === "inapplicable" ? 0 : (l.amount ?? NaN)), 0);
@@ -76,29 +123,34 @@ export function* comparisons() {
         : NaN;
     const payrollLines = lines.filter(l => l.category === "employee-payroll" && l.jurisdiction !== "US");
     const separatePayroll = payrollLines.filter(
-      l => !statePayroll.has(state) || Object.hasOwn(separateComponents, l.id),
+      l => !statePayroll.has(state) || Object.hasOwn(separatePayrollPrograms, l.id),
     );
-    const payroll =
-      line("federal-social-security") -
-      pe("employee_social_security_tax") +
-      line("federal-medicare") -
-      pe("employee_medicare_tax") +
-      line("federal-additional-medicare") -
-      pe("additional_medicare_tax") +
-      sum(payrollLines.filter(l => !separatePayroll.includes(l))) -
-      pe("employee_state_payroll_tax");
-    const locals = sum(lines.filter(l => l.category === "local-income" || l.category === "refundable-credit"));
-    const local = localIncome.has(state)
-      ? locals -
-        pe("local_income_tax_before_refundable_credits") -
-        pe("local_occupational_tax") +
-        pe("household_refundable_local_tax_credits")
+    const socialSecurity = line("federal-social-security") - pe("employee_social_security_tax");
+    const medicare = line("federal-medicare") - pe("employee_medicare_tax");
+    const additionalMedicare = line("federal-additional-medicare") - pe("additional_medicare_tax");
+    const statePayrollTax =
+      sum(payrollLines.filter(l => !separatePayroll.includes(l))) - pe("employee_state_payroll_tax");
+    const payroll = socialSecurity + medicare + additionalMedicare + statePayrollTax;
+    const programDeltas = Object.entries(payrollPrograms[state] ?? {}).map(([id, name]) => line(id) - pe(name));
+    const worstPayrollProgram = Math.max(0, ...programDeltas.map(Math.abs));
+    const localCharges = sum(lines.filter(l => l.category === "local-income"));
+    const occupationalLocality = state === "CO" || state === "KY";
+    const localWage = localIncome.has(state)
+      ? (occupationalLocality ? 0 : localCharges) - pe("local_income_tax_before_refundable_credits")
       : 0;
+    const occupational = localIncome.has(state)
+      ? (occupationalLocality ? localCharges : 0) - pe("local_occupational_tax")
+      : 0;
+    const localRefund = localIncome.has(state)
+      ? -sum(lines.filter(l => l.category === "refundable-credit")) - pe("household_refundable_local_tax_credits")
+      : 0;
+    const local = localWage + occupational - localRefund;
     const priced = result.incomeTax.status === "complete";
     const federal = priced ? line("federal-income") - pe("income_tax") : NaN;
     // Both income lines already net refundable credits. Separate claim forms paid in cash may be in the
     // engine's state net, and PE reports them in a benefit aggregate. A positive PE refund reduces expected tax.
-    const unmodeledCredit = Object.keys(separateComponents).reduce((n, program) => n + credit(program), 0);
+    const excludedCredits = Object.keys(separateCredits).filter(id => id.startsWith(`${state.toLowerCase()}-`));
+    const unmodeledCredit = excludedCredits.reduce((n, program) => n + credit(program), 0);
     const propertyRelief = state === "ND" && input.property !== null ? line("property") - input.property : 0;
     const stateTax = priced
       ? line("state-income") +
@@ -122,60 +174,59 @@ export function* comparisons() {
       result.incomeTax.status === "complete"
         ? result.incomeTax.value.stateTaxes.flatMap(t => t.refundableCredits).reduce((n, c) => n + c.amount, 0) -
           unmodeledCredit -
+          // The engine reports the entire Kansas EITC award as refundable; PE splits the same
+          // entitlement between the tax offset and excess refund. Compare the full award on both sides.
           pe("state_refundable_credits") -
+          pe("ks_nonrefundable_eitc") -
           pe("state_property_tax_refunds") -
           pe("nj_property_tax_relief") -
           pe("tn_elderly_property_tax_relief") -
           pe("wa_senior_disabled_property_tax_exemption")
         : NaN;
-    const matchedPayment =
-      delta +
-      pe("income_tax") -
-      pe("matched_payment_income_tax") +
-      pe("state_income_tax") -
-      pe("matched_payment_state_income_tax");
+    const federalEitc =
+      result.incomeTax.status === "complete" ? result.incomeTax.value.federal.earnedIncomeCredit - pe("eitc") : NaN;
+    const programDeltasCredit = Object.entries(creditPrograms[state] ?? {}).map(([id, name]) => credit(id) - pe(name));
+    // Keep the sign to distinguish an excess credit from a missing one.
+    const programCredit = programDeltasCredit.reduce(
+      (worst, diff) => (Math.abs(worst) > Math.abs(diff) ? worst : diff),
+      0,
+    );
     let handDelta: number | undefined;
-    if (handStates.has(state)) {
-      const sheet = hand.get(id);
-      assert.ok(sheet, `missing hand worksheet for ${id}`);
-      hand.delete(id);
-      const pairs = [
-        [line("sales"), "sales"],
-        [line("property"), "property"],
-        [line("federal-gasoline"), "federal_gasoline"],
-        [line("state-gasoline"), "state_gasoline"],
-        [locals, "local_income"],
-        [sum(separatePayroll), "other_payroll"],
-      ] as const;
-      // Validate the gross bill and each consumption line even if a separate income return is missing.
-      const differences = pairs.map(([actual, field]) => actual - value(sheet, field));
-      for (const [i, diff] of differences.entries()) {
-        assert.ok(Math.abs(diff) < 0.01, `${id} hand ${pairs[i][1]} differs by ${diff}`);
-      }
-      if (sheet.nh_dp8 !== "") {
-        handDelta =
-          differences.reduce((n, diff) => n + diff, 0) +
-          value(sheet, "wy_property_refund") +
-          value(sheet, "nh_dp8") -
-          unmodeledCredit;
-      }
-      if (result.tax.status === "complete" && handDelta !== undefined) {
-        // Reconcile the published signed total directly to external amounts; a new ledger line needs coverage.
-        const expected =
-          pe("income_tax") +
-          pe("state_income_tax") -
-          pe("state_property_tax_refunds") -
-          pe("nj_property_tax_relief") -
-          pe("tn_elderly_property_tax_relief") -
-          pe("wa_senior_disabled_property_tax_exemption") +
-          pe("employee_social_security_tax") +
-          pe("employee_medicare_tax") +
-          pe("additional_medicare_tax") +
-          pe("employee_state_payroll_tax") +
-          pairs.reduce((n, [, field]) => n + value(sheet, field), 0) -
-          value(sheet, "wy_property_refund") -
-          value(sheet, "nh_dp8");
-        assert.ok(Math.abs(result.tax.netYearlyTax - expected - delta - handDelta) < 0.01, id);
+    let handComponents: number[] = [];
+    if (sheet && handStates.has(state)) {
+      // Sign every component as tax. Match each excluded program to its own independent cell,
+      // even when the worksheet expects zero. A missing cell provides no evidence.
+      const pairs: [string, number, number][] = [
+        ["sales", line("sales"), 1],
+        ["property", line("property"), 1],
+        ["federal_gasoline", line("federal-gasoline"), 1],
+        ["state_gasoline", line("state-gasoline"), 1],
+        ["county-income", line("county-income"), 1],
+        ["city-income", line("city-income"), 1],
+        ...separatePayroll.map((l): [string, number, number] => [l.id, sum([l]), 1]),
+        ...excludedCredits.map((id): [string, number, number] => [id, credit(id), -1]),
+      ];
+      if (
+        pairs.every(([field]) => sheet[field]?.trim()) &&
+        separatePayroll.every(l => Object.hasOwn(separatePayrollPrograms, l.id))
+      ) {
+        handComponents = pairs.map(([field, actual, sign]) => sign * (actual - value(sheet, field)));
+        handDelta = handComponents.reduce((n, diff) => n + diff, 0);
+        if (result.tax.status === "complete") {
+          const expected =
+            pe("income_tax") +
+            pe("state_income_tax") -
+            pe("state_property_tax_refunds") -
+            pe("nj_property_tax_relief") -
+            pe("tn_elderly_property_tax_relief") -
+            pe("wa_senior_disabled_property_tax_exemption") +
+            pe("employee_social_security_tax") +
+            pe("employee_medicare_tax") +
+            pe("additional_medicare_tax") +
+            pe("employee_state_payroll_tax") +
+            pairs.reduce((n, [field, , sign]) => n + sign * value(sheet, field), 0);
+          assert.ok(Math.abs(result.tax.netYearlyTax - expected - delta - handDelta) < 0.01, id);
+        }
       }
     }
     yield {
@@ -186,9 +237,21 @@ export function* comparisons() {
       federal,
       stateTax,
       local,
+      localWage,
+      occupational,
+      localRefund,
       payroll,
       delta,
-      matchedPayment,
+      socialSecurity,
+      medicare,
+      additionalMedicare,
+      statePayrollTax,
+      worstPayrollProgram,
+      handComponents,
+      federalBeforeRefund: federal + federalRefund,
+      stateBeforeRefund: stateTax + stateRefund,
+      federalEitc,
+      programCredit,
       handDelta,
       complete: result.tax.status === "complete",
       federalRefund,
@@ -201,11 +264,37 @@ export function* comparisons() {
   assert.equal(hand.size, 0, "unexpected hand rows");
 }
 
-export function acceptsRun(run: { complete: boolean; delta: number; handDelta?: number }) {
+type Differences = Record<(typeof differenceFields)[number], number>;
+export function modeledAgreement(run: Differences) {
+  return differenceFields.every(field => Math.abs(run[field]) <= tolerance);
+}
+
+export function outcome(run: Differences & { complete: boolean }) {
+  return !run.complete ? "incomplete" : modeledAgreement(run) ? "within" : "mismatch";
+}
+
+export function acceptsRun(run: Differences & { complete: boolean; handDelta?: number; handComponents: number[] }) {
   return (
     run.complete &&
-    Math.abs(run.delta) <= tolerance &&
+    modeledAgreement(run) &&
     run.handDelta !== undefined &&
+    run.handComponents.every(diff => Math.abs(diff) <= tolerance) &&
     Math.abs(run.delta + run.handDelta) <= tolerance
+  );
+}
+
+type Comparison = YieldOf<ReturnType<typeof comparisons>>;
+
+export function evidencedJurisdictions(launch: PublicationProfilesFile, runs: Iterable<Comparison> = comparisons()) {
+  const passing = new Set<string>();
+  for (const run of runs) if (acceptsRun(run)) passing.add(run.id);
+  return new Set(
+    jurisdictionSchema.options.filter(
+      code =>
+        launch.profiles.length &&
+        launch.profiles.every(
+          p => p.tenures.length && p.tenures.every(t => passing.has([code.slice(3), p.id, t].join("/"))),
+        ),
+    ),
   );
 }

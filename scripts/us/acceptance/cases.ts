@@ -1,7 +1,12 @@
-// Both the oracle exporter and the comparison run publication's actual home scenario.
+// Both the oracle exporter and comparison use the launch household with the same locality and claim facts.
+import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { type ResolvedInput, taxYearSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
+import type { JurisdictionData } from "../../../src/us/data/schema.ts";
+import { rows } from "../../../src/us/engine/federal/parameters.ts";
+import { calculateWageBases } from "../../../src/us/engine/federal/wages.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
@@ -10,15 +15,60 @@ function amount(input: ResolvedInput) {
   return input.status === "available" ? input.value : input.status === "inapplicable" ? 0 : null;
 }
 
+// Pick a shared residence/worksite for PE's local tax registry. The engine's defaults are
+// population-weighted statewide proxies. The hand comparison still has to cover those defaults.
+type Locality = { county: string; overrides: Omit<NonNullable<UsScenario["homeOverrides"]>, "year" | "home"> };
+const noWageTax = { countyEffectivePercentOfGross: 0, cityEffectivePercentOfGross: 0 };
+const geography: Record<string, Locality> = {
+  CO: { county: "ADAMS_COUNTY_CO", overrides: noWageTax }, // Outside the taxing cities.
+  DE: { county: "KENT_COUNTY_DE", overrides: noWageTax },
+  IN: { county: "ADAMS_COUNTY_IN", overrides: { inCountyFips: "001", cityEffectivePercentOfGross: 0 } },
+  KY: { county: "ANDERSON_COUNTY_KY", overrides: noWageTax }, // Lawrenceburg.
+  MD: { county: "ALLEGANY_COUNTY_MD", overrides: { marylandLocality: "allegany" } },
+  MO: { county: "JACKSON_COUNTY_MO", overrides: noWageTax }, // Kansas City.
+  NY: { county: "ALBANY_COUNTY_NY", overrides: noWageTax },
+  OR: { county: "BAKER_COUNTY_OR", overrides: noWageTax },
+  PA: { county: "SUSQUEHANNA_COUNTY_PA", overrides: noWageTax }, // Apolacon Township, PSD 580401.
+  VT: { county: "ADDISON_COUNTY_VT", overrides: {} },
+};
+
+// The public Vermont model averages county awards. Run its same formula with the residence distribution
+// concentrated in Addison, retaining the published rents, limits, claim year and county population.
+function comparisonColumn(column: JurisdictionData) {
+  if (column.jurisdiction !== "US-VT") return column;
+  const copy = structuredClone(column);
+  const housing = copy.housingCredits;
+  assert.equal(housing.status, "available");
+  const program = housing.programs.find(p => p.id === "vt-renter-credit");
+  assert.ok(program);
+  const county = rows(program.params["county-schedule"], "county-schedule").find(c => c.county === "Addison");
+  assert.ok(county);
+  program.params["county-schedule"] = [{ fields: county }];
+  program.params["population-total"] = county.residents;
+  return copy;
+}
+
 export function* launchCases() {
   const year = taxYearSchema.value;
   const data = loadYear(year);
   const launch = loadProfiles(year);
   for (const column of data.jurisdictions) {
-    const homeData = { ...data, jurisdictions: [column] };
+    const homeData = { ...data, jurisdictions: [comparisonColumn(column)] };
+    const state = column.jurisdiction.slice(3);
+    const locality = geography[state];
     for (const profile of launch.profiles) {
       for (const tenure of profile.tenures) {
         const scenario = profileScenario(profile, tenure, column.jurisdiction);
+        if (locality)
+          scenario.homeOverrides = { ...scenario.homeOverrides, home: scenario.home, year, ...locality.overrides };
+        if (state === "MO" && scenario.homeOverrides) {
+          // Kansas City's 1% applies to Box 1 wages. The engine accepts an effective rate on gross.
+          const wages = calculateWageBases(scenario, data.federal);
+          assert.equal(wages.status, "complete");
+          const gross = wages.value.reduce((n, w) => n + w.grossAnnualWages, 0);
+          const taxable = wages.value.reduce((n, w) => n + w.federalIncomeWages, 0);
+          scenario.homeOverrides.cityEffectivePercentOfGross = gross ? taxable / gross : 0;
+        }
         const {
           quantities: q,
           results: [result],
@@ -26,7 +76,12 @@ export function* launchCases() {
         if (q.workers.status !== "complete") throw new Error(JSON.stringify(q.workers.gaps));
         const input = {
           year,
-          state: column.jurisdiction.slice(3),
+          state,
+          county: locality?.county ?? null,
+          // The launch profiles have no separate MI heating claim or MN/ND prior-period receipt.
+          heatingClaim: !!scenario.homeOverrides?.miHomeHeating,
+          homesteadReceipt: !!scenario.homeOverrides?.mnHomesteadRefundReceived,
+          renterRefundClaim: scenario.homeOverrides?.ndPropertyRelief?.tenure === "renter",
           profile: profile.id,
           tenure,
           filingUnit: scenario.filingUnit,
@@ -45,8 +100,11 @@ export function* launchCases() {
           charity: amount(q.annualCharitableGifts),
           medical: amount(q.annualUnreimbursedMedical),
           salesTax: amount(result.inputs.eligibleGeneralSalesTax),
-          // Used only in a second diagnostic simulation to isolate Schedule A payment assumptions.
-          // The acceptance simulation derives its own withholding independently.
+          // Payment inputs are distinct from the liabilities calculated by PE. Itemized returns can
+          // also include state-plan payments on line 5a. Keep local remittances separate for state addbacks.
+          localPayment: result.tax.lines
+            .filter(l => l.category === "local-income")
+            .reduce((n, l) => n + (l.amount ?? 0), 0),
           incomeTaxPayment:
             result.incomeTax.status === "complete"
               ? result.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value

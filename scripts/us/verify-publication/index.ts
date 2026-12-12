@@ -4,6 +4,7 @@
 //   npm run verify:publication -- --write      rewrite status.yaml from this run
 //   npm run verify:publication -- --markdown   also print the jurisdiction table as Markdown
 //   npm run verify:publication -- --bundle     also measure dist/index.html (run npm run build first) and zod copies
+
 import fs from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { Document } from "yaml";
@@ -14,6 +15,7 @@ import type { PublicationStatusFile } from "../../../src/us/data/schema.ts";
 import { checkJurisdiction, type JurisdictionCheck } from "../../../src/us/publication/check.ts";
 import { loadProfiles, loadStatus, statusPath } from "../../../src/us/publication/load.ts";
 import { publicationStatus } from "../../../src/us/publication/status.ts";
+import { evidencedJurisdictions } from "../acceptance/compare.ts";
 import { pageSize, zodCopies } from "./bundle.ts";
 import { editorBlockers, editorSource } from "./editor.ts";
 
@@ -45,7 +47,13 @@ for (const column of data.jurisdictions) {
   });
 }
 // Timing stays out of the decision: it varies by machine and load, so status.yaml must not depend on it.
-const computed = publicationStatus(data, launch, checks, launchBlockers);
+const evidence = evidencedJurisdictions(launch);
+const unsupported = launch.acceptance.verifiedJurisdictions.filter(code => !evidence.has(code));
+if (unsupported.length) {
+  console.error(`Missing passing launch evidence for declared jurisdictions: ${unsupported.join(", ")}`);
+  process.exitCode = 1;
+}
+const computed = publicationStatus(data, launch, checks, launchBlockers, evidence);
 
 const codes = Object.keys(computed.jurisdictions) as (keyof typeof computed.jurisdictions)[];
 // Own blockers leave out the acceptance blocker that every jurisdiction carries until the comparisons exist.

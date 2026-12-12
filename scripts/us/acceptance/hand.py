@@ -74,12 +74,23 @@ def wy_refund(row, bill, counties):
     return weighted / sum(c[0] for c in counties)
 
 
+# Each out-of-scope employee program has its own independent worksheet cell (P7 inventory).
+PAYROLL = {
+    "AK": "ak-other-employee-programs-zero", "FL": "fl-employee-program-default",
+    "NH": "nh-no-mandatory-worker-premium", "NV": "nv-employee-payroll-zero",
+    "SD": "sd-other-worker-payroll", "TN": "tn-employee-payroll-zero",
+    "TX": "tx-employee-payroll-zero", "WA": "wa-ui-employee-zero", "WY": "wy-employee-payroll-zero",
+}
+EXCLUDED = (*PAYROLL.values(), "wa-workers-compensation-employee",
+            "wy-property-tax-refund", "nh-low-moderate-property-relief")
+
+
 def main():
     housing = census_housing()
     counties = wy_counties()
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(("state", "profile", "tenure", "sales", "property", "federal_gasoline", "state_gasoline",
-                     "local_income", "other_payroll", "wy_property_refund", "nh_dp8"))
+                     "county-income", "city-income", *EXCLUDED))
     for line in sys.stdin:
         r = json.loads(line)
         if r["state"] not in TABLE:
@@ -93,12 +104,19 @@ def main():
         payroll = workers * 2080 * (.0099 + .0003 + .1912) / 2 if r["state"] == "WA" else 0
         refund = wy_refund(r, bill, counties) if r["state"] == "WY" else 0
         amounts = (r["spending"] * sales / 100, bill, gallons * .184, gallons * (181 * jan + 184 * jul) / 365,
-                   0, payroll, refund)
+                   0, 0)
         # NH DP-8 lines 12-17 need the actual parcel and municipal equalization/rate to price an eligible owner.
         cap = 37000 if r["filingUnit"]["filingStatus"] == "single" else 47000
         needs_parcel = r["state"] == "NH" and r["tenure"] == "owner" and household_income(r, "taxable") <= cap
+        expected = {PAYROLL[r["state"]]: 0}
+        if r["state"] == "WA":
+            expected["wa-workers-compensation-employee"] = payroll
+        if r["state"] == "WY":
+            expected["wy-property-tax-refund"] = refund
+        if r["state"] == "NH" and not needs_parcel:
+            expected["nh-low-moderate-property-relief"] = 0
         writer.writerow((*(r[k] for k in ("state", "profile", "tenure")), *(f"{v:.4f}" for v in amounts),
-                         "" if needs_parcel else "0.0000"))
+                         *(f"{expected[k]:.4f}" if k in expected else "" for k in EXCLUDED)))
 
 
 if __name__ == "__main__":

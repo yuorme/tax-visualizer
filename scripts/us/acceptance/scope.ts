@@ -1,6 +1,24 @@
 // Exact non-PE components of otherwise comparable aggregates. Sources are cached publisher extracts in
 // docs/verification/2026/sources/. Neither these entries nor the mismatch inventory waive a jurisdiction.
-export const separateComponents = {
+export const separatePayrollPrograms = {
+  "ak-other-employee-programs-zero": [
+    "The AK PE line covers UI. The remaining statutory employee programs have no premium.",
+    "p4-w-dol-tdi.txt",
+  ],
+  "fl-employee-program-default": ["Florida reemployment contributions are employer payments.", "p4-sa-fl-ui.txt"],
+  "nh-no-mandatory-worker-premium": [
+    "NH paid leave participation is voluntary for these private employers.",
+    "p4-ne-fix-nh-pfml-currentlaw.txt",
+  ],
+  "nv-employee-payroll-zero": ["Nevada employers pay the unemployment contribution.", "p4-w-nv-ui.txt"],
+  "sd-other-worker-payroll": ["South Dakota UI is employer financed.", "p4-mw-ui-financing.txt"],
+  "tn-employee-payroll-zero": ["Tennessee collects no employee UI premium.", "p4-mw-ui-financing.txt"],
+  "tx-employee-payroll-zero": ["Texas unemployment contributions are employer funded.", "p4-sc-tx-ui.txt"],
+  "wa-ui-employee-zero": [
+    "The Washington employee contribution covers PFML and Cares. UI is employer funded.",
+    "p4-mw-ui-financing.txt",
+  ],
+  "wy-employee-payroll-zero": ["Wyoming's unemployment tax is paid by employers.", "p4-w-wy-ui-rates.txt"],
   "hi-prepaid-health-premium-limit": ["PE's HI payroll aggregate includes TDI alone.", "p4-w-hi-phc-plan-types.txt"],
   "nm-workers-compensation-assessment": ["PE omits the quarterly worker administration fee.", "p4-w-nm-payroll.txt"],
   "or-workers-benefit-fund": ["PE aggregates Paid Leave and transit. WBF is assessed per hour.", "p4-w-or-wbf.txt"],
@@ -8,6 +26,9 @@ export const separateComponents = {
     "PE aggregates PFML and WA Cares. L&I charges by class and hour.",
     "p4-w-wa-wc-rates.txt",
   ],
+} as const;
+
+export const separateCredits = {
   "md-homeowners-credit": [
     "Maryland HTC is a separate property relief application outside PE's return.",
     "p4-sa-md-owner-credit.txt",
@@ -39,3 +60,37 @@ export const separateComponents = {
 export const statePayroll = new Set("AK CA CO CT DE HI MA ME MN NJ NY OR PA RI VT WA".split(" "));
 export const localIncome = new Set("CO DE IN KY MD MO NY OR PA".split(" "));
 export const handStates = new Set("AK FL NH NV SD TN TX WA WY".split(" "));
+
+// PE exposes family and medical leave together in MA. Elsewhere these payroll programs can be checked individually.
+export const payrollPrograms: Record<string, Record<string, string>> = {
+  NJ: {
+    "nj-temporary-disability": "nj_employee_temporary_disability_insurance_contribution",
+    "nj-family-leave": "nj_employee_family_leave_insurance_contribution",
+    "nj-unemployment": "nj_employee_unemployment_insurance_contribution",
+    "nj-workforce": "nj_employee_workforce_fund_contribution",
+  },
+  NY: {
+    "ny-paid-family-leave": "ny_employee_paid_family_leave_contribution",
+    "ny-disability": "ny_employee_disability_benefits_contribution",
+  },
+  OR: {
+    "or-paid-family-medical-leave": "or_employee_paid_leave_contribution",
+    "or-statewide-transit": "or_employee_statewide_transit_tax",
+  },
+  WA: {
+    "wa-paid-family-medical-leave": "wa_employee_paid_leave_contribution",
+    "wa-cares-long-term-care": "wa_employee_long_term_care_contribution",
+  },
+};
+
+// Selected credit programs that PE exposes as individual variables in the capture.
+export const creditPrograms: Record<string, Record<string, string>> = {
+  MI: { "mi-home-heating": "mi_home_heating_credit" },
+  MN: { "mn-renter-credit": "mn_renters_credit" },
+  NJ: { "nj-anchor-prior-year-proxy": "nj_anchor" },
+  OK: { "ok-sales-relief": "ok_stc" },
+  VT: { "vt-renter-credit": "vt_renter_credit" },
+  WA: { "wa-senior-property-exemption": "wa_senior_disabled_property_tax_exemption" },
+  WI: { "wi-homestead": "wi_homestead_credit" },
+  WV: { "wv-homestead-excess-property-tax-credit": "wv_homestead_excess_property_tax_credit" },
+};

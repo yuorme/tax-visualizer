@@ -22,7 +22,7 @@ year: 2026
 # browser worker is #734.
 performance: { maxBarMilliseconds: 100 }
 
-# tests/us/p736 verifies this list against the pinned capture, hand worksheets and complete launch returns.
+# The status writer and freshness check require evidence for every profile and tenure before clearing a listed home.
 acceptance:
   issue: 736
   verifiedJurisdictions: []

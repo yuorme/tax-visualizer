@@ -11,9 +11,13 @@ import {
 import { blockers, compareBlockers, type JurisdictionCheck } from "./check.ts";
 
 /** Missing coverage in any fixture keeps the jurisdiction withheld. */
-export function acceptanceBlocker(launch: PublicationProfilesFile, code: Jurisdiction): PublicationBlocker | undefined {
+export function acceptanceBlocker(
+  launch: PublicationProfilesFile,
+  code: Jurisdiction,
+  evidence: ReadonlySet<Jurisdiction>,
+): PublicationBlocker | undefined {
   const { issue, verifiedJurisdictions } = launch.acceptance;
-  if (verifiedJurisdictions.includes(code)) return undefined;
+  if (verifiedJurisdictions.includes(code) && evidence.has(code)) return undefined;
   return {
     check: "acceptance",
     path: "launch-profiles",
@@ -27,8 +31,9 @@ export function jurisdictionStatus(
   check: JurisdictionCheck,
   launch: PublicationProfilesFile,
   launchBlockers: readonly PublicationBlocker[],
+  evidence: ReadonlySet<Jurisdiction>,
 ): PublicationStatusFile["jurisdictions"][Jurisdiction] {
-  const acceptance = acceptanceBlocker(launch, check.jurisdiction);
+  const acceptance = acceptanceBlocker(launch, check.jurisdiction, evidence);
   const found = [...blockers(check.findings, launch, check.jurisdiction), ...(acceptance ? [acceptance] : [])];
   found.sort(compareBlockers);
   return { status: found.length || launchBlockers.length ? "withheld" : "published", blockers: found };
@@ -39,9 +44,10 @@ export function publicationStatus(
   launch: PublicationProfilesFile,
   checks: readonly JurisdictionCheck[],
   launchBlockers: readonly PublicationBlocker[],
+  evidence: ReadonlySet<Jurisdiction>,
 ): PublicationStatusFile {
   const jurisdictions = Object.fromEntries(
-    checks.map(check => [check.jurisdiction, jurisdictionStatus(check, launch, launchBlockers)]),
+    checks.map(check => [check.jurisdiction, jurisdictionStatus(check, launch, launchBlockers, evidence)]),
   );
   return publicationStatusFileSchema.parse({ year: data.year, launchBlockers, jurisdictions });
 }

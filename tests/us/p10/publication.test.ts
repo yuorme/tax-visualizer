@@ -159,15 +159,18 @@ test("a jurisdiction without findings stays withheld until acceptance and the ed
     skippedEdits: 0,
   };
   const pending = { ...launch, acceptance: { issue: 736, verifiedJurisdictions: [] } };
-  const entry = jurisdictionStatus(clean, pending, []);
+  const entry = jurisdictionStatus(clean, pending, [], new Set());
   assert.deepEqual(
     entry.blockers.map(b => [b.check, b.issues]),
     [["acceptance", [736]]],
   );
   assert.equal(entry.status, "withheld");
   const accepted = { ...launch, acceptance: { issue: 736, verifiedJurisdictions: [clean.jurisdiction] } };
-  assert.equal(jurisdictionStatus({ ...clean, jurisdiction: "US-FL" }, accepted, []).status, "withheld");
-  assert.deepEqual(jurisdictionStatus(clean, accepted, []), { status: "published", blockers: [] });
+  assert.equal(
+    jurisdictionStatus({ ...clean, jurisdiction: "US-FL" }, accepted, [], new Set(["US-TX"])).status,
+    "withheld",
+  );
+  assert.deepEqual(jurisdictionStatus(clean, accepted, [], new Set(["US-TX"])), { status: "published", blockers: [] });
   const launchBlocker = {
     check: "editable-inputs" as const,
     path: "filingUnit.dependentCare",
@@ -175,7 +178,7 @@ test("a jurisdiction without findings stays withheld until acceptance and the ed
     reason: "The US editor cannot enter filingUnit.dependentCare (#730)",
     profiles: ["hoh-child-care/owner"],
   };
-  assert.equal(jurisdictionStatus(clean, accepted, [launchBlocker]).status, "withheld");
+  assert.equal(jurisdictionStatus(clean, accepted, [launchBlocker], new Set(["US-TX"])).status, "withheld");
 });
 
 test("the status schema publishes only a jurisdiction without blockers while no launch blocker remains", () => {

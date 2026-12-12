@@ -1,26 +1,31 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import test from "node:test";
+import { launchCases } from "../../../scripts/us/acceptance/cases.ts";
 import {
   acceptsRun,
   comparisons,
   differenceFields,
+  evidencedJurisdictions,
   readTable,
-  tolerance,
+  outcome as score,
+  validateExclusions,
 } from "../../../scripts/us/acceptance/compare.ts";
-import { handStates, separateComponents } from "../../../scripts/us/acceptance/scope.ts";
+import { handStates } from "../../../scripts/us/acceptance/scope.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
+import { acceptanceBlocker } from "../../../src/us/publication/status.ts";
 
 test("each home is priced against its pinned signed liabilities and first-wave hand worksheets", () => {
   const inventory = readTable("triage");
   const launch = loadProfiles(2026);
-  const runs = new Map<string, boolean[]>();
-  for (const result of comparisons()) {
+  const results = [...comparisons()];
+  const worksheets = readTable("hand");
+  for (const result of results) {
+    assert.equal(worksheets.has(result.id), handStates.has(result.state), result.id);
     const saved = inventory.get(result.id);
     assert.ok(saved, result.id);
     inventory.delete(result.id);
-    const outcome = !result.complete ? "incomplete" : Math.abs(result.delta) <= tolerance ? "within" : "mismatch";
+    const outcome = score(result);
     assert.ok(!result.complete || Number.isFinite(result.delta), result.id);
     assert.equal(saved.outcome, outcome, result.id);
     assert.equal(saved.gaps, result.gaps, result.id);
@@ -35,34 +40,99 @@ test("each home is priced against its pinned signed liabilities and first-wave h
       assert.equal(result.handDelta !== undefined, handStates.has(result.state));
     }
     if (result.complete && result.handDelta !== undefined) {
-      assert.ok(Math.abs(result.handDelta) < 0.01, `${result.id} hand components differ by ${result.handDelta}`);
+      assert.ok(
+        result.handComponents.every(d => Math.abs(d) < 0.01) && Math.abs(result.handDelta) < 0.01,
+        `${result.id} hand components differ by ${result.handDelta}`,
+      );
     }
-    const code = `US-${result.state}`;
-    const cases = runs.get(code) ?? [];
-    cases.push(acceptsRun(result));
-    runs.set(code, cases);
   }
+  // Independent round-one reproductions. A future recapture must still exercise these alignment cases.
+  const byId = new Map(results.map(r => [r.id, r]));
+  assert.equal(byId.get("DC/mfj-high-itemizing/renter")?.stateTax.toFixed(2), "461.70");
+  assert.equal(byId.get("OR/mfj-no-children/owner")?.delta.toFixed(2), "-45.72");
+  assert.equal(byId.get("VT/single-eitc/renter")?.programCredit.toFixed(2), "362.00");
+  assert.equal(byId.get("AL/single-high-itemizing/renter")?.delta.toFixed(2), "-17.77");
   assert.equal(inventory.size, 0, "unexpected triage rows");
-  const profileCount = launch.profiles.reduce((n, profile) => n + profile.tenures.length, 0);
-  assert.deepEqual([...runs.keys()].sort(), [...jurisdictionSchema.options].sort());
-  for (const [code, cases] of runs) assert.equal(cases.length, profileCount, code);
-  const verified = [...runs]
-    .filter(([, cases]) => cases.every(Boolean))
-    .map(([code]) => code)
-    .sort();
-  assert.deepEqual([...launch.acceptance.verifiedJurisdictions].sort(), verified);
-  for (const [reason, source] of Object.values(separateComponents)) {
-    assert.ok(
-      reason.length && fs.existsSync(new URL(`../../../docs/verification/2026/sources/${source}`, import.meta.url)),
-    );
-  }
+  const requiredKeys = jurisdictionSchema.options.flatMap(code =>
+    launch.profiles.flatMap(p => p.tenures.map(t => [code.slice(3), p.id, t].join("/"))),
+  );
+  assert.deepEqual(results.map(r => r.id).sort(), requiredKeys.sort());
+  assert.deepEqual(
+    [...evidencedJurisdictions(launch, results)].sort(),
+    [...launch.acceptance.verifiedJurisdictions].sort(),
+  );
 });
 
-test("acceptance requires a complete return, modeled agreement and the combined signed hand comparison", () => {
-  assert.ok(acceptsRun({ complete: true, delta: -15, handDelta: 0 }));
-  assert.ok(!acceptsRun({ complete: false, delta: 0, handDelta: 0 }));
-  assert.ok(!acceptsRun({ complete: true, delta: 0 }));
-  assert.ok(!acceptsRun({ complete: true, delta: 16, handDelta: -2 }));
-  assert.ok(!acceptsRun({ complete: true, delta: -9, handDelta: -9 }));
-  assert.ok(!acceptsRun({ complete: true, delta: NaN, handDelta: 0 }));
+test("a declared jurisdiction retains the acceptance blocker if its oracle row is deleted", () => {
+  const launch = loadProfiles(2026);
+  const sample = launchCases().next().value;
+  assert.ok(sample);
+  const { state, profile, tenure } = sample.input;
+  const code = jurisdictionSchema.parse(`US-${state}`);
+  const declaration = {
+    ...launch,
+    profiles: [{ ...launch.profiles[0], id: profile, tenures: [tenure] }],
+    acceptance: { ...launch.acceptance, verifiedJurisdictions: [code] },
+  };
+  const id = [state, profile, tenure].join("/");
+  const evidence = (missing: boolean, missingHandField?: string) => {
+    const oracle = readTable("policyengine").get(id);
+    const hand = readTable("hand").get(id);
+    assert.ok(oracle && hand);
+    if (missingHandField) delete hand[missingHandField];
+    const runs = comparisons(new Map(missing ? [] : [[id, oracle]]), new Map([[id, hand]]), [sample].values());
+    return evidencedJurisdictions(declaration, runs);
+  };
+  assert.equal(acceptanceBlocker(declaration, code, evidence(false)), undefined);
+  assert.equal(acceptanceBlocker(declaration, code, evidence(true))?.check, "acceptance");
+  assert.equal(
+    acceptanceBlocker(declaration, code, evidence(false, "ak-other-employee-programs-zero"))?.check,
+    "acceptance",
+  );
+});
+
+test("an exclusion requires a substantive reason and an existing publisher source", () => {
+  for (const reason of ["", "  \t  "]) {
+    assert.throws(() => validateExclusions({ program: [reason, "p4-w-wy-refund-form.txt"] }), /reason/);
+  }
+  assert.throws(() => validateExclusions({ program: ["PE omits this refund.", " "] }), /source/);
+});
+
+test("material component differences survive offsetting taxes and hand expectations", () => {
+  const pass = {
+    complete: true,
+    delta: -15,
+    handDelta: 0,
+    handComponents: [0],
+    federal: 0,
+    stateTax: -15,
+    local: 0,
+    localWage: 0,
+    occupational: 0,
+    localRefund: 0,
+    payroll: 0,
+    federalRefund: 0,
+    stateRefund: 0,
+    federalBeforeRefund: 0,
+    stateBeforeRefund: 0,
+    federalEitc: 0,
+    programCredit: 0,
+    socialSecurity: 0,
+    medicare: 0,
+    additionalMedicare: 0,
+    statePayrollTax: 0,
+    worstPayrollProgram: 0,
+  };
+  assert.ok(acceptsRun(pass));
+  for (const variation of [
+    { complete: false },
+    { handDelta: undefined },
+    { delta: 16, handDelta: -2 },
+    { delta: -9, handDelta: -9 },
+    { delta: NaN },
+    { delta: 12.71, federal: -448.99, stateTax: 461.7 },
+    { statePayrollTax: 0, worstPayrollProgram: 16 },
+    { handComponents: [-16, 16] },
+  ])
+    assert.ok(!acceptsRun({ ...pass, ...variation }));
 });
