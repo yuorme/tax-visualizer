@@ -6,6 +6,7 @@ stdin. Only the household inputs are used. See p736.md for the source of each ra
 
 import csv
 import json
+import re
 import sys
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
@@ -47,8 +48,61 @@ PROGRAMS = (
     "or-paid-family-medical-leave", "or-statewide-transit", "or-workers-benefit-fund",
     "mt-property-tax-assistance", "nm-county-low-income-property-rebate",
     "nm-county-rebate-gross-wages", "nm-county-rebate-after-section125",
+    "nm-low-income-comprehensive-rebate", "nm-line14-gross-wages", "nm-line14-after-section125",
     "default-county-income", "default-city-income",
 )
+
+
+def sales_tables():
+    # Each printed group has three states side by side and six family sizes per state.
+    names = {"Arizona": "AZ", "California": "CA", "Colorado": "CO", "Hawaii": "HI",
+             "Idaho": "ID", "New Mexico": "NM", "Utah": "UT"}
+    tables = {}
+    for group in (SOURCES / "p4-w-irs-2025.txt").read_text().split("\nIncome ")[1:]:
+        header, *lines = group.splitlines()
+        headings = re.findall(r"([A-Za-z ]+?) [\d,]+ ([\d.]+)%", header)
+        for index, (name, percent) in enumerate(headings):
+            if name.strip() not in names:
+                continue
+            bands = []
+            for line in lines:
+                if not line.startswith("$"):
+                    break
+                lower, cells = re.split(r" (?:\$[\d,]+|or more) ", line, maxsplit=1)
+                amounts = [int(n) for n in cells.split()]
+                assert len(amounts) == 18
+                bands.append((int(lower[1:].replace(",", "")), amounts[index * 6:index * 6 + 6]))
+            assert len(bands) == 19
+            tables[names[name.strip()]] = (float(percent), bands)
+    assert tables.keys() == set(names.values())
+    return tables
+
+
+def sales_tax(state, tables, unit, workers):
+    if not SALES[state]:
+        return 0
+    # Schedule A line 1: AGI plus nontaxable receipts. For these profiles the
+    # taxable and nontaxable portions together are the gross SSA-1099 benefit.
+    income = sum(gross - health - traditional for gross, _, health, traditional in workers)
+    income += retirement_receipts(unit)
+    family = len(unit["adults"]) + len(unit["dependents"])
+    heading, bands = tables[state]
+    cells = next(cells for lower, cells in reversed(bands) if income >= lower)
+    return cells[min(family, 6) - 1] * SALES[state] / heading
+
+
+def miles_per_driver(state):
+    # Source transcriptions of FHWA VM-2, VM-4 and DL-201 include each road class.
+    packet = Path(__file__).resolve().parents[1] / "p4-w/inputs" / f"{state}-driving.json"
+    inputs = json.loads(packet.read_text())
+    miles = sum(road["millionVehicleMiles"] * 1_000_000 * (road["carPercent"] + road["lightTruckPercent"]) / 100
+                for road in inputs["roads"])
+    return miles / inputs["licensedDrivers"]
+
+
+def retirement_receipts(unit):
+    return sum(a.get("annualQualifyingPension", 0) + a.get("socialSecurityBenefits", {}).get("gross", 0)
+               for a in unit["adults"])
 
 
 def census_housing():
@@ -91,7 +145,7 @@ def nm_county_share():
     return eligible / state_population("35")
 
 
-def worker_payments(unit):
+def worker_payments(state, unit):
     # KFF worker contributions are scenario inputs. Compute them from the household
     # and raw overrides, including the payer, without reading the priced premium.
     adults = unit["adults"]
@@ -102,6 +156,8 @@ def worker_payments(unit):
     for adult in adults:
         gross = adult["grossAnnualWages"]
         premium = min(gross, adult.get("annualHealthPremium", default_premium if adult["id"] == payer else 0))
+        if state == "HI" and gross >= 12 * 1387:
+            premium -= max(0, min(premium, 1672) - .015 * gross)
         section125 = premium if adult.get("healthPremiumTreatment", "section125") == "section125" else 0
         traditional = adult.get("traditional401kAnnual", 0)
         workers.append((gross, premium, section125, traditional))
@@ -142,13 +198,22 @@ def mt_ptap(unit, workers, house_value, bill):
     return bill * float(1 - reduced / baseline)
 
 
-def nm_county_rebate(unit, workers, bill, county_share):
+def nm_rebates(unit, workers, bill, county_share):
     field = "nm-county-low-income-property-rebate"
-    if not bill:
-        return {field: 0}
     # PIT-RC lines 4 and 5 include gross pensions and Social Security.
-    income = sum(a["grossAnnualWages"] + a.get("annualQualifyingPension", 0)
-                 + a.get("socialSecurityBenefits", {}).get("gross", 0) for a in unit["adults"])
+    income = sum(w[0] for w in workers) + retirement_receipts(unit)
+    after_section125 = income - sum(w[2] for w in workers)
+    exemptions = len(unit["adults"]) + len(unit["dependents"]) + 2 * sum(a["age"] >= 65 for a in unit["adults"])
+    # NMSA 7-2-14(D), (F): inclusive upper bound, exemption column, September CPI-U.
+    law = (SOURCES / "p4-w-nm-rebate-law.txt").read_text().split("Over Over 1 2 3 4 5 More")[1].split("E. If")[0]
+    bands = [list(map(int, line.replace(",", "").replace("$", "").strip(".").split()))
+             for line in law.splitlines() if re.match(r"^(\$ 0|[\d,]+ )", line)]
+
+    def line14(mgi):
+        for _, upper, *amounts in bands:
+            if mgi <= upper:
+                return amounts[min(exemptions, 6) - 1] * 324800 // 274310
+        return 0
 
     def award(mgi):
         rates = (.75, .70, .65, .60, .55, .50, .45, .40, .35)
@@ -156,11 +221,17 @@ def nm_county_rebate(unit, workers, bill, county_share):
         return min(350, int(int(bill + .5) * rate + .5)) * county_share
 
     full_wage_award = award(income)
-    reduced_wage_award = award(income - sum(w[2] for w in workers))
+    reduced_wage_award = award(after_section125)
+    gross14, net14 = line14(income), line14(after_section125)
+    amounts = {"nm-line14-gross-wages": gross14, "nm-line14-after-section125": net14}
+    if gross14 == net14:
+        amounts["nm-low-income-comprehensive-rebate"] = gross14
     if full_wage_award == reduced_wage_award:
-        return {field: full_wage_award}
-    return {"nm-county-rebate-gross-wages": full_wage_award,
-            "nm-county-rebate-after-section125": reduced_wage_award}
+        amounts[field] = full_wage_award
+    else:
+        amounts.update({"nm-county-rebate-gross-wages": full_wage_award,
+                        "nm-county-rebate-after-section125": reduced_wage_award})
+    return amounts
 
 
 def program_amounts(state, unit, workers, house_value, bill, county_share):
@@ -174,14 +245,12 @@ def program_amounts(state, unit, workers, house_value, bill, county_share):
         amounts["hi-temporary-disability"] = sum(
             52 * min(.005 * min((gross - health) / 52, 1500.21), 7.50) for gross, _, health, _ in workers)
         amounts["hi-prepaid-health-premium-limit"] = 0
-        amounts["hi-prepaid-health-worker-premium"] = sum(
-            premium - max(0, min(premium, 1672) - .015 * gross) if gross >= 12 * 1387 else premium
-            for gross, premium, _, _ in workers)
+        amounts["hi-prepaid-health-worker-premium"] = sum(w[1] for w in workers)
     if state == "MT":
         amounts["mt-property-tax-assistance"] = mt_ptap(unit, workers, house_value, bill)
     if state == "NM":
         amounts["nm-workers-compensation-assessment"] = active * 4 * 2.25
-        amounts.update(nm_county_rebate(unit, workers, bill, county_share))
+        amounts.update(nm_rebates(unit, workers, bill, county_share))
     if state == "OR":
         amounts["or-paid-family-medical-leave"] = .006 * sum(
             min(gross - health, 184500) for gross, _, health, _ in workers)
@@ -195,6 +264,11 @@ def west_rows(inputs):
     housing = census_housing()
     city_rates = default_city_rates()
     county_share = nm_county_share()
+    sales = sales_tables()
+    mileage = {state: miles_per_driver(state) for state in STATE_FIPS}
+    # NRCan 2023 gasoline stock × distance, rounded to the proxy's one decimal place.
+    car_km, truck_km = 9.871 * 13261, 11.506 * 15180
+    efficiency = round((7.7 * car_km + 10.0 * truck_km) / (car_km + truck_km), 1)
     for line in inputs:
         row = json.loads(line)
         state = row["state"]
@@ -204,11 +278,12 @@ def west_rows(inputs):
         house_value = housing["B25077_E001"][fips]
         bill = (house_value * housing["B25090_E001"][fips] / housing["B25082_E001"][fips]
                 if row["tenure"] == "owner" else 0)
-        gallons = row["miles"] * 1.609344 * row["litresPer100Km"] / 100 / 3.785411784
         unit = row["filingUnit"]
-        workers = worker_payments(unit)
+        miles = mileage[state] * len(unit["adults"])
+        gallons = miles * 1.609344 * efficiency / 100 / 3.785411784
+        workers = worker_payments(state, unit)
         expected = {
-            "sales": row["spending"] * SALES[state] / 100,
+            "sales": sales_tax(state, sales, unit, workers),
             "property": bill,
             "federal_gasoline": gallons * .184,
             "state_gasoline": gallons * sum(days * rate for days, rate in FUEL[state]) / 365,

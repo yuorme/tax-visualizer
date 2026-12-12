@@ -145,6 +145,7 @@ test("material component differences survive offsetting taxes and hand expectati
     complete: true,
     delta: -15,
     handDelta: 0,
+    worksheetTotals: [],
     handComponents: [0],
     federal: 0,
     stateTax: -15,

@@ -193,6 +193,7 @@ export function* comparisons(
       0,
     );
     let handDelta: number | undefined;
+    const worksheetTotals: number[] = [];
     let handDifferences: Record<string, number> = {};
     if (sheet && handStates.has(state)) {
       // Sign every component as tax. Match each excluded program to its own independent cell,
@@ -217,7 +218,8 @@ export function* comparisons(
       }
       if (westHandStates.has(state)) {
         for (const id of ["county-income", "city-income"]) {
-          const found = (defaultLocalLines ?? lines).filter(l => l.id === id);
+          const statewideLines = localIncome.has(state) ? defaultLocalLines : lines;
+          const found = statewideLines?.filter(l => l.id === id) ?? [];
           crossChecks.push([`default-${id}`, found.length === 1 ? sum(found) : NaN]);
         }
       }
@@ -227,7 +229,12 @@ export function* comparisons(
           result.healthCost.status === "complete" ? result.healthCost.value.annualEmployeePremium : NaN,
         ]);
       }
+      // PIT-RC line 14 is already in the PE state return. Require independent
+      // worksheet evidence even when the two models happen to agree on that return.
+      const line14 = sheet["nm-low-income-comprehensive-rebate"];
+      const resolvedRebate = state !== "NM" || (line14?.trim() && Number.isFinite(Number(line14)));
       if (
+        resolvedRebate &&
         worksheetLines.every(([field, id]) => sheet[field]?.trim() && lines.filter(l => l.id === id).length === 1) &&
         crossChecks.every(([field]) => sheet[field]?.trim()) &&
         excludedCredits.every(id => sheet[id]?.trim() && (!priced || credits?.some(c => c.programId === id))) &&
@@ -245,6 +252,21 @@ export function* comparisons(
         // the hand amounts as separate checks and count the local tax only once.
         const handOnly = pairs.filter(([field]) => !localIncome.has(state) || !field.endsWith("-income"));
         handDelta = handOnly.reduce((n, [field]) => n + handDifferences[field], 0);
+        if (westHandStates.has(state)) {
+          // Replace overlapping PE amounts once. Test both localities against the
+          // independent hand payroll and local cells, keeping PE's local refunds.
+          const alignedLocal = localIncome.has(state)
+            ? localWage + occupational
+            : handDifferences["county-income"] + handDifferences["city-income"];
+          const payrollAdjustment = crossCheckedPayroll.length
+            ? crossCheckedPayroll.reduce((n, id) => n + handDifferences[id], 0) - statePayrollTax
+            : 0;
+          const beforeLocal = delta + handDelta - alignedLocal + payrollAdjustment;
+          worksheetTotals.push(
+            beforeLocal + handDifferences["county-income"] + handDifferences["city-income"],
+            beforeLocal + handDifferences["default-county-income"] + handDifferences["default-city-income"],
+          );
+        }
         if (result.tax.status === "complete") {
           const expected =
             pe("income_tax") +
@@ -292,6 +314,7 @@ export function* comparisons(
       federalEitc,
       programCredit,
       handDelta,
+      worksheetTotals,
       complete: result.tax.status === "complete",
       federalRefund,
       stateRefund,
@@ -312,13 +335,16 @@ export function outcome(run: Differences & { complete: boolean }) {
   return !run.complete ? "incomplete" : modeledAgreement(run) ? "within" : "mismatch";
 }
 
-export function acceptsRun(run: Differences & { complete: boolean; handDelta?: number; handComponents: number[] }) {
+export function acceptsRun(
+  run: Differences & { complete: boolean; handDelta?: number; worksheetTotals: number[]; handComponents: number[] },
+) {
   return (
     run.complete &&
     modeledAgreement(run) &&
     run.handDelta !== undefined &&
     run.handComponents.every(diff => Math.abs(diff) <= tolerance) &&
-    Math.abs(run.delta + run.handDelta) <= tolerance
+    Math.abs(run.delta + run.handDelta) <= tolerance &&
+    run.worksheetTotals.every(total => Math.abs(total) <= tolerance)
   );
 }
 
