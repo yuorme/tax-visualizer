@@ -26,7 +26,11 @@ test("South Central batch 1 files match collector commit 89bcccf byte for byte, 
     assert.equal(createHash("sha256").update(bytes).digest("hex"), expected, file.path);
     if ("change" in file) changed.push(file.path);
   }
-  assert.deepEqual(changed, ["data/us/2026/south-central/OK.yaml"]);
+  assert.deepEqual(changed, [
+    "data/us/2026/south-central/KY.yaml",
+    "data/us/2026/south-central/LA.yaml",
+    "data/us/2026/south-central/OK.yaml",
+  ]);
   for (const code of imports.jurisdictions) assert.ok(year.jurisdictions.some(j => j.jurisdiction === `US-${code}`));
 });
 

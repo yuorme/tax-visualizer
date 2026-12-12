@@ -38,6 +38,7 @@ import {
 } from "../state/credits/index.ts";
 import { ndMarriageGap, ndMarriageWorksheet, ndMarriageWorksheetV2 } from "../state/credits/regions/mw/worksheets.ts";
 import { marylandLocalTaxes } from "../state/credits/regions/sa/maryland-local.ts";
+import { careElectionOutcome, isSouthCentralCareGap } from "../state/credits/regions/sc/care-outcomes.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
 import { invariantAcrossNdPensionClassifications, ndPensionClassification } from "../state/north-dakota-pension.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
@@ -760,6 +761,13 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   };
   const initial = bestElection(electionInputs);
   const { winner, gaps } = initial;
+  if (gaps.length && gaps.every(isSouthCentralCareGap)) {
+    const resolved = careElectionOutcome(inputs.scenario.filingUnit, inputs.data, filingUnit => {
+      const run = bestElection({ ...electionInputs, scenario: { ...inputs.scenario, filingUnit } });
+      return run.gaps.length ? undefined : run.winner;
+    });
+    if (resolved) return { status: "complete", value: resolved };
+  }
   if (gaps.length && gaps.every(g => g.path === mississippiNewbornResidenceGap)) {
     const resolved = resolveMississippiNewborn(electionInputs);
     if (resolved) return { status: "complete", value: resolved };

@@ -1,0 +1,90 @@
+Title: Arkansas Act 1254 sections 14-16, frozen section 21
+URL: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2013%2FPublic%2FACT1254.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 6f896f38c76363523156facacf8485fe1dba0640f8725e3bf89b38e8b6b492fb
+Publication date modified: 2013-04-17
+PDF pages: 4-5 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 5 ---
+
+As Engrossed: S3/12/13 SB831
+4 03-04-2013 14:14:56 JLL244
+investment companies, real estate investment trusts, real estate mortgage1
+investment conduits, and financial asset securitization investment trusts, is2
+adopted for the purpose of computing Arkansas income tax liability and shall3
+govern all corporations that are registered as investment companies under the4
+Investment Company Act of 1940, 15 U.S.C. § 80a-1 et seq., as in effect on5
+January 1, 2011 January 2, 2013.6
+7
+SECTION 12. Arkansas Code § 26-51-445(a), concerning adoption8
+expenses, is amended to read as follows:9
+(a) Title 26 U.S.C. § 23, as in effect on January 1, 2003 January 2,10
+2013, and 26 U.S.C. § 36C, as in effect on January 1, 2011 January 2, 2013,11
+are adopted for purposes of determining the allowable credit for adoption-12
+related fees, costs, and expenses paid or incurred by a taxpayer.13
+14
+SECTION 13. Arkansas Code § 26-51-448(a), concerning educational15
+individual retirement accounts, is amended to read as follows:16
+(a) Title 26 U.S.C. § 530, as in effect on January 1, 2011 January 2,17
+2013, relating to educational individual retirement accounts, is adopted for18
+the purposes purpose of computing Arkansas income tax liability.19
+20
+SECTION 14. Arkansas Code § 26-51-502(b)(1), concerning the income tax21
+credit for household and dependent care services, is amended to read as22
+follows:23
+(b)(1) Title 26 U.S.C. § 21, as in effect on January 1, 2011 January24
+2, 2013, is adopted for purposes of determining the allowable credit under25
+the Income Tax Act of 1929, § 26-51-101 et seq., for household and dependent26
+care services necessary for gainful employment.27
+28
+SECTION 15. Arkansas Code § 26-51-502(c)(1)(A)(i), concerning the29
+income tax credit for household and dependent care services, is amended to30
+read as follows:31
+(c)(1)(A)(i) A credit, which is equal to twenty percent (20%) of the32
+federal child care credit as allowed under Title 26 U.S.C. § 21, as in effect33
+on January 1, 1993 January 2, 2013, shall be allowed to qualified individuals34
+against the income tax imposed by the Income Tax Act of 1929, § 26-51-101 et35
+seq.36
+
+--- PDF page 5 of 5 ---
+
+As Engrossed: S3/12/13 SB831
+5 03-04-2013 14:14:56 JLL244
+1
+SECTION 16. Arkansas Code § 26-51-502(c)(3), concerning the income tax2
+credit for household and dependent care services, is amended to read as3
+follows:4
+(3) The credit allowed in this subsection shall be effective for5
+taxable years beginning January 1, 1993 January 1, 2013.6
+7
+SECTION 17. EFFECTIVE DATE.8
+(a) Sections 5-8 and 10 of this act apply retroactively to tax years9
+beginning on or after January 1, 2012.10
+(b) Sections 1-4, 9, and 11-16 of this act are effective for tax years11
+beginning on or after January 1, 2013.12
+13
+/s/Files14
+15
+16
+APPROVED: 04/16/201317
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36

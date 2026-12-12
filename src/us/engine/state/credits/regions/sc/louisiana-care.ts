@@ -1,0 +1,178 @@
+import { form2441, netCareExpense, section21Persons } from "../../../../federal/care.ts";
+import { type Fields, program } from "../../../../federal/parameters.ts";
+import { roundProduct } from "../../../federal-deduction/rounding.ts";
+import { federalCareLine } from "../../form-2441-match.ts";
+import {
+  CoverageError,
+  claimedDependents,
+  federalLines,
+  group,
+  number,
+  percentage,
+  requiredCredit,
+} from "../../shared.ts";
+import type { CreditComponentDefinition, CreditDefinition, CreditEnvironment } from "../../types.ts";
+
+function computedForm({ input, federalData }: CreditEnvironment, expenses?: readonly number[]) {
+  const federal = federalLines(input);
+  return (
+    federalData &&
+    form2441(
+      input.filingUnit,
+      input.workers,
+      federal.adjustedGrossIncome,
+      federal.taxBeforeCredits,
+      federalData,
+      expenses,
+    )
+  );
+}
+
+function refundableBasis(env: CreditEnvironment, params: Fields) {
+  const { input, federalData } = env;
+  const unit = input.filingUnit;
+  const children = claimedDependents(input);
+  const age = number(params, "refundable-child-age-exclusive", "years");
+  // A child who turned 13 this year may have received care at 12.
+  if (!children.some(child => child.age <= age)) return { credit: 0 };
+  const lines = federalLines(input).additionalLines;
+  let allChildren: boolean;
+  if (unit.dependentCare) {
+    const persons = federalData
+      ? (section21Persons(
+          unit,
+          program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params,
+        ) ?? [])
+      : unit.dependentCare.persons;
+    const eligible = persons.filter(p => p.ageAtCare < age && children.some(child => child.id === p.personId));
+    if (!eligible.length) return { credit: 0 };
+    allChildren = eligible.length === persons.length;
+    if (federalData && (!allChildren || lines.careTentativeCredit === undefined))
+      return { credit: computedForm(env, eligible.map(netCareExpense))?.careTentativeCredit ?? 0 };
+  } else {
+    // Anonymous expenses could include an incapable spouse, older dependent or nondependent.
+    const count = unit.paScheduleDC?.qualifyingExpenses.length ?? lines.careQualifyingPersons;
+    allChildren =
+      unit.adults.length === 1 &&
+      unit.dependents.every(d => children.includes(d) && d.age < age) &&
+      (count === undefined || count <= children.length);
+  }
+  let credit = lines.careTentativeCredit;
+  if (credit === undefined) {
+    if (unit.paScheduleDC && federalData) credit = computedForm(env)?.careTentativeCredit ?? 0;
+    else if (lines.careExpenseBasis === 0) credit = 0;
+    else if (lines.dependentCareCredit === 0)
+      throw new CoverageError(
+        "dependentCare",
+        "Enter the unreduced child-care worksheet. See https://github.com/yuorme/tax-visualizer/issues/669.",
+      );
+    else credit = federalCareLine(env, "careTentativeCredit", 669);
+  }
+  return { credit, missing: allChildren ? undefined : "Identify expenses for dependent children under 13 at service." };
+}
+
+function claimedBasis(env: CreditEnvironment) {
+  const { input, federalData } = env;
+  const unit = input.filingUnit;
+  const federal = federalLines(input);
+  const lines = federal.additionalLines;
+  if (unit.paScheduleDC?.receivedFederalCredit === false) return { credit: 0 };
+  if (lines.dependentCareCredit !== undefined) return { credit: lines.dependentCareCredit };
+  if (federalData && (unit.dependentCare || unit.paScheduleDC?.receivedFederalCredit))
+    return { credit: computedForm(env)?.dependentCareCredit ?? 0 };
+  return {
+    credit: Math.min(federal.taxBeforeCredits, lines.careTentativeCredit ?? Infinity),
+    missing: "Enter the dependent-care credit actually claimed on federal Schedule 3.",
+  };
+}
+
+function ordinary(env: CreditEnvironment, params: Fields, refundable: boolean) {
+  const basis = refundable ? refundableBasis(env, params) : claimedBasis(env);
+  const income = Math.round(federalLines(env.input).adjustedGrossIncome);
+  const percent = percentage(
+    params,
+    refundable
+      ? "refundable-percent"
+      : income <= number(params, "middle-agi-through", "USD/year")
+        ? "middle-percent"
+        : "upper-percent",
+  );
+  const credit = roundProduct(basis.credit, percent);
+  const amount =
+    income > number(params, "upper-agi-through", "USD/year")
+      ? Math.min(credit, number(params, "highest-income-maximum", "USD/year"))
+      : credit;
+  if (amount && basis.missing) {
+    // Bound both credits together, including certificates whose rating is unknown.
+    const set = env.input.data.incomeTax.credits;
+    const rule = set.status === "available" && set.programs.find(p => p.program === "la-workforce-child-care-v1");
+    const maximum = rule ? ratings(env, rule.params).maximum : 0;
+    const room = refundable ? Infinity : env.input.schedule.taxBeforeCredits;
+    if (Math.min(room, amount + roundProduct(amount, maximum)) > number(params, "missing-facts-tolerance", "USD/year"))
+      throw new CoverageError(
+        "dependentCare",
+        `${basis.missing} See https://github.com/yuorme/tax-visualizer/issues/669.`,
+      );
+    return { amount: 0 };
+  }
+  return { amount };
+}
+
+function ratings(env: CreditEnvironment, params: Fields) {
+  const rates = group(params["stars-to-multiplier"], "stars-to-multiplier");
+  const maximumRate = Math.max(...Object.keys(rates).map(key => number(rates, key, "multiplier")));
+  const care = env.input.filingUnit.dependentCare;
+  let multiple = 0;
+  let unknown = 0;
+  for (const child of claimedDependents(env.input)) {
+    const person = care?.persons.find(p => p.personId === child.id);
+    // At most six at year end. A six-year-old can have been five during this calendar year.
+    const ageLimit = number(params, "child-age-maximum-exclusive", "count");
+    if (child.age > ageLimit || (person?.orAgeOnJanuary1 ?? 0) >= ageLimit) continue;
+    if (
+      care &&
+      (!person || person.residenceTestMet === false || (!netCareExpense(person) && !care.excludedDependentCareBenefits))
+    )
+      continue;
+    const stars = child.laCertifiedCareStars;
+    if (stars === undefined) unknown++;
+    else if (Object.hasOwn(rates, `stars-${stars}`)) multiple += number(rates, `stars-${stars}`, "multiplier");
+  }
+  return { multiple, maximum: multiple + unknown * maximumRate };
+}
+
+function workforce(env: CreditEnvironment, params: Fields, refundable: boolean) {
+  const base = requiredCredit(env.entitlements, "la-dependent-care-v1");
+  if (!base) return { amount: 0 };
+  const rating = ratings(env, params);
+  const amount = roundProduct(base, rating.multiple);
+  if (rating.maximum > rating.multiple) {
+    const room = refundable
+      ? Infinity
+      : Math.max(0, env.input.schedule.taxBeforeCredits - requiredCredit(env.applied, "la-dependent-care-v1"));
+    const maximum = roundProduct(base, rating.maximum);
+    if (Math.min(room, maximum) - Math.min(room, amount) > number(params, "missing-facts-tolerance", "USD/year"))
+      throw new CoverageError(
+        "laCertifiedCareStars",
+        "The Louisiana parent credit needs each eligible child's highest R-10614 rating or confirmation of no certificate. See https://github.com/yuorme/tax-visualizer/issues/669.",
+      );
+  }
+  return { amount };
+}
+
+function byRefundability(order: number, award: typeof ordinary): CreditDefinition {
+  const component = (refundable: boolean): CreditComponentDefinition & { id: string } => ({
+    id: refundable ? "refundable" : "nonrefundable",
+    order,
+    scope: "filing-unit",
+    refundability: () => refundable,
+    calculate: (env, { params }) => {
+      const low =
+        Math.round(federalLines(env.input).adjustedGrossIncome) <= number(params, "refundable-agi-maximum", "USD/year");
+      return low === refundable ? award(env, params, refundable) : { amount: 0 };
+    },
+  });
+  return { components: [component(false), component(true)] };
+}
+export const louisianaCare = byRefundability(30, ordinary);
+export const louisianaWorkforce = byRefundability(40, workforce);

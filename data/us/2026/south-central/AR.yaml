@@ -6,7 +6,7 @@ incomeTax:
     status: available
     programs:
       - id: ar-base
-        program: ar-deduction-election
+        program: ar-deduction-election-care-v1
         stage: state-base
         effective:
           from: 2026-01-01
@@ -25,7 +25,7 @@ incomeTax:
           estimated: true
           derivation: "Carry resident wage and state-itemization shape from 2025; federal election need not match.
             Assume ordinary wages, no excluded military/pension income, no qualified tuition/529 contributions
-            or other special adjustments, and no care expenses under #425. Married couples may elect
+            or other special adjustments. Married couples may elect
             separately on one return; allocate deductions by state AGI."
         params:
           wage-starting-point: federal-adjusted-gross-income
@@ -4897,10 +4897,9 @@ incomeTax:
           joint: twice-credit-on-joint-net-taxable-income
           separate-combined: sum-each-spouse-credit
           refundable: false
-          dependent-care-unused: true
           assume-no-special-gift-disability-adoption-credits: true
-      - id: ar-unused-dependent-care
-        program: unmodelled-dependent-care
+      - id: ar-dependent-care
+        program: ar-dependent-care-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -4915,16 +4914,14 @@ incomeTax:
             - p4-sc-ar-return
             - p4-sc-ar-care-instructions
             - p4-sc-ar-care-form
+            - p763-ar-act
           vintage: 2025; 2026
           basis: derived
           estimated: true
-          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
-            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
-            certificate, disability, special occupation or cross-state income."
+          derivation: Carry the 2025 AR2441 line sequence into 2026 pending the annual form (#669).
         params:
-          not-yet-modelled: true
-          unused: true
-          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          requires-care-claim: true
+          uses-filed-care-lines: true
           federal-credit-percent:
             status: available
             value: 20
@@ -4941,8 +4938,6 @@ incomeTax:
             value: 6000
             unit: USD/year
             evidence: *a45
-          frozen-federal-rates: 35% through AGI15000; reduce1point per2000 or fraction, floor20%; frozen IRC21, not
-            federal2026 enhancement
           refundable: false
           early-childhood-refundable-alternative: true
           early-childhood-requires-certified-facility: true
