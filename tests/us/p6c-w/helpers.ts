@@ -8,6 +8,11 @@ import { complete, entry, type Fixture, input as pilotInput } from "../p6c/helpe
 
 export { complete, entry, near } from "../p6c/helpers.ts";
 export const data = loadYear(2026, path.join(import.meta.dirname, "inputs"));
+// The credit-only projection omits payroll. Use the pinned payroll projection to price Hawaii's default wages.
+data.federal.defaults.health.hawaiiPrepaidHealth = loadYear(
+  2026,
+  path.join(import.meta.dirname, "../p7/inputs"),
+).federal.defaults.health.hawaiiPrepaidHealth;
 export const calculate = createStateCreditCalculator({ federalData: data.federal });
 export interface WestFixture extends Fixture {
   waTaxablePurchase?: boolean;

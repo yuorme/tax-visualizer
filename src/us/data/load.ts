@@ -40,10 +40,19 @@ export const regions = {
 
 export function validateYear(raw: unknown): UsYearData {
   const result = yearDataSchema.safeParse(raw);
-  if (result.success) return result.data;
-  throw new Error(
-    `US data failed validation:\n${result.error.issues.map(i => `  ${i.path.join(".")}: ${i.message}`).join("\n")}`,
-  );
+  if (!result.success)
+    throw new Error(
+      `US data failed validation:\n${result.error.issues.map(i => `  ${i.path.join(".")}: ${i.message}`).join("\n")}`,
+    );
+  const year = result.data;
+  const hiPayroll = year.jurisdictions.find(j => j.jurisdiction === "US-HI")?.employeePayroll;
+  if (hiPayroll?.status === "available") {
+    const programs = hiPayroll.programs.filter(p => p.id === "hi-prepaid-health-premium-limit");
+    year.federal.defaults.health.hawaiiPrepaidHealth = programs.length
+      ? { status: "available", programs }
+      : { status: "missing", reason: "Hawaii Prepaid Health Care rule missing" };
+  } else if (hiPayroll) year.federal.defaults.health.hawaiiPrepaidHealth = hiPayroll;
+  return year;
 }
 
 /** Root is injectable so all future program PRs can use the production loader on copied publisher fixtures. */

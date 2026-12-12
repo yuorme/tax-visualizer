@@ -1,6 +1,45 @@
 import type { WageBaseCalculator } from "../../contracts/stages.ts";
-import { decimalSum } from "../wage-arithmetic.ts";
-import { amount, covered, number, program, resolve } from "./parameters.ts";
+import type { Datum, FilingStatus } from "../../contracts/values.ts";
+import type { FederalData } from "../../data/schema.ts";
+import { derivedEvidence } from "../defaults/resolve.ts";
+import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
+import { amount, CoverageError, covered, number, program, resolve } from "./parameters.ts";
+
+function hawaiiDefault(
+  household: Datum<"USD/year">,
+  single: Datum<"USD/year">,
+  gross: number,
+  data: FederalData,
+  status: FilingStatus,
+): Datum<"USD/year"> {
+  if (household.status !== "available") return household;
+  const rules = data.defaults.health.hawaiiPrepaidHealth;
+  if (rules?.status === "inapplicable") return household;
+  if (rules?.status !== "available")
+    throw new CoverageError("healthPremium", rules?.reason ?? "Hawaii Prepaid Health Care rule missing");
+  const [rule] = rules.programs;
+  if (
+    rules.programs.length !== 1 ||
+    rule.program !== "hi-prepaid-health-premium-limit" ||
+    rule.effective.from !== `${data.year}-01-01` ||
+    rule.effective.through !== `${data.year}-12-31`
+  )
+    throw new CoverageError("healthPremium", "Hawaii's full-year Prepaid Health Care parameters are required");
+  if (!rule.filingStatuses.includes(status) || gross < 12 * number(rule.params, "monthly-minimum-wage", "USD/month"))
+    return household;
+  if (single.status !== "available") return single;
+  const employeeOnly = Math.min(single.value, household.value);
+  const cap = decimalProduct(gross, number(rule.params, "health-premium-rate-cap", "fraction"));
+  return {
+    ...household,
+    value: decimalSum(household.value, -employeeOnly, Math.min(employeeOnly, cap)),
+    evidence: derivedEvidence(
+      [household, single, rule],
+      rule.evidence.derivation ??
+        "Employee-only contribution capped at the Hawaii wage limit, plus the dependent contribution.",
+    ),
+  };
+}
 
 /** Inputs retain their provenance; reductions/payments report the accepted amounts after payroll limits. */
 export const calculateWageBases: WageBaseCalculator = (scenario, data) =>
@@ -13,15 +52,19 @@ export const calculateWageBases: WageBaseCalculator = (scenario, data) =>
       ? unit.adults.find(a => a.id === unit.defaultPremiumPayerId)
       : unit.adults.reduce((a, b) => (b.grossAnnualWages > a.grossAnnualWages ? b : a));
     const healthPremiumTier = unit.adults.length + unit.dependents.length > 1 ? "family" : "single";
-    const householdPremium = health[`${healthPremiumTier}AnnualPremium`];
+    const tierPremium = health[`${healthPremiumTier}AnnualPremium`];
+    const householdPremium =
+      scenario.home === "US-HI" && payer && payer.grossAnnualWages > 0 && payer.annualHealthPremium === undefined
+        ? hawaiiDefault(tierPremium, health.singleAnnualPremium, payer.grossAnnualWages, data, unit.filingStatus)
+        : tierPremium;
     return unit.adults.map(worker => {
       const gross = worker.grossAnnualWages;
       const healthPremium = resolve(
         worker.annualHealthPremium,
         payer?.id === worker.id && gross > 0
           ? householdPremium
-          : householdPremium.status === "available"
-            ? { ...householdPremium, value: 0 }
+          : tierPremium.status === "available"
+            ? { ...tierPremium, value: 0 }
             : {
                 status: "available",
                 value: 0,
