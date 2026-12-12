@@ -122,10 +122,12 @@ export function calculateDefaultTaxes({
     line(
       identity("sales", "sales"),
       product(
-        [spendingAtRate(quantities, inputs.combinedSalesPercent), inputs.combinedSalesPercent],
+        [spendingAtRate(quantities, inputs.combinedSalesPercent, data.jurisdiction, true), inputs.combinedSalesPercent],
         "USD/year",
         1 / 100,
-        "Shared taxable spending × jurisdiction combined sales percent / 100.",
+        quantities.spendingRange
+          ? "Shared taxable spending assumes no additional repayments on the omitted benefit split, multiplied by the jurisdiction combined sales percent / 100."
+          : "Shared taxable spending × jurisdiction combined sales percent / 100.",
       ),
     ),
     line(

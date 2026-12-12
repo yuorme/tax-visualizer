@@ -1,0 +1,11 @@
+{
+  "indiana": { "sales": "640.00", "annual": "7070.20" },
+  "alaska": [
+    { "split": 1350, "sales": "194.52", "election": "itemized-income-tax", "federal": 3079, "annual": "9547.84" },
+    { "split": 1351, "sales": "209.96", "election": "itemized-sales-tax", "federal": 3073, "annual": "9557.28" }
+  ],
+  "texasModeled": ["9400.99", "9410.42", "9410.42"],
+  "newJerseyRecovery": ["11375.15", "11385.44", "11385.44"],
+  "texasFixed": ["9424.99", "9440.42", null],
+  "alaskaStandard": ["10123.84", "10139.28"]
+}
