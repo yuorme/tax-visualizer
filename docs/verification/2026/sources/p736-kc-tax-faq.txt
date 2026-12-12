@@ -1,0 +1,15 @@
+Title: Kansas City Tax FAQs (city page via Jina Reader)
+URL: https://r.jina.ai/https://www.kcmo.gov/city-hall/departments/finance/tax-home/tax-faqs
+Fetched: 2026-12-12
+SHA-256 of the original: 2cb725937fb9b0e6df2b99b19a8c13ea1d3ef70d6e70a4941b4f6bd3054011b0
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Title: Tax FAQs | CITY OF KANSAS CITY | OFFICIAL WEBSITE
+
+URL Source: https://www.kcmo.gov/city-hall/departments/finance/tax-home/tax-faqs
+
+### I am an employer. What are taxable earnings?
+In general, taxable earnings are gross compensation less contributions to cafeteria plans and qualified deferred compensation plans, similar to the amount used to calculate Box 1 for federal income tax purposes.
+
+### How do I know if I owe? Your employer should withhold the earnings tax if you work in Kansas City, Missouri. Your W-2 (or your paystubs) will reflect tax paid through payroll deductions. You do not need to file a return if the amount in Box 19 of your W-2 equals 1% of Box 1.
