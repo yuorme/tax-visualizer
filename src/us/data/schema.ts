@@ -499,6 +499,7 @@ export const publicationProfileSchema = z.strictObject({
   household: householdEntriesSchema,
   // Merged into household for owners only (mortgage interest is an owner entry).
   ownerHousehold: householdEntriesSchema.optional(),
+  seniorResidence: z.literal("launch-2026").optional(),
 });
 export type PublicationProfile = z.infer<typeof publicationProfileSchema>;
 

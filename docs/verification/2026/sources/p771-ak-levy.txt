@@ -1,0 +1,40 @@
+Title: Juneau enacted 2026 mill levy
+URL: https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2026/06/Ord2026-03-Establishing-Mill-Levy-CY26.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 4e62d77ff42e6444a79ec87322f2fad81c6afb0d810108e1438928598192079a
+Publication date modified: 2026-06-09
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Page 1 of 1 Ord. 2026-03
+Presented by: The Manager
+Introduced: April 1, 2026
+Drafted by: Finance
+ORDINANCE OF THE CITY AND BOROUGH OF JUNEAU, ALASKA
+Serial No. 2026-03
+An Ordinance Establishing the Rate of Levy for Property Taxes
+for Calendar Year 2026 Based Upon the Proposed Budget for Fiscal
+Year 2027.
+BE IT ENACTED BY THE ASSEMBLY OF THE CITY AND BOROUGH OF JUNEAU,
+ALASKA:
+Section 1. Classification. This ordinance is a noncode ordinance.
+Section 2. Rates of Levy. The following are the rates of levy on
+taxable property within the City and Borough of Juneau for the Calendar Year
+beginning January 1, 2026, based upon the proposed budget for Fiscal Year
+2027 beginning July 1, 2026.
+Operation Mill Rate by Service Area Millage
+Roaded Service Area 2.45
+Fire Service Area 0.31
+Areawide 6.24
+Operating Total 9.00
+Debt Service 0.92
+Total 9.92
+Section 3. Effective Date. Effective Date. This ordinance shall be
+effective immediately upon adoption.
+Adopted this ________ day of ____________, 2026.
+Beth A. Weldon, Mayor
+Attest:
+Breckan L. Hendricks, Municipal ClerkJune8

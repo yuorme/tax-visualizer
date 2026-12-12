@@ -92,7 +92,7 @@ export function alreadyRelieved(input: Pick<CreditInput, "jurisdictionInputs">):
   const bill = input.jurisdictionInputs.annualOwnerTax;
   return (
     bill.status === "available" &&
-    bill.origin === "User-entered" &&
+    (bill.origin === "User-entered" || input.jurisdictionInputs.seniorLaunchParcel === true) &&
     input.jurisdictionInputs.propertyReliefAlreadyIncluded
   );
 }

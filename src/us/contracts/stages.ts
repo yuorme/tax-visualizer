@@ -83,6 +83,8 @@ export interface JurisdictionInputs {
   paCityIncomeTaxPercentOfGross?: number;
   annualOwnerTax: ResolvedInput<"USD/year">;
   propertyReliefAlreadyIncluded: boolean;
+  /** The bill comes from an explicit, already relieved senior launch parcel. */
+  seniorLaunchParcel?: true;
   annualQualifyingRent: ResolvedInput<"USD/year">;
 }
 

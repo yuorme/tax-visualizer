@@ -7,6 +7,7 @@ import { createHouseholdDefaultsResolver } from "../../../src/us/engine/defaults
 import { calculateWageBases } from "../../../src/us/engine/federal/wages.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculate, candidate, scenario } from "../p5/helpers.ts";
+import seniorReturns from "../p771/senior-returns.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
 const data = loadYear(2026);
@@ -44,8 +45,16 @@ for (const expected of golden.retiredJoint) {
       socialSecurityBenefits: { gross: 16000, taxable: 4440, nontaxable: 11560 },
     });
     const actual = homeEstimate(s);
-    assert.ok(Math.abs(actual.spending - expected.spending) < 1e-8);
-    assert.equal(actual.sales, expected.sales);
+    const withBenefits = s.home === "US-AK" ? seniorReturns["US-AK"].retiredJointSpending : expected;
+    assert.ok(Math.abs(actual.spending - withBenefits.spending) < 1e-8);
+    assert.equal(actual.sales, withBenefits.sales);
+    if (s.home === "US-AK") {
+      // The original $30,000 CE band applies to this couple on pension income alone.
+      for (const adult of s.filingUnit.adults) delete adult.socialSecurityBenefits;
+      const pensionOnly = homeEstimate(s);
+      assert.ok(Math.abs(pensionOnly.spending - expected.spending) < 1e-8);
+      assert.equal(pensionOnly.sales, expected.sales);
+    }
   });
 }
 

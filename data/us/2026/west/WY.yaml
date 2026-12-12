@@ -208,8 +208,9 @@ housingCredits:
         basis: derived
         estimated: true
         derivation: "Use official2026 application for tax bills2025, county2025 income/cap tables and2025 Census
-          county populations as2026 housing-refund proxy. Current gross cash wages proxy all household
-          taxable+nontaxable income. Assume ordinary established resident meets5year/9month ownership and
+          county populations as2026 housing-refund proxy. Current taxable wages and pensions proxy prior-year
+          income. Potential awards with Social Security or railroad benefits need further income facts (#724).
+          Assume ordinary established resident meets5year/9month ownership and
           asset test, timely tax payment/application, no outside household income. Form asset169866 overrides
           stale overview156900. County unknown: apply each county rule then weight by county/state residents,
           never apply rule to averaged thresholds."

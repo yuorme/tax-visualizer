@@ -1,0 +1,12 @@
+Title: Washoe County individual tax exemptions
+URL: https://www.washoecounty.gov/assessor/faq/EX_IndividualTaxExemptions.php
+Fetched: 2026-12-12
+SHA-256 of the original: f39c38b3c0d1664889f6cb82bb6a4f725c5b11342d3738b32ce6b1fdb55af72b
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+## Does The State Of Nevada Offer Any Types Of Tax Assistance Or Exemptions To Individual Taxpayers?
+
+Yes, Nevada offers tax exemptions to persons meeting certain requirements such as: Surviving Spouse, Veterans, Disabled Veterans, and Blind Persons. These exemptions can be applied to real property, personal property (mobile homes, etc.) or used to exempt all or part of your vehicle privilege tax. The tax dollar amount of the exemption varies.
+
+Nevada also has special exclusions for pollution control, radioactive fallout shelters, renewable resource heating and cooling systems, and residential construction to remove architectural barriers for handicapped persons.

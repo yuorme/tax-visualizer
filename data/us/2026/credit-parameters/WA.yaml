@@ -21,5 +21,7 @@ wa-working-families-credit:
         maximum/2500 or5000, matching published2025 ETA method. This window
         substitution and projections are estimates, not enacted2026 DOR amounts.
 wa-senior-property-exemption:
+  senior-household-program: net-owner-bill-v1
+  owner-relief-description: county exemption and frozen assessment
   # Bill relief applies independently of income-tax liability (p4-w-wa-property-law).
   refundable: true
