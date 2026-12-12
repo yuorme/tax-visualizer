@@ -19,9 +19,17 @@ export const separatePayrollPrograms = {
     "p4-mw-ui-financing.txt",
   ],
   "wy-employee-payroll-zero": ["Wyoming's unemployment tax is paid by employers.", "p4-w-wy-ui-rates.txt"],
+  "az-employee-payroll-zero": ["Arizona bars employee UI contributions.", "p4-w-az-payroll.txt"],
+  "ca-other-employee-payroll-zero": [
+    "UI and ETT are employer funded. PFL is financed by SDI.",
+    "p4-w-ca-payroll-overview.txt",
+  ],
   "hi-prepaid-health-premium-limit": ["PE's HI payroll aggregate includes TDI alone.", "p4-w-hi-phc-plan-types.txt"],
+  "id-employee-payroll-zero": ["Idaho employers pay all unemployment insurance contributions.", "p4-w-id-ui.txt"],
+  "mt-employee-payroll-zero": ["Montana employers fund unemployment insurance.", "p4-w-mt-ui.txt"],
   "nm-workers-compensation-assessment": ["PE omits the quarterly worker administration fee.", "p4-w-nm-payroll.txt"],
   "or-workers-benefit-fund": ["PE aggregates Paid Leave and transit. WBF is assessed per hour.", "p4-w-or-wbf.txt"],
+  "ut-employee-payroll-zero": ["Utah employers fund unemployment insurance.", "p4-w-ut-ui.txt"],
   "wa-workers-compensation-employee": [
     "PE aggregates PFML and WA Cares. L&I charges by class and hour.",
     "p4-w-wa-wc-rates.txt",
@@ -59,7 +67,17 @@ export const separateCredits = {
 // and local_occupational_tax registries. Unrepresented localities cannot establish a statewide zero.
 export const statePayroll = new Set("AK CA CO CT DE HI MA ME MN NJ NY OR PA RI VT WA".split(" "));
 export const localIncome = new Set("CO DE IN KY MD MO NY OR PA".split(" "));
-export const handStates = new Set("AK FL NH NV SD TN TX WA WY".split(" "));
+export const westHandStates = new Set("AZ CA CO HI ID MT NM OR UT".split(" "));
+export const handStates = new Set([..."AK FL NH NV SD TN TX WA WY".split(" "), ...westHandStates]);
+
+// Check these PE payroll components against the hand worksheet too. Only the PE
+// comparison contributes their dollars to the combined total.
+export const payrollCrossChecks: Record<string, readonly string[]> = {
+  CA: ["ca-state-disability"],
+  CO: ["co-famli"],
+  HI: ["hi-temporary-disability"],
+  OR: ["or-paid-family-medical-leave", "or-statewide-transit"],
+};
 
 // PE exposes family and medical leave together in MA. Elsewhere these payroll programs can be checked individually.
 export const payrollPrograms: Record<string, Record<string, string>> = {
