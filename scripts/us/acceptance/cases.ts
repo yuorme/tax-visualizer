@@ -59,6 +59,10 @@ export function* launchCases() {
     for (const profile of launch.profiles) {
       for (const tenure of profile.tenures) {
         const scenario = profileScenario(profile, tenure, column.jurisdiction);
+        // Publication uses the original column and profile, including Vermont's full county distribution.
+        const defaultTax = locality
+          ? calculateHousehold(scenario, { ...data, jurisdictions: [column] }).results[0].tax
+          : undefined;
         if (locality)
           scenario.homeOverrides = { ...scenario.homeOverrides, home: scenario.home, year, ...locality.overrides };
         if (state === "MO" && scenario.homeOverrides) {
@@ -114,7 +118,7 @@ export function* launchCases() {
           litresPer100Km: amount(q.litresPer100Km),
         };
         const digest = createHash("sha256").update(JSON.stringify(input)).digest("hex");
-        yield { input, digest, result };
+        yield { input, digest, result, defaultTax };
       }
     }
   }
