@@ -6,6 +6,7 @@ import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { calculate, candidate } from "../p5/helpers.ts";
+import { complete as filedComplete, calculate as filedCredits, input as filedInput } from "../p6c-w/helpers.ts";
 import { complete, household, near, year } from "../p414-midwest/production.ts";
 import goldens from "./senior-returns.json" with { type: "json" };
 
@@ -74,12 +75,17 @@ for (const [code, expected] of Object.entries(goldens)) {
     const s = household(home, { wages: [50000], adultAge: 65 });
     const adult = s.filingUnit.adults[0];
     if (home === "US-AK") Object.assign(adult, { age: 64, januaryFirstBirthday: true });
+    if (home === "US-SD") {
+      assert.match(JSON.stringify(calculateHousehold(s, data).results[0].incomeTax), /sdSeniorSalesTaxRefund/);
+      s.seniorResidence = "launch-2026"; // Prior income of $35,000 rules out the refund.
+    }
     const senior = complete(s, data);
     assert.equal(senior.income.federal.taxableIncome, 25850);
     assert.equal(senior.tax("federal-income"), 2857);
     assert.equal(senior.tax("property"), 0);
     near(senior.bar.tax.netYearlyTax, expected.seniorRenter, "age 65");
     Object.assign(adult, { age: 42, legallyBlind: true, januaryFirstBirthday: false });
+    delete s.seniorResidence;
     if (expected.blindRenter === null) {
       const row = calculateHousehold(s, data).results[0];
       assert.equal(row.tax.netYearlyTax, null);
@@ -102,6 +108,11 @@ for (const [code, expected] of Object.entries(goldens)) {
     });
     Object.assign(s.filingUnit.adults[1], { age: 64, januaryFirstBirthday: true, legallyBlind: home !== "US-SD" });
     for (let i = 0; i < 2; i++) {
+      if (home === "US-SD") {
+        delete s.seniorResidence;
+        assert.match(JSON.stringify(calculateHousehold(s, data).results[0].incomeTax), /sdSeniorSalesTaxRefund/);
+        s.seniorResidence = "launch-2026";
+      }
       const owner = complete(s, data);
       assert.match(owner.income.elections.federal, /^itemized/);
       assert.equal(owner.income.federal.additionalLines.enhancedSeniorDeduction, 6000);
@@ -126,12 +137,112 @@ test("Nevada applies the historic age-program repeal and keeps the blind propert
   assert.equal(complete(s, data).tax("property"), 0);
 });
 
-test("South Dakota tests January 1 of the refund year against the actual birthday", () => {
-  const s = household("US-SD", { wages: [50000], adultAge: 66 });
+test("South Dakota prior disability can qualify a currently nonblind renter turning 65", () => {
+  const s = household("US-SD", { wages: [15000], adultAge: 65, entries: { annualTaxableSpending: 10000 } });
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 15000, taxable: 0, nontaxable: 15000 };
   const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
-  assert.equal(complete(s, data).bar.tax.netYearlyTax, 6682);
+  const row = calculateHousehold(s, data).results[0];
+  assert.equal(row.tax.netYearlyTax, null);
+  assert.match(JSON.stringify(row.incomeTax), /sdSeniorSalesTaxRefund/);
+  near(row.tax.knownTaxSubtotal - goldens["US-SD"].possibleSingleRefund, 1258.5, "with maximum refund");
+  s.seniorResidence = "launch-2026";
+  assert.equal(complete(s, data).bar.tax.netYearlyTax, 1758.5);
+});
+
+test("Wyoming counts the pension on both the household and filed gross-bill refund", () => {
+  const s = household("US-WY", {
+    wages: [20000],
+    adultAge: 62,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 2000, propertyReliefAlreadyIncluded: false },
+  });
+  s.filingUnit.adults[0].annualQualifyingPension = 200000;
+  const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
+  const owner = complete(s, data);
+  assert.equal(owner.tax("federal-income"), 41704);
+  assert.equal(owner.credit("wy-property-tax-refund"), 0);
+  assert.equal(owner.bar.tax.netYearlyTax, goldens["US-WY"].highPensionGrossOwner);
+  const input = filedInput({
+    id: "filed-wy-pension",
+    jurisdiction: "US-WY",
+    income: 220000,
+    wages: [20000],
+    ownerTax: 2000,
+    programs: ["wy-property-tax-refund"],
+    tax: 0,
+    expected: {},
+    net: 0,
+  });
+  input.filingUnit.adults[0].annualQualifyingPension = 200000;
+  assert.equal(filedComplete(filedCredits(input)).returnLines["credit:wy-property-tax-refund:applied"], 0);
+});
+
+test("Alaska before-tax spending follows the retired couple to Texas", () => {
+  const profile = profiles.find(p => p.id === "mfj-senior-retired");
+  assert.ok(profile);
+  const scenario = profileScenario(profile, "renter", "US-AK");
+  const data = { ...year, jurisdictions: year.jurisdictions.filter(j => ["US-AK", "US-TX"].includes(j.jurisdiction)) };
+  const texas = calculateHousehold(scenario, data).results.find(r => r.jurisdiction === "US-TX");
+  assert.equal(texas?.tax.netYearlyTax?.toFixed(2), goldens["US-AK"].retiredJointTexasFromAlaska.toFixed(2));
+});
+
+test("Juneau uses actual preceding December 31 age for the owner exemption", () => {
+  const s = household("US-AK", {
+    wages: [50000],
+    adultAge: 64,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 3000, propertyReliefAlreadyIncluded: false },
+  });
   s.filingUnit.adults[0].januaryFirstBirthday = true;
-  assert.match(JSON.stringify(calculateHousehold(s, data).results[0].incomeTax), /sdSeniorSalesTaxRefund/);
+  const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
+  const owner = complete(s, data);
+  assert.equal(owner.income.federal.additionalLines.enhancedSeniorDeduction, 6000);
+  assert.equal(owner.bar.tax.netYearlyTax, goldens["US-AK"].grossOwnerJanuaryBirthday);
+  for (const [age, status] of [
+    [65, "available"],
+    [66, "missing"],
+  ] as const) {
+    s.filingUnit.adults[0].age = age;
+    assert.equal(calculateHousehold(s, data).results[0].inputs.annualOwnerTax.status, status);
+  }
+});
+
+for (const [status, wages, rebate, signed] of [
+  ["single", [0], 325, goldens["US-AK"].hardship.singleAfterRebate],
+  ["married-filing-jointly", [0, 0], 650, goldens["US-AK"].hardship.jointAfterRebate],
+] as const) {
+  test(`Juneau ${status} needs claim facts for the $${rebate} hardship rebate`, () => {
+    const s = household("US-AK", {
+      status,
+      wages: [...wages],
+      adultAge: 70,
+      entries: { annualTaxableSpending: 5000 },
+      overrides: { combinedSalesPercent: 5 },
+    });
+    const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
+    const row = calculateHousehold(s, data).results[0];
+    assert.equal(row.tax.netYearlyTax, null);
+    assert.match(JSON.stringify(row.incomeTax), /akSeniorSalesTax/);
+    assert.equal(row.tax.knownTaxSubtotal - rebate, signed);
+    s.seniorResidence = "launch-2026";
+    assert.equal(complete(s, data).bar.tax.netYearlyTax, goldens["US-AK"].hardship.sales);
+  });
+}
+
+test("Texas entered gross bill bounds unresolved relief at the inclusive materiality limit", () => {
+  const s = household("US-TX", {
+    wages: [50000],
+    adultAge: 70,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 10, propertyReliefAlreadyIncluded: false },
+  });
+  const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
+  assert.equal(complete(s, data).bar.tax.netYearlyTax, goldens["US-TX"].tenDollarGrossOwner);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.annualPropertyBill = 15;
+  assert.equal(complete(s, data).bar.tax.netYearlyTax, 6697);
+  s.homeOverrides.annualPropertyBill = 15.01;
+  assert.equal(calculateHousehold(s, data).results[0].tax.netYearlyTax, null);
 });
 
 test("a home bill does not resolve the Texas school ceiling in a destination column", () => {

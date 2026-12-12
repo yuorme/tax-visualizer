@@ -1,25 +1,33 @@
 {
   "US-AK": {
+    "grossOwnerJanuaryBirthday": 9932,
+    "retiredJointTexasFromAlaska": 1992.64,
+    "retiredJointSpending": { "spending": 20948.723939186173, "sales": 381.27 },
+    "hardship": {
+      "sales": 250,
+      "singleAfterRebate": -75,
+      "jointAfterRebate": -400
+    },
     "seniorRenter": 6932,
     "blindRenter": 7652,
     "jointOwner": 13667,
     "jointFederal": 4511,
     "launch": {
       "single-senior-retired": {
-        "owner": 1743.62,
-        "renter": 243.62
+        "owner": 1792.74,
+        "renter": 304.74
       },
       "mfj-senior-retired": {
-        "owner": 1979.93,
-        "renter": 479.93
+        "owner": 2065.02,
+        "renter": 577.02
       },
       "single-senior-working-pension": {
-        "owner": 31470.34,
+        "owner": 31458.34,
         "renter": 29970.34
       },
       "mfj-senior-working": {
-        "owner": 10940.52,
-        "renter": 9440.52
+        "owner": 10940.28,
+        "renter": 9452.28
       }
     }
   },
@@ -30,19 +38,19 @@
     "jointFederal": 4547,
     "launch": {
       "single-senior-retired": {
-        "owner": 3609.43,
+        "owner": 3602.38,
         "renter": 1059.43
       },
       "mfj-senior-retired": {
-        "owner": 4202.37,
+        "owner": 4195.31,
         "renter": 1652.37
       },
       "single-senior-working-pension": {
-        "owner": 33138.93,
+        "owner": 33131.88,
         "renter": 30588.93
       },
       "mfj-senior-working": {
-        "owner": 12847.22,
+        "owner": 12840.16,
         "renter": 10297.22
       }
     }
@@ -96,6 +104,7 @@
     }
   },
   "US-SD": {
+    "possibleSingleRefund": 500,
     "seniorRenter": 6682,
     "blindRenter": null,
     "jointOwner": 13432,
@@ -144,6 +153,7 @@
     }
   },
   "US-TX": {
+    "tenDollarGrossOwner": 6692,
     "seniorRenter": 6682,
     "blindRenter": 7402,
     "jointOwner": 13432,
@@ -192,6 +202,7 @@
     }
   },
   "US-WY": {
+    "highPensionGrossOwner": 45234,
     "seniorRenter": 6682,
     "blindRenter": 7402,
     "jointOwner": 13432,

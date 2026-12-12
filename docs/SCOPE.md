@@ -8,6 +8,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
 
 For 2026 the four senior launch households have verified renter and owner totals in AK, FL, NH, NV, SD, TN, TX,
 WA and WY. Owners use disclosed representative parcels. Other households can enter their own net property bill.
+Juneau and South Dakota senior households also need prior claim facts when a sales rebate is possible.
+Texas assumes zero additional relief on an entered gross property bill of $15 or less.
 [Parcel assumptions and hand totals](verification/2026/us/p771.md) ·
 [Additional household inputs](https://github.com/yuorme/tax-visualizer/issues/794)
 

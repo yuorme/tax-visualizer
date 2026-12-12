@@ -1,3 +1,4 @@
+import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
 import { outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
@@ -423,7 +424,10 @@ export function fieldsFor(
             if (v === "") delete o.propertyReliefAlreadyIncluded;
             else o.propertyReliefAlreadyIncluded = v === "true";
           },
-          "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied.",
+          "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
+            (parcel && s.home === "US-TX"
+              ? ` For a gross Texas bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
+              : ""),
         );
       }
     } else {

@@ -434,20 +434,9 @@ for (const [status, wages, birthdayAdult] of [
     assert.equal(results.length, year.jurisdictions.length);
     for (const { tax, jurisdiction } of results) {
       if (
-        [
-          "US-IN",
-          "US-ND",
-          "US-DC",
-          "US-AK",
-          "US-FL",
-          "US-NH",
-          "US-NV",
-          "US-SD",
-          "US-TN",
-          "US-TX",
-          "US-WA",
-          "US-WY",
-        ].includes(jurisdiction)
+        ["US-IN", "US-ND", "US-DC", "US-AK", "US-FL", "US-NH", "US-NV", "US-TN", "US-TX", "US-WA", "US-WY"].includes(
+          jurisdiction,
+        )
       ) {
         assert.equal(tax.status, "complete");
         assert.equal(tax.eligibleForRanking, true);

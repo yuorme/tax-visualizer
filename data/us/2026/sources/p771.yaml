@@ -54,3 +54,45 @@ p771-nh-rates:
   vintage: "2026"
   retrievedOn: 2026-12-12
   publicationStatus: final
+p771-tn-assessment:
+  label: Tennessee residential assessment ratio
+  publisher: Tennessee Comptroller
+  url: https://comptroller.tn.gov/office-functions/pa/property-taxes/how-to-figure-your-tax-bill.html
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p771-nv-repeal:
+  label: Nevada SB 423 senior assistance repeal
+  publisher: Nevada Legislature
+  url: https://www.leg.state.nv.us/Session/76th2011/Bills/SB/SB423_EN.pdf
+  vintage: "2011 enacted"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p771-ak-levy:
+  label: Juneau enacted 2026 mill levy
+  publisher: City and Borough of Juneau
+  url: https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2026/06/Ord2026-03-Establishing-Mill-Levy-CY26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p771-fl-homestead:
+  label: Florida 2026 indexed homestead exemption
+  publisher: Florida Department of Revenue
+  url: https://floridarevenue.com/property/Documents/cpi_homestead_exemption.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p771-ak-hardship:
+  label: Juneau 2026 senior hardship claim
+  publisher: City and Borough of Juneau
+  url: https://juneau.org/newsroom-item/applications-open-for-2026-senior-citizen-hardship-tax-programs
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p771-sd-refund:
+  label: South Dakota 2026 refund eligibility
+  publisher: South Dakota Department of Revenue
+  url: https://dor.sd.gov/media/ndtle35l/treads-faq.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final

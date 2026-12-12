@@ -79,6 +79,10 @@ async function exercise(page) {
   const billTip = page.getByRole("button", { name: "About actual annual property tax bill (usd)", exact: true });
   await billTip.focus();
   assert.match(await page.locator("#tip").textContent(), /2025.*ceiling \$900/);
+  await fill("annualPropertyBill", 10);
+  await select("relief", "false");
+  await page.getByRole("button", { name: "About property relief included in bill", exact: true }).focus();
+  assert.match(await page.locator("#tip").textContent(), /gross Texas bill of \$15 or less/);
   await fits();
 
   const nyOwner = structuredClone(ny);

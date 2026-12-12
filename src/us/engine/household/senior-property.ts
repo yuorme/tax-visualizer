@@ -1,3 +1,4 @@
+import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
@@ -24,16 +25,13 @@ export function checkSeniorSalesRefund(scenario: UsScenario, data: JurisdictionD
     const limit = people === 1 ? "single-income-ceiling" : "multi-person-income-ceiling";
     if (residence.priorRefundIncome > number(program.params, limit, "USD/year")) return;
   }
-  const minimum = number(program.params, alaska ? "municipal-senior-age" : "minimum-age", "years");
-  const { adults } = scenario.filingUnit;
-  if (alaska && adults.some(a => a.age >= minimum))
+  if (alaska && scenario.filingUnit.adults.some(a => a.age >= number(program.params, "municipal-senior-age", "years")))
     throw new CoverageError(
       "akSeniorSalesTax",
       "Municipal senior sales tax relief needs locality and prior-year claim facts (#696)",
     );
-  // On January 1 of the preceding year the applicant was two birthdays younger,
-  // except for an actual January 1 birthday. Federal deemed attainment does not apply.
-  if (!alaska && adults.some(a => a.age - (a.januaryFirstBirthday ? 1 : 2) >= minimum || a.legallyBlind))
+  // Even a younger, currently nonblind filer may have qualified for disability in the prior year.
+  if (!alaska)
     throw new CoverageError(
       "sdSeniorSalesTaxRefund",
       "South Dakota needs the prior-year sales tax refund claim or disability eligibility (#696)",
@@ -89,6 +87,14 @@ export function resolveSeniorProperty(
   }
   // Nevada repealed the age-based rebate. NRS 361.085 still exempts a blind owner's property.
   if (data.jurisdiction === "US-NV" && !scenario.filingUnit.adults.some(a => a.legallyBlind)) return inputs;
+  // Juneau uses actual age on December 31 of the preceding year for the assessment exemption.
+  if (
+    data.jurisdiction === "US-AK" &&
+    !scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "municipal-senior-age", "years"))
+  )
+    return inputs;
+  if (data.jurisdiction === "US-TX" && bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd)
+    return inputs;
   return {
     ...inputs,
     annualOwnerTax: {

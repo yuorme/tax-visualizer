@@ -74,6 +74,8 @@ def sales_tax(row, tables, alaska):
         return 0
     income = sum(a["grossAnnualWages"] + a.get("annualQualifyingPension", 0) for a in adults)
     if state == "AK":
+        income += sum(a.get(kind, {}).get("gross", 0) for a in adults
+                      for kind in ("socialSecurityBenefits", "railroadEquivalentBenefits"))
         return alaska[min(4, income // 25000), min(5, family)] * rate / 100
     # Schedule A line 1. Rebuild the launch premiums from the KFF fixture and the payer's wage cap.
     payer = unit.get("defaultPremiumPayerId", max(adults, key=lambda a: a["grossAnnualWages"])["id"])
@@ -175,8 +177,8 @@ def main():
         parcel = r.get("seniorResidence") and r["tenure"] == "owner"
         if parcel:
             bill = {
-                "AK": (300000 - 150000) * .010,
-                "FL": (200000 - 50000) * .005 + 225000 * .008,
+                "AK": (300000 - 150000) * .00992,
+                "FL": (250000 - 25000 - 26411 - 50000) * .005 + (250000 - 25000) * .008,
                 "NV": 300000 * .35 * .030,
                 "SD": 180000 * .015,
                 "TN": 300000 * .25 * .022,

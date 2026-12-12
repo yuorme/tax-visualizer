@@ -1,0 +1,65 @@
+Title: South Dakota 2026 refund eligibility
+URL: https://dor.sd.gov/media/ndtle35l/treads-faq.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: e7355c874f82313a5d1cb9f1b6f55d667c47e2f8982124fd5191a6deaddd7cc8
+Publication date modified: 2026-03-25
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+SOUTH DAKOTA DEPARTMENT OF REVENUE
+445 East Capitol Avenue • Pierre, SD 57501
+(605) 773-3311 • dor.sd.gov
+Tax Refund for Senior and Disabled Citizens
+Frequently Asked Questions
+When will application be mailed out?
+Applications will be available on the website and will be sent to past recipients on May 1st.
+When is the application due?
+Applications are due July 1st.
+When will the refund check be mailed to eligible applicants?
+Only one refund check will be issued in 2026, and it will be mailed to eligible applicants at the
+beginning of September.
+Who can apply?
+South Dakota senior citizens or citizens with disabilities who lived in South Dakota the entire
+previous calendar year.
+What are the age requirements?
+You must be 65 years old on or before January 1st of the previous year or disabled at any point
+during the previous year.
+What are the disability requirements?
+You must have been qualified to receive Social Security Disability benefits or Supplemental
+Security Disability benefits during some part of the previous calendar year. In the case of a
+Veteran’s Administration disability, your disability must be 60% or greater.
+What are the income requirements?
+You must have income less than $17,215 for a single member household or less than $23,265
+for a multiple member household.
+How much will I get back?
+It depends upon income and how many eligible applicants apply for the refunds. The maximum
+refund for single-member households is $500 and for multiple member households $1,000.
+Can multiple people with the same address apply separately?
+No, you will need to decide who should apply. The income from all members of the household
+must be included in the application.
+
+--- PDF page 2 of 2 ---
+
+SOUTH DAKOTA DEPARTMENT OF REVENUE
+445 East Capitol Avenue • Pierre, SD 57501
+(605) 773-3311 • dor.sd.gov
+2
+Where can I get an application?
+DOR website, County Treasurer’s Office, or we can mail an application.
+What is the website address to get an application?
+https://dor.sd.gov/individuals/taxes/property-tax/relief-programs/
+Can I still apply for a refund for last year?
+No. The program is a special appropriation that is reallocated each year.
+What do I need to submit with the application?
+SSA-1099 form or other income verification, proof of age or disability, and completed
+application. The application must include income from all members living in the household.
+Will I automatically get a new application every year?
+Yes. If you have previously applied and your address hasn’t changed from your last application,
+then one will be mailed to you. If your address has changed contact 1-800-829-9188 (Option 1)
+to have it updated.
+How can I use the tax refund?
+You are free to use your tax refund in any way that best meets your needs. The program does
+not place any requirements or restrictions on how the money you receive must be spent.

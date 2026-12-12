@@ -180,6 +180,7 @@ function resolveTableSpending(
   let otherIncome = adults.reduce((sum, a) => sum + moneyCents(a.annualQualifyingPension ?? 0), 0n);
   if (grid.method === "bls-alaska") {
     otherIncome += adults.reduce((sum, a) => sum + moneyCents(a.grossAnnualWages), 0n);
+    otherIncome += benefitStatements(scenario.filingUnit).reduce((sum, b) => sum + moneyCents(b.gross), 0n);
   } else {
     if (workers.status === "incomplete") return unavailable("Wage bases needed for IRS table income are missing");
     for (const w of workers.value) {
