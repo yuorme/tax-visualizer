@@ -1,0 +1,30 @@
+Title: Florida 2026 indexed homestead exemption
+URL: https://floridarevenue.com/property/Documents/cpi_homestead_exemption.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: b55e7993ff02074e2ea846eb469abaa282a34fcba2472c5bf4358df77ce9549a
+Publication date modified: 2026-01-13
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+ADDITIONAL HOMESTEAD EXEMPTION ADJUSTMENT
+Florida Department of Revenue Revised January 2026
+Section 196.031(1)(b), Florida Statute, requires the value of the additional homestead exemption be adjusted
+annually based on the Consumer Price Index as reported by the United States Department of Labor, Bureau of
+Labor Statistics. The $25,000 value of the additional exemption will be increased when the inflation adjustment
+is positive and applied to the assessed value greater than $50,000. The adjustment begins with the 2025 tax year
+assessment.
+a. The percentage change in the Consumer Price Index (CPI) for all urban consumers, U.S. city
+average, all items 1967 = 100 or successor reports* for the preceding calendar year as initially
+reported by the U.S. Department of Labor, Bureau of Labor Statistics.
+The current successor report is the 1982 – 84 = 100 current series.
+The CPI change amounts in the chart below are from the year prior to the year listed.
+*The percentage changes are rounded to the nearest tenth of a percent.
+Additional Homestead Exemption Annual Increase
+Year CPI Change* Maximum Exemption
+Amount
+2026 2.7% $26,411
+2025 2.9% $25,722
+2024 Base year $25,000

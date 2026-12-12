@@ -35,23 +35,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-AK (#736).
+        reason: All launch comparisons pass for US-AK. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-AK (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-AZ:
     status: withheld
     blockers:
@@ -288,23 +274,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-FL (#736).
+        reason: All launch comparisons pass for US-FL. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-FL (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-GA:
     status: withheld
     blockers:
@@ -862,23 +834,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NV (#736).
+        reason: All launch comparisons pass for US-NV. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-NV (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-NH:
     status: withheld
     blockers:
@@ -889,20 +847,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NH (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-NH (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
       - check: complete
         path: nh-low-moderate-property-relief
         issues:
@@ -1292,23 +1236,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-SD (#736).
+        reason: All launch comparisons pass for US-SD. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-SD (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-TN:
     status: withheld
     blockers:
@@ -1316,23 +1246,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-TN (#736).
+        reason: All launch comparisons pass for US-TN. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-TN (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-TX:
     status: withheld
     blockers:
@@ -1340,23 +1256,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-TX (#736).
+        reason: All launch comparisons pass for US-TX. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-TX (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-UT:
     status: withheld
     blockers:
@@ -1446,23 +1348,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-WA (#736).
+        reason: All launch comparisons pass for US-WA. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-WA (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-WV:
     status: withheld
     blockers:
@@ -1518,20 +1406,6 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-WY (#736).
+        reason: All launch comparisons pass for US-WY. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-WY (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter

@@ -733,6 +733,7 @@ export const scenarioSchema = z
     housingSubsidyStatus: z.enum(["subsidized", "unsubsidized", "unknown"]).optional(),
     household: householdEntriesSchema,
     homeOverrides: homeOverridesSchema.optional(),
+    seniorResidence: z.literal("launch-2026").optional(),
   })
   .superRefine((s, ctx) => {
     if (s.homeOverrides?.inLakeResidentialCreditClaimed && s.tenure !== "owner")

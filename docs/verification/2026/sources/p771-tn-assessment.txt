@@ -1,0 +1,23 @@
+Title: Tennessee residential assessment ratio
+URL: https://comptroller.tn.gov/office-functions/pa/property-taxes/how-to-figure-your-tax-bill.html
+Fetched: 2026-12-12
+SHA-256 of the original: dada763a5a438cc560cf4a25b3ab2475f3396a6f4dda145193d4aed6987eb5f9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# How to Calculate Your Tax Bill
+
+#### Property taxes in Tennessee are calculated utilizing the following four components:
+
+1. | APPRAISED VALUE | The Appraised Value for each taxable property in a county is determined by the county property assessor.
+2. | ASSESSMENT RATIO | The Assessment Ratio for the different classes of property is established by state law (residential and farm @ 25% of appraised value, commercial/industrial @ 40% of appraised value).
+3. | ASSESSED VALUE | The Assessed Value is calculated by multiplying the appraised value by the assessment ratio.
+4. | TAX RATE | The Tax Rate for each county is set by the county commission based on the amount of monies budgeted to fund the provided services. These tax rates vary depending on the level of services provided and the total value of the county's tax base.
+
+To calculate the tax on your property, multiply the Assessed Value by the Tax Rate.
+
+Assume you have a house with an APPRAISED VALUE of $400,000. The ASSESSED VALUE is $100,000 (25% of $400,000), and the TAX RATE has been set by your county commission at $2.50 per hundred dollars of assessed value. To figure out the tax, simply divide the ASSESSED VALUE ($100,000) by 100, then multiply by the TAX RATE ($2.50).
+
+#### $100,000/100 = 1,000 x $2.50 = $2,500.00
+
+View Local Property Tax Rates

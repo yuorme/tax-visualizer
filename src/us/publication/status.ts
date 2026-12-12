@@ -22,7 +22,9 @@ export function acceptanceBlocker(
     check: "acceptance",
     path: "launch-profiles",
     issues: [issue],
-    reason: `Independent launch comparisons are incomplete or outside the $15 threshold for ${code} (#${issue}).`,
+    reason: evidence.has(code)
+      ? `All launch comparisons pass for ${code}. Publication acceptance is pending (#${issue}).`
+      : `Independent launch comparisons are incomplete or outside the $15 threshold for ${code} (#${issue}).`,
     profiles: ["every launch profile"],
   };
 }

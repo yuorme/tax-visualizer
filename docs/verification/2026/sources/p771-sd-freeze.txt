@@ -1,0 +1,137 @@
+Title: South Dakota assessment freeze and 2026 refund
+URL: https://dor.sd.gov/individuals/taxes/property-tax/relief-programs/
+Fetched: 2026-12-12
+SHA-256 of the original: b8e947f64a53def74de16f928949c8abff000ab7830b072bde1cdaf1a94fb149
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Individuals
+
+# Relief Programs
+
+[image: Couple Reviewing Documents]
+
+Several relief programs in South Dakota offer financial assistance to the elderly and disabled. Find descriptions of each program and application forms below.
+
+## Tax Refund for Senior Citizens & Citizens with Disabilities
+
+This program offers eligible senior citizens and disabled individuals a yearly refund. Refunds are calculated based on your income; the Special Tax Division begins issuing refund checks at the beginning of September.
+
+### Eligibility Requirements
+
+#### To Qualify for a Tax Refund:
+
+- Be a South Dakota resident during all of 2025;
+- Be 65 years old on or before January 1, 2025, or disabled at any time during 2025; and
+- Live alone and have a yearly income of $17,215 or less OR live in a household whose members’ combined income is $23,265 or less.
+
+### To Apply
+
+Applications are accepted from May 1 to July 1. Please submit your request to the Department of Revenue, Special Tax Division, 445 East Capitol Avenue, Pierre, SD 57501-3185.
+
+Applications are mailed out to individuals who qualified for last year’s program in early May. If you are interested in applying, you can download the application by clicking the link below or contacting our office.
+
+2026 Application for 2025 taxes
+
+For more information regarding the program, check out our frequently asked questions.
+
+## Assessment Freeze for the Elderly & Disabled
+
+[image: Woman Looking at her Computer]
+
+This program reduces the assessed value of the homeowner’s property. Property is defined as the house, a garage, and the lot upon which it sits or one acre, whichever is less. Learn more in our Freeze on Assessments: Dwellings of Disabled and Senior Citizens Brochure (PDF).
+
+### Eligibility Requirements
+
+- You must be 65 years of age or older OR disabled (as defined by the Social Security Act).
+- You must have been an owner of an owner-occupied single-family dwelling and a resident of South Dakota for five years, unless you received the assessment freeze in the previous year.
+- You have resided in the house for at least 200 days during the previous calendar year.
+- Unremarried surviving spouses of persons previously qualified for the program may still qualify.
+- Income and property value limits apply.
+
+### To Apply
+
+Applications are available online or at any county treasurer’s office beginning in January of each year and must be submitted annually to your local county treasurer's office on or before April 1st.
+
+Apply Now for an assessment freeze
+
+## Property Tax Reduction from Municipal Taxes for the Elderly & Disabled
+
+This program reduces your city property taxes the year following your application. Property is the house, garage, and the lot upon which it sits, or one acre, whichever is less. Currently, Rapid City is the only municipality that allows for this program. Download our Property Tax Reduction: Municipal Tax Relief for the Elderly and Disabled Brochure (PDF) to learn more.
+
+### Eligibility Requirements
+
+- You must be 65 years old or older OR disabled (as defined by the Social Security Act).
+- You must own the property.
+- Un-remarried widows/widowers of persons previously qualified may still qualify.
+- Income limits apply.
+- This program is only offered in those cities that have passed ordinances allowing the reduction.
+
+### To Apply
+
+Applications are available online or at any county courthouse beginning in January of each year and must be submitted annually to your local county treasurer's office on or before April 1st.
+
+Apply NOW elderly & disabled reduction
+
+## Property Tax Homestead Exemption
+
+This program delays the payment of property taxes until the property is sold. The taxes are a lien on the property and must be paid along with the interest before the property can be transferred. Property is defined as the house, garage, and the lot upon which it sits or one acre, whichever is less. Learn more in our brochure on the Homestead Exemption Program (PDF).
+
+### Eligibility Requirements
+
+- You must be at least 70 years old or a surviving spouse.
+- Income and residency requirements apply.
+
+### To Apply
+
+People who qualify for this program are ineligible for the Sales and Property Tax Refund Program. Applications are available online or at any county courthouse beginning in January of each year and must be submitted annually to your local county treasurer's office on or before April 1st.
+
+Apply Now for homestead exemption
+
+## Property Tax Exemption for Paraplegic Veterans
+
+[image: Man Working on Taxes]
+
+This program exempts the property from all property taxes. Learn more about the program in our Property Tax Exemption for Paraplegic Veterans Brochure (PDF).
+
+### Eligibility Requirements
+
+- The property must be owned by a paraplegic veteran, a veteran with loss or loss of use of both lower extremities, or the unremarried widow/widower of such veteran.
+- The property must be specifically designed for wheelchair use within the structure.
+
+### To Apply
+
+Applications are available online or at any county courthouse beginning in January of each year and must be submitted annually to your local county assessor's office on or before November 1st.
+
+ApplY NOW for paraplegic veteran exemption
+
+## Property Tax Exemption for Disabled Veterans
+
+This program exempts up to $200,000 of the assessed value for qualifying property. (The property subject to this exemption is the same property eligible for the owner-occupied classification.) Learn more about this program in our Disabled Veteran Property Tax Exemption Brochure (PDF).
+
+### Eligibility Requirements
+
+- The property must be owned and occupied by a disabled veteran or an un-remarried surviving spouse.
+- The veteran must be rated as permanently and totally disabled as a result of a service-connected disability.
+
+### To Apply
+
+Applications are available at the county courthouse or from the Property Tax Division and must be submitted to your local county assessor's office on or before November 1st.
+
+Apply Now for disabled veteran exemption
+
+## Property Tax Reduction for Paraplegics
+
+This program reduces property taxes on a graduated scale based on income. Property is defined as the house, a garage, and the lot upon which it sits or one acre, whichever is less. Learn more about the program in our Property Tax Reduction for Paraplegics Brochure (PDF).
+
+### Eligibility Requirements
+
+- The property must be owned or occupied by a paraplegic or individual with the loss or loss of use of both lower extremities, or the unremarried widow/widower of such paraplegic.
+- The property must be specifically designed for wheelchair use within the structure.
+- Income and occupancy limits apply.
+
+### To Apply
+
+Applications are available online or at any county courthouse beginning in January of each year and must be submitted annually to your local county auditor's office on or before April 1 st.
+
+Apply Now for paraplegic reduction

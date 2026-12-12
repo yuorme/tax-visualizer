@@ -236,17 +236,21 @@ test("A North Dakota home can compare Indiana; blindness alone requires verified
         assert.ok(row.incomeTax.status === "complete");
         assert.equal(row.tax.eligibleForRanking, true);
         assert.equal(row.incomeTax.value.stateReturn.bases[0].taxableIncome, blind ? 31850 : 25850);
+      } else if (row.jurisdiction === "US-TX") {
+        assert.equal(row.tax.eligibleForRanking, true);
+        assert.equal(row.tax.netYearlyTax, blind ? 7402 : 6682);
       } else {
         assert.equal(row.tax.eligibleForRanking, false);
         assert.ok(row.incomeTax.status === "incomplete");
-        const issue = row.jurisdiction === "US-DC" ? "#702" : "#696";
+        assert.equal(row.jurisdiction, "US-DC");
+        const issue = "#702";
         assert.ok(row.incomeTax.gaps.some(g => g.reason.includes(issue)));
       }
     }
   }
 });
 
-test("The Texas senior renter has an independent federal return and an unranked destination pending #696", () => {
+test("The Texas senior renter has an independent federal return and a complete destination total", () => {
   const s = household("US-TX", { wages: [50000], adultAge: 65 });
   const federal = calculate(s, candidate(), year.federal);
   assert.equal(federal.taxableIncome, 25850);
@@ -255,9 +259,9 @@ test("The Texas senior renter has an independent federal return and an unranked 
     ...year,
     jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-TX"),
   }).results[0];
-  assert.ok(row.incomeTax.status === "incomplete" && row.incomeTax.gaps.some(g => g.reason.includes("#696")));
-  assert.equal(row.tax.knownTaxSubtotal, 3825);
-  assert.equal(row.tax.netYearlyTax, null);
+  assert.equal(row.incomeTax.status, "complete");
+  assert.equal(row.tax.knownTaxSubtotal, 6682);
+  assert.equal(row.tax.netYearlyTax, 2857 + 3825);
 });
 
 test("Claimability, unclassified Indiana pensions and archived senior data identify coverage gaps", () => {

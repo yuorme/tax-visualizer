@@ -73,6 +73,7 @@ export function profileScenario(
     employment: "ordinary-covered-private-sector",
     filingUnit,
     tenure,
+    ...(profile.seniorResidence && { seniorResidence: profile.seniorResidence }),
     household: { ...profile.household, ...(tenure === "owner" ? profile.ownerHousehold : {}) },
   });
 }

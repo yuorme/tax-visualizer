@@ -1,5 +1,6 @@
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import {
   amount,
@@ -200,8 +201,9 @@ export const housingCredits: CreditRegistry = {
     if (input.quantities.tenure !== "owner" || alreadyRelieved(input)) return { amount: 0 };
     const adults = input.filingUnit.adults;
     if (!adults.some(a => a.eligibleSsn)) return { amount: 0 };
-    // Federal total income is W-2 box 1 in the covered wage-only household; specified other income is absent.
-    const income = Math.round(taxableWages(input));
+    // The annual income report includes each adult's taxable wages and pension.
+    // A potentially payable refund with benefit statements still needs the separate benefits check.
+    const income = Math.round(decimalSum(taxableWages(input), ...adults.map(a => a.annualQualifyingPension ?? 0)));
     const evidence = payrollEvidence(input);
     const counties = rows(p["county-weights-and-limits"], "county-weights-and-limits").filter(
       county => income <= number(county, "reduced-refund-income-through", "USD/year"),

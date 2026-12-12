@@ -16,6 +16,7 @@ import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts"
 import { CoverageError, covered } from "./federal/parameters.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
+import { checkSeniorSalesRefund, resolveSeniorProperty, seniorHouseholdProgram } from "./household/senior-property.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
@@ -123,7 +124,15 @@ function calculateBar(
 ): Omit<HouseholdJurisdictionResult, "healthCost"> {
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
-  const resolved = resolveJurisdictionInputs({ scenario, quantities, data });
+  const seniorProgram = filingUnit.adults.some(outsideWorkingAgeCoverage)
+    ? seniorHouseholdProgram(data, filingUnit)
+    : undefined;
+  const resolved = resolveSeniorProperty(
+    scenario,
+    data,
+    resolveJurisdictionInputs({ scenario, quantities, data }),
+    seniorProgram,
+  );
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
   if (!sales) throw new Error("Default tax ledger must include the sales line");
@@ -140,6 +149,7 @@ function calculateBar(
     const bill = inputs.annualOwnerTax;
     if (bill.status === "missing" && bill.path) throw new CoverageError(bill.path, bill.reason);
     if (!filingUnit.adults.some(outsideWorkingAgeCoverage) || jurisdiction === "US-ND") return;
+    if (seniorProgram) return checkSeniorSalesRefund(scenario, data, seniorProgram);
     if (jurisdiction === "US-DC") {
       if (inputs.annualOwnerTax.status === "missing")
         throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);

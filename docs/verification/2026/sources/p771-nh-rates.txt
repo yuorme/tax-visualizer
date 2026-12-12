@@ -1,0 +1,21 @@
+Title: Manchester 2026 tax rates
+URL: https://www.manchesternh.gov/departments/assessors/tax-rates
+Fetched: 2026-12-12
+SHA-256 of the original: 5a8fbd78801f703bdd6d32f84aabe8f1db68b566199ddb355c2543b3fa2e0844
+Text extracted from the assessor's content module using the fetch-source HTML converter. Check figures against the original when layout matters (tables).
+================================================================================
+
+Please see the New Hampshire Department of Revenue website for all current information regarding current assessing laws pertaining to The City of Manchester.
+
+See also the City of Manchester, Finance Department for a look at historical property tax rates.
+
+The ratio for 2025 is 64.8%, the 2026 ratio has not been established yet by the Department of Revenue.
+
+The 2026 tax rate is $14.36 per $1000.00 of assessed valuation.
+
+The breakdown below represents what contributes to the tax rate.
+
+Municipal - $7.21
+County - $0.99
+Local Education - $5.17
+State Education - $0.99

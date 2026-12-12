@@ -220,17 +220,22 @@ test("The Indiana owner keeps the verified Indiana return when DC also prices th
   assert.equal(dc.incomeTax.gaps[0].path, "annualPropertyBill");
 });
 
-test("DC owner relief leaves the known Texas property line intact", () => {
+test("An archived Texas gross bill and a current unresolved ceiling have distinct subtotals", () => {
   const scenario = household("US-TX", {
     wages: [80050],
     tenure: "owner",
     overrides: { annualPropertyBill: 2550, propertyReliefAlreadyIncluded: false },
   });
   scenario.filingUnit.adults[0].age = 70;
-  const row = calculateHousehold(scenario, {
-    ...year,
-    jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-TX"),
-  }).results[0];
+  const tx = structuredClone(year.jurisdictions.find(j => j.jurisdiction === "US-TX"));
+  assert.ok(tx?.housingCredits.status === "available");
+  const data = { ...year, jurisdictions: [tx] };
+  const current = calculateHousehold(scenario, data).results[0];
+  assert.equal(current.tax.lines.find(l => l.id === "property")?.status, "missing");
+  assert.equal(current.tax.netYearlyTax, null);
+  near(current.tax.knownTaxSubtotal, 80050 * 0.0765, "FICA on $80,050");
+  for (const p of tx.housingCredits.programs) delete p.params["senior-household-program"];
+  const row = calculateHousehold(scenario, data).results[0];
   assert.equal(row.tax.lines.find(l => l.id === "property")?.amount, golden.texasOwner.property);
   near(row.tax.knownTaxSubtotal, golden.texasOwner.subtotal, "Texas independent tax lines");
 });
