@@ -223,6 +223,29 @@ test("joint repayments stop at zero combined benefits for Schedule R and table i
   assert.throws(() => calculate(s, candidate(), data.federal), /prior-year taxable amounts.*#790/);
 });
 
+test("an omitted Box 5 can hide a material prior-year repayment even with spending entered", () => {
+  const s = scenario([22000]);
+  s.home = "US-IN";
+  const adult = s.filingUnit.adults[0];
+  adult.age = 62;
+  adult.socialSecurityBenefits = { gross: 1000, taxable: 0 };
+  const repayment = /prior-year taxable amounts.*#790/;
+  for (const spending of [undefined, 1000]) {
+    s.household.annualTaxableSpending = spending;
+    for (const net of [undefined, -5000]) {
+      adult.socialSecurityBenefits.nontaxable = net;
+      const result = homeReturn(s).results[0];
+      assert.equal(result.tax.netYearlyTax, null);
+      assert.ok(result.incomeTax.status === "incomplete" && result.incomeTax.gaps.some(g => repayment.test(g.reason)));
+      assert.throws(() => calculate(s, candidate(), data.federal), repayment);
+    }
+  }
+  delete s.household.annualTaxableSpending;
+  adult.socialSecurityBenefits.nontaxable = 1000;
+  assert.equal(homeEstimate(s).total, "5900.22");
+  assert.equal(calculate(s, candidate(), data.federal).adjustedGrossIncome, 22000);
+});
+
 test("NJ asks for spending when each proxy recovery selects the other cell", () => {
   const s = scenario([18800]);
   s.home = "US-NJ";

@@ -42,11 +42,16 @@ export function taxableSocialSecurityBenefits(unit: FilingUnit, data: FederalDat
   if (data.incomeTax.status !== "available" || !data.incomeTax.programs.some(rule => rule.program === seniorProgram))
     throw new CoverageError("filingUnit.adults", "Benefit statements require current federal data (#717)");
   const taxable = decimalSum(...statements.map(b => b.taxable));
-  if (!taxable && statements.some(b => (b.nontaxable ?? 0) < 0)) {
-    const minimumNet = decimalSum(...statements.map(b => b.nontaxable ?? 0));
+  // Positive filed line 6b requires positive combined net benefits. With zero on line 6b,
+  // gross bounds Box 5 only from above: a prior-year repayment can exceed any gross amount.
+  if (!taxable && statements.some(b => b.nontaxable === undefined || b.nontaxable < 0)) {
     const params = program(data, "incomeTax", seniorProgram, unit.filingStatus).params;
     const ss = group(params["social-security-taxability"], "social-security-taxability");
-    if (-minimumNet > number(ss, "prior-year-repayment-threshold", "USD/year"))
+    const threshold = number(ss, "prior-year-repayment-threshold", "USD/year");
+    if (
+      statements.some(b => b.nontaxable === undefined) ||
+      -decimalSum(...statements.map(b => b.nontaxable ?? 0)) > threshold
+    )
       throw new CoverageError(
         "filingUnit.adults",
         "Excess benefit repayments require prior-year taxable amounts and tax paid (#790)",
