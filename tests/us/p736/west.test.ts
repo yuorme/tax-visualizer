@@ -52,7 +52,6 @@ test("West worksheets price every launch case and retain known discrepancies", (
 
   const results = [...comparisons(westOnly("policyengine"), hand, cases)];
   const passes: Record<string, number> = {};
-  const premiumDifferences = new Set<string>();
   for (const run of results) {
     const { id, state, profile, handDifferences } = run;
     assert.equal(run.handDelta === undefined, state === "NM" && disputed.has(profile), id);
@@ -61,28 +60,11 @@ test("West worksheets price every launch case and retain known discrepancies", (
         // The worksheet gives an independent award even when the state return cannot be calculated.
         if (!run.complete) continue;
       }
-      if (Math.abs(difference) > tolerance && field === "hi-prepaid-health-worker-premium") {
-        premiumDifferences.add(profile);
-        assert.equal(acceptsRun(run), false, id);
-      } else if (field === "hi-temporary-disability" && handDifferences["hi-prepaid-health-worker-premium"] > 15) {
-        assert.ok(Math.abs(difference + 0.005 * handDifferences["hi-prepaid-health-worker-premium"]) < 0.0001, id);
-      } else {
-        assert.ok(Math.abs(difference) < 0.01, `${id} ${field}: ${difference}`);
-      }
+      assert.ok(Math.abs(difference) < 0.01, `${id} ${field}: ${difference}`);
     }
     passes[state] = (passes[state] ?? 0) + Number(acceptsRun(run));
   }
-  assert.deepEqual(passes, { AZ: 18, CA: 22, CO: 22, HI: 6, ID: 18, MT: 22, NM: 14, OR: 8, UT: 22 });
-  assert.deepEqual([...premiumDifferences].sort(), [
-    "hoh-child-care",
-    "hoh-eitc-two-children",
-    "hoh-one-child",
-    "mfj-child-care",
-    "mfj-eitc-two-children",
-    "mfj-no-children",
-    "mfj-two-children",
-    "single",
-  ]);
+  assert.deepEqual(passes, { AZ: 18, CA: 22, CO: 22, HI: 18, ID: 18, MT: 22, NM: 14, OR: 8, UT: 22 });
   const oregon = results.find(r => r.id === "OR/mfj-no-children/owner");
   assert.ok(oregon);
   assert.ok(Math.abs(oregon.handDifferences["or-paid-family-medical-leave"]) < 0.01);
