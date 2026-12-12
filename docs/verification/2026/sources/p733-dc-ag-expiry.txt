@@ -1,0 +1,84 @@
+Title: DC Attorney General opinion on tax decoupling, pages 1–2
+URL: https://oag.dc.gov/sites/default/files/2026-02/AG-Opinion-Decoupling-Retroactivity-and-Validity-.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 79bc51e95d4cc6269867acac27d6550c7c103abadcb7b2de43c379f283d02ceb
+Publication date modified: 2026-02-25
+PDF pages: 1-2 of 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 12 ---
+
+400 6th Street, N.W. Washington, D.C. 20001 (202) 727-3400
+GOVERNMENT OF THE DISTRICT OF COLUMBIA
+OFFICE OF THE ATTORNEY GENERAL
+BRIAN L. SCHWALB
+ATTORNEY GENERAL
+February 24, 2026
+OPINION OF THE ATTORNEY GENERAL
+SUBJECT: Impact of House Joint Resolution 142 on the District’s Tax Laws
+The Honorable Glen Lee
+Chief Financial Officer for the District of Columbia
+John A. Wilson Building
+1350 Pennsylvania Avenue, N.W., Suite 203
+Washington, D.C. 20004
+Dear Chief Financial Officer Lee:
+On December 3, 2025, the Council of the District of Columbia enacted an emergency statute—the D.C.
+Income and Franchise Tax Conformity and Revision Emergency Amendment Act of 2025 (D.C. Act 26-214)
+(the “Emergency Conformity Act”)—that made various changes to the District’s tax laws and provided that
+those changes were effective immediately and applied retroactively “as of January 1, 2025.” Approximately
+two weeks later, the Council enacted a temporary statute—the D.C. Income and Franchise Tax Conformity
+and Revision Temporary Amendment Act of 2025 (D.C. Act 26-217) (the “Temporary Conformity Act”)—
+that made the same changes to the District’s tax laws, also applicable retroactively as of “January 1, 2025.”
+The Emergency Conformity Act is effective for 90 days (i.e., until March 3, 2026), and the Temporary
+Conformity Act is effective for 225 days (i.e., until September 25, 2026). Following these enactments,
+Congress passed and the President signed House Joint Resolution 142 (“HJ 142”), which states that
+Congress “disapproves of” the Temporary Conformity Act.
+By letter dated February 20, you asked whether the Temporary Conformity Act is “valid law.” Letter from
+Glen Lee, Chief Financial Officer for the District of Columbia, to Brian Schwalb, Attorney General (Feb.
+20, 2026). You also asked whether the Temporary Conformity Act “complete[d] its 30-day period of
+Congressional review as required by section 602(c)(1) of the District of Columbia Home Rule Act.” Your
+letter notes that your Office is in the midst of administering the 2025 tax filing season and that you believe
+answers to these questions are important to the “effective administration of the District’s tax laws.”
+As discussed more fully below, as it pertains to the 2025 tax filing season, we need not address whether the
+Temporary Conformity Act remains “valid law” because, regardless of its ongoing validity, HJ 142 did not
+retroactively alter the tax liability imposed by the Emergency Conformity Act and the Temporary
+Conformity Act for taxpayers whose tax year ended December 31, 2025. To the extent, however, that your
+
+--- PDF page 2 of 12 ---
+
+2
+letter’s reference to the “effective administration of the District’s tax laws” reflects concerns beyond the
+2025 tax filing season, we conclude that HJ 142 did not repeal the Temporary Conformity Act and that the
+latter remains in effect. This also provides an independent reason that HJ 142 does not alter 2025 tax
+liabilities.
+We note that for the vast majority of taxpayers, who pay taxes based on the calendar year, the continued
+validity of the Temporary Conformity Act is not, at present, expected to govern their 2026 tax liabilities.
+The Temporary Conformity Act is set to expire on September 25, 2026. At that time, absent further
+legislative action, the District’s tax code will revert to following the federal provisions from which the
+emergency and temporary acts “decoupled.”
+BACKGROUND
+I. The Emergency Conformity Act and the Temporary Conformity Act
+In December 2025, the Council enacted two statutes that retroactively altered tax liability for individuals
+and businesses beginning on January 1, 2025. Specifically, on December 3, 2025, the Council enacted the
+Emergency Conformity Act, an emergency statute that made a number of changes to the District’s tax laws.
+That statute took effect immediately and stated that “[e]xcept as otherwise provided, this act shall apply as
+of January 1, 2025.” Emergency Conformity Act §§ 4, 6. As a matter of law, that emergency Act will
+remain in effect for 90 days—that is, until March 3, 2026. Congress has not taken any action to repeal or
+otherwise modify this Act.
+On December 20, 2025, the Council enacted a temporary statute—the Temporary Conformity Act—that
+made the same changes to the District’s tax laws that the Emergency Conformity Act had made. As was
+the case with the Emergency Act, the Temporary Conformity Act provided that those changes “shall apply
+as of January 1, 2025,” except as otherwise provided in the Act. Temporary Conformity Act § 4.1 The
+Temporary Conformity Act stated that it would take effect following the period of congressional review
+prescribed by the District of Columbia Home Rule Act and that it would then remain in effect for a period
+of 225 days. Id. § 6.
+II. Sections 602 and 604 of the Home Rule Act
+Section 602(c) of the Home Rule Act2 provides for a period of congressional review before non-emergency
+bills that the Council enacts take effect. More specifically, it provides that acts codified in a title other than
+the criminal law titles of the D.C. Code “shall take effect upon the expiration of the 30-calendar-day period
+. . . beginning on the day such act is transmitted by the Chairman to the Speaker of the House of
+Representatives and the President of the Senate . . . unless during such 30-day period, there has been enacted
+1 For example, the Act makes the child tax credit provisions applicable for “taxable years beginning after December 31, 2025.”
+Temporary Conformity Act § 2(j).
+2 Approved Dec. 24, 1973 (87 Stat. 813; D.C. Code § 1-206.02(c)).

@@ -7,6 +7,7 @@ import {
   creditPrograms,
   handStates,
   localIncome,
+  oracleLimitations,
   payrollCrossChecks,
   payrollPrograms,
   separateCredits,
@@ -86,6 +87,10 @@ export function* comparisons(
   westOracle = readTable("west-policyengine"),
 ) {
   validateExclusions({ ...separatePayrollPrograms, ...separateCredits });
+  for (const [id, { reason, sources }] of Object.entries(oracleLimitations)) {
+    assert.ok(sources.length, `missing PE limitation source for ${id}`);
+    for (const source of sources) validateExclusions({ [id]: [reason, source] });
+  }
   for (const { input, digest, result, defaultTax } of cases) {
     const { state, profile, tenure } = input;
     const id = [state, profile, tenure].join("/");
@@ -388,14 +393,31 @@ export function outcome(run: Differences & { complete: boolean }) {
 }
 
 export function acceptsRun(
-  run: Differences & { complete: boolean; handDelta?: number; worksheetTotals: number[]; handComponents: number[] },
+  run: Differences & {
+    id?: string;
+    complete: boolean;
+    handDelta?: number;
+    worksheetTotals: number[];
+    handComponents: number[];
+  },
 ) {
+  const limitation = run.id && oracleLimitations[run.id];
+  const stateDifference = limitation ? limitation.beforeRefund - limitation.refund : 0;
+  const residual = limitation
+    ? {
+        ...run,
+        delta: run.delta - stateDifference,
+        stateTax: run.stateTax - stateDifference,
+        stateBeforeRefund: run.stateBeforeRefund - limitation.beforeRefund,
+        stateRefund: run.stateRefund - limitation.refund,
+      }
+    : run;
   return (
     run.complete &&
-    modeledAgreement(run) &&
+    modeledAgreement(residual) &&
     run.handDelta !== undefined &&
     run.handComponents.every(diff => Math.abs(diff) <= tolerance) &&
-    Math.abs(run.delta + run.handDelta) <= tolerance &&
+    Math.abs(residual.delta + run.handDelta) <= tolerance &&
     run.worksheetTotals.every(total => Math.abs(total) <= tolerance)
   );
 }
