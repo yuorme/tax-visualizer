@@ -101,6 +101,11 @@ test("both DC launch profiles resolve Schedule ELC for owners and renters and pa
     assert.ok(profile);
     for (const tenure of profile.tenures) {
       const s = profileScenario(profile, tenure, "US-DC");
+      const away = profileScenario(profile, tenure, "US-CT");
+      const dcColumn = profileScenario(profile, tenure, "US-CT", "US-DC");
+      assert.equal(away.filingUnit.dependents[0].dcChildCare, undefined);
+      assert.deepEqual(dcColumn.filingUnit, s.filingUnit);
+      assert.deepEqual(away.filingUnit.dependentCare, s.filingUnit.dependentCare);
       if (id === "hoh-child-care" && tenure === "renter") {
         // Schedule H needs the independent rental facts tracked in #702.
         assert.deepEqual(gaps(s), ["quantities.housingSubsidyStatus"]);
