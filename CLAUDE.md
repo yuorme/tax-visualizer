@@ -59,10 +59,9 @@ coding, Astra for fixes, or the preferred review slot or returning reviewer per 
 fallbacks next. Re-plan with eligible Claude Code models only if no prior pass returned `run` and the work cannot
 wait. Retain all usage, author and paired-slot exclusions across fallback passes.
 
-Pass exact IDs from `~/.quota-router.toml`, e.g. `gpt-6.2-astra` and `gemini-4-neon`. For reviews, exclude every
-branch author and the other paired reviewer under every configured ID for that model (e.g. `opus` and
-`claude-opus-5-5`). For roles lacking `exclude_authors = true`, set it on the role in a scratch copy of the user
-table and pass `--project <copy>` so the CLI honors exclusions.
+Pass each Claude exclusion with `--exclude` using the exact model ID from `~/.quota-router.toml`. For reviews,
+also pass `--exclude` for every author model and the other paired reviewer, using all configured IDs for each
+(e.g. `opus` and `claude-opus-5-5`).
 
 - On `run`, dispatch the selected provider/model with AGENTS.md's effort overrides. For agy, pass
   `agy --model <model>-<effort>`, e.g. `gemini-4-neon-medium`.
