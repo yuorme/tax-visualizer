@@ -72,6 +72,9 @@ function prepareWorksheet(
       "AR2441 needs the earned income limit. See https://github.com/yuorme/tax-visualizer/issues/669.",
     );
 
+  // Line 3 counts qualifying people. Lines 4–5 count those who actually received care.
+  const paid = expenses?.filter(amount => amount > 0).length;
+  const recipients = Math.max(1, paid ?? count);
   return (first: number) => {
     const workers = addition
       ? input.workers.map(w => ({
@@ -79,7 +82,21 @@ function prepareWorksheet(
           federalIncomeWages: w.federalIncomeWages + (w.workerId === unit.adults[0].id ? first : addition - first),
         }))
       : input.workers;
-    return award(Math.min(expenseLimit, careEarnedIncomeLimit(unit, workers, count, federalParams, expenseLimit)));
+    const earnedBasis = (people: number) =>
+      Math.min(expenseLimit, careEarnedIncomeLimit(unit, workers, people, federalParams, expenseLimit));
+    const basis = earnedBasis(recipients);
+    // Excluded benefits can fully cover another person's care, leaving no net payment in that row.
+    if (
+      excluded &&
+      recipients === 1 &&
+      count > 1 &&
+      award(earnedBasis(count)) - award(basis) > number(params, "missing-facts-tolerance", "USD/year")
+    )
+      throw new CoverageError(
+        "dependentCare",
+        "Identify the people who received reimbursed care for AR2441 lines 4–5. See https://github.com/yuorme/tax-visualizer/issues/669.",
+      );
+    return award(basis);
   };
 }
 

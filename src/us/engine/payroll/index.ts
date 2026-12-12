@@ -264,12 +264,18 @@ function contribution(
       unlimited(program, "wage-ceiling");
       return wageContribution(workers, rate, Infinity, evidence, ["section125-health", "traditional"]);
     }
-    case "hi-temporary-disability": {
+    case "hi-temporary-disability":
+    case "hi-temporary-disability-v2": {
       const rate = datum(program, "rate", "fraction", evidence);
       const cap = datum(program, "weekly-cap", "USD/week", evidence);
       const weeks = datum(program, "assumed-paid-weeks", "weeks/year", evidence);
       const wageCap = datum(program, "weekly-wage-base", "USD/week", evidence);
-      return weeklyContribution(workers, rate, cap, weeks, wageCap);
+      if (program.program === "hi-temporary-disability") return weeklyContribution(workers, rate, cap, weeks, wageCap);
+      if (weeks <= 0) throw new PayrollGap("weeks: must be positive for the equal-week wage proxy");
+      if (rate === 0) return 0;
+      // With uniform paid weeks, the lower weekly limit gives a single annual wage cap per worker.
+      const annualWageCap = Math.min(wageCap, cap / rate) * weeks;
+      return wageContribution(workers, rate, annualWageCap, evidence, ["section125-health"]);
     }
     case "nm-workers-compensation-assessment": {
       const fee = datum(program, "quarterly-employee-fee", "USD", evidence);

@@ -4,8 +4,8 @@ import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { input as stageInput, complete as value } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
+import slotB from "./filed-care-golden.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
-
 import review from "./review-golden.json" with { type: "json" };
 
 type State = "AR" | "KY" | "LA";
@@ -192,7 +192,7 @@ test("filed federal lines determine every Louisiana AGI band, top cap and curren
   assert.equal(stage("KY", 50000, 125, 999)["credit:ky-dependent-care:applied"], golden.ky.allowedOnly);
 });
 
-function filed(code: "AR" | "LA", income: number, ages: number[], lines: Record<string, number>, tax = 999) {
+function filed(code: State, income: number, ages: number[], lines: Record<string, number>, tax = 999) {
   const input = stageInput(
     {
       id: "filed worksheet",
@@ -267,12 +267,6 @@ test("IT-540 uses the claimed Schedule 3 award and bounds missing claims togethe
   input.filingUnit.dependents[0].age = 5;
   input.filingUnit.dependents[0].laCertifiedCareStars = 2;
   assert.equal(calculate(input).status, "incomplete");
-  const computed = filed("LA", 50000, [8], {});
-  computed.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 8, netExpenses: 3000 }] };
-  assert.equal(
-    value(calculate(computed)).returnLines["credit:la-dependent-care:applied"],
-    review.la.ordinaryEntitlement,
-  );
 });
 
 test("Louisiana workforce entitlement survives ordinary care exhausting state liability", () => {
@@ -346,4 +340,135 @@ test("Arkansas assigns taxable benefits to their W-2 spouse and detects material
   s.filingUnit.adults[0].grossAnnualWages = 20000;
   s.filingUnit.adults[1].grossAnnualWages = 30000;
   assert.ok(gaps(s).some(g => g.path === review.ar.missingAllocation));
+});
+
+test("Louisiana needs the actual Schedule 3 claim even with named care and a five-star certificate", () => {
+  const lines: Record<string, number> = {};
+  const input = filed("LA", 50000, [5], lines, 730);
+  input.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 5, netExpenses: 3000 }] };
+  input.filingUnit.dependents[0].laCertifiedCareStars = 5;
+  for (const partial of [false, true]) {
+    if (partial) lines.careTentativeCredit = 1050;
+    const unknown = calculate(input);
+    assert.equal(unknown.status, "incomplete");
+    assert.ok(unknown.gaps.some(g => g.path === "dependentCare" && g.reason.includes("Schedule 3")));
+  }
+  lines.dependentCareCredit = 0;
+  assert.equal(value(calculate(input)).netIncomeTax, slotB.la.noClaimTax);
+  delete input.filingUnit.dependentCare;
+  input.filingUnit.paScheduleDC = { qualifyingExpenses: [3000], receivedFederalCredit: false };
+  lines.dependentCareCredit = 1050;
+  const result = value(calculate(input));
+  const estimate = scenario("LA", [50000], [5], [3000]);
+  delete estimate.filingUnit.dependentCare;
+  estimate.filingUnit.paScheduleDC = input.filingUnit.paScheduleDC;
+  assert.equal(run(estimate).credit("la-dependent-care"), 0);
+  assert.equal(result.returnLines["credit:la-dependent-care:applied"], slotB.la.ordinary);
+  assert.equal(result.returnLines["credit:la-workforce-child-care:applied"], slotB.la.fiveStar);
+  assert.equal(result.netIncomeTax, slotB.la.claimedTax);
+});
+
+test("Louisiana completes a zero current-year expense basis with Schedule 3 omitted", () => {
+  const input = filed("LA", 50000, [5], { careExpenseBasis: 0 }, 730);
+  const result = value(calculate(input));
+  assert.equal(result.returnLines["credit:la-dependent-care:applied"], 0);
+  assert.equal(result.returnLines["credit:la-workforce-child-care:applied"], 0);
+  assert.equal(result.netIncomeTax, slotB.la.noClaimTax);
+});
+
+test("Louisiana missing facility rating costs nothing after ordinary care exhausts liability", () => {
+  const input = filed("LA", 50000, [5], { dependentCareCredit: 1050 }, 17);
+  const result = value(calculate(input));
+  assert.equal(result.returnLines["credit:la-dependent-care:applied"], review.la.ordinaryApplied);
+  assert.equal(result.returnLines["credit:la-workforce-child-care:applied"], review.la.workforceApplied);
+  assert.equal(result.netIncomeTax, 0);
+});
+
+test("Kentucky gives the filed line 11 priority over a saved nonreceipt declaration", () => {
+  const lines: Record<string, number> = { dependentCareCredit: 1050 };
+  const input = filed("KY", 50000, [5], lines);
+  input.filingUnit.paScheduleDC = { qualifyingExpenses: [3000], receivedFederalCredit: false };
+  assert.equal(value(calculate(input)).returnLines["credit:ky-dependent-care:applied"], slotB.ky.filed);
+  delete lines.dependentCareCredit;
+  assert.equal(value(calculate(input)).returnLines["credit:ky-dependent-care:applied"], 0);
+});
+
+test("Kentucky limits an unresolved Form 2441 amount to remaining combined liability", () => {
+  for (const tax of [10, 15, 16]) {
+    const lines: Record<string, number> = { careQualifyingPersons: 1 };
+    const input = filed("KY", 50000, [5], lines, tax);
+    if (tax <= 15) assert.equal(value(calculate(input)).netIncomeTax, tax);
+    else {
+      const result = calculate(input);
+      assert.equal(result.status, "incomplete");
+      assert.ok(result.gaps.some(g => g.path === "dependentCare"));
+    }
+    for (const amount of [0, 1050]) {
+      lines.dependentCareCredit = amount;
+      assert.equal(value(calculate(input)).netIncomeTax, amount ? 0 : tax);
+    }
+  }
+  // $140 of filed basis at 35% gives at most $49 federally and $10 on Form 740.
+  const small = filed("KY", 50000, [5], { careExpenseBasis: 140 });
+  assert.equal(value(calculate(small)).returnLines["credit:ky-dependent-care:applied"], 0);
+});
+
+test("Kentucky combines both spouse columns before testing a missing Form 2441 amount", () => {
+  for (const tax of [5, 8]) {
+    const columns = ["adult-0", "adult-1"].map(id => {
+      const input = stageInput(
+        {
+          id: "joint care",
+          jurisdiction: "US-KY",
+          status: "married-filing-jointly",
+          wages: [25000, 25000],
+          income: 50000,
+          stateAgi: 25000,
+          stateAdultIds: [id],
+          stateStatus: "married-filing-separately",
+          childAges: [5],
+          tax,
+          net: 0,
+          expected: {},
+        },
+        year,
+      );
+      input.base.unitId = input.schedule.unitId = id;
+      assert.equal(input.federal.pass, "final");
+      input.federal.lines.taxBeforeCredits = 1500;
+      input.federal.lines.additionalLines = { careQualifyingPersons: 1 };
+      return input;
+    });
+    const joint = createStateCreditCalculator({ federalData: year.federal, selectedUnits: columns });
+    for (const input of columns) {
+      const result = joint(input);
+      if (tax === 5) assert.equal(value(result).netIncomeTax, tax);
+      else {
+        assert.equal(result.status, "incomplete");
+        assert.ok(result.gaps.some(g => g.path === "dependentCare"));
+      }
+    }
+  }
+});
+
+test("Arkansas counts people who received care for the student earnings floor", () => {
+  const s = scenario("AR", [50000, 0], [8, 9], [3000, 0]);
+  const spouse = s.filingUnit.adults[1];
+  spouse.careFullTimeStudent = true;
+  care(s).deemedEarningsMonths = [1, 2, 3, 4, 5].map(month => ({ workerId: spouse.id, month, reason: "student" }));
+  for (const [secondExpense, expected] of [
+    [0, slotB.ar.oneRecipient],
+    [1, slotB.ar.twoRecipients],
+  ]) {
+    care(s).persons[1].netExpenses = secondExpense;
+    const result = run(s);
+    assert.equal(result.income.federal.additionalLines.careEarnedIncomeLimit, 2500);
+    assert.equal(result.credit("ar-dependent-care"), expected);
+    if (!secondExpense) assert.equal(result.bar.tax.netYearlyTax, slotB.ar.annualTax);
+  }
+  care(s).persons[1].netExpenses = 0;
+  care(s).excludedDependentCareBenefits = 500;
+  assert.ok(gaps(s).some(g => g.path === "dependentCare"));
+  care(s).persons[0].netExpenses = 1400;
+  assert.equal(run(s).credit("ar-dependent-care"), slotB.ar.oneRecipient);
 });

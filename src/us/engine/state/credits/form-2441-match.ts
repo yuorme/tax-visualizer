@@ -1,8 +1,9 @@
-import { form2441, netCareExpense } from "../../federal/care.ts";
-import { type Fields, group, number } from "../../federal/parameters.ts";
+import { applicableCareRate, form2441, netCareExpense } from "../../federal/care.ts";
+import { type Fields, group, number, program } from "../../federal/parameters.ts";
 import { decimalSum } from "../../wage-arithmetic.ts";
+import { roundProduct } from "../federal-deduction/rounding.ts";
 import { CoverageError, federalLines } from "./shared.ts";
-import type { CreditEnvironment } from "./types.ts";
+import type { CreditEnvironment, CreditInput } from "./types.ts";
 
 /** A standalone return can carry a partial Form 2441 without the underlying household claim. */
 export function hasForm2441Lines(lines: Record<string, number>) {
@@ -15,6 +16,37 @@ export function hasForm2441Lines(lines: Record<string, number>) {
     "careTentativeCredit",
     "dependentCareCredit",
   ].some(key => key in lines);
+}
+
+/** Receipt on a filed return takes precedence over an older saved declaration. */
+export function reportedCareCredit(input: CreditInput) {
+  const line = federalLines(input).additionalLines.dependentCareCredit;
+  if (input.federalCareSource !== "household" && line !== undefined) return line;
+  return input.filingUnit.paScheduleDC?.receivedFederalCredit === false ? 0 : line;
+}
+
+/** Largest possible current-year line 11 given the available federal lines. */
+export function filedCareUpperBound({ input, federalData }: CreditEnvironment) {
+  const federal = federalLines(input);
+  const lines = federal.additionalLines;
+  if (lines.careQualifyingPersons === 0) return 0;
+  const taxLimit = Math.min(federal.taxBeforeCredits, lines.careTentativeCredit ?? Infinity);
+  const expenseLimit = Math.min(
+    lines.careExpenseBasis ?? Infinity,
+    Math.round(lines.careNetExpenses ?? Infinity),
+    lines.careEarnedIncomeLimit ?? Infinity,
+  );
+  if (!taxLimit || !expenseLimit || !federalData) return Math.min(taxLimit, expenseLimit);
+  const status = input.filingUnit.filingStatus;
+  const params = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", status).params;
+  const cap = number(
+    params,
+    lines.careQualifyingPersons === 1 ? "expense-limit-one-person" : "expense-limit-two-or-more-persons",
+    "USD/year",
+  );
+  const basis = Math.min(expenseLimit, Math.max(0, cap - (lines.careExcludedBenefits ?? 0)));
+  const rate = applicableCareRate(Math.round(federal.adjustedGrossIncome), status, params);
+  return Math.min(taxLimit, roundProduct(basis, rate));
 }
 
 /** Filed federal care for a match, or the allowable credit before liability for Form 2441N. */

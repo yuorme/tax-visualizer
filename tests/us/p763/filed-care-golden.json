@@ -1,0 +1,5 @@
+{
+  "la": { "ordinary": 105, "fiveStar": 210, "noClaimTax": 730, "claimedTax": 415 },
+  "ky": { "filed": 210 },
+  "ar": { "oneRecipient": 50, "twoRecipients": 100, "annualTax": -1784 }
+}
