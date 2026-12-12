@@ -1,0 +1,34 @@
+[
+  {
+    "id": "section125-health-below-cap",
+    "workers": [
+      {
+        "grossAnnualWages": 55000,
+        "annualHealthPremium": 7471,
+        "healthPremiumTreatment": "section125",
+        "traditional401kAnnual": 3000
+      }
+    ],
+    "tdi": 237.645
+  },
+  {
+    "id": "after-tax-health-below-cap",
+    "workers": [
+      {
+        "grossAnnualWages": 55000,
+        "annualHealthPremium": 7471,
+        "healthPremiumTreatment": "after-tax",
+        "traditional401kAnnual": 3000
+      }
+    ],
+    "tdi": 275
+  },
+  {
+    "id": "section125-health-and-per-worker-cap",
+    "workers": [
+      { "grossAnnualWages": 85470, "annualHealthPremium": 7471, "healthPremiumTreatment": "section125" },
+      { "grossAnnualWages": 90000, "annualHealthPremium": 7471, "healthPremiumTreatment": "section125" }
+    ],
+    "tdi": 779.995
+  }
+]
