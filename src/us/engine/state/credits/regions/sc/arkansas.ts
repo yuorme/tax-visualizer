@@ -21,7 +21,7 @@ function personalAmount(input: CreditInput, { base }: SelectedCreditUnit, params
   return adult + confirmed * number(params, "dependent-credit", "USD/year");
 }
 
-function additionalAmount({ base, schedule }: SelectedCreditUnit, params: Fields): number {
+export function additionalAmount({ base, schedule }: SelectedCreditUnit, params: Fields): number {
   const line = schedule.returnLines.arLine28;
   if (!Number.isFinite(line))
     throw new CoverageError(
@@ -101,6 +101,18 @@ export const additionalLowIncome: CreditComponentDefinition = {
       );
     const room = (unit: SelectedCreditUnit) =>
       Math.max(0, roundProduct(unit.schedule.taxBeforeCredits, 100) - personalAmount(input, unit, prior.params) * 100);
+    if (environment.applied.has("ar-dependent-care-v1:ordinary")) {
+      // Line 35 spends the primary column first. Line 36 starts at the other end of the same combined liability.
+      const primary = input.base.adultIds.includes(input.filingUnit.adults[0].id);
+      const secondary = primary ? spouse : input;
+      const otherColumn = primary ? input : spouse;
+      const secondaryPersonal =
+        personalAmount(input, secondary, prior.params) +
+        Math.max(0, personalAmount(input, otherColumn, prior.params) - otherColumn.schedule.taxBeforeCredits);
+      const secondaryRoom = Math.max(0, secondary.schedule.taxBeforeCredits - secondaryPersonal);
+      const award = own + additionalAmount(spouse, params);
+      return { amount: primary ? Math.max(0, award - secondaryRoom) : Math.min(award, secondaryRoom) };
+    }
     return { amount: allocate(own, additionalAmount(spouse, params), room(input), room(spouse)) };
   },
 };

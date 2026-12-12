@@ -6,7 +6,7 @@ import {
 } from "../../contracts/household.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
-import { byStatus, CoverageError, group, number, program } from "./parameters.ts";
+import { byStatus, CoverageError, type Fields, group, number, program } from "./parameters.ts";
 
 export const legacySeniorProgram = "us-federal-senior-return-v1";
 export const seniorProgram = "us-federal-senior-return-v2";
@@ -17,6 +17,25 @@ export function socialSecurityMaxTaxableRate(data: FederalData) {
   const group = rule?.params["social-security-taxability"];
   const rate = group && typeof group === "object" && "fields" in group ? group.fields["upper-rate"] : undefined;
   if (rate && typeof rate === "object" && "status" in rate && rate.status === "available") return rate.value;
+}
+
+/** Publication 915 Worksheet 1, lines 8–19. Net Box 5 and other income are in dollars. */
+export function benefitWorksheet(fields: Fields, unit: FilingUnit) {
+  const weight = number(fields, "provisional-benefit-weight", "fraction");
+  const lowerRate = number(fields, "lower-rate", "fraction");
+  const upperRate = number(fields, "upper-rate", "fraction");
+  const base = byStatus(fields, "base-amount", unit.filingStatus);
+  const adjustedBase = byStatus(fields, "adjusted-base-amount", unit.filingStatus);
+  function taxableAtNet(net: number, otherIncome: number) {
+    const income = decimalSum(otherIncome, decimalProduct(weight, net));
+    const lower = Math.max(0, Math.min(net, decimalSum(income, -base), decimalSum(adjustedBase, -base)));
+    const upper = Math.max(0, decimalSum(income, -adjustedBase));
+    return Math.min(
+      decimalProduct(upperRate, net),
+      decimalSum(decimalProduct(lowerRate, lower), decimalProduct(upperRate, upper)),
+    );
+  }
+  return { weight, lowerRate, upperRate, base, adjustedBase, taxableAtNet };
 }
 
 const benefitKinds = ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const;
@@ -122,28 +141,22 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
       let unknownMinimum = 0;
       if (unknownMaximum && totalTaxable > 0 && p["social-security-taxability"]) {
         const ss = group(p["social-security-taxability"], "social-security-taxability");
-        const weight = number(ss, "provisional-benefit-weight", "fraction");
-        const lowerRate = number(ss, "lower-rate", "fraction");
-        const upperRate = number(ss, "upper-rate", "fraction");
-        const baseAmount = byStatus(ss, "base-amount", unit.filingStatus);
-        const adjustedBase = byStatus(ss, "adjusted-base-amount", unit.filingStatus);
+        const {
+          weight,
+          lowerRate,
+          upperRate,
+          base: baseAmount,
+          adjustedBase,
+          taxableAtNet,
+        } = benefitWorksheet(ss, unit);
         // Form 1040 line 6b can round an exact half-dollar up. A cents entry gives the exact amount.
         const minTaxable = Number.isInteger(totalTaxable) ? totalTaxable - 0.5 : totalTaxable;
         // IRC §86(a)(2): taxable benefits never exceed 85% of net (Box 5) benefits.
         let minBox5 = minTaxable / upperRate;
         const otherIncome = decimalSum(agi, -totalTaxable);
         const maxBox5 = decimalSum(totalTaxable, known, unknownMaximum);
-        const maxProvisional = otherIncome + weight * maxBox5;
         const tier1Cap = lowerRate * (adjustedBase - baseAmount);
-        const maxModeledTaxable =
-          maxProvisional <= baseAmount
-            ? 0
-            : maxProvisional <= adjustedBase
-              ? Math.min(lowerRate * maxBox5, lowerRate * (maxProvisional - baseAmount))
-              : Math.min(
-                  upperRate * maxBox5,
-                  upperRate * (maxProvisional - adjustedBase) + Math.min(tier1Cap, lowerRate * maxBox5),
-                );
+        const maxModeledTaxable = taxableAtNet(maxBox5, otherIncome);
         // When modeled income can reach the filed amount, invert §86 at the bottom of its rounding interval.
         if (maxModeledTaxable >= minTaxable) {
           const fromProvisional =

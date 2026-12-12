@@ -1,0 +1,128 @@
+Title: Arkansas mixed-provider attendance proration, 26 CAR 100-141(e)
+URL: https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=33&levelType=section&partID=941&sectionID=40248&subChapterID=261&subPartID=6195&titleID=26
+Fetched: 2026-12-12
+SHA-256 of the original: a0e31f339cf8c4ab5ce10c78236a8e94cbe4894338e824637e3bec9a13ca4d40
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Homepage] / Title 26 / Chapter I / Subchapter D / Part 100 / Subpart 1
+[image: left arrow] PREVIOUS NEXT [image: right arrow]
+
+# 26 CAR § 100-141. Household and dependent care services — Arkansas Code § 26-51-502
+
+- Content
+- Notes
+
+26 CAR § 100-141. Household and dependent care services — Arkansas Code § 26-51-502.
+
+(a) General requirements for the credit — Arkansas Code § 26-51-502(a) and (b)(1).
+
+(1)(A) A credit against individual income tax owed to the State of Arkansas is allowed for expenses associated with household and dependent care services that are necessary for the taxpayer to obtain or hold gainful employment.
+
+(B) Section 21 of the Internal Revenue Code of 1986, as amended and in effect on January 1, 1997, has been adopted for purposes of calculating this credit.
+
+(C) The corresponding Treasury Regulation, as of January 1, 1993, remains I.R.C. Reg. 1.44A-1 [removed].
+
+(2) As set forth in I.R.C. Reg. 1.44A-1 (1993) [removed], five (5) general requirements must be satisfied before the credit can be taken:
+
+(A)(i) The taxpayer must maintain a household.
+
+(ii) I.R.C. Reg. 1.44A-1(a)(2) and (d) [removed];
+
+(B)(i) One (1) or more "qualifying individuals" must be a member of the taxpayer's household.
+
+(ii) I.R.C. Reg. 1.44A-1(a)(2) and (b) [removed];
+
+(C)(i) The household and dependent care expenses must be necessary for the taxpayer to obtain or hold gainful employment.
+
+(ii) I.R.C. Reg. 1.44A-1(a)(2) and (c) [removed];
+
+(D)(i) The services provided, whether they are provided inside the household or outside the household (including services provided by dependent care centers), must meet the specific requirements of I.R.C. § 21.
+
+(ii) I.R.C. Reg. 1.44A-1(c)(2), (c)(3), (c)(4), and (c)(5) [removed]; and
+
+(E)(i) The household and dependent care expenses must actually be paid during the tax year for which the credit is being claimed.
+
+(ii) I.R.C. Reg. 1.44A-1(a)(3) [removed].
+
+(b) Ten percent standard credit — Arkansas Code § 26-51-502(b)(2). The amount of the credit shall be ten percent (10%) of the total federal credit allowable under I.R.C. § 21 as in effect on January 1, 1997.
+
+(c) Twenty percent approved childcare facility credit — Arkansas Code § 26-51-502(c)(1).
+
+(1) A credit against individual income tax owed to the State of Arkansas is allowed for expenses incurred by a qualified individual for childcare services provided by an approved childcare facility.
+
+(2) The amount of this credit shall be twenty percent (20%) of the total federal household and dependent care credit allowed under Section 21 of the Internal Revenue Code as in effect on January 1, 1993.
+
+(3) Three (3) general requirements must be satisfied before the credit can be taken:
+
+(A) A federal household and dependent care credit must be allowable under I.R.C. § 21 as in effect on January 1, 1993;
+
+(B) A "qualified individual" is a taxpayer who:
+
+(i) Has a dependent child with respect to whom the taxpayer is entitled to a credit under Arkansas Code § 26-51-501(a)(3); and
+
+(ii) Incurs childcare expenses necessary to obtain or hold gainful employment at an approved childcare facility; and
+
+(C) An “approved childcare facility” is a childcare facility that:
+
+(i)(a) Provides an appropriate early childhood program.
+
+(b) Such programs are:
+
+(1) Developmentally appropriate for young children ages three (3) through five (5); and
+
+(2) Approved by the Division of Elementary and Secondary Education; and
+
+(ii)(a) Has been certified by the Division of Child Care and Early Childhood Education.
+
+(b) Arkansas Code § 6-45-109.
+
+(d) Refundability — Arkansas Code § 26-51-502(c)(1).
+
+(1) The twenty percent (20%) Arkansas approved childcare facility credit is refundable.
+
+(2) The excess of this credit over the taxpayer's Arkansas tax liability will be returned to the taxpayer as an overpayment of tax.
+
+(e) Election of credits — Arkansas Code § 26-51-502(c)(2).
+
+(1) A taxpayer cannot claim both the ten percent (10%) and the twenty percent (20%) childcare credit on the same expenses.
+
+(2) If an individual has a federal childcare credit that includes expenses from a facility that qualifies for the twenty percent (20%) credit and expenses from a facility that only qualifies for the ten percent (10%) credit, the credit must be prorated based on the number of days the child attended each facility.
+
+(f) Tax credit — Child with developmental disability — Arkansas Code § 26-51-503.
+
+(1)(A) A taxpayer who is maintaining, supporting, and caring for a child with a developmental disability shall be entitled to a five-hundred-dollar credit per tax year for the child.
+
+(B) If the taxpayer is caring for more than one (1) child with a developmental disability, the taxpayer shall be entitled to one (1) five-hundred-dollar credit per child.
+
+(2) Requirements. The following criteria must be satisfied in order to properly claim the exemption:
+
+(A)(i) A physician (medical doctor) must certify in writing that the child has a developmental disability.
+
+(ii) Such certification shall be valid for state income tax purposes for five (5) years;
+
+(B) The individual must meet the eligibility requirements for admission to a human development center (Arkansas Code § 20-48-404), which are:
+
+(i) The taxpayer has resided in the State of Arkansas for at least three (3) years prior to the claim for credit;
+
+(ii) Due to developmental disability, the child is incapable of managing himself or herself or his or her affairs, and his or her welfare requires the special care, training, and education provided at a center; and
+
+(iii) The child’s physician has used standard tests and examinations in determining that the child has a developmental disability and is in need of the special training provided at a human development center;
+
+(C) The child with a developmental disability must be:
+
+(i) The taxpayer's biological child;
+
+(ii) The taxpayer's adopted child; or
+
+(iii) Clearly related by blood to the taxpayer; and
+
+(D) The taxpayer must be caring for the child with a developmental disability in the taxpayer's home.
+
+<style type="text/css"> .cs48E9E615{text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;line-height:1.65} .csC312E498{color:#000000;background-color:transparent;font-family:Tahoma,Arial;font-size:12pt;font-weight:normal;font-style:normal;} .csDE5E7F1E{color:#000000;background-color:transparent;font-family:Tahoma,Arial;font-size:12pt;font-weight:bold;font-style:normal;} .csFF6EF86F{color:#000000;background-color:transparent;font-family:Tahoma,Arial;font-size:12pt;font-weight:normal;font-style:italic;} </style> <p class="cs48E9E615"><span class="csC312E498"> </span><span class="csDE5E7F1E">26 CAR &sect; 100-141. Household and dependent care services &mdash; Arkansas Code &sect; 26-51-502.</span></p><p class="cs48E9E615"><span class="csC312E498"> (a) </span><span class="csDE5E7F1E">General requirements for the credit &mdash; Arkansas Code &sect; 26-51-502(a) and (b)(1).</span></p><p class="cs48E9E615"><span class="csC312E498"> (1)(A) A credit against individual income tax owed to the State of Arkansas is allowed for expenses associated with household and dependent care services that are necessary for the taxpayer to obtain or hold gainful employment. </span></p><p class="cs48E9E615"><span class="csC312E498"> (B) Section 21 of the Internal Revenue Code of 1986, as amended and in effect on January 1, 1997, has been adopted for purposes of calculating this credit. </span></p><p class="cs48E9E615"><span class="csC312E498"> (C) The corresponding Treasury Regulation, as of January 1, 1993, remains I.R.C. Reg. 1.44A-1 [removed].</span></p><p class="cs48E9E615"><span class="csC312E498"> (2) As set forth in I.R.C. Reg. 1.44A-1 (1993) [removed], five (5) general requirements must be satisfied before the credit can be taken:</span></p><p class="cs48E9E615"><span class="csC312E498"> (A)(i) The taxpayer must maintain a household. </span></p><p class="cs48E9E615"><span class="csC312E498"> (ii) I.R.C. Reg. 1.44A-1(a)(2) and (d) [removed];</span></p><p class="cs48E9E615"><span class="csC312E498"> (B)(i) One (1) or more &quot;qualifying individuals&quot; must be a member of the taxpayer&#39;s household. </span></p><p class="cs48E9E615"><span class="csC312E498"> (ii) I.R.C. Reg. 1.44A-1(a)(2) and (b) [removed];</span></p><p class="cs48E9E615"><span class="csC312E498"> (C)(i) The household and dependent care expenses must be necessary for the taxpayer to obtain or hold gainful employment. </span></p><p class="cs48E9E615"><span class="csC312E498"> (ii) I.R.C. Reg. 1.44A-1(a)(2) and (c) [removed];</span></p><p class="cs48E9E615"><span class="csC312E498"> (D)(i) The services provided, whether they are provided inside the household or outside the household (including services provided by dependent care centers), must meet the specific requirements of I.R.C. &sect; 21. </span></p><p class="cs48E9E615"><span class="csC312E498"> (ii) I.R.C. Reg. 1.44A-1(c)(2), (c)(3), (c)(4), and (c)(5) [removed]; and</span></p><p class="cs48E9E615"><span class="csC312E498"> (E)(i) The household and dependent care expenses must actually be paid during the tax year for which the credit is being claimed. </span></p><p class="cs48E9E615"><span class="csC312E498"> (ii) I.R.C. Reg. 1.44A-1(a)(3) [removed].</span></p><p class="cs48E9E615"><span class="csC312E498"> (b) </span><span class="csDE5E7F1E">Ten percent standard credit &mdash; Arkansas Code &sect; 26-51-502(b)(2). </span><span class="csC312E498">The amount of the credit shall be ten percent (10%) of the total federal credit allowable under I.R.C. &sect; 21 as in effect on January 1, 1997.</span></p><p class="cs48E9E615"><span class="csC312E498"> (c) </span><span class="csDE5E7F1E">Twenty percent approved childcare facility credit &mdash; Arkansas Code &sect; 26-51-502(c)(1).</span></p><p class="cs48E9E615"><span class="csC312E498"> (1) A credit against individual income tax owed to the State of Arkansas is allowed for expenses incurred by a qualified individual for childcare services provided by an approved childcare facility. </span></p><p class="cs48E9E615"><span class="csC312E498"> (2) The amount of this credit shall be twenty percent (20%) of the total federal household and dependent care credit allowed under Section 21 of the Internal Revenue Code as in effect on January 1, 1993. </span></p><p class="cs48E9E615"><span class="csC312E498"> (3) Three (3) general requirements must be satisfied before the credit can be taken:</span></p><p class="cs48E9E615"><span class="csC312E498"> (A) A federal household and dependent care credit must be allowable under I.R.C. &sect; 21 as in effect on January 1, 1993;</span></p><p class="cs48E9E615"><span class="csC312E498"> (B) A &quot;qualified individual&quot; is a taxpayer who:</span></p><p class="cs48E9E615"><span class="csC312E498"> (i) Has a dependent child with respect to whom the taxpayer is entitled to a credit under Arkansas Code &sect; 26-51-501(a)(3); and</span></p><p class="cs48E9E615"><span class="csC312E498"> (ii) Incurs childcare expenses necessary to obtain or hold gainful employment at an approved childcare facility; and</span></p><p class="cs48E9E615"><span class="csC312E498"> (C) An &ldquo;approved childcare facility&rdquo; is a childcare facility that:</span></p><p class="cs48E9E615"><span class="csC312E498"> (i)</span><span class="csFF6EF86F">(a) </span><span class="csC312E498">Provides an appropriate early childhood program. </span></p><p class="cs48E9E615"><span class="csC312E498"> </span><span class="csFF6EF86F">(b) </span><span class="csC312E498">Such programs are: </span></p><p class="cs48E9E615"><span class="csC312E498"> </span><span class="csFF6EF86F">(1) </span><span class="csC312E498">Developmentally appropriate for young children ages three (3) through five (5); and </span></p><p class="cs48E9E615"><span class="csC312E498"> </span><span class="csFF6EF86F">(2) </span><span class="csC312E498">Approved by the Division of Elementary and Secondary Education; and</span></p><p class="cs48E9E615"><span class="csC312E498"> (ii)</span><span class="csFF6EF86F">(a) </span><span class="csC312E498">Has been certified by the Division of Child Care and Early Childhood Education. </span></p><p class="cs48E9E615"><span class="csC312E498"> </span><span class="csFF6EF86F">(b) </span><span class="csC312E498">Arkansas Code &sect; 6-45-109.</span></p><p class="cs48E9E615"><span class="csC312E498"> (d) </span><span class="csDE5E7F1E">Refundability &mdash; Arkansas Code &sect; 26-51-502(c)(1).</span></p><p class="cs48E9E615"><span class="csC312E498"> (1) The twenty percent (20%) Arkansas approved childcare facility credit is refundable. </span></p><p class="cs48E9E615"><span class="csC312E498"> (2) The excess of this credit over the taxpayer&#39;s Arkansas tax liability will be returned to the taxpayer as an overpayment of tax.</span></p><p class="cs48E9E615"><span class="csC312E498"> (e) </span><span class="csDE5E7F1E">Election of credits &mdash; Arkansas Code &sect; 26-51-502(c)(2).</span></p><p class="cs48E9E615"><span class="csC312E498"> (1) A taxpayer cannot claim both the ten percent (10%) and the twenty percent (20%) childcare credit on the same expenses. </span></p><p class="cs48E9E615"><span class="csC312E498"> (2) If an individual has a federal childcare credit that includes expenses from a facility that qualifies for the twenty percent (20%) credit and expenses from a facility that only qualifies for the ten percent (10%) credit, the credit must be prorated based on the number of days the child attended each facility.</span></p><p class="cs48E9E615"><span class="csC312E498"> (f) </span><span class="csDE5E7F1E">Tax credit &mdash; Child with developmental disability &mdash; Arkansas Code &sect; 26-51-503.</span></p><p class="cs48E9E615"><span class="csC312E498"> (1)(A) A taxpayer who is maintaining, supporting, and caring for a child with a developmental disability shall be entitled to a five-hundred-dollar credit per tax year for the child. </span></p><p class="cs48E9E615"><span class="csC312E498"> (B) If the taxpayer is caring for more than one (1) child with a developmental disability, the taxpayer shall be entitled to one (1) five-hundred-dollar credit per child.</span></p><p class="cs48E9E615"><span class="csC312E498"> (2) </span><span class="csDE5E7F1E">Requirements. </span><span class="csC312E498">The following criteria must be satisfied in order to properly claim the exemption:</span></p><p class="cs48E9E615"><span class="csC312E498"> (A)(i) A physician (medical doctor) must certify in writing that the child has a developmental disability. </span></p><p class="cs48E9E615"><span class="csC312E498"> (ii) Such certification shall be valid for state income tax purposes for five (5) years;</span></p><p class="cs48E9E615"><span class="csC312E498"> (B) The individual must meet the eligibility requirements for admission to a human development center (Arkansas Code &sect; 20-48-404), which are:</span></p><p class="cs48E9E615"><span class="csC312E498"> (i) The taxpayer has resided in the State of Arkansas for at least three (3) years prior to the claim for credit;</span></p><p class="cs48E9E615"><span class="csC312E498"> (ii) Due to developmental disability, the child is incapable of managing himself or herself or his or her affairs, and his or her welfare requires the special care, training, and education provided at a center; and</span></p><p class="cs48E9E615"><span class="csC312E498"> (iii) The child&rsquo;s physician has used standard tests and examinations in determining that the child has a developmental disability and is in need of the special training provided at a human development center; </span></p><p class="cs48E9E615"><span class="csC312E498"> (C) The child with a developmental disability must be:</span></p><p class="cs48E9E615"><span class="csC312E498"> (i) The taxpayer&#39;s biological child;</span></p><p class="cs48E9E615"><span class="csC312E498"> (ii) The taxpayer&#39;s adopted child; or</span></p><p class="cs48E9E615"><span class="csC312E498"> (iii) Clearly related by blood to the taxpayer; and</span></p><p class="cs48E9E615"><span class="csC312E498"> (D) The taxpayer must be caring for the child with a developmental disability in the taxpayer&#39;s home.</span></p>
+
+Codification Notes:
+I.R.C. Reg. 1.44A-1 was removed by 72 FR 45338, 45346.
+I.R.C. § 21 is codified at 26 U.S.C. § 21.
+Authorities:
+Arkansas Code § 26-18-301; Arkansas Code § 26-51-104

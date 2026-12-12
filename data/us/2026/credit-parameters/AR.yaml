@@ -12,5 +12,30 @@ ar-additional-credit:
       estimated: true
       derivation: Carry the 2025 AR1000F worksheet's joint doubling into 2026 with the collector's carried $60
         credit table; no 2026 annual instructions were published at collection.
-ar-unused-dependent-care:
-  coverage-trigger: qualifying-care-expenses
+ar-dependent-care:
+  # AR2441 lines 6–10. Carry the 2025 worksheet forward pending the 2026 form (#669).
+  phase-down-start:
+    status: available
+    value: 15000
+    unit: USD/year
+    evidence: &ar2441
+      sources: [p4-sc-ar-care-form, p4-sc-ar-care-instructions, p763-ar-mixed, p763-ar-program]
+      vintage: "2025 worksheet carried into 2026"
+      basis: derived
+      estimated: true
+      derivation: Apply the last published AR2441 implementing frozen IRC section 21 (#669).
+  phase-down-width: { status: available, value: 2000, unit: USD/year, evidence: *ar2441 }
+  maximum-percent: { status: available, value: 35, unit: percent, evidence: *ar2441 }
+  minimum-percent: { status: available, value: 20, unit: percent, evidence: *ar2441 }
+  step-percent: { status: available, value: 1, unit: percent, evidence: *ar2441 }
+  early-childhood-age-through: { status: available, value: 5, unit: years, evidence: *ar2441 }
+  missing-facts-tolerance:
+    status: available
+    value: 15
+    unit: USD/year
+    evidence:
+      sources: [p4-sc-ar-return]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Pre-launch household materiality in docs/SCOPE.md (#640), applied to missing provider facts.
