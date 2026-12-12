@@ -56254,9 +56254,11 @@ employeePayroll:
         vintage: "2026"
         basis: derived
         estimated: true
-        derivation: Assume regular full-time work with even monthly pay. Limit the employee-only contribution
-          to 1.5% of the payer's gross wages and add the KFF dependent contribution for family coverage.
-          Assume the survey contributions already reflect the employer's required share.
+        derivation: The default assumes regular full-time work, level monthly wages and full-year employee-only coverage.
+          The employee-only premium is capped at 1.5% of each month's gross wages. Family estimates add the KFF
+          dependent contribution. For part-year coverage, uneven pay or dependent coverage, enter the total premium
+          withheld for the year in the earner's annual health premium field under Household → Advanced.
+          The survey contributions assume the employer has paid its required share.
       params:
         tax-line-item: false
         health-premium-rate-cap:

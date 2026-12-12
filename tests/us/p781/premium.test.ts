@@ -63,6 +63,15 @@ test("the coverage threshold and the KFF contribution bound the Hawaii default",
   assert.equal(workers.value[0].section125Reduction, 1672);
 });
 
+test("Hawaii's default premium is incomplete when its payroll program is missing", () => {
+  const federal = structuredClone(data.federal);
+  delete federal.defaults.health.hawaiiPrepaidHealth;
+  assert.deepEqual(calculateWageBases(withDefaults([60000]), federal), {
+    status: "incomplete",
+    gaps: [{ path: "healthPremium", reason: "Hawaii Prepaid Health Care rule missing" }],
+  });
+});
+
 test("direct wage calculations read the sourced rate and allow an entered payment when that rate is missing", () => {
   const federal = structuredClone(data.federal);
   const rules = federal.defaults.health.hawaiiPrepaidHealth;
