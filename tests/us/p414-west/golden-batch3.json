@@ -87,7 +87,7 @@
       "federalTaxable": 62800,
       "stateTaxable": 75568,
       "score": 8450,
-      "netYearlyTax": 17160.0,
+      "netYearlyTax": 17140.0,
       "lines": {
         "sales": 540,
         "county-income": 0,
@@ -98,7 +98,7 @@
         "federal-social-security": 6200,
         "federal-medicare": 1450,
         "federal-additional-medicare": 0,
-        "hi-temporary-disability": 520.0,
+        "hi-temporary-disability": 500.0,
         "hi-prepaid-health-premium-limit": null,
         "federal-income": 4843,
         "state-income": 3607

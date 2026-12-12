@@ -28,6 +28,12 @@ export interface SharedHouseholdQuantities {
   housingSubsidyStatus: NonNullable<UsScenario["housingSubsidyStatus"]>;
   premiumPayer: { workerId: string | null; origin: "Default" | "User-entered" };
   annualTaxableSpending: ResolvedInput<"USD/year">;
+  // An omitted benefit split can move the shared spending estimate across IRS cells. Each bar prices the spread.
+  spendingRange?: {
+    noRepayments: ResolvedInput<"USD/year">;
+    cellSpread: number;
+    headingRate: number;
+  };
   homeValue: ResolvedInput<"USD">;
   monthlyQualifyingRent: ResolvedInput<"USD/month">;
   qualifyingRentMonths: ResolvedInput<"months">;
@@ -192,6 +198,8 @@ export type StateCreditCalculator = (
     base: StateTaxBase;
     schedule: StateScheduleTax;
     federal: FederalBaseForState;
+    /** Standalone callers supply return lines. Household elections compute an estimate from the saved claim. */
+    federalCareSource?: "household" | "filed";
   },
 ) => Covered<StateIncomeTax>;
 

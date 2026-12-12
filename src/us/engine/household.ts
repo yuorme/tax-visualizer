@@ -10,7 +10,12 @@ import type {
 } from "../contracts/stages.ts";
 import type { Covered, Evidence, Jurisdiction, ResolvedInput } from "../contracts/values.ts";
 import type { FederalData, JurisdictionData, ProgramSet, UsYearData } from "../data/schema.ts";
-import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./defaults/resolve.ts";
+import {
+  createHouseholdDefaultsResolver,
+  missing,
+  resolveJurisdictionInputs,
+  resolveTableSpending,
+} from "./defaults/resolve.ts";
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
 import { CoverageError, covered } from "./federal/parameters.ts";
@@ -304,12 +309,59 @@ function calculateBar(
 
 const resolveQuantities = createHouseholdDefaultsResolver(calculateWageBases);
 
+/** Reconcile a modeled prior-year property recovery with the spending row used to price the home election. */
+function resolveHomeQuantities(scenario: UsScenario, data: UsYearData, eligibleSalesTax?: number) {
+  const initial = resolveQuantities(scenario, data);
+  const home = data.jurisdictions.find(j => j.jurisdiction === scenario.home);
+  if (
+    scenario.household.annualTaxableSpending !== undefined ||
+    scenario.tenure !== "owner" ||
+    home?.housingCredits.status !== "available" ||
+    !home.housingCredits.programs.some(p => p.params["federal-treatment"] === "prior-year-property-tax-recovery")
+  )
+    return initial;
+
+  // The sales-tax deduction can change the taxable recovery. Each price depends only on the cell's spending.
+  const { spendingRange: _range, ...shared } = initial;
+  const tried = new Set<number>();
+  let quantities = initial;
+  while (true) {
+    const spending = quantities.spendingRange?.noRepayments ?? quantities.annualTaxableSpending;
+    if (spending.status !== "available") return quantities;
+    if (tried.has(spending.value))
+      return {
+        ...shared,
+        annualTaxableSpending: missing(
+          "USD/year",
+          "Enter Annual taxable spending under Household to resolve the taxable property refund (#789)",
+        ),
+      };
+    tried.add(spending.value);
+    const bar = calculateBar(
+      scenario,
+      data.federal,
+      home,
+      { ...shared, annualTaxableSpending: spending },
+      eligibleSalesTax,
+    );
+    if (bar.incomeTax.status === "incomplete") return quantities;
+    const recovery = bar.incomeTax.value.federal.additionalLines.schedule1Line8z ?? 0;
+    if (tried.size === 1 && recovery === 0) return quantities;
+    const next = resolveTableSpending(home, quantities.workers, scenario, data.federal, recovery);
+    quantities = { ...shared, ...next };
+    const nextSpending = next.spendingRange?.noRepayments ?? next.annualTaxableSpending;
+    if (nextSpending.status === "available" && nextSpending.value === spending.value) return quantities;
+  }
+}
+
 /** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
 export function calculateHousehold(raw: UsScenario, data: UsYearData, options: HouseholdOptions = {}): HouseholdResult {
   const scenario = parseScenario(raw);
-  const quantities = resolveQuantities(scenario, data);
-  const healthCost = health(quantities.workers);
   const override = options.salesTaxOverride;
+  const actual =
+    override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;
+  const quantities = resolveHomeQuantities(scenario, data, actual);
+  const healthCost = health(quantities.workers);
   return {
     year: data.year,
     home: scenario.home,
@@ -320,9 +372,7 @@ export function calculateHousehold(raw: UsScenario, data: UsYearData, options: H
         data.federal,
         column,
         quantities,
-        override?.home === scenario.home && override.year === scenario.year && column.jurisdiction === scenario.home
-          ? override.eligibleGeneralSalesTax
-          : undefined,
+        column.jurisdiction === scenario.home ? actual : undefined,
       ),
       healthCost,
     })),
