@@ -535,7 +535,7 @@ export function fieldsFor(
           entered: ss?.nontaxable !== undefined,
           entry: ss?.nontaxable === undefined ? "" : formatCents(ss.nontaxable),
           effective: ss?.nontaxable !== undefined ? formatCents(ss.nontaxable) : ss ? "Not entered" : "0",
-          hint: "Enter SSA-1099 Box 5 minus this recipient's taxable share. If Box 5 is negative, enter the signed amount here and zero taxable benefits. Joint returns combine both statements for Schedule R line 13a and the IRS sales tax table. With positive taxable benefits, the sales estimate assumes no additional repayments when the possible sales difference is small. With zero taxable benefits, enter the split so the federal estimate can check for excess repayments.",
+          hint: "Enter SSA-1099 Box 5 minus this recipient's taxable share. If Box 5 is negative, enter the signed amount here and zero taxable benefits. Joint returns combine both statements for Schedule R line 13a and the IRS sales tax table. For railroad repayments, you can override Annual taxable spending under Household. With positive taxable benefits, the sales estimate assumes no additional repayments when the possible sales difference is small. With zero taxable benefits, enter the split so the federal estimate can check for excess repayments.",
           set(raw) {
             applySocialSecurity(adult, n, new Map([[nontaxableId, raw]]));
           },
