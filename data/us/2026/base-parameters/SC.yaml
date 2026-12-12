@@ -17,3 +17,17 @@ sc-agi-sciad-base:
         value: 2500
         unit: USD/year
         evidence: *source
+  federal-care-exclusion-limit:
+    fields:
+      single: &federal
+        status: available
+        value: 7500
+        unit: USD/year
+        evidence: *source
+      head-of-household: *federal
+      married-filing-jointly: *federal
+      married-filing-separately:
+        status: available
+        value: 3750
+        unit: USD/year
+        evidence: *source

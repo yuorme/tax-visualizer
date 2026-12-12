@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import type { StateBaseInput } from "../../../src/us/contracts/stages.ts";
+import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { calculateStateCredits, createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { type Fixture, input as stage, complete as value } from "../p6c-sc/helpers.ts";
 import { child, complete, household, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
+
+import partial from "./partial-return-golden.json" with { type: "json" };
 
 type State = keyof typeof golden.ordinary;
 const calculate = createStateCreditCalculator({ federalData: year.federal });
@@ -100,8 +105,18 @@ for (const state of ["US-DE", "US-GA"] as const) {
       "dependentCareCredit",
     ])
       assert.equal(amount(filed(state, { [line]: 0 })), golden.match.knownZero);
-    assert.equal(amount(filed(state, { careExpenseBasis: golden.match.basisBoundary - 1 })), golden.match.immaterial);
-    gap(filed(state, { careExpenseBasis: golden.match.basisBoundary }));
+    const below = filed(state, { careExpenseBasis: golden.match.basisBoundary - 1 });
+    const at = filed(state, { careExpenseBasis: golden.match.basisBoundary });
+    if (state === "US-GA") {
+      assert.equal(amount(below), golden.match.immaterial);
+      gap(at);
+    } else {
+      assert.equal(amount(below), 15);
+      assert.equal(amount(at), 16);
+    }
+    // Net expenses alone leave the benefits-adjusted ceiling unresolved.
+    assert.equal(amount(filed(state, { careNetExpenses: golden.match.basisBoundary - 1 })), golden.match.immaterial);
+    gap(filed(state, { careNetExpenses: golden.match.basisBoundary }));
     const input = filed(
       state,
       { careNetExpenses: 3000, careQualifyingPersons: 1 },
@@ -160,10 +175,12 @@ test("Delaware line 31 uses the lower line 23 and line 34 elects after care", ()
   assert.equal(result.netIncomeTax, golden.delaware.net);
   const nearElection = filed("US-DE", { dependentCareCredit: 400 }, { tax: 440, federalEitc: 1000 });
   assert.equal(value(calculateStateCredits(nearElection)).netIncomeTax, golden.delaware.netWith20Remaining);
+  assert.equal(amount(filed("US-DE", { careTentativeCredit: 1000 }, { tax: 251, federalEitc: 1000 })), 31);
+  assert.equal(amount(filed("US-DE", { careTentativeCredit: 60 }, { tax: 420, federalEitc: 1000 })), 30);
   // With $31 left and $1,000 federal EITC the $45 refundable election already wins.
-  gap(filed("US-DE", { careTentativeCredit: 1000 }, { tax: 251, federalEitc: 1000 }));
+  gap(filed("US-DE", { careNetExpenses: 3000 }, { tax: 251, federalEitc: 1000 }));
   // With $200 left and an EITC of $1,000, a $30 care award displaces $30 of nonrefundable EITC.
-  assert.equal(amount(filed("US-DE", { careTentativeCredit: 60 }, { tax: 420, federalEitc: 1000 })), 0);
+  assert.equal(amount(filed("US-DE", { careNetExpenses: 171 }, { tax: 420, federalEitc: 1000 })), 0);
 });
 
 test("Delaware allocates care once and elects the better EITC on tied line 23 incomes", () => {
@@ -276,4 +293,114 @@ test("South Carolina adds excluded benefits to income while SCIAD uses federal A
   assert.equal(base.additions, golden.southCarolina.wageAddition);
   assert.equal(base.deduction, golden.southCarolina.sciadAt60000);
   assert.equal(base.taxableIncome, golden.southCarolina.taxableWithAddback);
+});
+
+function passes(input: ReturnType<typeof filed>): StateBaseInput[] {
+  assert.equal(input.federal.pass, "final");
+  return [
+    {
+      ...input,
+      pass: "preliminary",
+      federal: { pass: "preliminary", linesBeforeIncomeTaxSalt: input.federal.lines },
+      federalTaxSubtraction: 0,
+    },
+    { ...input, pass: "final", federal: input.federal, federalTaxSubtraction: 0 },
+  ];
+}
+
+test("Delaware derives allowable line 11 when the federal liability binds", () => {
+  const input = filed(
+    "US-DE",
+    { careTentativeCredit: 2220 },
+    {
+      income: 40000,
+      childAges: [8, 10],
+      childEligibleSsns: [false, false],
+      federalEitc: 0,
+      tax: 1655,
+    },
+  );
+  assert.equal(input.federal.pass, "final");
+  input.federal.lines.taxBeforeCredits = 1588;
+  for (const pass of passes(input)) {
+    const result = value(calculateStateCredits({ ...input, federal: pass.federal }));
+    assert.equal(result.returnLines["credit:de-dependent-care:applied"], partial.delaware.care);
+    assert.equal(result.netIncomeTax, partial.delaware.netTax);
+  }
+});
+
+test("Georgia matches a determinable filed credit when the saved claim confirms receipt", () => {
+  const input = filed("US-GA", { careTentativeCredit: 700 });
+  assert.equal(input.federal.pass, "final");
+  input.federal.lines.taxBeforeCredits = 2751;
+  const returns: Record<string, number>[] = [{ careTentativeCredit: 700 }, { careExpenseBasis: 2000 }];
+  for (const lines of returns) {
+    input.federal.lines.additionalLines = lines;
+    for (const pass of passes(input)) {
+      const candidate = { ...input, federal: pass.federal };
+      input.filingUnit.paScheduleDC = { qualifyingExpenses: [2000], receivedFederalCredit: true };
+      assert.equal(amount(candidate), partial.georgia.care);
+      delete input.filingUnit.paScheduleDC;
+      gap(candidate);
+    }
+  }
+});
+
+test("South Carolina recovers the expense from filed credit lines despite stale saved earnings", () => {
+  const input = filed("US-SC", {});
+  input.filingUnit.paScheduleDC = { qualifyingExpenses: [2000], earnedIncomeLimit: 100, receivedFederalCredit: false };
+  assert.equal(input.federal.pass, "final");
+  input.federal.lines.taxBeforeCredits = 2751;
+  for (const line of ["careTentativeCredit", "dependentCareCredit"]) {
+    input.federal.lines.additionalLines = { [line]: 700 };
+    for (const pass of passes(input))
+      assert.equal(amount({ ...input, federal: pass.federal }), partial.southCarolina.care);
+  }
+  input.federal.lines.taxBeforeCredits = 700;
+  gap(input);
+});
+
+test("South Carolina reconciles a missing benefit exclusion before taxing wages on either pass", () => {
+  const g = partial.southCarolina;
+  const lines = {
+    careQualifyingPersons: 2,
+    careNetExpenses: 6000,
+    careEarnedIncomeLimit: 125000,
+    careExpenseBasis: 100,
+  };
+  const input = filed("US-SC", lines, { income: 125000, childAges: [8, 10] });
+  for (const pass of passes(input)) {
+    const [base] = value(calculateStateBase(pass));
+    assert.equal(base.additions, g.wageAddition);
+    const schedule = value(calculateStateSchedule({ ...pass, base }));
+    const result = value(calculateStateCredits({ ...pass, base, schedule }));
+    assert.equal(result.returnLines["credit:sc-dependent-care:applied"], g.careAfterBenefits);
+    assert.equal(result.netIncomeTax, g.netTax);
+  }
+  // With only $100 paid, expenses could explain line 6 even if there were no excluded benefits.
+  lines.careNetExpenses = 100;
+  for (const pass of passes(input)) {
+    const [base] = value(calculateStateBase(pass));
+    const schedule = value(calculateStateSchedule({ ...pass, base }));
+    gap({ ...pass, base, schedule }, "excludedDependentCareBenefits");
+  }
+  // A $900 expense-limited basis permits at most a $100 wage addition, worth $6 of tax here.
+  lines.careNetExpenses = lines.careExpenseBasis = 900;
+  for (const pass of passes(input)) {
+    const [base] = value(calculateStateBase(pass));
+    const schedule = value(calculateStateSchedule({ ...pass, base }));
+    assert.equal(value(calculateStateCredits({ ...pass, base, schedule })).netIncomeTax, g.netTaxAt900Expenses);
+  }
+});
+
+test("Standalone joint named claims cap line 6 at the lower spouse's $50 of earnings", () => {
+  for (const state of ["US-DE", "US-SC"] as const) {
+    const input = filed(state, {}, { income: 70000, status: "married-filing-jointly", wages: [69950, 50] });
+    input.filingUnit.dependentCare = {
+      persons: [{ personId: "child-0", ageAtCare: 8, netExpenses: 3000 }],
+      deemedEarningsMonths: [],
+    };
+    for (const pass of passes(input))
+      assert.equal(amount({ ...input, federal: pass.federal }), partial.lowerSpouse[state]);
+  }
 });

@@ -1,5 +1,5 @@
 import type { FilingUnit } from "../../contracts/household.ts";
-import type { WorkerWageBases } from "../../contracts/stages.ts";
+import type { FederalReturnLines, WorkerWageBases } from "../../contracts/stages.ts";
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
@@ -21,6 +21,20 @@ export function applicableCareRate(agi: number, status: FilingStatus, params: Fi
     number(params, "minimum-rate", "fraction"),
     decimalSum(firstRate, -reduction(byStatus(second, "agi-start", status), byStatus(second, "income-step", status))),
   );
+}
+
+/** Invert current-year line 9a's whole-dollar rounding. A positive, uncapped line 11 also fixes line 9a. */
+export function creditExpenseBounds(federal: FederalReturnLines, rate: number): readonly [number, number] {
+  const { careTentativeCredit, dependentCareCredit } = federal.additionalLines;
+  const tentative =
+    careTentativeCredit ??
+    (dependentCareCredit > 0 && dependentCareCredit < federal.taxBeforeCredits ? dependentCareCredit : undefined);
+  const percent = Math.round(rate * 100);
+  const firstBasis = (credit: number) => Math.max(0, Math.ceil((credit * 100 - 50) / percent));
+  return [
+    firstBasis(tentative ?? dependentCareCredit ?? 0),
+    tentative === undefined ? Infinity : firstBasis(tentative + 1) - 1,
+  ];
 }
 
 type CarePerson = NonNullable<FilingUnit["dependentCare"]>["persons"][number];
