@@ -1,5 +1,6 @@
 import { form2441, netCareExpense, section21Persons } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { federalCareLine } from "../../form-2441-match.ts";
 import {
@@ -12,6 +13,7 @@ import {
   requiredCredit,
 } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditDefinition, CreditEnvironment } from "../../types.ts";
+import { section21Rate } from "../ne/care.ts";
 
 function computedForm({ input, federalData }: CreditEnvironment, expenses?: readonly number[]) {
   const federal = federalLines(input);
@@ -36,7 +38,10 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
   // A child who turned 13 this year may have received care at 12.
   if (!children.some(child => child.age <= age)) return { credit: 0 };
   const lines = federalLines(input).additionalLines;
-  let allChildren: boolean;
+  // Federal care can include an incapable relative outside the tax-dependent roster.
+  let allChildren = false;
+  let unnamedRecipients = 0;
+  let basis = lines.careExpenseBasis;
   if (unit.dependentCare) {
     const persons = federalData
       ? (section21Persons(
@@ -44,31 +49,35 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
           program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params,
         ) ?? [])
       : unit.dependentCare.persons;
-    const eligible = persons.filter(p => p.ageAtCare < age && children.some(child => child.id === p.personId));
-    if (!eligible.length) return { credit: 0 };
-    allChildren = eligible.length === persons.length;
-    if (federalData && (!allChildren || lines.careTentativeCredit === undefined))
-      return { credit: computedForm(env, eligible.map(netCareExpense))?.careTentativeCredit ?? 0 };
-  } else {
-    // Anonymous expenses could include an incapable spouse, older dependent or nondependent.
-    const count = unit.paScheduleDC?.qualifyingExpenses.length ?? lines.careQualifyingPersons;
-    allChildren =
-      unit.adults.length === 1 &&
-      unit.dependents.every(d => children.includes(d) && d.age < age) &&
-      (count === undefined || count <= children.length);
+    if (lines.careQualifyingPersons === undefined || lines.careQualifyingPersons === persons.length) {
+      const eligible = persons.filter(p => p.ageAtCare < age && children.some(child => child.id === p.personId));
+      if (!eligible.length) return { credit: 0 };
+      allChildren = eligible.length === persons.length;
+      const expenses = eligible.map(netCareExpense);
+      if (federalData && (!allChildren || (lines.careTentativeCredit === undefined && basis === undefined)))
+        return { credit: computedForm(env, expenses)?.careTentativeCredit ?? 0 };
+      if (basis !== undefined) basis = Math.min(basis, Math.round(decimalSum(...expenses)));
+    } else unnamedRecipients = Math.max(0, lines.careQualifyingPersons - persons.length);
   }
   let credit = lines.careTentativeCredit;
   if (credit === undefined) {
     if (unit.paScheduleDC && federalData) credit = computedForm(env)?.careTentativeCredit ?? 0;
-    else if (lines.careExpenseBasis === 0) credit = 0;
-    else if (lines.dependentCareCredit === 0)
+    else if (basis === 0 || lines.careNetExpenses === 0) credit = 0;
+    else if (federalData && basis !== undefined) {
+      const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
+      credit = roundProduct(basis, section21Rate(env, rule.params));
+    } else if (lines.dependentCareCredit === 0)
       throw new CoverageError(
         "dependentCare",
         "Enter the unreduced child-care worksheet. See https://github.com/yuorme/tax-visualizer/issues/669.",
       );
     else credit = federalCareLine(env, "careTentativeCredit", 669);
   }
-  return { credit, missing: allChildren ? undefined : "Identify expenses for dependent children under 13 at service." };
+  return {
+    credit,
+    unnamedRecipients,
+    missing: allChildren ? undefined : "Identify expenses for dependent children under 13 at service.",
+  };
 }
 
 function claimedBasis(env: CreditEnvironment) {
@@ -78,6 +87,7 @@ function claimedBasis(env: CreditEnvironment) {
   const lines = federal.additionalLines;
   if (unit.paScheduleDC?.receivedFederalCredit === false) return { credit: 0 };
   if (lines.dependentCareCredit !== undefined) return { credit: lines.dependentCareCredit };
+  if (lines.careExpenseBasis === 0 || lines.careNetExpenses === 0) return { credit: 0 };
   if (federalData && (unit.dependentCare || unit.paScheduleDC?.receivedFederalCredit))
     return { credit: computedForm(env)?.dependentCareCredit ?? 0 };
   return {
@@ -106,7 +116,8 @@ function ordinary(env: CreditEnvironment, params: Fields, refundable: boolean) {
     // Bound both credits together, including certificates whose rating is unknown.
     const set = env.input.data.incomeTax.credits;
     const rule = set.status === "available" && set.programs.find(p => p.program === "la-workforce-child-care-v1");
-    const maximum = rule ? ratings(env, rule.params).maximum : 0;
+    const unnamed = "unnamedRecipients" in basis ? basis.unnamedRecipients : 0;
+    const maximum = rule ? ratings(env, rule.params, unnamed).maximum : 0;
     const room = refundable ? Infinity : env.input.schedule.taxBeforeCredits;
     if (Math.min(room, amount + roundProduct(amount, maximum)) > number(params, "missing-facts-tolerance", "USD/year"))
       throw new CoverageError(
@@ -118,27 +129,36 @@ function ordinary(env: CreditEnvironment, params: Fields, refundable: boolean) {
   return { amount };
 }
 
-function ratings(env: CreditEnvironment, params: Fields) {
+function ratings(env: CreditEnvironment, params: Fields, unnamedRecipients = 0) {
   const rates = group(params["stars-to-multiplier"], "stars-to-multiplier");
   const maximumRate = Math.max(...Object.keys(rates).map(key => number(rates, key, "multiplier")));
   const care = env.input.filingUnit.dependentCare;
   let multiple = 0;
-  let unknown = 0;
+  let maximum = 0;
+  const unnamedRates: number[] = [];
   for (const child of claimedDependents(env.input)) {
     const person = care?.persons.find(p => p.personId === child.id);
     // At most six at year end. A six-year-old can have been five during this calendar year.
     const ageLimit = number(params, "child-age-maximum-exclusive", "count");
     if (child.age > ageLimit || (person?.orAgeOnJanuary1 ?? 0) >= ageLimit) continue;
     if (
-      care &&
-      (!person || person.residenceTestMet === false || (!netCareExpense(person) && !care.excludedDependentCareBenefits))
+      person &&
+      (person.residenceTestMet === false || (!netCareExpense(person) && !care?.excludedDependentCareBenefits))
     )
       continue;
     const stars = child.laCertifiedCareStars;
-    if (stars === undefined) unknown++;
-    else if (Object.hasOwn(rates, `stars-${stars}`)) multiple += number(rates, `stars-${stars}`, "multiplier");
+    const rate = Object.hasOwn(rates, `stars-${stars}`) ? number(rates, `stars-${stars}`, "multiplier") : 0;
+    const possible = stars === undefined ? maximumRate : rate;
+    if (care && !person) {
+      if (unnamedRecipients) unnamedRates.push(possible);
+    } else {
+      multiple += rate;
+      maximum += possible;
+    }
   }
-  return { multiple, maximum: multiple + unknown * maximumRate };
+  // Only as many unlisted children as there are open slots on the filed form could have received care.
+  const highest = unnamedRates.sort((a, b) => b - a).slice(0, unnamedRecipients);
+  return { multiple, maximum: maximum + decimalSum(...highest) };
 }
 
 function workforce(env: CreditEnvironment, params: Fields, refundable: boolean) {

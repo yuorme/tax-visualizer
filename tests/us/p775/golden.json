@@ -1,0 +1,19 @@
+{
+  "arkansas": {
+    "equalWages": { "annualTax": 13614, "stateTax": 2721, "care": 40 },
+    "itemized": { "stateTax": 4662, "annualTax": 33230.36, "bounds": [[2462, 33228.8], [0, 33242.84]] },
+    "earnedRefund": [[0, 0], [2500, 70]],
+    "materialInterior": "ar2441.firstSpouseWageAddition",
+    "zeroNet": { "ordinary": 0, "refundable": 0 }
+  },
+  "louisiana": {
+    "filedBasis": 675,
+    "halfDollarBasis": 3,
+    "reimbursed": { "ordinary": 0, "workforce": 0 },
+    "zeroNet": { "ordinary": 0, "workforce": 0 },
+    "birthday": [
+      { "ageAtCare": 12, "federalTentative": 1350, "refundable": 675 },
+      { "ageAtCare": 13, "federalTentative": 1350, "refundable": 0 }
+    ]
+  }
+}

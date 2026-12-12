@@ -105,7 +105,7 @@ test("Louisiana uses unreduced child care at low income and sums the highest fac
   const nonreceipt = single.filingUnit;
   delete nonreceipt.dependentCare;
   nonreceipt.paScheduleDC = { qualifyingExpenses: [3000], receivedFederalCredit: false };
-  assert.equal(run(single).credit("la-dependent-care"), golden.la.low);
+  assert.ok(gaps(single).some(g => g.path === review.la.missingChildExpenses));
 });
 
 test("Louisiana excludes an incapable adult from the refundable child worksheet", () => {
@@ -223,6 +223,13 @@ test("IT-540 refundable worksheet assigns only under-13 expenses on named, filed
     ]) {
       const input = filed("LA", 25000, [age], lines);
       if (legacy) input.filingUnit.paScheduleDC = { qualifyingExpenses: [3000], receivedFederalCredit: false };
+      if (age === 8) {
+        const anonymous = calculate(input);
+        assert.equal(anonymous.status, "incomplete");
+        assert.ok(anonymous.gaps.some(g => g.path === review.la.missingChildExpenses));
+        delete input.filingUnit.paScheduleDC;
+        input.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: age, netExpenses: 3000 }] };
+      }
       assert.equal(value(calculate(input)).returnLines["credit:la-dependent-care:refundable:applied"], expected);
     }
     const mixed = filed("LA", 25000, [8, 20], lines);

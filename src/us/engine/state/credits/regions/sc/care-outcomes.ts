@@ -1,15 +1,175 @@
-import type { FilingUnit } from "../../../../../contracts/household.ts";
+import type { FilingUnit, UsScenario } from "../../../../../contracts/household.ts";
+import type { DeductionCandidate, StateContext } from "../../../../../contracts/stages.ts";
 import type { CoverageGap } from "../../../../../contracts/values.ts";
-import type { JurisdictionData } from "../../../../../data/schema.ts";
-import { group, number } from "../../../../federal/parameters.ts";
+import type { FederalData } from "../../../../../data/schema.ts";
+import { calculateFederal } from "../../../../federal/index.ts";
+import { group, number, type Program } from "../../../../federal/parameters.ts";
+import type { ScoredElection } from "../../../../household/elections.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { byStatus } from "../../../base/shared.ts";
+import { roundShare } from "../../../federal-deduction/rounding.ts";
+import { calculateStateSchedule } from "../../../schedules/index.ts";
+import { CoverageError, unmodelled } from "../../shared.ts";
+import { additionalAmount } from "./arkansas.ts";
+import { allocationCare } from "./arkansas-care.ts";
 
-/** Spouses can split the taxable W-2 benefit. AR's stepped tables and rounded itemized allocations make
- * intermediate splits relevant. Try the endpoints first so a material difference stops the search early. */
-export function careElectionOutcome<T extends { score: number }>(
+type SplitContext = Omit<StateContext, "elections">;
+interface CareElectionInputs extends Omit<SplitContext, "filingUnit"> {
+  scenario: UsScenario;
+  federalData: FederalData;
+  eligibleGeneralSalesTax: DeductionCandidate["eligibleGeneralSalesTax"];
+  deductibleRealPropertyTax: DeductionCandidate["deductibleRealPropertyTax"];
+  deductibleLocalTax: number;
+}
+
+type Price = (
   unit: FilingUnit,
-  data: JurisdictionData,
-  price: (unit: FilingUnit) => T | undefined,
-): T | undefined {
+  stateRoutes?: ScoredElection[],
+) => {
+  winner?: ScoredElection;
+  byFederal: Partial<Record<DeductionCandidate["elections"]["federal"], ScoredElection>>;
+  gaps: CoverageGap[];
+};
+
+function liabilityBeforeCare(
+  context: SplitContext,
+  route: ScoredElection,
+  standard: number,
+  additional: Program,
+  personalId: string,
+) {
+  const total = (key: string) => route.stateTaxes.reduce((sum, t) => sum + t.returnLines[key], 0);
+  const personal = total(`credit:${personalId}:entitlement`);
+  const bases = route.stateReturn.bases;
+  if (bases.length === 1) {
+    const liability = route.stateTaxes[0].taxBeforeCredits - personal - total(`credit:${additional.id}:entitlement`);
+    return () => liability;
+  }
+  const wages = bases[0].adjustedGrossIncome - bases[0].additions;
+  const combined = bases[0].returnLines.combinedAdjustedGrossIncome;
+  const deduction = bases[0].returnLines.combinedDeduction;
+  // Both MFS columns use the same ordinary schedule and line 36. Cache their net amounts by line 28.
+  const cache = new Map<number, number>();
+  const template = bases[0];
+  const selected = { ...context, elections: route.elections };
+  function column(taxable: number) {
+    const cached = cache.get(taxable);
+    if (cached !== undefined) return cached;
+    const schedule = calculateStateSchedule({ ...selected, base: { ...template, taxableIncome: taxable } });
+    if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
+    const net =
+      schedule.value.taxBeforeCredits -
+      additionalAmount({ base: template, schedule: schedule.value }, additional.params);
+    cache.set(taxable, net);
+    return net;
+  }
+  return (share: number) => {
+    const first = wages + share;
+    const second = combined - first;
+    const itemized = template.election === "itemized";
+    const firstDeduction = itemized ? Math.round((deduction * Math.round((first * 100) / combined)) / 100) : standard;
+    const secondDeduction = itemized ? deduction - firstDeduction : standard;
+    return column(Math.max(0, first - firstDeduction)) + column(Math.max(0, second - secondDeduction)) - personal;
+  };
+}
+
+function arkansasAllocationFits(
+  inputs: CareElectionInputs,
+  filingUnit: FilingUnit,
+  routes: readonly ScoredElection[],
+  fixedFederal: number,
+  addition: number,
+  limit: number,
+) {
+  const { data, federalData } = inputs;
+  const context = { ...inputs, filingUnit };
+  const { base, schedule, credits } = data.incomeTax;
+  if (base.status !== "available" || schedule.status !== "available" || credits.status !== "available") return false;
+  const standardRule = base.programs.find(p => p.program === "ar-deduction-election-care-v1");
+  // The aggregation below is the AR1000F ledger. New active programs need their own treatment here.
+  const supported = [
+    ...credits.programs,
+    ...(data.housingCredits.status === "available" ? data.housingCredits.programs : []),
+  ].every(
+    p =>
+      unmodelled(p) ||
+      ["ar-personal-tax-credit", "ar-additional-low-income-credit", "ar-dependent-care-v1"].includes(p.program),
+  );
+  const arSchedule = schedule.programs.every(p => p.program === "ar-two-schedules-and-low-income-table");
+  const personal = credits.programs.find(p => p.program === "ar-personal-tax-credit");
+  const additional = credits.programs.find(p => p.program === "ar-additional-low-income-credit");
+  const careRule = credits.programs.find(p => p.program === "ar-dependent-care-v1");
+  if (!supported || !standardRule || !arSchedule || !personal || !additional || !careRule || !routes.length)
+    return false;
+  const standard = byStatus(standardRule.params, "standard-deduction", "married-filing-separately");
+  const liabilities = routes.map(r => liabilityBeforeCare(context, r, standard, additional, personal.id));
+  const primary = routes[0];
+  const care = allocationCare(
+    { ...context, base: primary.stateReturn.bases[0], federal: { pass: "final", lines: primary.federal } },
+    federalData,
+    careRule.params,
+  );
+  const days = filingUnit.ar2441?.attendance;
+  const scores = new Map<number, number>();
+  const score = (stateTax: number) => {
+    const cached = scores.get(stateTax);
+    if (cached !== undefined) return cached;
+    const payment = {
+      ...primary.estimatedStateLocalIncomeTaxPaid,
+      value: decimalSum(Math.max(0, stateTax), inputs.deductibleLocalTax),
+    };
+    const federal = calculateFederal({
+      scenario: inputs.scenario,
+      filingUnit,
+      workers: inputs.workers,
+      data: federalData,
+      candidate: {
+        elections: { federal: "itemized-income-tax", state: "standard" },
+        eligibleGeneralSalesTax: inputs.eligibleGeneralSalesTax,
+        taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
+        deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
+        estimatedStateLocalIncomeTaxPaid: { status: "complete", value: payment },
+      },
+    });
+    if (federal.status === "incomplete") throw new CoverageError(federal.gaps[0].path, federal.gaps[0].reason);
+    const result = decimalSum(Math.min(fixedFederal, federal.value.netIncomeTax), stateTax);
+    scores.set(stateTax, result);
+    return result;
+  };
+  let low = Infinity;
+  let high = -Infinity;
+  try {
+    for (let i = 0; i <= addition; i++) {
+      // Alternate from the two ends to find material spreads early; visit every integer on success.
+      const share = i % 2 ? Math.floor(i / 2) : addition - i / 2;
+      const total = care.total(share);
+      const refund = care.young && days ? roundShare(total, days.approvedDays, days.approvedDays + days.otherDays) : 0;
+      const maximum = care.young && !days ? total : refund;
+      let ordinaryScore = Infinity;
+      let certifiedScore = Infinity;
+      for (const liability of liabilities) {
+        const net = liability(share) - total;
+        ordinaryScore = Math.min(ordinaryScore, score(Math.max(-refund, net)));
+        certifiedScore = Math.min(certifiedScore, score(Math.max(-maximum, net)));
+      }
+      low = Math.min(low, ordinaryScore, certifiedScore);
+      high = Math.max(high, ordinaryScore, certifiedScore);
+      if (high - low > limit && decimalSum(high, -low) > limit) return false;
+    }
+  } catch (error) {
+    if (error instanceof CoverageError) return false;
+    throw error;
+  }
+  return true;
+}
+
+export function careElectionOutcome(inputs: CareElectionInputs, price: Price): ScoredElection | undefined {
+  const { data } = inputs;
+  const unit = inputs.scenario.filingUnit;
+  const winner = (unit: FilingUnit) => {
+    const run = price(unit);
+    return run.gaps.length ? undefined : run.winner;
+  };
   const base = data.incomeTax.base;
   const credits = data.incomeTax.credits;
   if (credits.status !== "available") return;
@@ -19,7 +179,7 @@ export function careElectionOutcome<T extends { score: number }>(
     const rates = group(rule.params["stars-to-multiplier"], "stars-to-multiplier");
     const highest = Math.max(...Object.keys(rates).map(key => Number(key.slice("stars-".length))));
     const [ordinary, maximum] = [0, highest].map(stars =>
-      price({
+      winner({
         ...unit,
         dependents: unit.dependents.map(child => ({
           ...child,
@@ -51,30 +211,24 @@ export function careElectionOutcome<T extends { score: number }>(
     ? [form.attendance]
     : [{ approvedDays: 0, otherDays: 1 }, ...(young ? [{ approvedDays: 1, otherDays: 0 }] : [])];
   // Daily proration moves dollars between refundable and ordinary at a fixed total, so the extrema suffice.
-  let defaultReturn: T | undefined;
-  let low = Infinity;
-  let high = -Infinity;
-  function check(firstSpouseWageAddition: number | undefined) {
-    for (const attendance of attendances) {
-      const result = price({ ...unit, ar2441: { attendance, firstSpouseWageAddition } });
-      if (!result) return false;
-      defaultReturn ??= result;
-      low = Math.min(low, result.score);
-      high = Math.max(high, result.score);
-      if (high - low > limit) return false;
-    }
-    return true;
-  }
-  if (!check(primaryShare)) return;
+  const withAttendance = (attendance: (typeof attendances)[number]) => ({
+    ...unit,
+    ar2441: { attendance, firstSpouseWageAddition: primaryShare },
+  });
+  const routes: ScoredElection[] = [];
+  const run = price(withAttendance(attendances[0]), unknownSplit ? routes : undefined);
+  if (run.gaps.length || !run.winner) return;
   if (unknownSplit) {
-    if (!check(0)) return;
-    // Visit coarse splits first so an interior material difference can end the search early.
-    // Success still requires every whole-dollar split, even when the endpoints agree.
-    const end = Math.ceil(addition);
-    for (let stride = 2 ** Math.floor(Math.log2(end)); stride >= 1; stride /= 2)
-      for (let share = stride; share < end; share += 2 * stride) if (!check(share)) return;
+    const fixedFederal = Math.min(
+      run.byFederal.standard?.federal.netIncomeTax ?? Infinity,
+      run.byFederal["itemized-sales-tax"]?.federal.netIncomeTax ?? Infinity,
+    );
+    if (!arkansasAllocationFits(inputs, unit, routes, fixedFederal, addition, limit)) return;
+  } else if (attendances.length > 1) {
+    const certified = winner(withAttendance(attendances[1]));
+    if (!certified || Math.abs(certified.score - run.winner.score) > limit) return;
   }
-  return defaultReturn;
+  return run.winner;
 }
 
 export const isSouthCentralCareGap = (gap: CoverageGap) =>
