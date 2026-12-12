@@ -148,6 +148,19 @@ test("entries one side cannot model keep the household out of the pair, each wit
   assert.equal(pairProfile(s, choice()).status, "ready");
 });
 
+test("a zero California bill keeps the Ontario comparison for every relief answer", () => {
+  const s = single55();
+  s.filingUnit.adults[0] = { id: "adult-1", age: 35, eligibleSsn: true, grossAnnualWages: 35000 };
+  s.tenure = "owner";
+  s.household = { homeValue: 800000, annualTaxableSpending: 10000, annualMiles: 0 };
+  for (const relief of [undefined, true, false]) {
+    s.homeOverrides = { home: "US-CA", year: 2026, annualPropertyBill: 0, propertyReliefAlreadyIncluded: relief };
+    const model = pairModel(ready(s));
+    assert.equal(model.total.us, "US$5,974");
+    assert.equal(model.difference.status === "complete" && model.difference.amount, "−US$7,400");
+  }
+});
+
 test("the worker applies P11's age limits and child-credit reading before showing numbers", () => {
   const reasons = (scenario: UsScenario) => {
     const answer = pairEstimate(request(scenario), us, fx);

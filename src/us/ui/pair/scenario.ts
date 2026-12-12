@@ -69,8 +69,6 @@ const householdKeys = new Set([
   "annualMiles",
   "litresPer100Km",
 ]);
-// propertyReliefAlreadyIncluded is checked on its own: the pair sends only the bill, which the engine then reads as
-// including relief (the editor's default), so only an explicit "No" changes California's result.
 const overrideKeys = new Set(["home", "year", "annualPropertyBill", "propertyReliefAlreadyIncluded"]);
 const extra = (value: object, allowed: Set<string>) =>
   Object.entries(value)
@@ -116,14 +114,15 @@ export function pairProfile(us: UsScenario, choice: PairChoice): PairProfile {
     reasons.push("Rent must cover all 12 months.");
   if (us.homeOverrides && extra(us.homeOverrides, overrideKeys).length)
     reasons.push("Clear California local overrides other than an actual property bill.");
-  if (us.homeOverrides?.propertyReliefAlreadyIncluded === false)
+  // The pair excludes individualized relief on a gross bill. An entered zero bill has no tax left to reduce.
+  const bill = owner ? us.homeOverrides?.annualPropertyBill : undefined;
+  if (bill !== 0 && us.homeOverrides?.propertyReliefAlreadyIncluded === false)
     reasons.push(
       "Set “Property relief included in bill” back to its default; the pair assumes the bill includes relief.",
     );
   if (reasons.length) return { status: "outside", reasons };
 
   const h = us.household;
-  const bill = owner ? us.homeOverrides?.annualPropertyBill : undefined;
   const month = (id: string) => choice.birthMonths.get(id);
   const scenario: PairScenario = {
     year: us.year,

@@ -183,6 +183,27 @@ async function exercise(page, width, theme) {
   await currency.selectOption("USD");
   await province.selectOption("ON");
 
+  // Load each relief answer in a fresh document so the previous answer's comparison cannot satisfy the assertions.
+  for (const relief of [undefined, true, false]) {
+    await page.goto("about:blank");
+    await page.goto(
+      link({
+        ...family,
+        filingUnit: {
+          ...family.filingUnit,
+          filingStatus: "single",
+          adults: [{ id: "adult-1", age: 35, eligibleSsn: true, grossAnnualWages: 35000 }],
+          dependents: [],
+        },
+        household: { homeValue: 800000, annualTaxableSpending: 10000, annualMiles: 0 },
+        homeOverrides: { home: "US-CA", year: 2026, annualPropertyBill: 0, propertyReliefAlreadyIncluded: relief },
+      }),
+    );
+    await ready(page, "complete");
+    assert.equal((await cells("Total tax"))[0], "US$5,974");
+    assert.equal(amount(await difference.locator(".cp-amount").textContent()), -7400);
+  }
+
   // Households outside the profile are explained, not computed.
   await page.goto(link(outside));
   await ready(page, "outside");
