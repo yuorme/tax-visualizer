@@ -1,0 +1,290 @@
+Title: Tennessee local tax freeze
+URL: https://comptroller.tn.gov/office-functions/pa/property-taxes/property-tax-programs/property-tax-freeze.html
+Fetched: 2026-12-12
+SHA-256 of the original: 9dfdbd3b6ad13034032bc739e2ae24b4e3fbc1199dbc272e89d3ff6684661c28
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Property Tax Freeze
+
+#### Background
+
+In November 2006, Tennessee voters approved an amendment to Article II, Section 28 of the Tennessee Constitution giving the General Assembly the authority by general law to authorize counties and/or municipalities to implement a local option property tax freeze for taxpayers 65 years of age or older.
+
+In its 2007 session, the 105th General Assembly enacted the Property Tax Freeze Act which establishes the tax freeze and authorizes the legislative body of any county and/or municipality to adopt the property tax freeze program. The Act became effective on July 1, 2007.
+
+#### Provisions
+
+Homeowners qualifying for the program will have the property taxes on their principal residence frozen at a base tax amount, which is the amount of taxes owed in the year they first qualify for the program. Thereafter, as long as the owner continues to qualify for the program, the amount of property taxes owed for that property generally will not change, even if there is a property tax rate increase or county-wide reappraisal.
+
+In order to qualify, the homeowner must file an application annually and must:
+
+- Own their principal place of residence in a participating county and/or city
+- Be 65 years of age or older by the end of the year in which the application is filed
+- Have an income from all sources that does not exceed the county income limit established for that tax year
+
+In counties or municipalities participating in the Tax Freeze Program, an application may be made annually to the County Trustee or city collecting official. Search for a County Trustee or a city collecting official.
+
+The state Comptroller's Office will calculate the income limit for each county annually using a formula outlined in state law.
+
+Situations, where the base tax amount would change for a homeowner, are:
+
+- When improvements are made to the property resulting in an increase in its value
+- When the homeowner sells their home and purchases another residence
+
+The tax freeze is available only on the principal place of residence of the qualifying homeowner located in a participating county or city.
+
+#### State Board of Equalization Rules
+
+#### Participating Jurisdictions and Income Limits
+
+#### Tennessee Tax Freeze Jurisdictions and Income Limits
+
+The following counties and cities in Tennessee have adopted the local option Property Tax Freeze program. In order to qualify, an applicant’s principal residence must be located within one of these jurisdictions and the applicant must meet age and income limit requirements.
+
+County Tax Freeze
+County | Year Adopted | 2026 Income Limit
+Anderson | 2012 | $53,900
+Bledsoe | 2011 | $38,470
+Blount | 2007 | $63,470 | *
+Bradley | 2007 | $42,340
+Campbell | 2008 | $38,470
+Coffee | 2008 | $46,730
+Davidson | 2007 | $63,470 | *
+DeKalb | 2023 | $38,470
+Franklin | 2008 | $47,050
+Hamblen | 2007 | $39,260
+Hancock | 2010 | $38,470
+Haywood | 2022 | $38,470
+Hickman | 2008 | $38,470
+Knox | 2007 | $63,470 | *
+Madison | 2012 | $51,620
+Montgomery | 2008 | $63,470 | *
+Perry | 2026 | $63,470 | *
+Putnam | 2024 | $42,200
+Roane | 2007 | $43,460
+Robertson | 2008 | $63,470 | *
+Rutherford | 2008 | $63,470 | *
+Sevier | 2008 | $49,190
+Shelby | 2008 | $63,470 | *
+Smith | 2008 | $40,950
+Sumner | 2008 | $48,550
+Union | 2023 | $38,470
+Williamson | 2008 | $69,150
+Wilson | 2007 | $63,470 | *
+28 Counties Total
+
+City Tax Freeze
+City | Year Adopted | County | 2026 Income Limit
+Arlington | 2012 | Shelby | $63,470 | *
+Bartlett | 2008 | Shelby | $63,470 | *
+Brownsville | 2022 | Haywood | $38,470
+Burns | 2025 | Dickson | $63,470 | *
+Chattanooga | 2017 | Hamilton | $63,470 | *
+Clarksville | 2008 | Montgomery | $63,470 | *
+Clinton | 2008 | Anderson | $53,900
+Collierville | 2008 | Shelby | $63,470 | *
+Crossville | 2017 | Cumberland | $50,400
+Dyersburg | 2008 | Dyer | $38,860
+Fairview | 2008 | Williamson | $69,150
+Gallatin | 2008 | Sumner | $48,550
+Goodlettsville | 2008 | Davidson | $54,900
+| | Sumner | $48,550
+Gordonsville | 2008 | Smith | $40,950
+Greenbrier | 2008 | Robertson | $63,470 | *
+Hendersonville | 2008 | Sumner | $48,550
+Jackson | 2009 | Madison | $51,620
+LaVergne | 2019 | Rutherford | $63,470 | *
+Lakeland | 2012 | Shelby | $63,470 | *
+Lebanon | 2013 | Wilson | $51,790
+Lexington | 2026 | Henderson | $38,470
+Manchester | 2007 | Coffee | $46,730
+Memphis | 2008 | Shelby | $63,470 | *
+Mt. Juliet | 2025 | Wilson | $63,470 | *
+Millington | 2008 | Shelby | $63,470 | *
+Murfreesboro | 2015 | Rutherford | $63,470 | *
+Oak Ridge | 2010 | Anderson | $53,900
+| | Roane | $43,460
+Piperton | 2008 | Fayette | $48,500
+Portland | 2008 | Robertson | $46,600
+| | Sumner | $48,550
+Smyrna | 2009 | Rutherford | $63,470 | *
+South Carthage | 2008 | Smith | $40,950
+Spring Hill | 2009 | Maury | $47,280
+| | Williamson | $69,150
+Springfield | 2008 | Robertson | $63,470 | *
+Tullahoma | 2009 | Coffee | $46,730
+| | Franklin | $47,050
+Westmoreland | 2008 | Sumner | $48,550
+White House | 2011 | Robertson | $63,470 | *
+| | Sumner | $48,550
+Whitwell | 2016 | Marion | $38,470
+37 Cities Total
+
+* Local option income limit reported to the Division of Property Assessments.
+
+Source: State of Tennessee, Comptroller of the Treasury, Division of Property Assessments
+
+#### Frequently Asked Questions
+
+#### Administration
+
+1. How does a jurisdiction establish a program?
+The legislative body of any county or municipality adopting the property tax freeze provided in Tenn. Code Ann. § 67-5-705 must do so by either resolution or ordinance.
+
+2. May a jurisdiction terminate its program?
+The legislative body of any county or municipality which has adopted the property tax freeze program provided in Tenn. Code Ann. § 67-5-705 may terminate the program by adopting a resolution or ordinance terminating the program. The program would actually terminate the following year.
+
+3. Who will administer the program?
+The property tax collecting official of the county or the municipality
+
+4. Are jurisdictions financially responsible for all cost associated with administering and implementing the program?
+The local jurisdiction is responsible for the cost of administering and implementing the program.
+
+5. Who will establish the definitions and program requirements?
+The State Board of Equalization, through the state Division of Property Assessments, is charged with the responsibility and authority for establishing rules and regulations for the implementation of the property tax freeze program.
+
+6. Who is responsible for establishing and maintaining a record of the status of each property owner and the amount at which the property tax on a specific property is frozen?
+The collecting official determines eligibility and maintains the records for each property owner. The frozen tax amount is determined by the collecting official with the assistance of the assessor of property.
+
+7. When did the legislation take effect?
+The legislation became effective July 1, 2007.
+
+8. What amount of tax becomes the frozen tax amount?
+The amount paid in the year the owner first qualifies
+
+9. Is it a freeze on the amount of tax paid or the rate at which it is paid?
+It is a freeze on the amount of taxes paid.
+
+10. How much of the property taxes are frozen?
+The full amount is frozen on the principal residence, subject to a maximum land size. Taxes on portions of the property not used for residential purposes are not frozen, including any portions used for commercial, industrial, farm, agricultural, forest or open space purposes.
+
+11. Will assessments continue to be made on frozen properties?
+Yes, assessments will continue to be made, but the taxes will remain frozen unless there is an improvement made to the property or the owner sells the property.
+
+12. Will taxes continue to be calculated based on the assessed value and the current tax rate for frozen properties?
+The actual taxes based on the current assessed value and tax rate will continue to be calculated for comparison purposes. If the actual current calculated taxes are less than the frozen amount, the lesser amount will be owed for that year and the frozen amount will be adjusted to reflect the new lower amount moving forward.
+
+13. How are the frozen taxes affected when improvements are made to the property?
+The base frozen tax amount will increase proportionally with the value to reflect improvements made to the property.
+
+14. How are improvements to a structure handled that have not been assessed but existed at the time the owner qualified for the program?
+Existing improvements not previously discovered shall result in an adjustment to the base frozen tax amount upon discovery.
+
+15. Would a freeze remain in place if the property is destroyed or razed and a new structure erected in its place?
+The freeze would remain in place and the frozen tax amount would be adjusted to reflect the difference in value between the old structure and the new structure.
+
+16. What if the calculated taxes on a property are less than the frozen amount?
+The taxpayer will pay the lesser amount and the frozen amount will be adjusted to reflect the new lower amount moving forward.
+
+17. Do interest provisions apply to delinquent payments on frozen properties?
+Interest does apply as normal to any delinquent taxes owed on frozen properties.
+
+#### Qualification
+
+18. What type of qualification limit has been established in state law?
+An income limit
+
+19. Who establishes the income limit?
+The state Comptroller of the Treasury calculates the income limits annually on a county-by-county basis using an approach outlined in state law. There is also a higher local option income limit that jurisdictions may choose to adopt.
+
+20. Who determines eligibility?
+The collecting official shall determine whether requirements for eligibility have been met.
+
+21. Do owners have to apply for the freeze or can they just state they are eligible?
+The property owner must apply and provide proof of age, ownership, and income.
+
+22. Do owners have to apply or claim eligibility each year or just once?
+The owner must reapply each year.
+
+23. Does every owner have to be over 65 or is the property eligible if any owner is over 65?
+It is not required that every owner be age 65 or over. It is required that the owner applying for the tax freeze be age 65 by the end of the year in which the application is filed.
+
+24. If a qualified owner is determined in a subsequent year to no longer be qualified for the freeze and then in a following year regains eligibility, at what amount are the taxes frozen?
+The owner would have to reapply and meet all the qualifications to have their taxes frozen. A new frozen tax amount would be established in the year that the applicant once again becomes eligible for the program.
+
+25. How would ownership of the property be verified?
+Acceptable ownership evidence would include a deed (warranty, quitclaim, etc.), property tax notice, property tax receipt, probated will, title or bill of sale for a mobile home, divorce decree, land contract, or trust.
+
+26. Would the individual have to own the property the entire year to qualify for the freeze?
+It is not required that the applicant own the property on January 1 of the tax year. However, the applicant must own the property for any portion of the year for which application is made and must retain ownership through the application deadline (35 days after the delinquency date for that tax year).
+
+27. Is the owner required to have owned the home for any specific period of time to qualify?
+The applicant must establish that he or she was an owner of the principal residence during the tax year and must retain ownership through the application deadline.
+
+28. What if a qualifying applicant dies in the middle of the year – are taxes prorated or are they frozen for the entire year?
+Taxes are frozen for the entire year if the applicant has already qualified for that year.
+
+29. How would income be verified?
+Annual income of all owners from all sources is considered and includes, but is not limited to, Social Security payments after the Medicare deduction, Social Security disability, Supplemental Security Income, retirement and pension benefits after deductions of healthcare insurance premiums, veteran’s benefits, worker’s compensation, unemployment compensation, salaries and wages, alimony, total interest and total dividends. The income of all owners of the property is to be included. The applicant must provide income tax returns for the appropriate year or else file a signed statement that they were not required to file a return.
+
+30. Will income be verified annually or just once?
+The applicant will have to show proof of income annually.
+
+31. Does the property have to be a single-family dwelling to qualify?
+An owner-occupied multi-family dwelling could also qualify, but only the taxes on the portion that is the principal residence of the owner would be frozen.
+
+32. Does the owner of the residence also have to own the land on which it sits? No, an eligible taxpayer owning and whose principal residence is a mobile home may qualify for the tax freeze program.
+
+33. May an individual qualify for the freeze for multiple properties within the same jurisdiction?
+No, the applicant can only qualify on the principal residence. “Principal residence” is defined as the dwelling owned by the taxpayer and eligible as the taxpayer’s legal residence for voting purposes.
+
+34. May an individual qualify for the freeze in multiple jurisdictions?
+No, the applicant can only qualify on the principal residence. “Principal residence” is defined as the dwelling owned by the taxpayer and eligible as the taxpayer’s legal residence for voting purposes. The applicant must also sign a statement that they have not submitted another property as their principal residence for any purpose in any jurisdiction.
+
+35. May a non-resident qualify for the freeze?
+No, the tax freeze is available only on the applicant’s principal residence for voting purposes.
+
+36. Is the owner required to live in the property to qualify for the freeze?
+The applicant does not have to live in the property full time to qualify, but the property must be their principal residence for voting purposes.
+
+37. Do the benefits of a freeze travel with the owner or must they be established for each property?
+The benefits do not travel with the owner. They must be established for each property.
+
+#### Interaction with Existing Tax Relief Program
+
+38. Are the benefits of the tax freeze program in lieu of or in addition to the existing state Tax Relief Program?
+The benefits of the tax freeze are in addition to the Tax Relief Program.
+
+39. If an individual is already approved for the state Property Tax Relief Program as a low-income elderly recipient, will they also automatically qualify for the tax freeze?
+Approval for Tax Relief serves as evidence of age and income for purposes of the tax freeze. Rules regarding ownership and residency differ between the two programs. A separate application for the tax freeze is required.
+
+#### Miscellaneous
+
+40. How is the freeze applied with respect to farm and greenbelt properties?
+The tax freeze applies only to the residential portion of a farm or greenbelt property (i.e., the dwelling, residential outbuildings, and the portion of the land used to support the residential structures, such as that designated as the home site or improvement site on the assessment records). The maximum amount of land that can be subject to the freeze is 5 acres.
+
+41. If a person owns considerable acreage, does the entire property qualify for the freeze or just a portion?
+The land subject to the tax freeze is limited to the portion of land used to support residential structures but not less than the minimum residential lot size required by applicable zoning. In no event may the land portion subject to the tax freeze exceed 5 acres.
+
+42. If a person acquires additional contiguous property after qualifying for the freeze, then is the new property also subject to the freeze?
+Contiguous property purchased by a qualifying owner may be combined into the existing property as one parcel of land and be included in the tax freeze. The frozen tax amount would be adjusted proportionally to reflect the additional land as an improvement to the property. The inclusion of the additional land in the frozen amount would coincide with the year it becomes taxable to the new owner as of January 1.
+
+#### Income Limits
+
+Tax Freeze Income Limits List
+
+Tax Freeze Income Limits Map
+
+Tax Freeze Income Limits List
+
+Tax Freeze Income Limits Map
+
+#### Local Option Income Limits
+
+Legislation enacted in 2023 by the 113th General Assembly authorizes a local option Tax Freeze income limit as an alternative to the standard limits produced annually. The higher local option limit takes effect for the tax year following adoption by the local legislative body. First available for tax year 2024, a local option income limit of $60,000 was set in the statute. As with the income limits calculated using the standard methodology, the local option income limit is adjusted in subsequent years by the annual cost-of-living adjustment (COLA) for Social Security recipients. Below is a list of local option income limits for each tax year calculated so far.
+
+Application Tax Year | Social Security Income Year | Social Security COLA | Tax Freeze Local Option Income Limit
+2024 | 2023 | 8.70% | $60,000
+2025 | 2024 | 3.20% | $61,920
+2026 | 2025 | 2.50% | $63,470
+
+This law introduces the possibility that a municipality and its corresponding county may have different income limits. However, instances where a municipality would be required to adopt this higher income limit are if…
+
+- A municipality adopts the Tax Freeze and is located in a Tax Freeze county that has already adopted the local option income limit
+
+- A municipality either adopts or has adopted the Tax Freeze and the county trustee is either accepting Tax Freeze applications or acting as the collecting official on behalf of the municipality, and the county has adopted the local option income limit
+
+Note: Local option income limits that have been reported to the Division of Property Assessments are included in the information on this site.
+
+Applications can be obtained from your local county trustee's office and city collecting official's office.

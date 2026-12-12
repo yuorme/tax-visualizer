@@ -39,19 +39,35 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: filingUnit.adults.age
+        path: akSeniorSalesTax
         issues:
           - 696
-        reason: Senior or blind household return is unverified for US-AK (#696)
+        reason: Municipal senior sales tax relief needs locality and prior-year claim facts (#696)
+        profiles:
+          - mfj-senior-retired/renter
+          - mfj-senior-working/renter
+          - single-senior-retired/renter
+          - single-senior-working-pension/renter
+      - check: complete
+        path: annualPropertyBill
+        issues:
+          - 696
+        reason: Enter the property bill after the municipal senior assessment exemption (#696)
         profiles:
           - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
           - mfj-senior-working/owner
-          - mfj-senior-working/renter
           - single-senior-retired/owner
-          - single-senior-retired/renter
           - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
+      - check: complete
+        path: property
+        issues:
+          - 696
+        reason: Enter the property bill after the municipal senior assessment exemption (#696)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-working/owner
+          - single-senior-retired/owner
+          - single-senior-working-pension/owner
   US-AZ:
     status: withheld
     blockers:
@@ -311,19 +327,34 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: filingUnit.adults.age
+        path: annualPropertyBill
         issues:
           - 696
-        reason: Senior or blind household return is unverified for US-FL (#696)
+        reason: Enter the property bill after the blindness exemption and locally adopted senior homestead exemptions (#696)
         profiles:
           - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
           - mfj-senior-working/owner
-          - mfj-senior-working/renter
           - single-senior-retired/owner
-          - single-senior-retired/renter
           - single-senior-working-pension/owner
+      - check: complete
+        path: annualQualifyingPension
+        issues:
+          - 696
+        reason: Resident pension treatment requires a verified pension program for this destination (#696)
+        profiles:
+          - mfj-senior-retired/renter
+          - single-senior-retired/renter
           - single-senior-working-pension/renter
+      - check: complete
+        path: property
+        issues:
+          - 696
+        reason: Enter the property bill after the blindness exemption and locally adopted senior homestead exemptions (#696)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-working/owner
+          - single-senior-retired/owner
+          - single-senior-working-pension/owner
   US-GA:
     status: withheld
     blockers:
@@ -907,15 +938,13 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: filingUnit.adults.age
+        path: annualQualifyingPension
         issues:
           - 696
-        reason: Senior or blind household return is unverified for US-NV (#696)
+        reason: Resident pension treatment requires a verified pension program for this destination (#696)
         profiles:
           - mfj-senior-retired/owner
           - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
           - single-senior-retired/owner
           - single-senior-retired/renter
           - single-senior-working-pension/owner
@@ -931,18 +960,23 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: filingUnit.adults.age
+        path: annualPropertyBill
         issues:
           - 696
-        reason: Senior or blind household return is unverified for US-NH (#696)
+        reason: Enter the property bill after the town elderly or blind assessment exemption (#696)
         profiles:
           - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
           - mfj-senior-working/owner
-          - mfj-senior-working/renter
           - single-senior-retired/owner
-          - single-senior-retired/renter
           - single-senior-working-pension/owner
+      - check: complete
+        path: annualQualifyingPension
+        issues:
+          - 696
+        reason: Resident pension treatment requires a verified pension program for this destination (#696)
+        profiles:
+          - mfj-senior-retired/renter
+          - single-senior-retired/renter
           - single-senior-working-pension/renter
       - check: complete
         path: nh-low-moderate-property-relief
@@ -954,6 +988,16 @@ jurisdictions:
           - hoh-eitc-two-children/owner
           - mfj-eitc-two-children/owner
           - single-eitc/owner
+      - check: complete
+        path: property
+        issues:
+          - 696
+        reason: Enter the property bill after the town elderly or blind assessment exemption (#696)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-working/owner
+          - single-senior-retired/owner
+          - single-senior-working-pension/owner
   US-NJ:
     status: withheld
     blockers:
@@ -1347,18 +1391,34 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: filingUnit.adults.age
+        path: annualPropertyBill
         issues:
           - 696
-        reason: Senior or blind household return is unverified for US-SD (#696)
+        reason: Enter the property bill after the elderly or disabled assessment freeze (#696)
         profiles:
           - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
           - mfj-senior-working/owner
-          - mfj-senior-working/renter
           - single-senior-retired/owner
-          - single-senior-retired/renter
           - single-senior-working-pension/owner
+      - check: complete
+        path: property
+        issues:
+          - 696
+        reason: Enter the property bill after the elderly or disabled assessment freeze (#696)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-working/owner
+          - single-senior-retired/owner
+          - single-senior-working-pension/owner
+      - check: complete
+        path: sdSeniorSalesTaxRefund
+        issues:
+          - 696
+        reason: South Dakota needs the prior-year sales tax refund claim or disability eligibility (#696)
+        profiles:
+          - mfj-senior-retired/renter
+          - mfj-senior-working/renter
+          - single-senior-retired/renter
           - single-senior-working-pension/renter
   US-TN:
     status: withheld
@@ -1371,19 +1431,34 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: filingUnit.adults.age
+        path: annualPropertyBill
         issues:
           - 696
-        reason: Senior or blind household return is unverified for US-TN (#696)
+        reason: Enter the property bill after the elderly or disabled reimbursement and local tax freeze (#696)
         profiles:
           - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
           - mfj-senior-working/owner
-          - mfj-senior-working/renter
           - single-senior-retired/owner
-          - single-senior-retired/renter
           - single-senior-working-pension/owner
+      - check: complete
+        path: annualQualifyingPension
+        issues:
+          - 696
+        reason: Resident pension treatment requires a verified pension program for this destination (#696)
+        profiles:
+          - mfj-senior-retired/renter
+          - single-senior-retired/renter
           - single-senior-working-pension/renter
+      - check: complete
+        path: property
+        issues:
+          - 696
+        reason: Enter the property bill after the elderly or disabled reimbursement and local tax freeze (#696)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-working/owner
+          - single-senior-retired/owner
+          - single-senior-working-pension/owner
   US-TX:
     status: withheld
     blockers:
@@ -1395,19 +1470,34 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: filingUnit.adults.age
+        path: annualPropertyBill
         issues:
           - 696
-        reason: Senior or blind household return is unverified for US-TX (#696)
+        reason: Enter the property bill after the school homestead exemption, tax ceiling and local exemptions (#696)
         profiles:
           - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
           - mfj-senior-working/owner
-          - mfj-senior-working/renter
           - single-senior-retired/owner
-          - single-senior-retired/renter
           - single-senior-working-pension/owner
+      - check: complete
+        path: annualQualifyingPension
+        issues:
+          - 696
+        reason: Resident pension treatment requires a verified pension program for this destination (#696)
+        profiles:
+          - mfj-senior-retired/renter
+          - single-senior-retired/renter
           - single-senior-working-pension/renter
+      - check: complete
+        path: property
+        issues:
+          - 696
+        reason: Enter the property bill after the school homestead exemption, tax ceiling and local exemptions (#696)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-working/owner
+          - single-senior-retired/owner
+          - single-senior-working-pension/owner
   US-UT:
     status: withheld
     blockers:
@@ -1501,19 +1591,34 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: filingUnit.adults.age
+        path: annualPropertyBill
         issues:
           - 696
-        reason: Senior or blind household return is unverified for US-WA (#696)
+        reason: Enter the property bill after the county exemption and frozen assessment (#696)
         profiles:
           - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
           - mfj-senior-working/owner
-          - mfj-senior-working/renter
           - single-senior-retired/owner
-          - single-senior-retired/renter
           - single-senior-working-pension/owner
+      - check: complete
+        path: annualQualifyingPension
+        issues:
+          - 696
+        reason: Resident pension treatment requires a verified pension program for this destination (#696)
+        profiles:
+          - mfj-senior-retired/renter
+          - single-senior-retired/renter
           - single-senior-working-pension/renter
+      - check: complete
+        path: property
+        issues:
+          - 696
+        reason: Enter the property bill after the county exemption and frozen assessment (#696)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-working/owner
+          - single-senior-retired/owner
+          - single-senior-working-pension/owner
   US-WV:
     status: withheld
     blockers:
@@ -1583,16 +1688,31 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: filingUnit.adults.age
+        path: annualPropertyBill
         issues:
           - 696
-        reason: Senior or blind household return is unverified for US-WY (#696)
+        reason: Enter the property bill after the long-term homeowner exemption and property refund (#696)
         profiles:
           - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
           - mfj-senior-working/owner
-          - mfj-senior-working/renter
           - single-senior-retired/owner
-          - single-senior-retired/renter
           - single-senior-working-pension/owner
+      - check: complete
+        path: annualQualifyingPension
+        issues:
+          - 696
+        reason: Resident pension treatment requires a verified pension program for this destination (#696)
+        profiles:
+          - mfj-senior-retired/renter
+          - single-senior-retired/renter
           - single-senior-working-pension/renter
+      - check: complete
+        path: property
+        issues:
+          - 696
+        reason: Enter the property bill after the long-term homeowner exemption and property refund (#696)
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-working/owner
+          - single-senior-retired/owner
+          - single-senior-working-pension/owner

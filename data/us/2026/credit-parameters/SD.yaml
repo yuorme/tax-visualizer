@@ -1,0 +1,16 @@
+sd-elder-disabled-refund-deferred:
+  senior-household-program: net-owner-bill-v1
+  owner-relief-description: elderly or disabled assessment freeze
+  freeze-single-income-below:
+    status: available
+    value: 56595
+    unit: USD/year
+    evidence: &freeze
+      sources: [p771-sd-freeze-limits]
+      vintage: "2026 application"
+      basis: published
+      estimated: false
+  freeze-household-income-below: { status: available, value: 66885, unit: USD/year, evidence: *freeze }
+  freeze-residence-years: { status: available, value: 5, unit: years, evidence: *freeze }
+  freeze-minimum-prior-occupancy: { status: available, value: 200, unit: days, evidence: *freeze }
+  freeze-first-application-value-limit: { status: available, value: 514500, unit: USD, evidence: *freeze }

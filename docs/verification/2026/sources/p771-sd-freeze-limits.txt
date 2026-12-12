@@ -1,0 +1,56 @@
+Title: 2026 South Dakota assessment freeze application limits
+URL: https://dor.sd.gov/newsroom/assessment-freeze-for-the-elderly-disabled/
+Fetched: 2026-12-12
+SHA-256 of the original: b781f696f3f141d8f4ed9be9cd38f7773e09e63204ef560fa8935bf73c5bc273
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Newsroom
+
+- Most Recent
+- Best Practices
+- Legislative Updates
+- Upcoming Events
+- Announcements
+
+# Assessment Freeze for the Elderly & Disabled
+
+03-16-2026 • – minute read
+
+## South Dakota’s elderly and disabled individuals have until April 1 to apply for property tax relief
+
+Elderly and disabled South Dakotans have until April 1, 2026, to apply for property tax relief under South Dakota’s Assessment Freeze for the Elderly and Disabled Program.
+Under the program, a qualifying homeowner’s property assessment is prevented from increasing for tax purposes. This means that if a home's value increases, the homeowner will continue to pay tax on the former (lower) value.
+To be eligible for the Assessment Freeze for the Elderly and Disabled Program, individuals must meet the following qualifications:
+Have an income of less than $56,595 for a single-member household (Only one individual in the household) or less than $66,885 for a multiple-member household.
+• Be 65 years of age or older or disabled (as defined by the Social Security Act)
+• Have been an owner of an owner-occupied single-family dwelling and a resident of South Dakota for five years, unless the assessment freeze was received in the previous year; and
+• Have resided in the home for at least 200 days in the previous calendar year.
+A surviving spouse may still qualify if other eligibility requirements are satisfied. The valuation limit for the program is $514,500 of full and true value, meaning that properties valued above the limit are not eligible unless the applicant has previously qualified.
+Applications must be submitted to your local county treasurer’s office by the April 1 deadline. Applications are available at your local county treasurer’s office or can be printed from the Department of Revenue’s website at https://sddor.seamlessdocs.com/f/pt38. For more information, please visit https://dor.sd.gov/individuals/taxes/property-tax/relief-programs/#freeze or call us at (800) 829-9188 option 2.
+
+### Recommended Articles
+
+2026 Fall Newsletter
+
+#### The Fall 2026 Newsletter has Arrived!
+
+The Fall 2026 Newsletter includes updates on motor vehicle and electronic title initiatives, new nicotine regulations, county tax changes, property tax education, Lottery holiday promotions, and upcoming deadlines and events.
+
+Read More About The Fall 2026 Newsletter has Arrived! ›
+
+Six Counties Implementing a Gross Receipts Tax
+
+#### Six Counties Implement Governor Rhoden’s Property Tax Cut
+
+Revenue from a 0.5% County Gross Receipts Tax will be directed to each county’s property tax reduction fund, which provides a credit against owner occupied property tax bills as required by state law.
+
+Read More About Six Counties Implement Governor Rhoden’s Property Tax Cut ›
+
+Retailers: New Nicotine Regulations
+
+#### SB 221: South Dakota Retailers: New Nicotine Regulations Go Into Effect January 1, 2027
+
+Senate Bill 221 established a regulatory framework for the licensing and oversight of retailers of nicotine and vapor products in the state.
+
+Read More About SB 221: South Dakota Retailers: New Nicotine Regulations Go Into Effect January 1, 2027 ›
