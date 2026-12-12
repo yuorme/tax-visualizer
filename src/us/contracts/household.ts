@@ -6,14 +6,15 @@ import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchem
 // premiums and repayments and includes workers' compensation offsets (so SSA-1099/RRB-1099 Box 5
 // net benefits after repayments and before Medicare premiums cannot exceed gross). Taxable is the
 // filed Form 1040 line 6b portion. Nontaxable is the Schedule R line 13a amount (generally Box 5
-// minus taxable; repayments can reduce it below gross minus taxable).
+// minus taxable). A negative Box 5 is entered as a signed nontaxable amount with zero taxable.
 const statementAmount = nonnegativeSchema.multipleOf(0.01);
 const benefitStatement = z
   .strictObject({
     gross: statementAmount,
     taxable: statementAmount,
-    nontaxable: statementAmount.optional(),
+    nontaxable: z.number().multipleOf(0.01).optional(),
   })
+  .refine(b => (b.nontaxable ?? 0) >= 0 || b.taxable === 0, "An excess repayment has zero taxable benefits")
   .refine(
     b => Math.round(b.taxable * 100) + Math.round((b.nontaxable ?? 0) * 100) <= Math.round(b.gross * 100),
     "Benefit portions cannot exceed gross benefits",

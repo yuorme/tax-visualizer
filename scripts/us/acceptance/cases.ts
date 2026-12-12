@@ -59,9 +59,10 @@ export function* launchCases() {
     for (const profile of launch.profiles) {
       for (const tenure of profile.tenures) {
         const scenario = profileScenario(profile, tenure, column.jurisdiction);
-        // CO and OR use aligned localities in the oracle and statewide defaults in publication.
-        const defaultTax =
-          state === "CO" || state === "OR" ? calculateHousehold(scenario, homeData).results[0].tax : undefined;
+        // Publication uses the original column and profile, including Vermont's full county distribution.
+        const defaultTax = locality
+          ? calculateHousehold(scenario, { ...data, jurisdictions: [column] }).results[0].tax
+          : undefined;
         if (locality)
           scenario.homeOverrides = { ...scenario.homeOverrides, home: scenario.home, year, ...locality.overrides };
         if (state === "MO" && scenario.homeOverrides) {

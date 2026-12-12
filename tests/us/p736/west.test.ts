@@ -64,8 +64,6 @@ test("West worksheets price every launch case and retain known discrepancies", (
       if (Math.abs(difference) > tolerance && field === "hi-prepaid-health-worker-premium") {
         premiumDifferences.add(profile);
         assert.equal(acceptsRun(run), false, id);
-      } else if (field === "sales" && profile.includes("senior") && state !== "MT" && state !== "OR") {
-        assert.ok(difference < -55 && difference > -351, id);
       } else if (field === "hi-temporary-disability" && handDifferences["hi-prepaid-health-worker-premium"] > 15) {
         assert.ok(Math.abs(difference + 0.005 * handDifferences["hi-prepaid-health-worker-premium"]) < 0.0001, id);
       } else {
@@ -179,4 +177,18 @@ test("OR statewide total rejects collecting the local payment without its income
   assert.ok(Math.abs(changed.worksheetTotals[0]) <= tolerance);
   assert.ok(changed.worksheetTotals[1] > tolerance);
   assert.ok(!acceptsRun(changed));
+});
+
+test("CO statewide income components must agree even when the signed total is unchanged", () => {
+  const { sample, compare, sheet } = fixture("CO/mfj-two-children/renter");
+  const household = structuredClone(sample);
+  const statewide = household.defaultTax;
+  assert.ok(statewide?.status === "complete" && acceptsRun(compare()));
+  const federal = statewide.lines.find(line => line.id === "federal-income");
+  const state = statewide.lines.find(line => line.id === "state-income");
+  assert.ok(federal?.amount != null && state?.amount != null);
+  federal.amount += 25;
+  state.amount -= 25;
+  assert.ok(!acceptsRun(compare(sheet, household)));
+  assert.ok(!acceptsRun(compare({ ...sheet, "default-local-refund": "" })));
 });

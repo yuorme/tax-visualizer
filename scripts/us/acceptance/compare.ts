@@ -195,6 +195,7 @@ export function* comparisons(
     );
     let handDelta: number | undefined;
     const worksheetTotals: number[] = [];
+    const defaultComponents: number[] = [];
     let handDifferences: Record<string, number> = {};
     if (sheet && handStates.has(state)) {
       // Sign every component as tax. Match each excluded program to its own independent cell,
@@ -267,19 +268,26 @@ export function* comparisons(
             ? pe("local_income_tax_before_refundable_credits") + pe("local_occupational_tax")
             : 0;
           const alignedIncome = pe("income_tax") + pe("state_income_tax");
+          const localRefund = localIncome.has(state) ? pe("household_refundable_local_tax_credits") : 0;
+          const otherTaxes =
+            pe("employee_social_security_tax") +
+            pe("employee_medicare_tax") +
+            pe("additional_medicare_tax") +
+            pe("employee_state_payroll_tax") +
+            worksheetLines
+              .filter(([, id]) => id !== "county-income" && id !== "city-income")
+              .reduce((n, [field]) => n + value(sheet, field), 0);
+          const alignedLocal = value(sheet, "county-income") + value(sheet, "city-income");
           const expected =
             alignedIncome -
             pe("state_property_tax_refunds") -
             pe("nj_property_tax_relief") -
             pe("tn_elderly_property_tax_relief") -
-            pe("wa_senior_disabled_property_tax_exemption") +
-            pe("employee_social_security_tax") +
-            pe("employee_medicare_tax") +
-            pe("additional_medicare_tax") +
-            pe("employee_state_payroll_tax") +
-            peLocalCharges -
-            (localIncome.has(state) ? pe("household_refundable_local_tax_credits") : 0) +
-            handOnly.reduce((n, [field, , sign]) => n + sign * value(sheet, field), 0);
+            pe("wa_senior_disabled_property_tax_exemption") -
+            excludedCredits.reduce((n, id) => n + value(sheet, id), 0) +
+            otherTaxes +
+            (localIncome.has(state) ? peLocalCharges : alignedLocal) -
+            localRefund;
           assert.ok(Math.abs(result.tax.netYearlyTax - expected - delta - handDelta) < 0.01, id);
           if (westHandStates.has(state)) {
             // Replace PE's payroll, local charges and line 14 credit with their signed worksheet amounts.
@@ -288,7 +296,6 @@ export function* comparisons(
               : 0;
             const rebateAdjustment =
               state === "NM" && west ? value(west, "nm_low_income_comprehensive_tax_rebate") - value(sheet, rebate) : 0;
-            const alignedLocal = value(sheet, "county-income") + value(sheet, "city-income");
             const defaultLocal = value(sheet, "default-county-income") + value(sheet, "default-city-income");
             const otherTaxes =
               expected -
@@ -305,6 +312,31 @@ export function* comparisons(
             const statewide = localIncome.has(state) ? defaultTax : result.tax;
             const defaultExpected = otherTaxes + defaultIncome + defaultLocal;
             worksheetTotals.push(statewide?.status === "complete" ? statewide.netYearlyTax - defaultExpected : NaN);
+          }
+          if (localIncome.has(state)) {
+            worksheetTotals.push(result.tax.netYearlyTax - (expected - peLocalCharges + alignedLocal));
+          }
+          if (input.county) {
+            // Default income lines include the effects of the statewide remittance, elections and credits.
+            // Payroll, property, sales and fuel retain their common independent expectations.
+            const defaultLines = ["federal-income", "state-income", "county-income", "city-income"];
+            const defaultSheet =
+              west && westHandStates.has(state)
+                ? { ...sheet, "default-federal-income": west.income_tax, "default-state-income": west.state_income_tax }
+                : sheet;
+            const fields = [...defaultLines.map(id => `default-${id}`), "default-local-refund"];
+            if (defaultTax?.status === "complete" && fields.every(field => defaultSheet[field]?.trim())) {
+              for (const id of defaultLines) {
+                const found = defaultTax.lines.filter(l => l.id === id);
+                defaultComponents.push(found.length === 1 ? sum(found) - value(defaultSheet, `default-${id}`) : NaN);
+              }
+              const refund = value(defaultSheet, "default-local-refund");
+              defaultComponents.push(-sum(defaultTax.lines.filter(l => l.category === "refundable-credit")) - refund);
+              const defaultIncome = defaultLines.reduce((n, id) => n + value(defaultSheet, `default-${id}`), -refund);
+              worksheetTotals.push(defaultTax.netYearlyTax - (defaultIncome + otherTaxes));
+            } else {
+              worksheetTotals.push(NaN);
+            }
           }
         }
       }
@@ -327,7 +359,7 @@ export function* comparisons(
       additionalMedicare,
       statePayrollTax,
       worstPayrollProgram,
-      handComponents: Object.values(handDifferences),
+      handComponents: [...Object.values(handDifferences), ...defaultComponents],
       handDifferences,
       federalBeforeRefund: federal + federalRefund,
       stateBeforeRefund: stateTax + stateRefund,

@@ -49,7 +49,7 @@ PROGRAMS = (
     "mt-property-tax-assistance", "nm-county-low-income-property-rebate",
     "nm-county-rebate-gross-wages", "nm-county-rebate-after-section125",
     "nm-low-income-comprehensive-rebate", "nm-line14-gross-wages", "nm-line14-after-section125",
-    "default-county-income", "default-city-income",
+    "default-county-income", "default-city-income", "default-local-refund",
 )
 
 
@@ -289,6 +289,7 @@ def west_rows(inputs):
             "state_gasoline": gallons * sum(days * rate for days, rate in FUEL[state]) / 365,
             "county-income": 0,
             "city-income": 0,
+            "default-local-refund": 0,  # No local refundable credit in the West launch localities.
             "default-county-income": 0,
             "default-city-income": sum(w[0] for w in workers) * city_rates.get(state, 0),
             **program_amounts(state, unit, workers, house_value, bill, county_share),
