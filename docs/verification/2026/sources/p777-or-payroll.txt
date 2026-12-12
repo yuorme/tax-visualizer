@@ -1,0 +1,205 @@
+Title: Oregon 2026 combined payroll report instructions
+URL: https://www.oregon.gov/dor/forms/FormsPubs/combined-payroll_211-155-2_2026.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Publication date modified: 2026-03-12
+PDF pages: 19-20 of 32
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 19 of 32 ---
+
+17
+• Employee tips reported by the employer as
+directed by Internal Revenue Code Section 3306.
+• Board provided to employees as part of their pay
+has a minimum value of 30 percent of the standard
+per diem meal rate within the continental United
+States. Round the per-diem rate to the nearest
+dollar. The rate per month will be 30 times the
+rounded daily rate.
+If room is also furnished, no additional value will
+be placed upon it. If room and board are furnished
+at hotels, resorts, or lodges, or if a room only, an
+apartment, a house, or any other consideration is
+provided, the value for tax purposes will be the
+fair market value.
+Excluded wages
+Examples of payments that aren’t subject to UI tax
+under UI law are:
+• Payments to a sole proprietor or the sole propri-
+etor’s child under 18, spouse, or parent.
+• Payments to legally responsible and registered
+general partner(s) of a Limited Liability Partner-
+ship (LLP) or to members of a Limited Liability
+Company (LLC).
+• Payments by nonprofits or public educational
+institutions to full-time students attending said
+institution.
+• Non-cash payments to workers in agricultural or
+domestic (in-home services) employment.
+• Sick pay under WC law.
+• Certain sole corporate officers and closely held
+family corporations that elect in writing to
+exclude payments for services to corporate offices
+who:
+— Are directors;
+— Have a substantial ownership interest in the
+corporation; and
+— Are members of the same family, as parents,
+stepparents, grandparents, spouses, sons-
+in-law, daughters-in-law, brothers, sisters,
+children, stepchildren, adopted children, or
+grandchildren.
+An election to exclude corporate officers must be
+in writing and will be effective the first day of the
+current or preceding calendar quarter in which
+the request was submitted. To download the form
+visit OED’s website (see page 1).
+The exclusion doesn’t go into effect until you
+receive written approval.
+Note: Those excluded from state UI tax may be
+subject to higher FUTA tax.
+UI tax payments
+UI tax payments are due quarterly when reports
+are due (see page 4). When there is more owed than
+taxes due for the quarter, payments are applied first
+to legal fees, penalties, and interest. The remainder
+is applied to tax owed.
+Special payroll tax
+The UI tax program is authorized to collect a spe-
+cial payroll tax that is calculated every quarter.
+This isn’t an additional tax. Employers subject to
+FUTA must deduct the special payroll tax from
+the total state unemployment tax to determine the
+amount reported as “contributions paid to the state
+unemployment fund” on FUTA Form 940.
+The special payroll tax funds the Wage Security
+Fund (BOLI) and the Supplemental Employment
+Department Administration Fund (SEDAF). The
+BOLI fund pays final wages when a business closes
+and doesn’t have enough money to make final
+payroll. The SEDAF fund provides OED's services.
+Don’t include the special payroll tax to calculate
+a credit when reporting on federal Form 940. To
+calculate “contributions paid to the state,” use two
+lines in item 3 on Form 940 (computation of tenta-
+tive credit)—see the table on page 14 for the correct
+amounts.
+Example 1: An employer has a tax rate of 3 percent
+(0.03). In the second quarter, the experience rate
+will be 2.91 percent (0.0291), which is the tax rate
+less the 0.09 percent (0.0009) special payroll tax
+offset.
+Example 2: Employers with the highest state
+unemployment tax rate, 5.4 percent (0.054), should
+not calculate the amount of the special payroll tax
+offset. The employer should use the unadjusted
+amount of taxes paid to the state as “contributions
+paid to your state unemployment fund.”
+“Contributions actually paid to the state” should
+equal the amounts on line 17, Form OQ for each
+quarter. If the amounts paid were less than owed,
+report the amount actually paid. To download
+Form 940 visit the IRS website (see page 2).
+Exemption from UI tax
+An employer who doesn’t have enough employ-
+ment or payroll may qualify for exemption from
+UI tax (ORS 657.415). To apply for the exemption,
+file a written request with the director of OED. If
+
+--- PDF page 20 of 32 ---
+
+18
+approved, the exemption will continue until the
+employer again qualifies as an employer (ORS 657).
+Election of coverage
+An employer who has employees not subject to
+UI tax may file a written election to cover such
+employees (ORS 657.425). You may choose to:
+1. File reports and pay associated taxes, or
+2. Apply for the election by filing a Notice of Election
+to Cover Employees form with the director of OED.
+You will need to receive written notification of
+approval to begin coverage. To download the
+form visit OED's website (see page 1).
+Paid Leave Oregon Contribution Information
+Subject wages
+Generally, wages reportable for FUTA purposes
+and UI purposes are reportable for Paid Leave. All
+wages, including draws, are reportable when paid
+to the employee. For example, wages paid April 1
+for work performed in March are reportable in the
+second quarter (April to June).
+Paid Leave covers more employees and employ-
+ment than UI – employers may be required to
+report wages for more employees for Paid Leave
+than UI, but what is included in wages is the same
+for both programs. Therefore, Paid Leave subject
+wages should be equal to or greater than UI subject
+wages reported for the employees. An employee
+is any person (including nonresident aliens and
+minors) employed for pay by any employer sub-
+ject to Paid Leave (ORS 657B.010). This includes
+contract, casual, temporary, seasonal, part-time, or
+full-time labor employees.
+Paid Leave subject wages are payments made to
+an individual for personal services and the cash
+value of all compensation to that individual in
+any method other than cash. Unless specifically
+excluded, gross subject wages include, but are not
+limited to, the following:
+• Salary and hourly pay.
+• Piece rate and by-the-job pay.
+• Vacation, sick pay, holiday pay, and paid time off
+(PTO).
+• Bonuses, fees, and prizes from an employer.
+• Compensatory time and standby pay.
+• Commission or guaranteed wage payments.
+• Sickness and accident disability payments.
+• Dividends and distributions for services .
+• Tips and gratuities.
+• Dismissal and separation allowance.
+• Compensation other than cash, such as room
+and board (except for agricultural and domestic
+employees).
+• Fringe benefits, such as company vehicles, com-
+pany paid parking, sick pay by third parties
+(e.g. insurance companies), and dependent care
+assistance.
+• Examples of payments that should not be
+reported as gross subject wages for Paid Leave:
+• Payments to flexible spending accounts
+and health saving accounts that meet the
+requirements of the Internal Revenue Code
+(IRC) section 125 plan paid by the employer
+or employee.
+• Health, dental, and other insurance paid by
+the employer.
+• Health, dental, and other insurance paid by
+the employee under the IRC Section 125 Plan.
+• Meal and travel expenses and per diems
+paid by the employer under an account-
+able plan.
+• Retirement or pension income.
+• Sickness or accident disability under work-
+er’s compensation.
+• Examples are not all inclusive and do not cover
+all wages. See ORS 657B.010(27) and applicable
+administrative rules in OAR 471-070 chapter for
+additional information.
+Paid Leave for workers who work or
+reside in another state
+Generally, where wages are performed is treated
+the same for Paid Leave as UI and other states
+with Paid Leave. Paid Leave contributions are
+due for all employees that work in Oregon, even
+if they live in another state. Employers should
+withhold and pay contributions on wages that are
+earned for services performed entirely in Oregon
+and for work that is performed both within and
+outside of Oregon when the work outside of
+Oregon is incidental to work inside of Oregon.
+This includes wages for the following employees:
+• Oregon residents whose work is entirely in
+Oregon.
