@@ -10,6 +10,7 @@ import * as esbuild from "esbuild";
 import { loadCanadaBuild } from "../src/canada/build.ts";
 import { taxYearSchema } from "../src/us/contracts/values.ts";
 import { loadYear as loadUsYear, regions } from "../src/us/data/load.ts";
+import { loadFx } from "../src/us/engine/pair/load.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const out = path.join(root, "dist/index.html");
@@ -75,6 +76,8 @@ async function build() {
       modules: {
         compressedYear: JSON.stringify(gzipSync(JSON.stringify(us)).toString("base64")),
         regions: JSON.stringify(regions),
+        // P12: the dated exchange rate for the California–province pair.
+        fx: JSON.stringify(loadFx(us.year)),
       },
     },
   ];

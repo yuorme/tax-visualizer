@@ -1,4 +1,5 @@
 import type { UsScenario } from "../../us/contracts/household.ts";
+import { pairView } from "../../us/ui/pair/view.ts";
 import { linkedDraft, savedDraft, wageHash } from "../../us/ui/wages/draft.ts";
 import { wageEditor } from "../../us/ui/wages/editor.ts";
 import { $, qs } from "../dom.ts";
@@ -25,6 +26,7 @@ export function countrySwitcher(linkedUs: UsScenario | null) {
   let draft = linkedUs ? linkedDraft(linkedUs, location.hash) : null;
   const usPanel = $("us-view");
   let editor: ReturnType<typeof wageEditor> | undefined;
+  let pair: ReturnType<typeof pairView> | undefined;
 
   return {
     get showingUs() {
@@ -58,10 +60,27 @@ export function countrySwitcher(linkedUs: UsScenario | null) {
               localStorage.setItem("taxcmp-us", JSON.stringify(edited));
             } catch {}
             updateAddress(hash);
+            pair?.update(edited.scenario);
           });
+          if (!pair) {
+            // P12: the California–province card follows the editor's committed household.
+            const card = document.createElement("section");
+            card.className = "us-card";
+            card.id = "us-pair";
+            card.setAttribute("aria-labelledby", "us-pair-title");
+            qs(usPanel, ".us-workspace").append(card);
+            pair = pairView(card);
+            // The editor commits only valid households; after its own handlers run, an error means none was.
+            for (const type of ["input", "change", "focusout"])
+              usPanel.addEventListener(type, event => {
+                if (!card.contains(event.target as Node) && document.getElementById("us-form-error")?.isConnected)
+                  pair?.stale();
+              });
+          }
           editor.restore(draft);
         } else {
           editor?.suspend();
+          pair?.suspend();
           document.title = `${canadianName} ${year.value}`;
           renderCanada();
         }
