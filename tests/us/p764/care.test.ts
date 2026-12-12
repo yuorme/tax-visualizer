@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateStateCredits, createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { input as stageInput, complete as value } from "../p6c-sc/helpers.ts";
 import { child, complete, household, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
@@ -30,15 +30,92 @@ function filed(code: State, lines: Record<string, number>, options: Partial<Para
   input.federal.lines.taxBeforeCredits = 1500;
   return input;
 }
-const award = (code: State, input: ReturnType<typeof filed>) =>
-  value(calculate(input)).returnLines[`credit:${ids[code]}:applied`];
-function missing(input: ReturnType<typeof filed>) {
-  const r = calculate(input);
+const award = (code: State, input: ReturnType<typeof filed>, run = calculate) =>
+  value(run(input)).returnLines[`credit:${ids[code]}:applied`];
+function missing(input: ReturnType<typeof filed>, run = calculate) {
+  const r = run(input);
   assert.equal(r.status, "incomplete");
   assert.ok(r.gaps.some(g => g.path === golden.missing && g.reason.includes("/issues/669")));
 }
 
 for (const code of states) {
+  test(`${code} bounds both filed passes by the lower spouse's earnings`, () => {
+    for (const lowerWages of [0, 50]) {
+      const input = filed(
+        code,
+        { careNetExpenses: 3000, careQualifyingPersons: 1 },
+        {
+          wages: [50000 - lowerWages, lowerWages],
+          status: "married-filing-jointly",
+          childEligibleSsns: [false],
+          childrenQualify: false,
+          childOtherDependents: [true],
+          federalChild: 500,
+        },
+      );
+      input.filingUnit.dependentCare = {
+        persons: [{ personId: "child-0", ageAtCare: 5, netExpenses: 3000 }],
+        deemedEarningsMonths: [],
+      };
+      assert.equal(input.federal.pass, "final");
+      const lines = input.federal.lines;
+      const preliminary = { pass: "preliminary" as const, linesBeforeIncomeTaxSalt: lines };
+      const minimum = code === "OK" ? 25 : 0;
+      for (const federal of [input.federal, preliminary]) {
+        for (const run of [calculate, calculateStateCredits])
+          assert.equal(award(code, { ...input, federal }, run), minimum);
+      }
+      // Line 6 is $0 or $50. At 35% the largest filed award is $0 or $18.
+      lines.additionalLines = { ...lines.additionalLines, dependentCareCredit: lowerWages === 50 ? 18 : 0 };
+      const spread = lowerWages === 50 ? { MS: 5, OK: 0, WV: 9 }[code] : 0;
+      assert.equal(award(code, input), minimum + spread);
+    }
+  });
+
+  test(`${code} applies the Form 2441 rate to a filed basis through the default calculator`, () => {
+    const input = filed(code, { careExpenseBasis: 78 });
+    assert.equal(award(code, input, calculateStateCredits), 0);
+    assert.equal(input.federal.pass, "final");
+    // $78 × 35% gives $27 on Form 2441, before the state percentage.
+    input.federal.lines.additionalLines = { careExpenseBasis: 78, dependentCareCredit: 27 };
+    assert.equal(award(code, input, calculateStateCredits), { MS: 7, OK: 5, WV: 14 }[code]);
+    const firstMaterialBasis = { MS: 176, OK: 222, WV: 88 }[code];
+    input.federal.lines.additionalLines = { careExpenseBasis: firstMaterialBasis - 1 };
+    assert.equal(award(code, input, calculateStateCredits), 0);
+    input.federal.lines.additionalLines = { careExpenseBasis: firstMaterialBasis };
+    missing(input, calculateStateCredits);
+    // At $39,000 the rate is 38%, so the same previously immaterial basis can change tax by over $15.
+    missing(filed(code, { careExpenseBasis: firstMaterialBasis - 1 }, { income: 39000 }), calculateStateCredits);
+  });
+
+  test(`${code} honors a positive filed or saved earnings limit and allows declared student months`, () => {
+    const input = filed(
+      code,
+      { careNetExpenses: 3000, careQualifyingPersons: 1 },
+      {
+        wages: [49950, 50],
+        status: "married-filing-jointly",
+      },
+    );
+    assert.equal(input.federal.pass, "final");
+    const lines = input.federal.lines.additionalLines;
+    input.federal.lines.additionalLines = { ...lines, careEarnedIncomeLimit: 50 };
+    assert.equal(award(code, input), 0);
+    input.federal.lines.additionalLines = lines;
+    input.filingUnit.paScheduleDC = { qualifyingExpenses: [3000], earnedIncomeLimit: 50, receivedFederalCredit: true };
+    assert.equal(award(code, input), 0);
+    delete input.filingUnit.paScheduleDC;
+    missing(input);
+
+    const student = filed(code, lines, { wages: [50000, 0], status: "married-filing-jointly" });
+    student.filingUnit.adults[1].careFullTimeStudent = true;
+    student.filingUnit.dependentCare = {
+      persons: [{ personId: "child-0", ageAtCare: 5, netExpenses: 3000 }],
+      deemedEarningsMonths: [1, 2, 3, 4, 5].map(month => ({ workerId: "adult-1", month, reason: "student" })),
+    };
+    missing(student);
+  });
+
   test(`${code} prices a household care claim, including service age, incapacity and reimbursed care`, () => {
     const run = (age: number, incapable: boolean, excluded = 0) => {
       const s = household(`US-${code}`, {

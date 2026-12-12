@@ -1,12 +1,12 @@
 import { applicableCareRate, form2441, netCareExpense } from "../../federal/care.ts";
 import { type Fields, program } from "../../federal/parameters.ts";
 import { roundProduct } from "../federal-deduction/rounding.ts";
-import { hasForm2441Lines } from "./form-2441-match.ts";
+import { hasForm2441Lines, maximumCareEarnings } from "./form-2441-match.ts";
 import { CoverageError, federalLines, number } from "./shared.ts";
 import type { CreditEnvironment } from "./types.ts";
 
 /** Schedule 3 line 2, or its possible range if a standalone caller supplied only part of Form 2441. */
-export function claimedCareRange(env: CreditEnvironment): readonly [number, number] {
+export function claimedCareRange(env: CreditEnvironment, stateParams: Fields): readonly [number, number] {
   const { input, federalData } = env;
   const unit = input.filingUnit;
   const federal = federalLines(input);
@@ -28,34 +28,29 @@ export function claimedCareRange(env: CreditEnvironment): readonly [number, numb
   // A tentative credit or expense basis cannot establish receipt. A named list can omit filed recipients.
   const { careQualifyingPersons: count, careExpenseBasis, careEarnedIncomeLimit, careNetExpenses } = lines;
   if ([count, careExpenseBasis, careEarnedIncomeLimit, careNetExpenses].includes(0)) return [0, 0];
-  let maximum = Math.min(
-    federal.taxBeforeCredits,
-    lines.careTentativeCredit ?? Infinity,
-    careExpenseBasis ?? Infinity,
-    Math.round(careNetExpenses ?? Infinity),
-    careEarnedIncomeLimit ?? Infinity,
-  );
-  if (federalData && maximum) {
-    const p = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
-    const cap = number(p, count === 1 ? "expense-limit-one-person" : "expense-limit-two-or-more-persons", "USD/year");
-    const excluded =
-      lines.careExcludedBenefits ??
-      unit.dependentCare?.excludedDependentCareBenefits ??
-      unit.paScheduleDC?.excludedDependentCareBenefits ??
-      0;
-    const earnings = unit.adults.length === 1 ? Math.round(input.workers[0].federalIncomeWages) : Infinity;
-    const basis = Math.min(
-      Math.max(0, cap - excluded),
-      careExpenseBasis ?? Infinity,
-      careEarnedIncomeLimit ?? earnings,
-      Math.round(careNetExpenses ?? Infinity),
-    );
-    maximum = Math.min(
-      maximum,
-      roundProduct(basis, applicableCareRate(Math.round(federal.adjustedGrossIncome), unit.filingStatus, p)),
-    );
-  }
-  return [0, maximum];
+  const savedEarnings = careEarnedIncomeLimit ?? unit.paScheduleDC?.earnedIncomeLimit;
+  const awardLimit = Math.min(federal.taxBeforeCredits, lines.careTentativeCredit ?? Infinity);
+  const expenseLimit = Math.min(careExpenseBasis ?? Infinity, Math.round(careNetExpenses ?? Infinity));
+  if (!awardLimit || savedEarnings === 0) return [0, 0];
+
+  const worksheet = stateParams["federal-worksheet"];
+  const standaloneParams = typeof worksheet === "object" && "fields" in worksheet ? worksheet.fields : undefined;
+  const p = federalData
+    ? program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params
+    : standaloneParams;
+  // A partial filed claim may omit an incapable spouse. Only declared months limit that possibility.
+  const earnings = savedEarnings ?? maximumCareEarnings(env, count ?? 2, p, false);
+  const basis = Math.min(expenseLimit, earnings);
+  if (!p || !basis) return [0, Math.min(awardLimit, basis)];
+
+  const cap = number(p, count === 1 ? "expense-limit-one-person" : "expense-limit-two-or-more-persons", "USD/year");
+  const excluded =
+    lines.careExcludedBenefits ??
+    unit.dependentCare?.excludedDependentCareBenefits ??
+    unit.paScheduleDC?.excludedDependentCareBenefits ??
+    0;
+  const rate = applicableCareRate(Math.round(federal.adjustedGrossIncome), unit.filingStatus, p);
+  return [0, Math.min(awardLimit, roundProduct(Math.min(basis, Math.max(0, cap - excluded)), rate))];
 }
 
 /** Compare final household offsets, including competing credits and remaining state liability. */

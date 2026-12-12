@@ -1,4 +1,6 @@
 import { form2441, netCareExpense } from "../../federal/care.ts";
+import { type Fields, group, number } from "../../federal/parameters.ts";
+import { decimalSum } from "../../wage-arithmetic.ts";
 import { CoverageError, federalLines } from "./shared.ts";
 import type { CreditEnvironment } from "./types.ts";
 
@@ -50,4 +52,44 @@ export function federalCareLine(
     "dependentCare",
     `The state return needs the federal Form 2441 reference amount. See https://github.com/yuorme/tax-visualizer/issues/${issue}.`,
   );
+}
+
+/** Largest earned-income limit attainable on Form 2441, including when a standalone caller only has annual pay. */
+export function maximumCareEarnings(
+  env: CreditEnvironment,
+  count: number,
+  params: Fields | undefined,
+  hasClaim: boolean,
+) {
+  const { filingUnit: unit, workers } = env.input;
+  const care = unit.dependentCare;
+  const months = care?.deemedEarningsMonths;
+  if (unit.adults.length === 1 || months?.length === 0)
+    return Math.round(Math.min(...workers.map(w => w.federalIncomeWages)));
+  if (!params) return Infinity;
+  const floor = number(
+    group(params["deemed-earned-income-monthly-minimum"], "monthly minimum"),
+    count === 1 ? "one-person" : "two-or-more-persons",
+    "USD/month",
+  );
+  const limits = workers.map(w => {
+    const pay = w.federalIncomeWages;
+    const eligible =
+      !hasClaim ||
+      unit.adults.find(a => a.id === w.workerId)?.careFullTimeStudent ||
+      care?.persons.some(p => p.personId === w.workerId && p.incapableOfSelfCare && p.residenceTestMet !== false);
+    if (!months)
+      return (n: number) =>
+        Math.round(eligible ? decimalSum(pay, n * floor, -(n === 12 ? Math.min(pay, floor) : 0)) : pay);
+    const own = months.filter(m => m.workerId === w.workerId);
+    const recorded = own.flatMap(m => m.actualEarnedIncome ?? []);
+    const missing = own.length - recorded.length;
+    // Pay can fall outside the claimed months unless every month is claimed. Then put the balance in one month.
+    const balance = decimalSum(pay, -decimalSum(...recorded));
+    const offset = own.length === 12 && missing ? Math.min(balance, floor) : 0;
+    const maximum = Math.round(decimalSum(pay, ...recorded.map(v => Math.max(0, floor - v)), missing * floor, -offset));
+    return () => maximum;
+  });
+  // Each calendar month may belong to at most one spouse. The declared-month functions ignore the allocation.
+  return Math.max(...Array.from({ length: 13 }, (_, n) => Math.min(limits[0](n), limits[1](12 - n))));
 }

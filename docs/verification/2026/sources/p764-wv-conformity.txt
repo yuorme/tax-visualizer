@@ -1,0 +1,309 @@
+Title: West Virginia Code §11-21-9, meaning of terms
+URL: https://code.wvlegislature.gov/11-21-9/
+Fetched: 2026-12-12
+SHA-256 of the original: 8e4aca527e676b6c54fa495da4f5647cba8105fb310caddeb3c8652a475c5029
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+### CHAPTER 11. TAXATION.
+
+Article 20
+All Articles
+Article 21A
+ARTICLE 21. PERSONAL INCOME TAX.
+
+#### §11-21-9. Meaning of terms.
+
+(a) Any term used in this article has the same meaning as when used in a comparable context in the laws of the United States relating to income taxes, unless a different meaning is clearly required. Any reference in this article to the laws of the United States means the provisions of the Internal Revenue Code of 1986, as amended, and any other provisions of the laws of the United States that relate to the determination of income for federal income tax purposes. All amendments made to the laws of the United States after December 31, 2024, but prior to January 1, 2026, shall be given effect in determining the taxes imposed by this article to the same extent those changes are allowed for federal income tax purposes, whether the changes are retroactive or prospective, but no amendment to the laws of the United States made on or after January 1, 2026, may be given any effect.
+
+(b) Medical savings accounts. — The term "taxable trust" does not include a medical savings account established pursuant to §33-15-20 or §33-16-15 of this code. Employer contributions to a medical savings account established pursuant to said sections are not wages for purposes of withholding under §11-21-71 of this code.
+
+(c) Surtax. — The term "surtax" means the 20 percent additional tax imposed on taxable withdrawals from a medical savings account under §33-15-20 of this code and the 20 percent additional tax imposed on taxable withdrawals from a medical savings account under §33-16-15 of this code which are collected by the Tax Commissioner as tax collected under this article.
+
+(d) Effective date. — The amendments to this section enacted in the year 2026 are retroactive to the extent allowable under federal income tax law. With respect to taxable years that began prior to January 1, 2026, the law in effect for each of those years shall be fully preserved as to that year, except as provided in this section.
+
+(e) For purposes of the refundable credit allowed to a low-income senior citizen for property tax paid on his or her homestead in this state, the term "laws of the United States" as used in subsection (a) of this section means and includes the term "low income" as defined in §11-21-21(b) of this code and as reflected in the poverty guidelines updated periodically in the Federal Register by the U.S. Department of Health and Human Services under the authority of 42 U.S.C. § 9902(2).
+
+(f) For taxable years beginning on and after January 1, 2018, whenever this article refers to "each exemption for which he or she is entitled to a deduction for the taxable year for federal income tax purposes", this phrase means the exemption the person would have been allowed to claim for the taxable year had the federal income tax law not been amended to eliminate the personal exemption for federal tax years beginning on or after January 1, 2018.
+
+(g) For taxable years beginning on and after January 1, 2026, whenever this article refers to "additional modification reducing federal adjusted gross income related to gaming and gambling loses", this phrase means the modification the person would have been allowed to claim pursuant to §11-21-12n of this code for the taxable year had the federal income tax law not been amended to modify the modification reducing federal adjusted gross income related to gaming and gambling losses for federal tax years beginning on or after January 1, 2026.
+
+Previous§11-21-8h. Distribution, sale, transfer or assignment of qualified rehabilitated building investment tax credit.
+§11-21-9. Meaning of terms.
+Next§11-21-9a. Pledge of credit or collateral by endorser, guarantor or accommodator not to constitute investment in borrower.
+
+### Loading Articles
+
+0.0037329196929932
+
+## Bill History For §11-21-9
+
+2026 Regular Session
+SB400
+2025 Regular Session
+HB2024
+2024 Regular Session
+SB462
+2023 Regular Session
+HB2776
+2022 Regular Session
+SB450
+2021 Regular Session
+HB2358
+2021 Regular Session
+SB693
+2020 Regular Session
+SB310
+2019 Regular Session
+SB269
+2018 Regular Session
+HB4146
+2017 Regular Session
+HB2594
+2016 Regular Session
+SB349
+2015 Regular Session
+HB2114
+2014 Regular Session
+HB4159
+2013 Regular Session
+HB2516
+2012 Regular Session
+SB209
+2011 Regular Session
+SB215
+2010 Regular Session
+SB216
+2009 Regular Session
+SB329
+2008 Regular Session
+HB4016
+2007 Regular Session
+HB2285
+2006 Regular Session
+SB529
+2005 Regular Session
+SB623
+2004 Regular Session
+HB4011
+2003 Second Special Session
+HB204
+2003 Regular Session
+SB462
+2002 First Special Session
+SB1008
+2002 Regular Session
+SB140
+2001 Regular Session
+SB405
+2000 Regular Session
+SB143
+1999 Regular Session
+SB143
+1998 Regular Session
+SB207
+1997 Regular Session
+SB279
+1996 Regular Session
+SB93
+1995 Regular Session
+SB172
+1994 Regular Session
+HB4175
+1993 Regular Session
+SB70
+1992 Regular Session
+HB4052
+1991 Regular Session
+SB310
+1990 Regular Session
+HB4793
+1989 Regular Session
+HB2711
+1988 Regular Session
+HB4472
+1987 Regular Session
+SB536
+1986 Regular Session
+HB2009
+1985 Regular Session
+SB621
+1984 Regular Session
+SB82
+1983 Regular Session
+SB227
+1982 Regular Session
+SB400
+1981 Regular Session
+SB168
+1980 Regular Session
+HB1140
+1979 Regular Session
+HB1047
+1978 Regular Session
+SB150
+1977 Regular Session
+SB578
+1975 Regular Session
+HB937
+1974 Regular Session
+SB19
+1973 Regular Session
+HB1310
+1972 Regular Session
+HB575
+1971 Regular Session
+SB22
+1970 Regular Session
+HB598
+1969 Regular Session
+SB282
+1968 Regular Session
+HB238
+1964 Second Special Session
+HB1
+1963 Regular Session
+SB133
+1961 Regular Session
+SB106
+1961 Regular Session
+HB419
+1959 Regular Session
+SB329
+
+## Signed Bills For §11-21-9
+
+2026 Regular Session
+Enrolled Committee Substitute for Senate Bill 400
+2025 Regular Session
+Enrolled House Bill 2024
+2024 Regular Session
+Enrolled Senate Bill 462
+2023 Regular Session
+Enrolled House Bill 2776
+2022 Regular Session
+Enrolled Senate Bill 450
+2021 Regular Session
+Enrolled Senate Bill 693
+2021 Regular Session
+Enrolled Committee Substitute for House Bill 2358
+2020 Regular Session
+Enrolled Senate Bill 310
+2019 Regular Session
+Enrolled Senate Bill 269
+2018 Regular Session
+Enrolled House Bill 4146
+2017 Regular Session
+Enrolled Committee Substitute for House Bill 2594
+2016 Regular Session
+Enrolled Senate Bill 349
+2015 Regular Session
+Enrolled House Bill 2114
+2014 Regular Session
+Enrolled House Bill 4159
+2013 Regular Session
+Enrolled House Bill 2516
+2012 Regular Session
+Enrolled Senate Bill 209
+2011 Regular Session
+Enrolled Senate Bill 215
+2010 Regular Session
+Enrolled Senate Bill 216
+2009 Regular Session
+Enrolled Senate Bill 329
+2008 Regular Session
+Enrolled House Bill 4016
+2008 Regular Session
+Enrolled House Bill 4016
+2007 Regular Session
+Enrolled House Bill 2285
+2006 Regular Session
+Enrolled Senate Bill 529
+2005 Regular Session
+Enrolled Senate Bill 623
+2004 Regular Session
+Enrolled House Bill 4011
+2003 Second Special Session
+Enrolled House Bill 204
+2003 Regular Session
+Enrolled Senate Bill 462
+2002 First Special Session
+Enrolled Senate Bill 1008
+2002 Regular Session
+Enrolled Senate Bill 140
+2001 Regular Session
+Enrolled Senate Bill 405
+2000 Regular Session
+Enrolled Senate Bill 143
+1999 Regular Session
+Enrolled Senate Bill 143
+1998 Regular Session
+Enrolled Senate Bill 207
+1997 Regular Session
+Enrolled Senate Bill 279
+1996 Regular Session
+Enrolled Senate Bill 93
+1995 Regular Session
+Enrolled Senate Bill 172
+1994 Regular Session
+Enrolled House Bill 4175
+1993 Regular Session
+Enrolled Senate Bill 70
+1992 Regular Session
+Enrolled House Bill 4052
+1991 Regular Session
+Enrolled Senate Bill 310
+1990 Regular Session
+Enrolled House Bill 4793
+1989 Regular Session
+Enrolled House Bill 2711
+1988 Regular Session
+Enrolled Committee Substitute for House Bill 4472
+1987 Regular Session
+Enrolled Senate Bill 536
+1986 Regular Session
+Enrolled House Bill 2009
+1985 Regular Session
+Enrolled Senate Bill 621
+1984 Regular Session
+Enrolled Committee Substitute for Senate Bill 82
+1983 Regular Session
+Enrolled Senate Bill 227
+1982 Regular Session
+Enrolled Committee Substitute for Senate Bill 400
+1981 Regular Session
+Enrolled Senate Bill 168
+1980 Regular Session
+Enrolled House Bill 1140
+1979 Regular Session
+Enrolled House Bill 1047
+1978 Regular Session
+Enrolled Senate Bill 150
+1977 Regular Session
+Enrolled Senate Bill 578
+1975 Regular Session
+Enrolled House Bill 937
+1974 Regular Session
+Enrolled Senate Bill 19
+1973 Regular Session
+Enrolled House Bill 1310
+1972 Regular Session
+Enrolled House Bill 575
+1971 Regular Session
+Enrolled Senate Bill 22
+1970 Regular Session
+Enrolled House Bill 598
+1969 Regular Session
+Enrolled Senate Bill 282
+1968 Regular Session
+Enrolled House Bill 238
+1964 Second Special Session
+Enrolled House Bill 1
+1963 Regular Session
+Enrolled Senate Bill 133
+1961 Regular Session
+Enrolled Senate Bill 106
+1961 Regular Session
+Enrolled House Bill 419
+1959 Regular Session
+Enrolled Senate Bill 329

@@ -8,7 +8,7 @@ export const westVirginiaCare: CreditComponentDefinition = {
   order: 40,
   scope: "filing-unit",
   calculate: (env, { params }) => {
-    const [low, high] = claimedCareRange(env);
+    const [low, high] = claimedCareRange(env, params);
     const rate = percentage(params, "federal-credit-percent");
     const amount = roundProduct(low, rate);
     if (low !== high) {

@@ -10,7 +10,7 @@ export const mississippiCare: CreditComponentDefinition = {
     const { input } = env;
     if (Math.round(federalLines(input).adjustedGrossIncome) > number(params, "federal-agi-maximum", "USD/year"))
       return { amount: 0 };
-    const [low, high] = claimedCareRange(env);
+    const [low, high] = claimedCareRange(env, params);
     if (!high) return { amount: 0 };
     const rate = percentage(params, "federal-credit-percent");
     const award = roundProduct(low, rate);

@@ -18,7 +18,7 @@ export const oklahomaChildOrCare: CreditComponentDefinition = {
     );
     const rate = percentage(params, "federal-care-credit-percent");
     const award = (care: number) => roundShare(Math.max(child, roundProduct(care, rate)), stateAgi, agi);
-    const [low, high] = claimedCareRange(env);
+    const [low, high] = claimedCareRange(env, params);
     const amount = award(low);
     const room = input.schedule.taxBeforeCredits;
     checkClaimedCareRange(Math.min(room, amount), Math.min(room, award(high)), params);

@@ -1,4 +1,5 @@
 ms-dependent-care:
+  federal-worksheet: federal-child-dependent-care-credit
   missing-facts-tolerance:
     status: available
     value: 15

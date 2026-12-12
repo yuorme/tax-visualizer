@@ -24,6 +24,7 @@ wv-homestead-excess-property-tax-credit:
       basis: published
       estimated: false
 wv-dependent-care:
+  federal-worksheet: federal-child-dependent-care-credit
   missing-facts-tolerance:
     status: available
     value: 15
