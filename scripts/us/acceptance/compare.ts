@@ -83,9 +83,10 @@ export function* comparisons(
   oracle = readTable("policyengine"),
   hand = readTable("hand"),
   cases: Iterable<YieldOf<ReturnType<typeof launchCases>>> = launchCases(),
+  westOracle = readTable("west-policyengine"),
 ) {
   validateExclusions({ ...separatePayrollPrograms, ...separateCredits });
-  for (const { input, digest, result, defaultLocalLines } of cases) {
+  for (const { input, digest, result, defaultTax } of cases) {
     const { state, profile, tenure } = input;
     const id = [state, profile, tenure].join("/");
     const row = oracle.get(id);
@@ -218,7 +219,7 @@ export function* comparisons(
       }
       if (westHandStates.has(state)) {
         for (const id of ["county-income", "city-income"]) {
-          const statewideLines = localIncome.has(state) ? defaultLocalLines : lines;
+          const statewideLines = localIncome.has(state) ? defaultTax?.lines : lines;
           const found = statewideLines?.filter(l => l.id === id) ?? [];
           crossChecks.push([`default-${id}`, found.length === 1 ? sum(found) : NaN]);
         }
@@ -231,10 +232,18 @@ export function* comparisons(
       }
       // PIT-RC line 14 is already in the PE state return. Require independent
       // worksheet evidence even when the two models happen to agree on that return.
-      const line14 = sheet["nm-low-income-comprehensive-rebate"];
-      const resolvedRebate = state !== "NM" || (line14?.trim() && Number.isFinite(Number(line14)));
+      const rebate = "nm-low-income-comprehensive-rebate";
+      const resolvedRebate =
+        state !== "NM" ||
+        (sheet[rebate]?.trim() &&
+          Number.isFinite(Number(sheet[rebate])) &&
+          (!priced || credits?.some(c => c.programId === rebate)));
+      const west = westOracle.get(id);
+      const needsWestOracle = westHandStates.has(state) && (state === "NM" || localIncome.has(state));
+      if (west) assert.equal(west.digest, digest, id);
       if (
         resolvedRebate &&
+        (!needsWestOracle || west) &&
         worksheetLines.every(([field, id]) => sheet[field]?.trim() && lines.filter(l => l.id === id).length === 1) &&
         crossChecks.every(([field]) => sheet[field]?.trim()) &&
         excludedCredits.every(id => sheet[id]?.trim() && (!priced || credits?.some(c => c.programId === id))) &&
@@ -248,29 +257,18 @@ export function* comparisons(
           ...pairs.map(([field, actual, sign]) => [field, sign * (actual - value(sheet, field))]),
           ...crossChecks.map(([field, actual]) => [field, actual - value(sheet, field)]),
         ]);
+        if (state === "NM") handDifferences[rebate] = value(sheet, rebate) - credit(rebate);
         // Local liabilities compared with PE already contribute to delta. Keep
         // the hand amounts as separate checks and count the local tax only once.
         const handOnly = pairs.filter(([field]) => !localIncome.has(state) || !field.endsWith("-income"));
         handDelta = handOnly.reduce((n, [field]) => n + handDifferences[field], 0);
-        if (westHandStates.has(state)) {
-          // Replace overlapping PE amounts once. Test both localities against the
-          // independent hand payroll and local cells, keeping PE's local refunds.
-          const alignedLocal = localIncome.has(state)
-            ? localWage + occupational
-            : handDifferences["county-income"] + handDifferences["city-income"];
-          const payrollAdjustment = crossCheckedPayroll.length
-            ? crossCheckedPayroll.reduce((n, id) => n + handDifferences[id], 0) - statePayrollTax
-            : 0;
-          const beforeLocal = delta + handDelta - alignedLocal + payrollAdjustment;
-          worksheetTotals.push(
-            beforeLocal + handDifferences["county-income"] + handDifferences["city-income"],
-            beforeLocal + handDifferences["default-county-income"] + handDifferences["default-city-income"],
-          );
-        }
         if (result.tax.status === "complete") {
+          const peLocalCharges = localIncome.has(state)
+            ? pe("local_income_tax_before_refundable_credits") + pe("local_occupational_tax")
+            : 0;
+          const alignedIncome = pe("income_tax") + pe("state_income_tax");
           const expected =
-            pe("income_tax") +
-            pe("state_income_tax") -
+            alignedIncome -
             pe("state_property_tax_refunds") -
             pe("nj_property_tax_relief") -
             pe("tn_elderly_property_tax_relief") -
@@ -279,13 +277,35 @@ export function* comparisons(
             pe("employee_medicare_tax") +
             pe("additional_medicare_tax") +
             pe("employee_state_payroll_tax") +
-            (localIncome.has(state)
-              ? pe("local_income_tax_before_refundable_credits") +
-                pe("local_occupational_tax") -
-                pe("household_refundable_local_tax_credits")
-              : 0) +
+            peLocalCharges -
+            (localIncome.has(state) ? pe("household_refundable_local_tax_credits") : 0) +
             handOnly.reduce((n, [field, , sign]) => n + sign * value(sheet, field), 0);
           assert.ok(Math.abs(result.tax.netYearlyTax - expected - delta - handDelta) < 0.01, id);
+          if (westHandStates.has(state)) {
+            // Replace PE's payroll, local charges and line 14 credit with their signed worksheet amounts.
+            const payrollAdjustment = crossCheckedPayroll.length
+              ? crossCheckedPayroll.reduce((n, field) => n + value(sheet, field), 0) - pe("employee_state_payroll_tax")
+              : 0;
+            const rebateAdjustment =
+              state === "NM" && west ? value(west, "nm_low_income_comprehensive_tax_rebate") - value(sheet, rebate) : 0;
+            const alignedLocal = value(sheet, "county-income") + value(sheet, "city-income");
+            const defaultLocal = value(sheet, "default-county-income") + value(sheet, "default-city-income");
+            const otherTaxes =
+              expected -
+              alignedIncome -
+              (localIncome.has(state) ? peLocalCharges : alignedLocal) +
+              payrollAdjustment +
+              rebateAdjustment;
+            worksheetTotals.push(result.tax.netYearlyTax - (otherTaxes + alignedIncome + alignedLocal));
+            // CO and OR have a second return with the default local remittance in both income-tax calculations.
+            const defaultIncome =
+              localIncome.has(state) && west
+                ? value(west, "income_tax") + value(west, "state_income_tax")
+                : alignedIncome;
+            const statewide = localIncome.has(state) ? defaultTax : result.tax;
+            const defaultExpected = otherTaxes + defaultIncome + defaultLocal;
+            worksheetTotals.push(statewide?.status === "complete" ? statewide.netYearlyTax - defaultExpected : NaN);
+          }
         }
       }
     }
