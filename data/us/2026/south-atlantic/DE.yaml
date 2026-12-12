@@ -250,44 +250,31 @@ incomeTax:
           election: Choose one for greatest benefit; separate spouses allocate the entire joint federal EITC, once, to
             the spouse with the higher PIT-RES line 23 taxable income (PIT-RES line 34).
       - id: de-dependent-care
-        program: de-dependent-care-v1
+        program: de-dependent-care-v2
         stage: state-credit
         effective: *a2
-        evidence: &a6
+        evidence:
           sources:
             - p4-sa-fix-de-personal-credit
-          vintage: "2026"
-          basis: published
-          estimated: false
+            - p765-de-return
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry the 2025 PIT-RES line 31 worksheet into 2026 under unchanged section 1114 (#669).
         filingStatuses: *a3
         params:
           federal-credit-percent:
             status: available
             value: 50
             unit: percent
-            evidence: *a6
-          refundable: false
-          eligible-expenses-default:
-            status: available
-            value: 0
-            unit: USD/year
-            evidence:
-              sources:
-                - p4-sa-collection-assumptions
+            evidence: &a6
+              sources: [p4-sa-fix-de-personal-credit]
               vintage: "2026"
-              basis: derived
-              estimated: true
-              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
-                estimates, not verified absence of a program.
-          default-explanation: Qualifying paid care expenses are not supplied by the household contract; use zero
-            expenses conservatively.
+              basis: published
+              estimated: false
+          refundable: false
           separate-spouse-allocation: If federal joint but DE separate, only spouse with lower taxable income may claim,
             limited to that spouse tax.
-          modelled-at-launch: false
-          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
-            later modelling.
-          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
-            zero statutory benefit."
       - id: de-volunteer-service-credit
         program: de-volunteer-service-credit-v1
         stage: state-credit

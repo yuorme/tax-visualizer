@@ -1,0 +1,92 @@
+Title: SC1040
+URL: https://dor.sc.gov/sites/dor/files/SoftwareDeveloperForms/SC1040Inst.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 0178ce27e6cb9aa2d3b063163ffa0cb493bb9ee61b6c87345cb0e747329d260d
+Publication date modified: 2026-11-09
+PDF pages: 16-17 of 46
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 16 of 46 ---
+
+SCDOR | SC1040 Instructions14
+Line 10: South Carolina Earned Income Tax Credit
+The South Carolina Earned Income Tax Credit (EITC) is 125% of the federal Earned Income Tax Credit,
+limited to $200. You cannot claim the South Carolina EITC if you are a nonresident or part-year
+resident.
+Use the worksheet below to determine your South Carolina EITC .
+South Carolina Earned Income Tax Credit Worksheet
+1 . EITC allowed on your federal return 1 .
+2 . Credit percentage 2 . 125%
+3 . South Carolina Credit
+Multiply line 1 by line 2. If the result is $200 or more, enter $200.
+Enter this amount on line 10 of your SC1040. 3 .
+Line 11: Child and Dependent Care Credit
+For a full-year resident, the credit is calculated at 7% of the federal child and dependent care expense.
+The maximum credit allowed is $210 for one child or $420 for two or more children. You cannot claim
+this credit if your filing status is Married Filing Separately.
+If you are a part-year resident or nonresident, you are not eligible for this credit if you are a resident of
+a state that does not offer a credit for child and dependent care expense to nonresidents of that state.
+If you are an eligible part-year resident or nonresident, calculate the credit at 7% of the prorated federal
+expenses using your proration percentage from the Schedule NR.
+Example A: Full-year resident
+Federal child care expense from the federal 2441 is $2,000
+$2,000 x .07 = $140 (allowable credit)
+Example B: Part-year resident or nonresident
+Federal child care expense from the federal 2441 is $2,000, and the proration percent from line 45 of
+Schedule NR is 30% .
+$2,000 x .30 = $600 x .07 = $42 (allowable credit)
+Nonrefundable Credits
+Excess withdrawals from a Catastrophe Savings Account are taxed an additional 2.5% unless:
+● the taxpayer no longer owns a qualifying legal residence in South Carolina
+● the amount contributed was within the allowable limits, and the withdrawal occurred after the
+taxpayer reached age 70, or
+● the withdrawal followed the death of the individual who set up the account or the surviving
+spouse .
+Line 9: Total South Carolina Tax
+Add line 8a through line 8d .
+
+--- PDF page 17 of 46 ---
+
+SCDOR | SC1040 Instructions15
+Line 12: Two Wage Earner Credit
+This credit is available to a married couple filing jointly when both spouses have earned income taxed
+to South Carolina . This credit is not allowed on returns with a filing status of Single, Married Filing
+Separately, or Head of Household .
+The credit is computed at .007 of the lesser of $50,000 or the South Carolina qualified earned income
+of the spouse with the lower South Carolina qualified earned income for the taxable year.
+Use your South Carolina qualified earned income to calculate the credit. Compute your South Carolina
+qualified earned income by subtracting certain adjustments reported on your federal 1040 from your
+South Carolina earned income .
+Adjustments to subtract are:
+● deductible part of self-employment tax
+● self-employment SEP, simple and qualified plans
+● self-employment health insurance deduction
+● IRA deduction
+● repayment of sub-pay
+South Carolina earned income is generally income you receive from services you provide . Compute the
+earned income for you and your spouse separately .
+Earned income includes Earned income does not include
+wages
+salaries
+tips
+commissions
+sub-pay
+self-employment income
+business income or loss
+partnership income or loss
+farm income or loss
+gambling winnings
+bingo winnings
+interest
+dividends
+Social Security benefits
+IRA distributions
+retirement plan or annuity benefits
+deferred compensation
+any amount your spouse paid you
+Example: A taxpayer earned a salary taxed to South Carolina of $40,000. The taxpayer’s qualified
+earned income is $40,000. Their spouse earned wages of $17,000 taxed to South Carolina and had an
+IRA deduction of $1,000. The spouse’s qualified earned income is $16,000 ($17,000 - $1,000). The credit
+is based on the spouse’s qualified earned income, because it is the lesser of the two. The credit is $112
+($16,000 x .007).

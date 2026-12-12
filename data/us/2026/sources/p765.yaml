@@ -1,0 +1,21 @@
+p765-de-return:
+  label: PIT-RES instructions, lines 31 and 34
+  publisher: Delaware Division of Revenue
+  url: https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p765-sc-return:
+  label: SC1040 instructions for software developers, lines 10 through 12
+  publisher: South Carolina Department of Revenue
+  url: https://dor.sc.gov/sites/dor/files/SoftwareDeveloperForms/SC1040Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: draft
+p765-sc-conformity:
+  label: 2026 State Tax Guide to OBBBA’s Impact on South Carolina, IRC section 129(a)
+  publisher: South Carolina Department of Revenue
+  url: https://dor.sc.gov/sites/dor/files/Documents/Policy%20Manuals/2026%20State%20Tax%20Guide%20to%20OBBBAS%20Impact%20on%20South%20Carolina.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final

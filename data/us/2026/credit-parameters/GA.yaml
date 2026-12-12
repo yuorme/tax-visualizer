@@ -1,2 +1,12 @@
 ga-dependent-care:
-  coverage-trigger: qualifying-care-expenses
+  federal-worksheet: federal-child-dependent-care-credit
+  missing-facts-tolerance:
+    status: available
+    value: 15
+    unit: USD/year
+    evidence:
+      sources: [p4-sa-fix-ga-care]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Project materiality limit (#640) for incomplete care worksheets (#669).

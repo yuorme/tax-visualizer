@@ -1,5 +1,6 @@
 import type { CreditInput, CreditRegistry } from "../../types.ts";
-import { eitc as delawareEitc, personal } from "./delaware.ts";
+import { georgiaCare } from "./care.ts";
+import { delawareCare, eitc as delawareEitc, personal } from "./delaware.ts";
 import { child, dependentCare, eitc as marylandEitc, owner, povertyCredit, renter } from "./maryland.ts";
 import {
   georgiaChild,
@@ -13,10 +14,16 @@ import {
   westVirginiaFamily,
   westVirginiaProperty,
 } from "./rules.ts";
+import { southCarolinaCare, southCarolinaEarnersWithCare } from "./south-carolina-care.ts";
 import { westVirginiaCare } from "./west-virginia-care.ts";
 
 /** #466 owns South Atlantic additions; DC pilot formulas are registered separately. */
 export const credits: CreditRegistry = {
+  "de-dependent-care-v2": delawareCare,
+  "ga-dependent-care-v2": georgiaCare,
+  "sc-dependent-care-v2": southCarolinaCare,
+  "sc-two-wage-earner-v2": southCarolinaEarnersWithCare,
+  "sc-capped-eitc-v2": { ...southCarolinaEitc, order: 5 },
   "wv-dependent-care-v1": westVirginiaCare,
   "de-personal-credit-v1": personal,
   "de-eitc-election-v1": delawareEitc,

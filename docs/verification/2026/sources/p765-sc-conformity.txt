@@ -1,0 +1,45 @@
+Title: 2026 STATE TAX GUIDE TO OBBBA’S IMPACT ON SOUTH CAROLINA
+URL: https://dor.sc.gov/sites/dor/files/Documents/Policy%20Manuals/2026%20State%20Tax%20Guide%20to%20OBBBAS%20Impact%20on%20South%20Carolina.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 0b69f45eb5747cbe8abefed85319d72e506964db27c38969bbd17d07f8ebfc06
+Publication date modified: 2026-11-12
+PDF pages: 5 of 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 16 ---
+
+4
+4. IRC § 129(a) Dependent Care Assistance Program (effective for tax years after
+12/31/25)
+OBBBA increased the exclusion amount for Dependent Care Services provided by an
+employer under a qualified program from $5,000 ($2,500 for married filing separate) to
+$7,500 ($3,750 for married filing separate). South Carolina will continue to recognize the
+pre-OBBBA exclusion amounts. The increased exclusion amounts must be added back to
+South Carolina taxable income.
+5. IRC § 132(g)(2) Moving Expense Exclusion and IRC § 217(k) Moving Expense
+Deduction (effective for tax years after 12/31/25)
+The exclusion for moving expenses reimbursed by an employer from income and the
+deduction for unreimbursed moving expenses were temporary suspended by TCJA for tax
+years 2018 to 2025 except for active-duty military who move pursuant to military orders.
+OBBBA made this suspension permanent but added employees or new appointees of the
+intelligence community as exceptions to this suspension. South Carolina has not
+conformed to OBBBA, and the pre-OBBBA temporary suspension expired at the end of 2025.
+Therefore, reimbursed moving expenses are excludable from South Carolina income and
+unreimbursed moving expenses are deductible in South Carolina beginning in 2026 and
+should be deducted from South Carolina taxable income.
+6. IRC § 132(f)(8) Bicycle Commuting Reimbursement (effective for tax years
+after 12/31/25)
+OBBBA eliminated the exclusion for qualified bicycle commuting reimbursements from
+employers. Previously, TCJA temporarily suspended this exclusion from 2018 through 2025.
+Because South Carolina has not adopted the OBBBA elimination of the exclusion and the
+temporary suspension under TCJA expired at the end of 2025, qualified bicycle commuting
+reimbursements are excludable from South Carolina income starting in 2026. These
+reimbursements should be deducted from South Carolina taxable income.
+7. IRC § 139K Exclusion of Scholarships Received from Granting Organizations
+(applies to amounts received after 12/31/26)
+OBBBA added a provision to exclude scholarships received from a Qualified Scholarship
+Granting Organization from income. Because this is a new provision, South Carolina does
+not recognize this exclusion. However, part or all these scholarships could be excludable
+under Section 117 of the IRC, which South Carolina adopts, if the scholarship meets the
+requirements of Section 117.

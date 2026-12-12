@@ -1,5 +1,5 @@
 import type { FilingUnit } from "../../contracts/household.ts";
-import type { WorkerWageBases } from "../../contracts/stages.ts";
+import type { FederalReturnLines, WorkerWageBases } from "../../contracts/stages.ts";
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
@@ -21,6 +21,20 @@ export function applicableCareRate(agi: number, status: FilingStatus, params: Fi
     number(params, "minimum-rate", "fraction"),
     decimalSum(firstRate, -reduction(byStatus(second, "agi-start", status), byStatus(second, "income-step", status))),
   );
+}
+
+/** Invert current-year line 9a's whole-dollar rounding. A positive, uncapped line 11 also fixes line 9a. */
+export function creditExpenseBounds(federal: FederalReturnLines, rate: number): readonly [number, number] {
+  const { careTentativeCredit, dependentCareCredit } = federal.additionalLines;
+  const tentative =
+    careTentativeCredit ??
+    (dependentCareCredit > 0 && dependentCareCredit < federal.taxBeforeCredits ? dependentCareCredit : undefined);
+  const percent = Math.round(rate * 100);
+  const firstBasis = (credit: number) => Math.max(0, Math.ceil((credit * 100 - 50) / percent));
+  return [
+    firstBasis(tentative ?? dependentCareCredit ?? 0),
+    tentative === undefined ? Infinity : firstBasis(tentative + 1) - 1,
+  ];
 }
 
 type CarePerson = NonNullable<FilingUnit["dependentCare"]>["persons"][number];
@@ -77,14 +91,12 @@ function workerEarnings(wages: number, entries: DeemedMonth[], floor: number, re
   return { lower: bound(false), upper: bound(true) };
 }
 
-export function careEarnedIncomeLimit(
+export function careEarningsBounds(
   unit: FilingUnit,
   workers: readonly WorkerWageBases[],
   personCount: number,
   params: Fields,
-  expenseLimit: number,
   reason?: "incapable",
-  issue = 669,
 ) {
   const care = unit.dependentCare;
   const months = care?.deemedEarningsMonths;
@@ -121,16 +133,38 @@ export function careEarnedIncomeLimit(
   });
   const lower = Math.min(...limits.map(l => l.lower));
   const upper = Math.min(...limits.map(l => l.upper));
+  return { lower, upper };
+}
+
+export function careEarnedIncomeLimit(
+  unit: FilingUnit,
+  workers: readonly WorkerWageBases[],
+  personCount: number,
+  params: Fields,
+  expenseLimit: number,
+  reason?: "incapable",
+  issue = 669,
+) {
+  const { lower, upper } = careEarningsBounds(unit, workers, personCount, params, reason);
   if (Math.min(lower, expenseLimit) !== Math.min(upper, expenseLimit))
     throw new CoverageError(
       "deemedEarningsMonths",
-      (months
+      (unit.dependentCare?.deemedEarningsMonths
         ? "Complete the monthly pay or month reason that affects the care expense basis."
         : "Enter the full list of qualifying student or incapacity months to determine the care expense basis.") +
         ` See https://github.com/yuorme/tax-visualizer/issues/${issue}.`,
     );
   // When the expense ceiling binds, the lower bound suffices. States with a different ceiling check their own basis.
   return lower;
+}
+
+export function careExpenseLimit(unit: FilingUnit, expenses: readonly number[], params: Fields) {
+  const netExpenses = decimalSum(...expenses);
+  const excluded = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+  const category = expenses.length === 1 ? "one-person" : "two-or-more-persons";
+  const cap = number(params, `expense-limit-${category}`, "USD/year");
+  const expenseLimit = Math.min(Math.round(netExpenses), Math.max(0, cap - excluded));
+  return { netExpenses, excluded, expenseLimit };
 }
 
 /** Part II, current-year services. Enter net payments; Part III line 28 separately reduces the ceiling. */
@@ -154,11 +188,7 @@ export function form2441(
   if (params.modelled !== true) throw new CoverageError("dependentCare", "Care credit parameters are inactive");
   const expenses = eligibleExpenses ?? section21Expenses(unit, params);
   if (!expenses.length) return;
-  const netExpenses = decimalSum(...expenses);
-  const excluded = (care ?? legacy)?.excludedDependentCareBenefits ?? 0;
-  const category = expenses.length === 1 ? "one-person" : "two-or-more-persons";
-  const cap = number(params, `expense-limit-${category}`, "USD/year");
-  const expenseLimit = Math.min(Math.round(netExpenses), Math.max(0, cap - excluded));
+  const { netExpenses, excluded, expenseLimit } = careExpenseLimit(unit, expenses, params);
   const earnings =
     legacy?.earnedIncomeLimit ?? careEarnedIncomeLimit(unit, workers, expenses.length, params, expenseLimit);
   const basis = Math.min(expenseLimit, earnings);

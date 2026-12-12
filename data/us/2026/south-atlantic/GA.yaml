@@ -266,7 +266,7 @@ incomeTax:
           eligibility: Resident and federal AGI below ceiling; exemptions count taxpayer, spouse and dependents; cannot
             be claimed by another taxpayer.
       - id: ga-dependent-care
-        program: ga-dependent-care-v1
+        program: ga-dependent-care-v2
         stage: state-credit
         effective: *a3
         evidence: &a6
@@ -283,24 +283,7 @@ incomeTax:
             unit: percent
             evidence: *a6
           refundable: false
-          eligible-expenses-default:
-            status: available
-            value: 0
-            unit: USD/year
-            evidence:
-              sources:
-                - p4-sa-collection-assumptions
-              vintage: "2026"
-              basis: derived
-              estimated: true
-              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
-                estimates, not verified absence of a program.
           carryforward-allowed: false
-          modelled-at-launch: false
-          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
-            later modelling.
-          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
-            zero statutory benefit."
       - id: ga-qualifying-child-under-six
         program: ga-qualifying-child-under-six-v1
         stage: state-credit

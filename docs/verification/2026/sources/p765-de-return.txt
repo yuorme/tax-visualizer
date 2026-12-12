@@ -1,0 +1,268 @@
+Title: PIT-RES Instructions
+URL: https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: b8b1dc59b9ce12b406e12a21533de0b72e5adde33f4a672859914660b08768b8
+Publication date modified: 2026-03-26
+PDF pages: 9-10 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 9 of 15 ---
+
+Page 9
+Line 27b Additional Personal Credits
+If you and/or your spouse were 60 years of age or over on December
+31, 2025, check the appropriate box(es), multiply the number of boxes
+checked by $110, and enter the total on Line 27b.
+If you are filing a combined separate return (Filing Status 4), enter $110 in
+the column(s) that correspond to the checked box(es).
+Line 28 Other State Tax Credit
+If you are a resident of Delaware (or elect to be taxed as one) and pay
+income taxes to another state on income earned in the other state which
+is also included in your Delaware taxable income, the law allows you a tax
+credit against your Delaware income tax. Do not include city wage taxes
+or county taxes paid directly to the county. (See Worksheet below.) If
+you claim a credit for taxes paid to another state, you must attach a
+signed copy of the income tax return filed with the other state(s). In
+addition, your Delaware return information will be shared with the
+other state(s) for which you claimed the credit.
+If you are claiming a credit for taxes paid to more than one state, you must
+complete Form PIT-RSS Schedule I and attach it to your resident return.
+Example: You claim a credit for taxes paid to Pennsylvania and New Jersey
+on your Delaware return. On Form PIT-RSS Schedule I, enter the names
+of the other States and amount of credit claimed in HIGHEST to LOWEST
+credit amount order.
+LINE 28 WORKSHEET : CREDIT FOR TAXES PAID TO ANOTHER STATE
+Column A Column B
+1. Enter adjusted gross income from
+the other state return.
+1
+2. Delaware adjusted gross income
+(Line 12 of return).
+2
+3. If Line 1 is less than Line 2:
+divide Line 1 by Line 2 and enter.
+If Line 1 is greater than Line 2:
+enter 100%.
+3
+4. Enter amount from Line 24, Form
+PIT-RES.
+4
+5. Multiply Line 3 by Line 4. 5
+6. Enter taxes paid to other states
+(net of credits). (Exclude city wage
+and county taxes paid directly to
+county).
+6
+7. Your credit allowance for this
+state is the smaller of Line 5 or 6.
+Enter this amount here and on
+Line 28 of Form PIT-RES.
+7
+With regard to any credit claimed for taxes paid to another state, the credit
+is limited to the smallest of the following:
+The Delaware tax liability;
+a. The tax liability due and paid, after the application of all credits
+(for example, tax forgiveness credit, earned income credit, poverty
+level credit), to the other state. The amount due and paid is not the
+amount on your W-2; or
+b. The amount computed by multiplying the Delaware tax by a fraction,
+the numerator of which is your adjusted gross income from sources
+in the other state and the denominator of which is your Delaware
+Adjusted Gross Income (Line 12).
+NOTE: If you file using filing status 4 – married filing combined separate –
+enter the credit in the column for the person who actually worked or was
+taxed by the other state.
+NOTE: Taxes paid to a political subdivision of a state cannot be claimed as
+a credit. The District of Columbia is classified as a “State” for the purpose
+of this credit and, therefore, taxes paid to the District of Columbia can be
+claimed as a credit on Line 12.
+Line 29 Volunteer Firefighter Credit
+Enter on Line 29 the total of the following credit(s) to which you are
+entitled:
+The law allows a credit of $1,000 against the income tax liability of
+Delaware residents who are active firefighters, or members of fire
+company, auxiliaries, or rescue squads. To qualify for the credit, you must
+be an active volunteer firefighter on call to fight fires on a regular basis,
+a member of a fire company auxiliary or active member of an organized
+rescue squad in a Delaware volunteer company. Active status of the
+members is verified annually by the Division of Revenue with the
+volunteer fire companies.
+You must enter the Fire Company number where you volunteer on Line
+29 Spouse Column A and/or Self Column B, to qualify for the credit. Enter
+the amount of this credit on Line 29, Column A and/or Column B. Only
+one $1,000 credit may be claimed by each spouse. If you file using Filing
+Status 2 (Joint), Do not enter $1,000 in Column A; enter in Column B.
+Line 30 Other Non-Refundable Credits Form PIT-CRS Credits
+Taxpayers claiming any of the following credits must complete and attach
+Form PIT-CRS to their return (Form PIT-CRS is available from the Delaware
+Division of Revenue or revenue.delaware.gov).
+Economic Development Credits are available to certain businesses
+engaged in a qualified business activity who meet the minimum capital
+investment and new hiring requirements. Only taxpayers approved by the
+Division of Revenue may claim these credits.
+Green Industry Credits are available for reducing waste release, use
+of recycled materials, processing of waste materials and collection and
+distribution of recycled materials. Only those taxpayers whose eligibility
+is certified by the Delaware Department of Natural Resources and
+Environmental Control and the Delaware Division of Small Business,
+Development and Tourism may claim these credits.
+Brownfield Tax Credits are available for promoting the rehabilitation
+of contaminated industrial and commercial sites. Only those taxpayers
+whose eligibility is certified by the Delaware Department of Natural
+Resources and Environmental Control may claim these credits.
+Research and Development Tax Credit. A business or individual may take
+an income tax credit for Delaware qualified research and development
+expenses. A Division of Revenue approval letter must be attached to your
+Delaware return.
+Land and Historic Resource Tax Credit. A business or individual may take
+an income tax credit for permanent gifts of land or an interest in land to
+public agencies and qualified private non-profit charitable organizations.
+A Division of Revenue approval letter must be attached to your Delaware
+return.
+Historic Preservation Tax Credits are available to Resident Curators
+and to those persons who work to promote community revitalization
+and restoration, and the rehabilitation of historic properties. Only those
+taxpayers whose eligibility is certified by the Delaware State Historic
+Preservation Office may claim these credits.
+Neighborhood Assistance Tax Credit. Certain taxpayers are eligible for
+an income tax credit for contributing to a neighborhood organization,
+community development corporation, or community-based development
+organization; or for providing neighborhood assistance, job training, or
+education to an impoverished area or for low and moderate-income
+families. Only those taxpayers whose eligibility is certified by the Delaware
+State Housing Authority may claim these credits.
+Automatic External Defibrillators Tax Credit. Any business that places
+an automatic external Defibrillator in service at a business location in the
+State is entitled to a credit equal to $100 per unit.
+Line 31 Child Care Credit
+A resident individual is allowed a credit against their individual tax in
+the amount of fifty percent (50%) of the child and dependent care credit
+allowable for federal income tax purposes. Use the worksheet provided
+below to compute the amount of the deduction. The Child Care Credit
+should not be confused with the Child Tax Credit, which is not an
+allowable credit on the Delaware return.
+
+--- PDF page 10 of 15 ---
+
+Page 10
+In the case of spouses who file a joint federal return, but who elect to
+file separate or combined separate returns for Delaware, the credit
+may only be applied against the tax imposed on the spouse with the
+lower taxable income reported on Line 23.
+NOTE: You must attach a copy of federal Form 2441 to your Delaware
+return.
+LINE 31 WORKSHEET - CHILD CARE CREDIT
+Enter the total amount from Line 11 of federal Form 2441 (federal form
+must be attached) and multiply by 50% (.50).
+x .50 = $
+Enter result on Line 31 of your return.
+Do not enter an amount in excess of $3,000.
+Line 32 Total Non-Refundable Credits
+The total of all non-refundable credits (Lines 27a through 31) is limited to
+the amount of your Delaware tax liability on Line 26.
+Line 34 Earned Income Tax Credit
+A Resident individual is allowed a refundable credit of 4.5% of the federal
+earned income credit or a nonrefundable credit of 20% of the federal
+earned income credit against his or her individual tax. Complete DE
+Schedule II (PIT-RSS) to determine the amount of the credit.
+In the case of spouses who file a joint federal return, but who elect to file
+separate or combined separate returns for Delaware, the credit may only
+be applied against the tax imposed on the spouse with the higher taxable
+income reported on Line 23.
+Check Refundable check box if Refundable EITC amount is entered on
+PIT-RSS Form Line 16 or check Non-Refundable if Non-Refundable EITC
+amount is entered on Form PIT-RSS Line 17.
+DO NOT complete PIT-RSS Schedule II if you have not taken an Earned
+Income Credit on your federal return.
+PIT-RSS: For each child for whom you claimed the Earned Income Credit
+on your federal return, provide the following information:
+Line 7a: Enter the first name of each child.
+Line 7b: Enter the last name of each child.
+Line 8: Enter the taxpayer identification number (ID) of each child.
+Line 9: Enter the date of birth of each child.
+Line 10: Please indicate by checking the appropriate box(es) if the child
+was under age 24 at the end of 2025, a student, or younger than you (or
+your spouse, if filing jointly).
+Line 11: Check the appropriate box(es) relating to disability.
+Line 12: Enter the amount from Form PIT-RES Line 33. If you use filing
+status 4, combined separate return, enter the PIT-RES Line 33 amount
+from the same column with the higher taxable income amount from PIT-
+RES Line 33.
+Line 13: Enter the Federal Earned Income Credit from federal Form 1040
+or 1040-SR, Line 28.
+Line 14: Multiply Line 13 x 0.045
+Line 15: Multiply Line 13 x 0.20
+Line 16: REFUNDABLE EARNED INCOME TAX CREDIT - If Line 14 is greater
+than or equal to Line 12, enter amount from Line 14 here and also on
+Line 34 of Form PIT-RES and check the Refundable box on Line 34 of Form
+PIT-RES.
+Line 17: NONREFUNDABLE EARNED INCOME TAX CREDIT - If Line 14 is less
+than Line 12, compare Line 12 to Line 15 and enter the smaller amount
+here and also on Line 34 of Form PIT-RES and check the Non-Refundable
+box on Line 34 of Form PIT-RES.
+NOTE: The following forms must be attached to your Delaware return if
+you claim the Earned Income Tax Credit:
+• DE Schedule II (Form PIT-RSS)
+• Federal Form 1040, Pages 1 and 2
+• Federal Form EIC
+Failure to attach the above documentation may delay the processing
+of your return.
+Line 35 Delaware Tax Withheld
+Enter the Delaware income tax withheld as shown on your W-2 and/or
+1099-R Forms in Column A and/or B. DO NOT INCLUDE CITY WAGE TAX
+WITHHOLDING, S-CORPORATION PAYMENTS, OR REW-EST CAPITAL
+GAINS TAX PAYMENTS. Be sure to include DE Schedule IV (Form PIT-
+RSS).
+Line 36 Estimated Tax Payments and Payments with Extensions
+Enter on Line 36, Column A and/or B, the total quarterly estimated
+tax payments for 2025 including any credit carryover from your 2024
+return. In order to receive proper credit for fourth quarter estimated tax
+payments, they must be made by January 16, 2026. Also, enter the amount
+paid with Form PIT-EST on this line. DO NOT INCLUDE S CORPORATION
+PAYMENTS.
+If you file a combined separate return (Filing Status 4), you may allocate
+the estimated tax payments in any manner you wish. All other filing
+statuses must claim the estimated tax payments under the Taxpayer ID
+for which the payments were made.
+Line 37 S Corporation Payments
+Enter on Line 37, Column A and/or B the Delaware estimated tax payment
+made on your behalf by an S Corporation. Attach a copy of the Delaware
+Form SCT-SSR reflecting the payment. Be sure to include DE Schedule
+V (Form PIT-RSS).
+Line 38 Refundable Business Credits
+Business Finder’s Fee Tax Credit. This credit is available to encourage
+Delaware businesses to bring non-Delaware businesses into the state.
+Only those taxpayers whose eligibility is certified by the Delaware Division
+of Small Business, Development and Tourism may claim this credit.
+Organ Donation Tax Credit. A credit is available to incentivize resident
+taxpayers to donate organs or bone marrow for transplantation. The
+credit will cover all unreimbursed medical and other expenses related to
+donation up to a $10,000. Please submit a bank record or receipt for each
+covered expense along with written acknowledgement of the donation
+from the relevant medical organization which includes the details of the
+procedures completed and the date of the procedure.
+New Economy Jobs Program Credit. A credit available to qualified
+employers pursuant to the New Economy Jobs Program whose purpose
+is to encourage the creation of high wage, knowledge-based jobs in this
+state. To apply for certification as a qualified employer, submit Form
+2080DE (available from the Division of Revenue or at revenue.delaware.
+gov) with the Secretary of Finance with a copy to the Director of the
+Delaware Division of Small Business, Development and Tourism.
+Research and Development Tax Credit. For credits granted on or after
+1/1/2027. A business or individual may take an income tax credit for
+Delaware qualified research and development expenses. A Division of
+Revenue approval letter must be attached to your Delaware return.
+Any taxpayer claiming refundable credits must complete Form PIT-CRS
+(available at revenue.delaware.gov or from the Division of Revenue)
+and submit it with their Delaware return.
+Line 39 Real Estate Capital Gains Tax Payments Credit
+Enter on Line 39, Column A and/or B, the total of all estimated income tax
+payments at the time of sale of Delaware real estate. If you file combined
+separate (Filing Status 4), you may allocate these payments in any manner.
+All other filing statuses must claim these payments under the Taxpayer ID
+for which the payments were made.
+NOTE: Please submit copies of all Forms REW-EST.
+PAGE 3 OF FORM PIT-RES
+Line 40 Total Refundable Credits
+Calculate your total refundable credits by adding lines 35 through 39.

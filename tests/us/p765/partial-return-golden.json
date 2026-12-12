@@ -1,0 +1,12 @@
+{
+  "delaware": { "care": 794, "netTax": 531 },
+  "georgia": { "care": 350 },
+  "southCarolina": {
+    "care": 140,
+    "wageAddition": 900,
+    "careAfterBenefits": 7,
+    "netTax": 4812,
+    "netTaxAt900Expenses": 4709
+  },
+  "lowerSpouse": { "US-DE": 9, "US-SC": 4 }
+}

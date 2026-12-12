@@ -1,0 +1,30 @@
+{
+  "ordinary": { "US-GA": 525, "US-DE": 525, "US-SC": 147 },
+  "match": { "filed79": 40, "knownZero": 0, "immaterial": 0, "basisBoundary": 88 },
+  "delaware": {
+    "lower": 40,
+    "higher": 0,
+    "line31": 200,
+    "worksheetCeiling": 3000,
+    "refundableEitc": 45,
+    "net": -45,
+    "netWith20Remaining": -25,
+    "equalIncomeCare": [0, 300],
+    "equalIncomeEitc": [200, 0]
+  },
+  "southCarolina": {
+    "published2000": 140,
+    "onePersonMax": 210,
+    "twoPeopleMax": 420,
+    "round150": 11,
+    "tentative700": 140,
+    "lowerWage": 7,
+    "twoEarnersLow": 140,
+    "twoEarnersHigh": 158,
+    "midpoint": 149,
+    "wageAddition": 2500,
+    "sciadAt60000": 22500,
+    "taxableWithAddback": 34960,
+    "fullyExcludedBasis": 0
+  }
+}

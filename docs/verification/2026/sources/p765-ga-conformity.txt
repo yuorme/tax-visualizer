@@ -1,0 +1,100 @@
+Title: 2026 SUMMARY OF ENACTED LEGISLATION
+URL: https://dor.georgia.gov/document/document/2026-legislative-summary/download
+Fetched: 2026-12-12
+SHA-256 of the original: b86ed21211bf7e3b32910769b0a31ee64709ad183a43abcd2ae1adb7ca349367
+Publication date modified: 2026-09-09
+PDF pages: 8-9 of 24
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 24 ---
+
+Georgia Department of Revenue
+2026 Summary of Enacted Legislation
+Page 8
+prohibits the principal of such revenue bonds from being used to satisfy or provide a return on the qualifying capital
+investment required for designation of the enterprise zone.
+Additionally, the bill limits the number of enterprise zones designated under O.C.G.A. § 36-88-6(g) within a county
+by providing that no additional enterprise zone may be designated if four such enterprise zones are already wholly or
+partially located within the county.
+House Bill 1159
+Farmer Bridge Assistance and Specialty Crop Farmers Program Income Tax Exemption
+O.C.G.A. §§ 48-7-21, 48-7-23, 48-7-27
+Effective Date: May 6, 2026; applicable to taxable years beginning on or after January 1, 2025.
+This bill exempts from Georgia income taxation certain income received by individuals, corporations, and
+partnerships under the Farmer Bridge Assistance Program and the Assistance for Specialty Crop Farmers Program of
+the United States Department of Agriculture.
+For taxable years beginning on or after January 1, 2025, the bill allows taxpayers to subtract from taxable income
+any income received as payments under the Farmer Bridge Assistance Program for which payments were reported to
+the United States Department of Agriculture on or before December 19, 2026, to the extent such income is included
+in federal adjusted gross income or federal taxable income.
+This section also allows taxpayers to subtract from taxable income any income received as payments under the
+Assistance for Specialty Crop Farmers Program for which payments were reported to the United States Department
+of Agriculture's Farm Service Agency on or before March 13, 2026, to the extent such income is included in federal
+adjusted gross income or federal taxable income.
+House Bill 1199
+Conformity with Federal Internal Revenue Code Updates; Low-Income Housing Tax Credit Cap; Motor Fuel
+Excise Tax Suspension
+O.C.G.A. §§ 48-1-2, 48-7-29.6, 48-9-3
+Effective Date: March 20, 2026; applicable to all taxable years beginning on or after January 1, 2026, except Section
+1, which is applicable to all taxable years beginning on or after January 1, 2025.
+Section 1
+This section revises the definitions of the terms "Internal Revenue Code" and "Internal Revenue Code of 1986" in
+O.C.G.A. § 48-1-2 to incorporate into Georgia law certain provisions of federal law as enacted on or before January
+1, 2026. It incorporates provisions of the Internal Revenue Code for taxable years beginning on or after January 1,
+2025, but specifically excludes or modifies the effect of certain sections. The bill maintains prior conformity with the
+Tax Cuts and Jobs Act of 2017 (TCJA) treatment of the casualty loss deduction, miscellaneous expenses itemized
+deductions, and the Sec. 179 limitation on expensing of business assets with the exception of real property, and
+maintains prior conformity with the pre-TCJA treatment of Sec. 174, which allowed full expensing of research and
+experimental expenditures. The bill further maintained the conformity exceptions to Sec 168(k) and Sec. 163(j). The
+bill adds conformity exceptions to the federal tax treatment of tips, overtime, and car loan interest. Additionally, the
+bill includes conformity exceptions to the charitable contribution deduction for non-itemizers and Sec. 168(n).
+Section 2
+This section amends O.C.G.A. § 48-7-29.6, relating to tax credits for qualified low-income buildings, to provide that
+the aggregate annual award amount of tax credits allowed under the Code section shall not exceed $100 million for
+taxable years 2026 through 2028.
+
+--- PDF page 9 of 24 ---
+
+Georgia Department of Revenue
+2026 Summary of Enacted Legislation
+Page 9
+Section 3
+This section amends O.C.G.A. § 48-9-3, relating to motor fuel excise taxes, to suspend collection of the excise taxes
+provided for in that Code section for 60 days beginning on the effective date of the bill (March 20, 2026).
+House Bill 1209
+Sales and Use Tax Exemption for Certain Construction Materials and Buildings
+O.C.G.A. § 48-8-3
+Effective Date: May 11, 2026; applicable beginning July 1, 2026.
+This bill amends O.C.G.A. § 48-8-3 to provide a sales and use tax exemption for the sale or use of tangible property
+and construction materials used for or in the construction and furnishing of certain buildings located at qualifying
+wharf lots and improvements. To qualify, the buildings must be located between 1,500 feet and 5,000 feet of a state-
+owned convention or meeting facility with between 150,000 square feet and 750,000 square feet of available meeting
+space that is also located on an island in a river that serves as this state's boundary.
+The exemption does not include the sale or use of tangible property remaining in the possession of a contractor after
+completion of construction. The exemption applies from July 1, 2026, until June 30, 2033, or until the aggregate sales
+and use tax refunded pursuant to the exemption exceeds $7 million, whichever occurs first.
+A qualifying purchaser must pay sales and use tax on all purchases and uses of tangible property and construction
+materials and may obtain the benefit of the exemption by filing a claim for refund of tax paid on qualifying items.
+No refunds made pursuant to this exemption shall include interest.
+House Bill 1261
+Level 1 Freeport Exemption for Electric Utility Inventory
+O.C.G.A. §§ 48-5-48.1, 48-5-48.2
+Effective Date: July 1, 2026.
+This bill amends provisions related to the level 1 freeport exemption to include certain inventory held by electric
+utilities.
+Section 1
+This section amends O.C.G.A. § 48-5-48.1, relating to applications for the level 1 freeport exemption, to add a new
+category of inventory that may be included in the application. The bill provides that the application shall include a
+summary, as prescribed by the Department, of finished goods and parts held in the ordinary course of an electric
+utility taxpayer's operations that are destined for incorporation into electric generation, distribution, or transmission
+infrastructure located in this state through construction, improvement, repair, or maintenance.
+Section 2
+This section amends O.C.G.A. § 48-5-48.2, relating to the level 1 freeport exemption and referendum, to authorize
+counties and municipalities, subject to approval of the electors, to exempt inventory of electric utility equipment from
+ad valorem taxation. The bill provides that such equipment includes motors, turbines, boilers, regulators, steel,
+concrete, masonry, conductor, cable, poles, transformers, capacitors, circuit breakers, fuses, insulators, switchgear,
+and other capital equipment and supplies held in inventory by an electric utility for use in the normal course of
+business within this state.
+The bill further provides that electric utility equipment incorporated into operating electric generation, distribution,
+or transmission facilities shall not be exempt from ad valorem taxation pursuant to this Code section.

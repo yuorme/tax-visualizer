@@ -12,8 +12,8 @@
     {
       "path": "data/us/2026/south-atlantic/SC.yaml",
       "sha256": "637ed951532fafab9540139b2a68f94718a5ad35068eb41eae9de0055428bfc8",
-      "productionSha256": "fe1a05020141d87ccd0b4dcd02a8e5fdf7530cc8017165af4f56a6ec439a1ff3",
-      "change": "#606 review"
+      "productionSha256": "9480580e6ddd55ae95084d369ec10b873940c1f79fa82739328a8eec17941ff4",
+      "change": "#606 review; #765 dependent care"
     },
     {
       "path": "data/us/2026/south-atlantic/VA.yaml",

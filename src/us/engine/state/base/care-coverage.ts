@@ -64,6 +64,9 @@ export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) 
     excluded &&
     [
       "US-AR",
+      "US-DE",
+      "US-GA",
+      "US-SC",
       "US-KY",
       "US-LA",
       "US-IA",

@@ -250,6 +250,8 @@ export const filingUnitSchema = z
     iaClaimsEarlyChildhoodDevelopment: z.boolean().optional(),
     // Wisconsin-taxable excess benefits attributable to the first adult on a joint return.
     wiFirstSpouseCareWageAddition: nonnegativeSchema.int().optional(),
+    // South Carolina taxable care benefits included in the first spouse's line 12 earned income.
+    scFirstSpouseCareWageAddition: nonnegativeSchema.int().optional(),
     // DOR's reserved amount on Form 7203 after proration. Zero records a denied or unclaimed credit.
     neForm7203ReservedAmount: nonnegativeSchema.int().optional(),
     // All children named on the approved Form 7203 Part B, including children now claimed elsewhere.

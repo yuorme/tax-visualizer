@@ -1,0 +1,33 @@
+sc-agi-sciad-base:
+  care-exclusion-limit:
+    fields:
+      single: &ordinary
+        status: available
+        value: 5000
+        unit: USD/year
+        evidence: &source
+          sources: [p765-sc-conformity]
+          vintage: "2026"
+          basis: published
+          estimated: false
+      head-of-household: *ordinary
+      married-filing-jointly: *ordinary
+      married-filing-separately:
+        status: available
+        value: 2500
+        unit: USD/year
+        evidence: *source
+  federal-care-exclusion-limit:
+    fields:
+      single: &federal
+        status: available
+        value: 7500
+        unit: USD/year
+        evidence: *source
+      head-of-household: *federal
+      married-filing-jointly: *federal
+      married-filing-separately:
+        status: available
+        value: 3750
+        unit: USD/year
+        evidence: *source

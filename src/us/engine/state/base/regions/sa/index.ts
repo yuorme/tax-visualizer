@@ -13,6 +13,7 @@ export const rules: StateBaseRegistry = {
   "md-dependent-care-subtraction-v2": "component",
   "nc-resident-base-v1": northCarolina,
   "sc-agi-sciad-base-v1": southCarolina,
+  "sc-agi-sciad-base-v2": southCarolina,
   "sc-special-needs-adoption-deduction-v1": "component",
   "va-resident-base-v1": virginiaRule,
   "va-dependent-care-deduction-v1": "component",

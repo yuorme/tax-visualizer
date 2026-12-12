@@ -38,7 +38,7 @@ export const georgiaLowIncome: CreditDefinition = {
   },
 };
 
-export const georgiaChild: CreditDefinition = {
+export const georgiaChild: CreditComponentDefinition = {
   order: 100,
   scope: "filing-unit",
   calculate: ({ input }, { params }) => ({

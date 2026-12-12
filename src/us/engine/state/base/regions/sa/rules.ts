@@ -19,6 +19,8 @@ import {
 import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
 import { categories, federalItemized, federalParameters, saltCap, taxPayment } from "./itemized.ts";
 
+import { careWageAdditions } from "./south-carolina-care.ts";
+
 const conforming = { section125: true, traditional401k: true, roth401k: false };
 
 function ordinary(context: BaseRuleContext, matchFederal = false, federalItemizationRequired = false) {
@@ -339,6 +341,7 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
   const status = input.filingUnit.filingStatus;
   const agi = Math.round(federalLines(input).adjustedGrossIncome);
   const maximum = byStatus(p, "sciad-maximum", status);
+  const [addition, maxAddition] = program.program === "sc-agi-sciad-base-v2" ? careWageAdditions(context) : [0, 0];
   const start = byStatus(p, "sciad-phaseout-start", status);
   const end = byStatus(p, "sciad-phaseout-end", status);
   if (end <= start) throw new CoverageError("sciad-phaseout-end", "SCIAD phaseout must have positive width");
@@ -360,6 +363,8 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
       input,
       {
         ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome + addition,
+        additions: income.additions + addition,
         deduction: maximum - reduction,
         exemptions:
           dependentExemptions(
@@ -368,7 +373,12 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
             number(p, "adult-exemption", "USD/year"),
           ) + underSix,
       },
-      { sciadReduction: reduction, underSixDeduction: underSix },
+      {
+        sciadReduction: reduction,
+        underSixDeduction: underSix,
+        ...(addition && { careWageAddition: addition }),
+        ...(maxAddition > addition && { maxCareWageAddition: maxAddition }),
+      },
     ),
   ];
 }
