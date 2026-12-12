@@ -1,2 +1,11 @@
-ms-unused-dependent-care:
-  coverage-trigger: qualifying-care-expenses
+ms-dependent-care:
+  missing-facts-tolerance:
+    status: available
+    value: 15
+    unit: USD/year
+    evidence:
+      sources: [p4-sc-ms-faq]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Project materiality limit (#640) applied to an unknown claimed federal credit (#669).

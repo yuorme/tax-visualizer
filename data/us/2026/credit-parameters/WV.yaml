@@ -23,5 +23,14 @@ wv-homestead-excess-property-tax-credit:
       vintage: "2026"
       basis: published
       estimated: false
-wv-dependent-care-default:
-  coverage-trigger: qualifying-care-expenses
+wv-dependent-care:
+  missing-facts-tolerance:
+    status: available
+    value: 15
+    unit: USD/year
+    evidence:
+      sources: [p4-sa-fix-wv-care]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Project materiality limit (#640) applied to an unknown claimed federal credit (#669).

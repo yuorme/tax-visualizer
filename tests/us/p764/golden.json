@@ -1,0 +1,14 @@
+{
+  "MS": { "ordinary": 263, "above": 0, "joint": 175, "allowed": 20, "capped": 17 },
+  "OK": { "ordinary": 210, "child": 110, "ceiling": 210, "above": 0, "prorated": 105, "capped": 17 },
+  "WV": {
+    "ordinary": 525,
+    "allowed": 40,
+    "capped": 17,
+    "familyFirst": 0,
+    "lowProperty": 100,
+    "highProperty": 109,
+    "highCare": 11
+  },
+  "missing": "dependentCare"
+}
