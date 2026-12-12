@@ -650,7 +650,7 @@ function* scoreFederal(inputs: ElectionInputs, federal: ElectionPair["federal"])
   if (inputs.data.jurisdiction === "US-HI") yield* scorePair(inputs, federal, !federalUsesSalesTax);
 }
 
-function bestElection(inputs: ElectionInputs) {
+function bestElection(inputs: ElectionInputs, stateRoutes?: ScoredElection[]) {
   let winner: ScoredElection | undefined;
   const byFederal: Partial<Record<ElectionPair["federal"], ScoredElection>> = {};
   const gaps = new Map<string, CoverageGap>();
@@ -659,6 +659,7 @@ function bestElection(inputs: ElectionInputs) {
       if (result.status === "incomplete") {
         for (const gap of result.gaps) if (gap.path !== "elections.state") gaps.set(JSON.stringify(gap), gap);
       } else {
+        if (federal === "standard") stateRoutes?.push(result.value);
         const current = byFederal[federal];
         if (!current || result.value.score < current.score) byFederal[federal] = result.value;
         if (!winner || result.value.score < winner.score) winner = result.value;
@@ -762,10 +763,9 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   const initial = bestElection(electionInputs);
   const { winner, gaps } = initial;
   if (gaps.length && gaps.every(isSouthCentralCareGap)) {
-    const resolved = careElectionOutcome(inputs.scenario.filingUnit, inputs.data, filingUnit => {
-      const run = bestElection({ ...electionInputs, scenario: { ...inputs.scenario, filingUnit } });
-      return run.gaps.length ? undefined : run.winner;
-    });
+    const resolved = careElectionOutcome(electionInputs, (filingUnit, stateRoutes) =>
+      bestElection({ ...electionInputs, scenario: { ...inputs.scenario, filingUnit } }, stateRoutes),
+    );
     if (resolved) return { status: "complete", value: resolved };
   }
   if (gaps.length && gaps.every(g => g.path === mississippiNewbornResidenceGap)) {
