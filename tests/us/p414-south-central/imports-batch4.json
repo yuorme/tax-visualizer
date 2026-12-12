@@ -5,7 +5,9 @@
   "files": [
     {
       "path": "data/us/2026/south-central/MS.yaml",
-      "sha256": "db00c5340a9650aec258b4fe06bf10eab55bfee6a03849e08c7bd2d6b9c08a7f"
+      "sha256": "db00c5340a9650aec258b4fe06bf10eab55bfee6a03849e08c7bd2d6b9c08a7f",
+      "productionSha256": "f15367fd91bd2985fced872b9da30ca12dfdc9a06f9874fdfd4e57cef4c1a7a0",
+      "change": "#764 code 44"
     },
     {
       "path": "tests/us/p4-sc/packets/MS-driving.json",

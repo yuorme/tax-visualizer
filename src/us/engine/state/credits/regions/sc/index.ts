@@ -4,10 +4,14 @@ import { additionalLowIncome, personal } from "./arkansas.ts";
 import { arkansasCare } from "./arkansas-care.ts";
 import { kentuckyCare } from "./kentucky-care.ts";
 import { louisianaCare, louisianaWorkforce } from "./louisiana-care.ts";
+import { mississippiCare } from "./mississippi-care.ts";
 import { worksheetEic } from "./oklahoma.ts";
+import { oklahomaChildOrCare } from "./oklahoma-care.ts";
 import { childCredit, continuousEic, familySize, oklahomaEitc, salesRelief } from "./rules.ts";
 
 export const credits: CreditRegistry = {
+  "ok-child-or-care-v1": oklahomaChildOrCare,
+  "ms-dependent-care-v1": mississippiCare,
   "ar-dependent-care-v1": arkansasCare,
   "ky-dependent-care-v1": kentuckyCare,
   "la-dependent-care-v1": louisianaCare,

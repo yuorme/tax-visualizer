@@ -1,0 +1,26 @@
+{
+  "MS": { "ordinary": 263, "above": 0, "joint": 175, "allowed": 20, "capped": 17 },
+  "OK": { "ordinary": 210, "child": 110, "ceiling": 210, "above": 0, "prorated": 105, "capped": 17 },
+  "WV": {
+    "ordinary": 525,
+    "allowed": 40,
+    "capped": 17,
+    "familyFirst": 0,
+    "lowProperty": 100,
+    "highProperty": 109,
+    "highCare": 11
+  },
+  "msLaunchDigests": {
+    "US-MS:mfj-no-children/owner": "8f8502e8a3b82668637ad02d00031273181314ee23ee2296c74da0b44d4956b7",
+    "US-MS:mfj-no-children/renter": "dae3b230751bde03ef6a0807c055f5aa3b753d07945dbbc183c73d833e87932c",
+    "US-MS:mfj-two-children/owner": "2e608508484635b88199ad681adb8c2763ea1bb683cc8c3cf81aefe9271881e4",
+    "US-MS:mfj-two-children/renter": "823e14773e9d4f6577ea3d8acbafeee8cabd230315a0d64d783ce280b6e38961",
+    "US-MS:mfj-child-care/owner": "268d43e8b11ff6afb36a800f48b29e43f5e18a37a4e9b0107f5b97422e852126",
+    "US-MS:mfj-child-care/renter": "e68bef9c0b7596449c0bc7e9df9b4cedd33ccbaf56e54702c93e39c0b5d6ea31",
+    "US-MS:mfj-eitc-two-children/owner": "3085a797d822c580dd2746da3b43b0bb33638879ae230a10e20f2786ee2aeb75",
+    "US-MS:mfj-eitc-two-children/renter": "d40486637f97ac1548a415c163f83b1afd0cc079e11df1cfad0cda579a4f1962",
+    "US-MS:mfj-high-itemizing/owner": "38092951c06bf0c661901c5e68d8ea232174588e35a71569fe03e70d08b80f63",
+    "US-MS:mfj-high-itemizing/renter": "3349319db884df1b3f0f0761f22551bd69e90de7f32615578c90bab9dd85f901"
+  },
+  "missing": "dependentCare"
+}

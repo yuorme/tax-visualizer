@@ -6786,5 +6786,14 @@ ok-eitc:
             from-56700: { status: available, value: 25, unit: USD/year, evidence: *table-7-14 }
             from-56750: { status: available, value: 15, unit: USD/year, evidence: *table-7-14 }
             from-56800: { status: available, value: 5, unit: USD/year, evidence: *table-7-14 }
-ok-unused-dependent-care:
-  coverage-trigger: qualifying-care-expenses
+ok-child-credit:
+  missing-facts-tolerance:
+    status: available
+    value: 15
+    unit: USD/year
+    evidence:
+      sources: [p764-ok-511-f]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Project materiality limit (#640) applied to an unknown claimed federal credit (#669).
