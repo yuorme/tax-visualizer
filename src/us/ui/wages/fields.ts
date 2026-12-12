@@ -174,6 +174,7 @@ export function readFilingUnit(base: FilingUnit): FilingUnit {
       eitcQualifyingChild: input(`eitcQualifyingChild-${n}`).checked,
       childTaxCreditQualifyingChild: input(`childTaxCreditQualifyingChild-${n}`).checked,
       otherDependentCreditEligible: input(`otherDependentCreditEligible-${n}`).checked,
+      ...(base.dependents[i]?.dcChildCare && { dcChildCare: base.dependents[i].dcChildCare }),
     };
   });
   const unit = { ...base, filingStatus, adults, dependents };

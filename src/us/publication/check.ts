@@ -54,14 +54,24 @@ export function citedIssues(text: string): number[] {
   return [...new Set(numbers)].sort((a, b) => a - b);
 }
 
-export function profileScenario(profile: PublicationProfile, tenure: Tenure, home: Jurisdiction): UsScenario {
+export function profileScenario(
+  profile: PublicationProfile,
+  tenure: Tenure,
+  home: Jurisdiction,
+  column = home,
+): UsScenario {
+  const filingUnit = structuredClone(profile.filingUnit);
+  // The launch profiles declare local DC care payments for DC estimates. Federal care totals apply to every home.
+  if (home !== "US-DC" && column !== "US-DC") {
+    for (const child of filingUnit.dependents) delete child.dcChildCare;
+  }
   return parseScenario({
     country: "US",
     year: taxYearSchema.value,
     home,
     residenceAndWork: "full-year-same-jurisdiction",
     employment: "ordinary-covered-private-sector",
-    filingUnit: structuredClone(profile.filingUnit),
+    filingUnit,
     tenure,
     household: { ...profile.household, ...(tenure === "owner" ? profile.ownerHousehold : {}) },
   });
@@ -297,7 +307,7 @@ export function checkJurisdiction(
       );
       if (neighbour !== column)
         run(
-          profileScenario(profile, tenure, neighbour.jurisdiction),
+          profileScenario(profile, tenure, neighbour.jurisdiction, jurisdiction),
           [neighbour, column],
           { profile: name, view: `column:${neighbour.jurisdiction}` },
           context,

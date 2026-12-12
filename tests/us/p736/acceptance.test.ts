@@ -11,7 +11,7 @@ import {
   outcome as score,
   validateExclusions,
 } from "../../../scripts/us/acceptance/compare.ts";
-import { handStates, westHandStates } from "../../../scripts/us/acceptance/scope.ts";
+import { handStates, oracleLimitations, westHandStates } from "../../../scripts/us/acceptance/scope.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { acceptanceBlocker } from "../../../src/us/publication/status.ts";
@@ -30,13 +30,25 @@ test("each home is priced against its pinned signed liabilities and the hand wor
     assert.ok(!result.complete || Number.isFinite(result.delta), result.id);
     assert.equal(saved.outcome, outcome, result.id);
     assert.equal(saved.gaps, result.gaps, result.id);
-    // Each material difference remains a publication failure. A changed or eliminated difference needs retriage.
+    // Record raw differences even for sourced PE limitations. A changed difference needs retriage.
     // Rows without a complete return can still expose a measurable payroll difference.
     for (const field of differenceFields) {
       const amount = result[field];
       assert.equal(saved[field], Number.isFinite(amount) ? amount.toFixed(2) : "", `${result.id} ${field}`);
     }
     if (outcome === "mismatch") assert.ok(["a", "b", "c", "open"].includes(saved.cause) && saved.finding, result.id);
+    if (result.state === "DC" && result.profile.endsWith("-child-care") && result.complete) {
+      const limitation = oracleLimitations[result.id];
+      assert.ok(limitation, result.id);
+      assert.deepEqual([outcome, saved.cause, saved.finding], ["mismatch", "b", limitation.finding], result.id);
+      assert.equal(acceptsRun(result), false, "DC still needs independent hand evidence");
+      const withWorksheet = { ...result, handDelta: 0, handComponents: [0] };
+      assert.ok(acceptsRun(withWorksheet), result.id);
+      assert.ok(!acceptsRun({ ...withWorksheet, stateBeforeRefund: result.stateBeforeRefund + 20 }));
+      assert.ok(!acceptsRun({ ...withWorksheet, federal: 20 }));
+      assert.ok(!acceptsRun({ ...withWorksheet, handDelta: -20, handComponents: [-20] }));
+      assert.ok(!acceptsRun({ ...withWorksheet, id: "DC/single/owner" }));
+    }
     if (!westHandStates.has(result.state) && (result.complete || result.state !== "NH")) {
       assert.equal(result.handDelta !== undefined, handStates.has(result.state));
     }
