@@ -27,7 +27,7 @@ incomeTax:
           derivation: "Carry resident wage-base and excess-medical shape into 2026 with final RIB26-019 standard
             deductions. Assume no private-school/homeschool expenses, qualifying school-readiness employment,
             certified roof improvements, specialized investment credits or other narrow entitlements absent
-            from the household contract; no care expenses under #425."
+            from the household contract."
         params:
           wage-starting-point: federal-adjusted-gross-income
           section125-excluded: true
@@ -180,11 +180,9 @@ incomeTax:
             evidence: *a4
           refundable: true
           base: allowed-federal-earned-income-credit
-          dependent-care-unused: true
-          school-readiness-expense-credits-unused: true
           assume-no-narrow-population-credits: true
-      - id: la-unused-dependent-care
-        program: unmodelled-dependent-care
+      - id: la-dependent-care
+        program: la-dependent-care-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -194,51 +192,26 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a5
-          sources:
-            - p4-sc-la-care-law
-          vintage: "2026"
-          basis: published
-          estimated: false
+        # Final 2026 statute and the latest available annual worksheet (#669).
+        evidence:
+          sources: [p4-sc-la-care-law, p4-sc-la-return, p763-la-worksheets]
+          vintage: "2025 worksheet; 2026 law"
+          basis: derived
+          estimated: true
+          derivation: Carry IT-540 worksheet eligibility and whole-dollar rounding forward pending the 2026 annual return (#669).
         params:
-          not-yet-modelled: true
-          unused: true
-          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
-          agi-thresholds:
-            - status: available
-              value: 25000
-              unit: USD/year
-              evidence: *a5
-            - status: available
-              value: 35000
-              unit: USD/year
-              evidence: *a5
-            - status: available
-              value: 60000
-              unit: USD/year
-              evidence: *a5
-          federal-credit-percents:
-            - status: available
-              value: 50
-              unit: percent
-              evidence: *a5
-            - status: available
-              value: 30
-              unit: percent
-              evidence: *a5
-            - status: available
-              value: 10
-              unit: percent
-              evidence: *a5
-            - status: available
-              value: 10
-              unit: percent
-              evidence: *a5
+          requires-care-claim: true
+          uses-filed-care-lines: true
           highest-income-maximum:
             status: available
             value: 25
             unit: USD/year
-            evidence: *a5
+            evidence: &a5
+              sources:
+                - p4-sc-la-care-law
+              vintage: "2026"
+              basis: published
+              estimated: false
           refundable-agi-maximum:
             status: available
             value: 25000
@@ -250,8 +223,8 @@ incomeTax:
             unit: count
             evidence: *a5
           low-income-base: unreduced IRC21 credit, whether or not federal credit claimed; same tax year rules
-      - id: la-unused-school-readiness-parent
-        program: unmodelled-school-readiness-parent
+      - id: la-workforce-child-care
+        program: la-workforce-child-care-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -261,55 +234,26 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a6
-          sources:
-            - p4-sc-la-workforce-guide
-          vintage: "2026"
-          basis: published
-          estimated: false
+        # Final 2026 statute and the latest available annual worksheet (#669).
+        evidence:
+          sources: [p4-sc-la-workforce-guide, p763-la-age, p763-la-worksheets]
+          vintage: "2025 worksheet; 2026 law"
+          basis: derived
+          estimated: true
+          derivation: Carry the IT-540 certificate count and rounding sequence forward pending the 2026 annual return (#669).
         params:
-          not-yet-modelled: true
-          unused: true
-          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          requires-care-claim: true
+          uses-filed-care-lines: true
           child-age-maximum-exclusive:
             status: available
             value: 6
             unit: count
-            evidence: *a6
-          quality-stars:
-            - status: available
-              value: 2
-              unit: count
-              evidence: *a6
-            - status: available
-              value: 3
-              unit: count
-              evidence: *a6
-            - status: available
-              value: 4
-              unit: count
-              evidence: *a6
-            - status: available
-              value: 5
-              unit: count
-              evidence: *a6
-          credit-multiple-of-louisiana-care:
-            - status: available
-              value: 0.5
-              unit: multiplier
-              evidence: *a6
-            - status: available
-              value: 1
-              unit: multiplier
-              evidence: *a6
-            - status: available
-              value: 1.5
-              unit: multiplier
-              evidence: *a6
-            - status: available
-              value: 2
-              unit: multiplier
-              evidence: *a6
+            evidence: &a6
+              sources:
+                - p4-sc-la-workforce-guide
+              vintage: "2026"
+              basis: published
+              estimated: false
           refundable-agi-maximum:
             status: available
             value: 25000

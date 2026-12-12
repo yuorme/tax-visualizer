@@ -97,16 +97,6 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: ar-unused-dependent-care
-        issues:
-          - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
-        profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
-      - check: complete
         path: filingUnit.adults.age
         issues:
           - 696
@@ -602,16 +592,6 @@ jurisdictions:
           - single-senior-retired/renter
           - single-senior-working-pension/owner
           - single-senior-working-pension/renter
-      - check: complete
-        path: ky-unused-dependent-care
-        issues:
-          - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
-        profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
   US-LA:
     status: withheld
     blockers:
@@ -637,13 +617,11 @@ jurisdictions:
           - single-senior-working-pension/owner
           - single-senior-working-pension/renter
       - check: complete
-        path: la-unused-dependent-care
+        path: laCertifiedCareStars
         issues:
           - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
+        reason: The Louisiana parent credit needs each eligible child's highest R-10614 rating or confirmation of no certificate. See https://github.com/yuorme/tax-visualizer/issues/669.
         profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
           - mfj-child-care/owner
           - mfj-child-care/renter
   US-ME:

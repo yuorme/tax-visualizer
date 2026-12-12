@@ -284,6 +284,16 @@ export const filingUnitSchema = z
           .optional(),
       })
       .optional(),
+    ar2441: z
+      .strictObject({
+        // AR1000EC approved child-days and other qualifying child-days, for the whole claim.
+        attendance: z
+          .strictObject({ approvedDays: z.int().nonnegative(), otherDays: z.int().nonnegative() })
+          .refine(days => days.approvedDays + days.otherDays > 0, "Enter at least one day of Arkansas care")
+          .optional(),
+        firstSpouseWageAddition: nonnegativeSchema.int().optional(),
+      })
+      .optional(),
     dependentCare: dependentCare.optional(),
     // Older saves contain filed net expenses and a receipt declaration. New claims use dependentCare.
     paScheduleDC: z
@@ -320,6 +330,8 @@ export const filingUnitSchema = z
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
           monthsInHome: nonnegativeSchema.int().max(12),
+          // Highest eligible R-10614 rating for this child. Zero confirms no qualifying certificate.
+          laCertifiedCareStars: z.int().min(0).max(5).optional(),
           // Confirmed membership on Oregon Schedule OR-WFHDC lines 11–15 (custody, residence and relationship).
           orWfhdcHouseholdMember: z.boolean().optional(),
           // IN-DEP boxes E/F. A prior allowable exemption counts even when nobody claimed it.

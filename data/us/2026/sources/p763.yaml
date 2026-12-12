@@ -1,0 +1,42 @@
+p763-ar-mixed:
+  label: "Arkansas mixed-provider attendance proration, 26 CAR 100-141(e)"
+  publisher: Arkansas Bureau of Legislative Research
+  url: https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=33&levelType=section&partID=941&sectionID=40248&subChapterID=261&subPartID=6195&titleID=26
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p763-ar-program:
+  label: "Arkansas Act 1105, early-childhood program age"
+  publisher: Arkansas State Legislature
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2003%2FPublic%2FACT1105.pdf
+  vintage: "2003"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p763-ky-067:
+  label: "Kentucky Revised Statutes 141.067"
+  publisher: Kentucky General Assembly
+  url: https://apps.legislature.ky.gov/law/Statutes/statute.aspx?id=29058
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p763-la-worksheets:
+  label: "Louisiana IT-540 child care and facility worksheets"
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/taxforms/IT540WEB-BC-2025-F.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p763-la-age:
+  label: "Louisiana administrative code 61:I.1903 age and certificate"
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/lawspolicies/LAC%2061.I.1902%2C%201903%2C%20and%201905%20%28Current%20Regulation%29.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p763-ar-act:
+  label: "Arkansas Act 1254 sections 14-16, frozen section 21"
+  publisher: Arkansas State Legislature
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2013%2FPublic%2FACT1254.pdf
+  vintage: "2013"
+  retrievedOn: 2026-12-12
+  publicationStatus: final

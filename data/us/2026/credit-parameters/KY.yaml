@@ -19,5 +19,3 @@ ky-family-size:
     value: 6
     unit: months
     evidence: *ky-child
-ky-unused-dependent-care:
-  coverage-trigger: qualifying-care-expenses

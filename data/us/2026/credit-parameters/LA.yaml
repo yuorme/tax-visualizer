@@ -1,2 +1,40 @@
-la-unused-dependent-care:
-  coverage-trigger: qualifying-care-expenses
+la-dependent-care:
+  middle-agi-through:
+    status: available
+    value: 35000
+    unit: USD/year
+    evidence: &ordinary
+      sources: [p4-sc-la-care-law]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  upper-agi-through: { status: available, value: 60000, unit: USD/year, evidence: *ordinary }
+  refundable-percent: { status: available, value: 50, unit: percent, evidence: *ordinary }
+  middle-percent: { status: available, value: 30, unit: percent, evidence: *ordinary }
+  upper-percent: { status: available, value: 10, unit: percent, evidence: *ordinary }
+la-workforce-child-care:
+  # IT-540 uses each child's highest certified rating and rounds the combined product.
+  stars-to-multiplier:
+    fields:
+      stars-2:
+        status: available
+        value: 0.5
+        unit: multiplier
+        evidence: &quality
+          sources: [p4-sc-la-workforce-guide, p763-la-age, p763-la-worksheets]
+          vintage: "2026"
+          basis: published
+          estimated: false
+      stars-3: { status: available, value: 1, unit: multiplier, evidence: *quality }
+      stars-4: { status: available, value: 1.5, unit: multiplier, evidence: *quality }
+      stars-5: { status: available, value: 2, unit: multiplier, evidence: *quality }
+  missing-facts-tolerance:
+    status: available
+    value: 15
+    unit: USD/year
+    evidence:
+      sources: [p4-sc-la-workforce-guide]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Pre-launch household materiality in docs/SCOPE.md (#640), applied to missing provider facts.

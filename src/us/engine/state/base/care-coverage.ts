@@ -62,9 +62,22 @@ export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) 
         );
   if (
     excluded &&
-    ["US-IA", "US-KS", "US-MA", "US-ME", "US-MN", "US-NE", "US-NJ", "US-NM", "US-NY", "US-VT", "US-WI"].includes(
-      input.data.jurisdiction,
-    ) &&
+    [
+      "US-AR",
+      "US-KY",
+      "US-LA",
+      "US-IA",
+      "US-KS",
+      "US-MA",
+      "US-ME",
+      "US-MN",
+      "US-NE",
+      "US-NJ",
+      "US-NM",
+      "US-NY",
+      "US-VT",
+      "US-WI",
+    ].includes(input.data.jurisdiction) &&
     federal
   ) {
     const fsa = program(federal, "incomeTax", "us-federal-dependent-care-fsa-v1", unit.filingStatus);

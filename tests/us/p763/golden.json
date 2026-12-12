@@ -1,0 +1,25 @@
+{
+  "ar": {
+    "ordinary": 120,
+    "halfDollar": 9,
+    "fullRefund": 210,
+    "mixedRefund": 53,
+    "firstStep": 204,
+    "lastStep": 126,
+    "floor": 120,
+    "twoPeople": 240,
+    "afterBenefits": 40,
+    "lowerEarner": 80
+  },
+  "ky": { "ordinary": 210, "lowLiability": 0, "allowedOnly": 25, "combined": 140 },
+  "la": {
+    "low": 675,
+    "birthdayFacility": 1350,
+    "twoChildren": 1350,
+    "twoCertificates": 3375,
+    "tiers": [[25001, 239], [35000, 239], [35001, 80], [60000, 80], [60001, 25]],
+    "lowToHigh": 105,
+    "smallHigh": 13,
+    "facilityHalf": 53
+  }
+}
