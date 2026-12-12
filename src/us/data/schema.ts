@@ -397,6 +397,8 @@ export const federalDataSchema = z.strictObject({
     health: z.strictObject({
       singleAnnualPremium: derivedDatumSchema("USD/year"),
       familyAnnualPremium: derivedDatumSchema("USD/year"),
+      // The loader supplies Hawaii's regional PHC rule to callers that resolve wages from federal defaults alone.
+      hawaiiPrepaidHealth: programSetSchema("employee-payroll").optional(),
       payer: z.literal("higher-gross-wages"),
       treatment: z.literal("section125"),
       noWages: z.literal("no-workplace-contribution"),

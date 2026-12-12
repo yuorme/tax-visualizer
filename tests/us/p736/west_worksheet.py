@@ -156,7 +156,7 @@ def worker_payments(state, unit):
     for adult in adults:
         gross = adult["grossAnnualWages"]
         premium = min(gross, adult.get("annualHealthPremium", default_premium if adult["id"] == payer else 0))
-        if state == "HI" and gross >= 12 * 1387:
+        if state == "HI" and "annualHealthPremium" not in adult and gross >= 12 * 1387:
             premium -= max(0, min(premium, 1672) - .015 * gross)
         section125 = premium if adult.get("healthPremiumTreatment", "section125") == "section125" else 0
         traditional = adult.get("traditional401kAnnual", 0)
