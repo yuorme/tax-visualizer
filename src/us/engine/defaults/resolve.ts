@@ -1,4 +1,3 @@
-import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { outsideWorkingAgeCoverage, overridesFor, parseScenario, type UsScenario } from "../../contracts/household.ts";
 import type {
   HouseholdDefaultsResolver,
@@ -6,11 +5,18 @@ import type {
   SharedHouseholdQuantities,
   WageBaseCalculator,
 } from "../../contracts/stages.ts";
-import type { Covered, Datum, Evidence, ResolvedInput, Unit } from "../../contracts/values.ts";
-import type { FederalData, JurisdictionData } from "../../data/schema.ts";
-import { benefitStatements, socialSecurityMaxTaxableRate } from "../federal/seniors.ts";
+import type { Covered, Datum, Evidence, Jurisdiction, ResolvedInput, Unit } from "../../contracts/values.ts";
+import type { FederalData, JurisdictionData, UsYearData } from "../../data/schema.ts";
+import { covered, group, program } from "../federal/parameters.ts";
+import {
+  benefitStatements,
+  benefitWorksheet,
+  seniorProgram,
+  socialSecurityMaxTaxableRate,
+} from "../federal/seniors.ts";
+import { fixedCellReturns, materialSalesRange, priceSalesCells } from "../household/sales-table.ts";
 import { resolveIndianaCountyTax } from "../state/base/regions/mw/indiana.ts";
-import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
+import { decimalProduct } from "../wage-arithmetic.ts";
 
 export function resolveInput<U extends Unit>(datum: Datum<U>, entry?: number): ResolvedInput<U> {
   if (entry !== undefined) return entered(entry, datum.unit);
@@ -90,7 +96,7 @@ function moneyCents(value: number): bigint {
 }
 
 // The returned bounds are for the joint return, even when the taxable amount was allocated between recipients.
-function netBenefitCents(scenario: UsScenario, federal: FederalData) {
+function netBenefitCents(scenario: UsScenario, federal: FederalData, otherIncome: bigint) {
   let taxable = 0n;
   let known = 0n;
   let unknown = 0n;
@@ -111,19 +117,43 @@ function netBenefitCents(scenario: UsScenario, federal: FederalData) {
     const ratePercent = BigInt(Math.round(rate * 100));
     const leastNet = (leastTaxable * 100n + ratePercent - 1n) / ratePercent;
     if (leastNet > minimum) minimum = leastNet < maximum ? leastNet : maximum;
+    // The filed amount can include income outside the modeled return. Tighten the statutory cap only
+    // when the reported wages, pension and taxable recoveries can account for line 6b at gross.
+    const unit = scenario.filingUnit;
+    const worksheet = covered(() => {
+      const params = program(federal, "incomeTax", seniorProgram, unit.filingStatus).params;
+      return benefitWorksheet(group(params["social-security-taxability"], "social-security-taxability"), unit);
+    });
+    if (worksheet.status === "complete") {
+      const fits = (net: bigint) =>
+        worksheet.value.taxableAtNet(Number(net) / 100, Number(otherIncome) / 100) >= Number(leastTaxable) / 100;
+      if (fits(maximum)) {
+        let high = maximum;
+        while (minimum < high) {
+          const mid = (minimum + high) / 2n;
+          if (fits(mid)) high = mid;
+          else minimum = mid + 1n;
+        }
+      }
+    }
   }
   return { minimum, maximum };
 }
 
 type Spending = Pick<SharedHouseholdQuantities, "annualTaxableSpending" | "spendingRange">;
 
-export function spendingAtRate(quantities: Spending, rate: ResolvedInput<"percent">): ResolvedInput<"USD/year"> {
+export function spendingAtRate(
+  quantities: Spending,
+  rate: ResolvedInput<"percent">,
+  jurisdiction: Jurisdiction,
+  pricingElection = false,
+): ResolvedInput<"USD/year"> {
   const range = quantities.spendingRange;
   if (!range) return quantities.annualTaxableSpending;
-  // Compare the whole range before division by the table heading rate, including an exact $15 tie.
+  const prices = range.prices[jurisdiction];
   if (
-    rate.status === "available" &&
-    decimalProduct(range.cellSpread, rate.value) <= decimalProduct(materiality.annualTaxUsd, 100, range.headingRate)
+    (pricingElection && range.homeElection?.jurisdiction === jurisdiction) ||
+    (rate.status === "available" && !materialSalesRange(range.cells, prices, range.headingRate, rate.value))
   )
     return range.noRepayments;
   return missing(
@@ -132,49 +162,85 @@ export function spendingAtRate(quantities: Spending, rate: ResolvedInput<"percen
   );
 }
 
-export function resolveTableSpending(
+function resolveTableSpending(
   home: JurisdictionData | undefined,
   workers: SharedHouseholdQuantities["workers"],
   scenario: UsScenario,
-  federal: FederalData,
-  taxableRecovery = 0,
+  year: UsYearData,
+  eligibleHomeSalesTax?: number,
 ): Spending {
   const unavailable = (reason: string): Spending => ({ annualTaxableSpending: missing("USD/year", reason) });
   const grid = home?.sales.spending;
   if (!grid || grid.method === "missing") return unavailable(grid?.reason ?? "Home jurisdiction data missing");
   const { adults, dependents } = scenario.filingUnit;
   const familySize = adults.length + dependents.length;
-  let incomeCents = adults.reduce((sum, a) => sum + moneyCents(a.annualQualifyingPension ?? 0), 0n);
-  let spread = 0n;
+  const rows = grid.rows.filter(
+    r => familySize >= r.familySizeFrom && (r.familySizeThrough === null || familySize <= r.familySizeThrough),
+  );
+  let otherIncome = adults.reduce((sum, a) => sum + moneyCents(a.annualQualifyingPension ?? 0), 0n);
   if (grid.method === "bls-alaska") {
-    incomeCents += adults.reduce((sum, a) => sum + moneyCents(a.grossAnnualWages), 0n);
+    otherIncome += adults.reduce((sum, a) => sum + moneyCents(a.grossAnnualWages), 0n);
   } else {
     if (workers.status === "incomplete") return unavailable("Wage bases needed for IRS table income are missing");
     for (const w of workers.value) {
-      incomeCents +=
+      otherIncome +=
         moneyCents(w.grossAnnualWages) - moneyCents(w.section125Reduction) - moneyCents(w.traditional401kReduction);
     }
-    incomeCents += moneyCents(scenario.homeOverrides?.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount ?? 0);
-    incomeCents += moneyCents(taxableRecovery);
-    incomeCents += moneyCents(scenario.homeOverrides?.dcScheduleH?.annualRentalSupplement ?? 0);
-    const care = scenario.filingUnit.dependentCare ?? scenario.filingUnit.paScheduleDC;
-    incomeCents += moneyCents(care?.excludedDependentCareBenefits ?? 0);
-    const benefits = netBenefitCents(scenario, federal);
-    incomeCents += benefits.minimum;
-    spread = benefits.maximum - benefits.minimum;
+    otherIncome += moneyCents(scenario.homeOverrides?.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount ?? 0);
   }
-  const upper = incomeCents + spread;
-  const includesFamily = (r: (typeof grid.rows)[number]) =>
-    familySize >= r.familySizeFrom && (r.familySizeThrough === null || familySize <= r.familySizeThrough);
-  // A printed inclusive whole-dollar upper bound includes its cents up to the next whole dollar.
-  const row = grid.rows.find(
-    r =>
-      includesFamily(r) &&
-      upper >= moneyCents(r.incomeFrom) &&
-      (r.incomeThrough === null || upper < moneyCents(r.incomeThrough) + 100n),
-  );
+  const care = scenario.filingUnit.dependentCare ?? scenario.filingUnit.paScheduleDC;
+  const excluded =
+    moneyCents(scenario.homeOverrides?.dcScheduleH?.annualRentalSupplement ?? 0) +
+    moneyCents(care?.excludedDependentCareBenefits ?? 0);
+  const bounds = (recovery: number) => {
+    if (grid.method === "bls-alaska") return { lower: otherIncome, upper: otherIncome };
+    const taxable = otherIncome + moneyCents(recovery);
+    const benefits = netBenefitCents(scenario, year.federal, taxable);
+    return { lower: taxable + excluded + benefits.minimum, upper: taxable + excluded + benefits.maximum };
+  };
+  // Each printed inclusive whole-dollar upper bound includes cents up to the next dollar.
+  const intersects = (r: (typeof rows)[number], lower: bigint, upper: bigint) =>
+    upper >= moneyCents(r.incomeFrom) && (r.incomeThrough === null || lower < moneyCents(r.incomeThrough) + 100n);
+  const heading = grid.method === "irs-state-cell" ? grid.headingRate : undefined;
+  if (heading && heading.status !== "available") return unavailable("IRS heading rate missing");
+  const headingRate = heading?.value ?? 1;
+  const initial = bounds(0);
+  const cellBounds = new Map<number, ReturnType<typeof bounds>>();
+  const hasRecovery =
+    scenario.tenure === "owner" &&
+    home.housingCredits.status === "available" &&
+    home.housingCredits.programs.some(p => p.params["federal-treatment"] === "prior-year-property-tax-recovery");
+  const boundsForCell = (cell: number) => {
+    if (!hasRecovery) return initial;
+    const cached = cellBounds.get(cell);
+    if (cached) return cached;
+    const [bar] = fixedCellReturns(
+      scenario,
+      { ...year, jurisdictions: [home] },
+      cell / headingRate,
+      eligibleHomeSalesTax,
+    );
+    const recovery =
+      bar.incomeTax.status === "complete" ? (bar.incomeTax.value.federal.additionalLines.schedule1Line8z ?? 0) : 0;
+    const interval = bounds(recovery);
+    cellBounds.set(cell, interval);
+    return interval;
+  };
+
+  // Follow the no-additional-repayment return from the unrecovered row to its elected home recovery.
+  let interval = initial;
+  let row = rows.find(r => intersects(r, interval.upper, interval.upper));
+  const visited = new Set<number>();
+  while (row) {
+    if (visited.has(row.value))
+      return unavailable("Enter Annual taxable spending under Household to resolve the taxable property refund (#789)");
+    visited.add(row.value);
+    interval = boundsForCell(row.value);
+    if (intersects(row, interval.upper, interval.upper)) break;
+    row = rows.find(r => intersects(r, interval.upper, interval.upper));
+  }
   if (!row) return unavailable("No spending cell for home table income and IRS family size");
-  let headingRate = 1;
+  const { lower: incomeCents, upper } = interval;
   let annualTaxableSpending: ResolvedInput<"USD/year"> = {
     status: "available",
     value: row.value,
@@ -182,37 +248,65 @@ export function resolveTableSpending(
     origin: "Default",
     evidence: grid.evidence,
   };
-  if (grid.method === "irs-state-cell") {
-    if (grid.headingRate.status !== "available") return unavailable("IRS heading rate missing");
-    headingRate = grid.headingRate.value;
+  if (heading) {
     annualTaxableSpending = {
       ...annualTaxableSpending,
       value: row.value / headingRate,
       evidence: derivedEvidence(
-        [grid, grid.headingRate],
-        `Home IRS cell ${row.value} / source-edition heading rate ${headingRate}; table income cents ${incomeCents}${spread ? `–${upper}` : ""}, family size ${familySize}. Shopper spending only, not a Schedule A deduction.`,
+        [grid, heading],
+        `Home IRS cell ${row.value} / source-edition heading rate ${headingRate}; table income cents ${incomeCents}${incomeCents !== upper ? `–${upper}` : ""}, family size ${familySize}. Shopper spending only, not a Schedule A deduction.`,
       ),
     };
   }
-  if (incomeCents >= moneyCents(row.incomeFrom)) return { annualTaxableSpending };
-  const values = grid.rows
-    .filter(
-      r =>
-        includesFamily(r) &&
-        upper >= moneyCents(r.incomeFrom) &&
-        (r.incomeThrough === null || incomeCents < moneyCents(r.incomeThrough) + 100n),
-    )
-    .map(r => r.value);
-  const cellSpread = decimalSum(Math.max(...values), -Math.min(...values));
-  if (!cellSpread) return { annualTaxableSpending };
-  const spendingRange = { noRepayments: annualTaxableSpending, cellSpread, headingRate };
+  const statements = benefitStatements(scenario.filingUnit);
+  if (!statements.some(b => b.nontaxable === undefined)) return { annualTaxableSpending };
+  const cells = [
+    ...new Set(
+      rows
+        .filter(r => {
+          const { lower, upper } = boundsForCell(r.value);
+          return intersects(r, lower, upper);
+        })
+        .map(r => r.value),
+    ),
+  ];
+  if (cells.length <= 1) return { annualTaxableSpending };
+  annualTaxableSpending = {
+    ...annualTaxableSpending,
+    evidence: derivedEvidence(
+      [annualTaxableSpending],
+      "The missing benefit split assumes no additional repayments. " +
+        (annualTaxableSpending.evidence.derivation ?? ""),
+    ),
+  };
   const homeRate = resolveInput(home.sales.combinedRate, scenario.homeOverrides?.combinedSalesPercent);
-  return { annualTaxableSpending: spendingAtRate({ annualTaxableSpending, spendingRange }, homeRate), spendingRange };
+  const prices = statements.some(b => b.taxable > 0)
+    ? priceSalesCells(scenario, year, cells, headingRate, eligibleHomeSalesTax)
+    : {};
+  // Across positive IRS cells a fixed Schedule A payment makes all elected deductions and credits identical.
+  const fixedMaterial =
+    homeRate.status === "available" && materialSalesRange(cells, undefined, headingRate, homeRate.value);
+  const modeledMaterial =
+    homeRate.status === "available" &&
+    materialSalesRange(cells, prices[home.jurisdiction], headingRate, homeRate.value);
+  const spendingRange = {
+    noRepayments: annualTaxableSpending,
+    prices,
+    cells,
+    headingRate,
+    ...(modeledMaterial !== fixedMaterial && {
+      homeElection: { jurisdiction: home.jurisdiction, materialWithFixedDeduction: fixedMaterial },
+    }),
+  };
+  return {
+    annualTaxableSpending: spendingAtRate({ annualTaxableSpending, spendingRange }, homeRate, home.jurisdiction),
+    spendingRange,
+  };
 }
 
 /** Inject P5's wage calculator to keep Section 125/401(k) rules in their owning module. */
 export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalculator): HouseholdDefaultsResolver {
-  return (raw, data) => {
+  return (raw, data, eligibleHomeSalesTax) => {
     const scenario = parseScenario(raw);
     if (scenario.year !== data.year) throw new Error("Scenario and data year must match");
     const { household: entries, filingUnit } = scenario;
@@ -286,7 +380,7 @@ export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalc
         origin: filingUnit.defaultPremiumPayerId === undefined ? "Default" : "User-entered",
       },
       ...(entries.annualTaxableSpending === undefined
-        ? resolveTableSpending(home, workers, scenario, data.federal)
+        ? resolveTableSpending(home, workers, scenario, data, eligibleHomeSalesTax)
         : { annualTaxableSpending: entered(entries.annualTaxableSpending, "USD/year") }),
       homeValue: resolveInput(
         home?.housing.medianOwnerValue ?? { status: "missing", unit: "USD", reason: "Home value default missing" },

@@ -1,0 +1,291 @@
+Title: 26 U.S.C. §86, taxable Social Security benefits (2024 edition)
+URL: https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 613ab344f9ba99bbde0f5d4047470e194672fa39de585bad79d510f9875b01d7
+Publication date modified: 2026-02-24
+PDF pages: 1-2 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 5 ---
+
+Page 508TITLE 26—INTERNAL REVENUE CODE§ 86
+‘‘(2) $18,000, in the case of a joint return under sec-
+tion 6013, or
+‘‘(3) zero, in the case of a taxpayer who—
+‘‘(A) is married at the close of the taxable year
+(within the meaning of section 143) but does not file
+a joint return for such year, and
+‘‘(B) does not live apart from his spouse at all
+times during the taxable year.’’
+1983—Subsec. (a). Pub. L. 98–21, § 122(c)(2), struck out
+‘‘, section 105(d),’’ after ‘‘section 86’’.
+Pub. L. 98–21, § 121(f)(1), inserted ‘‘section 86,’’ after
+‘‘this section,’’.
+1982—Subsec. (b)(1). Pub. L. 97–248, § 611(a)(1), sub-
+stituted ‘‘$12,000’’ for ‘‘$20,000’’.
+Subsec. (b)(2). Pub. L. 97–248, § 611(a)(2), substituted
+‘‘$18,000’’ for ‘‘$25,000’’.
+1981—Subsec. (a). Pub. L. 97–34 substituted ‘‘this sec-
+tion, section 105(d), and section 221’’ for ‘‘this section
+and without regard to section 105(d)’’ in parenthetical
+provision preceding par. (1).
+Statutory Notes and Related Subsidiaries
+EFFECTIVE DATE OF 2021 AMENDMENT
+Amendment by Pub. L. 117–2 applicable to taxable
+years beginning after Dec. 31, 2019, see section 9042(c) of
+Pub. L. 117–2, set out as a note under section 74 of this
+title.
+EFFECTIVE DATE OF 2014 AMENDMENT
+Amendment by Pub. L. 113–295 effective Dec. 19, 2014,
+subject to a savings provision, see section 221(b) of Pub.
+L. 113–295, set out as a note under section 1 of this title.
+EFFECTIVE DATE OF 2009 AMENDMENT
+Pub. L. 111–5, div. B, title I, § 1007(b), Feb. 17, 2009, 123
+Stat. 317, provided that: ‘‘The amendment made by this
+section [amending this section] shall apply to taxable
+years beginning after December 31, 2008.’’
+EFFECTIVE DATE OF 1986 AMENDMENT
+Amendment by Pub. L. 99–514 applicable to amounts
+received after Dec. 31, 1986, in taxable years ending
+after such date, see section 151(b) of Pub. L. 99–514, set
+out as a note under section 1 of this title.
+EFFECTIVE DATE OF 1983 AMENDMENT
+Amendment by section 121(f)(1) of Pub. L. 98–21 appli-
+cable to benefits received after Dec. 31, 1983, in taxable
+years ending after such date, except for any portion of
+a lump-sum payment of social security benefits re-
+ceived after Dec. 31, 1983, if the generally applicable
+payment date for such portion was before Jan. 1, 1984,
+see section 121(g) of Pub. L. 98–21, set out as an Effec-
+tive Date note under section 86 of this title.
+Amendment by section 122(c)(2) of Pub. L. 98–21 appli-
+cable to taxable years beginning after Dec. 31, 1983, ex-
+cept that if an individual’s annuity starting date was
+deferred under section 105(d)(6) of this title as in effect
+on the day before Apr. 20, 1983, such deferral shall end
+on the first day of such individual’s first taxable year
+beginning after Dec. 31, 1983, see section 122(d) of Pub.
+L. 98–21, set out as a note under section 22 of this title.
+EFFECTIVE DATE OF 1982 AMENDMENT
+Pub. L. 97–248, title VI, § 611(b), Sept. 3, 1982, 96 Stat.
+706, as amended by Pub. L. 99–514, § 2, Oct. 22, 1986, 100
+Stat. 2095, provided that:
+‘‘(1) COMPENSATION PAID AFTER 1981.—The amendments
+made by this section [amending this section] shall
+apply to payments of unemployment compensation
+made after December 31, 1981, in taxable years ending
+after such date.
+‘‘(2) NO ADDITION TO TAX FOR UNDERPAYMENT OF ESTI-
+MATED TAX ATTRIBUTABLE TO APPLICATION OF AMEND-
+MENTS TO COMPENSATION PAID IN 1982.—No addition to
+tax shall be made under section 6654 of the Internal
+Revenue Code of 1986 [formerly I.R.C. 1954] with respect
+to any underpayment to the extent such underpayment
+is attributable to unemployment compensation which
+is received during 1982 and which (but for the amend-
+ments made by subsection (a)) would not be includable
+in gross income.
+‘‘(3) SPECIAL RULE FOR FISCAL YEAR TAXPAYERS.—In
+the case of a taxable year (other than a calendar year)
+which includes January 1, 1982—
+‘‘(A) the amendments made by this section shall be
+applied by taking into account the entire amount of
+unemployment compensation received during such
+taxable year, but
+‘‘(B) the increase in gross income for such taxable
+year as a result of such amendments shall not exceed
+the amount of unemployment compensation paid
+after December 31, 1981.
+‘‘(4) UNEMPLOYMENT COMPENSATION DEFINED.—For pur-
+poses of this subsection, the term ‘unemployment com-
+pensation’ has the meaning given to such term by sec-
+tion 85(c) [now 85(b)] of the Internal Revenue Code of
+1986.’’
+EFFECTIVE DATE OF 1981 AMENDMENT
+Amendment by Pub. L. 97–34 applicable to taxable
+years beginning after Dec. 31, 1981, see section 103(d) of
+Pub. L. 97–34, set out as a note under section 62 of this
+title.
+EFFECTIVE DATE
+Pub. L. 95–600, title I, § 112(d), Nov. 6, 1978, 92 Stat.
+2778, as amended by Pub. L. 98–369, div. A, title X,
+§ 1075(a), July 18, 1984, 98 Stat. 1053, provided that: ‘‘The
+amendments made by this section [enacting this sec-
+tion and section 6050B of this title] shall apply to pay-
+ments of unemployment compensation made after De-
+cember 31, 1978, in taxable years ending after such date,
+except that such amendments shall not apply to pay-
+ments made for weeks of unemployment ending before
+December 1, 1978.’’
+WAIVER OF STATUTE OF LIMITATIONS
+Pub. L. 98–369, div. A, title X, § 1075(b), July 18, 1984,
+98 Stat. 1053, provided that: ‘‘If credit or refund of any
+overpayment of tax resulting from the amendment
+made by subsection (a) [amending section 112(d) of Pub.
+L. 95–600, set out as an Effective Date note above] is
+barred on the date of the enactment of this Act [July
+18, 1984] or at any time during the 1-year period begin-
+ning on the date of the enactment of this Act by the op-
+eration of any law or rule of law (including res judi-
+cata), refund or credit of such overpayment (to the ex-
+tent attributable to the amendment made by sub-
+section (a)) may, nevertheless, be made or allowed if
+claim therefor is filed before the close of such 1-year
+period.’’
+§ 86. Social security and tier 1 railroad retire-
+ment benefits
+(a) In general
+(1) In general
+Except as provided in paragraph (2), gross in-
+come for the taxable year of any taxpayer de-
+scribed in subsection (b) (notwithstanding sec-
+tion 207 of the Social Security Act) includes
+social security benefits in an amount equal to
+the lesser of—
+(A) one-half of the social security benefits
+received during the taxable year, or
+(B) one-half of the excess described in sub-
+section (b)(1).
+(2) Additional amount
+In the case of a taxpayer with respect to
+whom the amount determined under sub-
+section (b)(1)(A) exceeds the adjusted base
+amount, the amount included in gross income
+
+--- PDF page 2 of 5 ---
+
+Page 509 TITLE 26—INTERNAL REVENUE CODE § 86
+under this section shall be equal to the lesser
+of—
+(A) the sum of—
+(i) 85 percent of such excess, plus
+(ii) the lesser of the amount determined
+under paragraph (1) or an amount equal to
+one-half of the difference between the ad-
+justed base amount and the base amount
+of the taxpayer, or
+(B) 85 percent of the social security bene-
+fits received during the taxable year.
+(b) Taxpayers to whom subsection (a) applies
+(1) In general
+A taxpayer is described in this subsection
+if—
+(A) the sum of—
+(i) the modified adjusted gross income of
+the taxpayer for the taxable year, plus
+(ii) one-half of the social security bene-
+fits received during the taxable year, ex-
+ceeds
+(B) the base amount.
+(2) Modified adjusted gross income
+For purposes of this subsection, the term
+‘‘modified adjusted gross income’’ means ad-
+justed gross income—
+(A) determined without regard to this sec-
+tion and sections 85(c), 135, 137, 221, 911, 931,
+and 933, and
+(B) increased by the amount of interest re-
+ceived or accrued by the taxpayer during the
+taxable year which is exempt from tax.
+(c) Base amount and adjusted base amount
+For purposes of this section—
+(1) Base amount
+The term ‘‘base amount’’ means—
+(A) except as otherwise provided in this
+paragraph, $25,000,
+(B) $32,000 in the case of a joint return, and
+(C) zero in the case of a taxpayer who—
+(i) is married as of the close of the tax-
+able year (within the meaning of section
+7703) but does not file a joint return for
+such year, and
+(ii) does not live apart from his spouse at
+all times during the taxable year.
+(2) Adjusted base amount
+The term ‘‘adjusted base amount’’ means—
+(A) except as otherwise provided in this
+paragraph, $34,000,
+(B) $44,000 in the case of a joint return, and
+(C) zero in the case of a taxpayer described
+in paragraph (1)(C).
+(d) Social security benefit
+(1) In general
+For purposes of this section, the term ‘‘so-
+cial security benefit’’ means any amount re-
+ceived by the taxpayer by reason of entitle-
+ment to—
+(A) a monthly benefit under title II of the
+Social Security Act, or
+(B) a tier 1 railroad retirement benefit.
+(2) Adjustment for repayments during year
+(A) In general
+For purposes of this section, the amount of
+social security benefits received during any
+taxable year shall be reduced by any repay-
+ment made by the taxpayer during the tax-
+able year of a social security benefit pre-
+viously received by the taxpayer (whether or
+not such benefit was received during the tax-
+able year).
+(B) Denial of deduction
+If (but for this subparagraph) any portion
+of the repayments referred to in subpara-
+graph (A) would have been allowable as a de-
+duction for the taxable year under section
+165, such portion shall be allowable as a de-
+duction only to the extent it exceeds the so-
+cial security benefits received by the tax-
+payer during the taxable year (and not re-
+paid during such taxable year).
+(3) Workmen’s compensation benefits sub-
+stituted for social security benefits
+For purposes of this section, if, by reason of
+section 224 of the Social Security Act (or by
+reason of section 3(a)(1) of the Railroad Retire-
+ment Act of 1974), any social security benefit
+is reduced by reason of the receipt of a benefit
+under a workmen’s compensation act, the
+term ‘‘social security benefit’’ includes that
+portion of such benefit received under the
+workmen’s compensation act which equals
+such reduction.
+(4) Tier 1 railroad retirement benefit
+For purposes of paragraph (1), the term ‘‘tier
+1 railroad retirement benefit’’ means—
+(A) the amount of the annuity under the
+Railroad Retirement Act of 1974 equal to the
+amount of the benefit to which the taxpayer
+would have been entitled under the Social
+Security Act if all of the service after De-
+cember 31, 1936, of the employee (on whose
+employment record the annuity is being
+paid) had been included in the term ‘‘em-
+ployment’’ as defined in the Social Security
+Act, and
+(B) a monthly annuity amount under sec-
+tion 3(f)(3) of the Railroad Retirement Act of
+1974.
+(5) Effect of early delivery of benefit checks
+For purposes of subsection (a), in any case
+where section 708 of the Social Security Act
+causes social security benefit checks to be de-
+livered before the end of the calendar month
+for which they are issued, the benefits in-
+volved shall be deemed to have been received
+in the succeeding calendar month.
+(e) Limitation on amount included where tax-
+payer receives lump-sum payment
+(1) Limitation
+If—
+(A) any portion of a lump-sum payment of
+social security benefits received during the
+taxable year is attributable to prior taxable
+years, and
+(B) the taxpayer makes an election under
+this subsection for the taxable year,
+then the amount included in gross income under
+this section for the taxable year by reason of the
+receipt of such portion shall not exceed the sum
+of the increases in gross income under this chap-
+ter for prior taxable years which would result
