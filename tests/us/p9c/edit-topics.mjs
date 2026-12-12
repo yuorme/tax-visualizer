@@ -90,6 +90,29 @@ async function exercise(page) {
 
   const nyOwner = structuredClone(ny);
   delete nyOwner.homeOverrides;
+  const hawaii = structuredClone(nyOwner);
+  hawaii.home = "US-HI";
+  delete hawaii.filingUnit.adults[0].annualHealthPremium;
+  await open(link(hawaii));
+  await topic("Household");
+  const premiumInfo = page.getByRole("button", { name: "About earner 1 annual health premium (usd)", exact: true });
+  await premiumInfo.scrollIntoViewIfNeeded();
+  await premiumInfo.focus();
+  const tip = page.locator("#tip");
+  await tip.waitFor();
+  const disclosure = await tip.textContent();
+  assert.match(disclosure, /level monthly wages and full-year employee-only coverage/);
+  assert.match(disclosure, /1\.5% of each month's gross wages/);
+  assert.match(disclosure, /part-year coverage, uneven pay or dependent coverage/);
+  assert.match(disclosure, /withheld for the year.*annual health premium field under Household → Advanced/);
+  assert.ok(
+    await tip.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight;
+    }),
+    "Hawaii premium tooltip fits in the viewport",
+  );
+  await fits();
   await open(link(nyOwner));
   await topic("Home");
   await level("Advanced");

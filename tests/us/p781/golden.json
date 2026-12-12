@@ -1,0 +1,22 @@
+{
+  "single": {
+    "wages": 60000,
+    "premium": 900,
+    "taxableWages": 59100,
+    "incomeTax": 4915,
+    "stateTax": 2689,
+    "socialSecurity": 3664.2,
+    "medicare": 856.95,
+    "tdi": 295.5,
+    "total": 12420.65
+  },
+  "family": { "wages": [90000, 40000], "premiums": [0, 6399], "tdi": 558.005 },
+  "singleDefaults": [
+    { "wages": 0, "premium": 0 },
+    { "wages": 16643.99, "premium": 1672 },
+    { "wages": 16644, "premium": 249.66 },
+    { "wages": 16645, "premium": 249.675 },
+    { "wages": 111466, "premium": 1671.99 },
+    { "wages": 111467, "premium": 1672 }
+  ]
+}
