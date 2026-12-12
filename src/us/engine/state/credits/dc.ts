@@ -19,6 +19,24 @@ import {
 } from "./shared.ts";
 import type { CreditInput, CreditRegistry } from "./types.ts";
 
+// Pre-launch US coverage policy. This is a bound on uncertainty, independent of the statutory credit cap.
+const elcMateriality = 15;
+type CarePayment = NonNullable<
+  NonNullable<CreditInput["filingUnit"]["dependents"][number]["dcChildCare"]>["payments"]
+>[number];
+
+function elcAward(
+  payments: readonly CarePayment[],
+  maximum: number,
+  lastServiceMonth: number,
+  firstServiceMonth: number,
+) {
+  const paid = payments
+    .filter(p => p.qualifiedDcFacility && p.serviceMonth <= lastServiceMonth && p.serviceMonth >= firstServiceMonth)
+    .map(p => p.amountPaid);
+  return Math.min(maximum, Math.round(decimalSum(...paid)));
+}
+
 function monthEnd(params: Fields, key: string): number {
   const date = params[key];
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date))
@@ -331,59 +349,67 @@ export const districtCredits: CreditRegistry = {
       const testMonth = monthEnd(params, "age-test-date");
       const lastPreKMonth = monthEnd(params, "pre-k-eligible-expenses-through");
       const maximum = number(params, "keeping-care-maximum", "USD/year");
+      const ageLimit = number(params, "keeping-care-age-under", "years");
+      const preKAge = number(params, "pre-k-minimum-age", "years");
+      const lastService = (age: number) => (age >= preKAge ? lastPreKMonth : 12);
       const employerGap = () =>
         new CoverageError(
           "dcChildCare.employerBenefits",
           "Schedule ELC needs the eligible payments behind the employer benefit. See #679 (https://github.com/yuorme/tax-visualizer/issues/679).",
         );
       let total = 0;
+      let uncertainty = 0;
+      let gap: CoverageError | undefined;
       for (const child of filingUnit.dependents) {
-        if (!section24Dependent(child)) continue;
+        // Before the birthday the child could be one year younger at the age test.
+        if (!section24Dependent(child) || child.age > ageLimit) continue;
         const care = child.dcChildCare;
         const shared = filingUnit.dependentCare?.persons.find(p => p.personId === child.id)?.netExpenses;
-        const ageLimit = number(params, "keeping-care-age-under", "years");
         if (!care) {
-          // Before the birthday the child could be one year younger at the September test.
-          if (child.age > ageLimit) continue;
-          if (excluded > 0) throw employerGap();
-          const possible =
-            typeof shared === "number"
-              ? shared > 0
-              : shared?.some(
-                  p =>
-                    p.qualifiedDcFacility &&
-                    p.amountPaid > 0 &&
-                    (child.age <= number(params, "pre-k-minimum-age", "years") || p.serviceMonth <= lastPreKMonth),
-                );
-          if (possible)
-            throw new CoverageError(
-              "dcChildCare",
-              "Enter the child's birth month, subsidy and claimant facts for Schedule ELC",
-            );
+          if (excluded > 0) {
+            uncertainty += maximum;
+            gap ??= employerGap();
+            continue;
+          }
+          // The youngest possible age allows the broadest service window. A newborn's earliest possible birth is January.
+          const upper = Array.isArray(shared)
+            ? elcAward(shared, maximum, lastService(child.age - 1), 1)
+            : Math.min(maximum, Math.round(shared ?? 0));
+          if (!upper) continue;
+          uncertainty += upper; // A subsidy or another claimant can reduce the award to zero.
+          gap ??= new CoverageError(
+            "dcChildCare",
+            "Enter the child's birth month, subsidy and claimant facts for Schedule ELC in Dependent care",
+          );
+          // With known monthly payments, use a January birth, no DC subsidy and no competing claimant.
+          // An annual total alone does not establish eligible Schedule ELC payments.
+          if (Array.isArray(shared) && child.age < ageLimit)
+            total += elcAward(shared, maximum, lastService(child.age), 1);
           continue;
         }
         if (care.claimedByAnotherTaxpayer || care.receivedDistrictSubsidy) continue;
         const age = child.age - Number(care.birthMonth > testMonth);
         if (age >= ageLimit) continue;
-        const preK = age >= number(params, "pre-k-minimum-age", "years");
         const payments = Array.isArray(shared) ? shared : care.payments;
-        if (!payments && shared !== 0 && !excluded)
-          throw new CoverageError(
-            "dcChildCare.payments",
-            "Itemize the child's care payments by service month and facility",
-          );
-        const paid = (payments ?? [])
-          .filter(
-            p =>
-              p.qualifiedDcFacility &&
-              (!preK || p.serviceMonth <= lastPreKMonth) &&
-              (child.age > 0 || p.serviceMonth >= care.birthMonth),
-          )
-          .map(p => p.amountPaid);
-        const award = Math.min(maximum, Math.round(decimalSum(...paid)));
-        if (excluded > 0 && award < maximum) throw employerGap();
+        if (!payments && !excluded) {
+          // An annual amount bounds the possible award. With no amount at all there is no such bound.
+          const upper = Math.min(maximum, Math.round(typeof shared === "number" ? shared : maximum));
+          uncertainty += upper;
+          if (upper)
+            gap ??= new CoverageError(
+              "dcChildCare.payments",
+              "Itemize the child's Schedule ELC payments by service month and facility in Dependent care",
+            );
+          continue;
+        }
+        const award = elcAward(payments ?? [], maximum, lastService(age), child.age === 0 ? care.birthMonth : 1);
+        if (excluded > 0 && award < maximum) {
+          uncertainty += maximum - award;
+          gap ??= employerGap();
+        }
         total += award;
       }
+      if (gap && uncertainty > elcMateriality) throw gap;
       return { amount: total };
     },
   },

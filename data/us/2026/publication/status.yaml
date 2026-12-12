@@ -256,16 +256,6 @@ jurisdictions:
           - single-senior-retired/renter
           - single-senior-working-pension/renter
       - check: complete
-        path: dcChildCare
-        issues:
-          - 733
-        reason: Enter the child's birth month, subsidy and claimant facts for Schedule ELC
-        profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
-      - check: complete
         path: filingUnit.adults
         issues:
           - 724
@@ -288,6 +278,7 @@ jurisdictions:
           - 702
         reason: Enter the rental supplement and whether the property is a taxable private rental (#702)
         profiles:
+          - hoh-child-care/renter
           - hoh-eitc-two-children/renter
           - hoh-one-child/renter
           - mfj-eitc-two-children/renter

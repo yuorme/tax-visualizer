@@ -48,6 +48,13 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   const home = results.find(r => r.jurisdiction === scenario.home);
   const away = results.find(r => r.jurisdiction === destination);
   const local = jurisdictions.find(j => j.jurisdiction === scenario.home)?.localIncome;
+  const credits = jurisdictions.find(j => j.jurisdiction === scenario.home)?.incomeTax.credits;
+  const dcCareAge =
+    credits?.status === "available"
+      ? credits.programs.find(program => program.program === "dc-keeping-child-care-affordable-credit-v1")?.params[
+          "keeping-care-age-under"
+        ]
+      : undefined;
   const benchmark = local?.status === "available" ? local.benchmark?.grossAnnualWages : undefined;
   const basicLocalRate = local?.status === "available" ? local.basicEffectivePercentOfGross : undefined;
   const aboveBenchmark =
@@ -109,6 +116,10 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     basicLocalRate,
     aboveBenchmark,
     federalLimits: federalTopicLimits(data.federal),
+    dcCareAgeLimit:
+      typeof dcCareAge === "object" && "status" in dcCareAge && dcCareAge.status === "available"
+        ? dcCareAge.value
+        : undefined,
   };
 }
 export type TopicEstimate = ReturnType<typeof topicEstimate>;
