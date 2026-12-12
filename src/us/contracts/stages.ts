@@ -32,7 +32,6 @@ export interface SharedHouseholdQuantities {
   premiumPayer: { workerId: string | null; origin: "Default" | "User-entered" };
   annualTaxableSpending: ResolvedInput<"USD/year">;
   // An omitted benefit split can move the shared spending estimate across IRS cells. Each bar prices the spread.
-  recoveryCellPrices?: SalesTablePrices;
   spendingRange?: {
     noRepayments: ResolvedInput<"USD/year">;
     cells: readonly number[];
@@ -236,7 +235,11 @@ export type FederalProvisionalCalculator = (input: {
 
 export type WageBaseCalculator = (scenario: UsScenario, data: FederalData) => Covered<readonly WorkerWageBases[]>;
 /** Resolves shared amounts and provenance, including US gallons, once before jurisdiction resolution. */
-export type HouseholdDefaultsResolver = (scenario: UsScenario, data: UsYearData) => SharedHouseholdQuantities;
+export type HouseholdDefaultsResolver = (
+  scenario: UsScenario,
+  data: UsYearData,
+  eligibleHomeSalesTax?: number,
+) => SharedHouseholdQuantities;
 export type JurisdictionInputsResolver = (input: {
   scenario: UsScenario;
   quantities: SharedHouseholdQuantities;

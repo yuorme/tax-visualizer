@@ -5,12 +5,31 @@ import type { UsYearData } from "../../data/schema.ts";
 import { calculateHousehold } from "../household.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 
-/** Fix spending before the nested calculation, so each return runs its normal elections exactly once per cell. */
-export function priceSalesCells(scenario: UsScenario, data: UsYearData, cells: readonly number[], headingRate: number) {
+/** Enter shopper spending once so pricing a candidate never starts another table lookup. */
+export function fixedCellReturns(
+  scenario: UsScenario,
+  data: UsYearData,
+  spending: number,
+  eligibleHomeSalesTax?: number,
+) {
+  const fixed = { ...scenario, household: { ...scenario.household, annualTaxableSpending: spending } };
+  const salesTaxOverride =
+    eligibleHomeSalesTax === undefined
+      ? undefined
+      : { home: scenario.home, year: scenario.year, eligibleGeneralSalesTax: eligibleHomeSalesTax };
+  return calculateHousehold(fixed, data, { salesTaxOverride }).results;
+}
+
+export function priceSalesCells(
+  scenario: UsScenario,
+  data: UsYearData,
+  cells: readonly number[],
+  headingRate: number,
+  eligibleHomeSalesTax?: number,
+) {
   const prices: SalesTablePrices = {};
-  for (const cell of new Set(cells)) {
-    const fixed = { ...scenario, household: { ...scenario.household, annualTaxableSpending: cell / headingRate } };
-    for (const { jurisdiction, tax } of calculateHousehold(fixed, data).results) {
+  for (const cell of cells) {
+    for (const { jurisdiction, tax } of fixedCellReturns(scenario, data, cell / headingRate, eligibleHomeSalesTax)) {
       prices[jurisdiction] ??= {};
       prices[jurisdiction][cell] =
         tax.netYearlyTax === null
