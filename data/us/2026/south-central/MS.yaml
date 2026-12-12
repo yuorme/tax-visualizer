@@ -25,7 +25,7 @@ incomeTax:
           estimated: true
           derivation: "Apply current DOR statutory deduction and exemption amounts in 2026; carry 2025 resident
             filing-unit and itemization instructions forward. These fixed statutory amounts are not indexed.
-            No care expenses, special allocated charitable-credit gifts, disability or veteran facts are
+            No special allocated charitable-credit gifts, disability or veteran facts are
             assumed, per #425."
         params:
           wage-starting-point: federal-income-wages
@@ -161,8 +161,7 @@ incomeTax:
           vintage: 2025; 2026
           basis: derived
           estimated: true
-          derivation: "Per orchestrator decision on #425, assume no qualifying care expenses; dependent-care credit is
-            unused. Assume no specialized adopted-child, business, or preallocated charitable-credit
+          derivation: "Per #425, assume no specialized adopted-child, business, or preallocated charitable-credit
             entitlement absent a qualifying input. No state EITC or general child credit is listed in the
             resident credit inventory."
         params:
@@ -171,21 +170,9 @@ incomeTax:
             value: 0
             unit: USD/year
             evidence: *a3
-          reason: No applicable credit for the launch common case; excluded dependent-care parameters retained unused.
-          dependent-care-unused: true
-          dependent-care-federal-percent:
-            status: available
-            value: 25
-            unit: percent
-            evidence: *a1
-          dependent-care-federal-agi-maximum:
-            status: available
-            value: 50000
-            unit: USD/year
-            evidence: *a1
-          dependent-care-refundable: false
-      - id: ms-unused-dependent-care
-        program: unmodelled-dependent-care
+          reason: No general child credit or state EITC for ordinary wage households.
+      - id: ms-dependent-care
+        program: ms-dependent-care-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -195,21 +182,25 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a4
-          sources:
-            - p4-sc-ms-faq
-          vintage: "2026"
-          basis: published
-          estimated: false
+        evidence:
+          sources: [p4-sc-ms-faq, p4-sc-ms-return]
+          vintage: "2025 instructions; 2026 rule"
+          basis: derived
+          estimated: true
+          derivation: Carry the 2025 return credit order and whole-dollar reporting into 2026 (#669).
         params:
-          not-yet-modelled: true
-          unused: true
-          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          requires-care-claim: true
+          uses-filed-care-lines: true
           federal-credit-percent:
             status: available
             value: 25
             unit: percent
-            evidence: *a4
+            evidence: &a4
+              sources:
+                - p4-sc-ms-faq
+              vintage: "2026"
+              basis: published
+              estimated: false
           federal-agi-maximum:
             status: available
             value: 50000

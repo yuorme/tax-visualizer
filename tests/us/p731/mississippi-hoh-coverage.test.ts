@@ -107,7 +107,7 @@ test("#696 Mississippi age 65 and blind exemptions (Form 80-100 line 8) gap on t
   assert.equal(base.taxableIncome, 37100);
 });
 
-test("#669 a filed Form 2441 credit keeps the deferred Mississippi care gap without a household claim", () => {
+test("#764 filed Form 2441 lines leave both Mississippi base paths available without a household claim", () => {
   const input = msInput({ wages: [45000], status: "head-of-household", dependentFacts: [child(5)] });
   // Control: no care lines gives Head of Family, $45,000 - $3,400 - $9,500 = $32,100 taxable.
   const [control] = completeBase(calculateStateBase(input, options));
@@ -122,7 +122,13 @@ test("#669 a filed Form 2441 credit keeps the deferred Mississippi care gap with
       pass: "final",
       federal: { pass: "final", lines: { ...lines, additionalLines: { ...lines.additionalLines, [line]: 1050 } } },
     };
-    const results: string[][] = gapPaths(filed);
-    for (const paths of results) assert.deepEqual(paths, ["ms-unused-dependent-care"], line);
+    const [base] = completeBase(calculateStateBase(filed, options));
+    assert.deepEqual(base, control, line);
+    const candidates = completeBase(stateBaseCandidates(filed, options));
+    assert.deepEqual(
+      [...candidates].map(c => c.bases),
+      [[control]],
+      line,
+    );
   }
 });
