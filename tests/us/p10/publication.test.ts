@@ -137,15 +137,15 @@ test("launch profiles cover every SCOPE.md household and no separate returns", (
   );
 });
 
-test("the status file lists all 51 jurisdictions, links every blocker and holds each for acceptance", () => {
+test("the status file lists all 51 jurisdictions, links every blocker and records acceptance by jurisdiction", () => {
   assert.deepEqual(Object.keys(status.jurisdictions).sort(), [...jurisdictionSchema.options].sort());
   for (const blocker of [...status.launchBlockers, ...Object.values(status.jurisdictions).flatMap(j => j.blockers)])
     assert.ok(blocker.issues.length, `${blocker.check} ${blocker.path} links no issue`);
-  assert.equal(launch.pendingAcceptance?.issue, 736);
+  assert.equal(launch.acceptance.issue, 736);
   for (const code of jurisdictionSchema.options)
     assert.deepEqual(
       status.jurisdictions[code].blockers.filter(b => b.check === "acceptance").map(b => b.issues),
-      [[736]],
+      launch.acceptance.verifiedJurisdictions.includes(code) ? [] : [[736]],
       code,
     );
 });
@@ -158,13 +158,15 @@ test("a jurisdiction without findings stays withheld until acceptance and the ed
     barMilliseconds: [],
     skippedEdits: 0,
   };
-  const entry = jurisdictionStatus(clean, launch, []);
+  const pending = { ...launch, acceptance: { issue: 736, verifiedJurisdictions: [] } };
+  const entry = jurisdictionStatus(clean, pending, []);
   assert.deepEqual(
     entry.blockers.map(b => [b.check, b.issues]),
     [["acceptance", [736]]],
   );
   assert.equal(entry.status, "withheld");
-  const accepted = { ...launch, pendingAcceptance: undefined };
+  const accepted = { ...launch, acceptance: { issue: 736, verifiedJurisdictions: [clean.jurisdiction] } };
+  assert.equal(jurisdictionStatus({ ...clean, jurisdiction: "US-FL" }, accepted, []).status, "withheld");
   assert.deepEqual(jurisdictionStatus(clean, accepted, []), { status: "published", blockers: [] });
   const launchBlocker = {
     check: "editable-inputs" as const,

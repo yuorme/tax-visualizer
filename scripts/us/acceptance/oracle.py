@@ -41,6 +41,7 @@ def add_household(situation, row):
             "ssn_card_type": "CITIZEN" if person["eligibleSsn"] else "NONE",
             # No dividend is among the launch household's reported receipts.
             "ak_permanent_fund_dividend": 0,
+            "takes_up_ssi_if_eligible": False,
         }
         if pid in workers:
             worker = workers[pid]
@@ -81,6 +82,15 @@ def add_household(situation, row):
     for entity in ("families", "tax_units", "spm_units", "households"):
         situation[entity][key] = {"members": members}
     situation["spm_units"][key]["childcare_expenses"] = {year: sum(care.values())}
+    # No marketplace enrolment or cash/food assistance is reported by these synthetic households.
+    # PE otherwise imputes transfers that flow into state income tests and Oregon's federal tax subtraction.
+    situation["spm_units"][key].update({
+        "takes_up_tanf_if_eligible": {year: False},
+        "takes_up_snap_if_eligible": {year: False},
+    })
+    situation["tax_units"][key]["takes_up_aca_if_eligible"] = {year: False}
+    if row["state"] == "MN":
+        situation["tax_units"][key]["mn_renters_credit_qualifying_crp"] = {year: not owner}
     # Both calculators use the same estimated combined general sales taxes paid on Schedule A.
     situation["tax_units"][key].update({
         "state_sales_tax": {year: row["salesTax"]},
@@ -99,9 +109,25 @@ def capture(rows):
         "adjusted_gross_income", "taxable_income", "income_tax", "income_tax_refundable_credits", "eitc",
         "state_income_tax", "state_refundable_credits", "local_income_tax_before_refundable_credits",
         "household_refundable_local_tax_credits", "employee_social_security_tax", "employee_medicare_tax",
-        "additional_medicare_tax", "employee_state_payroll_tax",
+        "additional_medicare_tax", "employee_state_payroll_tax", "local_occupational_tax",
+        "state_property_tax_refunds", "nj_anchor", "state_withheld_income_tax", "local_income_tax",
+        "wv_sctc", "wv_homestead_excess_property_tax_credit", "tn_elderly_property_tax_relief",
+        "wa_senior_disabled_property_tax_exemption", "mi_home_heating_credit", "ok_stc", "wi_homestead_credit",
+        "mn_renters_credit", "vt_renter_credit", "nj_property_tax_relief", "md_montgomery_eitc",
     )
     values = {name: sim.calculate(name, 2026, map_to="household") for name in columns}
+    # Keep the independent run intact. A second run prices the filing with a common
+    # Schedule A line 5a input so a payment proxy can be distinguished from a formula error.
+    for key, row in zip(keys, rows, strict=True):
+        payment = row["incomeTaxPayment"]
+        if payment is not None:
+            situation["tax_units"][key]["state_and_local_sales_or_income_tax"] = {
+                2026: max(payment, row["salesTax"])
+            }
+    matched = Simulation(situation=situation)
+    for variable in ("income_tax", "state_income_tax"):
+        values[f"matched_payment_{variable}"] = matched.calculate(variable, 2026, map_to="household")
+    columns = tuple(values)
     index = {key: i for i, key in enumerate(sim.populations["household"].ids)}
     out = csv.writer(sys.stdout, lineterminator="\n")
     out.writerow(("state", "profile", "tenure", "digest", *columns))

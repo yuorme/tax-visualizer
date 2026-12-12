@@ -10,17 +10,15 @@ import {
 } from "../data/schema.ts";
 import { blockers, compareBlockers, type JurisdictionCheck } from "./check.ts";
 
-/** The acceptance blocker every jurisdiction carries until the launch comparisons exist. */
-export function acceptanceBlocker(launch: PublicationProfilesFile): PublicationBlocker | undefined {
-  const pending = launch.pendingAcceptance;
-  if (!pending) return undefined;
+/** Missing coverage in any fixture keeps the jurisdiction withheld. */
+export function acceptanceBlocker(launch: PublicationProfilesFile, code: Jurisdiction): PublicationBlocker | undefined {
+  const { issue, verifiedJurisdictions } = launch.acceptance;
+  if (verifiedJurisdictions.includes(code)) return undefined;
   return {
     check: "acceptance",
     path: "launch-profiles",
-    issues: [pending.issue],
-    reason:
-      "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; " +
-      `#${pending.issue}). The other checks prove completeness, signs and source IDs, not the amounts.`,
+    issues: [issue],
+    reason: `Independent launch comparisons are incomplete or outside the $15 threshold for ${code} (#${issue}).`,
     profiles: ["every launch profile"],
   };
 }
@@ -30,7 +28,7 @@ export function jurisdictionStatus(
   launch: PublicationProfilesFile,
   launchBlockers: readonly PublicationBlocker[],
 ): PublicationStatusFile["jurisdictions"][Jurisdiction] {
-  const acceptance = acceptanceBlocker(launch);
+  const acceptance = acceptanceBlocker(launch, check.jurisdiction);
   const found = [...blockers(check.findings, launch, check.jurisdiction), ...(acceptance ? [acceptance] : [])];
   found.sort(compareBlockers);
   return { status: found.length || launchBlockers.length ? "withheld" : "published", blockers: found };

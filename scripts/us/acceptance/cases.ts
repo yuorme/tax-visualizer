@@ -1,6 +1,6 @@
 // Both the oracle exporter and the comparison run publication's actual home scenario.
 import { createHash } from "node:crypto";
-import { taxYearSchema, type ResolvedInput } from "../../../src/us/contracts/values.ts";
+import { type ResolvedInput, taxYearSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
@@ -19,7 +19,10 @@ export function* launchCases() {
     for (const profile of launch.profiles) {
       for (const tenure of profile.tenures) {
         const scenario = profileScenario(profile, tenure, column.jurisdiction);
-        const { quantities: q, results: [result] } = calculateHousehold(scenario, homeData);
+        const {
+          quantities: q,
+          results: [result],
+        } = calculateHousehold(scenario, homeData);
         if (q.workers.status !== "complete") throw new Error(JSON.stringify(q.workers.gaps));
         const input = {
           year,
@@ -41,6 +44,12 @@ export function* launchCases() {
           charity: amount(q.annualCharitableGifts),
           medical: amount(q.annualUnreimbursedMedical),
           salesTax: amount(result.inputs.eligibleGeneralSalesTax),
+          // Used only in a second diagnostic simulation to isolate Schedule A payment assumptions.
+          // The acceptance simulation derives its own withholding independently.
+          incomeTaxPayment:
+            result.incomeTax.status === "complete"
+              ? result.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value
+              : null,
           spending: amount(q.annualTaxableSpending),
           miles: amount(q.annualMiles),
           litresPer100Km: amount(q.litresPer100Km),

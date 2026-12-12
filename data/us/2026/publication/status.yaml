@@ -11,7 +11,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-AL (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -35,7 +35,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-AK (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -59,7 +59,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-AZ (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -93,7 +93,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-AR (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -127,7 +127,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-CA (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -151,7 +151,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-CO (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -175,7 +175,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-CT (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -199,7 +199,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-DE (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -233,7 +233,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-DC (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -307,7 +307,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-FL (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -331,7 +331,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-GA (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -365,7 +365,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-HI (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -399,7 +399,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-ID (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -433,7 +433,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-IL (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -457,7 +457,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-IN (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -509,7 +509,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-IA (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -561,7 +561,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-KS (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -585,7 +585,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-KY (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -619,7 +619,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-LA (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -653,7 +653,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-ME (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -687,7 +687,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MD (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -711,7 +711,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MA (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -735,7 +735,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MI (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -759,7 +759,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MN (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -783,7 +783,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MS (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -827,7 +827,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MO (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -851,7 +851,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MT (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -875,7 +875,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NE (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -913,7 +913,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NV (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -937,7 +937,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NH (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -971,7 +971,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NJ (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -995,7 +995,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NM (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1029,7 +1029,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NY (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1053,7 +1053,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NC (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1077,7 +1077,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-ND (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1095,7 +1095,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-OH (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1203,7 +1203,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-OK (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1237,7 +1237,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-OR (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1261,7 +1261,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-PA (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1285,7 +1285,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-RI (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1319,7 +1319,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-SC (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1353,7 +1353,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-SD (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1377,7 +1377,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-TN (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1401,7 +1401,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-TX (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1425,7 +1425,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-UT (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1449,7 +1449,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-VT (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1473,7 +1473,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-VA (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1507,7 +1507,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-WA (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1531,7 +1531,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-WV (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1565,7 +1565,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-WI (#736).
         profiles:
           - every launch profile
       - check: complete
@@ -1589,7 +1589,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; #736). The other checks prove completeness, signs and source IDs, not the amounts."
+        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-WY (#736).
         profiles:
           - every launch profile
       - check: complete

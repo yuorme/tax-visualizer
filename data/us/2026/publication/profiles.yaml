@@ -22,9 +22,10 @@ year: 2026
 # browser worker is #734.
 performance: { maxBarMilliseconds: 100 }
 
-# Every jurisdiction stays withheld until independent hand/table and pinned PolicyEngine comparisons exist for
-# each launch profile (docs/SCOPE.md). The checks here prove completeness, signs and source IDs, not the amounts.
-pendingAcceptance: { issue: 736 }
+# tests/us/p736 verifies this list against the pinned capture, hand worksheets and complete launch returns.
+acceptance:
+  issue: 736
+  verifiedJurisdictions: []
 
 # Engine messages that still cite a closed issue, and the open issue that now tracks the work.
 replacedIssues:
