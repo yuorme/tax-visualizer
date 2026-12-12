@@ -427,11 +427,9 @@
     "wages": [100000],
     "status": "head-of-household",
     "dependents": 2,
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [
+      { "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 11000, "taxableIncome": 85600 }
+    ]
   },
   {
     "id": "ms-joint",
@@ -2140,11 +2138,7 @@
     "wages": [50000],
     "status": "head-of-household",
     "dependentFacts": [{ "relationship": "child", "monthsInHome": 12 }],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [{ "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 9500, "taxableIncome": 37100 }]
   },
   {
     "id": "ms-foster-seven-months-spouse-status-unknown",
@@ -2152,11 +2146,7 @@
     "wages": [50000],
     "status": "head-of-household",
     "dependentFacts": [{ "relationship": "foster-child", "monthsInHome": 7 }],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [{ "filingStatus": "single", "deduction": 2300, "exemptions": 7500, "taxableIncome": 40200 }]
   },
   {
     "id": "ky-independent-half-dollar-shares",
@@ -2553,11 +2543,9 @@
         "monthsInHome": 6
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [
+      { "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 11000, "taxableIncome": 35600 }
+    ]
   },
   {
     "id": "ms-parent-and-seven-month-stepchild-possible-released-claim",
@@ -2604,11 +2592,9 @@
         "eitcQualifyingChild": false
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [
+      { "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 11000, "taxableIncome": 35600 }
+    ]
   },
   {
     "id": "ms-parent-and-newborn-two-months",
@@ -2629,11 +2615,9 @@
         "monthsInHome": 2
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [
+      { "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 11000, "taxableIncome": 35600 }
+    ]
   },
   {
     "id": "ms-parent-and-recent-foster-placement",
@@ -2653,11 +2637,9 @@
         "monthsInHome": 3
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [
+      { "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 11000, "taxableIncome": 35600 }
+    ]
   },
   {
     "id": "ky-joint-zero-wages",
@@ -2986,11 +2968,9 @@
         "age": 5
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [
+      { "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 11000, "taxableIncome": 35600 }
+    ]
   },
   {
     "id": "ms-parent-and-december-adoption",
@@ -3012,11 +2992,9 @@
         "age": 5
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [
+      { "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 11000, "taxableIncome": 35600 }
+    ]
   },
   {
     "id": "ms-parent-and-december-foster-placement",
@@ -3038,11 +3016,9 @@
         "age": 5
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [
+      { "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 11000, "taxableIncome": 35600 }
+    ]
   },
   {
     "id": "ms-parent-and-short-stay-stepchild",
@@ -3099,11 +3075,9 @@
         "eitcQualifyingChild": false
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [
+      { "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 11000, "taxableIncome": 35600 }
+    ]
   },
   {
     "id": "ms-parent-and-seven-month-child-possible-released-claim",
@@ -3125,11 +3099,7 @@
         "eitcQualifyingChild": true
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [{ "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 9500, "taxableIncome": 37100 }]
   },
   {
     "id": "al-foster-and-unclaimed-minor-before-majority",

@@ -373,17 +373,17 @@ test("a resident Arkansas minor settles Box 3 even when another dependent's rela
   }
 });
 
-test("zero completed months can include the whole federal birth or placement period in Mississippi", () => {
+test("zero-month birth or placement still resolves to Head of Family in Mississippi with a full-year parent (#731)", () => {
   for (const id of [
     "ms-parent-and-newborn-two-months",
     "ms-parent-and-recent-foster-placement",
     "ms-parent-and-autumn-adoption",
   ]) {
     const c = cases.find(c => c.id === id);
-    assert.ok(c?.dependentFacts && c.expectedGap);
+    assert.ok(c?.dependentFacts);
     const [parent, child] = c.dependentFacts;
     const input = inputFor({ ...c, dependentFacts: [parent, { ...child, monthsInHome: 0 }] });
-    assert.deepEqual(calculateStateBase(input, options), { status: "incomplete", gaps: [c.expectedGap] });
+    assertExpected(complete(calculateStateBase(input, options)), c.expected);
   }
 });
 

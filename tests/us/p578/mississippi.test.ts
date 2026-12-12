@@ -44,13 +44,19 @@ for (const { parentMonthsInHome, ...expected } of golden) {
   });
 }
 
-test("Mississippi still needs marital status if another child could have a released claim", () => {
+test("Mississippi resolves to Single with a separately housed parent even if another child has a possible released claim (#731)", () => {
   for (const support of [false, undefined]) {
-    const result = calculateStateBase(federalHead(0, true, support), options);
-    assert.equal(result.status, "incomplete");
+    const bases = complete(calculateStateBase(federalHead(0, true, support), options));
+    assert.equal(bases.length, 1);
+    const [{ filingStatus, deduction, exemptions, taxableIncome }] = bases;
     assert.deepEqual(
-      result.gaps.map(gap => gap.path),
-      ["filingUnit.mississippiMaritalStatus"],
+      { filingStatus, deduction, exemptions, taxableIncome },
+      {
+        filingStatus: "single",
+        deduction: 2300,
+        exemptions: 7500,
+        taxableIncome: 40200,
+      },
     );
   }
 });
@@ -75,7 +81,7 @@ test("Mississippi rules out a released claim for a self-supporting full-time stu
   assert.equal(base.taxableIncome, 40200);
 });
 
-test("Mississippi can need marital status for a potentially released child with an ITIN", () => {
+test("Mississippi resolves to Single with a separately housed parent and a 7-month unclaimed ITIN child (#731)", () => {
   const scenario = household("US-MS", {
     status: "head-of-household",
     wages: [50000],
@@ -89,10 +95,13 @@ test("Mississippi can need marital status for a potentially released child with 
       }),
     ],
   });
-  assert.deepEqual(
-    incomplete(scenario, year).map(gap => gap.path),
-    ["filingUnit.mississippiMaritalStatus"],
-  );
+  const ms = completeHousehold(scenario);
+  const [base] = ms.income.stateReturn.bases;
+  assert.equal(base.filingStatus, "single");
+  assert.equal(base.deduction, 2300);
+  assert.equal(base.exemptions, 7500);
+  assert.equal(base.taxableIncome, 40200);
+  assert.equal(ms.tax("state-income"), 1208);
 });
 
 test("Mississippi joint filers can claim a resident dependent and a separately housed parent", () => {
