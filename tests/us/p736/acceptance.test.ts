@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import test from "node:test";
 import { launchCases } from "../../../scripts/us/acceptance/cases.ts";
 import {
@@ -103,14 +104,14 @@ test("a declared jurisdiction retains the acceptance blocker if its oracle row i
   );
 });
 
-function washingtonSingleOwner() {
+function launchCase(state: string, tenure: string) {
   for (const run of launchCases()) {
-    if (run.input.state === "WA" && run.input.profile === "single" && run.input.tenure === "owner") return run;
+    if (run.input.state === state && run.input.profile === "single" && run.input.tenure === tenure) return run;
   }
 }
 
 test("Washington retains its acceptance blocker when the workers’ compensation line or cell is missing", () => {
-  const sample = washingtonSingleOwner();
+  const sample = launchCase("WA", "owner");
   assert.ok(sample);
   const launch = loadProfiles(2026);
   const profile = launch.profiles.find(p => p.id === sample.input.profile);
@@ -152,12 +153,106 @@ test("an exclusion requires a substantive reason and an existing publisher sourc
   assert.throws(() => validateExclusions({ program: ["PE omits this refund.", " "] }), /source/);
 });
 
+test("the Texas sales worksheet rejects the adjacent IRS cell even with a recaptured oracle", () => {
+  const id = "TX/single/renter";
+  const sample = launchCase("TX", "renter");
+  const row = readTable("policyengine").get(id);
+  const sheet = readTable("hand").get(id);
+  assert.ok(sample && row && sheet);
+  // $60,000 - $1,672 = $58,328. The one-person IRS cell is $721; at $60,000 it becomes $768.
+  const expected = (721 * 8.2) / 6.25;
+  assert.equal(sheet.sales, expected.toFixed(4));
+  const compare = () => {
+    const run = comparisons(new Map([[id, row]]), new Map([[id, sheet]]), [sample]).next().value;
+    assert.ok(run);
+    return run;
+  };
+  assert.ok(acceptsRun(compare()));
+  const tax = sample.result.tax;
+  assert.equal(tax.status, "complete");
+  const sales = tax.lines.find(l => l.id === "sales");
+  assert.ok(sales?.amount);
+  const wrong = (768 * 8.2) / 6.25;
+  tax.netYearlyTax += wrong - sales.amount;
+  sales.amount = sample.input.salesTax = wrong;
+  sample.input.spending = (768 * 100) / 6.25;
+  row.state_and_local_sales_or_income_tax = String(wrong);
+  row.digest = sample.digest = createHash("sha256").update(JSON.stringify(sample.input)).digest("hex");
+  const run = compare();
+  assert.equal(run.handDelta?.toFixed(2), "61.66");
+  assert.equal(score(run), "within");
+  assert.equal(acceptsRun(run), false);
+});
+
+test("Albany needs independent statewide lines and a signed total; local discrepancies count once", t => {
+  const id = "NY/single/renter";
+  const sample = launchCase("NY", "renter");
+  const row = readTable("policyengine").get(id);
+  assert.ok(sample && row);
+  // Stage one Northeast worksheet. P4-NE's NYC/Yonkers benchmark, IRS $458 cell, and fuel worksheet.
+  const defaultCity = (60000 / 75000) * ((8584629 * 2201 + 212603 * 563) / 20002427);
+  const gallons = (8823.500946 * 1.609344 * 9) / 100 / 3.785411784;
+  const sheet: Record<string, string> = {
+    sales: String((458 * 8.54) / 4),
+    property: "0",
+    federal_gasoline: String(gallons * 0.184),
+    state_gasoline: String(gallons * (0.2385 + 0.1375 / 42)),
+    "county-income": "0",
+    "city-income": "0",
+    "default-county-income": "0",
+    "default-city-income": String(defaultCity),
+    // The standard deductions apply in both places. The local charge has no effect on either income tax.
+    "default-federal-income": row.income_tax,
+    "default-state-income": row.state_income_tax,
+    "default-local-refund": "0",
+  };
+  handStates.add("NY");
+  t.after(() => {
+    handStates.delete("NY");
+  });
+  const compare = (cells = sheet) => {
+    const run = comparisons(new Map([[id, row]]), new Map([[id, cells]]), [sample]).next().value;
+    assert.ok(run);
+    return run;
+  };
+  assert.equal(defaultCity.toFixed(2), "760.49");
+  assert.ok(acceptsRun(compare()));
+  for (const field of Object.keys(sheet).filter(k => k.startsWith("default-"))) {
+    assert.ok(!acceptsRun(compare({ ...sheet, [field]: "" })), field);
+  }
+  assert.ok(!acceptsRun(compare({ ...sheet, "default-city-income": "0" })));
+  assert.ok(
+    !acceptsRun(compare({ ...sheet, "default-county-income": String(defaultCity), "default-city-income": "0" })),
+  );
+  const small = { ...sheet, "default-city-income": String(defaultCity - 10) };
+  assert.ok(acceptsRun(compare(small)));
+  assert.ok(!acceptsRun(compare({ ...small, sales: String(Number(sheet.sales) - 10) })));
+  row.local_income_tax_before_refundable_credits = "10";
+  const peOnly = compare();
+  assert.equal(peOnly.local, -10);
+  assert.equal(peOnly.handDelta?.toFixed(2), "0.00");
+  assert.ok(acceptsRun(peOnly));
+  // Raising the aligned levy changes both local component comparisons and the actual signed total by $10.
+  row.local_income_tax_before_refundable_credits = "0";
+  const tax = sample.result.tax;
+  assert.equal(tax.status, "complete");
+  const city = tax.lines.find(l => l.id === "city-income");
+  assert.ok(city);
+  city.amount = 10;
+  tax.netYearlyTax += 10;
+  const both = compare();
+  assert.equal(both.local, 10);
+  assert.ok(both.handComponents.includes(10));
+  assert.ok(acceptsRun(both));
+});
+
 test("material component differences survive offsetting taxes and hand expectations", () => {
   const pass = {
     complete: true,
     delta: -15,
     handDelta: 0,
     handComponents: [0],
+    worksheetTotals: [],
     federal: 0,
     stateTax: -15,
     local: 0,

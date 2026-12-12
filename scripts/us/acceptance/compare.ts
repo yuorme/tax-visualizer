@@ -88,7 +88,7 @@ export function* comparisons(
     assert.ok(sources.length, `missing PE limitation source for ${id}`);
     for (const source of sources) validateExclusions({ [id]: [reason, source] });
   }
-  for (const { input, digest, result } of cases) {
+  for (const { input, digest, result, defaultTax } of cases) {
     const { state, profile, tenure } = input;
     const id = [state, profile, tenure].join("/");
     const row = oracle.get(id);
@@ -197,6 +197,7 @@ export function* comparisons(
     );
     let handDelta: number | undefined;
     let handComponents: number[] = [];
+    const worksheetTotals: number[] = [];
     if (sheet && handStates.has(state)) {
       // Sign every component as tax. Match each excluded program to its own independent cell,
       // even when the worksheet expects zero. A missing cell provides no evidence.
@@ -221,22 +222,61 @@ export function* comparisons(
           ...worksheetLines.map(([field, id]): [string, number, number] => [field, line(id), 1]),
           ...excludedCredits.map((id): [string, number, number] => [id, credit(id), -1]),
         ];
-        handComponents = pairs.map(([field, actual, sign]) => sign * (actual - value(sheet, field)));
-        handDelta = handComponents.reduce((n, diff) => n + diff, 0);
+        const handDifference = ([field, actual, sign]: [string, number, number]) =>
+          sign * (actual - value(sheet, field));
+        handComponents = pairs.map(handDifference);
+        // PE already counts these local liabilities in delta. Keep the worksheet's independent component checks.
+        const handOnly = pairs.filter(
+          ([field]) => !localIncome.has(state) || !["county-income", "city-income"].includes(field),
+        );
+        handDelta = handOnly.reduce((n, pair) => n + handDifference(pair), 0);
         if (result.tax.status === "complete") {
+          const peLocalCharges = localIncome.has(state)
+            ? pe("local_income_tax_before_refundable_credits") + pe("local_occupational_tax")
+            : 0;
+          const localRefund = localIncome.has(state) ? pe("household_refundable_local_tax_credits") : 0;
+          const otherTaxes =
+            pe("employee_social_security_tax") +
+            pe("employee_medicare_tax") +
+            pe("additional_medicare_tax") +
+            pe("employee_state_payroll_tax") +
+            worksheetLines
+              .filter(([, id]) => id !== "county-income" && id !== "city-income")
+              .reduce((n, [field]) => n + value(sheet, field), 0);
+          const alignedLocal = value(sheet, "county-income") + value(sheet, "city-income");
           const expected =
             pe("income_tax") +
             pe("state_income_tax") -
             pe("state_property_tax_refunds") -
             pe("nj_property_tax_relief") -
             pe("tn_elderly_property_tax_relief") -
-            pe("wa_senior_disabled_property_tax_exemption") +
-            pe("employee_social_security_tax") +
-            pe("employee_medicare_tax") +
-            pe("additional_medicare_tax") +
-            pe("employee_state_payroll_tax") +
-            pairs.reduce((n, [field, , sign]) => n + sign * value(sheet, field), 0);
+            pe("wa_senior_disabled_property_tax_exemption") -
+            excludedCredits.reduce((n, id) => n + value(sheet, id), 0) +
+            otherTaxes +
+            (localIncome.has(state) ? peLocalCharges : alignedLocal) -
+            localRefund;
           assert.ok(Math.abs(result.tax.netYearlyTax - expected - delta - handDelta) < 0.01, id);
+          if (localIncome.has(state)) {
+            worksheetTotals.push(result.tax.netYearlyTax - (expected - peLocalCharges + alignedLocal));
+          }
+          if (input.county) {
+            // Default income lines include the effects of the statewide remittance, elections and credits.
+            // Payroll, property, sales and fuel retain their common independent expectations.
+            const defaultLines = ["federal-income", "state-income", "county-income", "city-income"];
+            const fields = [...defaultLines.map(id => `default-${id}`), "default-local-refund"];
+            if (defaultTax?.status === "complete" && fields.every(field => sheet[field]?.trim())) {
+              for (const id of defaultLines) {
+                const found = defaultTax.lines.filter(l => l.id === id);
+                handComponents.push(found.length === 1 ? sum(found) - value(sheet, `default-${id}`) : NaN);
+              }
+              const refund = value(sheet, "default-local-refund");
+              handComponents.push(-sum(defaultTax.lines.filter(l => l.category === "refundable-credit")) - refund);
+              const defaultIncome = defaultLines.reduce((n, id) => n + value(sheet, `default-${id}`), -refund);
+              worksheetTotals.push(defaultTax.netYearlyTax - (defaultIncome + otherTaxes));
+            } else {
+              worksheetTotals.push(NaN);
+            }
+          }
         }
       }
     }
@@ -259,6 +299,7 @@ export function* comparisons(
       statePayrollTax,
       worstPayrollProgram,
       handComponents,
+      worksheetTotals,
       federalBeforeRefund: federal + federalRefund,
       stateBeforeRefund: stateTax + stateRefund,
       federalEitc,
@@ -285,7 +326,13 @@ export function outcome(run: Differences & { complete: boolean }) {
 }
 
 export function acceptsRun(
-  run: Differences & { id?: string; complete: boolean; handDelta?: number; handComponents: number[] },
+  run: Differences & {
+    id?: string;
+    complete: boolean;
+    handDelta?: number;
+    worksheetTotals: number[];
+    handComponents: number[];
+  },
 ) {
   const limitation = run.id && oracleLimitations[run.id];
   const stateDifference = limitation ? limitation.beforeRefund - limitation.refund : 0;
@@ -303,7 +350,8 @@ export function acceptsRun(
     modeledAgreement(residual) &&
     run.handDelta !== undefined &&
     run.handComponents.every(diff => Math.abs(diff) <= tolerance) &&
-    Math.abs(residual.delta + run.handDelta) <= tolerance
+    Math.abs(residual.delta + run.handDelta) <= tolerance &&
+    run.worksheetTotals.every(total => Math.abs(total) <= tolerance)
   );
 }
 
