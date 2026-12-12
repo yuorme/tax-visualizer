@@ -1,0 +1,26 @@
+{
+  "ar": {
+    "partYearFosterRefund": 0,
+    "fullYearFosterRefund": 210,
+    "filedOrdinary": 120,
+    "filedAfterBenefits": 40,
+    "federalAgiRate": 44,
+    "allocation": [
+      { "first": 0, "stateTax": 1123, "annualTax": 923.5 },
+      { "first": 2500, "stateTax": 1080, "annualTax": 880.5 }
+    ],
+    "missingAllocation": "ar2441.firstSpouseWageAddition"
+  },
+  "la": {
+    "adultOnly": 0,
+    "childOnly": 675,
+    "namedMixed": 225,
+    "missingChildExpenses": "dependentCare",
+    "missingSchedule3": "dependentCare",
+    "noClaim": 0,
+    "ordinaryEntitlement": 105,
+    "ordinaryApplied": 17,
+    "workforceEntitlement": 53,
+    "workforceApplied": 0
+  }
+}

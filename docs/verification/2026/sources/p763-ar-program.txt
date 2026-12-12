@@ -1,0 +1,50 @@
+Title: Arkansas Act 1105, early-childhood program age
+URL: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2003%2FPublic%2FACT1105.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 379f86b00ac5853eb67b2e4d1642e4f7bfd713b86dd1bf97077b0b4c75850ae3
+Publication date modified: 2003-04-04
+PDF pages: 1 of 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Stricken language would be deleted from and underlined language would be added to the law as it existed
+prior to this session of the General Assembly.
+*TWO157* 03072003KAS0834.TWO157
+State of Arkansas As Engrossed: S3/26/031
+84th General Assembly A Bill Act 1105 of 20032
+Regular Session, 2003 HOUSE BILL 24023
+4
+By: Representative Cowling5
+6
+7
+For An Act To Be Entitled8
+AN ACT TO EXPAND THE ARKANSAS BETTER CHANCE9
+PROGRAM; AND FOR OTHER PURPOSES.10
+11
+Subtitle12
+AN ACT TO EXPAND THE ARKANSAS BETTER13
+CHANCE PROGRAM.14
+15
+16
+BE IT ENACTED BY THE GENERAL ASSEMBLY OF THE STATE OF ARKANSAS:17
+18
+SECTION 1. Arkansas Code § 6-45-103 is amended to read as follows:19
+6-45-103. Definitions.20
+For the purposes of this chapter, the following definitions shall21
+apply:22
+(1) "Appropriate early childhood program" means a developmentally23
+appropriate program for young children, ages birth through five (5), approved24
+by the Department of Education as complying with the regulatory guidelines of25
+the early childhood state accreditation by the Department of Human Services26
+and Arkansas Better Chance Core Quality Approval Standards of the Department27
+of Education to be issued by the department pursuant to this chapter;28
+(2) "Arkansas Early Childhood Commission" or "commission" means an29
+eighteen-member advisory body appointed by the Governor to perform certain30
+duties and responsibilities relating to the development, expansion, and31
+coordination of early childhood programs, including, but not limited to,32
+serving as the advisory body to the Department of Education on early33
+childhood program issues;34
+(3) "Arkansas HIPPY Advisory Board" means a citizen board appointed35
+through the Home Instruction Program for Preschool Youngsters (HIPPY)36

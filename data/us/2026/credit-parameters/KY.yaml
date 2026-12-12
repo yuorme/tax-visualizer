@@ -19,5 +19,14 @@ ky-family-size:
     value: 6
     unit: months
     evidence: *ky-child
-ky-unused-dependent-care:
-  coverage-trigger: qualifying-care-expenses
+ky-dependent-care:
+  missing-facts-tolerance:
+    status: available
+    value: 15
+    unit: USD/year
+    evidence:
+      sources: [p763-ky-067, p4-sc-ky-return]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Apply the pre-launch household materiality in docs/SCOPE.md (#640) to the combined Form 740 liability.

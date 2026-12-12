@@ -1,0 +1,239 @@
+Title: Louisiana IT-540 child care and facility worksheets
+URL: https://dam.ldr.la.gov/taxforms/IT540WEB-BC-2025-F.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: e6b029c3a113b55f308c4b58fc1d67b5f4eb26079b2247290483fa9673a0cd09
+Publication date modified: 2026-01-27
+PDF pages: 14-17 of 17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 14 of 17 ---
+
+ATTACH THIS WORKSHEET TO YOUR RETURN IF COMPLETED.
+2025 Louisiana Refundable Child Care Credit Worksheet (For use with Form IT-540)
+Your Name Social Security Number
+Your Federal Adjusted Gross Income must be $25,000 or less in order to complete this form. See the Louisiana Child Care Credit instructions.
+1. Care Provider Information Schedule – Complete columns A through E for each person or organization that provided care to your child. You may use
+Federal Form W-10, supplied by your provider, to obtain the information. If your care provider does not provide a Federal Form W-10, complete those
+parts of the Care Provider Information Schedule for which you have the information. If your child attended a child care facility that participated in the
+Quality Start program, you must enter the facility license number from Form R-10614, Louisiana School Readiness Tax Credit, in column D. You must
+follow the same rules of “Due Diligence” as the IRS requires if you do not have all of the care provider information. See IRS 2025 Publication 503
+for information on “Due Diligence.” Retain copies of canceled checks, receipts, and other documentation in order to support the amount of qualifying
+expenses or submit this documentation with the return for faster processing. If additional lines are required for Lines 1 or 2, attach a schedule.
+Falsification of any information provided on this form constitutes fraud and can result in criminal penalties.
+A B C D E
+Care provider’s name Address (number, street, apartment
+number, city, state, and ZIP)
+Identifying number
+(SSN or EIN)
+Facility license
+number
+Amount paid
+(See instructions.)
+.00
+.00
+.00
+.00
+.00
+2. For each child under age 13, enter their name in column F, their social security number in column G, and the amount of qualified expenses you
+incurred and paid in 2025 in column H. See the definitions in the instructions for information on qualified expenses.
+F G H
+Qualifying person’s name
+First Last
+Qualifying person’s
+social security number
+Qualified expenses you
+incurred and paid in 2025 for
+the person listed in column (F)
+.00
+.00
+.00
+.00
+.00
+3 Add the amounts in column H, Line 2. Do not enter more than $3,000 for one qualifying person or
+$6,000 for two or more persons. Enter this amount here and on Form IT-540, Line 14A. 3 .00
+4 Enter your earned income. See the definitions in the instructions. 4 .00
+5 If married filing jointly, enter your spouse’s earned income. (If your spouse was a student or was
+disabled, see IRS Publication 503.) All other filing statuses, enter the amount from Line 4. 5 .00
+6 Enter the smallest of Lines 3, 4, or 5. Also, enter this amount on Form IT-540, Line 14B. 6 .00
+7 Enter your Federal Adjusted Gross Income from Form IT-540, Line 7, or Schedule E, Line 1, if filed. 7 .00
+8
+Enter on Line 8 the decimal amount shown below that applies to the amount on Line 7.
+If Line 7 is: over but not over decimal amount
+$0 $15,000 .35
+$15,000 $17,000 .34
+$17,000 $19,000 .33
+$19,000 $21,000 .32
+$21,000 $23,000 .31
+$23,000 $25,000 .30
+8 X ._________
+9 Multiply Line 6 by the decimal amount on Line 8. 9 .00
+10 Multiply Line 9 by 50 percent and enter this amount on Line 11. 10 X .50
+11 Enter this amount on Form IT-540, Line 14. 11 .00
+62613WEB
+
+--- PDF page 15 of 17 ---
+
+ATTACH THIS WORKSHEET TO YOUR RETURN IF COMPLETED.
+2025 Louisiana Refundable School Readiness Credit Worksheet (For use with Form IT-540)
+Your Name Social Security Number
+Louisiana Revised Statute 47:6104 provides a School Readiness Credit in addition to the credit for child care expenses as provided under La. R.S.
+47:297.4. To qualify for this credit, the taxpayer must have Federal Adjusted Gross Income of $25,000 or less and must have incurred child care expenses
+for a qualified dependent under age six who attended a child care facility that is participating in the Quality Start Rating program administered by the
+Louisiana Department of Education. The qualifying child care facility must have provided the taxpayer with Form R-10614, Louisiana School Readiness
+Tax Credit, which verifies the facility’s name, the facility license number, the LA Revenue Account number, the Quality Star Rating, and the rating award
+date. A copy of Form R-10614 must be attached to your return. You must enter the facility license number in column D on Line 1 of the 2025 Louisiana
+Refundable Child Care Credit Worksheet to receive this credit. Retain copies of canceled checks, receipts, and other documentation in order to support
+the amount of qualifying expenses.
+Complete this worksheet only if you claimed a Louisiana Refundable Child Care Credit on Form IT-540, Line 14.
+1. Enter the amount of 2025 Louisiana Refundable Child Care Credit found on
+the Louisiana Refundable Child Care Credit Worksheet, Line 11. . . . . . . . . . . . . . . . . . . . . . . . . . . . .1 . 00
+Using the Quality Star Rating of the child care facility that your qualified dependent attended during 2025, shown on Form R-10614, determine the
+applicable percentage for the School Readiness Credit from the chart shown below:
+(A) Quality Rating (B) Percentages for Star Rating
+Five Star 200% (2.0)
+Four Star 150% (1.5)
+Three Star 100% (1.0)
+Two Star 50% (.50)
+One Star 0% (.00)
+2. Enter the number of your qualified dependents under age six who attended a:
+Five Star Facility ________ and multiply the number by 2.0 . . . . . . . . . . . (i) __________ . ______
+Four Star Facility ________ and multiply the number by 1.5 . . . . . . . . . . . (ii) __________ . ______
+Three Star Facility ________ and multiply the number by 1.0 . . . . . . . . . . . (iii) __________ . ______
+Two Star Facility ________ and multiply the number by .50 . . . . . . . . . . . (iv) __________ . ______
+3. Add lines (i) through (iv) and enter the result. Be sure to include the decimal. . . . . . . . . . . . . . . . . . . . . . . 3 __________ . ______
+4. Multiply Line 1 by the total on Line 3. If the number results in a decimal, round to the nearest dollar
+and enter the result here and on Form IT-540, Line 15. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 ______________ . 00
+On Form IT-540, Line 15, enter in the boxes designated for 5, 4, 3, or 2 the number of your qualified dependents
+as shown on Line 2 above for the associated star rated facility.
+2025 Louisiana Earned Income Credit Worksheet
+Louisiana Revised Statute 47:297.8 allows a refundable credit for resident individuals who claimed and received a Federal Earned Income Credit (EIC).
+The Federal EIC is available for certain individuals who work, have a valid social security number, and have a qualifying child, or are between ages 25
+and 64. These individuals cannot be a qualifying child or dependent of another person.
+Complete only if you claimed a Federal Earned Income Credit (EIC).
+1. Federal Earned Income Credit – Enter the amount from Federal Form 1040 or 1040-SR, Line 27a. . . . . . . . . . . . . . . . . 1 . 00
+2. Multiply Line 1 above by 5 percent, round to the nearest dollar, and enter the result on Line 3. . . . . . . . . . . . . . . . . . . . 2 X .05
+3. Enter this amount on Form IT-540, Line 16. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 . 00
+62614WEB
+
+--- PDF page 16 of 17 ---
+
+ATTACH THIS WORKSHEET TO YOUR RETURN IF COMPLETED.
+Your Name Social Security Number
+2025 Louisiana Nonrefundable Child Care Credit Worksheet (For use with Form IT-540)
+1 Enter Federal Child Care Credit from Federal Form 1040 or 1040-SR, Schedule 3, Line 2. NOTE: Retain copies
+of canceled checks, receipts, and other documentation in order to support the amount of qualifying expenses. 1 .00
+1A
+Enter the applicable percentage from the chart shown below.
+Federal Adjusted Gross Income Percentage
+$25,001 – $35,000 30% (.30)
+$35,001 – $60,000 10% (.10)
+over $60,000 10% (.10)
+1A X . _______
+2
+Multiply your Federal Child Care Credit shown on Line 1 by the percentage shown on Line 1A and enter the
+result. If your Federal Adjusted Gross Income is less than or equal to $60,000, this is your available
+Nonrefundable Child Care Credit for 2025. Proceed to Line 3.
+2
+.00
+2A
+Important! If your Federal Adjusted Gross Income is greater than $60,000, the amount on Line 2 is limited
+to the LESSER of $25.00, or 10 percent of the federal credit. If Line 2 is greater than $25.00, enter $25 here.
+This is your available Nonrefundable Child Care Credit for 2025.
+2A
+.00
+3 Enter the amount of Louisiana income tax from Form IT-540, Line 19. 3 .00
+4
+If Line 3 is equal to zero, your entire Child Care Credit for 2025 (Line 2 or 2A above) will be carried forward
+to 2026. Also, any available carryforward from 2020 through 2024 will be carried forward to 2026. If Line 3 is
+equal to zero, enter zero “0” on Form IT-540, Schedule J, Lines 2 and 3. Stop here; you are finished with the
+worksheet.
+4
+Use Lines 5 through 8 to determine the amount of Nonrefundable Child Care Credit
+Carryforward from 2020 through 2024 utilized for 2025.
+5 If Line 3 above is greater than zero, enter the amount from Line 3. 5 .00
+6 Enter the amount of any Child Care Credit Carryforward from 2020 through 2024. 6 .00
+7 Subtract Line 6 from Line 5. 7 .00
+8
+If Line 7 is less than or equal to zero, the amount of Child Care Credit Carryforward used for 2025 is equal to
+Line 5 above. Enter the amount from Line 5 above on Form IT-540, Schedule J, Line 3. If Line 7 is less than
+zero, subtract Line 5 from Line 6 and enter the result here. This amount is your unused Child Care Credit
+Carryforward from 2020 through 2024 that can be carried forward to 2026. Also, your entire Child Care Credit
+for 2025 (Line 2 or 2A above) will be carried forward to 2026. Stop here; you are finished with the worksheet.
+8
+.00
+Use Lines 9 through 13 to determine the amount of Child Care Credit Carryforward
+utilized from 2020 through 2024 plus any amount of your 2025 Child Care Credit.
+9 If Line 7 above is greater than zero, enter the amount of carryforward shown on Line 6 above on Form IT-540,
+Schedule J, Line 3. 9
+10 If Line 7 above is greater than zero, enter the amount from Line 7. 10 .00
+11 Enter the amount of your 2025 Child Care Credit (Line 2 or Line 2A above). 11 .00
+12 Subtract Line 11 from Line 10. 12 .00
+13
+If Line 12 is greater than or equal to zero, your entire Child Care Credit for 2025 (Line 2 or 2A above) has
+been utilized. Enter the amount from Line 11 above on Form IT-540, Schedule J, Line 2. Stop here; you are
+finished with the worksheet.
+13
+Use Line 14 to determine what amount of your 2025 Child Care Credit you can claim.
+14 If Line 12 above is less than zero, the amount on Line 10 above is the amount of your 2025 Child Care Credit.
+Enter the amount from Line 10 above on Form IT-540, Schedule J, Line 2. 14
+Use Line 15 to determine the amount of your 2025 Child Care Credit to be carried forward to 2026.
+15 If Line 12 above is less than zero, subtract Line 10 from Line 11 to compute your Child Care Credit Carryforward
+to 2026. Enter the result here and keep this amount for your records. 15 .00
+62615WEB
+
+--- PDF page 17 of 17 ---
+
+ATTACH THIS WORKSHEET TO YOUR RETURN IF COMPLETED.
+Your Name Social Security Number
+2025 Louisiana Nonrefundable School Readiness Credit Worksheet (For use with Form IT-540)
+See instructions on page 15.
+1 Enter the amount of 2025 Louisiana Nonrefundable Child Care Credit found on the Louisiana Nonrefundable
+Child Care Credit Worksheet on either Line 2 or Line 2A. 1 .00
+2
+Using the star rating of the child care facility that your qualified dependent attended during 2025, shown on Form R-10614, enter the number of your
+qualified dependents under age six who attended a:
+Five Star Facility ________ and multiply the number by 2.0 . . . . . . . . . . . (i) __________ . ______
+Four Star Facility ________ and multiply the number by 1.5 . . . . . . . . . . . (ii) __________ . ______
+Three Star Facility ________ and multiply the number by 1.0 . . . . . . . . . . . (iii) __________ . ______
+Two Star Facility ________ and multiply the number by .50 . . . . . . . . . . . (iv) __________ . ______
+On Form IT-540, Schedule J, Line 4, enter in the boxes designated for 5, 4, 3, or 2 the number of your qualified dependents as shown above for
+the associ ated star rated facility.
+3 Add lines (i) through (iv) and enter the result. Be sure to include the decimal. 3 X ________________._____
+4 Multiply Line 1 by the total on Line 3. If the number results in a decimal, round to the nearest dollar and
+enter the result here. This is your available Nonrefundable School Readiness Credit for 2025. 4 .00
+5 Enter the amount from Form IT-540, Line 19. 5 .00
+6 Add the amounts of Nonrefundable credits from Form IT-540, Schedule J, Lines 2 and 3. 6 .00
+7 Subtract Line 6 from Line 5. 7 .00
+8
+If Line 7 is less than or equal to zero, your entire School Readiness Credit for 2025 (Line 4) will be carried forward to 2026. Also, any available
+carryforward from 2020 through 2024 will be carried forward to 2026. If Line 7 above is less than or equal to zero, enter zero “0” on Form IT-540,
+Schedule J, Lines 4 and 5. Stop here; you are finished with the worksheet.
+Use Lines 9 through 12 to determine the amount of Nonrefundable School
+Readiness Credit Carryforward from 2020 through 2024 utilized for 2025.
+9 If Line 7 above is greater than zero, enter the amount from Line 7. 9 .00
+10 Enter the amount of any School Readiness Credit Carryforward from 2020 through 2024. 10 .00
+11 Subtract Line 10 from Line 9. 11 .00
+12
+If Line 11 is less than or equal to zero, the amount of School Readiness Credit Carryforward used for 2025 is
+equal to Line 9. Enter the amount from Line 9 on Form IT-540, Schedule J, Line 5. If Line 11 is less than zero,
+subtract Line 9 from Line 10 and enter the result here. This amount is your unused School Readiness Credit
+Carryforward from 2020 through 2024 that can be carried forward to 2026. Also, your entire School Readiness
+Credit for 2025 (Line 4) will be carried forward to 2026. Stop here; you are finished with the worksheet.
+12
+.00
+Use Lines 13 through 17 to determine the amount of School Readiness Credit Carryforward
+utilized from 2020 through 2024 plus any amount of your 2025 School Readiness Credit.
+13 If Line 11 above is greater than zero, enter the amount of carryforward shown on Line 10 above on Form IT-540, Schedule J, Line 5.
+14 If Line 11 is greater than zero, enter the amount from Line 11. 14 .00
+15 Enter the amount of your 2025 School Readiness Credit (Line 4). 15 .00
+16 Subtract Line 15 from Line 14. 16 .00
+17 If Line 16 is greater than or equal to zero, your entire School Readiness Credit for 2025 (Line 4) has been utilized. Enter the amount from Line 16
+on Form IT-540, Schedule J, Line 4. Stop here; you are finished with the worksheet.
+Use Line 18 to determine what amount of your 2025 School Readiness Credit you can claim.
+18 If Line 16 is less than zero, the amount on Line 14 is the amount of your 2025 School Readiness Credit. Enter the amount from Line 14 above on
+Form IT-540, Schedule J, Line 4.
+Use Line 19 to determine the amount of your 2025 School Readiness Credit to be carried forward to 2026.
+19 If Line 16 is less than zero, subtract Line 14 from Line 15 to compute your School Readiness Credit
+Carryforward to 2026. Enter the result here and keep this amount for your records. 19 .00
+62616WEB

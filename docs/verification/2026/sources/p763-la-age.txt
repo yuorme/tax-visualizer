@@ -1,0 +1,122 @@
+Title: Louisiana administrative code 61:I.1903 age and certificate
+URL: https://dam.ldr.la.gov/lawspolicies/LAC%2061.I.1902%2C%201903%2C%20and%201905%20%28Current%20Regulation%29.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 32029c46b63e3d0b0f32a4f835e23b1dc80925d6bf957889ce64beb1ab7cfe45
+Publication date modified: 2024-06-25
+PDF pages: 2 of 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 3 ---
+
+Title 61, Part I
+Louisiana Administrative Code May 2024109
+§1903. Administration of the School Readiness Tax
+Credits
+A. General School Readiness Tax Credit Provisions
+1. For purposes of the tax credits in R.S. 47:6101
+through 6109, a child will be deemed to be five years of age
+or less if the child is five years of age or less on any day of
+the taxable year for which a credit is claimed.
+2. The term “business” as used in this regulation
+means any for-profit or not-for-profit entity not including
+any individual operating in their personal capacity.
+3. The credits provided for in R.S. 47:6101 through
+6109 are applicable against individual income tax and
+corporation income and franchise tax but not against income
+taxes imposed on estates and trusts.
+B. Child Care Expense Tax Credit
+1. The Department of Revenue shall make available to
+qualifying child care facilities a credit certificate to be given
+to each taxpayer claiming the child care expense tax credit.
+The credit certificate will consist of a provider portion of the
+certificate and a taxpayer portion of the certificate.
+2. The provider shall complete the provider portion of
+the credit certificate and shall submit the certificate to each
+taxpayer who had a child at the facility during the calendar
+year no later than January 31 of the succeeding year. The
+provider portion of the credit certificate will include, but not
+be limited to, the following information: the child care
+facility name, the child care facility star rating, the child care
+facility Louisiana tax identification number, the child care
+facility Department of Social Services license number, the
+name of the child attending the facility and the issue date
+and effective year. The provider shall submit to the
+Department of Revenue a list of all taxpayers to whom a
+certificate was issued.
+3. The taxpayer shall complete the taxpayer portion of
+the certificate which will include, but not be limited to, the
+following information: the name and social security number
+of the taxpayer claiming the credit and the name, social
+security number and date of birth for the qualifying child for
+whom this credit is claimed on the tax return. The taxpayer
+must submit or maintain the certificate as required by the
+Secretary of the Department of Revenue in forms and
+instructions.
+4. The Department of Social Services shall provide
+information necessary for the Secretary of the Department of
+Revenue to determine the child care provider's quality rating.
+C. Child Care Provider Tax Credit
+1. The average monthly number of children as used in
+R.S. 47:6105 is to be determined on a calendar year basis
+and the provider shall claim the credit for the tax year that
+includes December 31. The child care provider tax credit
+will be calculated based on the average monthly number of
+children participating full-time in the Child Care Assistance
+or Foster Care Program, from January to December of a
+calendar year, as follows:
+a. full-time participation is considered when the
+Child Care Assistance or Foster Care Program pays for at
+least 12 days of service per child during the month; or
+b. part-time participation is considered when the
+Child Care Assistance or Foster Care Program pays for at
+least 40 hours of service per child during the month; or
+c. part-time participation is considered when the
+Child Care Assistance or Foster Care Program pays for at
+least 5 days but no more than 11 days of service per child
+during the month;
+d. two part-time participants are considered one
+full-time participant for purposes of this calculation.
+2. The Department of Social Services shall provide
+documentation to each qualifying provider of the average
+monthly number of children participating in the Child Care
+Assistance Program or in the Foster Care Program. If the
+provider has multiple sites, the Department of Social
+Services shall provide this information for each site. The
+certificate shall be delivered or mailed to all qualifying child
+care providers by March 1 of the year following the year the
+credit is earned. The certificate shall include, but not be
+limited to, the following information: the child care facility
+name, the child care facility star rating, the child care facility
+Department of Social Services license number and the issue
+date and effective year.
+3. Child care providers that operate as a corporation or
+sole proprietorship shall submit or maintain the credit
+certificate as required by the Secretary of the Department of
+Revenue in forms and instructions.
+4. For child care providers that operate as flow
+through entities such as partnerships, LLCs electing
+partnership treatment, or S corporations passing credits
+through to shareholders, every partner, member, or
+shareholder claiming the credit must submit or maintain
+copies of the information issued by the Department of Social
+Services for each site. Every partner, member, or shareholder
+claiming the credit must submit or maintain a schedule
+showing how the total credit is allocated to each partner,
+member or shareholder.
+5. The Department of Social Services shall provide
+information necessary for the Secretary of the Department of
+Revenue to determine and/or verify the provider's quality
+rating.
+D. Credit for Child Care Directors and Staff
+1. The Department of Social Services shall provide
+information necessary for the Secretary of the Department of
+Revenue to determine and/or verify the director and staff
+levels for earning the credit.
+2. In order to claim this credit, the Department of
+Social Services, or their representative, must provide child
+care facility directors and staff members with a certificate no
+later than January 31 that states which level of qualification
+the employee meets according to the criteria established by
+the Department of Social Services. The taxpayer must
+submit or maintain the certificate as required by the

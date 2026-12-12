@@ -5,7 +5,7 @@ import type { FederalData } from "../../data/schema.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 import { byStatus, CoverageError, type Fields, group, number, positive, program } from "./parameters.ts";
 
-function applicableRate(agi: number, status: FilingStatus, params: Fields) {
+export function applicableCareRate(agi: number, status: FilingStatus, params: Fields) {
   const first = group(params["first-phase-down"], "first-phase-down");
   const second = group(params["second-phase-down"], "second-phase-down");
   const step = number(params, "rate-reduction-per-step", "fraction");
@@ -32,9 +32,9 @@ export function netCareExpense(person: CarePerson) {
 }
 
 /** Entered payments for qualifying persons under IRC §21, before credit or liability limits. */
-export function section21Expenses(unit: FilingUnit, params: Fields) {
+export function section21Persons(unit: FilingUnit, params: Fields) {
   const ageLimit = number(params, "qualifying-child-age-exclusive", "years");
-  const eligible = unit.dependentCare?.persons.filter(p => {
+  return unit.dependentCare?.persons.filter(p => {
     const dependent = unit.dependents.find(d => d.id === p.personId);
     const resident =
       p.residenceTestMet ??
@@ -45,7 +45,10 @@ export function section21Expenses(unit: FilingUnit, params: Fields) {
     const spouse = unit.adults.some(a => a.id === p.personId);
     return spouse ? unit.adults.length > 1 && p.incapableOfSelfCare : p.incapableOfSelfCare || p.ageAtCare < ageLimit;
   });
-  return eligible?.map(netCareExpense) ?? unit.paScheduleDC?.qualifyingExpenses ?? [];
+}
+
+export function section21Expenses(unit: FilingUnit, params: Fields) {
+  return section21Persons(unit, params)?.map(netCareExpense) ?? unit.paScheduleDC?.qualifyingExpenses ?? [];
 }
 
 type DeemedMonth = NonNullable<NonNullable<FilingUnit["dependentCare"]>["deemedEarningsMonths"]>[number];
@@ -137,6 +140,7 @@ export function form2441(
   agi: number,
   tax: number,
   data: FederalData,
+  eligibleExpenses?: readonly number[],
 ) {
   const care = unit.dependentCare;
   const legacy = unit.paScheduleDC;
@@ -148,7 +152,7 @@ export function form2441(
   if (!care && !legacy) return;
   const params = program(data, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
   if (params.modelled !== true) throw new CoverageError("dependentCare", "Care credit parameters are inactive");
-  const expenses = section21Expenses(unit, params);
+  const expenses = eligibleExpenses ?? section21Expenses(unit, params);
   if (!expenses.length) return;
   const netExpenses = decimalSum(...expenses);
   const excluded = (care ?? legacy)?.excludedDependentCareBenefits ?? 0;
@@ -158,7 +162,7 @@ export function form2441(
   const earnings =
     legacy?.earnedIncomeLimit ?? careEarnedIncomeLimit(unit, workers, expenses.length, params, expenseLimit);
   const basis = Math.min(expenseLimit, earnings);
-  const rate = applicableRate(Math.round(agi), unit.filingStatus, params);
+  const rate = applicableCareRate(Math.round(agi), unit.filingStatus, params);
   const tentative = Math.round(decimalProduct(basis, rate));
   return {
     careQualifyingPersons: expenses.length,

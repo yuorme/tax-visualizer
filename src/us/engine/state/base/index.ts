@@ -156,7 +156,15 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
   return Object.assign(calculate, { candidates });
 }
 
-const registries = [pilotRules, west, southCentral, northeast, southAtlantic, midwest];
+const registries = [
+  pilotRules,
+  west,
+  southCentral,
+  { "ar-deduction-election-care-v1": southCentral["ar-deduction-election"] },
+  northeast,
+  southAtlantic,
+  midwest,
+];
 
 /** One P3 candidate, preserving its federal/state deduction pair; default filing follows the federal unit. */
 export const calculateStateBase = createStateBaseCalculator(...registries) satisfies StateBaseCalculator;
