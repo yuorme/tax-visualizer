@@ -563,8 +563,11 @@ export const publicationProfilesFileSchema = z
     issueLinks: z.record(z.string().min(1), z.int().positive()).optional(),
     // Closed or repurposed issues that engine messages still cite, mapped to the open issue that now tracks them.
     replacedIssues: z.record(z.string().regex(/^\d+$/), z.int().positive()).optional(),
-    // Until independent comparisons exist (docs/SCOPE.md acceptance), every jurisdiction carries this blocker.
-    pendingAcceptance: z.strictObject({ issue: z.int().positive() }).optional(),
+    // The independent acceptance test checks this list against every launch profile and tenure.
+    acceptance: z.strictObject({
+      issue: z.int().positive(),
+      verifiedJurisdictions: z.array(jurisdictionSchema).refine(ids => new Set(ids).size === ids.length),
+    }),
   })
   .superRefine((file, ctx) => {
     const ids = file.profiles.map(p => p.id);

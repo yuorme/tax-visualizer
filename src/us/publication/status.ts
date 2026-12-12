@@ -10,17 +10,19 @@ import {
 } from "../data/schema.ts";
 import { blockers, compareBlockers, type JurisdictionCheck } from "./check.ts";
 
-/** The acceptance blocker every jurisdiction carries until the launch comparisons exist. */
-export function acceptanceBlocker(launch: PublicationProfilesFile): PublicationBlocker | undefined {
-  const pending = launch.pendingAcceptance;
-  if (!pending) return undefined;
+/** Missing coverage in any fixture keeps the jurisdiction withheld. */
+export function acceptanceBlocker(
+  launch: PublicationProfilesFile,
+  code: Jurisdiction,
+  evidence: ReadonlySet<Jurisdiction>,
+): PublicationBlocker | undefined {
+  const { issue, verifiedJurisdictions } = launch.acceptance;
+  if (verifiedJurisdictions.includes(code) && evidence.has(code)) return undefined;
   return {
     check: "acceptance",
     path: "launch-profiles",
-    issues: [pending.issue],
-    reason:
-      "No independent hand/table or pinned PolicyEngine comparison per launch profile yet (docs/SCOPE.md; " +
-      `#${pending.issue}). The other checks prove completeness, signs and source IDs, not the amounts.`,
+    issues: [issue],
+    reason: `Independent launch comparisons are incomplete or outside the $15 threshold for ${code} (#${issue}).`,
     profiles: ["every launch profile"],
   };
 }
@@ -29,8 +31,9 @@ export function jurisdictionStatus(
   check: JurisdictionCheck,
   launch: PublicationProfilesFile,
   launchBlockers: readonly PublicationBlocker[],
+  evidence: ReadonlySet<Jurisdiction>,
 ): PublicationStatusFile["jurisdictions"][Jurisdiction] {
-  const acceptance = acceptanceBlocker(launch);
+  const acceptance = acceptanceBlocker(launch, check.jurisdiction, evidence);
   const found = [...blockers(check.findings, launch, check.jurisdiction), ...(acceptance ? [acceptance] : [])];
   found.sort(compareBlockers);
   return { status: found.length || launchBlockers.length ? "withheld" : "published", blockers: found };
@@ -41,9 +44,10 @@ export function publicationStatus(
   launch: PublicationProfilesFile,
   checks: readonly JurisdictionCheck[],
   launchBlockers: readonly PublicationBlocker[],
+  evidence: ReadonlySet<Jurisdiction>,
 ): PublicationStatusFile {
   const jurisdictions = Object.fromEntries(
-    checks.map(check => [check.jurisdiction, jurisdictionStatus(check, launch, launchBlockers)]),
+    checks.map(check => [check.jurisdiction, jurisdictionStatus(check, launch, launchBlockers, evidence)]),
   );
   return publicationStatusFileSchema.parse({ year: data.year, launchBlockers, jurisdictions });
 }
