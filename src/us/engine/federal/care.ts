@@ -5,7 +5,7 @@ import type { FederalData } from "../../data/schema.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 import { byStatus, CoverageError, type Fields, group, number, positive, program } from "./parameters.ts";
 
-function applicableRate(agi: number, status: FilingStatus, params: Fields) {
+export function applicableCareRate(agi: number, status: FilingStatus, params: Fields) {
   const first = group(params["first-phase-down"], "first-phase-down");
   const second = group(params["second-phase-down"], "second-phase-down");
   const step = number(params, "rate-reduction-per-step", "fraction");
@@ -162,7 +162,7 @@ export function form2441(
   const earnings =
     legacy?.earnedIncomeLimit ?? careEarnedIncomeLimit(unit, workers, expenses.length, params, expenseLimit);
   const basis = Math.min(expenseLimit, earnings);
-  const rate = applicableRate(Math.round(agi), unit.filingStatus, params);
+  const rate = applicableCareRate(Math.round(agi), unit.filingStatus, params);
   const tentative = Math.round(decimalProduct(basis, rate));
   return {
     careQualifyingPersons: expenses.length,

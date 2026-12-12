@@ -198,6 +198,8 @@ export type StateCreditCalculator = (
     base: StateTaxBase;
     schedule: StateScheduleTax;
     federal: FederalBaseForState;
+    /** Standalone callers supply return lines. Household elections compute an estimate from the saved claim. */
+    federalCareSource?: "household" | "filed";
   },
 ) => Covered<StateIncomeTax>;
 

@@ -35,6 +35,16 @@ function worksheet(
     care?.excludedDependentCareBenefits ?? legacy?.excludedDependentCareBenefits ?? lines.careExcludedBenefits ?? 0;
   const available = Math.max(0, cap - excluded + addition);
   if (!available) return 0;
+  const steps = Math.ceil(
+    Math.max(0, Math.round(federal.adjustedGrossIncome) - number(params, "phase-down-start", "USD/year")) /
+      positive(params, "phase-down-width", "USD/year"),
+  );
+  const percent = Math.max(
+    number(params, "minimum-percent", "percent"),
+    number(params, "maximum-percent", "percent") - steps * number(params, "step-percent", "percent"),
+  );
+  const stateRate = percentage(params, "federal-credit-percent");
+  const award = (basis: number) => roundProduct(roundProduct(basis, percent / 100), stateRate);
   let basis: number;
   if ((!expenses || !federalParams) && !addition && Number.isFinite(lines.careExpenseBasis)) {
     basis = Math.min(available, lines.careExpenseBasis);
@@ -56,23 +66,31 @@ function worksheet(
       basis = Math.min(expenseLimit, lines.careEarnedIncomeLimit);
     else if (!expenses && lines.careEarnedIncomeLimit >= expenseLimit) basis = expenseLimit;
     else if (legacy?.earnedIncomeLimit !== undefined) basis = Math.min(expenseLimit, legacy.earnedIncomeLimit);
-    else if (federalParams && count !== undefined)
-      basis = Math.min(expenseLimit, careEarnedIncomeLimit(unit, workers, count, federalParams, expenseLimit));
-    else
+    else if (federalParams && count !== undefined) {
+      // Line 3 counts qualifying people. Lines 4–5 count those who actually received care.
+      const paid = expenses?.filter(amount => amount > 0).length;
+      const recipients = Math.max(1, paid ?? count);
+      const earnedBasis = (people: number) =>
+        Math.min(expenseLimit, careEarnedIncomeLimit(unit, workers, people, federalParams, expenseLimit));
+      basis = earnedBasis(recipients);
+      // Excluded benefits can fully cover another person's care, leaving no net payment in that row.
+      if (
+        excluded &&
+        recipients === 1 &&
+        count > 1 &&
+        award(earnedBasis(count)) - award(basis) > number(params, "missing-facts-tolerance", "USD/year")
+      )
+        throw new CoverageError(
+          "dependentCare",
+          "Identify the people who received reimbursed care for AR2441 lines 4–5. See https://github.com/yuorme/tax-visualizer/issues/669.",
+        );
+    } else
       throw new CoverageError(
         "dependentCare",
         "AR2441 needs the earned income limit. See https://github.com/yuorme/tax-visualizer/issues/669.",
       );
   }
-  const steps = Math.ceil(
-    Math.max(0, Math.round(federal.adjustedGrossIncome) - number(params, "phase-down-start", "USD/year")) /
-      positive(params, "phase-down-width", "USD/year"),
-  );
-  const percent = Math.max(
-    number(params, "minimum-percent", "percent"),
-    number(params, "maximum-percent", "percent") - steps * number(params, "step-percent", "percent"),
-  );
-  return roundProduct(roundProduct(basis, percent / 100), percentage(params, "federal-credit-percent"));
+  return award(basis);
 }
 
 function amounts(env: CreditEnvironment, params: Fields) {

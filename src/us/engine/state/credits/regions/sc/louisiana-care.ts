@@ -1,7 +1,7 @@
 import { form2441, netCareExpense, section21Persons } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { federalCareLine } from "../../form-2441-match.ts";
+import { federalCareLine, filedCareUpperBound, hasForm2441Lines, reportedCareCredit } from "../../form-2441-match.ts";
 import {
   CoverageError,
   claimedDependents,
@@ -76,12 +76,15 @@ function claimedBasis(env: CreditEnvironment) {
   const unit = input.filingUnit;
   const federal = federalLines(input);
   const lines = federal.additionalLines;
-  if (unit.paScheduleDC?.receivedFederalCredit === false) return { credit: 0 };
-  if (lines.dependentCareCredit !== undefined) return { credit: lines.dependentCareCredit };
-  if (federalData && (unit.dependentCare || unit.paScheduleDC?.receivedFederalCredit))
-    return { credit: computedForm(env)?.dependentCareCredit ?? 0 };
+  const claimed = reportedCareCredit(input);
+  if (claimed !== undefined) return { credit: claimed };
+  let maximum = filedCareUpperBound(env);
+  if (maximum && federalData && !hasForm2441Lines(lines)) {
+    maximum = computedForm(env)?.dependentCareCredit ?? 0;
+    if (unit.paScheduleDC?.receivedFederalCredit) return { credit: maximum };
+  }
   return {
-    credit: Math.min(federal.taxBeforeCredits, lines.careTentativeCredit ?? Infinity),
+    credit: maximum,
     missing: "Enter the dependent-care credit actually claimed on federal Schedule 3.",
   };
 }
