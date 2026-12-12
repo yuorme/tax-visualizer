@@ -136,10 +136,23 @@ export function loadYear(year: number, root = DATA_DIR): UsYearData {
       sources[id] = source;
     }
   }
-  return validateYear({
+  const data = validateYear({
     year,
     sources,
     federal: read(path.join(directory, "federal.yaml")),
     jurisdictions,
   });
+  // A standalone state return carries the same filed-worksheet parameters as the national calculation.
+  for (const { incomeTax } of data.jurisdictions) {
+    if (incomeTax.credits.status !== "available") continue;
+    for (const credit of incomeTax.credits.programs) {
+      const id = credit.params["federal-worksheet"];
+      if (typeof id !== "string") continue;
+      const federal = data.federal.incomeTax;
+      const worksheet = federal.status === "available" && federal.programs.find(p => p.id === id);
+      if (!worksheet) throw new Error(`${credit.id}: missing federal worksheet ${id}`);
+      credit.params["federal-worksheet"] = { fields: worksheet.params };
+    }
+  }
+  return data;
 }

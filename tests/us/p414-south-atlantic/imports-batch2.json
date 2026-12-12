@@ -24,8 +24,8 @@
     {
       "path": "data/us/2026/south-atlantic/WV.yaml",
       "sha256": "ac4e29c6387a017b4a8b011779205d52e3ccae62f359b89467ef2be647666f11",
-      "productionSha256": "6e1e1f07ce0f09d4e0e443bab647eae746e0a2dd77ed2ae6ca463fc035bdcc6c",
-      "change": "#606 review"
+      "productionSha256": "f7192034310ee5773287b89dc908e222778ae86d7d2e83e0125e0f111d2b2c12",
+      "change": "#606 review; #764 RECAP care"
     },
     {
       "path": "tests/us/p4-sa/inputs/derive/MD-driving.json",

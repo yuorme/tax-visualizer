@@ -1,0 +1,7 @@
+{
+  "newJersey": [
+    { "nontaxable": 1599, "election": "standard", "recovery": 0, "indianaAnnual": "8719.49" },
+    { "nontaxable": 1600, "election": "itemized-sales-tax", "recovery": 1200, "indianaAnnual": "8798.68" }
+  ],
+  "washington": { "filedCredit": 1365, "salesSpread": "137.53" }
+}

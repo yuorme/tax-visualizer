@@ -4,7 +4,7 @@ import type {
   StateContext,
   StateCreditCalculator,
 } from "../../../contracts/stages.ts";
-import type { Evidence } from "../../../contracts/values.ts";
+import type { Evidence, ResolvedInput } from "../../../contracts/values.ts";
 import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../federal/seniors.ts";
@@ -96,8 +96,21 @@ function checkBenefitsSensitiveCredit(
 }
 
 /** Bill relief is determined by household facts before SALT. Keep the gross bill for pricing the credits. */
-export function propertyTaxForDeductions(input: Omit<StateContext, "elections">) {
+export function propertyTaxForDeductions(
+  input: Omit<StateContext, "elections"> & { eligibleGeneralSalesTax?: ResolvedInput<"USD/year"> },
+) {
   return covered(() => {
+    // At the household SALT election boundary the actual home sales deduction, when entered, is now known.
+    const choice = input.quantities.spendingRange?.homeElection;
+    const payment = input.eligibleGeneralSalesTax;
+    if (choice?.jurisdiction === input.data.jurisdiction && payment?.status === "available") {
+      const fixed = payment.origin === "User-entered";
+      if (fixed === choice.materialWithFixedDeduction)
+        throw new CoverageError(
+          "annualTaxableSpending",
+          "Enter nontaxable Social Security benefits or override Annual taxable spending under Household for railroad benefits (#788)",
+        );
+    }
     const gross = input.jurisdictionInputs.annualOwnerTax;
     const set = input.data.housingCredits;
     if (set.status !== "available" || gross.status !== "available") return gross;
