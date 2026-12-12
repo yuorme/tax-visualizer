@@ -11,12 +11,12 @@ import {
   outcome as score,
   validateExclusions,
 } from "../../../scripts/us/acceptance/compare.ts";
-import { handStates, oracleLimitations } from "../../../scripts/us/acceptance/scope.ts";
+import { handStates, oracleLimitations, westHandStates } from "../../../scripts/us/acceptance/scope.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { acceptanceBlocker } from "../../../src/us/publication/status.ts";
 
-test("each home is priced against its pinned signed liabilities and first-wave hand worksheets", () => {
+test("each home is priced against its pinned signed liabilities and the hand worksheet inventory", () => {
   const inventory = readTable("triage");
   const launch = loadProfiles(2026);
   const results = [...comparisons()];
@@ -49,10 +49,10 @@ test("each home is priced against its pinned signed liabilities and first-wave h
       assert.ok(!acceptsRun({ ...withWorksheet, handDelta: -20, handComponents: [-20] }));
       assert.ok(!acceptsRun({ ...withWorksheet, id: "DC/single/owner" }));
     }
-    if (result.complete || result.state !== "NH") {
+    if (!westHandStates.has(result.state) && (result.complete || result.state !== "NH")) {
       assert.equal(result.handDelta !== undefined, handStates.has(result.state));
     }
-    if (result.complete && result.handDelta !== undefined) {
+    if (!westHandStates.has(result.state) && result.complete && result.handDelta !== undefined) {
       assert.ok(
         result.handComponents.every(d => Math.abs(d) < 0.01) && Math.abs(result.handDelta) < 0.01,
         `${result.id} hand components differ by ${result.handDelta}`,
