@@ -70,6 +70,7 @@ export function resolveSeniorProperty(
     return {
       ...inputs,
       propertyReliefAlreadyIncluded: true,
+      seniorLaunchParcel: true,
       ...(residence.nhHomesteadRelief && {
         nhHomesteadRelief: { ...residence.nhHomesteadRelief },
       }),

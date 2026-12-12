@@ -402,13 +402,11 @@ export function fieldsFor(
       shared("annualMortgageInterest", "Annual deductible mortgage interest (USD)");
       const parcel = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home);
       const bill = inputs?.annualOwnerTax;
-      const showsParcel =
-        bill?.status === "available" && bill.origin === "Default" && inputs?.propertyReliefAlreadyIncluded;
       scoped(
         "annualPropertyBill",
         "Actual annual property tax bill (USD)",
         bill,
-        parcel && !showsParcel ? `2026 senior launch example (#794). ${parcel.owner}` : "",
+        parcel && !inputs?.seniorLaunchParcel ? `2026 senior launch example (#794). ${parcel.owner}` : "",
       );
       if (s.homeOverrides?.annualPropertyBill !== undefined) {
         const o = s.homeOverrides;
