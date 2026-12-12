@@ -577,13 +577,13 @@ test("blockers group by check, path and issue, sort canonically and map replaced
 });
 
 test("the editor scan reads only the input modules, without comments, and covers every entry's fields", () => {
-  // With Social Security, pension and dependent care controls in the editor (#742), no launch blocker remains.
+  // The launch profiles' Social Security, pension, dependent care and DC Schedule ELC facts have controls.
   assert.deepEqual(editorBlockers(launch, editorSource()), []);
   const one = { ...only(["hoh-child-care"]), issueLinks: { "filingUnit.dependentCare": 730 } };
   const without =
     "filingStatus adults dependents age eligibleSsn grossAnnualWages " +
     "monthsInHome relationship fullTimeStudent permanentlyDisabled eitcQualifyingChild " +
-    "childTaxCreditQualifyingChild otherDependentCreditEligible personId ageAtCare netExpenses";
+    "childTaxCreditQualifyingChild otherDependentCreditEligible personId ageAtCare netExpenses dcChildCare";
   const found = editorBlockers(one, without);
   assert.deepEqual(
     found.map(b => [b.path, b.issues, b.profiles]),

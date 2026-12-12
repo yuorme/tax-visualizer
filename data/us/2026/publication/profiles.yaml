@@ -35,7 +35,6 @@ replacedIssues:
 issueLinks:
   # Engine gaps whose fact no scenario field or editor control supplies.
   US-NH:nh-low-moderate-property-relief: 732
-  US-DC:dcChildCare: 733
   # With Ohio's local rates missing (#420), a household without wages shows $0 county and city lines that cite
   # no source, although Ohio school district tax on the traditional base reaches pension income.
   US-OH:county-income: 420
@@ -269,6 +268,14 @@ profiles:
           eitcQualifyingChild: true
           childTaxCreditQualifyingChild: true
           otherDependentCreditEligible: false
+          # In DC, an October birthday allows pre-K care through August. $2,000 of the annual total was paid
+          # for August service at a qualifying facility. The family receives no subsidy and is the sole claimant.
+          dcChildCare:
+            birthMonth: 10
+            receivedDistrictSubsidy: false
+            claimedByAnotherTaxpayer: false
+            payments:
+              - { serviceMonth: 8, qualifiedDcFacility: true, amountPaid: 2000 }
       dependentCare:
         persons:
           - { personId: child-1, ageAtCare: 4, netExpenses: 6000 }
@@ -341,6 +348,14 @@ profiles:
           eitcQualifyingChild: true
           childTaxCreditQualifyingChild: true
           otherDependentCreditEligible: false
+          # The two-year-old has $2,000 in July care at a qualifying DC facility, with no subsidy or other
+          # claimant. The five-year-old's care is part of the federal total only.
+          dcChildCare:
+            birthMonth: 5
+            receivedDistrictSubsidy: false
+            claimedByAnotherTaxpayer: false
+            payments:
+              - { serviceMonth: 7, qualifiedDcFacility: true, amountPaid: 2000 }
         - id: child-2
           age: 5
           eligibleSsn: true
