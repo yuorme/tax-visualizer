@@ -55,10 +55,11 @@ Run `npm run limits` at startup, at check-ins and **before planning each dispatc
    Until [strict tiers](https://github.com/yuorme/quota-router/issues/23) land,
    start with `--exclude opus --exclude claude-opus-5-5` (keep agy's Opus for `reporter`). Use exact configured IDs.
    For reviews, exclude every author model and the other paired reviewer under all their configured IDs on every pass.
-   On `run`, dispatch the selected provider, model and effort, e.g. `agy --model gemini-4-neon-medium --effort medium`.
-2. Apply AGENTS.md's pairing and [usage-wait rules](AGENTS.md#when-an-agent-or-model-is-out) before expanding
-   eligibility. Plan each paired slot separately. If its reviewer is usage-paused, keep that slot
-   open until recheck, even if a fallback can run. Include eligible Claude Code models only if the first pass
+2. Plan each paired slot separately. Before acting on any `run` or expanding eligibility, apply AGENTS.md's pairing
+   and [usage-wait rules](AGENTS.md#when-an-agent-or-model-is-out). Whenever they pause dispatch, keep the slot open
+   and schedule a recheck at the paused candidate's `wait_until` in `considered`, or on job completion for a
+   concurrency wait. Otherwise, on `run`, dispatch the selected provider, model and effort, e.g.
+   `agy --model gemini-4-neon-medium --effort medium`. Include eligible Claude Code models only if the first pass
    yields no `run` and the work cannot wait. Keep usage and review exclusions in force.
 3. On `hold`, `veto` or `wait`, report the reasons and inspect eligible candidates in `considered` across passes.
    Schedule the earliest dated `wait_until`. Also re-plan when a running job ends if any candidate waits on
