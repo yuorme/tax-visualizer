@@ -1,0 +1,200 @@
+Title: IRS Publication 525 (2025), excluded dependent care benefits
+URL: https://www.irs.gov/pub/irs-prior/p525--2025.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 39b0fa5e04c5d159a34583da12a91326f396f69286f4b7a6f399d34cebc2c25b
+Publication date modified: 2026-02-26
+PDF pages: 5 of 42
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 42 ---
+
+You must report this amount on Form 8853,
+Archer MSAs and Long-Term Care Insurance
+Contracts. File the form with your return.
+Health flexible spending arrangement
+(health FSA). If your employer provides a
+health FSA that qualifies as an accident or
+health plan, the amount of your salary reduc-
+tion, and reimbursements of your medical care
+expenses, in most cases aren’t included in your
+income.
+For 2025, health FSAs are subject to a
+$3,300 limit on salary reduction contributions.
+Health reimbursement arrangement (HRA).
+If your employer offers an HRA that qualifies as
+an accident or health plan, your coverage under
+the HRA and reimbursements of your medical
+care expenses from the HRA generally aren’t in-
+cluded in your income.
+Health savings account (HSA). If you’re an
+eligible individual, you and any other person, in-
+cluding your employer or a family member, can
+make contributions to your HSA. Contributions,
+other than employer contributions, are deducti-
+ble on your return whether or not you itemize
+deductions. Contributions made by your em-
+ployer aren’t included in your income. Distribu-
+tions from your HSA that are used to pay quali-
+fied medical expenses aren’t included in your
+income. Distributions not used for qualified
+medical expenses are included in your income.
+See Pub. 969 for the requirements of an HSA.
+Contributions by a partnership to a bona fide
+partner’s HSA aren’t contributions by an em-
+ployer. The contributions are treated as a distri-
+bution of money and aren’t included in the part-
+ner’s gross income. Contributions by a
+partnership to a partner’s HSA for services ren-
+dered are treated as guaranteed payments that
+are includible in the partner’s gross income. In
+both situations, the partner can deduct the con-
+tribution made to the partner’s HSA.
+Contributions by an S corporation to a
+2%-shareholder-employee’s HSA for services
+rendered are treated as guaranteed payments
+and are includible in the shareholder-employ-
+ee’s gross income. The shareholder-employee
+can deduct the contribution made to the share-
+holder-employee’s HSA.
+Qualified HSA funding distribution. You
+can make a one-time distribution from your indi-
+vidual retirement arrangement (IRA) to an HSA
+and you generally won’t include any of the distri-
+bution in your income. See Pub. 590-B for the
+requirements for these qualified HSA funding
+distributions.
+Adoption Assistance
+You may be able to exclude from your income
+amounts paid or expenses incurred by your em-
+ployer for qualified adoption expenses in con-
+nection with your adoption of an eligible child.
+See the Instructions for Form 8839 for more in-
+formation.
+Adoption benefits are reported by your em-
+ployer in box 12 of Form W-2, with code T. They
+are also included as social security and Medi-
+care wages in boxes 3 and 5. However, they
+aren’t included as wages in box 1. To determine
+the taxable and nontaxable amounts, you must
+complete Part III of Form 8839. File the form
+with your return.
+Athletic Facilities
+If your employer provides you with the free or
+low-cost use of an employer-operated gym or
+other athletic club on your employer’s premises,
+the value isn’t included in your compensation.
+The gym must be used primarily by employees,
+their spouses, and their dependent children.
+If your employer pays for a fitness program
+provided to you at an off-site resort hotel or ath-
+letic club, the value of the program is included in
+your compensation.
+De Minimis (Minimal) Benefits
+If your employer provides you with a product or
+service and the cost of it is so small that it would
+be unreasonable for the employer to account for
+it, the value isn’t included in your income. In
+most cases, the value of benefits such as dis-
+counts at company cafeterias, cab fares home
+when working overtime, occasional personal
+use of an employer’s copying machine (where
+at least 85% of the use of the machine is for
+business), and company picnics aren’t included
+in your income. Also, see Employee Discounts,
+later.
+Holiday gifts. If your employer gives you a tur-
+key, ham, or other item of nominal value at
+Christmas or other holidays, don’t include the
+value of the gift in your income. However, if your
+employer gives you cash, a gift certificate, or a
+similar item that you can easily exchange for
+cash, you include the value of that gift as extra
+salary or wages regardless of the amount in-
+volved.
+Dependent Care Benefits
+If your employer provides dependent care bene-
+fits under a dependent care assistance plan,
+you may be able to exclude these benefits from
+your income. Dependent care benefits include:
+• Amounts your employer pays directly to ei-
+ther you or your care provider for the care
+of your qualifying person while you work,
+• The FMV of care in a daycare facility provi-
+ded or sponsored by your employer, and
+• Pre-tax contributions you made under a
+dependent care FSA.
+The amount you can exclude is limited to the
+lesser of:
+• The total amount of dependent care bene-
+fits you received during the year,
+• The total amount of qualified expenses you
+incurred during the year,
+• Your earned income,
+• Your spouse’s earned income, or
+• $5,000 ($2,500 if married filing separately).
+Your employer must show the total amount
+of dependent care benefits provided to you dur-
+ing the year under a dependent care assistance
+plan in box 10 of Form W-2. Any amount over
+your employer’s plan limit is also included in
+box 1. See Form 2441.
+To claim the exclusion, you must complete
+Part III of Form 2441. See the Instructions for
+Form 2441 for more information.
+Educational Assistance
+You can exclude from your income up to $5,250
+of qualified employer-provided educational as-
+sistance. For more information, see Pub. 970.
+Employee Discounts
+If your employer sells you property or services
+at a discount, you may be able to exclude the
+amount of the discount from your income. The
+exclusion applies to discounts on property or
+services offered to customers in the ordinary
+course of the line of business in which you
+work. However, it doesn’t apply to discounts on
+real property or property commonly held for in-
+vestment (such as stocks or bonds).
+The exclusion is limited to the price charged
+nonemployee customers multiplied by the fol-
+lowing percentage.
+• For a discount on property, your employer’s
+gross profit percentage (gross profit divi-
+ded by gross sales) on all property sold
+during the employer’s previous tax year.
+(Ask your employer for this percentage.)
+• For a discount on services, 20% (0.20).
+Financial Counseling Fees
+Financial counseling fees paid for you by your
+employer are included in your income and must
+be reported as part of wages.
+Qualified retirement planning services paid
+for you by your employer may be excluded from
+your income. For more information, see Retire-
+ment Planning Services, later.
+Employer-Provided Group-Term
+Life Insurance
+In most cases, the cost of up to $50,000 of
+group-term life insurance coverage provided to
+you by your employer (or former employer) isn’t
+included in your income. However, you must in-
+clude in income the cost of employer-provided
+insurance that is more than the cost of $50,000
+of coverage reduced by any amount you pay to-
+ward the purchase of the insurance.
+For exceptions to this rule, see Entire cost
+excluded and Entire cost taxed, later.
+If your employer provided more than
+$50,000 of coverage, the amount included in
+your income is reported as part of your wages in
+box 1 of Form W-2. Also, it’s shown separately
+in box 12 with code C.
+Group-term life insurance. This insurance is
+term life insurance protection (insurance for a
+fixed period of time) that:
+• Provides a general death benefit,
+• Is provided to a group of employees,
+• Is provided under a policy carried by the
+employer, and
+Publication 525 (2025) 5

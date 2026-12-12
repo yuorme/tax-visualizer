@@ -21,6 +21,9 @@ export interface WorkerWageBases {
   roth401k: ResolvedInput<"USD/year">;
 }
 
+/** Fixed-cell returns by jurisdiction. Each value is the signed subtotal of every ledger line except sales. */
+export type SalesTablePrices = Partial<Record<Jurisdiction, Record<number, number | null>>>;
+
 /** P8a resolves these ONCE from home, then passes the same quantities to every jurisdiction. */
 export interface SharedHouseholdQuantities {
   tenure: UsScenario["tenure"];
@@ -29,9 +32,13 @@ export interface SharedHouseholdQuantities {
   premiumPayer: { workerId: string | null; origin: "Default" | "User-entered" };
   annualTaxableSpending: ResolvedInput<"USD/year">;
   // An omitted benefit split can move the shared spending estimate across IRS cells. Each bar prices the spread.
+  recoveryCellPrices?: SalesTablePrices;
   spendingRange?: {
     noRepayments: ResolvedInput<"USD/year">;
-    cellSpread: number;
+    cells: readonly number[];
+    prices: SalesTablePrices;
+    // When an actual Schedule A sales deduction changes the materiality decision, defer it to the election.
+    homeElection?: { jurisdiction: Jurisdiction; materialWithFixedDeduction: boolean };
     headingRate: number;
   };
   homeValue: ResolvedInput<"USD">;

@@ -1,4 +1,3 @@
-import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { outsideWorkingAgeCoverage, overridesFor, parseScenario, type UsScenario } from "../../contracts/household.ts";
 import type {
   HouseholdDefaultsResolver,
@@ -6,9 +5,16 @@ import type {
   SharedHouseholdQuantities,
   WageBaseCalculator,
 } from "../../contracts/stages.ts";
-import type { Covered, Datum, Evidence, ResolvedInput, Unit } from "../../contracts/values.ts";
-import type { FederalData, JurisdictionData } from "../../data/schema.ts";
-import { benefitStatements, socialSecurityMaxTaxableRate } from "../federal/seniors.ts";
+import type { Covered, Datum, Evidence, Jurisdiction, ResolvedInput, Unit } from "../../contracts/values.ts";
+import type { FederalData, JurisdictionData, UsYearData } from "../../data/schema.ts";
+import { covered, group, program } from "../federal/parameters.ts";
+import {
+  benefitStatements,
+  benefitWorksheet,
+  seniorProgram,
+  socialSecurityMaxTaxableRate,
+} from "../federal/seniors.ts";
+import { materialSalesRange, priceSalesCells } from "../household/sales-table.ts";
 import { resolveIndianaCountyTax } from "../state/base/regions/mw/indiana.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 
@@ -90,7 +96,7 @@ function moneyCents(value: number): bigint {
 }
 
 // The returned bounds are for the joint return, even when the taxable amount was allocated between recipients.
-function netBenefitCents(scenario: UsScenario, federal: FederalData) {
+function netBenefitCents(scenario: UsScenario, federal: FederalData, otherIncome: bigint) {
   let taxable = 0n;
   let known = 0n;
   let unknown = 0n;
@@ -111,19 +117,43 @@ function netBenefitCents(scenario: UsScenario, federal: FederalData) {
     const ratePercent = BigInt(Math.round(rate * 100));
     const leastNet = (leastTaxable * 100n + ratePercent - 1n) / ratePercent;
     if (leastNet > minimum) minimum = leastNet < maximum ? leastNet : maximum;
+    // The filed amount can include income outside the modeled return. Tighten the statutory cap only
+    // when the reported wages, pension and taxable recoveries can account for line 6b at gross.
+    const unit = scenario.filingUnit;
+    const worksheet = covered(() => {
+      const params = program(federal, "incomeTax", seniorProgram, unit.filingStatus).params;
+      return benefitWorksheet(group(params["social-security-taxability"], "social-security-taxability"), unit);
+    });
+    if (worksheet.status === "complete") {
+      const fits = (net: bigint) =>
+        worksheet.value.taxableAtNet(Number(net) / 100, Number(otherIncome) / 100) >= Number(leastTaxable) / 100;
+      if (fits(maximum)) {
+        let high = maximum;
+        while (minimum < high) {
+          const mid = (minimum + high) / 2n;
+          if (fits(mid)) high = mid;
+          else minimum = mid + 1n;
+        }
+      }
+    }
   }
   return { minimum, maximum };
 }
 
-type Spending = Pick<SharedHouseholdQuantities, "annualTaxableSpending" | "spendingRange">;
+type Spending = Pick<SharedHouseholdQuantities, "annualTaxableSpending" | "spendingRange" | "recoveryCellPrices">;
 
-export function spendingAtRate(quantities: Spending, rate: ResolvedInput<"percent">): ResolvedInput<"USD/year"> {
+export function spendingAtRate(
+  quantities: Spending,
+  rate: ResolvedInput<"percent">,
+  jurisdiction: Jurisdiction,
+  pricingElection = false,
+): ResolvedInput<"USD/year"> {
   const range = quantities.spendingRange;
   if (!range) return quantities.annualTaxableSpending;
-  // Compare the whole range before division by the table heading rate, including an exact $15 tie.
+  const prices = quantities.recoveryCellPrices?.[jurisdiction] ?? range.prices[jurisdiction];
   if (
-    rate.status === "available" &&
-    decimalProduct(range.cellSpread, rate.value) <= decimalProduct(materiality.annualTaxUsd, 100, range.headingRate)
+    (pricingElection && range.homeElection?.jurisdiction === jurisdiction) ||
+    (rate.status === "available" && !materialSalesRange(range.cells, prices, range.headingRate, rate.value))
   )
     return range.noRepayments;
   return missing(
@@ -138,6 +168,7 @@ export function resolveTableSpending(
   scenario: UsScenario,
   federal: FederalData,
   taxableRecovery = 0,
+  year?: UsYearData,
 ): Spending {
   const unavailable = (reason: string): Spending => ({ annualTaxableSpending: missing("USD/year", reason) });
   const grid = home?.sales.spending;
@@ -156,10 +187,10 @@ export function resolveTableSpending(
     }
     incomeCents += moneyCents(scenario.homeOverrides?.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount ?? 0);
     incomeCents += moneyCents(taxableRecovery);
+    const benefits = netBenefitCents(scenario, federal, incomeCents);
     incomeCents += moneyCents(scenario.homeOverrides?.dcScheduleH?.annualRentalSupplement ?? 0);
     const care = scenario.filingUnit.dependentCare ?? scenario.filingUnit.paScheduleDC;
     incomeCents += moneyCents(care?.excludedDependentCareBenefits ?? 0);
-    const benefits = netBenefitCents(scenario, federal);
     incomeCents += benefits.minimum;
     spread = benefits.maximum - benefits.minimum;
   }
@@ -194,7 +225,26 @@ export function resolveTableSpending(
       ),
     };
   }
-  if (incomeCents >= moneyCents(row.incomeFrom)) return { annualTaxableSpending };
+  // The home recovery election may select a different set of cells on its second pass.
+  // Keep fixed-cell returns for that family across passes, including prices in destination columns.
+  const statements = benefitStatements(scenario.filingUnit);
+  const canPrice = statements.some(b => b.taxable > 0) && statements.some(b => b.nontaxable === undefined);
+  const recovery =
+    year &&
+    canPrice &&
+    scenario.tenure === "owner" &&
+    home.housingCredits.status === "available" &&
+    home.housingCredits.programs.some(rule => rule.params["federal-treatment"] === "prior-year-property-tax-recovery")
+      ? {
+          recoveryCellPrices: priceSalesCells(
+            scenario,
+            year,
+            grid.rows.filter(includesFamily).map(r => r.value),
+            headingRate,
+          ),
+        }
+      : {};
+  if (incomeCents >= moneyCents(row.incomeFrom)) return { annualTaxableSpending, ...recovery };
   const values = grid.rows
     .filter(
       r =>
@@ -204,10 +254,47 @@ export function resolveTableSpending(
     )
     .map(r => r.value);
   const cellSpread = decimalSum(Math.max(...values), -Math.min(...values));
-  if (!cellSpread) return { annualTaxableSpending };
-  const spendingRange = { noRepayments: annualTaxableSpending, cellSpread, headingRate };
+  if (!cellSpread) return { annualTaxableSpending, ...recovery };
+  annualTaxableSpending = {
+    ...annualTaxableSpending,
+    evidence: derivedEvidence(
+      [annualTaxableSpending],
+      "The missing benefit split assumes no additional repayments. " +
+        (annualTaxableSpending.evidence.derivation ?? ""),
+    ),
+  };
   const homeRate = resolveInput(home.sales.combinedRate, scenario.homeOverrides?.combinedSalesPercent);
-  return { annualTaxableSpending: spendingAtRate({ annualTaxableSpending, spendingRange }, homeRate), spendingRange };
+  const cells = [...new Set(values)];
+  const prices =
+    recovery.recoveryCellPrices ??
+    (canPrice
+      ? priceSalesCells(
+          scenario,
+          year ?? { year: scenario.year, federal, jurisdictions: [home], sources: {} },
+          cells,
+          headingRate,
+        )
+      : {});
+  // Across positive IRS cells a fixed Schedule A payment makes all elected deductions and credits identical.
+  const fixedMaterial =
+    homeRate.status === "available" && materialSalesRange(cells, undefined, headingRate, homeRate.value);
+  const modeledMaterial =
+    homeRate.status === "available" &&
+    materialSalesRange(cells, prices[home.jurisdiction], headingRate, homeRate.value);
+  const spendingRange = {
+    noRepayments: annualTaxableSpending,
+    prices,
+    cells,
+    headingRate,
+    ...(modeledMaterial !== fixedMaterial && {
+      homeElection: { jurisdiction: home.jurisdiction, materialWithFixedDeduction: fixedMaterial },
+    }),
+  };
+  return {
+    ...recovery,
+    annualTaxableSpending: spendingAtRate({ annualTaxableSpending, spendingRange }, homeRate, home.jurisdiction),
+    spendingRange,
+  };
 }
 
 /** Inject P5's wage calculator to keep Section 125/401(k) rules in their owning module. */
@@ -286,7 +373,7 @@ export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalc
         origin: filingUnit.defaultPremiumPayerId === undefined ? "Default" : "User-entered",
       },
       ...(entries.annualTaxableSpending === undefined
-        ? resolveTableSpending(home, workers, scenario, data.federal)
+        ? resolveTableSpending(home, workers, scenario, data.federal, 0, data)
         : { annualTaxableSpending: entered(entries.annualTaxableSpending, "USD/year") }),
       homeValue: resolveInput(
         home?.housing.medianOwnerValue ?? { status: "missing", unit: "USD", reason: "Home value default missing" },

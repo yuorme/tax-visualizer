@@ -352,7 +352,12 @@ export const incomeCredits: CreditRegistry = {
       // WAC 458-20-285(1)(e), (6). Either spouse's purchase can satisfy the payment condition.
       const salesTax = product(
         [
-          spendingAtRate(input.quantities, input.jurisdictionInputs.combinedSalesPercent),
+          spendingAtRate(
+            input.quantities,
+            input.jurisdictionInputs.combinedSalesPercent,
+            input.data.jurisdiction,
+            true,
+          ),
           input.jurisdictionInputs.combinedSalesPercent,
         ],
         "USD/year",
