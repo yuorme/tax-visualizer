@@ -159,18 +159,18 @@ The user lifted the three-change limit for this retro and approved all ten propo
    This replaces the scattered tolerance lines (8 findings dropped, about 3 rounds).
 6. **Delta-only re-reviews.** A re-review covers the fix and what it touches. New test gaps elsewhere become a
    follow-up unless they hide a wrong value. Ties to #474's 11 verdicts and the one-gap-per-round loops.
-7. **A usage ladder and one script.** `npm run limits` prints both Claude windows and Codex's newest weekly record
-   (by modification time). `npm run wait:limits` exits 60 s after the reset. The ladder:
+7. **A usage ladder and one script.** `npm run limits` printed both Claude windows and Codex's newest weekly record
+   (by modification time). `npm run wait:limits` exited 60 s after the reset. The ladder:
 
-   | Claude five-hour window | What the orchestrator does |
+   | Claude five-hour window | What the orchestrator did |
    | --- | --- |
    | Under 60% | Normal work |
    | 60–85% | No new Opus reviews |
    | 85% and over | Merges and finished results only |
    | 100% | Nothing new on extra-usage credits |
 
-   Ties to the 50 idle minutes, $20 of credits and the stale reading. This replaces CLAUDE.md's separate 90% wait
-   paragraph.
+   The ladder addressed the 50 idle minutes, $20 of credits and the stale reading. It replaced CLAUDE.md's separate
+   90% wait rule. Issue #759 later replaced the ladder with `quota-router`.
 8. **Plan file ownership before splitting integration work.** P8b's split serialized four PRs on two household files.
    The split issue should name each child's files.
 9. **Dispatch hygiene:**
@@ -190,8 +190,8 @@ The user lifted the three-change limit for this retro and approved all ten propo
   per state and a coder mutation sweep. Coder briefs and both role files point to it.
 - `reviewer.md` replaces scattered tolerances with whole-dollar inputs and a reachable $1 rounding threshold.
   It and `orchestrator.md` limit re-reviews to the fix and its effects, with unrelated test gaps filed separately.
-- `CLAUDE.md` replaces the 90% wait rule with a usage ladder. The limits and wait scripts read current usage.
-  The PreToolUse guard in `.claude/settings.json` enforces the Agent and Codex Bash cutoffs.
+- `CLAUDE.md` replaced the 90% wait rule with a usage ladder. The limits and wait scripts reported current usage.
+  The PreToolUse guard in `.claude/settings.json` enforced the Agent and Codex Bash cutoffs.
 - `orchestrator.md` moves split file ownership into the parent issue before dispatch and adds model ID output,
   blocker checks, per-review scratch space and multi-agent effort guidance to the dispatch steps.
 - `.claude/settings.json` sets auto-compaction at 420,000 tokens. The orchestrator now updates the retro and dispatch

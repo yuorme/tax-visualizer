@@ -1,0 +1,444 @@
+Title: Miss. Code Ann. § 27-7-21 (as set out in MS 2022 HB 274)
+URL: https://billstatus.ls.state.ms.us/documents/2022/html/HB/0200-0299/HB0274IN.htm
+Fetched: 2026-12-09
+SHA-256 of the original: cccb297f12bc345287477406399d8595ff1801d8abff2d12de9aa2867599fa1c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+MISSISSIPPI LEGISLATURE
+
+2022 Regular Session
+
+To: Ways and Means
+
+By: Representative Scott
+
+# House Bill 274
+
+AN ACT TO CREATE THE "ECONOMICALLY DISTRESSED MUNICIPALITIES DEVELOPMENT ACT" TO ASSIST CERTAIN MUNICIPALITIES IN ENCOURAGING ECONOMIC DEVELOPMENT; TO AUTHORIZE THE MISSISSIPPI DEVELOPMENT AUTHORITY TO DESIGNATE CERTAIN MUNICIPALITIES AS ECONOMICALLY DISTRESSED MUNICIPALITIES; TO PROVIDE THAT CERTAIN MUNICIPALITIES MAY APPLY TO THE MISSISSIPPI DEVELOPMENT AUTHORITY FOR DESIGNATION AS ECONOMICALLY DISTRESSED MUNICIPALITIES; TO PROVIDE INCENTIVES IN THE FORM OF TEMPORARY LOCAL AD VALOREM TAX EXEMPTIONS, STATE INCOME TAX, FRANCHISE TAX AND SALES TAX EXEMPTIONS AND LOANS FOR APPROVED BUSINESS ENTERPRISES THAT LOCATE OR EXPAND IN ECONOMICALLY DISTRESSED MUNICIPALITIES; TO AUTHORIZE THE ISSUANCE OF STATE GENERAL OBLIGATION BONDS TO PROVIDE FUNDS FOR THE LOANS AUTHORIZED UNDER THIS ACT; TO AMEND SECTIONS 27-7-21, 27-13-5, 27-13-7 AND 27-65-101, MISSISSIPPI CODE OF 1972, TO CONFORM TO THE PROVISIONS OF THIS ACT; AND FOR RELATED PURPOSES.
+
+BE IT ENACTED BY THE LEGISLATURE OF THE STATE OF MISSISSIPPI:
+
+SECTION 1. Sections 1 through 3 of this act shall be known and may be cited as the "Economically Distressed Municipalities Development Act."
+
+SECTION 2. (1) As used in Sections 1 through 3 of this act, the following words and phrases shall have the meanings ascribed herein unless the context clearly indicates otherwise:
+
+(a) "Approved business enterprise" means any business enterprise seeking to locate or expand in an economically distressed municipality, which business enterprise is approved by the MDA.
+
+(b) "Business enterprise" means any (i) industry for the manufacturing, processing, assembling, storing, warehousing, servicing, distributing or selling of any products or goods, including products of agriculture; (ii) commercial enterprise; (iii) enterprise for research and development, including, but not limited to, scientific laboratories; or (iv) such other business or industry as will be in furtherance of the public purposes of this section as determined by the MDA and which creates a minimum of five (5) jobs. "Business enterprise" includes a commercial enterprise with a primary business of retail sales if the enterprise has less than fifty (50) full-time employees or less than One Million Dollars ($1,000,000.00) in net worth at the time of submitting its application to the MDA under this section. "Business enterprise" does not include gaming businesses.
+
+(c) "Economically distressed municipality" means a municipality that meets the requirements of this section and which has by resolution or order given its consent to participate in the program established in this section.
+
+(d) "Local tax" means any municipal or county ad valorem tax imposed on the approved business enterprise pursuant to law, except the school portion of the tax and any portion of the tax imposed to pay the cost of providing fire and police protection.
+
+(e) "Local taxing authority" means a municipality or county which by resolution or order has given its consent to participate in the program established in this section acting through its respective municipal governing board, council, commission or other legal authority or board of supervisors.
+
+(f) "MDA" means the Mississippi Development Authority.
+
+(g) "State tax" means:
+
+(i) Any sales and use tax imposed on the approved business enterprise pursuant to law related to the purchase of component building materials and equipment for initial construction of facilities or expansion of facilities in an economically distressed municipality;
+
+(ii) All income tax imposed pursuant to law on income earned by the approved business enterprise in an economically distressed municipality;
+
+(iii) Franchise tax imposed pursuant to law on the value of capital used, invested or employed by the approved business enterprise in an economically distressed municipality; and
+
+(iv) Any sales and use tax imposed on the lease of machinery and equipment acquired in the initial construction to establish the facility or for an expansion, including, but not limited to, leases in existence prior to July 1, 2022, as certified by the MDA, in an economically distressed municipality.
+
+(2) (a) From and after July 1, 2022, and until December 31, 2033, a municipality meeting the requirements of this subsection may apply to the MDA for the issuance of a certificate of convenience and necessity. In order to be eligible to apply for the issuance of a certificate of convenience and necessity, a municipality must have a population of less than twenty thousand (20,000) according to the 2010 federal decennial census and have lost at least ten percent (10%) of it population since the 1980 federal decennial census and:
+
+(i) Have an annualized unemployment rate that is at least two hundred percent (200%) of the state's unemployment rate as of December 31 of any year from 2021 through 2032, as determined by the Mississippi Department of Employment Security's most recently published data; and/or
+
+(ii) Thirty percent (30%) or more of the population of the municipality is at or below the federal poverty level according to the most recent official data compiled by the United States Census Bureau.
+
+(b) A municipality desiring to be designated as an economically distressed municipality under this section must submit an application to the MDA. The application, at a minimum, must contain (i) the Mississippi Department of Employment Security's most recently published figures that reflect the annualized unemployment rate of the applying municipality as of December 31 or the most recent official data by the United States Census Bureau required by paragraph (a) of this subsection, as the case may be, (ii) information verifying the municipality's required population figures, and (iii) an order or resolution of the municipality consenting to the designation of the municipality as an economically distressed municipality.
+
+(c) A county in which an economically distressed municipality is located may by order or resolution of the county board of supervisors consent to participation in the program established in this section in connection with an approved business enterprise in an economically distressed municipality.
+
+(d) No incentive or tax exemption shall be given under this section without the consent of the affected municipality or county.
+
+(3) (a) Upon the issuance by the MDA of its certificate of convenience and necessity, designating a municipality as an economically distressed municipality, any approved business enterprise in such economically distressed municipality shall be exempt from all local taxes levied by the municipality and all state taxes for a period of ten (10) years or until December 31, 2033, whichever occurs first, and upon consent of the county within which such a municipality is located, shall be exempt from all local taxes levied by such county for a period of ten (10) years or until December 31, 2033, whichever occurs first; however, if the business enterprise is located in an area that has been declared by the Governor to be a disaster area and as a direct result of the disaster the business enterprise is unable to use the exemption from state taxes, the MDA may extend the duration of the exemption from state taxes for not more than two (2) years or until December 31, 2035, whichever occurs first. Any business enterprise that has property or equipment purchased using the state tax exemption that is damaged or destroyed as a result of the disaster may purchase replacement equipment and component building materials exempt from sales and use tax.
+
+(b) The following conditions, along with any other conditions the MDA shall promulgate from time to time by rule or regulation, shall apply to such exemptions: (i) any exemption provided under this section is nontransferable and cannot be applied, used or assigned to any other person or business or tax account; (ii) no approved business enterprise may claim or use the exemption granted under this section unless that enterprise is in full compliance with all state and local tax laws, and related ordinances and resolutions; and (iii) the approved business enterprise must enter into an agreement with the MDA which sets out, at a minimum, the performance requirements of the approved business enterprise during the term of the exemption and provisions for the recapture of all or a portion of the taxes exempted if the performance requirements of the approved business enterprise are not met.
+
+(c) Upon entering into such an agreement, the MDA shall forward such agreement to the Department of Revenue and the affected local taxing authorities so that the exemptions can be implemented. The Department of Revenue shall promulgate rules and regulations, in accordance with the Mississippi Administrative Procedures Law, for the implementation of both local and state exemptions granted under this section.
+
+(d) Any business enterprise that relocates its present operation and jobs to an economically distressed municipality from elsewhere in the state shall not receive any of the exemptions granted in this section.
+
+(4) If the annualized unemployment rate in an economically distressed municipality falls below one hundred fifty percent (150%) of the state's annualized unemployment rate for three (3) consecutive calendar years and less than thirty percent (30%) of the population of the municipality is at or below the federal poverty level according to the most recent official data compiled by the United States Census Bureau as of December 31 of the third of such consecutive calendar years, the tax exemptions authorized under this section may not be granted to additional business enterprises.
+
+(5) The MDA shall have all powers necessary to implement and administer the provisions of this section, and the MDA shall promulgate rules and regulations, in accordance with the Mississippi Administrative Procedures Law, necessary for the implementation of this section.
+
+SECTION 3. (1) There is established the Economically Distressed Municipalities Assistance Program to be administered by the MDA for the purpose of providing loans to assist approved small business enterprises in economically distressed municipalities. For the purposes of this section, "approved small business enterprise" means an approved business enterprise with less than fifty (50) full-time employees or less than One Million Dollars ($1,000,000.00) in net worth.
+
+(2) (a) An entity desiring assistance under this section must submit an application to the MDA. The application must include a description of the purpose for which assistance is requested, the amount of assistance requested and any other information required by the MDA.
+
+(b) The proceeds of a loan received under this section may be used in connection with the purchase or lease of land, buildings, equipment and inventory, and for working capital; however, no more than one-third (1/3) of the total loan proceeds or Fifty Thousand Dollars ($50,000.00), whichever is less, may be used for working capital.
+
+(c) The maximum term of any loan under this section shall not exceed the following: fifteen (15) years if used to purchase or lease land or buildings, ten (10) years if used to purchase or lease equipment, five (5) years if used to provide working capital and three (3) years if used to purchase inventory.
+
+(d) The maximum amount of assistance provided to an approved small business enterprise under this section shall not exceed an aggregate amount of One Hundred Fifty Thousand Dollars ($150,000.00).
+
+(3) There is created in the State Treasury a special fund to be designated as the "Economically Distressed Municipalities Assistance Fund," which shall consist of funds made available by the Legislature in any manner and funds from any other source designated for deposit into such fund. Unexpended amounts remaining in the fund at the end of a fiscal year shall not lapse into the State General Fund, and any investment earnings or interest earned on amounts in the fund shall be deposited to the credit of the fund. Monies in the fund shall be used by the MDA for the purposes described in this section.
+
+(4) The MDA shall have all powers necessary to implement and administer the provisions of this section, and the MDA shall promulgate rules and regulations, in accordance with the Mississippi Administrative Procedures Law, necessary for the implementation of this section.
+
+SECTION 4. (1) As used in this section, the following words shall have the meanings ascribed herein unless the context clearly requires otherwise:
+
+(a) "Accreted value" of any bond means, as of any date of computation, an amount equal to the sum of (i) the stated initial value of such bond, plus (ii) the interest accrued thereon from the issue date to the date of computation at the rate, compounded semiannually, that is necessary to produce the approximate yield to maturity shown for bonds of the same maturity.
+
+(b) "State" means the State of Mississippi.
+
+(c) "Commission" means the State Bond Commission.
+
+(2) (a) The Mississippi Development Authority, at one time, or from time to time, may declare by resolution the necessity for issuance of general obligation bonds of the State of Mississippi to provide funds for the program authorized in Section 3 of this act. Upon the adoption of a resolution by the Mississippi Development Authority, declaring the necessity for the issuance of any part or all of the general obligation bonds authorized by this subsection, the Mississippi Development Authority shall deliver a certified copy of its resolution or resolutions to the commission. Upon receipt of such resolution, the commission, in its discretion, may act as the issuing agent, prescribe the form of the bonds, determine the appropriate method for sale of the bonds, advertise for and accept bids or negotiate the sale of the bonds, issue and sell the bonds so authorized to be sold and do any and all other things necessary and advisable in connection with the issuance and sale of such bonds. The total amount of bonds issued under this section shall not exceed Ten Million Dollars ($10,000,000.00). No bonds authorized under this section shall be issued after July 1, 2026.
+
+(b) The proceeds of bonds issued pursuant to this section shall be deposited into the Economically Distressed Municipalities Assistance Fund created in Section 3 of this act. Any investment earnings on bonds issued pursuant to this section shall be used to pay debt service on bonds issued under this section, in accordance with the proceedings authorizing issuance of such bonds.
+
+(3) The principal of and interest on the bonds authorized under this section shall be payable in the manner provided in this subsection. Such bonds shall bear such date or dates, be in such denomination or denominations, bear interest at such rate or rates (not to exceed the limits set forth in Section 75-17-101, Mississippi Code of 1972), be payable at such place or places within or without the State of Mississippi, shall mature absolutely at such time or times not to exceed twenty-five (25) years from date of issue, be redeemable before maturity at such time or times and upon such terms, with or without premium, shall bear such registration privileges, and shall be substantially in such form, all as shall be determined by resolution of the commission.
+
+(4) The bonds authorized by this section shall be signed by the chairman of the commission, or by his facsimile signature, and the official seal of the commission shall be affixed thereto, attested by the secretary of the commission. The interest coupons, if any, to be attached to such bonds may be executed by the facsimile signatures of such officers. Whenever any such bonds shall have been signed by the officials designated to sign the bonds who were in office at the time of such signing but who may have ceased to be such officers before the sale and delivery of such bonds, or who may not have been in office on the date such bonds may bear, the signatures of such officers upon such bonds and coupons shall nevertheless be valid and sufficient for all purposes and have the same effect as if the person so officially signing such bonds had remained in office until their delivery to the purchaser, or had been in office on the date such bonds may bear. However, notwithstanding anything herein to the contrary, such bonds may be issued as provided in the Registered Bond Act of the State of Mississippi.
+
+(5) All bonds and interest coupons issued under the provisions of this section have all the qualities and incidents of negotiable instruments under the provisions of the Uniform Commercial Code, and in exercising the powers granted by this section, the commission shall not be required to and need not comply with the provisions of the Uniform Commercial Code.
+
+(6) The commission shall act as issuing agent for the bonds authorized under this section, prescribe the form of the bonds, determine the appropriate method for sale of the bonds, advertise for and accept bids or negotiate the sale of the bonds, issue and sell the bonds so authorized to be sold, pay all fees and costs incurred in such issuance and sale, and do any and all other things necessary and advisable in connection with the issuance and sale of such bonds. The commission is authorized and empowered to pay the costs that are incident to the sale, issuance and delivery of the bonds authorized under this section from the proceeds derived from the sale of such bonds. The commission may sell such bonds on sealed bids at public sale or may negotiate the sale of the bonds for such price as it may determine to be for the best interest of the State of Mississippi. All interest accruing on such bonds so issued shall be payable semiannually or annually.
+
+If such bonds are sold by sealed bids at public sale, notice of the sale shall be published at least one time, not less than ten (10) days before the date of sale, and shall be so published in one or more newspapers published or having a general circulation in the City of Jackson, Mississippi, selected by the commission.
+
+The commission, when issuing any bonds under the authority of this section, may provide that bonds, at the option of the State of Mississippi, may be called in for payment and redemption at the call price named therein and accrued interest on such date or dates named therein.
+
+(7) The bonds issued under the provisions of this section are general obligations of the State of Mississippi, and for the payment thereof the full faith and credit of the State of Mississippi is irrevocably pledged. If the funds appropriated by the Legislature are insufficient to pay the principal of and the interest on such bonds as they become due, then the deficiency shall be paid by the State Treasurer from any funds in the State Treasury not otherwise appropriated. All such bonds shall contain recitals on their faces substantially covering the provisions of this subsection.
+
+(8) Upon the issuance and sale of bonds under the provisions of this section, the commission shall transfer the proceeds of any such sale or sales to the Economically Distressed Municipalities Assistance Fund created in Section 3 of this act. The proceeds of such bonds shall be disbursed solely upon the order of the Mississippi Development Authority under such restrictions, if any, as may be contained in the resolution providing for the issuance of the bonds.
+
+(9) The bonds authorized under this section may be issued without any other proceedings or the happening of any other conditions or things other than those proceedings, conditions and things which are specified or required by this section. Any resolution providing for the issuance of bonds under the provisions of this section shall become effective immediately upon its adoption by the commission, and any such resolution may be adopted at any regular or special meeting of the commission by a majority of its members.
+
+(10) The bonds authorized under the authority of this section may be validated in the Chancery Court of the First Judicial District of Hinds County, Mississippi, in the manner and with the force and effect provided by Chapter 13, Title 31, Mississippi Code of 1972, for the validation of county, municipal, school district and other bonds. The notice to taxpayers required by such statutes shall be published in a newspaper published or having a general circulation in the City of Jackson, Mississippi.
+
+(11) Any holder of bonds issued under the provisions of this section or of any of the interest coupons pertaining thereto may, either at law or in equity, by suit, action, mandamus or other proceeding, protect and enforce any and all rights granted under this section, or under such resolution, and may enforce and compel performance of all duties required by this section to be performed, in order to provide for the payment of bonds and interest thereon.
+
+(12) All bonds issued under the provisions of this section shall be legal investments for trustees and other fiduciaries, and for savings banks, trust companies and insurance companies organized under the laws of the State of Mississippi, and such bonds shall be legal securities which may be deposited with and shall be received by all public officers and bodies of this state and all municipalities and political subdivisions for the purpose of securing the deposit of public funds.
+
+(13) Bonds issued under the provisions of this section and income therefrom shall be exempt from all taxation in the State of Mississippi.
+
+(14) The proceeds of the bonds issued under this section shall be used solely for the purposes therein provided, including the costs incident to the issuance and sale of such bonds.
+
+(15) The State Treasurer is authorized, without further process of law, to certify to the Department of Finance and Administration the necessity for warrants, and the Department of Finance and Administration is authorized and directed to issue such warrants, in such amounts as may be necessary to pay when due the principal of, premium, if any, and interest on, or the accreted value of, all bonds issued under this section; and the State Treasurer shall forward the necessary amount to the designated place or places of payment of such bonds in ample time to discharge such bonds, or the interest thereon, on the due dates thereof.
+
+(16) This section shall be deemed to be full and complete authority for the exercise of the powers therein granted, but this section shall not be deemed to repeal or to be in derogation of any existing law of this state.
+
+SECTION 5. Section 27-7-21, Mississippi Code of 1972, is amended as follows:
+
+27-7-21. (a) Allowance of deductions. In the case of a resident individual, the exemptions provided by this section, as applicable to individuals, shall be allowed as deductions in computing taxable income.
+
+(b) Single individuals. In the case of a single individual, a personal exemption of Five Thousand Two Hundred Fifty Dollars ($5,250.00) for the 1979 and 1980 calendar years and Six Thousand Dollars ($6,000.00) for each calendar year thereafter.
+
+(c) Married individuals. In the case of married individuals living together, a joint personal exemption of Eight Thousand Dollars ($8,000.00) for the 1979 and 1980 calendar years and Nine Thousand Five Hundred Dollars ($9,500.00) for the 1981 through 1997 calendar years, Ten Thousand Dollars ($10,000.00) for the calendar year 1998, Eleven Thousand Dollars ($11,000.00) for the calendar year 1999, and Twelve Thousand Dollars ($12,000.00) for each calendar year thereafter. A husband and wife living together shall receive but one (1) personal exemption in the amounts provided for in this subsection for each calendar year against their aggregate income.
+
+(d) Head of family individuals. In the case of a head of family individual, a personal exemption of Eight Thousand Dollars ($8,000.00) for the 1979 and 1980 calendar years and Nine Thousand Five Hundred Dollars ($9,500.00) for each calendar year thereafter. The term "head of family" means an individual who is single, or married but not living with his spouse for the entire taxable year, who maintains a household which constitutes the principal place of abode of himself and one or more individuals who are dependents under the provisions of Section 152(a) of the Internal Revenue Code of 1954, as amended. The head of family individual shall be entitled to the additional dependent exemption as provided in subsection (e) of this section only to the extent of dependents in excess of the one (1) dependent needed to qualify as head of family.
+
+(e) Additional exemption for dependents. In the case of any individual having a dependent, other than husband or wife, an additional personal exemption of One Thousand Five Hundred Dollars ($1,500.00) for each such dependent, except as otherwise provided in subsection (d) of this section. The term "dependent" as used in this subsection shall mean any person or individual who qualifies as a dependent under the provisions of Section 152, Internal Revenue Code of 1954, as amended.
+
+(f) Additional exemption for taxpayer or spouse aged sixty-five (65) or more. In the case of any taxpayer or the spouse of the taxpayer who has attained the age of sixty-five (65) before the close of his taxable year, an additional exemption of One Thousand Five Hundred Dollars ($1,500.00).
+
+(g) Additional exemption for blindness of taxpayer or spouse. In the case of any taxpayer or the spouse of the taxpayer who is blind at the close of the taxable year, an additional exemption of One Thousand Five Hundred Dollars ($1,500.00). For the purpose of this subsection, an individual is blind only if his central visual acuity does not exceed 20/200 in the better eye with correcting lenses, or if his visual acuity is greater than 20/200 but is accompanied by a limitation in the fields of vision such that the widest diameter of the visual field subtends an angle no greater than twenty (20) degrees.
+
+(h) Husband and wife--claiming exemptions. In the case of husband and wife living together and filing combined returns, the personal and additional exemptions authorized and allowed by this section may be taken by either, or divided between them in any manner they may choose. If the husband and wife fail to choose, the commissioner shall divide the exemptions between husband and wife in an equitable manner. In the case of a husband and wife filing separate returns, the personal and additional exemptions authorized and allowed by this section shall be divided equally between the spouses.
+
+(i) Nonresidents. A nonresident individual shall be allowed the same personal and additional exemptions as are authorized for resident individuals in subsection (a) of this section; however, the nonresident individual is entitled only to that proportion of the personal and additional exemptions as his net income from sources within the State of Mississippi bears to his total or entire net income from all sources.
+
+A nonresident individual who is married and whose spouse has income from independent sources must declare the joint income of himself and his spouse from sources within and without Mississippi and claim as a personal exemption that proportion of the authorized personal and additional exemptions which the total net income from Mississippi sources bears to the total net income of both spouses from all sources. If both spouses have income from sources within Mississippi and wish to file separate returns, their combined personal and additional exemptions shall be that proration of the exemption which their combined net income from Mississippi sources is of their total combined net income from all sources. The amount of the personal and additional exemptions so computed may be divided between them in any manner they choose.
+
+In the case of married individuals where one (1) spouse is a resident and the other is a nonresident, the personal exemption of the resident individual shall be prorated on the same basis as if both were nonresidents having net income from within and without the State of Mississippi.
+
+For the purpose of this subsection, the term "net income" means gross income less business expenses incurred in the taxpayer's regular trade or business and computed in accordance with the provisions of the Mississippi Income Tax Law.
+
+(j) Part-year residents. An individual who is a resident of Mississippi for only a part of his taxable year by reason of either moving into the state or moving from the state shall be allowed the same personal and additional exemptions as authorized for resident individuals in subsection (a) of this section; the part-year resident shall prorate his exemption on the same basis as nonresidents having net income from within and without the state.
+
+(k) Estates. In the case of an estate, a specific exemption of Six Hundred Dollars ($600.00).
+
+(l) Trusts. In the case of a trust which, under its governing instrument, is required to distribute all of its income currently, a specific exemption of Three Hundred Dollars ($300.00). In the case of all other trusts, a specific exemption of One Hundred Dollars ($100.00).
+
+(m) Corporations, foundations, joint ventures, associations. In the case of a corporation, foundation, joint venture or association taxable herein, there shall be allowed no specific exemption, except as provided under the Growth and Prosperity Act, Sections 57-113-1 through 57-113-7, * * *and Sections 57-113-21 through 57-113-27, and Section 2 of this act.
+
+(n) Status. The status on the last day of the taxable year, except in the case of the head of family as provided in subsection (d) of this section, shall determine the right to the exemptions provided in this section; provided, that a taxpayer shall be entitled to such exemptions, otherwise allowable, if the husband or wife or dependent has died during the taxable year.
+
+(o) Fiscal-year taxpayers. Individual taxpayers reporting on a fiscal year basis shall prorate their exemptions in a manner established by regulations promulgated by the commissioner.
+
+SECTION 6. Section 27-13-5, Mississippi Code of 1972, is amended as follows:
+
+27-13-5. (1) (a) Franchise tax levy. Except as otherwise provided in subsections (3), (4), (5) * * *and, (7) and (8) of this section, there is hereby imposed, to be paid and collected as hereinafter provided, a franchise or excise tax upon every corporation, association or joint-stock company or partnership treated as a corporation under the income tax laws or regulations, organized or created for pecuniary gain, having privileges not possessed by individuals, and having authorized capital stock now existing in this state, or hereafter organized, created or established, under and by virtue of the laws of the State of Mississippi, equal to:
+
+(i) For tax years beginning before January 1, 2018, Two Dollars and Fifty Cents ($2.50) for each One Thousand Dollars ($1,000.00), or fraction thereof, of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(ii) For tax years beginning on or after January 1, 2018, but before January 1, 2019, Two Dollars and Fifty Cents ($2.50) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(iii) For tax years beginning on or after January 1, 2019, but before January 1, 2020, Two Dollars and Twenty-five Cents ($2.25) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(iv) For tax years beginning on or after January 1, 2020, but before January 1, 2021, Two Dollars ($2.00) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(v) For tax years beginning on or after January 1, 2021, but before January 1, 2022, One Dollar and Seventy-five Cents ($1.75) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(vi) For tax years beginning on or after January 1, 2022, but before January 1, 2023, One Dollar and Fifty Cents ($1.50) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(vii) For tax years beginning on or after January 1, 2023, but before January 1, 2024, One Dollar and Twenty-five Cents ($1.25) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(viii) For tax years beginning on or after January 1, 2024, but before January 1, 2025, One Dollar ($1.00) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(ix) For tax years beginning on or after January 1, 2025, but before January 1, 2026, Seventy-five Cents (75¢) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(x) For tax years beginning on or after January 1, 2026, but before January 1, 2027, Fifty Cents (50¢) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(xi) For tax years beginning on or after January 1, 2027, but before January 1, 2028, Twenty-five Cents (25¢) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(b) In no case shall the franchise tax due for the accounting period be less than Twenty-five Dollars ($25.00).
+
+(c) It is the purpose of this section to require the payment to the State of Mississippi of this tax for the right granted by the laws of this state to exist as such organization, and to enjoy, under the protection of the laws of this state, the powers, rights, privileges and immunities derived from the state by the form of such existence.
+
+(2) Annual report of domestic corporations. Each domestic corporation shall file an annual report as required by the provisions of Section 79-4-16.22.
+
+(3) (a) A corporation that has negotiated a fee-in-lieu as defined in Section 57-75-5 shall not be subject to the tax levied by this section on such project; however, the fee-in-lieu payment shall be otherwise treated in the same manner as the payment of franchise taxes.
+
+(b) (i) As used in this paragraph:
+
+1. "Authority" shall have the meaning ascribed to such term in Section 57-75-5(b);
+
+2. "Project" shall have the meaning ascribed to such term in Section 57-75-5(f)(xxix); and
+
+3. "Enterprise" shall mean the corporation authorized for the project pursuant to Section 57-75-5(f)(xxix).
+
+(ii) The term of the franchise tax fee-in-lieu agreement negotiated under this subsection and authorized by Section 57-75-5(j), between the authority and the enterprise for the project shall not exceed twenty-five (25) years. The franchise tax fee-in-lieu agreement shall apply only to new franchise tax liability attributable to the project, and shall not apply to any existing franchise tax liability of the enterprise in connection with any current operations in this state.
+
+(iii) In the event that the annual number of full-time jobs maintained by the enterprise falls below the minimum annual number of full-time jobs required by the authority pursuant to a written agreement between the authority and the enterprise for two (2) consecutive years, the franchise tax fee-in-lieu for the project shall be suspended until the first tax year during which the annual number of full-time jobs maintained by the enterprise reaches the minimum annual number of full-time jobs required by the authority pursuant to a written agreement between the authority and the enterprise.
+
+(iv) The enterprise shall be entitled to utilize a single sales apportionment factor in the calculation of its liability for franchise tax imposed by this chapter which is attributable to the project for any year for which it files a Mississippi franchise tax return. The enterprise shall be entitled to continue to utilize such single sales apportionment factor notwithstanding a suspension of the franchise tax fee-in-lieu pursuant to subparagraph (iii) of this paragraph.
+
+(4) An approved business enterprise as defined in the Growth and Prosperity Act shall not be subject to the tax levied by this section on the value of capital used, invested or employed by the approved business enterprise in a growth and prosperity county or supervisors district as provided in the Growth and Prosperity Act.
+
+(5) A business enterprise operating a project as defined in Section 57-64-33, in a county that is a member of a regional economic development alliance created under the Regional Economic Development Act shall not be subject to the tax levied by this section on the value of capital used, invested or employed by the business enterprise in such a county as provided in Section 57-64-33.
+
+(6) The tax levied by this chapter and paid by a business enterprise located in a redevelopment project area under Sections 57-91-1 through 57-91-11 shall be deposited into the Redevelopment Project Incentive Fund created in Section 57-91-9.
+
+(7) A business enterprise as defined in Section 57-113-1 or 57-113-21 that is exempt from certain state taxes under Section 57-113-5 or 57-113-25 shall not be subject to the tax levied by this section on the value of capital used, invested or employed by the business enterprise.
+
+(8) An approved business enterprise as defined in Section 2 of this act shall not be subject to the tax levied by this section on the value of capital used, invested or employed by the approved business enterprise in an economically distressed municipality as provided in Section 2 of this act.
+
+SECTION 7. Section 27-13-7, Mississippi Code of 1972, is amended as follows:
+
+27-13-7. (1) (a) Franchise tax levy. Except as otherwise provided in subsections (3), (4), (5) * * *and, (7) and (8) of this section, there is hereby imposed, levied and assessed upon every corporation, association or joint-stock company, or partnership treated as a corporation under the income tax laws or regulations as hereinbefore defined, organized and existing under and by virtue of the laws of some other state, territory or country, or organized and existing without any specific statutory authority, now or hereafter doing business or exercising any power, privilege or right within this state, as hereinbefore defined, a franchise or excise tax equal to:
+
+(i) For tax years beginning before January 1, 2018, Two Dollars and Fifty Cents ($2.50) of each One Thousand Dollars ($1,000.00), or fraction thereof, of the value of capital used, invested or employed within this state, except as hereinafter provided.
+
+(ii) For tax years beginning on or after January 1, 2018, but before January 1, 2019, Two Dollars and Fifty Cents ($2.50) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(iii) For tax years beginning on or after January 1, 2019, but before January 1, 2020, Two Dollars and Twenty-five Cents ($2.25) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(iv) For tax years beginning on or after January 1, 2020, but before January 1, 2021, Two Dollars ($2.00) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(v) For tax years beginning on or after January 1, 2021, but before January 1, 2022, One Dollar and Seventy-five Cents ($1.75) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(vi) For tax years beginning on or after January 1, 2022, but before January 1, 2023, One Dollar and Fifty Cents ($1.50) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(vii) For tax years beginning on or after January 1, 2023, but before January 1, 2024, One Dollar and Twenty-five Cents ($1.25) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(viii) For tax years beginning on or after January 1, 2024, but before January 1, 2025, One Dollar ($1.00) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(ix) For tax years beginning on or after January 1, 2025, but before January 1, 2026, Seventy-five Cents (75¢) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(x) For tax years beginning on or after January 1, 2026, but before January 1, 2027, Fifty Cents (50¢) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(xi) For tax years beginning on or after January 1, 2027, but before January 1, 2028, Twenty-five Cents (25¢) for each One Thousand Dollars ($1,000.00), or fraction thereof, in excess of One Hundred Thousand Dollars ($100,000.00), of the value of the capital used, invested or employed in the exercise of any power, privilege or right enjoyed by such organization within this state, except as hereinafter provided.
+
+(b) In no case shall the franchise tax due for the accounting period be less than Twenty-five Dollars ($25.00).
+
+(c) It is the purpose of this section to require the payment of a tax by all organizations not organized under the laws of this state, measured by the amount of capital or its equivalent, for which such organization receives the benefit and protection of the government and laws of the state.
+
+(2) Annual report of foreign corporations. Each foreign corporation authorized to transact business in this state shall file an annual report as required by the provisions of Section 79-4-16.22.
+
+(3) (a) A corporation that has negotiated a fee-in-lieu as defined in Section 57-75-5 shall not be subject to the tax levied by this section on such project; however, the fee-in-lieu payment shall be otherwise treated in the same manner as the payment of franchise taxes.
+
+(b) (i) As used in this paragraph:
+
+1. "Authority" shall have the meaning ascribed to such term in Section 57-75-5(b);
+
+2. "Project" shall have the meaning ascribed to such term in Section 57-75-5(f)(xxix); and
+
+3. "Enterprise" shall mean the corporation authorized for the project pursuant to Section 57-75-5(f)(xxix).
+
+(ii) The term of the franchise tax fee-in-lieu agreement negotiated under this subsection and authorized by Section 57-75-5(j), between the authority and the enterprise for the project shall not exceed twenty-five (25) years. The franchise tax fee-in-lieu agreement shall apply only to new franchise tax liability attributable to the project, and shall not apply to any existing franchise tax liability of the enterprise in connection with any current operations in this state.
+
+(iii) In the event that the annual number of full-time jobs maintained by the enterprise falls below the minimum annual number of full-time jobs required by the authority pursuant to a written agreement between the authority and the enterprise for two (2) consecutive years, the franchise tax fee-in-lieu for the project shall be suspended until the first tax year during which the annual number of full-time jobs maintained by the enterprise reaches the minimum annual number of full-time jobs required by the authority pursuant to a written agreement between the authority and the enterprise.
+
+(iv) The enterprise shall be entitled to utilize a single sales apportionment factor in the calculation of its liability for franchise tax imposed by this chapter which is attributable to the project for any year for which it files a Mississippi franchise tax return. The enterprise shall be entitled to continue to utilize such single sales apportionment factor notwithstanding a suspension of the franchise tax fee-in-lieu pursuant to subparagraph (iii) of this paragraph.
+
+(4) An approved business enterprise as defined in the Growth and Prosperity Act shall not be subject to the tax levied by this section on the value of capital used, invested or employed by the approved business enterprise in a growth and prosperity county or supervisors district as provided in the Growth and Prosperity Act.
+
+(5) A business enterprise operating a project as defined in Section 57-64-33, in a county that is a member of a regional economic development alliance created under the Regional Economic Development Act shall not be subject to the tax levied by this section on the value of capital used, invested or employed by the business enterprise in such a county as provided in Section 57-64-33.
+
+(6) The tax levied by this chapter and paid by a business enterprise located in a redevelopment project area under Sections 57-91-1 through 57-91-11 shall be deposited into the Redevelopment Project Incentive Fund created in Section 57-91-9.
+
+(7) A business enterprise as defined in Section 57-113-1 or 57-113-21 that is exempt from certain state taxes under Section 57-113-5 or 57-113-25 shall not be subject to the tax levied by this section on the value of capital used, invested or employed by the business enterprise.
+
+(8) An approved business enterprise as defined in Section 2 of this act shall not be subject to the tax levied by this section on the value of capital used, invested or employed by the approved business enterprise in an economically distressed municipality as provided in Section 2 of this act.
+
+SECTION 8. Section 27-65-101, Mississippi Code of 1972, is amended as follows:
+
+27-65-101. (1) The exemptions from the provisions of this chapter which are of an industrial nature or which are more properly classified as industrial exemptions than any other exemption classification of this chapter shall be confined to those persons or property exempted by this section or by the provisions of the Constitution of the United States or the State of Mississippi. No industrial exemption as now provided by any other section except Section 57-3-33 shall be valid as against the tax herein levied. Any subsequent industrial exemption from the tax levied hereunder shall be provided by amendment to this section. No exemption provided in this section shall apply to taxes levied by Section 27-65-15 or 27-65-21.
+
+The tax levied by this chapter shall not apply to the following:
+
+(a) Sales of boxes, crates, cartons, cans, bottles and other packaging materials to manufacturers and wholesalers for use as containers or shipping materials to accompany goods sold by said manufacturers or wholesalers where possession thereof will pass to the customer at the time of sale of the goods contained therein and sales to anyone of containers or shipping materials for use in ships engaged in international commerce.
+
+(b) Sales of raw materials, catalysts, processing chemicals, welding gases or other industrial processing gases (except natural gas) to a manufacturer for use directly in manufacturing or processing a product for sale or rental or repairing or reconditioning vessels or barges of fifty (50) tons load displacement and over. For the purposes of this exemption, electricity used directly in the electrolysis process in the production of sodium chlorate shall be considered a raw material. This exemption shall not apply to any property used as fuel except to the extent that such fuel comprises by-products which have no market value.
+
+(c) The gross proceeds of sales of dry docks, offshore drilling equipment for use in oil or natural gas exploration or production, vessels or barges of fifty (50) tons load displacement and over, when the vessels or barges are sold by the manufacturer or builder thereof. In addition to other types of equipment, offshore drilling equipment for use in oil or natural gas exploration or production shall include aircraft used predominately to transport passengers or property to or from offshore oil or natural gas exploration or production platforms or vessels, and engines, accessories and spare parts for such aircraft.
+
+(d) Sales to commercial fishermen of commercial fishing boats of over five (5) tons load displacement and not more than fifty (50) tons load displacement as registered with the United States Coast Guard and licensed by the Mississippi Commission on Marine Resources.
+
+(e) The gross income from repairs to vessels and barges engaged in foreign trade or interstate transportation.
+
+(f) Sales of petroleum products to vessels or barges for consumption in marine international commerce or interstate transportation businesses.
+
+(g) Sales and rentals of rail rolling stock (and component parts thereof) for ultimate use in interstate commerce and gross income from services with respect to manufacturing, repairing, cleaning, altering, reconditioning or improving such rail rolling stock (and component parts thereof).
+
+(h) Sales of raw materials, catalysts, processing chemicals, welding gases or other industrial processing gases (except natural gas) used or consumed directly in manufacturing, repairing, cleaning, altering, reconditioning or improving such rail rolling stock (and component parts thereof). This exemption shall not apply to any property used as fuel.
+
+(i) Sales of machinery or tools or repair parts therefor or replacements thereof, fuel or supplies used directly in manufacturing, converting or repairing ships, vessels or barges of three thousand (3,000) tons load displacement and over, but not to include office and plant supplies or other equipment not directly used on the ship, vessel or barge being built, converted or repaired. For purposes of this exemption, "ships, vessels or barges" shall not include floating structures described in Section 27-65-18.
+
+(j) Sales of tangible personal property to persons operating ships in international commerce for use or consumption on board such ships. This exemption shall be limited to cases in which procedures satisfactory to the commissioner, ensuring against use in this state other than on such ships, are established.
+
+(k) Sales of materials used in the construction of a building, or any addition or improvement thereon, and sales of any machinery and equipment not later than three (3) months after the completion of construction of the building, or any addition thereon, to be used therein, to qualified businesses, as defined in Section 57-51-5, which are located in a county or portion thereof designated as an enterprise zone pursuant to Sections 57-51-1 through 57-51-15.
+
+(l) Sales of materials used in the construction of a building, or any addition or improvement thereon, and sales of any machinery and equipment not later than three (3) months after the completion of construction of the building, or any addition thereon, to be used therein, to qualified businesses, as defined in Section 57-54-5.
+
+(m) Income from storage and handling of perishable goods by a public storage warehouse.
+
+(n) The value of natural gas lawfully injected into the earth for cycling, repressuring or lifting of oil, or lawfully vented or flared in connection with the production of oil; however, if any gas so injected into the earth is sold for such purposes, then the gas so sold shall not be exempt.
+
+(o) The gross collections from self-service commercial laundering, drying, cleaning and pressing equipment.
+
+(p) Sales of materials used in the construction of a building, or any addition or improvement thereon, and sales of any machinery and equipment not later than three (3) months after the completion of construction of the building, or any addition thereon, to be used therein, to qualified companies, certified as such by the Mississippi Development Authority under Section 57-53-1.
+
+(q) Sales of component materials used in the construction of a building, or any addition or improvement thereon, sales of machinery and equipment to be used therein, and sales of manufacturing or processing machinery and equipment which is permanently attached to the ground or to a permanent foundation and which is not by its nature intended to be housed within a building structure, not later than three (3) months after the initial start-up date, to permanent business enterprises engaging in manufacturing or processing in Tier Three areas (as such term is defined in Section 57-73-21), which businesses are certified by the Department of Revenue as being eligible for the exemption granted in this paragraph (q).
+
+(r) (i) Sales of component materials used in the construction of a building, or any addition or improvement thereon, and sales of any machinery and equipment not later than three (3) months after the completion of the building, addition or improvement thereon, to be used therein, for any company establishing or transferring its national or regional headquarters from within or outside the State of Mississippi and creating a minimum of twenty (20) jobs at the new headquarters in this state. The Department of Revenue shall establish criteria and prescribe procedures to determine if a company qualifies as a national or regional headquarters for the purpose of receiving the exemption provided in this subparagraph (i).
+
+(ii) Sales of component materials used in the construction of a building, or any addition or improvement thereon, and sales of any machinery and equipment not later than three (3) months after the completion of the building, addition or improvement thereon, to be used therein, for any company expanding or making additions after January 1, 2013, to its national or regional headquarters within the State of Mississippi and creating a minimum of twenty (20) new jobs at the headquarters as a result of the expansion or additions. The Department of Revenue shall establish criteria and prescribe procedures to determine if a company qualifies as a national or regional headquarters for the purpose of receiving the exemption provided in this subparagraph (ii).
+
+(s) The gross proceeds from the sale of semitrailers, trailers, boats, travel trailers, motorcycles, all-terrain cycles and rotary-wing aircraft if exported from this state within forty-eight (48) hours and registered and first used in another state.
+
+(t) Gross income from the storage and handling of natural gas in underground salt domes and in other underground reservoirs, caverns, structures and formations suitable for such storage.
+
+(u) Sales of machinery and equipment to nonprofit organizations if the organization:
+
+(i) Is tax exempt pursuant to Section 501(c)(4) of the Internal Revenue Code of 1986, as amended;
+
+(ii) Assists in the implementation of the contingency plan or area contingency plan, and which is created in response to the requirements of Title IV, Subtitle B of the Oil Pollution Act of 1990, Public Law 101-380; and
+
+(iii) Engages primarily in programs to contain, clean up and otherwise mitigate spills of oil or other substances occurring in the United States coastal and tidal waters.
+
+For purposes of this exemption, "machinery and equipment" means any ocean-going vessels, barges, booms, skimmers and other capital equipment used primarily in the operations of nonprofit organizations referred to herein.
+
+(v) Sales or leases of materials and equipment to approved business enterprises as provided under the Growth and Prosperity Act.
+
+(w) From and after July 1, 2001, sales of pollution control equipment to manufacturers or custom processors for industrial use. For the purposes of this exemption, "pollution control equipment" means equipment, devices, machinery or systems used or acquired to prevent, control, monitor or reduce air, water or groundwater pollution, or solid or hazardous waste as required by federal or state law or regulation.
+
+(x) Sales or leases to a manufacturer of motor vehicles or powertrain components operating a project that has been certified by the Mississippi Major Economic Impact Authority as a project as defined in Section 57-75-5(f)(iv)1, Section 57-75-5(f)(xxi) or Section 57-75-5(f)(xxii) of machinery and equipment; special tooling such as dies, molds, jigs and similar items treated as special tooling for federal income tax purposes; or repair parts therefor or replacements thereof; repair services thereon; fuel, supplies, electricity, coal and natural gas used directly in the manufacture of motor vehicles or motor vehicle parts or used to provide climate control for manufacturing areas.
+
+(y) Sales or leases of component materials, machinery and equipment used in the construction of a building, or any addition or improvement thereon to an enterprise operating a project that has been certified by the Mississippi Major Economic Impact Authority as a project as defined in Section 57-75-5(f)(iv)1, Section 57-75-5(f)(xxi), Section 57-75-5(f)(xxii) or Section 57-75-5(f)(xxviii) and any other sales or leases required to establish or operate such project.
+
+(z) Sales of component materials and equipment to a business enterprise as provided under Section 57-64-33.
+
+(aa) The gross income from the stripping and painting of commercial aircraft engaged in foreign or interstate transportation business.
+
+(bb) [Repealed]
+
+(cc) Sales or leases to an enterprise owning or operating a project that has been designated by the Mississippi Major Economic Impact Authority as a project as defined in Section 57-75-5(f)(xviii) of machinery and equipment; special tooling such as dies, molds, jigs and similar items treated as special tooling for federal income tax purposes; or repair parts therefor or replacements thereof; repair services thereon; fuel, supplies, electricity, coal and natural gas used directly in the manufacturing/production operations of the project or used to provide climate control for manufacturing/production areas.
+
+(dd) Sales or leases of component materials, machinery and equipment used in the construction of a building, or any addition or improvement thereon to an enterprise owning or operating a project that has been designated by the Mississippi Major Economic Impact Authority as a project as defined in Section 57-75-5(f)(xviii) and any other sales or leases required to establish or operate such project.
+
+(ee) Sales of parts used in the repair and servicing of aircraft not registered in Mississippi engaged exclusively in the business of foreign or interstate transportation to businesses engaged in aircraft repair and maintenance.
+
+(ff) Sales of component materials used in the construction of a facility, or any addition or improvement thereon, and sales or leases of machinery and equipment not later than three (3) months after the completion of construction of the facility, or any addition or improvement thereto, to be used in the building or any addition or improvement thereto, to a permanent business enterprise operating a data/information enterprise in Tier Three areas (as such areas are designated in accordance with Section 57-73-21), meeting minimum criteria established by the Mississippi Development Authority.
+
+(gg) Sales of component materials used in the construction of a facility, or any addition or improvement thereto, and sales of machinery and equipment not later than three (3) months after the completion of construction of the facility, or any addition or improvement thereto, to be used in the facility or any addition or improvement thereto, to technology intensive enterprises for industrial purposes in Tier Three areas (as such areas are designated in accordance with Section 57-73-21), as certified by the Department of Revenue. For purposes of this paragraph, an enterprise must meet the criteria provided for in Section 27-65-17(1)(f) in order to be considered a technology intensive enterprise.
+
+(hh) Sales of component materials used in the replacement, reconstruction or repair of a building or facility that has been destroyed or sustained extensive damage as a result of a disaster declared by the Governor, sales of machinery and equipment to be used therein to replace machinery or equipment damaged or destroyed as a result of such disaster, including, but not limited to, manufacturing or processing machinery and equipment which is permanently attached to the ground or to a permanent foundation and which is not by its nature intended to be housed within a building structure, to enterprises or companies that were eligible for the exemptions authorized in paragraph (q), (r), (ff) or (gg) of this subsection during initial construction of the building that was destroyed or damaged, which enterprises or companies are certified by the Department of Revenue as being eligible for the exemption granted in this paragraph.
+
+(ii) Sales of software or software services transmitted by the Internet to a destination outside the State of Mississippi where the first use of such software or software services by the purchaser occurs outside the State of Mississippi.
+
+(jj) Gross income of public storage warehouses derived from the temporary storage of raw materials that are to be used in an eligible facility as defined in Section 27-7-22.35.
+
+(kk) Sales of component building materials and equipment for initial construction of facilities or expansion of facilities as authorized under Sections 57-113-1 through 57-113-7 and Sections 57-113-21 through 57-113-27.
+
+(ll) Sales and leases of machinery and equipment acquired in the initial construction to establish facilities as authorized in Sections 57-113-1 through 57-113-7.
+
+(mm) Sales and leases of replacement hardware, software or other necessary technology to operate a data center as authorized under Sections 57-113-21 through 57-113-27.
+
+(nn) Sales of component materials used in the construction of a building, or any addition or improvement thereon, and sales or leases of machinery and equipment not later than three (3) months after the completion of the construction of the facility, to be used in the facility, to permanent business enterprises operating a facility producing renewable crude oil from biomass harvested or produced, in whole or in part, in Mississippi, which businesses meet minimum criteria established by the Mississippi Development Authority. As used in this paragraph, the term "biomass" shall have the meaning ascribed to such term in Section 57-113-1.
+
+(oo) Sales of supplies, equipment and other personal property to an organization that is exempt from taxation under Section 501(c)(3) of the Internal Revenue Code and is the host organization coordinating a professional golf tournament played or to be played in this state and the supplies, equipment or other personal property will be used for purposes related to the golf tournament and related activities.
+
+(pp) Sales of materials used in the construction of a health care industry facility, as defined in Section 57-117-3, or any addition or improvement thereon, and sales of any machinery and equipment not later than three (3) months after the completion of construction of the facility, or any addition thereon, to be used therein, to qualified businesses, as defined in Section 57-117-3. This paragraph shall be repealed from and after July 1, 2022.
+
+(qq) Sales or leases to a manufacturer of automotive parts operating a project that has been certified by the Mississippi Major Economic Impact Authority as a project as defined in Section 57-75-5(f)(xxviii) of machinery and equipment; or repair parts therefor or replacements thereof; repair services thereon; fuel, supplies, electricity, coal, nitrogen and natural gas used directly in the manufacture of automotive parts or used to provide climate control for manufacturing areas.
+
+(rr) Gross collections derived from guided tours on any navigable waters of this state, which include providing accommodations, guide services and/or related equipment operated by or under the direction of the person providing the tour, for the purposes of outdoor tourism. The exemption provided in this paragraph (rr) does not apply to the sale of tangible personal property by a person providing such tours.
+
+(ss) Retail sales of truck-tractors and semitrailers used in interstate commerce and registered under the International Registration Plan (IRP) or any similar reciprocity agreement or compact relating to the proportional registration of commercial vehicles entered into as provided for in Section 27-19-143.
+
+(tt) Sales exempt under the Facilitating Business Rapid Response to State Declared Disasters Act of 2015 (Sections 27-113-1 through 27-113-9).
+
+(uu) Sales or leases to an enterprise and its affiliates operating a project that has been certified by the Mississippi Major Economic Impact Authority as a project as defined in Section 57-75-5(f)(xxix) of:
+
+(i) All personal property and fixtures, including without limitation, sales or leases to the enterprise and its affiliates of:
+
+1. Manufacturing machinery and equipment;
+
+2. Special tooling such as dies, molds, jigs and similar items treated as special tooling for federal income tax purposes;
+
+3. Component building materials, machinery and equipment used in the construction of buildings, and any other additions or improvements to the project site for the project;
+
+4. Nonmanufacturing furniture, fixtures and equipment (inclusive of all communications, computer, server, software and other hardware equipment); and
+
+5. Fuel, supplies (other than nonmanufacturing consumable supplies and water), electricity, nitrogen gas and natural gas used directly in the manufacturing/production operations of such project or used to provide climate control for manufacturing/production areas of such project;
+
+(ii) All replacements of, repair parts for or services to repair items described in subparagraph (i)1, 2 and 3 of this paragraph; and
+
+(iii) All services taxable pursuant to Section 27-65-23 required to establish, support, operate, repair and/or maintain such project.
+
+(vv) Sales or leases to an enterprise operating a project that has been certified by the Mississippi Major Economic Impact Authority as a project as defined in Section 57-75-5(f)(xxx) of:
+
+(i) Purchases required to establish and operate the project, including, but not limited to, sales of component building materials, machinery and equipment required to establish the project facility and any additions or improvements thereon; and
+
+(ii) Machinery, special tools (such as dies, molds, and jigs) or repair parts thereof, or replacements and lease thereof, repair services thereon, fuel, supplies and electricity, coal and natural gas used in the manufacturing process and purchased by the enterprise owning or operating the project for the benefit of the project.
+
+(ww) Sales of component materials used in the construction of a building, or any expansion or improvement thereon, sales of machinery and/or equipment to be used therein, and sales of processing machinery and equipment which is permanently attached to the ground or to a permanent foundation which is not by its nature intended to be housed in a building structure, no later than three (3) months after initial startup, expansion or improvement of a permanent enterprise solely engaged in the conversion of natural sand into proppants used in oil and gas exploration and development with at least ninety-five percent (95%) of such proppants used in the production of oil and/or gas from horizontally drilled wells and/or horizontally drilled recompletion wells as defined in Sections 27-25-501 and 27-25-701.
+
+(xx) Sales or leases of materials and equipment to approved business enterprises as provided under Section 2 of this act.
+
+(2) Sales of component materials used in the construction of a building, or any addition or improvement thereon, sales of machinery and equipment to be used therein, and sales of manufacturing or processing machinery and equipment which is permanently attached to the ground or to a permanent foundation and which is not by its nature intended to be housed within a building structure, not later than three (3) months after the initial start-up date, to permanent business enterprises engaging in manufacturing or processing in Tier Two areas and Tier One areas (as such areas are designated in accordance with Section 57-73-21), which businesses are certified by the Department of Revenue as being eligible for the exemption granted in this subsection, shall be exempt from one-half (1/2) of the taxes imposed on such transactions under this chapter.
+
+(3) Sales of component materials used in the construction of a facility, or any addition or improvement thereon, and sales or leases of machinery and equipment not later than three (3) months after the completion of construction of the facility, or any addition or improvement thereto, to be used in the building or any addition or improvement thereto, to a permanent business enterprise operating a data/information enterprise in Tier Two areas and Tier One areas (as such areas are designated in accordance with Section 57-73-21), which businesses meet minimum criteria established by the Mississippi Development Authority, shall be exempt from one-half (1/2) of the taxes imposed on such transaction under this chapter.
+
+(4) Sales of component materials used in the construction of a facility, or any addition or improvement thereto, and sales of machinery and equipment not later than three (3) months after the completion of construction of the facility, or any addition or improvement thereto, to be used in the building or any addition or improvement thereto, to technology intensive enterprises for industrial purposes in Tier Two areas and Tier One areas (as such areas are designated in accordance with Section 57-73-21), which businesses are certified by the Department of Revenue as being eligible for the exemption granted in this subsection, shall be exempt from one-half (1/2) of the taxes imposed on such transactions under this chapter. For purposes of this subsection, an enterprise must meet the criteria provided for in Section 27-65-17(1)(f) in order to be considered a technology intensive enterprise.
+
+(5) (a) For purposes of this subsection:
+
+(i) "Telecommunications enterprises" shall have the meaning ascribed to such term in Section 57-73-21;
+
+(ii) "Tier One areas" mean counties designated as Tier One areas pursuant to Section 57-73-21;
+
+(iii) "Tier Two areas" mean counties designated as Tier Two areas pursuant to Section 57-73-21;
+
+(iv) "Tier Three areas" mean counties designated as Tier Three areas pursuant to Section 57-73-21; and
+
+(v) "Equipment used in the deployment of broadband technologies" means any equipment capable of being used for or in connection with the transmission of information at a rate, prior to taking into account the effects of any signal degradation, that is not less than three hundred eighty-four (384) kilobits per second in at least one (1) direction, including, but not limited to, asynchronous transfer mode switches, digital subscriber line access multiplexers, routers, servers, multiplexers, fiber optics and related equipment.
+
+(b) Sales of equipment to telecommunications enterprises after June 30, 2003, and before July 1, 2025, that is installed in Tier One areas and used in the deployment of broadband technologies shall be exempt from one-half (1/2) of the taxes imposed on such transactions under this chapter.
+
+(c) Sales of equipment to telecommunications enterprises after June 30, 2003, and before July 1, 2025, that is installed in Tier Two and Tier Three areas and used in the deployment of broadband technologies shall be exempt from the taxes imposed on such transactions under this chapter.
+
+(6) Sales of component materials used in the replacement, reconstruction or repair of a building that has been destroyed or sustained extensive damage as a result of a disaster declared by the Governor, sales of machinery and equipment to be used therein to replace machinery or equipment damaged or destroyed as a result of such disaster, including, but not limited to, manufacturing or processing machinery and equipment which is permanently attached to the ground or to a permanent foundation and which is not by its nature intended to be housed within a building structure, to enterprises that were eligible for the partial exemptions provided for in subsections (2), (3) and (4) of this section during initial construction of the building that was destroyed or damaged, which enterprises are certified by the Department of Revenue as being eligible for the partial exemption granted in this subsection, shall be exempt from one-half (1/2) of the taxes imposed on such transactions under this chapter.
+
+SECTION 9. This act shall take effect and be in force from and after July 1, 2022.

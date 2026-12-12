@@ -1,0 +1,17 @@
+ms-base:
+  # Project policy, not a Mississippi tax amount (#755, #640). Used only to decide whether the unresolved
+  # birth-year Head of Family residence question changes tax enough to raise a coverage gap.
+  head-of-family-residence-gap-materiality:
+    status: available
+    value: 15
+    unit: USD/year
+    evidence:
+      sources:
+        - p4-sc-ms-general
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: "Pre-launch US materiality threshold of $15 per household-year (docs/SCOPE.md, US launch
+        scope, until #640). The Mississippi base raises the birth-year Head of Family residence gap (#755) only
+        when Single and Head of Family tax differ by more than this; otherwise it uses the higher-tax status,
+        Single on a tie. The cited source sets the Head of Family residence rule the gap concerns."

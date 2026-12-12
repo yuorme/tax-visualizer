@@ -25,6 +25,10 @@ import {
 } from "../state/base/index.ts";
 import { indianaIncomeTaxPayment } from "../state/base/regions/mw/indiana.ts";
 import { njCareComparison } from "../state/base/regions/ne/new-jersey-care.ts";
+import {
+  mississippiNewbornResidenceGap,
+  mississippiNewbornResidenceMateriality,
+} from "../state/base/regions/sc/other-bases.ts";
 import { coloradoDeductibleLocalTax as apportionLocalIncomeTax } from "../state/base/regions/w/taxable.ts";
 import {
   type CreditRegistry,
@@ -57,6 +61,7 @@ interface ElectionInputs extends Inputs {
   iowaLocal?: ReturnType<typeof iowaSurtax>;
   deductibleLocalTax: number;
   deductibleRealPropertyTax: DeductionCandidate["deductibleRealPropertyTax"];
+  mississippiNewbornFullYear?: boolean;
 }
 
 type EstimatedPayment = Extract<DeductionCandidate["estimatedStateLocalIncomeTaxPaid"], { status: "complete" }>;
@@ -500,7 +505,12 @@ function* finishRoute(
     };
     const route = finalRoute(
       final,
-      { federalData, itemizedIncomeOrSalesTax, localIncomeTaxPaid: inputs.deductibleLocalTax },
+      {
+        federalData,
+        itemizedIncomeOrSalesTax,
+        localIncomeTaxPaid: inputs.deductibleLocalTax,
+        mississippiNewbornFullYear: inputs.mississippiNewbornFullYear,
+      },
       candidate,
     );
     if (route.status === "incomplete") {
@@ -612,6 +622,7 @@ function* scorePair(
       federalData,
       itemizedIncomeOrSalesTax,
       localIncomeTaxPaid: inputs.deductibleLocalTax,
+      mississippiNewbornFullYear: inputs.mississippiNewbornFullYear,
     });
     if (result.status === "complete") groups.push({ first, candidates: result.value });
     else if (result.gaps.every(gap => gap.path === "elections.state")) deferred.push(state);
@@ -708,6 +719,21 @@ function resolveNdMarriageV3(
   return undefined;
 }
 
+/**
+ * Price both readings of Mississippi's birth-year Head of Family residence test (#755) through both passes, so the
+ * federal Schedule A deduction of the state tax is included. Either reading is acceptable when the household's
+ * income taxes differ by no more than the threshold: report the higher tax, Single on a tie.
+ */
+function resolveMississippiNewborn(inputs: ElectionInputs): ScoredElection | undefined {
+  const [single, head] = [false, true].map(mississippiNewbornFullYear =>
+    bestElection({ ...inputs, mississippiNewbornFullYear }),
+  );
+  if (single.gaps.length || head.gaps.length || !single.winner || !head.winner) return undefined;
+  const difference = decimalSum(single.winner.score, -head.winner.score);
+  if (Math.abs(difference) > mississippiNewbornResidenceMateriality(inputs.data)) return undefined;
+  return difference >= 0 ? single.winner : head.winner;
+}
+
 const nontaxableBenefitPath =
   /^filingUnit\.adults\[\d+\]\.(socialSecurityBenefits|railroadEquivalentBenefits)\.nontaxable$/;
 
@@ -734,6 +760,10 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   };
   const initial = bestElection(electionInputs);
   const { winner, gaps } = initial;
+  if (gaps.length && gaps.every(g => g.path === mississippiNewbornResidenceGap)) {
+    const resolved = resolveMississippiNewborn(electionInputs);
+    if (resolved) return { status: "complete", value: resolved };
+  }
   if (gaps.length) {
     if (inputs.data.jurisdiction === "US-ND") {
       const isNdBaseV3 =

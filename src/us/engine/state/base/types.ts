@@ -10,6 +10,11 @@ export interface StateBaseOptions {
   itemizedIncomeOrSalesTax?: number;
   /** Current IRC allowances needed even when the federal return takes the standard deduction. */
   federalData?: FederalData;
+  /**
+   * Replays one reading of Mississippi's unsettled birth-year Head of Family residence test (#755): true counts a
+   * newborn as a full-year resident. Household pricing sets it only to compare both readings.
+   */
+  mississippiNewbornFullYear?: boolean;
 }
 
 export interface BaseRuleContext {

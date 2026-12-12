@@ -1,0 +1,354 @@
+{
+  "direct": [
+    {
+      "id": "ms-hoh-full-year-child-55k",
+      "wages": 55000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 8, "relationship": "child", "monthsInHome": 12 }],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 9500,
+        "taxableIncome": 42100,
+        "stateTax": 1284
+      }
+    },
+    {
+      "id": "ms-hoh-two-full-year-children-24k",
+      "wages": 24000,
+      "status": "head-of-household",
+      "dependents": [
+        { "age": 3, "relationship": "child", "monthsInHome": 12 },
+        { "age": 6, "relationship": "child", "monthsInHome": 12 }
+      ],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 11000,
+        "taxableIncome": 9600,
+        "stateTax": 0
+      }
+    },
+    {
+      "id": "ms-hoh-rounding-down-48-cents",
+      "wages": 22912,
+      "status": "head-of-household",
+      "dependents": [{ "age": 8, "relationship": "child", "monthsInHome": 12 }],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 9500,
+        "taxableIncome": 10012,
+        "stateTax": 0
+      }
+    },
+    {
+      "id": "ms-hoh-rounding-up-52-cents",
+      "wages": 22913,
+      "status": "head-of-household",
+      "dependents": [{ "age": 8, "relationship": "child", "monthsInHome": 12 }],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 9500,
+        "taxableIncome": 10013,
+        "stateTax": 1
+      }
+    },
+    {
+      "id": "ms-hoh-child-11-months-falls-back-to-single",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 8, "relationship": "child", "monthsInHome": 11 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 40200,
+        "stateTax": 1208
+      }
+    },
+    {
+      "id": "ms-hoh-child-12-months-boundary",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 8, "relationship": "child", "monthsInHome": 12 }],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 9500,
+        "taxableIncome": 37100,
+        "stateTax": 1084
+      }
+    },
+    {
+      "id": "ms-hoh-full-year-odc-only-child",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [
+        {
+          "age": 18,
+          "relationship": "child",
+          "monthsInHome": 12,
+          "childTaxCreditQualifyingChild": false,
+          "otherDependentCreditEligible": true
+        }
+      ],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 9500,
+        "taxableIncome": 37100,
+        "stateTax": 1084
+      }
+    },
+    {
+      "id": "ms-hoh-full-year-eitc-only-nondependent",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [
+        {
+          "age": 17,
+          "relationship": "child",
+          "monthsInHome": 12,
+          "childTaxCreditQualifyingChild": false,
+          "otherDependentCreditEligible": false,
+          "eitcQualifyingChild": true
+        }
+      ],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 6000,
+        "taxableIncome": 41700,
+        "stateTax": 1268
+      }
+    },
+    {
+      "id": "ms-hoh-no-dependents-falls-back-to-single",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 6000,
+        "taxableIncome": 41700,
+        "stateTax": 1268
+      }
+    },
+    {
+      "id": "ms-hoh-full-year-child-itemized",
+      "wages": 100000,
+      "status": "head-of-household",
+      "gifts": 15000,
+      "dependents": [{ "age": 8, "relationship": "child", "monthsInHome": 12 }],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 14500,
+        "exemptions": 9500,
+        "taxableIncome": 76000,
+        "stateTax": 2640
+      }
+    },
+    {
+      "id": "ms-hoh-full-year-parent-and-child",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [
+        {
+          "age": 70,
+          "relationship": "other",
+          "monthsInHome": 12,
+          "childTaxCreditQualifyingChild": false,
+          "otherDependentCreditEligible": true,
+          "eitcQualifyingChild": false
+        },
+        { "age": 8, "relationship": "child", "monthsInHome": 12 }
+      ],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 11000,
+        "taxableIncome": 35600,
+        "stateTax": 1024
+      }
+    },
+    {
+      "id": "ms-hoh-full-year-foster-child",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 10, "relationship": "foster-child", "monthsInHome": 12 }],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 9500,
+        "taxableIncome": 37100,
+        "stateTax": 1084
+      }
+    },
+    {
+      "id": "ms-hoh-full-year-newborn-12-months",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 12 }],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 9500,
+        "taxableIncome": 37100,
+        "stateTax": 1084
+      }
+    },
+    {
+      "id": "ms-hoh-full-year-child-and-five-month-newborn",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [
+        { "age": 8, "relationship": "child", "monthsInHome": 12 },
+        { "age": 0, "relationship": "child", "monthsInHome": 5 }
+      ],
+      "expected": {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 11000,
+        "taxableIncome": 35600,
+        "stateTax": 1024
+      }
+    },
+    {
+      "id": "ms-hoh-newborn-eitc-only-nondependent",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [
+        {
+          "age": 0,
+          "relationship": "child",
+          "monthsInHome": 5,
+          "childTaxCreditQualifyingChild": false,
+          "otherDependentCreditEligible": false,
+          "eitcQualifyingChild": true
+        }
+      ],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 6000,
+        "taxableIncome": 41700,
+        "stateTax": 1268
+      }
+    },
+    {
+      "id": "ms-single-five-month-newborn",
+      "wages": 50000,
+      "status": "single",
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 40200,
+        "stateTax": 1208
+      }
+    },
+    {
+      "id": "ms-single-child-11-months-resolves-single",
+      "wages": 50000,
+      "status": "single",
+      "dependents": [{ "age": 8, "relationship": "child", "monthsInHome": 11 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 40200,
+        "stateTax": 1208
+      }
+    },
+    {
+      "id": "ms-hoh-newborn-five-months-15k",
+      "wages": 15000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 5200,
+        "stateTax": 0
+      }
+    },
+    {
+      "id": "ms-hoh-newborn-five-months-20k",
+      "wages": 20000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 10200,
+        "stateTax": 8
+      }
+    },
+    {
+      "id": "ms-hoh-newborn-five-months-20187-at-threshold",
+      "wages": 20187,
+      "status": "head-of-household",
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 10387,
+        "stateTax": 15
+      }
+    },
+    {
+      "id": "ms-hoh-newborn-five-months-itemized-25k",
+      "wages": 25000,
+      "status": "head-of-household",
+      "gifts": 10000,
+      "dependents": [{ "age": 0, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 9875,
+        "exemptions": 7500,
+        "taxableIncome": 7625,
+        "stateTax": 0
+      }
+    },
+    {
+      "id": "ms-hoh-age1-child-five-months-50k",
+      "wages": 50000,
+      "status": "head-of-household",
+      "dependents": [{ "age": 1, "relationship": "child", "monthsInHome": 5 }],
+      "expected": {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 40200,
+        "stateTax": 1208
+      }
+    }
+  ],
+  "launchProfiles": [
+    {
+      "id": "hoh-one-child",
+      "adjustedGrossIncome": 47529,
+      "filingStatus": "head-of-household",
+      "deduction": 3400,
+      "exemptions": 9500,
+      "taxableIncome": 34629,
+      "stateTax": 985
+    },
+    {
+      "id": "hoh-eitc-two-children",
+      "adjustedGrossIncome": 16529,
+      "filingStatus": "head-of-household",
+      "deduction": 3400,
+      "exemptions": 11000,
+      "taxableIncome": 2129,
+      "stateTax": 0
+    }
+  ]
+}
