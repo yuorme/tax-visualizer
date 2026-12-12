@@ -99,8 +99,8 @@ Record the class, exact model ID and effort in the brief and retro.
 reviews, including models used for fixes. Sol and Astra are distinct models. Use `reviewer-r1` for round 1 and
 `reviewer-r2` for later deltas. Wait if no reviewer qualifies.
 
-For manual selection when the planner is unavailable, use Astra `high` for engine refactors and `xhigh` for
-complicated UI. For Sol reviews use `max` for Complex round 1, `xhigh` for Normal engine round 1 and `high` otherwise.
+Every dispatch requires a `run` decision from `quota-router plan`. If the binary is missing or the planner exits 2,
+follow the diagnostic and reporting steps in [Usage limits](CLAUDE.md#usage-limits).
 
 Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent
 rule paths or add a household input shared across jurisdictions. Other PRs and every round 2 get one reviewer.

@@ -56,8 +56,8 @@ Use `quota-router status` for usage and reset times at startup, after restarts a
    `CronCreate` in local time with `recurring: false`. Also re-plan when a running job ends if any candidate waits
    on concurrency (`wait` with null `wait_until`). When both triggers exist, re-plan on whichever fires first.
 
-If the binary is missing or exits 2, follow the access-block steps in
-[orchestrator.md](docs/agents/orchestrator.md#orchestrator-role).
+If the binary is missing or the planner exits 2, pause dispatch and run `quota-router doctor`. Report its output
+or the exact error to the user and ask how to proceed. Dispatch requires a `run` decision from the planner.
 
 Record the ID from `quota-router log-job start --provider P --model M --role R` in the dispatch log. Close completed,
 failed and cancelled jobs with `quota-router log-job end <id>` (add `--tokens N` when known). At check-ins run

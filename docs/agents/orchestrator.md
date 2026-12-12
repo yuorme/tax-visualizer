@@ -26,10 +26,11 @@ Dispatching:
   shared-code issue), and later batch briefs probe for it. Merge cross-cutting federal changes before dispatching state
   work that tests the same households, or stack on that pull request.
 - Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm every blocker other than a named
-  stack parent has merged or closed. Select the model with `quota-router plan --role <role>` under
-  [Usage limits](../../CLAUDE.md#usage-limits), passing `--exclude` for each reviewer-excluded model. Verify the
-  IDs in `~/.quota-router.toml` against `quota-router status` or the Codex model list. Before each review, confirm
-  the selected model authored no part of the branch.
+  stack parent has merged or closed. Check the IDs in `~/.quota-router.toml` against the Codex model list.
+  Update the TOML when a newer numeric `gpt-<version>-sol` or `gpt-<version>-astra` slug exists for that family.
+  Select the model with `quota-router plan --role <role>` under [Usage limits](../../CLAUDE.md#usage-limits),
+  passing `--exclude` for each reviewer-excluded model. Before each review, confirm the selected model authored
+  no part of the branch.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
