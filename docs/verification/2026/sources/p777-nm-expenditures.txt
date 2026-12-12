@@ -1,0 +1,143 @@
+Title: New Mexico 2026 tax expenditure report on LICTR and county property rebates
+URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/85de7cf5-55f7-4492-ba82-6a0bc37e69bb/2026%20NM%20Tax%20%26%20Rev%20Tax%20Expenditure%20Report.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Publication date modified: 2026-11-12
+PDF pages: 167-170 of 362
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 167 of 362 ---
+
+2026 New Mexico Tax Expenditure Report Page 166
+LOW-INCOME
+COMPREHENSIVE TAX REBATE AND SIXTY-FIVE OR OLDER
+ADDITIONAL REBATE
+Category: Citizen Benefits
+Brief Description: The low-income comprehensive tax rebate (“LICTR”) is a partial offset for
+state and local consumption taxes paid by low-income taxpayers. Taxpayers
+with a modified gross income of less than $36,000 may claim the credit. The
+rebate amount is dependent upon modified gross income as well as the
+number of personal exemptions claimed, defined as the sum of the taxpayer,
+spouse and dependents reported on the taxpayer’s federal return, and varies
+between $15 and $73038.
+An individual who is 65 years or older or blind may claim additional
+exemptions for the (“LICTR”) and qualify for a higher rebate.
+Statutory Basis: 7-2-14 NMSA 1978
+Intended Purpose: To ease the consumption tax burden for low-income taxpayers and to reduce
+the financial burden on older, disabled taxpayers.
+History: LICTR was originally enacted in 1972 and amended in 1973, 1974, 1975,
+1977, 1978, 1981, 1986, 1987, 1990, 1992, 1994, 1998, and 2021. The 2021
+amendment increased the income eligibility threshold for the rebate from
+$22,000 to $36,000 and the maximum rebate amount from $450 to $730. For
+taxable year 2022 and each subsequent taxable year, the rebate amount shall
+be adjusted for inflation based on the Consumer Price Index. The additional
+exemptions provided to individuals 65 years or older, a blind taxpayers were
+originally enacted in 1987.
+Evaluation: It is important to combine different strategies to support successful transition
+out of poverty and evaluate them together. Combining multiple strategies and
+evaluating their collective impact is essential to supporting a successful
+transition out of poverty LICTR phases out as income rises, ensuring a smooth
+tapering off of this support to low-income taxpayers. The 2021 amendment
+provides that LICTR’s rebate amount will be adjusted for inflation in future
+years, ensuring the support offered by LICTR is not diluted over time.
+Although the rebate amount is adjusted for inflation, the $36,000 maximum
+income eligibility threshold is not adjusted for inflation, causing taxpayers to
+lose eligibility over time.
+In the last three fiscal years, on average, 316,000 taxpayers benefited from
+LICTR, and about 57,000 taxpayers benefited from the additional exemptions
+for blind or 65 years or older taxpayers.
+38 Prior to June 18, 2021, the rebate ranged from $10 to $450.
+
+--- PDF page 168 of 362 ---
+
+2026 New Mexico Tax Expenditure Report Page 167
+Given that the savings rate among lower-income taxpayers is relatively low,
+there is a high likelihood this money is recirculating throughout the New
+Mexico economy to increase consumption and economic activity in New
+Mexico.
+Recommendations: Although the rebate amounts in LICTR are adjusted annually for inflation,
+the income eligibility criteria are not. Consider indexing taxpayer income
+thresholds for inflation annually.
+Reliability Factor: 1 - These rebates are separately reported. No estimation is required.
+Fiscal Impact:
+Rebate, Low-Income Comprehensive Tax (LICTR):
+TAX YEAR
+(CALENDAR) 2023 2024 2025
+CLAIMS 317,265 302,358 281,644
+EXPENDITURE
+(THOUSANDS) $46,178 $45,139 $42,716
+FISCAL YEAR 2024 2025 2026
+CLAIMS 328,801 314,848 303,278
+EXPENDITURE
+(THOUSANDS) $47,785 $47,057 $46,204
+65 and older or blind additional LICTR:
+TAX YEAR
+(CALENDAR) 2023 2024 2025
+CLAIMS 57,683 55,474 52,234
+EXPENDITURE
+(THOUSANDS) $11,601 $11,407 $10,907
+FISCAL YEAR 2024 2025 2026
+CLAIMS 59,089 57,007 56,200
+EXPENDITURE
+(THOUSANDS) $11,866 $11,729 $11,763
+
+--- PDF page 169 of 362 ---
+
+2026 New Mexico Tax Expenditure Report Page 168
+LOW-INCOME
+PROPERTY TAX REBATE AGAINST PIT
+Category: Citizen Benefits
+Brief Description: The low-income property tax rebate is a partial offset for property taxes paid
+by low-income residents. It may be claimed by individuals with:
+(1) a principal place of residence in a county that has enacted an
+ordinance authorizing the rebate, and
+(2) modified gross income of less than $24,000.
+The rebate is calculated as a percentage of the taxpayer's property tax liability
+and based on the taxpayer's modified gross income. The rebate cannot exceed
+$350, or $175 if married filing separately. Any portion of the credit exceeding
+the individual’s tax liability is refundable.
+The state is reimbursed annually by the authorizing county for the reduction
+in income tax revenue before any low-income property tax rebates are
+granted under this section.
+Statutory Basis: 7-2-14.3 NMSA 1978
+Intended Purpose: To offset property taxes for those whose income is insufficient to cover their
+property taxes to prevent the individuals from being forced out of their
+homes.
+History: The low-income property tax rebate was originally enacted in 1994 and
+amended in 1997 and 2003. Santa Fe County passed an ordinance in 2009 to
+adopting the Low-Income Property Tax Rebate in tax year 2009 and
+subsequent tax years until repealed. Los Alamos County passed ordinances
+in 2021 and2025 to instate the rebate for tax years 2021 through 2028. Doña
+Ana County passed ordinances in 2023 and 2025 authorizing the rebate for
+tax years 2023 through 2026. Bernalillo County passed an ordinance in 2025
+instituting the rebate for tax year 2025 and subsequent tax years.
+Evaluation: The low-income property tax rebate has been adopted by four counties at this
+time – Santa Fe, Los Alamos, Doña Ana, and Bernalillo. Because counties bear
+the cost of this tax expenditure, the rebate may be prohibitive for some
+counties. Counties with high rates of poverty coupled with high rates of
+property value growth, which may make retaining property ownership more
+difficult, are encouraged to consider adopting the program.
+The impact of new residents from Doña Ana claiming this rebate began in tax
+year 2023 and fiscal year 2024, resulting in an 81% increase rebate
+expenditures from 2024 to 2026. The impact of new residents in Bernalillo
+County claiming this rebate will be reflected beginning in tax year 2025.
+
+--- PDF page 170 of 362 ---
+
+2026 New Mexico Tax Expenditure Report Page 169
+Because the savings rate among lower-income taxpayers is relatively low, this
+money is likely to recirculate throughout the New Mexico economy,
+increasing consumption and economic activity.
+Recommendations: None.
+Reliability Factor: 1 - The rebate is separately reported. No estimation is required.
+Fiscal Impact:
+TAX YEAR
+(CALENDAR) 2023 2024 2025
+CLAIMS 2,918 2,907 5,400
+EXPENDITURE
+(THOUSANDS) $872 $859 $1,646
+FISCAL YEAR 2024 2025 2026
+CLAIMS 3,238 3,251 5,685
+EXPENDITURE
+(THOUSANDS) $955 $950 $1,731
