@@ -1,0 +1,42 @@
+Title: Hawaii minimum wage effective January 2026
+URL: https://labor.hawaii.gov/wsd/minimum-wage/
+Fetched: 2026-12-12
+SHA-256 of the original: cf745fdb383d2409c8a76209e66b57fc62d564b891c275845ededf763d3f9a75
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Home /
+
+# Minimum Wage and Overtime
+
+Minimum Wage
+
+The Hawaii minimum wage is the following:
+
+$10.10 per hour beginning January 1, 2018;
+
+$12.00 per hour beginning October 1, 2022;
+
+$14.00 per hour beginning January 1, 2024;
+
+$16.00 per hour beginning January 1, 2026; and
+
+$18.00 per hour beginning January 1, 2028.
+
+For information go to Minimum Wage Notice.
+
+History of Minimum Wage
+
+Tip Credit
+
+Under certain conditions, employers may pay tipped employees below the applicable minimum wage by using tip credit. For information on tip credit, go to Tip Credit Notice and Easy Reference Guide.
+
+Overtime
+
+Generally, overtime is required after 40 hours worked in a workweek.
+See Section 387-3, Hawaii Revised Statutes (HRS).
+
+On State or county public construction projects governed by Chapter 104, HRS, Wages and Hours of Employees on Public Works Law, overtime is required after 8 hours a day, and all hours on Saturdays, Sundays, and State holidays.
+See Section 104-2(c), HRS.
+
+To download a copy of the required labor law poster, go to the Labor Law Poster page.
