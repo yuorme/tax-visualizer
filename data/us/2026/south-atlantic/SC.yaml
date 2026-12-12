@@ -8,7 +8,7 @@ incomeTax:
     status: available
     programs:
       - id: sc-agi-sciad-base
-        program: sc-agi-sciad-base-v1
+        program: sc-agi-sciad-base-v2
         stage: state-base
         effective: &a4
           from: 2026-01-01
@@ -22697,7 +22697,7 @@ incomeTax:
     status: available
     programs:
       - id: sc-capped-eitc
-        program: sc-capped-eitc-v1
+        program: sc-capped-eitc-v2
         stage: state-credit
         effective: *a4
         evidence: *a1
@@ -22715,7 +22715,7 @@ incomeTax:
             evidence: *a1
           refundable: false
       - id: sc-two-wage-earner
-        program: sc-two-wage-earner-v1
+        program: sc-two-wage-earner-v2
         stage: state-credit
         effective: *a4
         evidence: *a2
@@ -22739,46 +22739,34 @@ incomeTax:
             evidence: *a2
           refundable: false
       - id: sc-dependent-care
-        program: sc-dependent-care-v1
+        program: sc-dependent-care-v2
         stage: state-credit
         effective: *a4
-        evidence: *a3
-        filingStatuses: *a5
+        evidence: &careEvidence
+          sources: [p4-sa-sc-law, p765-sc-return]
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Statutory rate and caps applied on the November 2026 developer SC1040, pending the final form.
+        filingStatuses: [single, head-of-household, married-filing-jointly]
         params:
           eligible-expense-percent:
             status: available
             value: 7
             unit: percent
-            evidence: *a3
-          eligible-expenses-default:
-            status: available
-            value: 0
-            unit: USD/year
-            evidence:
-              sources:
-                - p4-sa-collection-assumptions
-              vintage: "2026"
-              basis: derived
-              estimated: true
-              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
-                estimates, not verified absence of a program.
+            evidence: *careEvidence
           federal-expense-limit-reference: IRC21 qualifying expenses and cap, but fixed 7% state percentage.
           refundable: false
           one-person-expense-cap:
             status: available
             value: 3000
             unit: USD/year
-            evidence: *a3
+            evidence: *careEvidence
           two-or-more-person-expense-cap:
             status: available
             value: 6000
             unit: USD/year
-            evidence: *a3
-          modelled-at-launch: false
-          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
-            later modelling.
-          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
-            zero statutory benefit."
+            evidence: *careEvidence
       - id: sc-college-tuition-credit
         program: sc-college-tuition-credit-v1
         stage: state-credit

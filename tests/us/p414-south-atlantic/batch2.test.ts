@@ -35,6 +35,7 @@ function packetFile(code: Code, kind: string) {
 
 type ImportRecord = { path: string; sha256: string; productionSha256?: string; change?: string };
 const returnRuleReviews: Record<string, string> = {
+  "data/us/2026/south-atlantic/SC.yaml": "#606 review; #765 dependent care",
   "data/us/2026/south-atlantic/MD.yaml":
     "#606 review, #612 return rules, #645 poverty boundary and #669 dependent care",
   "data/us/2026/south-atlantic/WV.yaml": "#606 review; #764 RECAP care",

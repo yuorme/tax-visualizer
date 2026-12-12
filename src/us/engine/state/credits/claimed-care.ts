@@ -25,13 +25,21 @@ export function claimedCareRange(env: CreditEnvironment, stateParams: Fields): r
       return [award, award];
     }
   }
-  // A tentative credit or expense basis cannot establish receipt. A named list can omit filed recipients.
+  return [0, partialCareMaximum(env, stateParams)];
+}
+
+/** A tentative credit or expense basis cannot establish line 11. Filed recipients may be absent from a saved list. */
+export function partialCareMaximum(env: CreditEnvironment, stateParams: Fields) {
+  const { input, federalData } = env;
+  const unit = input.filingUnit;
+  const federal = federalLines(input);
+  const lines = federal.additionalLines;
   const { careQualifyingPersons: count, careExpenseBasis, careEarnedIncomeLimit, careNetExpenses } = lines;
-  if ([count, careExpenseBasis, careEarnedIncomeLimit, careNetExpenses].includes(0)) return [0, 0];
+  if ([count, careExpenseBasis, careEarnedIncomeLimit, careNetExpenses].includes(0)) return 0;
   const savedEarnings = careEarnedIncomeLimit ?? unit.paScheduleDC?.earnedIncomeLimit;
   const awardLimit = Math.min(federal.taxBeforeCredits, lines.careTentativeCredit ?? Infinity);
   const expenseLimit = Math.min(careExpenseBasis ?? Infinity, Math.round(careNetExpenses ?? Infinity));
-  if (!awardLimit || savedEarnings === 0) return [0, 0];
+  if (!awardLimit || savedEarnings === 0) return 0;
 
   const worksheet = stateParams["federal-worksheet"];
   const standaloneParams = typeof worksheet === "object" && "fields" in worksheet ? worksheet.fields : undefined;
@@ -41,7 +49,7 @@ export function claimedCareRange(env: CreditEnvironment, stateParams: Fields): r
   // A partial filed claim may omit an incapable spouse. Only declared months limit that possibility.
   const earnings = savedEarnings ?? maximumCareEarnings(env, count ?? 2, p, false);
   const basis = Math.min(expenseLimit, earnings);
-  if (!p || !basis) return [0, Math.min(awardLimit, basis)];
+  if (!p || !basis) return Math.min(awardLimit, basis);
 
   const cap = number(p, count === 1 ? "expense-limit-one-person" : "expense-limit-two-or-more-persons", "USD/year");
   const excluded =
@@ -50,7 +58,7 @@ export function claimedCareRange(env: CreditEnvironment, stateParams: Fields): r
     unit.paScheduleDC?.excludedDependentCareBenefits ??
     0;
   const rate = applicableCareRate(Math.round(federal.adjustedGrossIncome), unit.filingStatus, p);
-  return [0, Math.min(awardLimit, roundProduct(Math.min(basis, Math.max(0, cap - excluded)), rate))];
+  return Math.min(awardLimit, roundProduct(Math.min(basis, Math.max(0, cap - excluded)), rate));
 }
 
 /** Compare final household offsets, including competing credits and remaining state liability. */

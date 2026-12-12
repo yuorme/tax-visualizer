@@ -6,8 +6,8 @@
     {
       "path": "data/us/2026/south-atlantic/DE.yaml",
       "sha256": "9dcd81abfaeedb20c2fb499b81c61ed03b0404557a2350534fa467700331cafb",
-      "productionSha256": "9bdfba638051701bf08edd905b18ae8f756dd77214ace64c5371431f65cd9507",
-      "change": "#586 review; #587 election wording"
+      "productionSha256": "dc03956c77fb6fd2f3dd8ca6ca76b2870fd761e953c206f1c8a174f7cd75996b",
+      "change": "#586 review; #587 election wording; #765 dependent care"
     },
     {
       "path": "data/us/2026/south-atlantic/FL.yaml",
@@ -18,8 +18,8 @@
     {
       "path": "data/us/2026/south-atlantic/GA.yaml",
       "sha256": "46047da8d5b2a5f553d4f48b396727e02e1cec8ca36d173ebacc26db31f2dd48",
-      "productionSha256": "7f857a6b85e81d23eee015e8e3596c13e185879a54676fe2276a03641d3b7f42",
-      "change": "#586 review"
+      "productionSha256": "4e77b01b087d8b289005ccc88654e346513ba57327921c98f002e403d06ce695",
+      "change": "#586 review; #765 dependent care"
     },
     {
       "path": "data/us/2026/south-atlantic/NC.yaml",

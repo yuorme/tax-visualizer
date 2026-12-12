@@ -77,14 +77,12 @@ function workerEarnings(wages: number, entries: DeemedMonth[], floor: number, re
   return { lower: bound(false), upper: bound(true) };
 }
 
-export function careEarnedIncomeLimit(
+export function careEarningsBounds(
   unit: FilingUnit,
   workers: readonly WorkerWageBases[],
   personCount: number,
   params: Fields,
-  expenseLimit: number,
   reason?: "incapable",
-  issue = 669,
 ) {
   const care = unit.dependentCare;
   const months = care?.deemedEarningsMonths;
@@ -121,16 +119,38 @@ export function careEarnedIncomeLimit(
   });
   const lower = Math.min(...limits.map(l => l.lower));
   const upper = Math.min(...limits.map(l => l.upper));
+  return { lower, upper };
+}
+
+export function careEarnedIncomeLimit(
+  unit: FilingUnit,
+  workers: readonly WorkerWageBases[],
+  personCount: number,
+  params: Fields,
+  expenseLimit: number,
+  reason?: "incapable",
+  issue = 669,
+) {
+  const { lower, upper } = careEarningsBounds(unit, workers, personCount, params, reason);
   if (Math.min(lower, expenseLimit) !== Math.min(upper, expenseLimit))
     throw new CoverageError(
       "deemedEarningsMonths",
-      (months
+      (unit.dependentCare?.deemedEarningsMonths
         ? "Complete the monthly pay or month reason that affects the care expense basis."
         : "Enter the full list of qualifying student or incapacity months to determine the care expense basis.") +
         ` See https://github.com/yuorme/tax-visualizer/issues/${issue}.`,
     );
   // When the expense ceiling binds, the lower bound suffices. States with a different ceiling check their own basis.
   return lower;
+}
+
+export function careExpenseLimit(unit: FilingUnit, expenses: readonly number[], params: Fields) {
+  const netExpenses = decimalSum(...expenses);
+  const excluded = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+  const category = expenses.length === 1 ? "one-person" : "two-or-more-persons";
+  const cap = number(params, `expense-limit-${category}`, "USD/year");
+  const expenseLimit = Math.min(Math.round(netExpenses), Math.max(0, cap - excluded));
+  return { netExpenses, excluded, expenseLimit };
 }
 
 /** Part II, current-year services. Enter net payments; Part III line 28 separately reduces the ceiling. */
@@ -154,11 +174,7 @@ export function form2441(
   if (params.modelled !== true) throw new CoverageError("dependentCare", "Care credit parameters are inactive");
   const expenses = eligibleExpenses ?? section21Expenses(unit, params);
   if (!expenses.length) return;
-  const netExpenses = decimalSum(...expenses);
-  const excluded = (care ?? legacy)?.excludedDependentCareBenefits ?? 0;
-  const category = expenses.length === 1 ? "one-person" : "two-or-more-persons";
-  const cap = number(params, `expense-limit-${category}`, "USD/year");
-  const expenseLimit = Math.min(Math.round(netExpenses), Math.max(0, cap - excluded));
+  const { netExpenses, excluded, expenseLimit } = careExpenseLimit(unit, expenses, params);
   const earnings =
     legacy?.earnedIncomeLimit ?? careEarnedIncomeLimit(unit, workers, expenses.length, params, expenseLimit);
   const basis = Math.min(expenseLimit, earnings);

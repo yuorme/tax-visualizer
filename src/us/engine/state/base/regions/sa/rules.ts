@@ -339,6 +339,14 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
   const status = input.filingUnit.filingStatus;
   const agi = Math.round(federalLines(input).adjustedGrossIncome);
   const maximum = byStatus(p, "sciad-maximum", status);
+  const excluded =
+    federalLines(input).additionalLines.careExcludedBenefits ??
+    (input.filingUnit.dependentCare ?? input.filingUnit.paScheduleDC)?.excludedDependentCareBenefits ??
+    0;
+  const addition =
+    excluded && program.program === "sc-agi-sciad-base-v2"
+      ? Math.max(0, excluded - byStatus(p, "care-exclusion-limit", status))
+      : 0;
   const start = byStatus(p, "sciad-phaseout-start", status);
   const end = byStatus(p, "sciad-phaseout-end", status);
   if (end <= start) throw new CoverageError("sciad-phaseout-end", "SCIAD phaseout must have positive width");
@@ -360,6 +368,8 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
       input,
       {
         ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome + addition,
+        additions: income.additions + addition,
         deduction: maximum - reduction,
         exemptions:
           dependentExemptions(
@@ -368,7 +378,7 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
             number(p, "adult-exemption", "USD/year"),
           ) + underSix,
       },
-      { sciadReduction: reduction, underSixDeduction: underSix },
+      { sciadReduction: reduction, underSixDeduction: underSix, ...(addition && { careWageAddition: addition }) },
     ),
   ];
 }
