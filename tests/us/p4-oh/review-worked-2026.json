@@ -1,0 +1,56 @@
+{
+  "year": 2026,
+  "basis": "Independent source worksheets for Astra's fc97b85 review. Gross75000 minus premium1672 =73328; all expected dollars calculated independently of P3a. See verification note for source URLs.",
+  "cases": [
+    {
+      "name": "Woodville July1 levy:73328*1%*184/365, rounded cents",
+      "area": "oh-143-p86492-s7205",
+      "taxes": { "oh-muni-86492": 369.65 }
+    },
+    {
+      "name": "Harpersfield-Geneva JEDD II plus Geneva earned school:73328*1.25%=916.60 rounded917",
+      "area": "oh-007-p99999-s0404-j9084",
+      "taxes": { "oh-jedd-9084": 1099.92, "oh-school-0404": 917 }
+    },
+    {
+      "name": "Indian Hill resident Ohio AGI:73328*0.5%, no exemption",
+      "area": "oh-061-p76582-s3106",
+      "taxes": { "oh-muni-76582": 366.64 }
+    },
+    {
+      "name": "Bedford Heights full overlap credit:min(1466.56,1466.56,1466.56)",
+      "area": "oh-035-p04500-s1831-j9006",
+      "taxes": { "oh-muni-04500": 0, "oh-jedd-9006": 1466.56 }
+    },
+    {
+      "name": "Columbus residual:1833.20-1466.56=366.64 plus Westerville school",
+      "area": "oh-049-p18000-s2514-j9045",
+      "taxes": { "oh-muni-18000": 366.64, "oh-jedd-9045": 1466.56, "oh-school-2514": 550 }
+    },
+    {
+      "name": "Minerva Park no credit:1466.56+1466.56, plus school550",
+      "area": "oh-049-p50862-s2514-j9045",
+      "taxes": { "oh-muni-50862": 1466.56, "oh-jedd-9045": 1466.56, "oh-school-2514": 550 }
+    },
+    {
+      "name": "Norton limited credit:1466.56-min(1466.56,1099.92)=366.64",
+      "area": "oh-153-p57260-s7702-j9126",
+      "taxes": { "oh-muni-57260": 366.64, "oh-jedd-9126": 1466.56 }
+    },
+    {
+      "name": "Perrysburg partial credit:1099.92-min(1099.92*50%,549.96)=549.96",
+      "area": "oh-173-p62148-s8708-j9054",
+      "taxes": { "oh-muni-62148": 549.96, "oh-jedd-9054": 1099.92, "oh-school-8708": 356 }
+    },
+    {
+      "name": "Union (not Union City) full1.5% credit against1.75% JEDD",
+      "area": "oh-113-p78470-s5714-j9081",
+      "taxes": { "oh-muni-78470": 0, "oh-jedd-9081": 1283.24 }
+    },
+    {
+      "name": "Unmatched Sylvania-Toledo polygon retained; no sourced JEDD levy",
+      "area": "oh-095-p76022-s4806-j9069",
+      "taxes": { "oh-muni-76022": 1099.92 }
+    }
+  ]
+}

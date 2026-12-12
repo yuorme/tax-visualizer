@@ -1,0 +1,21 @@
+Title: File Downloads Help
+URL: https://thefinder.tax.ohio.gov/help/downloads?taxtype=municipality
+Fetched: 2026-12-02
+SHA-256 of the original: 8d5b2c8b41452c7dfc8012de31eefe5810f54c141f3bf10f289db050469d1b8b
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# File Downloads Help
+
+Sales and Use Tax
+School District Income Tax
+Municipal Income Tax
+FIPS Codes
+
+Federal information processing standards codes (FIPS codes) are a standardized set of numeric or alphabetic codes issued by the National Institute of Standards and Technology (NIST) to ensure uniform identification of geographic entities. FIPS codes are used heavily by federal, state, regional and local government. The entities covered include: states and statistically equivalent entities, counties and statistically equivalent entities, named populated and related location entities (such as city, places and county subdivisions).
+
+A FIPS Code is used to associate each boundary to the corresponding tax rates. More information on FIPS Codes can be found on the NIST website. For a list of current codes and other FIPS resources please refer to the United States Census Bureau's Resource Library.
+
+Ohio FIPS Codes
+
+The FIPS Code for the State of Ohio is 39. County, Transit, and Municipality FIPS Codes can be found on the File Downloads tab under Sales and Use and Municipal downloads. These comma delimited text files (.csv) contain the FIPS Codes for Ohio counties and municipalities.

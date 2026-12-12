@@ -1,0 +1,386 @@
+Title: p4-oh-jedd-boundaries
+URL: https://maps.ohio.gov/arcgis/rest/services/Hosted/JEDDJEDZ/FeatureServer/0?f=pjson
+Fetched: 2026-12-02
+SHA-256 of the original: b77fbbcdca9f1e97c5eb90270d0f441001a18d5d7ec9bb82c91aa741652de56b
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+{
+ "isCoGoEnabled": false,
+ "extent": {
+  "ymin": 39.058901488000004,
+  "xmin": -84.796407241,
+  "ymax": 41.889814109999975,
+  "xmax": -80.74410323900003,
+  "spatialReference": {
+   "falseM": -100000,
+   "xyTolerance": 8.983152841195215E-9,
+   "mUnits": 10000,
+   "zUnits": 10000,
+   "latestWkid": 4326,
+   "zTolerance": 0.001,
+   "wkid": 4326,
+   "xyUnits": 9.999999999999999E8,
+   "mTolerance": 0.001,
+   "falseX": -400,
+   "falseY": -400,
+   "falseZ": -100000
+  }
+ },
+ "isDataBranchVersioned": false,
+ "supportsApplyEditsWithGlobalIds": false,
+ "maxRecordCount": 2000,
+ "infoInEstimates": [
+  "extent",
+  "count"
+ ],
+ "datesInUnknownTimezone": false,
+ "definitionQuery": "active = 'Y'",
+ "type": "Feature Layer",
+ "onlyAllowTrueCurveUpdatesByTrueCurveClients": true,
+ "supportsAttachmentsByUploadId": true,
+ "relationships": [],
+ "supportsAttachmentsResizing": true,
+ "cimVersion": "3.5.0",
+ "isDataArchived": false,
+ "id": 0,
+ "spatialReference": {
+  "falseM": -100000,
+  "xyTolerance": 8.983152841195215E-9,
+  "mUnits": 10000,
+  "zUnits": 10000,
+  "latestWkid": 4326,
+  "zTolerance": 0.001,
+  "wkid": 4326,
+  "xyUnits": 9.999999999999999E8,
+  "mTolerance": 0.001,
+  "falseX": -400,
+  "falseY": -400,
+  "falseZ": -100000
+ },
+ "supportsSubtypeEditing": true,
+ "supportsStatistics": true,
+ "supportedExportFormats": "sqlite,filegdb,shapefile,csv,geojson",
+ "standardMaxRecordCount": 2000,
+ "isDataVersioned": false,
+ "templates": [
+  {
+   "name": "JEDDJEDZ",
+   "description": "",
+   "drawingTool": "esriFeatureEditToolPolygon",
+   "prototype": {
+    "attributes": {
+     "jedd_id": null,
+     "old_name": null,
+     "name": null,
+     "active": null
+    }
+   }
+  }
+ ],
+ "hasGeometryProperties": true,
+ "supportsAdvancedQueries": true,
+ "parentLayer": null,
+ "currentVersion": 11.5,
+ "canScaleSymbols": false,
+ "hasZ": false,
+ "advancedEditingCapabilities": {
+  "supportsAsyncApplyEdits": true,
+  "supportsApplyEditsbyUploadID": true,
+  "supportsReturnEditResults": true,
+  "supportedSqlFormatsInCalculate": [
+   "standard"
+  ],
+  "supportedApplyEditsUploadIDFormats": "JSON,PBF"
+ },
+ "objectIdField": "objectid",
+ "supportsQuantizationEditMode": true,
+ "hasContingentValuesDefinition": false,
+ "name": "JEDDJEDZ",
+ "allowTrueCurvesUpdates": false,
+ "displayField": "name",
+ "supportsCalculate": true,
+ "fields": [
+  {
+   "nullable": false,
+   "defaultValue": null,
+   "editable": false,
+   "length": 4,
+   "type": "esriFieldTypeOID",
+   "modelName": "fid",
+   "domain": null,
+   "name": "objectid",
+   "alias": "OBJECTID"
+  },
+  {
+   "modelName": "name",
+   "nullable": true,
+   "editable": true,
+   "defaultValue": null,
+   "domain": null,
+   "name": "name",
+   "length": 80,
+   "alias": "Name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "modelName": "jedd_id",
+   "nullable": true,
+   "editable": true,
+   "defaultValue": null,
+   "domain": null,
+   "name": "jedd_id",
+   "alias": "JEDD_ID",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "modelName": "active",
+   "nullable": true,
+   "editable": true,
+   "defaultValue": null,
+   "domain": null,
+   "name": "active",
+   "length": 1,
+   "alias": "ACTIVE",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "modelName": "old_name",
+   "nullable": true,
+   "editable": true,
+   "defaultValue": null,
+   "domain": null,
+   "name": "old_name",
+   "length": 100,
+   "alias": "OLD_NAME",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "virtual": true,
+   "nullable": true,
+   "editable": false,
+   "defaultValue": null,
+   "domain": null,
+   "name": "SHAPE__Length",
+   "alias": "SHAPE__Length",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "virtual": true,
+   "nullable": true,
+   "editable": false,
+   "defaultValue": null,
+   "domain": null,
+   "name": "SHAPE__Area",
+   "alias": "SHAPE__Area",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "maxRecordCountFactor": 1,
+ "dateFieldsTimeReference": {
+  "timeZoneIANA": "Etc/UTC",
+  "respectsDaylightSaving": false,
+  "timeZone": "UTC"
+ },
+ "supportsFieldDescriptionProperty": true,
+ "hasM": false,
+ "allowGeometryUpdates": true,
+ "supportsDurableUrlForSyncModelNone": false,
+ "useStandardizedQueries": true,
+ "globalIdField": null,
+ "sourceSpatialReference": {
+  "wkt": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]",
+  "falseM": -100000,
+  "mUnits": 10000,
+  "zUnits": 10000,
+  "zTolerance": 0.001,
+  "wkid": 4326,
+  "xyUnits": 9.999999999999999E8,
+  "mTolerance": 0.001,
+  "falseX": -400,
+  "falseY": -400,
+  "falseZ": -100000
+ },
+ "description": "",
+ "syncCanReturnChanges": true,
+ "supportsAsyncDelete": true,
+ "supportedSpatialRelationships": [
+  "esriSpatialRelIntersects",
+  "esriSpatialRelContains",
+  "esriSpatialRelCrosses",
+  "esriSpatialRelEnvelopeIntersects",
+  "esriSpatialRelOverlaps",
+  "esriSpatialRelTouches",
+  "esriSpatialRelWithin"
+ ],
+ "geometryProperties": {
+  "shapeAreaFieldName": "SHAPE__Area",
+  "shapeLengthFieldName": "SHAPE__Length",
+  "units": "esriDecimalDegrees"
+ },
+ "supportsRollbackOnFailureParameter": true,
+ "isDataReplicaTracked": false,
+ "standardMaxRecordCountNoGeometry": 16000,
+ "supportsTruncate": true,
+ "indexes": [
+  {
+   "name": "r9762_sde_rowid_uk",
+   "isUnique": true,
+   "description": "",
+   "fields": "objectid",
+   "isAscending": true
+  },
+  {
+   "name": "a9406_ix1",
+   "isUnique": false,
+   "description": "",
+   "fields": "shape",
+   "isAscending": true
+  }
+ ],
+ "supportedAppendSourceFilterFormats": "featureService",
+ "editFieldsInfo": null,
+ "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+ "GUIDFormat": "O",
+ "minScale": 0,
+ "hasAttachments": false,
+ "queryBinsCapabilities": {
+  "supportsFirstDayOfWeek": false,
+  "supportedNormalizationTypes": [
+   "boxCox",
+   "field",
+   "inverse",
+   "log",
+   "naturalLog",
+   "percentOfTotal",
+   "squareRoot"
+  ],
+  "supportedStatisticTypes": [
+   "count",
+   "sum",
+   "min",
+   "max",
+   "avg",
+   "stddev",
+   "var",
+   "percentile_cont",
+   "percentile_disc"
+  ],
+  "supportsNormalization": true,
+  "supportsSnapToData": true,
+  "supportsFixedIntervalBin": true,
+  "supportsStackBy": true,
+  "supportsAutoIntervalBin": true,
+  "supportsFixedBoundariesBin": true,
+  "supportsDateBin": true,
+  "supportsSplitBy": true,
+  "supportsReturnFullIntervalBin": true
+ },
+ "advancedQueryCapabilities": {
+  "supportsSqlExpression": true,
+  "supportsQueryWithResultType": true,
+  "supportsQueryRelatedPagination": true,
+  "supportsQueryWithCacheHint": false,
+  "supportsQueryWithDatumTransformation": true,
+  "supportsCurrentUserQueries": true,
+  "supportsQueryAttachmentsWithReturnUrl": true,
+  "fullTextSearchCapabilities": {
+   "supportsOperator": true,
+   "supportsSearchOperator": true
+  },
+  "supportsDefaultSR": true,
+  "supportsQueryDateBins": false,
+  "supportsQueryWithLodSR": true,
+  "supportsPaginationOnAggregatedQueries": true,
+  "supportsPagination": true,
+  "supportsMaxRecordCountFactor": true,
+  "fullTextSearchableFields": [],
+  "supportsStatistics": true,
+  "supportsOrderBy": true,
+  "supportsReturningGeometryProperties": true,
+  "supportsFullTextSearch": true,
+  "supportsQueryWithDistance": true,
+  "supportsLod": true,
+  "supportsSpatialAggregationStatistics": false,
+  "supportsCountDistinct": true,
+  "supportsAdvancedQueryRelated": true,
+  "supportsQueryAttachments": true,
+  "supportsReturningQueryExtent": true,
+  "supportsQueryAttachmentsCountOnly": true,
+  "supportsOrderByOnlyOnLayerFields": false,
+  "supportsOutFieldSqlExpression": true,
+  "supportsTopFeaturesQuery": true,
+  "supportsReturningGeometryEnvelope": true,
+  "supportsDistinct": true,
+  "supportsReturningGeometryCentroid": true,
+  "supportsQueryAnalytic": true,
+  "supportsPercentileStatistics": true,
+  "supportsHavingClause": true
+ },
+ "subtypeField": "",
+ "supportsValidateSQL": true,
+ "enableZDefaults": true,
+ "serviceItemId": "a9b487b0e8934c87b4d2bc9a3cf3f5ab",
+ "allowUpdateWithoutMValues": true,
+ "supportsCoordinatesQuantization": true,
+ "types": [],
+ "capabilities": "Query,Extract",
+ "maxScale": 0,
+ "supportsAppend": true,
+ "supportsExceedsLimitStatistics": true,
+ "defaultVisibility": true,
+ "advancedQueryAnalyticCapabilities": {
+  "supportsAsync": true,
+  "supportsLinearRegression": true,
+  "supportsPercentileAnalytic": false
+ },
+ "hasMetadata": true,
+ "supportedAppendFormats": "csv,excel,featureCollection,featureService,geojson,imageCollection,jsonl,pbf,shapefile",
+ "tileMaxRecordCount": 2000,
+ "typeIdField": "",
+ "supportsASyncCalculate": true,
+ "supportedQueryFormats": "JSON, geoJSON, PBF",
+ "sqlParserVersion": "PG_11.4.0",
+ "drawingInfo": {
+  "renderer": {
+   "symbol": {
+    "outline": {
+     "color": [
+      0,
+      77,
+      168,
+      255
+     ],
+     "width": 0.7,
+     "style": "esriSLSSolid",
+     "type": "esriSLS"
+    },
+    "color": [
+     0,
+     112,
+     255,
+     255
+    ],
+    "style": "esriSFSSolid",
+    "type": "esriSFS"
+   },
+   "type": "simple"
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": null
+ },
+ "geometryField": {
+  "sqlType": "sqlTypeOther",
+  "nullable": true,
+  "editable": true,
+  "name": "shape",
+  "typeName": "st_geometry",
+  "length": 2147483647,
+  "type": "esriFieldTypeGeometry"
+ },
+ "copyrightText": "",
+ "zDefault": 0,
+ "geometryType": "esriGeometryPolygon",
+ "supportsLayerOverrides": true
+}
