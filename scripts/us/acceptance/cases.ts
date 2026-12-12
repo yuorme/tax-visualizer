@@ -59,6 +59,13 @@ export function* launchCases() {
     for (const profile of launch.profiles) {
       for (const tenure of profile.tenures) {
         const scenario = profileScenario(profile, tenure, column.jurisdiction);
+        // CO and OR use aligned localities in the oracle and statewide defaults in publication.
+        const defaultLocalLines =
+          state === "CO" || state === "OR"
+            ? calculateHousehold(scenario, homeData).results[0].tax.lines.filter(
+                line => line.category === "local-income",
+              )
+            : undefined;
         if (locality)
           scenario.homeOverrides = { ...scenario.homeOverrides, home: scenario.home, year, ...locality.overrides };
         if (state === "MO" && scenario.homeOverrides) {
@@ -114,7 +121,7 @@ export function* launchCases() {
           litresPer100Km: amount(q.litresPer100Km),
         };
         const digest = createHash("sha256").update(JSON.stringify(input)).digest("hex");
-        yield { input, digest, result };
+        yield { input, digest, result, defaultLocalLines };
       }
     }
   }

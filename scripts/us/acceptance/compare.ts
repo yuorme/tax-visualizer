@@ -7,10 +7,12 @@ import {
   creditPrograms,
   handStates,
   localIncome,
+  payrollCrossChecks,
   payrollPrograms,
   separateCredits,
   separatePayrollPrograms,
   statePayroll,
+  westHandStates,
 } from "./scope.ts";
 
 const sources = new URL("../../../docs/verification/2026/sources/", import.meta.url);
@@ -83,7 +85,7 @@ export function* comparisons(
   cases: Iterable<YieldOf<ReturnType<typeof launchCases>>> = launchCases(),
 ) {
   validateExclusions({ ...separatePayrollPrograms, ...separateCredits });
-  for (const { input, digest, result } of cases) {
+  for (const { input, digest, result, defaultLocalLines } of cases) {
     const { state, profile, tenure } = input;
     const id = [state, profile, tenure].join("/");
     const row = oracle.get(id);
@@ -191,7 +193,7 @@ export function* comparisons(
       0,
     );
     let handDelta: number | undefined;
-    let handComponents: number[] = [];
+    let handDifferences: Record<string, number> = {};
     if (sheet && handStates.has(state)) {
       // Sign every component as tax. Match each excluded program to its own independent cell,
       // even when the worksheet expects zero. A missing cell provides no evidence.
@@ -207,8 +209,27 @@ export function* comparisons(
         ["city-income", "city-income"],
         ...requiredPayroll.map((id): [string, string] => [id, id]),
       ];
+      const crossCheckedPayroll = payrollCrossChecks[state] ?? [];
+      const crossChecks: [string, number][] = [];
+      for (const id of crossCheckedPayroll) {
+        const found = lines.filter(l => l.id === id);
+        crossChecks.push([id, found.length === 1 ? sum(found) : NaN]);
+      }
+      if (westHandStates.has(state)) {
+        for (const id of ["county-income", "city-income"]) {
+          const found = (defaultLocalLines ?? lines).filter(l => l.id === id);
+          crossChecks.push([`default-${id}`, found.length === 1 ? sum(found) : NaN]);
+        }
+      }
+      if (state === "HI") {
+        crossChecks.push([
+          "hi-prepaid-health-worker-premium",
+          result.healthCost.status === "complete" ? result.healthCost.value.annualEmployeePremium : NaN,
+        ]);
+      }
       if (
         worksheetLines.every(([field, id]) => sheet[field]?.trim() && lines.filter(l => l.id === id).length === 1) &&
+        crossChecks.every(([field]) => sheet[field]?.trim()) &&
         excludedCredits.every(id => sheet[id]?.trim() && (!priced || credits?.some(c => c.programId === id))) &&
         separatePayroll.every(l => requiredPayroll.includes(l.id))
       ) {
@@ -216,8 +237,14 @@ export function* comparisons(
           ...worksheetLines.map(([field, id]): [string, number, number] => [field, line(id), 1]),
           ...excludedCredits.map((id): [string, number, number] => [id, credit(id), -1]),
         ];
-        handComponents = pairs.map(([field, actual, sign]) => sign * (actual - value(sheet, field)));
-        handDelta = handComponents.reduce((n, diff) => n + diff, 0);
+        handDifferences = Object.fromEntries([
+          ...pairs.map(([field, actual, sign]) => [field, sign * (actual - value(sheet, field))]),
+          ...crossChecks.map(([field, actual]) => [field, actual - value(sheet, field)]),
+        ]);
+        // Local liabilities compared with PE already contribute to delta. Keep
+        // the hand amounts as separate checks and count the local tax only once.
+        const handOnly = pairs.filter(([field]) => !localIncome.has(state) || !field.endsWith("-income"));
+        handDelta = handOnly.reduce((n, [field]) => n + handDifferences[field], 0);
         if (result.tax.status === "complete") {
           const expected =
             pe("income_tax") +
@@ -230,7 +257,12 @@ export function* comparisons(
             pe("employee_medicare_tax") +
             pe("additional_medicare_tax") +
             pe("employee_state_payroll_tax") +
-            pairs.reduce((n, [field, , sign]) => n + sign * value(sheet, field), 0);
+            (localIncome.has(state)
+              ? pe("local_income_tax_before_refundable_credits") +
+                pe("local_occupational_tax") -
+                pe("household_refundable_local_tax_credits")
+              : 0) +
+            handOnly.reduce((n, [field, , sign]) => n + sign * value(sheet, field), 0);
           assert.ok(Math.abs(result.tax.netYearlyTax - expected - delta - handDelta) < 0.01, id);
         }
       }
@@ -253,7 +285,8 @@ export function* comparisons(
       additionalMedicare,
       statePayrollTax,
       worstPayrollProgram,
-      handComponents,
+      handComponents: Object.values(handDifferences),
+      handDifferences,
       federalBeforeRefund: federal + federalRefund,
       stateBeforeRefund: stateTax + stateRefund,
       federalEitc,
