@@ -11,6 +11,14 @@ import { byStatus, CoverageError, group, number, program } from "./parameters.ts
 export const legacySeniorProgram = "us-federal-senior-return-v1";
 export const seniorProgram = "us-federal-senior-return-v2";
 
+export function socialSecurityMaxTaxableRate(data: FederalData) {
+  if (data.incomeTax.status !== "available") return;
+  const rule = data.incomeTax.programs.find(p => p.program === seniorProgram);
+  const group = rule?.params["social-security-taxability"];
+  const rate = group && typeof group === "object" && "fields" in group ? group.fields["upper-rate"] : undefined;
+  if (rate && typeof rate === "object" && "status" in rate && rate.status === "available") return rate.value;
+}
+
 const benefitKinds = ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const;
 
 export type NontaxableBenefitBound = "low" | "high";
@@ -33,7 +41,18 @@ export function taxableSocialSecurityBenefits(unit: FilingUnit, data: FederalDat
   if (!statements.length) return 0;
   if (data.incomeTax.status !== "available" || !data.incomeTax.programs.some(rule => rule.program === seniorProgram))
     throw new CoverageError("filingUnit.adults", "Benefit statements require current federal data (#717)");
-  return decimalSum(...statements.map(b => b.taxable));
+  const taxable = decimalSum(...statements.map(b => b.taxable));
+  if (!taxable && statements.some(b => (b.nontaxable ?? 0) < 0)) {
+    const minimumNet = decimalSum(...statements.map(b => b.nontaxable ?? 0));
+    const params = program(data, "incomeTax", seniorProgram, unit.filingStatus).params;
+    const ss = group(params["social-security-taxability"], "social-security-taxability");
+    if (-minimumNet > number(ss, "prior-year-repayment-threshold", "USD/year"))
+      throw new CoverageError(
+        "filingUnit.adults",
+        "Excess benefit repayments require prior-year taxable amounts and tax paid (#790)",
+      );
+  }
+  return taxable;
 }
 
 export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
@@ -135,8 +154,10 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
         unknownMinimum = Math.min(unknownMaximum, Math.max(0, minTotalNontaxable - known));
       }
       const rate = number(credit, "credit-rate", "fraction");
-      const applied = (unknown: number) =>
-        Math.min(taxLimit, decimalProduct(Math.max(0, decimalSum(creditBase, -known, -unknown)), rate));
+      const applied = (unknown: number) => {
+        const line13a = Math.max(0, decimalSum(known, unknown));
+        return Math.min(taxLimit, decimalProduct(Math.max(0, decimalSum(creditBase, -line13a)), rate));
+      };
       const highestCredit = applied(unknownMinimum);
       if (bound === "low") return highestCredit;
       const lowestCredit = applied(unknownMaximum);

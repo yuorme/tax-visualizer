@@ -80,7 +80,11 @@ export function applySocialSecurity(
   const nontaxable =
     rawNontaxable === ""
       ? undefined
-      : parseCents(rawNontaxable, `earner ${n} nontaxable Social Security benefits`, nontaxableId);
+      : rawNontaxable.startsWith("-")
+        ? -parseCents(rawNontaxable.slice(1), `earner ${n} excess repayment`, nontaxableId)
+        : parseCents(rawNontaxable, `earner ${n} nontaxable Social Security benefits`, nontaxableId);
+  if (nontaxable !== undefined && nontaxable < 0 && taxable !== 0)
+    throw new FieldError(nontaxableId, "Enter zero taxable benefits for a statement with a negative Box 5.");
   if (Math.round(taxable * 100) + Math.round((nontaxable ?? 0) * 100) > Math.round(gross * 100)) {
     const targetId =
       pending.has(nontaxableId) && nontaxable !== undefined
@@ -273,7 +277,12 @@ export function fieldsFor(
   const workers = q?.workers.status === "complete" ? q.workers.value : [];
   const adults = s.filingUnit.adults;
   if (topic === "Household") {
-    shared("annualTaxableSpending", "Annual taxable spending (USD)");
+    shared(
+      "annualTaxableSpending",
+      "Annual taxable spending (USD)",
+      "money",
+      "Enter household spending before sales tax to override the table estimate, including when railroad benefit repayments affect the income row.",
+    );
     scoped("combinedSalesPercent", "Home combined sales tax (%)", inputs?.combinedSalesPercent);
     if (s.home !== "US-DC") {
       const benchmark = estimate?.benchmark;
@@ -526,7 +535,7 @@ export function fieldsFor(
           entered: ss?.nontaxable !== undefined,
           entry: ss?.nontaxable === undefined ? "" : formatCents(ss.nontaxable),
           effective: ss?.nontaxable !== undefined ? formatCents(ss.nontaxable) : ss ? "Not entered" : "0",
-          hint: "Optional per-recipient share of nontaxable Social Security benefits for Schedule R line 13a (generally this recipient's SSA-1099 Box 5 net benefits minus their taxable share; on a joint return, both spouses' shares add up to Schedule R line 13a). Taxable plus nontaxable benefits cannot exceed this recipient's gross benefits. Leave blank if Schedule R does not apply.",
+          hint: "Enter SSA-1099 Box 5 minus this recipient's taxable share. If Box 5 is negative, enter the signed amount here and zero taxable benefits. Joint returns combine both statements for Schedule R line 13a and the IRS sales tax table. For railroad repayments, you can override Annual taxable spending under Household.",
           set(raw) {
             applySocialSecurity(adult, n, new Map([[nontaxableId, raw]]));
           },

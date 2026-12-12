@@ -158,6 +158,11 @@ incomeTax:
             credit-rate: {status: available, value: 0.15, unit: fraction, evidence: *elderly}
         social-security-taxability:
           fields:
+            prior-year-repayment-threshold:
+              status: available
+              value: 3000
+              unit: USD/year
+              evidence: {sources: [p783-irs-p915], vintage: "2026", basis: published, estimated: false}
             provisional-benefit-weight: {status: available, value: 0.5, unit: fraction, evidence: &ssTax {sources: [p4-fed-irs-p505-worksheets], vintage: "2026", basis: published, estimated: false}}
             lower-rate: {status: available, value: 0.5, unit: fraction, evidence: *ssTax}
             upper-rate: {status: available, value: 0.85, unit: fraction, evidence: *ssTax}

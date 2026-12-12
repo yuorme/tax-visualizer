@@ -1,6 +1,7 @@
 import type { UsScenario } from "../../contracts/household.ts";
 import type { Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import type { UsYearData } from "../../data/schema.ts";
+import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
 
 export interface EstimateRequest {
@@ -16,14 +17,7 @@ export interface FederalTopicLimits {
 
 export function federalTopicLimits(federal: UsYearData["federal"]): FederalTopicLimits {
   if (federal.incomeTax.status !== "available") return {};
-  const seniorParams = federal.incomeTax.programs.find(p => p.program === "us-federal-senior-return-v2")?.params;
-  const ssGroup = seniorParams?.["social-security-taxability"];
-  const ssRate =
-    ssGroup && typeof ssGroup === "object" && "fields" in ssGroup ? ssGroup.fields["upper-rate"] : undefined;
-  const socialSecurityMaxTaxableRate =
-    ssRate && typeof ssRate === "object" && "status" in ssRate && ssRate.status === "available"
-      ? ssRate.value
-      : undefined;
+  const maxTaxableRate = socialSecurityMaxTaxableRate(federal);
 
   const careParams = federal.incomeTax.programs.find(
     p => p.program === "us-federal-child-dependent-care-credit-v1",
@@ -36,7 +30,7 @@ export function federalTopicLimits(federal: UsYearData["federal"]): FederalTopic
 
   return {
     ...(careQualifyingChildAgeExclusive !== undefined && { careQualifyingChildAgeExclusive }),
-    ...(socialSecurityMaxTaxableRate !== undefined && { socialSecurityMaxTaxableRate }),
+    ...(maxTaxableRate !== undefined && { socialSecurityMaxTaxableRate: maxTaxableRate }),
   };
 }
 
