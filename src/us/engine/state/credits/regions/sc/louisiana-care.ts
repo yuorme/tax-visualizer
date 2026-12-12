@@ -40,6 +40,7 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
   const lines = federalLines(input).additionalLines;
   // Federal care can include an incapable relative outside the tax-dependent roster.
   let allChildren = false;
+  let unnamedRecipients = 0;
   let basis = lines.careExpenseBasis;
   if (unit.dependentCare) {
     const persons = federalData
@@ -56,7 +57,7 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
       if (federalData && (!allChildren || (lines.careTentativeCredit === undefined && basis === undefined)))
         return { credit: computedForm(env, expenses)?.careTentativeCredit ?? 0 };
       if (basis !== undefined) basis = Math.min(basis, Math.round(decimalSum(...expenses)));
-    }
+    } else unnamedRecipients = Math.max(0, lines.careQualifyingPersons - persons.length);
   }
   let credit = lines.careTentativeCredit;
   if (credit === undefined) {
@@ -72,7 +73,11 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
       );
     else credit = federalCareLine(env, "careTentativeCredit", 669);
   }
-  return { credit, missing: allChildren ? undefined : "Identify expenses for dependent children under 13 at service." };
+  return {
+    credit,
+    unnamedRecipients,
+    missing: allChildren ? undefined : "Identify expenses for dependent children under 13 at service.",
+  };
 }
 
 function claimedBasis(env: CreditEnvironment) {
@@ -111,7 +116,8 @@ function ordinary(env: CreditEnvironment, params: Fields, refundable: boolean) {
     // Bound both credits together, including certificates whose rating is unknown.
     const set = env.input.data.incomeTax.credits;
     const rule = set.status === "available" && set.programs.find(p => p.program === "la-workforce-child-care-v1");
-    const maximum = rule ? ratings(env, rule.params).maximum : 0;
+    const unnamed = "unnamedRecipients" in basis ? basis.unnamedRecipients : 0;
+    const maximum = rule ? ratings(env, rule.params, unnamed).maximum : 0;
     const room = refundable ? Infinity : env.input.schedule.taxBeforeCredits;
     if (Math.min(room, amount + roundProduct(amount, maximum)) > number(params, "missing-facts-tolerance", "USD/year"))
       throw new CoverageError(
@@ -123,27 +129,36 @@ function ordinary(env: CreditEnvironment, params: Fields, refundable: boolean) {
   return { amount };
 }
 
-function ratings(env: CreditEnvironment, params: Fields) {
+function ratings(env: CreditEnvironment, params: Fields, unnamedRecipients = 0) {
   const rates = group(params["stars-to-multiplier"], "stars-to-multiplier");
   const maximumRate = Math.max(...Object.keys(rates).map(key => number(rates, key, "multiplier")));
   const care = env.input.filingUnit.dependentCare;
   let multiple = 0;
-  let unknown = 0;
+  let maximum = 0;
+  const unnamedRates: number[] = [];
   for (const child of claimedDependents(env.input)) {
     const person = care?.persons.find(p => p.personId === child.id);
     // At most six at year end. A six-year-old can have been five during this calendar year.
     const ageLimit = number(params, "child-age-maximum-exclusive", "count");
     if (child.age > ageLimit || (person?.orAgeOnJanuary1 ?? 0) >= ageLimit) continue;
     if (
-      care &&
-      (!person || person.residenceTestMet === false || (!netCareExpense(person) && !care.excludedDependentCareBenefits))
+      person &&
+      (person.residenceTestMet === false || (!netCareExpense(person) && !care?.excludedDependentCareBenefits))
     )
       continue;
     const stars = child.laCertifiedCareStars;
-    if (stars === undefined) unknown++;
-    else if (Object.hasOwn(rates, `stars-${stars}`)) multiple += number(rates, `stars-${stars}`, "multiplier");
+    const rate = Object.hasOwn(rates, `stars-${stars}`) ? number(rates, `stars-${stars}`, "multiplier") : 0;
+    const possible = stars === undefined ? maximumRate : rate;
+    if (care && !person) {
+      if (unnamedRecipients) unnamedRates.push(possible);
+    } else {
+      multiple += rate;
+      maximum += possible;
+    }
   }
-  return { multiple, maximum: multiple + unknown * maximumRate };
+  // Only as many unlisted children as there are open slots on the filed form could have received care.
+  const highest = unnamedRates.sort((a, b) => b - a).slice(0, unnamedRecipients);
+  return { multiple, maximum: maximum + decimalSum(...highest) };
 }
 
 function workforce(env: CreditEnvironment, params: Fields, refundable: boolean) {

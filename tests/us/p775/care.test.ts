@@ -84,6 +84,25 @@ test("Louisiana filed line 6 needs the recipient even with one claimed child and
   assert.equal(value(calculate(noChild)).returnLines["credit:la-dependent-care:refundable:applied"], recipients.parent);
 });
 
+test("Louisiana includes a possible five-star award when a filed recipient is unnamed", () => {
+  const input = filed("LA", 15000, { careQualifyingPersons: 2, careExpenseBasis: 40 }, [5]);
+  input.filingUnit.dependents[0].laCertifiedCareStars = 5;
+  const unpaid = { personId: "parent", ageAtCare: 70, incapableOfSelfCare: true, netExpenses: 0 };
+  for (const [recipient, ordinary, workforce] of [
+    [{ personId: "child-0", ageAtCare: 5, netExpenses: 40 }, 10, 20],
+    [{ ...unpaid, personId: "other-parent", netExpenses: 40 }, 0, 0],
+  ] as const) {
+    input.filingUnit.dependentCare = { persons: [unpaid, recipient] };
+    const lines = value(calculate(input)).returnLines;
+    assert.equal(lines["credit:la-dependent-care:refundable:applied"], ordinary);
+    assert.equal(lines["credit:la-workforce-child-care:refundable:applied"], workforce);
+  }
+  input.filingUnit.dependentCare = { persons: [unpaid] };
+  const partial = calculate(input);
+  assert.equal(partial.status, "incomplete");
+  assert.ok(partial.gaps.some(g => g.path === recipients.missing && g.reason.includes("/issues/669")));
+});
+
 test("Louisiana resolves zero ordinary and workforce awards on either side of the refund cutoff", () => {
   for (const [income, lines, expected] of [
     [50000, { careNetExpenses: 0, careExpenseBasis: 0, careExcludedBenefits: 3000 }, golden.louisiana.reimbursed],
