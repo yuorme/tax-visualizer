@@ -36,24 +36,14 @@ When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash 
 
 ## Usage limits
 _Orchestrator only; reviewers and coders skip this section._
-Run `npm run limits` at startup, at check-ins and **before planning each dispatch or fix round**.
+Use `quota-router status` for usage and reset times at startup, after restarts and at check-ins.
+`quota-router` enforces `stop_at`, the orchestrator floor and concurrency in `~/.config/quota-router/config.toml`.
 
-- Claude five-hour below 95% permits dispatch. Near 95%, start only short jobs. From 95% to below 100%, handle only
-  merges and finished results, save the handoff and wait. At 100% or above, pause new tasks and defer results until
-  reset. Acknowledge notifications in one line. Both holds cover every provider. Opus reviews require seven-day
-  Claude usage below 90%.
-- At 95% or higher Codex weekly usage, hold Codex dispatches, including fixes. Apply the
-  [in-flight takeover rule](docs/agents/orchestrator.md#orchestrator-role) before considering Claude.
-- At startup (including restarts) and each check-in, arm a one-shot one minute after Claude's five-hour reset and
-  after Codex's weekly reset when it blocks work. Reuse matching `CronList` entries or `CronCreate` in local time
-  with `recurring: false`. For stale or unknown resets use `npm run limits -- --refresh` for Claude and the newest
-  rollout's weekly `resets_at` under `~/.codex/sessions` for Codex. Ask the user if the reset is still unknown.
-  A short Claude wait can also use one background `npm run wait:limits` within Bash's two-hour cap.
-
-1. Plan among eligible models for the job or paired slot. From the repo, run
+1. Plan each dispatch or fix round among eligible models for the job or paired slot. From the repo, run
    `quota-router plan --role <role> [--exclude <model>]... --json`. Elsewhere, pass `--project ~/.quota-router.toml`.
    Until [strict tiers](https://github.com/yuorme/quota-router/issues/23) land,
-   start with `--exclude opus --exclude claude-opus-5-5` (keep agy's Opus for `reporter`). Use exact configured IDs.
+   start with `--exclude opus --exclude sonnet --exclude claude-opus-5-5` (keep agy's Opus for `reporter`).
+   Use exact configured IDs.
    For reviews, exclude every author model and the other paired reviewer under all their configured IDs on every pass.
 2. Plan each paired slot separately. Before acting on any `run` or expanding eligibility, apply AGENTS.md's pairing
    and [usage-wait rules](AGENTS.md#when-an-agent-or-model-is-out). Whenever they pause dispatch, keep the slot open
@@ -62,11 +52,12 @@ Run `npm run limits` at startup, at check-ins and **before planning each dispatc
    `agy --model gemini-4-neon-medium --effort medium`. Include eligible Claude Code models only if the first pass
    yields no `run` and the work cannot wait. Keep usage and review exclusions in force.
 3. On `hold`, `veto` or `wait`, report the reasons and inspect eligible candidates in `considered` across passes.
-   Schedule the earliest dated `wait_until`. Also re-plan when a running job ends if any candidate waits on
-   concurrency (`wait` with null `wait_until`). When both triggers exist, re-plan on whichever fires first.
+   Schedule a one-shot check-in at the earliest dated `wait_until`. Reuse a matching `CronList` entry or use
+   `CronCreate` in local time with `recurring: false`. Also re-plan when a running job ends if any candidate waits
+   on concurrency (`wait` with null `wait_until`). When both triggers exist, re-plan on whichever fires first.
 
-If the binary is missing or exits 2, use the repo's usage ladder and the user table's eligible role order. Before
-dispatching to agy, check the selected model's pool directly with `agy usage --json`.
+If the binary is missing or exits 2, follow the access-block steps in
+[orchestrator.md](docs/agents/orchestrator.md#orchestrator-role).
 
 Record the ID from `quota-router log-job start --provider P --model M --role R` in the dispatch log. Close completed,
 failed and cancelled jobs with `quota-router log-job end <id>` (add `--tokens N` when known). At check-ins run

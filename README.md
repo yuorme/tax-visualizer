@@ -44,6 +44,7 @@ open dist/index.html
 | `npm run compare -- <git-ref>` | Diffs the page's visible text and control state at a ref against the working tree |
 | `npm run preview [-- <PR#\|branch>]` | Opens a pull request, ref or this checkout in phone and desktop windows, dark and light |
 | `npm run watch:prs -- [--interval 60] [--hours 8]` | Uses `gh` to poll every 60 seconds. Exits when a previously seen PR leaves the open list or changes draft state or labels, or after 8 hours |
+| `quota-router status` | Reports current provider usage and reset times for the orchestrator |
 | `npm run worktree:cleanup -- [--apply] <path>...` | Checks explicitly named finished worktrees; `--apply` removes eligible checkouts and their generated files, preserving branches |
 | `npm run golden:capture -- <year>` | Captures `tests/golden/<year>.json` from the engine; `--force` overwrites |
 | `npm run golden:capture-legacy` | How 2026 was first locked: reruns the original app in `legacy/` |

@@ -83,8 +83,8 @@ Claude Code last.
 Split mixed UI and engine issues into stacked branches (engine first), or assign the issue to whoever owns most of it.
 
 ### Models and effort
-The orchestrator uses the roles, candidates and efforts in `~/.quota-router.toml`. Class the issue here, then
-follow [Usage limits](CLAUDE.md#usage-limits) for planning and dispatch. Pick the higher class if unsure.
+Class the issue here and pick the higher class if unsure. The orchestrator uses the roles, candidates and efforts
+in `~/.quota-router.toml`. Follow [Usage limits](CLAUDE.md#usage-limits) to plan each dispatch with `quota-router`.
 Record the class, exact model ID and effort in the brief and retro.
 
 | Class | Tax-visualizer work | Planner role |

@@ -7,15 +7,14 @@ output out of it. Prefer orchestrator effort `high` for multi-agent milestones.
 Access comes first:
 - Before the first dispatch, check that agents can reach what they need: `gh auth status`, `git ls-remote origin`,
   and each agent's CLI starts and is logged in (`codex login status`).
-- At startup, including after a restart, schedule reset-timed one-shots per
-  [Usage limits](../../CLAUDE.md#usage-limits).
-- On an expected usage-guard denial, follow the usage ladder and use its reset wait instructions.
-- For other permission denials, failed access checks or unavailable tools (`gh`, git, `npm`, network, browser or model),
+- At startup, including after a restart, read usage and reset times with `quota-router status`. Plan pending work
+  and schedule check-ins per [Usage limits](../../CLAUDE.md#usage-limits).
+- For permission denials, failed access checks or unavailable tools (`gh`, git, `npm`, network, browser or model),
   stop orchestrating. Keep the blocked steps with their assigned agent.
   Tell the user what is blocked, the exact error and the fix, then wait for their go-ahead. Outages follow AGENTS.md.
-- At a usage limit, AGENTS.md decides between waiting and the fallback; at Codex's, Claude takes over only in-flight
-  issues, fix rounds and reviews, never new ones. Hand off only once the running round has pushed. To wait,
-  re-check after the reset, resume, and tell the user when.
+- If `quota-router` reports a usage limit, follow AGENTS.md's wait and fallback rules. At a Codex limit, Claude
+  takes over only in-flight issues, fix rounds and reviews. Hand off only once the running round has pushed.
+  When waiting, tell the user when the next check-in is scheduled.
 
 Dispatching:
 - Scope jurisdiction-specific engine rules to 1–3 jurisdictions per issue; a hard state gets its own, and a stuck
@@ -28,10 +27,9 @@ Dispatching:
   work that tests the same households, or stack on that pull request.
 - Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm every blocker other than a named
   stack parent has merged or closed. Select the model with `quota-router plan --role <role>` under
-  [Usage limits](../../CLAUDE.md#usage-limits), passing `--exclude` for each reviewer-excluded model. `npm run limits`
-  prints the newest Sol and Astra slugs. Check the IDs in `~/.quota-router.toml` against the highest numeric
-  `gpt-<version>-sol` and `gpt-<version>-astra` in `~/.codex/models_cache.json`. Before each review, confirm the
-  selected model authored no part of the branch.
+  [Usage limits](../../CLAUDE.md#usage-limits), passing `--exclude` for each reviewer-excluded model. Verify the
+  IDs in `~/.quota-router.toml` against `quota-router status` or the Codex model list. Before each review, confirm
+  the selected model authored no part of the branch.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch

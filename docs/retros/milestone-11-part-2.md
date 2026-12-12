@@ -58,7 +58,7 @@ while `node-tests-1` took 78s. Filed as #713.
 - Process slips: a reviewer of the author's own model twice (#663), a human-merge draft left un-readied (#675), a
   merge loop that ignored a red check for an hour (#676), a PR unreviewed for 15 hours (#590), and 102 worktrees
   (28 GB) before cleanup.
-- Codex weekly usage hit 95% on December 7, pausing Codex coding until the December 12 reset.
+- Codex coding paused on December 7 until the weekly usage reset on December 12.
 
 ## Process changes
 

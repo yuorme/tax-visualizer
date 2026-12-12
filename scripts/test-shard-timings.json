@@ -224,7 +224,6 @@
   "tests/us/p9c/topics.test.ts": 22.2,
   "tests/us/p9d/regions.test.ts": 22.9,
   "tests/us/salt-row-edge.test.ts": 22.5,
-  "tests/usage-limits.test.ts": 32.4,
   "tests/watch-prs.test.ts": 0.1,
   "tests/worktree-cleanup.test.ts": 10.9,
   "tests/year-diff.test.ts": 0.5
