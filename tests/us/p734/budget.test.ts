@@ -14,6 +14,7 @@ import { roundedPercentOf } from "../../../src/us/engine/state/credits/regions/n
 import { childCareAward, childCareRange } from "../../../src/us/engine/state/credits/regions/ne/maine-care.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { complete, type GoldenCase, inputFor } from "../p6a/helpers.ts";
+import care764 from "../p764/golden.json" with { type: "json" };
 import { outputDigest } from "./digest.ts";
 import expected from "./expected.json" with { type: "json" };
 import { budgetCases } from "./profiles.ts";
@@ -22,7 +23,8 @@ const data = loadYear(2026);
 
 // expected.json holds each estimate's output digest from origin/main before #734 (tests/us/p734/timing.ts).
 test("the #734 launch households keep their exact home estimates", () => {
-  const digests = expected as Record<string, string>;
+  // #764 completes two MS care returns and updates source evidence on eight other MS returns.
+  const digests: Record<string, string> = { ...expected, ...care764.msLaunchDigests };
   assert.deepEqual(
     budgetCases.map(c => c.label),
     Object.keys(digests),

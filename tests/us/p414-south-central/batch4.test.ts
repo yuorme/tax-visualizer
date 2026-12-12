@@ -65,12 +65,16 @@ function scenario(spec: ProbeSpec) {
   });
 }
 
-test(`${label} files match collector commit 89bcccf byte for byte`, () => {
+test(`${label} files match collector commit 89bcccf except the reviewed Mississippi column`, () => {
   assert.equal(imports.commit, "89bcccffca9837c80d18a55f3b03a8ae8230ddb5");
   assert.equal(imports.files.length, 12);
   for (const file of imports.files) {
     const bytes = fs.readFileSync(path.join(root, file.path));
-    assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256, file.path);
+    const reviewed = file.path === "data/us/2026/south-central/MS.yaml";
+    if (reviewed) assert.equal(file.change, "#764 code 44");
+    const hash = createHash("sha256").update(bytes).digest("hex");
+    assert.equal(hash, reviewed ? file.productionSha256 : file.sha256, file.path);
+    assert.equal(hash !== file.sha256, reviewed, file.path);
   }
   for (const code of imports.jurisdictions) assert.ok(year.jurisdictions.some(j => j.jurisdiction === `US-${code}`));
 });
@@ -224,8 +228,8 @@ test("US 2026: Mississippi exemptions, standard deductions, medical floor and fi
   assert.equal(dependent, thresholds.perDependent);
 });
 
-test("US 2026: Mississippi credits: no common-case credit, dependent care stored unmodelled", () => {
-  const [common, ...unused] = pilotPrograms(pilotColumn("MS").incomeTax.credits);
+test("US 2026: Mississippi code 44 matches the DOR reference and other unused programs stay explicit", () => {
+  const [common, stored, ...unused] = pilotPrograms(pilotColumn("MS").incomeTax.credits);
   assert.equal(common.program, "verified-zero");
   assert.equal(pilotAmount(common.params.amount), 0);
   assert.ok(unused.length > 0);
@@ -235,13 +239,10 @@ test("US 2026: Mississippi credits: no common-case credit, dependent care stored
   }
   const care = reference.dependentCareCredit;
   assert.ok(year.sources[care.source]);
-  const stored = unused.find(program => program.program === "unmodelled-dependent-care");
-  assert.ok(stored);
+  assert.equal(stored.program, "ms-dependent-care-v1");
   assert.equal(pilotAmount(stored.params["federal-credit-percent"]), care.federalCreditPercent);
   assert.equal(pilotAmount(stored.params["federal-agi-maximum"]), care.federalAgiMaximum);
   assert.equal(stored.params["form-code"], care.formCode);
-  assert.equal(pilotAmount(common.params["dependent-care-federal-percent"]), care.federalCreditPercent);
-  assert.equal(pilotAmount(common.params["dependent-care-federal-agi-maximum"]), care.federalAgiMaximum);
 });
 
 test("US 2026: Mississippi default-input references match the column", () => {
