@@ -1,6 +1,7 @@
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
-import type { UsScenario } from "../../contracts/household.ts";
+import { outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
+import { seniorResidenceExample } from "../../data/senior-residences.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import { evidenceText } from "./evidence.ts";
 import type { Topic, TopicView } from "./view.ts";
@@ -283,7 +284,13 @@ export function fieldsFor(
       "money",
       "Enter household spending before sales tax to override the table estimate, including when railroad benefit repayments affect the income row.",
     );
-    scoped("combinedSalesPercent", "Home combined sales tax (%)", inputs?.combinedSalesPercent);
+    const salesExample = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home)?.sales;
+    scoped(
+      "combinedSalesPercent",
+      "Home combined sales tax (%)",
+      inputs?.combinedSalesPercent,
+      salesExample ? `2026 senior launch example (#794). ${salesExample}` : "",
+    );
     if (s.home !== "US-DC") {
       const benchmark = estimate?.benchmark;
       const localHelp = [
@@ -393,7 +400,16 @@ export function fieldsFor(
     if (s.tenure === "owner") {
       shared("homeValue", "Home value (USD)");
       shared("annualMortgageInterest", "Annual deductible mortgage interest (USD)");
-      scoped("annualPropertyBill", "Actual annual property tax bill (USD)", inputs?.annualOwnerTax);
+      const parcel = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home);
+      const bill = inputs?.annualOwnerTax;
+      const showsParcel =
+        bill?.status === "available" && bill.origin === "Default" && inputs?.propertyReliefAlreadyIncluded;
+      scoped(
+        "annualPropertyBill",
+        "Actual annual property tax bill (USD)",
+        bill,
+        parcel && !showsParcel ? `2026 senior launch example (#794). ${parcel.owner}` : "",
+      );
       if (s.homeOverrides?.annualPropertyBill !== undefined) {
         const o = s.homeOverrides;
         choice(

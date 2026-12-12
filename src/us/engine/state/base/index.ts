@@ -4,6 +4,7 @@ import type { Covered } from "../../../contracts/values.ts";
 import { validateWorkerIds } from "../../federal/parameters.ts";
 import { taxableBenefitTotal } from "../../federal/seniors.ts";
 import { iowaResidentProgram } from "../../household/iowa-surtax.ts";
+import { seniorHouseholdProgram } from "../../household/senior-property.ts";
 import { checkDeferredCare } from "./care-coverage.ts";
 import { pilotRules } from "./pilot.ts";
 import { rules as midwest } from "./regions/mw/index.ts";
@@ -80,11 +81,19 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     const nd =
       set.status === "available" &&
       set.programs.some(p => p.program === "nd-resident-income-v2" || p.program === "nd-resident-income-v3");
+    const zeroPensionBase =
+      set.status === "inapplicable" ||
+      set.programs.some(
+        p =>
+          ["verified-zero", "fl-no-income-base-v1"].includes(p.program) &&
+          p.filingStatuses.includes(input.filingUnit.filingStatus),
+      );
     if (
       input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
       !ohio &&
       !nd &&
-      !iowaResidentProgram(input.data)
+      !iowaResidentProgram(input.data) &&
+      !(zeroPensionBase && seniorHouseholdProgram(input.data, input.filingUnit))
     ) {
       throw new CoverageError(
         "annualQualifyingPension",

@@ -316,12 +316,10 @@ test("an Ohio wage household is incomplete while the Ohio local data (#420) is n
 });
 
 test("the income election's gaps are kept, and a line waiting for it names the election's issues", () => {
-  // Texas has no income tax return, so the senior household's only gap is the federal senior return (#696).
-  const texas = resultGaps(home("US-TX", "single-senior-retired", "owner"));
-  assert.deepEqual(
-    texas.map(g => [g.path, citedIssues(g.reason)]),
-    [["filingUnit.adults.age", [696]]],
-  );
+  // TX worksheet: $876.42 sales, $203.27 fuel, $900 capped school tax and $1,800 other levies.
+  const texas = home("US-TX", "single-senior-retired", "owner");
+  assert.deepEqual(resultGaps(texas), []);
+  assert.equal(texas.tax.netYearlyTax?.toFixed(2), "3779.69");
   // Iowa's school and EMS surtax is priced from IA 1040 line 18, which the senior return (#696) cannot reach.
   const gaps = resultGaps(home("US-IA", "single-senior-retired", "owner"));
   const local = gaps.filter(g => g.path === "county-income" || g.path === "city-income");

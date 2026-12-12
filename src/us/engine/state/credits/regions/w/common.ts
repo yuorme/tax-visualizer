@@ -90,11 +90,7 @@ export function zeroPropertyBase(input: Pick<CreditInput, "quantities" | "jurisd
 }
 export function alreadyRelieved(input: Pick<CreditInput, "jurisdictionInputs">): boolean {
   const bill = input.jurisdictionInputs.annualOwnerTax;
-  return (
-    bill.status === "available" &&
-    bill.origin === "User-entered" &&
-    input.jurisdictionInputs.propertyReliefAlreadyIncluded
-  );
+  return bill.status === "available" && input.jurisdictionInputs.propertyReliefAlreadyIncluded;
 }
 
 export function stateEitcMatch(federalCredit: number, params: Fields): number {

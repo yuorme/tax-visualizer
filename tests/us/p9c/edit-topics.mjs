@@ -68,6 +68,19 @@ async function exercise(page) {
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
   }
+  const senior = structuredClone(owner);
+  senior.filingUnit.adults[0].age = 70;
+  senior.seniorResidence = "launch-2026";
+  senior.household = {};
+  await open(link(senior));
+  await topic("Home");
+  await level("Advanced");
+  assert.equal(await field("annualPropertyBill").inputValue(), "2700");
+  const billTip = page.getByRole("button", { name: "About actual annual property tax bill (usd)", exact: true });
+  await billTip.focus();
+  assert.match(await page.locator("#tip").textContent(), /2025.*ceiling \$900/);
+  await fits();
+
   const nyOwner = structuredClone(ny);
   delete nyOwner.homeOverrides;
   await open(link(nyOwner));

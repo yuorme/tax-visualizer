@@ -4,62 +4,215 @@
     "blindRenter": 7652,
     "jointOwner": 13667,
     "jointFederal": 4511,
-    "workingCoupleLaunchRenter": null
+    "launch": {
+      "single-senior-retired": {
+        "owner": 1743.62,
+        "renter": 243.62
+      },
+      "mfj-senior-retired": {
+        "owner": 1979.93,
+        "renter": 479.93
+      },
+      "single-senior-working-pension": {
+        "owner": 31470.34,
+        "renter": 29970.34
+      },
+      "mfj-senior-working": {
+        "owner": 10940.52,
+        "renter": 9440.52
+      }
+    }
   },
   "US-FL": {
     "seniorRenter": 6682,
     "blindRenter": 7402,
     "jointOwner": 13432,
     "jointFederal": 4547,
-    "workingCoupleLaunchRenter": 10127.37
+    "launch": {
+      "single-senior-retired": {
+        "owner": 3609.43,
+        "renter": 1059.43
+      },
+      "mfj-senior-retired": {
+        "owner": 4202.37,
+        "renter": 1652.37
+      },
+      "single-senior-working-pension": {
+        "owner": 33138.93,
+        "renter": 30588.93
+      },
+      "mfj-senior-working": {
+        "owner": 12847.22,
+        "renter": 10297.22
+      }
+    }
   },
   "US-NH": {
     "seniorRenter": 6682,
     "blindRenter": 7402,
     "jointOwner": 13432,
     "jointFederal": 4547,
-    "workingCoupleLaunchRenter": 8972.29
+    "launch": {
+      "single-senior-retired": {
+        "owner": 2402.81,
+        "renter": 189.89
+      },
+      "mfj-senior-retired": {
+        "owner": 2649.16,
+        "renter": 379.79
+      },
+      "single-senior-working-pension": {
+        "owner": 31577.25,
+        "renter": 29279.65
+      },
+      "mfj-senior-working": {
+        "owner": 11269.89,
+        "renter": 8972.29
+      }
+    }
   },
   "US-NV": {
     "seniorRenter": 6682,
     "blindRenter": 7402,
     "jointOwner": 13432,
     "jointFederal": 4547,
-    "workingCoupleLaunchRenter": 9937.96
+    "launch": {
+      "single-senior-retired": {
+        "owner": 4125.26,
+        "renter": 975.26
+      },
+      "mfj-senior-retired": {
+        "owner": 4613.35,
+        "renter": 1463.35
+      },
+      "single-senior-working-pension": {
+        "owner": 33654.09,
+        "renter": 30504.09
+      },
+      "mfj-senior-working": {
+        "owner": 13257.57,
+        "renter": 10107.57
+      }
+    }
   },
   "US-SD": {
     "seniorRenter": 6682,
     "blindRenter": null,
     "jointOwner": 13432,
     "jointFederal": 4547,
-    "workingCoupleLaunchRenter": null
+    "launch": {
+      "single-senior-retired": {
+        "owner": 3868.65,
+        "renter": 1168.65
+      },
+      "mfj-senior-retired": {
+        "owner": 4523.78,
+        "renter": 1823.78
+      },
+      "single-senior-working-pension": {
+        "owner": 33464.67,
+        "renter": 30764.67
+      },
+      "mfj-senior-working": {
+        "owner": 13178.83,
+        "renter": 10478.83
+      }
+    }
   },
   "US-TN": {
     "seniorRenter": 6682,
     "blindRenter": 7402,
     "jointOwner": 13432,
     "jointFederal": 4547,
-    "workingCoupleLaunchRenter": 10637.29
+    "launch": {
+      "single-senior-retired": {
+        "owner": 3117.89,
+        "renter": 1467.89
+      },
+      "mfj-senior-retired": {
+        "owner": 3877.38,
+        "renter": 2227.38
+      },
+      "single-senior-working-pension": {
+        "owner": 32859.76,
+        "renter": 31209.76
+      },
+      "mfj-senior-working": {
+        "owner": 12549.51,
+        "renter": 10899.51
+      }
+    }
   },
   "US-TX": {
     "seniorRenter": 6682,
     "blindRenter": 7402,
     "jointOwner": 13432,
     "jointFederal": 4547,
-    "workingCoupleLaunchRenter": 10099.81
+    "launch": {
+      "single-senior-retired": {
+        "owner": 3779.69,
+        "renter": 1079.69
+      },
+      "mfj-senior-retired": {
+        "owner": 4342.45,
+        "renter": 1642.45
+      },
+      "single-senior-working-pension": {
+        "owner": 33366.7,
+        "renter": 30666.7
+      },
+      "mfj-senior-working": {
+        "owner": 12993.99,
+        "renter": 10293.99
+      }
+    }
   },
   "US-WA": {
     "seniorRenter": 7585.0355,
     "blindRenter": 8305.0355,
     "jointOwner": 14775.8991,
     "jointFederal": 4433,
-    "workingCoupleLaunchRenter": 11457.22
+    "launch": {
+      "single-senior-retired": {
+        "owner": 2080.94,
+        "renter": 1360.94
+      },
+      "mfj-senior-retired": {
+        "owner": 2779.11,
+        "renter": 2059.11
+      },
+      "single-senior-working-pension": {
+        "owner": 33393.52,
+        "renter": 32673.52
+      },
+      "mfj-senior-working": {
+        "owner": 12418.62,
+        "renter": 11698.62
+      }
+    }
   },
   "US-WY": {
     "seniorRenter": 6682,
     "blindRenter": 7402,
     "jointOwner": 13432,
     "jointFederal": 4547,
-    "workingCoupleLaunchRenter": 9860.45
+    "launch": {
+      "single-senior-retired": {
+        "owner": 1862.91,
+        "renter": 865.41
+      },
+      "mfj-senior-retired": {
+        "owner": 2358.58,
+        "renter": 1361.08
+      },
+      "single-senior-working-pension": {
+        "owner": 31300.17,
+        "renter": 30302.67
+      },
+      "mfj-senior-working": {
+        "owner": 10992.78,
+        "renter": 9995.28
+      }
+    }
   }
 }

@@ -58,10 +58,11 @@ test("each home is priced against its pinned signed liabilities and the hand wor
     launch.profiles.flatMap(p => p.tenures.map(t => [code.slice(3), p.id, t].join("/"))),
   );
   assert.deepEqual(results.map(r => r.id).sort(), requiredKeys.sort());
-  assert.deepEqual(
-    [...evidencedJurisdictions(launch, results)].sort(),
-    [...launch.acceptance.verifiedJurisdictions].sort(),
-  );
+  // #771 verifies these returns; publication sign-off is separately owned by #736.
+  const pending = ["US-AK", "US-FL", "US-NV", "US-SD", "US-TN", "US-TX", "US-WA", "US-WY"] as const;
+  const evidence = evidencedJurisdictions(launch, results);
+  assert.deepEqual([...evidence].sort(), [...new Set([...launch.acceptance.verifiedJurisdictions, ...pending])].sort());
+  for (const code of pending) assert.deepEqual(acceptanceBlocker(launch, code, evidence)?.issues, [736]);
 });
 
 test("a declared jurisdiction retains the acceptance blocker if its oracle row is deleted", () => {

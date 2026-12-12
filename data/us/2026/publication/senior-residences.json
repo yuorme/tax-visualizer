@@ -1,0 +1,55 @@
+{
+  "ownerAgeAtYearEnd": { "from": 66, "through": 74 },
+  "jurisdictions": {
+    "US-AK": {
+      "levies": [{ "taxableValue": 150000, "mills": 10 }],
+      "sources": ["p771-ak-senior"],
+      "owner": "Juneau principal residence, PFD eligible. Timely senior exemption on a $300,000 assessment, first $150,000 exempt, assumed 10 mills. No optional hardship claim.",
+      "alaskaSalesCardAndClaim": false,
+      "sales": "Assume no Juneau senior sales card or hardship rebate application. Purchases use the usual statewide spending and combined-rate benchmarks."
+    },
+    "US-FL": {
+      "levies": [{ "taxableValue": 150000, "mills": 5 }, { "taxableValue": 225000, "mills": 8 }],
+      "sources": ["p4-sa-fix-fl-senior"],
+      "owner": "Ten years in the homestead, 2025 qualifying household income $30,000. Adopting county grants $50,000 off $200,000 otherwise taxable at 5 mills. Other levies total 8 mills on $225,000 after ordinary exemptions. No blindness or long-residency award."
+    },
+    "US-NV": {
+      "levies": [{ "taxableValue": 105000, "mills": 30 }],
+      "sources": ["p771-nv-assessor"],
+      "owner": "Clark County assumed taxable value $300,000, assessed at 35%. The 30-mill bill is below the abatement ceiling. Neither spouse claims a blind or veteran exemption."
+    },
+    "US-SD": {
+      "levies": [{ "taxableValue": 180000, "mills": 15 }],
+      "sources": ["p771-sd-freeze-limits", "p4-mw-r1-sd-relief"],
+      "owner": "Approved assessment freeze, $180,000 taxable frozen value, $230,000 current value and 15 mills. Ten years in the home, occupied all year, 2025 household income $35,000. No other levy reduction.",
+      "priorRefundIncome": 35000,
+      "sales": "Assume 2025 household income of $35,000, above both refund limits. No senior sales or property refund."
+    },
+    "US-TN": {
+      "levies": [{ "taxableValue": 75000, "mills": 22 }],
+      "sources": ["p4-sc-tn-relief-2026", "p771-tn-freeze"],
+      "owner": "Nonparticipating freeze locality. Assumed $300,000 residential appraisal at 25%, combined 22 mills. Prior household income $45,000 exceeds the state elderly reimbursement limit."
+    },
+    "US-TX": {
+      "levies": [{ "taxableValue": 100000, "mills": 10, "ceiling": 900 }, { "taxableValue": 300000, "mills": 6 }],
+      "sources": ["p4-sc-tx-homestead-2026", "p771-tx-ceiling"],
+      "owner": "Homestead $300,000. School levy 10 mills after $140,000 general and $60,000 senior exemptions. First qualified in 2025, school base tax and current adjusted ceiling $900. No improvements or rate change. Other levies 6 mills with no optional exemption or ceiling."
+    },
+    "US-WA": {
+      "levies": [{ "taxableValue": 120000, "mills": 6 }],
+      "sources": ["p4-w-wa-property-law", "p4-w-wa-property-thresholds"],
+      "owner": "Approved lowest-tier exemption, 2025 combined disposable income $30,000. Frozen assessment $300,000, current $400,000. After the 60% value exemption, surviving regular levies total 6 mills. Excess and state part 2 levies exempt. No deferral."
+    },
+    "US-WY": {
+      "levies": [{ "taxableValue": 14250, "mills": 70 }],
+      "sources": ["p771-wy-hb45", "p4-w-wy-refund-form"],
+      "owner": "Full-year principal residence, 25 paid Wyoming tax years and timely long-term exemption. Final assessment after all bill exemptions $14,250 (50% of $28,500 otherwise assessed); 70 mills. No separate refund application or receipt."
+    },
+    "US-NH": {
+      "levies": [{ "taxableValue": 160000, "mills": 14.36 }],
+      "sources": ["p771-nh-exemption", "p771-nh-rates", "p4-ne-nh-property-law"],
+      "owner": "Manchester age 65–74 exemption approved. Ten-year resident, prior qualifying income $25,000 and countable assets $50,000. $400,000 assessment less $240,000 exemption. All primary residence, $14.36 per thousand including $0.99 state education. DP-8 uses the published 2025 ratio of 0.648 as the 2026 proxy.",
+      "nhHomesteadRelief": { "assessedValueAfterExemptions": 160000, "qualifyingHomesteadPercent": 100, "equalizationRatio": 0.648, "stateEducationTaxPerThousand": 0.99 }
+    }
+  }
+}

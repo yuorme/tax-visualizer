@@ -170,10 +170,25 @@ def main():
         # B25077 median value times B25090 aggregate tax / B25082 aggregate value.
         bill = (housing["B25077_E001"][fips] * housing["B25090_E001"][fips] / housing["B25082_E001"][fips]
                 if r["tenure"] == "owner" else 0)
+        # Rebuild the assumed assessment rolls from the profile facts and sources in p771.md.
+        # Separate WY refund applications are unclaimed. NH DP-8 uses the filed AGI and pays separately.
+        parcel = r.get("seniorResidence") and r["tenure"] == "owner"
+        if parcel:
+            bill = {
+                "AK": (300000 - 150000) * .010,
+                "FL": (200000 - 50000) * .005 + 225000 * .008,
+                "NV": 300000 * .35 * .030,
+                "SD": 180000 * .015,
+                "TN": 300000 * .25 * .022,
+                "TX": min((300000 - 140000 - 60000) * .010, 900) + 300000 * .006,
+                "WA": 300000 * (1 - .60) * .006,
+                "WY": 28500 * .50 * .070,
+                "NH": (400000 - 240000) * .01436,
+            }[r["state"]]
         gallons = r["miles"] * 1.609344 * r["litresPer100Km"] / 100 / 3.785411784
         workers = sum(a["grossAnnualWages"] > 0 for a in r["filingUnit"]["adults"])
         payroll = workers * 2080 * (.0099 + .0003 + .1912) / 2 if r["state"] == "WA" else 0
-        refund = wy_refund(r, bill, counties) if r["state"] == "WY" else 0
+        refund = wy_refund(r, bill, counties) if r["state"] == "WY" and not parcel else 0
         amounts = (sales_tax(r, tables, alaska), bill, gallons * .184, gallons * (181 * jan + 184 * jul) / 365,
                    0, 0)
         # NH DP-8 lines 12-17 need the actual parcel and municipal equalization/rate to price an eligible owner.
@@ -186,6 +201,12 @@ def main():
             expected["wy-property-tax-refund"] = refund
         if r["state"] == "NH" and not needs_parcel:
             expected["nh-low-moderate-property-relief"] = 0
+        if needs_parcel and parcel:
+            income = household_income(r, "taxable")
+            bands = ((23100, 27800, 32400) if cap == 37000 else (29400, 35300, 41100))
+            share = (1, .6, .4, .2)[sum(income >= start for start in bands)]
+            tax = round(min(160000, 220000 * .648) * .99 / 1000, 2)
+            expected["nh-low-moderate-property-relief"] = round(tax * share, 2)
         writer.writerow((*(r[k] for k in ("state", "profile", "tenure")), *(f"{v:.4f}" for v in amounts),
                          *(f"{expected[k]:.4f}" if k in expected else "" for k in EXCLUDED)))
 

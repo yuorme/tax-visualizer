@@ -427,13 +427,28 @@ for (const [status, wages, birthdayAdult] of [
   ["single", [40000], 0],
   ["married-filing-jointly", [20000, 20000], 1],
 ] as const) {
-  test(`Indiana, North Dakota and DC rank when adult ${birthdayAdult + 1} turns 65 on January 1`, () => {
+  test(`Verified senior destinations rank when adult ${birthdayAdult + 1} turns 65 on January 1`, () => {
     const scenario = household("US-IN", { wages: [...wages], status, entries: noRent });
     Object.assign(scenario.filingUnit.adults[birthdayAdult], { age: 64, januaryFirstBirthday: true });
     const { results } = calculateHousehold(scenario, year);
     assert.equal(results.length, year.jurisdictions.length);
     for (const { tax, jurisdiction } of results) {
-      if (["US-IN", "US-ND", "US-DC"].includes(jurisdiction)) {
+      if (
+        [
+          "US-IN",
+          "US-ND",
+          "US-DC",
+          "US-AK",
+          "US-FL",
+          "US-NH",
+          "US-NV",
+          "US-SD",
+          "US-TN",
+          "US-TX",
+          "US-WA",
+          "US-WY",
+        ].includes(jurisdiction)
+      ) {
         assert.equal(tax.status, "complete");
         assert.equal(tax.eligibleForRanking, true);
         continue;

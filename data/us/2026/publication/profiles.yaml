@@ -442,6 +442,7 @@ profiles:
           socialSecurityBenefits: { gross: 24000, taxable: 3500, nontaxable: 20500 }
       dependents: []
     household: {}
+    seniorResidence: launch-2026
 
   # Worksheet: benefits 40,000 (half 20,000) plus pensions 30,000 gives 50,000. Over the 44,000 adjusted base:
   # min(0.85 × 6,000 + min(6,000, 20,000), 0.85 × 40,000) = 5,100 + 6,000 = 11,100. Each statement carries its
@@ -468,6 +469,7 @@ profiles:
           socialSecurityBenefits: { gross: 16000, taxable: 4440, nontaxable: 11560 }
       dependents: []
     household: {}
+    seniorResidence: launch-2026
 
   # A senior whose state return taxes the pension. Premium entered as zero so wages equal AGI for the worksheet:
   # benefits 24,000 (half 12,000) plus wages 100,000 and pension 20,000 gives 132,000, far over 34,000:
@@ -489,6 +491,7 @@ profiles:
           socialSecurityBenefits: { gross: 24000, taxable: 20400, nontaxable: 3600 }
       dependents: []
     household: {}
+    seniorResidence: launch-2026
 
   # The working spouse's premium is entered as zero so wages equal AGI for the worksheet: benefits 30,000 (half
   # 15,000) plus wages 55,000 gives 70,000. min(0.85 × 26,000 + min(6,000, 15,000), 0.85 × 30,000)
@@ -513,3 +516,4 @@ profiles:
           annualHealthPremium: 0
       dependents: []
     household: {}
+    seniorResidence: launch-2026

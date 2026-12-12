@@ -6,7 +6,12 @@ not built yet" records scope choices that roadmap items will implement. Open que
 The calculator aims to be a quick, see-what-you-get estimate of a household's yearly tax burden, not a
 line-by-line tax return. Simpler and slightly less precise is acceptable where it keeps the inputs easy.
 
-US senior wage-household returns cover federal, Indiana and North Dakota tax for 2026.
+For 2026 the four senior launch households have verified renter and owner totals in AK, FL, NH, NV, SD, TN, TX,
+WA and WY. Owners use disclosed representative parcels. Other households can enter their own net property bill.
+[Parcel assumptions and hand totals](verification/2026/us/p771.md) ·
+[Additional household inputs](https://github.com/yuorme/tax-visualizer/issues/794)
+
+US senior wage-household returns also cover federal, Indiana and North Dakota tax for 2026.
 North Dakota covers wages, classified taxable pensions, Social Security (ND-1 line 15), and Railroad Tier 1
 equivalent benefits (ND-1 line 8). Marriage-credit differences between the printed worksheet and NDCC
 §57-38-01.28(4)(a) remain [tracked for final 2026 forms](https://github.com/yuorme/tax-visualizer/issues/703).

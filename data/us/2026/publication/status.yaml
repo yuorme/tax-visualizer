@@ -38,36 +38,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-AK (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: akSeniorSalesTax
-        issues:
-          - 696
-        reason: Municipal senior sales tax relief needs locality and prior-year claim facts (#696)
-        profiles:
-          - mfj-senior-retired/renter
-          - mfj-senior-working/renter
-          - single-senior-retired/renter
-          - single-senior-working-pension/renter
-      - check: complete
-        path: annualPropertyBill
-        issues:
-          - 696
-        reason: Enter the property bill after the municipal senior assessment exemption (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
-        path: property
-        issues:
-          - 696
-        reason: Enter the property bill after the municipal senior assessment exemption (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
   US-AZ:
     status: withheld
     blockers:
@@ -316,35 +286,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-FL (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: annualPropertyBill
-        issues:
-          - 696
-        reason: Enter the property bill after the blindness exemption and locally adopted senior homestead exemptions (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 696
-        reason: Resident pension treatment requires a verified pension program for this destination (#696)
-        profiles:
-          - mfj-senior-retired/renter
-          - single-senior-retired/renter
-          - single-senior-working-pension/renter
-      - check: complete
-        path: property
-        issues:
-          - 696
-        reason: Enter the property bill after the blindness exemption and locally adopted senior homestead exemptions (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
   US-GA:
     status: withheld
     blockers:
@@ -915,18 +856,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NV (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 696
-        reason: Resident pension treatment requires a verified pension program for this destination (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-NH:
     status: withheld
     blockers:
@@ -938,25 +867,6 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: annualPropertyBill
-        issues:
-          - 696
-        reason: Enter the property bill after the town elderly or blind assessment exemption (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 696
-        reason: Resident pension treatment requires a verified pension program for this destination (#696)
-        profiles:
-          - mfj-senior-retired/renter
-          - single-senior-retired/renter
-          - single-senior-working-pension/renter
-      - check: complete
         path: nh-low-moderate-property-relief
         issues:
           - 732
@@ -966,16 +876,6 @@ jurisdictions:
           - hoh-eitc-two-children/owner
           - mfj-eitc-two-children/owner
           - single-eitc/owner
-      - check: complete
-        path: property
-        issues:
-          - 696
-        reason: Enter the property bill after the town elderly or blind assessment exemption (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
   US-NJ:
     status: withheld
     blockers:
@@ -1368,36 +1268,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-SD (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: annualPropertyBill
-        issues:
-          - 696
-        reason: Enter the property bill after the elderly or disabled assessment freeze (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
-        path: property
-        issues:
-          - 696
-        reason: Enter the property bill after the elderly or disabled assessment freeze (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
-        path: sdSeniorSalesTaxRefund
-        issues:
-          - 696
-        reason: South Dakota needs the prior-year sales tax refund claim or disability eligibility (#696)
-        profiles:
-          - mfj-senior-retired/renter
-          - mfj-senior-working/renter
-          - single-senior-retired/renter
-          - single-senior-working-pension/renter
   US-TN:
     status: withheld
     blockers:
@@ -1408,35 +1278,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-TN (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: annualPropertyBill
-        issues:
-          - 696
-        reason: Enter the property bill after the elderly or disabled reimbursement and local tax freeze (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 696
-        reason: Resident pension treatment requires a verified pension program for this destination (#696)
-        profiles:
-          - mfj-senior-retired/renter
-          - single-senior-retired/renter
-          - single-senior-working-pension/renter
-      - check: complete
-        path: property
-        issues:
-          - 696
-        reason: Enter the property bill after the elderly or disabled reimbursement and local tax freeze (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
   US-TX:
     status: withheld
     blockers:
@@ -1447,35 +1288,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-TX (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: annualPropertyBill
-        issues:
-          - 696
-        reason: Enter the property bill after the school homestead exemption, tax ceiling and local exemptions (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 696
-        reason: Resident pension treatment requires a verified pension program for this destination (#696)
-        profiles:
-          - mfj-senior-retired/renter
-          - single-senior-retired/renter
-          - single-senior-working-pension/renter
-      - check: complete
-        path: property
-        issues:
-          - 696
-        reason: Enter the property bill after the school homestead exemption, tax ceiling and local exemptions (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
   US-UT:
     status: withheld
     blockers:
@@ -1568,35 +1380,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-WA (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: annualPropertyBill
-        issues:
-          - 696
-        reason: Enter the property bill after the county exemption and frozen assessment (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 696
-        reason: Resident pension treatment requires a verified pension program for this destination (#696)
-        profiles:
-          - mfj-senior-retired/renter
-          - single-senior-retired/renter
-          - single-senior-working-pension/renter
-      - check: complete
-        path: property
-        issues:
-          - 696
-        reason: Enter the property bill after the county exemption and frozen assessment (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
   US-WV:
     status: withheld
     blockers:
@@ -1665,32 +1448,3 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-WY (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: annualPropertyBill
-        issues:
-          - 696
-        reason: Enter the property bill after the long-term homeowner exemption and property refund (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 696
-        reason: Resident pension treatment requires a verified pension program for this destination (#696)
-        profiles:
-          - mfj-senior-retired/renter
-          - single-senior-retired/renter
-          - single-senior-working-pension/renter
-      - check: complete
-        path: property
-        issues:
-          - 696
-        reason: Enter the property bill after the long-term homeowner exemption and property refund (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner

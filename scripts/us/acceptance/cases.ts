@@ -5,6 +5,7 @@ import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { type ResolvedInput, taxYearSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import type { JurisdictionData } from "../../../src/us/data/schema.ts";
+import { assumedSeniorResidence } from "../../../src/us/data/senior-residences.ts";
 import { rows } from "../../../src/us/engine/federal/parameters.ts";
 import { calculateWageBases } from "../../../src/us/engine/federal/wages.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
@@ -78,7 +79,9 @@ export function* launchCases() {
           results: [result],
         } = calculateHousehold(scenario, homeData);
         if (q.workers.status !== "complete") throw new Error(JSON.stringify(q.workers.gaps));
+        const residence = assumedSeniorResidence(scenario, column.jurisdiction);
         const input = {
+          ...(residence && { seniorResidence: residence }),
           year,
           state,
           county: locality?.county ?? null,

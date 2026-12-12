@@ -1,0 +1,34 @@
+import residences from "../../../data/us/2026/publication/senior-residences.json" with { type: "json" };
+import type { UsScenario } from "../contracts/household.ts";
+import type { Jurisdiction } from "../contracts/values.ts";
+
+interface SeniorResidence {
+  levies: { taxableValue: number; mills: number; ceiling?: number }[];
+  sources: string[];
+  owner: string;
+  sales?: string;
+  alaskaSalesCardAndClaim?: boolean;
+  priorRefundIncome?: number;
+  nhHomesteadRelief?: NonNullable<UsScenario["homeOverrides"]>["nhHomesteadRelief"];
+}
+
+const parcels: Partial<Record<Jurisdiction, SeniorResidence>> = residences.jurisdictions;
+
+export function seniorResidenceExample(jurisdiction: Jurisdiction) {
+  return parcels[jurisdiction];
+}
+
+export function assumedSeniorResidence(scenario: UsScenario, jurisdiction: Jurisdiction) {
+  return scenario.seniorResidence === "launch-2026" ? parcels[jurisdiction] : undefined;
+}
+
+// The assumed rolls require a senior who could have qualified in 2025 and use Manchester's 65–74 band.
+// Blind claimants need their own exemption facts, including the Nevada allocation.
+export function assumedOwnerResidence(scenario: UsScenario, jurisdiction: Jurisdiction) {
+  const { adults } = scenario.filingUnit;
+  const oldest = Math.max(...adults.map(a => a.age));
+  const { from, through } = residences.ownerAgeAtYearEnd;
+  return oldest >= from && oldest <= through && !adults.some(a => a.legallyBlind)
+    ? assumedSeniorResidence(scenario, jurisdiction)
+    : undefined;
+}

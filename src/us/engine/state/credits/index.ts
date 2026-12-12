@@ -54,7 +54,7 @@ const benefitsSensitiveCredits = new Set([
   "wi-homestead-tables",
   "me-property-fairness",
   "me-sales-fairness",
-  "nh-low-moderate-property-relief",
+  // NH DP-8 uses the filed federal AGIs, which already include taxable benefits.
   "pa-property-tax-rent-rebate",
   "vt-owner-property-credit",
   "vt-renter-credit",

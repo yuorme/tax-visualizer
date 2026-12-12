@@ -10,9 +10,6 @@ import { complete, household, near, year } from "../p414-midwest/production.ts";
 import goldens from "./senior-returns.json" with { type: "json" };
 
 const profiles = loadProfiles(2026).profiles;
-const workingCouple = profiles.find(p => p.id === "mfj-senior-working");
-assert.ok(workingCouple);
-
 test("2026 property relief parameters use assessed dollars, tax years and household income", () => {
   for (const [state, key, unit, expected] of [
     ["US-AK", "municipal-senior-age", "years", 65],
@@ -56,19 +53,22 @@ for (const [id, agi, standard, enhanced, taxable, federal] of [
 for (const [code, expected] of Object.entries(goldens)) {
   const home = jurisdictionSchema.parse(code);
   const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === home) };
-  const launch = profileScenario(workingCouple, "renter", home);
-  test(`${code} working couple launch renter with Social Security`, () => {
-    const row = calculateHousehold(launch, data).results[0];
-    if (expected.workingCoupleLaunchRenter === null) {
-      assert.equal(row.tax.netYearlyTax, null);
-      assert.match(JSON.stringify(row.incomeTax), home === "US-AK" ? /akSeniorSalesTax/ : /sdSeniorSalesTaxRefund/);
-      return;
+  for (const [id, totals] of Object.entries(expected.launch)) {
+    const profile = profiles.find(p => p.id === id);
+    assert.ok(profile, id);
+    for (const tenure of ["renter", "owner"] as const) {
+      test(`${code} ${id} ${tenure} matches the independent household worksheet`, () => {
+        const scenario = profileScenario(profile, tenure, home);
+        const row = calculateHousehold(scenario, data).results[0];
+        assert.ok(row.incomeTax.status === "complete", JSON.stringify(row.incomeTax));
+        if (id === "mfj-senior-working") {
+          assert.equal(row.incomeTax.value.federal.taxableIncome, 40650);
+          assert.equal(row.incomeTax.value.federal.netIncomeTax, 4385);
+        }
+        assert.equal(row.tax.netYearlyTax?.toFixed(2), totals[tenure].toFixed(2));
+      });
     }
-    assert.ok(row.incomeTax.status === "complete", JSON.stringify(row.incomeTax));
-    assert.equal(row.incomeTax.value.federal.taxableIncome, 40650);
-    assert.equal(row.incomeTax.value.federal.netIncomeTax, 4385);
-    assert.equal(row.tax.netYearlyTax?.toFixed(2), expected.workingCoupleLaunchRenter.toFixed(2));
-  });
+  }
 
   test(`${code} single renter, age and blindness independently`, () => {
     const s = household(home, { wages: [50000], adultAge: 65 });
@@ -181,4 +181,88 @@ test("a year file without the senior program keeps its original jurisdiction gua
   assert.equal(row.tax.netYearlyTax, null);
   assert.equal(row.tax.knownTaxSubtotal, 3825);
   assert.match(JSON.stringify(row.incomeTax), /unverified for US-TX/);
+});
+
+test("a real bill replaces only the home parcel, and an entered value cannot inherit the launch ceiling", () => {
+  const profile = profiles.find(p => p.id === "single-senior-retired");
+  assert.ok(profile);
+  const s = profileScenario(profile, "owner", "US-FL");
+  const columns = {
+    ...year,
+    jurisdictions: year.jurisdictions.filter(j => ["US-FL", "US-TX"].includes(j.jurisdiction)),
+  };
+  s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 1234 };
+  const { results } = calculateHousehold(s, columns);
+  const bill = (code: string) => results.find(r => r.jurisdiction === code)?.inputs.annualOwnerTax;
+  assert.deepEqual(bill("US-FL"), { status: "available", origin: "User-entered", unit: "USD/year", value: 1234 });
+  const texas = bill("US-TX");
+  assert.ok(texas?.status === "available" && texas.origin === "Default");
+  assert.equal(texas.value, 2700);
+  assert.match(texas.evidence.derivation ?? "", /2025.*ceiling \$900/);
+  s.household.homeValue = 310000;
+  const changed = calculateHousehold(s, columns).results.find(r => r.jurisdiction === "US-TX");
+  assert.equal(changed?.tax.netYearlyTax, null);
+  assert.match(JSON.stringify(changed?.incomeTax), /school homestead exemption/);
+});
+
+test("South Dakota needs the prior claim at the applicable income ceiling, including equality", () => {
+  for (const [id, key] of [
+    ["single-senior-retired", "single-income-ceiling"],
+    ["mfj-senior-retired", "multi-person-income-ceiling"],
+  ] as const) {
+    const profile = profiles.find(p => p.id === id);
+    assert.ok(profile);
+    const scenario = profileScenario(profile, "renter", "US-SD");
+    const sd = structuredClone(year.jurisdictions.find(j => j.jurisdiction === scenario.home));
+    assert.ok(sd?.housingCredits.status === "available");
+    const limit = sd.housingCredits.programs.find(p => key in p.params)?.params[key];
+    assert.ok(limit && typeof limit === "object" && "value" in limit);
+    const data = { ...year, jurisdictions: [sd] };
+    limit.value = 35000;
+    assert.match(JSON.stringify(calculateHousehold(scenario, data).results[0].incomeTax), /sdSeniorSalesTaxRefund/);
+    limit.value = 34999;
+    assert.equal(calculateHousehold(scenario, data).results[0].tax.status, "complete");
+  }
+});
+
+test("an entered DP-8 parcel cannot use the launch property's bill", () => {
+  const profile = profiles.find(p => p.id === "single-senior-retired");
+  assert.ok(profile);
+  const s = profileScenario(profile, "owner", "US-NH");
+  s.homeOverrides = {
+    home: s.home,
+    year: s.year,
+    nhHomesteadRelief: {
+      assessedValueAfterExemptions: 100000,
+      qualifyingHomesteadPercent: 100,
+      equalizationRatio: 1,
+      stateEducationTaxPerThousand: 1,
+    },
+  };
+  const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
+  const row = calculateHousehold(s, data).results[0];
+  assert.equal(row.tax.netYearlyTax, null);
+  assert.match(JSON.stringify(row.incomeTax), /annualPropertyBill/);
+  s.homeOverrides.annualPropertyBill = 1500;
+  const entered = calculateHousehold(s, data).results[0];
+  assert.equal(entered.tax.netYearlyTax?.toFixed(2), "1629.89"); // $189.89 + $1,500 − $60 DP-8
+});
+
+test("the assumed Manchester award only covers its approved age band and personal exemption facts", () => {
+  const profile = profiles.find(p => p.id === "single-senior-retired");
+  assert.ok(profile);
+  const s = profileScenario(profile, "owner", "US-NH");
+  const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
+  for (const [age, legallyBlind, available] of [
+    [65, false, false],
+    [66, false, true],
+    [74, false, true],
+    [75, false, false],
+    [70, true, false],
+  ] as const) {
+    Object.assign(s.filingUnit.adults[0], { age, legallyBlind });
+    const row = calculateHousehold(s, data).results[0];
+    assert.equal(row.inputs.annualOwnerTax.status, available ? "available" : "missing");
+    assert.equal(row.tax.netYearlyTax?.toFixed(2) ?? null, available ? "2402.81" : null);
+  }
 });

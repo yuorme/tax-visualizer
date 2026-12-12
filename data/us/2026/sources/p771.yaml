@@ -26,3 +26,31 @@ p771-nv-assessor:
   vintage: "December 2026 schedule"
   retrievedOn: 2026-12-12
   publicationStatus: final
+p771-tx-ceiling:
+  label: School district tax ceilings
+  publisher: Texas Comptroller
+  url: https://comptroller.texas.gov/taxes/property-tax/appraisal-tax-limitations.php
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p771-tn-freeze:
+  label: Local-option property tax freeze
+  publisher: Tennessee Comptroller
+  url: https://comptroller.tn.gov/office-functions/pa/property-taxes/property-tax-programs/property-tax-freeze.html
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p771-nh-exemption:
+  label: Manchester elderly exemptions by age
+  publisher: City of Manchester Assessors
+  url: https://www.manchesternh.gov/departments/assessors/exemptions-and-credits
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p771-nh-rates:
+  label: Manchester 2026 tax rates and latest equalization ratio
+  publisher: City of Manchester Assessors
+  url: https://www.manchesternh.gov/departments/assessors/tax-rates
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
