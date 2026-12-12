@@ -97,18 +97,19 @@ compared numerically (6.10 > 6.9). Record the exact ID used.
 | Complex | complicated UI changes | Codex Astra `xhigh` |
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
-reviews. Sol and Astra are distinct models. Choose Sol, then Opus `high` (only below both Claude usage cutoffs: 95%
-five-hour, 90% seven-day), then Astra `high` ([M11 part 2](docs/retros/milestone-11-part-2.md)). Wait if none
-qualifies. Sol uses `high` for round-2
+reviews. Sol and Astra are distinct models. Choose Sol, then Astra `high`, then Gemini Neon `high`, and Opus `high`
+last (only below both Claude usage cutoffs: 95% five-hour, 90% seven-day;
+[M11 part 2](docs/retros/milestone-11-part-2.md)). Wait if none qualifies. Sol uses `high` for round-2
 deltas and Data, scripts and docs PRs, `max` for Complex round 1, and `xhigh` for Normal engine-rule round 1.
+`.quota-router.toml` mirrors these tier tables as roles, and `quota-router plan` picks among them from live quota.
 
 Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent
 rule paths or add a household input shared across jurisdictions. Other PRs and every round 2 get one reviewer.
-Use distinct models in a pair, preferably one Claude and one Codex. For either slot, prefer a fallback in that slot's
+Use distinct models in a pair, preferably one Codex and one Gemini. For either slot, prefer a fallback in that slot's
 family, excluding the other reviewer's model even for a same-family pair. Wait for a usage-paused slot. Require both
 posted verdicts. The orchestrator rules on ranking disagreements and records the ruling in the fix brief. After a paired
 round 1, prefer the reviewer whose findings drove the fix for round 2 if still eligible. Otherwise choose one from
-the remaining eligible models in the order above. Reserve Opus for reviews and outage fallbacks. Effort defaults to
+the remaining eligible models in the order above. Claude models are last-resort fallbacks. Effort defaults to
 `high` and is capped there except where listed above. Use `medium` only for Markdown or mechanical work. Pick the
 higher class if unsure. Retros report class, model and effort per issue.
 

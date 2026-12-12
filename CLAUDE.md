@@ -36,24 +36,27 @@ When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash 
 
 ## Usage limits
 _Orchestrator only; reviewers and coders skip this section._
-At the start of each orchestration run, run `npm run limits`. Use `CronCreate` with `recurring: false` and local
-time to schedule a session check-in one minute after Claude's five-hour `resets_at`. When Codex weekly usage
-blocks work, also schedule a one-shot for one minute after its weekly reset. Before scheduling, use `CronList`
-and reuse any pending check-in for the same window and reset time.
+`quota-router` decides each dispatch from `.quota-router.toml`. Before each dispatch or fix round, run
+`quota-router plan --role <role> [--exclude <model>]... --json` (reviews exclude every model that authored the branch)
+and follow `decision`:
+- `run`: dispatch that `provider`/`model`/`effort` (the orchestrator may lower effort per AGENTS.md's class);
+- `wait`: schedule a one-shot check-in at `wait_until` with `CronCreate` (`recurring: false`, local time), or after
+  the running job ends when it is `null`; reuse a pending one found with `CronList`;
+- `hold` or `veto`: dispatch nothing and report the `reasons`.
 
-If Claude's reset is unknown or stale, refresh it with `npm run limits -- --refresh` once #610 merges. Until then,
-ask the user for the reset time. If the Codex weekly reset is unknown or stale, read the weekly `resets_at` from
-the most recently modified rollout file under `~/.codex/sessions`, as `npm run limits` does. If that yields no
-current reset time, ask the user.
+Log each job: `id=$(quota-router log-job start --provider P --model M --role R)`, then
+`quota-router log-job end <id> --tokens N`; put the id in the dispatch log. At each check-in run
+`quota-router advise` and act on its hot/cold reroute suggestions within AGENTS.md's rules.
 
-When any check-in fires, run `npm run limits` and apply Claude's usage ladder below before handling finished
-results or dispatching. While the run is active, re-arm the Claude one-shot for the next reset. Re-arm the Codex
-one-shot if weekly usage still blocks work.
+`npm run limits` stays the orchestrator's own safety check and the fallback when `quota-router` exits 2 or is
+missing; run it at the start of each orchestration run. If Claude's reset is unknown or stale, refresh it with
+`npm run limits -- --refresh` once #610 merges; until then ask the user. If the Codex weekly reset is unknown or
+stale, read the weekly `resets_at` from the newest rollout file under `~/.codex/sessions`, as `npm run limits` does.
+When any check-in fires, run `npm run limits` and apply Claude's usage ladder below before handling results or
+dispatching, and re-arm the one-shots for the next reset. Check-ins are reset-timed only; cron jobs are
+session-only and fire when the session is idle, so schedule them again after a restart.
 
-Use only reset-timed check-ins. Cron jobs are session-only and fire when the session is idle. Schedule them
-again at startup after a restart.
-
-Run `npm run limits` before each dispatch and fix round. Follow Claude's five-hour usage:
+Follow Claude's five-hour usage:
 
 - Below 95%, continue normally. Opus reviews also require seven-day usage below 90%.
 - From 95% to below 100%, handle merges and finished results only. Save the handoff and wait for the reset.
