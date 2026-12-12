@@ -91,6 +91,48 @@ test("a declared jurisdiction retains the acceptance blocker if its oracle row i
   );
 });
 
+function washingtonSingleOwner() {
+  for (const run of launchCases()) {
+    if (run.input.state === "WA" && run.input.profile === "single" && run.input.tenure === "owner") return run;
+  }
+}
+
+test("Washington retains its acceptance blocker when the workers’ compensation line or cell is missing", () => {
+  const sample = washingtonSingleOwner();
+  assert.ok(sample);
+  const launch = loadProfiles(2026);
+  const profile = launch.profiles.find(p => p.id === sample.input.profile);
+  assert.ok(profile);
+  const code = jurisdictionSchema.parse("US-WA");
+  const declaration = {
+    ...launch,
+    profiles: [{ ...profile, tenures: [sample.input.tenure] }],
+    acceptance: { ...launch.acceptance, verifiedJurisdictions: [code] },
+  };
+  const id = "WA/single/owner";
+  const program = "wa-workers-compensation-employee";
+  const oracle = readTable("policyengine").get(id);
+  const sheet = readTable("hand").get(id);
+  assert.ok(oracle && sheet);
+  assert.equal(Number(sheet[program]).toFixed(2), "209.46");
+  const blocker = () => {
+    const runs = comparisons(new Map([[id, oracle]]), new Map([[id, sheet]]), [sample]);
+    return acceptanceBlocker(declaration, code, evidencedJurisdictions(declaration, runs));
+  };
+  assert.equal(blocker(), undefined);
+  const expected = sheet[program];
+  sheet[program] = "";
+  assert.equal(blocker()?.check, "acceptance");
+  sheet[program] = expected;
+  const tax = sample.result.tax;
+  assert.equal(tax.status, "complete");
+  const charge = tax.lines.find(l => l.id === program);
+  assert.ok(charge?.amount);
+  tax.lines = tax.lines.filter(l => l.id !== program);
+  tax.netYearlyTax -= charge.amount;
+  assert.equal(blocker()?.check, "acceptance");
+});
+
 test("an exclusion requires a substantive reason and an existing publisher source", () => {
   for (const reason of ["", "  \t  "]) {
     assert.throws(() => validateExclusions({ program: [reason, "p4-w-wy-refund-form.txt"] }), /reason/);

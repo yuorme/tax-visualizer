@@ -114,13 +114,12 @@ export function* comparisons(
       assert.equal(found.length, 1, id);
       return sum(found);
     };
-    const credit = (program: string) =>
+    const credits =
       result.incomeTax.status === "complete"
-        ? result.incomeTax.value.stateTaxes
-            .flatMap(t => [...t.refundableCredits, ...t.nonrefundableCredits])
-            .filter(c => c.programId === program)
-            .reduce((n, c) => n + c.amount, 0)
-        : NaN;
+        ? result.incomeTax.value.stateTaxes.flatMap(t => [...t.refundableCredits, ...t.nonrefundableCredits])
+        : undefined;
+    const credit = (program: string) =>
+      credits?.filter(c => c.programId === program).reduce((n, c) => n + c.amount, 0) ?? NaN;
     const payrollLines = lines.filter(l => l.category === "employee-payroll" && l.jurisdiction !== "US");
     const separatePayroll = payrollLines.filter(
       l => !statePayroll.has(state) || Object.hasOwn(separatePayrollPrograms, l.id),
@@ -196,20 +195,27 @@ export function* comparisons(
     if (sheet && handStates.has(state)) {
       // Sign every component as tax. Match each excluded program to its own independent cell,
       // even when the worksheet expects zero. A missing cell provides no evidence.
-      const pairs: [string, number, number][] = [
-        ["sales", line("sales"), 1],
-        ["property", line("property"), 1],
-        ["federal_gasoline", line("federal-gasoline"), 1],
-        ["state_gasoline", line("state-gasoline"), 1],
-        ["county-income", line("county-income"), 1],
-        ["city-income", line("city-income"), 1],
-        ...separatePayroll.map((l): [string, number, number] => [l.id, sum([l]), 1]),
-        ...excludedCredits.map((id): [string, number, number] => [id, credit(id), -1]),
+      const requiredPayroll = Object.keys(separatePayrollPrograms).filter(id =>
+        id.startsWith(`${state.toLowerCase()}-`),
+      );
+      const worksheetLines: [string, string][] = [
+        ["sales", "sales"],
+        ["property", "property"],
+        ["federal_gasoline", "federal-gasoline"],
+        ["state_gasoline", "state-gasoline"],
+        ["county-income", "county-income"],
+        ["city-income", "city-income"],
+        ...requiredPayroll.map((id): [string, string] => [id, id]),
       ];
       if (
-        pairs.every(([field]) => sheet[field]?.trim()) &&
-        separatePayroll.every(l => Object.hasOwn(separatePayrollPrograms, l.id))
+        worksheetLines.every(([field, id]) => sheet[field]?.trim() && lines.filter(l => l.id === id).length === 1) &&
+        excludedCredits.every(id => sheet[id]?.trim() && (!priced || credits?.some(c => c.programId === id))) &&
+        separatePayroll.every(l => requiredPayroll.includes(l.id))
       ) {
+        const pairs: [string, number, number][] = [
+          ...worksheetLines.map(([field, id]): [string, number, number] => [field, line(id), 1]),
+          ...excludedCredits.map((id): [string, number, number] => [id, credit(id), -1]),
+        ];
         handComponents = pairs.map(([field, actual, sign]) => sign * (actual - value(sheet, field)));
         handDelta = handComponents.reduce((n, diff) => n + diff, 0);
         if (result.tax.status === "complete") {

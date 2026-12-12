@@ -1,0 +1,143 @@
+Title: 2026 I-028 Schedule I, Adjustments to Convert Federal Adjusted Gross Income, Itemized Deductions, and Credits to the Amounts Allowable for Wisconsin
+URL: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleI.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 980ddfb105b57c026d39e2e75f63514c4010e122554d3b5571e743f8f1cde531
+Publication date modified: 2026-11-24
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+I-028-1 (R. 04-26)
+1 Additions to federal adjusted gross income (enter as positive numbers):
+a Discharge of indebtedness on principal residence . . . . . . . . . . . . . . . . . 1a
+b Federal depreciation and sec . 179 expense . . . . . . . . . . . . . . . . . . . . . . 1b
+c Federal capital losses from line 7 of federal Form 1040 or 1040-SR . . 1c
+d Federal ordinary losses from line 4 of federal Schedule 1 (Form 1040) . 1d
+e Wisconsin capital gains from line 7 of revised federal Form 1040 or
+1040-SR . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1e
+f Wisconsin ordinary gains from line 4 of revised federal Schedule 1
+(Form 1040) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1f
+g Certain student loan forgiveness (see instructions) . . . . . . . . . . . . . . . . 1g
+h Other . . . . . . . . . . . . . . . . 1h
+i Other . . . . . . . . . . . . . . . . 1i
+j Total additions - Add lines 1a through 1i . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1j
+2 Subtractions from federal adjusted gross income (enter as positive numbers):
+a Health savings account adjustment . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2a
+b Wisconsin depreciation and sec . 179 expense . . . . . . . . . . . . . . . . . . . . 2b
+c Wisconsin capital losses from line 7 of revised federal Form 1040 or
+1040-SR . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2c
+d Wisconsin ordinary losses from line 4 of revised federal Schedule 1
+(Form 1040) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2d
+e Federal capital gains from line 7 of federal Form 1040 or 1040-SR . . . . 2e
+f Federal ordinary gains from line 4 of federal Schedule 1 (Form 1040) . 2f
+g Other . . . . . . . . . . . . . . . . 2g
+h Other . . . . . . . . . . . . . . . . 2h
+i Other . . . . . . . . . . . . . . . . 2i
+j Total subtractions - Add lines 2a through 2i . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2j
+3 Subtract line 2j from line 1j . If line 3 is a negative number, place a minus sign (-) in front of the number .
+Fill in here and on line 2 of Wisconsin Form 1 . (Note: The above figures must also be used to complete
+Columns A and B for each of the lines 1 through 29 of Form 1NPR) . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+Schedule
+IWisconsin
+Department of Revenue
+2026
+Adjustments to Convert Federal Adjusted
+Gross Income, Itemized Deductions, and Credits
+to the Amounts Allowable for Wisconsin
+Include with Wisconsin Form 1 or Form 1NPR
+Name(s) shown on Form 1 or Form 1NPR Your social security number
+PART I – Adjustments to Federal Adjusted Gross Income
+(Read instructions before completing Schedule I)
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.
+I1S126991
+
+--- PDF page 2 of 2 ---
+
+The amounts in Col . II should be used to compute the Wisconsin itemized deduction credit (Schedule 1 of Form 1 or Form 1NPR) .
+(Complete this part only for those federal itemized deductions which may be
+used in computing the Wisconsin itemized deduction credit .)
+Who must complete Part II
+This part should be completed only by individuals claiming the Wisconsin itemized deduction credit . Whenever adjustments have
+been made in Part I, federal itemized deductions which are based on federal adjusted gross income are affected . Part II must
+be completed to report the difference in the amount of the deduction based on the revised federal adjusted gross income . Part II
+must also be completed whenever specific items require adjustment .
+2026 Schedule I Name SSN Page 2 of 2
+PART II – Itemized Deductions
+a Medical Expense Deduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1a
+b Interest . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1b
+c Gifts to Charity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1c
+d Other (explain) 1d
+e Other (explain) 1e
+Description
+COL. II
+Amount determined
+under IRC in effect
+for Wisconsin
+COL. I
+Amount per 2026
+federal return
+1 Adjustments:
+.00
+.00
+.00
+.00
+.00
+.00
+00
+00
+00
+00
+.
+.
+.
+.
+I2S126991
+PART III – Federal Credits Under Wisconsin IRC
+(Compete this part only for those federal credits which are being used to claim related credits on
+Form 1 or Form 1NPR and are affected by adjustments in Part I or a difference in the adopted IRC)
+Who must complete Part III
+This part should be completed only by individuals claiming the Wisconsin earned income credit and/or other Wisconsin credits
+based on federal credits . Whenever adjustments have been made in Part I, federal credits which are based on federal adjusted
+gross income or other income related factors are affected . Part III must be completed to report the difference in the amount of
+the credit based on adjustments to income in Part I . Part III must also be completed whenever specific items require adjustment .
+a Earned income credit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1a
+i) Credit on federal return is based on earned income federal adjusted gross income of $
+ii) Credit under IRC for Wisconsin is based on earned income federal adjusted gross income
+b Other (explain) 1b .00
+of $
+Description
+COL. II
+Amount determined
+under IRC in effect
+for Wisconsin
+COL. I
+Amount per 2026
+federal return
+1 Adjustments:
+.00 .00
+.00
+The amounts in Col . II should be used to compute the related Wisconsin credit on Form 1 or Form 1NPR .
+I-028-2
