@@ -29,8 +29,9 @@ Dispatching:
 - Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm every blocker other than a named
   stack parent has merged or closed. Select the model with `quota-router plan --role <role>` under
   [Usage limits](../../CLAUDE.md#usage-limits), passing `--exclude` for each reviewer-excluded model. `npm run limits`
-  still prints the newest Sol and Astra slugs, which must match `.quota-router.toml`. Before each review, confirm the
-  reviewer's model authored no part of the branch.
+  prints the newest Sol and Astra slugs. Check the IDs in `~/.quota-router.toml` against the highest numeric
+  `gpt-<version>-sol` and `gpt-<version>-astra` in `~/.codex/models_cache.json`. Before each review, confirm the
+  selected model authored no part of the branch.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
@@ -53,9 +54,9 @@ Dispatching:
 Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
   open a file only when the report has a gap or contradicts itself.
-- Send review findings back to the author's session where the tool allows, until its running total passes 300k
-  tokens; then use a fresh session of the same agent and model, which reads the verdict and the branch. Mechanical
-  fixes (wrapping, citations, wording, index rows) always go to a fresh session at `medium` (Milestone 10 retro).
+- Send review findings and the branch to Codex Astra. Plan `fixer-simple` for small or one-area fixes and `fixer`
+  for multi-file or tricky fixes. Resume an Astra author session only when Astra is selected and its running total
+  is at most 300k tokens. Otherwise start fresh. Mechanical fixes always get a fresh session at `medium`.
 - Scope re-reviews to the fix delta and what it touches. File new test gaps elsewhere as follow-ups unless they
   hide a wrong value. Keep fix rounds on the PR's validation path. Defer or drop unrelated nits on Markdown PRs.
   The round-1 fix brief has the author merge `origin/<base>` (if behind) as its own commit first, so round 2 first

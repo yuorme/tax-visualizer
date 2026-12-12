@@ -22,12 +22,13 @@ you're notified on exit, never polling:
 `fnm exec --using=26 codex exec --approve-for-me -m <id> -c model_reasoning_effort='"<level>"'
 -c model_auto_compact_token_limit=350000 -c sandbox_workspace_write.network_access=true -C <worktree>
 -o <scratchpad>/<name>.out - < <scratchpad>/<name>.md > <scratchpad>/<name>.log 2>&1`, with the model and effort
-from AGENTS.md. With network on, Codex runs `npm ci`, `gh`, `git push` and `fetch-source` and escalates `git commit`
-and browser commands, so its brief has it do its own git, pull request and verdict steps. Read only `<name>.out`;
+from the plan and AGENTS.md's effort rules. Codex runs `npm ci`, `gh`, `git push` and `fetch-source` and escalates
+commits and browser commands. Assign it the git, pull request and verdict steps. Read only `<name>.out`;
 `grep -m1 'session id'` and `grep -A1 'tokens used'` on `<name>.log` give the rest (a running total once resumed).
-Send review fixes to the same session from inside the worktree: `codex exec resume <id>` with the same `-m`, `-c`
-and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (no `--approve-for-me`
-or `-C`). Codex reviews start a fresh session with `docs/agents/reviewer.md` in the persistent detached worktree
+Plan review fixes for Astra with `fixer-simple` or `fixer` per [orchestrator.md](docs/agents/orchestrator.md).
+When reusing an Astra author session, run `codex exec resume <id>` inside its worktree with the planned `-m`, `-c`
+and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (omit `--approve-for-me`
+and `-C`). Codex reviews start a fresh session with `docs/agents/reviewer.md` in the persistent detached worktree
 `.claude/worktrees/rev-codex` (this session only, one at a time); any other Codex review uses a temporary detached
 worktree; Claude reviews use the harness's. A UI review runs the browser steps itself. Don't use the plugin's `task`
 command for issue work or reviews; `/codex:rescue` is for an ad-hoc second opinion in the current checkout.
@@ -36,40 +37,42 @@ When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash 
 
 ## Usage limits
 _Orchestrator only; reviewers and coders skip this section._
-`quota-router` decides each dispatch from `.quota-router.toml`. Before each dispatch or fix round, run
-`quota-router plan --role <role> [--exclude <model>]... --json` (reviews exclude every model that authored the branch)
-and follow `decision`:
-- `run`: dispatch that `provider`/`model`/`effort` (the orchestrator may lower effort per AGENTS.md's class);
-- `wait`: schedule a one-shot check-in at `wait_until` with `CronCreate` (`recurring: false`, local time), or after
-  the running job ends when it is `null`; reuse a pending one found with `CronList`;
-- `hold` or `veto`: dispatch nothing and report the `reasons`.
+Run `npm run limits` at startup, at check-ins and **before planning each dispatch or fix round**.
 
-Log each job: `id=$(quota-router log-job start --provider P --model M --role R)`, then
-`quota-router log-job end <id> --tokens N`; put the id in the dispatch log. At each check-in run
-`quota-router advise` and act on its hot/cold reroute suggestions within AGENTS.md's rules.
+- Claude five-hour below 95% permits dispatch. Near 95%, start only short jobs. From 95% to below 100%, handle only
+  merges and finished results, save the handoff and wait. At 100% or above, pause new tasks and defer results until
+  reset. Acknowledge notifications in one line. Both holds cover every provider. Opus reviews require seven-day
+  Claude usage below 90%.
+- At 95% or higher Codex weekly usage, hold Codex jobs and fix rounds. Apply the
+  [in-flight takeover rule](docs/agents/orchestrator.md#orchestrator-role) before considering Claude.
+- At startup (including restarts) and each check-in, arm a one-shot one minute after Claude's five-hour reset and
+  after Codex's weekly reset when it blocks work. Reuse matching `CronList` entries or `CronCreate` in local time
+  with `recurring: false`. For stale or unknown resets use `npm run limits -- --refresh` for Claude and the newest
+  rollout's weekly `resets_at` under `~/.codex/sessions` for Codex. Ask the user if the reset is still unknown.
+  A short Claude wait can also use one background `npm run wait:limits` within Bash's two-hour cap.
 
-`npm run limits` stays the orchestrator's own safety check and the fallback when `quota-router` exits 2 or is
-missing; run it at the start of each orchestration run. If Claude's reset is unknown or stale, refresh it with
-`npm run limits -- --refresh` once #610 merges; until then ask the user. If the Codex weekly reset is unknown or
-stale, read the weekly `resets_at` from the newest rollout file under `~/.codex/sessions`, as `npm run limits` does.
-When any check-in fires, run `npm run limits` and apply Claude's usage ladder below before handling results or
-dispatching, and re-arm the one-shots for the next reset. Check-ins are reset-timed only; cron jobs are
-session-only and fire when the session is idle, so schedule them again after a restart.
+Run `quota-router plan --role <role> [--exclude <model>]... --json` with only eligible candidates. Until
+[strict tiers](https://github.com/yuorme/quota-router/issues/23) land, start with
+`--exclude opus --exclude sonnet --exclude claude-opus-5-5`. For `reporter`, keep agy's `claude-opus-5-5` and
+try each candidate in table order. For other roles, restrict the first pass to the preferred candidates (Codex for
+coding, Astra for fixes, or the preferred review slot or returning reviewer per AGENTS.md). Try eligible non-Claude
+fallbacks next. Re-plan with eligible Claude Code models only if no prior pass returned `run` and the work cannot
+wait. Retain all usage, author and paired-slot exclusions across fallback passes.
 
-Follow Claude's five-hour usage:
+Pass exact IDs from `~/.quota-router.toml`, e.g. `gpt-6.2-astra` and `gemini-4-neon`. For reviews, exclude every
+branch author and the other paired reviewer under every configured ID for that model (e.g. `opus` and
+`claude-opus-5-5`). For roles lacking `exclude_authors = true`, set it on the role in a scratch copy of the user
+table and pass `--project <copy>` so the CLI honors exclusions.
 
-- Below 95%, continue normally. Opus reviews also require seven-day usage below 90%.
-- From 95% to below 100%, handle merges and finished results only. Save the handoff and wait for the reset.
-- At 100% (extra-usage credits), pause all new tasks, including Codex dispatches and fix rounds. Wait for the reset.
-  Acknowledge notifications in one line and handle them after reset.
+- On `run`, dispatch the selected provider/model with AGENTS.md's effort overrides. For agy, pass
+  `agy --model <model>-<effort>`, e.g. `gemini-4-neon-medium`.
+- On `wait`, schedule a one-shot at `wait_until`, or re-plan after a running job ends if null. On `hold` or `veto`,
+  report the reasons, hold dispatch and schedule the earliest timed `wait_until` in `considered`, if present.
+- If the binary is missing or exits 2, use the usage ladder and the user table's eligible role order.
 
-Near the top, start only short jobs: a running subagent keeps going into credits.
-Claude's five-hour ladder gates Claude agents and orchestrator dispatch; Codex and Gemini are gated by their own limits.
-
-At 95% or higher Codex weekly usage, hold Codex dispatches and fix rounds.
-
-For short Claude waits, use one background `npm run wait:limits` if the wake time fits Bash's two-hour cap.
-The cron one-shot covers longer waits. Recheck both windows on wake before resuming.
+Record the ID from `quota-router log-job start --provider P --model M --role R` in the dispatch log. Close completed,
+failed and cancelled jobs with `quota-router log-job end <id>` (add `--tokens N` when known). At check-ins run
+`quota-router advise` and re-plan hot/cold reroutes with the same limits and review exclusions.
 
 ## Permissions
 `.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user rather

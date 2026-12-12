@@ -81,46 +81,36 @@ cold. Role files: `docs/agents/<role>.md`. This table is the only place that ass
 Split mixed UI and engine issues into stacked branches (engine first), or assign the issue to whoever owns most of it.
 
 ### Models and effort
-The orchestrator classes each issue, selects the coder by class and the reviewer by usage, and records model and effort
-in the brief; frontmatter and tool defaults are only fallbacks. Standard: Claude `sonnet`/Sol; Strong: Claude
-`opus`/Astra. Always use each family's newest version: the Claude aliases resolve to it. For `codex -m`, take the
-slug in `~/.codex/models_cache.json` matching exactly `gpt-<version>-sol` (or `-astra`) with the highest version,
-compared numerically (6.10 > 6.9). Record the exact ID used.
+The orchestrator uses the roles, candidates and efforts in `~/.quota-router.toml`. Class the issue here, then
+follow [Usage limits](CLAUDE.md#usage-limits) for planning and dispatch. Pick the higher class if unsure.
+Record the class, exact model ID and effort in the brief and retro.
 
-| Class | Examples | Coder |
+| Class | Tax-visualizer work | Planner role |
 | --- | --- | --- |
-| Simple | mechanical work, Markdown, one-area fixes, small UI tweaks | Codex Sol `high` |
-| Data | a year's or a program's figures | Codex Sol `xhigh` |
-| Normal | engine rules | Codex Astra `high` |
-| Normal | schema, scripts, tests, ordinary UI | Codex Sol `xhigh` |
-| Complex | engine refactors | Codex Astra `high` |
-| Complex | complicated UI changes | Codex Astra `xhigh` |
+| Simple | Mechanical work, Markdown, one-area fixes, small UI tweaks | `coder-simple` |
+| Normal | Schema, scripts, tests, ordinary UI | `coder-normal` |
+| Normal | Engine rules | `coder-engine` |
+| Complex | Engine refactors (Astra `high`), complicated UI (Astra `xhigh`) | `coder-complex` |
+| Data | A year's or a program's figures | `data-collector` |
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
-reviews. Sol and Astra are distinct models. Choose Sol, then Astra `high`, then Gemini Neon `high`, and Opus `high`
-last (only below both Claude usage cutoffs: 95% five-hour, 90% seven-day;
-[M11 part 2](docs/retros/milestone-11-part-2.md)). Wait if none qualifies. Sol uses `high` for round-2
-deltas and Data, scripts and docs PRs, `max` for Complex round 1, and `xhigh` for Normal engine-rule round 1.
-`.quota-router.toml` mirrors these tier tables as roles, and `quota-router plan` picks among them from live quota.
+reviews, including models used for fixes. Sol and Astra are distinct models. Use `reviewer-r1` for round 1 and
+`reviewer-r2` for later deltas. In round 1, Sol uses `max` for Complex and `xhigh` for Normal engine rules.
+Use `high` for other Sol reviews, including Data, scripts, docs and round-2 deltas. Wait if no reviewer qualifies.
 
 Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent
 rule paths or add a household input shared across jurisdictions. Other PRs and every round 2 get one reviewer.
 Use distinct models in a pair, preferably one Codex and one Gemini. For either slot, prefer a fallback in that slot's
 family, excluding the other reviewer's model even for a same-family pair. Wait for a usage-paused slot. Require both
 posted verdicts. The orchestrator rules on ranking disagreements and records the ruling in the fix brief. After a paired
-round 1, prefer the reviewer whose findings drove the fix for round 2 if still eligible. Otherwise choose one from
-the remaining eligible models in the order above. Claude models are last-resort fallbacks. Effort defaults to
-`high` and is capped there except where listed above. Use `medium` only for Markdown or mechanical work. Pick the
-higher class if unsure. Retros report class, model and effort per issue.
+round 1, prefer the reviewer whose findings drove the fix for round 2 if still eligible. Otherwise plan with the
+remaining eligible reviewers.
 
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
 needed. If a limit resets within a few hours and nothing is waiting on the work, wait instead. Apply outage rules
-after selecting an eligible model by class or usage. Record any fallback; for coding, stay on the same agent where
-possible:
-- Standard coding moves up to Strong, and Strong coding may step down to Standard;
-- if the selected reviewer is out, reselect from the top of the reviewer order above among available eligible models
-  (subject to paired-slot rules), or wait.
+after selecting an eligible model by class or usage. Re-plan the role with unavailable models excluded. Prefer
+another Codex model for coding and apply the paired-slot rules for reviews. Record the fallback or wait.
 
 ## Running agents
 The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents
@@ -140,7 +130,7 @@ See [Milestone retros](docs/agents/retros.md#milestone-retros) for retro procedu
 `main` only changes through pull requests, and the `check` CI job must pass first (an admin can bypass in an
 emergency). The agent that finishes a branch pushes it and opens the pull request with `gh pr create`, using
 `--draft` when a human-merge condition below applies. The body says `Closes #N`. The orchestrator dispatches reviewers
-and sends findings back to the author. Every reviewer posts their own verdict as a pull request comment, including
+and sends findings to the fixer. Every reviewer posts their own verdict as a pull request comment, including
 both reviewers in a pair and every experiment arm.
 Use merge commits, not squash or rebase, so commit hashes survive (`.git-blame-ignore-revs` lists formatting commits
 by hash).
