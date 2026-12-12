@@ -7,6 +7,7 @@ import {
   creditPrograms,
   handStates,
   localIncome,
+  oracleLimitations,
   payrollPrograms,
   separateCredits,
   separatePayrollPrograms,
@@ -83,6 +84,10 @@ export function* comparisons(
   cases: Iterable<YieldOf<ReturnType<typeof launchCases>>> = launchCases(),
 ) {
   validateExclusions({ ...separatePayrollPrograms, ...separateCredits });
+  for (const [id, { reason, sources }] of Object.entries(oracleLimitations)) {
+    assert.ok(sources.length, `missing PE limitation source for ${id}`);
+    for (const source of sources) validateExclusions({ [id]: [reason, source] });
+  }
   for (const { input, digest, result } of cases) {
     const { state, profile, tenure } = input;
     const id = [state, profile, tenure].join("/");
@@ -279,13 +284,26 @@ export function outcome(run: Differences & { complete: boolean }) {
   return !run.complete ? "incomplete" : modeledAgreement(run) ? "within" : "mismatch";
 }
 
-export function acceptsRun(run: Differences & { complete: boolean; handDelta?: number; handComponents: number[] }) {
+export function acceptsRun(
+  run: Differences & { id?: string; complete: boolean; handDelta?: number; handComponents: number[] },
+) {
+  const limitation = run.id && oracleLimitations[run.id];
+  const stateDifference = limitation ? limitation.beforeRefund - limitation.refund : 0;
+  const residual = limitation
+    ? {
+        ...run,
+        delta: run.delta - stateDifference,
+        stateTax: run.stateTax - stateDifference,
+        stateBeforeRefund: run.stateBeforeRefund - limitation.beforeRefund,
+        stateRefund: run.stateRefund - limitation.refund,
+      }
+    : run;
   return (
     run.complete &&
-    modeledAgreement(run) &&
+    modeledAgreement(residual) &&
     run.handDelta !== undefined &&
     run.handComponents.every(diff => Math.abs(diff) <= tolerance) &&
-    Math.abs(run.delta + run.handDelta) <= tolerance
+    Math.abs(residual.delta + run.handDelta) <= tolerance
   );
 }
 

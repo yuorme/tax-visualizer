@@ -219,14 +219,14 @@ DC,hoh-one-child,owner,mismatch,b,dc-standard,28.33,-0.99,29.32,0.00,0.00,0.00,0
 DC,hoh-one-child,renter,incomplete,,,,,,0.00,0.00,0.00,0.00,0.00,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,income-election
 DC,hoh-eitc-two-children,owner,within,,,2.46,1.60,0.86,0.00,0.00,0.00,0.00,0.00,-1.60,-0.86,0.00,0.00,-1.60,0.00,0.00,0.00,0.00,0.00,0.00,
 DC,hoh-eitc-two-children,renter,incomplete,,,,,,0.00,0.00,0.00,0.00,0.00,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,income-election
-DC,hoh-child-care,owner,incomplete,,,,,,0.00,0.00,0.00,0.00,0.00,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,income-election
+DC,hoh-child-care,owner,mismatch,b,dc-elc-september,-1290.00,-1.11,-1288.89,0.00,0.00,0.00,0.00,0.00,1.11,1226.15,0.00,-62.74,1.11,0.00,0.00,0.00,0.00,0.00,0.00,
 DC,hoh-child-care,renter,incomplete,,,,,,0.00,0.00,0.00,0.00,0.00,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,income-election
 DC,mfj-no-children,owner,mismatch,b,dc-standard,39.38,-0.48,39.87,0.00,0.00,0.00,0.00,0.00,0.00,0.00,-0.48,39.87,0.00,0.00,0.00,0.00,0.00,0.00,0.00,
 DC,mfj-no-children,renter,mismatch,b,dc-standard,39.38,-0.48,39.87,0.00,0.00,0.00,0.00,0.00,0.00,0.00,-0.48,39.87,0.00,0.00,0.00,0.00,0.00,0.00,0.00,
 DC,mfj-two-children,owner,mismatch,b,dc-standard,37.78,-0.48,38.26,0.00,0.00,0.00,0.00,0.00,0.00,0.00,-0.48,38.26,0.00,0.00,0.00,0.00,0.00,0.00,0.00,
 DC,mfj-two-children,renter,mismatch,b,dc-standard,37.78,-0.48,38.26,0.00,0.00,0.00,0.00,0.00,0.00,0.00,-0.48,38.26,0.00,0.00,0.00,0.00,0.00,0.00,0.00,
-DC,mfj-child-care,owner,incomplete,,,,,,0.00,0.00,0.00,0.00,0.00,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,income-election
-DC,mfj-child-care,renter,incomplete,,,,,,0.00,0.00,0.00,0.00,0.00,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,income-election
+DC,mfj-child-care,owner,mismatch,b,dc-line21-rate,-124.97,-0.48,-124.49,0.00,0.00,0.00,0.00,0.00,0.00,0.00,-0.48,-124.49,0.00,0.00,0.00,0.00,0.00,0.00,0.00,
+DC,mfj-child-care,renter,mismatch,b,dc-line21-rate,-124.97,-0.48,-124.49,0.00,0.00,0.00,0.00,0.00,0.00,0.00,-0.48,-124.49,0.00,0.00,0.00,0.00,0.00,0.00,0.00,
 DC,mfj-eitc-two-children,owner,within,,,-0.40,-0.00,-0.40,0.00,0.00,0.00,0.00,0.00,0.00,0.40,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,
 DC,mfj-eitc-two-children,renter,incomplete,,,,,,0.00,0.00,0.00,0.00,0.00,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,income-election
 DC,mfj-high-itemizing,owner,mismatch,b,dc-itemized,424.13,0.00,424.13,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,424.13,0.00,0.00,0.00,0.00,0.00,0.00,0.00,

@@ -2,6 +2,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
+import { tsImport } from "tsx/esm/api";
+
+const { exerciseDcCare } = await tsImport("../p733/edit-dc-care.mjs", import.meta.url);
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const fixtures = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
@@ -384,12 +387,11 @@ try {
       const errors = [];
       page.on("pageerror", e => errors.push(e.message));
       await exercise(page);
+      await exerciseDcCare(page);
       assert.deepEqual(errors, []);
       await context.close();
     }
-  console.log(
-    "US topic edits, independent tax totals, home-only overrides, unit switches and share links passed offline at three widths in both themes.",
-  );
+  console.log("US topic edits and Schedule ELC passed offline at 375, 430 and 1280 px in both themes.");
 } finally {
   await browser.close();
 }

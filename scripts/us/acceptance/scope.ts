@@ -55,6 +55,30 @@ export const separateCredits = {
   ],
 } as const;
 
+// Signed app-minus-PE amounts explained by the publisher evidence. Apply only to these exact
+// profile/tenure keys. The raw ledger still shows the full delta, and DC needs hand worksheets.
+const jointCare = {
+  finding: "dc-line21-rate",
+  reason: "PE uses the expired 24.25% line 21 rate and a larger standard deduction. DC uses 32% and $30,000.",
+  sources: ["p733-dc-ag-expiry.txt", "p4-sa-fix-dc-care.txt", "p4-sa-dc-notice.txt"],
+  beforeRefund: 38.26 - 162.75,
+  refund: 0,
+};
+export const oracleLimitations: Record<
+  string,
+  { finding: string; reason: string; sources: string[]; beforeRefund: number; refund: number }
+> = {
+  "DC/hoh-child-care/owner": {
+    finding: "dc-elc-september",
+    reason: "PE uses year-end age four. September qualification adds $1,225. The deduction and line 21 also differ.",
+    sources: ["p4-sa-fix-dc-care-dates.txt", "p4-sa-fix-dc-care.txt", "p4-sa-dc-notice.txt"],
+    beforeRefund: 30.26 - 93,
+    refund: 1225,
+  },
+  "DC/mfj-child-care/owner": jointCare,
+  "DC/mfj-child-care/renter": jointCare,
+};
+
 // State membership in PE 2.162.1's employee_state_payroll_tax, local_income_tax_before_refundable_credits
 // and local_occupational_tax registries. Unrepresented localities cannot establish a statewide zero.
 export const statePayroll = new Set("AK CA CO CT DE HI MA ME MN NJ NY OR PA RI VT WA".split(" "));
