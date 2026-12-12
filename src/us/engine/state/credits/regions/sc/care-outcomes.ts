@@ -67,7 +67,12 @@ export function careElectionOutcome<T extends { score: number }>(
   }
   if (!check(primaryShare)) return;
   if (unknownSplit) {
-    for (let share = 0; share < addition; share++) if (!check(share)) return;
+    if (!check(0)) return;
+    // Visit coarse splits first so an interior material difference can end the search early.
+    // Success still requires every whole-dollar split, even when the endpoints agree.
+    const end = Math.ceil(addition);
+    for (let stride = 2 ** Math.floor(Math.log2(end)); stride >= 1; stride /= 2)
+      for (let share = stride; share < end; share += 2 * stride) if (!check(share)) return;
   }
   return defaultReturn;
 }

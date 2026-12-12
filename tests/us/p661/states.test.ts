@@ -354,11 +354,9 @@ for (const probe of golden.stateCareProbes) {
         assert.equal(stateResult(s, data).credit("or-working-family-dependent-care"), probe.or);
       if (jurisdiction === "US-AR" || jurisdiction === "US-KY") {
         const actual = stateResult(s, data);
-        assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.federal);
-        assert.equal(
-          jurisdiction === "US-AR" ? actual.credit("ar-dependent-care") : actual.credit("ky-dependent-care"),
-          jurisdiction === "US-AR" ? care763.ar.ordinary : care763.ky.ordinary,
-        );
+        // A qualifying, fully reimbursed row produces an explicit zero. No qualifying row omits Form 2441.
+        assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.excluded ? 0 : undefined);
+        assert.equal(actual.credit(jurisdiction === "US-AR" ? "ar-dependent-care" : "ky-dependent-care"), 0);
       } else if (probe.deferred.includes(jurisdiction.slice(3))) {
         assert.equal(bar.incomeTax.status, "incomplete", jurisdiction);
         assert.ok(

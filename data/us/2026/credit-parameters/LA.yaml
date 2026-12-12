@@ -1,4 +1,14 @@
 la-dependent-care:
+  refundable-child-age-exclusive:
+    status: available
+    value: 13
+    unit: years
+    evidence:
+      sources: [p763-la-worksheets, p4-sc-la-return]
+      vintage: "2025 worksheet carried into 2026"
+      basis: derived
+      estimated: true
+      derivation: IT-540 refundable worksheet line 2 counts children under 13 at service (#669).
   middle-agi-through:
     status: available
     value: 35000
@@ -12,6 +22,16 @@ la-dependent-care:
   refundable-percent: { status: available, value: 50, unit: percent, evidence: *ordinary }
   middle-percent: { status: available, value: 30, unit: percent, evidence: *ordinary }
   upper-percent: { status: available, value: 10, unit: percent, evidence: *ordinary }
+  missing-facts-tolerance: &careTolerance
+    status: available
+    value: 15
+    unit: USD/year
+    evidence:
+      sources: [p4-sc-la-workforce-guide]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Pre-launch household materiality in docs/SCOPE.md (#640), applied to missing claim and provider facts.
 la-workforce-child-care:
   # IT-540 uses each child's highest certified rating and rounds the combined product.
   stars-to-multiplier:
@@ -28,13 +48,4 @@ la-workforce-child-care:
       stars-3: { status: available, value: 1, unit: multiplier, evidence: *quality }
       stars-4: { status: available, value: 1.5, unit: multiplier, evidence: *quality }
       stars-5: { status: available, value: 2, unit: multiplier, evidence: *quality }
-  missing-facts-tolerance:
-    status: available
-    value: 15
-    unit: USD/year
-    evidence:
-      sources: [p4-sc-la-workforce-guide]
-      vintage: "2026"
-      basis: derived
-      estimated: true
-      derivation: Pre-launch household materiality in docs/SCOPE.md (#640), applied to missing provider facts.
+  missing-facts-tolerance: *careTolerance

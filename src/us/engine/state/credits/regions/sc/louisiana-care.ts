@@ -13,59 +13,112 @@ import {
 } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditDefinition, CreditEnvironment } from "../../types.ts";
 
-function unreducedChildCredit(env: CreditEnvironment) {
-  const { input, federalData } = env;
-  const unit = input.filingUnit;
-  if (federalData && unit.dependentCare) {
-    const federal = federalLines(input);
-    const params = program(
+function computedForm({ input, federalData }: CreditEnvironment, expenses?: readonly number[]) {
+  const federal = federalLines(input);
+  return (
+    federalData &&
+    form2441(
+      input.filingUnit,
+      input.workers,
+      federal.adjustedGrossIncome,
+      federal.taxBeforeCredits,
       federalData,
-      "incomeTax",
-      "us-federal-child-dependent-care-credit-v1",
-      unit.filingStatus,
-    ).params;
-    const persons = section21Persons(unit, params) ?? [];
-    const children = claimedDependents(input);
-    const eligible = persons.filter(
-      p =>
-        p.ageAtCare < number(params, "qualifying-child-age-exclusive", "years") &&
-        children.some(child => child.id === p.personId),
-    );
-    if (eligible.length !== persons.length)
-      return (
-        form2441(
-          unit,
-          input.workers,
-          federal.adjustedGrossIncome,
-          federal.taxBeforeCredits,
-          federalData,
-          eligible.map(netCareExpense),
-        )?.careTentativeCredit ?? 0
-      );
-  }
-  return federalCareLine(env, "careTentativeCredit", 669);
+      expenses,
+    )
+  );
 }
 
-function ordinary(env: CreditEnvironment, params: Fields, refundable: boolean) {
-  if (refundable) return { amount: roundProduct(unreducedChildCredit(env), percentage(params, "refundable-percent")) };
-  if (env.input.filingUnit.paScheduleDC?.receivedFederalCredit === false) return { amount: 0 };
-  const income = Math.round(federalLines(env.input).adjustedGrossIncome);
-  const percent = percentage(
-    params,
-    income <= number(params, "middle-agi-through", "USD/year") ? "middle-percent" : "upper-percent",
-  );
-  const credit = roundProduct(federalCareLine(env, "dependentCareCredit", 669), percent);
+function refundableBasis(env: CreditEnvironment, params: Fields) {
+  const { input, federalData } = env;
+  const unit = input.filingUnit;
+  const children = claimedDependents(input);
+  const age = number(params, "refundable-child-age-exclusive", "years");
+  // A child who turned 13 this year may have received care at 12.
+  if (!children.some(child => child.age <= age)) return { credit: 0 };
+  const lines = federalLines(input).additionalLines;
+  let allChildren: boolean;
+  if (unit.dependentCare) {
+    const persons = federalData
+      ? (section21Persons(
+          unit,
+          program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params,
+        ) ?? [])
+      : unit.dependentCare.persons;
+    const eligible = persons.filter(p => p.ageAtCare < age && children.some(child => child.id === p.personId));
+    if (!eligible.length) return { credit: 0 };
+    allChildren = eligible.length === persons.length;
+    if (federalData && (!allChildren || lines.careTentativeCredit === undefined))
+      return { credit: computedForm(env, eligible.map(netCareExpense))?.careTentativeCredit ?? 0 };
+  } else {
+    // Anonymous expenses could include an incapable spouse, older dependent or nondependent.
+    const count = unit.paScheduleDC?.qualifyingExpenses.length ?? lines.careQualifyingPersons;
+    allChildren =
+      unit.adults.length === 1 &&
+      unit.dependents.every(d => children.includes(d) && d.age < age) &&
+      (count === undefined || count <= children.length);
+  }
+  let credit = lines.careTentativeCredit;
+  if (credit === undefined) {
+    if (unit.paScheduleDC && federalData) credit = computedForm(env)?.careTentativeCredit ?? 0;
+    else if (lines.careExpenseBasis === 0) credit = 0;
+    else if (lines.dependentCareCredit === 0)
+      throw new CoverageError(
+        "dependentCare",
+        "Enter the unreduced child-care worksheet. See https://github.com/yuorme/tax-visualizer/issues/669.",
+      );
+    else credit = federalCareLine(env, "careTentativeCredit", 669);
+  }
+  return { credit, missing: allChildren ? undefined : "Identify expenses for dependent children under 13 at service." };
+}
+
+function claimedBasis(env: CreditEnvironment) {
+  const { input, federalData } = env;
+  const unit = input.filingUnit;
+  const federal = federalLines(input);
+  const lines = federal.additionalLines;
+  if (unit.paScheduleDC?.receivedFederalCredit === false) return { credit: 0 };
+  if (lines.dependentCareCredit !== undefined) return { credit: lines.dependentCareCredit };
+  if (federalData && (unit.dependentCare || unit.paScheduleDC?.receivedFederalCredit))
+    return { credit: computedForm(env)?.dependentCareCredit ?? 0 };
   return {
-    amount:
-      income > number(params, "upper-agi-through", "USD/year")
-        ? Math.min(credit, number(params, "highest-income-maximum", "USD/year"))
-        : credit,
+    credit: Math.min(federal.taxBeforeCredits, lines.careTentativeCredit ?? Infinity),
+    missing: "Enter the dependent-care credit actually claimed on federal Schedule 3.",
   };
 }
 
-function workforce(env: CreditEnvironment, params: Fields, refundable: boolean) {
-  const base = requiredCredit(env.entitlements, "la-dependent-care-v1");
-  if (!base) return { amount: 0 };
+function ordinary(env: CreditEnvironment, params: Fields, refundable: boolean) {
+  const basis = refundable ? refundableBasis(env, params) : claimedBasis(env);
+  const income = Math.round(federalLines(env.input).adjustedGrossIncome);
+  const percent = percentage(
+    params,
+    refundable
+      ? "refundable-percent"
+      : income <= number(params, "middle-agi-through", "USD/year")
+        ? "middle-percent"
+        : "upper-percent",
+  );
+  const credit = roundProduct(basis.credit, percent);
+  const amount =
+    income > number(params, "upper-agi-through", "USD/year")
+      ? Math.min(credit, number(params, "highest-income-maximum", "USD/year"))
+      : credit;
+  if (amount && basis.missing) {
+    // Bound both credits together, including certificates whose rating is unknown.
+    const set = env.input.data.incomeTax.credits;
+    const rule = set.status === "available" && set.programs.find(p => p.program === "la-workforce-child-care-v1");
+    const maximum = rule ? ratings(env, rule.params).maximum : 0;
+    const room = refundable ? Infinity : env.input.schedule.taxBeforeCredits;
+    if (Math.min(room, amount + roundProduct(amount, maximum)) > number(params, "missing-facts-tolerance", "USD/year"))
+      throw new CoverageError(
+        "dependentCare",
+        `${basis.missing} See https://github.com/yuorme/tax-visualizer/issues/669.`,
+      );
+    return { amount: 0 };
+  }
+  return { amount };
+}
+
+function ratings(env: CreditEnvironment, params: Fields) {
   const rates = group(params["stars-to-multiplier"], "stars-to-multiplier");
   const maximumRate = Math.max(...Object.keys(rates).map(key => number(rates, key, "multiplier")));
   const care = env.input.filingUnit.dependentCare;
@@ -85,12 +138,19 @@ function workforce(env: CreditEnvironment, params: Fields, refundable: boolean) 
     if (stars === undefined) unknown++;
     else if (Object.hasOwn(rates, `stars-${stars}`)) multiple += number(rates, `stars-${stars}`, "multiplier");
   }
-  const amount = roundProduct(base, multiple);
-  if (unknown) {
+  return { multiple, maximum: multiple + unknown * maximumRate };
+}
+
+function workforce(env: CreditEnvironment, params: Fields, refundable: boolean) {
+  const base = requiredCredit(env.entitlements, "la-dependent-care-v1");
+  if (!base) return { amount: 0 };
+  const rating = ratings(env, params);
+  const amount = roundProduct(base, rating.multiple);
+  if (rating.maximum > rating.multiple) {
     const room = refundable
       ? Infinity
       : Math.max(0, env.input.schedule.taxBeforeCredits - requiredCredit(env.applied, "la-dependent-care-v1"));
-    const maximum = roundProduct(base, multiple + unknown * maximumRate);
+    const maximum = roundProduct(base, rating.maximum);
     if (Math.min(room, maximum) - Math.min(room, amount) > number(params, "missing-facts-tolerance", "USD/year"))
       throw new CoverageError(
         "laCertifiedCareStars",

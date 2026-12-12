@@ -6,6 +6,8 @@ import { input as stageInput, complete as value } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
 
+import review from "./review-golden.json" with { type: "json" };
+
 type State = "AR" | "KY" | "LA";
 
 function scenario(code: State, wages: number[], ages: number[], expenses: number[]) {
@@ -188,4 +190,153 @@ test("filed federal lines determine every Louisiana AGI band, top cap and curren
   assert.equal(stage("LA", 61000, 125, 999)["credit:la-dependent-care:applied"], golden.la.smallHigh);
   assert.equal(stage("LA", 35000, 795, 17)["credit:la-dependent-care:applied"], 17);
   assert.equal(stage("KY", 50000, 125, 999)["credit:ky-dependent-care:applied"], golden.ky.allowedOnly);
+});
+
+function filed(code: "AR" | "LA", income: number, ages: number[], lines: Record<string, number>, tax = 999) {
+  const input = stageInput(
+    {
+      id: "filed worksheet",
+      jurisdiction: `US-${code}`,
+      income,
+      tax,
+      status: "head-of-household",
+      childAges: ages,
+      expected: {},
+      net: 0,
+    },
+    year,
+  );
+  assert.equal(input.federal.pass, "final");
+  input.federal.lines.taxBeforeCredits = 1500;
+  input.federal.lines.additionalLines = lines;
+  input.schedule = { ...input.schedule, returnLines: { ...input.schedule.returnLines, arLine28: income } };
+  return input;
+}
+const calculate = createStateCreditCalculator({ federalData: year.federal });
+
+test("IT-540 refundable worksheet assigns only under-13 expenses on named, filed and legacy claims", () => {
+  const lines = { careQualifyingPersons: 1, careTentativeCredit: 1350, dependentCareCredit: 95 };
+  for (const legacy of [false, true]) {
+    for (const [age, expected] of [
+      [20, review.la.adultOnly],
+      [8, review.la.childOnly],
+    ]) {
+      const input = filed("LA", 25000, [age], lines);
+      if (legacy) input.filingUnit.paScheduleDC = { qualifyingExpenses: [3000], receivedFederalCredit: false };
+      assert.equal(value(calculate(input)).returnLines["credit:la-dependent-care:refundable:applied"], expected);
+    }
+    const mixed = filed("LA", 25000, [8, 20], lines);
+    if (legacy) mixed.filingUnit.paScheduleDC = { qualifyingExpenses: [3000], receivedFederalCredit: false };
+    const unresolved = calculate(mixed);
+    assert.equal(unresolved.status, "incomplete");
+    assert.ok(unresolved.gaps.some(g => g.path === review.la.missingChildExpenses));
+  }
+  const saved = scenario("LA", [25000], [20], [3000]);
+  delete saved.filingUnit.dependentCare;
+  saved.filingUnit.paScheduleDC = { qualifyingExpenses: [3000], receivedFederalCredit: false };
+  assert.equal(run(saved).credit("la-dependent-care"), review.la.adultOnly);
+  const birthday = filed("LA", 25000, [13], lines);
+  assert.equal(calculate(birthday).status, "incomplete");
+  birthday.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 12, netExpenses: 3000 }] };
+  assert.equal(value(calculate(birthday)).returnLines["credit:la-dependent-care:applied"], review.la.childOnly);
+  const mixed = scenario("LA", [25000], [8, 20], [1000, 2000]);
+  care(mixed).persons[1].incapableOfSelfCare = true;
+  assert.equal(run(mixed).credit("la-dependent-care"), review.la.namedMixed);
+  care(mixed).persons[0].netExpenses = 0;
+  assert.equal(run(mixed).credit("la-dependent-care"), review.la.adultOnly);
+});
+
+test("IT-540 uses the claimed Schedule 3 award and bounds missing claims together with workforce care", () => {
+  const lines: Record<string, number> = { careTentativeCredit: 1050 };
+  const input = filed("LA", 50000, [8], lines);
+  const unresolved = calculate(input);
+  assert.equal(unresolved.status, "incomplete");
+  assert.ok(unresolved.gaps.some(g => g.path === review.la.missingSchedule3));
+  lines.dependentCareCredit = 0;
+  assert.equal(value(calculate(input)).returnLines["credit:la-dependent-care:applied"], review.la.noClaim);
+  delete lines.dependentCareCredit;
+  lines.careTentativeCredit = 150;
+  assert.equal(value(calculate(input)).returnLines["credit:la-dependent-care:applied"], review.la.noClaim);
+  input.filingUnit.dependents[0].age = 5;
+  input.filingUnit.dependents[0].laCertifiedCareStars = 2;
+  assert.equal(calculate(input).status, "incomplete");
+  const computed = filed("LA", 50000, [8], {});
+  computed.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 8, netExpenses: 3000 }] };
+  assert.equal(
+    value(calculate(computed)).returnLines["credit:la-dependent-care:applied"],
+    review.la.ordinaryEntitlement,
+  );
+});
+
+test("Louisiana workforce entitlement survives ordinary care exhausting state liability", () => {
+  const input = filed("LA", 50000, [5], { dependentCareCredit: 1050 }, 17);
+  input.filingUnit.dependents[0].laCertifiedCareStars = 2;
+  const lines = value(calculate(input)).returnLines;
+  assert.equal(lines["credit:la-dependent-care:entitlement"], review.la.ordinaryEntitlement);
+  assert.equal(lines["credit:la-dependent-care:applied"], review.la.ordinaryApplied);
+  assert.equal(lines["credit:la-workforce-child-care:entitlement"], review.la.workforceEntitlement);
+  assert.equal(lines["credit:la-workforce-child-care:applied"], review.la.workforceApplied);
+});
+
+test("AR1000EC requires line 7B eligibility for the child attending certified care", () => {
+  const s = scenario("AR", [7500, 7500], [5], [3000]);
+  const dependent = s.filingUnit.dependents[0];
+  dependent.relationship = "foster-child";
+  dependent.monthsInHome = 7;
+  assert.equal(run(s).credit("ar-dependent-care:early-childhood"), review.ar.partYearFosterRefund);
+  s.filingUnit.ar2441 = { attendance: { approvedDays: 1, otherDays: 0 } };
+  assert.equal(run(s).credit("ar-dependent-care:early-childhood"), review.ar.partYearFosterRefund);
+  dependent.monthsInHome = 12;
+  assert.equal(run(s).credit("ar-dependent-care:early-childhood"), review.ar.fullYearFosterRefund);
+  const mixed = scenario("AR", [7500, 7500], [5, 8], [3000, 3000]);
+  mixed.filingUnit.dependents[0].monthsInHome = 3;
+  assert.equal(run(mixed).credit("ar-dependent-care:early-childhood"), review.ar.partYearFosterRefund);
+});
+
+test("AR2441 reconstructs filed basis after the W-2 addition and uses federal AGI for line 8", () => {
+  const plain = filed("AR", 50000, [8], { careQualifyingPersons: 1, careExpenseBasis: 3000 });
+  assert.equal(value(calculate(plain)).returnLines["credit:ar-dependent-care:applied"], review.ar.filedOrdinary);
+  const parts = filed("AR", 50000, [8], {
+    careQualifyingPersons: 1,
+    careNetExpenses: 3000,
+    careEarnedIncomeLimit: 50000,
+  });
+  assert.equal(value(calculate(parts)).returnLines["credit:ar-dependent-care:applied"], review.ar.filedOrdinary);
+  for (const [income, expected] of [
+    [50000, review.ar.filedAfterBenefits],
+    [41000, review.ar.federalAgiRate],
+  ]) {
+    const input = filed("AR", income, [5, 8], {
+      careQualifyingPersons: 2,
+      careExcludedBenefits: 7500,
+      careExpenseBasis: 0,
+      careEarnedIncomeLimit: income,
+      careNetExpenses: 0,
+    });
+    input.base = { ...input.base, adjustedGrossIncome: income + 2500, returnLines: { careWageAddition: 2500 } };
+    assert.equal(value(calculate(input)).returnLines["credit:ar-dependent-care:applied"], expected);
+  }
+});
+
+test("Arkansas assigns taxable benefits to their W-2 spouse and detects material interior allocations", () => {
+  const s = scenario("AR", [10000, 45000], [5, 8], [0, 0]);
+  care(s).excludedDependentCareBenefits = 7500;
+  for (const { first, annualTax, stateTax } of review.ar.allocation) {
+    s.filingUnit.ar2441 = { firstSpouseWageAddition: first };
+    const result = run(s);
+    assert.deepEqual(
+      result.income.stateReturn.bases.map(b => b.additions),
+      [first, 2500 - first],
+    );
+    assert.equal(
+      result.income.stateTaxes.reduce((sum, t) => sum + t.netIncomeTax, 0),
+      stateTax,
+    );
+    assert.equal(result.bar.tax.netYearlyTax, annualTax);
+  }
+  delete s.filingUnit.ar2441;
+  assert.ok(gaps(s).some(g => g.path === review.ar.missingAllocation));
+  s.filingUnit.adults[0].grossAnnualWages = 20000;
+  s.filingUnit.adults[1].grossAnnualWages = 30000;
+  assert.ok(gaps(s).some(g => g.path === review.ar.missingAllocation));
 });
