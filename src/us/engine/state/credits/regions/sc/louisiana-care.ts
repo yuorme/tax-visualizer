@@ -12,6 +12,7 @@ import {
   requiredCredit,
 } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditDefinition, CreditEnvironment } from "../../types.ts";
+import { section21Rate } from "../ne/care.ts";
 
 function computedForm({ input, federalData }: CreditEnvironment, expenses?: readonly number[]) {
   const federal = federalLines(input);
@@ -60,8 +61,11 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
   let credit = lines.careTentativeCredit;
   if (credit === undefined) {
     if (unit.paScheduleDC && federalData) credit = computedForm(env)?.careTentativeCredit ?? 0;
-    else if (lines.careExpenseBasis === 0) credit = 0;
-    else if (lines.dependentCareCredit === 0)
+    else if (lines.careExpenseBasis === 0 || lines.careNetExpenses === 0) credit = 0;
+    else if (federalData && lines.careExpenseBasis !== undefined) {
+      const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
+      credit = roundProduct(lines.careExpenseBasis, section21Rate(env, rule.params));
+    } else if (lines.dependentCareCredit === 0)
       throw new CoverageError(
         "dependentCare",
         "Enter the unreduced child-care worksheet. See https://github.com/yuorme/tax-visualizer/issues/669.",
@@ -78,6 +82,7 @@ function claimedBasis(env: CreditEnvironment) {
   const lines = federal.additionalLines;
   if (unit.paScheduleDC?.receivedFederalCredit === false) return { credit: 0 };
   if (lines.dependentCareCredit !== undefined) return { credit: lines.dependentCareCredit };
+  if (lines.careExpenseBasis === 0 || lines.careNetExpenses === 0) return { credit: 0 };
   if (federalData && (unit.dependentCare || unit.paScheduleDC?.receivedFederalCredit))
     return { credit: computedForm(env)?.dependentCareCredit ?? 0 };
   return {

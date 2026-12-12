@@ -1,3 +1,4 @@
+import type { FederalData } from "../../../../../data/schema.ts";
 import { careEarnedIncomeLimit, netCareExpense, section21Persons } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
@@ -6,17 +7,19 @@ import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts
 import { arkansasDependentClaims } from "../../../schedules/arkansas.ts";
 import { hasForm2441Lines } from "../../form-2441-match.ts";
 import { CoverageError, claimedDependents, federalLines, number, percentage, positive } from "../../shared.ts";
-import type { CreditDefinition, CreditEnvironment } from "../../types.ts";
+import type { CreditDefinition, CreditEnvironment, CreditInput } from "../../types.ts";
 import { additionalAmount } from "./arkansas.ts";
 import { careRoom } from "./care-room.ts";
 
-function worksheet(
-  env: CreditEnvironment,
+type CareInput = Pick<CreditInput, "filingUnit" | "base" | "federal" | "workers">;
+
+function prepareWorksheet(
+  input: CareInput,
+  federalData: FederalData | undefined,
   params: Fields,
   federalParams: Fields | undefined,
   persons: ReturnType<typeof section21Persons>,
 ) {
-  const { input, federalData } = env;
   const federal = federalLines(input);
   const unit = input.filingUnit;
   const lines = federal.additionalLines;
@@ -25,7 +28,7 @@ function worksheet(
   const addition = input.base.returnLines.careWageAddition ?? 0;
   const expenses = persons?.map(netCareExpense) ?? legacy?.qualifyingExpenses;
   const count = expenses?.length ?? lines.careQualifyingPersons;
-  if (count === 0 || (!care?.persons.length && !expenses && !addition && !hasForm2441Lines(lines))) return 0;
+  if (count === 0 || (!care?.persons.length && !expenses && !addition && !hasForm2441Lines(lines))) return () => 0;
   const cap = number(
     params,
     count === 1 ? "one-person-expense-maximum" : "multiple-person-expense-maximum",
@@ -34,36 +37,7 @@ function worksheet(
   const excluded =
     care?.excludedDependentCareBenefits ?? legacy?.excludedDependentCareBenefits ?? lines.careExcludedBenefits ?? 0;
   const available = Math.max(0, cap - excluded + addition);
-  if (!available) return 0;
-  let basis: number;
-  if ((!expenses || !federalParams) && !addition && Number.isFinite(lines.careExpenseBasis)) {
-    basis = Math.min(available, lines.careExpenseBasis);
-  } else {
-    if (count === undefined) careWorksheet(input, federalData, ["careQualifyingPersons"], 669, true);
-    // Part III line 29 includes the taxable benefit. Once that fills line 28, net expenses cannot change it.
-    const net = expenses ? decimalSum(...expenses) : lines.careNetExpenses;
-    if (net === undefined && addition < available) careWorksheet(input, federalData, ["careNetExpenses"], 669, true);
-    const expenseLimit = Math.min(available, Math.round(decimalSum(net ?? 0, addition)));
-    const first = unit.ar2441?.firstSpouseWageAddition ?? addition;
-    const workers = addition
-      ? input.workers.map(w => ({
-          ...w,
-          federalIncomeWages: w.federalIncomeWages + (w.workerId === unit.adults[0].id ? first : addition - first),
-        }))
-      : input.workers;
-    // The federal earnings limit is a lower bound after a positive wage addition.
-    if (!expenses && !addition && Number.isFinite(lines.careEarnedIncomeLimit))
-      basis = Math.min(expenseLimit, lines.careEarnedIncomeLimit);
-    else if (!expenses && lines.careEarnedIncomeLimit >= expenseLimit) basis = expenseLimit;
-    else if (legacy?.earnedIncomeLimit !== undefined) basis = Math.min(expenseLimit, legacy.earnedIncomeLimit);
-    else if (federalParams && count !== undefined)
-      basis = Math.min(expenseLimit, careEarnedIncomeLimit(unit, workers, count, federalParams, expenseLimit));
-    else
-      throw new CoverageError(
-        "dependentCare",
-        "AR2441 needs the earned income limit. See https://github.com/yuorme/tax-visualizer/issues/669.",
-      );
-  }
+  if (!available) return () => 0;
   const steps = Math.ceil(
     Math.max(0, Math.round(federal.adjustedGrossIncome) - number(params, "phase-down-start", "USD/year")) /
       positive(params, "phase-down-width", "USD/year"),
@@ -72,7 +46,55 @@ function worksheet(
     number(params, "minimum-percent", "percent"),
     number(params, "maximum-percent", "percent") - steps * number(params, "step-percent", "percent"),
   );
-  return roundProduct(roundProduct(basis, percent / 100), percentage(params, "federal-credit-percent"));
+  const stateRate = percentage(params, "federal-credit-percent");
+  const award = (basis: number) => roundProduct(roundProduct(basis, percent / 100), stateRate);
+  const fixed = (basis: number) => {
+    const credit = award(basis);
+    return () => credit;
+  };
+  if ((!expenses || !federalParams) && !addition && Number.isFinite(lines.careExpenseBasis))
+    return fixed(Math.min(available, lines.careExpenseBasis));
+
+  // Part III line 29 includes the taxable benefit. Once that fills line 28, net expenses cannot change it.
+  const net = expenses ? decimalSum(...expenses) : lines.careNetExpenses;
+  if (net === 0 && addition === 0) return () => 0;
+  if (count === undefined) careWorksheet(input, federalData, ["careQualifyingPersons"], 669, true);
+  if (net === undefined && addition < available) careWorksheet(input, federalData, ["careNetExpenses"], 669, true);
+  const expenseLimit = Math.min(available, Math.round(decimalSum(net ?? 0, addition)));
+  // The federal earnings limit is a lower bound after a positive wage addition.
+  if (!expenses && !addition && Number.isFinite(lines.careEarnedIncomeLimit))
+    return fixed(Math.min(expenseLimit, lines.careEarnedIncomeLimit));
+  if (!expenses && lines.careEarnedIncomeLimit >= expenseLimit) return fixed(expenseLimit);
+  if (legacy?.earnedIncomeLimit !== undefined) return fixed(Math.min(expenseLimit, legacy.earnedIncomeLimit));
+  if (!federalParams || count === undefined)
+    throw new CoverageError(
+      "dependentCare",
+      "AR2441 needs the earned income limit. See https://github.com/yuorme/tax-visualizer/issues/669.",
+    );
+
+  return (first: number) => {
+    const workers = addition
+      ? input.workers.map(w => ({
+          ...w,
+          federalIncomeWages: w.federalIncomeWages + (w.workerId === unit.adults[0].id ? first : addition - first),
+        }))
+      : input.workers;
+    return award(Math.min(expenseLimit, careEarnedIncomeLimit(unit, workers, count, federalParams, expenseLimit)));
+  };
+}
+
+function eligibleForRefund(input: CareInput, params: Fields, persons: ReturnType<typeof section21Persons>) {
+  const unit = input.filingUnit;
+  const age = number(params, "early-childhood-age-through", "years");
+  return claimedDependents(input).some(child => {
+    if (!arkansasDependentClaims([child]).confirmed) return false;
+    const person = (persons ?? unit.dependentCare?.persons)?.find(p => p.personId === child.id);
+    return person
+      ? person.ageAtCare <= age &&
+          person.residenceTestMet !== false &&
+          (netCareExpense(person) > 0 || (input.base.returnLines.careWageAddition ?? 0) > 0)
+      : !unit.dependentCare && child.age <= age + 1;
+  });
 }
 
 function amounts(env: CreditEnvironment, params: Fields) {
@@ -81,19 +103,11 @@ function amounts(env: CreditEnvironment, params: Fields) {
     env.federalData &&
     program(env.federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
   const persons = federalParams ? section21Persons(unit, federalParams) : undefined;
-  const total = worksheet(env, params, federalParams, persons);
+  const at = prepareWorksheet(env.input, env.federalData, params, federalParams, persons);
+  const total = at(unit.ar2441?.firstSpouseWageAddition ?? env.input.base.returnLines.careWageAddition ?? 0);
   if (!total) return { ordinary: 0, refund: 0 };
   const room = careRoom(env);
-  const age = number(params, "early-childhood-age-through", "years");
-  const young = claimedDependents(env.input).some(child => {
-    if (!arkansasDependentClaims([child]).confirmed) return false;
-    const person = (persons ?? unit.dependentCare?.persons)?.find(p => p.personId === child.id);
-    return person
-      ? person.ageAtCare <= age &&
-          person.residenceTestMet !== false &&
-          (netCareExpense(person) > 0 || (env.input.base.returnLines.careWageAddition ?? 0) > 0)
-      : !unit.dependentCare && child.age <= age + 1;
-  });
+  const young = eligibleForRefund(env.input, params, persons);
   const days = unit.ar2441?.attendance;
   if (young && !days) {
     const set = env.input.data.incomeTax.credits;
@@ -129,3 +143,31 @@ export const arkansasCare: CreditDefinition = {
     },
   ],
 };
+
+/** The state care worksheet is shared by all four Arkansas returns for a given W-2 split. */
+export function allocationCare(input: CareInput, federalData: FederalData, params: Fields) {
+  const unit = input.filingUnit;
+  const federalParams = program(
+    federalData,
+    "incomeTax",
+    "us-federal-child-dependent-care-credit-v1",
+    unit.filingStatus,
+  ).params;
+  const persons = section21Persons(unit, federalParams);
+  const young = eligibleForRefund(input, params, persons);
+  const addition = input.base.returnLines.careWageAddition ?? 0;
+  const claim = unit.dependentCare ?? unit.paScheduleDC;
+  const room = Math.max(
+    0,
+    number(params, "multiple-person-expense-maximum", "USD/year") -
+      (claim?.excludedDependentCareBenefits ?? 0) +
+      addition,
+  );
+  // Adding wages cannot lower either spouse's earnings. Once both exceed line 28, the split is irrelevant.
+  const fixed =
+    input.workers.every(worker => Math.round(worker.federalIncomeWages) >= room) ||
+    unit.paScheduleDC?.earnedIncomeLimit !== undefined;
+  const at = prepareWorksheet(input, federalData, params, federalParams, persons);
+  const common = at(addition);
+  return { young, total: fixed ? () => common : at };
+}
