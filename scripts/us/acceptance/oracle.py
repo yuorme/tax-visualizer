@@ -5,6 +5,7 @@ import json
 import math
 import os
 import sys
+from copy import deepcopy
 from importlib.metadata import version
 
 
@@ -180,5 +181,57 @@ def capture(rows):
         out.writerow((*(row[k] for k in ("state", "profile", "tenure", "digest")), *(f"{v:.4f}" for v in amounts)))
 
 
+def preliminary_payments(situation, year):
+    sim = Simulation(situation=situation)
+    taxes = sim.calculate("state_income_tax", year)
+    return {key: max(0, math.floor(float(tax) + .5))
+            for key, tax in zip(sim.populations["tax_unit"].ids, taxes, strict=True)}
+
+
+def capture_west(rows, worksheet):
+    """Price the default CO/OR payments and isolate the NM rebate already in state income tax."""
+    hand = {(r["state"], r["profile"], r["tenure"]): r for r in csv.DictReader(worksheet)}
+    rows = [r for r in rows if r["state"] in ("CO", "NM", "OR")]
+    situation = {k: {} for k in ("people", "marital_units", "tax_units", "spm_units", "families", "households")}
+    keys = [add_household(situation, r) for r in rows]
+    year = 2026
+    # Keep the aligned return's nonlocal remittance (including deductible payroll) as the common input.
+    # Reprice the change in the preliminary state payment with and without the hand local charge.
+    preliminary = deepcopy(situation)
+    for key, row in zip(keys, rows, strict=True):
+        if row["state"] == "OR":
+            preliminary["tax_units"][key]["or_federal_tax_liability_subtraction"] = {year: 0}
+    aligned = preliminary_payments(preliminary, year)
+    for key, row in zip(keys, rows, strict=True):
+        state = row["state"]
+        if state == "NM":
+            continue
+        sheet = hand[state, row["profile"], row["tenure"]]
+        local = sum(float(sheet[f"default-{level}-income"]) for level in ("county", "city"))
+        for facts in (situation, preliminary):
+            facts["tax_units"][key]["local_income_tax"] = {year: local}
+    statewide = preliminary_payments(preliminary, year)
+    for key, row in zip(keys, rows, strict=True):
+        if row["state"] != "NM" and row["incomeTaxPayment"] is not None:
+            unit = situation["tax_units"][key]
+            payment = unit["state_withheld_income_tax"][year] + statewide[key] - aligned[key]
+            unit["state_withheld_income_tax"] = {year: max(0, payment)}
+
+    sim = Simulation(situation=situation)
+    columns = ("income_tax", "state_income_tax", "nm_low_income_comprehensive_tax_rebate")
+    amounts = [sim.calculate(name, year) for name in columns]
+    index = {key: i for i, key in enumerate(sim.populations["tax_unit"].ids)}
+    out = csv.writer(sys.stdout, lineterminator="\n")
+    out.writerow(("state", "profile", "tenure", "digest", *columns))
+    for key, row in zip(keys, rows, strict=True):
+        out.writerow((*(row[k] for k in ("state", "profile", "tenure", "digest")),
+                      *(f"{v[index[key]]:.4f}" for v in amounts)))
+
+
 if __name__ == "__main__":
-    capture([json.loads(line) for line in sys.stdin])
+    inputs = [json.loads(line) for line in sys.stdin]
+    if sys.argv[1:2] == ["--west"]:
+        with open(sys.argv[2], newline="") as worksheet:
+            capture_west(inputs, worksheet)
+    else:
+        capture(inputs)
