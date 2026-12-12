@@ -28,6 +28,10 @@ export const separateComponents = {
     "PE omits the county-weighted property tax refund. The hand worksheet prices it.",
     "p4-w-wy-refund-form.txt",
   ],
+  "nh-low-moderate-property-relief": [
+    "PE omits DP-8. The worksheet tests the income/tenure screen and flags missing parcel facts.",
+    "p4-ne-nh-property-law.txt",
+  ],
 } as const;
 
 // State membership in PE 2.162.1's employee_state_payroll_tax, local_income_tax_before_refundable_credits

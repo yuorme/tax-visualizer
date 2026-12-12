@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { acceptsRun, comparisons, readTable, tolerance } from "../../../scripts/us/acceptance/compare.ts";
+import {
+  acceptsRun,
+  comparisons,
+  differenceFields,
+  readTable,
+  tolerance,
+} from "../../../scripts/us/acceptance/compare.ts";
 import { handStates, separateComponents } from "../../../scripts/us/acceptance/scope.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
@@ -15,24 +21,19 @@ test("each home is priced against its pinned signed liabilities and first-wave h
     assert.ok(saved, result.id);
     inventory.delete(result.id);
     const outcome = !result.complete ? "incomplete" : Math.abs(result.delta) <= tolerance ? "within" : "mismatch";
+    assert.ok(!result.complete || Number.isFinite(result.delta), result.id);
     assert.equal(saved.outcome, outcome, result.id);
+    assert.equal(saved.gaps, result.gaps, result.id);
     // Each material difference remains a publication failure. A changed or eliminated difference needs retriage.
     // Rows without a complete return can still expose a measurable payroll difference.
-    for (const field of [
-      "delta",
-      "federal",
-      "stateTax",
-      "local",
-      "payroll",
-      "federalRefund",
-      "stateRefund",
-      "matchedPayment",
-    ] as const) {
+    for (const field of differenceFields) {
       const amount = result[field];
       assert.equal(saved[field], Number.isFinite(amount) ? amount.toFixed(2) : "", `${result.id} ${field}`);
     }
-    if (outcome === "mismatch") assert.ok(saved.cause && saved.finding, result.id);
-    assert.equal(result.handDelta !== undefined, handStates.has(result.state));
+    if (outcome === "mismatch") assert.ok(["a", "b", "c", "open"].includes(saved.cause) && saved.finding, result.id);
+    if (result.complete || result.state !== "NH") {
+      assert.equal(result.handDelta !== undefined, handStates.has(result.state));
+    }
     if (result.complete && result.handDelta !== undefined) {
       assert.ok(Math.abs(result.handDelta) < 0.01, `${result.id} hand components differ by ${result.handDelta}`);
     }

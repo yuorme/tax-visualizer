@@ -6,6 +6,16 @@ import { handStates, localIncome, separateComponents, statePayroll } from "./sco
 const sources = new URL("../../../docs/verification/2026/sources/", import.meta.url);
 const keyFields = ["state", "profile", "tenure"];
 export const tolerance = 15;
+export const differenceFields = [
+  "delta",
+  "federal",
+  "stateTax",
+  "local",
+  "payroll",
+  "federalRefund",
+  "stateRefund",
+  "matchedPayment",
+] as const;
 type Row = Record<string, string>;
 function key(row: Row) {
   return keyFields.map(field => row[field]).join("/");
@@ -142,7 +152,31 @@ export function* comparisons() {
       for (const [i, diff] of differences.entries()) {
         assert.ok(Math.abs(diff) < 0.01, `${id} hand ${pairs[i][1]} differs by ${diff}`);
       }
-      handDelta = differences.reduce((n, diff) => n + diff, 0) + value(sheet, "wy_property_refund") - unmodeledCredit;
+      if (sheet.nh_dp8 !== "") {
+        handDelta =
+          differences.reduce((n, diff) => n + diff, 0) +
+          value(sheet, "wy_property_refund") +
+          value(sheet, "nh_dp8") -
+          unmodeledCredit;
+      }
+      if (result.tax.status === "complete" && handDelta !== undefined) {
+        // Reconcile the published signed total directly to external amounts; a new ledger line needs coverage.
+        const expected =
+          pe("income_tax") +
+          pe("state_income_tax") -
+          pe("state_property_tax_refunds") -
+          pe("nj_property_tax_relief") -
+          pe("tn_elderly_property_tax_relief") -
+          pe("wa_senior_disabled_property_tax_exemption") +
+          pe("employee_social_security_tax") +
+          pe("employee_medicare_tax") +
+          pe("additional_medicare_tax") +
+          pe("employee_state_payroll_tax") +
+          pairs.reduce((n, [, field]) => n + value(sheet, field), 0) -
+          value(sheet, "wy_property_refund") -
+          value(sheet, "nh_dp8");
+        assert.ok(Math.abs(result.tax.netYearlyTax - expected - delta - handDelta) < 0.01, id);
+      }
     }
     yield {
       id,

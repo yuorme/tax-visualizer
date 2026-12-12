@@ -53,16 +53,22 @@ def wy_counties():
     return counties
 
 
-def wy_refund(row, bill, counties):
-    # Application, annual income report: line 9 total income plus nontaxable benefits.
-    # No other income or adjustments in these profiles. Prior-year receipts use the launch input proxy.
+def household_income(row, social_security_field):
     income = 0
     for adult, worker in zip(row["filingUnit"]["adults"], row["workers"], strict=True):
         assert adult["id"] == worker["id"]
         wages = adult["grossAnnualWages"] - worker["traditional"]
         if worker["treatment"] == "section125":
             wages -= worker["premium"]
-        income += wages + adult.get("annualQualifyingPension", 0) + adult.get("socialSecurityBenefits", {}).get("gross", 0)
+        benefits = adult.get("socialSecurityBenefits", {})
+        income += wages + adult.get("annualQualifyingPension", 0) + benefits.get(social_security_field, 0)
+    return income
+
+
+def wy_refund(row, bill, counties):
+    # Application, annual income report: line 9 total income plus nontaxable benefits.
+    # No other income or adjustments in these profiles. Prior-year receipts use the launch input proxy.
+    income = household_income(row, "gross")
     weighted = sum(pop * min(bill * .75, cap) * (1 if income <= full else .65 if income <= partial else 0)
                    for pop, full, partial, cap in counties)
     return weighted / sum(c[0] for c in counties)
@@ -73,7 +79,7 @@ def main():
     counties = wy_counties()
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(("state", "profile", "tenure", "sales", "property", "federal_gasoline", "state_gasoline",
-                     "local_income", "other_payroll", "wy_property_refund"))
+                     "local_income", "other_payroll", "wy_property_refund", "nh_dp8"))
     for line in sys.stdin:
         r = json.loads(line)
         if r["state"] not in TABLE:
@@ -88,7 +94,11 @@ def main():
         refund = wy_refund(r, bill, counties) if r["state"] == "WY" else 0
         amounts = (r["spending"] * sales / 100, bill, gallons * .184, gallons * (181 * jan + 184 * jul) / 365,
                    0, payroll, refund)
-        writer.writerow((*(r[k] for k in ("state", "profile", "tenure")), *(f"{v:.4f}" for v in amounts)))
+        # NH DP-8 lines 12-17 need the actual parcel and municipal equalization/rate to price an eligible owner.
+        cap = 37000 if r["filingUnit"]["filingStatus"] == "single" else 47000
+        needs_parcel = r["state"] == "NH" and r["tenure"] == "owner" and household_income(r, "taxable") <= cap
+        writer.writerow((*(r[k] for k in ("state", "profile", "tenure")), *(f"{v:.4f}" for v in amounts),
+                         "" if needs_parcel else "0.0000"))
 
 
 if __name__ == "__main__":

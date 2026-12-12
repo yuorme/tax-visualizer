@@ -39,6 +39,7 @@ export function* launchCases() {
           })),
           property: amount(result.inputs.annualOwnerTax),
           rent: amount(result.inputs.annualQualifyingRent),
+          rentBasis: q.rentBasis,
           homeValue: amount(q.homeValue),
           mortgageInterest: amount(q.annualMortgageInterest),
           charity: amount(q.annualCharitableGifts),

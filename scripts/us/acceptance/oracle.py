@@ -91,6 +91,11 @@ def add_household(situation, row):
     situation["tax_units"][key]["takes_up_aca_if_eligible"] = {year: False}
     if row["state"] == "MN":
         situation["tax_units"][key]["mn_renters_credit_qualifying_crp"] = {year: not owner}
+    if row["state"] == "ME":
+        # Schedule PTFC line 5c estimates included utilities for the ACS gross-rent proxy.
+        situation["tax_units"][key]["utilities_included_in_rent"] = {
+            year: not owner and row["rentBasis"] == "acs-gross-rent-proxy"
+        }
     # Both calculators use the same estimated combined general sales taxes paid on Schedule A.
     situation["tax_units"][key].update({
         "state_sales_tax": {year: row["salesTax"]},
