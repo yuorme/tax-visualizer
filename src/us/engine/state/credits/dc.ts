@@ -19,6 +19,19 @@ import {
 } from "./shared.ts";
 import type { CreditInput, CreditRegistry } from "./types.ts";
 
+// Pre-launch US coverage policy. This is a bound on uncertainty, independent of the statutory credit cap.
+const elcMateriality = 15;
+type CarePayment = NonNullable<
+  NonNullable<CreditInput["filingUnit"]["dependents"][number]["dcChildCare"]>["payments"]
+>[number];
+
+function elcExpenses(payments: readonly CarePayment[], lastServiceMonth: number, firstServiceMonth: number) {
+  const paid = payments
+    .filter(p => p.qualifiedDcFacility && p.serviceMonth <= lastServiceMonth && p.serviceMonth >= firstServiceMonth)
+    .map(p => p.amountPaid);
+  return Math.round(decimalSum(...paid));
+}
+
 function monthEnd(params: Fields, key: string): number {
   const date = params[key];
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date))
@@ -331,59 +344,68 @@ export const districtCredits: CreditRegistry = {
       const testMonth = monthEnd(params, "age-test-date");
       const lastPreKMonth = monthEnd(params, "pre-k-eligible-expenses-through");
       const maximum = number(params, "keeping-care-maximum", "USD/year");
+      const ageLimit = number(params, "keeping-care-age-under", "years");
+      const preKAge = number(params, "pre-k-minimum-age", "years");
+      const lastService = (age: number) => (age >= preKAge ? lastPreKMonth : 12);
       const employerGap = () =>
         new CoverageError(
           "dcChildCare.employerBenefits",
           "Schedule ELC needs the eligible payments behind the employer benefit. See #679 (https://github.com/yuorme/tax-visualizer/issues/679).",
         );
       let total = 0;
+      let guaranteedAward = 0;
+      let possibleAward = 0;
+      let knownExpenses = 0;
+      let possibleExpenses = 0;
+      let knownCap = 0;
+      let possibleCap = 0;
+      const childFactsGap = () =>
+        new CoverageError("dcChildCare", "Enter the child's birth month, subsidy and claimant facts for Schedule ELC");
       for (const child of filingUnit.dependents) {
-        if (!section24Dependent(child)) continue;
         const care = child.dcChildCare;
+        if (!section24Dependent(child) || care?.claimedByAnotherTaxpayer || care?.receivedDistrictSubsidy) continue;
+        const birthMonth = care?.birthMonth ?? 1;
+        const age = child.age - Number(birthMonth > testMonth);
+        const youngest = care ? age : child.age - 1;
+        if (youngest >= ageLimit) continue;
+
         const shared = filingUnit.dependentCare?.persons.find(p => p.personId === child.id)?.netExpenses;
-        const ageLimit = number(params, "keeping-care-age-under", "years");
-        if (!care) {
-          // Before the birthday the child could be one year younger at the September test.
-          if (child.age > ageLimit) continue;
-          if (excluded > 0) throw employerGap();
-          const possible =
-            typeof shared === "number"
-              ? shared > 0
-              : shared?.some(
-                  p =>
-                    p.qualifiedDcFacility &&
-                    p.amountPaid > 0 &&
-                    (child.age <= number(params, "pre-k-minimum-age", "years") || p.serviceMonth <= lastPreKMonth),
-                );
-          if (possible)
-            throw new CoverageError(
-              "dcChildCare",
-              "Enter the child's birth month, subsidy and claimant facts for Schedule ELC",
-            );
-          continue;
-        }
-        if (care.claimedByAnotherTaxpayer || care.receivedDistrictSubsidy) continue;
-        const age = child.age - Number(care.birthMonth > testMonth);
-        if (age >= ageLimit) continue;
-        const preK = age >= number(params, "pre-k-minimum-age", "years");
-        const payments = Array.isArray(shared) ? shared : care.payments;
-        if (!payments && shared !== 0 && !excluded)
+        const payments = Array.isArray(shared) ? shared : care?.payments;
+        // A federal work-related amount (including zero) places no ceiling on District facility payments.
+        if (!payments && excluded && !care && shared === undefined) throw employerGap();
+        if (!payments && (care || shared !== undefined)) {
+          if (!care) throw childFactsGap();
           throw new CoverageError(
             "dcChildCare.payments",
             "Itemize the child's care payments by service month and facility",
           );
-        const paid = (payments ?? [])
-          .filter(
-            p =>
-              p.qualifiedDcFacility &&
-              (!preK || p.serviceMonth <= lastPreKMonth) &&
-              (child.age > 0 || p.serviceMonth >= care.birthMonth),
-          )
-          .map(p => p.amountPaid);
-        const award = Math.min(maximum, Math.round(decimalSum(...paid)));
-        if (excluded > 0 && award < maximum) throw employerGap();
-        total += award;
+        }
+        const firstService = child.age === 0 ? birthMonth : 1;
+        const upper = elcExpenses(payments ?? [], lastService(youngest), firstService);
+        const award = Math.min(maximum, upper);
+        possibleExpenses += upper;
+        possibleCap += maximum;
+        possibleAward += award;
+        if (care) {
+          knownExpenses += upper;
+          knownCap += maximum;
+          guaranteedAward += award;
+          total += award;
+        } else if (age < ageLimit) {
+          total += Math.min(maximum, elcExpenses(payments ?? [], lastService(age), firstService));
+        }
       }
+      // The form caps each column. Under §47-1806.15(b)(2) an additional eligible child can also
+      // raise the cap on another child's expenses. Bound changes under both readings pending #690.
+      const pooledMinimum = Math.min(knownExpenses, knownCap);
+      const uncertainty = (benefit: number) =>
+        Math.max(
+          Math.min(possibleAward + benefit, possibleCap) - guaranteedAward,
+          Math.min(possibleExpenses + benefit, possibleCap) - pooledMinimum,
+        );
+      if (uncertainty(0) > elcMateriality) throw childFactsGap();
+      // The unallocated benefit is a single household amount.
+      if (uncertainty(excluded) > elcMateriality) throw employerGap();
       return { amount: total };
     },
   },

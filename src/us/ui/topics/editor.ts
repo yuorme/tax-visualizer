@@ -14,6 +14,7 @@ import {
   reassignCareDraftRow,
   syncCareDraftRows,
 } from "./care.ts";
+import { type DcCare, dcCareChildren, dcCareTip, renderDcCareForms } from "./dc-care.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import { applyTopicPending, FieldError, fieldsFor, type TopicField } from "./fields.ts";
 import css from "./topics.css" with { type: "text" };
@@ -76,8 +77,10 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   let lastScenario: UsScenario;
   let lastEstimate: TopicEstimate | undefined;
   let federalLimits: FederalTopicLimits = {};
+  let dcCareAgeLimit: number | undefined;
   const pending = new Map<string, string>();
   let carePending: CareDraft | null = null;
+  let dcCarePending: { id: string; care?: DcCare } | undefined;
   let clearCareClaim = false;
   const container = $("us-topic-fields");
 
@@ -190,6 +193,11 @@ export function topicEditor(root: HTMLElement, update: () => void) {
 
   function currentCareDraft(s: UsScenario): CareDraft {
     return carePending ? cloneCareDraft(carePending) : careDraftFromScenario(s.filingUnit);
+  }
+
+  function saveDcCare(id: string, care?: DcCare) {
+    dcCarePending = { id, care };
+    update();
   }
 
   function createCareCard(index: number) {
@@ -369,6 +377,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     const legacy = legacyCareSummary(s.filingUnit);
     const savedExcluded = (s.filingUnit.dependentCare ?? s.filingUnit.paScheduleDC)?.excludedDependentCareBenefits;
     const hasExcluded = draft.excludedBenefits.trim() !== "" || savedExcluded !== undefined;
+    const dcChildren = dcCareChildren(s, dcCareAgeLimit);
 
     if (!advanced) {
       const existing = container.firstElementChild;
@@ -380,7 +389,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         container.append(wrapper);
       }
       wrapper.replaceChildren();
-      if (rows.length === 0 && !legacy && !hasExcluded) {
+      if (rows.length === 0 && !legacy && !hasExcluded && !dcChildren.length) {
         const row = node("div");
         row.className = "us-topic-row";
         const caption = node("div");
@@ -493,6 +502,23 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         show.setAttribute("aria-label", "Show excluded employer dependent care benefits");
         show.onclick = () => openAdvancedAndFocus("us-topic-care-excluded");
         row.append(caption, value, show);
+        wrapper.append(row);
+      }
+      for (const { child, number } of dcChildren) {
+        const row = node("div");
+        row.className = "us-topic-row";
+        const caption = node("div");
+        caption.className = "us-label";
+        const label = `Schedule ELC · Dependent ${number}`;
+        const origin = node("small", child.dcChildCare ? "User-entered" : "Default");
+        origin.className = "us-origin";
+        caption.append(node("span", label), infoButton(`About ${label}`, dcCareTip), origin);
+        const show = node("button", "Show");
+        show.type = "button";
+        show.className = "linkbtn";
+        show.setAttribute("aria-label", `Show ${label}`);
+        show.onclick = () => openAdvancedAndFocus(`us-dc-care-${number}-birth`);
+        row.append(caption, show);
         wrapper.append(row);
       }
       return;
@@ -641,7 +667,9 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         update();
       };
       actions.append(add, clearAll);
-      wrapper.append(header, legacyRow, list, excludedRow, actions);
+      const dcForms = node("div");
+      dcForms.id = "us-dc-care-forms";
+      wrapper.append(header, legacyRow, list, excludedRow, actions, dcForms);
       container.append(wrapper);
     }
 
@@ -697,12 +725,19 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     $<HTMLButtonElement>("us-topic-care-add").disabled = rows.length >= maxCarePersons;
     $<HTMLButtonElement>("us-topic-care-clear").hidden =
       rows.length === 0 && !s.filingUnit.dependentCare && !s.filingUnit.paScheduleDC;
+    renderDcCareForms($("us-dc-care-forms"), dcChildren, saveDcCare);
   }
 
   function render(s: UsScenario, estimate?: TopicEstimate) {
-    if (lastYear !== undefined && lastYear !== s.year) federalLimits = {};
+    if (lastYear !== s.year) {
+      federalLimits = {};
+      dcCareAgeLimit = undefined;
+    }
     lastYear = s.year;
-    if (estimate?.federalLimits) federalLimits = estimate.federalLimits;
+    if (estimate) {
+      federalLimits = estimate.federalLimits;
+      dcCareAgeLimit = estimate.dcCareAgeLimit;
+    }
     lastScenario = s;
     lastUnit = s.filingUnit;
     lastEstimate = estimate;
@@ -759,6 +794,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       tenureDefault = seededTenure;
       pending.clear();
       carePending = null;
+      dcCarePending = undefined;
       clearCareClaim = false;
       typing = "";
       lastHome = undefined;
@@ -795,6 +831,11 @@ export function topicEditor(root: HTMLElement, update: () => void) {
             }
             applyCareDraft(s.filingUnit, carePending ?? { rows: [], excludedBenefits: "" }, clearCareClaim);
           }
+          if (dcCarePending && s.home === "US-DC") {
+            const child = s.filingUnit.dependents.find(dependent => dependent.id === dcCarePending?.id);
+            if (child && dcCarePending.care) child.dcChildCare = dcCarePending.care;
+            else if (child) delete child.dcChildCare;
+          }
         } else {
           // Rebuild the field bindings against the new filing unit, including any newly added or removed earners.
           applyTopicPending(view.topic, s, view, pending, tenureDefault, federalLimits);
@@ -818,6 +859,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
           carePending.rows.every(r => r.netExpenses.trim() === ""),
       );
       if (!keepUncommittedLegacy) carePending = null;
+      dcCarePending = undefined;
       clearCareClaim = false;
       render(s);
     },
