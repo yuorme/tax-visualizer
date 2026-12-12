@@ -1,8 +1,14 @@
+import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
+import type { StateFilingStatus } from "../../../../../contracts/values.ts";
+import type { JurisdictionData } from "../../../../../data/schema.ts";
 import { splitCandidates } from "../../../../household/split-candidates.ts";
+import { createStateCreditCalculator } from "../../../credits/index.ts";
+import { calculateStateSchedule } from "../../../schedules/index.ts";
 import {
   byStatus,
   CoverageError,
+  covered,
   dependentExemptions,
   excess,
   federalLines,
@@ -96,8 +102,81 @@ export const oklahoma: StateBaseFormula = context => {
   ];
 };
 
-function mississippiAmounts(context: BaseRuleContext) {
+/** Coverage gap for Mississippi's unsettled birth-year Head of Family residence test (#755). */
+export const mississippiNewbornResidenceGap = "filingUnit.mississippiHeadOfFamilyResidence";
+
+/** Project materiality threshold (#640) for that gap, from the Mississippi base program's data. */
+export function mississippiNewbornResidenceMateriality(data: JurisdictionData): number {
+  const set = data.incomeTax.base;
+  const base = set.status === "available" ? set.programs.find(p => p.program === "ms-resident-base") : undefined;
+  if (!base) throw new CoverageError("incomeTax.base", "Mississippi base program is missing");
+  return number(base.params, "head-of-family-residence-gap-materiality", "USD/year");
+}
+
+function mississippiAmountsForStatus(
+  context: BaseRuleContext,
+  filingStatus: StateFilingStatus,
+  itemized: { deduction: number; reduction: number } | undefined,
+) {
   const { input, program } = context;
+  return {
+    filingStatus,
+    ...wageIncome(input),
+    deduction: itemized?.deduction ?? standard(context, filingStatus),
+    itemizedReduction: itemized?.reduction ?? 0,
+    exemptions:
+      byStatus(program.params, "personal-exemption", filingStatus) +
+      dependentExemptions(input, number(program.params, "dependent-exemption", "USD/year")),
+  };
+}
+
+function mississippiBase(context: BaseRuleContext, amounts: ReturnType<typeof mississippiAmountsForStatus>) {
+  const { filingStatus, itemizedReduction, ...baseAmounts } = amounts;
+  return {
+    ...makeBase(context.input, baseAmounts, { itemizedReduction }),
+    filingStatus,
+  };
+}
+
+function mississippiTaxForElection(
+  context: BaseRuleContext,
+  election: "standard" | "itemized",
+  filingStatus: "single" | "head-of-household",
+  itemized: { deduction: number; reduction: number } | undefined,
+): number | undefined {
+  const candidateInput =
+    context.input.elections.state === election
+      ? context.input
+      : { ...context.input, elections: { ...context.input.elections, state: election } };
+  const candidateContext = candidateInput === context.input ? context : { ...context, input: candidateInput };
+  const base = mississippiBase(
+    candidateContext,
+    mississippiAmountsForStatus(candidateContext, filingStatus, election === "itemized" ? itemized : undefined),
+  );
+  const schedule = calculateStateSchedule({ ...candidateInput, base });
+  if (schedule.status !== "complete") return undefined;
+  const credits = createStateCreditCalculator({ federalData: context.options.federalData })({
+    ...candidateInput,
+    base,
+    schedule: schedule.value,
+  });
+  return credits.status === "complete" ? credits.value.netIncomeTax : undefined;
+}
+
+function mississippiOptimalTax(
+  context: BaseRuleContext,
+  filingStatus: "single" | "head-of-household",
+  itemized: { deduction: number; reduction: number } | undefined,
+): number | undefined {
+  const standardTax = mississippiTaxForElection(context, "standard", filingStatus, undefined);
+  if (standardTax === undefined) return undefined;
+  if (!itemized) return standardTax;
+  const itemizedTax = mississippiTaxForElection(context, "itemized", filingStatus, itemized);
+  return itemizedTax === undefined ? undefined : Math.min(standardTax, itemizedTax);
+}
+
+function mississippiAmounts(context: BaseRuleContext) {
+  const { input } = context;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const components = input.elections.state === "itemized" ? federalComponents(context) : undefined;
   // Twelve is the calendar conversion from years to months, not a monetary tax parameter.
@@ -105,24 +184,15 @@ function mississippiAmounts(context: BaseRuleContext) {
     d => (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) && d.monthsInHome === 12,
   );
   const { filingStatus: federalStatus, dependents } = input.filingUnit;
-  // Pub. 501's married-living-apart test requires a resident child the taxpayer could claim,
-  // including a qualifying child whose dependency claim may have been released to the other parent.
-  const possibleMarriedHead = dependents.some(d => {
-    if (!["child", "stepchild", "foster-child"].includes(d.relationship)) return false;
-    // Only a biological or adoptive custodial parent can release a dependency claim (Pub. 501).
-    const possibleRelease = d.relationship === "child" && d.eitcQualifyingChild && !d.providedOverHalfOwnSupport;
-    if (!(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible || possibleRelease)) return false;
-    // A birth, adoption or foster placement can qualify even with zero completed months.
-    if (d.age === 0 || d.relationship === "child" || d.relationship === "foster-child") return true;
-    // July 1 through December 30 spans 183 nights but only five completed months.
-    return d.monthsInHome + 1 >= 12 / 2;
-  });
-  if (federalStatus === "head-of-household" && (!dependents.length || possibleMarriedHead)) {
+  // Form 80-100 line 8 adds an exemption for each filer who is 65 or older or blind; it is not modelled yet.
+  if (input.filingUnit.adults.some(outsideWorkingAgeCoverage)) {
     throw new CoverageError(
-      "filingUnit.mississippiMaritalStatus",
-      "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year",
+      "filingUnit.adults.age",
+      "Mississippi's age 65 and blind exemptions (Form 80-100 line 8) are not modelled (#696)",
     );
   }
+  // Ordinary federal Head of Household filers are assumed unmarried or legally separated,
+  // matching Alabama's applicant assumption and US launch scope (married filing separately is deferred).
   if (federalStatus === "single" && residentDependent) {
     throw new CoverageError(
       "filingUnit.headOfFamilyMaintenance",
@@ -149,27 +219,47 @@ function mississippiAmounts(context: BaseRuleContext) {
       "Mississippi needs to know whether the taxpayer maintains the home shared with the full-year dependent",
     );
   }
-  const filingStatus = federalStatus === "head-of-household" && !residentDependent ? "single" : federalStatus;
   const itemized = components
     ? highIncomeItemized(context, components.medical + components.charity + components.property + components.mortgage)
     : undefined;
-  return {
-    filingStatus,
-    ...wageIncome(input),
-    deduction: itemized?.deduction ?? standard(context, filingStatus),
-    itemizedReduction: itemized?.reduction ?? 0,
-    exemptions:
-      byStatus(program.params, "personal-exemption", filingStatus) +
-      dependentExemptions(input, number(program.params, "dependent-exemption", "USD/year")),
-  };
-}
-
-function mississippiBase(context: BaseRuleContext, amounts: ReturnType<typeof mississippiAmounts>) {
-  const { filingStatus, itemizedReduction, ...baseAmounts } = amounts;
-  return {
-    ...makeBase(context.input, baseAmounts, { itemizedReduction }),
-    filingStatus,
-  };
+  let filingStatus: StateFilingStatus =
+    federalStatus === "head-of-household" && !residentDependent ? "single" : federalStatus;
+  if (
+    federalStatus === "head-of-household" &&
+    !residentDependent &&
+    dependents.some(d => (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) && d.age === 0)
+  ) {
+    // Household pricing replays each reading and applies the threshold to the whole household's tax (#755).
+    const forced = context.options.mississippiNewbornFullYear;
+    if (forced !== undefined)
+      return mississippiAmountsForStatus(context, forced ? "head-of-household" : "single", itemized);
+    const optionalItemized =
+      itemized ??
+      (() => {
+        const computed = covered(() => {
+          const c = federalComponents(context);
+          return highIncomeItemized(context, c.medical + c.charity + c.property + c.mortgage);
+        });
+        return computed.status === "complete" ? computed.value : undefined;
+      })();
+    const singleTax = mississippiOptimalTax(context, "single", optionalItemized);
+    const hohTax = mississippiOptimalTax(context, "head-of-household", optionalItemized);
+    if (
+      singleTax === undefined ||
+      hohTax === undefined ||
+      Math.abs(singleTax - hohTax) >
+        number(context.program.params, "head-of-family-residence-gap-materiality", "USD/year")
+    ) {
+      throw new CoverageError(
+        mississippiNewbornResidenceGap,
+        "Mississippi Head of Family does not specify whether a child born during the year meets the full-year residence test (#755)",
+      );
+    }
+    // Within the threshold (#640) either status is acceptable: use the higher tax, Single on a tie. The federal
+    // Schedule A offset keeps the household difference within it too (p731-ms-hoh.md); above it, households replay.
+    filingStatus = singleTax >= hohTax ? "single" : "head-of-household";
+  }
+  return mississippiAmountsForStatus(context, filingStatus, itemized);
 }
 
 /** Line 17 combines opposite signed columns and taxes a positive net in Column A only. */

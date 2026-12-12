@@ -46,6 +46,9 @@ export function careWorksheet(
   );
 }
 
+/** Positive filed Form 2441 amounts that show a federal care claim, and so a possible deferred state benefit. */
+const filedCareLines = ["dependentCareCredit", "careTentativeCredit", "careNetExpenses", "careExpenseBasis"] as const;
+
 /** Evaluate deferred programs against household facts before choosing or ranking a state return. */
 export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) {
   const unit = input.filingUnit;
@@ -71,8 +74,12 @@ export function checkDeferredCare(input: StateBaseInput, federal?: FederalData) 
         "Enter the benefits already excluded from wages, within the section 129 limit. Payroll elections are tracked at https://github.com/yuorme/tax-visualizer/issues/667",
       );
   }
-  if (!claim && !excluded) return;
+  // A standalone return can carry a filed Form 2441 without the household claim behind it.
+  const filed = federalLines(input).additionalLines;
+  const filedCare = filedCareLines.some(line => (filed[line] ?? 0) > 0);
+  if (!claim && !excluded && !filedCare) return;
   const hasSection21Payments = () => {
+    if (filedCare) return true;
     if (unit.paScheduleDC) return unit.paScheduleDC.qualifyingExpenses.some(amount => amount > 0);
     if (!unit.dependentCare?.persons.some(p => netCareExpense(p) > 0)) return false;
     // Direct base callers can omit federal data. Preserve a gap when qualification cannot be resolved.
