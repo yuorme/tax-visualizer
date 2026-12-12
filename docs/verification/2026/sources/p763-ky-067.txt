@@ -1,0 +1,18 @@
+Title: Kentucky Revised Statutes 141.067
+URL: https://apps.legislature.ky.gov/law/Statutes/statute.aspx?id=29058
+Fetched: 2026-12-12
+SHA-256 of the original: 881d62db13e6450ce443de18f2e985b5328fa8b24aa9640b7633dadb4e4311a6
+Publication date modified: 2015-07-02
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+141.067 Household and dependent care service credit.
+A resident individual may deduct from the tax computed under the provisions of KRS
+141.020 a credit for household and dependent care services necessary for gainful
+employment. The credit shall be twenty percent (20%) of the federal credit allowed under
+Section 21 of the Internal Revenue Code.
+Effective: April 11, 1990
+History: Created 1990 Ky. Acts ch. 476, Pt. VII D, sec. 637, effective April 11, 1990.

@@ -1,0 +1,83 @@
+Title: West Virginia Code
+URL: https://code.wvlegislature.gov/11-21-21/
+Fetched: 2026-12-12
+SHA-256 of the original: 676bac7327273f0dc84b17aa4aee08b2be4c55678048331b9820638ac58c108b
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+### CHAPTER 11. TAXATION.
+
+Article 20
+All Articles
+Article 21A
+ARTICLE 21. PERSONAL INCOME TAX.
+
+#### §11-21-21. Senior citizens' tax credit for property tax paid on first $20,000 of taxable assessed value of a homestead in this state.
+
+(a) Allowance of credit. --
+
+(1) A low-income person who is allowed a $20,000 homestead exemption from the assessed value of his or her homestead for ad valorem property tax purposes, as provided in section three, article six-b of this chapter, shall be allowed a refundable credit against the taxes imposed by this article equal to the amount of ad valorem property taxes paid on up to the first $10,000 of taxable assessed value of the homestead for property tax years that begin on or after January 1, 2003, except as provided in subdivision (2) of this subsection.
+
+(2) For tax years beginning on or after January 1, 2007, a low-income person who is allowed a $20,000 homestead exemption from the assessed value of his or her homestead for ad valorem property tax purposes, as provided in section three, article six-b of this chapter, shall be allowed a refundable credit against the taxes imposed by this article equal to the amount of ad valorem property taxes paid on up to the first $20,000 of taxable assessed value of the homestead for property tax years that begin on or after January 1, 2007: Provided, That for tax years beginning on and after January 1, 2009, any person who is required to pay the federal alternative minimum income tax in the current tax year is disqualified from receiving any tax credit provided under this section.
+
+(3) Due to the administrative cost of processing, the refundable credit authorized by this section may not be refunded if less than $10.
+
+(4) The credit for each property tax year shall be claimed by filing a claim for refund within three years after the due date for the personal income tax return upon which the credit is first available.
+
+(b) Terms defined. --
+
+For purposes of this section:
+
+(1) "Low income" means federal adjusted gross income for the taxable year that is one hundred fifty percent or less of the federal poverty guideline for the year in which property tax was paid, based upon the number of individuals in the family unit residing in the homestead, as determined annually by the United States Secretary of Health and Human Services.
+
+(2) (A) For tax years beginning before January 1, 2007, "taxes paid" means the aggregate of regular levies, excess levies and bond levies extended against not more than $10,000 of the taxable assessed value of a homestead that are paid during the calendar year determined after application of any discount for early payment of taxes but before application of any penalty or interest for late payment of property taxes for a property tax year that begins on or after January 1, 2003, except as provided in paragraph (B) of this subdivision.
+
+(B) For tax years beginning on or after January 1, 2007, "taxes paid" means the aggregate of regular levies, excess levies and bond levies extended against not more than $20,000 of the taxable assessed value of a homestead that are paid during the calendar year determined after application of any discount for early payment of taxes but before application of any penalty or interest for late payment of property taxes for a property tax year that begins on or after January 1, 2007.
+
+(c) Legislative rule. --
+
+The Tax Commissioner shall propose a legislative rule for promulgation as provided in article three, chapter twenty-nine-a of this code to explain and implement this section.
+
+(d) Confidentiality. --
+
+The Tax Commissioner shall utilize property tax information in the statewide electronic data processing system network to the extent necessary for the purpose of administering this section, notwithstanding any provision of this code to the contrary.
+
+(e) For tax years beginning on or after January 1, 2012, taxpayers must calculate the credit authorized in this section prior to calculating the credit authorized in section twenty-three of this article.
+
+Previous§11-21-20. Credit for income tax of another state.
+§11-21-21. Senior citizens' tax credit for property tax paid on first $20,000 of taxable assessed value of a homestead in this state.
+Next§11-21-22. Low-income family tax credit.
+
+### Loading Articles
+
+0.003371000289917
+
+## Bill History For §11-21-21
+
+2011 Regular Session
+HB2949
+2009 Regular Session
+SB540
+2006 Second Special Session
+SB2001
+2006 Regular Session
+SB609
+2001 First Special Session
+HB102
+2001 Fifth Special Session
+SB5001
+
+## Signed Bills For §11-21-21
+
+2011 Regular Session
+Enrolled Committee Substitute for House Bill 2949
+2009 Regular Session
+Enrolled Committee Substitute for Senate Bill 540
+2006 Regular Session
+Enrolled Senate Bill 609
+2006 Second Special Session
+Enrolled Senate Bill 2001
+2001 Fifth Special Session
+Enrolled Senate Bill 5001
+2001 First Special Session
+Enrolled House Bill 102

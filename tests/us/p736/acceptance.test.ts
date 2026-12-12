@@ -1,0 +1,275 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import test from "node:test";
+import { launchCases } from "../../../scripts/us/acceptance/cases.ts";
+import {
+  acceptsRun,
+  comparisons,
+  differenceFields,
+  evidencedJurisdictions,
+  readTable,
+  outcome as score,
+  validateExclusions,
+} from "../../../scripts/us/acceptance/compare.ts";
+import { handStates, westHandStates } from "../../../scripts/us/acceptance/scope.ts";
+import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
+import { loadProfiles } from "../../../src/us/publication/load.ts";
+import { acceptanceBlocker } from "../../../src/us/publication/status.ts";
+
+test("each home is priced against its pinned signed liabilities and the hand worksheet inventory", () => {
+  const inventory = readTable("triage");
+  const launch = loadProfiles(2026);
+  const results = [...comparisons()];
+  const worksheets = readTable("hand");
+  for (const result of results) {
+    assert.equal(worksheets.has(result.id), handStates.has(result.state), result.id);
+    const saved = inventory.get(result.id);
+    assert.ok(saved, result.id);
+    inventory.delete(result.id);
+    const outcome = score(result);
+    assert.ok(!result.complete || Number.isFinite(result.delta), result.id);
+    assert.equal(saved.outcome, outcome, result.id);
+    assert.equal(saved.gaps, result.gaps, result.id);
+    // Each material difference remains a publication failure. A changed or eliminated difference needs retriage.
+    // Rows without a complete return can still expose a measurable payroll difference.
+    for (const field of differenceFields) {
+      const amount = result[field];
+      assert.equal(saved[field], Number.isFinite(amount) ? amount.toFixed(2) : "", `${result.id} ${field}`);
+    }
+    if (outcome === "mismatch") assert.ok(["a", "b", "c", "open"].includes(saved.cause) && saved.finding, result.id);
+    if (!westHandStates.has(result.state) && (result.complete || result.state !== "NH")) {
+      assert.equal(result.handDelta !== undefined, handStates.has(result.state));
+    }
+    if (!westHandStates.has(result.state) && result.complete && result.handDelta !== undefined) {
+      assert.ok(
+        result.handComponents.every(d => Math.abs(d) < 0.01) && Math.abs(result.handDelta) < 0.01,
+        `${result.id} hand components differ by ${result.handDelta}`,
+      );
+    }
+  }
+  // Independent round-one reproductions. A future recapture must still exercise these alignment cases.
+  const byId = new Map(results.map(r => [r.id, r]));
+  assert.equal(byId.get("DC/mfj-high-itemizing/renter")?.stateTax.toFixed(2), "461.70");
+  assert.equal(byId.get("OR/mfj-no-children/owner")?.delta.toFixed(2), "-45.72");
+  assert.equal(byId.get("VT/single-eitc/renter")?.programCredit.toFixed(2), "362.00");
+  assert.equal(byId.get("AL/single-high-itemizing/renter")?.delta.toFixed(2), "-17.77");
+  assert.equal(inventory.size, 0, "unexpected triage rows");
+  const requiredKeys = jurisdictionSchema.options.flatMap(code =>
+    launch.profiles.flatMap(p => p.tenures.map(t => [code.slice(3), p.id, t].join("/"))),
+  );
+  assert.deepEqual(results.map(r => r.id).sort(), requiredKeys.sort());
+  assert.deepEqual(
+    [...evidencedJurisdictions(launch, results)].sort(),
+    [...launch.acceptance.verifiedJurisdictions].sort(),
+  );
+});
+
+test("a declared jurisdiction retains the acceptance blocker if its oracle row is deleted", () => {
+  const launch = loadProfiles(2026);
+  const sample = launchCases().next().value;
+  assert.ok(sample);
+  const { state, profile, tenure } = sample.input;
+  const code = jurisdictionSchema.parse(`US-${state}`);
+  const declaration = {
+    ...launch,
+    profiles: [{ ...launch.profiles[0], id: profile, tenures: [tenure] }],
+    acceptance: { ...launch.acceptance, verifiedJurisdictions: [code] },
+  };
+  const id = [state, profile, tenure].join("/");
+  const evidence = (missing: boolean, missingHandField?: string) => {
+    const oracle = readTable("policyengine").get(id);
+    const hand = readTable("hand").get(id);
+    assert.ok(oracle && hand);
+    if (missingHandField) delete hand[missingHandField];
+    const runs = comparisons(new Map(missing ? [] : [[id, oracle]]), new Map([[id, hand]]), [sample].values());
+    return evidencedJurisdictions(declaration, runs);
+  };
+  assert.equal(acceptanceBlocker(declaration, code, evidence(false)), undefined);
+  assert.equal(acceptanceBlocker(declaration, code, evidence(true))?.check, "acceptance");
+  assert.equal(
+    acceptanceBlocker(declaration, code, evidence(false, "ak-other-employee-programs-zero"))?.check,
+    "acceptance",
+  );
+});
+
+function launchCase(state: string, tenure: string) {
+  for (const run of launchCases()) {
+    if (run.input.state === state && run.input.profile === "single" && run.input.tenure === tenure) return run;
+  }
+}
+
+test("Washington retains its acceptance blocker when the workers’ compensation line or cell is missing", () => {
+  const sample = launchCase("WA", "owner");
+  assert.ok(sample);
+  const launch = loadProfiles(2026);
+  const profile = launch.profiles.find(p => p.id === sample.input.profile);
+  assert.ok(profile);
+  const code = jurisdictionSchema.parse("US-WA");
+  const declaration = {
+    ...launch,
+    profiles: [{ ...profile, tenures: [sample.input.tenure] }],
+    acceptance: { ...launch.acceptance, verifiedJurisdictions: [code] },
+  };
+  const id = "WA/single/owner";
+  const program = "wa-workers-compensation-employee";
+  const oracle = readTable("policyengine").get(id);
+  const sheet = readTable("hand").get(id);
+  assert.ok(oracle && sheet);
+  assert.equal(Number(sheet[program]).toFixed(2), "209.46");
+  const blocker = () => {
+    const runs = comparisons(new Map([[id, oracle]]), new Map([[id, sheet]]), [sample]);
+    return acceptanceBlocker(declaration, code, evidencedJurisdictions(declaration, runs));
+  };
+  assert.equal(blocker(), undefined);
+  const expected = sheet[program];
+  sheet[program] = "";
+  assert.equal(blocker()?.check, "acceptance");
+  sheet[program] = expected;
+  const tax = sample.result.tax;
+  assert.equal(tax.status, "complete");
+  const charge = tax.lines.find(l => l.id === program);
+  assert.ok(charge?.amount);
+  tax.lines = tax.lines.filter(l => l.id !== program);
+  tax.netYearlyTax -= charge.amount;
+  assert.equal(blocker()?.check, "acceptance");
+});
+
+test("an exclusion requires a substantive reason and an existing publisher source", () => {
+  for (const reason of ["", "  \t  "]) {
+    assert.throws(() => validateExclusions({ program: [reason, "p4-w-wy-refund-form.txt"] }), /reason/);
+  }
+  assert.throws(() => validateExclusions({ program: ["PE omits this refund.", " "] }), /source/);
+});
+
+test("the Texas sales worksheet rejects the adjacent IRS cell even with a recaptured oracle", () => {
+  const id = "TX/single/renter";
+  const sample = launchCase("TX", "renter");
+  const row = readTable("policyengine").get(id);
+  const sheet = readTable("hand").get(id);
+  assert.ok(sample && row && sheet);
+  // $60,000 - $1,672 = $58,328. The one-person IRS cell is $721; at $60,000 it becomes $768.
+  const expected = (721 * 8.2) / 6.25;
+  assert.equal(sheet.sales, expected.toFixed(4));
+  const compare = () => {
+    const run = comparisons(new Map([[id, row]]), new Map([[id, sheet]]), [sample]).next().value;
+    assert.ok(run);
+    return run;
+  };
+  assert.ok(acceptsRun(compare()));
+  const tax = sample.result.tax;
+  assert.equal(tax.status, "complete");
+  const sales = tax.lines.find(l => l.id === "sales");
+  assert.ok(sales?.amount);
+  const wrong = (768 * 8.2) / 6.25;
+  tax.netYearlyTax += wrong - sales.amount;
+  sales.amount = sample.input.salesTax = wrong;
+  sample.input.spending = (768 * 100) / 6.25;
+  row.state_and_local_sales_or_income_tax = String(wrong);
+  row.digest = sample.digest = createHash("sha256").update(JSON.stringify(sample.input)).digest("hex");
+  const run = compare();
+  assert.equal(run.handDelta?.toFixed(2), "61.66");
+  assert.equal(score(run), "within");
+  assert.equal(acceptsRun(run), false);
+});
+
+test("Albany needs independent statewide lines and a signed total; local discrepancies count once", t => {
+  const id = "NY/single/renter";
+  const sample = launchCase("NY", "renter");
+  const row = readTable("policyengine").get(id);
+  assert.ok(sample && row);
+  // Stage one Northeast worksheet. P4-NE's NYC/Yonkers benchmark, IRS $458 cell, and fuel worksheet.
+  const defaultCity = (60000 / 75000) * ((8584629 * 2201 + 212603 * 563) / 20002427);
+  const gallons = (8823.500946 * 1.609344 * 9) / 100 / 3.785411784;
+  const sheet: Record<string, string> = {
+    sales: String((458 * 8.54) / 4),
+    property: "0",
+    federal_gasoline: String(gallons * 0.184),
+    state_gasoline: String(gallons * (0.2385 + 0.1375 / 42)),
+    "county-income": "0",
+    "city-income": "0",
+    "default-county-income": "0",
+    "default-city-income": String(defaultCity),
+    // The standard deductions apply in both places. The local charge has no effect on either income tax.
+    "default-federal-income": row.income_tax,
+    "default-state-income": row.state_income_tax,
+    "default-local-refund": "0",
+  };
+  handStates.add("NY");
+  t.after(() => {
+    handStates.delete("NY");
+  });
+  const compare = (cells = sheet) => {
+    const run = comparisons(new Map([[id, row]]), new Map([[id, cells]]), [sample]).next().value;
+    assert.ok(run);
+    return run;
+  };
+  assert.equal(defaultCity.toFixed(2), "760.49");
+  assert.ok(acceptsRun(compare()));
+  for (const field of Object.keys(sheet).filter(k => k.startsWith("default-"))) {
+    assert.ok(!acceptsRun(compare({ ...sheet, [field]: "" })), field);
+  }
+  assert.ok(!acceptsRun(compare({ ...sheet, "default-city-income": "0" })));
+  assert.ok(
+    !acceptsRun(compare({ ...sheet, "default-county-income": String(defaultCity), "default-city-income": "0" })),
+  );
+  const small = { ...sheet, "default-city-income": String(defaultCity - 10) };
+  assert.ok(acceptsRun(compare(small)));
+  assert.ok(!acceptsRun(compare({ ...small, sales: String(Number(sheet.sales) - 10) })));
+  row.local_income_tax_before_refundable_credits = "10";
+  const peOnly = compare();
+  assert.equal(peOnly.local, -10);
+  assert.equal(peOnly.handDelta?.toFixed(2), "0.00");
+  assert.ok(acceptsRun(peOnly));
+  // Raising the aligned levy changes both local component comparisons and the actual signed total by $10.
+  row.local_income_tax_before_refundable_credits = "0";
+  const tax = sample.result.tax;
+  assert.equal(tax.status, "complete");
+  const city = tax.lines.find(l => l.id === "city-income");
+  assert.ok(city);
+  city.amount = 10;
+  tax.netYearlyTax += 10;
+  const both = compare();
+  assert.equal(both.local, 10);
+  assert.ok(both.handComponents.includes(10));
+  assert.ok(acceptsRun(both));
+});
+
+test("material component differences survive offsetting taxes and hand expectations", () => {
+  const pass = {
+    complete: true,
+    delta: -15,
+    handDelta: 0,
+    handComponents: [0],
+    worksheetTotals: [],
+    federal: 0,
+    stateTax: -15,
+    local: 0,
+    localWage: 0,
+    occupational: 0,
+    localRefund: 0,
+    payroll: 0,
+    federalRefund: 0,
+    stateRefund: 0,
+    federalBeforeRefund: 0,
+    stateBeforeRefund: 0,
+    federalEitc: 0,
+    programCredit: 0,
+    socialSecurity: 0,
+    medicare: 0,
+    additionalMedicare: 0,
+    statePayrollTax: 0,
+    worstPayrollProgram: 0,
+  };
+  assert.ok(acceptsRun(pass));
+  for (const variation of [
+    { complete: false },
+    { handDelta: undefined },
+    { delta: 16, handDelta: -2 },
+    { delta: -9, handDelta: -9 },
+    { delta: NaN },
+    { delta: 12.71, federal: -448.99, stateTax: 461.7 },
+    { statePayrollTax: 0, worstPayrollProgram: 16 },
+    { handComponents: [-16, 16] },
+  ])
+    assert.ok(!acceptsRun({ ...pass, ...variation }));
+});

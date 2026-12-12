@@ -4,6 +4,7 @@ import {
   byStatus,
   CoverageError,
   dependentExemptions,
+  federalLines,
   makeBase,
   number,
   requireElection,
@@ -114,6 +115,29 @@ export const arkansas = fixedCandidates(context => {
   const p = program.params;
   const status = arkansasStatus(input.filingUnit);
   const incomes = options.filing === "separate-on-one-return" ? roundedSpouseIncomes(input) : undefined;
+  const claim = input.filingUnit.dependentCare ?? input.filingUnit.paScheduleDC;
+  const excluded =
+    claim?.excludedDependentCareBenefits ?? federalLines(input).additionalLines.careExcludedBenefits ?? 0;
+  const addition =
+    excluded && program.program === "ar-deduction-election-care-v1"
+      ? Math.max(0, excluded - number(p, "care-exclusion-limit", "USD/year"))
+      : 0;
+  let firstAddition = 0;
+  if (addition) {
+    income.adjustedGrossIncome += addition;
+    income.additions += addition;
+    if (incomes) {
+      const first = input.filingUnit.ar2441?.firstSpouseWageAddition;
+      if (first === undefined || first > addition)
+        throw new CoverageError(
+          "ar2441.firstSpouseWageAddition",
+          "Allocate the Arkansas-taxable W-2 benefits between the spouse columns. See https://github.com/yuorme/tax-visualizer/issues/669.",
+        );
+      firstAddition = first;
+      incomes[0] += first;
+      incomes[1] += addition - first;
+    }
+  }
   const agi = incomes ? incomes[0] + incomes[1] : income.adjustedGrossIncome;
   const medical =
     input.elections.state === "itemized"
@@ -130,7 +154,7 @@ export const arkansas = fixedCandidates(context => {
     const base = makeBase(
       input,
       { ...income, deduction, exemptions: exemption(context) },
-      { medicalDeduction: medical },
+      { medicalDeduction: medical, ...(addition && { careWageAddition: addition }) },
     );
     return [{ ...base, filingStatus: status }];
   }
@@ -149,7 +173,14 @@ export const arkansas = fixedCandidates(context => {
       ? Math.min(incomes[1], byStatus(p, "standard-deduction", "married-filing-separately"))
       : deduction - first;
   const allocations = requireAllocation(options, [first, second], true);
-  return splitBases(context, incomes, allocations);
+  const bases = splitBases(context, incomes, allocations);
+  return addition
+    ? bases.map((base, i) => ({
+        ...base,
+        additions: i === 0 ? firstAddition : addition - firstAddition,
+        returnLines: { ...base.returnLines, careWageAddition: addition },
+      }))
+    : bases;
 });
 
 export const kentucky = fixedCandidates(context => {

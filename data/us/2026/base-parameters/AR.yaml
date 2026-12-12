@@ -1,0 +1,12 @@
+ar-base:
+  # AR2441 Part III lines 20 and 25, carried forward from 2025 (#669).
+  care-exclusion-limit:
+    status: available
+    value: 5000
+    unit: USD/year
+    evidence:
+      sources: [p4-sc-ar-care-form, p4-sc-ar-care-instructions]
+      vintage: "2025 worksheet carried into 2026"
+      basis: derived
+      estimated: true
+      derivation: Arkansas retained section 129 as of January 1, 2005. Apply the AR2441 resident wage exclusion.

@@ -6,14 +6,15 @@ import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchem
 // premiums and repayments and includes workers' compensation offsets (so SSA-1099/RRB-1099 Box 5
 // net benefits after repayments and before Medicare premiums cannot exceed gross). Taxable is the
 // filed Form 1040 line 6b portion. Nontaxable is the Schedule R line 13a amount (generally Box 5
-// minus taxable; repayments can reduce it below gross minus taxable).
+// minus taxable). A negative Box 5 is entered as a signed nontaxable amount with zero taxable.
 const statementAmount = nonnegativeSchema.multipleOf(0.01);
 const benefitStatement = z
   .strictObject({
     gross: statementAmount,
     taxable: statementAmount,
-    nontaxable: statementAmount.optional(),
+    nontaxable: z.number().multipleOf(0.01).optional(),
   })
+  .refine(b => (b.nontaxable ?? 0) >= 0 || b.taxable === 0, "An excess repayment has zero taxable benefits")
   .refine(
     b => Math.round(b.taxable * 100) + Math.round((b.nontaxable ?? 0) * 100) <= Math.round(b.gross * 100),
     "Benefit portions cannot exceed gross benefits",
@@ -284,6 +285,16 @@ export const filingUnitSchema = z
           .optional(),
       })
       .optional(),
+    ar2441: z
+      .strictObject({
+        // AR1000EC approved child-days and other qualifying child-days, for the whole claim.
+        attendance: z
+          .strictObject({ approvedDays: z.int().nonnegative(), otherDays: z.int().nonnegative() })
+          .refine(days => days.approvedDays + days.otherDays > 0, "Enter at least one day of Arkansas care")
+          .optional(),
+        firstSpouseWageAddition: nonnegativeSchema.int().optional(),
+      })
+      .optional(),
     dependentCare: dependentCare.optional(),
     // Older saves contain filed net expenses and a receipt declaration. New claims use dependentCare.
     paScheduleDC: z
@@ -320,6 +331,8 @@ export const filingUnitSchema = z
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
           monthsInHome: nonnegativeSchema.int().max(12),
+          // Highest eligible R-10614 rating for this child. Zero confirms no qualifying certificate.
+          laCertifiedCareStars: z.int().min(0).max(5).optional(),
           // Confirmed membership on Oregon Schedule OR-WFHDC lines 11–15 (custody, residence and relationship).
           orWfhdcHouseholdMember: z.boolean().optional(),
           // IN-DEP boxes E/F. A prior allowable exemption counts even when nobody claimed it.

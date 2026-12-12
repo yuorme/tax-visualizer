@@ -56176,7 +56176,7 @@ employeePayroll:
   status: available
   programs:
     - id: hi-temporary-disability
-      program: hi-temporary-disability
+      program: hi-temporary-disability-v2
       stage: employee-payroll
       effective:
         from: 2026-01-01
@@ -56189,13 +56189,15 @@ employeePayroll:
         sources:
           - p4-w-hi-tdi
           - p4-w-hi-tdi-wages
+          - p770-hi-hrs-392-3
+          - p770-hi-hrs-383-11
         vintage: "2026"
         basis: derived
         estimated: true
-        derivation: "Statutory upper-bound employee TDI cost used conservatively because actual employer plan premium
-          not carried: min(.5%grossweeklywage,7.50,halfplanpremium if known). Assume52uniform paid weeks and
-          ordinary eligible employment; gross cash wage base before optional retirement/health deductions.
-          This estimates withholding, not a universally required flat tax."
+        derivation: Statutory upper-bound employee TDI withholding assumes 52 uniform paid weeks and ordinary
+          covered employment. HRS §392-3 incorporates the medical-plan exclusion in §383-11(1)(C). Subtract
+          qualifying Section 125 health premiums before applying the weekly wage and contribution caps.
+          Half the actual TDI plan premium may lower the employee charge.
       params:
         rate:
           status: available
@@ -56232,8 +56234,7 @@ employeePayroll:
           value: 0.5
           unit: fraction
           evidence: *a513
-        wage-base: Gross cash wages; uniform52weekly periods, no125/401k exclusion assumed. Actual half-premium can
-          lower assessment; default is statutory maximum.
+        wage-base: Gross cash wages less qualifying Section 125 health premiums, spread over 52 equal paid weeks.
     - id: hi-prepaid-health-premium-limit
       program: hi-prepaid-health-premium-limit
       stage: employee-payroll

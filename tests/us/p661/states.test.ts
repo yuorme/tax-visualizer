@@ -7,6 +7,7 @@ import { calculate, candidate } from "../p5/helpers.ts";
 import { input } from "../p6c-mw/helpers.ts";
 import { input as paInput } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
+import care763 from "../p763/golden.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
 function forState(home: UsScenario["home"]) {
@@ -270,7 +271,14 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
     s.filingUnit.dependentCare = { persons: [] };
     assert.deepEqual(result(), baseline, jurisdiction);
     s.filingUnit.dependentCare.persons.push({ personId: "child-5", ageAtCare: 5, netExpenses: 3000 });
-    if (probe.deferred.includes(jurisdiction.slice(3))) {
+    if (jurisdiction === "US-AR" || jurisdiction === "US-KY") {
+      const actual = stateResult(s, data);
+      assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.federal);
+      assert.equal(
+        jurisdiction === "US-AR" ? actual.credit("ar-dependent-care") : actual.credit("ky-dependent-care"),
+        jurisdiction === "US-AR" ? care763.ar.ordinary : care763.ky.ordinary,
+      );
+    } else if (probe.deferred.includes(jurisdiction.slice(3))) {
       const gaps = incomplete(s, data);
       assert.ok(
         gaps.some(g =>
@@ -344,7 +352,12 @@ for (const probe of golden.stateCareProbes) {
       assert.equal(calculate(s, candidate(), year.federal).additionalLines.dependentCareCredit ?? 0, probe.federal);
       if (jurisdiction === "US-OR" && probe.or !== undefined)
         assert.equal(stateResult(s, data).credit("or-working-family-dependent-care"), probe.or);
-      if (probe.deferred.includes(jurisdiction.slice(3))) {
+      if (jurisdiction === "US-AR" || jurisdiction === "US-KY") {
+        const actual = stateResult(s, data);
+        // A qualifying, fully reimbursed row produces an explicit zero. No qualifying row omits Form 2441.
+        assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.excluded ? 0 : undefined);
+        assert.equal(actual.credit(jurisdiction === "US-AR" ? "ar-dependent-care" : "ky-dependent-care"), 0);
+      } else if (probe.deferred.includes(jurisdiction.slice(3))) {
         assert.equal(bar.incomeTax.status, "incomplete", jurisdiction);
         assert.ok(
           bar.incomeTax.gaps.some(g =>
