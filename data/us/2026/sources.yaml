@@ -1693,6 +1693,20 @@ p4-w-hi-tdi-wages:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p770-hi-hrs-392-3:
+  label: Hawaii Revised Statutes §392-3 (TDI wage definition)
+  publisher: Hawaii State Legislature
+  url: https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0392/HRS_0392-0003.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p770-hi-hrs-383-11:
+  label: Hawaii Revised Statutes §383-11 (excluded payments)
+  publisher: Hawaii State Legislature
+  url: https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0383/HRS_0383-0011.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
 p4-w-hi-rates:
   label: Tax Rate Schedules For Taxable Years Beginning After December 31, 2024
   publisher: Hawaii Department of Taxation
