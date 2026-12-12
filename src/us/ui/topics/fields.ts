@@ -526,7 +526,7 @@ export function fieldsFor(
           entered: ss?.nontaxable !== undefined,
           entry: ss?.nontaxable === undefined ? "" : formatCents(ss.nontaxable),
           effective: ss?.nontaxable !== undefined ? formatCents(ss.nontaxable) : ss ? "Not entered" : "0",
-          hint: "Optional per-recipient share of nontaxable Social Security benefits for Schedule R line 13a (generally this recipient's SSA-1099 Box 5 net benefits minus their taxable share; on a joint return, both spouses' shares add up to Schedule R line 13a). Taxable plus nontaxable benefits cannot exceed this recipient's gross benefits. Leave blank if Schedule R does not apply.",
+          hint: "Enter this recipient's nontaxable Social Security benefits, generally SSA-1099 Box 5 minus their taxable share. Both spouses' shares on a joint return add up to Schedule R line 13a. The spending estimate also uses this amount to select the IRS sales tax table row.",
           set(raw) {
             applySocialSecurity(adult, n, new Map([[nontaxableId, raw]]));
           },

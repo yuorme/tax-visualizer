@@ -1,4 +1,4 @@
-import { outsideWorkingAgeCoverage, overridesFor, parseScenario } from "../../contracts/household.ts";
+import { outsideWorkingAgeCoverage, overridesFor, parseScenario, type UsScenario } from "../../contracts/household.ts";
 import type {
   HouseholdDefaultsResolver,
   JurisdictionInputsResolver,
@@ -7,6 +7,7 @@ import type {
 } from "../../contracts/stages.ts";
 import type { Covered, Datum, Evidence, ResolvedInput, Unit } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
+import { benefitStatements } from "../federal/seniors.ts";
 import { resolveIndianaCountyTax } from "../state/base/regions/mw/indiana.ts";
 import { decimalProduct } from "../wage-arithmetic.ts";
 
@@ -89,32 +90,32 @@ function moneyCents(value: number): bigint {
 function spending(
   home: JurisdictionData | undefined,
   workers: SharedHouseholdQuantities["workers"],
-  familySize: number,
-  grossAnnualWagesCents: bigint,
-  taxablePensionCents: bigint,
+  scenario: UsScenario,
 ): ResolvedInput<"USD/year"> {
   const grid = home?.sales.spending;
   if (!grid || grid.method === "missing") return missing("USD/year", grid?.reason ?? "Home jurisdiction data missing");
-  if (grid.method !== "bls-alaska" && workers.status === "incomplete") {
-    return missing("USD/year", "Wage bases needed for IRS table income are missing");
+  const { adults, dependents } = scenario.filingUnit;
+  const familySize = adults.length + dependents.length;
+  let incomeCents = adults.reduce((sum, a) => sum + moneyCents(a.annualQualifyingPension ?? 0), 0n);
+  let unknownBenefitCents = 0n;
+  if (grid.method === "bls-alaska") {
+    incomeCents += adults.reduce((sum, a) => sum + moneyCents(a.grossAnnualWages), 0n);
+  } else {
+    if (workers.status === "incomplete")
+      return missing("USD/year", "Wage bases needed for IRS table income are missing");
+    for (const w of workers.value) {
+      incomeCents +=
+        moneyCents(w.grossAnnualWages) - moneyCents(w.section125Reduction) - moneyCents(w.traditional401kReduction);
+    }
+    incomeCents += moneyCents(scenario.homeOverrides?.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount ?? 0);
+    // Schedule A worksheet line 1 uses AGI plus nontaxable benefits. Repayments can put net benefits below gross.
+    for (const b of benefitStatements(scenario.filingUnit)) {
+      const taxable = moneyCents(b.taxable);
+      incomeCents += taxable;
+      if (b.nontaxable !== undefined) incomeCents += moneyCents(b.nontaxable);
+      else unknownBenefitCents += moneyCents(b.gross) - taxable;
+    }
   }
-  // BLS uses income before taxes: gross household wages in the wage-only launch, without P5 reductions.
-  // IRS grids use P5's accepted gross less accepted reductions, each rounded before integer-cent arithmetic.
-  // No additional AGI adjustment or nontaxable income is modelled. P5's floating wage subtotal stays unchanged.
-  const wageCents =
-    grid.method === "bls-alaska"
-      ? grossAnnualWagesCents
-      : workers.status === "complete"
-        ? workers.value.reduce(
-            (sum, w) =>
-              sum +
-              moneyCents(w.grossAnnualWages) -
-              moneyCents(w.section125Reduction) -
-              moneyCents(w.traditional401kReduction),
-            0n,
-          )
-        : 0n;
-  const incomeCents = wageCents + taxablePensionCents;
   // A printed inclusive whole-dollar upper bound includes its cents up to the next whole dollar.
   const row = grid.rows.find(
     r =>
@@ -124,6 +125,12 @@ function spending(
       (r.familySizeThrough === null || familySize <= r.familySizeThrough),
   );
   if (!row) return missing("USD/year", "No spending cell for home table income and IRS family size");
+  if (row.incomeThrough !== null && incomeCents + unknownBenefitCents >= moneyCents(row.incomeThrough) + 100n) {
+    return missing(
+      "USD/year",
+      "Enter nontaxable Social Security or railroad benefits, or enter annual taxable spending",
+    );
+  }
   if (grid.method !== "irs-state-cell") {
     return { status: "available", value: row.value, unit: "USD/year", origin: "Default", evidence: grid.evidence };
   }
@@ -135,7 +142,7 @@ function spending(
     origin: "Default",
     evidence: derivedEvidence(
       [grid, grid.headingRate],
-      `Home IRS cell ${row.value} / source-edition heading rate ${grid.headingRate.value}; table income cents ${incomeCents}, family size ${familySize}. Shopper spending only, not a Schedule A deduction.`,
+      `Home IRS cell ${row.value} / source-edition heading rate ${grid.headingRate.value}; table income cents ${incomeCents}${unknownBenefitCents ? `–${incomeCents + unknownBenefitCents}` : ""}, family size ${familySize}. Shopper spending only, not a Schedule A deduction.`,
     ),
   };
 }
@@ -217,13 +224,7 @@ export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalc
       },
       annualTaxableSpending:
         entries.annualTaxableSpending === undefined
-          ? spending(
-              home,
-              workers,
-              filingUnit.adults.length + filingUnit.dependents.length,
-              filingUnit.adults.reduce((sum, worker) => sum + moneyCents(worker.grossAnnualWages), 0n),
-              filingUnit.adults.reduce((sum, adult) => sum + moneyCents(adult.annualQualifyingPension ?? 0), 0n),
-            )
+          ? spending(home, workers, scenario)
           : entered(entries.annualTaxableSpending, "USD/year"),
       homeValue: resolveInput(
         home?.housing.medianOwnerValue ?? { status: "missing", unit: "USD", reason: "Home value default missing" },

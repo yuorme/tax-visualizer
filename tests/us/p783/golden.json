@@ -1,0 +1,11 @@
+{
+  "retiredJoint": [
+    { "home": "US-AZ", "spending": 14392.857142857143, "sales": 1226.27 },
+    { "home": "US-CA", "spending": 13379.310344827586, "sales": 1202.8 },
+    { "home": "US-DC", "spending": 13400, "sales": 804 },
+    { "home": "US-OR", "spending": 14714.27563508651, "sales": 0 },
+    { "home": "US-AK", "spending": 15614.024186967614, "sales": 284.18 }
+  ],
+  "indianaBoundary": [{ "railroadNontaxable": 1049.99, "sales": 704 }, { "railroadNontaxable": 1050, "sales": 759 }],
+  "minnesotaRecovery": { "sales": 606.95 }
+}
