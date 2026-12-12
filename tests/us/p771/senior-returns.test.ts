@@ -194,7 +194,13 @@ test("a real bill replaces only the home parcel, and an entered value cannot inh
   s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 1234 };
   const { results } = calculateHousehold(s, columns);
   const bill = (code: string) => results.find(r => r.jurisdiction === code)?.inputs.annualOwnerTax;
-  assert.deepEqual(bill("US-FL"), { status: "available", origin: "User-entered", unit: "USD/year", value: 1234 });
+  assert.deepEqual(bill("US-FL"), {
+    status: "available",
+    origin: "User-entered",
+    unit: "USD/year",
+    value: 1234,
+    estimated: false,
+  });
   const texas = bill("US-TX");
   assert.ok(texas?.status === "available" && texas.origin === "Default");
   assert.equal(texas.value, 2700);
