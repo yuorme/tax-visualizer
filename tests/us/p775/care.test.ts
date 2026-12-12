@@ -4,6 +4,7 @@ import { createStateCreditCalculator } from "../../../src/us/engine/state/credit
 import { input as stageInput, complete as value } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
+import recipients from "./recipient-golden.json" with { type: "json" };
 
 const calculate = createStateCreditCalculator({ federalData: year.federal });
 function filed(state: "AR" | "LA", income: number, lines: Record<string, number>, ages = [8]) {
@@ -34,12 +35,53 @@ test("Louisiana computes the unreduced credit from filed line 6 at $25,000, incl
   ]) {
     const lines: Record<string, number> = { careExpenseBasis: basis, dependentCareCredit: 0 };
     const input = filed("LA", 25000, lines);
+    input.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 8, netExpenses: 3000 }] };
     assert.equal(value(calculate(input)).returnLines["credit:la-dependent-care:refundable:applied"], expected);
     delete lines.dependentCareCredit;
     assert.equal(value(calculate(input)).returnLines["credit:la-dependent-care:refundable:applied"], expected);
   }
   const mixed = filed("LA", 25000, { careExpenseBasis: 3000 }, [8, 20]);
   assert.equal(calculate(mixed).status, "incomplete");
+});
+
+test("Louisiana filed line 6 needs the recipient even with one claimed child and one federal care recipient", () => {
+  const s = household("US-LA", {
+    status: "head-of-household",
+    wages: [25000],
+    dependents: [child(8, { id: "child-0" })],
+  });
+  const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
+  for (const [person, expected] of [
+    [{ personId: "child-0", ageAtCare: 8, netExpenses: 3000 }, recipients.child],
+    [
+      { personId: "parent", ageAtCare: 70, incapableOfSelfCare: true, residenceTestMet: true, netExpenses: 3000 },
+      recipients.parent,
+    ],
+  ] as const) {
+    s.filingUnit.dependentCare = { persons: [person] };
+    const result = complete(s, data);
+    const { careQualifyingPersons, careExpenseBasis, dependentCareCredit } = result.income.federal.additionalLines;
+    assert.deepEqual(
+      { careQualifyingPersons, careExpenseBasis, dependentCareCredit },
+      { careQualifyingPersons: 1, careExpenseBasis: 3000, dependentCareCredit: 86 },
+    );
+    assert.equal(result.credit("la-dependent-care:refundable"), expected);
+    const input = filed("LA", 25000, { careQualifyingPersons, careExpenseBasis, dependentCareCredit });
+    input.filingUnit.dependentCare = s.filingUnit.dependentCare;
+    assert.equal(value(calculate(input)).returnLines["credit:la-dependent-care:refundable:applied"], expected);
+    delete input.filingUnit.dependentCare;
+    const unknown = calculate(input);
+    assert.equal(unknown.status, "incomplete");
+    assert.ok(unknown.gaps.some(g => g.path === recipients.missing && g.reason.includes("under 13")));
+  }
+  const partial = filed("LA", 25000, { careQualifyingPersons: 2, careExpenseBasis: 3000 });
+  partial.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 8, netExpenses: 0 }] };
+  assert.equal(calculate(partial).status, "incomplete");
+  const unpaid = filed("LA", 25000, { careQualifyingPersons: 1, careExpenseBasis: 3000 });
+  unpaid.filingUnit.dependentCare = partial.filingUnit.dependentCare;
+  assert.equal(value(calculate(unpaid)).returnLines["credit:la-dependent-care:refundable:applied"], 0);
+  const noChild = filed("LA", 25000, { careExpenseBasis: 3000 }, [70]);
+  assert.equal(value(calculate(noChild)).returnLines["credit:la-dependent-care:refundable:applied"], recipients.parent);
 });
 
 test("Louisiana resolves zero ordinary and workforce awards on either side of the refund cutoff", () => {

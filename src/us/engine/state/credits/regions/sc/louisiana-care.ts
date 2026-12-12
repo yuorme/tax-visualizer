@@ -1,5 +1,6 @@
 import { form2441, netCareExpense, section21Persons } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { federalCareLine } from "../../form-2441-match.ts";
 import {
@@ -37,7 +38,9 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
   // A child who turned 13 this year may have received care at 12.
   if (!children.some(child => child.age <= age)) return { credit: 0 };
   const lines = federalLines(input).additionalLines;
-  let allChildren: boolean;
+  // Federal care can include an incapable relative outside the tax-dependent roster.
+  let allChildren = false;
+  let basis = lines.careExpenseBasis;
   if (unit.dependentCare) {
     const persons = federalData
       ? (section21Persons(
@@ -45,26 +48,23 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
           program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params,
         ) ?? [])
       : unit.dependentCare.persons;
-    const eligible = persons.filter(p => p.ageAtCare < age && children.some(child => child.id === p.personId));
-    if (!eligible.length) return { credit: 0 };
-    allChildren = eligible.length === persons.length;
-    if (federalData && (!allChildren || lines.careTentativeCredit === undefined))
-      return { credit: computedForm(env, eligible.map(netCareExpense))?.careTentativeCredit ?? 0 };
-  } else {
-    // Anonymous expenses could include an incapable spouse, older dependent or nondependent.
-    const count = unit.paScheduleDC?.qualifyingExpenses.length ?? lines.careQualifyingPersons;
-    allChildren =
-      unit.adults.length === 1 &&
-      unit.dependents.every(d => children.includes(d) && d.age < age) &&
-      (count === undefined || count <= children.length);
+    if (lines.careQualifyingPersons === undefined || lines.careQualifyingPersons === persons.length) {
+      const eligible = persons.filter(p => p.ageAtCare < age && children.some(child => child.id === p.personId));
+      if (!eligible.length) return { credit: 0 };
+      allChildren = eligible.length === persons.length;
+      const expenses = eligible.map(netCareExpense);
+      if (federalData && (!allChildren || (lines.careTentativeCredit === undefined && basis === undefined)))
+        return { credit: computedForm(env, expenses)?.careTentativeCredit ?? 0 };
+      if (basis !== undefined) basis = Math.min(basis, Math.round(decimalSum(...expenses)));
+    }
   }
   let credit = lines.careTentativeCredit;
   if (credit === undefined) {
     if (unit.paScheduleDC && federalData) credit = computedForm(env)?.careTentativeCredit ?? 0;
-    else if (lines.careExpenseBasis === 0 || lines.careNetExpenses === 0) credit = 0;
-    else if (federalData && lines.careExpenseBasis !== undefined) {
+    else if (basis === 0 || lines.careNetExpenses === 0) credit = 0;
+    else if (federalData && basis !== undefined) {
       const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
-      credit = roundProduct(lines.careExpenseBasis, section21Rate(env, rule.params));
+      credit = roundProduct(basis, section21Rate(env, rule.params));
     } else if (lines.dependentCareCredit === 0)
       throw new CoverageError(
         "dependentCare",
