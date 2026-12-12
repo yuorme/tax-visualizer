@@ -4,15 +4,14 @@
 Shared rules are in `AGENTS.md` above. This file holds only what is specific to Claude Code.
 
 ## Your part
-Fill the roles the Roles table gives Claude Code; as orchestrator, dispatch the rest to the agent it names, even
-when the work looks quick enough to do yourself. Use the fallback column only when that agent is unavailable, and
-say so in the dispatch.
+As orchestrator, delegate even quick jobs. The Roles table names the primary agent. Follow
+[Usage limits](#usage-limits) to dispatch the provider, model and effort selected by `quota-router plan`.
 
 ## Claude subagents
 `.claude/agents/` registers `coder`, `data-collector` and `reviewer`; the harness gives each its own worktree, so the
 brief names the base branch and you don't create one. Their bodies and `.claude/skills/` only point at `docs/agents/`,
-so rules go there. Use `coder` as the fallback for Codex's coder rows, `data-collector` for the data fallback and
-`reviewer` for Claude's reviews. Pass `model` and `effort` on every Agent call under AGENTS.md's model rules.
+so rules go there. When the plan selects Claude Code, use the subagent for the role and pass the planned `model`
+and `effort` on every Agent call. Frontmatter and tool settings supply defaults.
 
 ## Dispatching Codex
 _Orchestrator only; reviewers and coders skip this section._
@@ -22,11 +21,11 @@ you're notified on exit, never polling:
 `fnm exec --using=26 codex exec --approve-for-me -m <id> -c model_reasoning_effort='"<level>"'
 -c model_auto_compact_token_limit=350000 -c sandbox_workspace_write.network_access=true -C <worktree>
 -o <scratchpad>/<name>.out - < <scratchpad>/<name>.md > <scratchpad>/<name>.log 2>&1`, with the model and effort
-from the plan and AGENTS.md's effort rules. Codex runs `npm ci`, `gh`, `git push` and `fetch-source` and escalates
-commits and browser commands. Assign it the git, pull request and verdict steps. Read only `<name>.out`;
+from the plan. Codex runs `npm ci`, `gh`, `git push` and `fetch-source` and escalates commits and browser commands.
+Assign it the git, pull request and verdict steps. Read only `<name>.out`;
 `grep -m1 'session id'` and `grep -A1 'tokens used'` on `<name>.log` give the rest (a running total once resumed).
-Plan review fixes for Astra with `fixer-simple` or `fixer` per [orchestrator.md](docs/agents/orchestrator.md).
-When reusing an Astra author session, run `codex exec resume <id>` inside its worktree with the planned `-m`, `-c`
+For fix rounds, follow [orchestrator.md](docs/agents/orchestrator.md). When reusing an Astra author session,
+run `codex exec resume <id>` inside its worktree with the planned `-m`, `-c`
 and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (omit `--approve-for-me`
 and `-C`). Codex reviews start a fresh session with `docs/agents/reviewer.md` in the persistent detached worktree
 `.claude/worktrees/rev-codex` (this session only, one at a time); any other Codex review uses a temporary detached
@@ -43,7 +42,7 @@ Run `npm run limits` at startup, at check-ins and **before planning each dispatc
   merges and finished results, save the handoff and wait. At 100% or above, pause new tasks and defer results until
   reset. Acknowledge notifications in one line. Both holds cover every provider. Opus reviews require seven-day
   Claude usage below 90%.
-- At 95% or higher Codex weekly usage, hold Codex jobs and fix rounds. Apply the
+- At 95% or higher Codex weekly usage, hold Codex dispatches, including fixes. Apply the
   [in-flight takeover rule](docs/agents/orchestrator.md#orchestrator-role) before considering Claude.
 - At startup (including restarts) and each check-in, arm a one-shot one minute after Claude's five-hour reset and
   after Codex's weekly reset when it blocks work. Reuse matching `CronList` entries or `CronCreate` in local time
@@ -51,23 +50,22 @@ Run `npm run limits` at startup, at check-ins and **before planning each dispatc
   rollout's weekly `resets_at` under `~/.codex/sessions` for Codex. Ask the user if the reset is still unknown.
   A short Claude wait can also use one background `npm run wait:limits` within Bash's two-hour cap.
 
-Run `quota-router plan --role <role> [--exclude <model>]... --json` with only eligible candidates. Until
-[strict tiers](https://github.com/yuorme/quota-router/issues/23) land, start with
-`--exclude opus --exclude sonnet --exclude claude-opus-5-5`. For `reporter`, keep agy's `claude-opus-5-5` and
-try each candidate in table order. For other roles, restrict the first pass to the preferred candidates (Codex for
-coding, Astra for fixes, or the preferred review slot or returning reviewer per AGENTS.md). Try eligible non-Claude
-fallbacks next. Re-plan with eligible Claude Code models only if no prior pass returned `run` and the work cannot
-wait. Retain all usage, author and paired-slot exclusions across fallback passes.
+1. Plan among eligible models for the job or paired slot. From the repo, run
+   `quota-router plan --role <role> [--exclude <model>]... --json`. Elsewhere, pass `--project ~/.quota-router.toml`.
+   Until [strict tiers](https://github.com/yuorme/quota-router/issues/23) land,
+   start with `--exclude opus --exclude claude-opus-5-5` (keep agy's Opus for `reporter`). Use exact configured IDs.
+   For reviews, exclude every author model and the other paired reviewer under all their configured IDs on every pass.
+   On `run`, dispatch the selected provider, model and effort, e.g. `agy --model gemini-4-neon-medium --effort medium`.
+2. Apply AGENTS.md's pairing and [usage-wait rules](AGENTS.md#when-an-agent-or-model-is-out) before expanding
+   eligibility. Plan each paired slot separately. If its reviewer is usage-paused, keep that slot
+   open until recheck, even if a fallback can run. Include eligible Claude Code models only if the first pass
+   yields no `run` and the work cannot wait. Keep usage and review exclusions in force.
+3. On `hold`, `veto` or `wait`, report the reasons and inspect eligible candidates in `considered` across passes.
+   Schedule the earliest dated `wait_until`. Also re-plan when a running job ends if any candidate waits on
+   concurrency (`wait` with null `wait_until`). When both triggers exist, re-plan on whichever fires first.
 
-Pass each Claude exclusion with `--exclude` using the exact model ID from `~/.quota-router.toml`. For reviews,
-also pass `--exclude` for every author model and the other paired reviewer, using all configured IDs for each
-(e.g. `opus` and `claude-opus-5-5`).
-
-- On `run`, dispatch the selected provider/model with AGENTS.md's effort overrides. For agy, pass
-  `agy --model <model>-<effort>`, e.g. `gemini-4-neon-medium`.
-- On `wait`, schedule a one-shot at `wait_until`, or re-plan after a running job ends if null. On `hold` or `veto`,
-  report the reasons, hold dispatch and schedule the earliest timed `wait_until` in `considered`, if present.
-- If the binary is missing or exits 2, use the usage ladder and the user table's eligible role order.
+If the binary is missing or exits 2, use the repo's usage ladder and the user table's eligible role order. Before
+dispatching to agy, check the selected model's pool directly with `agy usage --json`.
 
 Record the ID from `quota-router log-job start --provider P --model M --role R` in the dispatch log. Close completed,
 failed and cancelled jobs with `quota-router log-job end <id>` (add `--tokens N` when known). At check-ins run

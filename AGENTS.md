@@ -70,13 +70,15 @@ Agent shells use `fnm exec --using=26 <cmd>` (system Node v16). Install exact pi
 ## Roles
 The **orchestrator** (the main session) scopes issues, dispatches, runs reviews, queues merges and writes retros.
 A **coder** or **data-collector** implements one issue on its own branch; a **reviewer** judges a finished branch
-cold. Role files: `docs/agents/<role>.md`. This table is the only place that assigns tools; edit it to reassign.
+cold. Role files live in `docs/agents/<role>.md`. This table names the primary agent. Codex can stand in as
+orchestrator. For dispatched work, `~/.quota-router.toml` orders the fallbacks, with non-Claude models first and
+Claude Code last.
 
-| Work | Role | Agent | Fallback |
-| --- | --- | --- | --- |
-| Planning, dispatch, merge decisions, retros | orchestrator | Claude Code | Codex |
-| Code: engine, rules, schema, scripts, tests, UI, debugging | coder | Codex | Claude Code |
-| A year's or a program's figures | data-collector | Codex | Claude Code |
+| Work | Role | Primary agent |
+| --- | --- | --- |
+| Planning, dispatch, merge decisions, retros | orchestrator | Claude Code |
+| Engine, rules, schema, scripts, tests, UI, debugging | coder | Codex |
+| A year's or a program's figures | data-collector | Codex |
 
 Split mixed UI and engine issues into stacked branches (engine first), or assign the issue to whoever owns most of it.
 
@@ -90,13 +92,15 @@ Record the class, exact model ID and effort in the brief and retro.
 | Simple | Mechanical work, Markdown, one-area fixes, small UI tweaks | `coder-simple` |
 | Normal | Schema, scripts, tests, ordinary UI | `coder-normal` |
 | Normal | Engine rules | `coder-engine` |
-| Complex | Engine refactors (Astra `high`), complicated UI (Astra `xhigh`) | `coder-complex` |
+| Complex | Engine refactors, complicated UI changes | `coder-complex` |
 | Data | A year's or a program's figures | `data-collector` |
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
 reviews, including models used for fixes. Sol and Astra are distinct models. Use `reviewer-r1` for round 1 and
-`reviewer-r2` for later deltas. In round 1, Sol uses `max` for Complex and `xhigh` for Normal engine rules.
-Use `high` for other Sol reviews, including Data, scripts, docs and round-2 deltas. Wait if no reviewer qualifies.
+`reviewer-r2` for later deltas. Wait if no reviewer qualifies.
+
+For manual selection when the planner is unavailable, use Astra `high` for engine refactors and `xhigh` for
+complicated UI. For Sol reviews use `max` for Complex round 1, `xhigh` for Normal engine round 1 and `high` otherwise.
 
 Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent
 rule paths or add a household input shared across jurisdictions. Other PRs and every round 2 get one reviewer.
@@ -109,8 +113,8 @@ remaining eligible reviewers.
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
 needed. If a limit resets within a few hours and nothing is waiting on the work, wait instead. Apply outage rules
-after selecting an eligible model by class or usage. Re-plan the role with unavailable models excluded. Prefer
-another Codex model for coding and apply the paired-slot rules for reviews. Record the fallback or wait.
+after selecting an eligible model by class or usage. Re-plan with unavailable models excluded and apply the
+paired-slot rules for reviews. Record the fallback or wait.
 
 ## Running agents
 The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents
@@ -149,7 +153,7 @@ steps to any agent sent review fixes. Wrap every CI wait in `timeout` or a fixed
 
 ## Tool notes
 **Claude Code:** see `CLAUDE.md`. **Codex:** `.claude/` files don't configure Codex (tools, isolation,
-permissions); `.codex/hooks.json` does, and models come from the tier table. Create worktrees explicitly, follow
-the active sandbox and approvals, and put your actual model and effort in review headers. Dispatched with network
-on, do your own `npm ci`, `gh` and push steps; `.git` stays read-only, so request escalation for `git commit`, the
-browser and the like; a sandbox denial is never a reason to stop.
+permissions); `.codex/hooks.json` does. Map the task class to a role here and find its models in `~/.quota-router.toml`.
+Create worktrees explicitly, follow the active sandbox and approvals, and put your actual model and effort in review
+headers. Dispatched with network on, do your own `npm ci`, `gh` and push steps; `.git` stays read-only, so request
+escalation for `git commit`, the browser and the like; a sandbox denial is never a reason to stop.
