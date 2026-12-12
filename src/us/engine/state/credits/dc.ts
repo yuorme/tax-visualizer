@@ -379,7 +379,7 @@ export const districtCredits: CreditRegistry = {
           uncertainty += upper; // A subsidy or another claimant can reduce the award to zero.
           gap ??= new CoverageError(
             "dcChildCare",
-            "Enter the child's birth month, subsidy and claimant facts for Schedule ELC in Dependent care",
+            "Enter the child's birth month, subsidy and claimant facts for Schedule ELC",
           );
           // With known monthly payments, use a January birth, no DC subsidy and no competing claimant.
           // An annual total alone does not establish eligible Schedule ELC payments.
@@ -398,7 +398,7 @@ export const districtCredits: CreditRegistry = {
           if (upper)
             gap ??= new CoverageError(
               "dcChildCare.payments",
-              "Itemize the child's Schedule ELC payments by service month and facility in Dependent care",
+              "Itemize the child's care payments by service month and facility",
             );
           continue;
         }

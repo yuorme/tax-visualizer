@@ -79,7 +79,7 @@ export async function exerciseDcCare(page) {
   await selectFacts(first);
   await apply(first);
   await settled();
-  assert.match(await result.textContent(), /Itemize the child's Schedule ELC payments/);
+  assert.match(await result.textContent(), /Itemize the child's care payments/);
   await first.getByLabel("Schedule ELC payments", { exact: true }).selectOption("itemize");
   await first.getByLabel("Service month", { exact: true }).selectOption("8");
   await first.getByLabel("Qualified DC facility", { exact: true }).selectOption("true");
