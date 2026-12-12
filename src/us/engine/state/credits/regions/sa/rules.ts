@@ -13,7 +13,7 @@ import {
   resolvedEvidence,
   rows,
 } from "../../shared.ts";
-import type { CreditDefinition, CreditEnvironment } from "../../types.ts";
+import type { CreditComponentDefinition, CreditDefinition, CreditEnvironment } from "../../types.ts";
 import { companion, dependents, familySize, householdSize, poverty } from "./common.ts";
 
 /** Collected ordinary-household zeros retain their own evidence rather than silently disabling a program. */
@@ -236,7 +236,7 @@ export const westVirginiaFamily: CreditDefinition = {
   },
 };
 
-export const westVirginiaProperty: CreditDefinition = {
+export const westVirginiaProperty: CreditComponentDefinition = {
   order: 130,
   scope: "filing-unit",
   calculate: ({ input, applied }, { params }) => {
@@ -253,7 +253,12 @@ export const westVirginiaProperty: CreditDefinition = {
           round(contributionIncome * percentage(params, "income-contribution-percent")),
       ),
     );
-    const remaining = Math.max(0, input.schedule.taxBeforeCredits - (applied.get("wv-family-tax-credit-v1") ?? 0));
+    const remaining = Math.max(
+      0,
+      input.schedule.taxBeforeCredits -
+        (applied.get("wv-family-tax-credit-v1") ?? 0) -
+        (applied.get("wv-dependent-care-v1") ?? 0),
+    );
     const refund = Math.max(0, credit - remaining);
     return {
       // Section 11-21-23(b) restricts the refund, not the amount used to offset remaining tax.

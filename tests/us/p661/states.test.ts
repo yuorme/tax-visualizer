@@ -278,6 +278,17 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
         jurisdiction === "US-AR" ? actual.credit("ar-dependent-care") : actual.credit("ky-dependent-care"),
         jurisdiction === "US-AR" ? care763.ar.ordinary : care763.ky.ordinary,
       );
+    } else if (jurisdiction === "US-MS" || jurisdiction === "US-OK" || jurisdiction === "US-WV") {
+      // One eligible child, $3,000 at 35%, full resident share and sufficient state liability.
+      const awards = {
+        "US-MS": ["ms-dependent-care", Math.round(probe.federal * 0.25)],
+        "US-OK": ["ok-child-credit", Math.max(probe.federal * 0.2, 2200 * 0.05)],
+        "US-WV": ["wv-dependent-care", probe.federal * 0.5],
+      } as const;
+      const [id, amount] = awards[jurisdiction];
+      const actual = stateResult(s, data);
+      assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.federal);
+      assert.equal(actual.credit(id), amount);
     } else if (probe.deferred.includes(jurisdiction.slice(3))) {
       const gaps = incomplete(s, data);
       assert.ok(

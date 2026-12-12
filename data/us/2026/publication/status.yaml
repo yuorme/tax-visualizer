@@ -778,16 +778,6 @@ jurisdictions:
           - single-senior-retired/renter
           - single-senior-working-pension/owner
           - single-senior-working-pension/renter
-      - check: complete
-        path: ms-unused-dependent-care
-        issues:
-          - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
-        profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
   US-MO:
     status: withheld
     blockers:
@@ -1188,16 +1178,6 @@ jurisdictions:
           - single-senior-retired/renter
           - single-senior-working-pension/owner
           - single-senior-working-pension/renter
-      - check: complete
-        path: ok-unused-dependent-care
-        issues:
-          - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
-        profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
   US-OR:
     status: withheld
     blockers:
@@ -1516,16 +1496,6 @@ jurisdictions:
           - single-senior-retired/renter
           - single-senior-working-pension/owner
           - single-senior-working-pension/renter
-      - check: complete
-        path: wv-dependent-care-default
-        issues:
-          - 669
-        reason: "This household may qualify for a deferred care benefit or require a state income adjustment. See #669 (https://github.com/yuorme/tax-visualizer/issues/669)."
-        profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
   US-WI:
     status: withheld
     blockers:
