@@ -5,7 +5,14 @@ import type {
   SharedHouseholdQuantities,
   WageBaseCalculator,
 } from "../../contracts/stages.ts";
-import type { Covered, Datum, Evidence, Jurisdiction, ResolvedInput, Unit } from "../../contracts/values.ts";
+import {
+  type Covered,
+  type Datum,
+  derivedEvidence,
+  type Jurisdiction,
+  type ResolvedInput,
+  type Unit,
+} from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData, UsYearData } from "../../data/schema.ts";
 import { covered, group, program } from "../federal/parameters.ts";
 import {
@@ -17,6 +24,8 @@ import {
 import { fixedCellReturns, materialSalesRange, priceSalesCells } from "../household/sales-table.ts";
 import { resolveIndianaCountyTax } from "../state/base/regions/mw/indiana.ts";
 import { decimalProduct } from "../wage-arithmetic.ts";
+
+export { derivedEvidence };
 
 export function resolveInput<U extends Unit>(datum: Datum<U>, entry?: number): ResolvedInput<U> {
   if (entry !== undefined) return entered(entry, datum.unit);
@@ -52,17 +61,6 @@ function assumptionInput<U extends Unit>(
 
 export function missing<U extends Unit>(unit: U, reason: string): ResolvedInput<U> {
   return { status: "missing", unit, reason };
-}
-
-/** Preserve every contributing source and vintage for a derived default. */
-export function derivedEvidence(inputs: readonly { evidence: Evidence }[], derivation: string): Evidence {
-  return {
-    sources: [...new Set(inputs.flatMap(i => i.evidence.sources))],
-    vintage: [...new Set(inputs.map(i => i.evidence.vintage))].join("; "),
-    basis: "derived",
-    estimated: true,
-    derivation,
-  };
 }
 
 export function product<U extends Unit>(

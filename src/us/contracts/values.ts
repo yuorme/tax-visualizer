@@ -104,6 +104,17 @@ export const evidenceSchema = z
   });
 export type Evidence = z.infer<typeof evidenceSchema>;
 
+/** Preserve every contributing source and vintage for a derived default. */
+export function derivedEvidence(inputs: readonly { evidence: Evidence }[], derivation: string): Evidence {
+  return {
+    sources: [...new Set(inputs.flatMap(i => i.evidence.sources))],
+    vintage: [...new Set(inputs.map(i => i.evidence.vintage))].join("; "),
+    basis: "derived",
+    estimated: true,
+    derivation,
+  };
+}
+
 export const missingSchema = z.strictObject({ status: z.literal("missing"), reason: z.string().min(1) });
 export const inapplicableSchema = z.strictObject({
   status: z.literal("inapplicable"),

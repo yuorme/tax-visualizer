@@ -1,7 +1,6 @@
 import type { WageBaseCalculator } from "../../contracts/stages.ts";
-import type { Datum, FilingStatus } from "../../contracts/values.ts";
+import { type Datum, derivedEvidence, type FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
-import { derivedEvidence } from "../defaults/resolve.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 import { amount, CoverageError, covered, number, program, resolve } from "./parameters.ts";
 
