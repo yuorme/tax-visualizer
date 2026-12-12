@@ -13,9 +13,11 @@ import {
   westVirginiaFamily,
   westVirginiaProperty,
 } from "./rules.ts";
+import { westVirginiaCare } from "./west-virginia-care.ts";
 
 /** #466 owns South Atlantic additions; DC pilot formulas are registered separately. */
 export const credits: CreditRegistry = {
+  "wv-dependent-care-v1": westVirginiaCare,
   "de-personal-credit-v1": personal,
   "de-eitc-election-v1": delawareEitc,
   "de-ordinary-housing-relief-default-v1": ordinaryDefault,

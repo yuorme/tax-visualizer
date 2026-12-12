@@ -25,7 +25,7 @@ test(`${label} files match collector commit 89bcccf except for the reviewed Arka
     const actual = createHash("sha256").update(bytes).digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
     if (actual !== file.sha256) {
-      assert.equal(file.change, "#584");
+      assert.equal(file.change, "#584, #763");
       changed.push(file.path);
     }
   }

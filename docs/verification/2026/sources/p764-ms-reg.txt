@@ -1,0 +1,46 @@
+Title: Mississippi Administrative Code Title 35, Part III, subpart 3, chapter 3, paragraph 105
+URL: https://www.sos.ms.gov/adminsearch/ACCode/00000158c.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: e17952fdc2bcf0d7430ae0e13beee452609610f45af63027fb280b884197f1b8
+Publication date modified: 2026-05-26
+PDF pages: 24 of 123
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 24 of 123 ---
+
+Page 24 of 123
+the employee for medical care and payments for permanent injury or loss of bodily
+function.
+104 The gross income of an employee does not include contributions which his employer
+makes to an accident or health plan for compensation (through insurance or otherwise) to
+the employee for personal injuries or sickness incurred by him, his spouse or his
+dependents.
+105 Nontaxable benefits under Section 125 of the Internal Revenue Code referred to as
+"cafeteria plans" are also excludable for Mississippi Income Tax purposes to the extent
+allowed by the IRC. Mississippi also recognizes Section 129 of the Internal Revenue Code
+pertaining to dependent care assistance programs and Section 127 of the Internal Revenue
+Code pertaining to employer provided educational assistance plans. The benefits mentioned
+above under IRC Sections 125, 127 and 129 are not subject to Mississippi withholding.
+106 The value of any meals or lodging furnished to an employee, his spouse or any of his
+dependents by or on behalf of his employer for the convenience of the employer may be
+excluded from gross income of an employee but only if in the case of meals, the meals are
+furnished on the business premises of the employer, or in the case of lodging, the employee
+is required to accept such lodging on the business premises of his employer as a condition
+of his employment.
+107 The rental value of a dwelling furnished to a minister of the gospel is exempt from tax as is
+a rental allowance to the extent that the allowance is used to rent or provide a home. This
+includes the portion of a retired minister's pension designated as a rental allowance by the
+national governing body of a religious denomination having complete control over the
+retirement fund. The exemption also applies to the rental value of a residence furnished to a
+retired minister (but not the minister's spouse).
+108 (Reserved)
+35.III.3.03 revised effective January 1, 2022
+109 (Reserved)
+110 (Reserved)
+Chapter 04 (Reserved)
+Chapter 05 Proceeds of Life Insurance
+100 Mississippi law excludes from the definition of "Gross Income" the proceeds of life
+insurance policies and contracts paid upon the death of the insured. Mississippi does not
+limit the exclusion on any death benefit paid by or for the employer of the deceased
+employee.
