@@ -6,12 +6,9 @@ export type DcCare = NonNullable<Dependent["dcChildCare"]>;
 export function dcCareChildren(scenario: UsScenario, ageLimit: number | undefined) {
   if (scenario.home !== "US-DC" || ageLimit === undefined) return [];
   const unit = scenario.filingUnit;
-  const excluded = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
   return unit.dependents.flatMap((child, index) => {
     if (child.age > ageLimit || !(child.childTaxCreditQualifyingChild || child.otherDependentCreditEligible)) return [];
     const shared = unit.dependentCare?.persons.find(person => person.personId === child.id)?.netExpenses;
-    const inCare = Array.isArray(shared) ? shared.some(payment => payment.amountPaid > 0) : (shared ?? 0) > 0;
-    if (!inCare && excluded <= 0 && !child.dcChildCare?.payments?.some(payment => payment.amountPaid > 0)) return [];
     return [{ child, number: index + 1, sharedItemization: Array.isArray(shared) }];
   });
 }
@@ -20,7 +17,7 @@ type CareChild = ReturnType<typeof dcCareChildren>[number];
 type Save = (id: string, care?: DcCare) => void;
 
 export const dcCareTip =
-  "Schedule ELC uses the child's age at the end of September and can limit pre-K service months. When missing facts together can change DC tax by at most $15, the estimate assumes a January birthday, no District subsidy or competing claim, and uses available eligible payment details. Unitemized payments are excluded from that estimate.";
+  "Schedule ELC uses the child's age at the end of September and can limit pre-K service months. When missing facts together can change DC tax by at most $15, the estimate assumes a January birthday, no District subsidy or competing claim, and uses available eligible payment details. The estimate assumes no additional eligible payments from excluded employer benefits within that limit.";
 
 const monthFormat = new Intl.DateTimeFormat("en-US", { month: "long" });
 const months = Array.from({ length: 12 }, (_, month): [string, string] => [
@@ -153,7 +150,7 @@ function paymentEditor(id: string, saved: DcCare["payments"]) {
     careField(
       mode,
       "Schedule ELC payments",
-      "Itemize payments by service month and facility. Include eligible DC payments even if they also appear in the annual federal total. Use No Schedule ELC payments to declare zero.",
+      "Itemize payments by service month and facility. Include all eligible DC payments, including care outside the federal work-related claim. Use No Schedule ELC payments to declare zero.",
     ),
     itemization,
   );

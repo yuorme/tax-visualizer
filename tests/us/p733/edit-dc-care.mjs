@@ -113,6 +113,34 @@ export async function exerciseDcCare(page) {
   assert.equal(await first.locator(".us-origin").textContent(), "Default");
   assert.match(await result.textContent(), /birth month, subsidy and claimant facts/);
 
+  // Start from a saved default and remove the federal claim while Schedule ELC still needs payments.
+  await selectFacts(first);
+  await apply(first);
+  await page.getByRole("button", { name: "Clear dependent care", exact: true }).click();
+  await settled();
+  assert.equal(draft().filingUnit.dependentCare, undefined);
+  assert.match(await result.textContent(), /Itemize the child's care payments/);
+  await first.getByLabel("Schedule ELC payments", { exact: true }).selectOption("itemize");
+  await first.getByLabel("Service month", { exact: true }).selectOption("7");
+  await first.getByLabel("Qualified DC facility", { exact: true }).selectOption("true");
+  await first.getByLabel("Amount paid (USD)", { exact: true }).fill("1700");
+  assert.equal(await fits(), true);
+  await first.getByRole("button", { name: "Clear Schedule ELC" }).click();
+  await settled();
+  assert.equal(draft().filingUnit.dependents[0].dcChildCare, undefined);
+  await page.click("#us-topic-care-add");
+  await page.fill("#us-topic-care-expenses-1", "0");
+  await page.locator("#us-topic-care-expenses-1").blur();
+  await selectFacts(first);
+  await first.getByLabel("Schedule ELC payments", { exact: true }).selectOption("itemize");
+  await first.getByLabel("Service month", { exact: true }).selectOption("7");
+  await first.getByLabel("Qualified DC facility", { exact: true }).selectOption("true");
+  await first.getByLabel("Amount paid (USD)", { exact: true }).fill("1700");
+  await apply(first);
+  await matchesEngine();
+  assert.equal(draft().filingUnit.dependentCare.persons[0].netExpenses, 0);
+  assert.equal(draft().filingUnit.dependents[0].dcChildCare.payments[0].amountPaid, 1700);
+
   // Saved itemization stays in the federal entry. A second child can declare their own claimant facts.
   const joint = profileScenario(
     profiles.find(p => p.id === "mfj-child-care"),

@@ -184,7 +184,7 @@ for (const [age, month] of [
   });
 }
 
-test("DC Schedule ELC accepts explicit zero shared expenses without itemization", () => {
+test("DC Schedule ELC requires a District declaration when federal work-related expenses are zero", () => {
   const s = household("US-DC", {
     wages: [50000],
     tenure: "owner",
@@ -193,6 +193,10 @@ test("DC Schedule ELC accepts explicit zero shared expenses without itemization"
     ],
   });
   s.filingUnit.dependentCare = { persons: [{ personId: "child-2", ageAtCare: 2, netExpenses: 0 }] };
+  assert.ok(incomplete(s, forState("US-DC")).some(g => g.path === "dcChildCare.payments"));
+  const care = s.filingUnit.dependents[0].dcChildCare;
+  assert.ok(care);
+  care.payments = [];
   assert.equal(stateResult(s).line("credit:dc-keeping-child-care-affordable-credit:applied"), 0);
 });
 
