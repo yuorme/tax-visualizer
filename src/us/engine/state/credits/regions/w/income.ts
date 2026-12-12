@@ -1,4 +1,4 @@
-import { product } from "../../../../defaults/resolve.ts";
+import { product, spendingAtRate } from "../../../../defaults/resolve.ts";
 import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import {
   amount,
@@ -351,7 +351,10 @@ export const incomeCredits: CreditRegistry = {
       if (Math.max(earned, federalAgi(input)) >= ceiling) return { amount: 0, evidence: eitc.evidence };
       // WAC 458-20-285(1)(e), (6). Either spouse's purchase can satisfy the payment condition.
       const salesTax = product(
-        [input.quantities.annualTaxableSpending, input.jurisdictionInputs.combinedSalesPercent],
+        [
+          spendingAtRate(input.quantities, input.jurisdictionInputs.combinedSalesPercent),
+          input.jurisdictionInputs.combinedSalesPercent,
+        ],
         "USD/year",
         1 / 100,
         "Washington sales or use tax on household taxable purchases.",

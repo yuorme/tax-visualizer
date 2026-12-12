@@ -373,6 +373,43 @@ async function exercise(page) {
   assert.equal(await page.inputValue("#us-topic"), "Home");
   assert.equal(await origin("monthlyQualifyingRent"), "User-entered");
   await fits();
+
+  const joint = structuredClone(owner);
+  joint.home = "US-IN";
+  joint.household = {};
+  joint.filingUnit = {
+    ...joint.filingUnit,
+    filingStatus: "married-filing-jointly",
+    dependents: [],
+    adults: [
+      {
+        id: "first",
+        age: 62,
+        eligibleSsn: true,
+        grossAnnualWages: 40000,
+        annualHealthPremium: 0,
+        socialSecurityBenefits: { gross: 12000, taxable: 4925, nontaxable: 7075 },
+      },
+      {
+        id: "second",
+        age: 62,
+        eligibleSsn: true,
+        grossAnnualWages: 0,
+        socialSecurityBenefits: { gross: 0, taxable: 0, nontaxable: 0 },
+      },
+    ],
+  };
+  await open(link(joint));
+  await topic("Retirement");
+  await level("Advanced");
+  assert.equal(await total(), "$9,280");
+  await fill("socialSecurityNontaxable-2", "-3000");
+  assert.equal(await total(), "$9,217");
+  assert.equal((await share()).filingUnit.adults[1].socialSecurityBenefits.nontaxable, -3000);
+  await page
+    .getByRole("button", { name: "About earner 2 nontaxable social security benefits (usd)", exact: true })
+    .focus();
+  assert.match(await page.locator("#tip").textContent(), /railroad.*Annual taxable spending/i);
 }
 
 const browser = await chromium.launch();

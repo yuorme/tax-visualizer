@@ -11,7 +11,7 @@ import { iowaResidentProgram } from "../household/iowa-surtax.ts";
 import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
-import { product } from "./resolve.ts";
+import { product, spendingAtRate } from "./resolve.ts";
 
 export interface DefaultTaxesInput {
   scenario: UsScenario;
@@ -122,7 +122,7 @@ export function calculateDefaultTaxes({
     line(
       identity("sales", "sales"),
       product(
-        [quantities.annualTaxableSpending, inputs.combinedSalesPercent],
+        [spendingAtRate(quantities, inputs.combinedSalesPercent), inputs.combinedSalesPercent],
         "USD/year",
         1 / 100,
         "Shared taxable spending × jurisdiction combined sales percent / 100.",

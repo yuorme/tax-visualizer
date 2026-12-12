@@ -7,5 +7,13 @@
     { "home": "US-AK", "spending": 15614.024186967614, "sales": 284.18 }
   ],
   "indianaBoundary": [{ "railroadNontaxable": 1049.99, "sales": 704 }, { "railroadNontaxable": 1050, "sales": 759 }],
-  "minnesotaRecovery": { "sales": 606.95 }
+  "minnesotaRecovery": { "sales": 606.95 },
+  "indianaOmitted": { "sales": 759, "total": "11753.95" },
+  "indianaRailroad": { "low": "5028.05", "high": "5184.05" },
+  "indianaJointRepayment": { "sales": 817, "total": "9217.12", "withoutOffset": "9280.12" },
+  "newJerseyRecovery": { "sales": 747.44, "total": "12716.69" },
+  "dcRentalSupplement": { "sales": 493 },
+  "indianaExcludedCare": { "sales": 564 },
+  "jointExcess": { "elderlyCredit": 450, "sales": 655 },
+  "newJerseyCycle": [{ "cell": 402, "recovery": "698.30" }, { "cell": 556, "recovery": "544.42" }]
 }
