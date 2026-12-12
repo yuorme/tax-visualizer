@@ -59,6 +59,7 @@ while `node-tests-1` took 78s. Filed as #713.
   merge loop that ignored a red check for an hour (#676), a PR unreviewed for 15 hours (#590), and 102 worktrees
   (28 GB) before cleanup.
 - Codex weekly usage hit 95% on December 7, pausing Codex coding until the December 12 reset.
+  Issue #759 later replaced this policy with `quota-router`.
 
 ## Process changes
 
