@@ -1,3 +1,16 @@
 wy-property-tax-refund:
+  senior-household-program: net-owner-bill-v1
+  owner-relief-description: long-term homeowner exemption and property refund
+  long-term-owner-minimum-age:
+    status: available
+    value: 65
+    unit: years
+    evidence: &longTerm
+      sources: [p771-wy-hb45]
+      vintage: "2026 session, section 1"
+      basis: published
+      estimated: false
+  long-term-owner-qualifying-tax-years: { status: available, value: 25, unit: years, evidence: *longTerm }
+  long-term-owner-exempt-share: { status: available, value: 0.5, unit: fraction, evidence: *longTerm }
   # The Department of Revenue refunds part of the property bill, per p4-w-wy-refund-form.
   refundable: true

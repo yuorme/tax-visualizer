@@ -1,0 +1,65 @@
+{
+  "US-AK": {
+    "seniorRenter": 6932,
+    "blindRenter": 7652,
+    "jointOwner": 13667,
+    "jointFederal": 4511,
+    "workingCoupleLaunchRenter": null
+  },
+  "US-FL": {
+    "seniorRenter": 6682,
+    "blindRenter": 7402,
+    "jointOwner": 13432,
+    "jointFederal": 4547,
+    "workingCoupleLaunchRenter": 10127.37
+  },
+  "US-NH": {
+    "seniorRenter": 6682,
+    "blindRenter": 7402,
+    "jointOwner": 13432,
+    "jointFederal": 4547,
+    "workingCoupleLaunchRenter": 8972.29
+  },
+  "US-NV": {
+    "seniorRenter": 6682,
+    "blindRenter": 7402,
+    "jointOwner": 13432,
+    "jointFederal": 4547,
+    "workingCoupleLaunchRenter": 9937.96
+  },
+  "US-SD": {
+    "seniorRenter": 6682,
+    "blindRenter": null,
+    "jointOwner": 13432,
+    "jointFederal": 4547,
+    "workingCoupleLaunchRenter": null
+  },
+  "US-TN": {
+    "seniorRenter": 6682,
+    "blindRenter": 7402,
+    "jointOwner": 13432,
+    "jointFederal": 4547,
+    "workingCoupleLaunchRenter": 10637.29
+  },
+  "US-TX": {
+    "seniorRenter": 6682,
+    "blindRenter": 7402,
+    "jointOwner": 13432,
+    "jointFederal": 4547,
+    "workingCoupleLaunchRenter": 10099.81
+  },
+  "US-WA": {
+    "seniorRenter": 7585.0355,
+    "blindRenter": 8305.0355,
+    "jointOwner": 14775.8991,
+    "jointFederal": 4433,
+    "workingCoupleLaunchRenter": 11457.22
+  },
+  "US-WY": {
+    "seniorRenter": 6682,
+    "blindRenter": 7402,
+    "jointOwner": 13432,
+    "jointFederal": 4547,
+    "workingCoupleLaunchRenter": 9860.45
+  }
+}

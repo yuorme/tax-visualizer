@@ -1,0 +1,12 @@
+nv-no-ordinary-housing-credit:
+  senior-household-program: net-owner-bill-v1
+  owner-relief-description: blind assessment exemption allocated to this property
+  blind-assessed-value-current-roll:
+    status: available
+    value: 5460
+    unit: USD
+    evidence:
+      sources: [p771-nv-assessor]
+      vintage: "December 2026 schedule"
+      basis: published
+      estimated: false

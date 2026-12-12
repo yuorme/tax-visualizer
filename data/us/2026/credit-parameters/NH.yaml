@@ -1,5 +1,7 @@
 # P6c parameters for the RSA 198:57 owner-rebate eligibility check.
 nh-low-moderate-property-relief:
+  senior-household-program: net-owner-bill-v1
+  owner-relief-description: town elderly or blind assessment exemption
   refundable: true
   adult-age-from:
     status: available

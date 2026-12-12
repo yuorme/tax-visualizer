@@ -1,0 +1,28 @@
+p771-ak-senior:
+  label: Juneau senior sales tax and property tax benefits
+  publisher: City and Borough of Juneau
+  url: https://juneau.org/finance/sales-tax/senior-citizen-tax-benefits
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p771-sd-freeze-limits:
+  label: 2026 assessment freeze application limits
+  publisher: South Dakota Department of Revenue
+  url: https://dor.sd.gov/newsroom/assessment-freeze-for-the-elderly-disabled/
+  vintage: "2026 application"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p771-wy-hb45:
+  label: Enrolled Act 23, long-term homeowner exemption
+  publisher: Wyoming Legislature
+  url: https://www.wyoleg.gov/2026/Enroll/HB0045.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p771-nv-assessor:
+  label: Blind exemption, assessed-value amount and allocation election
+  publisher: Clark County Assessor
+  url: https://www.clarkcountynv.gov/government/assessor/exemption
+  vintage: "December 2026 schedule"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
