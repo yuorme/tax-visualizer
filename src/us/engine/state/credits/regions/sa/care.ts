@@ -13,19 +13,27 @@ import { CoverageError, federalLines, number, percentage } from "../../shared.ts
 import type { CreditComponentDefinition, CreditEnvironment } from "../../types.ts";
 import { georgiaChild } from "./rules.ts";
 
-function householdBasis(env: CreditEnvironment, worksheet: Fields): readonly [number, number] {
+function currentEarnings(
+  env: CreditEnvironment,
+  worksheet: Fields,
+  count: number | undefined,
+  hasClaim: boolean,
+): readonly [number, number] {
   const { filingUnit: unit, workers } = env.input;
+  const { lower } = careEarningsBounds(unit, workers, count ?? 1, worksheet);
+  const upper = maximumCareEarnings(env, count ?? 2, worksheet, hasClaim);
+  const saved = unit.paScheduleDC?.earnedIncomeLimit;
+  return saved !== undefined && lower <= saved && saved <= upper ? [saved, saved] : [lower, upper];
+}
+
+function householdBasis(env: CreditEnvironment, worksheet: Fields): readonly [number, number] {
+  const unit = env.input.filingUnit;
   const expenses = section21Expenses(unit, worksheet);
   if (!expenses.length) return [0, 0];
   const { expenseLimit } = careExpenseLimit(unit, expenses, worksheet);
   if (!expenseLimit) return [0, 0];
-  const saved = unit.paScheduleDC?.earnedIncomeLimit;
-  if (saved !== undefined) return [Math.min(saved, expenseLimit), Math.min(saved, expenseLimit)];
-  const { lower, upper } = careEarningsBounds(unit, workers, expenses.length, worksheet);
-  return [
-    Math.min(expenseLimit, lower),
-    Math.min(expenseLimit, upper, maximumCareEarnings(env, expenses.length, worksheet, true)),
-  ];
+  const [lower, upper] = currentEarnings(env, worksheet, expenses.length, true);
+  return [Math.min(expenseLimit, lower), Math.min(expenseLimit, upper)];
 }
 
 /** Current-year Form 2441 line 6, before the federal percentage and liability limit. */
@@ -48,17 +56,18 @@ export function expenseBasis(env: CreditEnvironment, worksheet: Fields): readonl
     lines.careExcludedBenefits ??
     (!filedCredit ? (unit.dependentCare ?? saved)?.excludedDependentCareBenefits : undefined);
   const net = lines.careNetExpenses === undefined ? undefined : Math.round(lines.careNetExpenses);
-  const earnings = lines.careEarnedIncomeLimit ?? saved?.earnedIncomeLimit;
-  const wageFloor = Math.round(Math.min(...input.workers.map(w => w.federalIncomeWages)));
+  const earnings = lines.careEarnedIncomeLimit;
+  const [earningsLow, earningsHigh] =
+    earnings !== undefined
+      ? [earnings, earnings]
+      : filedCredit
+        ? [Math.round(Math.min(...input.workers.map(w => w.federalIncomeWages))), Infinity]
+        : currentEarnings(env, worksheet, count, unit.dependentCare !== undefined);
   let low =
     excluded === undefined
       ? 0
-      : Math.min(net ?? 0, earnings ?? wageFloor, Math.max(0, cap(count === undefined || count === 1) - excluded));
-  let high = Math.min(
-    net ?? Infinity,
-    earnings ?? (filedCredit ? Infinity : maximumCareEarnings(env, count ?? 2, worksheet, false)),
-    Math.max(0, cap(count === 1) - (excluded ?? 0)),
-  );
+      : Math.min(net ?? 0, earningsLow, Math.max(0, cap(count === undefined || count === 1) - excluded));
+  let high = Math.min(net ?? Infinity, earningsHigh, Math.max(0, cap(count === 1) - (excluded ?? 0)));
   // Invert the whole-dollar tentative line, allowing every basis that rounds to it.
   const rate = applicableCareRate(Math.round(federal.adjustedGrossIncome), unit.filingStatus, worksheet);
   const [filedLow, filedHigh] = creditExpenseBounds(federal, rate);

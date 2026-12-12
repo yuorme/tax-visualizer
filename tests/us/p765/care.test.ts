@@ -346,6 +346,17 @@ test("Georgia matches a determinable filed credit when the saved claim confirms 
   }
 });
 
+for (const state of ["US-GA", "US-SC", "US-DE"] as const) {
+  test(`${state} uses current wages and expenses when filed care credit lines are missing`, () => {
+    const lines = { careQualifyingPersons: 1, careNetExpenses: 2000, careExcludedBenefits: 0 };
+    const input = filed(state, lines, { income: 62000 });
+    input.filingUnit.paScheduleDC = { qualifyingExpenses: [2000], earnedIncomeLimit: 100, receivedFederalCredit: true };
+    // Form 2441 gives $2,000 × 35% = $700. GA and DE take half, SC takes 7% of expenses.
+    for (const pass of passes(input))
+      assert.equal(amount({ ...input, federal: pass.federal }), state === "US-SC" ? 140 : 350);
+  });
+}
+
 test("South Carolina recovers the expense from filed credit lines despite stale saved earnings", () => {
   const input = filed("US-SC", {});
   input.filingUnit.paScheduleDC = { qualifyingExpenses: [2000], earnedIncomeLimit: 100, receivedFederalCredit: false };
@@ -358,6 +369,17 @@ test("South Carolina recovers the expense from filed credit lines despite stale 
   }
   input.federal.lines.taxBeforeCredits = 700;
   gap(input);
+});
+
+test("South Carolina accepts a feasible saved earnings limit until the worksheet supplies one", () => {
+  const lines = { careQualifyingPersons: 1, careNetExpenses: 2000, careExcludedBenefits: 0 };
+  const input = filed("US-SC", lines, { status: "married-filing-jointly", income: 62000, wages: [62000, 0] });
+  input.filingUnit.adults[1].careFullTimeStudent = true;
+  input.filingUnit.paScheduleDC = { qualifyingExpenses: [2000], earnedIncomeLimit: 1500, receivedFederalCredit: true };
+  // $1,500 is six student months at $250. A filed $1,250 limit establishes five months.
+  for (const pass of passes(input)) assert.equal(amount({ ...input, federal: pass.federal }), 105);
+  Object.assign(lines, { careEarnedIncomeLimit: 1250 });
+  for (const pass of passes(input)) assert.equal(amount({ ...input, federal: pass.federal }), 88);
 });
 
 test("South Carolina reconciles a missing benefit exclusion before taxing wages on either pass", () => {
@@ -399,6 +421,13 @@ test("Standalone joint named claims cap line 6 at the lower spouse's $50 of earn
     input.filingUnit.dependentCare = {
       persons: [{ personId: "child-0", ageAtCare: 8, netExpenses: 3000 }],
       deemedEarningsMonths: [],
+    };
+    for (const pass of passes(input))
+      assert.equal(amount({ ...input, federal: pass.federal }), partial.lowerSpouse[state]);
+    input.filingUnit.paScheduleDC = {
+      qualifyingExpenses: [3000],
+      earnedIncomeLimit: 3000,
+      receivedFederalCredit: true,
     };
     for (const pass of passes(input))
       assert.equal(amount({ ...input, federal: pass.federal }), partial.lowerSpouse[state]);
