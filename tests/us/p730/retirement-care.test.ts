@@ -237,7 +237,7 @@ test("Schedule R nontaxable field wires through to federal elderly credit calcul
     filingUnit: {
       filingStatus: "single",
       eligibleForFilingStatus: true,
-      adults: [{ id: "adult-1", age: 65, eligibleSsn: true, grossAnnualWages: 15000, annualHealthPremium: 0 }],
+      adults: [{ id: "adult-1", age: 65, eligibleSsn: true, grossAnnualWages: 14999, annualHealthPremium: 0 }],
       dependents: [],
     },
   });
@@ -270,13 +270,13 @@ test("Schedule R nontaxable field wires through to federal elderly credit calcul
       estimated: false as const,
     },
   };
-  // Without nontaxable, $911 gross / $0 taxable reports missing Schedule R line 13a input.
+  // Without nontaxable, $912 gross / $1 taxable reports missing Schedule R line 13a input.
   applySocialSecurity(
     s.filingUnit.adults[0],
     1,
     new Map([
-      ["socialSecurityGross-1", "911"],
-      ["socialSecurityTaxable-1", "0"],
+      ["socialSecurityGross-1", "912"],
+      ["socialSecurityTaxable-1", "1"],
     ]),
   );
   const gapped = calculateFederal({

@@ -108,20 +108,21 @@ test("line 6b portions enter AGI once and stay out of earned income for both SSA
 });
 
 test("an unknown portion only gaps if the applied credit can change, summing all unknown statements", () => {
-  const s = senior([15000]);
+  // A positive filed line 6b rules out a combined excess repayment while leaving line 13a unknown.
+  const s = senior([14999]);
   const a = s.filingUnit.adults[0];
   const credit = () => calculate(s, itemized, federal).additionalLines.elderlyCredit;
   s.household.annualMortgageInterest = 8500;
-  a.socialSecurityBenefits = { gross: 910, taxable: 0 };
+  a.socialSecurityBenefits = { gross: 911, taxable: 1 };
   assert.equal(credit(), 51);
   a.socialSecurityBenefits.gross++;
   assert.throws(credit, /socialSecurityBenefits.nontaxable.*#717/);
   // Two unknown $500 statements sum to $1,000, which can drop the credit from $51 to $37.50.
-  a.socialSecurityBenefits = { gross: 500, taxable: 0 };
+  a.socialSecurityBenefits = { gross: 501, taxable: 1 };
   a.railroadEquivalentBenefits = { gross: 500, taxable: 0 };
   assert.throws(credit, /socialSecurityBenefits.nontaxable.*#717/);
   delete a.railroadEquivalentBenefits;
-  a.socialSecurityBenefits = { gross: 911, taxable: 0, nontaxable: 0 };
+  a.socialSecurityBenefits = { gross: 912, taxable: 1, nontaxable: 0 };
   assert.equal(credit(), 51);
   delete a.socialSecurityBenefits.nontaxable;
   assert.equal(calculate(s, candidate(), federal).additionalLines.elderlyCredit, 0);
@@ -185,7 +186,7 @@ test("line 21 uses remaining tax after the dependent care credit, both binding a
   const s = senior([15000]);
   s.filingUnit.dependents = [child("kid")];
   s.filingUnit.dependentCare = { persons: [{ personId: "kid", ageAtCare: 10, netExpenses: 3000 }] };
-  s.filingUnit.adults[0].railroadEquivalentBenefits = { gross: 1200, taxable: 0 };
+  s.filingUnit.adults[0].railroadEquivalentBenefits = { gross: 1201, taxable: 1 };
   const exhausted = calculate(parseScenario(s), itemized, federal);
   assert.equal(exhausted.regularIncomeTax, 903);
   assert.equal(exhausted.additionalLines.dependentCareCredit, 903);
@@ -202,7 +203,7 @@ test("line 21 uses remaining tax after the dependent care credit, both binding a
 
 test("losing itemized candidate with missing nontaxable amount does not block a provably optimal standard return", () => {
   const s = householdScenario("US-ND", 65, 15000);
-  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 1000, taxable: 0 };
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 1001, taxable: 1 };
   const res = calculateHousehold(s, singleState(ndData)).results[0];
   assert.equal(res.incomeTax.status, "complete");
   assert.equal(res.incomeTax.value.elections.federal, "standard");
@@ -325,7 +326,7 @@ test("credits gap on positive household-income awards with the applicable issue 
     const award = (tax: StateIncomeTax) => tax.refundableCredits.find(c => c.programId === programId)?.amount;
     assert.equal(award(complete(credits({ ...filed, schedule }))), amount);
     for (const kind of ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const) {
-      s.filingUnit.adults[0][kind] = { gross: 3000, taxable: 0 };
+      s.filingUnit.adults[0][kind] = { gross: 3000, taxable: 0, nontaxable: 3000 };
       const household = calculateHousehold(s, singleState(filed.data)).results[0].incomeTax;
       const standalone = credits({ ...filed, schedule });
       if (issue) {

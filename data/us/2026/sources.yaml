@@ -4678,3 +4678,10 @@ p606-md-no-liability:
   vintage: "2026"
   retrievedOn: 2026-12-05
   publicationStatus: final
+p783-irs-p915:
+  label: Publication 915, repayments more than gross benefits
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/publications/p915
+  vintage: "2026"
+  retrievedOn: "2026-12-12"
+  publicationStatus: final
