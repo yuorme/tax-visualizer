@@ -1,0 +1,184 @@
+"""Read export.ts JSON lines on stdin. Emit independently calculated 2026 liabilities."""
+
+import csv
+import json
+import math
+import os
+import sys
+from importlib.metadata import version
+
+
+def offline(event, args):
+    if event in {"socket.connect", "socket.getaddrinfo", "socket.sendto"}:
+        raise RuntimeError(f"Offline comparison attempted {event}")
+
+
+sys.addaudithook(offline)
+os.environ["HF_HUB_OFFLINE"] = "1"
+for package, pin in (("policyengine-us", "2.162.1"), ("policyengine-core", "3.39.0")):
+    if version(package) != pin:
+        raise RuntimeError(f"Use {package}=={pin}")
+
+from policyengine_us import Simulation
+
+
+def add_household(situation, row):
+    year = row["year"]
+    if year != 2026:
+        raise ValueError(f"Unsupported tax year {year}")
+    unit = row["filingUnit"]
+    key = "_".join(row[k] for k in ("state", "profile", "tenure"))
+    members = []
+    spouses = []
+    workers = {w["id"]: w for w in row["workers"]}
+    care = {p["personId"]: p["netExpenses"] for p in unit.get("dependentCare", {}).get("persons", [])}
+    for person in unit["adults"] + unit["dependents"]:
+        pid = person["id"]
+        member = f"{key}_{pid}"
+        members.append(member)
+        data = {
+            "age": person["age"],
+            "ssn_card_type": "CITIZEN" if person["eligibleSsn"] else "NONE",
+            # No dividend is among the launch household's reported receipts.
+            "ak_permanent_fund_dividend": 0,
+            "takes_up_ssi_if_eligible": False,
+        }
+        if pid in workers:
+            worker = workers[pid]
+            spouses.append(member)
+            data.update({
+                "tax_unit_role_input": "HEAD" if len(spouses) == 1 else "SPOUSE",
+                "employment_income": person["grossAnnualWages"],
+                "pre_tax_health_insurance_premiums": worker["premium"] if worker["treatment"] == "section125" else 0,
+                "health_insurance_premiums": worker["premium"] if worker["treatment"] == "after-tax" else 0,
+                "traditional_401k_contributions": worker["traditional"],
+                "roth_401k_contributions": worker["roth"],
+                "social_security_retirement": person.get("socialSecurityBenefits", {}).get("gross", 0),
+                "taxable_private_pension_income": person.get("annualQualifyingPension", 0),
+            })
+            if row["state"] == "MO":
+                data["mo_kansas_city_earnings_tax_taxable_earnings"] = (
+                    person["grossAnnualWages"] - data["pre_tax_health_insurance_premiums"] - worker["traditional"]
+                )
+        else:
+            data.update({
+                "tax_unit_role_input": "DEPENDENT",
+                "is_full_time_student": person["fullTimeStudent"],
+                "pre_subsidy_childcare_expenses": care.get(pid, 0),
+            })
+            situation["marital_units"][member] = {"members": [member]}
+        situation["people"][member] = {k: {year: v} for k, v in data.items()}
+
+    owner = row["tenure"] == "owner"
+    primary = {
+        "primary_residence_value": row["homeValue"] if owner else 0,
+        "rent": 0 if owner else row["rent"],
+        "pre_subsidy_rent": 0 if owner else row["rent"],
+        "deductible_mortgage_interest": row["mortgageInterest"] if owner else 0,
+        "charitable_cash_donations": row["charity"],
+        "other_medical_expenses": row["medical"],
+    }
+    # Missing owner bills are identified by the input digest and excluded from acceptance.
+    if row["property"] is not None:
+        primary["real_estate_taxes"] = row["property"] if owner else 0
+    situation["people"][members[0]].update({k: {year: v} for k, v in primary.items()})
+    situation["marital_units"][key] = {"members": spouses}
+    for entity in ("families", "tax_units", "spm_units", "households"):
+        situation[entity][key] = {"members": members}
+    situation["spm_units"][key]["childcare_expenses"] = {year: sum(care.values())}
+    # No marketplace enrolment or cash/food assistance is reported by these synthetic households.
+    # PE otherwise imputes transfers that flow into state income tests and Oregon's federal tax subtraction.
+    situation["spm_units"][key].update({
+        "takes_up_tanf_if_eligible": {year: False},
+        "takes_up_snap_if_eligible": {year: False},
+    })
+    situation["tax_units"][key]["takes_up_aca_if_eligible"] = {year: False}
+    if row["state"] == "MN":
+        situation["tax_units"][key]["mn_renters_credit_qualifying_crp"] = {year: not owner}
+    if row["state"] == "ME":
+        # Schedule PTFC line 5c estimates included utilities for the ACS gross-rent proxy.
+        situation["tax_units"][key]["utilities_included_in_rent"] = {
+            year: not owner and row["rentBasis"] == "acs-gross-rent-proxy"
+        }
+    # Both calculators use the same estimated combined general sales taxes paid on Schedule A.
+    situation["tax_units"][key].update({
+        "state_sales_tax": {year: row["salesTax"]},
+        "local_sales_tax": {year: 0},
+    })
+    tenure = "RENTED" if not owner else "OWNED_WITH_MORTGAGE" if row["mortgageInterest"] else "OWNED_OUTRIGHT"
+    situation["households"][key].update({"state_code": {year: row["state"]}, "tenure_type": {year: tenure}})
+    if row["county"]:
+        situation["households"][key]["county"] = {year: row["county"]}
+    tax_unit = situation["tax_units"][key]
+    if row["incomeTaxPayment"] is not None:
+        # Use the same estimated payments, including deductible state-plan remittances. PE
+        # still calculates the actual state, county/city and occupational liabilities independently.
+        # Separate returns/refundable credits can reduce the combined estimated payment to zero.
+        local = min(row["localPayment"], row["incomeTaxPayment"])
+        tax_unit["state_withheld_income_tax"] = {year: row["incomeTaxPayment"] - local}
+        tax_unit["local_income_tax"] = {year: local}
+    if row["state"] == "AL":
+        tax_unit["local_occupational_tax"] = {year: row["localPayment"]}
+    if row["state"] == "MI" and not row["heatingClaim"]:
+        tax_unit["mi_home_heating_credit"] = {year: 0}
+    if row["state"] == "MN" and not row["homesteadReceipt"]:
+        tax_unit["mn_homestead_credit_refund"] = {year: 0}
+    if row["state"] == "ND" and not row["renterRefundClaim"]:
+        tax_unit["nd_renters_refund"] = {year: 0}
+    return key
+
+
+def capture(rows):
+    situation = {k: {} for k in ("people", "marital_units", "tax_units", "spm_units", "families", "households")}
+    keys = [add_household(situation, row) for row in rows]
+    sim = Simulation(situation=situation)
+    # Virginia permits either EITC election. When both give the same tax, the launch
+    # household claims the refundable option. Price both PE elections before breaking its tie.
+    va_keys = [key for key, row in zip(keys, rows, strict=True) if row["state"] == "VA"]
+    if va_keys:
+        units = {key: i for i, key in enumerate(sim.populations["tax_unit"].ids)}
+        ref = sim.calculate("va_income_tax_if_claiming_refundable_eitc", 2026)
+        nonref = sim.calculate("va_income_tax_if_claiming_non_refundable_eitc", 2026)
+        for key in va_keys:
+            i = units[key]
+            situation["tax_units"][key]["va_claims_refundable_eitc"] = {2026: bool(ref[i] <= nonref[i])}
+        sim = Simulation(situation=situation)
+    columns = (
+        "adjusted_gross_income", "taxable_income", "income_tax", "income_tax_refundable_credits", "eitc",
+        "state_income_tax", "state_refundable_credits", "local_income_tax_before_refundable_credits",
+        "household_refundable_local_tax_credits", "employee_social_security_tax", "employee_medicare_tax",
+        "additional_medicare_tax", "employee_state_payroll_tax", "local_occupational_tax",
+        "state_property_tax_refunds", "nj_anchor", "state_withheld_income_tax", "local_income_tax",
+        "wv_sctc", "wv_homestead_excess_property_tax_credit", "tn_elderly_property_tax_relief",
+        "wa_senior_disabled_property_tax_exemption", "mi_home_heating_credit", "ok_stc", "wi_homestead_credit",
+        "state_and_local_sales_or_income_tax", "ks_nonrefundable_eitc", "mn_renters_credit", "vt_renter_credit", "nj_property_tax_relief", "md_montgomery_eitc",
+    )
+    # Programs exposed separately by both ledgers in states with multiple payroll charges.
+    columns += (
+        "or_employee_paid_leave_contribution", "or_employee_statewide_transit_tax",
+        "wa_employee_paid_leave_contribution", "wa_employee_long_term_care_contribution",
+        "ny_employee_paid_family_leave_contribution", "ny_employee_disability_benefits_contribution",
+        "nj_employee_temporary_disability_insurance_contribution", "nj_employee_family_leave_insurance_contribution",
+        "nj_employee_unemployment_insurance_contribution", "nj_employee_workforce_fund_contribution",
+    )
+    values = {name: sim.calculate(name, 2026, map_to="household") for name in columns}
+    index = {key: i for i, key in enumerate(sim.populations["household"].ids)}
+    counties = sim.calculate("county_str", 2026)
+    out = csv.writer(sys.stdout, lineterminator="\n")
+    out.writerow(("state", "profile", "tenure", "digest", *columns))
+    for key, row in zip(keys, rows, strict=True):
+        i = index[key]
+        if row["county"] and counties[i] != row["county"]:
+            raise ValueError(f"Unmatched county at {key}: {counties[i]}")
+        payment = row["incomeTaxPayment"]
+        if payment is not None and not math.isclose(values["state_and_local_sales_or_income_tax"][i],
+                                                   max(payment, row["salesTax"]), rel_tol=1e-6, abs_tol=.01):
+            raise ValueError(f"Unmatched Schedule A payment at {key}")
+        amounts = [float(values[name][index[key]]) for name in columns]
+        if not all(map(math.isfinite, amounts)):
+            raise ValueError(f"Non-finite oracle value at {key}")
+        out.writerow((*(row[k] for k in ("state", "profile", "tenure", "digest")), *(f"{v:.4f}" for v in amounts)))
+
+
+if __name__ == "__main__":
+    capture([json.loads(line) for line in sys.stdin])
