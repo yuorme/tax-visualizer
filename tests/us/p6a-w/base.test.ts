@@ -140,8 +140,10 @@ test("fixtures preserve the twelve-jurisdiction base inventory and pinned source
   assert.deepEqual(
     [
       ...found,
+      "az-dependent-care-subtraction-v1",
       "ca-resident-base-v2",
       "co-federal-taxable-base-v2",
+      "id-dependent-care-deduction-v1",
       "mt-federal-taxable-base-v2",
       "ut-resident-agi-base-v2",
     ].sort(),

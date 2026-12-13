@@ -146,6 +146,8 @@ export type FederalBaseForState =
 
 export interface StateContext {
   filingUnit: FilingUnit;
+  /** Standalone callers supply filed lines. Household elections compute both federal passes from the saved claim. */
+  federalCareSource?: "household" | "filed";
   workers: readonly WorkerWageBases[];
   quantities: SharedHouseholdQuantities;
   jurisdictionInputs: JurisdictionInputs;
@@ -213,8 +215,6 @@ export type StateCreditCalculator = (
     base: StateTaxBase;
     schedule: StateScheduleTax;
     federal: FederalBaseForState;
-    /** Standalone callers supply return lines. Household elections compute an estimate from the saved claim. */
-    federalCareSource?: "household" | "filed";
   },
 ) => Covered<StateIncomeTax>;
 

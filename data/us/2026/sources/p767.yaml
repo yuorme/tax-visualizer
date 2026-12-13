@@ -1,0 +1,21 @@
+p767-az-summary:
+  label: Arizona Senate HB 4168 as enacted, provision 4(b)
+  publisher: Arizona State Legislature
+  url: https://www.azleg.gov/legtext/57leg/2R/summary/S.4168-1861ATT_ASENACTED.DOCX.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p767-va-resident:
+  label: 2026 Form 760 resident instructions, Schedule ADJ code 101
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2026-760-instructions.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p767-va-allocation:
+  label: Ruling 18-43, allocating the dependent-care deduction on separate Virginia returns
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/laws-rules-decisions/rulings-tax-commissioner/18-43
+  vintage: "2018"
+  retrievedOn: 2026-12-12
+  publicationStatus: final

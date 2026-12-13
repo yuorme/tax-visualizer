@@ -115,13 +115,13 @@ incomeTax:
             value: 0
             unit: USD/year
             evidence: *a2
-          unsupported-subtractions: Assume no blindness, qualifying parent/grandparent support, adoption, care expenses,
+          unsupported-subtractions: Assume no blindness, qualifying parent/grandparent support, adoption,
             vehicle loan, overtime/tips or other outside-scope subtraction.
           itemized-salt-rule: Allow ordinary state/local income tax OR general sales tax plus otherwise qualifying
             real/personal property tax, together limited to10000. Do not add back ordinary Arizona income tax.
             Disallow charitable contributions receiving an Arizona credit under43-1042(C).
-      - id: az-dependent-care-subtraction-unmodelled
-        program: az-dependent-care-subtraction-unmodelled
+      - id: az-dependent-care-subtraction
+        program: az-dependent-care-subtraction-v1
         stage: state-base
         effective:
           from: 2026-01-01
@@ -133,15 +133,11 @@ incomeTax:
         evidence: &r1
           sources:
             - p4-w-az-subtractions-law
+            - p767-az-summary
           vintage: "2026"
           basis: published
           estimated: false
         params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: dependent-care
-          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
-            #425; do not compute this entry."
           expense-rate:
             status: available
             value: 1
@@ -493,15 +489,15 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: "Common-case scope per orchestrator #425: No blindness, disability, qualifying-parent exemption,
-            adoption, paid care expenses or special contribution credit. Do not treat general charitable gifts
+            adoption or special contribution credit. Do not treat general charitable gifts
             as a specific Arizona credit election. No state EITC is provided by the ordinary resident-return
             credit inventory."
         params:
           model-enabled: false
-          assumptions: No blindness, disability, qualifying-parent exemption, adoption, paid care expenses or special
+          assumptions: No blindness, disability, qualifying-parent exemption, adoption or special
             contribution credit. Do not treat general charitable gifts as a specific Arizona credit election.
             No state EITC is provided by the ordinary resident-return credit inventory.
-          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+          inventory-note: "Other narrow-population parameters are retained in separately flagged
             not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
             assumption does not erase the inventory."
       - id: az-qco-credit-unmodelled

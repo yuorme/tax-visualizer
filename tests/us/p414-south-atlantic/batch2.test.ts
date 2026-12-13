@@ -39,7 +39,7 @@ const returnRuleReviews: Record<string, string> = {
   "data/us/2026/south-atlantic/MD.yaml":
     "#606 review, #612 return rules, #645 poverty boundary and #669 dependent care",
   "data/us/2026/south-atlantic/WV.yaml": "#606 review; #764 RECAP care",
-  "data/us/2026/south-atlantic/VA.yaml": "#606 review and #612 return rules",
+  "data/us/2026/south-atlantic/VA.yaml": "#606 review, #612 return rules and #767 dependent care",
 };
 const fileDigest = (file: string) =>
   createHash("sha256")

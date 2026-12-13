@@ -1,0 +1,340 @@
+Title: 2026 Form 760 resident instructions, Schedule ADJ code 101
+URL: https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2026-760-instructions.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 4aa33158ed8a6244c05d1ba9fe738704928b6d561a7ef10f8cef8d79660714dd
+Publication date modified: 2026-11-20
+PDF pages: 12-13,29 of 44
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 12 of 44 ---
+
+Page 6
+be paid with your amended return. If your amended return
+results in additional tax due, interest must be paid on the tax
+you owe from the due date of your original return to the date
+that the amended return is filed or postmarked.
+Amended Return
+If you are filing an amended return, fill in the amended return
+oval. In addition, enter the appropriate amended return reason
+code (see below) in the space provided. Select the reason
+code that best indicates why your return is being amended
+and enclose the appropriate documentation.
+Code Amended Return Reason
+01 NOL
+02 Partnership Level Federal Adjustment –
+Enclose Form 502FED-1
+03 Federal Return Amended or Adjusted –
+Enclose copy of IRS final determination, if
+applicable
+04 Virginia Return – Changes to subtractions,
+deductions, additions, and credits
+05 Pass-Through Entity Elective
+Tax Payment Credit
+30 Other – Enclose Explanation
+If the amended return is the result of a net operating loss
+(NOL) carryback, use the general instructions for computing
+the NOL from the Virginia Administrative Code (Title 23,
+Taxation) website at law.lis.virginia.gov. Select the link for
+Virginia Administrative Code and find Title 23 Taxation.
+Select Agency 10, Department of Taxation and Chapter 110
+Individual Income Tax. General instructions are provided in
+23VAC10-110-80 and 23VAC10-110-81. Enclose a complete
+copy of your amended federal return and the Virginia
+Modification Worksheet, if applicable.
+Worksheet for Amended Returns
+1. Income tax paid with original
+return, plus additional income
+tax paid after it was filed ............1 _______________
+2. Add Line 1 above and Line 26
+from amended Form 760 and
+enter the total here .....................2 _______________
+3. Overpayment, if any, as
+shown on original return or as
+previously adjusted ....................3 _______________
+4. Subtract Line 3 from Line 2 ........4 _______________
+5. If Line 4 above is less than
+Line 18 on amended Form 760,
+subtract Line 4 above from Line
+18 on amended Form 760. This
+is the Tax You Owe.....................5 _______________
+6. Refund. If Line 18 on amended
+Form 760 is less than Line 4
+above, subtract Line 18 on
+amended Form 760 from Line
+4 above. This is the Tax You
+Overpaid ....................................6 _______________
+Residency Status and
+Choosing the Right Form to File
+• There are two types of Virginia residents: domiciliary
+and actual.
+• A domiciliary resident of another state may also be an
+actual resident of Virginia.
+• Virginia residency may be either full-year or part-year.
+• A nonresident of Virginia may be required to file a Virginia
+return.
+• To determine which Virginia return you should file, first
+determine if you were a resident of Virginia at any time
+during the taxable year.
+• If you are a servicemember serving in compliance with
+military orders or the spouse of such a servicemember,
+follow the special rules under ‘Military Personnel and
+Spouses of Military Personnel,’ explained below.
+Step 1: Determine your residency status
+Domiciliary Resident
+You are a domiciliary (legal) resident if your permanent home
+is in Virginia. Your permanent home is where, whenever you
+are absent, you intend to return. Every person has one and
+only one domiciliary residence at a time. Most domiciliary
+residents actually live in Virginia; however, actual presence in
+Virginia is not required. If you have established legal domicile
+in Virginia, you are a domiciliary resident until you establish
+legal domicile in another state.
+• Members of the armed forces who claim Virginia as
+their home of record are domiciliary residents, even if
+stationed outside of Virginia.
+• A domiciliary resident who accepts employment outside
+of Virginia, but who does not abandon Virginia as their
+domiciliary residence, even if outside of Virginia for many
+years, remains a domiciliary resident of Virginia. This
+includes domiciliary residents who accept employment
+outside of the United States.
+Actual Resident
+You are an actual resident if:
+You maintained an abode in Virginia or were physically
+present in Virginia for more than 183 total days during the
+taxable year, even if you are a domiciliary resident of another
+state or country.
+If you are an actual resident of Virginia, you may be required
+to file as a resident in Virginia and in your domiciliary state.
+In this situation, you should claim a credit on the return filed
+in the state of your legal domicile for taxes paid to Virginia.
+Students: The rules for determining the residency status of
+a student are the same as for anyone else.
+Special Rules
+Members of the U.S. Congress: If you are a member of the
+U.S. Congress who is a domiciliary (legal) resident of another
+state, you are not subject to taxation as an actual resident of
+
+--- PDF page 13 of 44 ---
+
+Page 7
+Virginia even if you maintained an abode in Virginia for more
+than 183 days. However, if you have income from Virginia
+sources other than your congressional pay, you may be
+required to file a Form 763, Nonresident Income Tax Return.
+Spouses, Dependents and Congressional Staff Members:
+The exemption for members of the U.S. Congress does
+not apply to spouses, dependents or congressional staff
+members. If you are a spouse or dependent of a member
+of the U.S. Congress or you are employed by a member of
+the U.S. Congress, you must determine your own residency
+status and filing obligations, even if you filed a joint federal
+return.
+Military Personnel and Spouses of Military Personnel:
+For Taxable Year 2023 and after, if you are a servicemember
+serving in compliance with military orders or the spouse
+of such servicemember, the federal Servicemember Civil
+Relief Act (“SCRA”), as amended by the Veterans Auto and
+Education Improvement Act, allows you to elect to use the
+following locations for purposes of taxation:
+• The residence or domicile of the member,
+• The residence or domicile of the spouse, or
+• The permanent duty station of the member.
+Servicemembers and spouses are not required to elect the
+same residence for state tax purposes. No form is required to
+be filed with the Department of Taxation to make this election;
+however, you should maintain any records needed to show
+that the elected state met the requirements of SCRA.
+If you elect a state other than Virginia under SCRA, the
+following two types of income are exempted from Virginia
+individual income tax:
+• A servicemembers’ active duty pay, and
+• A spouses’ income from Virginia sources for services
+performed (such as wages received as an employee).
+These two types of income will be referred to as “SCRA
+protected income.”
+If you had Virginia income tax withheld from your SCRA
+protected income, you may file Form 763-S, Virginia Special
+Nonresident Claim for Individual Income Tax Withheld to
+request a refund. Going forward, you may need to indicate
+on Form VA-4 that such income is exempt from withholding
+by checking the line on that Form that references SCRA.
+If the servicemember begins or ceases to serve in compliance
+with military orders during the taxable year you may be
+required to file Form 760PY, Part-Year Resident Income
+Tax Return (see the instructions to Form 760PY for more
+information).
+If you have income from Virginia sources other than SCRA-
+protected income, you must file Form 763, Nonresident
+Income Tax Return (see the instructions to Form 763 for
+more information) to report and pay Virginia income tax on
+such income.
+If you elect Virginia (or are unable to elect a state other than
+Virginia) under SCRA, you are a Virginia resident and must
+file Form 760, Resident Income Tax Return. Your SCRA-
+protected income is not exempt from Virginia income tax.
+Step 2: Determine which income tax return you
+should file
+Virginia Residents
+File Form 760, Resident Return, if:
+• You were an actual or domiciliary resident for the entire
+year; or
+• You were an actual or domiciliary resident for a portion
+of the year, but all of your income for the entire year was
+from Virginia sources.
+File Form 760PY, Part-Year Resident Return, if:
+• You moved into Virginia during the taxable year and
+became either an actual or domiciliary resident; or
+• You moved out of Virginia during the taxable year and
+became a domiciliary resident of another state, provided
+that you did not move back to Virginia within six months.
+Note to Part-Year Residents: If you had Virginia source
+income during the taxable year while you were a nonresident,
+you may also be required to file Form 763, Nonresident
+Return. See Nonresidents, below.
+Married Taxpayers: If one spouse is a Virginia resident and
+the other is a nonresident, you may not file a joint Virginia
+return unless you both elect to determine your joint Virginia
+taxable income as if you were both Virginia residents. If the
+spouses do not make an election, the resident spouse will file
+either Form 760 or Form 760PY, while the nonresident spouse
+will file Form 763, if applicable. However, if one spouse is a
+full-year resident and the other spouse is a part-year resident,
+you may file a joint return using Form 760PY. See the Form
+760PY instructions for additional information.
+Nonresidents
+File Form 763, Nonresident Return, if:
+You had income from Virginia sources, other than interest
+from personal savings accounts, interest or dividends from
+an individual stock market investment, or pension payments
+from a Virginia payor.
+Income from Virginia sources includes:
+1. Items of income gain, loss and deductions attributable
+to: a) The ownership of any interest in real or tangible
+personal property in Virginia; b) A business trade,
+profession, or occupation carried on in Virginia; and c)
+Prizes paid by the Virginia Lottery and gambling winnings
+from wagers placed or paid at a location in Virginia.
+2. Income from intangible personal property, including
+annuities, dividends, interest, royalties and gains from
+the disposition of intangible personal property employed
+by an individual in a business, trade, profession or
+occupation carried on in this state.
+If you were a Virginia resident for part of the year and you
+also received Virginia source income during your period
+of residence outside Virginia, you must file Form 760PY
+and Form 763. The Virginia source income reported on
+Form 763 will be only the Virginia source income you
+received while a nonresident.
+
+--- PDF page 29 of 44 ---
+
+Page 23
+that individual in attending an educational organization
+that was made by:
+• The United States, or an instrumentality or agency
+thereof;
+• A state, territory, or possession of the United
+States, or the District of Columbia, or any political
+subdivision thereof;
+• Certain tax-exempt public benefit corporations
+that have assumed control over a state, county,
+or municipal hospital and whose employees are
+deemed public employees under state law;
+• Charitable educational organizations, if the loan
+was made: pursuant to an agreement with one of
+the above-listed entities; or pursuant to a program
+designed to encourage its students to serve in
+occupations or areas with unmet needs, and under
+which the services provided by the students are
+for or under the direction of a governmental unit or
+certain tax-exempt organizations.
+This subtraction is not applicable to the discharge of
+private loans. This subtraction does not apply to loans
+that are already excluded from federal income taxation.
+58 Gain from Eminent Domain
+For taxable years beginning on or after January 1, 2019,
+taxpayers may claim a subtraction for any gain recognized
+from the taking of real property by condemnation
+proceedings.
+59 Federal Partnership Income Subtraction
+Income related to a federal partnership audit may be
+subtracted from Virginia taxable income if the income was
+previously reported on the owner’s Virginia return. The
+amount of the subtraction is equal to the federal taxable
+income that was included in the owner’s Virginia original
+income tax return but should not have been reported.
+When claiming this subtraction, include a copy of the
+partnership’s Form 502FED-1.
+60 Military Benefits Subtraction
+For taxable years beginning on and after January 1, 2024,
+certain military benefits received by an individual may be
+subtracted from Virginia taxable income. The maximum
+amount of the subtraction is $40,000 for Taxable Year
+2025 and after. If a joint return is filed by two married
+members of the military both receiving qualifying benefits,
+each spouse would be able to take advantage of the
+maximum subtraction amount for his or her qualifying
+benefits. “Military benefits” are defined as any military
+retirement income received for service in the Armed
+Forces of the United States; qualified military benefits
+received pursuant to § 134 of the Internal Revenue Code
+regarding certain military benefits; benefits paid to the
+surviving spouse of a veteran of the Armed Forces of the
+United States under the Survivor Benefit Plan program
+established by the U.S. Department of Defense; and
+military benefits paid to the surviving spouse of a veteran
+of the Armed Forces of the United States. This subtraction
+is not allowed if a credit, exemption, subtraction, or
+deduction is claimed for the same income pursuant to
+any other provision of Virginia or federal law.
+99 Other
+Enter the amount of any other subtraction included in
+federal adjusted gross income which is not taxable in
+Virginia. If you are filing by paper, enclose an explanation
+and supporting documentation, if applicable. If you are
+filing electronically, provide a detailed explanation in the
+space provided by the software program.
+Enclose an explanation for other subtractions.
+Line 7 Total Subtractions
+Add Lines 4 through 6d. Enter the sum in the box to the right
+and on Line 7 of Form 760.
+Deductions from Income
+Lines 8a-8c Deductions
+On Lines 8a-8c, enter the 3-digit code, listed in the following
+table, in the boxes on Schedule ADJ, followed by the amount,
+for any deductions from Virginia adjusted gross income in
+the categories listed below.
+Do not fill in the loss box unless you are claiming a bank
+franchise deduction (Code 112) or a business interest
+deduction recovery (Code 117). See the instructions at
+the end of this section.
+Other Deductions for Lines 8a-8c
+If you have more than 3 deductions on Lines 8a-8c of
+Schedule ADJ, use the supplemental Schedule ADJS
+to provide the code and amount for each deduction in
+excess of 3. Enter the total of all deductions on Line 9
+of Schedule ADJ and fill in the oval at the bottom of the
+form. Be sure to enclose Schedule ADJS with your return.
+Code Description
+101 Child and Dependent Care Expenses
+Enter the amount on which the federal credit for child and
+dependent care is based. This is the amount on federal
+Form 2441 that is multiplied by the decimal amount - up
+to $3,000 for one dependent and $6,000 for two or more.
+DO NOT ENTER THE FEDERAL CREDIT AMOUNT.
+102 Foster Care Deduction
+Foster parents may claim a deduction of $1,000 for each
+child residing in their home under permanent foster care,
+as defined in the Code of Virginia, provided that they
+claim the foster child as a dependent on their federal
+and Virginia income tax returns.
+103 Bone Marrow Screening Fee
+Enter the amount of the fee paid for an initial screening
+to become a possible bone marrow donor, provided
+you were not reimbursed for the fee and did not claim a
+deduction for the fee on your federal return.
+104 Commonwealth Savers Account Contributions
+If you are under age 70 on or before December 31
+of the taxable year, enter the lesser of $4,000 or the

@@ -100,7 +100,7 @@ function stateTaxes(
   const credits = createStateCreditCalculator({ federalData, selectedUnits, registry });
   const taxes = [];
   for (const unit of selectedUnits) {
-    const tax = credits({ ...input, ...unit, federalCareSource: "household" });
+    const tax = credits({ ...input, ...unit });
     if (tax.status === "incomplete") return tax;
     if (input.data.jurisdiction === "US-MD") {
       const local = covered(() => marylandLocalTaxes({ ...input, ...unit }, federalData, tax.value));
@@ -615,6 +615,7 @@ function* scorePair(
     const first: FirstPass = {
       ...context,
       elections,
+      federalCareSource: "household",
       pass: "preliminary",
       federal: provisional.value,
       federalTaxSubtraction: subtraction.value,

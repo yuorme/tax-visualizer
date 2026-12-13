@@ -2,6 +2,7 @@ import { attainedAge } from "../../../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { rows } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
+import { applyCareRange } from "../../care-deductions.ts";
 import {
   byStatus,
   CoverageError,
@@ -18,8 +19,8 @@ import {
 } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
 import { categories, federalItemized, federalParameters, saltCap, taxPayment } from "./itemized.ts";
-
 import { careWageAdditions } from "./south-carolina-care.ts";
+import { virginiaCareDeduction } from "./virginia-care.ts";
 
 const conforming = { section125: true, traditional401k: true, roth401k: false };
 
@@ -449,22 +450,28 @@ export function virginia(context: BaseRuleContext, claimAge = true): readonly St
   }
   const adjustedGrossIncome = income.adjustedGrossIncome - ageDeduction;
   const threshold = byStatus(p, "filing-threshold", status);
-  const base = makeBase(
-    input,
-    {
-      ...income,
-      adjustedGrossIncome,
-      subtractions: income.subtractions + ageDeduction,
-      deduction,
-      exemptions: dependentExemptions(input, perPerson, perPerson) + ageExemptions,
-    },
-    {
-      ...lines,
-      ...ageLines,
-      filingThreshold: threshold,
-      belowFilingThreshold: adjustedGrossIncome < threshold ? 1 : 0,
-    },
-  );
+  const build = (care: number) =>
+    makeBase(
+      input,
+      {
+        ...income,
+        adjustedGrossIncome,
+        subtractions: income.subtractions + ageDeduction,
+        deduction: deduction + care,
+        exemptions: dependentExemptions(input, perPerson, perPerson) + ageExemptions,
+      },
+      {
+        ...lines,
+        ...ageLines,
+        ...(care && { dependentCareDeduction: care }),
+        filingThreshold: threshold,
+        belowFilingThreshold: adjustedGrossIncome < threshold ? 1 : 0,
+      },
+    );
+  const rule = context.programs.find(r => r.program === "va-dependent-care-deduction-v2");
+  const base = rule
+    ? applyCareRange(context, rule.params, virginiaCareDeduction(context, rule.params), build)
+    : build(0);
   return [
     ageExemptions
       ? { ...base, unitId: `${base.unitId}:age`, returnLines: { ...base.returnLines, claimsAge: 1 } }

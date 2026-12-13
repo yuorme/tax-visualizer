@@ -1,2 +1,11 @@
-az-dependent-care-subtraction-unmodelled:
-  coverage-trigger: qualifying-care-expenses
+az-dependent-care-subtraction:
+  missing-facts-tolerance:
+    status: available
+    value: 15
+    unit: USD/year
+    evidence:
+      sources: [p4-w-az-subtractions-law]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Project annual tax materiality for unresolved care facts (#640 and #669).
