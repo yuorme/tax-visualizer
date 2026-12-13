@@ -194,37 +194,45 @@ def preliminary_payments(situation, year):
             for key, tax in zip(sim.populations["tax_unit"].ids, taxes, strict=True)}
 
 
-def capture_west(rows, worksheet):
-    """Price the default CO/OR payments and isolate the NM rebate already in state income tax."""
+def capture_supplement(rows, worksheet, region):
+    """Price income taxes with statewide local payments; also isolate West's NM rebate."""
     hand = {(r["state"], r["profile"], r["tenure"]): r for r in csv.DictReader(worksheet)}
-    rows = [r for r in rows if r["state"] in ("CO", "NM", "OR")]
+    states = ("CO", "NM", "OR") if region == "--west" else ("IN", "MO")
+    rows = [r for r in rows if r["state"] in states]
     situation = {k: {} for k in ("people", "marital_units", "tax_units", "spm_units", "families", "households")}
     keys = [add_household(situation, r) for r in rows]
     year = 2026
-    # Keep the aligned return's nonlocal remittance (including deductible payroll) as the common input.
-    # Reprice the change in the preliminary state payment with and without the hand local charge.
-    preliminary = deepcopy(situation)
-    for key, row in zip(keys, rows, strict=True):
-        if row["state"] == "OR":
-            preliminary["tax_units"][key]["or_federal_tax_liability_subtraction"] = {year: 0}
-    aligned = preliminary_payments(preliminary, year)
+    # IN uses IT-40's AGI base. The MO preliminary federal deduction excludes
+    # all income tax payments on Schedule A line 5a, so the state remittance
+    # stays fixed. The final returns receive the statewide local payment.
+    preliminary = deepcopy(situation) if region == "--west" else None
+    if preliminary is not None:
+        for key, row in zip(keys, rows, strict=True):
+            if row["state"] == "OR":
+                preliminary["tax_units"][key]["or_federal_tax_liability_subtraction"] = {year: 0}
+        aligned = preliminary_payments(preliminary, year)
     for key, row in zip(keys, rows, strict=True):
         state = row["state"]
         if state == "NM":
             continue
         sheet = hand[state, row["profile"], row["tenure"]]
         local = sum(float(sheet[f"default-{level}-income"]) for level in ("county", "city"))
-        for facts in (situation, preliminary):
-            facts["tax_units"][key]["local_income_tax"] = {year: local}
-    statewide = preliminary_payments(preliminary, year)
-    for key, row in zip(keys, rows, strict=True):
-        if row["state"] != "NM" and row["incomeTaxPayment"] is not None:
-            unit = situation["tax_units"][key]
-            payment = unit["state_withheld_income_tax"][year] + statewide[key] - aligned[key]
-            unit["state_withheld_income_tax"] = {year: max(0, payment)}
+        situation["tax_units"][key]["local_income_tax"] = {year: local}
+        if preliminary is not None:
+            preliminary["tax_units"][key]["local_income_tax"] = {year: local}
+    if preliminary is not None:
+        # Reprice the preliminary state payment for the West locality change.
+        statewide = preliminary_payments(preliminary, year)
+        for key, row in zip(keys, rows, strict=True):
+            if row["state"] != "NM" and row["incomeTaxPayment"] is not None:
+                unit = situation["tax_units"][key]
+                payment = unit["state_withheld_income_tax"][year] + statewide[key] - aligned[key]
+                unit["state_withheld_income_tax"] = {year: max(0, payment)}
 
     sim = Simulation(situation=situation)
-    columns = ("income_tax", "state_income_tax", "nm_low_income_comprehensive_tax_rebate")
+    columns = ("income_tax", "state_income_tax")
+    if region == "--west":
+        columns += ("nm_low_income_comprehensive_tax_rebate",)
     amounts = [sim.calculate(name, year) for name in columns]
     index = {key: i for i, key in enumerate(sim.populations["tax_unit"].ids)}
     out = csv.writer(sys.stdout, lineterminator="\n")
@@ -236,8 +244,8 @@ def capture_west(rows, worksheet):
 
 if __name__ == "__main__":
     inputs = [json.loads(line) for line in sys.stdin]
-    if sys.argv[1:2] == ["--west"]:
+    if sys.argv[1:2] in (["--west"], ["--midwest"]):
         with open(sys.argv[2], newline="") as worksheet:
-            capture_west(inputs, worksheet)
+            capture_supplement(inputs, worksheet, sys.argv[1])
     else:
         capture(inputs)

@@ -11,7 +11,7 @@ import {
   outcome as score,
   validateExclusions,
 } from "../../../scripts/us/acceptance/compare.ts";
-import { handStates, oracleLimitations, westHandStates } from "../../../scripts/us/acceptance/scope.ts";
+import { handStates, oracleLimitations, regionalHandStates } from "../../../scripts/us/acceptance/scope.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { acceptanceBlocker } from "../../../src/us/publication/status.ts";
@@ -49,10 +49,10 @@ test("each home is priced against its pinned signed liabilities and the hand wor
       assert.ok(!acceptsRun({ ...withWorksheet, handDelta: -20, handComponents: [-20] }));
       assert.ok(!acceptsRun({ ...withWorksheet, id: "DC/single/owner" }));
     }
-    if (!westHandStates.has(result.state) && (result.complete || result.state !== "NH")) {
+    if (!regionalHandStates.has(result.state) && (result.complete || result.state !== "NH")) {
       assert.equal(result.handDelta !== undefined, handStates.has(result.state));
     }
-    if (!westHandStates.has(result.state) && result.complete && result.handDelta !== undefined) {
+    if (!regionalHandStates.has(result.state) && result.complete && result.handDelta !== undefined) {
       assert.ok(
         result.handComponents.every(d => Math.abs(d) < 0.01) && Math.abs(result.handDelta) < 0.01,
         `${result.id} hand components differ by ${result.handDelta}`,
@@ -70,12 +70,13 @@ test("each home is priced against its pinned signed liabilities and the hand wor
     launch.profiles.flatMap(p => p.tenures.map(t => [code.slice(3), p.id, t].join("/"))),
   );
   assert.deepEqual(results.map(r => r.id).sort(), requiredKeys.sort());
-  // #771 and #801 verify these returns; publication sign-off is separately owned by #736.
+  // #771, #801 and #808 verify these returns; publication sign-off is separately owned by #736.
   const pending = [
     "US-AK",
     "US-CO",
     "US-FL",
     "US-MT",
+    "US-ND",
     "US-NV",
     "US-SD",
     "US-TN",

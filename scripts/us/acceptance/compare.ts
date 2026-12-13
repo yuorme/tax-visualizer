@@ -4,16 +4,19 @@ import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import type { PublicationProfilesFile } from "../../../src/us/data/schema.ts";
 import { launchCases } from "./cases.ts";
 import {
+  creditCrossChecks,
   creditPrograms,
+  deferredWorksheetCredits,
   handStates,
   localIncome,
   oracleLimitations,
   payrollCrossChecks,
   payrollPrograms,
+  regionalHandStates,
   separateCredits,
   separatePayrollPrograms,
   statePayroll,
-  westHandStates,
+  statewideHandStates,
 } from "./scope.ts";
 
 const sources = new URL("../../../docs/verification/2026/sources/", import.meta.url);
@@ -84,9 +87,9 @@ export function* comparisons(
   oracle = readTable("policyengine"),
   hand = readTable("hand"),
   cases: Iterable<YieldOf<ReturnType<typeof launchCases>>> = launchCases(),
-  westOracle = readTable("west-policyengine"),
+  supplementalOracle = new Map([...readTable("west-policyengine"), ...readTable("midwest-policyengine")]),
 ) {
-  validateExclusions({ ...separatePayrollPrograms, ...separateCredits });
+  validateExclusions({ ...separatePayrollPrograms, ...separateCredits, ...deferredWorksheetCredits });
   for (const [id, { reason, sources }] of Object.entries(oracleLimitations)) {
     assert.ok(sources.length, `missing PE limitation source for ${id}`);
     for (const source of sources) validateExclusions({ [id]: [reason, source] });
@@ -122,10 +125,9 @@ export function* comparisons(
       assert.equal(found.length, 1, id);
       return sum(found);
     };
-    const credits =
-      result.incomeTax.status === "complete"
-        ? result.incomeTax.value.stateTaxes.flatMap(t => [...t.refundableCredits, ...t.nonrefundableCredits])
-        : undefined;
+    const stateTaxes = result.incomeTax.status === "complete" ? result.incomeTax.value.stateTaxes : undefined;
+    const refundableCredits = stateTaxes?.flatMap(t => t.refundableCredits);
+    const credits = stateTaxes?.flatMap(t => [...t.refundableCredits, ...t.nonrefundableCredits]);
     const credit = (program: string) =>
       credits?.filter(c => c.programId === program).reduce((n, c) => n + c.amount, 0) ?? NaN;
     const payrollLines = lines.filter(l => l.category === "employee-payroll" && l.jurisdiction !== "US");
@@ -157,7 +159,13 @@ export function* comparisons(
     // Both income lines already net refundable credits. Separate claim forms paid in cash may be in the
     // engine's state net, and PE reports them in a benefit aggregate. A positive PE refund reduces expected tax.
     const excludedCredits = Object.keys(separateCredits).filter(id => id.startsWith(`${state.toLowerCase()}-`));
-    const unmodeledCredit = excludedCredits.reduce((n, program) => n + credit(program), 0);
+    const deferredCredits = Object.keys(deferredWorksheetCredits).filter(id =>
+      id.startsWith(`${state.toLowerCase()}-`),
+    );
+    const worksheetCredits = [...excludedCredits, ...deferredCredits];
+    const unmodeledCredit = worksheetCredits.reduce((n, program) => n + credit(program), 0);
+    const unmodeledRefund =
+      refundableCredits?.filter(c => worksheetCredits.includes(c.programId)).reduce((n, c) => n + c.amount, 0) ?? 0;
     const propertyRelief = state === "ND" && input.property !== null ? line("property") - input.property : 0;
     const stateTax = priced
       ? line("state-income") +
@@ -180,7 +188,7 @@ export function* comparisons(
     const stateRefund =
       result.incomeTax.status === "complete"
         ? result.incomeTax.value.stateTaxes.flatMap(t => t.refundableCredits).reduce((n, c) => n + c.amount, 0) -
-          unmodeledCredit -
+          unmodeledRefund -
           // The engine reports the entire Kansas EITC award as refundable; PE splits the same
           // entitlement between the tax offset and excess refund. Compare the full award on both sides.
           pe("state_refundable_credits") -
@@ -223,13 +231,15 @@ export function* comparisons(
         const found = lines.filter(l => l.id === id);
         crossChecks.push([id, found.length === 1 ? sum(found) : NaN]);
       }
-      if (westHandStates.has(state)) {
+      if (regionalHandStates.has(state)) {
         for (const id of ["county-income", "city-income"]) {
-          const statewideLines = localIncome.has(state) ? defaultTax?.lines : lines;
+          const statewideLines = statewideHandStates.has(state) ? defaultTax?.lines : lines;
           const found = statewideLines?.filter(l => l.id === id) ?? [];
           crossChecks.push([`default-${id}`, found.length === 1 ? sum(found) : NaN]);
         }
       }
+      const crossCheckedCredits = creditCrossChecks[state] ?? [];
+      for (const id of crossCheckedCredits) crossChecks.push([id, -credit(id)]);
       if (state === "HI") {
         crossChecks.push([
           "hi-prepaid-health-worker-premium",
@@ -244,24 +254,29 @@ export function* comparisons(
         (sheet[rebate]?.trim() &&
           Number.isFinite(Number(sheet[rebate])) &&
           (!priced || credits?.some(c => c.programId === rebate)));
-      const west = westOracle.get(id);
-      const needsWestOracle = westHandStates.has(state) && (state === "NM" || localIncome.has(state));
-      if (west) assert.equal(west.digest, digest, id);
+      const supplemental = supplementalOracle.get(id);
+      const needsSupplement = state === "NM" || statewideHandStates.has(state);
+      if (supplemental) assert.equal(supplemental.digest, digest, id);
       if (
         resolvedRebate &&
-        (!needsWestOracle || west) &&
+        (!needsSupplement || supplemental) &&
         worksheetLines.every(([field, id]) => sheet[field]?.trim() && lines.filter(l => l.id === id).length === 1) &&
         crossChecks.every(([field]) => sheet[field]?.trim()) &&
         excludedCredits.every(id => sheet[id]?.trim() && (!priced || credits?.some(c => c.programId === id))) &&
+        crossCheckedCredits.every(id => !priced || credits?.some(c => c.programId === id)) &&
+        deferredCredits.every(id => sheet[id]?.trim()) &&
         separatePayroll.every(l => requiredPayroll.includes(l.id))
       ) {
         const pairs: [string, number, number][] = [
           ...worksheetLines.map(([field, id]): [string, number, number] => [field, line(id), 1]),
-          ...excludedCredits.map((id): [string, number, number] => [id, credit(id), -1]),
+          ...worksheetCredits.map((id): [string, number, number] => [id, credit(id), -1]),
         ];
         handDifferences = Object.fromEntries([
           ...pairs.map(([field, actual, sign]) => [field, sign * (actual - value(sheet, field))]),
-          ...crossChecks.map(([field, actual]) => [field, actual - value(sheet, field)]),
+          ...crossChecks.map(([field, actual]) => [
+            field,
+            actual - value(sheet, field) * (crossCheckedCredits.includes(field) ? -1 : 1),
+          ]),
         ]);
         if (state === "NM") handDifferences[rebate] = value(sheet, rebate) - credit(rebate);
         // Local liabilities compared with PE already contribute to delta. Keep
@@ -289,32 +304,39 @@ export function* comparisons(
             pe("nj_property_tax_relief") -
             pe("tn_elderly_property_tax_relief") -
             pe("wa_senior_disabled_property_tax_exemption") -
-            excludedCredits.reduce((n, id) => n + value(sheet, id), 0) +
+            worksheetCredits.reduce((n, id) => n + value(sheet, id), 0) +
             otherTaxes +
             (localIncome.has(state) ? peLocalCharges : alignedLocal) -
             localRefund;
           assert.ok(Math.abs(result.tax.netYearlyTax - expected - delta - handDelta) < 0.01, id);
-          if (westHandStates.has(state)) {
+          if (regionalHandStates.has(state)) {
             // Replace PE's payroll, local charges and line 14 credit with their signed worksheet amounts.
             const payrollAdjustment = crossCheckedPayroll.length
               ? crossCheckedPayroll.reduce((n, field) => n + value(sheet, field), 0) - pe("employee_state_payroll_tax")
               : 0;
             const rebateAdjustment =
-              state === "NM" && west ? value(west, "nm_low_income_comprehensive_tax_rebate") - value(sheet, rebate) : 0;
+              state === "NM" && supplemental
+                ? value(supplemental, "nm_low_income_comprehensive_tax_rebate") - value(sheet, rebate)
+                : 0;
+            const creditAdjustment = crossCheckedCredits.reduce(
+              (adjustment, id) => adjustment + pe(creditPrograms[state][id]) - value(sheet, id),
+              0,
+            );
             const defaultLocal = value(sheet, "default-county-income") + value(sheet, "default-city-income");
             const otherTaxes =
               expected -
               alignedIncome -
               (localIncome.has(state) ? peLocalCharges : alignedLocal) +
               payrollAdjustment +
-              rebateAdjustment;
+              rebateAdjustment +
+              creditAdjustment;
             worksheetTotals.push(result.tax.netYearlyTax - (otherTaxes + alignedIncome + alignedLocal));
-            // CO and OR have a second return with the default local remittance in both income-tax calculations.
+            // Substituted localities have a second return with the statewide remittance.
             const defaultIncome =
-              localIncome.has(state) && west
-                ? value(west, "income_tax") + value(west, "state_income_tax")
+              statewideHandStates.has(state) && supplemental
+                ? value(supplemental, "income_tax") + value(supplemental, "state_income_tax")
                 : alignedIncome;
-            const statewide = localIncome.has(state) ? defaultTax : result.tax;
+            const statewide = statewideHandStates.has(state) ? defaultTax : result.tax;
             const defaultExpected = otherTaxes + defaultIncome + defaultLocal;
             worksheetTotals.push(statewide?.status === "complete" ? statewide.netYearlyTax - defaultExpected : NaN);
           }
@@ -326,8 +348,12 @@ export function* comparisons(
             // Payroll, property, sales and fuel retain their common independent expectations.
             const defaultLines = ["federal-income", "state-income", "county-income", "city-income"];
             const defaultSheet =
-              west && westHandStates.has(state)
-                ? { ...sheet, "default-federal-income": west.income_tax, "default-state-income": west.state_income_tax }
+              supplemental && statewideHandStates.has(state)
+                ? {
+                    ...sheet,
+                    "default-federal-income": supplemental.income_tax,
+                    "default-state-income": supplemental.state_income_tax,
+                  }
                 : sheet;
             const fields = [...defaultLines.map(id => `default-${id}`), "default-local-refund"];
             if (defaultTax?.status === "complete" && fields.every(field => defaultSheet[field]?.trim())) {
