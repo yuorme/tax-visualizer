@@ -27,14 +27,14 @@ export function michiganCityTax({
   const rate = inputs.cityEffectivePercentOfGross;
   if (local.status !== "available" || !local.residentCityReturns || rate.status !== "available") return undefined;
   const { filingUnit } = scenario;
-  const hasGrossWages = filingUnit.adults.some(a => a.grossAnnualWages > 0);
+  const wageOverride = rate.origin === "User-entered";
   const { population, residentCityReturns: schedule } = local;
   const missing = (reason: string) => ({ status: "missing", unit: "USD/year", reason }) as const;
   if (filingUnit.miCityOtherIncome)
     return missing(
       `Michigan city tax needs return amounts and exclusions for ${otherIncome[filingUnit.miCityOtherIncome]}. https://github.com/yuorme/tax-visualizer/issues/821`,
     );
-  if (rate.origin === "User-entered" && (hasGrossWages || !filingUnit.adults.some(a => a.annualQualifyingPension)))
+  if (wageOverride && !filingUnit.adults.some(a => a.annualQualifyingPension || a.iaSurvivorPensions?.length))
     return undefined;
   if (population?.stateTotal.status !== "available" || !population.stateTotal.value)
     return missing("Michigan resident city tax requires the statewide resident population");
@@ -81,7 +81,9 @@ export function michiganCityTax({
       const deathBenefits = city.retirementRule === "death-beneficiary";
       const known = deathBenefits ? nonspouse : city.retirementRule === "inherited-ira" ? nonspouseIra : 0;
       const filed = filedTax(wages, known, exemption, city.rateFraction, city.keepsCents);
-      weighted += area.residents.value * filed;
+      // Replace only the wage-only return. Retirement still uses the exemptions left after wages.
+      const replaced = wageOverride ? filedTax(wages, 0, exemption, city.rateFraction, city.keepsCents) : 0;
+      weighted += area.residents.value * (filed - replaced);
       if (city.retirementRule !== "exempt") {
         const possible = deathBenefits ? decimalSum(nonspouse, unclassified) : totalRetirementAtIssue;
         if (possible > known) {
@@ -92,9 +94,13 @@ export function michiganCityTax({
     }
   }
   const statePopulation = population.stateTotal.value;
-  const estimated = weighted / statePopulation;
+  if (wageOverride && weighted === 0 && uncertainty === 0) return undefined;
+  const overrideTax = wageOverride
+    ? decimalProduct(0.01, rate.value, decimalSum(...filingUnit.adults.map(a => a.grossAnnualWages)))
+    : 0;
+  const estimated = overrideTax + weighted / statePopulation;
   if (uncertainty > materiality.annualTaxUsd * statePopulation) {
-    const maximum = (weighted + uncertainty) / statePopulation;
+    const maximum = overrideTax + (weighted + uncertainty) / statePopulation;
     return missing(
       `Michigan city tax depends on the local treatment of the IRA or pension distribution ($${estimated.toFixed(2)} to $${maximum.toFixed(2)} statewide). https://github.com/yuorme/tax-visualizer/issues/821`,
     );

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
-import { household, year } from "../p414-midwest/production.ts";
+import { household, near, year } from "../p414-midwest/production.ts";
 import golden from "./nonwage-golden.json" with { type: "json" };
 
 const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-MI") };
@@ -48,6 +48,39 @@ for (const tenure of ["owner", "renter"] as const) {
     assert.equal(city(s).amount, golden.nonspouseEmployerPlan5000);
     a.iaSurvivorPensions[0].beneficiary = "surviving-spouse";
     assert.equal(city(s).amount, 0);
+  });
+}
+
+for (const override of [0, 2]) {
+  test(`Michigan city wage override of ${override}% preserves inherited IRA tax and coverage gaps`, () => {
+    const s = household("US-MI", { wages: [1], adultAge: 50 });
+    const a = s.filingUnit.adults[0];
+    a.annualQualifyingPension = 75000;
+    a.iaSurvivorPensions = [
+      {
+        amount: 75000,
+        beneficiary: "insurable-interest",
+        inheritedIra: true,
+        coveredPublicSafetyPlan: false,
+        decedentWouldQualifyByAgeOrDisability: true,
+      },
+    ];
+    assert.ok(s.homeOverrides);
+    s.homeOverrides.cityEffectivePercentOfGross = override;
+    const gap = city(s);
+    assert.ok(gap.status === "missing");
+    assert.ok(gap.reason.includes(`$${(39.1 + override / 100).toFixed(2)} to`));
+
+    // With taxable wages and a smaller IRA, only the wage-only part of the combined return is replaced.
+    a.grossAnnualWages = 20000;
+    a.iaSurvivorPensions[0].amount = 5000;
+    a.annualQualifyingPension = 5000;
+    delete s.homeOverrides.cityEffectivePercentOfGross;
+    const combined = city(s).amount;
+    const wageOnly = city(household("US-MI", { wages: [20000], adultAge: 50 })).amount;
+    assert.ok(combined !== undefined && wageOnly !== undefined && combined > wageOnly && wageOnly > 0);
+    s.homeOverrides.cityEffectivePercentOfGross = override;
+    near(city(s).amount, combined - wageOnly + (20000 * override) / 100, "city payment with wage override");
   });
 }
 
