@@ -99,11 +99,21 @@ async function exercise(page) {
     assert.equal(await field("annualPropertyBill").inputValue(), bill);
     await billTip.focus();
     assert.match(await page.locator("#tip").textContent(), ownerFacts);
+    if (home === "US-MT")
+      assert.match(await page.locator("#tip").textContent(), /within \$15.*zero refundable credit receipts/);
+    if (home === "US-UT") assert.match(await page.locator("#tip").textContent(), /No qualifying 2025 rent/);
+    await fill("annualPropertyBill", 10);
+    await select("relief", "false");
+    await page.getByRole("button", { name: "About property relief included in bill", exact: true }).focus();
+    assert.match(await page.locator("#tip").textContent(), /gross bill of \$15 or less/);
     await open(link({ ...senior, home, tenure: "renter" }));
     await topic("Home");
     await level("Advanced");
     await page.getByRole("button", { name: "About monthly qualifying rent (usd)", exact: true }).focus();
     assert.match(await page.locator("#tip").textContent(), renterFacts);
+    if (home === "US-MT")
+      assert.match(await page.locator("#tip").textContent(), /within \$15.*zero refundable credit receipts/);
+    await fits();
   }
 
   const nyOwner = structuredClone(ny);

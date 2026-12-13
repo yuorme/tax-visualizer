@@ -288,14 +288,17 @@ export const utah: StateBaseFormula = context => {
     context.program.program === "ut-resident-agi-base-v2"
       ? Math.round(input.filingUnit.adults.reduce((sum, a) => sum + (a.railroadEquivalentBenefits?.taxable ?? 0), 0))
       : 0;
+  const exemptPension = input.jurisdictionInputs.pensionFullyExempt
+    ? Math.round(input.filingUnit.adults.reduce((sum, a) => sum + (a.annualQualifyingPension ?? 0), 0))
+    : 0;
   const enhanced = federalLines(input).additionalLines.enhancedSeniorDeduction ?? 0;
   return [
     makeBase(
       input,
       {
         ...income,
-        taxableStartingIncome: income.adjustedGrossIncome - railroad,
-        subtractions: railroad,
+        taxableStartingIncome: income.adjustedGrossIncome - railroad - exemptPension,
+        subtractions: railroad + exemptPension,
         deduction: 0,
         exemptions: 0,
       },

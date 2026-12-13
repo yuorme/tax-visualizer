@@ -110,7 +110,7 @@ def add_household(situation, row):
     # TC-90CB paid in 2026 uses the 2025 claim income and qualifying rent. PE evaluates
     # the renter worksheet in one period. Supply the published profile facts on those lines.
     claim = row.get("seniorResidence", {}).get("utRenterClaim")
-    if row["state"] == "UT" and not owner and claim:
+    if row["state"] == "UT" and not owner and claim and row["seniorResidence"]["levies"]:
         situation["households"][key]["ut_homeowner_renter_relief_household_income"] = {year: claim["priorIncome"]}
         situation["people"][members[0]]["rent"] = {year: claim["priorQualifyingRent"]}
     situation["households"][key].update({"state_code": {year: row["state"]}, "tenure_type": {year: tenure}})

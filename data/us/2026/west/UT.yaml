@@ -93,7 +93,7 @@ incomeTax:
     status: available
     programs:
       - id: ut-taxpayer-credit
-        program: ut-taxpayer-credit
+        program: ut-taxpayer-credit-v2
         stage: state-credit
         effective:
           from: 2026-01-01

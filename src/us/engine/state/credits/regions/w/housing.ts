@@ -1,7 +1,6 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
-import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
-import type { Fields } from "../../../../federal/parameters.ts";
+import type { Program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import {
@@ -33,14 +32,22 @@ import { ptapBenefit } from "./ptap.ts";
 
 type HousingInput = Pick<CreditInput, "filingUnit" | "workers" | "federal" | "quantities" | "jurisdictionInputs">;
 
-function montanaElderlyCredit(input: HousingInput, p: Fields, earnedCredit: () => number, netOwnerBill: () => number) {
+const montana2026 = "mt-elderly-homeowner-renter-v2";
+
+function montanaElderlyCredit(
+  input: HousingInput,
+  program: Program,
+  earnedCredit: () => number,
+  netOwnerBill: () => number,
+) {
+  const p = program.params;
+  const filedReceipts = program.program === montana2026;
   if (!input.filingUnit.adults.some(a => a.age >= number(p, "minimum-age", "years"))) return { amount: 0 };
   const f = federalLines(input);
-  const senior = input.filingUnit.adults.some(outsideWorkingAgeCoverage);
   // An unknown prior receipt can only decrease the 2EC award. Price the upper bound first.
   const receipts =
     input.jurisdictionInputs.mtRefundsReceived ??
-    (senior ? 0 : f.earnedIncomeCredit + f.additionalChildTaxCredit + f.otherRefundableCredits + earnedCredit());
+    (filedReceipts ? 0 : f.earnedIncomeCredit + f.additionalChildTaxCredit + f.otherRefundableCredits + earnedCredit());
   const income =
     Math.round(taxableWages(input)) +
     Math.round(input.filingUnit.adults.reduce((sum, a) => sum + (a.annualQualifyingPension ?? 0), 0)) +
@@ -72,20 +79,20 @@ function montanaElderlyCredit(input: HousingInput, p: Fields, earnedCredit: () =
       number(p, "rent-equivalent-fraction", "fraction"),
     );
   } else tax = Math.round(Math.max(0, netOwnerBill()));
-  const award = roundProduct(
-    Math.min(number(p, "maximum-credit", "USD/year"), Math.max(0, tax - reduction)),
-    bandRate(p, "credit-multiplier-bands", Math.round(income)),
-  );
-  if (
-    input.jurisdictionInputs.mtRefundsReceived === undefined &&
-    senior &&
-    (award > materiality.annualTaxUsd || (award > 0 && input.quantities.tenure === "owner"))
-  )
+  const maximum = number(p, "maximum-credit", "USD/year");
+  const excess = Math.max(0, tax - reduction);
+  const multiplier = bandRate(p, "credit-multiplier-bands", Math.round(income));
+  // MCA 15-30-2340(5) applies the multiplier before the final cap in (6).
+  // The archived 2025 form applied its cap on line 28 before multiplication on line 30.
+  const award = filedReceipts
+    ? Math.min(maximum, roundProduct(excess, multiplier))
+    : roundProduct(Math.min(maximum, excess), multiplier);
+  if (input.jurisdictionInputs.mtRefundsReceived === undefined && filedReceipts && award > materiality.annualTaxUsd)
     throw new CoverageError(
       "mtRefundsReceived",
       "Schedule 2EC needs actual refundable credit receipts and qualifying housing expenses (#794)",
     );
-  return { amount: award, evidence };
+  return { amount: Math.min(award, input.jurisdictionInputs.mtMaximum2ec ?? award), evidence };
 }
 
 /** Schedule I line 5 uses the property expense underlying a positive 2EC award, limited to federal SALT. */
@@ -94,7 +101,9 @@ export function montanaPropertyExpenseAddback(input: StateBaseInput): number {
   const federal = federalLines(input);
   if (!federal.allowedSalt) return 0;
   const status = input.filingUnit.filingStatus;
-  const credit = itemizationCredit(input.data.housingCredits, "mt-elderly-homeowner-renter-credit", status);
+  const credit =
+    itemizationCredit(input.data.housingCredits, montana2026, status) ??
+    itemizationCredit(input.data.housingCredits, "mt-elderly-homeowner-renter-credit", status);
   if (!credit) return 0;
   const earnedCredit = () => {
     const eitc = itemizationCredit(input.data.incomeTax.credits, "mt-earned-income-credit", status);
@@ -102,7 +111,7 @@ export function montanaPropertyExpenseAddback(input: StateBaseInput): number {
     return stateEitcMatch(federal.earnedIncomeCredit, eitc.params);
   };
   // The state deduction pass already receives the bill after PTAP.
-  const award = montanaElderlyCredit(input, credit.params, earnedCredit, () => ownerBill(input));
+  const award = montanaElderlyCredit(input, credit, earnedCredit, () => ownerBill(input));
   return award.amount > 0 ? Math.round(Math.min(ownerBill(input), federal.allowedSalt)) : 0;
 }
 
@@ -143,10 +152,10 @@ export const housingCredits: CreditRegistry = {
   "mt-elderly-homeowner-renter-credit": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input, applied }, { params: p }) =>
+    calculate: ({ input, applied }, program) =>
       montanaElderlyCredit(
         input,
-        p,
+        program,
         () => requiredCredit(applied, "mt-earned-income-credit"),
         () => propertyTaxAfterRelief(ownerBill(input), requiredCredit(applied, "mt-property-tax-assistance")),
       ),

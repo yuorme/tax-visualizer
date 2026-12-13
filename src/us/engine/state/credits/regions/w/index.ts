@@ -11,6 +11,8 @@ export const credits: CreditRegistry = {
   ...careCredits,
   ...incomeCredits,
   ...housingCredits,
+  "mt-elderly-homeowner-renter-v2": housingCredits["mt-elderly-homeowner-renter-credit"],
+  "ut-taxpayer-credit-v2": incomeCredits["ut-taxpayer-credit"],
   "nm-child-day-care-v1": newMexicoDayCare,
 };
 

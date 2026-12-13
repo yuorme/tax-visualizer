@@ -366,7 +366,7 @@ housingCredits:
   status: available
   programs:
     - id: mt-elderly-homeowner-renter-credit
-      program: mt-elderly-homeowner-renter-credit
+      program: mt-elderly-homeowner-renter-v2
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -380,14 +380,13 @@ housingCredits:
           - p4-w-mt-2025
           - p4-w-mt-2ec
           - p4-w-mt-elder-credit
-        vintage: "2026"
+          - p801-mt-2ec-law
+          - p801-mt-2ec-example
+        vintage: "2026 statute and 2025 form"
         basis: derived
         estimated: true
-        derivation: "Carry nonindexed final 2025 Schedule 2EC formula and tables into 2026; current state page
-          confirms age 62, income <45000, maximum1150. Senior profiles specify zero prior refundable receipts. For working-age households,
-          assume only the tax unit lives in the home, use current modeled federal and state refundable credits as
-          a proxy for prior payments, and assume zero prior housing credit or other assistance. Qualifying rent uses
-          common rent proxy, ordinary taxable rental and no third-party subsidy assumed."
+        derivation: "Apply the statutory final cap after the income multiplier. Carry forward the 2025 receipt
+          and housing lines. The launch households assume zero prior refundable payments and no other household income."
       params:
         minimum-age:
           status: available
@@ -399,9 +398,7 @@ housingCredits:
           value: 45000
           unit: USD/year
           evidence: *a4
-        income-definition: Federal wages plus current modeled refundable federal/state income credits as proxy for
-          prior cash receipts; no losses, no outside household members, no prior housing refund or other
-          assistance.
+        income-definition: Federal wages, pensions, gross benefits and actual refundable credits received.
         income-exclusion:
           status: available
           value: 12600

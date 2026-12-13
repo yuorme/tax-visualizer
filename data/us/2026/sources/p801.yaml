@@ -75,3 +75,24 @@ p801-co-homestead:
   vintage: "2026"
   retrievedOn: 2026-12-12
   publicationStatus: final
+p801-mt-2ec-law:
+  label: MCA 15-30-2340 final credit cap
+  publisher: Montana Legislature
+  url: https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0230/section_0400/0150-0300-0230-0400.html
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p801-mt-2ec-example:
+  label: 2026 Revenue Interim Committee credit example
+  publisher: Montana Legislature
+  url: https://archive.legmt.gov/content/Committees/Interim/2025-2026/RIC/Meetings/February_23_24_2026/elderly-homeowner-renter.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p801-co-ptc-form:
+  label: DR 0104PTC eligibility and 2025 application
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/sites/default/files/documents/Book104PTC_2025.pdf
+  vintage: "2025 claim in 2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final

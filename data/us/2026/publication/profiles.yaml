@@ -156,9 +156,12 @@ editableInputs:
       adults: { roth401kAnnual: 6000 }
       effects: [{ path: workers.roth401k, value: 6000 }]
 
+# This preset supplies only prior-claim facts for working-age examples in CO, MT and UT.
+# Representative senior parcels apply only to eligible older homeowners.
 profiles:
   - id: single
     label: Single, no children, middle income
+    seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: false
     filingUnit:
@@ -171,6 +174,7 @@ profiles:
 
   - id: single-eitc
     label: Single, no children, low income with EITC
+    seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: true
     filingUnit:
@@ -183,6 +187,7 @@ profiles:
 
   - id: single-high-itemizing
     label: Single, no children, high income itemizing
+    seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: false
     filingUnit:
@@ -196,6 +201,7 @@ profiles:
 
   - id: hoh-one-child
     label: Head of household, one child, middle income
+    seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: false
     filingUnit:
@@ -218,6 +224,7 @@ profiles:
 
   - id: hoh-eitc-two-children
     label: Head of household, two children, low income with EITC
+    seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: true
     filingUnit:
@@ -250,6 +257,7 @@ profiles:
 
   - id: hoh-child-care
     label: Head of household, one child in paid care
+    seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: true
     filingUnit:
@@ -283,6 +291,7 @@ profiles:
 
   - id: mfj-no-children
     label: Married filing jointly, two earners, no children
+    seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: false
     filingUnit:
@@ -296,6 +305,7 @@ profiles:
 
   - id: mfj-two-children
     label: Married filing jointly, two children, middle income
+    seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: false
     filingUnit:
@@ -329,6 +339,7 @@ profiles:
 
   - id: mfj-child-care
     label: Married filing jointly, two children in paid care
+    seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: false
     filingUnit:
@@ -374,6 +385,7 @@ profiles:
 
   - id: mfj-eitc-two-children
     label: Married filing jointly, two children, low income with EITC
+    seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: true
     filingUnit:
@@ -407,6 +419,7 @@ profiles:
 
   - id: mfj-high-itemizing
     label: Married filing jointly, two children, high income itemizing
+    seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: false
     filingUnit:

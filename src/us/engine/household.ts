@@ -16,7 +16,12 @@ import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts"
 import { CoverageError, covered } from "./federal/parameters.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
-import { checkSeniorRebates, resolveSeniorProperty, seniorHouseholdProgram } from "./household/senior-property.ts";
+import {
+  checkSeniorRebates,
+  priceWestSeniorElection,
+  resolveSeniorProperty,
+  seniorHouseholdProgram,
+} from "./household/senior-property.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
@@ -124,14 +129,13 @@ function calculateBar(
 ): Omit<HouseholdJurisdictionResult, "healthCost"> {
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
-  const seniorProgram = filingUnit.adults.some(outsideWorkingAgeCoverage)
-    ? seniorHouseholdProgram(data, filingUnit)
-    : undefined;
+  const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
+  const seniorProgram = senior || jurisdiction === "US-CO" ? seniorHouseholdProgram(data, filingUnit) : undefined;
   const resolved = resolveSeniorProperty(
     scenario,
     data,
     resolveJurisdictionInputs({ scenario, quantities, data }),
-    seniorProgram,
+    senior ? seniorProgram : undefined,
   );
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
@@ -148,8 +152,8 @@ function calculateBar(
   const householdCoverage = covered(() => {
     const bill = inputs.annualOwnerTax;
     if (bill.status === "missing" && bill.path) throw new CoverageError(bill.path, bill.reason);
-    if (!filingUnit.adults.some(outsideWorkingAgeCoverage) || jurisdiction === "US-ND") return;
     if (seniorProgram) return checkSeniorRebates(scenario, data, seniorProgram);
+    if (!senior || jurisdiction === "US-ND") return;
     if (jurisdiction === "US-DC") {
       if (inputs.annualOwnerTax.status === "missing")
         throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
@@ -198,19 +202,29 @@ function calculateBar(
         mnPaidLeaveWithheld: resolved.mnPaidLeaveWithheld,
       }),
     );
-    incomeTax = incomeGaps.length
-      ? { status: "incomplete", gaps: incomeGaps }
-      : selectElection({
-          scenario,
-          workers: workers.value,
-          quantities,
-          jurisdictionInputs: inputs,
-          data,
-          federalData,
-          eligibleGeneralSalesTax,
-          localIncomeTax: decimalSum(...local.map(line => line.amount ?? 0)),
-          paymentEvidence: [...stateEvidence, ...local.flatMap(l => (l.status === "missing" ? [] : l.evidence))],
-        });
+    // PTC is a separate prior-year payment. Check the current return for an independent DAC gap as well.
+    const ptcOnly = incomeGaps.length === 1 && incomeGaps[0].path === "coPropertyRentHeat";
+    incomeTax =
+      incomeGaps.length && !ptcOnly
+        ? { status: "incomplete", gaps: incomeGaps }
+        : priceWestSeniorElection(scenario, data, inputs, jurisdictionInputs =>
+            selectElection({
+              scenario,
+              workers: workers.value,
+              quantities,
+              jurisdictionInputs,
+              data,
+              federalData,
+              eligibleGeneralSalesTax,
+              localIncomeTax: decimalSum(...local.map(line => line.amount ?? 0)),
+              paymentEvidence: [...stateEvidence, ...local.flatMap(l => (l.status === "missing" ? [] : l.evidence))],
+            }),
+          );
+    if (ptcOnly)
+      incomeTax = {
+        status: "incomplete",
+        gaps: [...incomeGaps, ...(incomeTax.status === "incomplete" ? incomeTax.gaps : [])],
+      };
   }
   if (incomeTax.status === "complete") {
     const best = incomeTax.value;

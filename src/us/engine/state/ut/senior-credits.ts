@@ -11,7 +11,7 @@ export const utahSeniorCredits: CreditRegistry = {
     calculate: ({ input, applied }) => ({
       amount:
         input.base.taxableIncome <= input.base.returnLines.qualifiedExemptThreshold
-          ? Math.max(0, input.schedule.taxBeforeCredits - (applied.get("ut-taxpayer-credit") ?? 0))
+          ? Math.max(0, input.schedule.taxBeforeCredits - (applied.get("ut-taxpayer-credit-v2") ?? 0))
           : 0,
     }),
   },
@@ -40,14 +40,17 @@ export const utahSeniorCredits: CreditRegistry = {
     order: 120,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => {
-      if (
-        input.quantities.tenure !== "renter" ||
-        !input.filingUnit.adults.some(a => a.age - 1 >= number(p, "renter-prior-age", "years"))
-      )
-        return { amount: 0 };
       const claim = input.jurisdictionInputs.utRenterClaim;
+      const oldEnough = input.filingUnit.adults.some(a => a.age - 1 >= number(p, "renter-prior-age", "years"));
+      // A filed unmarried claimant below the ordinary age attests the surviving-spouse conditions.
+      const couldBeSurvivor =
+        input.filingUnit.filingStatus !== "married-filing-jointly" && claim?.survivingSpouse !== false;
+      if (!oldEnough && !couldBeSurvivor) return { amount: 0 };
       if (!claim)
-        throw new CoverageError("utRenterRefund", "TC-90CB needs prior household income and qualifying rent (#794)");
+        throw new CoverageError(
+          "utRenterRefund",
+          "TC-90CB needs prior qualifying rent, household income and age or unmarried surviving-spouse eligibility (#794)",
+        );
       const band = rows(p["renter-income-bands"], "renter-income-bands").find(
         b => claim.priorIncome <= number(b, "through", "USD/year"),
       );

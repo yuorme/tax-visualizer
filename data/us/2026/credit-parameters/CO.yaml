@@ -12,6 +12,7 @@ co-no-ordinary-housing-credit:
   senior-household-program: net-owner-bill-v1
   owner-relief-description: senior homestead exemption
   homestead-age: { status: available, value: 65, unit: years, evidence: { sources: [p801-co-homestead], vintage: "2025 assessment", basis: published, estimated: false } }
-  ptc-age: { status: available, value: 65, unit: years, evidence: { sources: [p801-co-ptc], vintage: "2025 claim in 2026", basis: published, estimated: false } }
-  ptc-single-limit: { status: available, value: 19094, unit: USD/year, evidence: { sources: [p801-co-ptc], vintage: "2025 claim in 2026", basis: published, estimated: false } }
-  ptc-joint-limit: { status: available, value: 25788, unit: USD/year, evidence: { sources: [p801-co-ptc], vintage: "2025 claim in 2026", basis: published, estimated: false } }
+  ptc-age: { status: available, value: 65, unit: years, evidence: { sources: [p801-co-ptc-form], vintage: "2025 claim in 2026", basis: published, estimated: false } }
+  ptc-single-limit: { status: available, value: 19094, unit: USD/year, evidence: { sources: [p801-co-ptc-form], vintage: "2025 claim in 2026", basis: published, estimated: false } }
+  ptc-joint-limit: { status: available, value: 25788, unit: USD/year, evidence: { sources: [p801-co-ptc-form], vintage: "2025 claim in 2026", basis: published, estimated: false } }
+  ptc-survivor-age: { status: available, value: 58, unit: years, evidence: { sources: [p801-co-ptc-form], vintage: "2025 claim in 2026", basis: published, estimated: false } }

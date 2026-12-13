@@ -283,7 +283,7 @@ def west_rows(inputs):
         gallons = miles * 1.609344 * efficiency / 100 / 3.785411784
         workers = worker_payments(state, unit)
         programs = program_amounts(state, unit, workers, house_value, bill, county_share)
-        if state in {"CO", "MT", "UT"} and row.get("seniorResidence") and row["tenure"] == "owner":
+        if state in {"CO", "MT", "UT"} and row.get("seniorResidence", {}).get("levies") and row["tenure"] == "owner":
             # Rebuild the assumed rolls from the assessor forms, independently of the resolved bill.
             bill = {
                 "CO": (400000 - 100000) * (.0705 * .040 + .0625 * .035),

@@ -5,7 +5,7 @@ import type { BaseRuleContext } from "../base/types.ts";
 export function coloradoRetirement({ input, program }: BaseRuleContext) {
   const p = program.params;
   const adults = input.filingUnit.adults;
-  if (adults.some(a => a.legallyBlind)) {
+  if (!input.jurisdictionInputs.coDisabilityBenefitsRuledOut) {
     const limits = group(p["disability-assistance-income-through"], "disability-assistance-income-through");
     const joint = input.filingUnit.filingStatus === "married-filing-jointly";
     if (federalLines(input).adjustedGrossIncome <= number(limits, joint ? "joint" : "single", "USD/year"))
@@ -24,14 +24,14 @@ export function coloradoRetirement({ input, program }: BaseRuleContext) {
     adults.reduce((sum, adult) => {
       const railroad = adult.railroadEquivalentBenefits?.taxable ?? 0;
       // The private pension assumption rules out an inherited or military pension.
-      if (adult.age < number(p, "pension-minimum-age", "years")) return sum + railroad;
+      const pension = adult.annualQualifyingPension ?? 0;
+      const exempt = input.jurisdictionInputs.pensionFullyExempt ? pension : 0;
+      if (adult.age < number(p, "pension-minimum-age", "years")) return sum + railroad + exempt;
       const senior = adult.age >= number(p, "senior-age", "years");
       const cap = number(p, senior ? "senior-pension-limit" : "pension-limit", "USD/year");
       const ss = totalGross ? (totalTaxable * (adult.socialSecurityBenefits?.gross ?? 0)) / totalGross : 0;
       const ssDeduction = senior || lowerIncome ? ss : Math.min(ss, cap);
-      return (
-        sum + railroad + ssDeduction + Math.min(adult.annualQualifyingPension ?? 0, Math.max(0, cap - ssDeduction))
-      );
+      return sum + railroad + ssDeduction + exempt + Math.min(pension - exempt, Math.max(0, cap - ssDeduction));
     }, 0),
   );
 }

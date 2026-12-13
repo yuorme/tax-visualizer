@@ -8,13 +8,14 @@ import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/i
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { complete, household, year } from "../p414-midwest/production.ts";
+import fixes from "./review-returns.json" with { type: "json" };
 import goldens from "./senior-returns.json" with { type: "json" };
 
 function column(home: UsScenario["home"]) {
   return { ...year, jurisdictions: year.jurisdictions.filter(c => c.jurisdiction === home) };
 }
-function filedUtah(s: UsScenario) {
-  const data = column("US-UT");
+function filedReturn(s: UsScenario) {
+  const data = column(s.home);
   const { bar, income } = complete(s, data);
   const { quantities } = calculateHousehold(s, data);
   assert.ok(quantities.workers.status === "complete");
@@ -61,6 +62,7 @@ for (const [code, cases] of Object.entries(goldens)) {
       wages: [50000],
       overrides: { cityEffectivePercentOfGross: 0, countyEffectivePercentOfGross: 0 },
     });
+    s.seniorResidence = "launch-2026";
     s.filingUnit.adults[0].legallyBlind = true;
     const result = complete(s, column(home));
     assert.equal(result.income.federal.deduction, 18150);
@@ -184,7 +186,8 @@ test("Utah line 19 uses plain standard plus enhanced, and preserves line 8 tax",
     [22101, 0],
   ] as const) {
     const s = household("US-UT", { wages: [wages], adultAge: 65 });
-    const filed = filedUtah(s);
+    s.seniorResidence = "launch-2026";
+    const filed = filedReturn(s);
     assert.equal(filed.schedule.taxBeforeCredits, 983);
     assert.equal(filed.base.returnLines.qualifiedExemptThreshold, 22100);
     // Exercise the exempt worksheet on a permitted federal itemized return with $5,000 mortgage interest.
@@ -202,7 +205,7 @@ test("Utah TC-90CB applies prior-year age, inclusive bands, utility-adjusted ren
   const profile = profiles.find(p => p.id === "mfj-senior-working");
   assert.ok(profile);
   const s = profileScenario(profile, "renter", "US-UT");
-  const filed = filedUtah(s);
+  const filed = filedReturn(s);
   for (const [age, priorIncome, priorQualifyingRent, award] of [
     [66, 1000, 24000, 0],
     [67, 15033, 24000, 1412],
@@ -271,4 +274,223 @@ test("Colorado tests homestead age on the assessment date and names a material d
   const result = calculateHousehold(blind, column(blind.home)).results[0];
   assert.match(JSON.stringify(result.incomeTax), /coDisabilityAssistance/);
   assert.equal(result.tax.netYearlyTax, null);
+});
+
+test("Colorado subtracts the taxable Tier I equivalent benefit on DR 0104AD line 15", () => {
+  const s = household("US-CO", {
+    wages: [52000],
+    adultAge: 63,
+    overrides: {
+      cityEffectivePercentOfGross: 0,
+      countyEffectivePercentOfGross: 0,
+    },
+  });
+  s.seniorResidence = "launch-2026";
+  s.filingUnit.adults[0].railroadEquivalentBenefits = { gross: 24000, taxable: 20400, nontaxable: 3600 };
+  const { bar, income } = complete(s, column(s.home));
+  assert.equal(income.stateReturn.bases[0].returnLines.retirementSubtraction, fixes.coloradoRailroad.subtraction);
+  assert.equal(income.stateTaxes[0].netIncomeTax, fixes.coloradoRailroad.stateTax);
+  assert.equal(income.federal.netIncomeTax, fixes.coloradoRailroad.federalTax);
+  assert.equal(bar.tax.netYearlyTax, fixes.coloradoRailroad.annualTax);
+});
+
+test("Colorado tests the age-58 survivor route in the claim year and independently checks disability benefits", () => {
+  for (const [age, ptc] of [
+    [58, false],
+    [59, true],
+    [65, true],
+    [66, true],
+  ] as const) {
+    const s = household("US-CO", { wages: [0], adultAge: age });
+    const row = calculateHousehold(s, column(s.home)).results[0];
+    assert.ok(row.incomeTax.status === "incomplete");
+    assert.equal(
+      row.incomeTax.gaps.some(g => g.path === "coPropertyRentHeat"),
+      ptc,
+    );
+    assert.ok(row.incomeTax.gaps.some(g => g.path === "coDisabilityAssistance"));
+  }
+});
+
+test("Utah pays the eligible prior renter including a surviving spouse or a current owner", () => {
+  for (const [tenure, age] of [
+    ["renter", 66],
+    ["owner", 70],
+  ] as const) {
+    const s = household("US-UT", {
+      wages: [12000],
+      adultAge: age,
+      tenure,
+      overrides: {
+        annualPropertyBill: tenure === "owner" ? 565 : undefined,
+        propertyReliefAlreadyIncluded: tenure === "owner" ? true : undefined,
+      },
+    });
+    const personal = calculateHousehold(s, column(s.home)).results[0];
+    assert.ok(personal.incomeTax.status === "incomplete");
+    assert.ok(personal.incomeTax.gaps.some(g => g.path === "utRenterRefund"));
+    s.seniorResidence = "launch-2026";
+    const filed = filedReturn(s);
+    for (const [priorIncome, award] of [
+      [12000, fixes.utahRenter.priorIncome12000],
+      [30000, fixes.utahRenter.priorIncome30000],
+    ]) {
+      const credits = calculateStateCredits({
+        ...filed,
+        jurisdictionInputs: { ...filed.jurisdictionInputs, utRenterClaim: { priorIncome, priorQualifyingRent: 12000 } },
+      });
+      assert.ok(credits.status === "complete");
+      assert.equal(credits.value.returnLines["credit:ut-renter-refund:applied"], award);
+      assert.equal(credits.value.netIncomeTax, -award);
+    }
+  }
+});
+
+test("Utah TC-40 takes the filed line 10 deduction without age/blind worksheet metadata", () => {
+  const s = household("US-UT", { wages: [40000], adultAge: 65 });
+  s.seniorResidence = "launch-2026";
+  const filed = filedReturn(s);
+  assert.equal(filed.federal.lines.deduction, 18150);
+  const additionalLines = { ...filed.federal.lines.additionalLines };
+  delete additionalLines.additionalStandardDeduction;
+  const result = calculateStateCredits({
+    ...filed,
+    federal: {
+      ...filed.federal,
+      lines: { ...filed.federal.lines, additionalLines },
+    },
+  });
+  assert.ok(result.status === "complete");
+  assert.equal(result.value.netIncomeTax, fixes.utahFiledTax);
+});
+
+test("Utah phases out the retirement credit on federal AGI including taxable railroad benefits", () => {
+  const s = household("US-UT", { wages: [35000], adultAge: 74 });
+  s.seniorResidence = "launch-2026";
+  const credit = "credit:ut-retirement-or-social-security-v1:entitlement";
+  assert.equal(complete(s, column(s.home)).line(credit), 200);
+  s.filingUnit.adults[0].railroadEquivalentBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
+  const r = complete(s, column(s.home));
+  assert.equal(r.income.stateReturn.bases[0].taxableIncome, 35000);
+  assert.equal(r.line(credit), 0);
+});
+
+test("Montana line 8 includes actual refunds for eligible 62- and 64-year-olds", () => {
+  for (const c of fixes.montanaReceipts) {
+    const s = household("US-MT", {
+      wages: [c.wages],
+      adultAge: c.age,
+      entries: {
+        monthlyQualifyingRent: c.monthlyRent,
+        qualifyingRentMonths: 12,
+      },
+    });
+    s.filingUnit.adults[0].socialSecurityBenefits = { gross: c.benefits, taxable: 0, nontaxable: c.benefits };
+    const personal = calculateHousehold(s, column(s.home)).results[0];
+    assert.ok(personal.incomeTax.status === "incomplete");
+    assert.ok(personal.incomeTax.gaps.some(g => g.path === "mtRefundsReceived"));
+    s.seniorResidence = "launch-2026";
+    const filed = filedReturn(s);
+    for (const [mtRefundsReceived, award] of [
+      [0, c.before],
+      [c.receipts, c.after],
+    ]) {
+      const credits = calculateStateCredits({
+        ...filed,
+        jurisdictionInputs: { ...filed.jurisdictionInputs, mtRefundsReceived },
+      });
+      assert.ok(credits.status === "complete");
+      assert.equal(credits.value.returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], award);
+    }
+  }
+});
+
+test("Montana applies the final cap after the multiplier in the Legislature's worked example", () => {
+  const s = household("US-MT", {
+    wages: [36000],
+    adultAge: 70,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 2500, propertyReliefAlreadyIncluded: true },
+  });
+  s.seniorResidence = "launch-2026";
+  assert.equal(complete(s, column(s.home)).credit("mt-elderly-homeowner-renter-credit"), fixes.montanaCap);
+});
+
+test("Montana prices a standard owner's small 2EC and a small pension before suppressing totals", () => {
+  for (const [wages, bill, award] of [
+    [44000, 1600, 3],
+    [12000, 10, 10],
+  ]) {
+    const s = household("US-MT", {
+      wages: [wages],
+      adultAge: 70,
+      tenure: "owner",
+      overrides: { annualPropertyBill: bill, propertyReliefAlreadyIncluded: true },
+    });
+    const result = complete(s, column(s.home));
+    assert.equal(result.income.elections.federal, "standard");
+    assert.equal(result.credit("mt-elderly-homeowner-renter-credit"), award);
+  }
+  const s = household("US-MT", { wages: [70000], adultAge: 55 });
+  s.filingUnit.adults[0].annualQualifyingPension = 10;
+  const actual = complete(s, column(s.home));
+  s.seniorResidence = "launch-2026";
+  assert.equal(actual.bar.tax.netYearlyTax, complete(s, column(s.home)).bar.tax.netYearlyTax);
+});
+
+test("A ten-dollar gross bill yields a signed return in all three states with known prior claim facts", () => {
+  for (const home of ["US-CO", "US-MT", "US-UT"] as const) {
+    const s = household(home, {
+      wages: [70000],
+      adultAge: 70,
+      tenure: "owner",
+      overrides: { annualPropertyBill: 10, propertyReliefAlreadyIncluded: false },
+    });
+    s.seniorResidence = "launch-2026";
+    assert.equal(complete(s, column(home)).tax("property"), 10);
+  }
+});
+
+test("Colorado prices both classifications of a $1,000 pension at 55 and preserves the independent DAC gap", () => {
+  const s = household("US-CO", { wages: [24000], adultAge: 55 });
+  s.filingUnit.adults[0].annualQualifyingPension = 1000;
+  const personal = complete(s, column(s.home));
+  s.seniorResidence = "launch-2026";
+  assert.equal(personal.bar.tax.netYearlyTax, complete(s, column(s.home)).bar.tax.netYearlyTax);
+  s.filingUnit.adults[0].grossAnnualWages = 0;
+  assert.equal(complete(s, column(s.home)).bar.tax.netYearlyTax, 0);
+  delete s.seniorResidence;
+  const result = calculateHousehold(s, column(s.home)).results[0].incomeTax;
+  assert.ok(result.status === "incomplete");
+  assert.deepEqual(
+    result.gaps.map(g => g.path),
+    ["coDisabilityAssistance"],
+  );
+});
+
+test("Two small Montana uncertainties can move one household's signed tax by more than $15", () => {
+  const s = household("US-MT", {
+    wages: [70000],
+    adultAge: 70,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 10, propertyReliefAlreadyIncluded: false },
+  });
+  s.filingUnit.adults[0].annualQualifyingPension = 200;
+  const result = calculateHousehold(s, column(s.home)).results[0].incomeTax;
+  assert.ok(result.status === "incomplete");
+  assert.ok(result.gaps.some(g => g.path === "annualQualifyingPension"));
+  assert.ok(result.gaps.some(g => g.path === "annualPropertyBill"));
+});
+
+test("A small Montana 2EC still needs receipts when losing its Schedule I addback moves tax materially", () => {
+  const s = household("US-MT", {
+    wages: [44000],
+    adultAge: 70,
+    tenure: "owner",
+    entries: { annualMortgageInterest: 24000 },
+    overrides: { annualPropertyBill: 1600, propertyReliefAlreadyIncluded: true },
+  });
+  const result = calculateHousehold(s, column(s.home)).results[0].incomeTax;
+  assert.ok(result.status === "incomplete");
+  assert.ok(result.gaps.some(g => g.path === "mtRefundsReceived"));
 });

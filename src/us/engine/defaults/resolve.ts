@@ -462,7 +462,11 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
             ),
     ordinaryPrivatePension: residence?.ordinaryPrivatePension,
     mtRefundsReceived: residence?.mtRefundsReceived,
-    utRenterClaim: quantities.tenure === "renter" ? residence?.utRenterClaim : undefined,
+    coDisabilityBenefitsRuledOut: residence?.coDisabilityBenefitsRuledOut,
+    utRenterClaim:
+      quantities.tenure === "owner" && residence?.utRenterClaim && residence.utOwnerPriorQualifyingRent !== undefined
+        ? { ...residence.utRenterClaim, priorQualifyingRent: residence.utOwnerPriorQualifyingRent }
+        : residence?.utRenterClaim,
     propertyReliefAlreadyIncluded,
     annualQualifyingRent: product(
       [quantities.monthlyQualifyingRent, quantities.qualifyingRentMonths],

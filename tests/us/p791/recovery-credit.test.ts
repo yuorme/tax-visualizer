@@ -20,6 +20,8 @@ function newJerseyOwner() {
 
 test("each NJ sales cell uses its elected ANCHOR recovery in every comparison column", () => {
   const s = newJerseyOwner();
+  // Hold the independent prior-year claims fixed while varying the ANCHOR recovery.
+  s.seniorResidence = "launch-2026";
   const benefits = { gross: 3200, taxable: 1600 };
   const [low, high] = golden.newJersey.map(row => {
     s.filingUnit.adults[0].socialSecurityBenefits = { ...benefits, nontaxable: row.nontaxable };

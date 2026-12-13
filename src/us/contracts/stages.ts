@@ -86,8 +86,12 @@ export interface JurisdictionInputs {
   /** The bill comes from an explicit, already relieved senior launch parcel. */
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
+  coDisabilityBenefitsRuledOut?: boolean;
   mtRefundsReceived?: number;
-  utRenterClaim?: { priorIncome: number; priorQualifyingRent: number };
+  /** Endpoints for comparing fully priced elections when the household lacks the actual facts. */
+  pensionFullyExempt?: true;
+  mtMaximum2ec?: number;
+  utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };
   annualQualifyingRent: ResolvedInput<"USD/year">;
 }
 

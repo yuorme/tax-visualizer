@@ -33,14 +33,18 @@ export const montana: StateBaseFormula = context => {
   const stateIncomeTaxAddback = Math.round(incomeTaxAddback(context));
   const propertyExpenseAddback = montanaPropertyExpenseAddback(input);
   const { seniorSubtraction, railroad } = montanaSubtractions(context);
+  const exemptPension = input.jurisdictionInputs.pensionFullyExempt
+    ? Math.round(input.filingUnit.adults.reduce((sum, a) => sum + (a.annualQualifyingPension ?? 0), 0))
+    : 0;
   const addback = stateIncomeTaxAddback + propertyExpenseAddback;
   return [
     makeBase(
       input,
       {
         ...income,
-        taxableStartingIncome: (income.taxableStartingIncome ?? 0) + addback - seniorSubtraction - railroad,
-        subtractions: income.subtractions + seniorSubtraction + railroad,
+        taxableStartingIncome:
+          (income.taxableStartingIncome ?? 0) + addback - seniorSubtraction - railroad - exemptPension,
+        subtractions: income.subtractions + seniorSubtraction + railroad + exemptPension,
         additions: income.additions + addback,
         deduction: 0,
         exemptions: 0,
