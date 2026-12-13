@@ -3,6 +3,7 @@ import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } 
 import { outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
 import { assumedSeniorResidence, seniorResidenceExample } from "../../data/senior-residences.ts";
+import { decimalSum } from "../../engine/wage-arithmetic.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import { evidenceText } from "./evidence.ts";
 import type { Topic, TopicView } from "./view.ts";
@@ -152,6 +153,72 @@ export function validateCombinedSocialSecurity(
 function setOptional<T, K extends keyof T>(object: T, key: K, value: T[K] | undefined) {
   if (value === undefined) delete object[key];
   else object[key] = value;
+}
+
+type Adult = UsScenario["filingUnit"]["adults"][number];
+
+function ndPensionFields(adult: Adult, n: number): TopicField[] {
+  const excluded = adult.ndPensionExclusions;
+  const hasAmounts = Object.values(excluded ?? {}).some(amount => amount > 0);
+  const amountsLabel = "Eligible amounts entered";
+  const noneLabel = "No qualifying exclusions";
+  const fields: TopicField[] = [
+    {
+      id: `ndPensionExclusions-${n}`,
+      label: `Earner ${n} ND pension exclusions`,
+      entered: excluded !== undefined,
+      entry: excluded === undefined ? "" : hasAmounts ? "amounts" : "none",
+      effective: excluded === undefined ? "Unclassified" : hasAmounts ? amountsLabel : noneLabel,
+      choices: hasAmounts
+        ? [
+            ["none", noneLabel],
+            ["amounts", amountsLabel],
+          ]
+        : [["none", noneLabel]],
+      hint: "Choose No qualifying exclusions for an ordinary private pension, or enter each eligible amount below. The remainder stays taxable in North Dakota. The working-senior launch example assumes an ordinary private pension. Clear the classification to leave the pension source unknown.",
+      set(value) {
+        if (value === "none") adult.ndPensionExclusions = {};
+        if (value === "") delete adult.ndPensionExclusions;
+      },
+    },
+  ];
+  for (const [key, label, hint] of [
+    [
+      "railroad",
+      "railroad pension",
+      "ND-1 line 8 takes the federally taxable Railroad Retirement Board pension portion. Exclude Tier 1 Social Security equivalent benefits from this entry.",
+    ],
+    [
+      "peaceOfficer",
+      "peace-officer pension",
+      "ND-1 line 9 takes the taxable former employer-plan benefit for a licensed peace officer who meets the service or disability retirement test in the ND-1 instructions. Survivor and rollover-plan payments are ineligible.",
+    ],
+    [
+      "military",
+      "military pension",
+      "ND-1 line 14 takes taxable military retirement, including eligible surviving-spouse benefits and qualifying dual-status military technician retirement.",
+    ],
+  ] as const) {
+    const id = `ndPension-${key}-${n}`;
+    const value = excluded?.[key];
+    fields.push({
+      id,
+      label: `Earner ${n} ND ${label} (USD)`,
+      hint,
+      entered: value !== undefined,
+      entry: value?.toString() ?? "",
+      effective: value?.toString() ?? (excluded ? "0" : "Unclassified"),
+      set(raw) {
+        if (!adult.annualQualifyingPension || (raw === "" && adult.ndPensionExclusions?.[key] === undefined)) return;
+        const next = { ...adult.ndPensionExclusions };
+        if (raw === "") delete next[key];
+        else next[key] = parseCents(raw, label, id);
+        if (Object.keys(next).length) adult.ndPensionExclusions = next;
+        else delete adult.ndPensionExclusions;
+      },
+    });
+  }
+  return fields;
 }
 
 export function fieldsFor(
@@ -507,18 +574,22 @@ export function fieldsFor(
           : "") +
         (adult.ohRetirementIncome !== undefined
           ? " Clearing this field also clears the saved Ohio retirement credit income."
+          : "") +
+        (adult.ndPensionExclusions !== undefined
+          ? " Clearing this field also clears this earner's North Dakota pension exclusions."
           : "");
       fields.push({
         id: pensionId,
         label: `Earner ${n} annual qualifying pension (USD)`,
         entered: pension !== undefined,
-        entry: pension === undefined ? "" : String(Math.round(pension)),
-        effective: pension === undefined ? "0" : String(Math.round(pension)),
+        entry: pension?.toString() ?? "",
+        effective: pension?.toString() ?? "0",
         hint: pensionHint,
         set(raw) {
           if (raw === "") {
             delete adult.annualQualifyingPension;
             delete adult.ohRetirementIncome;
+            delete adult.ndPensionExclusions;
             return;
           }
           const parsed = Number(raw);
@@ -538,6 +609,11 @@ export function fieldsFor(
           adult.annualQualifyingPension = rounded;
         },
       });
+      if (
+        (pension || adult.ndPensionExclusions) &&
+        (s.home === "US-ND" || view.destination === "US-ND" || adult.ndPensionExclusions)
+      )
+        fields.push(...ndPensionFields(adult, n));
       const ss = adult.socialSecurityBenefits;
       const [grossId, taxableId, nontaxableId] = socialSecurityIds(n);
       fields.push(
@@ -620,6 +696,18 @@ export function applyTopicPending(
     } catch (error) {
       if (error instanceof FieldError) throw error;
       throw new FieldError(field.id, error instanceof Error ? error.message : "Check the household entries.");
+    }
+  }
+  if (topic === "Retirement") {
+    for (const [i, adult] of s.filingUnit.adults.entries()) {
+      const excluded = adult.ndPensionExclusions;
+      if (!excluded || decimalSum(...Object.values(excluded)) <= (adult.annualQualifyingPension ?? 0)) continue;
+      const n = i + 1;
+      const edited = [...pending.keys()].findLast(id => id.startsWith("ndPension-") && id.endsWith(`-${n}`));
+      throw new FieldError(
+        edited ?? `annualQualifyingPension-${n}`,
+        `Earner ${n} ND exclusions cannot exceed this earner's taxable pension. Reduce the exclusions or increase the pension.`,
+      );
     }
   }
 }

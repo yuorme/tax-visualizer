@@ -124,6 +124,17 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     document.getElementById(elementId)?.focus();
   }
 
+  function recordEdit(id: string, value: string) {
+    if (id.startsWith("ndPensionExclusions-")) {
+      // A classification choice supersedes earlier amount edits for this recipient.
+      const recipient = id.slice("ndPensionExclusions-".length);
+      for (const key of pending.keys()) {
+        if (key.startsWith("ndPension-") && key.endsWith(`-${recipient}`)) pending.delete(key);
+      }
+    }
+    pending.set(id, value);
+  }
+
   function createRow(f: TopicField, editable: boolean) {
     const row = node("div");
     row.className = "us-topic-row";
@@ -162,7 +173,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     action.onclick = () => {
       if (editable) {
         for (const target of f.clearGroup ?? [f.id]) {
-          pending.set(target, "");
+          recordEdit(target, "");
           const targetEl = document.getElementById(`us-topic-${target}`);
           if (targetEl instanceof HTMLInputElement || targetEl instanceof HTMLSelectElement) targetEl.value = "";
         }
@@ -175,7 +186,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     row.append(action);
     if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement) {
       control.oninput = () => {
-        pending.set(f.id, control.value.trim());
+        recordEdit(f.id, control.value.trim());
         typing = f.id;
         update();
       };

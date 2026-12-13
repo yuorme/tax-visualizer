@@ -261,6 +261,62 @@ async function exercise(page, width, theme) {
   assert.equal(await page.locator("#copy-link").isDisabled(), false);
   assert.equal(await total(), "$0");
 
+  const workingSenior = structuredClone(ndSenior);
+  Object.assign(workingSenior.filingUnit.adults[0], {
+    grossAnnualWages: 100000,
+    annualQualifyingPension: 20000,
+    socialSecurityBenefits: { gross: 24000, taxable: 20400, nontaxable: 3600 },
+  });
+  await open(workingSenior);
+  await topic("Retirement");
+  await level("Advanced");
+  assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Known yearly tax subtotal");
+  await checkTip("About earner 1 nd pension exclusions", /launch example assumes an ordinary private pension/);
+  await field("ndPensionExclusions-1").selectOption("none");
+  await settled();
+  assert.deepEqual(draft().filingUnit.adults[0].ndPensionExclusions, {});
+  assert.equal(await total(), "$30,069");
+  await field("ndPension-military-1").fill("20001");
+  assert.match(await page.locator("#us-form-error").textContent(), /cannot exceed/);
+  await fill("ndPension-military-1", "");
+  assert.deepEqual(draft().filingUnit.adults[0].ndPensionExclusions, {});
+  assert.equal(await total(), "$30,069");
+
+  await fill("ndPension-railroad-1", "10000");
+  await field("annualQualifyingPension-1").fill("-1");
+  await field("ndPensionExclusions-1").selectOption("none");
+  await field("ndPensionExclusions-1").selectOption("amounts");
+  await field("ndPension-military-1").fill("10000");
+  await fill("annualQualifyingPension-1", "20000");
+  assert.deepEqual(draft().filingUnit.adults[0].ndPensionExclusions, { railroad: 10000, military: 10000 });
+  assert.equal(await total(), "$29,679");
+
+  await field("ndPensionExclusions-1").selectOption("none");
+  await settled();
+  await fill("ndPension-military-1", "8000");
+  assert.equal(await total(), "$29,913");
+  await fill("ndPension-railroad-1", "10000");
+  await fill("ndPension-peaceOfficer-1", "2000");
+  assert.equal(await total(), "$29,679");
+  await field("ndPension-peaceOfficer-1").fill("2000.01");
+  assert.match(await page.locator("#us-form-error").textContent(), /cannot exceed/);
+  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  await fill("ndPension-peaceOfficer-1", "2000");
+  await field("annualQualifyingPension-1").fill("19999");
+  assert.match(await page.locator("#us-form-error").textContent(), /cannot exceed/);
+  await fill("annualQualifyingPension-1", "20000");
+  await fits("classified ND pension");
+  assert.deepEqual((await share()).filingUnit.adults[0].ndPensionExclusions, {
+    railroad: 10000,
+    military: 8000,
+    peaceOfficer: 2000,
+  });
+  assert.equal(await field("ndPension-military-1").inputValue(), "8000");
+  await field("ndPensionExclusions-1").selectOption("");
+  await settled();
+  assert.equal(draft().filingUnit.adults[0].ndPensionExclusions, undefined);
+  assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Known yearly tax subtotal");
+
   // 2. MFJ ND senior couple (Sol's case): $30k gross each, $40k combined pension -> rejects double-counted $28,100, split -> $2,063.
   await open(ndSeniorCouple);
   await topic("Retirement");

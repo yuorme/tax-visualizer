@@ -35,7 +35,7 @@ function ndMarriageCredit(
 
 export const ndMarriageGap = {
   path: "nd-marriage-credit",
-  reason: "Exempt pension or benefit treatment changes the credit between the statute and worksheet (#703)",
+  reason: "Exempt pension or benefit treatment changes the credit between the statute and worksheet (#737)",
 };
 
 /** Archived v2 formula (#673): wages and classified pensions without Social Security or Tier 1 benefits. */
@@ -115,7 +115,7 @@ export function ndMarriageWorksheet(reading?: "worksheet" | "statute"): CreditCo
         const line1b = input.base.returnLines.ndFederalTaxableIncome;
         const gap = {
           path: "annualQualifyingPension",
-          reason: `Classify ${unclassified.adult.id}'s ND-1 pension exclusions (#703)`,
+          reason: `Classify ${unclassified.adult.id}'s ND-1 pension exclusions (#739)`,
         };
         const invariant = invariantAcrossNdPensionClassifications({
           adults,

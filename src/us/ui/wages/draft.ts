@@ -25,7 +25,11 @@ export function wholeDollarScenario(raw: UsScenario): UsScenario {
     for (const key of ["annualHealthPremium", "traditional401kAnnual", "roth401kAnnual"] as const) {
       if (adult[key] !== undefined) adult[key] = Math.round(adult[key]);
     }
-    if (adult.annualQualifyingPension !== undefined && adult.ohRetirementIncome === undefined) {
+    if (
+      adult.annualQualifyingPension !== undefined &&
+      adult.ohRetirementIncome === undefined &&
+      adult.ndPensionExclusions === undefined
+    ) {
       adult.annualQualifyingPension = Math.round(adult.annualQualifyingPension);
     }
   }

@@ -11,7 +11,7 @@ export function ndPensionClassification(adult: Adult): { exclusions: PensionExcl
   const pension = adult.annualQualifyingPension ?? 0;
   const excluded = adult.ndPensionExclusions;
   if (excluded && decimalSum(excluded.railroad ?? 0, excluded.peaceOfficer ?? 0, excluded.military ?? 0) > pension)
-    throw new CoverageError("ndPensionExclusions", `Exclusions exceed ${adult.id}'s taxable pension (#703)`);
+    throw new CoverageError("ndPensionExclusions", `Exclusions exceed ${adult.id}'s taxable pension (#739)`);
   return { exclusions: excluded ?? {}, unclassified: pension > 0 && !excluded };
 }
 
@@ -19,7 +19,7 @@ export function ndPensionClassification(adult: Adult): { exclusions: PensionExcl
 export function ndPensionExclusions(adult: Adult): PensionExclusions {
   const { exclusions, unclassified } = ndPensionClassification(adult);
   if (unclassified)
-    throw new CoverageError("annualQualifyingPension", `Classify ${adult.id}'s ND-1 pension exclusions (#703)`);
+    throw new CoverageError("annualQualifyingPension", `Classify ${adult.id}'s ND-1 pension exclusions (#739)`);
   return exclusions;
 }
 
