@@ -136,9 +136,10 @@ export const hawaiiCare: CreditComponentDefinition = {
     if (unit.adults.some(federallyClaimable)) return { amount: 0 };
     const federal = federalLines(input);
     const lines = federal.additionalLines;
-    const worksheet = group(params["federal-worksheet"], "federal-worksheet");
     const filed = input.federalCareSource !== "household" && hasForm2441Lines(lines);
     const claim = unit.dependentCare ?? unit.paScheduleDC;
+    if (!hasForm2441Lines(lines) && !unit.dependentCare?.persons.length && !unit.paScheduleDC) return { amount: 0 };
+    const worksheet = group(params["federal-worksheet"], "federal-worksheet");
     const payments = claim && section21Expenses(unit, worksheet);
     const savedNet = payments && decimalSum(...payments);
     // A zero line 11 alone does not disqualify state expenses. A differing filed worksheet,
