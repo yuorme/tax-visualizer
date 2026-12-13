@@ -500,7 +500,8 @@ async function exercise(page) {
   Object.assign(michigan.filingUnit.adults[0], { age: 50, grossAnnualWages: 0, annualQualifyingPension: 75000 });
   const cityLine = page.locator('#us-estimate [data-line="city-income"]');
   await open(link(michigan));
-  assert.match(await cityLine.locator("a").getAttribute("href"), /\/issues\/\d+$/);
+  const cityGap = "https://github.com/yuorme/tax-visualizer/issues/821";
+  assert.equal(await cityLine.locator("a").getAttribute("href"), cityGap);
   assert.match(await cityLine.textContent(), /IRA or pension/);
   await topic("Retirement");
   await select("miCityQualifiedPension-1", "qualified");
@@ -508,6 +509,7 @@ async function exercise(page) {
   await topic("Household");
   await select("miCityOtherIncome", "investment");
   assert.match(await cityLine.textContent(), /interest, dividends/);
+  assert.equal(await cityLine.locator("a").getAttribute("href"), cityGap);
   assert.equal((await share()).filingUnit.miCityOtherIncome, "investment");
   await fits();
 }

@@ -12,7 +12,7 @@ function city(scenario: ReturnType<typeof household>) {
   if (line.status === "missing") {
     assert.equal(line.amount, undefined);
     assert.equal(bar.tax.eligibleForRanking, false);
-    assert.match(line.reason, /Michigan city.*https:\/\/github.com\/yuorme\/tax-visualizer\/issues\/\d+/);
+    assert.match(line.reason, /Michigan city.*https:\/\/github.com\/yuorme\/tax-visualizer\/issues\/821$/);
   }
   return line;
 }
