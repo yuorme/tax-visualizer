@@ -102,7 +102,8 @@ export function careAmounts({ input, options }: BaseRuleContext) {
     lines.careTentativeCredit ?? Infinity,
     rate === undefined || !Number.isFinite(maxBasis) ? maxBasis : Math.round(decimalProduct(maxBasis, rate)),
   );
-  const received = receipt === undefined ? unit.paScheduleDC?.receivedFederalCredit : receipt > 0;
+  const savedReceipt = useSaved ? unit.paScheduleDC?.receivedFederalCredit : undefined;
+  const received = receipt === undefined ? savedReceipt : receipt > 0;
   const credit: CareRange =
     receipt !== undefined ? fixed(receipt) : received === false ? fixed(0) : [0, possibleCredit];
   return { expenses, excluded, count, basis, earnings, credit, received };

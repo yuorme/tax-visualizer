@@ -99,6 +99,52 @@ function filedResult(input: StateBaseInput) {
   return { deduction: base.subtractions, netIncomeTax };
 }
 for (const preliminary of [false, true]) {
+  test(`Arizona needs filed receipt when a stale claim denies it (preliminary=${preliminary})`, () => {
+    const input = filed(
+      "US-AZ",
+      {
+        careQualifyingPersons: 1,
+        careExpenseBasis: 2000,
+        careTentativeCredit: 700,
+        careExcludedBenefits: 0,
+        careEarnedIncomeLimit: 50000,
+      },
+      preliminary,
+      [50000],
+      1,
+    );
+    input.filingUnit.paScheduleDC = { qualifyingExpenses: [12000], receivedFederalCredit: false };
+    const result = calculateStateBase(input, { federalData: year.federal });
+    assert.equal(result.status, "incomplete");
+    assert.match(result.gaps[0].reason, /issues\/669/);
+    const federal = input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt;
+    federal.additionalLines = { ...federal.additionalLines, dependentCareCredit: 700 };
+    assert.deepEqual(filedResult(input), golden.azFiledBelowLimits);
+  });
+
+  test(`Idaho needs the person count at the one-person ceiling (preliminary=${preliminary})`, () => {
+    const input = filed(
+      "US-ID",
+      { careExpenseBasis: 3000, careNetExpenses: 12000, dependentCareCredit: 1050 },
+      preliminary,
+      [50000],
+      2,
+    );
+    const result = calculateStateBase(input, { federalData: year.federal });
+    assert.equal(result.status, "incomplete");
+    assert.match(result.gaps[0].reason, /issues\/669/);
+  });
+
+  test(`Virginia reduces the expense ceiling when line 6 is missing (preliminary=${preliminary})`, () => {
+    const input = filed(
+      "US-VA",
+      { careQualifyingPersons: 1, careNetExpenses: 8000, careExcludedBenefits: 1000 },
+      preliminary,
+    );
+    const [base] = requireComplete(calculateStateBase(input, { federalData: year.federal }));
+    assert.equal(base.returnLines.dependentCareDeduction, golden.vaFiledReducedCeiling);
+  });
+
   test(`Idaho recovers excluded benefits from filed line 6 (preliminary=${preliminary})`, () => {
     const control = filedResult(filed("US-ID", {}, preliminary, [50000], 1));
     for (const [basis, expected] of [
@@ -123,6 +169,12 @@ for (const preliminary of [false, true]) {
         { deduction: result.deduction, taxReduction: control.netIncomeTax - result.netIncomeTax },
         expected,
       );
+      input.filingUnit.paScheduleDC = {
+        qualifyingExpenses: [12000],
+        excludedDependentCareBenefits: 2500,
+        receivedFederalCredit: true,
+      };
+      assert.deepEqual(filedResult(input), result);
     }
   });
 
