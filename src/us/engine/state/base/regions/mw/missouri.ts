@@ -2,6 +2,7 @@ import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
 import { missouriPremiumAdjustments } from "../../../federal-deduction/index.ts";
 import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
+import { moAdditionalStandard, moRetirement } from "../../../mo/retirement.ts";
 import {
   amount,
   byStatus,
@@ -21,7 +22,12 @@ const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
   const p = program.params;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const standard = byStatus(p, "standard-deduction", input.filingUnit.filingStatus);
-  let deduction = standard;
+  const premiumAdjustments = missouriPremiumAdjustments({ ...input, federal: federalLines(input) });
+  const totalPremiumAdjustment = premiumAdjustments.reduce((sum, premium) => sum + premium, 0);
+  const line6 = income(context).adjustedGrossIncome - totalPremiumAdjustment;
+  const seniorRules = program.program === "mo-combined-return-v2";
+  const standardWithBoxes = standard + (seniorRules ? moAdditionalStandard(input, p) : 0);
+  let deduction = standardWithBoxes;
   if (input.elections.state === "itemized") {
     if (input.elections.federal === "standard") {
       throw new CoverageError("elections.state", "Federal standard requires state standard");
@@ -93,21 +99,33 @@ const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
     input.filingUnit.filingStatus === "head-of-household"
       ? number(p, "head-of-household-additional-exemption", "USD/year")
       : number(p, "personal-exemption", "USD/year");
-  const premiumAdjustments = missouriPremiumAdjustments({ ...input, federal: federalLines(input) });
-  const totalPremiumAdjustment = premiumAdjustments.reduce((sum, premium) => sum + premium, 0);
+  const retirement = seniorRules ? moRetirement(input, p, line6, deduction, standardWithBoxes) : undefined;
+  const retirementExemption = retirement?.exemption ?? 0;
   if (input.filingUnit.filingStatus !== "married-filing-jointly") {
     if (options.filing === "separate-on-one-return")
       throw new CoverageError("filing", "Combined filing needs two spouses");
-    return [base(context, deduction, exemptions, totalPremiumAdjustment)];
+    return [
+      base(
+        context,
+        deduction,
+        exemptions + retirementExemption,
+        totalPremiumAdjustment + (retirement?.modifications ?? 0),
+      ),
+    ];
   }
-  const combined = income(context).adjustedGrossIncome - totalPremiumAdjustment;
+  const combined = line6 - (retirement?.modifications ?? 0);
   const adultAdjustments: number[] = [];
-  const incomes = input.filingUnit.adults.map(a => {
+  const incomes = input.filingUnit.adults.map((a, i) => {
     const workerIndex = input.workers.findIndex(w => w.workerId === a.id);
     const worker = input.workers[workerIndex];
     if (!worker) throw new CoverageError("workers", "Missing spouse wage base");
-    adultAdjustments.push(premiumAdjustments[workerIndex]);
-    return Math.round(worker.federalIncomeWages) - premiumAdjustments[workerIndex];
+    const recipient = retirement?.recipients[i];
+    const adjustment = premiumAdjustments[workerIndex] + (recipient?.modification ?? 0);
+    adultAdjustments.push(adjustment);
+    return (
+      Math.round(worker.federalIncomeWages + (recipient?.income ?? 0) + (a.railroadEquivalentBenefits?.taxable ?? 0)) -
+      adjustment
+    );
   });
   incomes[0] += combined - incomes.reduce((sum, value) => sum + value, 0);
   // MO-1040 assigns 0%/100% when only one spouse has negative income.
@@ -125,7 +143,7 @@ const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
   const subtraction = Math.round(finiteAmount(input.federalTaxSubtraction, "federalTaxSubtraction"));
   const federalShares = [roundProduct(subtraction, firstShare), 0];
   federalShares[1] = subtraction - federalShares[0];
-  const taxableSubtotal = Math.max(0, combined - deduction - subtraction);
+  const taxableSubtotal = Math.max(0, combined - deduction - retirementExemption - subtraction);
   return incomes.map((agi, i) => ({
     ...makeBase(
       input.pass === "final" ? { ...input, federalTaxSubtraction: federalShares[i] } : input,
@@ -138,6 +156,7 @@ const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
       },
       {
         combinedAdjustedGrossIncome: combined,
+        ...(retirement && { pensionAndSocialSecurityExemption: retirementExemption }),
         combinedDeduction: deduction,
         combinedFederalTaxSubtraction: subtraction,
         combinedTaxableSubtotal: taxableSubtotal,

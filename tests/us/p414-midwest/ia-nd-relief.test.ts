@@ -39,6 +39,7 @@ test("IA disability excludes a personal pension without a survivor payment", () 
   const g = golden.iowaDisabilityOnly;
   const scenario = household("US-IA", { wages: [g.wages], adultAge: g.age });
   const adult = scenario.filingUnit.adults[0];
+  scenario.seniorResidence = "launch-2026"; // Both prior incomes rule out a separate rent receipt.
   adult.iaDisabledForPensionExclusion = true;
   adult.annualQualifyingPension = g.pension;
   const result = complete(scenario, data);
@@ -136,6 +137,7 @@ for (const g of golden.iowaSurvivors) {
     const scenario = household("US-IA", { wages: [50000], adultAge: 54 });
     const recipient = scenario.filingUnit.adults[0];
     recipient.annualQualifyingPension = 10000;
+    scenario.seniorResidence = "launch-2026";
     recipient.iaDisabledForPensionExclusion = g.disabled;
     recipient.iaSurvivorPensions = [
       {

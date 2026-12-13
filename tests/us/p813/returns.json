@@ -1,0 +1,160 @@
+{
+  "IA": {
+    "single-senior-retired": {
+      "owner": {
+        "state": 0,
+        "total": 2854.78
+      },
+      "renter": {
+        "state": 0,
+        "total": 1016.78
+      }
+    },
+    "mfj-senior-retired": {
+      "owner": {
+        "state": 0,
+        "total": 3392.69
+      },
+      "renter": {
+        "state": 0,
+        "total": 1554.69
+      }
+    },
+    "single-senior-working-pension": {
+      "owner": {
+        "state": 2971,
+        "total": 35456.89
+      },
+      "renter": {
+        "state": 2971,
+        "total": 33618.89
+      }
+    },
+    "mfj-senior-working": {
+      "owner": {
+        "state": 476,
+        "total": 12529.07
+      },
+      "renter": {
+        "state": 476,
+        "total": 10691.07
+      }
+    }
+  },
+  "IL": {
+    "single-senior-retired": {
+      "owner": {
+        "state": 0,
+        "total": 4127.43
+      },
+      "renter": {
+        "state": 0,
+        "total": 1127.43
+      }
+    },
+    "mfj-senior-retired": {
+      "owner": {
+        "state": 0,
+        "total": 4751.66
+      },
+      "renter": {
+        "state": 0,
+        "total": 1751.66
+      }
+    },
+    "single-senior-working-pension": {
+      "owner": {
+        "state": 4606,
+        "total": 38287.67
+      },
+      "renter": {
+        "state": 4756,
+        "total": 35437.67
+      }
+    },
+    "mfj-senior-working": {
+      "owner": {
+        "state": 2233,
+        "total": 15633.07
+      },
+      "renter": {
+        "state": 2383,
+        "total": 12783.07
+      }
+    }
+  },
+  "MO": {
+    "single-senior-retired": {
+      "owner": {
+        "state": 0,
+        "total": 3199.32
+      },
+      "renter": {
+        "state": 0,
+        "total": 1199.32
+      }
+    },
+    "mfj-senior-retired": {
+      "owner": {
+        "state": 0,
+        "total": 3871.88
+      },
+      "renter": {
+        "state": 0,
+        "total": 1871.88
+      }
+    },
+    "single-senior-working-pension": {
+      "owner": {
+        "state": 4606,
+        "total": 37533.35
+      },
+      "renter": {
+        "state": 4606,
+        "total": 35533.35
+      }
+    },
+    "mfj-senior-working": {
+      "owner": {
+        "state": 616,
+        "total": 13210.35
+      },
+      "renter": {
+        "state": 616,
+        "total": 11210.35
+      }
+    }
+  },
+  "boundaries": {
+    "IL": {
+      "blind": {
+        "state": 2281,
+        "total": 9683
+      },
+      "joint": {
+        "state": 4016,
+        "total": 16962
+      }
+    },
+    "IA": {
+      "blind": {
+        "state": 1150,
+        "total": 8552
+      },
+      "joint": {
+        "state": 1420,
+        "total": 14672
+      }
+    },
+    "MO": {
+      "blind": {
+        "state": 1274,
+        "total": 8676
+      },
+      "joint": {
+        "state": 1721,
+        "total": 14937
+      }
+    }
+  }
+}

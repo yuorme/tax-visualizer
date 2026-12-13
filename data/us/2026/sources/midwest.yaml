@@ -1826,3 +1826,59 @@ p633-oh-indian-hill-cutoff:
   vintage: "2025"
   retrievedOn: 2026-12-05
   publicationStatus: final
+p813-ia-homestead:
+  label: "Homestead Tax Credit and Exemption"
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/taxes/tax-guidance/property-tax/homestead-tax-credit-and-exemption
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p813-ia-rent:
+  label: "General Letter No. 6-H-9"
+  publisher: Iowa Department of Health and Human Services
+  url: https://hhs.iowa.gov/media/17958/download
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p813-il-homestead:
+  label: "Property Tax Relief - Homestead Exemptions, PTELL, and Senior Citizens Real Estate Tax Deferral Program"
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/localgovernments/property/taxrelief.html
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p813-mo-changes:
+  label: "What's New?"
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p813-mo-freeze:
+  label: "The application form and required documentation"
+  publisher: Jackson County, Missouri
+  url: https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/senior-tax-credit/senior-property-tax-credit-program-flyer-updated-2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p813-mo-pension:
+  label: "Pension FAQs"
+  publisher: Missouri Department of Revenue
+  url: https://dor.mo.gov/faq/taxation/individual/pension.html
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p813-ia-assessment:
+  label: "Hoover State Office Building"
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/3904/download
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p813-ia-owner-claim:
+  label: "Iowa Property Tax Credit Claim, 54001"
+  publisher: Iowa Department of Revenue
+  url: https://revenue.iowa.gov/media/2648/download
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final

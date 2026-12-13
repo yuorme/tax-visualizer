@@ -333,6 +333,14 @@ def midwest_rows(inputs):
         gross = sum(w[0] for w in workers)
         wages = sum(g - h - k for g, _, h, k in workers)
         bill, rent = housing[state]
+        if "-senior-" in profile:
+            # These are the p813 launch parcels, before any income-return property credit.
+            if state == "IL":
+                bill = (68000 - 10000 - 8000) * .060
+            elif state == "IA":
+                bill = (100000 - 4850) * .010 + (100000 - 6500 - 4850) * .010
+            elif state == "MO":
+                bill = min(50000 * .045, 2000)
         bill = bill if tenure == "owner" else 0
         gallons = miles[state] * len(workers) * 1.609344 * efficiency / 100 / 3.785411784
         sales_amount = sales_tax(sales[state], unit, wages)

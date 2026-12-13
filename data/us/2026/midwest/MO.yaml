@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: mo-base
-        program: mo-combined-return-proportional-deductions
+        program: mo-combined-return-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -20,13 +20,23 @@ incomeTax:
         evidence: &a2
           sources:
             - p4-mw-mo-book
+            - p813-mo-pension
+            - p813-mo-changes
             - p4-mw-mo-withholding
           vintage: 2025; 2026
           basis: carry-forward
           estimated: true
           derivation: 2026 official withholding standard amounts with final 2025 nonindexed annual-return rules carried
-            forward. No pension, investment, special employment or prior-year credit facts assumed.
+            forward. MO-A handles classified pensions and benefits. The launch households have no investment income.
         params:
+          private-cap: { status: available, value: 6000, unit: USD/year, evidence: *a2 }
+          private-joint-threshold: { status: available, value: 32000, unit: USD/year, evidence: *a2 }
+          private-single-threshold: { status: available, value: 25000, unit: USD/year, evidence: *a2 }
+          public-cap: { status: available, value: 48967, unit: USD/year, evidence: *a2 }
+          benefit-age: { status: available, value: 62, unit: years, evidence: *a2 }
+          additional-standard-single: { status: available, value: 2050, unit: USD/year, evidence: *a2 }
+          additional-standard-joint: { status: available, value: 1650, unit: USD/year, evidence: *a2 }
+          additional-standard-age: { status: available, value: 65, unit: years, evidence: *a2 }
           starting-point: federal-agi
           section125: follows-federal-w2
           traditional401k: follows-federal-w2
@@ -700,7 +710,7 @@ housingCredits:
           unit: USD/year
           evidence: *a12
     - id: mo-property-relief-deferred
-      program: deferred-credit-parameters
+      program: mo-property-tax-credit-v1
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -712,14 +722,17 @@ housingCredits:
         - married-filing-separately
       evidence: &a13
         sources:
+          - p813-mo-changes
+          - p414-mo-ptc-eligibility
           - p4-mw-r1-mo-property-law
           - p4-mw-r1-mo-changes
         vintage: "2026"
         basis: published
         estimated: false
       params:
-        not-yet-modelled: true
-        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Missouri county senior property tax freeze
+        county-freeze-minimum-age: {status: available, value: 62, unit: years, evidence: {sources: [p813-mo-freeze], vintage: "2026", basis: published, estimated: false}}
         owner-maximum:
           status: available
           value: 1550

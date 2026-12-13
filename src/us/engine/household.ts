@@ -10,10 +10,11 @@ import type {
 } from "../contracts/stages.ts";
 import type { Covered, Evidence, Jurisdiction, ResolvedInput } from "../contracts/values.ts";
 import type { FederalData, JurisdictionData, ProgramSet, UsYearData } from "../data/schema.ts";
+import { assumedSeniorResidence } from "../data/senior-residences.ts";
 import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./defaults/resolve.ts";
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
-import { CoverageError, covered } from "./federal/parameters.ts";
+import { CoverageError, covered, number } from "./federal/parameters.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import {
@@ -23,6 +24,7 @@ import {
   seniorHouseholdProgram,
 } from "./household/senior-property.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
+import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
 export interface HouseholdOptions {
@@ -130,13 +132,32 @@ function calculateBar(
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
-  const seniorProgram = senior || jurisdiction === "US-CO" ? seniorHouseholdProgram(data, filingUnit) : undefined;
+  const seniorProgram =
+    senior || jurisdiction === "US-CO" || jurisdiction === "US-MO"
+      ? seniorHouseholdProgram(data, filingUnit)
+      : undefined;
+  const freezeAge =
+    jurisdiction === "US-MO" && seniorProgram
+      ? number(seniorProgram.params, "county-freeze-minimum-age", "years")
+      : undefined;
+  // The first eligible year establishes the Missouri base bill. Only subsequent increases can qualify.
+  const mayHaveOwnerRelief = senior || (freezeAge !== undefined && filingUnit.adults.some(a => a.age > freezeAge));
+  const raw = resolveJurisdictionInputs({ scenario, quantities, data });
+  const fullyRefundable =
+    jurisdiction === "US-MO" && seniorProgram && moBillFullyRefundable(scenario, raw, seniorProgram);
   const resolved = resolveSeniorProperty(
     scenario,
     data,
-    resolveJurisdictionInputs({ scenario, quantities, data }),
-    senior ? seniorProgram : undefined,
+    fullyRefundable ? { ...raw, propertyReliefAlreadyIncluded: true } : raw,
+    mayHaveOwnerRelief ? seniorProgram : undefined,
   );
+  if (jurisdiction === "US-IA")
+    resolved.iaPriorRentIncome = assumedSeniorResidence(scenario, jurisdiction)?.priorRefundIncome;
+  if (jurisdiction === "US-MO") {
+    const residence = assumedSeniorResidence(scenario, jurisdiction);
+    if (residence && "moOtherPtcEligibility" in residence && typeof residence.moOtherPtcEligibility === "boolean")
+      resolved.moPtcEligible = residence.moOtherPtcEligibility;
+  }
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
   if (!sales) throw new Error("Default tax ledger must include the sales line");

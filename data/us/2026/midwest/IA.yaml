@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: ia-base
-        program: ia-resident-income-v3
+        program: ia-resident-income-v4
         stage: state-base
         effective:
           from: 2026-01-01
@@ -181,6 +181,8 @@ incomeTax:
                 school: {status: available, value: 9, unit: percent, evidence: *surtax}
                 ems: {status: available, value: 1, unit: percent, evidence: *surtax}
                 residents: {status: available, value: 2093, unit: count, evidence: *surtax}
+          health-deduction-age: { status: available, value: 65, unit: years, evidence: *a1 }
+          health-deduction-income-limit: { status: available, value: 100000, unit: USD/year, evidence: *a1 }
           starting-point: federal-taxable-income
           section125: follows-federal-w2
           traditional401k: follows-federal-w2
@@ -576,8 +578,8 @@ incomeTax:
           refundable: false
           eligibility: Certified volunteer firefighter/EMS or reserve peace officer; prorate qualifying months; cannot
             claim both categories for same month.
-      - id: ia-elder-blind-deferred
-        program: deferred-credit-parameters
+      - id: ia-senior-credit
+        program: ia-elder-blind-and-low-income-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -589,8 +591,9 @@ incomeTax:
           - married-filing-separately
         evidence: *a5
         params:
-          not-yet-modelled: true
-          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          senior-single-exclusion: { status: available, value: 24000, unit: USD/year, evidence: *a1 }
+          senior-joint-exclusion: { status: available, value: 32000, unit: USD/year, evidence: *a1 }
+          alternate-rate: { status: available, value: 0.043, unit: fraction, evidence: *a1 }
           amount-per-qualification:
             status: available
             value: 20
@@ -689,7 +692,7 @@ housingCredits:
   status: available
   programs:
     - id: ia-ordinary-housing-credit
-      program: verified-zero
+      program: ia-rent-reimbursement-v1
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -702,18 +705,76 @@ housingCredits:
       evidence: &a8
         sources:
           - p4-mw-ia-book
+          - p813-ia-rent
+          - p813-ia-homestead
+          - p813-ia-assessment
+          - p813-ia-owner-claim
         vintage: "2025"
         basis: carry-forward
         estimated: true
-        derivation: No general annual-return housing credit for ordinary under-65 nondisabled wage households. Iowa
-          homestead property-tax credit is embedded in paid property taxes and ACS default; no separate
-          modeled credit.
+        derivation: Use both assessment installments paid in 2026 and the published 2024 and 2025 HHS claim schedules.
+          Parcel values and millage are illustrative (#794).
       params:
-        amount:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: *a8
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Iowa homestead exemption, homestead credit and elderly or disabled credit
+        refundable: true
+        paid-separately: true
+        second-installment-age-on-january-first: {status: available, value: 65, unit: years, evidence: *a8}
+        second-installment-assessment-years-before-payment: {status: available, value: 1, unit: years, evidence: *a8}
+        senior-exempt-value: {status: available, value: 6500, unit: USD, evidence: *a8}
+        ordinary-claim-age: {status: available, value: 65, unit: years, evidence: *a8}
+        disabled-claim-age: {status: available, value: 18, unit: years, evidence: *a8}
+        prior-rent-bands:
+          - fields:
+              base-year: {status: available, value: 2024, unit: count, evidence: *a8}
+              income-below: {status: available, value: 13507, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 1, unit: fraction, evidence: *a8}
+          - fields:
+              base-year: {status: available, value: 2024, unit: count, evidence: *a8}
+              income-below: {status: available, value: 15096, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 0.85, unit: fraction, evidence: *a8}
+          - fields:
+              base-year: {status: available, value: 2024, unit: count, evidence: *a8}
+              income-below: {status: available, value: 16685, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 0.7, unit: fraction, evidence: *a8}
+          - fields:
+              base-year: {status: available, value: 2024, unit: count, evidence: *a8}
+              income-below: {status: available, value: 19863, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 0.5, unit: fraction, evidence: *a8}
+          - fields:
+              base-year: {status: available, value: 2024, unit: count, evidence: *a8}
+              income-below: {status: available, value: 23041, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 0.35, unit: fraction, evidence: *a8}
+          - fields:
+              base-year: {status: available, value: 2024, unit: count, evidence: *a8}
+              income-below: {status: available, value: 26219, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 0.25, unit: fraction, evidence: *a8}
+          - fields:
+              base-year: {status: available, value: 2025, unit: count, evidence: *a8}
+              income-below: {status: available, value: 13855, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 1, unit: fraction, evidence: *a8}
+          - fields:
+              base-year: {status: available, value: 2025, unit: count, evidence: *a8}
+              income-below: {status: available, value: 15485, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 0.85, unit: fraction, evidence: *a8}
+          - fields:
+              base-year: {status: available, value: 2025, unit: count, evidence: *a8}
+              income-below: {status: available, value: 17115, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 0.7, unit: fraction, evidence: *a8}
+          - fields:
+              base-year: {status: available, value: 2025, unit: count, evidence: *a8}
+              income-below: {status: available, value: 20375, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 0.5, unit: fraction, evidence: *a8}
+          - fields:
+              base-year: {status: available, value: 2025, unit: count, evidence: *a8}
+              income-below: {status: available, value: 23635, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 0.35, unit: fraction, evidence: *a8}
+          - fields:
+              base-year: {status: available, value: 2025, unit: count, evidence: *a8}
+              income-below: {status: available, value: 26895, unit: USD/year, evidence: *a8}
+              share: {status: available, value: 0.25, unit: fraction, evidence: *a8}
+        rent-fraction: { status: available, value: 0.23, unit: fraction, evidence: *a8 }
+        maximum: { status: available, value: 1000, unit: USD/year, evidence: *a8 }
 localIncome:
   basicEffectivePercentOfGross:
     evidence: &a9

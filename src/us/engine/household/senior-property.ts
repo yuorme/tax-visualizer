@@ -84,6 +84,18 @@ export function resolveSeniorProperty(
     !inputs.nhHomesteadRelief &&
     bill.origin === "Default"
   ) {
+    const iaSecondInstallment =
+      data.jurisdiction === "US-IA" &&
+      !scenario.filingUnit.adults.some(
+        a =>
+          a.age -
+            number(program.params, "second-installment-assessment-years-before-payment", "years") -
+            Number(!a.januaryFirstBirthday) >=
+          number(program.params, "second-installment-age-on-january-first", "years"),
+      );
+    const missedExemption = iaSecondInstallment
+      ? (number(program.params, "senior-exempt-value", "USD") * residence.levies[1].mills) / 1000
+      : 0;
     const value = residence.levies.reduce(
       (sum, levy) => sum + Math.min((levy.taxableValue * levy.mills) / 1000, levy.ceiling ?? Infinity),
       0,
@@ -97,7 +109,7 @@ export function resolveSeniorProperty(
       }),
       annualOwnerTax: {
         ...bill,
-        value: Math.max(0, value - (residence.billCredit ?? 0)),
+        value: Math.max(0, value + missedExemption - (residence.billCredit ?? 0)),
         evidence: {
           sources: [...residence.sources],
           basis: "derived",
@@ -121,7 +133,8 @@ export function resolveSeniorProperty(
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (data.jurisdiction === "US-TX") return inputs;
-    if (["US-CO", "US-UT"].includes(data.jurisdiction)) return { ...inputs, propertyReliefAlreadyIncluded: true };
+    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO"].includes(data.jurisdiction))
+      return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
     ...inputs,
