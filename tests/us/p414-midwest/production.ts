@@ -89,6 +89,25 @@ export function household(
   });
 }
 
+// Earlier return worksheets assume no Iowa reimbursement or non-age Missouri PTC claim.
+export function withoutHousingClaim(scenario: UsScenario): UsScenario {
+  const { home, year } = scenario;
+  if (home !== "US-IA" && home !== "US-MO") return scenario;
+  return {
+    ...scenario,
+    homeOverrides: {
+      home,
+      year,
+      ...(home === "US-IA" ? { iaRentReceipts: [] } : { moPtcEligible: false }),
+      ...scenario.homeOverrides,
+    },
+  };
+}
+
+export function householdWithoutHousingClaim(...args: Parameters<typeof household>) {
+  return withoutHousingClaim(household(...args));
+}
+
 export function complete(scenario: UsScenario, data = year) {
   const bar = calculateHousehold(scenario, data).results.find(result => result.jurisdiction === scenario.home);
   assert.ok(bar, scenario.home);

@@ -78,6 +78,10 @@ test("each home is priced against its pinned signed liabilities and the hand wor
     "US-AK",
     "US-CO",
     "US-FL",
+    "US-IA",
+    "US-IL",
+    "US-MO",
+
     "US-MT",
     "US-ND",
     "US-NV",

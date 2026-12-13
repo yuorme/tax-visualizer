@@ -13,16 +13,17 @@ import type { FederalData, JurisdictionData, ProgramSet, UsYearData } from "../d
 import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./defaults/resolve.ts";
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
-import { CoverageError, covered } from "./federal/parameters.ts";
+import { CoverageError, covered, number } from "./federal/parameters.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import {
   checkSeniorRebates,
-  priceWestSeniorElection,
+  priceSeniorElection,
   resolveSeniorProperty,
   seniorHouseholdProgram,
 } from "./household/senior-property.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
+import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
 export interface HouseholdOptions {
@@ -130,12 +131,24 @@ function calculateBar(
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
-  const seniorProgram = senior || jurisdiction === "US-CO" ? seniorHouseholdProgram(data, filingUnit) : undefined;
+  const seniorProgram =
+    senior || jurisdiction === "US-CO" || jurisdiction === "US-MO"
+      ? seniorHouseholdProgram(data, filingUnit)
+      : undefined;
+  const freezeAge =
+    jurisdiction === "US-MO" && seniorProgram
+      ? number(seniorProgram.params, "county-freeze-minimum-age", "years")
+      : undefined;
+  // The first eligible year establishes the Missouri base bill. Only subsequent increases can qualify.
+  const mayHaveOwnerRelief = freezeAge === undefined ? senior : filingUnit.adults.some(a => a.age > freezeAge);
+  const raw = resolveJurisdictionInputs({ scenario, quantities, data });
+  const fullyRefundable =
+    jurisdiction === "US-MO" && seniorProgram && moBillFullyRefundable(scenario, raw, seniorProgram);
   const resolved = resolveSeniorProperty(
     scenario,
     data,
-    resolveJurisdictionInputs({ scenario, quantities, data }),
-    senior ? seniorProgram : undefined,
+    fullyRefundable ? { ...raw, propertyReliefAlreadyIncluded: true } : raw,
+    mayHaveOwnerRelief ? seniorProgram : undefined,
   );
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
@@ -207,7 +220,7 @@ function calculateBar(
     incomeTax =
       incomeGaps.length && !ptcOnly
         ? { status: "incomplete", gaps: incomeGaps }
-        : priceWestSeniorElection(scenario, data, inputs, jurisdictionInputs =>
+        : priceSeniorElection(scenario, data, inputs, jurisdictionInputs =>
             selectElection({
               scenario,
               workers: workers.value,

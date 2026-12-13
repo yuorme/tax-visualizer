@@ -4,7 +4,7 @@ import { amount, byStatus, CoverageError, federalLines, number, positive, requir
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { afterTaxPremiums, dependents } from "./helpers.ts";
 
-function rent(input: CreditInput): number {
+export function rent(input: CreditInput): number {
   // Ordinary taxable private housing is the documented default. An explicit subsidy needs its actual adjustment.
   if (input.quantities.housingSubsidyStatus === "subsidized" && input.quantities.rentBasis !== "actual-qualifying-rent")
     throw new CoverageError(

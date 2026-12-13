@@ -1,6 +1,21 @@
 {
   "ownerAgeAtYearEnd": { "from": 66, "through": 74 },
   "workingAgeClaims": {
+    "US-IA": {
+      "levies": [],
+      "priorRefundIncome": 45000,
+      "sources": ["p813-ia-rent"],
+      "owner": "Assume $45,000 qualifying household income in both prior rent years.",
+      "renter": "Assume $45,000 qualifying household income in both prior rent years."
+    },
+    "US-MO": {
+      "moOtherPtcEligibility": false,
+      "ordinaryPrivatePension": true,
+      "levies": [],
+      "sources": ["p813-mo-changes"],
+      "owner": "Assume full-year ownership and no disability, veteran or surviving-spouse PTC qualification.",
+      "renter": "Assume full-year tenancy and no disability, veteran or surviving-spouse PTC qualification."
+    },
     "US-CO": {
       "ordinaryPrivatePension": true,
       "coDisabilityBenefitsRuledOut": true,
@@ -29,6 +44,28 @@
     }
   },
   "jurisdictions": {
+    "US-IL": {
+      "levies": [{ "taxableValue": 50000, "mills": 60 }],
+      "sources": ["p813-il-homestead", "p4-mw-il-property"],
+      "owner": "Cook County primary home. Assume approved 2025 assessment freeze at $68,000 EAV, down from $80,000, with $44,000 qualifying 2024 household income. Full $10,000 general and $8,000 senior exemptions, no disability exemption or deferral. At 60 mills the 2025 bill paid in 2026 is $3,000. All qualifies for Schedule ICR. An entered gross bill of $15 or less is used as paid.",
+      "renter": "Ordinary private rental with no ownership interest or direct property tax."
+    },
+    "US-IA": {
+      "levies": [{ "taxableValue": 100000, "mills": 10 }, { "taxableValue": 93500, "mills": 10 }],
+      "billCredit": 97,
+      "priorRefundIncome": 45000,
+      "sources": ["p813-ia-homestead", "p813-ia-assessment", "p813-ia-owner-claim", "p813-ia-rent"],
+      "owner": "Full-year principal home. Assume $100,000 taxable before exemptions and 20 mills for each roll. March pays half of the 2024 levy (ordinary homestead credit only). September pays half of 2025, with the first $6,500 senior exemption if 65 on January 1, 2025. The $4,850 homestead credit saves $97 across both installments. Launch owner bill $1,838. Prior household income $45,000 in both 2024 and 2025, no additional elderly credit or rent reimbursement. An entered gross bill of $15 or less is used as paid.",
+      "renter": "Assume $45,000 qualifying household income in both 2024 and 2025. Neither prior rent year qualifies for a reimbursement paid in 2026."
+    },
+    "US-MO": {
+      "moOtherPtcEligibility": false,
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 50000, "mills": 85.679, "ceiling": 2000 }],
+      "sources": ["p813-mo-freeze", "p813-mo-levy", "p813-mo-changes", "p813-mo-pension"],
+      "owner": "Jackson County primary home. Approved and renewed senior freeze, $2,000 base-year bill, no improvements or changes to exempted levies. The $50,000 assessed parcel in tax code 001 at 85.679 mills costs $4,283.95 before the $2,283.95 county credit. At gross receipts up to $14,300 an eligible senior’s state PTC offsets a bill up to $1,550. Full-year ownership and payment. Ordinary private pensions, no other PTC income or disability or survivor claim. An entered gross bill of $15 or less is used as paid.",
+      "renter": "Full-year, unsubsidized, taxable private rental. All rent qualifies for MO-PTS. Ordinary private pensions, no extra household income or disability or survivor claim."
+    },
     "US-AK": {
       "levies": [{ "taxableValue": 150000, "mills": 9.92 }],
       "sources": ["p771-ak-senior", "p771-ak-levy", "p771-ak-hardship"],

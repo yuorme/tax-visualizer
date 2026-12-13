@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: il-base
-        program: agi-less-personal-exemptions
+        program: il-resident-income-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -66,6 +66,8 @@ incomeTax:
                 value: 250000
                 unit: USD/year
                 evidence: *a1
+          senior-age: { status: available, value: 65, unit: years, evidence: *a1 }
+          age-or-blind-exemption: { status: available, value: 1000, unit: USD/year, evidence: *a1 }
           exemption-rule: Zero entire allowance when federal AGI exceeds threshold; otherwise taxpayer, spouse on joint
             return, and eligible dependents.
   schedule:
@@ -143,6 +145,7 @@ incomeTax:
               estimated: true
               derivation: Statutory 20% federal EITC match carried to 2026; latest final general publication is 2025.
           refundable: true
+          include-older-childless-filers: true
           childless-minimum-age:
             status: available
             value: 18
@@ -389,6 +392,8 @@ housingCredits:
           evidence: *a8
         refundable: false
         tenure: owner
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Illinois homestead exemptions and assessment freeze
         qualifying-tax: Prior-year Illinois principal-residence property tax paid during claim year; annual bill used
           as steady-state proxy; no credit on already relieved tax.
         maximum-agi:

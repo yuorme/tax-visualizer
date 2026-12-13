@@ -1,0 +1,28 @@
+Title: Homestead Tax Credit and Exemption
+URL: https://revenue.iowa.gov/taxes/tax-guidance/property-tax/homestead-tax-credit-and-exemption
+Fetched: 2026-12-13
+SHA-256 of the original: 59a8a897bdcf3a08da585766f0a25a476e0a7a760a101e0bdda6347f5dcb7cbe
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Homestead Tax Credit and Exemption
+
+## Topics:
+
+Property Tax
+Tax Credits, Deductions & Exemptions Guidance
+
+Division 20 of 2026 Iowa Acts, SF2472, signed by the Governor on May 18, 2026, replaces the homestead tax credit with a homestead tax exemption in the amount of 10% of the taxable value of the homestead. An exemption is a reduction in the value of the property that a taxpayer pays taxes on. A credit is a direct reduction of the tax amount.
+
+This change is retroactive to assessment year 2026, which will apply to property taxes paid in September of 2027 and March of 2028. The minimum amount of the exemption is $5,500 in taxable value. The maximum amount of the exemption is $20,000 in taxable value. For each assessment year beginning on or after January 1, 2027, the maximum assessment amount will be amended by the Department to account for inflation. The credit was equal to the property taxes paid on $4,850 of a homestead’s value. Therefore, the tax benefit to a homeowner is greater under the new bill.
+
+This change does not eliminate the disabled veteran homestead tax credit for eligible veterans.
+
+Homestead Tax Exemption (54-028)
+
+## List items for Homestead Tax Credit
+
+## Property Tax
+
+Email Address
+[email protected]

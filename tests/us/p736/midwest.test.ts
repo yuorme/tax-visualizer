@@ -88,13 +88,13 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
     }
   }
   assert.deepEqual(counts, {
-    IA: [22, 0, 8],
-    IL: [22, 0, 8],
+    IA: [30, 0, 0],
+    IL: [30, 0, 0],
     IN: [23, 0, 7],
     KS: [19, 3, 8],
     MI: [6, 16, 8],
     MN: [17, 5, 8],
-    MO: [22, 0, 8],
+    MO: [30, 0, 0],
     ND: [30, 0, 0],
     NE: [7, 7, 16],
     OH: [0, 0, 30],

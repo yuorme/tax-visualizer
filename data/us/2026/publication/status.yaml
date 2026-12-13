@@ -322,23 +322,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-IL (#736).
+        reason: All launch comparisons pass for US-IL. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-IL (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-IN:
     status: withheld
     blockers:
@@ -398,51 +384,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-IA (#736).
+        reason: All launch comparisons pass for US-IA. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: city-income
-        issues:
-          - 696
-        reason: "Iowa surtax requires IA 1040 line 18 (follows the income election: #696)"
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
-      - check: complete
-        path: county-income
-        issues:
-          - 696
-        reason: "Iowa surtax requires IA 1040 line 18 (follows the income election: #696)"
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-IA (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-KS:
     status: withheld
     blockers:
@@ -684,23 +628,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MO (#736).
+        reason: All launch comparisons pass for US-MO. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-MO (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-MT:
     status: withheld
     blockers:

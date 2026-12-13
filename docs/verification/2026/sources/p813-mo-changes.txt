@@ -1,0 +1,236 @@
+Title: What's New?
+URL: https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/
+Fetched: 2026-12-13
+SHA-256 of the original: 32f915d08dfe70fb05c315d184ae27268391a6e3d3f78aa339b99ed90596dddd
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Missouri Department of Revenue [image: Missouri Department of Revenue]
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+# What's New?
+
+## 2026 Legislative Session
+
+- View important taxation changes from the 2026 legislative session.
+
+## 2026 Individual Income Tax Year Changes
+
+The following changes are effective for the tax year beginning January 1, 2026, and will be reflected on the 2026 Missouri Individual Income Tax Returns.
+
+## Due Date
+
+- The due date for the 2026 Missouri Individual Income Tax Return is April 15, 2027.
+- The extension due date for the 2026 Missouri Individual Income Tax Return is October 15, 2027.
+- The Ethanol Retailer and Distributor Tax Credit, Biodiesel Retailer and Distributor Tax Credit, Food Pantry Tax Credit, and Champion for Children Tax Credit are all due April 15, 2027.
+
+## Tax Rate Changes – Indexed for Inflation
+
+If the Missouri taxable income is... | The tax is...
+$0 to $1,348 | $0
+Over $1,348 but not over $2,696 | 2.00% of excess over $1,348
+Over $2,696 but not over $4,044 | $27 plus 2.50% of excess over $2,696
+Over $4,044 but not over $5,392 | $61 plus 3.00% of excess over $4,044
+Over $5,392 but not over $6,740 | $101 plus 3.50% of excess over $5,392
+Over $6,740 but not over $8,088 | $148 plus 4.00% of excess over $6,740
+Over $8,088 but not over $9,436 | $202 plus 4.50% of excess over $8,088
+Over $9,436 | $263 plus 4.70% of excess over $9,436
+
+## Standard and Additional Standard Deduction for Individual Income Tax (with 2026 updates)
+
+Filing Status | Deduction Amount
+Single | $16,100
+Married filing combined | $32,200
+Married filing separately | $16,100
+Head of household | $24,150
+Qualified widow(er) | $32,200
+Claimed as a dependent | $1,350 or $450 plus earned income, up to $16,100
+
+The additional standard deduction for taxpayers over the age of 65 or blind are as follows:
+
+- $1,650 for taxpayers claiming a filing status of married filing combined, married filing separately and qualifying widow(er) or
+- $2,050 for taxpayers claiming a filing status of single and head of household.
+
+## Property Tax Credit
+
+Changes have been made to the Missouri Property Tax Credit Program for tax year 2026, including increased income limits, higher maximum credit amounts, and updated spousal filing deductions.
+
+#### Income Limits Increased
+
+To qualify for the Property Tax Credit, household income must not exceed the following limits for tax year 2026:
+
+Status | Maximum Household Income
+Owned and occupied your home for the entire year (single or married living separate for the entire year) | $42,200 or less
+Owned or occupied your home for the entire year (married filing combined) | $53,800* or less
+Rented or did not own and occupy your home for the entire year (single or married living separate for the entire year) | $38,200 or less
+Rented or did not own and occupy your home for the entire year (married filing combined) | $43,800* or less
+
+*Income before spousal deduction.
+
+#### Married Filing Combined Applicants
+
+Household income will be reduced by a spousal deduction when determining eligibility:
+
+- $5,800 – Owned and occupied your home for the entire year
+- $2,800 – Rented or did not own and occupy your home for the entire years
+
+#### Maximum Credit Amounts Increased
+
+For tax year 2026, the maximum Property Tax Credit is:
+
+- $1,550 – For eligible individuals who owned and occupied their home for the entire year.
+- $1,055 – For eligible individuals who rented or did not own and occupy their home for the entire year.
+
+#### Eligibility Requirements
+
+To qualify, you must be a Missouri resident and meet at least one of the following requirements:
+
+- Be 65 years of age or older by December 31, 2026;
+- Be a 100% service-disabled veteran;
+- Be disabled as defined by Missouri law and provide the required proof of disability; or
+- Be 60 years of age or older and receiving surviving spouse Social Security benefits during 2026.
+
+In addition, your household income must be within the applicable limits shown above.
+
+#### Property Tax or Rent Requirement
+
+The credit is based on:
+
+- Real estate taxes paid on a qualifying homestead; or
+- Qualified rent constituting property taxes accrued, which equals 20% of the gross rent paid by the claimant and spouse during the calendar year.
+
+## Tax Credits
+
+- Zero-Cost Adoption Tax Credit
+
+- Effective for all tax years beginning on or after January 1, 2026, taxpayers may claim a nonrefundable tax credit equal to 100% of qualified contributions made to the Zero-Cost Adoption Fund. The credit may not exceed 50% of the taxpayer’s tax liability. Any unused credit may be carried forward for four subsequent tax years. Section 135.315, RSMo.
+
+- Historic Preservation Tax Credit
+
+- The state's Historic Preservation Tax Credit program was modified by increasing tax credit percentages for rural and smaller areas, including nonprofit properties. Sections 253.544, 253.545, 253.550, 253.557, & 253.559, RSMo. For additional information, see the Department of Economic Development’s website Historic Preservation Tax Credit Program (HTC) | Department of Economic Development
+
+- Wood Energy Tax Credit
+
+- The sunset date is extended to June 30, 2033. Section 135.305, RSMo.
+
+- Meat Processing Facilities Tax Credit
+
+- The sunset date is extended to December 31, 2033. Section 135.686, RSMo.
+
+- Urban Farms Tax Credit
+
+- The sunset date is extended to December 31, 2033. Section 135.1610, RSMo.
+
+- Agriculture Production Tax Credit
+
+- The sunset date is extended to December 31, 2033. Section 348.436, RSMo.
+
+- Specialty Agriculture Crops
+
+- The sunset date is extended to December 31, 2033. Sections 348.491 & 348.493, RSMo.
+
+- Biodiesel Producer Tax Credit
+
+- The sunset date is extended to December 31, 2033. Section 135.778, RSMo.
+
+- Ethanol Retailer and Distributor Tax Credit
+
+- The sunset date is extended to December 31, 2033. Section 135.772, RSMo.
+
+- Biodiesel Retailer and Distributor Tax Credit
+
+- The biodiesel blend definition was revised to allow qualifying fuel to be used in either on-road or off-road vehicles. It also provides relief from penalties and interest when a taxpayer is denied an otherwise qualified tax credit due solely to insufficient program funding, provided any resulting tax balance is paid or payment plan is established within 60 days of the adjustment notice. The sunset date is extended to December 31, 2033. Section 135.775, RSMo.
+
+## Other
+
+- Capital Gains on Specie Subtraction
+
+- Effective for the 2026 tax year, this subtraction allows eligible corporate income tax, fiduciary income tax, and pass-through entity income tax filers to subtract capital gains on the sale or exchange of gold or silver specie from their federal adjusted gross income or federal taxable income on their Missouri tax return. While individual income tax also qualifies, this subtraction is already fully encompassed by the 100% capital gains subtraction permitted on the individual income tax return. Section 143.121, RSMo. For additional information, see the related FAQs Capital Gains on Specie Subtraction.
+
+- Missouri Resident Fiduciary Subtraction
+
+- Effective for the 2026 tax year, this subtraction allows resident estates and trusts to subtract income that is not a determinant of distributable net income (DNI) and that would not be taxable to a nonresident estate or trust. Sections 143.081 & 143.341, RSMo.
+
+- Resident of Missouri Employed in Another State
+
+- Effective April 30, 2026, regulation 12 CSR 10-2.015, Employers’ Withholding of Tax, was amended to eliminate Form MO W-4C, Withholding Affidavit for Missouri Residents. Previously, this form allowed a Missouri resident employee to identify the percentage of services performed in Missouri and request that Missouri tax be withheld on only a pro rata share of wages. As a result of this amendment, when a Missouri resident employee performs services in another state, employers are generally responsible for withholding and remitting to Missouri the difference between the other state’s and Missouri’s withholding requirements, as described below.
+
+Missouri Withholding Requirements for Missouri Residents Working in Another State
+
+Generally, a Missouri employer must withhold Missouri income tax for a Missouri resident employee who performs services in another state when that state's income tax withholding requirement is lower than Missouri's.
+
+- If the other state's withholding requirement is lower than Missouri's, the employer must withhold and remit to Missouri the difference between the two withholding amounts.
+- If the other state does not impose an individual income tax, all wages earned by the Missouri resident employee for services performed in that state are subject to Missouri withholding.
+- If the other state's withholding requirement is equal to or greater than Missouri's, no Missouri withholding is required on wages earned for services performed in that state.
+
+Governor
+Mike Kehoe
+
+Mo.gov State of Missouri
+
+Click Here to Save a Life
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age
+
+Click Here to Save a Life [image: save a life]
+Mo.gov State of Missouri [image: mogov logo]
+
+Governor
+Mike Kehoe
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age

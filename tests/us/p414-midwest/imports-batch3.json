@@ -11,8 +11,8 @@
     {
       "path": "data/us/2026/midwest/MO.yaml",
       "sha256": "14fd2784043f673769b663c3a659ed9a2a39a36ec81f0d64c8985ed1e6ad9f34",
-      "productionSha256": "57b210d78ea80434582ca4b58fb2bd1ef306a55dcac549eb6fa6ca17f81aff17",
-      "change": "Production review: Record the accessibility sunset, July-to-July adoption cap and MO-1040 spouse allocation and federal subtraction instructions. Select combined-return WFTC settlement and identify line 29."
+      "productionSha256": "76d7bffe8a92bb32c9c181b971924ccbbe696ae622001cfc856434710160306c",
+      "change": "Production review: Record the accessibility sunset, July-to-July adoption cap and MO-1040 spouse allocation and federal subtraction instructions. Select combined-return WFTC settlement and identify line 29. #813 senior returns"
     },
     {
       "path": "data/us/2026/midwest/NE.yaml",

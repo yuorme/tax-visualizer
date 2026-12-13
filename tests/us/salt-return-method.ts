@@ -81,6 +81,7 @@ export function residentScheduleTax(
       case "id-permanent-building-fund":
       case "mn-alternative-minimum-tax":
       case "alternate-net-income-tax":
+      case "ia-alternate-net-income-tax-v2":
         return [];
       case "verified-zero":
         return [amount(p.amount ?? p.rate)];
