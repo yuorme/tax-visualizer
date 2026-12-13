@@ -1910,6 +1910,55 @@ p812-mi-gr-return:
   vintage: "2025"
   retrievedOn: 2026-12-13
   publicationStatus: final
+p812-mi-city-exclusions:
+  label: MCL 141.632 exempt payments and benefits
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-141-632
+  vintage: "current"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-walker:
+  label: Walker CF-1040 resident instructions
+  publisher: City of Walker
+  url: https://www.walkermi.gov/DocumentCenter/View/4763/2025-Resident-Return-with-instructions-CF-1040-PDF
+  vintage: "2025"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-east-lansing:
+  label: East Lansing 2025 resident income instructions
+  publisher: City of East Lansing
+  url: https://www.cityofeastlansing.com/DocumentCenter/View/16948/2025-Resident-Instructions-PDF
+  vintage: "2025"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-pontiac:
+  label: Pontiac resident distribution instructions
+  publisher: City of Pontiac
+  url: https://www.pontiac.mi.us/1040r-2024-instructionsb.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-flint-income:
+  label: Flint 2025 resident income instructions
+  publisher: City of Flint
+  url: https://www.cityofflint.com/wp-content/uploads/2026/01/2025-F-1040-Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-big-rapids:
+  label: Big Rapids 2024 distribution instructions
+  publisher: City of Big Rapids
+  url: https://cms6.revize.com/revize/bigrapids/Document%20Center/Departments/Income%20Tax/Forms/Big%20Rapids%20Tax%20Forms/2024/2024%20BR-1040%20Individual%20Instructions.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-springfield:
+  label: Springfield resident distribution instructions
+  publisher: City of Springfield
+  url: https://cms8.revize.com/revize/springfieldmi/2022%20Tax%20Booklet%20Fillable.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
 p812-mi-flint:
   label: Flint F-1040 return
   publisher: City of Flint

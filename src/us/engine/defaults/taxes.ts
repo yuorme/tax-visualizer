@@ -33,6 +33,7 @@ function line(identity: TaxLineIdentity, amount: ResolvedInput<"USD/year">): Tax
     ...identity,
     status: evidence.some(e => e.estimated) ? "estimated" : "calculated",
     amount: amount.value,
+    ...(amount.origin === "Default" && amount.assumption && { assumption: amount.assumption }),
     evidence,
   };
 }

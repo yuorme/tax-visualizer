@@ -345,7 +345,27 @@ export function fieldsFor(
   }
   const workers = q?.workers.status === "complete" ? q.workers.value : [];
   const adults = s.filingUnit.adults;
+  const michigan = s.home === "US-MI" || view.destination === "US-MI";
   if (topic === "Household") {
+    if (michigan) {
+      choice(
+        "miCityOtherIncome",
+        "Other taxable Michigan city income",
+        s.filingUnit.miCityOtherIncome,
+        "None",
+        [
+          ["investment", "Interest, dividends or gains"],
+          ["business", "Business, partnership or rent"],
+          ["other", "Other taxable income"],
+        ],
+        v => {
+          if (v === "investment" || v === "business" || v === "other") s.filingUnit.miCityOtherIncome = v;
+          else delete s.filingUnit.miCityOtherIncome;
+        },
+        "Select a source outside wages and retirement to flag an incomplete Michigan city estimate. Exclude interest on US, state and municipal obligations. If several sources apply, any one flags the return.",
+        true,
+      );
+    }
     shared(
       "annualTaxableSpending",
       "Annual taxable spending (USD)",
@@ -588,6 +608,7 @@ export function fieldsFor(
         set(raw) {
           if (raw === "") {
             delete adult.annualQualifyingPension;
+            delete adult.miCityQualifiedPension;
             delete adult.ohRetirementIncome;
             delete adult.ndPensionExclusions;
             return;
@@ -609,6 +630,18 @@ export function fieldsFor(
           adult.annualQualifyingPension = rounded;
         },
       });
+      if (michigan && pension) {
+        choice(
+          `miCityQualifiedPension-${n}`,
+          `Earner ${n} Michigan city pension classification`,
+          adult.miCityQualifiedPension ? "qualified" : undefined,
+          "Unclassified",
+          [["qualified", "Ordinary employer retirement benefit"]],
+          v => setOptional(adult, "miCityQualifiedPension", v === "qualified" ? true : undefined),
+          "Choose this if the pension is paid on retirement under the employer's plan. Separately entered survivor payments keep their own classification. Leave an IRA or other uncertain distribution unclassified.",
+          true,
+        );
+      }
       if (
         (pension || adult.ndPensionExclusions) &&
         (s.home === "US-ND" || view.destination === "US-ND" || adult.ndPensionExclusions)

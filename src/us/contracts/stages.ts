@@ -273,7 +273,7 @@ export interface TaxLineIdentity {
 /** Coverage belongs to each line so a missing program never discards another program's known amount. */
 export type TaxLine = TaxLineIdentity &
   (
-    | { status: "calculated" | "estimated"; amount: number; evidence: readonly Evidence[] }
+    | { status: "calculated" | "estimated"; amount: number; evidence: readonly Evidence[]; assumption?: string }
     | { status: "inapplicable"; reason: string; evidence: readonly Evidence[]; amount?: never }
     | { status: "missing"; reason: string; amount?: never }
   );

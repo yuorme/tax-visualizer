@@ -218,7 +218,7 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
       basicEffectivePercentOfGross: datumSchema("percent"),
       residentCityReturns: z
         .strictObject({
-          program: z.literal("mi-resident-city-wages"),
+          program: z.literal("mi-resident-city-income"),
           evidence: evidenceSchema,
           seniorAge: nonnegativeSchema.int(),
           cities: z.record(
@@ -229,6 +229,7 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
               keepsCents: z.literal(true).optional(),
               noAgeOrBlindAllowance: z.literal(true).optional(),
               allowsClaimableFiler: z.literal(true).optional(),
+              retirementRule: z.enum(["death-beneficiary", "inherited-ira", "exempt"]).optional(),
             }),
           ),
         })

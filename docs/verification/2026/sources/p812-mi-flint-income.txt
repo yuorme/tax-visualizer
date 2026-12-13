@@ -1,0 +1,289 @@
+Title: Flint 2025 resident income instructions
+URL: https://www.cityofflint.com/wp-content/uploads/2026/01/2025-F-1040-Instructions.pdf
+Fetched: 2026-12-13
+SHA-256 of the original: fc5ca6fbbd96b4350bce4c329d22fd24b2c2961ceb7994ecc724c01b51ac686f
+Publication date modified: 2026-01-16
+PDF pages: 5-6 of 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 7 ---
+
+2025 FLINT FORM F-1040 INSTRUCTIONS FOR RESIDENTS, NONRESIDENTS AND PART-YEAR RESIDENTS
+Complete the Wages and Excludible Wages Schedule to report all wages
+and excludible wages. The total wages from line 22 of this schedule should
+equal the wages reported on Form F-1040, page 1, line 1, column A,
+andthe wages reported on your federal tax return, Form 1040.
+A resident is taxed on ALL earnings, including salary, bonus, separation,
+and incentive payments, tips, commissions and other compensation for
+services rendered-no matter where earned. Example: Taxpayer lives in
+the City of Flint but works in Lansing and receives a paycheck from the
+home office in New York City: 100% of this compensation is taxable.
+If your employer did not withhold Flint tax from your paycheck, you are still
+required to file and pay tax on those wages at the resident tax rate. You will
+also be required to make estimated tax payments if you employer does
+not withhold Flint tax for you in 2026
+Report on line 1, column B, the total excluded wages. All nontaxable wages
+must be documented on the Wages and Excludible Wages Schedule and
+listed by employer on the Excluded Wages and Tax Withheld Schedule on
+page 2. A resident's wages are generally not excludible. An example of
+excludible (nontaxable) resident wages is military pay.
+Line 2 -Interest
+Interest is taxable the same as on the federal return except for interest on
+U.S. Bonds, Treasury Bills and notes which may be excluded.
+Report the amount of taxable interest income from federal 1040, on line 2,
+column A.
+Report on line 2, column B, interest from U.S. Bonds and Treasury Bills
+and notes; document this excluded interest on the Excludible Interest
+Income schedule. S corporation flow through interest income is taxable
+unless from a federal government obligation.
+Line 3 -Dividends
+Dividends are taxable. Report on line 3, column A, the total amount of
+dividend income from the federal return. Report on line 3, column B,
+excludible dividends from U.S. Bonds, Treasury Bills and notes, and
+document on the Excludible Dividend Income schedule. S corporation flow
+through dividend income is taxable unless from a federal government
+obligation.
+Line 4 -Taxable Refunds, Credits or Offsets
+NOT TAXABLE. Exclude all. No explanation needed.
+Line 5 -Alimony Received
+Alimony received is taxable. Report on line 5, columns A and C, the
+amount of alimony received as reported on the federal return.
+Line 6 -Business Income
+All self-employment income is taxable regardless of where the business is
+located. Report on line 6, columns A and C, the total business income from
+the federal return. Attach a complete copy of federal Schedule C.
+Federal rules concerning passive losses are applicable to losses deducted
+on a Flint return.
+Line 7 -Capital Gain or (Loss)
+The Uniform City Income Tax Ordinance follows the Internal Revenue Code
+regarding capital gains. All capital gains realized while a resident are
+taxable regardless of where the property is located, with the following
+exceptions:
+1 Capital gains on sales of obligations of the United States and
+subordinate units of government.
+2 The portion of the capital gain or loss on property purchased prior to the
+inception of the Flint income tax ordinance that is attributed to the time
+before inception ordinance.
+3 Capital loss carryovers that originated prior to the taxpayer becoming a
+resident of Flint are not deductible.
+Capital losses are allowed to the same extent they are allowed under the
+Internal Revenue Code and limited to $3,000 per year. Unused net capital
+losses may be carried over to future tax years. The capital loss carryover
+for Flint may be different than the carryover for federal income tax
+purposes.
+Deferred capital gain income from installment sales and like-kind
+exchanges are taxable in the same year reported on the taxpayer's federal
+income tax return.
+Flow through income or loss from an S corporation reported on federal Sch.
+D is taxable. Attach copies of federal Sch. K-1 (Form 11205).
+Residents reporting capital gains or losses must attach a copy of federal
+Schedule D.
+Excluded capital gains must be explained by completing and attaching the
+Exclusions and Adjustments to Capital Gains or (Losses) schedule. Line 8
+-Other Gains or (Losses)
+Other gains or losses are taxable to the extent that they are taxable on the
+federal 1040. Other gains and losses realized while a resident are taxable
+regardless of where the property is located, except the portion of the
+gain or loss on property purchased prior to the inception of the Flint
+Income Tax Ordinance.
+Deferred other gains from installment sales and like-kind exchanges are
+taxable in the year recognized on the federal income tax return. Deferred
+gains must be supported by attaching a copy of federal Form 6252
+and/or Form 8824.
+Residents reporting other gains and losses must attach a copy of federal
+Form 4797.
+Flow through income or loss from an S corporation reported on federal
+Form 4797 of a resident is taxable. Attach copies of federal Schedule K-
+1 (Form 11205).
+Use the Exclusions and Adjustments to Other Gains or (Losses) schedule
+to compute exclusions and adjustments to other gains and losses reported
+on your federal income tax return.
+Line 9-IRA Distributions
+In column A enter the IRA distributions reported on federal Form 1040 or
+Premature IRA distributions (Form 1099-R, box 7, distribution code 1) andi
+IRA distributions made to a decedent's beneficiary other than the decedent's,
+spouse (Form 1099-R, box 7, distribution code 4) are taxable.
+Exclude in column B, IRA distributions qualifying as retirement benefits:
+IRA distributions received after age 59½ or described by Section 72(t)
+(2)(A)(iv) of the IRC and all other excludible IRA distributions. The
+Exclusions and Adjustments to IRA Distributions schedule is used to
+document excluded IRA distributions.
+The conversion of a traditional IRA to a ROTH IRA is taxable to a resident
+(Form 1099-R, box 7, Distribution Code, G) unless the individual making
+the conversion is 59½ years old or older at the time of the conversion
+distribution.
+Line 10-Taxable Pension Distributions
+Enter on line 10, column A, pension and annuities reported on federal Form
+1040. Excluded pension and retirement benefits are reported on line 10,
+column B and explained on the Exclusions and Adjustments to Pension
+Distributions schedule.
+Pension and retirement benefits from the following are not taxable:
+1. Pension plans that define eligibility for retirement and set contribution
+and benefit amounts in advance;
+2. Qualified retirement plans for the self-employed;
+Benefits from any of the previous plans received on account of
+disability or as a surviving spouse if the decedent qualified for the
+exclusion at the time of death;
+3. Distributions from a 401(k) or 403(b) plan attributable to employer
+contributions or attributable to employee contributions to the extent they
+result in matching contributions by the employer;
+4. Benefits paid to an individual from a retirement annuity policy that has
+been annuitized and paid over the life of the individual.
+Pension and retirement benefits from the following are taxable:
+1. Premature pension plan distributions (those received prior to qualifying
+for retirement);
+2. Amounts received from deferred compensation plans that let the
+employee set the amount to be put aside and do not set retirement age
+or requirements for years of service. These plans include, but are not
+limited to, plans under IRC Sections 401(k), 457 and 403(b):
+• Amounts received before the recipient could retire under the plan
+provisions, including amounts paid on separation, withdrawal or
+discontinuance of the plan;
+• Amounts received as early retirement incentives, unless the incentives
+were paid from a pension trust;
+3. Benefits paid from a retirement annuity policy other than annuitized
+benefits paid over the life of the individual are taxable to the same extent
+taxable under the Internal Revenue Code.
+Report taxable pension and retirement income on line 10, column C.
+Page 5 of7
+
+--- PDF page 6 of 7 ---
+
+2025 FLINT FORM F-1040 INSTRUCTIONS FOR RESIDENTS, NONRESIDENTS AND PART-YEAR RESIDENTS
+1. Compensation for work done or services performed in Flint, which
+includes, but is not limited to, the following: salaries, wages, bonuses,
+commissions, fees, tips, incentive payments, severance pay, vacation
+pay and sick pay.
+2. Net profits from the operation of an unincorporated business, profession
+or other activity attributable to business activity conducted in Flint,
+whether or not such business is located in Flint. This includes business
+interest income from business activity in Flint.
+3. Gains or losses from the sale or exchange of real or tangible personal
+property located in Flint.
+4 Net profits from the rental of real or tangible personal property located in
+Flint
+5. Premature distributions from an Individual Retirement Account (IRA)
+where a deduction was claimed on a current or previous year's Flint
+income tax return.
+6. Premature distributions from a pension plan attributable to work
+performed in Flint.
+7. Deferred compensation earned in Flint.
+Line 1-Wages, Salaries, Tips, Etc.
+All wages of a nonresident are to be reported on the Wages and Excludible
+Wages Schedule. The total wages from line 15 of this schedule is the
+amount reported on Form F-1040, page 1, line 1, column A. The total
+wages should be the same as the wages reported on your federal tax
+return (Form 1040).
+All W-2 forms showing income earned in Flint and/or tax withheld for
+Flint must be attached to the return.
+Report on page 1, line 1, column B, the total excluded wages from Line 16
+of the Wages, Excludible Wages and City Tax Withheld schedule.
+All excluded wages must be documented on the Wages and Excludible
+Wages Schedule and listed, by employer, on the Excluded Wages and Tax
+Withheld Schedule on Form F-1040, page 2. On the Wages and Excludible
+Wages schedule, line 7, list the address of the work station where you
+performed the work for the employer and on line 19, enter the reason the
+wages are excludible.
+Do not use box 18 of W-2 form to report taxable wages or to allocate
+wages, use all wages reported on your federal return as the allocation
+basis. A separate wage allocation must be completed for each employer.
+Wages are normally allocated using the actual number of days or hours
+worked in and outside of Flint during the tax year for an employer. Vacation
+time, sick time and holidays are not included in total days worked in arriving
+at the wage allocation percentage. Vacation pay, holiday pay, sick pay,
+bonuses, severance pay, etc. are taxable to same extent as normal
+earnings.
+100% Earned in Flint. All wages, salaries, tips, sick pay, bonuses,
+deferred compensation, severance pay, and other compensation (Form W-
+2, boxes 1 and 8) is taxable to nonresidents who worked 100% of the time
+in Flint.
+Wage Allocation. Nonresidents who performed only part of their services
+for an employer in the Flint must allocate their wages. Use the Nonresident
+and Part-Year Resident Wage Allocation section of the Wages and
+Excludible Wages Schedule.
+Wage Allocations on Commissions, Etc. A nonresident salesperson paid
+on a commission basis or other results achieved should allocate wages
+based on commissions received or other results achieved attributable to
+efforts expended in Flint. A nonresident insurance salesperson paid sales
+commissions and renewal commissions should allocate compensation on
+the following basis: Allocate commissions from life, health, accident and
+vehicle (auto) insurance based on the location (residence) of the
+purchaser. Allocate commissions from group insurance based on the
+location of the group. Allocate commissions from fire and casualty
+insurance based on the location of the risk insured.
+Line 2-Interest
+Non-business interest income of a nonresident is not taxable. Exclude all
+non-business interest income. No explanation needed.
+Interest income that is business income from business activity in Flint is
+taxable and must be reported. Attach a schedule showing source and
+computation of taxable and nontaxable interest income.
+Line 3-Dividends
+NOT TAXABLE. Exclude all dividend income. No explanation needed.
+Line 4-Taxable Refunds, Credits or Offsets
+NOT TAXABLE. Exclude all. No explanation needed.
+Line 5-Alimony Received
+NOT TAXABLE. Exclude all. No explanation needed.
+Line 6-Profit or (Loss) from a Business, Etc.
+Profit or loss from the operation of a business or profession is taxable to
+the extent it results from work done, services rendered or other business
+activities conducted in Flint. Report on page 1, line 6, column A, business
+income reported taxable on your federal return.
+The Exclusions and Adjustments to Business Income schedule is used to
+exclude business income. The total excluded business income from line 5
+of this schedule is also entered on page 1, line 6, column B. If a business
+operates both in and outside of Flint, the taxable profit or loss is determined
+using the three factor Business Allocation Formula.
+Where no work is done, services rendered or other business activity is
+conducted in Flint, the profit or loss is entirely excluded. Complete the
+Exclusions and Adjustments to Business Income schedule to exclude profit
+or loss from the operation of a business.
+A Flint net operating loss carryover from the previous tax year is reported
+on page 1, line 16, column C. See instructions for line 16.
+Line 7-Capital Gains or (Losses)
+Capital gains or losses of a nonresident are included in taxable income to
+the extent the gains or losses are from property located in Flint. Capital
+losses from property located in Flint are allowed to the same extent they
+are allowed under the Internal Revenue Code. Unused capital losses may
+be carried over to future tax years. The capital loss carryover for Flint may
+be different than the carryover for federal income tax purposes.
+Deferred capital gain income from installment sales and like-kind exchange
+of property located in Flint are taxable in the year recognized on the
+taxpayer's federal income tax return.
+Flow through income or loss from an S corporation reported on a
+nonresident's federal Schedule D is excluded on the Exclusions and
+Adjustments to Capital Gains or (Losses) schedule Attach copies of
+federal Schedule K-1 (Form 1120S).
+Page 6 of7
+Line 11-Rental Real Estate, Royalties, S Corporations, Partner-ships,
+Royalties, Estates, Trust, Etc.
+Except for royalty income upon which Michigan severance tax was paid, all
+income reported on federal Schedule E is taxable. A resident's share of an
+S corporation's flow through income is taxable to the same extent and
+on the same basis the income is taxable under the Internal Revenue Code.
+Report this income on line 11, column A, exclude royalty income upon
+which Michigan severance tax was paid in column B and report royalty
+income taxable by Flint in column C.
+Line 12-SubChapter S Corporation Distributions
+Annual distributions of SubChapter earnings (dividends) are taxable the same
+as the Federal, except margin interest is deducted on Schedule B.
+Line 13-Farm Income or (Loss)
+Profit or loss from the operation of a farm is taxable as reported on the
+federal return regardless of where the farm is located. There are no
+exclusions. Attach a complete copy of federal Schedule F.
+Line 14-Unemployment Compensation
+NOT TAXABLE. Exclude all. No explanation needed.
+Line 15-Social Security Benefits
+NOT TAXABLE. Exclude all. No explanation needed.
+Line 16-Other Income
+Other income reported on the resident's federal return is taxable except for
+income from recoveries related to federal itemized deductions from prior
+tax years. Report on this line a net operating loss carryover from the
+previous tax year. Report exclusions and adjustments on p. 2, using the
+Exclusions and Adjustments to Other Income schedule.
+Line 17-Reserved-Not used
+Line 18-Total Income
+Add lines 1 through 16 of each column and enter amounts on line 18.
+Line 19-Deductions
+Enter amount from Deductions schedule, page 2, line 7
+NONRESIDENT INCOME SUBJECT TO TAX:

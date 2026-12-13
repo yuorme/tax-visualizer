@@ -34,6 +34,8 @@ const workerSchema = z.strictObject({
   // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
   // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
+  miCityQualifiedPension: z.literal(true).optional(),
   // Omitted statements retain the wage scenario's assumption of no such income.
   socialSecurityBenefits: benefitStatement.optional(),
   // Only the Social Security equivalent portion of tier 1. Pension payments are entered separately.
@@ -146,6 +148,8 @@ const dependentCare = z.strictObject({
 export const filingUnitSchema = z
   .strictObject({
     filingStatus: filingStatusSchema,
+    // Income outside the US wage household's dollar inputs that needs a Michigan resident city return.
+    miCityOtherIncome: z.enum(["investment", "business", "other"]).optional(),
     // Eligibility is entered explicitly; a Canadian marital status cannot select US joint filing.
     eligibleForFilingStatus: z.literal(true),
     // Supplying this column elects the 511-EIC comparison and attests the prior return is available if required.

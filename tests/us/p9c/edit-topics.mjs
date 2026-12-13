@@ -494,6 +494,22 @@ async function exercise(page) {
     .getByRole("button", { name: "About earner 2 nontaxable social security benefits (usd)", exact: true })
     .focus();
   assert.match(await page.locator("#tip").textContent(), /railroad.*Annual taxable spending/i);
+
+  const michigan = structuredClone(owner);
+  michigan.home = "US-MI";
+  Object.assign(michigan.filingUnit.adults[0], { age: 50, grossAnnualWages: 0, annualQualifyingPension: 75000 });
+  const cityLine = page.locator('#us-estimate [data-line="city-income"]');
+  await open(link(michigan));
+  assert.match(await cityLine.locator("a").getAttribute("href"), /\/issues\/\d+$/);
+  assert.match(await cityLine.textContent(), /IRA or pension/);
+  await topic("Retirement");
+  await select("miCityQualifiedPension-1", "qualified");
+  assert.match(await cityLine.textContent(), /^\$0/);
+  await topic("Household");
+  await select("miCityOtherIncome", "investment");
+  assert.match(await cityLine.textContent(), /interest, dividends/);
+  assert.equal((await share()).filingUnit.miCityOtherIncome, "investment");
+  await fits();
 }
 
 const browser = await chromium.launch();
