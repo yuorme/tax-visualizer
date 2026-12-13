@@ -1889,3 +1889,52 @@ p813-mo-levy:
   vintage: "2026"
   retrievedOn: 2026-12-13
   publicationStatus: final
+p812-mi-city-exemptions:
+  label: MCL 141.631 city exemptions
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-141-631
+  vintage: "current"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-city-compensation:
+  label: MCL 141.612 resident compensation
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-141-612
+  vintage: "current"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-gr-return:
+  label: GR-1040R resident instructions and return
+  publisher: City of Grand Rapids
+  url: https://www.grandrapidsmi.gov/media/wu1bna3f/2025-resident-printable.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-flint:
+  label: Flint F-1040 return
+  publisher: City of Flint
+  url: https://www.cityofflint.com/wp-content/uploads/2026/01/2025-F-1040-Complete-Booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-highland-park:
+  label: Highland Park HP-1040
+  publisher: City of Highland Park
+  url: https://www.highlandparkmi.gov/media/v1vavnzl/hp-1040-individual-tax-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-port-huron:
+  label: PH-1040 rounding instructions
+  publisher: City of Port Huron
+  url: https://cms9files.revize.com/porthuronminw/Documents/Government/Departments/Finance/Income%20Tax/2024/1040%20instructions.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p812-mi-hudson:
+  label: HU-1040 resident instructions
+  publisher: City of Hudson
+  url: https://www.ci.hudson.mi.us/_files/ugd/6c24f6_925fb86ab9e54e01a576bb6cd82f0e30.pdf
+  vintage: "current"
+  retrievedOn: 2026-12-13
+  publicationStatus: final

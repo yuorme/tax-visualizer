@@ -18,6 +18,7 @@ import { pilotAmount, pilotFields, pilotPrograms } from "../p4-fed/pilot-paramet
 import references from "../p4-mw/reference-values.json" with { type: "json" };
 import { complete as covered, input as creditInput } from "../p6c-mw/helpers.ts";
 import households from "../p8b/households.json" with { type: "json" };
+import cityGolden from "../p812/mi-city-golden.json" with { type: "json" };
 import golden from "./golden-batch3.json" with { type: "json" };
 import imports from "./imports-batch3.json" with { type: "json" };
 import {
@@ -127,7 +128,17 @@ test("Midwest batch 3 import hashes match the collector files", () => {
 
 for (const state of states) {
   const home: Home = `US-${state}`;
-  for (const [id, expected] of Object.entries(golden[state])) {
+  for (const [id, baseline] of Object.entries(golden[state])) {
+    const expected = structuredClone(baseline);
+    if (state === "MI") {
+      const city = cityGolden.movedCity[id as keyof typeof cityGolden.movedCity];
+      const delta = city - expected.lines["city-income"];
+      expected.lines["city-income"] = city;
+      expected.payment += delta;
+      expected.score += delta;
+      expected.netYearlyTax += delta;
+      if (expected.elections.federal === "itemized-income-tax") expected.federalTaxable -= delta;
+    }
     test(`Midwest batch 3 ${state} production household ${id}`, () => {
       const { bar, income } = complete(withoutHousingClaim(moved(id, home)));
       assert.deepEqual(bar.selectedElections, { status: "complete", value: expected.elections });
@@ -161,8 +172,23 @@ for (const state of states) {
     assert.deepEqual(deriveHousing(packet(state, "housing")).housing, data.housing);
     assert.deepEqual(deriveDriving(packet(state, "driving")).driving, driving);
     assert.deepEqual(deriveIrsSpending(packet(state, "irs-spending")).sales.spending, data.sales.spending);
-    if (state !== "NE")
-      assert.deepEqual(deriveLocalIncome(packet(state, "local-income")).localIncome, data.localIncome);
+    if (state !== "NE") {
+      assert.equal(data.localIncome.status, "available");
+      const { residentCityReturns, ...benchmark } = data.localIncome;
+      assert.deepEqual(deriveLocalIncome(packet(state, "local-income")).localIncome, benchmark);
+      if (state === "MI") {
+        assert.ok(residentCityReturns);
+        assert.deepEqual(
+          Object.fromEntries(
+            Object.entries(residentCityReturns.cities).map(([id, city]) => [
+              id.slice(3),
+              [city.rateFraction, city.exemptionDollars],
+            ]),
+          ),
+          references.MI.cityRatesAndExemptions,
+        );
+      }
+    }
   });
 }
 
@@ -342,32 +368,25 @@ test("MI city benchmarks cover all 24 levies, including five whole-dollar worksh
 
 test("MI city rounding moves the owner's federal Schedule A payment across $75,000 taxable", () => {
   const owner = household("US-MI", {
-    wages: [99012],
+    wages: [98022],
     tenure: "owner",
-    entries: { homeValue: 400000, annualMortgageInterest: 17811 },
+    entries: { homeValue: 400000, annualMortgageInterest: 16865 },
     overrides: { annualPropertyBill: 2000 },
   });
   const actual = stateResult(owner);
   assert.equal(actual.income.elections.federal, "itemized-income-tax");
-  near(actual.tax("city-income"), 244.01448783990023, "rounded city benchmark payment");
-  near(actual.income.estimatedStateLocalIncomeTaxPaid.value, 4201.0144878399005, "rounded SALT payment");
-  near(actual.income.federal.taxableIncome, 74999.9855121601, "rounded federal taxable");
-  assert.equal(actual.tax("federal-income"), 11207);
+  near(actual.tax("city-income"), 241.9768648949771, "filed city returns");
+  near(actual.income.estimatedStateLocalIncomeTaxPaid.value, 4156.976864894977, "Schedule A payment");
+  near(actual.income.federal.taxableIncome, 75000.02313510502, "federal taxable");
+  assert.equal(actual.tax("federal-income"), 11218);
 
-  const input = localInput.parse(packet("MI", "local-income"));
-  for (const levy of input.levies) {
-    if (levy.calculation.kind === "worksheet") {
-      const [rate, exemption] = miCityRates[levy.id.slice(3) as keyof typeof miCityRates];
-      levy.calculation.taxForEffectivePeriod = (75000 - exemption) * rate;
-    }
-  }
-  const previous = stateResult(owner, {
-    ...year,
-    jurisdictions: [{ ...column("US-MI"), localIncome: deriveLocalIncome(input).localIncome }],
-  });
-  near(previous.tax("city-income"), 243.9749414062918, "unrounded city benchmark payment");
-  near(previous.income.federal.taxableIncome, 75000.0250585937, "unrounded federal taxable");
-  assert.equal(previous.tax("federal-income"), 11218);
+  // At the same wages an unrounded resident schedule would pay $242.001514.
+  assert.ok(owner.homeOverrides);
+  owner.homeOverrides.cityEffectivePercentOfGross = (242.00151354518 * 100) / 98022;
+  const raw = stateResult(owner);
+  near(raw.tax("city-income"), 242.00151354518, "unrounded city payment");
+  near(raw.income.federal.taxableIncome, 74999.99848645482, "unrounded federal taxable");
+  assert.equal(raw.tax("federal-income"), 11207);
 });
 
 test("MI farmland worksheet limits the combined credits to the qualifying property tax", () => {

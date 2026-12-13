@@ -1,0 +1,35 @@
+Title: Michigan Legislature
+URL: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-141-612
+Fetched: 2026-12-13
+SHA-256 of the original: 422b8daeb426eb3ea83a554f5704afe6bb427abb73a46c870bae1c5b8cd95ea9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# MCL - Section 141.612
+
+Download Section
+Chapter 141
+Act 284 of 1964
+284-1964-2
+Previous Section
+Next Section
+
+# CITY INCOME TAX ACT (EXCERPT)
+
+# Act 284 of 1964
+
+# 141.612 Excise tax on incomes; application to resident individuals.
+
+Sec. 12.
+
+The tax shall apply on the following types of income of a resident individual to the same extent and on the same basis that the income is subject to taxation under the federal internal revenue code:
+
+(a) On a salary, bonus, wage, commission and other compensation.
+
+(b) On a distributive share of the net profits of a resident owner of an unincorporated business, profession, enterprise, undertaking or other activity, as a result of work done, services rendered and other business activities wherever conducted.
+
+(c) On dividends, interest, capital gains less capital losses, income from estates and trusts and net profits from rentals of real and tangible personal property.
+
+(d) On other income of a resident individual.
+
+History: 1964, Act 284, Imd. Eff. June 12, 1964

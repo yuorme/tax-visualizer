@@ -216,6 +216,23 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
       countyEffectivePercentOfGross: datumSchema("percent"),
       cityEffectivePercentOfGross: datumSchema("percent"),
       basicEffectivePercentOfGross: datumSchema("percent"),
+      residentCityReturns: z
+        .strictObject({
+          program: z.literal("mi-resident-city-wages"),
+          evidence: evidenceSchema,
+          seniorAge: nonnegativeSchema.int(),
+          cities: z.record(
+            identifierSchema,
+            z.strictObject({
+              rateFraction: nonnegativeSchema.max(1),
+              exemptionDollars: nonnegativeSchema.int(),
+              keepsCents: z.literal(true).optional(),
+              noAgeOrBlindAllowance: z.literal(true).optional(),
+              allowsClaimableFiler: z.literal(true).optional(),
+            }),
+          ),
+        })
+        .optional(),
       benchmark: z
         .strictObject({
           filingStatus: z.literal("single"),
@@ -303,6 +320,13 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
         .optional(),
     })
     .superRefine((local, ctx) => {
+      if (local.residentCityReturns) {
+        const cities = new Set(local.population?.areas.flatMap(a => a.levies.map(l => l.id)));
+        const schedules = Object.keys(local.residentCityReturns.cities);
+        if (!cities.size || cities.size !== schedules.length || schedules.some(id => !cities.has(id))) {
+          ctx.addIssue({ code: "custom", message: "resident city schedules must match the population levy IDs" });
+        }
+      }
       const rates = [
         local.countyEffectivePercentOfGross,
         local.cityEffectivePercentOfGross,

@@ -502,6 +502,45 @@ housingCredits:
           At 10 steps credit is zero. Owner taxable value must not exceed ceiling. Six months residency
           minimum; model full-year resident.
 localIncome:
+  residentCityReturns:
+    program: mi-resident-city-wages
+    seniorAge: 65
+    evidence:
+      sources: [p812-mi-city-compensation, p812-mi-city-exemptions, p4-mw-mi-city-comparison,
+        p4-mw-mi-city-saginaw, p607-mi-detroit-return, p607-mi-benton-harbor-return, p812-mi-gr-return,
+        p812-mi-flint, p812-mi-highland-park, p812-mi-port-huron, p812-mi-hudson, p4-mw-place-2025,
+        p4-mw-county-2025]
+      basis: derived
+      vintage: "2024–2026"
+      estimated: true
+      derivation: Full-year resident working in the same city. Apply the published resident schedules to
+        W-2 income wages less household exemptions. Use whole-dollar city returns except Hudson (cents).
+        Weight filed liabilities by 2025 residents including untaxed areas. Carry local ordinances and forms forward.
+    cities:
+      mi-albion: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-battle-creek: { rateFraction: 0.01, exemptionDollars: 750 }
+      mi-benton-harbor: { rateFraction: 0.01, exemptionDollars: 750 }
+      mi-big-rapids: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-detroit: { rateFraction: 0.024, exemptionDollars: 600 }
+      mi-east-lansing: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-flint: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-grand-rapids: { rateFraction: 0.015, exemptionDollars: 600, allowsClaimableFiler: true }
+      mi-grayling: { rateFraction: 0.01, exemptionDollars: 3000 }
+      mi-hamtramck: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-highland-park: { rateFraction: 0.02, exemptionDollars: 600 }
+      mi-hudson: { rateFraction: 0.01, exemptionDollars: 1000, keepsCents: true, noAgeOrBlindAllowance: true }
+      mi-ionia: { rateFraction: 0.01, exemptionDollars: 700 }
+      mi-jackson: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-lansing: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-lapeer: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-muskegon: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-muskegon-heights: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-pontiac: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-port-huron: { rateFraction: 0.01, exemptionDollars: 600 }
+      mi-portland: { rateFraction: 0.01, exemptionDollars: 1000 }
+      mi-saginaw: { rateFraction: 0.015, exemptionDollars: 750, allowsClaimableFiler: true }
+      mi-springfield: { rateFraction: 0.01, exemptionDollars: 750 }
+      mi-walker: { rateFraction: 0.01, exemptionDollars: 600 }
   basicEffectivePercentOfGross:
     evidence: &a10
       basis: derived

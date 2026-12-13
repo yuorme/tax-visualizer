@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { JurisdictionData } from "../../src/us/data/schema.ts";
-import michiganLevyData from "./p4-mw/inputs/MI-local-income.json" with { type: "json" };
 import references from "./p4-mw/reference-values.json" with { type: "json" };
 import { amount } from "./salt-return-method.ts";
 
@@ -27,18 +26,11 @@ export function iowaFiledSurtax(data: JurisdictionData, line18: number) {
   );
 }
 
-const michiganLevyMethods = new Map(michiganLevyData.levies.map(levy => [levy.id, levy.calculation.kind]));
-
-function michiganBenchmarkTax(id: string, benchmarkWages: number) {
-  // The sourced packet records whole-dollar city returns as worksheets and the other levies as schedules.
-  const method = michiganLevyMethods.get(id);
-  assert.ok(method === "worksheet" || method === "schedule", `Missing Michigan levy method for ${id}`);
+function michiganSingleTax(id: string, wages: number) {
   const city = id.slice(3) as keyof typeof references.MI.cityRatesAndExemptions;
-  const terms = references.MI.cityRatesAndExemptions[city];
-  assert.ok(terms, `Missing published Michigan return parameters for ${id}`);
-  const [rate, exemption] = terms;
-  const tax = Math.max(0, benchmarkWages - exemption) * rate;
-  return method === "worksheet" ? Math.round(tax) : tax;
+  const [rate, exemption] = references.MI.cityRatesAndExemptions[city];
+  const tax = Math.max(0, wages - exemption) * rate;
+  return city === "hudson" ? Math.round(tax * 100) / 100 : Math.round(tax);
 }
 
 function yonkersBenchmarkTax(benchmarkWages: number) {
@@ -62,11 +54,12 @@ export function localIncomePayment(data: JurisdictionData, wages: number): numbe
   const residentTaxDollars = local.population.areas.reduce((total, area) => {
     const benchmarkTax = area.levies.reduce((sum, levy) => {
       if (levy.statutoryBase.kind === "per-worker") return sum;
-      if (data.jurisdiction === "US-MI") return sum + michiganBenchmarkTax(levy.id, benchmarkWages);
+      if (data.jurisdiction === "US-MI") return sum + michiganSingleTax(levy.id, wages);
       if (levy.id === "yonkers-resident") return sum + yonkersBenchmarkTax(benchmarkWages);
       return sum + amount(levy.annualTaxAtBenchmark);
     }, 0);
     return total + amount(area.residents) * benchmarkTax;
   }, 0);
-  return (residentTaxDollars / amount(local.population.stateTotal)) * (wages / benchmarkWages);
+  const weighted = residentTaxDollars / amount(local.population.stateTotal);
+  return data.jurisdiction === "US-MI" ? weighted : weighted * (wages / benchmarkWages);
 }

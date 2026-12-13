@@ -1,0 +1,295 @@
+Title: HP-1040 Individual Tax Booklet
+URL: https://www.highlandparkmi.gov/media/v1vavnzl/hp-1040-individual-tax-booklet.pdf
+Fetched: 2026-12-13
+SHA-256 of the original: 9f05d57bf88149e4027d3744fe1c631cea462ba89108025129189bde92b558f8
+Publication date modified: 2026-02-11
+PDF pages: 2,7 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 8 ---
+
+Page 2 of 6
+2025 HIGHLAND PARK FORM HP-1040 INSTRUCTIONS FOR RESIDENTS, NONRESIDENTS AND PART-YEAR RESIDENTS
+WHO MUST FILE A RETURN
+If you had Highland Park taxable income greater than the total of your
+personal and dependency exemptions, you must file a tax return 
+even if you did not file a federal tax return. See Exemptions schedule for
+more information on your allowable exemption total. You are required
+to file a tax return and pay tax even if your employer did not
+withhold Highland Park tax from your paycheck. You will be required
+to make estimated income tax payments if you work for an employer not
+withholding Highland Park tax from your 2026 wages.
+ESTIMATED TAX PAYMENTS
+When your total income tax is greater than the amount of tax withheld
+plus other credits by $100 or more, you may be required to make
+quarterly estimated tax payments. File Form HP-1040ES (available on
+the Highland Park website) by April 30 of the tax year and pay at least
+one-fourth (¼) of the estimated tax. The remaining estimated tax is due
+in three equal payments on June 30 and September 30 of the tax year
+and January 31 of the following year. Adjust the remaining quarterly
+payments if your income increases or decreases during the year.
+Failure to make required estimated tax payments or underpayment
+of estimated tax will result in assessment of penalty and interest.
+If you have made estimated tax payments and do not owe more tax for
+the year, you still must file a tax return.
+DUE DATE AND EXTENSIONS
+Returns are due on or before April 30, 2026. The due date of the annual
+income tax return may be extended for a period not to exceed six
+months. To apply for an extension, file Form HP-4868, Application for
+Automatic Extension of Time to File an Individual Income Tax Return.
+Applying for a federal extension does not satisfy the requirement for
+filing a Highland Park extension. Application for an extension must be
+made and the tentative tax due must be paid (MCL 141.664). Filing an
+extension with payment is not a substitute for making estimated tax
+payments. An extension does not extend the time for paying the tax
+due.
+When an extension form is filed and the balance due is paid, it may be
+assumed that the extension is automatically granted unless otherwise
+notified. Interest and penalty is charged on taxes paid late even if an
+extension of time to file is granted. Penalty may be waived by the
+Income Tax Administrator if the tax paid by the original due date is not
+understated by more than 5% of tax or the corporation can show that
+the failure to pay on time was due to reasonable cause.
+AMENDED RETURNS
+File amended returns using the HP-1040 Clearly mark AMENDED at
+the top of the return. If a change on your federal return affects Highland
+Park taxable income, you must file an amended return within 90 days of
+the change and pay the tax due. An adjustment must be made for tax
+paid or refunds received from the original return. Write in the tax paid or
+refunds received to the left of the box on page 2, Payments and Credits
+schedule, line 4; Include the tax paid and subtract refunds from the
+original return when totaling amended return payments and credits. All
+schedules supporting the changes should accompany the filing. Every
+change must be explained. Mail amended returns to: Highland Park
+Income Tax, , MI 4 .
+CHARGES FOR LATE PAYMENTS
+All tax payments remaining unpaid after they are due are liable to a
+penalty of 1% per month, not to exceed a total penalty of 25%, and bear
+interest at the rate of 1% above the prime rate on an annual basis. The
+minimum combined charge for interest and penalty is $2.00.
+DISCLAIMER
+These instructions are interpretations of the Uniform City Income Tax
+Ordinance, MCLA 141.601 et seq. The Highland Park Income Tax
+Ordinance will prevail in any disagreement between these instructions
+and the Ordinance.
+COMPLETING YOUR RETURN
+NAME, ADDRESS, SOCIAL SECURITY NUMBER
+ Always write your social security number(s) on the return. Your
+social security number must agree with the SSN on the Form(s) W-2
+attached to your return.
+ Enter your name and, if a joint return, your spouses name.
+ If the taxpayer or spouse is deceased: attach a copy of federal Form
+1310 or a copy of the death certificate; write deceased in the
+signature area; and enter the date of death in the box on the signature
+line of return.
+ Enter your current address under Present home address. If using a
+PO Box, or an address that is not your legal residence, you must add
+an attachment that states your actual residence.
+ Mark the box to indicate your filing status.
+RESIDENCY STATUS
+Indicate your residency status by marking (X) the proper box.
+Resident  a person whose domicile (principal residence) was in the
+City of Highland Park all year. File as a resident if you were a resident
+the entire year.
+Nonresident  a person whose domicile (principal residence) was
+outside the City of Highland Park all year. File as a nonresident if you
+were a nonresident the entire year.
+Part-Year Resident  a person who changed their domicile (primary
+residence) during the year from one inside Highland Park to one outside
+Highland Park or vice versa. If you were a resident for only part of 2025,
+use form HP-1040TC to calculate the tax and attach it to the HP-1040.
+Married with Different Residency Status. If you were married in 20
+and had a different residency status from that of your spouse, file
+separate returns or file a resident return using Form HP-1040TC to
+compute the tax.
+FILING STATUS
+Indicate filing status by marking (X) the proper box. If married filing
+separately, enter spouses Social Security number in the spouses SSN
+box and enter the spouses full name in the filing status box.
+INCOME EXEMPT FROM HIGHLAND PARK INCOME TAX
+Highland Park does not tax the following types of income:
+1 Social security, pensions and annuities (including disability
+pensions), Individual Retirement Account (IRA) distributions received
+after reaching age 59½.
+2. Proceeds of insurance where the taxpayer paid policy premiums.
+(Payments from a health and accident policy paid by an employer
+are taxed the same as under the Internal Revenue Code).
+3. Welfare relief, unemployment compensation and supplemental
+unemployment benefits.
+4. Interest from obligations of the United States, the states or
+subordinate units of government of the states and gains or losses on
+the sales of obligations of the United States.
+5. Military pay of members of the armed forces of the United States,
+including Reserve and National Guard pay.
+6. Michigan Lottery prizes won on or before December 30, 1988.
+(Michigan lottery prizes won after December 30, 1988 are taxable.)
+ITEMS NOT DEDUCTIBLE ON THE HIGHLAND PARK TAX RETURN
+Highland Park does not allow deductions for items such as taxes,
+interest, medical expenses, charitable contributions, casualty and theft
+losses, etc. In addition, the following federal adjustments are not
+deductible on the Highland Park return: student loan interest, Archer
+MSA deduction, self-employed health insurance deduction, one-half or
+self employment tax, and penalty for early withdrawal of savings.
+FORM HP-1040, PAGE 1, INSTRUCTIONS
+TOTAL INCOME AND TAX COMPUTATION
+Round all figures to the nearest dollar.
+Lines 1  16, Columns A & B  Federal Data and Exclusions
+NOTE: Schedules, attachments and other documentation that support
+tax withheld, exclusions, adjustments or deductions must be provided.
+Failure to attach or attaching incomplete supporting information will
+delay processing of your return or result in tax withheld, exclusions,
+adjustments or deductions being disallowed.
+Lines 1 - 16, Column C  Figure Taxable Income
+Subtract column B from column A and enter difference in column C.
+Support figures with schedules.
+Line 17  Total Additions
+Add lines 2 through 16.
+Line 18  Total Income
+Add lines 1 through 17.
+Line 19  Total Deductions
+Enter the total deductions from line 7 of Deductions schedule, page 2.
+Line 20  Total Income after Deductions
+Subtract line 19 from line 18.
+Line 21  Exemptions
+Enter the total number of exemptions (page 2, Exemptions schedule,
+line 1h) on line 21a and multiply line 21a by $600.00 and enter the
+product on line 21b.
+Line 22  Total Income Subject to Tax
+Subtract line 21b from line 20. If line 21b is greater, enter zero.
+Line 23  Tax
+Multiply line 22 by the appropriate tax rate to compute tax liability, and
+enter it on line 23b. (The resident tax rate is 2%. The nonresident rate
+is %.) If you were a resident for only part of the year and used
+Schedule TC to compute your tax, mark (X) line 23a and attach
+Schedule TC to the return.
+8
+1
+7. City, state and federal refunds.
+P.O. Box 239 Eaton Rapids 827-0239,
+25
+
+--- PDF page 7 of 8 ---
+
+HP-1040 HIGHLAND PARK
+Taxpayer's SSN Taxpayer's first name Initial Last name
+Nonresident
+Spouse's SSN If joint return spouse's first name Initial Last name
+From
+Present home address (Number and street) Apt. no. To
+FILING STATUS
+Address line 2 (P.O. Box address for mailing use only)
+City, town or post office State Zip code
+Foreign country name Foreign province/county Foreign postal code
+Spouse's full name if married filing separately
+1. Wages, salaries, tips, etc. (W-2 forms must be attached) 1 .00 .00 .00
+2. Taxable interest 2 .00 .00 .00
+3. Ordinary dividends 3 .00 .00 .00
+4. Taxable refunds, credits or offsets 4 .00 .00
+5. Alimony received 5 .00 .00 .00
+6. Business income or (loss) (Attach federal Schedule C) 6 .00 .00 .00
+7a. 7 .00 .00 .00
+8. Other gains or (losses) (Attach copy of federal Form 4797) 8 .00 .00 .00
+9. Taxable IRA distributions 9 .00 .00 .00
+10. Taxable pensions and annuities (Attach copy of Form(s) 1099-R) 10 .00 .00 .00
+11 .00 .00 .00
+12. Subchapter S corporation distributions (Attach federal Sch. K-1) 12 .00 .00
+13. Farm income or (loss) (Attach federal Schedule F) 13 .00 .00 .00
+14. Unemployment compensation 14 .00 .00
+15. Social security benefits 15 .00 .00
+16. Other income (Attach statement listing type and amount) 16 .00 .00 .00
+17. Total additions (Add lines 2 through 16) 17 .00 .00 .00
+18. Total income (Add lines 1 through 16) 18 .00 .00 .00
+19. Total deductions (Subtractions) (Total from page 2, Deductions schedule, line 7) 19 .00
+20. Total income after deductions (Subtract line 19 from line 18) 20 .00
+21a 21b .00
+22. Total income subject to tax (Subtract line 21b from line 20) 22 .00
+23a 23b .00
+24. Total payments and credits (Total from page 2, Payments and Credits schedule, line 4) 24 .00
+25a .00 25b .00 25c .00
+PAY WITH
+RETURN
+>>>>> .00
+27. Tax overpayment (Subtract lines 23b and 25c from line 24; choose overpayment options on lines 28 - 30) 27 .00
+28a 28b 28c 28d
+29. Amount of overpayment credited forward to 2026 Amount of credit to 2026 >> 29 .00
+Refund amount >> 30 .00
+Reserved
+MAIL TO: Highland Park Income Tax Dept, P.O. 239 Eaton Rapids, MI 48827-0239 Revised: 12/01/20
+Married filing separately. Enter spouse's SSN
+in Spouse's SSN box and Spouse's full name
+here.
+For city use only
+Check box if you need a tax
+form mailed to you next year.
+Part-year resident - dates of residency (mm/dd/yyyy)
+Make sure the SSN(s) above and on
+page 2, line 1d are correct.
+Single Married filing jointly
+2025 25MI-HPK1INDIVIDUAL RETURN DUE APRIL 30, 20
+Part-year
+residentResident
+RESIDENCE STATUS
+INCOME ROUND ALL FIGURES TO NEAREST DOLLAR
+($0.50 next dollar)
+7. Capital gain or (loss)
+(Attach copy of fed. Sch. D) Mark if federal
+Sch. D not required
+Column C
+Taxable Income
+NOT TAXABLE
+11. Rental real estate, royalties, partnerships, S corporations, trusts,
+etc. (Attach federal Schedule E)
+21. Exemptions (Enter the total exemptions, from Form HP-1040, page 2, box 1h, in line 21a and multiply this
+number by $600 and enter on line 21b)
+Column A
+Federal Return Data
+Column B
+Exclusions/Adjustments
+NOT APPLICABLE
+23. Tax
+(Multiply line 22 by Highland Park resident tax rate of 2% (0.02) or nonresident tax rate of 1%
+(0.01) and enter tax on line 23b, or if using Schedule TC to compute tax, check box 23a and enter
+tax from Schedule TC, line 23d)
+OVERPAYMENT
+28. Reserved
+Amount you owe (Add lines 23b and 25c, and subtract line 24)
+MAKE CHECK OR MONEY ORDER PAYABLE TO: CITY OF HIGHLAND PARK
+25.
+Interest and penalty for: failure to make
+estimated tax payments; underpayment
+of estimated tax; or late payment of tax
+Penalty Total
+interest &
+penalty
+TAX DUE 26.
+Interest
+30. Amount of overpayment refunded (Line 27 less line 29)
+31. Reserved
+31a Not available 31c Reserved
+31e
+Not available31b 31d Reserved
+NOT TAXABLE
+NOT TAXABLE
+26
+Total
+donations
+Box ,
+26
+25
+ATTACH
+COPY OF
+PAGES OF
+FEDERAL
+RETURN
+FIRST 2
+FEDERAL
+1040
+ATTACH
+W-2
+FORMS
+HERE
+ENCLOSE
+CHECK OR
+MONEY
+ORDER

@@ -9,6 +9,7 @@ import {
   worksheetTotalDifference,
 } from "../../../scripts/us/acceptance/compare.ts";
 import { midwestHandStates } from "../../../scripts/us/acceptance/scope.ts";
+import golden from "../p812/mi-city-golden.json" with { type: "json" };
 
 const launches = [...launchCases()].filter(({ input }) => midwestHandStates.has(input.state));
 const midwest = (table: string) => new Map([...readTable(table)].filter(([, row]) => midwestHandStates.has(row.state)));
@@ -64,7 +65,6 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
     ]) {
       const line = sample.result.tax.lines.find(l => l.id === id);
       assert.ok(line, `${run.id} ${id}`);
-      if (run.state === "MI" && field === "city-income") continue; // Independently priced below.
       if (field !== "county-income" && field !== "city-income") {
         assert.equal(Boolean(sheet[field]), line.status !== "missing", `${run.id} ${field}`);
       }
@@ -81,7 +81,6 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
       assert.equal(run.handDelta === undefined, missingCredit, run.id);
       assert.equal(run.handComponents.length === 0, missingCredit, run.id);
       for (const [field, difference] of Object.entries(run.handDifferences)) {
-        if (run.state === "MI" && (field === "city-income" || field === "default-city-income")) continue;
         const allowed = field === "default-city-income" && run.state === "MO" ? 9.53 : 0.01;
         assert.ok(Math.abs(difference) <= allowed, `${run.id} ${field}: ${difference}`);
       }
@@ -92,7 +91,7 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
     IL: [30, 0, 0],
     IN: [23, 0, 7],
     KS: [19, 3, 8],
-    MI: [6, 16, 8],
+    MI: [22, 0, 8],
     MN: [17, 5, 8],
     MO: [30, 0, 0],
     ND: [30, 0, 0],
@@ -158,35 +157,36 @@ test("Michigan's omitted heating claim and sales errors combine with their tax s
   assert.ok(!acceptsRun(run({ ...sheet, ...heat, sales })));
 });
 
-test("Michigan's household city worksheet exposes material differences from the gross-wages proxy", () => {
-  const expected = {
-    "hoh-one-child": [115.04, 18.42, 18.64],
-    "hoh-eitc-two-children": [36.48, 24.5, 24.71],
-    "hoh-child-care": [82.75, 19.88, 20.1],
-    "mfj-no-children": [276.53, 18.75, 18.75],
-    "mfj-two-children": [223.79, 21.69, 21.69],
-    "mfj-child-care": [248.64, 21.5, 21.5],
-    "mfj-eitc-two-children": [44.92, 23.83, 24.05],
-    "mfj-high-itemizing": [1093.31, 15.23, 15.23],
+test("Michigan city returns and both signed totals match the independent household worksheets", () => {
+  // Signed differences against the second, continuous PolicyEngine income-tax comparison.
+  const residuals: Record<string, readonly [number, number]> = {
+    single: [-1.34, -1.13],
+    "single-eitc": [-0.73, -0.51],
+    "single-high-itemizing": [-0.19, -0.2],
+    "hoh-one-child": [-2.08, -1.86],
+    "hoh-eitc-two-children": [1.83, 2.04],
+    "hoh-child-care": [-0.88, -0.66],
+    "mfj-no-children": [-0.46, -0.46],
+    "mfj-two-children": [-0.96, -0.96],
+    "mfj-child-care": [-0.96, -0.96],
+    "mfj-eitc-two-children": [-0.25, -0.04],
+    "mfj-high-itemizing": [-0.48, -0.48],
   };
   for (const { input } of launches.filter(({ input }) => input.state === "MI")) {
-    const { sheet, run, sample } = fixture(idOf(input));
+    const id = idOf(input);
+    const { sheet, run, sample } = fixture(id);
+    const expected = golden.launch[input.profile as keyof typeof golden.launch];
     const city = sample.result.tax.lines.find(l => l.id === "city-income");
-    assert.ok(city?.amount != null && sheet["city-income"], idOf(input));
-    const gross = input.filingUnit.adults.reduce((wages, adult) => wages + adult.grossAnnualWages, 0);
-    // Basic keeps its $75,000 single-worker benchmark. The household return tests its accuracy.
-    assert.ok(Math.abs(city.amount - (gross * 184.837056) / 75000) < 0.01, idOf(input));
+    assert.ok(city?.amount != null && Math.abs(city.amount - expected.city) < 1e-8, id);
+    assert.equal(Number(sheet["city-income"]).toFixed(4), expected.city.toFixed(4), id);
     assert.equal(sheet["city-income"], sheet["default-city-income"]);
     const compared = run();
-    const amounts = expected[input.profile as keyof typeof expected];
-    assert.equal(acceptsRun(compared), compared.complete && !amounts, idOf(input));
-    if (amounts) {
-      const [local, ownerTotal, renterTotal] = amounts;
-      assert.equal(Number(sheet["city-income"]).toFixed(2), local.toFixed(2), idOf(input));
-      const signed = input.tenure === "owner" ? ownerTotal : renterTotal;
-      assert.equal(worksheetTotalDifference(compared.worksheetTotals)?.toFixed(2), signed.toFixed(2), idOf(input));
-    } else {
-      assert.ok(Math.abs(city.amount - Number(sheet["city-income"])) <= 6, idOf(input));
+    assert.equal(acceptsRun(compared), "owner" in expected, id);
+    if ("owner" in expected) {
+      assert.ok(sample.result.tax.status === "complete", id);
+      assert.equal(sample.result.tax.netYearlyTax.toFixed(2), expected[input.tenure].toFixed(2), id);
+      const residual = residuals[input.profile][input.tenure === "owner" ? 0 : 1];
+      assert.equal(worksheetTotalDifference(compared.worksheetTotals)?.toFixed(2), residual.toFixed(2), id);
     }
   }
 });

@@ -265,7 +265,7 @@ test("OH Athens SD 100 rounding gap moves the federal tax table by one row (#633
 test("MI city worksheets round before weighting and preserve the $75,000 federal row edge", () => {
   const owner = { wages: [99012], property: 2000 };
   const [lower, upper] = straddle(jurisdiction("US-MI"), owner, 75000);
-  near(lower.expectedPayment, 4201.0144878399005, "rounded Michigan state and city payment");
+  near(lower.expectedPayment, 4201.461179022193, "rounded Michigan state and city payment");
   assertReturn(lower, owner, 11207);
   assertReturn(upper, owner, 11218);
 });

@@ -11,6 +11,7 @@ import { iowaResidentProgram } from "../household/iowa-surtax.ts";
 import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
+import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
 
 export interface DefaultTaxesInput {
@@ -141,7 +142,8 @@ export function calculateDefaultTaxes({
     ),
     line(
       identity("city-income", "local-income"),
-      ohioLocalReturn(scenario, data, quantities, "municipal") ??
+      michiganCityTax({ scenario, data, quantities, inputs }) ??
+        ohioLocalReturn(scenario, data, quantities, "municipal") ??
         localTax(
           inputs.cityEffectivePercentOfGross,
           "Household gross wages × city effective percent of gross / 100; district contributions occur once.",
