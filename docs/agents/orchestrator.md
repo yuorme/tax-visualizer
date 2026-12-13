@@ -103,18 +103,23 @@ See [Milestone retros](retros.md#milestone-retros) when writing a milestone retr
 
 ### Generated evidence
 
-Any PR may update `data/us/2026/publication/status.yaml`, `docs/verification/2026/sources/p736-*.csv` and the counts
-in `docs/verification/2026/us/p736.md`. Keep exclusive ownership of hand-written prose in `p736.md`.
+Any PR may regenerate `data/us/2026/publication/status.yaml` and the PolicyEngine and worksheet captures under
+`docs/verification/2026/sources/p736-*.csv`. In `p736-triage.csv`, share only the numeric columns listed in
+[`differenceFields`](../../scripts/us/acceptance/compare.ts). Keep exclusive ownership of the other triage columns,
+including `cause` and `finding`, and all of `docs/verification/2026/us/p736.md`, including its counts.
 
 For each PR that affects these outputs, fetch and merge `origin/main` before the final push. Resolve conflicts in
 generated evidence only by regenerating from the merged inputs.
 
 1. Run `node --import tsx scripts/us/acceptance/export.ts` and replace the PolicyEngine and worksheet CSVs using the
    [pinned recapture steps](../verification/2026/us/p736.md#reproduce-the-comparison).
-2. Run `node --import tsx scripts/us/acceptance/report.ts` into a scratch file. If triage conflicted, use a complete
-   prior triage CSV as the report's input. Review any cleared mismatch attributions, then refresh the triage CSV
-   and recompute the Markdown counts from it.
-3. Run `npm run verify:publication -- --write`. Commit the regenerated evidence and push.
+2. When merging triage, preserve edits to owned fields from both parents by `state`, `profile` and `tenure`. Seed
+   each attribution with the full row from the parent that supplied it so the report can check its differences.
+   Have the owner resolve competing edits to owned fields.
+3. Run `node --import tsx scripts/us/acceptance/report.ts` into a scratch file. Use the report for numeric differences.
+   Have the owner apply any required changes to other fields and re-triage every case that still mismatches after
+   the report clears its labels.
+4. Run `npm run verify:publication -- --write`. Commit the regenerated evidence and push.
 
 If `main` moves before merge, cancel auto-merge if queued. Repeat the fetch, merge and regeneration, then push the
 refreshed head for review and CI.

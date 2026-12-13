@@ -23,7 +23,9 @@ Steps:
    - No amounts, rates or thresholds added to `src/engine/` or `src/ui/`.
    - Every new or changed data value has a source; derived values are marked `estimated: true`.
    - For PRs affecting [generated evidence](orchestrator.md#generated-evidence), rerun the generators in a scratch
-     checkout at the PR head. Verify the status YAML, acceptance CSVs and Markdown counts match the fresh output.
+     checkout at the PR head. Match the status YAML, PolicyEngine and worksheet CSVs, and triage numeric columns to
+     the fresh output. Check changed attributions against the evidence. On a merge, verify both parents' attribution
+     edits were preserved or the affected cases were re-triaged.
    - Existing golden inputs, expectations and checks follow AGENTS.md's baseline policy; explanation alone is
      insufficient. Verify any unavoidable correction independently, including its affected cases and values.
      Run your own golden diff to confirm PR cell and case counts by year and province and that only expected
