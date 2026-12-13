@@ -119,11 +119,11 @@ paired-slot rules for reviews. Record the fallback or wait.
 ## Running agents
 The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents
 on the same file at once, counting every session's open pull requests (`gh pr list`). `tests/golden/*.json` count as one
-file across provinces, so only one open pull request changes existing goldens. Exception: new fields or program entries
-in `src/data/schema.ts` need no exclusive ownership (editing existing ones does). Each agent, whatever the tool, works
-in its own git worktree under `.claude/worktrees/`, branched from `origin/main` (or the stack parent), never in the main
-checkout another session may be using. Every branch gets a reviewer pass before it merges; give it the PR number from
-the coder's report.
+file across provinces, so only one open pull request changes existing goldens. New fields or program entries in
+`src/data/schema.ts` and [generated evidence](docs/agents/orchestrator.md#generated-evidence) need no exclusive
+ownership. Each agent works in its own git worktree under `.claude/worktrees/`, branched from `origin/main` (or the
+stack parent). Every branch gets a reviewer pass before it merges. Give the reviewer the PR number from the coder's
+report.
 
 See [Running agents](docs/agents/orchestrator.md#running-agents) for worktrees, stacked branches, and data splits.
 
