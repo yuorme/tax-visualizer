@@ -902,7 +902,7 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-ND (#736).
+        reason: All launch comparisons pass for US-ND. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
   US-OH:

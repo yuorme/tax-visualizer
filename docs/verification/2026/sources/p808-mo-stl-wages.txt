@@ -1,0 +1,10 @@
+Title: Taxable and Non-Taxable Items
+URL: https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/taxable-items.cfm
+Fetched: 2026-12-13
+SHA-256 of the original: 31c7eaad355927d7cbe5347652b34346fd701838ef985b0785b914a266789835
+Extraction: Summary of the Collector of Revenue's individual earnings and W-2 lists.
+
+The E-1 individual earnings base includes salary and wages. It excludes §125–129 cafeteria
+plans, prepaid medical premiums, deferred compensation under §§401, 403, 414, 457 or 501,
+pensions and Social Security. The employer's separate payroll expense tax has a different
+base that includes cafeteria plan, prepaid medical and deferred compensation amounts.

@@ -1,8 +1,28 @@
-import { comparisons, differenceFields, readTable, outcome as score } from "./compare.ts";
+import {
+  acceptsRun,
+  comparisons,
+  differenceFields,
+  readTable,
+  outcome as score,
+  worksheetTotalDifference,
+} from "./compare.ts";
 
 // Write to a scratch file, compare to the committed triage and review any rows that need new attribution.
 const previous = readTable("triage");
-console.log(["state", "profile", "tenure", "outcome", "cause", "finding", ...differenceFields, "gaps"].join(","));
+console.log(
+  [
+    "state",
+    "profile",
+    "tenure",
+    "outcome",
+    "cause",
+    "finding",
+    ...differenceFields,
+    "gaps",
+    "acceptance",
+    "worksheetDelta",
+  ].join(","),
+);
 for (const result of comparisons()) {
   const outcome = score(result);
   const saved = previous.get(result.id);
@@ -21,6 +41,8 @@ for (const result of comparisons()) {
       same ? saved.finding : "",
       ...differences,
       result.gaps,
+      !result.complete ? "incomplete" : acceptsRun(result) ? "pass" : "fail",
+      worksheetTotalDifference(result.worksheetTotals)?.toFixed(2) ?? "",
     ].join(","),
   );
 }

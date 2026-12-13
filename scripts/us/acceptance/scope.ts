@@ -25,6 +25,15 @@ export const separatePayrollPrograms = {
     "p4-w-ca-payroll-overview.txt",
   ],
   "hi-prepaid-health-premium-limit": ["PE's HI payroll aggregate includes TDI alone.", "p4-w-hi-phc-plan-types.txt"],
+  ...Object.fromEntries(
+    "il in ia ks mi mo ne nd oh wi"
+      .split(" ")
+      .map(state => [
+        `${state}-other-worker-payroll`,
+        ["No mandatory employee-level program for the launch wage worker.", "p4-mw-ui-financing.txt"],
+      ]),
+  ),
+  "mn-other-payroll": ["Paid Leave is checked separately. UI is employer financed.", "p4-mw-ui-financing.txt"],
   "id-employee-payroll-zero": ["Idaho employers pay all unemployment insurance contributions.", "p4-w-id-ui.txt"],
   "mt-employee-payroll-zero": ["Montana employers fund unemployment insurance.", "p4-w-mt-ui.txt"],
   "nm-workers-compensation-assessment": ["PE omits the quarterly worker administration fee.", "p4-w-nm-payroll.txt"],
@@ -37,6 +46,11 @@ export const separatePayrollPrograms = {
 } as const;
 
 export const separateCredits = {
+  "in-lake-county": ["No Lake County parcel claim in these returns.", "p672-in-property.txt"],
+  "mi-farmland-preservation": ["No land enrolled in a farmland agreement.", "p4-mw-mi-guide.txt"],
+  "mn-homeowner-refund": ["No claim paid from a prior-period bill.", "p414-mn-m1pr-payable-2026.txt"],
+  "nd-income-return-housing-credit": ["No prior-period housing refund reported.", "p414-nd-homestead.txt"],
+  "ne-community-college-credit": ["PE omits Form PTC. Owners need the eligible amount paid.", "p4-mw-ne-ptc.txt"],
   "md-homeowners-credit": [
     "Maryland HTC is a separate property relief application outside PE's return.",
     "p4-sa-md-owner-credit.txt",
@@ -62,6 +76,18 @@ export const separateCredits = {
     "p4-ne-nh-property-law.txt",
   ],
 } as const;
+
+// These programs are published in the data inventory but do not price a return line.
+export const deferredWorksheetCredits = {
+  "ks-homestead-deferred": ["K-40H is a separate homeowner refund claim.", "p808-ks-k40h-2026.txt"],
+  "ks-safesr-deferred": ["K-40PT is a separate senior homeowner refund claim.", "p808-ks-k40h-2026.txt"],
+  "ks-svr-deferred": ["K-40SVR requires the base-year bill.", "p808-ks-k40h-2026.txt"],
+  "mo-property-relief-deferred": ["The MO-PTC launch cases fail age or income.", "p808-mo-property-credit.txt"],
+} as const;
+
+export const creditCrossChecks: Record<string, readonly string[]> = {
+  MI: ["mi-home-heating"],
+};
 
 // Signed app-minus-PE amounts explained by the publisher evidence. Apply only to these exact
 // profile/tenure keys. The raw ledger still shows the full delta, and DC needs hand worksheets.
@@ -92,7 +118,10 @@ export const oracleLimitations: Record<
 export const statePayroll = new Set("AK CA CO CT DE HI MA ME MN NJ NY OR PA RI VT WA".split(" "));
 export const localIncome = new Set("CO DE IN KY MD MO NY OR PA".split(" "));
 export const westHandStates = new Set("AZ CA CO HI ID MT NM OR UT".split(" "));
-export const handStates = new Set([..."AK FL NH NV SD TN TX WA WY".split(" "), ...westHandStates]);
+export const midwestHandStates = new Set("IL IN IA KS MI MN MO NE ND OH WI".split(" "));
+export const regionalHandStates = new Set([...westHandStates, ...midwestHandStates]);
+export const statewideHandStates = new Set(["CO", "IN", "MO", "OR"]);
+export const handStates = new Set([..."AK FL NH NV SD TN TX WA WY".split(" "), ...regionalHandStates]);
 
 // Check these PE payroll components against the hand worksheet too. Only the PE
 // comparison contributes their dollars to the combined total.
@@ -100,6 +129,7 @@ export const payrollCrossChecks: Record<string, readonly string[]> = {
   CA: ["ca-state-disability"],
   CO: ["co-famli"],
   HI: ["hi-temporary-disability"],
+  MN: ["mn-paid-leave"],
   OR: ["or-paid-family-medical-leave", "or-statewide-transit"],
 };
 

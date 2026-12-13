@@ -1,0 +1,14 @@
+Title: Individual Income Tax Year Changes
+URL: https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/
+Fetched: 2026-12-13
+SHA-256 of the original: b3645aeaaba9d68e561986606dfdd96ef3df57c9ecdc458a5a491bfb023c4749
+Extraction: 2026 Property Tax Credit section, selected eligibility rules and income ceilings.
+
+An applicant must be a Missouri resident. The eligible groups are people aged 65 by
+December 31, 100% service-disabled veterans, people with qualifying disability proof
+and people aged 60 or older who receive a surviving spouse Social Security benefit.
+
+Full-year owner income limits before spousal deductions are $42,200 single/separate
+and $53,800 joint. Renter and other claimant limits are $38,200 single/separate and
+$43,800 joint. The respective joint deductions are $5,800 and $2,800. The maximum
+awards are $1,550 for full-year owners and $1,055 for renters and other claimants.
