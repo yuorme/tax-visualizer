@@ -45,7 +45,10 @@ export function registerHouseholdTests(
   assert.ok(column, home);
   for (const [id, expected] of Object.entries(golden)) {
     test(`West batch ${batch} ${code} production household ${id}`, () => {
-      const { results } = calculateHousehold(moved(id, home), year);
+      const scenario = moved(id, home);
+      // The Utah homeowner paid no qualifying rent in the prior year.
+      if (home === "US-UT" && id === "ny-owner") scenario.seniorResidence = "launch-2026";
+      const { results } = calculateHousehold(scenario, year);
       const bar = results.find(r => r.jurisdiction === home);
       assert.ok(bar, home);
       if (bar.incomeTax.status === "incomplete") assert.fail(JSON.stringify(bar.incomeTax.gaps));

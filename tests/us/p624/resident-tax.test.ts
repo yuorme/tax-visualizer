@@ -22,6 +22,7 @@ for (const { state, interest, payment, federalTaxable, federalTax } of owners) {
       entries: { homeValue: 400000, annualMortgageInterest: interest },
       overrides: { annualPropertyBill: 2000, propertyReliefAlreadyIncluded: true },
     });
+    if (state === "UT") scenario.seniorResidence = "launch-2026"; // No qualifying prior-year rent.
     const { income } = complete(scenario, { ...year, jurisdictions: [data] });
     assert.equal(income.elections.federal, "itemized-income-tax");
     assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, payment, "Schedule A line 5a");

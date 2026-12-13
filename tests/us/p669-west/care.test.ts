@@ -17,6 +17,7 @@ function scenario(state: State, wages: number[], age: number, netExpenses: numbe
     tenure: "owner",
     overrides: { annualPropertyBill: 0 },
   });
+  if (state === "CO") s.seniorResidence = "launch-2026"; // No qualifying disability benefits.
   s.filingUnit.dependentCare = {
     persons: [{ personId: `child-${age}`, ageAtCare: age, netExpenses }],
     excludedDependentCareBenefits: excluded,
@@ -295,6 +296,8 @@ function spouseCare(state: State | "OH", wages: number[]) {
     tenure: "owner",
     overrides: { annualPropertyBill: 0, countyEffectivePercentOfGross: 0, cityEffectivePercentOfGross: 0 },
   });
+  // The spouse's incapacity for care purposes did not result in qualifying full-year disability benefits.
+  if (state === "CO") s.seniorResidence = "launch-2026";
   s.filingUnit.ohPriorLumpSumRetirementCredit = false;
   const spouse = s.filingUnit.adults[1];
   s.filingUnit.dependentCare = {
