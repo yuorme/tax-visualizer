@@ -198,7 +198,11 @@ def capture_supplement(rows, worksheet, region):
     """Price income taxes with statewide local payments; also isolate West's NM rebate."""
     hand = {(r["state"], r["profile"], r["tenure"]): r for r in csv.DictReader(worksheet)}
     states = ("CO", "NM", "OR") if region == "--west" else ("IN", "MO")
-    rows = [r for r in rows if r["state"] in states]
+    # A blank county or city amount supplies no statewide payment to reprice.
+    rows = [r for r in rows if r["state"] in states and
+            (r["state"] == "NM" or
+             all(hand[r["state"], r["profile"], r["tenure"]][f"default-{level}-income"]
+                 for level in ("county", "city")))]
     situation = {k: {} for k in ("people", "marital_units", "tax_units", "spm_units", "families", "households")}
     keys = [add_household(situation, r) for r in rows]
     year = 2026

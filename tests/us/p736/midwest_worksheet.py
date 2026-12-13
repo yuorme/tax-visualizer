@@ -34,6 +34,7 @@ PROGRAMS = (*ZERO_PAYROLL.values(), "mn-paid-leave",
             *(name for credits in EXCLUDED_CREDITS.values() for name in credits),
             "in-acs-property-before-relief", "ks-homestead-deferred", "ks-homestead-no-prior-eitc",
             "ks-homestead-max-prior-eitc", "ks-safesr-deferred", "ks-svr-deferred",
+            "ks-homestead-eitc-over-cutoff",
             "mo-st-louis-earnings-tax", "mo-property-relief-deferred")
 # 2026 effective dates and gasoline-only state excises/fees. Whole-year rows
 # use the EIA January/July totals or the official components cited in p736.md.
@@ -179,13 +180,23 @@ def city_rates():
     mi["Saginaw"] = (750, Decimal("1.5"))
     rounded = {"Battle Creek", "Benton Harbor", "Detroit", "Saginaw", "Springfield"}
     assert len(mi) == 24
-    benchmark = 75000
-    mi_total = 0
-    for city, (exemption, rate) in mi.items():
-        tax = Decimal(benchmark - exemption) * rate / 100
-        mi_total += places["26", city] * (whole(tax) if city in rounded else float(tax))
-    mo_residents = places["29", "Kansas City"] + places["29", "St. Louis"]
-    return mi_total / populations["26"] / benchmark, .01 * mo_residents / populations["29"]
+    mi_cities = [(places["26", city], exemption, rate, city in rounded)
+                 for city, (exemption, rate) in mi.items()]
+    mo_shares = [places["29", city] / populations["29"] for city in ("Kansas City", "St. Louis")]
+    return mi_cities, populations["26"], mo_shares
+
+
+def michigan_local(unit, wages, cities, population):
+    # MCL 141.612 and .631–.632: covered wages and household exemptions.
+    # Assume full-year residents working in their home cities. Use the age
+    # exemption on this fixture for seniors, with no taxable retirement income.
+    adults = unit["adults"]
+    exemptions = len(adults) + len(unit["dependents"]) + sum(a["age"] >= 65 for a in adults)
+    total = 0
+    for residents, exemption, rate, rounds in cities:
+        tax = max(0, Decimal(str(wages)) - exemptions * exemption) * rate / 100
+        total += residents * (whole(tax) if rounds else float(tax))
+    return total / population
 
 
 def iowa_population():
@@ -233,11 +244,17 @@ def iowa_local(unit, wages, bill, sales, annual_gifts, mortgage_interest, groups
     standard += seniors * (1650 if joint else 2050)
     standard += min(annual_gifts, 2000 if joint else 1000)
     exemption_credits = 40 * (len(adults) + len(dependents) + (status == "head-of-household"))
+    exemption_credits += 20 * seniors
+    # Schedule 1-A uses federal MAGI before Iowa's retirement exclusions.
+    federal_magi = wages + sum(a.get("annualQualifyingPension", 0)
+                              + a.get("socialSecurityBenefits", {}).get("taxable", 0) for a in adults)
+    enhanced = sum(a["age"] >= 65 and a["eligibleSsn"] for a in adults) * max(
+        0, 6000 - .06 * max(0, federal_magi - (150000 if joint else 75000)))
 
     def line18(deduction):
         # The low-income single and alternate tax calculations cannot raise the
         # ordinary tax. No modeled launch household owes the alternative amount.
-        return max(0, whole((whole(wages) - whole(deduction)) * .038) - exemption_credits)
+        return max(0, whole((whole(wages) - whole(deduction) - whole(enhanced)) * .038) - exemption_credits)
 
     def levy(base, school, ems):
         return (base * (school + ems) + 50) // 100
@@ -260,6 +277,12 @@ def iowa_local(unit, wages, bill, sales, annual_gifts, mortgage_interest, groups
     return (total_tax - school_tax) / residents, school_tax / residents
 
 
+def kansas_homestead_refund(income, eitc_received, eligible_bill, rates):
+    percent = next((pct for upper, pct in rates if whole(income + eitc_received) <= upper), 0)
+    award = whole(min(whole(eligible_bill), 700) * percent / 100)
+    return award if award >= 5 else 0
+
+
 def kansas_credits(unit, wages, bill, rates):
     # K-40H lines 1–10, 12–15. The ordinary launch home value is below $350,000.
     # Treat the ACS bill as eligible general tax for the illustrative claim.
@@ -269,22 +292,22 @@ def kansas_credits(unit, wages, bill, rates):
     receipts = retirement_receipts(unit)
     kansas_agi = wages + pensions
     income = kansas_agi + (receipts - pensions) / 2
-    qualifies = bill and (children or any(a["age"] >= 56 for a in adults))
+    eligible_bill = bill if children or any(a["age"] >= 56 for a in adults) else 0
 
     def k40h(received):
-        percent = next((pct for upper, pct in rates if whole(income + received) <= upper), 0)
-        award = whole(min(whole(bill), 700) * percent / 100) if qualifies else 0
-        return award if award >= 5 else 0
+        return kansas_homestead_refund(income, received, eligible_bill, rates)
 
-    # The export supplies no EITC received during 2026. Bracket ordinary
-    # single-year receipts using the 2025 IRS maxima (Rev. Proc. 2024-40).
+    # Line 4 counts EITC actually received in 2026, including multiple returns.
+    # The one-return 2025 IRS maximum is a scenario (Rev. Proc. 2024-40).
     max_prior = (649, 4328, 7152, 8046)[min(3, len(children))]
     no_prior, full_prior = k40h(0), k40h(max_prior)
+    over_cutoff = k40h(max(0, rates[-1][0] + 1 - whole(income)))
     senior = any(a["age"] >= 65 for a in adults)
     return {
-        "ks-homestead-deferred": no_prior if no_prior == full_prior else None,
+        "ks-homestead-deferred": no_prior if no_prior == over_cutoff else None,
         "ks-homestead-no-prior-eitc": no_prior,
         "ks-homestead-max-prior-eitc": full_prior,
+        "ks-homestead-eitc-over-cutoff": over_cutoff,
         "ks-safesr-deferred": whole(bill * .75) if senior and wages + receipts <= 25968 else 0,
         "ks-svr-deferred": None if bill and senior and kansas_agi <= 59436 else 0,
     }
@@ -293,7 +316,7 @@ def kansas_credits(unit, wages, bill, rates):
 def midwest_rows(inputs):
     sales, housing, miles = sales_tables(), housing_tables(), mileage()
     in_rates, in_counties = indiana_rates()
-    mi_rate, mo_rate = city_rates()
+    mi_cities, mi_population, mo_shares = city_rates()
     ia_groups = iowa_population()
     ks_rates = [(int(r["Line 10 income through"]), int(r["Line 14 refund percent"]))
                 for r in extract("p808-ks-k40h-2026.txt", "Line 10 income through,")]
@@ -325,18 +348,19 @@ def midwest_rows(inputs):
             expected["county-income"], expected["city-income"] = iowa_local(
                 unit, wages, bill, sales_amount, row["charity"], row["mortgageInterest"], ia_groups)
         elif state == "IN":
-            adams, average = indiana_local(unit, wages, bill, rent, tenure, in_rates, in_counties)
-            expected.update({"county-income": adams, "default-county-income": average,
-                             "default-city-income": 0})
             if tenure == "owner" and any(a["age"] >= 65 for a in unit["adults"]):
                 # Indiana requires a net parcel bill for senior relief. The ACS
                 # bill supplies no such claim, so keep the pre-relief sensitivity only.
                 expected["in-acs-property-before-relief"], expected["property"] = bill, None
+                expected["county-income"] = expected["default-county-income"] = None
+            else:
+                adams, average = indiana_local(unit, wages, bill, rent, tenure, in_rates, in_counties)
+                expected.update({"county-income": adams, "default-county-income": average})
         elif state == "KS":
             expected.update(kansas_credits(unit, wages, bill, ks_rates))
         elif state == "MI":
             assert not row["heatingClaim"]
-            expected["city-income"] = gross * mi_rate
+            expected["city-income"] = michigan_local(unit, wages, mi_cities, mi_population)
         elif state == "MN":
             assert not row["homesteadReceipt"]
             expected["mn-paid-leave"] = sum(min(w[0], 185000) * .0044 for w in workers)
@@ -347,8 +371,10 @@ def midwest_rows(inputs):
             ceiling = (53800 if joint else 42200) if tenure == "owner" else (43800 if joint else 38200)
             senior = any(a["age"] >= 65 for a in unit["adults"])
             assert not senior or wages + retirement_receipts(unit) > ceiling
-            expected.update({"city-income": wages * .01, "default-county-income": 0,
-                             "default-city-income": wages * mo_rate, "mo-st-louis-earnings-tax": wages * .01,
+            kansas_city = st_louis = wages * .01
+            expected.update({"city-income": kansas_city, "default-county-income": 0,
+                             "default-city-income": kansas_city * mo_shares[0] + st_louis * mo_shares[1],
+                             "mo-st-louis-earnings-tax": st_louis,
                              "mo-property-relief-deferred": 0})
         elif state == "ND":
             assert not row["renterRefundClaim"]

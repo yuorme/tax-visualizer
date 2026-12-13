@@ -10,6 +10,7 @@ import {
   readTable,
   outcome as score,
   validateExclusions,
+  worksheetTotalDifference,
 } from "../../../scripts/us/acceptance/compare.ts";
 import { handStates, oracleLimitations, regionalHandStates } from "../../../scripts/us/acceptance/scope.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
@@ -30,6 +31,8 @@ test("each home is priced against its pinned signed liabilities and the hand wor
     assert.ok(!result.complete || Number.isFinite(result.delta), result.id);
     assert.equal(saved.outcome, outcome, result.id);
     assert.equal(saved.gaps, result.gaps, result.id);
+    assert.equal(saved.acceptance, !result.complete ? "incomplete" : acceptsRun(result) ? "pass" : "fail", result.id);
+    assert.equal(saved.worksheetDelta, worksheetTotalDifference(result.worksheetTotals)?.toFixed(2) ?? "", result.id);
     // Record raw differences even for sourced PE limitations. A changed difference needs retriage.
     // Rows without a complete return can still expose a measurable payroll difference.
     for (const field of differenceFields) {

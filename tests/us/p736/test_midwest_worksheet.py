@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from midwest_worksheet import midwest_rows
+from midwest_worksheet import extract, kansas_homestead_refund, midwest_rows
 
 
 class MidwestWorksheetTest(unittest.TestCase):
@@ -34,6 +34,28 @@ class MidwestWorksheetTest(unittest.TestCase):
         self.assertEqual(row["mn-paid-leave"], "1210.0000")
         self.assertEqual(row["mn-other-payroll"], "0.0000")
         self.assertEqual(row["mn-homeowner-refund"], "0.0000")
+
+    def test_kansas_care_owner_counts_all_eitc_received_in_2026(self):
+        rates = [(int(r["Line 10 income through"]), int(r["Line 14 refund percent"]))
+                 for r in extract("p808-ks-k40h-2026.txt", "Line 10 income through,")]
+        for receipt, refund in [(0, 35), (9902, 35), (9903, 0), (10000, 0)]:
+            with self.subTest(receipt=receipt):
+                self.assertEqual(kansas_homestead_refund(34529, receipt, 3112.69, rates), refund)
+
+    def test_iowa_local_tax_uses_both_senior_tax_breaks(self):
+        inputs = {
+            "state": "IA", "profile": "working", "tenure": "renter", "county": None,
+            "charity": 0, "mortgageInterest": 0,
+            "filingUnit": {"filingStatus": "single", "adults": [
+                {"id": "a", "age": 70, "eligibleSsn": True, "grossAnnualWages": 100000,
+                 "annualHealthPremium": 0, "annualQualifyingPension": 20000,
+                 "socialSecurityBenefits": {"gross": 24000, "taxable": 20400, "nontaxable": 3600}}],
+                "dependents": []},
+        }
+        row, = midwest_rows([json.dumps(inputs)])
+        # $2,076 enhanced deduction. Line 18 is round($79,774 × 3.8%) - $60.
+        self.assertEqual(row["county-income"], "0.5782")
+        self.assertEqual(row["city-income"], "97.7694")
 
 
 if __name__ == "__main__":

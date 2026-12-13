@@ -21,6 +21,8 @@ import {
 
 const sources = new URL("../../../docs/verification/2026/sources/", import.meta.url);
 const keyFields = ["state", "profile", "tenure"];
+// 2025 Census estimates in p4-mw-place-2025.txt and p4-mw-county-2025.txt.
+const missouriPopulation = { kansasCity: 521220, stLouis: 278144, state: 6270541 };
 export const tolerance = 15;
 export const differenceFields = [
   "delta",
@@ -246,6 +248,10 @@ export function* comparisons(
           result.healthCost.status === "complete" ? result.healthCost.value.annualEmployeePremium : NaN,
         ]);
       }
+      if (state === "MO") {
+        // Both city returns levy 1% of the same covered wages in these fixtures.
+        crossChecks.push(["mo-st-louis-earnings-tax", line("city-income")]);
+      }
       // PIT-RC line 14 is already in the PE state return. Require independent
       // worksheet evidence even when the two models happen to agree on that return.
       const rebate = "nm-low-income-comprehensive-rebate";
@@ -298,6 +304,12 @@ export function* comparisons(
               .filter(([, id]) => id !== "county-income" && id !== "city-income")
               .reduce((n, [field]) => n + value(sheet, field), 0);
           const alignedLocal = value(sheet, "county-income") + value(sheet, "city-income");
+          const defaultCity =
+            state === "MO"
+              ? (value(sheet, "city-income") * missouriPopulation.kansasCity +
+                  value(sheet, "mo-st-louis-earnings-tax") * missouriPopulation.stLouis) /
+                missouriPopulation.state
+              : undefined;
           const expected =
             alignedIncome -
             pe("state_property_tax_refunds") -
@@ -322,7 +334,8 @@ export function* comparisons(
               (adjustment, id) => adjustment + pe(creditPrograms[state][id]) - value(sheet, id),
               0,
             );
-            const defaultLocal = value(sheet, "default-county-income") + value(sheet, "default-city-income");
+            const defaultLocal =
+              value(sheet, "default-county-income") + (defaultCity ?? value(sheet, "default-city-income"));
             const otherTaxes =
               expected -
               alignedIncome -
@@ -416,6 +429,15 @@ export function modeledAgreement(run: Differences) {
 
 export function outcome(run: Differences & { complete: boolean }) {
   return !run.complete ? "incomplete" : modeledAgreement(run) ? "within" : "mismatch";
+}
+
+export function worksheetTotalDifference(totals: number[]) {
+  return totals
+    .filter(Number.isFinite)
+    .reduce<number | undefined>(
+      (worst, total) => (worst === undefined || Math.abs(total) > Math.abs(worst) ? total : worst),
+      undefined,
+    );
 }
 
 export function acceptsRun(
