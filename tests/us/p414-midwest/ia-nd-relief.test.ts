@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import golden from "./golden-ia-nd-relief.json" with { type: "json" };
-import { child, complete, household, near, year } from "./production.ts";
+import { child, complete, householdWithoutHousingClaim as household, near, year } from "./production.ts";
 
 const data = { ...year, jurisdictions: year.jurisdictions.filter(j => ["US-IA", "US-ND"].includes(j.jurisdiction)) };
 for (const g of golden.pension) {

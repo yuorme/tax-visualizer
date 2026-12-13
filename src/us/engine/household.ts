@@ -10,7 +10,6 @@ import type {
 } from "../contracts/stages.ts";
 import type { Covered, Evidence, Jurisdiction, ResolvedInput } from "../contracts/values.ts";
 import type { FederalData, JurisdictionData, ProgramSet, UsYearData } from "../data/schema.ts";
-import { assumedSeniorResidence } from "../data/senior-residences.ts";
 import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./defaults/resolve.ts";
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
@@ -19,7 +18,7 @@ import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import {
   checkSeniorRebates,
-  priceWestSeniorElection,
+  priceSeniorElection,
   resolveSeniorProperty,
   seniorHouseholdProgram,
 } from "./household/senior-property.ts";
@@ -141,7 +140,7 @@ function calculateBar(
       ? number(seniorProgram.params, "county-freeze-minimum-age", "years")
       : undefined;
   // The first eligible year establishes the Missouri base bill. Only subsequent increases can qualify.
-  const mayHaveOwnerRelief = senior || (freezeAge !== undefined && filingUnit.adults.some(a => a.age > freezeAge));
+  const mayHaveOwnerRelief = freezeAge === undefined ? senior : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
   const fullyRefundable =
     jurisdiction === "US-MO" && seniorProgram && moBillFullyRefundable(scenario, raw, seniorProgram);
@@ -151,13 +150,6 @@ function calculateBar(
     fullyRefundable ? { ...raw, propertyReliefAlreadyIncluded: true } : raw,
     mayHaveOwnerRelief ? seniorProgram : undefined,
   );
-  if (jurisdiction === "US-IA")
-    resolved.iaPriorRentIncome = assumedSeniorResidence(scenario, jurisdiction)?.priorRefundIncome;
-  if (jurisdiction === "US-MO") {
-    const residence = assumedSeniorResidence(scenario, jurisdiction);
-    if (residence && "moOtherPtcEligibility" in residence && typeof residence.moOtherPtcEligibility === "boolean")
-      resolved.moPtcEligible = residence.moOtherPtcEligibility;
-  }
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
   if (!sales) throw new Error("Default tax ledger must include the sales line");
@@ -228,7 +220,7 @@ function calculateBar(
     incomeTax =
       incomeGaps.length && !ptcOnly
         ? { status: "incomplete", gaps: incomeGaps }
-        : priceWestSeniorElection(scenario, data, inputs, jurisdictionInputs =>
+        : priceSeniorElection(scenario, data, inputs, jurisdictionInputs =>
             selectElection({
               scenario,
               workers: workers.value,

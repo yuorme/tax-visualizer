@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { seniorResidenceExample } from "../../../src/us/data/senior-residences.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { complete, household, year } from "../p414-midwest/production.ts";
@@ -45,3 +46,24 @@ for (const code of ["IA", "IL", "MO"] as const) {
     }
   }
 }
+
+test("Iowa September installment uses actual age on January 1 of the assessment year", () => {
+  const s = household("US-IA", { wages: [0], adultAge: 66, tenure: "owner" });
+  s.seniorResidence = "launch-2026";
+  const column = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
+  for (const januaryFirstBirthday of [false, true]) {
+    s.filingUnit.adults[0].januaryFirstBirthday = januaryFirstBirthday;
+    const r = complete(s, column);
+    const bill = goldens.boundaries.IA.september[januaryFirstBirthday ? "eligible" : "ineligible"];
+    assert.equal(r.tax("property"), bill);
+    assert.equal(r.bar.tax.netYearlyTax, bill);
+  }
+});
+
+test("Jackson County code 001 charges the district levy before the enrolled owner's ceiling", () => {
+  const parcel = seniorResidenceExample("US-MO");
+  assert.ok(parcel);
+  const [levy] = parcel.levies;
+  assert.equal((levy.taxableValue * levy.mills) / 1000, goldens.boundaries.MO.countyBills.beforeFreeze);
+  assert.equal(levy.ceiling, goldens.boundaries.MO.countyBills.afterFreeze);
+});

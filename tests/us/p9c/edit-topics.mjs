@@ -94,7 +94,7 @@ async function exercise(page) {
     [
       "US-MO",
       "2000",
-      /Jackson County.*\$2,000 base-year.*\$250 county credit/,
+      /Jackson County.*\$2,000 base-year.*code 001 at 85\.679 mills.*\$4,283\.95.*\$2,283\.95 county credit/,
       /unsubsidized.*MO-PTS.*private pensions/i,
     ],
     ["US-CO", "1502", /ten-year.*40 school mills.*35 local mills.*\$1,502.25/, /\$44,000 prior.*PTC/],

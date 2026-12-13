@@ -82,6 +82,26 @@ def senior_totals(hand):
     totals["boundaries"]["MO"]["military"] = {
         "federalDeduction": deduction, "taxable": taxable, "state": missouri_tax(taxable),
     }
+    # Iowa Code 425.16 / HHS: the 2025 disability claim is on the 100% band.
+    ia = totals["boundaries"]["IA"]
+    ia["disabledRenter"] = {"award": min(1000, dollar(6000 * .23)), "total": 1147.50 - 397 - 1000}
+    ia["september"] = {"eligible": 1838, "ineligible": 1838 + 6500 * .010}
+
+    mo = totals["boundaries"]["MO"]
+    ptc = min(1055, dollar(12000 * .20))
+    mo["countyBills"] = {"blindOwner": round(250000 * 4786695300 / 581273749900, 2),
+                        "beforeFreeze": round(50000 * 8.5679 / 100, 2), "afterFreeze": 2000}
+    mo["disabledRenter"] = {"award": ptc, "total": -ptc}
+    mo["repaidBenefits"] = {"income": 20000 - 8000, "award": ptc, "total": -ptc}
+    taxable_ss = dollar(20400 * 4000 / 24000)
+    public = 10000 - taxable_ss
+    combined = 100400 - 35500 - dollar(5855 * .05) - 20400 - public
+    share = dollar((10000 + taxable_ss) * 100 / 100400)
+    chart = sum(missouri_tax(dollar(combined * pct / 100)) for pct in (share, 100 - share))
+    mo["jointRepayments"] = {"publicExemption": public, "share": share, "state": chart, "total": chart + 5855 + 5355}
+    mo["privatePhaseout"] = {"exemption": 7900 + 6000, "state": missouri_tax(32900 - 7900 - 6000 - 18150)}
+    mo["smallPension"] = {"lowTotal": round(1530 + 25.495854 + missouri_tax(1850) - 903, 2),
+                          "ordinary": missouri_tax(41340), "fullyExempt": missouri_tax(41240)}
     return totals
 
 

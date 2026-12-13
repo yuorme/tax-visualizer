@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
-import { input as creditInput } from "../p6c-sc/helpers.ts";
+import { input as filedInput } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import finalReview from "./final-review-golden.json" with { type: "json" };
 import followup from "./followup-golden.json" with { type: "json" };
@@ -11,6 +11,13 @@ import golden from "./golden.json" with { type: "json" };
 import review from "./review-golden.json" with { type: "json" };
 
 type State = keyof typeof golden;
+
+function creditInput(...args: Parameters<typeof filedInput>) {
+  const input = filedInput(...args);
+  if (input.data.jurisdiction === "US-IA") input.jurisdictionInputs.iaRentReceipts = [];
+  return input;
+}
+
 function scenario(state: State, wages: number[], expenses: number[], excluded = 0, ages?: number[]) {
   const dependents = expenses.map((_, i) => child(ages?.[i] ?? 5 + i));
   const s = household(`US-${state}`, {
@@ -18,7 +25,7 @@ function scenario(state: State, wages: number[], expenses: number[], excluded = 
     status: wages.length === 1 ? "head-of-household" : "married-filing-jointly",
     dependents,
     tenure: "owner",
-    overrides: { annualPropertyBill: 0 },
+    overrides: { annualPropertyBill: 0, ...(state === "IA" && { iaRentReceipts: [] }) },
   });
   s.filingUnit.dependentCare = {
     persons: expenses.map((netExpenses, i) => ({

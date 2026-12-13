@@ -1,4 +1,4 @@
-import { attainedAge } from "../../../contracts/household.ts";
+import { attainedAge, type FilingUnit, type UsScenario } from "../../../contracts/household.ts";
 import type { JurisdictionInputs, StateBaseInput } from "../../../contracts/stages.ts";
 import { CoverageError, type Fields, number } from "../../federal/parameters.ts";
 import { roundShare } from "../federal-deduction/rounding.ts";
@@ -6,12 +6,34 @@ import { roundShare } from "../federal-deduction/rounding.ts";
 declare module "../../../contracts/stages.ts" {
   interface JurisdictionInputs {
     /** Filed MO-A classification by recipient. The remainder is ordinary private pension. */
-    moPensions?: Record<string, { public: number; military?: number; railroad?: number }>;
+    moPensions?: NonNullable<UsScenario["homeOverrides"]>["moPensions"];
     moFullYearSsdi?: Record<string, boolean>;
     /** Established claim-year disability, veteran or surviving-spouse eligibility under §135.010. */
     moPtcEligible?: boolean;
     moPtcHouseholdIncome?: number;
+    /** Price joint pension and claim uncertainty on a complete household return. */
+    moPtcAwardBound?: "low" | "high";
   }
+}
+
+// For one pension recipient without taxable Social Security, ordinary private pension gives the
+// smallest exemption. Military/railroad gives the largest and can also improve the federal deduction band.
+// Mixed classifications lie between these bounds. With taxable benefits, public pension can overlap MO-A C.
+export function moPensionBounds(unit: FilingUnit, facts: JurisdictionInputs) {
+  const [adult] = unit.adults;
+  const pension = adult.annualQualifyingPension;
+  if (
+    unit.adults.length !== 1 ||
+    !pension ||
+    facts.moPensions?.[adult.id] ||
+    facts.ordinaryPrivatePension ||
+    adult.socialSecurityBenefits?.taxable
+  )
+    return;
+  return {
+    ordinary: { ...facts, ordinaryPrivatePension: true },
+    exempt: { ...facts, moPensions: { [adult.id]: { public: 0, military: pension } } },
+  };
 }
 
 /** MO-A Part 1 retirement subtractions precede the line 6 AGI lookup on MO-1040. */
@@ -51,7 +73,7 @@ export function moRetirement(input: StateBaseInput, p: Fields, line6: number, de
   const facts = input.jurisdictionInputs;
   const joint = filingStatus === "married-filing-jointly";
   // If the elected deduction already absorbs all income, every pension classification produces zero chart tax.
-  // MO-PTS independently restores gross benefits and exempt retirement income.
+  // MO-PTS independently restores nontaxable net benefits and exempt retirement income.
   // In the household election, a zero-tax standard return dominates an itemization producing positive tax.
   const boundedHousehold =
     input.federalCareSource === "household" &&
@@ -60,9 +82,28 @@ export function moRetirement(input: StateBaseInput, p: Fields, line6: number, de
       .adjustedGrossIncome <= standard;
   const taxableBeforeRetirement = line6 > deduction && !boundedHousehold;
   const benefitAge = number(p, "benefit-age", "years");
-  const totalGross = adults.reduce((sum, a) => sum + (a.socialSecurityBenefits?.gross ?? 0), 0);
   const totalTaxable = Math.round(adults.reduce((sum, a) => sum + (a.socialSecurityBenefits?.taxable ?? 0), 0));
-  const first = totalGross ? roundShare(totalTaxable, adults[0].socialSecurityBenefits?.gross ?? 0, totalGross) : 0;
+  const net = adults.map(a => {
+    const b = a.socialSecurityBenefits;
+    return b ? Math.max(0, b.nontaxable === undefined ? b.gross : b.taxable + b.nontaxable) : 0;
+  });
+  const totalNet = net.reduce((sum, n) => sum + n, 0);
+  if (
+    taxableBeforeRetirement &&
+    totalTaxable &&
+    net.every(n => n > 0) &&
+    joint &&
+    adults.some(
+      a =>
+        a.socialSecurityBenefits?.nontaxable === undefined &&
+        a.socialSecurityBenefits?.gross !== a.socialSecurityBenefits?.taxable,
+    )
+  )
+    throw new CoverageError(
+      "socialSecurityBenefits.nontaxable",
+      "MO-A needs both spouses' net benefits after repayments (#794)",
+    );
+  const first = totalNet ? roundShare(totalTaxable, net[0], totalNet) : 0;
   const privateCap = number(p, "private-cap", "USD/year");
   const publicCap = number(p, "public-cap", "USD/year");
   let privatePension = 0;

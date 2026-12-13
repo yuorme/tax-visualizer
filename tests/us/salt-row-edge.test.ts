@@ -60,6 +60,7 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
       annualUnreimbursedMedical: 0,
     },
     overrides: {
+      ...(column.jurisdiction === "US-IA" && { iaRentReceipts: [] }),
       annualPropertyBill: owner.property,
       propertyReliefAlreadyIncluded: true,
       ...(owner.countyPercent === undefined

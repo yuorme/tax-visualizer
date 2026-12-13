@@ -1882,3 +1882,10 @@ p813-ia-owner-claim:
   vintage: "2026"
   retrievedOn: 2026-12-13
   publicationStatus: final
+p813-mo-levy:
+  label: "2026 Real Estate Tax Levy Schedule, tax code 001"
+  publisher: Jackson County, Missouri
+  url: https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final

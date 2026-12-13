@@ -1,8 +1,11 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
-import { missouriPremiumAdjustments } from "../../../federal-deduction/index.ts";
+import { createStateCreditCalculator } from "../../../credits/index.ts";
+import { calculateFederalSubtraction, missouriPremiumAdjustments } from "../../../federal-deduction/index.ts";
 import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
-import { moAdditionalStandard, moRetirement } from "../../../mo/retirement.ts";
+import { moAdditionalStandard, moPensionBounds, moRetirement } from "../../../mo/retirement.ts";
+import { calculateStateSchedule } from "../../../schedules/index.ts";
 import {
   amount,
   byStatus,
@@ -17,7 +20,7 @@ import {
 import type { StateBaseRuleWithCandidates } from "../../types.ts";
 import { base, income, incomeTaxPayment, propertyTax } from "./common.ts";
 
-const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
+const classifiedBase: StateBaseRuleWithCandidates["calculate"] = context => {
   const { input, program, options } = context;
   const p = program.params;
   requireElection(input.elections.state, ["standard", "itemized"]);
@@ -170,6 +173,38 @@ const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
     adultIds: [input.filingUnit.adults[i].id],
     filingStatus: "married-filing-separately" as const,
   }));
+};
+
+const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
+  const { input } = context;
+  const bounds =
+    context.program.program === "mo-combined-return-v2" && moPensionBounds(input.filingUnit, input.jurisdictionInputs);
+  // The household compares complete deduction elections, including the Schedule A payment.
+  if (!bounds || input.federalCareSource === "household") return classifiedBase(context);
+  const ordinary = classifiedBase({ ...context, input: { ...input, jurisdictionInputs: bounds.ordinary } });
+  const exemptInput = { ...input, jurisdictionInputs: bounds.exempt };
+  // The filed ordinary base consumes its caller's line 12. Recompute that deduction for
+  // the exempt alternative because a military subtraction can change the percentage.
+  if (exemptInput.pass === "final") {
+    const deduction = calculateFederalSubtraction({ ...exemptInput, federal: exemptInput.federal.lines });
+    if (deduction.status === "incomplete") throw new CoverageError(deduction.gaps[0].path, deduction.gaps[0].reason);
+    exemptInput.federalTaxSubtraction = deduction.value;
+  }
+  const exempt = classifiedBase({ ...context, input: exemptInput });
+  const credits = createStateCreditCalculator({ federalData: context.options.federalData });
+  const netTax = (base: (typeof ordinary)[number], facts: typeof input.jurisdictionInputs) => {
+    const filed = { ...input, base, jurisdictionInputs: facts };
+    const schedule = calculateStateSchedule(filed);
+    if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
+    const tax = credits({ ...filed, schedule: schedule.value });
+    if (tax.status === "incomplete") throw new CoverageError(tax.gaps[0].path, tax.gaps[0].reason);
+    return tax.value.netIncomeTax;
+  };
+  const high = netTax(ordinary[0], { ...bounds.ordinary, moPtcAwardBound: "low" });
+  const low = netTax(exempt[0], { ...bounds.exempt, moPtcAwardBound: "high" });
+  if (Math.abs(high - low) > materiality.annualTaxUsd)
+    throw new CoverageError("moPensions", "Identify public, military, railroad and private pensions for MO-A (#794)");
+  return ordinary;
 };
 
 /** Missouri combined filing always supplies two tax bases; it is not an optional joint schedule. */

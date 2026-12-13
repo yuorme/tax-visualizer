@@ -234,6 +234,7 @@ test("legacy DC payments require a federal eligibility declaration", () => {
             year: s.year,
             home: jurisdiction,
             annualPropertyBill: 0,
+            ...(jurisdiction === "US-IA" && { iaRentReceipts: [] }),
             ...(["US-PA", "US-OH"].includes(jurisdiction) && overrides),
           },
         },
@@ -269,7 +270,11 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
       wages: [50000],
       dependents: [child(5)],
       tenure: "owner",
-      overrides: { annualPropertyBill: 0, ...(["US-PA", "US-OH"].includes(jurisdiction) && overrides) },
+      overrides: {
+        annualPropertyBill: 0,
+        ...(jurisdiction === "US-IA" && { iaRentReceipts: [] }),
+        ...(["US-PA", "US-OH"].includes(jurisdiction) && overrides),
+      },
     });
     if (jurisdiction === "US-UT") s.seniorResidence = "launch-2026"; // No qualifying prior-year rent.
     s.filingUnit.ohPriorLumpSumRetirementCredit = false;
@@ -367,7 +372,11 @@ for (const probe of golden.stateCareProbes) {
         wages: [probe.wages],
         dependents: [child(probe.age)],
         tenure: "owner",
-        overrides: { annualPropertyBill: 0, ...(["US-PA", "US-OH"].includes(jurisdiction) && overrides) },
+        overrides: {
+          annualPropertyBill: 0,
+          ...(jurisdiction === "US-IA" && { iaRentReceipts: [] }),
+          ...(["US-PA", "US-OH"].includes(jurisdiction) && overrides),
+        },
       });
       s.filingUnit.ohPriorLumpSumRetirementCredit = false;
       const baseline = calculateHousehold(s, data).results[0];

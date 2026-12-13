@@ -148,6 +148,14 @@
       "alternate": {
         "line5": 194,
         "jointTax": 94
+      },
+      "disabledRenter": {
+        "award": 1000,
+        "total": -249.5
+      },
+      "september": {
+        "eligible": 1838,
+        "ineligible": 1903.0
       }
     },
     "MO": {
@@ -163,6 +171,35 @@
         "federalDeduction": 2110,
         "taxable": 69740,
         "state": 3097
+      },
+      "countyBills": {
+        "blindOwner": 2058.71,
+        "beforeFreeze": 4283.95,
+        "afterFreeze": 2000
+      },
+      "disabledRenter": {
+        "award": 1055,
+        "total": -1055
+      },
+      "repaidBenefits": {
+        "income": 12000,
+        "award": 1055,
+        "total": -1055
+      },
+      "jointRepayments": {
+        "publicExemption": 6600,
+        "share": 13,
+        "state": 1443,
+        "total": 12653
+      },
+      "privatePhaseout": {
+        "exemption": 13900,
+        "state": 0
+      },
+      "smallPension": {
+        "lowTotal": 662.5,
+        "ordinary": 1762,
+        "fullyExempt": 1758
       }
     }
   }

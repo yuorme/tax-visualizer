@@ -61,9 +61,9 @@
     "US-MO": {
       "moOtherPtcEligibility": false,
       "ordinaryPrivatePension": true,
-      "levies": [{ "taxableValue": 50000, "mills": 45, "ceiling": 2000 }],
-      "sources": ["p813-mo-freeze", "p813-mo-changes", "p813-mo-pension"],
-      "owner": "Jackson County primary home. Approved and renewed senior freeze, $2,000 base-year bill, no improvements or changes to exempted levies. The $50,000 assessed parcel at 45 mills costs $2,250 before the $250 county credit. At gross receipts up to $14,300 an eligible senior’s state PTC offsets a bill up to $1,550. Full-year ownership and payment. Ordinary private pensions, no other PTC income or disability or survivor claim. An entered gross bill of $15 or less is used as paid.",
+      "levies": [{ "taxableValue": 50000, "mills": 85.679, "ceiling": 2000 }],
+      "sources": ["p813-mo-freeze", "p813-mo-levy", "p813-mo-changes", "p813-mo-pension"],
+      "owner": "Jackson County primary home. Approved and renewed senior freeze, $2,000 base-year bill, no improvements or changes to exempted levies. The $50,000 assessed parcel in tax code 001 at 85.679 mills costs $4,283.95 before the $2,283.95 county credit. At gross receipts up to $14,300 an eligible senior’s state PTC offsets a bill up to $1,550. Full-year ownership and payment. Ordinary private pensions, no other PTC income or disability or survivor claim. An entered gross bill of $15 or less is used as paid.",
       "renter": "Full-year, unsubsidized, taxable private rental. All rent qualifies for MO-PTS. Ordinary private pensions, no extra household income or disability or survivor claim."
     },
     "US-AK": {

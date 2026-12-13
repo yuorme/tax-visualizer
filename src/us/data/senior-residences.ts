@@ -9,6 +9,7 @@ interface SeniorResidence {
   renter?: string;
   billCredit?: number;
   ordinaryPrivatePension?: boolean;
+  moOtherPtcEligibility?: boolean;
   coDisabilityBenefitsRuledOut?: boolean;
   utOwnerPriorQualifyingRent?: number;
   mtRefundsReceived?: number;

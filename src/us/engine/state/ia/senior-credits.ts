@@ -1,5 +1,5 @@
 import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
-import { attainedAge, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
+import { attainedAge, type UsScenario } from "../../../contracts/household.ts";
 import { CoverageError, number, rows } from "../../federal/parameters.ts";
 import { requiredCredit } from "../credits/shared.ts";
 import type { CreditComponentDefinition } from "../credits/types.ts";
@@ -7,13 +7,7 @@ import type { CreditComponentDefinition } from "../credits/types.ts";
 declare module "../../../contracts/stages.ts" {
   interface JurisdictionInputs {
     /** Complete claims paid during the return year. An empty array establishes no receipt. */
-    iaRentReceipts?: readonly {
-      baseYear: number;
-      householdIncome: number;
-      qualifyingRent: number;
-      ageAtBaseYearEnd: number;
-      totallyDisabledAtBaseYearEnd?: boolean;
-    }[];
+    iaRentReceipts?: Readonly<NonNullable<NonNullable<UsScenario["homeOverrides"]>["iaRentReceipts"]>>;
     /** Both claim years share the stated income in the launch fixture. */
     iaPriorRentIncome?: number;
   }
@@ -72,7 +66,9 @@ export const iowaRentReimbursement: CreditComponentDefinition = {
     const priorIncome = facts.iaPriorRentIncome;
     if (priorIncome !== undefined && bands.every(r => priorIncome >= number(r, "income-below", "USD/year")))
       return { amount: 0 };
-    if (input.filingUnit.adults.some(a => outsideWorkingAgeCoverage(a) || a.iaDisabledForPensionExclusion))
+    const latestBaseYear = Math.max(...bands.map(r => number(r, "base-year", "count")));
+    const minimumAge = number(params, "disabled-claim-age", "years");
+    if (input.filingUnit.adults.some(a => a.age - (Number(input.data.year) - latestBaseYear) >= minimumAge))
       throw new CoverageError(
         "iaRentReceipts",
         "Iowa needs prior rent, disability or age at claim time, household income and reimbursements paid for both claim years (#794)",
