@@ -1,0 +1,217 @@
+Title: Montana Revenue Interim Committee 2EC worksheet
+URL: https://archive.legmt.gov/content/Committees/Interim/2025-2026/RIC/Meetings/February_23_24_2026/elderly-homeowner-renter.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: fc808eab181622f1855b63fe3b5b8c1eaab89c0171f6b8d577822e2acf831edb
+Publication date modified: 2026-02-20
+PDF pages: 1-4 of 13
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 13 ---
+
+1
+ELDERLY HOMEOWNER AND RENTER CREDIT
+R E V E N U E I N T E R I M C O M M I T T E E
+M E G A N M O O R E – F E B R U A R Y 2 0 2 6
+EXPLANATION OF CREDIT
+The elderly homeowner and renter credit is an income tax credit for property taxes paid. The credit is for property
+taxes billed and paid directly or property taxes paid indirectly through rent. The maximum credit amount is $1,150
+and it may be refunded if it exceeds a claimant’s tax liability.
+CREDIT AMOUNT BASED ON INCOME AND TAXES OR RENT PAID
+The credit is calculated based on household income and property tax billed or rent-equivalent tax paid. This
+section explains the calculation and definitions, provided for in 15-30-2337, necessary to understand the credit.1
+1 Defined terms appear in bold text.
+Step 1:
+Subtract
+$12,600 from
+gross
+household
+income to
+get
+household
+income
+Step 2:
+Determine
+reduction
+amount by
+multiplying
+household
+income by
+reduction
+percentage
+Step 3:
+Subtract
+reduction
+amount from
+property tax
+billed or
+rent-
+equivalent
+tax paid
+Step 4:
+If gross
+household
+income
+>$35,000:
+apply
+allowable
+percentage
+Step 5:
+Credit =
+Lesser of
+$1,150 or
+amount
+determined
+in Step 3 or
+4.
+Tax Type Individual Refundable Yes
+Enacted 1981 Carryover No
+Terminates N/A 6-Year Average Credit $587
+MCA Sections 15-30-2337 through 15-30-2341 6-Year Average Revenue Impact $8,610,699
+Credit eligibility requirements:
+✓ 62 or older;
+✓ Lived in Montana at least 9 months of the year;
+✓ Lived in eligible dwelling(s) as an owner or renter for 6 months; and
+✓ Gross household income less than $45,000.
+
+--- PDF page 2 of 13 ---
+
+F E B R U A R Y 2 0 2 6
+E L D E R L Y H O M E O W N E R A N D R E N T E R C R E D I T
+2
+Revenue Interim Committee
+Megan Moore
+STEP 1: HOUSEHOLD INCOME EQUALS GROSS HOUSEHOLD INCOME MINUS $12,600
+The elderly homeowner and renter credit is for claimants with gross household income of $45,000 or less. Both
+household income, which is gross household income minus $12,600, and gross household income are used to
+calculate the credit.
+STEP 2: REDUCE HOUSEHOLD INCOME BY REDUCTION PERCENTAGE
+The next step is to calculate the reduction amount included in 15-30-2340 based on household income. The
+reduction amounts are shown in the table below.
+Household Income Reduction Household Income Reduction
+$0 - $1,999 $0 $7,000 - $7,999 .035 * household income
+$2,000 - $2,999 .006 * household income $8,000 - $8,999 .039 * household income
+$3,000 - $3,999 .016 * household income $9,000 - $9,999 .042 * household income
+$4,000 - $4,999 .024 * household income $10,000 - $10,999 .045 * household income
+$5,000 - $5,999 .028 * household income $11,000 - $11,999 .048 * household income
+$6,000 - $6,999 .032 * household income $12,000 & over .050 * household income
+Household income = Gross household income - $12,600
+Gross household income:
+Income received by all
+individuals of a household while
+they are members of the
+household
+Household: Persons who live in
+the same dwelling and share its
+furnishings, facilities,
+accommodations, and expenses;
+excludes lessees, tenants, and
+roomers on contract
+Income: Federal adjusted gross
+income without regard to loss,
+plus all nontaxable income
+(such as social security not paid
+to a nursing home, pensions,
+cash public assistance, capital
+gains)
+Less than $2,000 in household income (or gross
+household income of less than $14,599): no reduction
+to property tax billed or rent-equivalent tax paid.
+Household income above $2,000 (or gross
+household income above $14,599): credit is adjusted
+by a reduction ranging from 0.6% to 5% of
+household income.
+
+--- PDF page 3 of 13 ---
+
+F E B R U A R Y 2 0 2 6
+E L D E R L Y H O M E O W N E R A N D R E N T E R C R E D I T
+3
+Revenue Interim Committee
+Megan Moore
+STEP 3: SUBTRACT REDUCTION AMOUNT FROM PROPERTY TAX, RENT -EQUIVALENT TAX
+For claimants with gross household income below $35,000, the elderly homeowner and renter credit calculation is
+based on property tax billed or rent-equivalent tax paid minus the reduction amount calculated in step 2.
+Administrative Rule 42.4.302 offers details on how to determine rent if the taxpayer lives in a long-term or
+residential care facility and the rent payment includes amenities and how to claim the credit if the taxpayer owns
+and rents portions of the property.
+STEP 4: APPLY ALLOWABLE PERCENTAGE IF GROSS HOUSEHOLD INCOME >$35,000
+Claimants with gross household income of $35,000 to $44,999 receive
+a reduced credit, ranging from 10% to 40% of the initial calculation.
+After the calculation in step 3, a claimant with gross household income
+of $35,000 or more must multiply the credit by the percentage of credit
+allowed corresponding to gross household income in 15-30-2340. The
+credit phases out completely at gross household income of $45,000.
+STEP 5: FINAL CREDIT EQUALS LESSER OF
+CALCULATION OR MAXIMUM OF $1,150
+The final credit amount is equal to the lesser of the amount calculated in step 3 or 4 and the maximum credit of
+$1,150. The credit may be refunded if it exceeds tax liability.
+Property tax billed:
+Taxes levied against the
+homestead, including special
+assessments and fees, but excluding
+penalties or interest
+Rent-equivalent tax paid:
+15% of gross rent
+Homestead:
+Single family dwelling or unit of
+multiple unit dwelling:
+-subject to property taxes in
+Montana and surrounding land up
+to 1 acre; or
+-rented from a county or municipal
+housing authority
+Gross rent:
+Total rent in cash or its equivalent
+actually paid during the claim
+period by the renter for the right of
+occupancy of the homestead
+pursuant to an arm's-length
+transaction
+Gross Household
+Income
+% Credit
+Allowed
+$35,000 - $37,500 40%
+$37,501 - $40,000 30%
+$40,001 - $42,500 20%
+$42,501 - $44,999 10%
+$45,000 or more 0%
+
+--- PDF page 4 of 13 ---
+
+F E B R U A R Y 2 0 2 6
+E L D E R L Y H O M E O W N E R A N D R E N T E R C R E D I T
+4
+Revenue Interim Committee
+Megan Moore
+EXAMPLE CREDIT CALCULATION
+Age: 70
+Taxes paid: $2,500
+Income: $36,000
+Notes/Calculations
+Gross household income: $36,000 Federal adjusted gross income + nontaxable income
+Household income: $23,400 36,000 – 12,600
+Reduction amount: $1,170 23,400 * 0.050 (from 15-30-2340)
+Credit before allowable percentage: $1,330 Taxes paid: 2,500 – reduction amount: 1,170
+Credit after allowable percentage: $532 1,330 *0.40
+Elderly Homeowner and Renter credit: $532
+PURPOSE
+The Legislature did not include a purpose statement when enacting the elderly homeowner and renter tax credit.
+However, the meeting minutes from the bill hearings include comments by the sponsor, Sen. Pat Regan, that offer
+some insight into her reasons for sponsoring the bill.
+In the Senate Taxation Committee hearing, Sen. Regan stated that
+elderly taxpayers often have lower incomes after retirement while
+still facing increasing property taxes. She cited national figures
+that property taxes make up 8.1% of elderly taxpayers’ expenses
+compared with 3.4% for younger taxpayers.2
+Sen. Regan also told the House Taxation Committee that taxpayers who itemize their deductions may deduct
+property tax payments, but lower income taxpayers are less likely to itemize, and renters cannot deduct property
+taxes paid through rent.
+Jim Jensen of the Low-Income Senior Citizens Advocacy testified that an important feature of the bill is the property
+tax relief for renters, who prior to the passage of the bill, did not receive any property tax relief. 3
+2 Minutes of the Senate Taxation Committee, Feb. 12, 1981.
+3 Minutes of the House Taxation Committee, April 7, 1981.
+Property taxes making up a larger share of
+elderly taxpayers’ expenses was a reason
+cited for the credit.

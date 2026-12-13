@@ -10,3 +10,36 @@ ut-at-home-parent:
       estimated: true
       derivation: Draft2026 nonindexed parameters; missing full-time-care fact assumes common case for qualifying
         low-wage parent, exact12month boundary conservatively excluded.
+ut-renter-refund:
+  senior-household-program: net-owner-bill-v1
+  owner-relief-description: homeowner credit, abatement and blind exemption
+  renter-prior-age: { status: available, value: 66, unit: years, evidence: { sources: [p801-ut-renter], vintage: "2025 claim in 2026", basis: published, estimated: false } }
+  renter-income-bands:
+    - fields:
+        through: { status: available, value: 15033, unit: USD/year, evidence: &renter { sources: [p801-ut-renter], vintage: "2026", basis: published, estimated: false } }
+        rate: { status: available, value: 0.095, unit: fraction, evidence: *renter }
+        maximum: { status: available, value: 1412, unit: USD/year, evidence: *renter }
+    - fields:
+        through: { status: available, value: 20048, unit: USD/year, evidence: *renter }
+        rate: { status: available, value: 0.085, unit: fraction, evidence: *renter }
+        maximum: { status: available, value: 1245, unit: USD/year, evidence: *renter }
+    - fields:
+        through: { status: available, value: 25057, unit: USD/year, evidence: *renter }
+        rate: { status: available, value: 0.07, unit: fraction, evidence: *renter }
+        maximum: { status: available, value: 1082, unit: USD/year, evidence: *renter }
+    - fields:
+        through: { status: available, value: 30069, unit: USD/year, evidence: *renter }
+        rate: { status: available, value: 0.055, unit: fraction, evidence: *renter }
+        maximum: { status: available, value: 835, unit: USD/year, evidence: *renter }
+    - fields:
+        through: { status: available, value: 35083, unit: USD/year, evidence: *renter }
+        rate: { status: available, value: 0.04, unit: fraction, evidence: *renter }
+        maximum: { status: available, value: 674, unit: USD/year, evidence: *renter }
+    - fields:
+        through: { status: available, value: 39796, unit: USD/year, evidence: *renter }
+        rate: { status: available, value: 0.03, unit: fraction, evidence: *renter }
+        maximum: { status: available, value: 429, unit: USD/year, evidence: *renter }
+    - fields:
+        through: { status: available, value: 44221, unit: USD/year, evidence: *renter }
+        rate: { status: available, value: 0.025, unit: fraction, evidence: *renter }
+        maximum: { status: available, value: 262, unit: USD/year, evidence: *renter }

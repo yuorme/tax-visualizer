@@ -1,0 +1,112 @@
+Title: Department of Revenue - Taxation
+URL: https://tax.nxt-demo.colorado.gov/seniors-and-retirees-tax-benefits
+Fetched: 2026-12-12
+SHA-256 of the original: 0d3936a9bc51f94dba92595f451a62d97391dac77b7c611318b5ada3b1f299d8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+1
+
+# Department of Revenue - Taxation
+
+## Senior and Retirees Tax Benefits
+
+### Need tax help?
+
+An income tax subtraction is allowed to individuals for payments or contributions they made during the tax year to a college savings plan with CollegeInvest. The subtraction is subject to certain per-beneficiary limits.
+
+Required forms: DR 0104AD
+Additional guidance: Income Tax Topics: CollegeInvest Contribution Subtraction
+
+A refundable income tax credit is allowed for tax years 2022 and 2024 to full-year and part-year residents age 65 or older. Taxpayers can claim the credit only if they did not claim a property tax exemption under section 39-3-203, C.R.S., for the tax year.
+
+Adjusted gross income limit: $75,000 (or $125,000 for taxpayers filing a joint return for tax year 2024)
+Required forms: DR 0104CR
+Additional guidance: Income Tax Topics: Income-Qualified Senior Housing Tax Credit
+
+A nonrefundable income tax credit is allowed to Colorado residents who purchase, or pay premiums on, a long-term care insurance policy. The credit is equal to 25% of the amount paid for the insurance during the year and is limited to $150 per policy.
+
+Federal taxable income limit: $50,000 (or $100,000 for taxpayers filing a joint return claiming the credit for two policies or for a joint policy that covers each taxpayer separately)
+Required forms: DR 0104CR
+Additional guidance: Income Tax Topics: Long-Term Care Insurance Credit
+
+An income tax subtraction is allowed to retired military servicemembers under 55 years of age for military retirement benefits included in their federal taxable income. The allowable subtraction is limited
+to $15,000, with lower limits for tax years 2021 and prior.
+
+Required forms: DR 0104AD
+Additional guidance: Income Tax Topics: Military Servicemembers and Income Tax Topics: Social Security, Pensions, and Annuities
+
+An income tax subtraction is allowed to individuals age 55 or older for pension and annuity income included in their federal taxable income. The subtraction is generally limited to $24,000 for individuals age 65 or older and limited to $20,000 for all other individuals, but for certain tax years and certain taxpayers these limits do not apply to Social Security benefits.
+
+Required forms: DR 0104AD
+Additional guidance: Income Tax Topics: Social Security, Pensions, and Annuities
+
+An income tax subtraction is allowed to individuals age 55 or older for pension and annuity income included in their federal taxable income. The subtraction is generally limited to $24,000 for individuals age 65 or older and limited to $20,000 for all other individuals, but for certain tax years and certain taxpayers these limits do not apply to Social Security benefits.
+
+Required forms: DR 0104AD
+Additional guidance: Income Tax Topics: Social Security, Pensions, and Annuities
+
+The Property Tax, Rent, and Heat (PTC) Rebate is available to Colorado residents aged 65+ with low income to help with their property tax, rent, and/or heat expenses. Applicants must be age 65 or older or a surviving spouse, age 58 or older.
+
+Income limit: For single filers claiming the 2025 rebate, their total income from all sources for the year must be less than $19,094. For married couples filing jointly, their total income for the year must be less than $25,788.
+Required forms: DR 0104PTC
+Additional guidance: Tax.Colorado.gov/PTC-rebate
+
+An income tax subtraction is allowed to individuals who claim the standard deduction, rather than itemized
+deductions, on their federal income tax returns. The subtraction is allowed for the aggregate amount of qualifying charitable contributions they make during the tax year in excess of $500.
+
+Required forms: DR 0104AD
+Additional guidance: Income Tax Topics: Charitable Contributions
+
+An income tax subtraction is allowed to individuals who claim the standard deduction, rather than itemized
+deductions, on their federal income tax returns. The subtraction is allowed for the aggregate amount of qualifying charitable contributions they make during the tax year in excess of $500.
+
+Required forms: DR 0104AD
+Additional guidance: Income Tax Topics: Charitable Contributions
+
+Depending on state revenue, a refundable income tax credit may be allowed to qualifying resident individuals. The credit amounts vary from year to year and may depend on the qualifying individual’s adjusted gross income.
+
+Required forms: DR 0104
+Additional guidance: Income Tax Topics: State Sales Tax Refund Credit
+
+## Helping You Save Money with Tax Benefits
+
+[image: Graphic image of a clock sitting on coins and silhouette of people climbing and animals]
+
+For more ways to save, visit the Tax Benefits hub!
+
+Save Money
+
+[image: Graphic image of a family]
+
+Visit the Families and Individuals Tax Benefits webpage!
+
+Save Money
+
+[image: Graphic image of a world]
+
+Visit the Climate Friendly Tax Benefits webpage!
+
+Save Money
+
+[image: Graphic image of two hands holding a heart]
+
+Visit the Charitable Contributions Tax Benefits webpage!
+
+Save Money
+
+[image: artistic image]
+
+Need Tax Help? These groups specialize in that!
+
+Get Tax Help
+
+[image: Colorado Department of Higher Education]
+
+### Colorado Promise
+
+Tax Credits for Higher Education
+
+Ready to take the next step in your education? Colorado offers a variety of opportunities to further your learning. From community colleges to universities, you can find the right fit to achieve your goals. Visit the Colorado Department of Higher Education to explore your options and learn more about available resources and programs. Learn More About Tax Credits For Higher Education.
+
+Want to help others save money? Check out the resources in the media kit

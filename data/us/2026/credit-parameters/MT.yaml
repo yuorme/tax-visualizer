@@ -10,6 +10,8 @@ mt-elderly-homeowner-renter-credit:
       estimated: true
       derivation: Carry the six-month housing requirement from final 2025 Schedule 2EC into 2026.
 mt-property-tax-assistance:
+  senior-household-program: net-owner-bill-v1
+  owner-relief-description: property tax assistance
   # PTAP reduces the property bill independently of income-tax liability, per p4-w-mt-ptap-2026.
   refundable: true
   effective-rate-rounding-increment:

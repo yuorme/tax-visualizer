@@ -1,5 +1,33 @@
 {
   "ownerAgeAtYearEnd": { "from": 66, "through": 74 },
+  "workingAgeClaims": {
+    "US-CO": {
+      "ordinaryPrivatePension": true,
+      "coDisabilityBenefitsRuledOut": true,
+      "priorRefundIncome": 44000,
+      "levies": [],
+      "sources": ["p801-co-ptc-form", "p4-w-co-targeted-law"],
+      "owner": "Assume $44,000 prior household income and no qualifying disability benefits.",
+      "renter": "Assume $44,000 prior household income and no qualifying disability benefits."
+    },
+    "US-MT": {
+      "ordinaryPrivatePension": true,
+      "mtRefundsReceived": 0,
+      "levies": [],
+      "sources": ["p4-w-mt-2ec"],
+      "owner": "Assume zero prior refundable credit receipts for Schedule 2EC.",
+      "renter": "Assume zero prior refundable credit receipts for Schedule 2EC."
+    },
+    "US-UT": {
+      "ordinaryPrivatePension": true,
+      "utOwnerPriorQualifyingRent": 0,
+      "utRenterClaim": { "priorIncome": 30000, "priorQualifyingRent": 12000, "survivingSpouse": false },
+      "levies": [],
+      "sources": ["p801-ut-renter"],
+      "owner": "Assume no qualifying prior rent or surviving-spouse claim.",
+      "renter": "Assume the claimant is under the prior-year age limit and has no surviving-spouse claim."
+    }
+  },
   "jurisdictions": {
     "US-AK": {
       "levies": [{ "taxableValue": 150000, "mills": 9.92 }],
@@ -7,6 +35,33 @@
       "owner": "Juneau principal residence, PFD eligible. Timely senior exemption on a $300,000 assessment, first $150,000 exempt, full 9.92-mill levy in the roaded and fire service areas. No optional hardship claim.",
       "alaskaSalesCardAndClaim": false,
       "sales": "Assume no Juneau senior sales card or hardship rebate application. Purchases use the usual statewide spending and combined-rate benchmarks."
+    },
+    "US-CO": {
+      "coDisabilityBenefitsRuledOut": true,
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 21150, "mills": 40 }, { "taxableValue": 18750, "mills": 35 }],
+      "sources": ["p801-co-assessment", "p801-co-homestead", "p4-w-co-tabor", "p801-co-ptc"],
+      "owner": "Assume an approved ten-year primary residence and full exemption on half the first $200,000 of a $400,000 home. For the 2025 levy paid in 2026, apply 7.05% at 40 school mills and 6.25% at 35 local mills to $300,000, giving a $1,502.25 bill. Prior all-source income $44,000 rules out a PTC payment. Assume no qualifying disability benefits.",
+      "priorRefundIncome": 44000,
+      "renter": "Assume $44,000 prior all-source household income, above both PTC limits. No property, rent or heat rebate. The launch household had no qualifying disability benefits."
+    },
+    "US-MT": {
+      "mtRefundsReceived": 0,
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 450, "mills": 600 }],
+      "sources": ["p4-w-mt-ptap-2026", "p6cw-mt-etr-2026", "p4-w-mt-2ec"],
+      "owner": "Enrolled full-year primary residence on one acre, $300,000 market value, 600 mills. Assumed 2024 federal AGI $12,000 qualifies either filing unit for 80% PTAP. The reduced 0.152% rate rounds to 0.15%, giving a $270 bill. No prior refundable credit payments or additional household receipts for Schedule 2EC.",
+      "renter": "Full-year private taxable, unsubsidized tenancy. The full ACS rent benchmark is qualifying out-of-pocket rent, with no bundled services. No prior refundable credit payments or additional household receipts for Schedule 2EC."
+    },
+    "US-UT": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 140000, "mills": 10 }],
+      "billCredit": 835,
+      "sources": ["p801-ut-owner", "p801-ut-renter", "p801-ut-residential", "p4-w-ut-property"],
+      "owner": "Full-year self-supporting resident, previously qualified, timely county claim. Assume a $400,000 principal home on one acre at 10 mills. The 55% residential assessment less 20% of market value leaves $140,000 taxable. Prior household income $30,000 gives an $835 homeowner credit and a $565 net bill. No qualifying 2025 rent, discretionary abatement or deferral.",
+      "utOwnerPriorQualifyingRent": 0,
+      "utRenterClaim": { "priorIncome": 30000, "priorQualifyingRent": 12000, "survivingSpouse": false },
+      "renter": "Full-year resident, eligible and timely TC-90CB claim. Assume $30,000 total 2025 household income and $12,000 qualifying 2025 rent after utility adjustments. The 5.5% band pays $660 (maximum $835)."
     },
     "US-FL": {
       "levies": [{ "taxableValue": 148589, "mills": 5 }, { "taxableValue": 225000, "mills": 8 }],

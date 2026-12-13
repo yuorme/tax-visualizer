@@ -282,16 +282,29 @@ export const newMexico: StateBaseFormula = context => {
 
 export const utah: StateBaseFormula = context => {
   matchElection(context);
+  const { input } = context;
+  const income = conformWages(input, conforming);
+  const railroad =
+    context.program.program === "ut-resident-agi-base-v2"
+      ? Math.round(input.filingUnit.adults.reduce((sum, a) => sum + (a.railroadEquivalentBenefits?.taxable ?? 0), 0))
+      : 0;
+  const exemptPension = input.jurisdictionInputs.pensionFullyExempt
+    ? Math.round(input.filingUnit.adults.reduce((sum, a) => sum + (a.annualQualifyingPension ?? 0), 0))
+    : 0;
+  const enhanced = federalLines(input).additionalLines.enhancedSeniorDeduction ?? 0;
   return [
     makeBase(
-      context.input,
-      { ...conformWages(context.input, conforming), deduction: 0, exemptions: 0 },
+      input,
       {
-        qualifiedExemptThreshold: byStatus(
-          context.program.params,
-          "qualified-exempt-threshold",
-          context.input.filingUnit.filingStatus,
-        ),
+        ...income,
+        taxableStartingIncome: income.adjustedGrossIncome - railroad - exemptPension,
+        subtractions: railroad + exemptPension,
+        deduction: 0,
+        exemptions: 0,
+      },
+      {
+        qualifiedExemptThreshold:
+          byStatus(context.program.params, "qualified-exempt-threshold", input.filingUnit.filingStatus) + enhanced,
       },
     ),
   ];

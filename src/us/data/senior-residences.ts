@@ -1,11 +1,18 @@
 import residences from "../../../data/us/2026/publication/senior-residences.json" with { type: "json" };
-import type { UsScenario } from "../contracts/household.ts";
+import { outsideWorkingAgeCoverage, type UsScenario } from "../contracts/household.ts";
 import type { Jurisdiction } from "../contracts/values.ts";
 
 interface SeniorResidence {
   levies: { taxableValue: number; mills: number; ceiling?: number }[];
   sources: string[];
   owner: string;
+  renter?: string;
+  billCredit?: number;
+  ordinaryPrivatePension?: boolean;
+  coDisabilityBenefitsRuledOut?: boolean;
+  utOwnerPriorQualifyingRent?: number;
+  mtRefundsReceived?: number;
+  utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };
   sales?: string;
   alaskaSalesCardAndClaim?: boolean;
   priorRefundIncome?: number;
@@ -14,12 +21,17 @@ interface SeniorResidence {
 
 const parcels: Partial<Record<Jurisdiction, SeniorResidence>> = residences.jurisdictions;
 
+const workingAgeClaims: Partial<Record<Jurisdiction, SeniorResidence>> = residences.workingAgeClaims;
+
 export function seniorResidenceExample(jurisdiction: Jurisdiction) {
   return parcels[jurisdiction];
 }
 
 export function assumedSeniorResidence(scenario: UsScenario, jurisdiction: Jurisdiction) {
-  return scenario.seniorResidence === "launch-2026" ? parcels[jurisdiction] : undefined;
+  if (scenario.seniorResidence !== "launch-2026") return;
+  return scenario.filingUnit.adults.some(outsideWorkingAgeCoverage)
+    ? parcels[jurisdiction]
+    : workingAgeClaims[jurisdiction];
 }
 
 // The assumed rolls require a senior who could have qualified in 2025 and use Manchester's 65–74 band.

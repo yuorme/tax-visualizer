@@ -262,12 +262,13 @@ export const incomeCredits: CreditRegistry = {
   "ut-taxpayer-credit": {
     order: 10,
     scope: "filing-unit",
-    calculate: ({ input }, { params: p }) => {
+    calculate: ({ input }, { params: p, program }) => {
       const federal = federalLines(input);
-      const deduction =
-        input.elections.federal === "standard"
-          ? byStatus(p, "standard-deduction", input.base.filingStatus)
-          : Math.round(federal.deduction);
+      // P5 combines 1040 line 12 with the separate nonitemizer cash-gift deduction.
+      const standard = input.elections.federal === "standard";
+      let deduction = Math.round(federal.deduction - (standard ? (federal.additionalLines.charityDeduction ?? 0) : 0));
+      if (standard && program === "ut-taxpayer-credit")
+        deduction = byStatus(p, "standard-deduction", input.base.filingStatus);
       // Model the federal whole-dollar reporting election on each Schedule A line carried to TC-40 line 12.
       const salt = input.elections.federal === "itemized-income-tax" ? Math.round(federal.allowedSalt) : 0;
       const incomeTax =

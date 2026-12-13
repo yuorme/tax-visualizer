@@ -1,3 +1,5 @@
+import { checkColoradoDisabilityAssistance } from "../../../co/retirement.ts";
+import { utahSeniorCredits } from "../../../ut/senior-credits.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { careCredits } from "./care.ts";
 import { housingCredits } from "./housing.ts";
@@ -6,9 +8,20 @@ import { newMexicoDayCare } from "./new-mexico-care.ts";
 
 /** #463 owns West additions; CA pilot formulas are registered separately. */
 export const credits: CreditRegistry = {
+  ...utahSeniorCredits,
   ...careCredits,
   ...incomeCredits,
   ...housingCredits,
+  "co-disability-assistance-eligibility-v1": {
+    order: 120,
+    scope: "filing-unit",
+    calculate: ({ input }, program) => {
+      checkColoradoDisabilityAssistance(input, program);
+      return { amount: 0 };
+    },
+  },
+  "mt-elderly-homeowner-renter-v2": housingCredits["mt-elderly-homeowner-renter-credit"],
+  "ut-taxpayer-credit-v2": incomeCredits["ut-taxpayer-credit"],
   "nm-child-day-care-v1": newMexicoDayCare,
 };
 

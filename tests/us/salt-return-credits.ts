@@ -57,6 +57,7 @@ export function incomeTaxCredits(
             const reduction = Math.ceil(excess / amount(p["phaseout-step"])) * rate(p["phaseout-per-step"]);
             return credits + Math.max(0, maximum - Math.round(maximum * reduction));
           }
+          case "ut-taxpayer-credit-v2":
           case "ut-taxpayer-credit": {
             // TC-40 lines 14 and 17 are rounded separately. The preliminary Schedule A has only the
             // property bill and mortgage interest, with no state or local income tax carried to line 12.

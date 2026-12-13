@@ -28,7 +28,10 @@ interface ExpectedHousehold {
 export function moved(id: string, home: UsScenario["home"]) {
   const saved = households.find(household => household.id === id);
   assert.ok(saved, id);
-  return changeHome(parseScenario(saved.scenario), home);
+  const scenario = changeHome(parseScenario(saved.scenario), home);
+  // Both Utah fixtures assume no prior survivor claim.
+  if (home === "US-UT") scenario.seniorResidence = "launch-2026";
+  return scenario;
 }
 
 export function near(actual: number | null | undefined, expected: number, field: string) {
@@ -45,7 +48,8 @@ export function registerHouseholdTests(
   assert.ok(column, home);
   for (const [id, expected] of Object.entries(golden)) {
     test(`West batch ${batch} ${code} production household ${id}`, () => {
-      const { results } = calculateHousehold(moved(id, home), year);
+      const scenario = moved(id, home);
+      const { results } = calculateHousehold(scenario, year);
       const bar = results.find(r => r.jurisdiction === home);
       assert.ok(bar, home);
       if (bar.incomeTax.status === "incomplete") assert.fail(JSON.stringify(bar.incomeTax.gaps));

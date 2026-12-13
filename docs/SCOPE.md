@@ -6,11 +6,14 @@ not built yet" records scope choices that roadmap items will implement. Open que
 The calculator aims to be a quick, see-what-you-get estimate of a household's yearly tax burden, not a
 line-by-line tax return. Simpler and slightly less precise is acceptable where it keeps the inputs easy.
 
-For 2026 the four senior launch households have verified renter and owner totals in AK, FL, NH, NV, SD, TN, TX,
-WA and WY. Owners use disclosed representative parcels. Other households can enter their own net property bill.
+For 2026 the four senior launch households have verified renter and owner totals in AK, CO, FL, MT, NH, NV, SD,
+TN, TX, UT, WA and WY. Owners use disclosed representative parcels. Other households can enter their net bill.
 Juneau and South Dakota senior households also need prior claim facts when a sales rebate is possible.
-Texas assumes zero additional relief on an entered gross property bill of $15 or less.
-[Parcel assumptions and hand totals](verification/2026/us/p771.md) ·
+Texas assumes zero additional relief on an entered gross property bill of $15 or less. Colorado, Montana and
+Utah compare pension classifications across deduction elections. Colorado and Utah also price small gross bills.
+Montana compares the final bill with its 2EC offset and uses actual refund receipts when material.
+Colorado and Utah check prior claims independently of current tenure. Utah tests survivor status at claim filing.
+[First nine states](verification/2026/us/p771.md) · [CO, MT and UT worksheets](verification/2026/us/p801.md) ·
 [Additional household inputs](https://github.com/yuorme/tax-visualizer/issues/794)
 
 US senior wage-household returns also cover federal, Indiana and North Dakota tax for 2026.

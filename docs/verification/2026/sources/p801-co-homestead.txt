@@ -1,0 +1,160 @@
+Title: Colorado senior homestead age and occupancy
+URL: https://content.leg.colorado.gov/sites/default/files/fy2026-27_trebrf_0.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 9adef8074a4caaadcc29bb48c364c02c0ea66f754f9d481518bf92e9dc5b060a
+Publication date modified: 2025-11-21
+PDF pages: 40-43 of 45
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 40 of 45 ---
+
+Appendix A: Numbers Pages
+FY 2023-24
+Actual
+FY 2024-25
+Actual
+FY 2025-26
+Appropriation
+FY 2026-27
+Request
+Request vs.
+Appropriation
+Direct Distribution for Unfunded Actuarial Accrued PERA
+Liability 49,561,045 225,000,000 225,000,000 225,000,000
+FTE 0.0 0.0 0.0 0.0
+General Fund 36,119,075 165,957,118 164,647,402 163,860,165
+Cash Funds 4,561,045 0 0 0
+Reappropriated Funds 8,880,925 59,042,882 60,352,598 61,139,835
+Federal Funds 0 0 0 0
+Payment to the Colorado Housing and Finance Authority 0 200,000 0 0
+FTE 0.0 0.0 0.0 0.0
+General Fund 0 200,000 0 0
+Cash Funds 0 0 0 0
+Reappropriated Funds 0 0 0 0
+Federal Funds 0 0 0 0
+Law Enforcement Officers' and Firefighters' Continuation
+of Health Benefits Program 0 150,000 150,000 150,000
+FTE 0.0 0.0 0.0 0.0
+General Fund 0 0 0 0
+Cash Funds 0 150,000 150,000 150,000
+Reappropriated Funds 0 0 0 0
+Federal Funds 0 0 0 0
+Tax credit sales proceeds 0 0 6,347,000 6,347,000
+FTE 0.0 0.0 0.0 0.0
+Cash Funds 0 0 6,347,000 6,347,000
+
+--- PDF page 41 of 45 ---
+
+Appendix A: Numbers Pages
+FY 2023-24
+Actual
+FY 2024-25
+Actual
+FY 2025-26
+Appropriation
+FY 2026-27
+Request
+Request vs.
+Appropriation
+TOTAL - (3) Special Purpose 1,293,784,000 1,314,459,525 951,088,581 1,059,815,699 11.4%
+FTE 0.0 0.0 0.0 0.0 0.0%
+General Fund 312,407,031 476,213,012 462,833,626 475,476,760 2.7%
+Cash Funds 950,309,000 757,016,072 405,712,257 501,009,004 23.5%
+Reappropriated Funds 31,067,969 81,230,441 82,542,698 83,329,935 1.0%
+Federal Funds 0 0 0 0 0.0%
+TOTAL - Department of the Treasury 1,304,552,610 1,327,010,920 963,539,955 1,074,880,194 11.6%
+FTE 57.0 62.0 64.0 71.0 10.9%
+General Fund 318,340,449 483,161,183 468,270,969 481,442,537 2.8%
+Cash Funds 955,144,192 762,619,296 412,726,288 510,107,721 23.6%
+Reappropriated Funds 31,067,969 81,230,441 82,542,698 83,329,935 1.0%
+Federal Funds 0 0 0 1 0.0%
+
+--- PDF page 42 of 45 ---
+
+14-November-2025 B-1 TRE-brf
+Appendix B: Special Programs Granular Data
+Senior Citizen and Disabled Veteran Property Tax Exemption
+Section 3.5 of Article X of the Colorado Constitution grants a property tax exemption to qualifying senior citizens
+and disabled veterans. A senior citizen is eligible for the property tax exemption if the property owner-occupier
+is at least 65 years of age on the assessment date and has occupied the residence for at least ten years, or is the
+surviving spouse of a person who previously qualified for the exemption. 16 An honorably discharged disabled
+veteran is eligible for the property tax exemption if the owner-occupier has a 100.0 percent service-connected
+disability on the assessment date. Property tax is exempted on 50.0 percent of the first $200,000 of actual
+property value for qualifying homeowners.
+The State Treasurer reimburses local governments for the resulting foregone property tax revenue. The
+Constitution grants the General Assembly the power to raise or lower the amount of residence value that is
+exempt from taxation.
+Property tax exemptions for senior citizens comprise the majority of total exemptions granted and total amount
+exempted.
+16 For the 2025 and 2026 tax years only, S.B. 24-111 allows individuals that previously qualified for the exemption to receive
+it if they no longer qualify after moving (effectively waiving the 10-year residency requirement for individuals that
+previously qualified).
+$-
+$20,000,000
+$40,000,000
+$60,000,000
+$80,000,000
+$100,000,000
+$120,000,000
+$140,000,000
+$160,000,000
+$180,000,000
+
+50,000
+100,000
+150,000
+200,000
+250,000
+300,000
+350,000
+2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024
+Taxes Exempted
+Number of Exemptions
+Senior Citizen Exemption Trends
+Senior Citizen Exemptions Granted Taxes Exempted for Senior Citizens
+
+--- PDF page 43 of 45 ---
+
+14-November-2025 B-2 TRE-brf
+Property tax exemptions for veterans with a disability comprise a much smaller share of total exemptions
+granted and total amount exempted.
+Source for Homestead Exemptions: Department of Local Affairs, Property Tax Division, Fifty-fourth Annual
+Report to the General Assembly.
+https://drive.google.com/file/d/1TYLvrNOpUYxvgVjTOX5VH-gnWQwTcX9k/view
+Highway Users Tax Fund Disbursements
+The Department calculates, allocates, and distributes revenues from the Highway Users Tax Fund (HUTF)
+pursuant to statutory formulas to counties and municipalities for use on local transportation projects. Amounts
+anticipated to be distributed are estimated based on OSPB’s revenue forecast and as aligned with statute and
+are reflected as cash funds appropriations within the Special Purpose section of the Long Bill for informational
+purposes. The below table reflects remittances of HUTF to counties and municipalities over time, which hold
+mostly steady. For more information regarding HUTF revenues and revenue distributions per statute, see the
+JBC Staff Briefing Document for the Department of Transportation. Amounts for FY 2024-25 are as of June 30th,
+2024, and do not reflect projections for the most recent year.
+$-
+$1,000,000
+$2,000,000
+$3,000,000
+$4,000,000
+$5,000,000
+$6,000,000
+$7,000,000
+$8,000,000
+$9,000,000
+$10,000,000
+
+2,000
+4,000
+6,000
+8,000
+10,000
+12,000
+14,000
+16,000
+18,000
+2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024
+Taxes Exempted
+Number of Exemptions
+Disabled Veterans Exemption Trends
+Veterans with a Disability Exemptions Granted
+Taxes Exempted for Veterans with a Disability

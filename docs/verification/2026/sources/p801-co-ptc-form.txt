@@ -1,0 +1,517 @@
+Title: Colorado DR 0104PTC 2025 claim booklet
+URL: https://tax.colorado.gov/sites/default/files/documents/Book104PTC_2025.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 24b5074fbdede9c313278662870cdd6488fa503941f524fdb212242a4355203a
+Publication date modified: 2025-10-14
+PDF pages: all 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 16 ---
+
+(10/13/25)
+2025
+104P T C
+BOOK
+Property Tax/Rent/Heat Rebate
+Colorado Property Tax/Rent/Heat
+Rebate Filing Guide
+Booklet Includes:
+Instructions
+DR 0104P T C Application
+Para obtener una copia de la solicitud y las
+instrucciones en español, por favor visite
+Tax.Colorado.gov/PTC-rebate
+You might qualify for the P T C if you are:
+A
+Colorado
+resident
+A single person
+with total income
+of less than
+$19,094
+or
+A married
+couple with total
+combined income
+of less than
+$25,788
+At least 65
+years old
+or
+A surviving
+spouse at least
+58 years old
+Tax.Colorado.gov
+Read all instructions before completing the application form
+
+--- PDF page 2 of 16 ---
+
+2
+FINISHED APPLYING
+FOR YOUR PTC REBATE?
+DON’T STOP THERE!
+You may qualify for additional benefits, tax
+credits and refunds – even if you don’t
+need to file a return!
+Don’t miss out! Visit GetAheadColorado.org
+
+--- PDF page 3 of 16 ---
+
+3
+Do you qualify for the P T C Rebate?
+Beginning in 2025, you can no longer qualify for the PTC Rebate based on disability. Individuals with
+a disability who are not yet 65 years old and not a surviving spouse age 58 or older can instead claim
+the new Disability Assistance Credit by filing form DR 0104EZ or form DR 0104, along with form DR
+0104CR. If you qualify for both the PTC Rebate and the new Disability Assistance Credit, you can
+claim either, but you cannot claim both.
+Step 1
+Did you live in Colorado from January 1 to December 31, 2025?
+If you visit family out of state, but return to your Colorado home, you are still a Colorado resident.
+Yes. Continue to step 2.
+No. You do not qualify for the P T C.
+Step 2
+Is your total income from all sources less than the amounts below?
+Single: $19,094
+Married (combined income): $25,788
+Yes. Continue to step 3
+No. You do not qualify for the P T C.
+Step 3
+As of December 31, 2025, did you meet one of the age criteria in the list below? If married, at least one
+person has to meet the criteria.
+• Age 65 or older, or
+• A surviving spouse, age 58 or older. If you were divorced before your spouse died, you are not
+considered a surviving spouse and must therefore meet one of the other age criteria.
+Yes. Continue to step 4.
+No. You do not qualify for the P T C.
+Step 4
+Did you pay property tax, rent or heating bills during this P T C period?
+Yes. Continue to step 5.
+No. You do not qualify for the P T C.
+Step 5
+Were you claimed as a dependent on someone else’s federal income tax return?
+Yes. You do not qualify for the P T C.
+No. You qualify. Continue to the application.
+
+--- PDF page 4 of 16 ---
+
+4
+When will my rebate be issued?
+The Colorado P T C Rebate is paid on a set schedule based on when your application is processed.
+This payment schedule is set and cannot be changed, except that any processing or payment dates
+that fall on the weekend will instead happen on the next business day. We recommend that you file in
+January or early February. For faster delivery of your rebate, we recommend that you sign up for Direct
+Deposit (see page 11). Please review the application/payment chart below.
+Application
+received, approved,
+and processed
+before
+Anticipated Direct
+Deposit Payment
+Dates
+Anticipated Paper
+Check Payment
+Dates
+Amount of Each
+Installment
+Payment
+Number
+of Equal
+Installments
+March 10, 2026 April 5, 2026 April 15, 2026 ¼ of total rebate 4
+June 10, 2026 July 5, 2026 July 15, 2026 ⅓ of total rebate 3
+September 10, 2026 October 5, 2026 October 15, 2026 ½ of total rebate 2
+December 10, 2026 January 5, 2027 January 15, 2027 Full rebate 1
+December 31, 2027 10 weeks after receipt 12 weeks after receipt Full rebate 1
+Do not call prior to these dates.
+Example: Mary Jones mails her application on January 20, 2026, she selects Direct Deposit and her
+application is received and approved before March 10, 2026. She will receive 4 equal payments,
+one of each being deposited in her account by April 5, 2026, July 5, 2026, October 5, 2026, and
+January 5, 2027.
+Deadline for filing your application
+Applications for the Colorado P T C Rebate for calendar year 2025 must be filed by December 31, 2027.
+Applications received after that date will be denied.
+
+--- PDF page 5 of 16 ---
+
+DR 0104PTC (10/03/25)
+COLORADO DEPARTMENT OF REVENUE
+Denver CO 80261-0005
+Tax.Colorado.gov
+Page 1 of 4
+(1063)
+2025 Colorado Property Tax/Rent/Heat Rebate Application
+Mark here if this application is being filed to correct a previously filed 2025 P T C application.
+Taxpayer Information
+Last Name (yourself) First Name Middle Initial
+Deceased: Yes
+Date of Birth (MM/DD/YYYY) S S N or I T I N
+Colorado Driver License/I D Number Expiration Date (MM/DD/YYYY) Alternate ID (issued by the Department of Revenue)
+Spouse’s Information
+Last Name (spouse, if married) First Name Middle Initial
+Deceased: Yes
+Date of Birth (MM/DD/YYYY) S S N or I T I N
+Spouse’s Driver License/ID Number Expiration Date (MM/DD/YYYY) Alternate ID (issued by the Department of Revenue)
+Mailing Address
+Physical Street Address Phone Number
+City State ZIP Code
+Mailing Address (if different from physical address) Email Address
+City State ZIP Code
+If you did not live at the address listed above for all of 2025, you must include a list of addresses at
+which you lived during 2025 and the dates you lived at each location.
+*250104PT19999*
+
+--- PDF page 6 of 16 ---
+
+DR 0104PTC (10/03/25)
+COLORADO DEPARTMENT OF REVENUE
+Denver CO 80261-0005
+Tax.Colorado.gov
+Page 2 of 4
+Last Name (yourself) (match page 1) First Name (match page 1) Middle Initial
+S S N or I T I N (match page 1) Alternate ID (issued by the Department of Revenue)
+If you are a disabled individual under the age of 65, you can no longer claim the Property Tax/
+Rent/Heat Rebate by filing this form. However, you may be able to claim the new Disability
+Assistance credit by filing form DR 0104 or form DR 0104EZ.
+Check the first box that applies to you or your spouse/partner. If none apply, do not fill out this form
+because you do not qualify for this rebate.
+A. Age 65 or older on December 31, 2025.
+B. A widow or widower at least 58 years of age on December 31, 2025.
+List in the boxes below the total amount(s) received January through December 2025. If joint, add
+together the income for both parties before listing the total. Do Not enter your monthly amounts.
+1. Enter the number of months (1-12) you received Medicare
+during 2025. If your Medicare premiums were paid by
+Medicaid, enter 0
+2. Social Security, SSI and/or A.N.D. benefits 00
+3. Colorado Old Age Pension 00
+4. Private or VA pension payments received 00
+5. Wages, salaries and tips 00
+6. Interest and dividends 00
+7. Other income 00
+Explain Other Income
+1
+2
+3
+4
+5
+6
+7
+*250104PT29999*
+
+--- PDF page 7 of 16 ---
+
+DR 0104PTC (10/03/25)
+COLORADO DEPARTMENT OF REVENUE
+Denver CO 80261-0005
+Tax.Colorado.gov
+Page 3 of 4
+Last Name (yourself) (match page 1) First Name (match page 1) Middle Initial
+S S N or I T I N (match page 1) Alternate ID (issued by the Department of Revenue)
+Enter your property tax, rent and heat expenses.
+8. If you paid 2024 property tax in 2025, enter amount here 00
+9. If you paid rent, enter the total for the year here 00
+10. If you paid heat or fuel expenses, enter the total for the
+year here 00
+11. Are your meals included in your rent payments?
+No Yes or Only part of the year, enter amount
+00
+12. Was your heat included in your rent payments?
+No Yes or Only part of the year, enter amount
+00
+13. State Sales Tax Refund
+If you qualify, your state sales tax refund will be $19 if you are single, or $38 if you file jointly.
+Direct Deposit
+Routing Number
+Type: Checking Savings
+Account Number
+8
+9
+10
+11
+12
+*250104PT39999*
+
+--- PDF page 8 of 16 ---
+
+DR 0104PTC (10/03/25)
+COLORADO DEPARTMENT OF REVENUE
+Denver CO 80261-0005
+Tax.Colorado.gov
+Page 4 of 4
+Last Name (yourself) (match page 1) First Name (match page 1) Middle Initial
+S S N or I T I N (match page 1) Alternate ID (issued by the Department of Revenue)
+I declare under penalty of perjury in the second degree that to the best of my knowledge and belief the
+information herein is true, correct and complete. Furthermore, I authorize the Department of Revenue
+to contact the appropriate agencies to verify any information provided on this form and the agencies
+are hereby authorized to release such information to the Department of Revenue.
+Your Signature
+Spouse/Partner Signature
+Date (MM/DD/YY)
+Date (MM/DD/YY)
+Prepared by
+Mail to: Colorado Department of Revenue, Denver, CO 80261-0005
+*250104PT49999*
+
+--- PDF page 9 of 16 ---
+
+9
+Apply Online
+If you have received rebates for the last two years and you apply using a Social Security Number
+(S S N) or Individual Tax Identification Number (I T I N), you can file this application online instead of
+mailing it. Visit Colorado.gov/RevenueOnline and simply answer the questions to help guide you
+through the application process. Using the online application will help prevent errors or incomplete
+information, which might otherwise delay your rebate. You must supply an email address to file online.
+Instructions
+For more information, visit Tax.Colorado.gov, the Taxation Division’s informational website. Enter
+information for the 2025 calendar year only. Combining information from other years will cause your
+application to be delayed or denied.
+• Names: Enter your legal name as it appears on your driver license, I D card, or other
+identifying document.
+• Civil Unions: Parties to a Civil Union must file as married.
+• Physical address: If you did not live at this address for the full year, include a list of all the places
+you lived throughout this year. Be sure to include the dates you lived at each location.
+• Mailing address: Be certain this is your current mailing address, otherwise you may not
+receive your rebate.
+• Driver license or I D number and expiration date: The Department might request additional
+proof of Colorado residency if your license or I D was not valid for the full year.
+• Email address, if you have one.
+• Confirm your eligibility by checking the appropriate box. Check only one box.
+• First-time filers must provide proof of full-year Colorado residency. If you did not hold your
+Colorado driver license or I D card from January 1 to December 31, 2025, you must include a copy
+of your lease or rental agreement.
+Income
+Line 1
+Enter the number of months (1–12) you were covered by Medicare. If your premiums were paid by
+Medicaid or if you were not on Medicare, enter 0
+Lines 2-6
+Enter the gross income you received for each item listed. Do not list only the taxable portion. The gross
+amount should be clearly identified on the statement(s) you received from the payor. Do not include
+Medicare benefits on line 2 if they were paid on your behalf by a third party
+Line 7
+Review the following list and report any income you received from these sources that is not already
+included on lines 2-6
+You must report this income:
+• Inheritance
+• Temporary Assistance for Needy Families (T A N F)
+
+--- PDF page 10 of 16 ---
+
+10
+• Life Insurance Distributions (exclude funeral expenses)
+• Alimony
+• Lottery and Gambling Winnings
+• All Taxable Income
+• Rental Income or Loss (exclude expenses, but not depreciation)
+• Capital Gains
+• Royalties
+• Commissions
+• Stock Dividends or Rights (only if reported on federal income tax return)
+• Disability Insurance Settlements
+• Tier 1 & 2 Railroad Retirement
+• Disability Payments
+• Veterans Benefits
+• Farm Income or Loss (exclude expenses, but not depreciation)
+• Worker’s Compensation
+Do not report this income:
+• Capital Losses or Return of Capital
+• Home Care Allowances or Adult Foster Care Assistance
+• Child Support Received
+• Income Tax Refunds
+• Colorado P T C Rebates Received from a prior year
+• Veterans Service-connected Disability (permanent)
+• Gifts
+• Welfare Payments Received for Dependent Children
+• Heat/Fuel Assistance such as Low-income Energy Assistance Program (LEAP)
+Expenses
+Line 8
+Enter the total amount of property tax you paid, if any. Do Not include any supplement/assistance that was
+paid by the Senior Homestead Exemption. Include only taxes that you paid in the calendar year 2025.
+Line 9
+Enter the total rent you paid for January 1 to December 31, 2025, if any.
+Line 10
+Enter the total heat/fuel expenses you paid to heat your home during 2025, if any. Do Not include any
+heat/fuel expenses that were included in your rent payment.
+
+--- PDF page 11 of 16 ---
+
+11
+Line 11
+Check the appropriate box to indicate whether your meals were included in your rent. If meals
+were included for only part of the time you paid rent, enter how much rent was paid when your
+meals were included.
+Line 12
+Check the appropriate box to indicate whether your heat/fuel was included in your rent. If heat/fuel
+was included for only part of the time you paid rent, enter how much rent was paid when your heat/
+fuel was included.
+Line 13
+In order to qualify for the TABOR State Sales Tax Refund, your PTC application must be filed by
+October 15, 2026. The Department of Revenue will evaluate whether you qualify for the TABOR State
+Sales Tax Refund. If you qualify, the amounts added to your rebate will be $19 if you are applying single
+or $38 if you are applying joint.
+Direct Deposit
+You are not required to enroll in Direct Deposit, but it
+is highly recommended. For faster processing of your
+rebate, enter the routing and account numbers and
+account type. Include hyphens, but do not enter spaces
+or special symbols. We recommend that you contact
+your financial institution to ensure you are using the
+correct information and that they will honor a direct deposit. See the sample check to assist you in
+finding the account and routing numbers.
+Intercepted Rebates
+The Department will intercept your rebate if you owe back taxes or if you owe a balance to another
+Colorado government agency. If you are filing a joint application and only one party is responsible for
+the unpaid debt, you may file a written claim to Colorado Department of Revenue, Injured Spouse
+Desk, P O Box 17087 Denver, CO 80217-0087. Claims must include copies of all W-2, W-2G, any 1099
+and/or Third Party Query Procedure (T P Q Y) Benefits Planning Query Handbook (B P Q Y) statements
+received by both parties. Do Not include your claim with this application. It will not be processed.
+Signature(s)
+Sign and date your application. Failure to sign and date your application will cause delays and/or denial
+of your rebate.
+Filers without a Social Security Number or I T I N
+Individuals who do not have a Social Security Number or I T I N may still be eligible for the P T C
+rebate. These individuals can access an application at Tax.Colorado.gov/alt-ID-PTC-Rebate. Do not
+complete the alternate application if you have a social security number or I T I N. If you have a social
+security number or I T I N you must use one of those I D numbers to apply using the application in this
+instruction book.
+Do not include the
+check numberAccount Number
+9-Digit Routing Number
+
+--- PDF page 12 of 16 ---
+
+12
+Special Circumstances
+Married Persons: If you were legally married but never divorced, then you are still considered married.
+This is true even if you have a legal separation. If you are married, you must include all information
+about your spouse including all income and expenses s/he had in 2025. (Unless one spouse within a
+married couple resides in a nursing home/assisted living center, see below for more details.)
+Non-married Persons Sharing a Home: If you share a home with another adult and you share the
+expenses of the home, please note the following:
+Property Tax
+One Owner: Only the owner of the home should enter the property tax amount on their
+application. If the other person living in the home pays the owner rent, the owner must
+report the rent as income on line 7 and the renter can report the rent expense on their
+application on line 9.
+or
+Joint Ownership: Each owner may enter the property tax amount they paid on their own
+application. The amount should be calculated according to their ownership percentage in the
+property. Enter the appropriate amount on line 8 of each person’s application.
+Rent and/or Heat/Fuel
+Each qualified person may enter the amount of rent and/or heat/fuel expenses on lines 9 and 10 of
+their own application.
+Example: Bob and Joe share an apartment and they split expenses. Bob pays 55% and Joe pays 45%.
+Their rent is $4,800 and their heat/fuel is $400. Bob should list $2,640 on line 9 and $220 on line 10.
+Joe will list $2,160 on line 9 and $180 on line 10.
+Nursing Home Residents: Persons living in nursing homes or assisted living centers are not eligible
+for the P T C Rebate unless one of the following applies:
+• The applicant was in assisted living for only part of the year, and
+• Before they moved into assisted living, they paid rent and/or heat/fuel. In this case, the rent
+rebate is based on 20% of the rental expenses and 100% of the total income received;
+or
+• They paid 2024 property taxes while residing in assisted living during 2025. In this case, they
+may report the full amount of property tax paid.
+or
+• Only one spouse within a married couple resides in a nursing home/assisted living center.
+The spouse who maintains the home may file as a single person to report his/her income
+and expenses only.
+Deceased Persons: Surviving spouses or legal representatives may file a P T C application on behalf
+of a deceased person whose date of death was during the application year. Complete the application
+as usual. You must mark the box next to the name of the deceased person. Write “Deceased” in large
+letters in the white space above the tax year of the return. Write “Filing as Surviving Spouse” or “Filing
+as Legal Representative” after your signature. Be sure to also complete and include form D R 0102 and
+a copy of the death certificate with the application.
+
+--- PDF page 13 of 16 ---
+
+13
+Rebate Status
+You must allow a minimum of 12 weeks to process your application. To check the status of your P T C
+Rebate, follow these steps:
+1. Visit Colorado.gov/RevenueOnline
+2. Click on “Request a Letter I D” in the Additional Services section. Fill in the requested information.
+You will receive the Letter I D by mail in about 2 weeks.
+3. After you receive the Letter I D, return to Colorado.gov/RevenueOnline
+4. Click on “Colorado Property Tax, Rent, and Heat Rebate (P T C)” in the “Where’s My Refund?” section.
+5. Click the down-arrow next to Account Type and select Property Tax/Rent/Heat Rebate.
+6. S S N is the default setting or you can click the down arrow to select I T I N.
+7. Enter your S S N or I T I N.
+8. Enter your Letter I D, then click OK.
+Do Not call to check your status before April 20, 2026. Please note that the phone wait times can
+be very long, so we recommend that you use the internet instead. The rebate status on the internet
+provides the most current information available. Please note that our internet system is not able to
+provide your rebate status if you do not apply using your S S N or I T I N. If you applied using an alternate
+I D, you may call the call center line if you need to check on the status of your rebate payment.
+Federal Credit and Colorado Insurance Programs
+Individuals with lower income and/or those who have qualifying children may be eligible for a refund
+resulting from the federal and/or state Earned Income Tax Credit (E I T C), the federal Child Tax Credit,
+and/or low-cost health insurance through Child Health Plan Plus (C H P+). You may obtain additional
+information regarding the federal E I T C online at IRS.gov or by calling Colorado United Way at 211.
+Additional information regarding C H P+ can be found online at HCPF.Colorado.gov/CHP or by calling
+1-800-359-1991.
+Preregistration for Applicants Who Do Not Have an S S N or I T I N
+P T C applicants who have a social security number (S S N) or individual taxpayer identification number
+(I T I N) must use these I D numbers to apply. Applicants who do not have an S S N or I T I N, but who
+otherwise qualify for the benefit, should pre-register by completing D R 0019 Application for P T C
+Alternate Identification and sending the form and required documentation to Colorado Department of
+Revenue, Service Center Section, P O Box 17087, Denver, CO 80217-0087. Applicants must include
+on the form D R 0104P T C a valid Colorado driver license number or Colorado identification number,
+if available. On the form D R 0104P T C application, the following may be written in the boxes for driver
+license/I D number if the applicant does not have those forms of I D:
+• “Military”: U.S. military card or military dependent’s I D card
+• “Coast”: U.S. Coast Guard Merchant Mariner Card
+• “Tribal”: Native American Tribal Document
+• “Other”: Other forms of I D are accepted. See the information below.
+• “Waiver”: In some circumstances an identification waiver may be obtained.
+
+--- PDF page 14 of 16 ---
+
+14
+Applicants may obtain additional information regarding Accepted Forms of Identification and
+the Waiver Process either online at Tax.Colorado.gov or by phone by calling 303-238-7378. P T C
+applicants who do not have a Colorado driver license or I D card number must include with their form
+D R 0104PTC a photo-quality color copy of any one of the other accepted forms of identification.
+Documents that are business card size must be enlarged to 200% or twice their original size.
+Valid driver licenses from other states will not be accepted because P T C applicants must be
+full-year Colorado residents. Note: If you have already obtained a waiver from the identification
+requirements, you do not need to obtain another waiver. The waiver is already on file with the Colorado
+Department of Revenue.
+P T C applications will be denied until the required identification information is submitted.
+Taxpayer Service Centers
+If you need assistance, information, forms, or have questions, we have 5 service center locations
+across the state in Colorado Springs, Denver Metro, Grand Junction, Fort Collins, and Pueblo.
+Addresses, directions, operating hours, and appointment scheduling are available on our webpage at
+Tax.Colorado.gov/Visit-a-Service-Center.
+Department of Revenue Phone Numbers
+Taxpayer Assistance: 303-238-SERV (7378)
+Driver License/I D Card Info: 303-205-5600
+T T Y/T T D Service: 800-659-2656
+
+--- PDF page 15 of 16 ---
+
+15
+¿TERMINÓ DE SOLICITAR
+SU REEMBOLSO DE PTC?
+¡NO SE DETENGA AHÍ!
+Usted puede calificar para beneficios adicionales,
+créditos fiscales y reembolsos, ¡incluso si no
+necesita presentar una declaración!
+¡No se lo pierda! Visite HaciaAdelanteColorado.org
+
+--- PDF page 16 of 16 ---
+
+16
+Please read all instructions before completing the forms.
+STATE OF COLORADO
+DEPARTMENT OF REVENUE
+Official State of
+Colorado Publication
+Do not mail application until after January 1.
+PRSRT STD
+U.S. POSTAGE
+PAID
+DENVER CO
+PERMIT NO. 212
+Have you applied for LEAP?
+You may be eligible to receive assistance with your heating bills through LEAP. You may also be
+eligible to receive free home energy saving services like window caulking and attic insulation.
+Please call toll free 1-866-HEAT-HELP for more information.

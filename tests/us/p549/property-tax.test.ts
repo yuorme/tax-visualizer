@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import residences from "../../../data/us/2026/publication/senior-residences.json" with { type: "json" };
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { child, complete, scenario } from "../p5/helpers.ts";
 import { near, year } from "../p414-west/production.ts";
@@ -17,6 +18,7 @@ function owner(
   const s = scenario([wages], dependent ? "head-of-household" : "single");
   if (dependent) s.filingUnit.dependents.push(dependent);
   s.home = `US-${code}`;
+  if (code === "MT" && age === 64) s.seniorResidence = "launch-2026"; // Zero 2EC receipts unless specified below.
   s.filingUnit.adults[0].age = age;
   s.household = {
     homeValue,
@@ -130,7 +132,9 @@ for (const { homeValue, bill, relief } of [
   });
 }
 
-test("Montana includes the state EITC in Schedule 2EC income for the expense addback", () => {
+test("Montana includes the state EITC in Schedule 2EC income for the expense addback", t => {
+  // The p549 worksheet assumes last year's federal and state EITCs were received during this claim year.
+  t.mock.property(residences.workingAgeClaims["US-MT"], "mtRefundsReceived", 2168 + 434);
   const dependent = child("child", {
     age: 18,
     childTaxCreditQualifyingChild: false,

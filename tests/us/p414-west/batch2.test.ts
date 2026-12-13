@@ -24,6 +24,7 @@ function montanaOwner() {
 
 function montanaRenter(months: number) {
   const scenario = moved("tx-renting-family", "US-MT");
+  scenario.seniorResidence = "launch-2026"; // No refundable credit receipts during the claim year.
   const { filingUnit, household } = scenario;
   filingUnit.filingStatus = "single";
   filingUnit.adults.pop();

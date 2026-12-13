@@ -1,0 +1,13 @@
+{
+  "coloradoRailroad": { "subtraction": 20400, "stateTax": 1580, "federalTax": 7104, "annualTax": 12890.8 },
+  "utahRenter": { "priorIncome12000": 1140, "priorIncome30000": 660 },
+  "utahFiledTax": 968,
+  "utahRemarriedOwnerTotal": -575,
+  "coloradoDisabilityRuledOutTax": 0,
+  "montanaFullyOffsetOwnerTotal": 0,
+  "montanaReceipts": [
+    { "age": 62, "wages": 29000, "benefits": 6000, "monthlyRent": 1000, "receipts": 3000, "before": 272, "after": 159 },
+    { "age": 64, "wages": 22000, "benefits": 22000, "monthlyRent": 1208, "receipts": 1000, "before": 60, "after": 0 }
+  ],
+  "montanaCap": 532
+}
