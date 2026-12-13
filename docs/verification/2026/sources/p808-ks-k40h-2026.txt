@@ -1,0 +1,39 @@
+Title: 2026 Homestead or Property Tax Refund for Homeowners Instruction Booklet
+URL: https://www.ksrevenue.gov/pdf/k-40hbook26.pdf
+Fetched: 2026-12-13
+SHA-256 of the original: 47f353e660f448954582b2f72af3d0d462f7e61f000dbca138f35f94d48f7721
+Extraction: pp. 2–5, selected K-40H instructions summarized; p. 3 numeric table transcribed in income order.
+
+The owner must own and occupy a Kansas homestead and reside in Kansas all year. The home value limit is $350,000.
+The owner must meet the full-year age 55, disability/blindness, qualifying veteran or qualifying child rules.
+A dependent child must live with the owner all year and be under 18 all year.
+Line 4 is Kansas AGI for filers or all wages for nonfilers, plus federal EITC actually received during 2026
+(usually from the 2025 return). Line 6 includes 50% of qualifying Social Security. Line 7 includes pensions
+already omitted from line 4. Line 13 caps eligible general property tax on line 12 at $700. Line 15 applies
+the percentage on line 14 to line 13. The minimum paid award is $5.
+K-40PT, K-40SVR and K-40H are mutually exclusive. K-40PT includes all qualifying Social Security and limits
+income to $25,968. K-40SVR uses Kansas AGI, an income limit of $59,436 and the qualifying base-year bill.
+
+Line 10 income through,Line 14 refund percent
+6000,100
+7000,96
+8000,92
+9000,88
+10000,84
+11000,80
+12000,76
+13000,72
+14000,68
+15000,64
+16000,60
+17000,55
+18000,50
+19000,45
+20000,40
+21000,35
+22000,30
+23000,25
+24000,20
+25000,15
+26000,10
+44431,5
