@@ -1,0 +1,7 @@
+[
+  { "name": "ordinary private", "exclusions": {}, "ndTaxable": 99774, "ndTax": 979 },
+  { "name": "railroad pension", "exclusions": { "railroad": 20000 }, "ndTaxable": 79774, "ndTax": 589 },
+  { "name": "licensed peace officer", "exclusions": { "peaceOfficer": 20000 }, "ndTaxable": 79774, "ndTax": 589 },
+  { "name": "military retirement", "exclusions": { "military": 20000 }, "ndTaxable": 79774, "ndTax": 589 },
+  { "name": "private and military", "exclusions": { "military": 8000 }, "ndTaxable": 91774, "ndTax": 823 }
+]
