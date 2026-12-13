@@ -283,12 +283,10 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ri-income-law
-            - p4-ne-ri-resident-2026
+            - p766-ri-resident-final
           vintage: "2026"
-          basis: derived
-          estimated: true
-          derivation: "Apply the enacted percentage and liability limit using lines 19-22 of the draft 2026
-            resident Schedule I. Recheck line references on the final form under #669."
+          basis: published
+          estimated: false
         filingStatuses:
           - single
           - head-of-household

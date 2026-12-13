@@ -1,14 +1,8 @@
 import { federallyClaimable } from "../../../../../contracts/household.ts";
-import {
-  applicableCareRate,
-  careEarningsBounds,
-  creditExpenseBounds,
-  section21Expenses,
-} from "../../../../federal/care.ts";
+import { applicableCareRate, careEarningsBounds, creditExpenseBounds } from "../../../../federal/care.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
-import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { hasForm2441Lines, maximumCareEarnings } from "../../form-2441-match.ts";
+import { compatibleCareClaim, hasForm2441Lines, maximumCareEarnings } from "../../form-2441-match.ts";
 import { CoverageError, federalLines, group, number } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment } from "../../types.ts";
 import { arrayNumber, datumArray } from "./common.ts";
@@ -87,7 +81,12 @@ function basisRange(
   const [basisLow, basisHigh] = filedBasis;
   const lowNet = Math.max(net ?? 0, basisLow);
   const highNet = net ?? Infinity;
-  const lowEarn = Math.max(lowerEarnings, basisLow);
+  // Form 2441 lines 18–25 limit the filed exclusion to each spouse's earnings.
+  const lowEarn = Math.max(
+    lowerEarnings,
+    basisLow,
+    input.federalCareSource === "household" ? 0 : (lines.careExcludedBenefits ?? 0),
+  );
   const minExcluded = excluded ?? 0;
   const maxExcluded = Math.min(
     excluded ?? Math.min(upperEarnings, number(p, "maximum-excluded-benefits", "USD/year")),
@@ -140,22 +139,11 @@ export const hawaiiCare: CreditComponentDefinition = {
     const claim = unit.dependentCare ?? unit.paScheduleDC;
     if (!hasForm2441Lines(lines) && !unit.dependentCare?.persons.length && !unit.paScheduleDC) return { amount: 0 };
     const worksheet = group(params["federal-worksheet"], "federal-worksheet");
-    const payments = claim && section21Expenses(unit, worksheet);
-    const savedNet = payments && decimalSum(...payments);
-    // A zero line 11 alone does not disqualify state expenses. A differing filed worksheet,
-    // including a new net payment or person count, supersedes the old claim.
-    const declared =
-      !!claim &&
-      (!filed ||
-        (lines.careExpenseBasis === undefined &&
-          lines.careTentativeCredit === undefined &&
-          !(lines.dependentCareCredit > 0) &&
-          (lines.careNetExpenses === undefined || lines.careNetExpenses === savedNet) &&
-          (lines.careQualifyingPersons === undefined || lines.careQualifyingPersons === payments?.length)));
-    const net = lines.careNetExpenses ?? (declared ? savedNet : undefined);
-    const count = lines.careQualifyingPersons ?? (declared ? payments?.length : undefined);
+    const saved = compatibleCareClaim(env, worksheet);
+    const net = lines.careNetExpenses ?? saved?.net;
+    const count = lines.careQualifyingPersons ?? saved?.count;
     if ((!filed && !claim) || count === 0 || net === 0) return { amount: 0 };
-    const excluded = lines.careExcludedBenefits ?? (declared ? (claim.excludedDependentCareBenefits ?? 0) : undefined);
+    const excluded = lines.careExcludedBenefits ?? (saved && (saved.excluded ?? 0));
     const federalRate = applicableCareRate(Math.round(federal.adjustedGrossIncome), unit.filingStatus, worksheet);
     const basis =
       lines.careExpenseBasis !== undefined ? fixed(lines.careExpenseBasis) : creditExpenseBounds(federal, federalRate);
@@ -167,7 +155,7 @@ export const hawaiiCare: CreditComponentDefinition = {
         n,
         net === undefined ? undefined : Math.round(net),
         excluded,
-        declared,
+        saved !== undefined,
         basis,
       );
       return range ? [range] : [];

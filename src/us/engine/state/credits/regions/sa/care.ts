@@ -8,7 +8,12 @@ import {
 import { type Fields, group } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { checkClaimedCareRange } from "../../claimed-care.ts";
-import { hasForm2441Lines, maximumCareEarnings, reportedCareCredit } from "../../form-2441-match.ts";
+import {
+  compatibleCareClaim,
+  hasForm2441Lines,
+  maximumCareEarnings,
+  reportedCareCredit,
+} from "../../form-2441-match.ts";
 import { CoverageError, federalLines, number, percentage } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment } from "../../types.ts";
 import { georgiaChild } from "./rules.ts";
@@ -42,31 +47,33 @@ export function expenseBasis(env: CreditEnvironment, worksheet: Fields): readonl
   const unit = input.filingUnit;
   const federal = federalLines(input);
   const lines = federal.additionalLines;
-  const count = lines.careQualifyingPersons;
   const cap = (one: boolean) =>
     number(worksheet, one ? "expense-limit-one-person" : "expense-limit-two-or-more-persons", "USD/year");
-  if (count === 0) return [0, 0];
+  if (lines.careQualifyingPersons === 0) return [0, 0];
   if (lines.careExpenseBasis !== undefined) return [lines.careExpenseBasis, lines.careExpenseBasis];
   if (!hasForm2441Lines(lines)) return householdBasis(env, worksheet);
   if (lines.careEarnedIncomeLimit === 0 || lines.careNetExpenses === 0) return [0, 0];
-  const filedCredit = lines.careTentativeCredit !== undefined || lines.dependentCareCredit > 0;
-  // Saved limits may describe a different claim. Filed credit lines already reflect its earnings and benefits.
-  const saved = filedCredit ? undefined : unit.paScheduleDC;
-  const excluded =
-    lines.careExcludedBenefits ??
-    (!filedCredit ? (unit.dependentCare ?? saved)?.excludedDependentCareBenefits : undefined);
-  const net = lines.careNetExpenses === undefined ? undefined : Math.round(lines.careNetExpenses);
+  const saved = compatibleCareClaim(env, worksheet);
+  const count = lines.careQualifyingPersons ?? saved?.count;
+  const excluded = lines.careExcludedBenefits ?? saved?.excluded;
+  const payments = lines.careNetExpenses ?? saved?.net;
+  const net = payments === undefined ? undefined : Math.round(payments);
   const earnings = lines.careEarnedIncomeLimit;
+  const earningsEnv =
+    !saved && (unit.dependentCare || unit.paScheduleDC)
+      ? { ...env, input: { ...input, filingUnit: { ...unit, dependentCare: undefined, paScheduleDC: undefined } } }
+      : env;
   const [earningsLow, earningsHigh] =
     earnings !== undefined
       ? [earnings, earnings]
-      : filedCredit
-        ? [Math.round(Math.min(...input.workers.map(w => w.federalIncomeWages))), Infinity]
-        : currentEarnings(env, worksheet, count, unit.dependentCare !== undefined);
-  let low =
-    excluded === undefined
-      ? 0
-      : Math.min(net ?? 0, earningsLow, Math.max(0, cap(count === undefined || count === 1) - excluded));
+      : currentEarnings(earningsEnv, worksheet, count, !!saved && unit.dependentCare !== undefined);
+  // Part III limits the exclusion by the same filed lower earner before it reduces the line 3 ceiling.
+  const maximumExcluded = excluded ?? earnings ?? Infinity;
+  let low = Math.min(
+    net ?? 0,
+    Math.max(earningsLow, excluded ?? 0),
+    Math.max(0, cap(count === undefined || count <= 1) - maximumExcluded),
+  );
   let high = Math.min(net ?? Infinity, earningsHigh, Math.max(0, cap(count === 1) - (excluded ?? 0)));
   // Invert the whole-dollar tentative line, allowing every basis that rounds to it.
   const rate = applicableCareRate(Math.round(federal.adjustedGrossIncome), unit.filingStatus, worksheet);

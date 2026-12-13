@@ -27,6 +27,7 @@ function filed(state: State, lines: Record<string, number>, options: Partial<Fix
     year,
   );
   assert.equal(input.federal.pass, "final");
+  input.federalCareSource = "filed";
   input.federal.lines.taxBeforeCredits = 1500;
   input.federal.lines.additionalLines = lines;
   return input;
@@ -207,4 +208,89 @@ test("Schedule X bounds a partially filed monthly supplement at the $15 state-cr
   // $110 federal supplement: concentrate it for $60 in Hawaii or spread it across three months for zero.
   expectCredit(credit(5110), hi.monthlyMinimum);
   expectCredit(credit(5112), "gap");
+});
+
+test("Hawaii discards saved payments when the filed exclusion changes", () => {
+  const lines = { careQualifyingPersons: 1, careEarnedIncomeLimit: 50000, careExcludedBenefits: 700 };
+  const input = filed("US-HI", lines);
+  input.filingUnit.paScheduleDC = {
+    qualifyingExpenses: [0],
+    excludedDependentCareBenefits: 0,
+    receivedFederalCredit: false,
+  };
+  expectCredit(input, "gap");
+  input.filingUnit.paScheduleDC.excludedDependentCareBenefits = 700;
+  expectCredit(input, hi.zero);
+  Object.assign(lines, { careNetExpenses: 12000 });
+  expectCredit(input, hi.confirmedPayment);
+});
+
+test("Hawaii uses filed earnings when saved months contradict them", () => {
+  const input = filed(
+    "US-HI",
+    { ...expenses(8000), careEarnedIncomeLimit: 1250 },
+    {
+      status: "married-filing-jointly",
+      wages: [50000, 0],
+    },
+  );
+  input.filingUnit.dependentCare = {
+    persons: [{ personId: "child-0", ageAtCare: 5, netExpenses: 8000 }],
+    deemedEarningsMonths: [],
+  };
+  expectCredit(input, hi.filedMonthsOverSaved);
+});
+
+test("RI discards a saved exclusion when the filed net payments change", () => {
+  const lines = { careQualifyingPersons: 1, careNetExpenses: 3000, careEarnedIncomeLimit: 50000 };
+  const input = filed("US-RI", lines);
+  input.filingUnit.paScheduleDC = {
+    qualifyingExpenses: [1000],
+    excludedDependentCareBenefits: 7500,
+    receivedFederalCredit: false,
+  };
+  expectCredit(input, "gap");
+  input.filingUnit.paScheduleDC.qualifyingExpenses = [3000];
+  expectCredit(input, ri.zero);
+  Object.assign(lines, { careExcludedBenefits: 0 });
+  expectCredit(input, ri.confirmedZeroExclusion);
+});
+
+test("Hawaii's filed exclusion proves enough earned income to cover the net payment", () => {
+  const input = filed(
+    "US-HI",
+    { ...expenses(900, 1, 1250), careExpenseBasis: 900 },
+    {
+      status: "married-filing-jointly",
+      wages: [50000, 0],
+    },
+  );
+  expectCredit(input, hi.exclusionProvesEarnings);
+});
+
+test("RI's filed earnings cap the unknown exclusion below the binding expense limit", () => {
+  const input = filed(
+    "US-RI",
+    { careQualifyingPersons: 2, careNetExpenses: 1000, careEarnedIncomeLimit: 1000 },
+    {
+      status: "married-filing-jointly",
+      wages: [69000, 1000],
+      income: 70000,
+      childAges: [4, 5],
+    },
+  );
+  expectCredit(input, ri.earningsBoundExclusion);
+});
+
+test("Hawaii gives each spouse six separate deemed months when both need the full supplement", () => {
+  const input = filed(
+    "US-HI",
+    { ...expenses(2000), careEarnedIncomeLimit: 2000 },
+    {
+      status: "married-filing-jointly",
+      wages: [500, 500],
+      income: 1000,
+    },
+  );
+  expectCredit(input, hi.separateSpouseMonths);
 });

@@ -8,7 +8,9 @@
     "federalLimit": 50,
     "lowUncertain": 0,
     "lastImmaterialNet": 175,
-    "firstMaterialNet": 176
+    "firstMaterialNet": 176,
+    "confirmedZeroExclusion": 263,
+    "earningsBoundExclusion": 88
   },
   "hi": {
     "bands": [
@@ -45,6 +47,10 @@
     "savedNonreceipt": 600,
     "filedStudent": 200,
     "ageThirteen": 0,
-    "ineligibleFiler": 0
+    "ineligibleFiler": 0,
+    "confirmedPayment": 1860,
+    "filedMonthsOverSaved": 200,
+    "exclusionProvesEarnings": 180,
+    "separateSpouseMonths": 425
   }
 }
