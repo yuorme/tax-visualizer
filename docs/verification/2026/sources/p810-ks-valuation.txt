@@ -1,0 +1,30 @@
+Title: 2026 Kansas Statutes
+URL: https://kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_045_0000_article/079_045_0022_section/079_045_0022_k/
+Fetched: 2026-12-13
+SHA-256 of the original: 3d3c0d277c1ebbdcc95cc376039b926b30aa711a64fe9af7e590cc7c77c67e97
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# 2026 Kansas Statutes
+
+### Measures Affecting This Section
+
+Enacted only
+
+- HB 2044 — Providing a income tax subtraction modification for amounts received as compensation for serving in the armed forces and providing that a person shall not lose eligibility for a homestead property tax refund claim or the selective assistance for effective senior relief (SAFESR) income tax credit if the appraised valuation of the homestead subsequently exceeds $350,000 after qualifying in a previous tax year. (amending · Enrolled)
+- HB 2074 — Including homestead renters as eligible to participate in certain homestead property tax refund claims. (amending · As Introduced)
+- SB 397 — Providing that a person shall not lose eligibility for a homestead property tax refund claim or the selective assistance for effective senior relief (SAFESR) tax credit if the appraised valuation of the homestead subsequently exceeds $350,000 after qualifying in a previous tax year. (amending · As Introduced)
+- SB 402 — Modifying the definition of household income for the homestead property tax refund act, providing for one homestead property tax refund claim form and providing an eligibility exception for claimants who are required to live away from the homestead by reason of health or other hardship, increasing the homestead appraised value thresholds for certain homestead refund claim provisions, extending the period of time to file homestead claims and providing for an increase in the maximum refund allowed, providing that a person shall not lose eligibility for a homestead property tax refund claim or the SAFESR tax credit if the appraised valuation of the homestead subsequently exceeds the applicable threshold after qualifying in a previous tax year and modifying the household income threshold, providing a cost-of-living adjustment for purposes of the SAFESR tax credit and prohibiting tax sales of residential property for certain qualifying individuals for taxes owed on residential property. (amending · As Introduced)
+- SB 455 — Restoring homestead renters as eligible to participate in certain homestead property tax refund claims. (amending · As Introduced)
+
+Prev | Article 45.—HOMESTEAD PROPERTY TAX REFUNDS | Next
+
+79-4522. Owner not entitled to homestead refund, when. A person owning or occupying a homestead for which the appraised valuation for property tax purposes exceeds $350,000 in any year shall not be entitled to claim a refund of property taxes under the homestead property tax refund act for any such year. The provisions of this section shall be part of and supplemental to the homestead property tax refund act.
+
+History: L. 2007, ch. 157, § 1; L. 2012, ch. 135, § 35; January 1, 2013.
+
+Prev | Article 45.—HOMESTEAD PROPERTY TAX REFUNDS | Next
+
+#### Related Statutes
+
+© 2026 Revisor of Statutes, State of Kansas

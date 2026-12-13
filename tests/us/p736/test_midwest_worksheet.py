@@ -2,6 +2,7 @@
 
 import json
 import unittest
+from pathlib import Path
 
 from midwest_worksheet import extract, kansas_homestead_refund, midwest_rows
 
@@ -41,6 +42,19 @@ class MidwestWorksheetTest(unittest.TestCase):
         for receipt, refund in [(0, 35), (9902, 35), (9903, 0), (10000, 0)]:
             with self.subTest(receipt=receipt):
                 self.assertEqual(kansas_homestead_refund(34529, receipt, 3112.69, rates), refund)
+
+    def test_filed_kansas_claim_goldens_against_independent_worksheet(self):
+        goldens = json.loads((Path(__file__).parents[1] / "p810" / "k40h-golden.json").read_text())
+        rates = [(int(r["Line 10 income through"]), int(r["Line 14 refund percent"]))
+                 for r in extract("p808-ks-k40h-2026.txt", "Line 10 income through,")]
+        incomes = {"hoh-child-care": 34529, "hoh-eitc-two-children": 16529, "mfj-eitc-two-children": 20529}
+        for profile, income in incomes.items():
+            case = goldens[profile]
+            for claim in case["claims"]:
+                with self.subTest(profile=profile, received=claim["received"]):
+                    refund = kansas_homestead_refund(income, claim["received"], 3112.69, rates)
+                    self.assertEqual(claim["refund"], refund)
+                    self.assertAlmostEqual(claim["signed"], case["unrefundedOwner"] - refund, places=2)
 
     def test_iowa_local_tax_uses_both_senior_tax_breaks(self):
         inputs = {

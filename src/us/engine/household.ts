@@ -23,10 +23,13 @@ import {
   seniorHouseholdProgram,
 } from "./household/senior-property.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
+import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
 export interface HouseholdOptions {
+  /** Filed Kansas claim facts for the home jurisdiction and scenario year. */
+  ksHomestead?: { year: UsScenario["year"]; claim: KansasClaim };
   salesTaxOverride?: { home: Jurisdiction; year: UsScenario["year"]; eligibleGeneralSalesTax: number };
 }
 export interface HouseholdJurisdictionResult extends UsJurisdictionResult {
@@ -127,6 +130,7 @@ function calculateBar(
   data: JurisdictionData,
   quantities: SharedHouseholdQuantities,
   actual?: number,
+  ksHomestead?: KansasClaim,
 ): Omit<HouseholdJurisdictionResult, "healthCost"> {
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
@@ -142,6 +146,7 @@ function calculateBar(
   // The first eligible year establishes the Missouri base bill. Only subsequent increases can qualify.
   const mayHaveOwnerRelief = freezeAge === undefined ? senior : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
+  if (ksHomestead) raw.ksHomestead = ksHomestead;
   const fullyRefundable =
     jurisdiction === "US-MO" && seniorProgram && moBillFullyRefundable(scenario, raw, seniorProgram);
   const resolved = resolveSeniorProperty(
@@ -348,6 +353,10 @@ export function calculateHousehold(raw: UsScenario, data: UsYearData, options: H
   const actual =
     override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;
   const quantities = resolveQuantities(scenario, data, actual);
+  const ksClaim =
+    scenario.home === "US-KS" && options.ksHomestead?.year === scenario.year
+      ? ksClaimSchema.parse(options.ksHomestead.claim)
+      : undefined;
   const healthCost = health(quantities.workers);
   return {
     year: data.year,
@@ -360,6 +369,7 @@ export function calculateHousehold(raw: UsScenario, data: UsYearData, options: H
         column,
         quantities,
         column.jurisdiction === scenario.home ? actual : undefined,
+        column.jurisdiction === "US-KS" ? ksClaim : undefined,
       ),
       healthCost,
     })),

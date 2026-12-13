@@ -77,6 +77,24 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
       ["hoh-child-care", "hoh-eitc-two-children", "mfj-eitc-two-children"].some(
         profile => run.id === `KS/${profile}/owner`,
       );
+    if (run.state === "KS" && missingCredit) {
+      assert.equal(run.complete, false, run.id);
+      const election = sample.result.incomeTax;
+      assert.equal(election.status, "incomplete");
+      assert.ok(
+        election.gaps.some(gap => gap.path === "ksHomestead.federalEitcReceived"),
+        run.id,
+      );
+    }
+    if (run.state === "KS" && run.complete) {
+      const election = sample.result.incomeTax;
+      assert.equal(election.status, "complete");
+      const credit = election.value.stateTaxes
+        .flatMap(r => r.refundableCredits)
+        .find(c => c.programId === "ks-homestead-deferred");
+      assert.ok(credit, run.id);
+      assert.equal(credit.amount, Number(sheet["ks-homestead-deferred"]), run.id);
+    }
     if (run.complete) {
       assert.equal(run.handDelta === undefined, missingCredit, run.id);
       assert.equal(run.handComponents.length === 0, missingCredit, run.id);
@@ -90,7 +108,7 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
     IA: [30, 0, 0],
     IL: [30, 0, 0],
     IN: [23, 0, 7],
-    KS: [19, 3, 8],
+    KS: [19, 0, 11],
     MI: [22, 0, 8],
     MN: [17, 5, 8],
     MO: [30, 0, 0],
@@ -202,7 +220,7 @@ test("Indiana omits both county calculations when the senior owner's paid bill i
   assert.ok(acceptsRun(renter.run()));
 });
 
-test("Missing Nebraska claim facts and unmodeled Kansas refunds cannot pass the hand check", () => {
+test("Missing Nebraska claim facts and Kansas EITC receipts cannot pass the hand check", () => {
   const ne = fixture("NE/single/owner");
   assert.equal(ne.sheet["ne-community-college-credit"], "");
   assert.equal(ne.run().handDelta, undefined);
