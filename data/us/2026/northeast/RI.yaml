@@ -275,7 +275,7 @@ incomeTax:
           refundable: true
           eligibility: Entitled to federal EITC; use current statutory refundable credit, not pre2015 rates.
       - id: ri-child-dependent-care
-        program: ri-child-dependent-care
+        program: ri-schedule-i-care-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -283,9 +283,12 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ri-income-law
-          vintage: current statute
-          basis: published
-          estimated: false
+            - p4-ne-ri-resident-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Apply the enacted percentage and liability limit using lines 19-22 of the draft 2026
+            resident Schedule I. Recheck line references on the final form under #669."
         filingStatuses:
           - single
           - head-of-household
@@ -303,12 +306,7 @@ incomeTax:
               basis: published
               estimated: false
           refundable: false
-          eligibility: Allowed federal child/dependent-care credit, limited by RI regular tax; no expense assumed when
-            household supplies no childcare input.
-          modelled-at-launch: false
-          not-yet-modelled: true
-          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-            computed. Retain statutory parameters for future implementation.
+          eligibility: RI-1040 Schedule I lines 19-22 use the federal allowable care credit up to RI income tax.
   federalSubtraction:
     status: available
     programs:

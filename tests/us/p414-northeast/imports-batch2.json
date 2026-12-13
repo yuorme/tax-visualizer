@@ -16,7 +16,9 @@
     },
     {
       "path": "data/us/2026/northeast/RI.yaml",
-      "sha256": "2bbf89c9922199fa8fc267c53f994ce862e420b3cf5acb763022fcde057b554a"
+      "sha256": "2bbf89c9922199fa8fc267c53f994ce862e420b3cf5acb763022fcde057b554a",
+      "productionSha256": "5a24661cc7eaacb8f2ea64075e40c440e496f50339ac61334687f7f29051d367",
+      "change": "Rhode Island Schedule I, https://github.com/yuorme/tax-visualizer/issues/766"
     },
     {
       "path": "docs/verification/2026/sources/p4-ne-eia-fuel-2026.txt",

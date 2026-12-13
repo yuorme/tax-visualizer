@@ -9,6 +9,7 @@ import { input as paInput } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import care763 from "../p763/golden.json" with { type: "json" };
 import care765 from "../p765/golden.json" with { type: "json" };
+import care766 from "../p766/golden.json" with { type: "json" };
 import care767 from "../p767/golden.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
@@ -296,6 +297,11 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
       const actual = stateResult(s, data);
       assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.federal);
       assert.equal(actual.credit(id), amount);
+    } else if (jurisdiction === "US-RI" || jurisdiction === "US-HI") {
+      const actual = stateResult(s, data);
+      assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.federal);
+      const id = jurisdiction === "US-RI" ? "ri-child-dependent-care" : "hi-dependent-care-credit";
+      assert.equal(actual.line(`credit:${id}:applied`), care766.ordinary[jurisdiction]);
     } else if (jurisdiction === "US-DE" || jurisdiction === "US-GA" || jurisdiction === "US-SC") {
       const actual = stateResult(s, data);
       assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.federal);

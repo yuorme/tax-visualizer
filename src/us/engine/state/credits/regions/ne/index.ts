@@ -5,6 +5,7 @@ import { incomeCredits } from "./income.ts";
 import { maineCare } from "./maine-care.ts";
 import { massachusettsFamily } from "./massachusetts-family.ts";
 import { pennsylvaniaCredits } from "./pennsylvania.ts";
+import { rhodeIslandCare } from "./rhode-island-care.ts";
 import { vermontCredits } from "./vermont.ts";
 
 export { newJerseyPropertyCredit } from "./housing.ts";
@@ -15,6 +16,7 @@ export const credits: CreditRegistry = {
   "ma-child-family-2026": massachusettsFamily,
   ...careCredits,
   ...maineCare,
+  "ri-schedule-i-care-v1": rhodeIslandCare,
   ...housingCredits,
   ...pennsylvaniaCredits,
   ...vermontCredits,
