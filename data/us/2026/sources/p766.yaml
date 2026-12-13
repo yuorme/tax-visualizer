@@ -1,0 +1,14 @@
+p766-hi-care-law:
+  label: HRS §235-55.6, expenses for household and dependent care services necessary for gainful employment
+  publisher: Hawaii Legislature
+  url: https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0055_0006.htm
+  vintage: "2026 statute"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p766-ri-resident-final:
+  label: 2026 RI-1040 resident instructions, Schedule I
+  publisher: Rhode Island Division of Taxation
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-12/2026%201040R%20Instructions_FINAL.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final

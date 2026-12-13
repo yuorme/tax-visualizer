@@ -65,14 +65,20 @@ test("Northeast batch 2 pins every collector import and the exact reviewed-chang
         file.change,
         file.path.endsWith("/MA.yaml")
           ? "Massachusetts Form 1 line 46, https://github.com/yuorme/tax-visualizer/issues/669"
-          : "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)",
+          : file.path.endsWith("/RI.yaml")
+            ? "Rhode Island Schedule I, https://github.com/yuorme/tax-visualizer/issues/766"
+            : "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)",
         file.path,
       );
       changed.push(file.path);
     }
     paths.add(file.path);
   }
-  assert.deepEqual(changed, ["data/us/2026/northeast/MA.yaml", "data/us/2026/northeast/NJ.yaml"]);
+  assert.deepEqual(changed, [
+    "data/us/2026/northeast/MA.yaml",
+    "data/us/2026/northeast/NJ.yaml",
+    "data/us/2026/northeast/RI.yaml",
+  ]);
   for (const code of codes) {
     assert.ok(paths.has(`data/us/2026/northeast/${code}.yaml`));
     for (const kind of packetKinds) assert.ok(paths.has(`tests/us/p4-ne/packets/${code}-${kind}.json`));

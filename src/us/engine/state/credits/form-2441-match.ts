@@ -1,4 +1,10 @@
-import { applicableCareRate, form2441, netCareExpense } from "../../federal/care.ts";
+import {
+  applicableCareRate,
+  careEarningsBounds,
+  form2441,
+  netCareExpense,
+  section21Expenses,
+} from "../../federal/care.ts";
 import { type Fields, group, number, program } from "../../federal/parameters.ts";
 import { decimalSum } from "../../wage-arithmetic.ts";
 import { roundProduct } from "../federal-deduction/rounding.ts";
@@ -16,6 +22,44 @@ export function hasForm2441Lines(lines: Record<string, number>) {
     "careTentativeCredit",
     "dependentCareCredit",
   ].some(key => key in lines);
+}
+
+/** A partial filed return can reuse a saved claim only while its worksheet facts still agree. */
+export function compatibleCareClaim(env: CreditEnvironment, worksheet: Fields) {
+  const { input } = env;
+  const unit = input.filingUnit;
+  const claim = unit.dependentCare ?? unit.paScheduleDC;
+  if (!claim) return;
+  const lines = federalLines(input).additionalLines;
+  const filed = input.federalCareSource !== "household" && hasForm2441Lines(lines);
+  if (
+    filed &&
+    (lines.careExpenseBasis !== undefined || lines.careTentativeCredit !== undefined || lines.dependentCareCredit > 0)
+  )
+    return;
+  const payments = section21Expenses(unit, worksheet);
+  const count = payments.length;
+  const net = decimalSum(...payments);
+  const excluded = claim.excludedDependentCareBenefits;
+  if (filed) {
+    if (
+      (lines.careNetExpenses !== undefined && lines.careNetExpenses !== net) ||
+      (lines.careQualifyingPersons !== undefined && lines.careQualifyingPersons !== count) ||
+      (lines.careExcludedBenefits !== undefined && lines.careExcludedBenefits !== (excluded ?? 0))
+    )
+      return;
+    const earned = lines.careEarnedIncomeLimit;
+    const savedEarned = unit.paScheduleDC?.earnedIncomeLimit;
+    if (earned !== undefined && savedEarned !== undefined && earned !== savedEarned) return;
+    const limit = earned ?? savedEarned;
+    if (limit !== undefined && (excluded ?? 0) > limit) return;
+    if (limit !== undefined || excluded) {
+      const { lower } = careEarningsBounds(unit, input.workers, count, worksheet);
+      const upper = maximumCareEarnings(env, count, worksheet, unit.dependentCare !== undefined);
+      if ((limit !== undefined && limit < lower) || Math.max(limit ?? 0, excluded ?? 0) > upper) return;
+    }
+  }
+  return { net, count, excluded };
 }
 
 /** Receipt on a filed return takes precedence over an older saved declaration. */

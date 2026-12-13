@@ -56046,19 +56046,13 @@ incomeTax:
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: "Common-case scope per orchestrator #425: No special adoption, business, investment,
-            renewable-energy installation, disability or carryover credits. Paid dependent-care expenses
-            absent from contract, assumed0; parameterized ordinary food/EITC/renter credits retained."
+          derivation: "Common-case scope per #425 excludes special adoption, business, investment,
+            renewable-energy, disability and carryover claims."
         params:
           model-enabled: false
-          assumptions: No special adoption, business, investment, renewable-energy installation, disability or carryover
-            credits. Paid dependent-care expenses absent from contract, assumed0; parameterized ordinary
-            food/EITC/renter credits retained.
-          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
-            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
-            assumption does not erase the inventory."
-      - id: hi-dependent-care-credit-unmodelled
-        program: hi-dependent-care-credit-unmodelled
+          assumptions: No special adoption, business, investment, renewable-energy, disability or carryover credits.
+      - id: hi-dependent-care-credit
+        program: hi-schedule-x-care-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -56068,20 +56062,11 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
         evidence: &r5
-          sources:
-            - p4-w-hi-schedule-x
-          vintage: "2025"
-          basis: derived
-          estimated: true
-          derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
-            statutory change identified. This is an explicit continuity estimate, not published2026
-            parameters.
+          sources: [p766-hi-care-law, p4-w-hi-schedule-x, p4-w-hi-conform]
+          vintage: "2026 statute"
+          basis: published
+          estimated: false
         params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: dependent-care
-          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
-            #425; do not compute this entry."
           expense-cap-one:
             status: available
             value: 10000
@@ -56147,10 +56132,7 @@ incomeTax:
               unit: fraction
               evidence: *r5
           refundable: true
-          rule: "ScheduleX:
-            min(qualifiedexpenses,expensecapnetexcludedbenefits,taxpayerearnedincome,spouseearnedincomeifjoin\
-            t)×AGIbandrate; qualifyingunder13orincapableperson,requiredprovideridentity andemploymentpurpose.
-            Whole-dollarreturnrounding. Carry2025nonindexedcarecreditlawpending2026instructions."
+          rule: Schedule X Part II uses net expenses, the benefits-adjusted cap, each spouse's earnings and Hawaii AGI.
   federalSubtraction:
     status: available
     programs:

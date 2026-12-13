@@ -1,0 +1,120 @@
+Title: 2026 RI-1040 resident instructions, Schedule I
+URL: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-12/2026%201040R%20Instructions_FINAL.pdf
+Fetched: 2026-12-13
+SHA-256 of the original: d1d1497c9745dc42e0ed5816b60650a32e5008ed0949c835741864a39c0e06e7
+Publication date modified: 2026-12-07
+PDF pages: 6 of 13
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 13 ---
+
+erty tax relief credit from Form RI-1040H, line 13. If you are filing a Rhode
+Island Form RI-1040, attach Form RI-1040H to your RI-1040. However, if
+you are not required to file a Form RI-1040 or if you are filing an extension
+for your RI-1040, you may file Form RI-1040H separately to claim your prop-
+erty tax relief credit. Filing an extension of time to file Form RI-1040 does
+NOT extend the time to file Form RI-1040H.
+Form RI-1040H, Rhode Island Property Tax Relief Claim, must be filed
+by April 15, 2027.
+Form RI-1040H and its instructions can be found on pages 13 - 15 of the
+RI-1040 Resident booklet or on the Division of Taxation’s website:
+https://tax.ri.gov/forms/individual-tax-forms/personal-income-tax-forms
+Line 14d – RI Earned Income Credit: Enter amount from page 3, RI Sched-
+ule EIC, line 41. If you are claiming a Rhode Island earned income credit,
+you must complete and attach RI Schedule EIC located on page 3 to your
+RI-1040.
+Line 14e - RI Residential Lead Paint Credit: Enter the amount from Form
+RI-6238, line 7. You must attach Form RI-6238 to your RI-1040. However,
+if you are not required to file a Form RI-1040 or if you are filing an extension
+for your RI-1040, you may file Form RI-6238 separately to claim your RI
+Residential Lead Paint Credit. Filing an extension of time to file Form RI-
+1040 does NOT extend the time to file Form RI-6238.
+Form RI-6238, Rhode Island Residential Lead Paint Credit, must be filed
+by April 15, 2027.
+Form RI-6238 can be found on the Division of Taxation’s website:
+https://tax.ri.gov/forms/individual-tax-forms/personal-income-tax-forms
+Line 14f – Other Payments: Enter the total amount of any other payments
+and any advance payments made with your application for an automatic ex-
+tension of time to file (Form RI-4868). Attach a copy of Form RI-4868 to
+your return.
+Any pass-through withholding or Pass-through Entity Election Tax
+from RI Schedule K-1 must be entered on RI Schedule W and not in-
+cluded in “Other Payments’ on this line. RI Schedule K-1(s) must be
+attached to your return.
+Line 14g – Total Payments and Credits: Add lines 14a through 14f.
+Line 14h - Previously Issued Overpayments: If filing an amended return,
+enter the amount of any prior overpayments for this tax period (whether re-
+funded or carried forward previously).
+Line 14i - Net Payments: Subtract line 14h from line 14g.
+Line 15a – Balance Due: If the amount on line 13b is greater than the
+amount of line 14i. SUBTRACT line 14i from line 13b and enter the balance
+due on this line. This is the amount you owe.
+Line 15b – Underestimating Interest Due: Complete Form RI-2210 or
+Form RI-2210A. Enter the amount of interest due from Form RI-2210, line
+12 or line 22 or Form RI-2210A, line 12 on this line. This amount should be
+added to line 15a or subtracted from line 16, whichever applies.
+Form RI-2210A can be found on page 17 of the RI-1040 Resident Booklet
+or on the Division of Taxation’s website along with Form RI-2210:
+https://tax.ri.gov/forms/individual-tax-forms/personal-income-tax-forms
+Line 15c – Total Amount Due: Add lines 15a and 15b. This amount is
+payable in full with your return. Complete Form RI-1040V. Send payment
+and Form RI-1040V with your return. An amount due of less than five dollars
+($5) need not be paid.
+Line 16 – Overpayment: If the amount on line 14i is greater than the
+amount on line 13b then SUBTRACT line 13b from line 14i and enter the
+overpayment on line 16.
+If there is an amount due on line 15b for underestimating interest, subtract
+line 15b from line 16.
+If the amount of underestimating interest on line 15b is more than the
+amount of overpayment from line 16, subtract line 16 from line 15b and enter
+the result on line 15c.
+Line 17 – Refund: Enter the amount of the overpayment from line 16 that
+is to be refunded. Refunds of less than $5.00 will not be paid unless specif-
+ically requested.
+Line 18 - Overpayment to be applied to 2027:
+Enter the amount of overpayment from line 16 which is to be applied to your
+2027 estimated tax. (See General Instructions on page I-3)
+Line 19 – Rhode Island Income Tax: Enter the amount from Form RI-1040,
+page 1, line 8.
+Line 20 – Credit for Child and Dependent Care Expenses: Enter the
+amount from Federal Form 1040 or Federal Form 1040-SR, Schedule 3, line
+2.
+Line 21 – Multiply the amount on line 20 by 25%
+Line 22 - Maximum Credit: Enter the amount from line 19 or 21, whichever
+is less. Enter here and on form RI-1040, page 1, line 9a.
+R.I. Gen. Laws § 44-30-18
+If you are claiming credit for income taxes paid to more than one
+state, use Form RI-1040MU, Credit for Income Taxes Paid to Multiple
+States. Enter the applicable amounts from Form(s) RI-1040MU onto this
+schedule.
+Line 23 – Rhode Island Income Tax: Enter the amount from page 1, line 8
+less allowable federal credit from page 3, RI Schedule I, line 22.
+Line 24 – Income from Other State(s): Enter the amount of income derived
+from other state.
+Income from more than one other state?
+If state income tax has been paid to more than one other state, prepare a
+separate calculation for each state on Form RI-1040MU. Enter the amount
+of income from other states from Form RI-1040MU, line 29.
+If you need to use more than one Form RI-1040MU, add all of the Form RI-
+1040MU, line 29 amounts together and enter the total amount on line 24.
+Out-of-state gross income is determined in the same manner as that which
+would be used for Federal purposes and generally includes the net amounts
+of income that appear on the face of the other state's return or what would
+be comparable to the face of the Federal Income Tax Return.
+Line 25 – Modified Federal AGI: Enter amount from page 1, line 3.
+Line 26 – Divide line 24 by line 25. If greater than 1.0000, enter 1.0000.
+Line 27 – Tentative Credit: Multiply the amount on line 23 by the percent-
+age on line 26.
+Line 28 – Tax Due and Paid to Other State: Enter the amount of income
+tax due and paid to the other state and write the abbreviation for the name
+of the state in the space provided.
+Income tax paid to more than one other state?
+If state income tax has been paid to more than one other state, prepare a
+separate calculation for each state, on Form RI-1040MU. Enter the amount
+of credit from Form RI-1040MU, line 30.
+RI SCHEDULE II
+CREDIT FOR INCOME TAXES PAID TO ANOTHER STATE
+RI SCHEDULE I
+ALLOWABLE FEDERAL CREDIT
+Page I-6

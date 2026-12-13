@@ -2,6 +2,7 @@ import { checkColoradoDisabilityAssistance } from "../../../co/retirement.ts";
 import { utahSeniorCredits } from "../../../ut/senior-credits.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { careCredits } from "./care.ts";
+import { hawaiiCare } from "./hawaii-care.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
 import { newMexicoDayCare } from "./new-mexico-care.ts";
@@ -10,6 +11,7 @@ import { newMexicoDayCare } from "./new-mexico-care.ts";
 export const credits: CreditRegistry = {
   ...utahSeniorCredits,
   ...careCredits,
+  "hi-schedule-x-care-v1": hawaiiCare,
   ...incomeCredits,
   ...housingCredits,
   "co-disability-assistance-eligibility-v1": {
