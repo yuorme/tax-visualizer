@@ -91,6 +91,9 @@ for (const preliminary of [false, true]) {
       );
       input.filingUnit.paScheduleDC = { receivedFederalCredit: false, qualifyingExpenses: [0] };
       assert.equal(requireComplete(calculateStateBase(input))[0].subtractions, golden.filedReceipt[state]);
+      // Matching expense totals do not make the filed credit a household estimate.
+      input.filingUnit.paScheduleDC.qualifyingExpenses = [3000];
+      assert.equal(requireComplete(calculateStateBase(input))[0].subtractions, golden.filedReceipt[state]);
     }
     const input = filed("US-VA", { careExpenseBasis: golden.filedBasis, dependentCareCredit: 0 }, preliminary);
     assert.equal(requireComplete(calculateStateBase(input))[0].returnLines.dependentCareDeduction, golden.filedBasis);

@@ -24,7 +24,7 @@ export function careAmounts({ input, options }: BaseRuleContext) {
   const federal = federalLines(input);
   const lines = federal.additionalLines;
   const filed = hasForm2441Lines(lines);
-  const household = "federalCareSource" in input && input.federalCareSource === "household";
+  const household = input.federalCareSource === "household";
   const worksheet =
     options.federalData &&
     program(options.federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
@@ -65,20 +65,9 @@ export function careAmounts({ input, options }: BaseRuleContext) {
     earnings = fixed(unit.paScheduleDC.earnedIncomeLimit);
   // The household federal pass may stop at a guaranteed earnings floor once line 3 binds.
   // Reopen that bound at Idaho's higher ceiling, including the other spouse's annual pay.
-  if (
-    worksheet &&
-    unit.dependentCare &&
-    (!filedAward || household || unit.dependentCare.deemedEarningsMonths === undefined)
-  ) {
+  if (worksheet && unit.dependentCare && (household || (!filedAward && lines.careEarnedIncomeLimit === undefined))) {
     const limit = (n: number) => careEarningsBounds(unit, input.workers, n, worksheet);
-    const low = limit(count ?? 1).lower;
-    const high = limit(count ?? 2).upper;
-    if (
-      household ||
-      (!filedAward && lines.careEarnedIncomeLimit === undefined) ||
-      (lines.careEarnedIncomeLimit === low && lines.careExpenseBasis <= low && high > low)
-    )
-      earnings = [low, high];
+    earnings = [limit(count ?? 1).lower, limit(count ?? 2).upper];
   }
   const receipt = household && unit.paScheduleDC?.receivedFederalCredit === false ? 0 : lines.dependentCareCredit;
   const excludedLow = excluded ?? 0;
@@ -91,26 +80,9 @@ export function careAmounts({ input, options }: BaseRuleContext) {
     lines.careTentativeCredit ?? Infinity,
     rate === undefined || !Number.isFinite(maxBasis) ? maxBasis : Math.round(decimalProduct(maxBasis, rate)),
   );
-  // Without an origin marker, the same lines can be a computed estimate or a filed award.
-  // An incompatible saved expense total proves the supplied return came from a different claim.
-  const ambiguousReceipt =
-    !household &&
-    receipt > 0 &&
-    unit.paScheduleDC?.receivedFederalCredit === false &&
-    (lines.careNetExpenses === undefined ||
-      lines.careNetExpenses === decimalSum(...unit.paScheduleDC.qualifyingExpenses));
-  const received = ambiguousReceipt
-    ? undefined
-    : receipt === undefined
-      ? unit.paScheduleDC?.receivedFederalCredit
-      : receipt > 0;
-  const credit: CareRange = ambiguousReceipt
-    ? [0, receipt]
-    : receipt !== undefined
-      ? fixed(receipt)
-      : received === false
-        ? fixed(0)
-        : [0, possibleCredit];
+  const received = receipt === undefined ? unit.paScheduleDC?.receivedFederalCredit : receipt > 0;
+  const credit: CareRange =
+    receipt !== undefined ? fixed(receipt) : received === false ? fixed(0) : [0, possibleCredit];
   return { expenses, excluded, count, basis, earnings, credit, received };
 }
 

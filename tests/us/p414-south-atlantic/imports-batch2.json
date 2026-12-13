@@ -18,8 +18,8 @@
     {
       "path": "data/us/2026/south-atlantic/VA.yaml",
       "sha256": "a3c757a60ffaecd2218b4837f10acc348b1da98e6fd0fa9143eef7aec439b990",
-      "productionSha256": "4d75a96c50d22065f6c21465a5d6c48594e5eec634d59c145d113eeece314421",
-      "change": "#606 review and #612 return rules"
+      "productionSha256": "12bca5f871ea45c437deb7c7e42b18b8690ada17f673868fd6be87f5714b0406",
+      "change": "#606 review, #612 return rules and #767 dependent care"
     },
     {
       "path": "data/us/2026/south-atlantic/WV.yaml",

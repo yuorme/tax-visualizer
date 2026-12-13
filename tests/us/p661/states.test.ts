@@ -9,6 +9,7 @@ import { input as paInput } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import care763 from "../p763/golden.json" with { type: "json" };
 import care765 from "../p765/golden.json" with { type: "json" };
+import care767 from "../p767/golden.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
 function forState(home: UsScenario["home"]) {
@@ -302,6 +303,11 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
         actual.credit(`${jurisdiction.slice(3).toLowerCase()}-dependent-care`),
         care765.ordinary[jurisdiction],
       );
+    } else if (jurisdiction === "US-AZ" || jurisdiction === "US-ID" || jurisdiction === "US-VA") {
+      const actual = stateResult(s, data);
+      assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.federal);
+      const line = jurisdiction === "US-VA" ? "dependentCareDeduction" : "dependentCareSubtraction";
+      assert.equal(actual.income.stateReturn.bases[0].returnLines[line], care767.ordinary[jurisdiction]);
     } else if (probe.deferred.includes(jurisdiction.slice(3))) {
       const gaps = incomplete(s, data);
       assert.ok(
