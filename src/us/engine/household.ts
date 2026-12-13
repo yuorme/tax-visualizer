@@ -16,7 +16,7 @@ import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts"
 import { CoverageError, covered } from "./federal/parameters.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
-import { checkSeniorSalesRefund, resolveSeniorProperty, seniorHouseholdProgram } from "./household/senior-property.ts";
+import { checkSeniorRebates, resolveSeniorProperty, seniorHouseholdProgram } from "./household/senior-property.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
@@ -149,7 +149,7 @@ function calculateBar(
     const bill = inputs.annualOwnerTax;
     if (bill.status === "missing" && bill.path) throw new CoverageError(bill.path, bill.reason);
     if (!filingUnit.adults.some(outsideWorkingAgeCoverage) || jurisdiction === "US-ND") return;
-    if (seniorProgram) return checkSeniorSalesRefund(scenario, data, seniorProgram);
+    if (seniorProgram) return checkSeniorRebates(scenario, data, seniorProgram);
     if (jurisdiction === "US-DC") {
       if (inputs.annualOwnerTax.status === "missing")
         throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);

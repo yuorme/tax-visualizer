@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: mt-federal-taxable-base
-        program: mt-federal-taxable-base
+        program: mt-federal-taxable-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -23,6 +23,17 @@ incomeTax:
           basis: published
           estimated: false
         params:
+          senior-age: { status: available, value: 65, unit: years, evidence: *a2 }
+          senior-subtraction:
+            status: available
+            value: 5810
+            unit: USD/year
+            evidence:
+              sources: [p801-mt-subtraction, p801-mt-index, p801-cpi]
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: MCA 15-30-2120 indexes 5500 by June CPI-U 322.561 / 305.109, rounded to the nearest ten.
           starting-base: Federal taxable income before QBI deduction; follow federal filing status and federal
             standard/itemized election. Federal Section 125 and traditional 401(k) wage exclusions apply. No
             personal/dependent exemptions.
@@ -373,9 +384,9 @@ housingCredits:
         basis: derived
         estimated: true
         derivation: "Carry nonindexed final 2025 Schedule 2EC formula and tables into 2026; current state page
-          confirms age 62, income <45000, maximum1150. Contract has no prior refund receipts or unrelated
-          co-resident income: assume tax-unit household only; proxy prior-year federal/state refundable income
-          credits by current modeled amounts, prior housing credit/other assistance zero. Qualifying rent uses
+          confirms age 62, income <45000, maximum1150. Senior profiles specify zero prior refundable receipts. For working-age households,
+          assume only the tax unit lives in the home, use current modeled federal and state refundable credits as
+          a proxy for prior payments, and assume zero prior housing credit or other assistance. Qualifying rent uses
           common rent proxy, ordinary taxable rental and no third-party subsidy assumed."
       params:
         minimum-age:
@@ -499,10 +510,9 @@ housingCredits:
                   basis: derived
                   estimated: true
                   derivation: "Carry nonindexed final 2025 Schedule 2EC formula and tables into 2026; current state page
-                    confirms age 62, income <45000, maximum1150. Contract has no prior refund receipts or
-                    unrelated co-resident income: assume tax-unit household only; proxy prior-year
-                    federal/state refundable income credits by current modeled amounts, prior housing
-                    credit/other assistance zero. Qualifying rent uses common rent proxy, ordinary taxable
+                    confirms age 62, income <45000, maximum1150. Senior profiles specify zero prior refundable receipts. For working-age
+                    households, assume only the tax unit lives in the home, use current modeled federal and state
+                    refundable credits as a proxy for prior payments, and assume zero prior housing credit or other assistance. Qualifying rent uses common rent proxy, ordinary taxable
                     rental and no third-party subsidy assumed."
               rate:
                 status: available

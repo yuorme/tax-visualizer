@@ -88,6 +88,24 @@ async function exercise(page) {
   assert.match(await page.locator("#tip").textContent(), /gross Texas bill of \$15 or less/);
   await fits();
 
+  for (const [home, bill, ownerFacts, renterFacts] of [
+    ["US-CO", "1502", /ten-year.*40 school mills.*35 local mills.*\$1,502.25/, /\$44,000 prior.*PTC/],
+    ["US-MT", "270", /2024 federal AGI \$12,000.*80% PTAP/, /unsubsidized.*no bundled services/i],
+    ["US-UT", "565", /\$30,000.*\$835 homeowner credit/, /\$12,000.*5.5%.*\$660/],
+  ]) {
+    await open(link({ ...senior, home }));
+    await topic("Home");
+    await level("Advanced");
+    assert.equal(await field("annualPropertyBill").inputValue(), bill);
+    await billTip.focus();
+    assert.match(await page.locator("#tip").textContent(), ownerFacts);
+    await open(link({ ...senior, home, tenure: "renter" }));
+    await topic("Home");
+    await level("Advanced");
+    await page.getByRole("button", { name: "About monthly qualifying rent (usd)", exact: true }).focus();
+    assert.match(await page.locator("#tip").textContent(), renterFacts);
+  }
+
   const nyOwner = structuredClone(ny);
   delete nyOwner.homeOverrides;
   const hawaii = structuredClone(nyOwner);

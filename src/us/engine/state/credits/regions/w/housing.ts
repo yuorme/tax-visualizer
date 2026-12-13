@@ -1,3 +1,5 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
+import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
@@ -34,12 +36,21 @@ type HousingInput = Pick<CreditInput, "filingUnit" | "workers" | "federal" | "qu
 function montanaElderlyCredit(input: HousingInput, p: Fields, earnedCredit: () => number, netOwnerBill: () => number) {
   if (!input.filingUnit.adults.some(a => a.age >= number(p, "minimum-age", "years"))) return { amount: 0 };
   const f = federalLines(input);
+  const senior = input.filingUnit.adults.some(outsideWorkingAgeCoverage);
+  // An unknown prior receipt can only decrease the 2EC award. Price the upper bound first.
+  const receipts =
+    input.jurisdictionInputs.mtRefundsReceived ??
+    (senior ? 0 : f.earnedIncomeCredit + f.additionalChildTaxCredit + f.otherRefundableCredits + earnedCredit());
   const income =
     Math.round(taxableWages(input)) +
-    f.earnedIncomeCredit +
-    f.additionalChildTaxCredit +
-    f.otherRefundableCredits +
-    earnedCredit();
+    Math.round(input.filingUnit.adults.reduce((sum, a) => sum + (a.annualQualifyingPension ?? 0), 0)) +
+    Math.round(
+      input.filingUnit.adults.reduce(
+        (sum, a) => sum + (a.socialSecurityBenefits?.gross ?? 0) + (a.railroadEquivalentBenefits?.gross ?? 0),
+        0,
+      ),
+    ) +
+    receipts;
   const evidence = payrollEvidence(input);
   if (income >= number(p, "gross-household-income-limit-exclusive", "USD/year")) return { amount: 0, evidence };
   const net = Math.max(0, Math.round(income) - number(p, "income-exclusion", "USD/year"));
@@ -61,13 +72,20 @@ function montanaElderlyCredit(input: HousingInput, p: Fields, earnedCredit: () =
       number(p, "rent-equivalent-fraction", "fraction"),
     );
   } else tax = Math.round(Math.max(0, netOwnerBill()));
-  return {
-    amount: roundProduct(
-      Math.min(number(p, "maximum-credit", "USD/year"), Math.max(0, tax - reduction)),
-      bandRate(p, "credit-multiplier-bands", Math.round(income)),
-    ),
-    evidence,
-  };
+  const award = roundProduct(
+    Math.min(number(p, "maximum-credit", "USD/year"), Math.max(0, tax - reduction)),
+    bandRate(p, "credit-multiplier-bands", Math.round(income)),
+  );
+  if (
+    input.jurisdictionInputs.mtRefundsReceived === undefined &&
+    senior &&
+    (award > materiality.annualTaxUsd || (award > 0 && input.quantities.tenure === "owner"))
+  )
+    throw new CoverageError(
+      "mtRefundsReceived",
+      "Schedule 2EC needs actual refundable credit receipts and qualifying housing expenses (#794)",
+    );
+  return { amount: award, evidence };
 }
 
 /** Schedule I line 5 uses the property expense underlying a positive 2EC award, limited to federal SALT. */

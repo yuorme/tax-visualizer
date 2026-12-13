@@ -1,0 +1,77 @@
+p801-co-pension:
+  label: HB 24-1142, signed pension and Social Security caps
+  publisher: Colorado General Assembly
+  url: https://content.leg.colorado.gov/sites/default/files/2024a_1142_signed.pdf
+  vintage: "2026 application or law"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p801-co-assessment:
+  label: 2025 assessment rates payable in 2026
+  publisher: Boulder County
+  url: https://bouldercounty.gov/property-and-land/assessor/assessment/tax-calculation/
+  vintage: "2026 application or law"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p801-co-ptc:
+  label: PTC rebate income and claim eligibility
+  publisher: Colorado Department of Revenue
+  url: https://tax.nxt-demo.colorado.gov/seniors-and-retirees-tax-benefits
+  vintage: "2026 application or law"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p801-mt-index:
+  label: MCA 15-30-2101 inflation factor
+  publisher: Montana Legislature
+  url: https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0210/section_0010/0150-0300-0210-0010.html
+  vintage: "2026 application or law"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p801-mt-subtraction:
+  label: MCA 15-30-2120 senior subtraction
+  publisher: Montana Legislature
+  url: https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0210/section_0200/0150-0300-0210-0200.html
+  vintage: "2026 application or law"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p801-cpi:
+  label: CPI-U June 2023 and June 2025
+  publisher: US Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2023&endyear=2025
+  vintage: "2026 application or law"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p801-ut-owner:
+  label: TC-90H 2026 homeowner credit application
+  publisher: Utah State Tax Commission
+  url: https://files.tax.utah.gov/tax/forms/current/tc-90h.pdf
+  vintage: "2026 application or law"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p801-ut-renter:
+  label: TC-90CB renter refund application
+  publisher: Utah State Tax Commission
+  url: https://files.tax.utah.gov/tax/forms/current/tc-90cb.pdf
+  vintage: "2026 application or law"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p801-ut-residential:
+  label: Primary residential assessment exemption
+  publisher: Utah State Tax Commission
+  url: https://files.tax.utah.gov/propertytax/media/residential-exemption-info.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final
+p801-ut-worksheets:
+  label: TC-150 credit worksheets
+  publisher: Utah State Tax Commission
+  url: https://files.tax.utah.gov/tax/forms/drafts/tc-150.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: draft
+p801-co-homestead:
+  label: Colorado homestead age, ownership and occupancy requirements
+  publisher: Colorado Legislative Council
+  url: https://content.leg.colorado.gov/sites/default/files/fy2026-27_trebrf_0.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-12
+  publicationStatus: final

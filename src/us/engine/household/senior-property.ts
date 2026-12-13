@@ -14,9 +14,20 @@ export function seniorHouseholdProgram(data: JurisdictionData, unit: FilingUnit)
   );
 }
 
-// These separate sales-tax payments can reach a renter as well as an owner with a net bill.
-export function checkSeniorSalesRefund(scenario: UsScenario, data: JurisdictionData, program: Program) {
+// Separate rebate payments can reach renters and owners, even after an owner enters a net bill.
+export function checkSeniorRebates(scenario: UsScenario, data: JurisdictionData, program: Program) {
   const residence = assumedSeniorResidence(scenario, data.jurisdiction);
+  if (
+    data.jurisdiction === "US-CO" &&
+    scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "ptc-age", "years")) &&
+    (residence?.priorRefundIncome ?? 0) <
+      number(
+        program.params,
+        scenario.filingUnit.filingStatus === "married-filing-jointly" ? "ptc-joint-limit" : "ptc-single-limit",
+        "USD/year",
+      )
+  )
+    throw new CoverageError("coPropertyRentHeat", "Colorado needs prior income and PTC claim facts (#696)");
   const alaska = data.jurisdiction === "US-AK";
   if (!alaska && data.jurisdiction !== "US-SD") return;
   if (alaska && residence?.alaskaSalesCardAndClaim === false) return;
@@ -57,6 +68,10 @@ export function resolveSeniorProperty(
   // An entered value or DP-8 parcel identifies a different property from the example.
   if (
     residence &&
+    (data.jurisdiction !== "US-CO" ||
+      scenario.filingUnit.adults.some(
+        a => a.age - (a.januaryFirstBirthday ? 1 : 2) >= number(program.params, "homestead-age", "years"),
+      )) &&
     scenario.household.homeValue === undefined &&
     !inputs.nhHomesteadRelief &&
     bill.origin === "Default"
@@ -74,7 +89,7 @@ export function resolveSeniorProperty(
       }),
       annualOwnerTax: {
         ...bill,
-        value,
+        value: Math.max(0, value - (residence.billCredit ?? 0)),
         evidence: {
           sources: [...residence.sources],
           basis: "derived",

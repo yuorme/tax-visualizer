@@ -1,0 +1,152 @@
+{
+  "US-CO": {
+    "launch": {
+      "single-senior-retired": {
+        "renter": {
+          "stateAfterRefunds": 0,
+          "total": 992.55
+        },
+        "owner": {
+          "stateAfterRefunds": 0,
+          "total": 2494.8
+        }
+      },
+      "mfj-senior-retired": {
+        "renter": {
+          "stateAfterRefunds": 0,
+          "total": 1517.15
+        },
+        "owner": {
+          "stateAfterRefunds": 0,
+          "total": 3019.4
+        }
+      },
+      "single-senior-working-pension": {
+        "renter": {
+          "stateAfterRefunds": 4232,
+          "total": 35201.14
+        },
+        "owner": {
+          "stateAfterRefunds": 4232,
+          "total": 36703.39
+        }
+      },
+      "mfj-senior-working": {
+        "renter": {
+          "stateAfterRefunds": 667,
+          "total": 11079.4
+        },
+        "owner": {
+          "stateAfterRefunds": 667,
+          "total": 12581.65
+        }
+      }
+    },
+    "blindRenter": 9023,
+    "jointItemized": {
+      "federal": 4277,
+      "state": 1848,
+      "total": 15406
+    }
+  },
+  "US-MT": {
+    "launch": {
+      "single-senior-retired": {
+        "renter": {
+          "stateAfterRefunds": -60,
+          "total": 216.08
+        },
+        "owner": {
+          "stateAfterRefunds": 0,
+          "total": 546.08
+        }
+      },
+      "mfj-senior-retired": {
+        "renter": {
+          "stateAfterRefunds": 0,
+          "total": 552.15
+        },
+        "owner": {
+          "stateAfterRefunds": 0,
+          "total": 822.15
+        }
+      },
+      "single-senior-working-pension": {
+        "renter": {
+          "stateAfterRefunds": 6010,
+          "total": 35375.84
+        },
+        "owner": {
+          "stateAfterRefunds": 6010,
+          "total": 35645.84
+        }
+      },
+      "mfj-senior-working": {
+        "renter": {
+          "stateAfterRefunds": 1637,
+          "total": 10781.65
+        },
+        "owner": {
+          "stateAfterRefunds": 1637,
+          "total": 11051.65
+        }
+      }
+    },
+    "blindRenter": 8899,
+    "jointItemized": {
+      "federal": 4307,
+      "state": 1974,
+      "total": 15166
+    }
+  },
+  "US-UT": {
+    "launch": {
+      "single-senior-retired": {
+        "renter": {
+          "stateAfterRefunds": -660,
+          "total": 556.87
+        },
+        "owner": {
+          "stateAfterRefunds": 0,
+          "total": 1781.87
+        }
+      },
+      "mfj-senior-retired": {
+        "renter": {
+          "stateAfterRefunds": -660,
+          "total": 1221.44
+        },
+        "owner": {
+          "stateAfterRefunds": 0,
+          "total": 2446.44
+        }
+      },
+      "single-senior-working-pension": {
+        "renter": {
+          "stateAfterRefunds": 5588,
+          "total": 36405.61
+        },
+        "owner": {
+          "stateAfterRefunds": 6248,
+          "total": 37630.61
+        }
+      },
+      "mfj-senior-working": {
+        "renter": {
+          "stateAfterRefunds": 316,
+          "total": 10851.14
+        },
+        "owner": {
+          "stateAfterRefunds": 976,
+          "total": 12076.14
+        }
+      }
+    },
+    "blindRenter": 8945,
+    "jointItemized": {
+      "federal": 4283,
+      "state": 2169,
+      "total": 15337
+    }
+  }
+}

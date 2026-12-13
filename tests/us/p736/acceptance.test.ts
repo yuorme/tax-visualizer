@@ -70,8 +70,20 @@ test("each home is priced against its pinned signed liabilities and the hand wor
     launch.profiles.flatMap(p => p.tenures.map(t => [code.slice(3), p.id, t].join("/"))),
   );
   assert.deepEqual(results.map(r => r.id).sort(), requiredKeys.sort());
-  // #771 verifies these returns; publication sign-off is separately owned by #736.
-  const pending = ["US-AK", "US-FL", "US-NV", "US-SD", "US-TN", "US-TX", "US-WA", "US-WY"] as const;
+  // #771 and #801 verify these returns; publication sign-off is separately owned by #736.
+  const pending = [
+    "US-AK",
+    "US-CO",
+    "US-FL",
+    "US-MT",
+    "US-NV",
+    "US-SD",
+    "US-TN",
+    "US-TX",
+    "US-UT",
+    "US-WA",
+    "US-WY",
+  ] as const;
   const evidence = evidencedJurisdictions(launch, results);
   assert.deepEqual([...evidence].sort(), [...new Set([...launch.acceptance.verifiedJurisdictions, ...pending])].sort());
   for (const code of pending) assert.deepEqual(acceptanceBlocker(launch, code, evidence)?.issues, [736]);

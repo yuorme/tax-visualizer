@@ -32,7 +32,14 @@ export type {
   StateBaseRuleWithCandidates,
 } from "./types.ts";
 
-const basesExcludingTaxableBenefits = new Set([
+const westRetirementBases = new Set([
+  "co-federal-taxable-base-v2",
+  "mt-federal-taxable-base-v2",
+  "ut-resident-agi-base-v2",
+]);
+
+const verifiedBenefitBases = new Set([
+  ...westRetirementBases,
   "verified-zero",
   "ca-resident-base-v2",
   "fl-no-income-base-v1",
@@ -81,6 +88,16 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     const nd =
       set.status === "available" &&
       set.programs.some(p => p.program === "nd-resident-income-v2" || p.program === "nd-resident-income-v3");
+    const westPension = set.status === "available" && set.programs.some(p => westRetirementBases.has(p.program));
+    if (
+      westPension &&
+      input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
+      !input.jurisdictionInputs.ordinaryPrivatePension
+    )
+      throw new CoverageError(
+        "annualQualifyingPension",
+        "Identify ordinary private versus specially exempt retirement payments for this state (#696)",
+      );
     const zeroPensionBase =
       set.status === "inapplicable" ||
       set.programs.some(
@@ -90,6 +107,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       );
     if (
       input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
+      !westPension &&
       !ohio &&
       !nd &&
       !iowaResidentProgram(input.data) &&
@@ -120,7 +138,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       if (rule !== "component") bases.push({ program, rule });
     }
     if (bases.length !== 1) throw new CoverageError("incomeTax.base", "Expected exactly one applicable base rule");
-    if (taxableBenefitTotal(input.filingUnit) > 0 && !basesExcludingTaxableBenefits.has(bases[0].program.program)) {
+    if (taxableBenefitTotal(input.filingUnit) > 0 && !verifiedBenefitBases.has(bases[0].program.program)) {
       const issue = input.data.jurisdiction === "US-ND" ? "#703" : "#724";
       throw new CoverageError(
         "filingUnit.adults",

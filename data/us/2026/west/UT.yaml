@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: ut-resident-agi-base
-        program: ut-resident-agi-base
+        program: ut-resident-agi-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -531,8 +531,15 @@ incomeTax:
           refundable: true
           rule: "Refundablebelowlowerboundary: qualifieddomesticadoptionfinalized; noassistance, nostepchild,
             nosameexpensesasfederalIRC23; marriedmustjoint. Application/certificationrequired."
-      - id: ut-social-security-credit-unmodelled
-        program: ut-social-security-credit-unmodelled
+      - id: ut-qualified-exempt-v1
+        program: ut-qualified-exempt-v1
+        stage: state-credit
+        effective: { from: 2026-01-01, through: 2026-12-31 }
+        filingStatuses: [single, head-of-household, married-filing-jointly]
+        evidence: *a1
+        params: { refundable: false }
+      - id: ut-retirement-or-social-security-v1
+        program: ut-retirement-or-social-security-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -541,13 +548,13 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: *r2
+        evidence:
+          sources: [p4-w-ut-2026-instructions, p801-ut-worksheets]
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Apply the draft TC-150 worksheets to the enacted credit parameters.
         params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: narrow-population
-          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
-            inventory only.
           benefit-rate:
             status: available
             value: 0.0445
@@ -558,7 +565,7 @@ incomeTax:
             value: 0.025
             unit: fraction
             evidence: *r2
-          phaseout-start:
+          benefits-phaseout-start:
             fields:
               single:
                 status: available
@@ -576,8 +583,33 @@ incomeTax:
                 unit: USD/year
                 evidence: *r2
           refundable: false
-          rule: 59-10-1042:4.45%taxableSocialSecuritybenefit,includingdisability/survivorbenefits,less2.5%ofmodifiedAGIexcessthreshold,floor0.
-            Nocarry. Cannotcombinewith59-10-1019retirementcredit. NoSocialSecurityamountinputatlaunch.
+          maximum-per-eligible-claimant:
+            status: available
+            value: 450
+            unit: USD/year
+            evidence: *r2
+          latest-birth-year:
+            status: available
+            value: 1952
+            unit: count
+            evidence: *r2
+          retirement-phaseout-start:
+            fields:
+              single:
+                status: available
+                value: 25000
+                unit: USD/year
+                evidence: *r2
+              head-of-household:
+                status: available
+                value: 32000
+                unit: USD/year
+                evidence: *r2
+              married-filing-jointly:
+                status: available
+                value: 32000
+                unit: USD/year
+                evidence: *r2
       - id: ut-military-retirement-credit-unmodelled
         program: ut-military-retirement-credit-unmodelled
         stage: state-credit
@@ -604,59 +636,6 @@ incomeTax:
           rule: 59-10-1043:4.45%qualifyingmilitaryretirementpayincludedfederalAGI,includingqualifyingretiredpaysurvivorbenefits;
             noSS/401k/IRA/otherincome. Cannotcombinewithordinaryretirementcredit; no carry. No
             militaryretirementincomeinput.
-      - id: ut-retirement-credit-unmodelled
-        program: ut-retirement-credit-unmodelled
-        stage: state-credit
-        effective:
-          from: 2026-01-01
-          through: 2026-12-31
-        filingStatuses:
-          - single
-          - head-of-household
-          - married-filing-jointly
-        evidence: *r2
-        params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: narrow-population
-          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
-            inventory only.
-          maximum-per-eligible-claimant:
-            status: available
-            value: 450
-            unit: USD/year
-            evidence: *r2
-          latest-birth-year:
-            status: available
-            value: 1952
-            unit: count
-            evidence: *r2
-          phaseout-rate:
-            status: available
-            value: 0.025
-            unit: fraction
-            evidence: *r2
-          phaseout-start:
-            fields:
-              single:
-                status: available
-                value: 25000
-                unit: USD/year
-                evidence: *r2
-              head-of-household:
-                status: available
-                value: 32000
-                unit: USD/year
-                evidence: *r2
-              married-filing-jointly:
-                status: available
-                value: 32000
-                unit: USD/year
-                evidence: *r2
-          refundable: false
-          rule: 59-10-1019:bornon/beforeDec31,1952,regardlessofretirement;450pereligibleclaimant
-            reduced.025permodifiedAGIexcessthreshold. MutuallyexclusivewithSS/militaryretirementcredits, no
-            carry. Outside launchadultagerange.
       - id: ut-military-survivor-credit-unmodelled
         program: ut-military-survivor-credit-unmodelled
         stage: state-credit
@@ -742,8 +721,8 @@ employeePayroll:
 housingCredits:
   status: available
   programs:
-    - id: ut-no-ordinary-under65-housing-credit
-      program: verified-zero
+    - id: ut-renter-refund
+      program: ut-renter-refund-v1
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -752,24 +731,9 @@ housingCredits:
         - single
         - head-of-household
         - married-filing-jointly
-      evidence: &a8
-        sources:
-          - p4-w-ut-property
-          - p4-w-dol-tdi
-        vintage: "2026"
-        basis: derived
-        estimated: true
-        derivation: Under65 ordinary household has no surviving-spouse, disability, extreme-hardship or
-          grandfathered2025 relief status. No housing credit assumed; primary-residence assessment reduction
-          remains within ACS proxy.
+      evidence: { sources: [p801-ut-renter, p801-ut-owner, p4-w-ut-property], vintage: "2026", basis: published, estimated: false }
       params:
-        amount:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: *a8
-        reason: Pub36 general relief requires older age, survivor/grandfathered status or disability/extreme hardship;
-          none in ordinary under65 case.
+        refundable: true
 localIncome:
   basicEffectivePercentOfGross:
     evidence:

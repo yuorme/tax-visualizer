@@ -1,7 +1,9 @@
 import type { StateContext } from "../../../../../contracts/stages.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
+import { coloradoRetirement } from "../../../co/retirement.ts";
 import { montanaPropertyExpenseAddback } from "../../../credits/regions/w/housing.ts";
+import { montanaSubtractions } from "../../../mt/retirement.ts";
 import {
   amount,
   byStatus,
@@ -30,18 +32,25 @@ export const montana: StateBaseFormula = context => {
   const income = conformWages(input, conforming, "federal-taxable");
   const stateIncomeTaxAddback = Math.round(incomeTaxAddback(context));
   const propertyExpenseAddback = montanaPropertyExpenseAddback(input);
+  const { seniorSubtraction, railroad } = montanaSubtractions(context);
   const addback = stateIncomeTaxAddback + propertyExpenseAddback;
   return [
     makeBase(
       input,
       {
         ...income,
-        taxableStartingIncome: (income.taxableStartingIncome ?? 0) + addback,
+        taxableStartingIncome: (income.taxableStartingIncome ?? 0) + addback - seniorSubtraction - railroad,
+        subtractions: income.subtractions + seniorSubtraction + railroad,
         additions: income.additions + addback,
         deduction: 0,
         exemptions: 0,
       },
-      { stateIncomeTaxAddback, propertyExpenseAddback },
+      {
+        stateIncomeTaxAddback,
+        propertyExpenseAddback,
+        ...(seniorSubtraction && { seniorSubtraction }),
+        ...(railroad && { railroad }),
+      },
     ),
   ];
 };
@@ -103,7 +112,9 @@ export function coloradoDeductibleLocalTax({
 function coloradoFederalStart(federal: ReturnType<typeof federalLines>) {
   if (federal.taxableIncome > 0) return Math.round(federal.taxableIncome);
   const centsPerDollar = 100;
-  const deductionCents = Math.round(federal.deduction * centsPerDollar);
+  const deductionCents = Math.round(
+    (federal.deduction + (federal.additionalLines.enhancedSeniorDeduction ?? 0)) * centsPerDollar,
+  );
   const agiCents = Math.round(federal.adjustedGrossIncome * centsPerDollar);
   const loss = Math.round((deductionCents - agiCents) / centsPerDollar);
   return loss > 0 ? -loss : 0;
@@ -116,6 +127,7 @@ export const colorado: StateBaseFormula = context => {
   const federal = federalLines(input);
   const income = conformWages(input, conforming, "federal-taxable");
   const signedFederalTaxableIncome = coloradoFederalStart(federal);
+  const retirement = program.program === "co-federal-taxable-base-v2" ? coloradoRetirement(context) : 0;
   const stateTax = Math.round(incomeTaxAddback(context, localIncomeTax(context)));
   const standardOrItemized = input.elections.federal === "standard" ? standard(context) : Math.round(federal.deduction);
   const highIncome =
@@ -159,13 +171,14 @@ export const colorado: StateBaseFormula = context => {
       input,
       {
         ...income,
-        taxableStartingIncome: signedFederalTaxableIncome + stateTax + highIncome - charity,
+        taxableStartingIncome: signedFederalTaxableIncome + stateTax + highIncome - charity - retirement,
         additions: income.additions + stateTax + highIncome,
-        subtractions: income.subtractions + charity,
+        subtractions: income.subtractions + charity + retirement,
         deduction: 0,
         exemptions: 0,
       },
       {
+        ...(retirement && { retirementSubtraction: retirement }),
         signedFederalTaxableIncome,
         stateIncomeTaxAddback: stateTax,
         highIncomeDeductionAddback: highIncome,

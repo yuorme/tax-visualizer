@@ -136,8 +136,17 @@ test("fixtures preserve the twelve-jurisdiction base inventory and pinned source
       if (p.params["model-enabled"] === false) assert.ok(Object.hasOwn(westBaseCoverage.limits, p.program));
     }
   }
-  // Production California Schedule CA line 6b base postdates the twelve-state West collector.
-  assert.deepEqual([...found, "ca-resident-base-v2"].sort(), [...Object.keys(rules), "verified-zero"].sort());
+  // These production return programs postdate the twelve-state collector.
+  assert.deepEqual(
+    [
+      ...found,
+      "ca-resident-base-v2",
+      "co-federal-taxable-base-v2",
+      "mt-federal-taxable-base-v2",
+      "ut-resident-agi-base-v2",
+    ].sort(),
+    [...Object.keys(rules), "verified-zero"].sort(),
+  );
   assert.equal(Object.keys(westBaseCoverage.limits).length, 6);
 });
 

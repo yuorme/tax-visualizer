@@ -107,6 +107,12 @@ def add_household(situation, row):
         "local_sales_tax": {year: 0},
     })
     tenure = "RENTED" if not owner else "OWNED_WITH_MORTGAGE" if row["mortgageInterest"] else "OWNED_OUTRIGHT"
+    # TC-90CB paid in 2026 uses the 2025 claim income and qualifying rent. PE evaluates
+    # the renter worksheet in one period. Supply the published profile facts on those lines.
+    claim = row.get("seniorResidence", {}).get("utRenterClaim")
+    if row["state"] == "UT" and not owner and claim:
+        situation["households"][key]["ut_homeowner_renter_relief_household_income"] = {year: claim["priorIncome"]}
+        situation["people"][members[0]]["rent"] = {year: claim["priorQualifyingRent"]}
     situation["households"][key].update({"state_code": {year: row["state"]}, "tenure_type": {year: tenure}})
     if row["county"]:
         situation["households"][key]["county"] = {year: row["county"]}

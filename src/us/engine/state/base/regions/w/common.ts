@@ -1,5 +1,6 @@
 import { deductions } from "../../../../federal/deductions.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
+import { seniorReturn } from "../../../../federal/seniors.ts";
 import {
   amount,
   byStatus,
@@ -47,10 +48,16 @@ export function standard(context: BaseRuleContext) {
     "us-federal-ordinary-income-v1",
     input.filingUnit.filingStatus,
   );
-  return number(
-    group(group(p.params.schedules, "schedules")[input.filingUnit.filingStatus], "schedule"),
-    "standard-deduction",
-    "USD/year",
+  const additional = ["co-federal-taxable-base-v2", "mt-federal-taxable-base-v2"].includes(context.program.program)
+    ? (seniorReturn(input.filingUnit, options.federalData, federalLines(input).adjustedGrossIncome)
+        ?.additionalStandard ?? 0)
+    : 0;
+  return (
+    number(
+      group(group(p.params.schedules, "schedules")[input.filingUnit.filingStatus], "schedule"),
+      "standard-deduction",
+      "USD/year",
+    ) + additional
   );
 }
 

@@ -1,3 +1,4 @@
+import { utahSeniorCredits } from "../../../ut/senior-credits.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { careCredits } from "./care.ts";
 import { housingCredits } from "./housing.ts";
@@ -6,6 +7,7 @@ import { newMexicoDayCare } from "./new-mexico-care.ts";
 
 /** #463 owns West additions; CA pilot formulas are registered separately. */
 export const credits: CreditRegistry = {
+  ...utahSeniorCredits,
   ...careCredits,
   ...incomeCredits,
   ...housingCredits,

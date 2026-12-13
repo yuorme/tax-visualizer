@@ -431,7 +431,13 @@ export function fieldsFor(
         );
       }
     } else {
-      shared("monthlyQualifyingRent", "Monthly qualifying rent (USD)");
+      const example = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home)?.renter;
+      shared(
+        "monthlyQualifyingRent",
+        "Monthly qualifying rent (USD)",
+        "money",
+        example ? `2026 senior launch example (#794). ${example}` : "",
+      );
       shared("qualifyingRentMonths", "Qualifying rental months", "months");
       const subsidies: [NonNullable<UsScenario["housingSubsidyStatus"]>, string][] = [
         ["unknown", "Unknown"],
@@ -485,6 +491,9 @@ export function fieldsFor(
       const pensionId = `annualQualifyingPension-${n}`;
       const pensionHint =
         "Federally taxable periodic qualified retirement payments, including individual retirement annuities, with no early-distribution penalty. Leave blank for the default of $0." +
+        (seniorResidenceExample(s.home)?.ordinaryPrivatePension
+          ? " The 2026 senior launch profiles assume ordinary private pensions, with no military, railroad or inherited pension."
+          : "") +
         (adult.ohRetirementIncome !== undefined
           ? " Clearing this field also clears the saved Ohio retirement credit income."
           : "");

@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: co-federal-taxable-base
-        program: co-federal-taxable-base
+        program: co-federal-taxable-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -23,6 +23,16 @@ incomeTax:
           basis: published
           estimated: false
         params:
+          disability-assistance-income-through:
+            fields:
+              single: &dac-single { status: available, value: 20500, unit: USD/year, evidence: &dac-indexed { sources: [p4-w-co-targeted-law, p4-w-co-denver-inflation], vintage: "2026", basis: derived, estimated: true, derivation: "2025 statutory ceiling times 1.023, rounded to hundreds." } }
+              joint: &dac-joint { status: available, value: 32700, unit: USD/year, evidence: *dac-indexed }
+          pension-minimum-age: { status: available, value: 55, unit: years, evidence: &pension { sources: [p801-co-pension], vintage: "2026", basis: published, estimated: false } }
+          senior-age: { status: available, value: 65, unit: years, evidence: *pension }
+          pension-limit: { status: available, value: 20000, unit: USD/year, evidence: *pension }
+          senior-pension-limit: { status: available, value: 24000, unit: USD/year, evidence: *pension }
+          social-security-single-limit: { status: available, value: 75000, unit: USD/year, evidence: *pension }
+          social-security-joint-limit: { status: available, value: 95000, unit: USD/year, evidence: *pension }
           starting-base: Federal taxable income and its standard/itemized election, including Section 125/traditional
             401(k) treatment; add back deductible state income tax subject to actual federal SALT benefit. No
             federal-tax subtraction or state personal exemptions.
@@ -545,10 +555,7 @@ incomeTax:
               value: 17900
               unit: USD/year
               evidence: *r2
-            - status: available
-              value: 20500
-              unit: USD/year
-              evidence: *r2
+            - *dac-single
           joint-income-through:
             - status: available
               value: 16400
@@ -566,10 +573,7 @@ incomeTax:
               value: 28600
               unit: USD/year
               evidence: *r2
-            - status: available
-              value: 32700
-              unit: USD/year
-              evidence: *r2
+            - *dac-joint
           amounts:
             - status: available
               value: 1230

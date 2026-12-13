@@ -266,7 +266,8 @@ export const incomeCredits: CreditRegistry = {
       const federal = federalLines(input);
       const deduction =
         input.elections.federal === "standard"
-          ? byStatus(p, "standard-deduction", input.base.filingStatus)
+          ? byStatus(p, "standard-deduction", input.base.filingStatus) +
+            (federal.additionalLines.additionalStandardDeduction ?? 0)
           : Math.round(federal.deduction);
       // Model the federal whole-dollar reporting election on each Schedule A line carried to TC-40 line 12.
       const salt = input.elections.federal === "itemized-income-tax" ? Math.round(federal.allowedSalt) : 0;

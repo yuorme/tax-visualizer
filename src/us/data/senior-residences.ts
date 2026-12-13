@@ -6,6 +6,11 @@ interface SeniorResidence {
   levies: { taxableValue: number; mills: number; ceiling?: number }[];
   sources: string[];
   owner: string;
+  renter?: string;
+  billCredit?: number;
+  ordinaryPrivatePension?: boolean;
+  mtRefundsReceived?: number;
+  utRenterClaim?: { priorIncome: number; priorQualifyingRent: number };
   sales?: string;
   alaskaSalesCardAndClaim?: boolean;
   priorRefundIncome?: number;

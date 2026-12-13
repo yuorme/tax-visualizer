@@ -14,6 +14,7 @@ import {
   type Unit,
 } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData, UsYearData } from "../../data/schema.ts";
+import { assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { covered, group, program } from "../federal/parameters.ts";
 import {
   benefitStatements,
@@ -409,6 +410,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const local = data.localIncome;
   const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
+  const residence = assumedSeniorResidence(scenario, data.jurisdiction);
   const propertyReliefAlreadyIncluded =
     overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true);
   const inputs = {
@@ -458,6 +460,9 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
               1,
               "Shared home value × destination effective owner rate; relief is handled once by the housing-credit stage.",
             ),
+    ordinaryPrivatePension: residence?.ordinaryPrivatePension,
+    mtRefundsReceived: residence?.mtRefundsReceived,
+    utRenterClaim: quantities.tenure === "renter" ? residence?.utRenterClaim : undefined,
     propertyReliefAlreadyIncluded,
     annualQualifyingRent: product(
       [quantities.monthlyQualifyingRent, quantities.qualifyingRentMonths],

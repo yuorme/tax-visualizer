@@ -282,6 +282,16 @@ def west_rows(inputs):
         miles = mileage[state] * len(unit["adults"])
         gallons = miles * 1.609344 * efficiency / 100 / 3.785411784
         workers = worker_payments(state, unit)
+        programs = program_amounts(state, unit, workers, house_value, bill, county_share)
+        if state in {"CO", "MT", "UT"} and row.get("seniorResidence") and row["tenure"] == "owner":
+            # Rebuild the assumed rolls from the assessor forms, independently of the resolved bill.
+            bill = {
+                "CO": (400000 - 100000) * (.0705 * .040 + .0625 * .035),
+                "MT": 300000 * .0015 * .600,
+                "UT": 400000 * (.55 - .20) * .010 - 835,
+            }[state]
+            if state == "MT":
+                programs["mt-property-tax-assistance"] = 0  # Already included in the net levy.
         expected = {
             "sales": sales_tax(state, sales, unit, workers),
             "property": bill,
@@ -292,7 +302,7 @@ def west_rows(inputs):
             "default-local-refund": 0,  # No local refundable credit in the West launch localities.
             "default-county-income": 0,
             "default-city-income": sum(w[0] for w in workers) * city_rates.get(state, 0),
-            **program_amounts(state, unit, workers, house_value, bill, county_share),
+            **programs,
         }
         assert row["county"] == {"CO": "ADAMS_COUNTY_CO", "OR": "BAKER_COUNTY_OR"}.get(state)
         yield dict(state=state, profile=row["profile"], tenure=row["tenure"],

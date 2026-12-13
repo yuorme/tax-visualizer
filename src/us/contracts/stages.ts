@@ -85,6 +85,9 @@ export interface JurisdictionInputs {
   propertyReliefAlreadyIncluded: boolean;
   /** The bill comes from an explicit, already relieved senior launch parcel. */
   seniorLaunchParcel?: true;
+  ordinaryPrivatePension?: boolean;
+  mtRefundsReceived?: number;
+  utRenterClaim?: { priorIncome: number; priorQualifyingRent: number };
   annualQualifyingRent: ResolvedInput<"USD/year">;
 }
 
