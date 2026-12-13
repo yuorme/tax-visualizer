@@ -101,6 +101,24 @@ that gets the full review. Collectors cache what they read with
 
 See [Milestone retros](retros.md#milestone-retros) when writing a milestone retro.
 
+### Generated evidence
+
+Any PR may update `data/us/2026/publication/status.yaml`, `docs/verification/2026/sources/p736-*.csv` and the counts
+in `docs/verification/2026/us/p736.md`. Keep exclusive ownership of hand-written prose in `p736.md`.
+
+For each PR that affects these outputs, fetch and merge `origin/main` before the final push. Resolve conflicts in
+generated evidence only by regenerating from the merged inputs.
+
+1. Run `node --import tsx scripts/us/acceptance/export.ts` and replace the PolicyEngine and worksheet CSVs using the
+   [pinned recapture steps](../verification/2026/us/p736.md#reproduce-the-comparison).
+2. Run `node --import tsx scripts/us/acceptance/report.ts` into a scratch file. If triage conflicted, use a complete
+   prior triage CSV as the report's input. Review any cleared mismatch attributions, then refresh the triage CSV
+   and recompute the Markdown counts from it.
+3. Run `npm run verify:publication -- --write`. Commit the regenerated evidence and push.
+
+If `main` moves before merge, cancel auto-merge if queued. Repeat the fetch, merge and regeneration, then push the
+refreshed head for review and CI.
+
 ## Merge queue
 
 See the [golden-test requirements](../../AGENTS.md#rules-that-keep-the-numbers-trustworthy).
@@ -126,8 +144,9 @@ On exit, act on the reported changes or check pending pull requests after a time
 After queueing, push nothing except `gh pr update-branch N`: extra commits would merge unreviewed once CI passes, so
 to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
 stays (the user prefers testing every combination; a merge queue would need a GitHub organization), so a queued pull
-request stalls when another merges first; `gh pr update-branch N` brings it current and it merges after CI. A failed
-check leaves it open; stop updating that pull request until fixed and send it to the author (other PRs keep moving).
+request stalls when another merges first. Follow the [generated evidence procedure](#generated-evidence) where it
+applies. For other PRs, `gh pr update-branch N` brings it current and it merges after CI. A failed check leaves it
+open. Stop updating that pull request until fixed and send it to the author (other PRs keep moving).
 Dependabot opens monthly update pull requests; each gets a reviewer pass and is then queued
 the same way, treated like an upgrade branch (see Toolchain).
 
