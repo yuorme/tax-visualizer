@@ -3,6 +3,8 @@ import test from "node:test";
 import type { StateBaseInput } from "../../../src/us/contracts/stages.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/state/base/index.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { inputFor as virginiaInput } from "../p6a-sa/helpers.ts";
 import { complete as requireComplete, inputFor as westInput } from "../p6a-w/helpers.ts";
 import { child, complete, household, year } from "../p414-south-central/production.ts";
@@ -71,8 +73,15 @@ test("Virginia counts both qualifying people when only one has net payments", ()
   assert.equal(deduction(s), golden.vaTwoPeople);
 });
 
-function filed(home: State, lines: Record<string, number>, preliminary: boolean, wages = [50000]): StateBaseInput {
-  const args = { jurisdiction: home, wages, preliminary };
+function filed(
+  home: State,
+  lines: Record<string, number>,
+  preliminary: boolean,
+  wages = [50000],
+  dependents = 0,
+): StateBaseInput {
+  const status = dependents && wages.length === 1 ? ("head-of-household" as const) : undefined;
+  const args = { jurisdiction: home, wages, preliminary, status, dependents };
   const input = home === "US-VA" ? virginiaInput(args) : westInput(args);
   const column = year.jurisdictions.find(j => j.jurisdiction === home);
   assert.ok(column);
@@ -81,7 +90,109 @@ function filed(home: State, lines: Record<string, number>, preliminary: boolean,
   federal.additionalLines = { ...federal.additionalLines, ...lines };
   return input;
 }
+
+function filedResult(input: StateBaseInput) {
+  const options = { federalData: year.federal };
+  const [base] = requireComplete(calculateStateBase(input, options));
+  const schedule = requireComplete(calculateStateSchedule({ ...input, base }));
+  const { netIncomeTax } = requireComplete(createStateCreditCalculator(options)({ ...input, base, schedule }));
+  return { deduction: base.subtractions, netIncomeTax };
+}
 for (const preliminary of [false, true]) {
+  test(`Idaho recovers excluded benefits from filed line 6 (preliminary=${preliminary})`, () => {
+    const control = filedResult(filed("US-ID", {}, preliminary, [50000], 1));
+    for (const [basis, expected] of [
+      [3000, golden.idFiledFullCap],
+      [2500, golden.idFiledReducedCap],
+    ] as const) {
+      const input = filed(
+        "US-ID",
+        {
+          careQualifyingPersons: 1,
+          careEarnedIncomeLimit: 50000,
+          careNetExpenses: 12000,
+          careExpenseBasis: basis,
+          dependentCareCredit: basis * 0.35,
+        },
+        preliminary,
+        [50000],
+        1,
+      );
+      const result = filedResult(input);
+      assert.deepEqual(
+        { deduction: result.deduction, taxReduction: control.netIncomeTax - result.netIncomeTax },
+        expected,
+      );
+    }
+  });
+
+  for (const [basis, expected] of [
+    [0, golden.azFiledZero],
+    [2000, golden.azFiledBelowLimits],
+  ] as const) {
+    test(`Arizona uses filed expenses at line 6 of $${basis} below every limit (preliminary=${preliminary})`, () => {
+      const input = filed(
+        "US-AZ",
+        {
+          careQualifyingPersons: 1,
+          careEarnedIncomeLimit: 50000,
+          careExcludedBenefits: 0,
+          careExpenseBasis: basis,
+          dependentCareCredit: basis * 0.35,
+        },
+        preliminary,
+        [50000],
+        1,
+      );
+      if (basis === 0) input.filingUnit.paScheduleDC = { qualifyingExpenses: [12000], receivedFederalCredit: true };
+      assert.deepEqual(filedResult(input), expected);
+    });
+  }
+
+  test(`A filed joint return can be limited by the lower earner (preliminary=${preliminary})`, () => {
+    const input = filed(
+      "US-ID",
+      {
+        careQualifyingPersons: 1,
+        careNetExpenses: 12000,
+        careExcludedBenefits: 0,
+        careExpenseBasis: 3000,
+        dependentCareCredit: 1050,
+      },
+      preliminary,
+      [60000, 4500],
+      1,
+    );
+    input.filingUnit.adults[1].careFullTimeStudent = true;
+    const result = calculateStateBase(input, { federalData: year.federal });
+    assert.equal(result.status, "incomplete");
+    assert.match(result.gaps[0].reason, /issues\/669/);
+  });
+
+  test(`Arizona leaves payments open when a filed limit equals line 6 (preliminary=${preliminary})`, () => {
+    for (const [earnings, exclusion] of [
+      [2000, 0],
+      [50000, 1000],
+    ]) {
+      const input = filed(
+        "US-AZ",
+        {
+          careQualifyingPersons: 1,
+          careEarnedIncomeLimit: earnings,
+          careExcludedBenefits: exclusion,
+          careExpenseBasis: 2000,
+          dependentCareCredit: 700,
+        },
+        preliminary,
+        earnings === 2000 ? [48000, 2000] : [50000],
+        1,
+      );
+      const result = calculateStateBase(input, { federalData: year.federal });
+      assert.equal(result.status, "incomplete");
+      assert.match(result.gaps[0].reason, /issues\/669/);
+    }
+  });
+
   test(`Both filed lines take priority over a stale receipt declaration (preliminary=${preliminary})`, () => {
     for (const state of ["US-AZ", "US-ID"] as const) {
       const input = filed(

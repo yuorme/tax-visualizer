@@ -39,5 +39,9 @@
   "vaBalancedShares": [1500, 1500],
   "vaPartialBasis": 1999,
   "idStudent": 4250,
-  "exhausted": 0
+  "exhausted": 0,
+  "idFiledFullCap": { "deduction": 12000, "taxReduction": 636 },
+  "idFiledReducedCap": { "deduction": 11500, "taxReduction": 610 },
+  "azFiledZero": { "deduction": 0, "netIncomeTax": 521 },
+  "azFiledBelowLimits": { "deduction": 1300, "netIncomeTax": 489 }
 }

@@ -11,8 +11,8 @@ export function virginiaCareDeduction(context: BaseRuleContext, params: Fields):
   return [
     Math.max(
       basis[0],
-      Math.min(expenses[0], earnings[0], Math.max(0, cap(count === undefined || count === 1) - (excluded ?? Infinity))),
+      Math.min(expenses[0], earnings[0], Math.max(0, cap(count === undefined || count === 1) - excluded[1])),
     ),
-    Math.min(basis[1], expenses[1], earnings[1], Math.max(0, cap(count === 1) - (excluded ?? 0))),
+    Math.min(basis[1], expenses[1], earnings[1], Math.max(0, cap(count === 1) - excluded[0])),
   ];
 }

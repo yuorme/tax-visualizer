@@ -12,8 +12,7 @@ export function idahoDeduction(context: BaseRuleContext, params: Fields): CareRa
   const { received, credit, expenses, earnings, excluded, basis } = careAmounts(context);
   if (received === false || credit[1] === 0) return [0, 0];
   const cap = number(params, "expense-cap", "USD/year");
-  const ceiling = Math.max(0, cap - (excluded ?? 0));
-  const high = Math.min(expenses[1], ceiling, earnings[1]);
-  const low = Math.max(basis[0], Math.min(expenses[0], excluded === undefined ? 0 : ceiling, earnings[0]));
+  const high = Math.min(expenses[1], Math.max(0, cap - excluded[0]), earnings[1]);
+  const low = Math.max(basis[0], Math.min(expenses[0], Math.max(0, cap - excluded[1]), earnings[0]));
   return [received ? low : 0, high];
 }
