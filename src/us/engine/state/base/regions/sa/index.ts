@@ -17,6 +17,7 @@ export const rules: StateBaseRegistry = {
   "sc-special-needs-adoption-deduction-v1": "component",
   "va-resident-base-v1": virginiaRule,
   "va-dependent-care-deduction-v1": "component",
+  "va-dependent-care-deduction-v2": "component",
   "va-foster-care-deduction-v1": "component",
   "wv-resident-base-v1": westVirginia,
   "wv-low-income-earned-income-exclusion-v1": "component",

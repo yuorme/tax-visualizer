@@ -84,13 +84,34 @@ function independent(context: BaseRuleContext, joint: StateTaxBase, firstDepende
   });
 }
 
+/** Ruling 18-43 permits a mutual allocation. Endpoints protect an exempt or credit-covered
+ * spouse; balancing the two taxable incomes minimizes their combined progressive schedule. */
+function careAllocations(bases: readonly StateTaxBase[], care: number): readonly StateTaxBase[][] {
+  if (!care) return [[...bases]];
+  const beforeCare = bases.map(b => b.adjustedGrossIncome - b.deduction - b.exemptions);
+  const balanced = Math.max(0, Math.min(care, Math.round((beforeCare[0] - beforeCare[1] + care) / 2)));
+  return [...new Set([balanced, care, 0])].map(first =>
+    bases.map((b, i) => {
+      const share = i === 0 ? first : care - first;
+      return {
+        ...b,
+        deduction: b.deduction + share,
+        taxableIncome: Math.max(0, beforeCare[i] - share),
+        unitId: `${b.unitId}:care-${share}`,
+        returnLines: { ...b.returnLines, dependentCareDeduction: share },
+      };
+    }),
+  );
+}
+
 export const virginiaRule: StateBaseRuleWithCandidates = {
   independentReturns: true,
   calculate(context) {
     if (context.options.filing === "separate-on-one-return")
       throw new CoverageError("filing", "Virginia spouses file independent returns");
     const bases = virginia(context);
-    return context.options.filing === "independent-returns" ? independent(context, bases[0]) : bases;
+    if (context.options.filing !== "independent-returns") return bases;
+    return careAllocations(independent(context, bases[0]), bases[0].returnLines.dependentCareDeduction ?? 0)[0];
   },
   candidates(context) {
     const ordinary = virginia(context);
@@ -107,10 +128,12 @@ export const virginiaRule: StateBaseRuleWithCandidates = {
           : [undefined];
         return [
           joint,
-          ...allocations.map(first => ({
-            filing: "independent-returns" as const,
-            bases: independent(context, bases[0], first),
-          })),
+          ...allocations.flatMap(first =>
+            careAllocations(
+              independent(context, bases[0], first),
+              bases[0].returnLines.dependentCareDeduction ?? 0,
+            ).map(split => ({ filing: "independent-returns" as const, bases: split })),
+          ),
         ];
       } catch (error) {
         if (

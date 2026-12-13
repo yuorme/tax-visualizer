@@ -29,6 +29,8 @@ export const rules: StateBaseRegistry = {
   "or-resident-base": ordinary(oregon),
   "ut-resident-agi-base": ordinary(utah),
   "ut-resident-agi-base-v2": ordinary(utah),
+  "az-dependent-care-subtraction-v1": "component",
+  "id-dependent-care-deduction-v1": "component",
   // Collector-disabled inventories: qualifying facts are absent under the recorded launch assumption.
   "az-dependent-care-subtraction-unmodelled": "component",
   "az-adoption-subtraction-unmodelled": "component",

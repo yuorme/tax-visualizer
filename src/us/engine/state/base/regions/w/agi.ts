@@ -1,3 +1,4 @@
+import { applyCareRange } from "../../care-deductions.ts";
 import {
   amount,
   byStatus,
@@ -15,6 +16,7 @@ import {
   requireElection,
 } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
+import { arizonaSubtraction, idahoDeduction } from "./care.ts";
 import {
   cashGiftDeduction,
   conforming,
@@ -54,7 +56,20 @@ export const arizona: StateBaseFormula = context => {
       federal.charityDeduction;
     deduction = total - section68(context, total);
   }
-  return [makeBase(input, { ...income, deduction, exemptions: number(p, "personal-exemption", "USD/year") })];
+  const build = (care: number) =>
+    makeBase(
+      input,
+      {
+        ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome - care,
+        subtractions: income.subtractions + care,
+        deduction,
+        exemptions: number(p, "personal-exemption", "USD/year"),
+      },
+      care ? { dependentCareSubtraction: care } : {},
+    );
+  const rule = context.programs.find(r => r.program === "az-dependent-care-subtraction-v1");
+  return [rule ? applyCareRange(context, rule.params, arizonaSubtraction(context), build) : build(0)];
 };
 
 export const idaho: StateBaseFormula = context => {
@@ -95,19 +110,20 @@ export const idaho: StateBaseFormula = context => {
     // Form 40's section 68 worksheet rounds the tax-removal ratio to four decimal places.
     deduction = itemizedAfterTaxRemoval(federal, taxRemoved, 4);
   }
-  return [
+  const build = (care: number) =>
     makeBase(
       input,
       {
         ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome - healthSubtraction,
-        subtractions: income.subtractions + healthSubtraction,
+        adjustedGrossIncome: income.adjustedGrossIncome - healthSubtraction - care,
+        subtractions: income.subtractions + healthSubtraction + care,
         deduction,
         exemptions: number(program.params, "personal-exemption", "USD/year"),
       },
-      { healthSubtraction, medicalDeduction: Math.round(medical) },
-    ),
-  ];
+      { healthSubtraction, medicalDeduction: Math.round(medical), ...(care && { dependentCareSubtraction: care }) },
+    );
+  const rule = context.programs.find(r => r.program === "id-dependent-care-deduction-v1");
+  return [rule ? applyCareRange(context, rule.params, idahoDeduction(context, rule.params), build) : build(0)];
 };
 
 /** Hawaii and Oregon have their own sourced cash-gift and medical parameters. */

@@ -96,8 +96,8 @@ incomeTax:
             subtraction=max(0,health premiums-min(health premiums,allowed itemized medical deduction)).
             Include premiums in the medical pool once; do not deduct any premium twice. Floor final taxable
             income at0."
-      - id: id-dependent-care-deduction-unmodelled
-        program: id-dependent-care-deduction-unmodelled
+      - id: id-dependent-care-deduction
+        program: id-dependent-care-deduction-v1
         stage: state-base
         effective:
           from: 2026-01-01
@@ -114,13 +114,8 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: Idaho63-3022D cap12000 and2025Form39Rline6 procedures carried into2026 pending finalreturn;
-            federalcredit eligibility required; not assumed3000/6000.
+            Requires a claimed federal credit. See https://github.com/yuorme/tax-visualizer/issues/669.
         params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: dependent-care
-          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
-            #425; do not compute this entry."
           expense-cap:
             status: available
             value: 12000
@@ -334,14 +329,13 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: "Common-case scope per orchestrator #425: No special educational/youth charitable-credit
-            elections, live-organ donation, disability, care expenses, parental-choice approved tuition, aged
+            elections, live-organ donation, disability, parental-choice approved tuition, aged
             property relief or other targeted credits. No state EITC in ordinary credit inventory."
         params:
           model-enabled: false
-          assumptions: No special educational/youth charitable-credit elections, live-organ donation, disability, care
-            expenses, parental-choice approved tuition, aged property relief or other targeted credits. No
+          assumptions: No special educational/youth charitable-credit elections, live-organ donation, disability, parental-choice approved tuition, aged property relief or other targeted credits. No
             state EITC in ordinary credit inventory.
-          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+          inventory-note: "Other narrow-population parameters are retained in separately flagged
             not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
             assumption does not erase the inventory."
       - id: id-aged-disabled-family-care-credit-unmodelled

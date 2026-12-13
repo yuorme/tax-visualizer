@@ -1,2 +1,11 @@
-id-dependent-care-deduction-unmodelled:
-  coverage-trigger: qualifying-care-expenses
+id-dependent-care-deduction:
+  missing-facts-tolerance:
+    status: available
+    value: 15
+    unit: USD/year
+    evidence:
+      sources: [p4-w-id-care-law]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Project annual tax materiality for unresolved care facts (#640 and #669).
