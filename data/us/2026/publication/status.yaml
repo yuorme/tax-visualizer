@@ -925,14 +925,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-ND (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 739
-        reason: Classify adult-1's ND-1 pension exclusions (#703)
-        profiles:
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-OH:
     status: withheld
     blockers:

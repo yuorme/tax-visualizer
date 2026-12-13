@@ -130,6 +130,7 @@ test("launch profiles cover every SCOPE.md household and no separate returns", (
   assert.deepEqual(
     [
       "filingUnit.adults.annualQualifyingPension",
+      "filingUnit.adults.ndPensionExclusions",
       "filingUnit.adults.socialSecurityBenefits",
       "filingUnit.dependentCare",
     ].filter(path => !launchInputPaths(launch.profiles).includes(path)),
@@ -197,7 +198,7 @@ test("the status schema publishes only a jurisdiction without blockers while no 
   assert.ok(!publicationStatusFileSchema.safeParse(partial).success);
 });
 
-test("North Dakota runs every profile at home and beside its neighbour, and only a taxable pension is missing", () => {
+test("North Dakota completes every launch profile at home and beside its neighbour", () => {
   const check = checkJurisdiction(data, launch, "US-ND");
   // The previous jurisdiction in data order is the home for the column view.
   const index = data.jurisdictions.findIndex(j => j.jurisdiction === "US-ND");
@@ -218,17 +219,24 @@ test("North Dakota runs every profile at home and beside its neighbour, and only
   assert.equal(check.skippedEdits, 18);
   assert.equal(check.runs.filter(r => r.view.startsWith("edit:")).length, 4 * 19 - 18);
   assert.ok(check.runs.filter(r => r.view.startsWith("edit:")).every(r => r.home === "US-ND"));
-  // Taxable pension at age 70: ND-1 needs the pension exclusions classified, which no editor input supplies.
-  assert.deepEqual(summary(check.findings), [
+  assert.deepEqual(check.findings, []);
+  // The same two tenures still need classification in both views without the launch fixture's explicit answer.
+  const unclassified = structuredClone(launch);
+  const senior = unclassified.profiles.find(p => p.id === "single-senior-working-pension");
+  assert.ok(senior);
+  assert.deepEqual(senior.filingUnit.adults[0].ndPensionExclusions, {});
+  delete senior.filingUnit.adults[0].ndPensionExclusions;
+  const personal = checkJurisdiction(data, unclassified, "US-ND");
+  assert.deepEqual(summary(personal.findings), [
     "complete home annualQualifyingPension",
     `complete column:${neighbour} annualQualifyingPension`,
   ]);
   assert.deepEqual(
-    new Set(check.findings.map(f => f.profile)),
+    new Set(personal.findings.map(f => f.profile)),
     new Set(["single-senior-working-pension/owner", "single-senior-working-pension/renter"]),
   );
   assert.deepEqual(
-    blockers(check.findings, launch, "US-ND").map(b => b.issues),
+    blockers(personal.findings, launch, "US-ND").map(b => b.issues),
     [[739]],
   );
 });

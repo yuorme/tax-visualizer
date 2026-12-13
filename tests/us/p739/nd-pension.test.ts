@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
-import { complete, near, year } from "../p414-midwest/production.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
+import { complete, household, near, year } from "../p414-midwest/production.ts";
 import cases from "./nd-pension.json" with { type: "json" };
 
 const nd = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-ND") };
@@ -31,3 +34,27 @@ for (const tenure of ["owner", "renter"] as const) {
     near(ordinary - military, 390, "annual household tax difference");
   });
 }
+
+test("ND destination edits preserve a spouse's saved fractional pension and classify only the selected recipient", () => {
+  const saved = household("US-TX", { wages: [100000, 80000], status: "married-filing-jointly" });
+  Object.assign(saved.filingUnit.adults[0], {
+    annualQualifyingPension: 100.35,
+    ndPensionExclusions: { railroad: 100.15, military: 0.2 },
+  });
+  saved.filingUnit.adults[1].annualQualifyingPension = 12000;
+  const scenario = wholeDollarScenario(saved);
+  const view = viewSchema.parse({ topic: "Retirement", destination: "US-ND" });
+  const edit = (field: string, value: string) =>
+    applyTopicPending("Retirement", scenario, view, new Map([[field, value]]));
+  const fields = fieldsFor("Retirement", scenario, view);
+  assert.equal(fields.find(f => f.id === "annualQualifyingPension-1")?.entry, "100.35");
+  assert.equal(fields.find(f => f.id === "ndPension-railroad-1")?.entry, "100.15");
+  assert.equal(fields.find(f => f.id === "ndPensionExclusions-2")?.effective, "Unclassified");
+  edit("ndPension-peaceOfficer-2", "12000");
+  assert.deepEqual(scenario.filingUnit.adults[1].ndPensionExclusions, { peaceOfficer: 12000 });
+  edit("ndPensionExclusions-2", "none");
+  assert.deepEqual(scenario.filingUnit.adults[1].ndPensionExclusions, {});
+  edit("annualQualifyingPension-2", "");
+  assert.equal(scenario.filingUnit.adults[1].ndPensionExclusions, undefined);
+  assert.deepEqual(scenario.filingUnit.adults[0], saved.filingUnit.adults[0]);
+});
