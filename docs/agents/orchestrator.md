@@ -119,10 +119,15 @@ generated evidence only by regenerating from the merged inputs.
 3. Run `node --import tsx scripts/us/acceptance/report.ts` into a scratch file. Use the report for numeric differences.
    Have the owner apply any required changes to other fields and re-triage every case that still mismatches after
    the report clears its labels.
-4. Run `npm run verify:publication -- --write`. Commit the regenerated evidence and push.
+4. Run `npm run verify:publication -- --write`.
+5. If you do not own `p736.md`, leave it untouched. At final regeneration, list each changed summary or table count
+   and its tally in the PR body (for example, NM West passes 14 → 16 from `acceptsRun`). Flag any unknown changes.
 
-If `main` moves before merge, cancel auto-merge if queued. Repeat the fetch, merge and regeneration, then push the
-refreshed head for review and CI.
+Commit the regenerated evidence and push. The `p736.md` owner, or the orchestrator if no open PR owns it, refreshes
+the flagged counts from the merged inputs before or with its next merge, or opens a small follow-up.
+
+If `main` moves before merge, cancel auto-merge if queued. Repeat the procedure, including the PR body update, and
+get review and CI on the refreshed head.
 
 ## Merge queue
 

@@ -26,6 +26,8 @@ Steps:
      checkout at the PR head. Match the status YAML, PolicyEngine and worksheet CSVs, and triage numeric columns to
      the fresh output. Check changed attributions against the evidence. On a merge, verify both parents' attribution
      edits were preserved or the affected cases were re-triaged.
+     For a PR without ownership of `p736.md`, check its count changes and tallies against a fresh regeneration.
+     Block if the PR body omits a changed count.
    - Existing golden inputs, expectations and checks follow AGENTS.md's baseline policy; explanation alone is
      insufficient. Verify any unavoidable correction independently, including its affected cases and values.
      Run your own golden diff to confirm PR cell and case counts by year and province and that only expected
