@@ -20,6 +20,8 @@ export interface CreditEnvironment {
 }
 export interface CreditResult {
   amount: number;
+  /** Advance on this separate refundable award already included in the household's property bill. */
+  advanceAlreadyReceived?: number;
   /** With missing facts, amount is a guaranteed minimum. The ledger can apply it if liability binds. */
   unresolvedEntitlement?: CoverageGap;
   deferredPropertyBill?: AppliedCredit["deferredPropertyBill"];

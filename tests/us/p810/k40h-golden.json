@@ -1,0 +1,44 @@
+{
+  "hoh-child-care": {
+    "unrefundedOwner": 2382.39,
+    "renter": -730.3,
+    "claims": [
+      { "received": 0, "refund": 35, "signed": 2347.39 },
+      { "received": 9902, "refund": 35, "signed": 2347.39 },
+      { "received": 9903, "refund": 0, "signed": 2382.39 },
+      { "received": 10000, "refund": 0, "signed": 2382.39 }
+    ]
+  },
+  "hoh-eitc-two-children": {
+    "unrefundedOwner": -4471.08,
+    "renter": -7583.77,
+    "claims": [
+      { "received": 0, "refund": 385, "signed": -4856.08 },
+      { "received": 7152, "refund": 140, "signed": -4611.08 },
+      { "received": 27903, "refund": 0, "signed": -4471.08 }
+    ]
+  },
+  "mfj-eitc-two-children": {
+    "unrefundedOwner": -4984.67,
+    "renter": -8097.36,
+    "claims": [
+      { "received": 0, "refund": 245, "signed": -5229.67 },
+      { "received": 7152, "refund": 35, "signed": -5019.67 },
+      { "received": 23903, "refund": 0, "signed": -4984.67 }
+    ]
+  },
+  "benefits": [
+    { "kind": "socialSecurityBenefits", "eligible": 0, "refund": 588, "signed": -1268.48 },
+    { "kind": "socialSecurityBenefits", "eligible": 8000, "refund": 476, "signed": -1156.48 },
+    { "kind": "socialSecurityBenefits", "eligible": 16000, "refund": 350, "signed": -1030.48 },
+    { "kind": "railroadEquivalentBenefits", "eligible": 0, "refund": 588, "signed": -1268.48 },
+    { "kind": "railroadEquivalentBenefits", "eligible": 8000, "refund": 350, "signed": -1030.48 },
+    { "kind": "railroadEquivalentBenefits", "eligible": 16000, "refund": 70, "signed": -750.48 }
+  ],
+  "advances": [
+    { "netBill": 2728, "advance": 385, "award": 385, "payout": 0, "repayment": 0, "signed": -4855.77 },
+    { "netBill": 2913, "advance": 200, "award": 385, "payout": 185, "repayment": 0, "signed": -4855.77 },
+    { "netBill": 2613, "advance": 500, "award": 385, "payout": 0, "repayment": 115, "signed": -4855.77 },
+    { "netBill": 300, "advance": 200, "award": 275, "payout": 75, "repayment": 0, "signed": -7358.77 }
+  ]
+}

@@ -411,6 +411,23 @@ jurisdictions:
           - single-senior-retired/renter
           - single-senior-working-pension/owner
           - single-senior-working-pension/renter
+      - check: complete
+        path: ksHomestead.federalEitcReceived
+        issues:
+          - 736
+        reason: K-40H line 4 needs the total federal EITC received in the claim year across all returns (https://github.com/yuorme/tax-visualizer/issues/736)
+        profiles:
+          - hoh-child-care/owner
+          - hoh-eitc-two-children/owner
+          - mfj-eitc-two-children/owner
+      - check: complete
+        path: ksHomestead.refundAdvance
+        issues:
+          - 736
+        reason: Enter the K-40H advance already credited to the property bill, including zero (https://github.com/yuorme/tax-visualizer/issues/736)
+        profiles:
+          - mfj-two-children/owner
+          - single/owner
   US-KY:
     status: withheld
     blockers:

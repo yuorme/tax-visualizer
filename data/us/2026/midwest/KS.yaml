@@ -527,15 +527,109 @@ housingCredits:
         vintage: "2025"
         basis: carry-forward
         estimated: true
-        derivation: No general resident-return housing credit in the supported ordinary wage return. Individualized
-          K-40H property-refund programs are outside first-release property-relief scope.
+        derivation: No general housing credit on the resident income tax return. K-40H is a separate claim.
       params:
         amount:
           status: available
           value: 0
           unit: USD/year
           evidence: *a9
+    # Stable ledger and acceptance worksheet key from the original inventory.
     - id: ks-homestead-deferred
+      program: ks-homestead-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &k40h
+        sources: [p810-ks-book, p810-ks-claim, p810-ks-valuation]
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        refundable: true
+        paid-separately: true
+        property-value-ceiling: {status: available, value: 350000, unit: USD, evidence: *k40h}
+        maximum: {status: available, value: 700, unit: USD/year, evidence: *k40h}
+        minimum-award: {status: available, value: 5, unit: USD/year, evidence: *k40h}
+        minimum-age-at-prior-year-end: {status: available, value: 55, unit: years, evidence: *k40h}
+        minimum-child-age: {status: available, value: 1, unit: years, evidence: *k40h}
+        child-age-below: {status: available, value: 18, unit: years, evidence: *k40h}
+        full-year: {status: available, value: 12, unit: months, evidence: *k40h}
+        social-security-share: {status: available, value: 0.5, unit: fraction, evidence: *k40h}
+        refund-table:
+          - fields:
+              agi-through: {status: available, value: 6000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 1.0, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 7000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.96, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 8000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.92, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 9000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.88, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 10000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.84, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 11000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.8, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 12000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.76, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 13000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.72, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 14000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.68, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 15000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.64, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 16000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.6, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 17000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.55, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 18000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.5, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 19000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.45, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 20000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.4, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 21000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.35, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 22000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.3, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 23000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.25, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 24000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.2, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 25000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.15, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 26000, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.1, unit: fraction, evidence: *k40h}
+          - fields:
+              agi-through: {status: available, value: 44431, unit: USD/year, evidence: *k40h}
+              share: {status: available, value: 0.05, unit: fraction, evidence: *k40h}
+    - id: ks-safesr-deferred
       program: deferred-credit-parameters
       stage: housing-credit
       effective:
@@ -553,40 +647,6 @@ housingCredits:
         vintage: 2026; 2025
         basis: published
         estimated: false
-      params:
-        not-yet-modelled: true
-        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
-        income-ceiling:
-          status: available
-          value: 44431
-          unit: USD/year
-          evidence: *a10
-        maximum:
-          status: available
-          value: 700
-          unit: USD/year
-          evidence: *a10
-        property-value-ceiling:
-          status: available
-          value: 350000
-          unit: USD/year
-          evidence: *a10
-        refundable: true
-        eligibility: "DOR 2026 conference published ceiling; 2025 nonindexed eligibility mechanics: full-year resident
-          owner, age 55+, qualifying disability/veteran/surviving spouse, or dependent under 18 all year.
-          Refund percentage requires statutory household-income table; no renters."
-    - id: ks-safesr-deferred
-      program: deferred-credit-parameters
-      stage: housing-credit
-      effective:
-        from: 2026-01-01
-        through: 2026-12-31
-      filingStatuses:
-        - single
-        - head-of-household
-        - married-filing-jointly
-        - married-filing-separately
-      evidence: *a10
       params:
         not-yet-modelled: true
         launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.

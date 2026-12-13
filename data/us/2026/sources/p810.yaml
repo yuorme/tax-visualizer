@@ -1,0 +1,21 @@
+p810-ks-book:
+  label: Homestead refund instructions, pages 2–6 and percentage table
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/k-40hbook26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p810-ks-claim:
+  label: Form K-40H, Kansas Homestead Claim
+  publisher: Kansas Department of Revenue
+  url: https://ksrevenue.gov/pdf/k-40h26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final
+p810-ks-valuation:
+  label: K.S.A. 79-4522, appraised valuation limit
+  publisher: Kansas Legislature
+  url: https://kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_045_0000_article/079_045_0022_section/079_045_0022_k/
+  vintage: "2026"
+  retrievedOn: 2026-12-13
+  publicationStatus: final

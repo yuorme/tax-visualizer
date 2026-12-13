@@ -57,7 +57,7 @@ test("Midwest batch 1 import hashes match the #596 review and #603 Kansas worksh
     if (actual !== file.sha256) {
       const reason =
         file.path === "data/us/2026/midwest/KS.yaml"
-          ? "#596 review and #603 K-40 worksheet and care credits (https://github.com/yuorme/tax-visualizer/issues/669)"
+          ? "#596 review, #603 K-40 worksheet, #669 care credits and #810 homestead refund"
           : file.path.endsWith("/IL.yaml")
             ? "#596 review; #813 senior returns"
             : "#596 review";
@@ -459,7 +459,8 @@ test("KS whole-dollar K-40 tax puts the review owner in the $98,200 federal tabl
       wages: [150000],
       tenure: "owner",
       entries: { annualMortgageInterest: 36276 },
-      overrides: { annualPropertyBill: 4000, countyEffectivePercentOfGross: 4 },
+      // The worksheet uses the full $4,000 property tax, with no advance credited.
+      overrides: { annualPropertyBill: 4000, propertyReliefAlreadyIncluded: false, countyEffectivePercentOfGross: 4 },
     }),
   );
   // K-40 line 7 = 150,000 - 36,276 - 4,000 - 9,160. Line 8 = 100,564 × 5.58% - 87 = 5,524.4712.
