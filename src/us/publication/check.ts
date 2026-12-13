@@ -65,6 +65,10 @@ export function profileScenario(
   if (home !== "US-DC" && column !== "US-DC") {
     for (const child of filingUnit.dependents) delete child.dcChildCare;
   }
+  // A launch comparison needs the ND-1 pension attestation only when it includes North Dakota.
+  if (home !== "US-ND" && column !== "US-ND") {
+    for (const adult of filingUnit.adults) delete adult.ndPensionExclusions;
+  }
   return parseScenario({
     country: "US",
     year: taxYearSchema.value,

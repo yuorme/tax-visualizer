@@ -18,8 +18,11 @@ Colorado and Utah check prior claims independently of current tenure. Utah tests
 
 US senior wage-household returns also cover federal, Indiana and North Dakota tax for 2026.
 North Dakota covers wages, classified taxable pensions, Social Security (ND-1 line 15), and Railroad Tier 1
-equivalent benefits (ND-1 line 8). Marriage-credit differences between the printed worksheet and NDCC
+equivalent benefits (ND-1 line 8). In Retirement → Advanced, each recipient can confirm zero ND exclusions or enter
+eligible railroad, peace-officer and military pension amounts. The working-senior launch profile assumes an ordinary
+private pension. Marriage-credit differences between the printed worksheet and NDCC
 §57-38-01.28(4)(a) remain [tracked for final 2026 forms](https://github.com/yuorme/tax-visualizer/issues/703).
+[ND pension worksheet](verification/2026/us/p739.md) ·
 [Federal and Indiana](verification/2026/us/p672-seniors.md) ·
 [North Dakota seniors](verification/2026/us/p673-nd-seniors.md) ·
 [North Dakota retirement](verification/2026/us/p703-nd-retirement.md)

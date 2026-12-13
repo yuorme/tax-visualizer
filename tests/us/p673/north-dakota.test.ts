@@ -75,7 +75,9 @@ test("ND-1 pension gaps preserve the separate senior renter refund and payroll",
     const row = calculateHousehold(s, nd).results[0];
     assert.ok(
       row.incomeTax.status === "incomplete" &&
-        row.incomeTax.gaps.some(g => g.path === gap && g.reason.includes("#703")),
+        row.incomeTax.gaps.some(
+          g => g.path === gap && g.reason.includes(gap === "nd-marriage-credit" ? "#737" : "#739"),
+        ),
     );
     assert.equal(row.tax.netYearlyTax, null);
     assert.equal(row.tax.lines.find(l => l.id === "property")?.amount, unknown.property);
@@ -98,7 +100,7 @@ for (const g of disputed) {
     Object.assign(s.filingUnit.adults[1], { annualQualifyingPension: 15000, ndPensionExclusions: { military: 15000 } });
     const row = calculateHousehold(s, nd).results[0];
     assert.ok(row.incomeTax.status === "incomplete");
-    assert.ok(row.incomeTax.gaps.some(gap => gap.path === "nd-marriage-credit" && gap.reason.includes("#703")));
+    assert.ok(row.incomeTax.gaps.some(gap => gap.path === "nd-marriage-credit" && gap.reason.includes("#737")));
     assert.equal(row.tax.netYearlyTax, null);
     near(row.tax.knownTaxSubtotal, g.knownSubtotal, "known FICA");
   });

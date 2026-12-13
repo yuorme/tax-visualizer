@@ -101,7 +101,7 @@ export const northDakota: StateBaseFormula = context => {
     if (!invariant) {
       throw new CoverageError(
         "annualQualifyingPension",
-        `Classify ${unclassified.adult.id}'s ND-1 pension exclusions (#703)`,
+        `Classify ${unclassified.adult.id}'s ND-1 pension exclusions (#739)`,
       );
     }
   }

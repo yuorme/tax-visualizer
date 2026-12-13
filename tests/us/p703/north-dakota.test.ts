@@ -182,7 +182,7 @@ test("unclassified older saved pension compares real schedule liability across a
   const crossed = calculateHousehold(crossesRow, nd).results[0].incomeTax;
   assert.ok(
     crossed.status === "incomplete" &&
-      crossed.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+      crossed.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#739")),
   );
 
   // Excess exclusions are still rejected even when ND tax would be zero.
@@ -194,7 +194,7 @@ test("unclassified older saved pension compares real schedule liability across a
   const excess = calculateHousehold(excessCase, nd).results[0].incomeTax;
   assert.ok(
     excess.status === "incomplete" &&
-      excess.gaps.some(g => g.path === "ndPensionExclusions" && g.reason.includes("#703")),
+      excess.gaps.some(g => g.path === "ndPensionExclusions" && g.reason.includes("#739")),
   );
 
   // Joint return with unclassified pension inside the MFJ zero-rate band completes with $0 marriage credit and $0 ND tax.
@@ -255,7 +255,7 @@ test("marriage-credit worksheet separates printed benefit reallocation from stat
   const householdResult = calculateHousehold(s, nd).results[0].incomeTax;
   assert.ok(
     householdResult.status === "incomplete" &&
-      householdResult.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#703")),
+      householdResult.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#737")),
   );
 
   // Also verify the filed-lines path directly: base completes at $107,800 taxable, schedule $488, credits gap.
@@ -296,11 +296,11 @@ test("marriage-credit worksheet separates printed benefit reallocation from stat
   const creditsResult = calculateStateCredits({ ...baseInput, base, schedule: scheduleResult.value });
   assert.ok(
     creditsResult.status === "incomplete" &&
-      creditsResult.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#703")),
+      creditsResult.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#737")),
   );
 });
 
-test("peace-officer pensions and Tier 1 with disputed pensions apply line 9 and the #703 marriage gap", () => {
+test("peace-officer pensions and Tier 1 with disputed pensions apply line 9 and the #737 marriage gap", () => {
   // Single with SSA + peace-officer pension -> line 9 reduces ND taxable income in both paths.
   const peaceWithSs = household("US-ND", { wages: [70000], status: "single", adultAge: 65 });
   peaceWithSs.filingUnit.adults[0].socialSecurityBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
@@ -312,30 +312,30 @@ test("peace-officer pensions and Tier 1 with disputed pensions apply line 9 and 
   assert.equal(pr.tax("state-income"), 0);
   assert.equal(filedRun(peaceWithSs).base.subtractions, 18500);
 
-  // Joint peace-officer pension WITHOUT taxable benefits -> #703 marriage-credit gap fires.
+  // Joint peace-officer pension WITHOUT taxable benefits -> #737 marriage-credit gap fires.
   const peaceNoBenefits = household("US-ND", { wages: [90000, 40000], status: "married-filing-jointly", adultAge: 65 });
   peaceNoBenefits.filingUnit.adults[1].annualQualifyingPension = 30000;
   peaceNoBenefits.filingUnit.adults[1].ndPensionExclusions = { peaceOfficer: 20000 };
   const pnb = calculateHousehold(peaceNoBenefits, nd).results[0].incomeTax;
   assert.ok(
-    pnb.status === "incomplete" && pnb.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#703")),
+    pnb.status === "incomplete" && pnb.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#737")),
   );
 
-  // Joint peace-officer pension WITH SSA -> #703 marriage-credit gap fires.
+  // Joint peace-officer pension WITH SSA -> #737 marriage-credit gap fires.
   peaceNoBenefits.filingUnit.adults[0].socialSecurityBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
   const pwb = calculateHousehold(peaceNoBenefits, nd).results[0].incomeTax;
   assert.ok(
-    pwb.status === "incomplete" && pwb.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#703")),
+    pwb.status === "incomplete" && pwb.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#737")),
   );
 
-  // Joint Tier 1 WITH disputed military pension -> #703 marriage-credit gap fires.
+  // Joint Tier 1 WITH disputed military pension -> #737 marriage-credit gap fires.
   const tier1Disputed = household("US-ND", { wages: [90000, 40000], status: "married-filing-jointly", adultAge: 65 });
   tier1Disputed.filingUnit.adults[0].railroadEquivalentBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
   tier1Disputed.filingUnit.adults[1].annualQualifyingPension = 30000;
   tier1Disputed.filingUnit.adults[1].ndPensionExclusions = { military: 20000 };
   const t1d = calculateHousehold(tier1Disputed, nd).results[0].incomeTax;
   assert.ok(
-    t1d.status === "incomplete" && t1d.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#703")),
+    t1d.status === "incomplete" && t1d.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#737")),
   );
 
   // Readings agree at the $319 cap -> no gap.
@@ -404,7 +404,7 @@ test("archived ND base programs preserve prior behavior while v3 handles taxable
   const v2Result = calculateHousehold(unclassified, v2Year).results[0].incomeTax;
   assert.ok(
     v2Result.status === "incomplete" &&
-      v2Result.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+      v2Result.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#739")),
   );
   assert.equal(complete(unclassified, nd).tax("state-income"), 0);
 
@@ -441,7 +441,7 @@ test("archived ND base programs preserve prior behavior while v3 handles taxable
   });
   assert.ok(
     v2LowCredits.status === "incomplete" &&
-      v2LowCredits.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+      v2LowCredits.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#739")),
   );
 
   // Sol 5: archived v2 gaps without an initial winner on age-66 owners with no benefits; v3 resolves via replay.
@@ -457,7 +457,7 @@ test("archived ND base programs preserve prior behavior while v3 handles taxable
   const v2ReplayResult = calculateHousehold(v2ReplayOwner, v2Year).results[0].incomeTax;
   assert.ok(
     v2ReplayResult.status === "incomplete" &&
-      v2ReplayResult.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#703")),
+      v2ReplayResult.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#737")),
   );
   const v3ReplayResult = complete(v2ReplayOwner, nd);
   assert.equal(v3ReplayResult.income.elections.federal, "itemized-income-tax");
@@ -504,7 +504,7 @@ test("partial pension exclusions at marriage-credit boundaries trigger a gap in 
   const unclassified = baseScenario();
   const hh = calculateHousehold(unclassified, nd).results[0].incomeTax;
   assert.ok(
-    hh.status === "incomplete" && hh.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+    hh.status === "incomplete" && hh.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#739")),
   );
   const ordinary = baseScenario({});
   const {
@@ -528,7 +528,7 @@ test("partial pension exclusions at marriage-credit boundaries trigger a gap in 
   const standaloneBase = calculateStateBase(standaloneInput, { federalData: year.federal });
   assert.ok(
     standaloneBase.status === "incomplete" &&
-      standaloneBase.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+      standaloneBase.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#739")),
   );
   const standaloneCredits = calculateStateCredits({
     ...standaloneInput,
@@ -537,7 +537,7 @@ test("partial pension exclusions at marriage-credit boundaries trigger a gap in 
   });
   assert.ok(
     standaloneCredits.status === "incomplete" &&
-      standaloneCredits.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+      standaloneCredits.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#739")),
   );
 });
 
@@ -630,7 +630,7 @@ test("unclassified pension checks keep military and peace-officer classification
   const hhDispute = calculateHousehold(milDispute, nd).results[0].incomeTax;
   assert.ok(
     hhDispute.status === "incomplete" &&
-      hhDispute.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+      hhDispute.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#739")),
   );
   const ordSame = structuredClone(milDispute);
   ordSame.filingUnit.adults[1].ndPensionExclusions = {};
@@ -667,7 +667,7 @@ test("unclassified pension checks keep military and peace-officer classification
     frac.filingUnit.adults[1].annualQualifyingPension = 0.4;
     const r = calculateHousehold(frac, nd).results[0].incomeTax;
     assert.ok(
-      r.status === "incomplete" && r.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#703")),
+      r.status === "incomplete" && r.gaps.some(g => g.path === "annualQualifyingPension" && g.reason.includes("#739")),
       `fractional ${kind} must gap`,
     );
   }
@@ -685,7 +685,7 @@ test("unclassified pension checks keep military and peace-officer classification
   taxSplitTie.filingUnit.adults[1].ndPensionExclusions = { military: 9975 };
   const tst = calculateHousehold(taxSplitTie, nd).results[0].incomeTax;
   assert.ok(
-    tst.status === "incomplete" && tst.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#703")),
+    tst.status === "incomplete" && tst.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#737")),
   );
 
   // Election replay rejects tied score/federal/ND taxes when federal election differs (itemized-sales-tax vs itemized-income-tax).
@@ -701,6 +701,6 @@ test("unclassified pension checks keep military and peace-officer classification
   electionTie.filingUnit.adults[1].ndPensionExclusions = { military: 9974 };
   const et = calculateHousehold(electionTie, nd).results[0].incomeTax;
   assert.ok(
-    et.status === "incomplete" && et.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#703")),
+    et.status === "incomplete" && et.gaps.some(g => g.path === "nd-marriage-credit" && g.reason.includes("#737")),
   );
 });
