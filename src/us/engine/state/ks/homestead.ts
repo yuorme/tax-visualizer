@@ -61,9 +61,10 @@ export const kansasHomestead: CreditComponentDefinition = {
       );
     const uncertainBlindness =
       claim?.disabilityVeteranOrSurvivorQualification === undefined && adults.some(a => a.legallyBlind);
-    if (!eligible && !uncertainBlindness) return { amount: 0, advanceAlreadyReceived: advance };
-    if (amount(input.quantities.homeValue, "homeValue") > number(params, "property-value-ceiling", "USD"))
-      return { amount: 0, advanceAlreadyReceived: advance };
+    // Losing eligibility makes line 15 zero; a prior advance still has to be settled.
+    const mayQualify =
+      (eligible || uncertainBlindness) &&
+      amount(input.quantities.homeValue, "homeValue") <= number(params, "property-value-ceiling", "USD");
 
     const receipts = claim?.federalEitcReceived;
     const line4 = Math.round(
@@ -77,7 +78,7 @@ export const kansasHomestead: CreditComponentDefinition = {
       Math.round(claim?.additionalPensionsAndRailroad ?? 0) +
       Math.round(claim?.assistance ?? 0) +
       Math.round(claim?.otherHouseholdIncome ?? 0);
-    const band = upperRow(params, "refund-table", line10);
+    const band = mayQualify ? upperRow(params, "refund-table", line10) : undefined;
     if (!band && (!propertyReliefAlreadyIncluded || claim?.refundAdvance !== undefined))
       return { amount: 0, advanceAlreadyReceived: advance };
     const grossBill =
@@ -96,7 +97,7 @@ export const kansasHomestead: CreditComponentDefinition = {
         ? decimalSum(...adults.map(a => a.railroadEquivalentBenefits?.gross ?? 0))
         : 0;
     const ordinaryBand =
-      unclassifiedSs || unclassifiedRailroad
+      band && (unclassifiedSs || unclassifiedRailroad)
         ? upperRow(
             params,
             "refund-table",

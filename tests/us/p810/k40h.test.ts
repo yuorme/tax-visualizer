@@ -311,3 +311,37 @@ test("The combined unclassified benefit lines can be material even when each alo
     560,
   );
 });
+
+for (const exit of ["last child ages out", "home exceeds valuation ceiling"]) {
+  test(`ELG advance settlement when the ${exit}`, () => {
+    const unit = scenario("hoh-eitc-two-children");
+    if (exit === "last child ages out") {
+      for (const [i, child] of unit.filingUnit.dependents.entries()) {
+        child.age = 18 + i;
+        child.childTaxCreditQualifyingChild = false;
+        child.otherDependentCreditEligible = true;
+      }
+    } else {
+      unit.household.homeValue = 350001;
+    }
+    unit.homeOverrides = {
+      home: unit.home,
+      year: unit.year,
+      annualPropertyBill: 2728,
+      propertyReliefAlreadyIncluded: true,
+    };
+    const claim = { federalEitcReceived: 0 };
+    assertGap(price(unit, claim).incomeTax, "refundAdvance");
+    assertGap(filedClaim(unit, claim), "refundAdvance");
+    const supplied = { ...claim, refundAdvance: 385 };
+    const result = price(unit, supplied);
+    assert.equal(award(result), 0);
+    assert.equal(result.tax.netYearlyTax?.toFixed(2), exit === "last child ages out" ? "-2366.42" : "-4470.77");
+    assert.equal(result.incomeTax.status, "complete");
+    assert.equal(result.incomeTax.value.stateTaxes[0].returnLines["credit:ks-homestead-deferred:repayment"], 385);
+    const filed = filedClaim(unit, supplied);
+    assert.equal(filed.status, "complete");
+    assert.equal(filed.value.returnLines["credit:ks-homestead-deferred:entitlement"], 0);
+    assert.equal(filed.value.returnLines["credit:ks-homestead-deferred:repayment"], 385);
+  });
+}

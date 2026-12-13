@@ -427,6 +427,7 @@ jurisdictions:
         reason: Enter the K-40H advance already credited to the property bill, including zero (https://github.com/yuorme/tax-visualizer/issues/736)
         profiles:
           - mfj-two-children/owner
+          - single/owner
   US-KY:
     status: withheld
     blockers:

@@ -83,7 +83,11 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
   const {
     quantities,
     results: [bar],
-  } = calculateHousehold(scenario, { ...year, jurisdictions: [data] });
+  } = calculateHousehold(
+    scenario,
+    { ...year, jurisdictions: [data] },
+    column.jurisdiction === "US-KS" ? { ksHomestead: { year: scenario.year, claim: { refundAdvance: 0 } } } : undefined,
+  );
   const income = complete(bar.incomeTax);
   assert.equal(income.elections.federal, "itemized-income-tax");
   const localPayment =
