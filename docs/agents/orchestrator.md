@@ -101,6 +101,34 @@ that gets the full review. Collectors cache what they read with
 
 See [Milestone retros](retros.md#milestone-retros) when writing a milestone retro.
 
+### Generated evidence
+
+Any PR may regenerate `data/us/2026/publication/status.yaml` and the PolicyEngine and worksheet captures under
+`docs/verification/2026/sources/p736-*.csv`. In `p736-triage.csv`, share only the numeric columns listed in
+[`differenceFields`](../../scripts/us/acceptance/compare.ts). Keep exclusive ownership of the other triage columns,
+including `cause` and `finding`, and all of `docs/verification/2026/us/p736.md`, including its counts.
+
+For each PR that affects these outputs, fetch and merge `origin/main` before the final push. Resolve conflicts in
+generated evidence only by regenerating from the merged inputs.
+
+1. Run `node --import tsx scripts/us/acceptance/export.ts` and replace the PolicyEngine and worksheet CSVs using the
+   [pinned recapture steps](../verification/2026/us/p736.md#reproduce-the-comparison).
+2. When merging triage, preserve edits to owned fields from both parents by `state`, `profile` and `tenure`. Seed
+   each attribution with the full row from the parent that supplied it so the report can check its differences.
+   Have the owner resolve competing edits to owned fields.
+3. Run `node --import tsx scripts/us/acceptance/report.ts` into a scratch file. Use the report for numeric differences.
+   Have the owner apply any required changes to other fields and re-triage every case that still mismatches after
+   the report clears its labels.
+4. Run `npm run verify:publication -- --write`.
+5. If you do not own `p736.md`, leave it untouched. At final regeneration, list each changed summary or table count
+   and its tally in the PR body (for example, NM West passes 14 → 16 from `acceptsRun`). Flag any unknown changes.
+
+Commit the regenerated evidence and push. The `p736.md` owner, or the orchestrator if no open PR owns it, refreshes
+the flagged counts from the merged inputs before or with its next merge, or opens a small follow-up.
+
+If `main` moves before merge, cancel auto-merge if queued. Repeat the procedure, including the PR body update, and
+get review and CI on the refreshed head.
+
 ## Merge queue
 
 See the [golden-test requirements](../../AGENTS.md#rules-that-keep-the-numbers-trustworthy).
@@ -126,8 +154,9 @@ On exit, act on the reported changes or check pending pull requests after a time
 After queueing, push nothing except `gh pr update-branch N`: extra commits would merge unreviewed once CI passes, so
 to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
 stays (the user prefers testing every combination; a merge queue would need a GitHub organization), so a queued pull
-request stalls when another merges first; `gh pr update-branch N` brings it current and it merges after CI. A failed
-check leaves it open; stop updating that pull request until fixed and send it to the author (other PRs keep moving).
+request stalls when another merges first. Follow the [generated evidence procedure](#generated-evidence) where it
+applies. For other PRs, `gh pr update-branch N` brings it current and it merges after CI. A failed check leaves it
+open. Stop updating that pull request until fixed and send it to the author (other PRs keep moving).
 Dependabot opens monthly update pull requests; each gets a reviewer pass and is then queued
 the same way, treated like an upgrade branch (see Toolchain).
 
