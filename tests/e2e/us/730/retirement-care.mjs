@@ -276,6 +276,23 @@ async function exercise(page, width, theme) {
   await settled();
   assert.deepEqual(draft().filingUnit.adults[0].ndPensionExclusions, {});
   assert.equal(await total(), "$30,069");
+  await field("ndPension-military-1").fill("20001");
+  assert.match(await page.locator("#us-form-error").textContent(), /cannot exceed/);
+  await fill("ndPension-military-1", "");
+  assert.deepEqual(draft().filingUnit.adults[0].ndPensionExclusions, {});
+  assert.equal(await total(), "$30,069");
+
+  await fill("ndPension-railroad-1", "10000");
+  await field("annualQualifyingPension-1").fill("-1");
+  await field("ndPensionExclusions-1").selectOption("none");
+  await field("ndPensionExclusions-1").selectOption("amounts");
+  await field("ndPension-military-1").fill("10000");
+  await fill("annualQualifyingPension-1", "20000");
+  assert.deepEqual(draft().filingUnit.adults[0].ndPensionExclusions, { railroad: 10000, military: 10000 });
+  assert.equal(await total(), "$29,679");
+
+  await field("ndPensionExclusions-1").selectOption("none");
+  await settled();
   await fill("ndPension-military-1", "8000");
   assert.equal(await total(), "$29,913");
   await fill("ndPension-railroad-1", "10000");

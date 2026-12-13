@@ -58,3 +58,39 @@ test("ND destination edits preserve a spouse's saved fractional pension and clas
   assert.equal(scenario.filingUnit.adults[1].ndPensionExclusions, undefined);
   assert.deepEqual(scenario.filingUnit.adults[0], saved.filingUnit.adults[0]);
 });
+
+test("erasing a rejected exclusion preserves a confirmed ordinary pension", () => {
+  const scenario = profileScenario(profile, "renter", "US-ND");
+  const view = viewSchema.parse({ topic: "Retirement" });
+  const edit = (field: string, value: string) => {
+    const draft = structuredClone(scenario);
+    applyTopicPending("Retirement", draft, view, new Map([[field, value]]));
+    Object.assign(scenario, draft);
+  };
+  edit("ndPensionExclusions-1", "none");
+  assert.throws(() => edit("ndPension-military-1", "20001"), /cannot exceed/);
+  edit("ndPension-military-1", "");
+  assert.deepEqual(scenario.filingUnit.adults[0].ndPensionExclusions, {});
+  assert.equal(complete(scenario, nd).tax("state-income"), 979);
+});
+
+test("correcting a pension commits an eligible amount entered after reselecting the saved classification", () => {
+  const scenario = profileScenario(profile, "renter", "US-ND");
+  const view = viewSchema.parse({ topic: "Retirement" });
+  const pending = new Map<string, string>();
+  const edit = (field: string, value: string) => {
+    pending.set(field, value);
+    const draft = structuredClone(scenario);
+    applyTopicPending("Retirement", draft, view, pending);
+    Object.assign(scenario, draft);
+    pending.clear();
+  };
+  edit("ndPension-railroad-1", "10000");
+  assert.throws(() => edit("annualQualifyingPension-1", "-1"));
+  assert.throws(() => edit("ndPensionExclusions-1", "none"));
+  assert.throws(() => edit("ndPensionExclusions-1", "amounts"));
+  assert.throws(() => edit("ndPension-military-1", "10000"));
+  edit("annualQualifyingPension-1", "20000");
+  assert.deepEqual(scenario.filingUnit.adults[0].ndPensionExclusions, { railroad: 10000, military: 10000 });
+  assert.equal(complete(scenario, nd).tax("state-income"), 589);
+});

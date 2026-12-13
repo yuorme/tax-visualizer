@@ -209,7 +209,7 @@ function ndPensionFields(adult: Adult, n: number): TopicField[] {
       entry: value?.toString() ?? "",
       effective: value?.toString() ?? (excluded ? "0" : "Unclassified"),
       set(raw) {
-        if (!adult.annualQualifyingPension) return;
+        if (!adult.annualQualifyingPension || (raw === "" && adult.ndPensionExclusions?.[key] === undefined)) return;
         const next = { ...adult.ndPensionExclusions };
         if (raw === "") delete next[key];
         else next[key] = parseCents(raw, label, id);
@@ -687,8 +687,6 @@ export function applyTopicPending(
     if (ssFieldIds.has(field.id)) continue;
     const text = pending.get(field.id);
     if (text === undefined) continue;
-    // A classification choice replaces any invalid amounts still pending for this recipient.
-    if (field.id.startsWith("ndPension-") && pending.has(`ndPensionExclusions-${field.id.split("-").at(-1)}`)) continue;
     // Switching tenure can hide an owner field while its invalid entry is still pending.
     if (s.tenure === "renter" && ["annualPropertyBill", "relief", "annualMortgageInterest"].includes(field.id))
       continue;
