@@ -331,6 +331,12 @@ function calculateBar(
       ),
     );
   } else {
+    const payment = inputs.nePtcQualifiedPaid;
+    if (payment?.status === "missing" && !incomeTax.gaps.some(gap => gap.path === "nePtcQualifiedPaid"))
+      incomeTax = {
+        status: "incomplete",
+        gaps: [...incomeTax.gaps, { path: "nePtcQualifiedPaid", reason: payment.reason }],
+      };
     const reason = incomeTax.gaps.map(g => `${g.path}: ${g.reason}`).join("; ");
     lines.push({ kind: "tax", id: "income-election", category: "income", jurisdiction, status: "missing", reason });
   }

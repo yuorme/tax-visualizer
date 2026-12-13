@@ -72,11 +72,9 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
         assert.ok(sheet[field] && Math.abs(Number(sheet[field]) - line.amount) < 0.01, `${run.id} ${field}`);
       }
     }
-    const missingCredit =
-      (run.state === "NE" && run.tenure === "owner") ||
-      ["hoh-child-care", "hoh-eitc-two-children", "mfj-eitc-two-children"].some(
-        profile => run.id === `KS/${profile}/owner`,
-      );
+    const missingCredit = ["hoh-child-care", "hoh-eitc-two-children", "mfj-eitc-two-children"].some(
+      profile => run.id === `KS/${profile}/owner`,
+    );
     if (run.state === "KS" && missingCredit) {
       assert.equal(run.complete, false, run.id);
       const election = sample.result.incomeTax;
@@ -113,7 +111,7 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
     MN: [17, 5, 8],
     MO: [30, 0, 0],
     ND: [30, 0, 0],
-    NE: [7, 7, 16],
+    NE: [14, 0, 16],
     OH: [0, 0, 30],
     WI: [20, 2, 8],
   });
@@ -220,10 +218,12 @@ test("Indiana omits both county calculations when the senior owner's paid bill i
   assert.ok(acceptsRun(renter.run()));
 });
 
-test("Missing Nebraska claim facts and Kansas EITC receipts cannot pass the hand check", () => {
+test("The Nebraska parcel is priced and missing Kansas EITC receipts cannot pass the hand check", () => {
   const ne = fixture("NE/single/owner");
-  assert.equal(ne.sheet["ne-community-college-credit"], "");
-  assert.equal(ne.run().handDelta, undefined);
+  assert.equal(ne.sheet["ne-community-college-credit"], "159.0000");
+  assert.ok(acceptsRun(ne.run()));
+  assert.ok(!acceptsRun(ne.run({ ...ne.sheet, "ne-community-college-credit": "" })));
+  assert.ok(!acceptsRun(ne.run({ ...ne.sheet, "ne-community-college-credit": "0" })));
   const ks = fixture("KS/hoh-child-care/owner");
   assert.equal(ks.sheet["ks-homestead-deferred"], "");
   assert.equal(ks.sheet["ks-homestead-no-prior-eitc"], "35.0000");

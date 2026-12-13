@@ -89,16 +89,20 @@ export function household(
   });
 }
 
-// Earlier return worksheets assume no Iowa reimbursement or non-age Missouri PTC claim.
+// Earlier worksheets assume no Iowa reimbursement, Missouri non-age PTC claim or Nebraska college payment.
 export function withoutHousingClaim(scenario: UsScenario): UsScenario {
   const { home, year } = scenario;
-  if (home !== "US-IA" && home !== "US-MO") return scenario;
+  if (home !== "US-IA" && home !== "US-MO" && !(home === "US-NE" && scenario.tenure === "owner")) return scenario;
   return {
     ...scenario,
     homeOverrides: {
       home,
       year,
-      ...(home === "US-IA" ? { iaRentReceipts: [] } : { moPtcEligible: false }),
+      ...(home === "US-IA"
+        ? { iaRentReceipts: [] }
+        : home === "US-MO"
+          ? { moPtcEligible: false }
+          : { nePtcQualifiedPaid: 0 }),
       ...scenario.homeOverrides,
     },
   };

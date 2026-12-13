@@ -1,6 +1,7 @@
 import { iowaRentReimbursement, iowaSeniorCredit } from "../../../ia/senior-credits.ts";
 import { kansasHomestead } from "../../../ks/homestead.ts";
 import { missouriPropertyCredit } from "../../../mo/property-credit.ts";
+import { neFormPtc } from "../../../ne/ptc.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { careCredits } from "./care.ts";
 import { familyCredits } from "./family.ts";
@@ -15,6 +16,7 @@ import { wisconsinCredits } from "./wisconsin.ts";
 import { worksheetCredits } from "./worksheets.ts";
 
 export const credits: CreditRegistry = {
+  "ne-form-ptc-v1": neFormPtc,
   "ks-homestead-v1": kansasHomestead,
   "ia-elder-blind-and-low-income-v1": iowaSeniorCredit,
   "ia-rent-reimbursement-v1": iowaRentReimbursement,
@@ -56,7 +58,7 @@ export const midwestCreditCoverage = {
     "A newborn is assumed to have lived with the claimant throughout the time alive; birth date and lifetime residence are not supplied, so the birth-year exception permits fewer calendar residence months.",
     "Housing payments concern ordinary private taxable principal housing without special assessments or other occupants. Subsidized private renters need actual tenant-paid qualifying rent. Unknown subsidy status assumes ordinary private rent.",
     "Owner bills are steady-state qualifying paid-tax proxies. For Michigan's value limit, enter the actual taxable value excluding eligible unoccupied farmland. Omission uses the market-value proxy, which can exceed a longtime owner's capped assessment.",
-    "Nebraska's community-college share defaults to the collected estimated zero because the total bill does not identify eligible levies; this is not a statutory zero credit.",
+    "Nebraska Form PTC uses the qualifying payment received by the county treasurer. Launch owners assume the paid share in the first parcel of the DOR example.",
     "Charitable gifts are eligible current-year cash gifts, with no carryovers or special limitations.",
     "Wisconsin renters are assumed to have heat included. At $6,000 tenant-paid rent the school credit is $145 with heat included and $182 with heat billed separately. Schedule H uses the same heat assumption.",
     "Wisconsin Schedule H counts qualifying newborns from birth. Other short stays assume no current-year death, adoption, placement for adoption or new stepchild relationship. Residence months include temporary absences.",

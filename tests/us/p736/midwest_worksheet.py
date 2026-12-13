@@ -392,7 +392,9 @@ def midwest_rows(inputs):
         elif state == "ND":
             assert not row["renterRefundClaim"]
         elif state == "NE" and tenure == "owner":
-            expected["ne-community-college-credit"] = None  # Form PTC line 2: no eligible parcel payment supplied.
+            # Form PTC example 1, 2025 payment for Lancaster parcel 17-12-345-678-000.
+            # The independent ACS bill above is the net payment on one analogous parcel.
+            expected["ne-community-college-credit"] = whole(bill * 259 / 5760)
         elif state == "OH" and gross:
             # #420: launch defaults have no municipality or school-district rate.
             expected["county-income"] = expected["city-income"] = None

@@ -1019,7 +1019,7 @@ housingCredits:
   status: available
   programs:
     - id: ne-community-college-credit
-      program: eligible-property-tax-refund
+      program: ne-form-ptc-v1
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -1030,15 +1030,10 @@ housingCredits:
         - married-filing-jointly
         - married-filing-separately
       evidence: &a16
-        sources:
-          - p4-mw-ne-ptc
+        sources: [p4-mw-ne-ptc, p4-mw-ne-return, p809-ne-ptc-faq]
         vintage: "2026"
-        basis: derived
-        estimated: true
-        derivation: Form PTC refunds all qualifying community-college property taxes paid, excluding bond/override
-          amounts. The contract supplies only the total bill and no parcel/college component. Conservatively
-          assume zero eligible component until supplied; this is an input assumption, not a zero statutory
-          credit. Owner annual bill is a steady-state paid-tax proxy.
+        basis: published
+        estimated: false
       params:
         refundable: true
         tenure: owner
@@ -1046,19 +1041,26 @@ housingCredits:
           status: available
           value: 1
           unit: fraction
-          evidence:
-            sources:
-              - p4-mw-ne-ptc
-            vintage: "2026"
-            basis: published
-            estimated: false
-        default-eligible-fraction-of-total-bill:
-          status: available
-          value: 0
-          unit: fraction
           evidence: *a16
-        excludes: bonded indebtedness, voter override levies, applied bill credits, and property taxes at least five
-          years delinquent
+        example-qualifying-payment:
+          status: available
+          value: 259
+          unit: USD/year
+          evidence: &parcel
+            sources: [p4-mw-ne-ptc]
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: The launch example assumes one timely 2025 parcel payment received in 2026. Apply the
+              eligible share of the first Lancaster County parcel in Form PTC example 1 ($259 of $5,760 paid)
+              to the modeled net annual bill. School-district relief is already on the bill.
+        example-total-payment:
+          status: available
+          value: 5760
+          unit: USD/year
+          evidence: *parcel
+        excludes: school-district taxes, bonded indebtedness, voter override levies, applied bill credits,
+          and taxes at least five years delinquent when paid
 localIncome:
   status: available
   countyEffectivePercentOfGross:

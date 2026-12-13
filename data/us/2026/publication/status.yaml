@@ -696,6 +696,14 @@ jurisdictions:
           - mfj-child-care/renter
           - mfj-eitc-two-children/owner
           - mfj-eitc-two-children/renter
+      - check: complete
+        path: nePtcQualifiedPaid
+        issues:
+          - 736
+        reason: Enter the qualifying community college property tax paid in the calendar year (Form PTC line 2a, https://github.com/yuorme/tax-visualizer/issues/736)
+        profiles:
+          - mfj-two-children/owner
+          - single/owner
   US-NV:
     status: withheld
     blockers:

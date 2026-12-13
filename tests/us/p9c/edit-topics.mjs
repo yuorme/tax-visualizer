@@ -71,6 +71,18 @@ async function exercise(page) {
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
   }
+  await open(link({ ...owner, home: "US-NE", seniorResidence: "launch-2026", household: {} }));
+  await topic("Home");
+  await level("Advanced");
+  const ptc = field("nePtcQualifiedPaid");
+  assert.equal(await ptc.inputValue(), "159");
+  await page.getByRole("button", { name: "About qualifying community college property tax paid (usd)" }).focus();
+  assert.match(await page.locator("#tip").textContent(), /\$259 of \$5,760 paid/);
+  const launchTotal = await total();
+  await fill("nePtcQualifiedPaid", 259);
+  assert.equal((await share()).homeOverrides.nePtcQualifiedPaid, 259);
+  assert.notEqual(await total(), launchTotal);
+  await fits();
   const senior = structuredClone(owner);
   senior.filingUnit.adults[0].age = 70;
   senior.seniorResidence = "launch-2026";

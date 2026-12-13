@@ -214,10 +214,10 @@ test("North Dakota completes every launch profile at home and beside its neighbo
         ],
       );
     }
-  // Four profile and tenure pairs with 19 entries, less 18 not offered: 8 owner-only and 4 renter-only entries on
-  // the other tenure, the premium payer for the single profile twice, and the Pennsylvania portion four times.
-  assert.equal(check.skippedEdits, 18);
-  assert.equal(check.runs.filter(r => r.view.startsWith("edit:")).length, 4 * 19 - 18);
+  // Four profile and tenure pairs with 20 entries, less 22 not offered: 8 owner-only and 4 renter-only entries on
+  // the other tenure, the premium payer for the single profile twice, and the Pennsylvania portion and Nebraska Form PTC payment four times each.
+  assert.equal(check.skippedEdits, 22);
+  assert.equal(check.runs.filter(r => r.view.startsWith("edit:")).length, 4 * 20 - 22);
   assert.ok(check.runs.filter(r => r.view.startsWith("edit:")).every(r => r.home === "US-ND"));
   assert.deepEqual(check.findings, []);
   // The same two tenures still need classification in both views without the launch fixture's explicit answer.

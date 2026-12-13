@@ -24,6 +24,7 @@ import {
 } from "../federal/seniors.ts";
 import { fixedCellReturns, materialSalesRange, priceSalesCells } from "../household/sales-table.ts";
 import { resolveIndianaCountyTax } from "../state/base/regions/mw/indiana.ts";
+import { neLaunchPtcPayment, unknownPtcPayment } from "../state/ne/ptc.ts";
 import { decimalProduct } from "../wage-arithmetic.ts";
 
 export { derivedEvidence };
@@ -528,6 +529,18 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       "USD/year",
       "Enter the actual DC property bill after applicable owner relief (#702)",
     );
+  if (data.jurisdiction === "US-NE" && quantities.tenure === "owner") {
+    const paid = overrides?.nePtcQualifiedPaid;
+    if (paid !== undefined) return { ...inputs, nePtcQualifiedPaid: entered(paid, "USD/year") };
+    if (
+      scenario.seniorResidence === "launch-2026" &&
+      overrides?.annualPropertyBill === undefined &&
+      scenario.household.homeValue === undefined
+    ) {
+      return { ...inputs, nePtcQualifiedPaid: neLaunchPtcPayment(inputs.annualOwnerTax, data.housingCredits) };
+    }
+    return { ...inputs, nePtcQualifiedPaid: unknownPtcPayment(inputs.annualOwnerTax, data.year) };
+  }
   const inCountyTax = resolveIndianaCountyTax(scenario, quantities, inputs, data);
   return inCountyTax ? { ...inputs, inCountyTax } : inputs;
 };
