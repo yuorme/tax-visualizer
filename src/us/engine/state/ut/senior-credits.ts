@@ -42,10 +42,8 @@ export const utahSeniorCredits: CreditRegistry = {
     calculate: ({ input }, { params: p }) => {
       const claim = input.jurisdictionInputs.utRenterClaim;
       const oldEnough = input.filingUnit.adults.some(a => a.age - 1 >= number(p, "renter-prior-age", "years"));
-      // A filed unmarried claimant below the ordinary age attests the surviving-spouse conditions.
-      const couldBeSurvivor =
-        input.filingUnit.filingStatus !== "married-filing-jointly" && claim?.survivingSpouse !== false;
-      if (!oldEnough && !couldBeSurvivor) return { amount: 0 };
+      // TC-90CB tests the survivor's marital status when the claim is filed.
+      if (!oldEnough && claim?.survivingSpouse === false) return { amount: 0 };
       if (!claim)
         throw new CoverageError(
           "utRenterRefund",

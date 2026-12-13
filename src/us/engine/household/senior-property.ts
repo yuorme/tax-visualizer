@@ -116,10 +116,12 @@ export function resolveSeniorProperty(
     !scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "municipal-senior-age", "years"))
   )
     return inputs;
+  // Schedule 2EC can offset even a substantial difference between the gross and final bills.
+  if (bill.origin === "User-entered" && data.jurisdiction === "US-MT")
+    return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (data.jurisdiction === "US-TX") return inputs;
-    if (["US-CO", "US-MT", "US-UT"].includes(data.jurisdiction))
-      return { ...inputs, propertyReliefAlreadyIncluded: true };
+    if (["US-CO", "US-UT"].includes(data.jurisdiction)) return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
     ...inputs,
@@ -173,6 +175,8 @@ export function priceWestSeniorElection(
     e.score + (v.annualOwnerTax.status === "available" ? v.annualOwnerTax.value : 0);
   const variants: JurisdictionInputs[] = [common];
   const gaps: CoverageGap[] = [];
+  const billGap = { path: "annualPropertyBill", reason: "Enter the bill after owner relief (#794)" };
+  let itemizes = baseline.value.elections.federal !== "standard";
   let low = score(baseline.value, common);
   let high = low;
   function compare(gap: CoverageGap, alternatives: JurisdictionInputs[]): Covered<ScoredElection> | undefined {
@@ -181,6 +185,7 @@ export function priceWestSeniorElection(
     for (const variant of alternatives) {
       const alternative = price(variant);
       if (alternative.status === "incomplete") return alternative;
+      itemizes ||= alternative.value.elections.federal !== "standard";
       const total = score(alternative.value, variant);
       low = Math.min(low, total);
       high = Math.max(high, total);
@@ -197,9 +202,13 @@ export function priceWestSeniorElection(
     if (gap) return gap;
   }
   if (gross && bill.status === "available") {
+    // With standard deductions, each whole dollar of bill increases 2EC by at most one dollar.
+    // The first round-up can minimize the signed total, and the last cent before the final round-up can maximize it.
+    const lowerBills = [0];
+    if (program && bill.value >= 0.5) lowerBills.push(0.5, Math.round(bill.value) - 0.51);
     const gap = compare(
-      { path: "annualPropertyBill", reason: "Enter the bill after owner relief (#794)" },
-      variants.map(v => ({ ...v, annualOwnerTax: { ...bill, value: 0 } })),
+      billGap,
+      variants.flatMap(v => lowerBills.map(value => ({ ...v, annualOwnerTax: { ...bill, value } }))),
     );
     if (gap) return gap;
   }
@@ -215,5 +224,8 @@ export function priceWestSeniorElection(
     );
     if (gap) return gap;
   }
+  // An itemizer can cross a federal tax-table boundary inside the bill range. The endpoint scores alone
+  // cannot establish a bound for a material gross bill, even when their difference is small.
+  if (gross && bill.value > materiality.annualTaxUsd && itemizes) return { status: "incomplete", gaps: [billGap] };
   return baseline;
 }

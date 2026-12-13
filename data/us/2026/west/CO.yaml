@@ -23,7 +23,7 @@ incomeTax:
           basis: published
           estimated: false
         params:
-          disability-assistance-income-through:
+          disability-assistance-income-through: &dac-income-through
             fields:
               single: &dac-single { status: available, value: 20500, unit: USD/year, evidence: &dac-indexed { sources: [p4-w-co-targeted-law, p4-w-co-denver-inflation], vintage: "2026", basis: derived, estimated: true, derivation: "2025 statutory ceiling times 1.023, rounded to hundreds." } }
               joint: &dac-joint { status: available, value: 32700, unit: USD/year, evidence: *dac-indexed }
@@ -512,7 +512,7 @@ incomeTax:
             directbenefit; currentyearcredit limitedliability and100000. Qualified under13care facilities;
             excludes ordinary fee paidforownchild.
       - id: co-disability-assistance-credit-unmodelled
-        program: co-disability-assistance-credit-unmodelled
+        program: co-disability-assistance-eligibility-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -533,11 +533,8 @@ incomeTax:
             Credits1200/1000/800/600/400→1230/1020/820/610/410. Usepublishedroundedinflationfactor1.023 as
             estimate pendingDOR2026table. HOHusesconservativenonjointlimits.
         params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: narrow-population
-          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
-            inventory only.
+          launch-assumption: Published profiles rule out qualifying disability benefits.
+          disability-assistance-income-through: *dac-income-through
           single-hoh-income-through:
             - status: available
               value: 10200
