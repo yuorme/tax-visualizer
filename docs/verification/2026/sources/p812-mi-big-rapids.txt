@@ -1,0 +1,143 @@
+Title: Big Rapids 2024 distribution instructions
+URL: https://cms6.revize.com/revize/bigrapids/Document%20Center/Departments/Income%20Tax/Forms/Big%20Rapids%20Tax%20Forms/2024/2024%20BR-1040%20Individual%20Instructions.pdf
+Fetched: 2026-12-13
+SHA-256 of the original: cec9583b3b5048f9a20e53c7badb48a860ef4ba0b8106d0fc405d64b98e3a7e8
+Publication date modified: 2025-03-13
+PDF pages: 4 of 6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 6 ---
+
+RESIDENT INSTRUCTIONS
+Line 1 – Wages, Salaries, Tips, Etc.
+Report on line 1, column A, the amount of wages, salaries, tips, etc. from
+your federal tax return.
+Pages 1 & 2 of the federal tax return must be attached to all Big
+Rapids tax returns. All W-2 forms must be attached to page 1 of the
+return.
+A resident is taxed on ALL earnings, including salary, bonus, separation,
+and incentive payments, tips, commissions and other compensation for
+services rendered—no matter where earned.
+If your employer did not withhold Big Rapids tax from your paycheck, you
+are still required to file and pay tax on those wages at the resident tax
+rate. You may also be required to make estimated tax payments if
+your employer does not withhold Big Rapids tax for you in 2025.
+Report on line 1, column B, the total excluded wages. All
+nontaxable wages must be documented on the Wages, Excludible
+Wages, and City Tax Withheld schedule and listed by employer on the
+Excluded Wages schedule on Form 1040, page 2. A resident’s wages
+are generally not excludible. An example of excludible (nontaxable)
+resident wages is military pay.
+Line 2 and 3 – Interest & Dividends
+All Interest and Dividend income is taxable unless the source was
+from a federal government obligation (U.S. Bonds Treasury Bills and
+notes, etc.).
+Line 4 – Business Income
+All self-employment income is taxable regardless of where the business is
+located. Attach a complete copy of Federal Schedule C
+Line 5 – Capital Gain or (Loss)
+The Uniform City Income Tax Ordinance follows the Internal Revenue
+Code regarding capital gains. All capital gains realized while a resident are
+taxable regardless of where the property is located, with the following
+exceptions:
+1. Capital gains on sales of obligations of the United States and
+subordinate units of government.
+2. The portion of the capital gain or loss on property purchased prior to
+the inception of the Big Rapids income tax ordinance that is attributed
+to the time before inception ordinance.
+3. Capital loss carryovers that originated prior to the taxpayer becoming
+a resident of Big Rapids are not deductible.
+Capital losses are allowed to the same extent they are allowed under the
+Internal Revenue Code and limited to $3,000 per year. Unused net capital
+losses may be carried over to future tax years. The capital loss carryover
+for Big Rapids may be different than the carryover for federal income tax
+purposes.
+Deferred capital gain income from installment sales and like-kind
+exchanges are taxable in the same year reported on the taxpayer’s federal
+income tax return
+Flow through income or loss from an S corporation reported on federal Sch.
+D is taxable. Attach copies of federal Sch. K-1 (Form 1120S).
+Residents reporting capital gains or losses must attach a copy of federal
+Schedule D.
+Excluded capital gains must be explained by completing and attaching the
+Exclusions and Adjustments to Capital Gains or (Losses) schedule.
+Line 6 – Other Gains or (Losses)
+Other gains or losses are taxable to the extent that they are taxable on the
+Federal 1040. Other gains and losses realized while a resident are taxable
+regardless of where the property is located, except the portion of the gain
+or loss on property purchased prior to the inception of the Big Rapids
+Income Tax Ordinance.
+Deferred other gains from installment sales and like-kind exchanges are
+taxable in the year recognized on the federal income tax return. Deferred
+gains must be supported by attaching a copy of federal Form 6252 and/or
+Form 8824.
+Residents reporting other gains and losses must attach a copy of federal
+Form 4797.
+Flow through income or loss from an S corporation reported on federal
+Form 4797 of a resident is taxable. Attach copies of federal Schedule K-1
+(Form 1120S).
+Use the Exclusions and
+Adjustments to Other Gains or (Losses) schedule
+to compute exclusions and adjustments to other gains and
+losses reported on your federal income tax return.
+Line 7 – IRA Distributions - Attach 1099-R Form(s)
+IRA distributions qualifying as retirement benefits are not taxable to Big
+Rapids. Excludible IRA distributions are typically designated with
+Distribution Code 7 in Box 7 of the 1099-R form, are received after age
+59 1/2 or described by Section 72(t)(2)(A)(iv) of the IRC.
+Premature IRA distributions - typically designated with Distribution Code
+1 in Box 7 of the 1099-R form and received prior to age 59 1/2 - are
+taxable to Big Rapids.
+Line 8 – Pension and Annuities
+Pension and retirement benefits NOT taxable (typically designated by
+Distribution Code 7 in Box 7 of the 1099-R form) to Big Rapids include:
+1. Pension plans that define eligibility for retirement and set
+contribution and benefit amounts in advance.
+2. Qualified retirement plans for the self-employed. Benefits from any
+of the previous plans received on account of disability or as a
+surviving spouse if the decedent qualifies for the exclusion at the
+time of death.
+3. Distributions from a 401(k) or 403(b) plan attributable to employer
+contributions or attributable to employee contributions to the extent
+they result in matching contributions by the employer.
+4. Benefits paid to an individual from a retirement annuity policy that
+has been annuitized and paid over the life of the individual.
+Pension and retirement benefits that ARE taxable (typically designated
+by Distribution Code 1 in Box 7 of the 1099-R form) to Big Rapids include:
+1. Premature pension plan distributions (those received prior to
+qualifying for retirement).
+2. Amounts received from deferred compensation plans that let the
+employee set the amount to be put aside and do not set retirement
+age or requirements for years of service. These plans include, but
+are not limited to, plans under IRS Sections 401(k), 457 and 403(b):
+Amounts received before the recipient could retire under the plan
+provisions, including amounts paid on separation, withdrawal or
+discontinuance of the plan;
+Amounts received as early retirement incentives, unless the
+incentives were paid from a pension trust;
+3. Benefits paid from a retirement annuity policy other than annuitized
+benefits paid over the life of the individual are taxable to the same
+extent taxable under the Internal Revenue Code.
+1099-R DEATH BENEFITS INDICATED BY DISTRIBUTION CODE 4 OF
+THE 1099-R FORM . If you received a distribution as the surviving
+spouse of the decedent, the income is not taxable to Big Rapids. The
+income is taxable to all other recipients.
+Line 9 - Rental Real Estate, Royalties, S Corporations, Partnerships,
+Trust, Etc.
+Except for royalty income upon which Michigan severance tax was paid,
+all income reported on federal Schedule E is taxable. A resident's share
+of an S corporation's flow through income is taxable to the same extent
+that and on the same basis the income is taxable under the Internal
+Revenue Code. Royalty income upon which Michigan severance tax was
+paid is to be reported in column B (income excludible to Big Rapids)
+Line 19, Box C - Credit to tax paid to another city
+If you worked in another taxing city (such as Grand Rapids) you can claim
+the other city tax credit. Please attach page 1 of the other city's return to
+support the amount claimed. Failure to attach page 1 of the other city's
+tax return will result in a denial of the credit.
+Other Income (Page 2, Schedule A)
+Any other income taxable to Big Rapids for which there is not a specific
+line is reported here. For residents, this includes alimony, gambling
+winnings
+Page 4

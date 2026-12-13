@@ -69,6 +69,9 @@ export function profileScenario(
   if (home !== "US-ND" && column !== "US-ND") {
     for (const adult of filingUnit.adults) delete adult.ndPensionExclusions;
   }
+  if (home !== "US-MI" && column !== "US-MI") {
+    for (const adult of filingUnit.adults) delete adult.miCityQualifiedPension;
+  }
   return parseScenario({
     country: "US",
     year: taxYearSchema.value,

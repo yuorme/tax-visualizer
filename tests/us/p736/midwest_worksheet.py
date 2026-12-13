@@ -178,9 +178,8 @@ def city_rates():
         table.replace("Pontaic", "Pontiac"), re.M | re.S)}
     # Use each city's instructions for resident rates and filed-dollar precision.
     mi["Saginaw"] = (750, Decimal("1.5"))
-    rounded = {"Battle Creek", "Benton Harbor", "Detroit", "Saginaw", "Springfield"}
     assert len(mi) == 24
-    mi_cities = [(places["26", city], exemption, rate, city in rounded)
+    mi_cities = [(city, places["26", city], exemption, rate)
                  for city, (exemption, rate) in mi.items()]
     mo_shares = [places["29", city] / populations["29"] for city in ("Kansas City", "St. Louis")]
     return mi_cities, populations["26"], mo_shares
@@ -191,12 +190,18 @@ def michigan_local(unit, wages, cities, population):
     # Assume full-year residents working in their home cities. Use the age
     # exemption on this fixture for seniors, with no taxable retirement income.
     adults = unit["adults"]
-    exemptions = len(adults) + len(unit["dependents"]) + sum(a["age"] >= 65 for a in adults)
-    total = 0
-    for residents, exemption, rate, rounds in cities:
-        tax = max(0, Decimal(str(wages)) - exemptions * exemption) * rate / 100
-        total += residents * (whole(tax) if rounds else float(tax))
-    return total / population
+    ordinary = len(adults) + len(unit["dependents"])
+    senior = sum(a["age"] >= 65 for a in adults)
+    total = Decimal(0)
+    for city, residents, exemption, rate in cities:
+        # The common form and Detroit, Flint, Highland Park and Port Huron round
+        # all entries. Hudson's separate instructions list only ordinary exemptions.
+        hudson = city == "Hudson"
+        covered = Decimal(str(wages)) if hudson else whole(wages)
+        taxable = max(0, covered - exemption * (ordinary if hudson else ordinary + senior))
+        tax = (taxable * rate / 100).quantize(Decimal(".01") if hudson else Decimal(1), rounding=ROUND_HALF_UP)
+        total += residents * tax
+    return float(total / population)
 
 
 def iowa_population():

@@ -1,0 +1,105 @@
+Title: Springfield resident distribution instructions
+URL: https://cms8.revize.com/revize/springfieldmi/2022%20Tax%20Booklet%20Fillable.pdf
+Fetched: 2026-12-13
+SHA-256 of the original: daf45b449f7fdf8041373c86e94bda2d3abdecbccabce107971a78cfbd2248ee
+Publication date modified: 2023-01-18
+PDF pages: 4 of 11
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 11 ---
+
+FORM SF-1040 LINE INSTRUCTIONS
+Please print or type all requested information.
+Print clearly your Name(s), complete address (if using a P.O. Box,
+you must also list your physical address), and social security
+number(s).
+Check appropriate box to indicate your residency status.
+PART-YEAR RESIDENTS: Complete the included Schedule TC to
+properly allocate your income before completing form SF-1040.
+This form must be attached to your return.
+Check appropriate box to indicate your filing status (if married filing
+separately, list spouse’s full name and social security number).
+EXEMPTIONS: Complete the exemption schedule found on page
+8 and include with your tax return.
+WAGES: Complete the included Wages and Excludable Wages
+Schedule before you begin completing your city tax return. If you
+are a resident or if all of your non-resident income is taxable to
+Springfield, stop at line 10 and write the total of all lines 8 & 9 on
+line 24 and on line 1 columns A & C of SF-1040. For non-residents
+& part-year residents that need to exclude or allocate income that
+is not taxable to Springfield, continue with the lower portion of the
+form, following instructions on each line. Allocations or
+exclusions of income from employers located in Springfield
+will require a letter from your employer stating time worked in
+and out of the city to be attached to your return. Failure to
+attach may result in your allocation being denied.
+NON-RESIDENT WAGE AND/OR BUSINESS INCOME
+ALLOCATION: See worksheet found on page 11.
+*See pages 2 & 3 to determine what is taxable as a resident
+and non-resident. Use Column A to list federal return data, list
+any adjustments or exclusions in Column B, then subtract
+Column B from Column A and enter the result in Column C.
+Remember, there are very few adjustments/exclusions that
+are allowable on a resident tax return. Column B will most
+often be used on a non-resident tax return.
+INCOME
+Line 1 – Wages, salaries, tips, etc. Include the total of wages
+from box 1 of applicable W-2’s and the Wages and
+Excludable Wages schedule. Copies of W-2’s must be
+attached to your return.
+Line 2 – Interest income taxable on your federal tax return.
+Attach federal Schedule B if applicable.
+Line 3 – Dividend income taxable on your federal tax return.
+Attach federal Schedule B if applicable.
+Line 4 – Tax refunds, credits, or offsets. NOT TAXABLE on your
+city return- Exclude all, no explanation needed.
+Line 5 – Alimony received on separation instruments executed
+on or before 12/31/18. For part-year residents, amount is
+pro-rated for time of residency. *Per Internal Revenue
+Code, alimony and separation maintenance payments
+received are no longer taxable or deductible on divorce or
+separation instruments executed after 12/31/18.
+Line 6 – Business income from self-employment. Attach a copy
+of your federal Schedule C (all pages). Non-residents,
+use business allocation on page 11.
+Line 7 – Capital gains or losses reported on your federal return.
+Note: The only exception is the sale of property
+purchased prior to January 1, 1989. Gains or losses on
+property purchased prior to January 1, 1989 must be
+determined by one of the following methods:
+-The basis may be the adjusted fair market value of the
+property on January 1, 1989 or;
+-Divide the number of months the property has been held
+since January 1, 1989 by the total number of months the
+property was held. Apply this fraction to the total gain or
+loss as reported on your federal tax return.
+You must attach federal Schedule D.
+Line 8 – Other gains or losses on your federal return reported on
+federal Form 4797. You must attach federal Form
+4797.
+Line 9 – Taxable IRA distributions reported on your federal
+return. Exclude any normal distributions taken after you
+have reached age 59 ½. You must attach a copy of
+form 1099-R. To determine whether your distribution is
+taxable or not, refer to the code in box 7 on your 1099-R
+for that distribution and compare it with the list of common
+codes below:
+Code 1: Early distribution – taxable on city return, do not
+exclude.
+Code 2: Early distribution – exception applies, not
+taxable on city return, exclude.
+Code 4: Death – not taxable if the decedent is a spouse.
+Exclude only if the decedent was your spouse.
+Code 7: Normal distribution – not taxable on city return,
+exclude.
+Line 10 – Taxable pension distributions reported on your federal
+return Exclude any normal distributions taken after you
+have reached age 59 ½. You must attach a copy of
+form 1099-R. To determine whether your distribution is
+taxable or not, refer to the code in box 7 on your 1099-R
+for that distribution and compare it with the list of common
+codes in the instructions for line 9 above.
+Line 11 – Rental real estate, royalties, partnerships,
+S corporations, trusts, etc. reported on your federal
+return. You must attach a copy of federal Schedule E.

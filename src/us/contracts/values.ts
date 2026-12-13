@@ -151,7 +151,7 @@ export type Datum<U extends Unit = Unit> =
 
 /** Runtime provenance is returned by the engine, never fabricated by the renderer. */
 export type ResolvedInput<U extends Unit = Unit> =
-  | { status: "available"; value: number; unit: U; origin: "Default"; evidence: Evidence }
+  | { status: "available"; value: number; unit: U; origin: "Default"; evidence: Evidence; assumption?: string }
   | { status: "available"; value: number; unit: U; origin: "User-entered"; estimated: false }
   | { status: "missing"; unit: U; reason: string; path?: string }
   | { status: "inapplicable"; unit: U; reason: string; evidence: Evidence };

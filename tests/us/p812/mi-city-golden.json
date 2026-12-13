@@ -1,0 +1,84 @@
+{
+  "launch": {
+    "single": {
+      "city": 143.34873258,
+      "owner": 14954.25,
+      "renter": 11709.41
+    },
+    "single-eitc": {
+      "city": 31.55355405,
+      "owner": 2896.95,
+      "renter": -347.89
+    },
+    "single-high-itemizing": {
+      "city": 739.58968479,
+      "owner": 87175.97,
+      "renter": 93406.73
+    },
+    "hoh-one-child": {
+      "city": 115.03171271,
+      "owner": 7810.81,
+      "renter": 4565.97
+    },
+    "hoh-eitc-two-children": {
+      "city": 36.46492492,
+      "owner": -7101.61,
+      "renter": -10346.45
+    },
+    "hoh-child-care": {
+      "city": 82.7353278,
+      "owner": 1270.01,
+      "renter": -1974.83
+    },
+    "mfj-no-children": {
+      "city": 276.51363726,
+      "owner": 26958.76,
+      "renter": 23896.92
+    },
+    "mfj-two-children": {
+      "city": 223.77979464,
+      "owner": 17315.02,
+      "renter": 14253.18
+    },
+    "mfj-child-care": {
+      "city": 248.62316765,
+      "owner": 17683.87,
+      "renter": 14622.03
+    },
+    "mfj-eitc-two-children": {
+      "city": 44.90750898,
+      "owner": -7705.2,
+      "renter": -10950.04
+    },
+    "mfj-high-itemizing": {
+      "city": 1093.29784994,
+      "owner": 123156.31,
+      "renter": 129469.31
+    },
+    "single-senior-retired": {
+      "city": 0.0
+    },
+    "mfj-senior-retired": {
+      "city": 0.0
+    },
+    "single-senior-working-pension": {
+      "city": 245.38895084
+    },
+    "mfj-senior-working": {
+      "city": 132.10129855
+    }
+  },
+  "movedCity": {
+    "ny-owner": 246.94548851467889,
+    "tx-renting-family": 231.4724732234295
+  },
+  "wageProbes": {
+    "section125AndTraditional": 35.2098264553583,
+    "afterTaxAndTraditional": 47.6315129596666,
+    "noDependents": 38.26115524229938,
+    "wageLineHalf": 39.63048150038053,
+    "zeroFloor": 0.0,
+    "seniorAndBlind": 55.08915959148031,
+    "claimableFiler": 59.39876286102803
+  }
+}

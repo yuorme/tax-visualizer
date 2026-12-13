@@ -1,0 +1,45 @@
+Title: MCL 141.632 exempt payments and benefits
+URL: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-141-632
+Fetched: 2026-12-13
+SHA-256 of the original: f000d6b81434bc05726bf249a7c17d01c2e79a81e5c8bacabdc2872c72f439b8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# MCL - Section 141.632
+
+Download Section
+Chapter 141
+Act 284 of 1964
+284-1964-2
+Previous Section
+Next Section
+
+# CITY INCOME TAX ACT (EXCERPT)
+
+# Act 284 of 1964
+
+# 141.632 Payments and benefits not subject to tax.
+
+Sec. 32.
+
+The following payments and benefits received by any person are not subject to the tax:
+
+(a) Gifts and bequests.
+
+(b) Proceeds of insurance, annuities, pensions and retirement benefits. Amounts received for personal injuries, sickness or disability are excluded from taxable income only to the extent provided by the federal internal revenue code.
+
+(c) Welfare relief, unemployment benefits including supplemental unemployment benefits, and workmen's compensation or similar payments from whatever source derived.
+
+(d) Amounts received by charitable, religious, educational and other similar nonprofit organizations which are exempt from taxation under the federal internal revenue code.
+
+(e) Amounts received by supplemental unemployment benefit trusts or pension, profit sharing and stock bonus trusts qualified and exempt under the federal internal revenue code.
+
+(f) Interest from obligations of the United States, the states or subordinate units of government of the states and gains or losses on the sales of obligations of the United States.
+
+(g) Net profits of financial institutions and insurance companies.
+
+(h) Amounts paid to an employee as reimbursement for expenses necessarily and actually incurred by him in the actual performance of his services and deductible as such by the employer.
+
+(i) Compensation received for service in the armed forces of the United States.
+
+History: 1964, Act 284, Imd. Eff. June 12, 1964 ;-- Am. 1971, Act 169, Imd. Eff. Dec. 2, 1971

@@ -19,6 +19,17 @@ function assumptionValue(input: Extract<ResolvedInput, { status: "available" }>)
   return `${quantity.format(input.value)} ${input.unit}`;
 }
 
+function coverageReason(reason: string) {
+  const fragment = document.createDocumentFragment();
+  const issue = reason.match(/https:\/\/github\.com\/yuorme\/tax-visualizer\/issues\/(\d+)$/);
+  if (issue) {
+    const link = element("a", `Issue #${issue[1]}`);
+    link.href = issue[0];
+    fragment.append(reason.slice(0, issue.index), link);
+  } else fragment.append(reason);
+  return fragment;
+}
+
 function disclosure(root: HTMLElement, title: string, key: string, initiallyOpen = false) {
   const details = element("details");
   details.append(element("summary", title));
@@ -58,7 +69,11 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
     const gaps = element("details");
     gaps.append(element("summary", "Coverage gaps"));
     const list = element("ul");
-    for (const gap of tax.gaps) list.append(element("li", gap.reason));
+    for (const gap of tax.gaps) {
+      const item = element("li");
+      item.append(coverageReason(gap.reason));
+      list.append(item);
+    }
     gaps.append(list);
     root.append(gaps);
   }
@@ -77,9 +92,12 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
     const input = ct40 ? county : estimate.inputs[key];
     const rate = input.status === "available" && input.unit === "percent" ? ` at ${quantity.format(input.value)}%` : "";
     const origin = input.status === "available" ? ` · ${input.origin}` : "";
-    const value =
-      line.amount === undefined ? line.reason : `${dollars.format(line.amount)}${ct40 ? " · CT-40" : rate}${origin}`;
-    const amount = element("dd", value);
+    const amount = element("dd");
+    if (line.amount === undefined) amount.append(coverageReason(line.reason));
+    else {
+      amount.textContent = `${dollars.format(line.amount)}${ct40 ? " · CT-40" : rate}${origin}`;
+      if (line.assumption) amount.append(` · ${line.assumption}`);
+    }
     amount.dataset.line = id;
     lines.append(termWithSource(label, input, sources), amount);
   }

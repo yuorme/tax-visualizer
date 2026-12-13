@@ -1,0 +1,278 @@
+Title: 2015 DRAFT FORM F-1040 10132015.xlsx
+URL: https://www.cityofflint.com/wp-content/uploads/2026/01/2025-F-1040-Complete-Booklet.pdf
+Fetched: 2026-12-13
+SHA-256 of the original: 6128fa7f7760f14b868e25143c79e12368f8e2b06ddee0bffa55c1a75b607fd8
+Publication date modified: 2025-11-11
+PDF pages: 1-2 of 33
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 33 ---
+
+F-1040 FLINT 25MI-FLT1
+Taxpayer's SSN Taxpayer's first name Initial Last name
+Part-year
+resident
+Spouse's SSN If joint return spouse's first name Initial Last name
+From
+To
+1. Wages, salaries, tips, etc. ( W-2 forms must be attached) 1 .00 .00 .00
+2. Taxable interest 2 .00 .00 .00
+3. Ordinary dividends 3 .00 .00 .00
+4. Taxable refunds, credits or offsets of state and local income taxes 4 .00 .00
+5. Alimony received 5 .00 .00 .00
+6. Business income or (loss) (Attach copy of federal Schedule C) 6 .00 .00 .00
+7a. 7 .00 .00 .00
+8. Other gains or (losses) (Attach copy of federal Form 4797) 8 .00 .00 .00
+9. Taxable IRA distributions (Attach copy of Form(s) 1099-R) 9 .00 .00 .00
+10. Taxable pensions and annuities (Attach copy of Form(s) 1099-R) 10 .00 .00 .00
+11 .00 .00 .00
+12. Reserved 12
+13. Farm income or (loss) (Attach copy of federal Schedule F) 13 .00 .00 .00
+14. Unemployment compensation 14 .00 .00
+15. Social security benefits 15 .00 .00
+16. Other income (Attach statement listing type and amount) 16 .00 .00 .00
+17. Total additions (Add lines 2 through 16) 17 .00 .00 .00
+18. Total income (Add lines 1 through 16) 18 .00 .00 .00
+19. Total deductions (Subtractions) (Total from page 2, Deductions schedule, line 7) 19 .00
+20. Total income after deductions (Subtract line 19 from line 18) 20 .00
+21a 21b .00
+22. Total income subject to tax (Subtract line 21b from line 20) 22 .00
+23a 23b .00
+24a .00 24b .00 24c .00 24d .00
+25.
+25a .00 25b .00 25c .00
+PAY WITH
+RETURN .00
+27. Tax overpayment (Subtract lines 23b and 25c from line 24d; choose overpayment options on lines 28 - 30) 27 .00
+28a .00 28b 28c 28d .00
+29. Amount of overpayment credited forward to 2025 Amount of credit to 2025>> 29 .00
+Refund amount >> 30 .00
+Account Type: Checking Savings
+MAIL TAX DUE RETURNS TO: FLINT INCOME TAX DEPARTMENT, PO BOX 2055, FLINT, MI 48501-2055 Revised: 11/11/2025
+MAIL REFUND & ALL OTHER RETURNS TO: FLINT INCOME TAX DEPARTMENT, PO BOX 1800, FLINT, MI 48501-1800
+Spouse's full name if married filing separately
+Foreign country name Foreign province/county Foreign postal code
+Married filing separately. Enter spouse's
+SSN in Spouse's SSN box and Spouse's full
+name here.
+City, town or post office State Zip codeMark box (X) below if form attached
+Federal Form 1310
+Supporting Notes and
+Statements (Attachment 22)
+31.
+Refund
+(direct deposit) 31c Routing
+number
+31e
+Pay tax due
+(direct withdrawal) 31d Account
+number
+31a
+31b
+Direct deposit refund
+(Mark (X) box 31a or
+31b and
+complete lines 31c,
+31d and 31e)
+ENCLOSE
+CHECK OR
+MONEY
+ORDER
+Interest and penalty for: failure to make
+estimated tax payments; underpayment of
+estimated tax; or late payment of tax
+Interest Penalty Total
+interest &
+penalty
+TAX DUE 26.
+28.
+Amount of
+overpayment
+donated
+Flint Indigent Water Fund
+Total
+donations
+Amount you owe (Add lines 23b and 25c, and subtract line 24d)
+MAKE CHECK OR MONEY ORDER PAYABLE TO: CITY OF FLINT.
+24.
+Payments
+and
+credits
+Flint tax withheld Other tax payments (est, extension, Credit for tax paid
+30. Amount of overpayment refunded (Line 27 less lines 28d and 29) (For refund to be directly deposited to
+your bank account, mark refund box, line 31a, and complete line 31 c, d & e)
+OVERPAYMENT
+26
+cr fwd, partnership & tax option corp) to another city Total
+payments
+& credits
+ATTACH
+W-2
+FORMS
+HERE
+NOT TAXABLE
+11. Rental real estate, royalties, partnerships, S corporations,
+trusts, etc. (Attach copy of federal Schedule E)
+NOT TAXABLE
+23. Tax at {tax rate}
+(Multiply line 22 by Flint resident tax rate of 1.% (0.01) or nonresident tax rate of 0.5% (0.005) and
+enter tax on line 23b, or if using Schedule TC to compute tax, check box 23a and enter tax from
+Schedule TC, line 23d)
+21. Exemptions (Enter the total exemptions, from Form F-1040, page 2, box 1h, in line 21a and multiply this
+number by $600 and enter on line 21b)
+INCOME ROUND ALL FIGURES TO NEAREST DOLLAR
+(Drop amounts under $0.50 and increase
+amounts from $.50 to $0.99 to next dollar)
+Column A
+Federal Return Data
+Column B
+Exclusions/Adjustments
+Column C
+Taxable Income
+7. Capital gain or (loss)
+(Attach copy of fed. Sch. D)
+NOT TAXABLE
+ATTACH
+COPY OF
+PAGE 1 OF
+FEDERAL
+RETURN
+Mark if federal
+Sch. D not required
+RESIDENCE STATUS
+INDIVIDUAL RETURN DUE APRIL 30, 2026
+2025
+Address line 2 (P.O. Box address for mailing use only) Single
+FILING STATUS
+Part-year resident - dates of residency (mm/dd/yyyy)
+Resident Nonresident
+Married filing jointly
+Present home address (Number and street) Apt. no.Mark (X) box if deceased
+Taxpayer Spouse
+Enter date of death on page 2, right
+side of the signature area
+
+--- PDF page 2 of 33 ---
+
+F-1040, PAGE 2 Taxpayer's name Taxpayer's SSN 25MI-FLT2
+c
+1a. You 1e.
+1b. Spouse
+1d. List Dependents 1c. Check box if you can be claimed as a dependent on another person's tax return
+# 1f.
+1.
+2. `
+3. 1g.
+4.
+5.
+6. 1h.
+7.
+8.
+EXCLUDED WAGES AND TAX WITHHELD SCHEDULE (See instructions. Resident wages generally not excluded)
+.00 .00
+.00 .00
+.00 .00
+.00 .00
+.00 .00
+.00 .00
+.00 .00
+.00 .00
+.00 .00
+.00 .00
+Totals (Enter here and on page 1; part-yr residents on Sch TC) .00 .00
+DEDUCTIONS SCHEDULE (See instructions; deductions allocated on the same basis as related income) DEDUCTIONS
+IRA deduction (Attach copy of page 1 of federal return & evidence of payment) 1 .00
+Self-employed SEP, SIMPLE and qualified plans (Attach copy of page 1 of federal return) 2 .00
+Employee business expenses (See instructions and attach copy of federal Form 2106) 3 .00
+Moving expenses (Into Flint area only) (Attach copy of federal Form 3903) 4 .00
+Alimony paid (DO NOT INCLUDE CHILD SUPPORT. Attach copy of page 1 of federal return) 5 .00
+Renaissance Zone deduction (Attach Schedule RZ OF 1040) 6 .00
+Total deductions (Add line 1 through line 6, enter total here and on page 1, line 19) 7 .00
+ADDRESS SCHEDULE (Where taxpayer (T), spouse (S) or both (B) resided during year and dates of residency)
+THIRD PARTY DESIGNEE
+Do you want to allow another person to discuss this return with the Income Tax Office? Yes, complete the following No
+Designee's Phone
+name No.
+TAXPAYER'S SIGNATURE - If joint return, both spouses must sign Date (MM/DD/YY) Taxpayer's occupation Daytime phone number If deceased, date of death
+SPOUSE'S SIGNATURE Date (MM/DD/YY) Spouse's occupation If deceased, date of death
+SIGNATURE OF PREPARER OTHER THAN TAXPAYER Date (MM/DD/YY) PTIN, EIN or SSN
+Preparer's phone no.
+FIRM'S NAME (or yours if self-employed), ADDRESS AND ZIP CODE
+Revised: 11/11/2025
+Personal identification
+number (PIN)
+Under the penalty of perjury, I declare that I have examined this return and accompanying schedules and statements, and to the best of my knowledge and belief it is
+true, correct and complete. If prepared by a person other than taxpayer, the preparer's declaration is based on all information of which preparer has any knowledge.
+SIGN
+HERE
+===>
+FLT25
+PREPARER'S
+SIGNATURE
+NACTP
+software
+number
+T, S, B MONTH DAY MONTH DAY
+6.
+7.
+MARK List all residence (domicile) addresses (Include city, state & zip code). Start with address used on last year's return. If the address on page 1 of
+this return is the same as listed on last year's return, print "Same." If no return filed last year, list reason. Continue listing this tax year's residence
+addresses. If address listed on page 1 of this return is in care of another person, enter current residence (domicile) address.
+FROM TO
+3.
+4.
+5.
+1.
+2.
+11. << Enter on pg 1,ln 1, col B << Enter on pg 1, ln 24a
+8.
+9.
+10.
+5.
+6.
+7.
+2.
+3.
+4.
+1.
+(Form W-2, box a) (Attach Excluded Wages Sch) (Form W-2, box 19) (Form W-2, box 20)
+LOCALITY NAME
+Enter number of other
+dependents listed on
+line 1d
+Total exemptions (Add
+lines 1e, 1f and 1g;
+enter here and also on
+page 1, line 21a)
+W-2
+
+Col. A COLUMN B COLUMN C COLUMN D
+FAILURE TO
+ATTACH W-2
+FORMS TO PAGE
+1 WILL DELAY
+PROCESSING OF
+RETURN. WAGE
+INFORMATION
+STATEMENTS
+PRINTED FROM
+TAX
+PREPARATION
+SOFTWARE ARE
+NOT
+ACCEPTABLE.
+COLUMN E COLUMN F
+T or S SOCIAL SECURITY NUMBER EMPLOYER'S ID NUMBER
+(Form W-2, box b)
+EXCLUDED WAGES FLINT TAX WITHHELD
+Enter number of
+dependent children
+listed on line 1d
+First Name Last Name Social Security Number Relationship Date of Birth
+Enter the number of
+boxes checked on
+lines 1a and 1b
+EXEMPTIONS
+SCHEDULE
+Date of birth (mm/dd/yyyy) 65 or overRegular Blind Deaf Disabled
