@@ -58,7 +58,9 @@ test("Midwest batch 1 import hashes match the #596 review and #603 Kansas worksh
       const reason =
         file.path === "data/us/2026/midwest/KS.yaml"
           ? "#596 review and #603 K-40 worksheet and care credits (https://github.com/yuorme/tax-visualizer/issues/669)"
-          : "#596 review";
+          : file.path.endsWith("/IL.yaml")
+            ? "#596 review; #813 senior returns"
+            : "#596 review";
       assert.equal("change" in file ? file.change : undefined, reason, file.path);
       changed.push(file.path);
     }

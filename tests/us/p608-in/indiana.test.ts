@@ -431,13 +431,13 @@ for (const [status, wages, birthdayAdult] of [
     const scenario = household("US-IN", { wages: [...wages], status, entries: noRent });
     Object.assign(scenario.filingUnit.adults[birthdayAdult], { age: 64, januaryFirstBirthday: true });
     const { results } = calculateHousehold(scenario, year);
-    const west = ["US-CO", "US-MT", "US-UT"];
+    const claimStates = ["US-CO", "US-IA", "US-MO", "US-MT", "US-UT"];
     // Hold prior claims fixed in these destinations while preserving the original personal cases elsewhere.
     const claimed = calculateHousehold(
       { ...scenario, seniorResidence: "launch-2026" },
       {
         ...year,
-        jurisdictions: year.jurisdictions.filter(j => west.includes(j.jurisdiction)),
+        jurisdictions: year.jurisdictions.filter(j => claimStates.includes(j.jurisdiction)),
       },
     ).results;
     assert.equal(results.length, year.jurisdictions.length);
@@ -445,6 +445,9 @@ for (const [status, wages, birthdayAdult] of [
       const { jurisdiction, tax } = claimed.find(r => r.jurisdiction === row.jurisdiction) ?? row;
       if (
         [
+          "US-IA",
+          "US-IL",
+          "US-MO",
           "US-IN",
           "US-ND",
           "US-DC",

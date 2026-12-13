@@ -1,0 +1,155 @@
+Title: Pension FAQs
+URL: https://dor.mo.gov/faq/taxation/individual/pension.html
+Fetched: 2026-12-13
+SHA-256 of the original: c698a51096850d5dfd08b2bab1b46bad614e371cfa023af06fccc6d977877821
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Missouri Department of Revenue [image: Missouri Department of Revenue]
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Quick Navigation
+
+- Skip to Main Content
+- MO.gov
+- Governor Kehoe
+- Find an Agency
+- Online Services
+
+## Toolbar Links
+
+- RSS News Feed
+- Email us
+- Watch Videos on Vimeo
+- Watch Videos on Youtube
+- Follow us on Instagram
+- Follow us on Twitter
+- Like us on Facebook
+
+# Pension FAQs
+
+#### How is my public pension taxed?
+
+- Tax years beginning on or after January 1, 2024:
+Eligible taxpayers can subtract public retirement benefits up to the maximum social security benefit amount, as long as those benefits are included in federal adjusted gross income.
+Note: If you also claim the social security or social security disability deduction, your public pension exemption will be reduced by that amount.
+- Tax years 2023 and prior:
+Eligible taxpayers can subtract public retirement benefits up to the maximum social security benefit amount.
+To qualify for the full deduction, your Missouri adjusted gross income must be within these limits:
+
+- $85,000 – Single, head of household, or qualifying widow(er)
+- $100,000 – Married filing combined
+- $85,000 – Married filing separately
+
+If your income exceeds the limit, you may qualify for a partial exemption, which is reduced by the amount your income exceeds the limit.
+
+See the public pension exemption eligibility chart or complete the calculation on Form MO-A to determine eligibility.
+
+#### How is my private pension taxed?
+
+The maximum exemption for private pension income is $6,000.
+To qualify for the full exemption, your Missouri adjusted gross income must be within these limits:
+
+- $25,000 – Single, head of household, or qualifying widow(er)
+- $32,000 – Married filing combined
+- $16,000 – Married filing separately
+
+If your income exceeds the limit, you may qualify for a partial exemption, which is reduced by the amount your income exceeds the limitation.
+
+See the private pension exemption eligibility chart or complete the calculation on Form MO-A to determine eligibility.
+
+#### How is social security or social security disability taxed?
+
+- Tax years beginning on or after January 1, 2024:
+Missouri does not tax 100% of social security benefits for individuals age 62 or older, and 100% of social security disability benefits, as long as these benefits are included in federal adjusted gross income under IRC §86.
+- Tax years 2023 and prior:
+Missouri does not tax 100% of social security benefits for individuals age 62 or older, and 100% of social security disability benefits. However, to qualify for the full deduction, your Missouri adjusted gross income must be within these limits:
+
+- $85,000 – Single, head of household, or qualifying widow(er)
+- $100,000 – Married filing combined
+- $85,000 – Married filing separately
+
+If your income exceeds the limit, you may qualify for a partial exemption, which is reduced by the amount your income exceeds the limitation.
+
+See the social security/social security disability deduction eligibility chart or complete the calculation on Form MO-A to determine eligibility.
+
+#### How much is the maximum social security benefit amount?
+
+Tax Year | Maximum social security benefit
+2019 | $38,437
+2020 | $39,014
+2021 | $39,365
+2022 | $41,373
+2023 | $44,683
+2024 | $46,381
+2025 | $47,633
+2026 | $48,967
+
+#### How is my military pension taxed?
+
+- Tax years 2021 and forward:
+The taxable military pension is subtracted from federal adjusted gross income on Form MO-A, Part 1, Line 10.
+- Tax years prior to 2021:
+The taxable military pension is claimed as an exemption on Form MO-A, Part 3, Section D.
+
+#### How is my annuity from the Survivor Benefit Plan (SBP) taxed?
+
+The Survivor Benefit Plan (SBP) is a program offered by the U.S. government to provide an annuity to a designated beneficiary (usually the surviving spouse) after the death of a retired servicemember, as a replacement for the military retirement pension.
+
+Although the SBP annuity does not qualify for the military retirement subtraction, it does qualify for the public pension exemption.
+
+If you still have questions, please check out other Individual Income Tax FAQs.
+
+Governor
+Mike Kehoe
+
+Mo.gov State of Missouri
+
+Click Here to Save a Life
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age
+
+Click Here to Save a Life [image: save a life]
+Mo.gov State of Missouri [image: mogov logo]
+
+Governor
+Mike Kehoe
+
+Director
+Trish Vincent
+
+## State of Missouri Navigation
+
+- Contact Us
+- Career Opportunities
+- Privacy Policy
+- Accessibility
+- Proposed Rules
+- Show Me Your Age

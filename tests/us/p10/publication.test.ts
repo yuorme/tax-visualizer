@@ -328,11 +328,17 @@ test("the income election's gaps are kept, and a line waiting for it names the e
   const texas = home("US-TX", "single-senior-retired", "owner");
   assert.deepEqual(resultGaps(texas), []);
   assert.equal(texas.tax.netYearlyTax?.toFixed(2), "3779.69");
-  // Iowa's school and EMS surtax is priced from IA 1040 line 18, which the senior return (#696) cannot reach.
-  const gaps = resultGaps(home("US-IA", "single-senior-retired", "owner"));
+  const iowa = home("US-IA", "single-senior-retired", "owner");
+  assert.deepEqual(resultGaps(iowa), []);
+  assert.equal(iowa.tax.netYearlyTax?.toFixed(2), "2854.78");
+  // A personal renter without claim-year facts exercises the same local line dependency.
+  const personal = profileScenario(profile("single-senior-retired"), "renter", "US-IA");
+  delete personal.seniorResidence;
+  const bar = calculateHousehold(personal, { ...data, jurisdictions: [column("US-IA")] }).results[0];
+  const gaps = resultGaps(bar);
   const local = gaps.filter(g => g.path === "county-income" || g.path === "city-income");
   assert.equal(local.length, 2);
-  for (const gap of local) assert.deepEqual(citedIssues(gap.reason), [696]);
+  for (const gap of local) assert.deepEqual(citedIssues(gap.reason), [794]);
 });
 
 test("the care profiles reach the engine with their care records", () => {

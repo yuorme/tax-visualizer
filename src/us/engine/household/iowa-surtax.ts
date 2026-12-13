@@ -10,7 +10,9 @@ export interface IowaLocalTax {
 export function iowaResidentProgram(data: StateContext["data"]) {
   const set = data.incomeTax.base;
   return set.status === "available"
-    ? set.programs.find(p => p.program === "ia-resident-income-v2" || p.program === "ia-resident-income-v3")
+    ? set.programs.find(p =>
+        ["ia-resident-income-v2", "ia-resident-income-v3", "ia-resident-income-v4"].includes(p.program),
+      )
     : undefined;
 }
 

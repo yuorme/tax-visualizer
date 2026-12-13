@@ -37,7 +37,10 @@ export const familyCredits: CreditRegistry = {
         input.filingUnit.filingStatus,
       ).params;
       const minimum = number(federalParams, "childless-minimum-age", "years");
-      const needsAgeExpansion = !children.length && !input.filingUnit.adults.some(a => a.age >= minimum);
+      const extended = params["include-older-childless-filers"] === true;
+      const upper = extended ? number(federalParams, "childless-maximum-age-exclusive", "years") : Infinity;
+      const needsAgeExpansion =
+        !children.length && !input.filingUnit.adults.some(a => a.age >= minimum && a.age < upper);
       const federal =
         expanded || needsAgeExpansion
           ? earnedIncomeCredit(

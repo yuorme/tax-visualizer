@@ -18,7 +18,15 @@ import references from "../p4-mw/reference-values.json" with { type: "json" };
 import households from "../p8b/households.json" with { type: "json" };
 import golden from "./golden-batch2.json" with { type: "json" };
 import imports from "./imports-batch2.json" with { type: "json" };
-import { child, complete, household, moved, near, year } from "./production.ts";
+import {
+  child,
+  complete,
+  householdWithoutHousingClaim as household,
+  moved,
+  near,
+  withoutHousingClaim,
+  year,
+} from "./production.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
 const states = ["IA", "IN", "ND"] as const;
@@ -99,7 +107,7 @@ for (const state of states) {
   const home: Home = `US-${state}`;
   for (const [id, expected] of Object.entries(golden[state])) {
     test(`Midwest batch 2 ${state} production household ${id}`, () => {
-      const { bar, income, base } = stateResult(moved(id, home));
+      const { bar, income, base } = stateResult(withoutHousingClaim(moved(id, home)));
       assert.deepEqual(bar.selectedElections, { status: "complete", value: expected.elections });
       near(income.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "preliminary payment");
       near(income.federal.taxableIncome, expected.federalTaxable, "federal taxable income");

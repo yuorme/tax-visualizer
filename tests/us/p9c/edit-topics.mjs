@@ -89,6 +89,14 @@ async function exercise(page) {
   await fits();
 
   for (const [home, bill, ownerFacts, renterFacts] of [
+    ["US-IL", "3000", /Cook County.*\$68,000.*60 mills.*\$3,000/, /private rental.*no ownership/i],
+    ["US-IA", "1838", /March.*2024.*September.*2025.*\$1,838/, /\$45,000.*2024 and 2025/],
+    [
+      "US-MO",
+      "2000",
+      /Jackson County.*\$2,000 base-year.*code 001 at 85\.679 mills.*\$4,283\.95.*\$2,283\.95 county credit/,
+      /unsubsidized.*MO-PTS.*private pensions/i,
+    ],
     ["US-CO", "1502", /ten-year.*40 school mills.*35 local mills.*\$1,502.25/, /\$44,000 prior.*PTC/],
     ["US-MT", "270", /2024 federal AGI \$12,000.*80% PTAP/, /unsubsidized.*no bundled services/i],
     ["US-UT", "565", /\$30,000.*\$835 homeowner credit/, /\$12,000.*5.5%.*\$660/],
@@ -104,8 +112,13 @@ async function exercise(page) {
     if (home === "US-UT") assert.match(await page.locator("#tip").textContent(), /No qualifying 2025 rent/);
     await fill("annualPropertyBill", 10);
     await select("relief", "false");
-    await page.getByRole("button", { name: "About property relief included in bill", exact: true }).focus();
-    assert.match(await page.locator("#tip").textContent(), /gross bill of \$15 or less/);
+    if (["US-IL", "US-IA", "US-MO"].includes(home)) {
+      await billTip.focus();
+      assert.match(await page.locator("#tip").textContent(), /entered gross bill of \$15 or less/);
+    } else {
+      await page.getByRole("button", { name: "About property relief included in bill", exact: true }).focus();
+      assert.match(await page.locator("#tip").textContent(), /gross bill of \$15 or less/);
+    }
     await open(link({ ...senior, home, tenure: "renter" }));
     await topic("Home");
     await level("Advanced");

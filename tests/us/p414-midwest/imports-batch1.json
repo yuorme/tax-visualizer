@@ -5,8 +5,8 @@
     {
       "path": "data/us/2026/midwest/IL.yaml",
       "sha256": "2d3e4c12b43618142a2ed03aa5988c4ab377c4b549f78a93d5da14826f4f4a41",
-      "productionSha256": "946add29d8d01376def292c11a0f975762e82243f0712e3e124033dcc7284b8e",
-      "change": "#596 review"
+      "productionSha256": "e68f15c19394e66029c5f33bcdeb9beeeeee54179acf10c08f77623f2ae80837",
+      "change": "#596 review; #813 senior returns"
     },
     {
       "path": "data/us/2026/midwest/KS.yaml",

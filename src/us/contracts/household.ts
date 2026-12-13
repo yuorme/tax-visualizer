@@ -532,6 +532,30 @@ export const homeOverridesSchema = z
       })
       .optional(),
     propertyReliefAlreadyIncluded: z.boolean().optional(),
+    // Complete Iowa claims paid this year, including claims on a previous home.
+    iaRentReceipts: z
+      .array(
+        z.strictObject({
+          baseYear: z.number().int(),
+          householdIncome: nonnegativeSchema,
+          qualifyingRent: nonnegativeSchema,
+          ageAtBaseYearEnd: nonnegativeSchema.int(),
+          totallyDisabledAtBaseYearEnd: z.boolean().optional(),
+        }),
+      )
+      .optional(),
+    // Established non-age eligibility for MO-PTS during the claim year.
+    moPtcEligible: z.boolean().optional(),
+    moPensions: z
+      .record(
+        z.string(),
+        z.strictObject({
+          public: nonnegativeSchema,
+          military: nonnegativeSchema.optional(),
+          railroad: nonnegativeSchema.optional(),
+        }),
+      )
+      .optional(),
     // MI-1040CR-5 lines 4 and 6 after parcel/agreement allocation.
     miFarmland: z.strictObject({ agreementTax: nonnegativeSchema, otherEligibleTax: nonnegativeSchema }).optional(),
     // Actual taxable value for the MI-1040CR line 9 limit, excluding eligible unoccupied agricultural land.
@@ -700,6 +724,10 @@ export const homeOverridesSchema = z
       });
     if (o.nhHomesteadRelief !== undefined && o.home !== "US-NH")
       ctx.addIssue({ code: "custom", path: ["nhHomesteadRelief"], message: "Requires a New Hampshire home" });
+    if (o.iaRentReceipts && o.home !== "US-IA")
+      ctx.addIssue({ code: "custom", path: ["iaRentReceipts"], message: "Requires an Iowa home" });
+    if ((o.moPtcEligible !== undefined || o.moPensions) && o.home !== "US-MO")
+      ctx.addIssue({ code: "custom", message: "Missouri claim and pension facts require a Missouri home" });
     if (
       o.home === "US-DC" &&
       (o.countyEffectivePercentOfGross !== undefined || o.cityEffectivePercentOfGross !== undefined)

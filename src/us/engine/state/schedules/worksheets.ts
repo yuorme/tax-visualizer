@@ -161,6 +161,13 @@ export function alternativeTax(p: Program, input: ScheduleInput, regular: number
       "Iowa separate filing is outside launch scope: state status must match federal status, and P3 excludes federal MFS",
     );
   }
+  if (p.program === "ia-alternate-net-income-tax-v2") {
+    const age = number(params["senior-age-at-year-end"], "years");
+    if (input.filingUnit.adults.some(adult => adult.age >= age)) {
+      const excess = Math.max(0, input.base.adjustedGrossIncome - number(params["senior-exclusion"]));
+      return Math.min(regular, round(excess * rate(params.rate)));
+    }
+  }
   return Math.min(regular, Math.max(0, input.base.adjustedGrossIncome - number(params.exclusion)) * rate(params.rate));
 }
 

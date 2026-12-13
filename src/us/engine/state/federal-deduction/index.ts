@@ -10,6 +10,7 @@ import {
   rows,
   validateWorkerIds,
 } from "../../federal/parameters.ts";
+import { moClassifiedRetirement } from "../mo/retirement.ts";
 import { roundPercent, roundProduct, roundShare } from "./rounding.ts";
 
 /** P8b must surface these limits alongside the carried-forward state data evidence. */
@@ -17,7 +18,7 @@ export const federalSubtractionCoverage = {
   scope: "Ordinary full-year resident wage households; one subtraction for the entire federal filing unit.",
   assumptions: [
     "No net investment income tax, foreign tax, premium tax credit, adoption credits, prior-year adjustments or federal income-tax recaptures. Missouri accepts a separately identified refundable American Opportunity Credit.",
-    "Missouri AGI starts with federal AGI and subtracts qualified after-tax health premiums using Form 5695; no other wage-household modifications are assumed. P6a allocates the combined deduction between spouses.",
+    "Missouri AGI subtracts qualified Form 5695 premiums and applicable MO-A military and railroad retirement modifications. P6a allocates the combined deduction between spouses.",
     "Alabama joint federal filers use a joint state return; separate-state allocation is outside this scalar interface.",
   ],
   provisional:
@@ -70,12 +71,12 @@ export function missouriPremiumAdjustments(input: StateContext & { federal: Fede
   return premiumEntries.map(premium => roundShare(allowed, premium, premiums));
 }
 
-function missouriAgi(input: StateContext & { federal: FederalReturnLines }): number {
-  const adjustment = missouriPremiumAdjustments(input).reduce((sum, premium) => sum + premium, 0);
-  return input.federal.adjustedGrossIncome - adjustment;
-}
-
-function missouri(input: StateContext & { federal: FederalReturnLines }, params: Fields, line29: number): number {
+function missouri(
+  input: StateContext & { federal: FederalReturnLines },
+  params: Fields,
+  line29: number,
+  retirementModification: number,
+): number {
   const bands = rows(params["agi-bands"], "agi-bands");
   let previous = -Infinity;
   const parsed = bands.map(band => {
@@ -84,8 +85,9 @@ function missouri(input: StateContext & { federal: FederalReturnLines }, params:
     previous = through;
     return { through, rate: number(band, "rate", "fraction") };
   });
-  // MO-1040 line 6 is combined Missouri AGI after MO-A premium adjustments, before state deductions.
-  const agi = Math.round(missouriAgi(input));
+  // MO-1040 line 12 uses combined line 6 AGI, before Part 3 pension and Social Security exemptions.
+  const premiums = missouriPremiumAdjustments(input).reduce((sum, premium) => sum + premium, 0);
+  const agi = Math.round(input.federal.adjustedGrossIncome - premiums - retirementModification);
   const rate = parsed.find(band => agi <= band.through)?.rate ?? number(params, "rate-above-bands", "fraction");
   const maximum = number(
     params,
@@ -161,7 +163,17 @@ export function calculateFederalSubtraction(input: FederalSubtractionInput): Cov
           ),
         );
       case "mo-federal-income-tax-deduction":
-        return missouri(input, rule.params, line29);
+        return missouri(input, rule.params, line29, 0);
+      case "mo-federal-income-tax-deduction-v2":
+        return missouri(
+          input,
+          rule.params,
+          line29,
+          input.filingUnit.adults.reduce(
+            (sum, adult) => sum + moClassifiedRetirement(adult, input.jurisdictionInputs.moPensions).modification,
+            0,
+          ),
+        );
       case "or-federal-income-tax-subtraction":
         return oregon(input, rule.params);
       default:

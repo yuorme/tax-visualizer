@@ -1,4 +1,5 @@
 import { rows } from "../../../../federal/parameters.ts";
+import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import {
   amount,
   byStatus,
@@ -30,12 +31,24 @@ export const personalExemptions: StateBaseFormula = context => {
     Math.round(federalLines(input).adjustedGrossIncome) <=
       byStatus(p, "exemption-disallow-above", input.filingUnit.filingStatus);
   const standard = number(p, "standard-deduction", "USD/year");
-  if (!eligible) return [base(context, standard, 0)];
+  const illinois = program.program === "il-resident-income-v2";
+  const retirement = illinois
+    ? Math.round(
+        taxableBenefitTotal(input.filingUnit) +
+          input.filingUnit.adults.reduce((sum, adult) => sum + (adult.annualQualifyingPension ?? 0), 0),
+      )
+    : 0;
+  if (!eligible) return [base(context, standard, 0, retirement)];
   let exemptions = dependentExemptions(
     input,
     number(p, "dependent-exemption", "USD/year"),
     number(p, "personal-exemption", "USD/year"),
   );
+  if (illinois) {
+    const age = number(p, "senior-age", "years");
+    const boxes = input.filingUnit.adults.reduce((sum, a) => sum + Number(a.age >= age) + Number(!!a.legallyBlind), 0);
+    exemptions += boxes * number(p, "age-or-blind-exemption", "USD/year");
+  }
   if (p["disability-cutoff-age"]) {
     const cutoff = number(p, "disability-cutoff-age", "years");
     for (const dependent of eligibleDependents(input)) {
@@ -43,7 +56,7 @@ export const personalExemptions: StateBaseFormula = context => {
         exemptions += number(p, "special-personal-exemption", "USD/year");
     }
   }
-  return [base(context, standard, exemptions)];
+  return [base(context, standard, exemptions, retirement)];
 };
 
 export const ohio: StateBaseFormula = context => {

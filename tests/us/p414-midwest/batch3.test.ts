@@ -20,7 +20,15 @@ import { complete as covered, input as creditInput } from "../p6c-mw/helpers.ts"
 import households from "../p8b/households.json" with { type: "json" };
 import golden from "./golden-batch3.json" with { type: "json" };
 import imports from "./imports-batch3.json" with { type: "json" };
-import { child, complete, household, moved, near, year } from "./production.ts";
+import {
+  child,
+  complete,
+  householdWithoutHousingClaim as household,
+  moved,
+  near,
+  withoutHousingClaim,
+  year,
+} from "./production.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
 const states = ["MI", "MO", "NE"] as const;
@@ -121,7 +129,7 @@ for (const state of states) {
   const home: Home = `US-${state}`;
   for (const [id, expected] of Object.entries(golden[state])) {
     test(`Midwest batch 3 ${state} production household ${id}`, () => {
-      const { bar, income } = complete(moved(id, home));
+      const { bar, income } = complete(withoutHousingClaim(moved(id, home)));
       assert.deepEqual(bar.selectedElections, { status: "complete", value: expected.elections });
       near(income.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "preliminary payment");
       near(income.federal.taxableIncome, expected.federalTaxable, "federal taxable income");
@@ -751,10 +759,13 @@ function moCircuitBreaker(data = year) {
   return program(column("US-MO", data).housingCredits, "mo-property-relief-deferred").params;
 }
 
-test("MO statutory circuit-breaker boundaries are collected and the claimant path is deferred", () => {
+test("MO statutory circuit-breaker boundaries are collected and an eligible owner receives the 2026 award", () => {
   const params = moCircuitBreaker();
   const ref = references.MO.propertyCredit;
-  assert.equal(params["not-yet-modelled"], true);
+  assert.equal(
+    program(column("US-MO").housingCredits, "mo-property-relief-deferred").program,
+    "mo-property-tax-credit-v1",
+  );
   assert.equal(pilotAmount(params["senior-age"]), 65);
   assert.equal(pilotAmount(params["surviving-spouse-minimum-age"]), 60);
   assert.equal(pilotAmount(params["rent-equivalent-fraction"]), 0.2);
@@ -800,9 +811,11 @@ test("MO statutory circuit-breaker boundaries are collected and the claimant pat
       tenure: "owner",
       overrides: { annualPropertyBill: 1550 },
     });
-  assert.equal(stateResult(owner(64)).credit("mo-ordinary-housing-credit"), 0);
-  const senior = calculateHousehold(owner(65), { ...year, jurisdictions: [column("US-MO")] }).results[0];
-  assert.ok(senior.incomeTax.status === "incomplete" && senior.incomeTax.gaps.some(g => g.reason.includes("#696")));
+  assert.equal(stateResult(owner(64)).credit("mo-property-relief-deferred"), 0);
+  const senior = stateResult(owner(65));
+  assert.equal(senior.credit("mo-property-relief-deferred"), 1550);
+  // $1,071 employee FICA plus the population-weighted local earnings tax on $14,000.
+  near(senior.bar.tax.netYearlyTax, 1071 + 14000 * (95.6094537935403 / 75000), "signed owner total");
   assert.match(String(params.qualification), /100% service-connected disability/);
   assert.doesNotMatch(String(params.qualification), /137\.106/);
   assert.match(source("p4-mw-r1-mo-property-law"), /midpoints of each increment/);

@@ -40,6 +40,9 @@ const westRetirementBases = new Set([
 
 const verifiedBenefitBases = new Set([
   ...westRetirementBases,
+  "il-resident-income-v2",
+  "ia-resident-income-v4",
+  "mo-combined-return-v2",
   "verified-zero",
   "ca-resident-base-v2",
   "fl-no-income-base-v1",
@@ -108,6 +111,12 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     if (
       input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
       !westPension &&
+      !(
+        set.status === "available" &&
+        set.programs.some(p =>
+          ["il-resident-income-v2", "ia-resident-income-v4", "mo-combined-return-v2"].includes(p.program),
+        )
+      ) &&
       !ohio &&
       !nd &&
       !iowaResidentProgram(input.data) &&
