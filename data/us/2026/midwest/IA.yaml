@@ -278,7 +278,7 @@ incomeTax:
                   unit: fraction
                   evidence: *a2
       - id: ia-alternate
-        program: alternate-net-income-tax
+        program: ia-alternate-net-income-tax-v2
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -299,6 +299,8 @@ incomeTax:
             value: 13500
             unit: USD/year
             evidence: *a1
+          senior-age-at-year-end: { status: available, value: 65, unit: years, evidence: *a1 }
+          senior-exclusion: { status: available, value: 32000, unit: USD/year, evidence: *a1 }
           calculation: For nonsingle statuses, choose lesser of ordinary 3.8-percent tax and 4.3 percent of net income
             above exclusion, before personal credits. Married separately combines both spouses, then allocates
             lower alternate tax by adjusted-net-income shares rounded to nearest tenth of a percent. No NOLs
@@ -592,8 +594,6 @@ incomeTax:
         evidence: *a5
         params:
           senior-single-exclusion: { status: available, value: 24000, unit: USD/year, evidence: *a1 }
-          senior-joint-exclusion: { status: available, value: 32000, unit: USD/year, evidence: *a1 }
-          alternate-rate: { status: available, value: 0.043, unit: fraction, evidence: *a1 }
           amount-per-qualification:
             status: available
             value: 20

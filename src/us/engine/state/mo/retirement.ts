@@ -1,5 +1,5 @@
 import { attainedAge } from "../../../contracts/household.ts";
-import type { StateBaseInput } from "../../../contracts/stages.ts";
+import type { JurisdictionInputs, StateBaseInput } from "../../../contracts/stages.ts";
 import { CoverageError, type Fields, number } from "../../federal/parameters.ts";
 import { roundShare } from "../federal-deduction/rounding.ts";
 
@@ -12,6 +12,24 @@ declare module "../../../contracts/stages.ts" {
     moPtcEligible?: boolean;
     moPtcHouseholdIncome?: number;
   }
+}
+
+/** MO-A Part 1 retirement subtractions precede the line 6 AGI lookup on MO-1040. */
+export function moClassifiedRetirement(
+  adult: StateBaseInput["filingUnit"]["adults"][number],
+  pensions: JurisdictionInputs["moPensions"],
+) {
+  const type = pensions?.[adult.id];
+  const exemptPension = (type?.military ?? 0) + (type?.railroad ?? 0);
+  const publicPension = type?.public ?? 0;
+  const privatePension = (adult.annualQualifyingPension ?? 0) - (publicPension + exemptPension);
+  if (privatePension < 0)
+    throw new CoverageError("moPensions", "Classified pensions exceed this recipient's taxable pension");
+  return {
+    publicPension,
+    privatePension,
+    modification: exemptPension + (adult.railroadEquivalentBenefits?.taxable ?? 0),
+  };
 }
 
 export function moAdditionalStandard(input: StateBaseInput, p: Fields) {
@@ -54,10 +72,7 @@ export function moRetirement(input: StateBaseInput, p: Fields, line6: number, de
     const type = facts.moPensions?.[a.id];
     if (taxableBeforeRetirement && pension && !type && !facts.ordinaryPrivatePension)
       throw new CoverageError("moPensions", "Identify public, military, railroad and private pensions for MO-A (#794)");
-    const publicPension = type?.public ?? 0;
-    const otherExempt = (type?.military ?? 0) + (type?.railroad ?? 0);
-    if (publicPension + otherExempt > pension)
-      throw new CoverageError("moPensions", "Classified pensions exceed this recipient's taxable pension");
+    const classified = moClassifiedRetirement(a, facts.moPensions);
     const taxable = i === 0 ? first : totalTaxable - first;
     if (taxableBeforeRetirement && taxable && a.age < benefitAge && facts.moFullYearSsdi?.[a.id] === undefined)
       throw new CoverageError(
@@ -65,9 +80,9 @@ export function moRetirement(input: StateBaseInput, p: Fields, line6: number, de
         "MO-A requires full-year SSDI status for this benefit recipient (#794)",
       );
     const ss = a.age >= benefitAge || facts.moFullYearSsdi?.[a.id] ? taxable : 0;
-    publicAndBenefits += ss + Math.max(0, Math.min(publicPension, publicCap) - ss);
-    privatePension += Math.min(pension - publicPension - otherExempt, privateCap);
-    return { income: pension + taxable, modification: otherExempt + (a.railroadEquivalentBenefits?.taxable ?? 0) };
+    publicAndBenefits += ss + Math.max(0, Math.min(classified.publicPension, publicCap) - ss);
+    privatePension += Math.min(classified.privatePension, privateCap);
+    return { income: pension + taxable, modification: classified.modification };
   });
   const modifications = recipients.reduce((sum, a) => sum + a.modification, 0);
   const privateLimit = number(p, joint ? "private-joint-threshold" : "private-single-threshold", "USD/year");

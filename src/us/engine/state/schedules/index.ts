@@ -214,6 +214,7 @@ function calculate(input: ScheduleInput): StateScheduleTax {
         case "co-alternative-minimum-tax":
         case "ct-alternative-minimum":
         case "alternate-net-income-tax":
+        case "ia-alternate-net-income-tax-v2":
         case "id-permanent-building-fund":
           deferred.push(p);
           continue;
@@ -307,7 +308,7 @@ function calculate(input: ScheduleInput): StateScheduleTax {
   }
   for (const p of deferred) {
     try {
-      if (p.program === "alternate-net-income-tax") {
+      if (p.program === "alternate-net-income-tax" || p.program === "ia-alternate-net-income-tax-v2") {
         const alternate = alternativeTax(p, input, result.scheduleTax);
         lines[p.id] = alternate;
         result.scheduleTax = alternate;

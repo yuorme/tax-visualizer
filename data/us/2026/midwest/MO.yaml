@@ -571,7 +571,7 @@ incomeTax:
     status: available
     programs:
       - id: mo-federal-deduction
-        program: mo-federal-income-tax-deduction
+        program: mo-federal-income-tax-deduction-v2
         stage: state-federal-subtraction
         effective:
           from: 2026-01-01

@@ -144,6 +144,10 @@
       "joint": {
         "state": 1420,
         "total": 14672
+      },
+      "alternate": {
+        "line5": 194,
+        "jointTax": 94
       }
     },
     "MO": {
@@ -154,6 +158,11 @@
       "joint": {
         "state": 1721,
         "total": 14937
+      },
+      "military": {
+        "federalDeduction": 2110,
+        "taxable": 69740,
+        "state": 3097
       }
     }
   }

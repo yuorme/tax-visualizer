@@ -27,20 +27,9 @@ export const iowaSeniorCredit: CreditComponentDefinition = {
     const age = number(params, "minimum-elder-age", "years");
     const boxes = adults.reduce((sum, a) => sum + Number(attainedAge(a) >= age) + Number(!!a.legallyBlind), 0);
     const extra = boxes * number(params, "amount-per-qualification", "USD/year");
-    if (!adults.some(a => a.age >= age)) return { amount: extra };
+    if (input.filingUnit.filingStatus !== "single" || !adults.some(a => a.age >= age)) return { amount: extra };
     const ordinary = input.schedule.taxBeforeCredits;
-    const single = input.filingUnit.filingStatus === "single";
-    const excess = Math.max(
-      0,
-      input.base.adjustedGrossIncome -
-        number(params, single ? "senior-single-exclusion" : "senior-joint-exclusion", "USD/year"),
-    );
-    if (!single) {
-      // The lower alternate line 5 precedes all personal credits on line 12.
-      return {
-        amount: extra + Math.max(0, ordinary - Math.round(excess * number(params, "alternate-rate", "fraction"))),
-      };
-    }
+    const excess = Math.max(0, input.base.adjustedGrossIncome - number(params, "senior-single-exclusion", "USD/year"));
     const personal = requiredCredit(applied, "nonrefundable-personal-dependent-credit");
     return { amount: Math.max(extra, ordinary - personal - excess) };
   },

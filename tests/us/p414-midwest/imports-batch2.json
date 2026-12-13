@@ -5,7 +5,7 @@
     {
       "path": "data/us/2026/midwest/IA.yaml",
       "sha256": "55765e37f31dabbf84253e3b4e7e7f6c2b85423e5bece9a9aacc69d3f8fed91b",
-      "productionSha256": "7167dc74b53ab92af7e9a96add40161f81a457b6cb471cbc064ba05b1d6f1156",
+      "productionSha256": "31cb5b387cd9415b704b8337f94b7f850eed1e9bae9f67fe44b81f938706a62e",
       "change": "#600 review: whole-dollar IA 1040 schedule and both separate-filer exemption limits. #608: Resident pension exclusion and school/EMS line 19 rate groups. #649: Apply section 422.7(19) survivor and disability eligibility. Apply the state care worksheet (https://github.com/yuorme/tax-visualizer/issues/669). Apply election age limits (https://github.com/yuorme/tax-visualizer/issues/692). #813 senior returns"
     },
     {

@@ -4,8 +4,10 @@ import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateFederalSubtraction } from "../../../src/us/engine/state/federal-deduction/index.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
-import { complete, household, year } from "../p414-midwest/production.ts";
+import { child, complete, household, year } from "../p414-midwest/production.ts";
+import goldens from "./returns.json" with { type: "json" };
 
 const credits = createStateCreditCalculator({ federalData: year.federal });
 function column(home: UsScenario["home"]) {
@@ -32,6 +34,76 @@ function filedReturn(s: UsScenario) {
   assert.ok(schedule.status === "complete");
   return { ...filed, schedule: schedule.value };
 }
+
+test("Iowa applies the age-at-year-end alternate exclusion on filed line 5 before credits", () => {
+  for (const status of ["married-filing-jointly", "head-of-household"] as const) {
+    const joint = status === "married-filing-jointly";
+    const parent = child(85, { relationship: "other", otherDependentCreditEligible: true });
+    const s = household("US-IA", { status, wages: joint ? [36500, 0] : [36500], dependents: joint ? [] : [parent] });
+    s.seniorResidence = "launch-2026";
+    const elder = s.filingUnit.adults[joint ? 1 : 0];
+    elder.age = 65;
+    const filed = filedReturn(s);
+    // The filed return itemizes $20,000 and claims the $6,000 federal enhanced deduction.
+    const base = { ...filed.base, election: "itemized" as const, deduction: 26000, taxableIncome: 10500 };
+    const elections = { federal: "itemized-income-tax" as const, state: base.election };
+    const input = { ...filed, elections, base };
+    const schedule = calculateStateSchedule(input);
+    assert.ok(schedule.status === "complete");
+    assert.equal(schedule.value.returnLines["ia-schedule"], 399);
+    assert.equal(schedule.value.returnLines["ia-alternate"], 194);
+    assert.equal(schedule.value.taxBeforeCredits, goldens.boundaries.IA.alternate.line5);
+    const result = credits({ ...input, schedule: schedule.value });
+    assert.ok(result.status === "complete");
+    assert.equal(result.value.returnLines["credit:ia-senior-credit:applied"], 20);
+    assert.equal(result.value.returnLines.incomeTaxAfterCredits, joint ? goldens.boundaries.IA.alternate.jointTax : 54);
+
+    // January 1 qualifies for the personal credit, but the alternate worksheet tests December 31.
+    Object.assign(elder, { age: 64, januaryFirstBirthday: true });
+    const younger = calculateStateSchedule(input);
+    assert.ok(younger.status === "complete");
+    assert.equal(younger.value.taxBeforeCredits, 399);
+  }
+});
+
+test("Missouri selects its federal deduction percentage after MO-A retirement modifications", () => {
+  const s = household("US-MO", { wages: [90000], adultAge: 67 });
+  s.seniorResidence = "launch-2026";
+  const adult = s.filingUnit.adults[0];
+  adult.annualQualifyingPension = 20000;
+  const filed = filedReturn(s);
+  const expected = goldens.boundaries.MO.military;
+  const publicOnly = calculateFederalSubtraction({
+    ...filed,
+    federal: filed.federal.lines,
+    jurisdictionInputs: { ...filed.jurisdictionInputs, moPensions: { [adult.id]: { public: 20000 } } },
+  });
+  // Public pensions appear in Part 3, after the line 6 lookup. The $110,000 band gives 5%.
+  assert.deepEqual(publicOnly, { status: "complete", value: 703 });
+  for (const type of [
+    { public: 0, military: 20000 },
+    { public: 0, railroad: 20000 },
+  ]) {
+    const input = { ...filed, jurisdictionInputs: { ...filed.jurisdictionInputs, moPensions: { [adult.id]: type } } };
+    const sub = calculateFederalSubtraction({ ...input, federal: filed.federal.lines });
+    assert.ok(sub.status === "complete");
+    assert.equal(sub.value, expected.federalDeduction);
+    const bases = calculateStateBase({ ...input, federalTaxSubtraction: sub.value }, { federalData: year.federal });
+    assert.ok(bases.status === "complete");
+    const base = bases.value[0];
+    assert.equal(base.adjustedGrossIncome, 90000);
+    assert.equal(base.taxableIncome, expected.taxable);
+    const schedule = calculateStateSchedule({ ...input, base });
+    assert.ok(schedule.status === "complete");
+    assert.equal(schedule.value.taxBeforeCredits, expected.state);
+  }
+  // The household input also supports separately reported Railroad Retirement Board equivalent benefits.
+  const rr = household("US-MO", { wages: [93000], adultAge: 67 });
+  rr.filingUnit.adults[0].railroadEquivalentBenefits = { gross: 20000, taxable: 17000, nontaxable: 3000 };
+  const result = complete(rr, column(rr.home));
+  assert.equal(result.income.stateReturn.bases[0].federalTaxSubtraction, 2110);
+  assert.equal(result.tax("state-income"), 3238);
+});
 
 test("Iowa reimburses both filed rent years after a move to ownership", () => {
   const scenario = household("US-IA", {

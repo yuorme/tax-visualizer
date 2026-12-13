@@ -73,6 +73,15 @@ def senior_totals(hand):
             "blind": {"state": blind_tax, "total": 3577 + 3825 + blind_tax},
             "joint": {"state": joint_tax, "total": joint_fed + 6885 + joint_tax + 2000},
         }
+    # IA 41-145 compares line 4 and line 5 before the joint personal and age credits.
+    alternate = min(dollar((36500 - 32000) * Decimal(".043")), dollar((36500 - 26000) * Decimal(".038")))
+    totals["boundaries"]["IA"]["alternate"] = {"line5": alternate, "jointTax": alternate - 80 - 20}
+    # MO-A Part 1 removes military retirement before the MO-1040 line 12 percentage lookup.
+    deduction = dollar(14067 * .15)
+    taxable = 110000 - 20000 - 18150 - deduction
+    totals["boundaries"]["MO"]["military"] = {
+        "federalDeduction": deduction, "taxable": taxable, "state": missouri_tax(taxable),
+    }
     return totals
 
 
