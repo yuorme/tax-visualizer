@@ -1,9 +1,11 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
+import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
-import { CoverageError, number, type Program } from "../federal/parameters.ts";
+import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
+import type { ScoredElection } from "./elections.ts";
 
 // The home editor accepts the final bill including relief. A gross bill or statewide
 // effective rate cannot establish a parcel's exemption or historical ceiling.
@@ -14,9 +16,26 @@ export function seniorHouseholdProgram(data: JurisdictionData, unit: FilingUnit)
   );
 }
 
-// These separate sales-tax payments can reach a renter as well as an owner with a net bill.
-export function checkSeniorSalesRefund(scenario: UsScenario, data: JurisdictionData, program: Program) {
+// Separate rebate payments can reach renters and owners, even after an owner enters a net bill.
+export function checkSeniorRebates(scenario: UsScenario, data: JurisdictionData, program: Program) {
   const residence = assumedSeniorResidence(scenario, data.jurisdiction);
+  if (
+    data.jurisdiction === "US-CO" &&
+    scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "ptc-survivor-age", "years")) &&
+    (residence?.priorRefundIncome ?? 0) <
+      number(
+        program.params,
+        scenario.filingUnit.filingStatus === "married-filing-jointly" ? "ptc-joint-limit" : "ptc-single-limit",
+        "USD/year",
+      )
+  ) {
+    const ordinaryAge = scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "ptc-age", "years"));
+    const survivor = ordinaryAge ? "" : " and qualifying surviving-spouse status";
+    throw new CoverageError(
+      "coPropertyRentHeat",
+      `Colorado PTC needs 2025 full-year residence, income, qualifying expenses, dependent status${survivor} (#794)`,
+    );
+  }
   const alaska = data.jurisdiction === "US-AK";
   if (!alaska && data.jurisdiction !== "US-SD") return;
   if (alaska && residence?.alaskaSalesCardAndClaim === false) return;
@@ -57,6 +76,10 @@ export function resolveSeniorProperty(
   // An entered value or DP-8 parcel identifies a different property from the example.
   if (
     residence &&
+    (data.jurisdiction !== "US-CO" ||
+      scenario.filingUnit.adults.some(
+        a => a.age - (a.januaryFirstBirthday ? 1 : 2) >= number(program.params, "homestead-age", "years"),
+      )) &&
     scenario.household.homeValue === undefined &&
     !inputs.nhHomesteadRelief &&
     bill.origin === "Default"
@@ -74,7 +97,7 @@ export function resolveSeniorProperty(
       }),
       annualOwnerTax: {
         ...bill,
-        value,
+        value: Math.max(0, value - (residence.billCredit ?? 0)),
         evidence: {
           sources: [...residence.sources],
           basis: "derived",
@@ -93,8 +116,13 @@ export function resolveSeniorProperty(
     !scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "municipal-senior-age", "years"))
   )
     return inputs;
-  if (data.jurisdiction === "US-TX" && bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd)
-    return inputs;
+  // Schedule 2EC can offset even a substantial difference between the gross and final bills.
+  if (bill.origin === "User-entered" && data.jurisdiction === "US-MT")
+    return { ...inputs, propertyReliefAlreadyIncluded: true };
+  if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
+    if (data.jurisdiction === "US-TX") return inputs;
+    if (["US-CO", "US-UT"].includes(data.jurisdiction)) return { ...inputs, propertyReliefAlreadyIncluded: true };
+  }
   return {
     ...inputs,
     annualOwnerTax: {
@@ -104,4 +132,100 @@ export function resolveSeniorProperty(
       reason: `Enter the property bill after the ${program.params["owner-relief-description"]} (#696)`,
     },
   };
+}
+
+/** Reprice the deduction election at the bounds of the missing facts, including interactions on Schedule A.
+ * A positive Montana award restores the owner's deducted property expense. One dollar and zero therefore
+ * need separate returns even if the largest possible credit is small. */
+export function priceWestSeniorElection(
+  scenario: UsScenario,
+  data: JurisdictionData,
+  inputs: JurisdictionInputs,
+  price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
+): Covered<ScoredElection> {
+  if (!["US-CO", "US-MT", "US-UT"].includes(data.jurisdiction)) return price(inputs);
+  const { adults, filingStatus } = scenario.filingUnit;
+  const program =
+    data.housingCredits.status === "available" &&
+    data.housingCredits.programs.find(
+      p => p.program === "mt-elderly-homeowner-renter-v2" && p.filingStatuses.includes(filingStatus),
+    );
+  const receiptAge = program && covered(() => number(program.params, "minimum-age", "years"));
+  if (receiptAge && receiptAge.status === "incomplete") return receiptAge;
+  const receipts = receiptAge && inputs.mtRefundsReceived === undefined && adults.some(a => a.age >= receiptAge.value);
+  const pension = !inputs.ordinaryPrivatePension && adults.some(a => a.annualQualifyingPension);
+  const bill = inputs.annualOwnerTax;
+  const gross =
+    scenario.home === data.jurisdiction &&
+    scenario.homeOverrides?.propertyReliefAlreadyIncluded === false &&
+    inputs.propertyReliefAlreadyIncluded &&
+    bill.status === "available" &&
+    bill.origin === "User-entered" &&
+    bill.value > 0;
+  if (!receipts && !pension && !gross) return price(inputs);
+  const common = {
+    ...inputs,
+    ...(receipts && { mtRefundsReceived: 0 }),
+    ...(pension && { ordinaryPrivatePension: true }),
+  };
+  const baseline = price(common);
+  if (baseline.status === "incomplete") return baseline;
+  // Only the signed election score and the property ledger vary across these cases.
+  const score = (e: ScoredElection, v: JurisdictionInputs) =>
+    e.score + (v.annualOwnerTax.status === "available" ? v.annualOwnerTax.value : 0);
+  const variants: JurisdictionInputs[] = [common];
+  const gaps: CoverageGap[] = [];
+  const billGap = { path: "annualPropertyBill", reason: "Enter the bill after owner relief (#794)" };
+  let itemizes = baseline.value.elections.federal !== "standard";
+  let low = score(baseline.value, common);
+  let high = low;
+  function compare(gap: CoverageGap, alternatives: JurisdictionInputs[]): Covered<ScoredElection> | undefined {
+    const oldLow = low;
+    const oldHigh = high;
+    for (const variant of alternatives) {
+      const alternative = price(variant);
+      if (alternative.status === "incomplete") return alternative;
+      itemizes ||= alternative.value.elections.federal !== "standard";
+      const total = score(alternative.value, variant);
+      low = Math.min(low, total);
+      high = Math.max(high, total);
+      if (high - low > materiality.annualTaxUsd) return { status: "incomplete", gaps: [...gaps, gap] };
+    }
+    if (low !== oldLow || high !== oldHigh) gaps.push(gap);
+    variants.push(...alternatives);
+  }
+  if (pension) {
+    const gap = compare(
+      { path: "annualQualifyingPension", reason: "State tax depends on the pension classification (#696)" },
+      [{ ...common, pensionFullyExempt: true }],
+    );
+    if (gap) return gap;
+  }
+  if (gross && bill.status === "available") {
+    // With standard deductions, each whole dollar of bill increases 2EC by at most one dollar.
+    // The first round-up can minimize the signed total, and the last cent before the final round-up can maximize it.
+    const lowerBills = [0];
+    if (program && bill.value >= 0.5) lowerBills.push(0.5, Math.round(bill.value) - 0.51);
+    const gap = compare(
+      billGap,
+      variants.flatMap(v => lowerBills.map(value => ({ ...v, annualOwnerTax: { ...bill, value } }))),
+    );
+    if (gap) return gap;
+  }
+  // Zero receipts and the unreduced bill maximize the refundable award, independently of pension classification.
+  if (
+    receipts &&
+    baseline.value.stateTaxes.some(t => t.returnLines["credit:mt-elderly-homeowner-renter-credit:applied"] > 0)
+  ) {
+    const caps = scenario.tenure === "owner" ? [0, 1] : [0];
+    const gap = compare(
+      { path: "mtRefundsReceived", reason: "Schedule 2EC needs actual refundable credit receipts (#794)" },
+      variants.flatMap(v => caps.map(mtMaximum2ec => ({ ...v, mtMaximum2ec }))),
+    );
+    if (gap) return gap;
+  }
+  // An itemizer can cross a federal tax-table boundary inside the bill range. The endpoint scores alone
+  // cannot establish a bound for a material gross bill, even when their difference is small.
+  if (gross && bill.value > materiality.annualTaxUsd && itemizes) return { status: "incomplete", gaps: [billGap] };
+  return baseline;
 }

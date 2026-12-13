@@ -61,7 +61,6 @@ const benefitsSensitiveCredits = new Set([
   "md-homeowners-credit-v1",
   "md-renters-credit-v1",
   "mt-property-tax-assistance",
-  "mt-elderly-homeowner-renter-credit",
   "nm-county-low-income-property-rebate",
   "nm-low-income-comprehensive-rebate",
   "nm-child-day-care-v1",

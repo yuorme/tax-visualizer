@@ -270,6 +270,7 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
       tenure: "owner",
       overrides: { annualPropertyBill: 0, ...(["US-PA", "US-OH"].includes(jurisdiction) && overrides) },
     });
+    if (jurisdiction === "US-UT") s.seniorResidence = "launch-2026"; // No qualifying prior-year rent.
     s.filingUnit.ohPriorLumpSumRetirementCredit = false;
     const result = () => calculateHousehold(s, data).results[0];
     const baseline = result();

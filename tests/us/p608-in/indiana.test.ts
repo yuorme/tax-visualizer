@@ -431,12 +431,35 @@ for (const [status, wages, birthdayAdult] of [
     const scenario = household("US-IN", { wages: [...wages], status, entries: noRent });
     Object.assign(scenario.filingUnit.adults[birthdayAdult], { age: 64, januaryFirstBirthday: true });
     const { results } = calculateHousehold(scenario, year);
+    const west = ["US-CO", "US-MT", "US-UT"];
+    // Hold prior claims fixed in these destinations while preserving the original personal cases elsewhere.
+    const claimed = calculateHousehold(
+      { ...scenario, seniorResidence: "launch-2026" },
+      {
+        ...year,
+        jurisdictions: year.jurisdictions.filter(j => west.includes(j.jurisdiction)),
+      },
+    ).results;
     assert.equal(results.length, year.jurisdictions.length);
-    for (const { tax, jurisdiction } of results) {
+    for (const row of results) {
+      const { jurisdiction, tax } = claimed.find(r => r.jurisdiction === row.jurisdiction) ?? row;
       if (
-        ["US-IN", "US-ND", "US-DC", "US-AK", "US-FL", "US-NH", "US-NV", "US-TN", "US-TX", "US-WA", "US-WY"].includes(
-          jurisdiction,
-        )
+        [
+          "US-IN",
+          "US-ND",
+          "US-DC",
+          "US-CO",
+          "US-MT",
+          "US-UT",
+          "US-AK",
+          "US-FL",
+          "US-NH",
+          "US-NV",
+          "US-TN",
+          "US-TX",
+          "US-WA",
+          "US-WY",
+        ].includes(jurisdiction)
       ) {
         assert.equal(tax.status, "complete");
         assert.equal(tax.eligibleForRanking, true);

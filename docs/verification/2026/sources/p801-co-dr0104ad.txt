@@ -1,0 +1,123 @@
+Title: Colorado DR 0104AD 2025 Subtractions from Income Schedule
+URL: https://tax.colorado.gov/sites/default/files/documents/DR0104AD_2025.pdf
+Fetched: 2026-12-12
+SHA-256 of the original: 1b4430618a9df3f9d748b3e18bedc8ae3309abd1cf070475603ea5cdd1be38f2
+Publication date modified: 2025-09-16
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+DR 0104AD (09/15/25)
+COLORADO DEPARTMENT OF REVENUE
+Tax.Colorado.gov
+Page 1 of 3
+2025 DR 0104AD – Subtractions from Income Schedule
+If claiming a subtraction and filing by paper,
+you must submit this schedule with your return.
+Use this schedule to report any subtractions from your Federal Taxable Income. These subtractions will
+change your Colorado Taxable Income from the amount of Federal Taxable Income. See instructions
+in the income tax booklet for additional guidance on completing this schedule. Do not enter negative
+amounts. You must submit this form along with the DR 0104 if claiming any subtractions.
+Name S S N or I T I N
+Subtractions from Federal Taxable Income
+1. Taxable refunds, credits, and offsets of state taxes from
+Federal Form 1040, Schedule 1, line 1 00
+2. U.S. Government Interest 00
+3. Primary Taxpayer Social Security Benefits (including
+SSDI) received that were included in Federal Taxable
+Income (see instructions)
+00
+4. Primary Taxpayer Pension, Annuity, IRA, or Disability
+Income (not including SSDI) (see instructions) 00
+Deceased S S N or I T I N
+5. Spouse Social Security Benefits (including SSDI)
+received that were included in Federal Taxable Income
+(see instructions)
+00
+6. Spouse Pension, Annuity, IRA, or Disability Income (not
+including SSDI) (see instructions) 00
+Deceased S S N or I T I N
+1
+2
+3
+4
+5
+6
+*250104AD19999*
+
+--- PDF page 2 of 4 ---
+
+DR 0104AD (09/15/25)
+COLORADO DEPARTMENT OF REVENUE
+Tax.Colorado.gov
+Page 2 of 3
+Name (match page 1) S S N or I T I N (match page 1)
+7. Primary Taxpayer Military Retirement Benefits
+(under age 55), you must submit copies of all 1099R
+statements with your return (see instructions)
+00
+8. Spouse Military Retirement Benefits (under age 55), you
+must submit copies of all 1099R statements with your
+return (see instructions)
+00
+9. Colorado Agricultural Land Capital Gain Subtraction. You
+must submit a DR 1316 with your return to qualify for
+this subtraction
+00
+10. CollegeInvest Contribution: (see instructions) 00
+Owner’s S S N or I T I N Total Contribution Owner’s Name
+11. Colorado ABLE Contribution: (see instructions) 00
+Owner’s S S N or I T I N Total Contribution Owner’s Name
+12. Qualifying Charitable Contribution 00
+Total Contribution
+13. Qualified Reservation Income 00
+14. PERA/DPSRS Subtraction, for PERA contributions made in
+1984–1986 or DPSRS contributions made in 1986 00
+15. Railroad Benefit Subtraction 00
+16. Colorado Marijuana and Natural Medicine 00
+Business Deduction
+17. Reacquisition of Colorado Residency During Active Duty
+Military Service Subtraction 00
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+$
+*250104AD29999*
+
+--- PDF page 3 of 4 ---
+
+DR 0104AD (09/15/25)
+COLORADO DEPARTMENT OF REVENUE
+Tax.Colorado.gov
+Page 3 of 3
+Name (match page 1) S S N or I T I N (match page 1)
+18. Employee Subtraction for Employer Contribution to Home
+Savings Account 00
+19. FAMLI benefits received and included in federal
+taxable income 00
+20. Other Subtractions, explain below 00
+Explain
+21. Carryforward Subtractions Allowed Under HB21-1002
+(see instructions) 00
+22. Subtotal, sum of lines 1 through 21, transfer the amount to
+line 11 on the DR 0104 00
+18
+19
+20
+21
+22
+*250104AD39999*
+
+--- PDF page 4 of 4 ---
+
+This page was intentionally left blank.

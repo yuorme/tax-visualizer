@@ -2,7 +2,7 @@ import materiality from "../../../../data/us/materiality.json" with { type: "jso
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
 import { outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
-import { seniorResidenceExample } from "../../data/senior-residences.ts";
+import { assumedSeniorResidence, seniorResidenceExample } from "../../data/senior-residences.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import { evidenceText } from "./evidence.ts";
 import type { Topic, TopicView } from "./view.ts";
@@ -398,6 +398,15 @@ export function fieldsFor(
       "Owners can enter an actual bill for their home jurisdiction. Renters can enter qualifying rent for housing credits.",
       true,
     );
+    const claimExample = assumedSeniorResidence(s, s.home);
+    const workingAgeHint =
+      claimExample && !claimExample.levies.length
+        ? ` Launch example. ${s.tenure === "owner" ? claimExample.owner : claimExample.renter}`
+        : "";
+    const mtReceiptHint =
+      s.home === "US-MT"
+        ? ` When the possible yearly totals are within $${materiality.annualTaxUsd}, assume zero refundable credit receipts on Schedule 2EC.`
+        : "";
     if (s.tenure === "owner") {
       shared("homeValue", "Home value (USD)");
       shared("annualMortgageInterest", "Annual deductible mortgage interest (USD)");
@@ -407,7 +416,9 @@ export function fieldsFor(
         "annualPropertyBill",
         "Actual annual property tax bill (USD)",
         bill,
-        parcel && !inputs?.seniorLaunchParcel ? `2026 senior launch example (#794). ${parcel.owner}` : "",
+        (parcel && !inputs?.seniorLaunchParcel ? `2026 senior launch example (#794). ${parcel.owner}` : "") +
+          workingAgeHint +
+          mtReceiptHint,
       );
       if (s.homeOverrides?.annualPropertyBill !== undefined) {
         const o = s.homeOverrides;
@@ -425,13 +436,19 @@ export function fieldsFor(
             else o.propertyReliefAlreadyIncluded = v === "true";
           },
           "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
-            (parcel && s.home === "US-TX"
-              ? ` For a gross Texas bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
+            (parcel && ["US-TX", "US-CO", "US-MT", "US-UT"].includes(s.home)
+              ? ` For a gross ${s.home === "US-TX" ? "Texas " : ""}bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
               : ""),
         );
       }
     } else {
-      shared("monthlyQualifyingRent", "Monthly qualifying rent (USD)");
+      const example = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home)?.renter;
+      shared(
+        "monthlyQualifyingRent",
+        "Monthly qualifying rent (USD)",
+        "money",
+        (example ? `2026 senior launch example (#794). ${example}` : "") + workingAgeHint + mtReceiptHint,
+      );
       shared("qualifyingRentMonths", "Qualifying rental months", "months");
       const subsidies: [NonNullable<UsScenario["housingSubsidyStatus"]>, string][] = [
         ["unknown", "Unknown"],
@@ -485,6 +502,9 @@ export function fieldsFor(
       const pensionId = `annualQualifyingPension-${n}`;
       const pensionHint =
         "Federally taxable periodic qualified retirement payments, including individual retirement annuities, with no early-distribution penalty. Leave blank for the default of $0." +
+        (seniorResidenceExample(s.home)?.ordinaryPrivatePension
+          ? ` The 2026 senior launch profiles assume ordinary private pensions, with no military, railroad or inherited pension. Personal estimates use an ordinary pension when the possible yearly totals are within $${materiality.annualTaxUsd}.`
+          : "") +
         (adult.ohRetirementIncome !== undefined
           ? " Clearing this field also clears the saved Ohio retirement credit income."
           : "");

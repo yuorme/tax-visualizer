@@ -67,6 +67,7 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
         : { countyEffectivePercentOfGross: owner.countyPercent, cityEffectivePercentOfGross: 0 }),
     },
   });
+  if (column.jurisdiction === "US-UT") scenario.seniorResidence = "launch-2026"; // No qualifying prior-year rent.
   assert.equal(column.incomeTax.schedule.status, "available");
   // Line 5a can also contain deductible employee-plan contributions. Zero those for this probe
   // so the assertion isolates income taxes. The employee-plan handoff is covered in p545.

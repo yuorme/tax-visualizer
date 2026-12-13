@@ -20,6 +20,8 @@ function newJerseyOwner() {
 
 test("each NJ sales cell uses its elected ANCHOR recovery in every comparison column", () => {
   const s = newJerseyOwner();
+  // Hold the independent prior-year claims fixed while varying the ANCHOR recovery.
+  s.seniorResidence = "launch-2026";
   const benefits = { gross: 3200, taxable: 1600 };
   const [low, high] = golden.newJersey.map(row => {
     s.filingUnit.adults[0].socialSecurityBenefits = { ...benefits, nontaxable: row.nontaxable };
@@ -35,16 +37,31 @@ test("each NJ sales cell uses its elected ANCHOR recovery in every comparison co
   s.filingUnit.adults[0].socialSecurityBenefits = benefits;
   const omitted = calculateHousehold(s, year);
   assert.deepEqual(omitted.quantities.spendingRange?.cells, [556, 631]);
-  let affected = 0;
+  const affected = [];
   for (const [i, bar] of omitted.results.entries()) {
     const a = low[i].tax.netYearlyTax;
     const b = high[i].tax.netYearlyTax;
     if (a === null || b === null || Math.abs(a - b) <= 15) continue;
-    affected++;
+    affected.push(bar.jurisdiction);
     assert.equal(bar.tax.netYearlyTax, null, bar.jurisdiction);
     assert.equal(bar.tax.lines.find(l => l.id === "sales")?.status, "missing", bar.jurisdiction);
   }
-  assert.equal(affected, 12);
+  assert.deepEqual(affected.sort(), [
+    "US-AK",
+    "US-CA",
+    "US-CO",
+    "US-FL",
+    "US-IN",
+    "US-MA",
+    "US-ND",
+    "US-NJ",
+    "US-NV",
+    "US-PA",
+    "US-SD",
+    "US-TN",
+    "US-TX",
+    "US-UT",
+  ]);
 });
 
 test("an entered home Schedule A payment can move both NJ splits to the recovered cell", () => {

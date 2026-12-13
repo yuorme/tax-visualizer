@@ -12,11 +12,13 @@ const utah = year.jurisdictions.find(j => j.jurisdiction === "US-UT");
 assert.ok(utah);
 const utahYear = { ...year, jurisdictions: [utah] };
 const credits = createStateCreditCalculator({ federalData: year.federal });
+const noPriorClaim = { priorIncome: 0, priorQualifyingRent: 0, survivingSpouse: false };
 
 for (const g of golden.jointStandard) {
   test(`UT joint wages ${g.wages}, claimed infant ${g.claimed}`, () => {
     const s = scenario([g.wages, 0]);
     s.home = "US-UT";
+    s.seniorResidence = "launch-2026"; // These working-age parents filed no survivor claim.
     s.tenure = "renter";
     s.household = { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 1500, qualifyingRentMonths: 12 };
     for (const worker of s.filingUnit.adults) {
@@ -60,6 +62,7 @@ for (const g of golden.jointItemized) {
       expected: {},
       net: g.net,
     });
+    returnInput.jurisdictionInputs.utRenterClaim = noPriorClaim;
     const state = complete(credits({ ...returnInput, data: utahYear.jurisdictions[0] }));
     assert.equal(state.returnLines["credit:ut-taxpayer-credit:applied"], g.taxpayer);
     assert.equal(state.returnLines["credit:ut-earned-income-credit:applied"], g.eitc);
@@ -87,6 +90,7 @@ test("UT awards $100 for each claimed infant in the care of a qualifying parent"
     expected: {},
     net: 0,
   });
+  returnInput.jurisdictionInputs.utRenterClaim = noPriorClaim;
   const state = complete(credits({ ...returnInput, data: utahYear.jurisdictions[0] }));
   assert.equal(state.returnLines["credit:ut-at-home-parent:entitlement"], 200);
 });
