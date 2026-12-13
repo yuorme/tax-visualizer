@@ -294,7 +294,10 @@ export function createStateCreditCalculator(
           : result.unresolvedEntitlement
             ? undefined
             : result.amount;
+        const advance = result.advanceAlreadyReceived ?? 0;
         if (
+          !Number.isFinite(advance) ||
+          advance < 0 ||
           !Number.isFinite(result.amount) ||
           result.amount < 0 ||
           (entitlement !== undefined && (!Number.isFinite(entitlement) || entitlement < 0)) ||
@@ -306,7 +309,7 @@ export function createStateCreditCalculator(
         const remaining = Math.max(0, liability - usedNonrefundable);
         const gap = result.unresolvedEntitlement;
         if (gap && (refundable || remaining > result.amount)) throw new CoverageError(gap.path, gap.reason);
-        const amount = refundable ? result.amount : Math.min(result.amount, remaining);
+        const amount = refundable ? Math.max(0, result.amount - advance) : Math.min(result.amount, remaining);
         checkBenefitsSensitiveCredit(program, amount, input);
         // Earlier offsets are evidence dependencies only when they reduce this award below its own cap.
         if (!refundable && amount < Math.min(gap ? Infinity : result.amount, Math.max(0, liability)))
@@ -343,7 +346,10 @@ export function createStateCreditCalculator(
         };
         if (refundable) {
           refundableCredits.push(credit);
-          usedRefundable += amount;
+          // A separate claim with an excess advance requires repayment, even when no refund check is due.
+          const repayment = Math.max(0, advance - result.amount);
+          if (repayment) returnLines[`credit:${programId}:repayment`] = repayment;
+          usedRefundable += amount - repayment;
           if (
             program.params["federal-treatment"] === "prior-year-property-tax-recovery" &&
             input.quantities.tenure === "owner"

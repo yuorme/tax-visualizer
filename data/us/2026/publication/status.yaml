@@ -420,6 +420,13 @@ jurisdictions:
           - hoh-child-care/owner
           - hoh-eitc-two-children/owner
           - mfj-eitc-two-children/owner
+      - check: complete
+        path: ksHomestead.refundAdvance
+        issues:
+          - 736
+        reason: Enter the K-40H advance already credited to the property bill, including zero (https://github.com/yuorme/tax-visualizer/issues/736)
+        profiles:
+          - mfj-two-children/owner
   US-KY:
     status: withheld
     blockers:

@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { changeHome } from "../../../src/us/contracts/household.ts";
+import type { Covered } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import type { KansasClaim } from "../../../src/us/engine/state/ks/homestead.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import golden from "./k40h-golden.json" with { type: "json" };
@@ -28,7 +32,8 @@ function award(result: ReturnType<typeof price>) {
   return amounts[0];
 }
 
-for (const [id, expected] of Object.entries(golden)) {
+const { benefits, advances, ...receiptProfiles } = golden;
+for (const [id, expected] of Object.entries(receiptProfiles)) {
   test(`${id} owner and renter signed tax with supplied and missing line 4 receipts`, () => {
     const owner = scenario(id);
     const missing = price(owner);
@@ -135,4 +140,174 @@ test("Every printed line 14 band applies on its first and last dollar", () => {
       assert.equal(award(price(unit, filed)), 7 * Number(percent), income);
     }
   }
+});
+
+function assertGap(result: Covered<unknown>, field: string) {
+  assert.equal(result.status, "incomplete");
+  assert.ok(
+    result.gaps.some(g => g.path === `ksHomestead.${field}` && g.reason.includes("/issues/736")),
+    JSON.stringify(result.gaps),
+  );
+}
+
+const calculateCredits = createStateCreditCalculator({ federalData: year.federal });
+function filedClaim(unit: ReturnType<typeof scenario>, claim: KansasClaim) {
+  // Obtain ordinary filed K-40 and federal lines with K-40H disabled, then price the separate claim directly.
+  const {
+    quantities,
+    results: [row],
+  } = calculateHousehold(unit, data, {
+    ksHomestead: {
+      year: unit.year,
+      claim: {
+        federalEitcReceived: 0,
+        eligibleGeneralPropertyTax: 0,
+        refundAdvance: 0,
+      },
+    },
+  });
+  assert.equal(quantities.workers.status, "complete");
+  assert.equal(row.incomeTax.status, "complete");
+  const { stateReturn, federal, elections } = row.incomeTax.value;
+  const input = {
+    filingUnit: unit.filingUnit,
+    workers: quantities.workers.value,
+    quantities,
+    data: data.jurisdictions[0],
+    elections,
+    base: stateReturn.bases[0],
+    federal: { pass: "final" as const, lines: federal },
+    jurisdictionInputs: { ...row.inputs, ksHomestead: claim },
+    federalCareSource: "filed" as const,
+  };
+  const schedule = calculateStateSchedule(input);
+  assert.equal(schedule.status, "complete");
+  return calculateCredits({ ...input, schedule: schedule.value });
+}
+
+for (const kind of ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const) {
+  const field = kind === "socialSecurityBenefits" ? "eligibleSocialSecurityAndSsi" : "additionalPensionsAndRailroad";
+  test(`K-40H separates excluded and ordinary ${kind} in household and filed returns`, () => {
+    const unit = scenario("hoh-eitc-two-children");
+    Object.assign(unit.filingUnit.adults[0], {
+      age: 62,
+      grossAnnualWages: 10000,
+      annualHealthPremium: 0,
+      [kind]: { gross: 16000, taxable: 0, nontaxable: 16000 },
+    });
+    const receipts = { federalEitcReceived: 0 };
+    assertGap(price(unit, receipts).incomeTax, field);
+    assertGap(filedClaim(unit, receipts), field);
+    for (const c of benefits.filter(row => row.kind === kind)) {
+      const facts = { ...receipts, [field]: c.eligible };
+      const household = price(unit, facts);
+      assert.equal(award(household), c.refund);
+      assert.equal(household.tax.netYearlyTax?.toFixed(2), c.signed.toFixed(2));
+      const filed = filedClaim(unit, facts);
+      assert.equal(filed.status, "complete");
+      assert.equal(filed.value.returnLines["credit:ks-homestead-deferred:applied"], c.refund);
+    }
+    // A small claim can cross a band without moving signed tax by more than the launch tolerance.
+    assert.equal(
+      award(price(unit, { ...receipts, eligibleGeneralPropertyTax: 10 })),
+      kind === "socialSecurityBenefits" ? 5 : 0,
+    );
+  });
+}
+
+test("ELG uses gross general tax, then settles the advance against line 15", () => {
+  const unit = scenario("hoh-eitc-two-children");
+  for (const c of advances) {
+    unit.homeOverrides = {
+      home: unit.home,
+      year: unit.year,
+      annualPropertyBill: c.netBill,
+      propertyReliefAlreadyIncluded: true,
+    };
+    const claim = { federalEitcReceived: 0, refundAdvance: c.advance };
+    assertGap(price(unit, { federalEitcReceived: 0 }).incomeTax, "refundAdvance");
+    for (const facts of [claim, { ...claim, eligibleGeneralPropertyTax: c.netBill + c.advance }]) {
+      const paid = price(unit, facts);
+      assert.equal(award(paid), c.payout);
+      assert.equal(paid.tax.netYearlyTax?.toFixed(2), c.signed.toFixed(2));
+      const filed = filedClaim(unit, facts);
+      assert.equal(filed.status, "complete");
+      assert.equal(filed.value.returnLines["credit:ks-homestead-deferred:entitlement"], c.award);
+      assert.equal(filed.value.returnLines["credit:ks-homestead-deferred:applied"], c.payout);
+      assert.equal(filed.value.returnLines["credit:ks-homestead-deferred:repayment"] ?? 0, c.repayment);
+    }
+    unit.homeOverrides.annualPropertyBill = c.netBill + c.advance;
+    unit.homeOverrides.propertyReliefAlreadyIncluded = false;
+    const gross = price(unit, claim);
+    assert.equal(award(gross), c.payout);
+    assert.equal(gross.tax.lines.find(line => line.id === "property")?.amount, c.netBill);
+    assert.equal(gross.tax.netYearlyTax?.toFixed(2), c.signed.toFixed(2));
+    const filedGross = filedClaim(unit, claim);
+    assert.equal(filedGross.status, "complete");
+    assert.equal(filedGross.value.returnLines["credit:ks-homestead-deferred:applied"], c.payout);
+  }
+});
+
+test("A renter with otherwise qualifying filed amounts receives zero", () => {
+  const renter = scenario("hoh-eitc-two-children", "renter");
+  assert.equal(award(price(renter, { federalEitcReceived: 0, eligibleGeneralPropertyTax: 3113 })), 0);
+});
+
+test("K-40H is paid separately from the deductible state income tax payment", () => {
+  const unit = scenario("single");
+  Object.assign(unit.filingUnit.adults[0], { age: 56, grossAnnualWages: 42000 });
+  unit.household.annualMortgageInterest = 20000;
+  const result = price(unit, { federalEitcReceived: 0 });
+  assert.equal(award(result), 35);
+  assert.equal(result.incomeTax.status, "complete");
+  assert.equal(result.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value, 420);
+  assert.equal(result.incomeTax.value.stateTaxes[0].netIncomeTax, 385);
+});
+
+test("Kansas claim facts follow the Kansas home only", () => {
+  const home = scenario("hoh-eitc-two-children");
+  const options = { ksHomestead: { year: home.year, claim: { federalEitcReceived: 0 } } };
+  const twoStates = {
+    ...year,
+    jurisdictions: year.jurisdictions.filter(j => ["US-KS", "US-MO"].includes(j.jurisdiction)),
+  };
+  const results = calculateHousehold(home, twoStates, options).results;
+  assert.deepEqual(results.find(r => r.jurisdiction === "US-KS")?.inputs.ksHomestead, options.ksHomestead.claim);
+  assert.equal(results.find(r => r.jurisdiction === "US-MO")?.inputs.ksHomestead, undefined);
+  const away = changeHome(home, "US-MO");
+  const visiting = calculateHousehold(away, twoStates, options).results.find(r => r.jurisdiction === "US-KS");
+  assert.ok(visiting);
+  assertGap(visiting.incomeTax, "federalEitcReceived");
+  assert.equal(visiting.inputs.ksHomestead, undefined);
+});
+
+test("A now-ineligible claim repays the entire ELG advance", () => {
+  const unit = scenario("hoh-eitc-two-children");
+  unit.homeOverrides = {
+    home: unit.home,
+    year: unit.year,
+    annualPropertyBill: 2728,
+    propertyReliefAlreadyIncluded: true,
+  };
+  assertGap(price(unit, { federalEitcReceived: 27903 }).incomeTax, "refundAdvance");
+  const result = price(unit, { refundAdvance: 385, federalEitcReceived: 27903 });
+  assert.equal(award(result), 0);
+  assert.equal(result.incomeTax.status, "complete");
+  assert.equal(result.incomeTax.value.stateTaxes[0].returnLines["credit:ks-homestead-deferred:repayment"], 385);
+  assert.equal(result.tax.netYearlyTax?.toFixed(2), "-4470.77");
+});
+
+test("The combined unclassified benefit lines can be material even when each alone stays in band", () => {
+  const unit = scenario("hoh-eitc-two-children");
+  const person = unit.filingUnit.adults[0];
+  person.socialSecurityBenefits = { gross: 1200, taxable: 0, nontaxable: 1200 };
+  person.railroadEquivalentBenefits = { gross: 600, taxable: 0, nontaxable: 600 };
+  const facts = { federalEitcReceived: 0, wagesOrKansasAgi: 9001 };
+  assertGap(price(unit, facts).incomeTax, "eligibleSocialSecurityAndSsi");
+  assert.equal(award(price(unit, { ...facts, eligibleSocialSecurityAndSsi: 0 })), 588);
+  assert.equal(award(price(unit, { ...facts, additionalPensionsAndRailroad: 0 })), 588);
+  assert.equal(
+    award(price(unit, { ...facts, eligibleSocialSecurityAndSsi: 1200, additionalPensionsAndRailroad: 600 })),
+    560,
+  );
 });

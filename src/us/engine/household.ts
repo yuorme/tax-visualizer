@@ -146,7 +146,24 @@ function calculateBar(
   // The first eligible year establishes the Missouri base bill. Only subsequent increases can qualify.
   const mayHaveOwnerRelief = freezeAge === undefined ? senior : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
-  if (ksHomestead) raw.ksHomestead = ksHomestead;
+  if (ksHomestead) {
+    raw.ksHomestead = ksHomestead;
+    const advance = ksHomestead.refundAdvance;
+    const bill = raw.annualOwnerTax;
+    if (advance && scenario.tenure === "owner" && !raw.propertyReliefAlreadyIncluded && bill.status === "available") {
+      // Enter a gross or net bill on the same basis for the property ledger and both deduction elections.
+      raw.annualOwnerTax =
+        advance > bill.value
+          ? {
+              status: "missing",
+              unit: "USD/year",
+              path: "ksHomestead.refundAdvance",
+              reason: "K-40H advance exceeds the gross property bill",
+            }
+          : { ...bill, value: decimalSum(bill.value, -advance) };
+      raw.propertyReliefAlreadyIncluded = true;
+    }
+  }
   const fullyRefundable =
     jurisdiction === "US-MO" && seniorProgram && moBillFullyRefundable(scenario, raw, seniorProgram);
   const resolved = resolveSeniorProperty(

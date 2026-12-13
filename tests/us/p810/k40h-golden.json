@@ -26,5 +26,19 @@
       { "received": 7152, "refund": 35, "signed": -5019.67 },
       { "received": 23903, "refund": 0, "signed": -4984.67 }
     ]
-  }
+  },
+  "benefits": [
+    { "kind": "socialSecurityBenefits", "eligible": 0, "refund": 588, "signed": -1268.48 },
+    { "kind": "socialSecurityBenefits", "eligible": 8000, "refund": 476, "signed": -1156.48 },
+    { "kind": "socialSecurityBenefits", "eligible": 16000, "refund": 350, "signed": -1030.48 },
+    { "kind": "railroadEquivalentBenefits", "eligible": 0, "refund": 588, "signed": -1268.48 },
+    { "kind": "railroadEquivalentBenefits", "eligible": 8000, "refund": 350, "signed": -1030.48 },
+    { "kind": "railroadEquivalentBenefits", "eligible": 16000, "refund": 70, "signed": -750.48 }
+  ],
+  "advances": [
+    { "netBill": 2728, "advance": 385, "award": 385, "payout": 0, "repayment": 0, "signed": -4855.77 },
+    { "netBill": 2913, "advance": 200, "award": 385, "payout": 185, "repayment": 0, "signed": -4855.77 },
+    { "netBill": 2613, "advance": 500, "award": 385, "payout": 0, "repayment": 115, "signed": -4855.77 },
+    { "netBill": 300, "advance": 200, "award": 275, "payout": 75, "repayment": 0, "signed": -7358.77 }
+  ]
 }
