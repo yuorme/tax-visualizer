@@ -1,3 +1,4 @@
+import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import { missing, product } from "../../../../defaults/resolve.ts";
 import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import {
@@ -206,7 +207,22 @@ export const incomeCredits: CreditRegistry = {
       );
       if (!row) throw new CoverageError("rows", "Missing modified gross income band within the rebate limit");
       const cap = number(p, "exemption-count-cap", "count");
-      return { amount: arrayNumber(row, "amounts", Math.min(exemptionCount(input), cap) - 1, "USD/year", cap) };
+      let count = exemptionCount(input);
+      if (p["extra-age-count"] && input.filingUnit.adults.some(outsideWorkingAgeCoverage)) {
+        if (
+          input.filingUnit.nmPitRc?.additionalHouseholdIncome === undefined &&
+          !input.jurisdictionInputs.westLaunchClaims
+        )
+          throw new CoverageError(
+            "nmPitRc.additionalHouseholdIncome",
+            "Confirm other household income for PIT-RC lines 4–12 (#794)",
+          );
+        for (const a of input.filingUnit.adults) {
+          if (a.legallyBlind) count++;
+          if (a.age >= number(p, "minimum-age", "years")) count += number(p, "extra-age-count", "count");
+        }
+      }
+      return { amount: arrayNumber(row, "amounts", Math.min(count, cap) - 1, "USD/year", cap) };
     },
   },
   "or-personal-exemption-credit": {

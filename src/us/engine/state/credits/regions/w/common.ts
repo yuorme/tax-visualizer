@@ -33,7 +33,15 @@ export function pitRcIncome(
 ): number {
   const unit = input.filingUnit;
   const wages = Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
-  const pensions = Math.round(decimalSum(...unit.adults.map(a => a.annualQualifyingPension ?? 0)));
+  const pensions = Math.round(
+    decimalSum(
+      ...unit.adults.flatMap(a => [
+        a.annualQualifyingPension ?? 0,
+        a.socialSecurityBenefits?.gross ?? 0,
+        a.railroadEquivalentBenefits?.gross ?? 0,
+      ]),
+    ),
+  );
   const filed = input.federal && federalLines({ federal: input.federal });
   const benefits = Math.max(
     (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0,

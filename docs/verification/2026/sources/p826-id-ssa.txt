@@ -1,0 +1,54 @@
+Title: 2027 SOCIAL SECURITY TITLE II COST OF LIVING ADJUSTMENT
+URL: https://www.dhcs.ca.gov/hm/wp-content/uploads/2026/10/ACWDL-26-20.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: f2888caa33b89ce5628335bf21a7ae3b974e9678d34e960b517c4da4d8ef60ce
+PDF pages: 5 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 5 ---
+
+2026 20276
+The year an individual reaches full
+retirement age
+$65,160/yr.
+($5,430/mo.)
+$67,920/yr.
+($5,660/mo.)
+NOTE: Applies only to earnings for months prior to attaining full retirement
+age. One dollar in benefits will be withheld for every $3 in earnings above
+the limit.
+Beginning the month an individual
+attains full retirement age None
+Social Security Disability Thresholds
+Substantial Gainful Activity (SGA)
+Non-Blind $1,690/mo. $1,770/mo.
+Blind $2,830/mo. $2,950/mo.
+Trial Work Period (TWP) $1,210/mo. $1,270/mo.
+Maximum Social Security Benefit: Worker Retiring at Full Retirement
+Age
+$4,152/mo. $4,188/mo.
+SSI Federal Payment Standard
+Individual $994/mo. $1,029/mo.
+Couple $1,491/mo. $1,544/mo.
+SSI Resource Limits
+Individual $2,000 $2,000
+Couple $3,000 $3,000
+SSI Student Exclusion
+Monthly limit $2,410 $2,500
+Annual limit $9,730 $10,08730
+Estimated Average Monthly Social Security Benefits Payable in January
+2027
+Before
+3.6% COLA
+After
+3.6% COLA
+All Retired Workers $2,095 $2,170
+Aged Couple, Both Receiving
+Benefits $3,238 $3,355
+Widowed Mother and Two Children $3,932 $4,074
+Aged Widow(er) Alone $1,936 $2,005
+Disabled Worker, Spouse and One
+or More Children $2,970 $3,077
+All Disabled Workers $1,642 $1,701
+2027 Cost-of-Living Adjustment (COLA) Fact Sheet | News | SSA

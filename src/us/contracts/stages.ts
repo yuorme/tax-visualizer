@@ -87,6 +87,7 @@ export interface JurisdictionInputs {
   /** The bill comes from an explicit, already relieved senior launch parcel. */
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
+  westLaunchClaims?: true;
   coDisabilityBenefitsRuledOut?: boolean;
   mtRefundsReceived?: number;
   /** Endpoints for comparing fully priced elections when the household lacks the actual facts. */

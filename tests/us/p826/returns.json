@@ -1,0 +1,77 @@
+{
+  "US-AZ": {
+    "launch": {
+      "single-senior-retired": {
+        "owner": [0, 2629.93],
+        "renter": [0, 1029.93]
+      },
+      "mfj-senior-retired": {
+        "owner": [0, 3127.35],
+        "renter": [0, 1527.35]
+      },
+      "single-senior-working-pension": {
+        "owner": [2493, 34713.24],
+        "renter": [2493, 33113.24]
+      },
+      "mfj-senior-working": {
+        "owner": [368, 12147.19],
+        "renter": [368, 10547.19]
+      }
+    },
+    "blind": 8212,
+    "itemized": [4427, 936, 14248],
+    "public": 5000,
+    "ptc": [502, 479, 56, 0]
+  },
+  "US-ID": {
+    "launch": {
+      "single-senior-retired": {
+        "owner": [-145, 1420.45],
+        "renter": [-145, 920.45]
+      },
+      "mfj-senior-retired": {
+        "owner": [-300, 1868.61],
+        "renter": [-300, 1368.61]
+      },
+      "single-senior-working-pension": {
+        "owner": [4881, 35943.24],
+        "renter": [4881, 35443.24]
+      },
+      "mfj-senior-working": {
+        "owner": [-20, 10791.36],
+        "renter": [-20, 10291.36]
+      }
+    },
+    "blind": 8683,
+    "itemized": [4373, 1403, 14661],
+    "caps": [49824, 74736],
+    "public": 30000,
+    "food": 155
+  },
+  "US-NM": {
+    "launch": {
+      "single-senior-retired": {
+        "owner": [0, 2821.24],
+        "renter": [0, 1221.24]
+      },
+      "mfj-senior-retired": {
+        "owner": [0, 3413.78],
+        "renter": [0, 1813.78]
+      },
+      "single-senior-working-pension": {
+        "owner": [5446, 37956.96],
+        "renter": [5446, 36356.96]
+      },
+      "mfj-senior-working": {
+        "owner": [541, 12625.44],
+        "renter": [541, 11025.44]
+      }
+    },
+    "blind": 8506,
+    "itemized": [4343, 1651, 14888],
+    "medical": [3000, 2800],
+    "exemptions": [8000, 7000, 1000, 0],
+    "comprehensive": [307, 384, 461, 615],
+    "property": [250, 180, 350]
+  }
+}

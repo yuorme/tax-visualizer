@@ -5,6 +5,7 @@ import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
+import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { moPensionBounds } from "../state/mo/retirement.ts";
 import type { ScoredElection } from "./elections.ts";
 
@@ -134,7 +135,7 @@ export function resolveSeniorProperty(
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (data.jurisdiction === "US-TX") return inputs;
-    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO"].includes(data.jurisdiction))
+    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
@@ -181,7 +182,7 @@ export function priceSeniorElection(
       };
     return ordinary;
   }
-  if (!["US-CO", "US-MT", "US-UT"].includes(data.jurisdiction)) return price(inputs);
+  if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
   const program =
     data.housingCredits.status === "available" &&
@@ -191,7 +192,9 @@ export function priceSeniorElection(
   const receiptAge = program && covered(() => number(program.params, "minimum-age", "years"));
   if (receiptAge && receiptAge.status === "incomplete") return receiptAge;
   const receipts = receiptAge && inputs.mtRefundsReceived === undefined && adults.some(a => a.age >= receiptAge.value);
-  const pension = !inputs.ordinaryPrivatePension && adults.some(a => a.annualQualifyingPension);
+  const pension =
+    !inputs.ordinaryPrivatePension &&
+    adults.some(a => a.annualQualifyingPension && !westPensionType(a, data.jurisdiction));
   const bill = inputs.annualOwnerTax;
   const gross =
     scenario.home === data.jurisdiction &&

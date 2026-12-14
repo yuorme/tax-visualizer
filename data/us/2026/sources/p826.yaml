@@ -1,0 +1,63 @@
+p826-az-claim:
+  label: 140PTC age, SSI, household receipts and Form 201
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140PTCi.pdf
+  vintage: "2026 law or prior form as described in p826.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p826-az-ptc:
+  label: ARS 43-1072 income bands and refund
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01072.htm
+  vintage: "2026 law or prior form as described in p826.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p826-az-freeze:
+  label: Senior valuation protection, constitutional eligibility
+  publisher: Arizona Senate
+  url: https://www.azleg.gov/legtext/57leg/1R/summary/S.1224FIN.DOCX.htm
+  vintage: "2026 law or prior form as described in p826.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p826-id-eligibility:
+  label: Reduction eligibility and annual application
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/taxes/property/homeowners/reduction/
+  vintage: "2026 law or prior form as described in p826.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p826-id-ptr:
+  label: 2026 property tax reduction brackets
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/pubs/EPB00168/EPB00168_07-15-2025.pdf
+  vintage: "2026 law or prior form as described in p826.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p826-id-pension:
+  label: 63-3022A retirement benefits by recipient and joint limit
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3022A/
+  vintage: "2026 law or prior form as described in p826.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p826-id-ssa:
+  label: SSA fact sheet, 2026 maximum at full retirement age
+  publisher: California Department of Health Care Services
+  url: https://www.dhcs.ca.gov/hm/wp-content/uploads/2026/10/ACWDL-26-20.pdf
+  vintage: "2026 law or prior form as described in p826.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p826-nm-freeze:
+  label: 7-36-21.3 valuation limit and prior income test
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/businesses/wp-content/uploads/sites/4/2024/12/PTD-Order-No-24-36-Limitation-on-increase-in-value-for-Single-family-dwellings-rev.-10.29.2024-for-2025.pdf
+  vintage: "2026 law or prior form as described in p826.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p826-nm-adj:
+  label: PIT-ADJ lines 13, 18, 24 and 25
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf
+  vintage: "2026 law or prior form as described in p826.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final

@@ -34,6 +34,10 @@ const workerSchema = z.strictObject({
   // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
   // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  // Each choice classifies the recipient's entire taxable pension for that particular return.
+  azPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
+  idPension: z.enum(["ordinary", "public", "public-disabled", "military", "military-qualified", "railroad"]).optional(),
+  nmPension: z.enum(["ordinary", "military", "railroad"]).optional(),
   // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
   miCityQualifiedPension: z.literal(true).optional(),
   // Omitted statements retain the wage scenario's assumption of no such income.
@@ -263,6 +267,12 @@ export const filingUnitSchema = z
       .array(z.string().min(1))
       .refine(ids => new Set(ids).size === ids.length, "Each Form 7203 certified child may appear only once")
       .optional(),
+    azSharedHome: z.boolean().optional(),
+    azTitleXvi: z.boolean().optional(),
+    azPtcHouseholdIncome: nonnegativeSchema.int().optional(),
+    azForm201: nonnegativeSchema.optional(),
+    nmPitRcRent: nonnegativeSchema.optional(),
+    nmRebateCounty: z.boolean().optional(),
     nmPitRc: z
       .strictObject({
         // Remaining whole-dollar line 12 income of all household members beyond wages, pensions and care benefits.
