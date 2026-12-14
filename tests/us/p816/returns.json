@@ -1,0 +1,70 @@
+{
+  "itemizerSmallPension": {
+    "state": 1246,
+    "exemptState": 1241,
+    "federal": 3127,
+    "total": 8963,
+    "exemptTotal": 8958
+  },
+  "jointDollarPension": {
+    "state": 1706,
+    "federal": 3407,
+    "total": 11233
+  },
+  "jointRepaymentZeroSpread": {
+    "state": 1692,
+    "federal": 5447,
+    "total": 13259
+  },
+  "standardBoundary15": {
+    "state": 1773,
+    "exemptState": 1758,
+    "total": 10456,
+    "exemptTotal": 10441
+  },
+  "itemizerCentsBoundary": {
+    "pass1498": {
+      "state": 11639,
+      "exemptState": 11616,
+      "federal": 58447.68,
+      "exemptFederal": 58455.7,
+      "score": 70086.68,
+      "exemptScore": 70071.7
+    },
+    "gap1501": {
+      "state": 11639,
+      "exemptState": 11616,
+      "federal": 58447.36,
+      "exemptFederal": 58455.35,
+      "score": 70086.36,
+      "exemptScore": 70071.35
+    }
+  },
+  "interiorTaxTableStep": {
+    "pass15": {
+      "state": 4011,
+      "federal": 15607,
+      "score": 19618,
+      "minScore": 19612,
+      "maxScore": 19627
+    },
+    "gap16": {
+      "score": 19618,
+      "minScore": 19612,
+      "maxScore": 19628
+    }
+  },
+  "jointRepaymentBoundary15": {
+    "state": 2099,
+    "maxState": 2114,
+    "federal": 6647,
+    "total": 14866,
+    "maxTotal": 14881
+  },
+  "moPtsPub915": {
+    "credit": 336,
+    "state": -228,
+    "federal": 1008,
+    "total": 2616
+  }
+}
