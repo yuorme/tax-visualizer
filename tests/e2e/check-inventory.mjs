@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { assertCountryLinkInventory, planE2eShards } from "../../scripts/e2e-shards.ts";
+import {
+  assertCountryLinkInventory,
+  assertE2eShardCoverage,
+  discoverCountryLinkFiles,
+  planE2eShards,
+} from "../../scripts/e2e-shards.ts";
 
 const smoke = fileURLToPath(new URL("./smoke.mjs", import.meta.url));
 const inventory = (...args) =>
@@ -151,6 +156,10 @@ const states = [...stateCounts.values()].reduce((sum, count) => sum + count, 0);
 const full = scans.filter(scan => scan.includes(": axe ")).length;
 assertCountryLinkInventory();
 const e2eFeaturePlan = planE2eShards();
+assertE2eShardCoverage(
+  discoverCountryLinkFiles(),
+  e2eFeaturePlan.map(shard => shard.specs),
+);
 assert.ok(e2eFeaturePlan.length > 0, "e2e-features shards must be non-empty");
 
 console.log(

@@ -13,12 +13,10 @@ export const countryLinkSpecs = [
   "tests/us/p9b/edit-household.mjs",
   "tests/us/p9c/edit-topics.mjs",
   "tests/us/p9d/select-region.mjs",
+  "tests/us/p826/editor.mjs",
   "tests/e2e/us/730/retirement-care.mjs",
   "tests/e2e/us/p12/pair-view.mjs",
 ] as const;
-
-// Non-entry helper modules under tests/us/ or tests/e2e/us/ that are imported by specs above rather than run directly.
-export const countryLinkHelpers = new Set<string>(["tests/us/p733/edit-dc-care.mjs"]);
 
 // Each spec's measured wall time in seconds (initially seeded from CI medians; refreshed by
 // `npm run e2e:country-links -- timings`). Only the ratios matter; unmeasured specs weigh the mean measured spec.
@@ -42,6 +40,7 @@ function mean(values: readonly number[]) {
   return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 1;
 }
 
+// Keep imported helpers in tests/e2e/helpers so every discovered module must run.
 export function discoverCountryLinkFiles(cwd = process.cwd()): string[] {
   const files = globSync(["tests/us/**/*.mjs", "tests/e2e/us/**/*.mjs"], { cwd, exclude: ["**/node_modules"] }).map(
     file => file.split(sep).join("/"),
@@ -49,25 +48,17 @@ export function discoverCountryLinkFiles(cwd = process.cwd()): string[] {
   return files.toSorted();
 }
 
-export function assertCountryLinkInventory(
-  cwd = process.cwd(),
-  specs: readonly string[] = countryLinkSpecs,
-  helpers: ReadonlySet<string> = countryLinkHelpers,
-) {
+export function assertCountryLinkInventory(cwd = process.cwd(), specs: readonly string[] = countryLinkSpecs) {
   const seen = new Set<string>();
   for (const spec of specs) {
     if (seen.has(spec)) throw new Error(`Duplicate country-link spec: ${spec}`);
-    if (helpers.has(spec)) throw new Error(`Spec is also listed as a helper: ${spec}`);
     seen.add(spec);
   }
   const onDisk = new Set(discoverCountryLinkFiles(cwd));
   for (const spec of specs) {
     if (!onDisk.has(spec)) throw new Error(`Missing country-link spec on disk: ${spec}`);
   }
-  for (const helper of helpers) {
-    if (!onDisk.has(helper)) throw new Error(`Missing country-link helper on disk: ${helper}`);
-  }
-  const unassigned = [...onDisk].filter(file => !seen.has(file) && !helpers.has(file)).sort();
+  const unassigned = [...onDisk].filter(file => !seen.has(file)).sort();
   if (unassigned.length > 0) {
     throw new Error(`Unregistered US e2e spec files:\n${unassigned.join("\n")}`);
   }

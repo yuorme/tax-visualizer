@@ -6,8 +6,8 @@ import { test } from "node:test";
 import {
   assertCountryLinkInventory,
   assertE2eShardCoverage,
-  countryLinkHelpers,
   countryLinkSpecs,
+  discoverCountryLinkFiles,
   e2eFeatureShardNames,
   measureE2eTimings,
   planE2eShards,
@@ -22,6 +22,7 @@ test("every US e2e spec on disk is registered and assigned to exactly one shard"
     [...e2eFeatureShardNames],
   );
   const assigned = plan.flatMap(shard => shard.specs);
+  assert.deepEqual(assigned.toSorted(), discoverCountryLinkFiles());
   assert.equal(assigned.length, countryLinkSpecs.length);
   assert.deepEqual(assigned.toSorted(), [...countryLinkSpecs].toSorted());
   // Deterministic regardless of input order.
@@ -66,7 +67,7 @@ test("assertE2eShardCoverage rejects missing, duplicated, unexpected, and empty 
 test("assertCountryLinkInventory rejects unregistered or missing spec files", t => {
   const root = mkdtempSync(join(tmpdir(), "tax-e2e-shards-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const file of [...countryLinkSpecs, ...countryLinkHelpers]) {
+  for (const file of countryLinkSpecs) {
     const full = join(root, file);
     mkdirSync(dirname(full), { recursive: true });
     writeFileSync(full, "// stub\n");
@@ -87,10 +88,26 @@ test("assertCountryLinkInventory rejects unregistered or missing spec files", t 
   );
 });
 
-test("readE2eTimings validates positive numeric entries and covers all specs", t => {
+test("an untimed spec gets the mean measured duration", () => {
+  const timings = new Map([
+    ["a.mjs", 2],
+    ["b.mjs", 8],
+  ]);
+  const plan = planE2eShards(["a.mjs", "b.mjs", "new.mjs"], timings);
+  const shard = plan.find(shard => shard.specs.includes("new.mjs"));
+  assert.ok(shard);
+  assert.deepEqual(shard.specs, ["new.mjs"]);
+  assert.equal(shard.estimatedSeconds, 5);
+});
+
+test("readE2eTimings validates positive numeric entries for measured specs", t => {
   const timings = readE2eTimings();
-  for (const spec of countryLinkSpecs) {
-    assert.ok((timings.get(spec) ?? 0) > 0, `missing timing for ${spec}`);
+  for (const [spec, seconds] of timings) {
+    assert.ok(Number.isFinite(seconds) && seconds > 0, `invalid timing for ${spec}`);
+    assert.ok(
+      countryLinkSpecs.some(path => path === spec),
+      `unknown spec: ${spec}`,
+    );
   }
   const root = mkdtempSync(join(tmpdir(), "tax-e2e-timings-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));

@@ -115,8 +115,6 @@ jobs:
     needs: scope
     if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
-    env:
-      E2E_COUNTRY_SHARD: e2e-features-1
     steps: &e2e-steps
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -135,8 +133,8 @@ jobs:
           key: playwright-shell-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}
       - if: steps.browser-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps --only-shell chromium
-      - if: env.E2E_COUNTRY_SHARD
-        run: npm run e2e:country-links -- "$E2E_COUNTRY_SHARD"
+      - if: startsWith(github.job, 'e2e-features-')
+        run: npm run e2e:country-links -- "$GITHUB_JOB"
       - if: env.E2E_SHARD && needs.scope.outputs.scope != 'us'
         run: npm run e2e -- --shard "$E2E_SHARD"
 
@@ -145,7 +143,6 @@ jobs:
     if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
     env:
-      E2E_COUNTRY_SHARD: e2e-features-2
       E2E_SHARD: features
     steps: *e2e-steps
 
@@ -153,8 +150,6 @@ jobs:
     needs: scope
     if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
-    env:
-      E2E_COUNTRY_SHARD: e2e-features-3
     steps: *e2e-steps
 
   e2e-desktop:
