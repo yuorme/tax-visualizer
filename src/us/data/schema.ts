@@ -551,6 +551,7 @@ export const publicationEditSchema = z.strictObject({
       paCityIncomeTaxPercentOfGross: nonnegativeSchema.optional(),
       annualPropertyBill: nonnegativeSchema.optional(),
       propertyReliefAlreadyIncluded: z.boolean().optional(),
+      nePtcQualifiedPaid: nonnegativeSchema.int().optional(),
     })
     .optional(),
   housingSubsidyStatus: z.enum(["subsidized", "unsubsidized", "unknown"]).optional(),

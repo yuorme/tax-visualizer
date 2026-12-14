@@ -312,7 +312,8 @@ export function fieldsFor(
       | "countyEffectivePercentOfGross"
       | "cityEffectivePercentOfGross"
       | "paCityIncomeTaxPercentOfGross"
-      | "annualPropertyBill",
+      | "annualPropertyBill"
+      | "nePtcQualifiedPaid",
     label: string,
     resolved?: ResolvedInput,
     hint = "",
@@ -320,7 +321,7 @@ export function fieldsFor(
     numeric(
       key,
       label,
-      key === "annualPropertyBill" ? "money" : "percent",
+      key === "annualPropertyBill" || key === "nePtcQualifiedPaid" ? "money" : "percent",
       s.homeOverrides?.[key],
       resolved,
       n => {
@@ -478,6 +479,7 @@ export function fieldsFor(
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
           delete s.homeOverrides?.annualPropertyBill;
+          delete s.homeOverrides?.nePtcQualifiedPaid;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
           delete s.homeOverrides?.mnHomesteadRefundReceived;
         }
@@ -507,6 +509,14 @@ export function fieldsFor(
           workingAgeHint +
           mtReceiptHint,
       );
+      if (s.home === "US-NE") {
+        scoped(
+          "nePtcQualifiedPaid",
+          "Qualifying community college property tax paid (USD)",
+          inputs?.nePtcQualifiedPaid,
+          "Enter Form PTC line 2a, or zero if none. Sum the rounded eligible payments received by the county treasurer during the calendar year. Exclude school-district tax, bond and voter-override levies, credits on the bill, and taxes at least five years delinquent when paid. For itemizers, the estimate assumes the credit reduces state income tax paid during the year on Schedule A line 5a. With unchanged withholding and a refund received after year-end, the current-year deduction stays higher.",
+        );
+      }
       if (s.homeOverrides?.annualPropertyBill !== undefined) {
         const o = s.homeOverrides;
         choice(
@@ -721,7 +731,10 @@ export function applyTopicPending(
     const text = pending.get(field.id);
     if (text === undefined) continue;
     // Switching tenure can hide an owner field while its invalid entry is still pending.
-    if (s.tenure === "renter" && ["annualPropertyBill", "relief", "annualMortgageInterest"].includes(field.id))
+    if (
+      s.tenure === "renter" &&
+      ["annualPropertyBill", "relief", "annualMortgageInterest", "nePtcQualifiedPaid"].includes(field.id)
+    )
       continue;
     if (field.id === "relief" && s.homeOverrides?.annualPropertyBill === undefined) continue;
     try {

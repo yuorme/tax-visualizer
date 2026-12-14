@@ -1,0 +1,51 @@
+Title: Nebraska Directive 25-3, allocation of parcel credit
+URL: https://revenue.nebraska.gov/sites/default/files/doc/Dir_25-3_Real_Property_Tax_Credit_and_Tax_Statements_Calculatons.pdf
+Fetched: 2026-12-13
+SHA-256 of the original: 61536667c6f34058e3a5f80f85242a2c5f5b25b5b8df8dec69c283ace7eec5e6
+Publication date modified: 2025-07-21
+PDF pages: 3 of 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 12 ---
+
+was disbursed to the county. Any agricultural land that is part of the parcel qualifies for the agland credit.
+Step 4 – Disbursements. The credit disbursements to the counties occur in two equal payments: the
+first, on or before January 31; and the second, on or before April 1 of the year following the respective tax
+year for which the tax credit was certified. After retaining 1% of the credit for costs, the county treasurer
+allocates the remaining credit to each taxing unit that levies taxes on taxable property in the tax district
+where the real property is located. This allocation is done in the same proportion that the levy of each
+taxing unit bears to the total levy on taxable property of all the taxing units in the tax district where the
+real property is located, Neb. Rev. Stat. § 77-4212(4).
+Step 5 – Return of Unused Tax Credit. Upon return of the unused portion of the tax credit monies to
+the Property Tax Administrator, the county treasurer must also electronically forward a completed Form
+403RTC to the Nebraska Department of Revenue, indicating the total amount of real property tax credit
+distributed to political subdivisions for locally assessed real property and centrally assessed real property,
+the total amount retained for the 1% collection fee, and the total amount of unused tax credit monies
+returned to the Property Tax Administrator.
+Step 6 – Tax List Corrections and Claim for Additional Monies. For tax list corrections that occur on or
+before July 1, the county treasurer should use the unused credit amount to cover those corrections. The
+amount returned to the State will be the amount shown on the tax lists as unused credit, plus or minus
+the corrections on or before July 1 in the year of disbursement. In the year(s) following the disbursement,
+any tax list corrections that result in a return of property tax credit for a prior year must be returned on a
+separate Form 403RTC reflecting the applicable property tax year.
+After July 1 in the year of the disbursement, if additional tax list corrections occur resulting in a need
+for additional credit amounts for that tax year, the county treasurer may file a claim form, along with
+supporting documentation, with the Risk Management State Claims Board.
+Accelerated Tax on Real Property Parcels (Mobile Homes) and Tax Credit
+Example 1. Mobile home is moved and the acceleration of tax is done in August 2025.
+This scenario involves a mobile home with a 2025 value with the 2025 taxes accelerated or calculated at
+the 2024 tax rate. The purpose of the Act is to provide property tax relief for property taxes levied against
+real property for tax year 2025. Here, the 2025 accelerated real property taxes were collected prior to the
+certification of the rate of credit on September 15. If the owner of the mobile home desires to receive the
+2025 credit for the accelerated 2025 taxes paid, a written claim must be made to the county treasurer
+within three years from the date the tax was due, requesting a refund pursuant to Neb. Rev. Stat. § 77-
+1734.01.
+Example 2. Mobile home is moved, and the acceleration of tax is done on September 20, 2025.
+In this scenario, the mobile home with a 2025 value has had the tax accelerated for 2025 using the 2024
+tax rate. Although the credit amount has been certified, there may be programming issues with applying
+the credit percentage on the accelerated tax statement. If the credit cannot be applied, the taxpayer may
+be informed that a written claim may be made to the county treasurer, within three years from the date the
+tax was due, requesting a refund pursuant to Neb. Rev. Stat. §77-1734.01.
+Example 3. Mobile home is moved and the acceleration of tax is done in February 2026.
+In this scenario, the mobile home is listed on the 2025 tax list and the 2025 credit should already be

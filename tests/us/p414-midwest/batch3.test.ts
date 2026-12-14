@@ -921,6 +921,13 @@ function neLiabilityCap(additions: number, data = year) {
     expected: {},
     net: 0,
   });
+  facts.jurisdictionInputs.nePtcQualifiedPaid = {
+    status: "available",
+    unit: "USD/year",
+    origin: "User-entered",
+    estimated: false,
+    value: 0,
+  };
   const result = createStateCreditCalculator({ federalData: year.federal })({ ...facts, data: column("US-NE", data) });
   return covered(result);
 }
@@ -988,22 +995,24 @@ test("NE School Readiness uses each staff member’s certified amount after pror
   assert.ok(incomplete.gaps.some(gap => gap.path.includes("neCertifiedStaffCredit")));
 });
 
-function neOwner(bill: number, data = year) {
+function neOwner(bill: number, data = year, paid = 0) {
   return stateResult(
     household("US-NE", {
       wages: [75000],
       tenure: "owner",
-      overrides: { annualPropertyBill: bill },
+      overrides: { annualPropertyBill: bill, nePtcQualifiedPaid: paid },
     }),
     data,
   );
 }
 
-test("NE Form PTC refunds eligible college tax while the total-bill proxy assumes zero", () => {
+test("NE Form PTC refunds the filed eligible payment and preserves confirmed zero", () => {
   const ref = references.NE.propertyCredit;
   const params = program(column("US-NE").housingCredits, "ne-community-college-credit").params;
   assert.equal(pilotAmount(params.rate), ref.rate);
-  assert.equal(pilotAmount(params["default-eligible-fraction-of-total-bill"]), 0);
+  assert.equal(pilotAmount(params["launch-college-levy"]), 0.0002);
+  assert.match(source("p4-mw-ne-ptc"), /2025 55 17-12-345-678-000 259/);
+  assert.equal(ref.exampleEligibleTax[0], 259);
   assert.match(source("p4-mw-ne-ptc"), /Total eligible community college property taxes you paid in 2026.*900/);
   assert.equal(ref.exampleEligibleTax.reduce((sum, tax) => sum + tax, 0) * ref.rate, ref.exampleRefund);
   for (const bill of [0, 1, 4499, 4500, 4501]) {
@@ -1016,10 +1025,7 @@ test("NE Form PTC refunds eligible college tax while the total-bill proxy assume
   const renter = stateResult(household("US-NE", { wages: [75000] }));
   assert.equal(renter.credit("ne-community-college-credit"), 0);
   assert.equal(renter.tax("property"), 0);
-  const eligible = withProgram("US-NE", housing, "ne-community-college-credit", entry => {
-    setAmount(entry.params["default-eligible-fraction-of-total-bill"], 0.2);
-  });
-  assert.equal(neOwner(4500, eligible).credit("ne-community-college-credit"), ref.exampleRefund);
+  assert.equal(neOwner(4500, year, ref.exampleRefund).credit("ne-community-college-credit"), ref.exampleRefund);
 });
 
 type Programs = (state: JurisdictionData) => ProgramSet;
@@ -1205,10 +1211,10 @@ mutation(
   "US-NE",
   housing,
   "ne-community-college-credit",
-  "NE eligible tax share",
-  params => setAmount(params["default-eligible-fraction-of-total-bill"], 0.2),
-  data => neOwner(4500, data).credit("ne-community-college-credit"),
-  0,
+  "NE refundable percentage",
+  params => setAmount(params.rate, 0.2),
+  data => neOwner(4500, data, 900).credit("ne-community-college-credit"),
+  900,
 );
 
 for (const [state, city, expected] of [

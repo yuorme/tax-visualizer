@@ -1,0 +1,74 @@
+Title: Lancaster County 2025 school tax credit (county publication via Jina Reader)
+URL: https://r.jina.ai/https://www.lancaster.ne.gov/m/newsflash/Home/Detail/253
+Fetched: 2026-12-13
+SHA-256 of the original: e280281daaad687c377ef26796c269e18cd41438c43d15451c8210b8f9e49945
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Title: News Flash Archive - 2025 Property Taxes
+
+URL Source: https://www.lancaster.ne.gov/m/newsflash/Home/Detail/253
+
+Final URL: https://www.lancaster.ne.gov/m/newsflash/Archive/Item/253?arcId=625
+
+Published Time: Sun, 13 Dec 2026 21:32:50 GMT
+
+Markdown Content:
+The original article was published from 12/1/2025 12:00:00 AM to 12/15/2026 11:59:00 PM
+
+As of December 1st, property tax bills for tax year 2025 are on their way to mailboxes and are also payable online.
+
+**Public Safety**
+
+Legislative changes now require applicable political authorities to indicate the amount of property taxes due to fund public safety services. On the tax statement, these aren’t extra taxes. They simply break down how much of the political authority’s tax dollars go toward public safety. For some political authorities, such as fire districts,100% of the property tax is going towards public safety.
+
+**Property Tax Payments and Credits**
+
+The 2025 School Tax Credit will be applied directly to your property tax bill, as it was last year. However, you must still claim Community College Tax Credits when filing your state income taxes. For any questions regarding Community College Tax Credits or other state tax inquiries, contact the Nebraska Department of Revenue.
+
+**2025 School Tax Credit Details**
+
+The School Tax Credits for 2025 are now calculated based on eligible school taxes in the **current year** vs. prior year. Eligible school taxes include all non-bond school levies, such as:
+
+*   General fund levies
+*   Special building fund levies
+*   Qualified Capital Purpose Undertaking Fund (QCPUF) levies
+*   Learning community levies
+
+These are the same levies that previously qualified for the refundable income tax credit.
+
+**Credit Calculation Formula**
+
+The 2025 School Tax Credit uses the following formula to determine the credit amount applied to a parcel:
+
+**(Your School Taxes This Year / Total School Taxes in the County This Year) x Total Credit Money for the County**
+
+For Lancaster County, the County Assessor and Nebraska Department of Revenue have provided the following totals:
+
+*   **2025 Eligible School Taxes Levied**: $425,299,169.74 (provided by County Assessor)
+*   **2025 Allotted Credit Amount**: $120,579,124.81 (provided by Department of Revenue)
+
+To estimate a school credit:
+
+1.   Multiply the applicable school levy tax rate by the property’s taxable value (usually assessed value) to find the amount of school taxes levied.
+| Tax Year | Political Authority | Fund | Tax Rate | Tax Credit Value | Tax Amount |
+| --- | --- | --- | --- | --- | --- |
+| 2025 | LINCOLN PUBLIC SCHOOL | GENERAL 1 | 0.009011410​ | 391,700 | 3529.78 |
+| 2025 | LINCOLN PUBLIC SCHOOL | LPS CAPITAL PURPOSE | 0.000141830 | 391,700 | 55.56 |
+| 2025 | LINCOLN PUBLIC SCHOOL | LPS SPEC BLDG2016 | 0.000100000 | 391,700 | 39.18 |
+|  |  |  |  | **TOTAL TAX AMOUNT:** | 3,624.52 |
+2.   Apply the formula:
+
+For example:
+
+*   If the 2025 school taxes are $3624.52:
+
+**($3,624.52 ÷ $425,299,169.74) x $120,579,124.81****= $1,027.61**
+
+In this example, the parcel would be eligible for up to $1,027.61 in School Tax Credit for 2025. (Note: Calculations may vary slightly in tax bills due to rounding.)
+
+**Important Notes**
+
+*   The School Tax Credit applies only to school levies and is applied after other credits, such as Homestead Credit and Non-Ag/Ag Land Credits, are exhausted.
+*   In some cases, not all or none of the School Tax Credit may be usable, depending on your tax situation. For instance, if the school tax credit reduces your school taxes to zero, other subdivision taxes may still remain.
+*   These figures are specific to Tax Year 2025 and will change annually based on updated county and levy data.

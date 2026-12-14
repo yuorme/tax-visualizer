@@ -489,6 +489,7 @@ export const homeOverridesSchema = z
     home: jurisdictionSchema,
     year: taxYearSchema,
     annualPropertyBill: nonnegativeSchema.optional(),
+    nePtcQualifiedPaid: nonnegativeSchema.int().optional(),
     // Statutory rates for one full-year district and one municipality of residence and work.
     ohSchoolDistrict: z
       .strictObject({ base: z.enum(["traditional", "earned"]), ratePercent: percentSchema })
@@ -738,6 +739,8 @@ export const homeOverridesSchema = z
     ) {
       ctx.addIssue({ code: "custom", message: "DC has no county/city override" });
     }
+    if (o.nePtcQualifiedPaid !== undefined && o.home !== "US-NE")
+      ctx.addIssue({ code: "custom", path: ["nePtcQualifiedPaid"], message: "Form PTC requires a Nebraska home" });
     if (o.propertyReliefAlreadyIncluded !== undefined && o.annualPropertyBill === undefined) {
       ctx.addIssue({ code: "custom", message: "property relief flag requires an actual bill" });
     }
@@ -822,6 +825,8 @@ export const scenarioSchema = z
         message: "renter has no direct owner bill",
       });
     }
+    if (s.tenure === "renter" && s.homeOverrides?.nePtcQualifiedPaid !== undefined)
+      ctx.addIssue({ code: "custom", message: "A Nebraska Form PTC payment requires owner tenure" });
     if (s.tenure === "renter" && s.homeOverrides?.mnHomesteadRefundReceived)
       ctx.addIssue({ code: "custom", message: "Minnesota homeowner refund requires owner tenure" });
     if (s.tenure === "renter" && s.household.annualMortgageInterest !== undefined) {

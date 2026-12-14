@@ -1019,7 +1019,7 @@ housingCredits:
   status: available
   programs:
     - id: ne-community-college-credit
-      program: eligible-property-tax-refund
+      program: ne-form-ptc-v1
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -1030,15 +1030,10 @@ housingCredits:
         - married-filing-jointly
         - married-filing-separately
       evidence: &a16
-        sources:
-          - p4-mw-ne-ptc
+        sources: [p4-mw-ne-ptc, p4-mw-ne-return, p809-ne-ptc-faq]
         vintage: "2026"
-        basis: derived
-        estimated: true
-        derivation: Form PTC refunds all qualifying community-college property taxes paid, excluding bond/override
-          amounts. The contract supplies only the total bill and no parcel/college component. Conservatively
-          assume zero eligible component until supplied; this is an input assumption, not a zero statutory
-          credit. Owner annual bill is a steady-state paid-tax proxy.
+        basis: published
+        estimated: false
       params:
         refundable: true
         tenure: owner
@@ -1046,19 +1041,40 @@ housingCredits:
           status: available
           value: 1
           unit: fraction
+          evidence: *a16
+        launch-college-levy:
+          status: available
+          value: 0.0002
+          unit: fraction
           evidence:
-            sources:
-              - p4-mw-ne-ptc
-            vintage: "2026"
+            sources: [p809-ne-levies, p809-lincoln-levies]
+            vintage: "2025"
             basis: published
             estimated: false
-        default-eligible-fraction-of-total-bill:
+        launch-total-levy:
           status: available
-          value: 0
+          value: 0.01666284
           unit: fraction
-          evidence: *a16
-        excludes: bonded indebtedness, voter override levies, applied bill credits, and property taxes at least five
-          years delinquent
+          evidence:
+            sources: [p809-lincoln-levies]
+            vintage: "2025"
+            basis: published
+            estimated: false
+        launch-nonagland-credit-rate:
+          status: available
+          value: 0.00119
+          unit: fraction
+          evidence:
+            sources: [p809-ne-bill-credit, p809-ne-allocation]
+            vintage: "2025"
+            basis: published
+            estimated: false
+        launch-parcel-assumption: One Lincoln District 1 residence assessed at the Nebraska ACS median value,
+          with its 2025 bill paid in full in 2026 and no other parcel payments. Southeast Community College levied
+          $0.020 per $100, with no bonds or assumed voter override. Allocate the non-agland bill credit by levy
+          share. Assume no additional homestead relief. The school-district credit applies only to school taxes.
+        excludes: school-district taxes, bonded indebtedness, voter override levies, applied bill credits,
+          and taxes at least five years delinquent when paid
 localIncome:
   status: available
   countyEffectivePercentOfGross:

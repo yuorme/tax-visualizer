@@ -1,0 +1,10 @@
+Title: Lincoln tax district 1 levy schedule, 2025
+Publisher: Lancaster County, Nebraska
+URL: https://www.lancaster.ne.gov/Archive/ViewFile/Item/932
+Retrieved: 2026-12-13
+Extract: 2025 column of the publisher's one-page schedule. Direct PDF download returned HTTP 403.
+Amounts below are dollars of tax per $100 of taxable value.
+
+Taxing entity,2025 levy
+Southeast Community College,0.020000
+Total,1.666284

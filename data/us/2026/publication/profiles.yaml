@@ -101,6 +101,12 @@ editableInputs:
       tenure: owner
       household: { homeValue: 500000 }
       effects: [{ path: quantities.homeValue, value: 500000 }]
+    - id: ne-ptc-qualified-paid
+      label: Nebraska Form PTC qualifying payment
+      onlyIn: [US-NE]
+      tenure: owner
+      homeOverrides: { nePtcQualifiedPaid: 259 }
+      effects: [{ path: inputs.nePtcQualifiedPaid, value: 259 }]
     - id: mortgage-interest
       label: Annual deductible mortgage interest
       tenure: owner
@@ -156,7 +162,7 @@ editableInputs:
       adults: { roth401kAnnual: 6000 }
       effects: [{ path: workers.roth401k, value: 6000 }]
 
-# This preset supplies only prior-claim facts for working-age examples in CO, MT and UT.
+# This preset includes the Nebraska Form PTC parcel and the documented state-specific claim assumptions.
 # Representative senior parcels apply only to eligible older homeowners.
 profiles:
   - id: single

@@ -3,7 +3,7 @@ import test from "node:test";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { dayCareRebate } from "../../../src/us/engine/state/credits/regions/w/new-mexico-care.ts";
-import { input as creditInput } from "../p6c-sc/helpers.ts";
+import { input as creditInput, entry } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import facts from "./claim-facts-golden.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
@@ -16,7 +16,7 @@ function scenario(state: "NE" | "KS" | "NM", wages: number[], age: number, net: 
     status: wages.length === 1 ? "head-of-household" : "married-filing-jointly",
     dependents: [dependent],
     tenure: "owner",
-    overrides: { annualPropertyBill: 0 },
+    overrides: { annualPropertyBill: 0, ...(state === "NE" && { nePtcQualifiedPaid: 0 }) },
   });
   s.filingUnit.dependentCare = {
     persons: [{ personId: dependent.id, ageAtCare: age, netExpenses: net }],
@@ -735,6 +735,7 @@ function stage(
     column(s),
   );
   assert.equal(input.federal.pass, "final");
+  if (state === "NE") input.jurisdictionInputs.nePtcQualifiedPaid = entry(0, "USD/year");
   if (options.ownerBill !== undefined) input.jurisdictionInputs.propertyReliefAlreadyIncluded = false;
   return createStateCreditCalculator({ federalData: options.useFederalData === false ? undefined : year.federal })({
     ...input,

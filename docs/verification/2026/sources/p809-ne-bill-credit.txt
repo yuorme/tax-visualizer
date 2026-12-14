@@ -1,0 +1,78 @@
+Title: 2025 non-agland real property credit certification
+URL: https://revenue.nebraska.gov/sites/default/files/doc/news-release/pad/2025/NewsRelease_2025_Real_Property_Tax_Credit_and_School_Dist_Prop_Tax_Relief_Credit.pdf
+Fetched: 2026-12-13
+SHA-256 of the original: 184c6b284ef820c8ad1f6932de9bcb14d45041a54fe301b9ffe5e283562e4b21
+Publication date modified: 2025-09-16
+PDF pages: 1-2 of 10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 10 ---
+
+FOR IMMEDIATE RELEASE
+FOR INFORMATION, CONTACT:
+Sarah Scott, Property Tax Administrator
+Property Assessment Division
+402-471-5962
+Real Property Tax Credit (non-agland)
+and Agricultural Land Tax Credit and School District
+Property Tax Relief Credit for Tax Year 2025
+SEPTEMBER 16, 2025 (LINCOLN, NEB.) - The State of Nebraska is providing property owners tax relief for real property
+taxes levied in 2025 through the Property Tax Credit Act and the School District Property Tax Relief Act. On Monday,
+September 15, 2025, under the direction of Governor Pillen, provided by Executive Order 25-13, both the Property Tax
+Credit Cash Fund and the School District Property Tax Relief Fund were certified to the State Treasurer and county officials
+to reduce the fund levels to less than $1 million each.
+For tax year 2025-2026, the School District Property Tax Relief Credit Fund (the School Credit) will provide $797,295,209 to
+directly reduce school taxes paid by Nebraska taxpayers. The amount disbursed to each county shall be equal to the
+amount available for disbursement pursuant to Neb. Rev. Stat. §§ 77-7301 through 77-7305, multiplied by the ratio of the
+school district taxes levied in the prior year on all real property in the county to the school district taxes levied in the prior
+year on all real property in the state.
+The Property Tax Credit Act (Act) provides a real property tax credit based upon the credit allocation valuation of each
+parcel of real property compared to the credit allocation valuation of all real property in the state. For purposes of the Act,
+credit allocation valuation means 120% of the taxable value of agricultural and horticultural land and agricultural and
+horticultural land receiving special valuation. For all other real property, other than agricultural land, credit allocation
+valuation means 100% of the taxable value. The total amount of credit available for statewide distribution in 2025 is
+$467,132,271. This amount includes $31,474,551 transferred into the Property Tax Credit Cash Fund during 2024-2025
+from gaming income pursuant to Neb. Rev. Stat. § 9-1204 as well as $5,657,720 from unused tax credit monies returned
+to the fund by counties.
+The Act requires allocation of the credit monies based on the credit allocation value, therefore, there are two rates of
+credit. One rate is applicable to all real property other than land classified as agricultural and horticultural land. The second
+tax credit rate is only applicable to the portion of the real property parcel classified as agricultural and horticultural land
+and agricultural and horticultural land receiving special valuation. This is referred to as the “agland tax credit.”
+Real property (non-agland) tax credit rate is $119.00 per $100,000 of valuation.
+Agland tax credit rate is $142.79 per $100,000 of valuation.
+
+--- PDF page 2 of 10 ---
+
+Real Property Tax Credit and School District Property Tax Relief Credit September 15, 2025 Page | 2
+Allocation of the total credit money of $467,132,271.23 was determined as follows:
+Credit
+Allocation Value % of Total Allocation of Credit
+Real Property Non-Agland 247,061,720,791 62.94% $294,013,051
+Agland at 120% 145,488,450,506 37.06% $173,119,220
+Total 392,550,171,297 100% $467,132,271
+Real property (non-agland) rate of credit was determined as follows:
+• $294,013,051 divided by real property (non-agland) value 247,061,720,791 = .0011900
+or $119.00 per 100,000 of taxable real property (non-agland) value.
+Agland rate of credit was determined as follows:
+• $173,119,220 divided by taxable agland 121,240,375,419 = .0014279
+or $142.79 per 100,000 of taxable agland value.
+Certification of Credits
+By September 15th each year, the Property Tax Administrator shall determine the amount of each credit to be disbursed to
+each county and shall certify such amounts to the State Treasurer and to each county. The disbursements to the counties
+will occur in two equal payments, the first on or before January 31 and the second on or before April 1 each year.
+Attached are three documents that show the amount of tax credits certified for each county and the real property value
+eligible for the property tax credit in each county.
+Distribution of Credits by County Treasurer
+The county treasurer will determine the amount of the School Credit for each parcel by multiplying the amount disbursed
+to the county by the ratio of the school district taxes levied in the current year on the parcel to the school district taxes
+levied in the current year on all real property in the county. The amount determined will be the School Credit for that
+parcel.
+The real property tax credit rate is multiplied by the parcel’s taxable value (non-agland) and the agland tax credit rate is
+multiplied by the taxable value of land classified as agricultural and horticultural land and agricultural and horticultural
+land receiving special value.
+The school tax credit and the real property tax credit are not a reduction in the levy or tax rate. The rates of credit have no
+impact on the property tax rates set by political subdivisions. The credits will be shown on the tax statements as a credit
+after the full taxes levied, providing a reduction in real property tax due on the 2025 tax statements.
+Real property tax credit information can be found at revenue.nebraska.gov/PAD, see Property Assessment Directive 25-3.
+School Credit information can be found at revenue.nebraska.gov/PAD, see Property Assessment Directive 25-4.

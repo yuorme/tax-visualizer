@@ -488,6 +488,7 @@ test("Nebraska Form 7203 tests the poverty line, family size, age and alternativ
     status: "head-of-household",
     dependents: [child(5)],
     tenure: "owner",
+    overrides: { nePtcQualifiedPaid: 0 },
   });
   const young = s.filingUnit.dependents[0];
   const worker = s.filingUnit.adults[0];
