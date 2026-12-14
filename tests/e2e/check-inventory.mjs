@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { assertCountryLinkInventory, planE2eShards } from "../../scripts/e2e-shards.ts";
 
 const smoke = fileURLToPath(new URL("./smoke.mjs", import.meta.url));
 const inventory = (...args) =>
@@ -148,7 +149,13 @@ assert.deepEqual(
 );
 const states = [...stateCounts.values()].reduce((sum, count) => sum + count, 0);
 const full = scans.filter(scan => scan.includes(": axe ")).length;
+assertCountryLinkInventory();
+const e2eFeaturePlan = planE2eShards();
+assert.ok(e2eFeaturePlan.length > 0, "e2e-features shards must be non-empty");
+
 console.log(
   `e2e inventory matches: ${serial.length} sequences, ${states} states, ` +
-    `${scans.length - full} contrast scans, ${full} full axe scans`,
+    `${scans.length - full} contrast scans, ${full} full axe scans, ` +
+    `${e2eFeaturePlan.reduce((sum, shard) => sum + shard.specs.length, 0)} country-link specs across ` +
+    `${e2eFeaturePlan.length} shards`,
 );

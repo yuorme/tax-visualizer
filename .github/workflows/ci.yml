@@ -111,12 +111,12 @@ jobs:
     runs-on: ubuntu-latest
     steps: *node-test-steps
 
-  e2e-features:
+  e2e-features-1:
     needs: scope
     if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
     env:
-      E2E_SHARD: features
+      E2E_COUNTRY_SHARD: e2e-features-1
     steps: &e2e-steps
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -135,10 +135,27 @@ jobs:
           key: playwright-shell-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}
       - if: steps.browser-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps --only-shell chromium
-      - if: env.E2E_SHARD == 'features'
-        run: npm run e2e:country-links
-      - if: needs.scope.outputs.scope != 'us'
+      - if: env.E2E_COUNTRY_SHARD
+        run: npm run e2e:country-links -- "$E2E_COUNTRY_SHARD"
+      - if: env.E2E_SHARD && needs.scope.outputs.scope != 'us'
         run: npm run e2e -- --shard "$E2E_SHARD"
+
+  e2e-features-2:
+    needs: scope
+    if: needs.scope.outputs.scope != 'docs'
+    runs-on: ubuntu-latest
+    env:
+      E2E_COUNTRY_SHARD: e2e-features-2
+      E2E_SHARD: features
+    steps: *e2e-steps
+
+  e2e-features-3:
+    needs: scope
+    if: needs.scope.outputs.scope != 'docs'
+    runs-on: ubuntu-latest
+    env:
+      E2E_COUNTRY_SHARD: e2e-features-3
+    steps: *e2e-steps
 
   e2e-desktop:
     needs: scope
@@ -160,7 +177,7 @@ jobs:
     if: ${{ always() }}
     needs:
       [scope, docs, node-static, node-tests-1, node-tests-2, node-tests-3, node-tests-4, node-tests-5, node-tests-6,
-       node-tests-7, node-tests-8, e2e-features, e2e-desktop, e2e-responsive]
+       node-tests-7, node-tests-8, e2e-features-1, e2e-features-2, e2e-features-3, e2e-desktop, e2e-responsive]
     runs-on: ubuntu-latest
     outputs:
       scope: ${{ needs.scope.outputs.scope }}
@@ -180,7 +197,9 @@ jobs:
           NODE_TESTS_6_RESULT: ${{ needs.node-tests-6.result }}
           NODE_TESTS_7_RESULT: ${{ needs.node-tests-7.result }}
           NODE_TESTS_8_RESULT: ${{ needs.node-tests-8.result }}
-          FEATURES_RESULT: ${{ needs.e2e-features.result }}
+          FEATURES_1_RESULT: ${{ needs.e2e-features-1.result }}
+          FEATURES_2_RESULT: ${{ needs.e2e-features-2.result }}
+          FEATURES_3_RESULT: ${{ needs.e2e-features-3.result }}
           DESKTOP_RESULT: ${{ needs.e2e-desktop.result }}
           RESPONSIVE_RESULT: ${{ needs.e2e-responsive.result }}
         run: |
@@ -210,7 +229,9 @@ jobs:
           expect node-tests-6 "$NODE_TESTS_6_RESULT" "$app"
           expect node-tests-7 "$NODE_TESTS_7_RESULT" "$app"
           expect node-tests-8 "$NODE_TESTS_8_RESULT" "$app"
-          expect e2e-features "$FEATURES_RESULT" "$app"
+          expect e2e-features-1 "$FEATURES_1_RESULT" "$app"
+          expect e2e-features-2 "$FEATURES_2_RESULT" "$app"
+          expect e2e-features-3 "$FEATURES_3_RESULT" "$app"
           expect e2e-desktop "$DESKTOP_RESULT" "$browser"
           expect e2e-responsive "$RESPONSIVE_RESULT" "$browser"
       - if: &publish >-
