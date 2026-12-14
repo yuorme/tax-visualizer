@@ -1,6 +1,6 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { federallyClaimable } from "../../contracts/household.ts";
-import type { ResolvedInput } from "../../contracts/values.ts";
+import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import { claimedDependents } from "../state/credits/shared.ts";
 import { decimalProduct, decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import type { DefaultTaxesInput } from "./taxes.ts";
@@ -22,14 +22,17 @@ export function michiganCityTax({
   quantities,
   scenario,
   inputs,
-}: Pick<DefaultTaxesInput, "data" | "quantities" | "scenario" | "inputs">): ResolvedInput<"USD/year"> | undefined {
+}: Pick<DefaultTaxesInput, "data" | "quantities" | "scenario" | "inputs">): JurisdictionInputs["miCityTax"] {
   const local = data.localIncome;
   const rate = inputs.cityEffectivePercentOfGross;
   if (local.status !== "available" || !local.residentCityReturns || rate.status !== "available") return undefined;
   const { filingUnit } = scenario;
   const wageOverride = rate.origin === "User-entered";
   const { population, residentCityReturns: schedule } = local;
-  const missing = (reason: string) => ({ status: "missing", unit: "USD/year", reason }) as const;
+  const missing = (reason: string) => ({
+    tax: { status: "missing", unit: "USD/year", reason } as const,
+    evidence: schedule.evidence,
+  });
   if (filingUnit.miCityOtherIncome)
     return missing(
       `Michigan city tax needs return amounts and exclusions for ${otherIncome[filingUnit.miCityOtherIncome]}. https://github.com/yuorme/tax-visualizer/issues/821`,
@@ -95,9 +98,8 @@ export function michiganCityTax({
   }
   const statePopulation = population.stateTotal.value;
   if (wageOverride && weighted === 0 && uncertainty === 0) return undefined;
-  const overrideTax = wageOverride
-    ? decimalProduct(0.01, rate.value, decimalSum(...filingUnit.adults.map(a => a.grossAnnualWages)))
-    : 0;
+  const grossWages = decimalSum(...filingUnit.adults.map(a => a.grossAnnualWages));
+  const overrideTax = wageOverride ? decimalProduct(0.01, rate.value, grossWages) : 0;
   const estimated = overrideTax + weighted / statePopulation;
   if (uncertainty > materiality.annualTaxUsd * statePopulation) {
     const maximum = overrideTax + (weighted + uncertainty) / statePopulation;
@@ -105,12 +107,18 @@ export function michiganCityTax({
       `Michigan city tax depends on the local treatment of the IRA or pension distribution ($${estimated.toFixed(2)} to $${maximum.toFixed(2)} statewide). https://github.com/yuorme/tax-visualizer/issues/821`,
     );
   }
+  const effectivePercentOfGross =
+    !wageOverride && nonspouse === 0 && grossWages > 0 ? (estimated / grossWages) * 100 : undefined;
   return {
-    status: "available",
-    origin: "Default",
-    unit: "USD/year",
-    value: estimated,
-    ...(uncertainty > 0 && { assumption: "Assumes exemption where retirement treatment is uncertain" }),
+    tax: {
+      status: "available",
+      origin: "Default",
+      unit: "USD/year",
+      value: estimated,
+      ...(uncertainty > 0 && { assumption: "Assumes exemption where retirement treatment is uncertain" }),
+      evidence: schedule.evidence,
+    },
+    ...(effectivePercentOfGross !== undefined && { effectivePercentOfGross }),
     evidence: schedule.evidence,
   };
 }

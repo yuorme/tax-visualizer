@@ -509,17 +509,62 @@ async function exercise(page) {
     .focus();
   assert.match(await page.locator("#tip").textContent(), /railroad.*Annual taxable spending/i);
 
+  const michiganEitc = structuredClone(owner);
+  michiganEitc.home = "US-MI";
+  michiganEitc.filingUnit = {
+    filingStatus: "head-of-household",
+    eligibleForFilingStatus: true,
+    adults: [{ id: "adult-1", age: 29, eligibleSsn: true, grossAnnualWages: 24000 }],
+    dependents: [
+      {
+        id: "child-1",
+        age: 3,
+        eligibleSsn: true,
+        monthsInHome: 12,
+        relationship: "child",
+        fullTimeStudent: false,
+        permanentlyDisabled: false,
+        eitcQualifyingChild: true,
+        childTaxCreditQualifyingChild: true,
+        otherDependentCreditEligible: false,
+      },
+      {
+        id: "child-2",
+        age: 6,
+        eligibleSsn: true,
+        monthsInHome: 12,
+        relationship: "child",
+        fullTimeStudent: false,
+        permanentlyDisabled: false,
+        eitcQualifyingChild: true,
+        childTaxCreditQualifyingChild: true,
+        otherDependentCreditEligible: false,
+      },
+    ],
+  };
+  michiganEitc.household = {};
+  const cityLine = page.locator('#us-estimate [data-line="city-income"]');
+  const cityTip = page.locator("#us-estimate").getByRole("button", { name: "Source for city income tax" });
+  await open(link(michiganEitc));
+  assert.equal(await cityLine.textContent(), "$36 at 0.15% · City returns · Default");
+  const miTipText = await cityTip.getAttribute("data-tip");
+  assert.match(miTipText, /resident schedules/i);
+  assert.doesNotMatch(miTipText, /75000|p812-mi-city/);
+  await fits();
+  await open(link({ ...michiganEitc, homeOverrides: { home: "US-MI", year: 2026, cityEffectivePercentOfGross: 1 } }));
+  assert.equal(await cityLine.textContent(), "$240 at 1% · User-entered");
+
   const michigan = structuredClone(owner);
   michigan.home = "US-MI";
   Object.assign(michigan.filingUnit.adults[0], { age: 50, grossAnnualWages: 0, annualQualifyingPension: 75000 });
-  const cityLine = page.locator('#us-estimate [data-line="city-income"]');
   await open(link(michigan));
   const cityGap = "https://github.com/yuorme/tax-visualizer/issues/821";
   assert.equal(await cityLine.locator("a").getAttribute("href"), cityGap);
   assert.match(await cityLine.textContent(), /IRA or pension/);
+  assert.match(await cityTip.getAttribute("data-tip"), /resident schedules/i);
   await topic("Retirement");
   await select("miCityQualifiedPension-1", "qualified");
-  assert.match(await cityLine.textContent(), /^\$0/);
+  assert.equal(await cityLine.textContent(), "$0 · City returns · Default");
   await topic("Household");
   await select("miCityOtherIncome", "investment");
   assert.match(await cityLine.textContent(), /interest, dividends/);
