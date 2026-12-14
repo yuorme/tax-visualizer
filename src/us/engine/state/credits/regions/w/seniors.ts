@@ -36,12 +36,20 @@ export const seniorCredits: CreditRegistry = {
       const members = unit.adults.length + unit.dependents.length;
       const shared = members > 1 || unit.azSharedHome;
       const missingIncome = unit.azPtcHouseholdIncome === undefined && !launch;
-      // Worksheet D allows a loss for each member. A disclosed extra household has no known roster.
+      // Worksheet D allows a loss per resident. Only a confirmed roster bounds those losses
+      // for a senior, blind filer or SSI claim. Legacy wage examples assume no extra residents.
+      const unknownRoster =
+        unit.azSharedHome ??
+        (senior ||
+          unit.adults.some(a => a.legallyBlind) ||
+          unit.azTitleXvi ||
+          unit.azForm201 !== undefined ||
+          unit.azLotForm201 !== undefined);
       const receipts = Math.round(taxableWages(input) + pensions);
       const income =
         unit.azPtcHouseholdIncome ??
         (missingIncome
-          ? unit.azSharedHome
+          ? unknownRoster
             ? 0
             : Math.max(0, receipts - members * number(p, "capital-loss-per-member", "USD/year"))
           : receipts);

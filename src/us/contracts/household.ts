@@ -39,6 +39,8 @@ const workerSchema = z.strictObject({
   idFoodMonths: nonnegativeSchema.int().max(12).optional(),
   // Form RRB-1099-R Box 7 less Box 8, distinct from the taxable pension.
   idRailroadNet: nonnegativeSchema.optional(),
+  // Part of the taxable railroad pension reported on Form 1040 line 1h, outside covered employment.
+  idRailroadDisabilityWages: nonnegativeSchema.optional(),
   idPension: z.enum(["ordinary", "public", "public-disabled", "military", "military-qualified", "railroad"]).optional(),
   nmPension: z.enum(["ordinary", "military", "railroad"]).optional(),
   // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
@@ -440,6 +442,15 @@ export const filingUnitSchema = z
           code: "custom",
           path: ["adults", i, "claimableAsDependent"],
           message: "An exemption allowable on another Ohio return requires federal claimability",
+        });
+      if (
+        adult.idRailroadDisabilityWages !== undefined &&
+        (adult.idPension !== "railroad" || adult.idRailroadDisabilityWages > (adult.annualQualifyingPension ?? 0))
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "idRailroadDisabilityWages"],
+          message: "Railroad disability wages must be part of this earner's taxable railroad pension",
         });
       if ((adult.ohRetirementIncome ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({

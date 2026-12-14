@@ -472,7 +472,7 @@ export function fieldsFor(
         s.filingUnit.nmMedical,
         undefined,
         v => setOptional(s.filingUnit, "nmMedical", v),
-        "Enter PIT-ADJ line 18 expenses excluding guide dogs and separately entered premiums. The calculation adds after-tax premiums. Keep all federal expenses above.",
+        "Include full qualifying long-term care premiums even if federally capped. Exclude guide dogs and separately entered premiums. After-tax premiums are added automatically. Keep the federal amount above.",
       );
     if (s.home === "US-ID" || view.destination === "US-ID") {
       for (const [i, person] of [...adults, ...s.filingUnit.dependents].entries()) {
@@ -602,7 +602,7 @@ export function fieldsFor(
         "Unknown",
         yesNo,
         v => setOptional(unit, "azTitleXvi", v === "" ? undefined : v === "true"),
-        "Include either spouse. Social Security disability insurance alone does not qualify.",
+        `Include either spouse. Social Security disability insurance alone does not qualify. For unknown eligibility, assume no SSI if the possible credit is $${materiality.annualTaxUsd} or less.`,
       );
       if (adults.length + unit.dependents.length === 1)
         choice(
@@ -657,7 +657,7 @@ export function fieldsFor(
             unit.nmPitRc.pensionBasis = v;
           } else if (unit.nmPitRc) delete unit.nmPitRc.pensionBasis;
         },
-        "For PIT-RC line 5 enter both spouses’ gross pension and annuity receipts less the taxable pensions entered under Retirement. Enter zero if fully taxable. Exclude separately reported Social Security and railroad equivalent benefits.",
+        "For PIT-RC line 5 enter both spouses’ gross pension and annuity receipts less the taxable pensions entered under Retirement. Include wholly untaxed pensions. Enter zero if there are no untaxed receipts. Exclude separately reported Social Security and railroad equivalent benefits.",
       );
       numeric(
         "nmPitRcIncome",
@@ -764,6 +764,7 @@ export function fieldsFor(
             delete adult.azPension;
             delete adult.idPension;
             delete adult.idRailroadNet;
+            delete adult.idRailroadDisabilityWages;
             delete adult.nmPension;
             return;
           }
@@ -781,6 +782,11 @@ export function fieldsFor(
               `Earner ${n} annual qualifying pension must be at least Ohio retirement credit income (${adult.ohRetirementIncome}). Clear the field to reset both.`,
             );
           }
+          if (rounded < (adult.idRailroadDisabilityWages ?? 0))
+            throw new FieldError(
+              pensionId,
+              "Include the railroad disability amount in the taxable pension or clear both.",
+            );
           adult.annualQualifyingPension = rounded;
         },
       });
@@ -793,6 +799,23 @@ export function fieldsFor(
           undefined,
           v => setOptional(adult, "idRailroadNet", v),
           "Form 39R line 8b uses RRB-1099-R Box 7 minus repayments in Box 8. Enter the taxable portion as a railroad pension. Exclude RRB-1099 Box 5.",
+        );
+      if ((s.home === "US-ID" || view.destination === "US-ID") && adult.idPension === "railroad" && pension)
+        numeric(
+          `idRailroadDisabilityWages-${n}`,
+          `Earner ${n} Idaho railroad disability on Form 1040 line 1h (USD)`,
+          "money",
+          adult.idRailroadDisabilityWages,
+          undefined,
+          v => {
+            if (v !== undefined && v > pension)
+              throw new FieldError(
+                `idRailroadDisabilityWages-${n}`,
+                "Include this amount in the taxable railroad pension first.",
+              );
+            setOptional(adult, "idRailroadDisabilityWages", v);
+          },
+          "Enter the part of the taxable railroad pension reported as disability wages, or zero if none. Include it in annual qualifying pension only once. Leave it out of employment wages and the separate Box 7 minus Box 8 amount.",
         );
       if (pension) {
         for (const [state, key] of [
@@ -820,7 +843,10 @@ export function fieldsFor(
             s.seniorResidence ? "Ordinary taxable pension" : "Unclassified",
             options,
             v => {
-              if (key === "idPension" && v !== "railroad") delete adult.idRailroadNet;
+              if (key === "idPension" && v !== "railroad") {
+                delete adult.idRailroadNet;
+                delete adult.idRailroadDisabilityWages;
+              }
               if (!v) delete adult[key];
               else if (options.some(([id]) => id === v)) Object.assign(adult, { [key]: v });
             },

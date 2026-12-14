@@ -64,8 +64,12 @@ try {
           await page.selectOption("#us-topic-idPension-1", "railroad");
           await enter("idRailroadNet-1", 20000);
           assert.equal(draft().adults[0].idRailroadNet, 20000);
+          await enter("idRailroadDisabilityWages-1", 4000);
+          assert.equal(draft().adults[0].idRailroadDisabilityWages, 4000);
+          await fits();
           await page.selectOption("#us-topic-idPension-1", "ordinary");
           await page.waitForFunction(() => !location.hash.includes("idRailroadNet"));
+          assert.equal(draft().adults[0].idRailroadDisabilityWages, undefined);
         }
         await page.selectOption("#us-topic", "Household");
         await page.selectOption("#us-level", "Advanced");

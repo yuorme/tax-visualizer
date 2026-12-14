@@ -26,7 +26,9 @@
     "ssi": -527,
     "zero": -25,
     "lot": -325,
-    "capped": [-125, -26]
+    "capped": [-125, -26],
+    "roommate": [234, 299.45],
+    "smallSsi": -40
   },
   "US-ID": {
     "launch": {
@@ -54,7 +56,10 @@
     "food": 155,
     "railroad": [[64736, 27298.5], [59736, 24123]],
     "box5": 21802.22,
-    "snap": [0, -78, -155]
+    "snap": [0, -78, -155],
+    "repayment": [78136, 44061.76],
+    "disability": [74736, 26618],
+    "partialFamily": -465
   },
   "US-NM": {
     "launch": {
@@ -85,6 +90,10 @@
     "guideDog": [0, 0, 28768],
     "basis": [195, 0, -195],
     "allocation": [-779.5, 391.5],
-    "outsideCounty": 0
+    "outsideCounty": 0,
+    "centenarianBenefits": 2533.5,
+    "centenarianCare": 307.25,
+    "longTermCare": [1507, 16091, 1502, 26782],
+    "untaxed": -195
   }
 }

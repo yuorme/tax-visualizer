@@ -100,10 +100,17 @@ export function retirement({ input, program }: BaseRuleContext, agi: number) {
     const statements = benefitStatements(unit);
     // Line 7 removes the taxable pension. Line 8b instead includes RRB-1099-R Box 7 less Box 8.
     const pensions = adults.filter(a => type(a) === "railroad" || (!pension(a) && a.idRailroadNet !== undefined));
-    const missing = pensions.some(a => pension(a) && a.idRailroadNet === undefined);
-    const net = Math.round(decimalSum(...pensions.map(a => a.idRailroadNet ?? pension(a))));
+    // Prior-year repayments can reduce net receipts below the taxable amount. Disability
+    // reported on 1040 line 1h is part of line 7 and a separate component of line 8b.
+    const missingNet = pensions.some(a => a.idRailroadNet === undefined);
+    const missingDisability = pensions.some(a => pension(a) && a.idRailroadDisabilityWages === undefined);
     const deduction = (upper: boolean) => {
-      if (upper && missing) return 0;
+      if (upper && missingNet) return 0;
+      const net = Math.round(
+        decimalSum(
+          ...pensions.flatMap(a => [a.idRailroadNet ?? 0, a.idRailroadDisabilityWages ?? (upper ? pension(a) : 0)]),
+        ),
+      );
       const offset = Math.max(
         0,
         Math.round(
@@ -116,9 +123,14 @@ export function retirement({ input, program }: BaseRuleContext, agi: number) {
       );
       return Math.min(eligible, excess(cap, net + offset));
     };
-    const gap = missing
+    const gap = missingNet
       ? { path: "idRailroadNet", reason: "Form 39R line 8b needs RRB-1099-R Box 7 less Box 8 (#696)" }
-      : { path: "idPension", reason: "Form 39R needs net Box 5 benefits for both spouses (#696)" };
+      : missingDisability
+        ? {
+            path: "idRailroadDisabilityWages",
+            reason: "Confirm railroad disability on Form 1040 line 1h for Form 39R line 8b (#696)",
+          }
+        : { path: "idPension", reason: "Form 39R needs net Box 5 benefits for both spouses (#696)" };
     return {
       subtraction: exempt + deduction(false),
       exemption: 0,
@@ -134,19 +146,35 @@ export function retirement({ input, program }: BaseRuleContext, agi: number) {
       const total = medicalExpenses(input);
       const expenses = amount(input.quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical");
       const premiums = decimalSum(total, -expenses);
-      if (unit.nmMedical === undefined && total >= threshold && premiums < threshold)
-        throw new CoverageError("nmMedical", "Confirm PIT-ADJ line 18 qualifying expenses excluding guide dogs (#794)");
+      // Federal medical expenses can exclude part of a qualified long-term care premium.
+      if (unit.nmMedical === undefined && expenses > 0 && premiums < threshold)
+        throw new CoverageError(
+          "nmMedical",
+          "Confirm PIT-ADJ line 18 expenses including full eligible care premiums and excluding guide dogs (#794)",
+        );
       if (decimalSum(unit.nmMedical ?? 0, premiums) >= threshold) medical = number(p, "medical-exemption", "USD/year");
     }
+    const military = Math.round(
+      decimalSum(
+        ...adults.map(a => (type(a) === "military" ? Math.min(pension(a), number(p, "military-cap", "USD/year")) : 0)),
+      ),
+    );
+    const exemptBenefits =
+      agi <= byStatus(p, "social-security-limit", filingStatus)
+        ? benefits
+        : Math.round(decimalSum(...adults.map(a => a.railroadEquivalentBenefits?.taxable ?? 0)));
+    const independent = railroad + military + exemptBenefits;
+    // Only line 12 depends on the allocation. Keep lines 10, 18, 24 and 25 at both
+    // endpoints and limit the combined exemption to income. Line 13 cannot be stacked.
     if (centenarians)
       return {
-        subtraction: agi,
-        exemption: 0,
+        subtraction: excess(agi, medical),
+        exemption: Math.min(medical, agi),
         medical,
         uncertainty:
           centenarians < adults.length && agi > 0
             ? {
-                minimum: 0,
+                minimum: Math.min(independent, excess(agi, medical)),
                 gap: {
                   path: "nmCommunityIncome",
                   reason: "PIT-ADJ line 12 needs the centenarian's separate and community income (#696)",
@@ -161,16 +189,7 @@ export function retirement({ input, program }: BaseRuleContext, agi: number) {
     );
     const exemption =
       boxes * excess(number(p, "full-exemption", "USD/year"), steps * number(p, "band-reduction", "USD/year"));
-    const military = Math.round(
-      decimalSum(
-        ...adults.map(a => (type(a) === "military" ? Math.min(pension(a), number(p, "military-cap", "USD/year")) : 0)),
-      ),
-    );
-    const exemptBenefits =
-      agi <= byStatus(p, "social-security-limit", filingStatus)
-        ? benefits
-        : Math.round(decimalSum(...adults.map(a => a.railroadEquivalentBenefits?.taxable ?? 0)));
-    return { subtraction: railroad + military + exemptBenefits, exemption: exemption + medical, medical };
+    return { subtraction: independent, exemption: exemption + medical, medical };
   }
   return { subtraction: 0, exemption: 0 };
 }

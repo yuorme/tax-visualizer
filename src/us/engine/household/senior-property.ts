@@ -213,7 +213,9 @@ export function priceSeniorElection(
   // including the preliminary SALT payment, before withholding the household total.
   const retirementGap =
     baseline.status === "incomplete" &&
-    baseline.gaps.find(g => ["idPension", "idRailroadNet", "nmCommunityIncome"].includes(g.path));
+    baseline.gaps.find(g =>
+      ["idPension", "idRailroadNet", "idRailroadDisabilityWages", "nmCommunityIncome"].includes(g.path),
+    );
   if (retirementGap) {
     common.westRetirementBound = "maximum";
     baseline = price(common);

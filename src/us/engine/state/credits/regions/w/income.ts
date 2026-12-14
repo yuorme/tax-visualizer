@@ -1,5 +1,6 @@
 import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import { missing, product } from "../../../../defaults/resolve.ts";
+import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import {
   amount,
@@ -183,13 +184,10 @@ export const incomeCredits: CreditRegistry = {
           );
         return idFoodMonths === undefined || idFoodMonths === full
           ? number(p, "per-person", "USD/year")
-          : roundProduct(idFoodMonths, number(p, "per-month", "USD/month"));
+          : decimalProduct(idFoodMonths, number(p, "per-month", "USD/month"));
       };
       return {
-        amount: [...adults, ...dependents.filter(section24Dependent)].reduce(
-          (sum, person) => sum + personCredit(person),
-          0,
-        ),
+        amount: Math.round(decimalSum(...[...adults, ...dependents.filter(section24Dependent)].map(personCredit))),
       };
     },
   },
@@ -228,13 +226,15 @@ export const incomeCredits: CreditRegistry = {
       const income = pitRcIncome(input);
       if (income > number(p, "modified-gross-income-limit", "USD/year")) return { amount: 0 };
       if (
-        input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
+        input.filingUnit.adults.some(
+          a => a.annualQualifyingPension || (p["extra-age-count"] && outsideWorkingAgeCoverage(a)),
+        ) &&
         input.filingUnit.nmPitRc?.pensionBasis === undefined &&
         !input.jurisdictionInputs.westLaunchClaims
       )
         throw new CoverageError(
           "nmPitRc.pensionBasis",
-          "Confirm pension receipts above taxable pensions for PIT-RC line 5 (#794)",
+          "Confirm untaxed pension receipts, including wholly exempt pensions, for PIT-RC line 5 (#794)",
         );
       const row = rows(p.rows, "rows").find(
         r => income >= number(r, "from", "USD/year") && income <= number(r, "through", "USD/year"),

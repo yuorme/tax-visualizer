@@ -430,6 +430,8 @@ for (const [status, wages, birthdayAdult] of [
   test(`Verified senior destinations rank when adult ${birthdayAdult + 1} turns 65 on January 1`, () => {
     const scenario = household("US-IN", { wages: [...wages], status, entries: noRent });
     Object.assign(scenario.filingUnit.adults[birthdayAdult], { age: 64, januaryFirstBirthday: true });
+    // Confirm the filing household's wages are the full AZ 140PTC line 10, with no other residents.
+    scenario.filingUnit.azPtcHouseholdIncome = wages.reduce<number>((sum, wage) => sum + wage, 0);
     const { results } = calculateHousehold(scenario, year);
     const claimStates = ["US-CO", "US-ID", "US-IA", "US-MO", "US-MT", "US-UT"];
     // Hold prior claims fixed in these destinations while preserving the original personal cases elsewhere.
