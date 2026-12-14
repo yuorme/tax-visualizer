@@ -64,7 +64,10 @@ test("West worksheets price every launch case and retain known discrepancies", (
     }
     passes[state] = (passes[state] ?? 0) + Number(acceptsRun(run));
   }
-  assert.deepEqual(passes, { AZ: 18, CA: 22, CO: 30, HI: 22, ID: 22, MT: 30, NM: 14, OR: 8, UT: 30 });
+  assert.deepEqual(passes, { AZ: 26, CA: 22, CO: 30, HI: 22, ID: 30, MT: 30, NM: 22, OR: 8, UT: 30 });
+  const seniors = results.filter(r => ["AZ", "ID", "NM"].includes(r.state) && r.profile.includes("senior"));
+  assert.equal(seniors.length, 24);
+  for (const r of seniors) assert.ok(acceptsRun(r), r.id);
   const oregon = results.find(r => r.id === "OR/mfj-no-children/owner");
   assert.ok(oregon);
   assert.ok(Math.abs(oregon.handDifferences["or-paid-family-medical-leave"]) < 0.01);

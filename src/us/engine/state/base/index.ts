@@ -12,6 +12,7 @@ import { rules as northeast } from "./regions/ne/index.ts";
 import { rules as southAtlantic } from "./regions/sa/index.ts";
 import { rules as southCentral } from "./regions/sc/index.ts";
 import { rules as west } from "./regions/w/index.ts";
+import { westPensionType } from "./regions/w/retirement.ts";
 import { CoverageError, covered, makeBase, requireElection } from "./shared.ts";
 import type {
   BaseRuleContext,
@@ -33,6 +34,9 @@ export type {
 } from "./types.ts";
 
 const westRetirementBases = new Set([
+  "az-resident-base-v2",
+  "id-resident-base-v2",
+  "nm-resident-base-v2",
   "co-federal-taxable-base-v2",
   "mt-federal-taxable-base-v2",
   "ut-resident-agi-base-v2",
@@ -94,7 +98,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     const westPension = set.status === "available" && set.programs.some(p => westRetirementBases.has(p.program));
     if (
       westPension &&
-      input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
+      input.filingUnit.adults.some(a => a.annualQualifyingPension && !westPensionType(a, input.data.jurisdiction)) &&
       !input.jurisdictionInputs.ordinaryPrivatePension
     )
       throw new CoverageError(

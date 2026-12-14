@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: nm-resident-base
-        program: nm-resident-base
+        program: nm-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -18,6 +18,7 @@ incomeTax:
           - married-filing-jointly
         evidence: &a2
           sources:
+            - p826-nm-adj
             - p4-w-nm-2025
             - p4-w-nm-bill-status
             - p4-w-nm-tax-package
@@ -28,6 +29,28 @@ incomeTax:
             replacement EITC, HB296 50%match died; enacted Chapter31 reviewed and does not alter ordinary wage
             schedule or these credits.
         params:
+          senior-age: { status: available, value: 65, unit: years, evidence: *a2 }
+          centenarian-age: { status: available, value: 100, unit: years, evidence: *a2 }
+          full-exemption: { status: available, value: 8000, unit: USD/year, evidence: *a2 }
+          band-reduction: { status: available, value: 1000, unit: USD/year, evidence: *a2 }
+          military-cap: { status: available, value: 30000, unit: USD/year, evidence: *a2 }
+          medical-minimum: { status: available, value: 28000, unit: USD/year, evidence: *a2 }
+          medical-exemption: { status: available, value: 3000, unit: USD/year, evidence: *a2 }
+          full-through:
+            fields:
+              single: { status: available, value: 18000, unit: USD/year, evidence: *a2 }
+              head-of-household: { status: available, value: 30000, unit: USD/year, evidence: *a2 }
+              married-filing-jointly: { status: available, value: 30000, unit: USD/year, evidence: *a2 }
+          band-width:
+            fields:
+              single: { status: available, value: 1500, unit: USD/year, evidence: *a2 }
+              head-of-household: { status: available, value: 3000, unit: USD/year, evidence: *a2 }
+              married-filing-jointly: { status: available, value: 3000, unit: USD/year, evidence: *a2 }
+          social-security-limit:
+            fields:
+              single: { status: available, value: 100000, unit: USD/year, evidence: *a2 }
+              head-of-household: { status: available, value: 150000, unit: USD/year, evidence: *a2 }
+              married-filing-jointly: { status: available, value: 150000, unit: USD/year, evidence: *a2 }
           starting-base: Federal AGI after Section125/traditional401(k) wage exclusions; federal standard/itemized
             election and supported categories.
           standard-deduction:
@@ -530,7 +553,7 @@ incomeTax:
             evidence: *a6
           negative-agi: First band applies.
       - id: nm-low-income-comprehensive-rebate
-        program: nm-low-income-comprehensive-rebate
+        program: nm-low-income-comprehensive-rebate-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -563,7 +586,9 @@ incomeTax:
           modified-gross-income-proxy: Gross cash wages, pensions, nonmedical care-plan distributions and remaining
             household PIT-RC income. A positive day-care award requires the full household income. Medical benefits,
             SNAP and prior low-income/property rebates are excluded.
-          exemption-count: One per adult/dependent, cap table column at6; assume no blindness, age65 or unentered
+          minimum-age: { status: available, value: 65, unit: years, evidence: *a2 }
+          extra-age-count: { status: available, value: 2, unit: count, evidence: *a2 }
+          exemption-count: Include PIT-RC age and blindness boxes. Assume no unentered
             household member.
           rows:
             - fields:
@@ -1527,12 +1552,11 @@ incomeTax:
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: "Common-case scope per orchestrator #425: No blindness, age65 medical/property
-            credits, special-needs adoption, foster-parent certification, designated
+          derivation: "Common-case scope per orchestrator #425: No special-needs adoption, foster-parent certification, designated
             investment/contribution/business credits, organ donation, teacher or tribal military exceptions."
         params:
           model-enabled: false
-          assumptions: No blindness, age65 medical/property credits, special-needs adoption,
+          assumptions: No special-needs adoption,
             foster-parent certification, designated investment/contribution/business credits, organ donation,
             teacher or tribal military exceptions.
           inventory-note: "Narrow-population parameters are retained in separately flagged
@@ -1624,8 +1648,8 @@ incomeTax:
           rule: "PIT-RC: adoptedchildcertifieddifficult-to-place byCYFDorlicensedagency,claimedasfederaldependent;
             creditannualwhiledependent,includingadultwithqualifyingdisability;
             taxpayernotanotherpersondependent."
-      - id: nm-senior-medical-credit-unmodelled
-        program: nm-senior-medical-credit-unmodelled
+      - id: nm-senior-medical-credit
+        program: nm-senior-medical-credit-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -1636,29 +1660,13 @@ incomeTax:
           - married-filing-jointly
         evidence: *r1
         params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: narrow-population
-          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
-            #425; do not compute this entry."
-          minimum-age:
-            status: available
-            value: 65
-            unit: years
-            evidence: *r1
-          unreimbursed-expense-minimum:
-            status: available
-            value: 28000
-            unit: USD/year
-            evidence: *r1
           credit:
             status: available
             value: 2800
             unit: USD/year
             evidence: *r1
           refundable: true
-          rule: Atleastoneclaimant65+; unreimbursed/uncompensatedmedicalcareexpenses>=28000; notdependentelsewhere.
-            Ageoutside launch; distinctqualifyingexpenseexemptiononPITADJnotduplicated.
+          rule: Use the PIT-ADJ line 18 eligibility test for the same expenses.
   federalSubtraction:
     status: available
     programs:
@@ -1728,8 +1736,39 @@ employeePayroll:
 housingCredits:
   status: available
   programs:
+    - id: nm-senior-property-rebate
+      program: nm-senior-property-rebate-v1
+      stage: housing-credit
+      effective: { from: 2026-01-01, through: 2026-12-31 }
+      filingStatuses: [single, head-of-household, married-filing-jointly]
+      evidence: &nmClaim { sources: [p4-w-nm-rc, p4-w-nm-rc-form, p826-nm-freeze], vintage: "2025", basis: carry-forward, estimated: true, derivation: Carry the fixed PIT-RC table and nonindexed age test pending the 2026 form. }
+      params:
+        refundable: true
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: New Mexico senior or disability valuation freeze
+        minimum-age: { status: available, value: 65, unit: years, evidence: *nmClaim }
+        rent-share: { status: available, value: 0.06, unit: fraction, evidence: *nmClaim }
+        income-step: { status: available, value: 1000, unit: USD/year, evidence: *nmClaim }
+        rebate-cap: { status: available, value: 250, unit: USD/year, evidence: *nmClaim }
+        maximum-liability:
+          - { status: available, value: 20, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 25, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 30, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 35, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 40, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 45, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 50, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 55, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 60, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 75, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 90, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 105, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 120, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 135, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 150, unit: USD/year, evidence: *nmClaim }
+          - { status: available, value: 180, unit: USD/year, evidence: *nmClaim }
     - id: nm-county-low-income-property-rebate
-      program: nm-county-low-income-property-rebate
+      program: nm-county-low-income-property-rebate-v2
       stage: housing-credit
       effective:
         from: 2026-01-01

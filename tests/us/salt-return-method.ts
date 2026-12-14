@@ -78,6 +78,7 @@ export function residentScheduleTax(
       case "ca-behavioral-health-tax":
       case "co-alternative-minimum-tax":
       case "ct-alternative-minimum":
+      case "id-permanent-building-fund-v2":
       case "id-permanent-building-fund":
       case "mn-alternative-minimum-tax":
       case "alternate-net-income-tax":
@@ -222,6 +223,6 @@ export function residentScheduleTax(
     }
   });
   assert.equal(taxes.length, 1, `${data.jurisdiction}: expected one primary resident schedule`);
-  const buildingFund = schedules.find(program => program.program === "id-permanent-building-fund");
+  const buildingFund = schedules.find(program => program.id === "id-permanent-building-fund");
   return taxes[0] + (buildingFund ? amount(buildingFund.params["annual-charge"]) : 0);
 }
