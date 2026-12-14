@@ -1,3 +1,8 @@
+body:has(.us-card dl .info[aria-describedby="tip"]) #tip {
+  width: max-content;
+  max-width: min(420px, calc(100vw - 24px));
+  line-height: 1.3;
+}
 .us-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);

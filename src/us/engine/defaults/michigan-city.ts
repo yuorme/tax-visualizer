@@ -100,7 +100,8 @@ export function michiganCityTax({
   if (wageOverride && weighted === 0 && uncertainty === 0) return undefined;
   const grossWages = decimalSum(...filingUnit.adults.map(a => a.grossAnnualWages));
   const overrideTax = wageOverride ? decimalProduct(0.01, rate.value, grossWages) : 0;
-  const estimated = overrideTax + weighted / statePopulation;
+  const returnTax = weighted / statePopulation;
+  const estimated = overrideTax + returnTax;
   if (uncertainty > materiality.annualTaxUsd * statePopulation) {
     const maximum = overrideTax + (weighted + uncertainty) / statePopulation;
     return missing(
@@ -119,6 +120,7 @@ export function michiganCityTax({
       evidence: schedule.evidence,
     },
     ...(effectivePercentOfGross !== undefined && { effectivePercentOfGross }),
+    ...(wageOverride && { wageOverride: { percent: rate.value, wageTax: overrideTax, retirementTax: returnTax } }),
     evidence: schedule.evidence,
   };
 }

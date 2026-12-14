@@ -554,6 +554,57 @@ async function exercise(page) {
   await open(link({ ...michiganEitc, homeOverrides: { home: "US-MI", year: 2026, cityEffectivePercentOfGross: 1 } }));
   assert.equal(await cityLine.textContent(), "$240 at 1% · User-entered");
 
+  const renter = structuredClone(owner);
+  renter.home = "US-MI";
+  renter.tenure = "renter";
+  renter.household = {};
+  const worker = renter.filingUnit.adults[0];
+  Object.assign(worker, { age: 50, grossAnnualWages: 50000 });
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: viewport.width, height: 500 });
+  async function checkCityTip(expected) {
+    await open(link(renter));
+    await cityTip.click();
+    const tip = page.locator("#tip");
+    await tip.waitFor();
+    assert.match(await tip.textContent(), expected);
+    assert.equal(await tip.textContent(), await cityTip.getAttribute("data-tip"));
+    assert.ok(
+      await tip.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        return (
+          box.left >= 0 &&
+          box.right <= innerWidth &&
+          box.top >= 0 &&
+          box.bottom <= innerHeight &&
+          el.scrollWidth <= el.clientWidth &&
+          el.scrollHeight <= el.clientHeight
+        );
+      }),
+      "City tooltip must fit the viewport without clipping",
+    );
+    await fits();
+  }
+  await checkCityTip(/^Full-year resident.*Weight filed liabilities by 2025 residents including untaxed areas/);
+  worker.grossAnnualWages = 20000;
+  worker.annualQualifyingPension = 5000;
+  worker.iaSurvivorPensions = [
+    {
+      amount: 5000,
+      beneficiary: "insurable-interest",
+      inheritedIra: true,
+      coveredPublicSafetyPlan: false,
+      decedentWouldQualifyByAgeOrDisability: true,
+    },
+  ];
+  renter.homeOverrides = { home: "US-MI", year: 2026, cityEffectivePercentOfGross: 2 };
+  await checkCityTip(/^\$400\.00 on wages at 2% \(User-entered\).*\$2\.63 on retirement \(City returns\)/);
+  assert.match(
+    await cityLine.textContent(),
+    /^\$402\.63 · \$400\.00 on wages at 2% \(User-entered\) · \$2\.63 on retirement \(City returns\)/,
+  );
+  await page.setViewportSize(viewport);
+
   const michigan = structuredClone(owner);
   michigan.home = "US-MI";
   Object.assign(michigan.filingUnit.adults[0], { age: 50, grossAnnualWages: 0, annualQualifyingPension: 75000 });

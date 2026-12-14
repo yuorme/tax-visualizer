@@ -5,6 +5,7 @@ import type { WageEstimate } from "./estimate.ts";
 
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const quantity = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+const cents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
   const el = document.createElement(tag);
@@ -40,14 +41,21 @@ function disclosure(root: HTMLElement, title: string, key: string, initiallyOpen
   return details;
 }
 
-function termWithSource(label: string, evidence: Evidence | undefined, sources: Record<string, string>) {
+function termWithSource(
+  label: string,
+  evidence: Evidence | undefined,
+  sources: Record<string, string>,
+  calculation?: string,
+) {
   const term = element("dt", label);
   if (evidence) {
     const tip = element("button", "i");
     tip.type = "button";
     tip.className = "info";
     tip.setAttribute("aria-label", `Source for ${label.toLowerCase()}`);
-    tip.dataset.tip = evidenceText(evidence, sources);
+    tip.dataset.tip = calculation
+      ? `${calculation} ${evidenceText({ ...evidence, derivation: undefined }, sources)}`
+      : evidenceText(evidence, sources);
     term.append(" ", tip);
   }
   return term;
@@ -91,6 +99,10 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
     const ct40 = county && !(county.status === "available" && county.origin === "User-entered");
     const miCity = id === "city-income" ? estimate.inputs.miCityTax : undefined;
     const input = ct40 ? county : miCity ? miCity.tax : estimate.inputs[key];
+    const override = miCity?.wageOverride;
+    const split =
+      override &&
+      `${cents.format(override.wageTax)} on wages at ${quantity.format(override.percent)}% (User-entered) · ${cents.format(override.retirementTax)} on retirement (City returns)`;
     const rate = miCity
       ? `${miCity.effectivePercentOfGross !== undefined ? ` at ${quantity.format(miCity.effectivePercentOfGross)}%` : ""} · City returns`
       : ct40
@@ -102,11 +114,19 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
     const amount = element("dd");
     if (line.amount === undefined) amount.append(coverageReason(line.reason));
     else {
-      amount.textContent = `${dollars.format(line.amount)}${rate}${origin}`;
+      amount.textContent = split
+        ? `${cents.format(line.amount)} · ${split}`
+        : `${dollars.format(line.amount)}${rate}${origin}`;
       if (line.assumption) amount.append(` · ${line.assumption}`);
     }
     amount.dataset.line = id;
-    lines.append(termWithSource(label, "evidence" in input ? input.evidence : miCity?.evidence, sources), amount);
+    const calculation = split
+      ? `${split}. City returns use exemptions left after wages. The extra tax on retirement is weighted by residents, including untaxed areas.`
+      : miCity?.evidence.derivation;
+    lines.append(
+      termWithSource(label, "evidence" in input ? input.evidence : miCity?.evidence, sources, calculation),
+      amount,
+    );
   }
   local.append(lines);
   root.append(local);
