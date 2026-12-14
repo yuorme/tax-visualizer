@@ -28,7 +28,8 @@ try {
             adults: [
               {
                 id: "adult-1",
-                age: 70,
+                age: home === "US-AZ" ? 60 : 70,
+                ...(home === "US-ID" && { idFoodMonths: 12 }),
                 eligibleSsn: true,
                 grossAnnualWages: 60000,
                 annualHealthPremium: 0,
@@ -53,9 +54,40 @@ try {
           pension,
         );
         await fits();
+        const enter = async (id, value, key = id.split("-")[0]) => {
+          const field = page.locator(`#us-topic-${id}`);
+          await field.fill(String(value));
+          await field.blur();
+          await page.waitForFunction(name => location.hash.includes(name), key);
+        };
+        if (home === "US-ID") {
+          await page.selectOption("#us-topic-idPension-1", "railroad");
+          await enter("idRailroadNet-1", 20000);
+          assert.equal(draft().adults[0].idRailroadNet, 20000);
+          await page.selectOption("#us-topic-idPension-1", "ordinary");
+          await page.waitForFunction(() => !location.hash.includes("idRailroadNet"));
+        }
+        await page.selectOption("#us-topic", "Household");
+        await page.selectOption("#us-level", "Advanced");
+        if (home === "US-ID") {
+          await enter("idFoodMonths-1", 0);
+          await page.waitForFunction(
+            () =>
+              JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0].idFoodMonths ===
+              0,
+          );
+        }
+        if (home === "US-NM") {
+          await enter("nmMedical", 27000);
+          assert.equal(draft().nmMedical, 27000);
+        }
+        await fits();
         await page.selectOption("#us-topic", "Home");
         await page.selectOption("#us-level", "Advanced");
         if (home === "US-AZ") {
+          await page.selectOption("#us-topic-azTitleXvi", "true");
+          await enter("azPtcHouseholdIncome", 0);
+          assert.equal(draft().azTitleXvi, true);
           await page.selectOption("#us-topic-azSharedHome", "false");
           await page.fill("#us-topic-azForm201", "300");
           await page.locator("#us-topic-azForm201").blur();
@@ -64,6 +96,8 @@ try {
           assert.equal(draft().azSharedHome, false);
         }
         if (home === "US-NM") {
+          await enter("nmPensionBasis", 3000, "pensionBasis");
+          assert.equal(draft().nmPitRc.pensionBasis, 3000);
           await page.fill("#us-topic-nmPitRcIncome", "0");
           await page.fill("#us-topic-nmPitRcRent", "5000");
           await page.locator("#us-topic-nmPitRcRent").blur();
@@ -72,6 +106,13 @@ try {
           assert.equal(draft().nmPitRcRent, 5000);
         }
         await fits();
+        if (home !== "US-ID") {
+          await page.selectOption("#us-topic-tenure", "owner");
+          const key = home === "US-NM" ? "nmLotRent" : "azLotForm201";
+          await enter(key, 300);
+          assert.equal(draft()[key], 300);
+          await fits();
+        }
       }
       assert.deepEqual(errors, []);
       await page.close();

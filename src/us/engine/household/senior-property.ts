@@ -203,14 +203,22 @@ export function priceSeniorElection(
     bill.status === "available" &&
     bill.origin === "User-entered" &&
     bill.value > 0;
-  if (!receipts && !pension && !gross) return price(inputs);
-  const common = {
+  const common: JurisdictionInputs = {
     ...inputs,
     ...(receipts && { mtRefundsReceived: 0 }),
     ...(pension && { ordinaryPrivatePension: true }),
   };
-  const baseline = price(common);
-  if (baseline.status === "incomplete") return baseline;
+  let baseline = price(common);
+  // An uncertain filed schedule can belong to an unelected route. Compare both winning returns,
+  // including the preliminary SALT payment, before withholding the household total.
+  const retirementGap =
+    baseline.status === "incomplete" &&
+    baseline.gaps.find(g => ["idPension", "idRailroadNet", "nmCommunityIncome"].includes(g.path));
+  if (retirementGap) {
+    common.westRetirementBound = "maximum";
+    baseline = price(common);
+  }
+  if (baseline.status === "incomplete" || (!retirementGap && !receipts && !pension && !gross)) return baseline;
   // Only the signed election score and the property ledger vary across these cases.
   const score = (e: ScoredElection, v: JurisdictionInputs) =>
     e.score + (v.annualOwnerTax.status === "available" ? v.annualOwnerTax.value : 0);
@@ -239,6 +247,13 @@ export function priceSeniorElection(
     const gap = compare(
       { path: "annualQualifyingPension", reason: "State tax depends on the pension classification (#696)" },
       [{ ...common, pensionFullyExempt: true }],
+    );
+    if (gap) return gap;
+  }
+  if (retirementGap) {
+    const gap = compare(
+      retirementGap,
+      variants.map(v => ({ ...v, westRetirementBound: "minimum" })),
     );
     if (gap) return gap;
   }

@@ -35,6 +35,7 @@ export function pitRcIncome(
   const wages = Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
   const pensions = Math.round(
     decimalSum(
+      unit.nmPitRc?.pensionBasis ?? 0,
       ...unit.adults.flatMap(a => [
         a.annualQualifyingPension ?? 0,
         a.socialSecurityBenefits?.gross ?? 0,

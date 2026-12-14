@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
@@ -39,6 +42,7 @@ for (const code of ["US-AZ", "US-ID", "US-NM"] as const) {
   }
   test(`${code} age and blind boxes`, () => {
     const s = single(code, 50000, 64);
+    if (code === "US-ID") s.filingUnit.adults[0].idFoodMonths = 12;
     const a = s.filingUnit.adults[0];
     assert.equal(base(s).taxableIncome, 33900);
     a.legallyBlind = true;
@@ -62,6 +66,7 @@ for (const code of ["US-AZ", "US-ID", "US-NM"] as const) {
       entries: { annualMortgageInterest: 40000 },
       overrides: { annualPropertyBill: 2000, propertyReliefAlreadyIncluded: true },
     });
+    if (code === "US-ID") for (const adult of s.filingUnit.adults) adult.idFoodMonths = 12;
     Object.assign(s.filingUnit.adults[1], { age: 64, januaryFirstBirthday: true, legallyBlind: true });
     for (let i = 0; i < 2; i++) {
       const r = result(s);
@@ -81,6 +86,7 @@ for (const code of ["US-AZ", "US-ID", "US-NM"] as const) {
   });
   test(`${code} saved claims and owner overrides`, () => {
     const s = household(code, { wages: [60000], adultAge: 70, tenure: "owner" });
+    if (code === "US-ID") s.filingUnit.adults[0].idFoodMonths = 12;
     gap(s, /annualPropertyBill/);
     s.seniorResidence = "launch-2026";
     s.household.homeValue = 100000;
@@ -108,6 +114,7 @@ for (const code of ["US-AZ", "US-ID", "US-NM"] as const) {
   test(`${code} pension bounds`, () => {
     const s = single(code, 80000, 70);
     const a = s.filingUnit.adults[0];
+    if (code === "US-ID") a.idFoodMonths = 12;
     a.annualQualifyingPension = 100;
     assert.equal(base(s).adjustedGrossIncome, code === "US-AZ" ? 74406 : 80100);
     a.annualQualifyingPension = 20000;
@@ -208,12 +215,14 @@ test("ID deduction elections and food", () => {
     [65, 0, false, 0],
   ] as const) {
     const s = single("US-ID", wages, age);
+    s.filingUnit.adults[0].idFoodMonths = 12;
     s.filingUnit.adults[0].legallyBlind = blind;
     const r = result(s);
     assert.equal(r.line("id-permanent-building-fund"), charge);
     assert.equal(r.credit("id-food-credit"), id.food);
   }
   const s = single("US-ID", 120000);
+  s.filingUnit.adults[0].idFoodMonths = 12;
   s.household.annualCharitableGifts = 17000;
   const r = result(s);
   assert.match(r.income.elections.federal, /^itemized/);
@@ -224,6 +233,7 @@ test("ID deduction elections and food", () => {
 test("ID retirement recipients and cap", () => {
   const s = single("US-ID", 40000, 61);
   const a = s.filingUnit.adults[0];
+  a.idFoodMonths = 12;
   a.annualQualifyingPension = id.public;
   a.idPension = "public-disabled";
   assert.equal(base(s).subtractions, 0);
@@ -246,7 +256,7 @@ test("ID retirement recipients and cap", () => {
   const joint = household("US-ID", { wages: [40000, 0], status: "married-filing-jointly", adultAge: 65 });
   const [first, second] = joint.filingUnit.adults;
   for (const person of joint.filingUnit.adults)
-    Object.assign(person, { annualQualifyingPension: 40000, idPension: "public" });
+    Object.assign(person, { annualQualifyingPension: 40000, idPension: "public", idFoodMonths: 12 });
   first.socialSecurityBenefits = { gross: 24000, taxable: 15000, nontaxable: 5000 };
   second.railroadEquivalentBenefits = { gross: 5000, taxable: 4000, nontaxable: 1000 };
   assert.equal(base(joint).subtractions, id.caps[1] - 25000 + 19000);
@@ -304,6 +314,7 @@ test("NM centenarian income and allocation", () => {
   const solo = single("US-NM", 120000, 100);
   assert.equal(base(solo).taxableIncome, 0);
   solo.household.annualUnreimbursedMedical = 28000;
+  solo.filingUnit.nmMedical = 28000;
   assert.equal(result(solo).credit("nm-senior-medical-credit"), nm.medical[1]);
   const s = household("US-NM", { status: "married-filing-jointly", wages: [85000, 5000], adultAge: 99 });
   s.filingUnit.adults[1].age = 100;
@@ -325,11 +336,13 @@ test("NM medical exemption and credit", () => {
   const credit = () => result(s).credit("nm-senior-medical-credit");
   assert.equal(credit(), 0);
   s.household.annualUnreimbursedMedical = 27000;
+  s.filingUnit.nmMedical = 27000;
   assert.equal(credit(), nm.medical[1]);
   assert.equal(base(s).exemptions, nm.medical[0]);
   worker.healthPremiumTreatment = "section125";
   assert.equal(credit(), 0);
   s.household.annualUnreimbursedMedical = 50000;
+  s.filingUnit.nmMedical = 50000;
   s.filingUnit.adults.reverse();
   assert.equal(base(s).election, "itemized");
   assert.equal(credit(), nm.medical[1]);
@@ -404,6 +417,7 @@ test("NM rebate bands and tenure", () => {
   gap(owner, /nmRebateCounty/);
   u.nmRebateCounty = false;
   assert.equal(result(owner).credit("nm-senior-property-rebate"), nm.property[1]);
+  assert.equal(result(owner).credit("nm-county-low-income-property-rebate"), nm.outsideCounty);
   u.nmPitRc.additionalHouseholdIncome = 16001;
   assert.equal(result(owner).credit("nm-senior-property-rebate"), 0);
   u.nmRebateCounty = true;
@@ -413,4 +427,276 @@ test("NM rebate bands and tenure", () => {
   assert.equal(result(owner).credit("nm-senior-property-rebate"), 250);
   u.nmPitRc.additionalHouseholdIncome = 24001;
   assert.equal(result(owner).credit("nm-county-low-income-property-rebate"), 0);
+});
+
+// Re-enter through filed federal lines, independent of the household's preliminary and final election search.
+function filed(s: UsScenario, change?: (unit: UsScenario["filingUnit"]) => void) {
+  const { income, bar } = result(s);
+  const { quantities } = calculateHousehold(s, data(s));
+  assert.ok(quantities.workers.status === "complete");
+  const filingUnit = structuredClone(s.filingUnit);
+  change?.(filingUnit);
+  const input = {
+    data: data(s).jurisdictions[0],
+    filingUnit,
+    quantities,
+    workers: quantities.workers.value,
+    jurisdictionInputs: bar.inputs,
+    elections: income.elections,
+    pass: "final" as const,
+    federal: { pass: "final" as const, lines: income.federal },
+    federalTaxSubtraction: 0,
+  };
+  const bases = calculateStateBase(input, {
+    federalData: year.federal,
+    itemizedIncomeOrSalesTax: income.estimatedStateLocalIncomeTaxPaid.value,
+  });
+  if (bases.status === "incomplete") return bases;
+  const base = bases.value[0];
+  const schedule = calculateStateSchedule({ ...input, base });
+  assert.ok(schedule.status === "complete");
+  return createStateCreditCalculator({ federalData: year.federal })({ ...input, base, schedule: schedule.value });
+}
+function annual(s: UsScenario, expected: number) {
+  const r = result(s);
+  assert.equal(r.bar.tax.netYearlyTax?.toFixed(2), expected.toFixed(2));
+  const again = filed(s);
+  assert.ok(again.status === "complete", JSON.stringify(again.status === "incomplete" && again.gaps));
+  assert.equal(again.value.netIncomeTax, r.income.stateTaxes[0].netIncomeTax);
+  return r;
+}
+function missing(s: UsScenario, remove: (unit: UsScenario["filingUnit"]) => void, expected: RegExp) {
+  const direct = filed(s, remove);
+  const saved = structuredClone(s);
+  remove(saved.filingUnit);
+  gap(saved, expected);
+  assert.equal(direct.status, "incomplete");
+  assert.match(JSON.stringify(direct.gaps), expected);
+}
+test("AZ saved line 10 allows capital losses", () => {
+  const s = single("US-AZ", 4000, 70);
+  Object.assign(s.filingUnit, { azSharedHome: false, azPtcHouseholdIncome: 3500, azForm201: 600 });
+  assert.equal(annual(s, az.loss).credit("az-property-refund"), 100);
+  missing(s, u => delete u.azPtcHouseholdIncome, /azPtcHouseholdIncome/);
+  s.filingUnit.adults[0].grossAnnualWages = 5250;
+  delete s.filingUnit.azPtcHouseholdIncome;
+  gap(s, /azPtcHouseholdIncome/);
+  s.filingUnit.adults[0].grossAnnualWages++;
+  assert.equal(result(s).credit("az-property-refund"), 0);
+});
+test("AZ SSI before age 65 without blindness", () => {
+  const s = single("US-AZ", 0, 60);
+  Object.assign(s.filingUnit, { azPtcHouseholdIncome: 0, azForm201: 600 });
+  gap(s, /azTitleXvi/);
+  const fields = fieldsFor("Home", s, viewSchema.parse({}));
+  for (const id of ["azTitleXvi", "azSharedHome", "azForm201", "azPtcHouseholdIncome"])
+    assert.ok(fields.find(f => f.id === id)?.set, id);
+  fields.find(f => f.id === "azTitleXvi")?.set?.("true");
+  annual(s, az.ssi);
+  missing(s, u => delete u.azTitleXvi, /azTitleXvi/);
+  s.filingUnit.azTitleXvi = false;
+  annual(s, az.zero);
+  delete s.filingUnit.azTitleXvi;
+  s.filingUnit.azPtcHouseholdIncome = 5501;
+  annual(s, az.zero);
+});
+test("AZ zero Form 201 and zero owner payment bypass unresolved claim facts", () => {
+  const renter = single("US-AZ", 0, 70);
+  renter.filingUnit.azForm201 = 0;
+  const owner = household("US-AZ", { adultAge: 70, wages: [0], tenure: "owner", overrides: { annualPropertyBill: 0 } });
+  for (const s of [renter, owner]) {
+    assert.equal(annual(s, az.zero).credit("az-property-refund"), 0);
+    // A zero payment establishes the result before looking up any unresolved income band.
+    const copy = structuredClone(data(s));
+    const credits = copy.jurisdictions[0].housingCredits;
+    assert.ok(credits.status === "available");
+    const claim = credits.programs.find(p => p.id === "az-property-refund");
+    assert.ok(claim);
+    delete claim.params.awards;
+    assert.equal(complete(s, copy).credit("az-property-refund"), 0);
+  }
+});
+test("AZ home sharing compares applied line 15 awards", () => {
+  const s = single("US-AZ", 0);
+  for (const [i, [income, paid]] of [
+    [1751, 100],
+    [3500, 1],
+  ].entries()) {
+    Object.assign(s.filingUnit, { azPtcHouseholdIncome: income, azForm201: paid });
+    assert.equal(annual(s, az.capped[i]).credit("az-property-refund"), paid);
+  }
+  s.filingUnit.azForm201 = 600;
+  gap(s, /azSharedHome/);
+  s.filingUnit.azSharedHome = false;
+  missing(s, u => delete u.azSharedHome, /azSharedHome/);
+});
+for (const code of ["US-AZ", "US-NM"] as const)
+  test(`${code} manufactured home adds qualifying lot rent once`, () => {
+    const s = household(code, { adultAge: 70, wages: [0], tenure: "owner", overrides: { annualPropertyBill: 100 } });
+    const arizona = code === "US-AZ";
+    const key = arizona ? "azLotForm201" : "nmLotRent";
+    if (arizona) s.filingUnit.azPtcHouseholdIncome = 0;
+    else {
+      s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0 };
+      s.filingUnit.nmRebateCounty = false;
+    }
+    const f = fieldsFor("Home", s, viewSchema.parse({})).find(x => x.id === key);
+    assert.ok(f?.set);
+    f.set(arizona ? "300" : "4000");
+    const credit = arizona ? "az-property-refund" : "nm-senior-property-rebate";
+    assert.equal(annual(s, arizona ? az.lot : nm.lot).credit(credit), arizona ? 400 : 250);
+    f.set("1000");
+    assert.equal(result(s).credit(credit), arizona ? 502 : 140);
+    f.set("");
+    assert.equal(result(s).credit(credit), arizona ? 100 : 80);
+  });
+function idJoint(wage: number) {
+  const s = household("US-ID", { wages: [wage, 0], status: "married-filing-jointly", adultAge: 70 });
+  for (const a of s.filingUnit.adults) a.idFoodMonths = 12;
+  Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 80000, idPension: "public" });
+  return s;
+}
+test("ID 39R lines 7 and 8b use separate railroad amounts", () => {
+  for (const [i, [wage, taxable]] of [
+    [85000, 10000],
+    [80000, 5000],
+  ].entries()) {
+    const s = idJoint(wage);
+    const b = s.filingUnit.adults[1];
+    Object.assign(b, { annualQualifyingPension: taxable, idPension: "railroad", idRailroadNet: 20000 });
+    const [subtraction, total] = id.railroad[i];
+    assert.equal(annual(s, total).income.stateReturn.bases[0].subtractions, subtraction);
+    missing(s, u => delete u.adults[1].idRailroadNet, /idRailroadNet/);
+    b.railroadEquivalentBenefits = { gross: 10000, taxable: 4000, nontaxable: 1000 };
+    assert.equal(base(s).subtractions, subtraction - 1000);
+    s.filingUnit.adults.reverse();
+    assert.equal(base(s).subtractions, subtraction - 1000);
+    b.annualQualifyingPension = 0;
+    assert.equal(base(s).subtractions, 74736 - 20000 - 5000 + 4000);
+    b.annualQualifyingPension = taxable;
+    delete b.idRailroadNet;
+    s.filingUnit.adults[1].idPension = "ordinary";
+    assert.equal(base(s).subtractions, taxable + 4000);
+  }
+});
+test("ID Box 5 and missing annuity compare the priced bounds", () => {
+  const s = idJoint(80000);
+  const [a, b] = s.filingUnit.adults;
+  b.socialSecurityBenefits = { gross: 11, taxable: 9 };
+  annual(s, id.box5);
+  for (const nontaxable of [1, 2]) {
+    b.socialSecurityBenefits.nontaxable = nontaxable;
+    annual(s, id.box5);
+  }
+  b.socialSecurityBenefits = { gross: 20000, taxable: 9000, nontaxable: 1000 };
+  missing(
+    s,
+    u => {
+      if (u.adults[1].socialSecurityBenefits) delete u.adults[1].socialSecurityBenefits.nontaxable;
+    },
+    /Box 5/,
+  );
+  delete b.socialSecurityBenefits;
+  Object.assign(b, { annualQualifyingPension: 5000, idPension: "railroad" });
+  a.annualQualifyingPension = 100;
+  assert.ok(result(s).bar.tax.eligibleForRanking);
+  a.annualQualifyingPension = 80000;
+  b.socialSecurityBenefits = { gross: 80000, taxable: 60000, nontaxable: 20000 };
+  assert.equal(base(s).subtractions, 65000);
+});
+test("ID food worksheet excludes SNAP months for filers and nonfilers", () => {
+  const s = single("US-ID", 0, 70);
+  gap(s, /idFoodMonths/);
+  for (const [i, months] of [0, 6, 12].entries()) {
+    s.filingUnit.adults[0].idFoodMonths = months;
+    annual(s, id.snap[i]);
+  }
+  missing(s, u => delete u.adults[0].idFoodMonths, /idFoodMonths/);
+  s.filingUnit.adults[0].grossAnnualWages = 60000;
+  s.filingUnit.adults[0].idFoodMonths = 0;
+  assert.equal(result(s).credit("id-food-credit"), 0);
+  const joint = idJoint(80000);
+  missing(joint, u => delete u.adults[1].idFoodMonths, /idFoodMonths/);
+  joint.filingUnit.adults[1].idFoodMonths = 0;
+  joint.filingUnit.dependents = [child(8)];
+  gap(joint, /idFoodMonths/);
+  joint.filingUnit.dependents[0].idFoodMonths = 6;
+  assert.equal(result(joint).credit("id-food-credit"), 233);
+  joint.seniorResidence = "launch-2026";
+  delete joint.filingUnit.dependents[0].idFoodMonths;
+  assert.equal(result(joint).credit("id-food-credit"), 310);
+});
+test("NM guide dog stays on Schedule A only", () => {
+  const s = single("US-NM", 120000, 70);
+  s.filingUnit.adults[0].legallyBlind = true;
+  s.household.annualUnreimbursedMedical = 28000;
+  gap(s, /nmMedical/);
+  s.filingUnit.nmMedical = 27000;
+  const r = annual(s, nm.guideDog[2]);
+  assert.equal(r.income.stateReturn.bases[0].returnLines.seniorMedicalExemption ?? 0, nm.guideDog[0]);
+  assert.equal(r.credit("nm-senior-medical-credit"), nm.guideDog[1]);
+  assert.equal(r.income.estimatedStateLocalIncomeTaxPaid.value, 4405);
+  assert.equal(r.income.federal.deduction, 23405);
+  missing(s, u => delete u.nmMedical, /nmMedical/);
+  s.filingUnit.nmMedical = 28000;
+  annual(s, 26470);
+  s.filingUnit.adults[0].age = 100;
+  missing(s, u => delete u.nmMedical, /nmMedical/);
+  delete s.filingUnit.nmMedical;
+  s.household.annualUnreimbursedMedical = 0;
+  s.filingUnit.adults[0].annualHealthPremium = 28000;
+  s.filingUnit.adults[0].healthPremiumTreatment = "after-tax";
+  assert.equal(result(s).credit("nm-senior-medical-credit"), 2800);
+});
+test("NM PIT-RC gross pension receipts reach all rebate lines", () => {
+  const s = single("US-NM", 0);
+  s.household.monthlyQualifyingRent = 1000;
+  Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 14000, nmPension: "ordinary" });
+  s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, pensionBasis: 3000 };
+  const r = annual(s, nm.basis[2]);
+  assert.equal(r.credit("nm-low-income-comprehensive-rebate"), nm.basis[0]);
+  assert.equal(r.credit("nm-senior-property-rebate"), nm.basis[1]);
+  missing(
+    s,
+    u => {
+      if (u.nmPitRc) delete u.nmPitRc.pensionBasis;
+    },
+    /pensionBasis/,
+  );
+  s.filingUnit.nmPitRc.pensionBasis = 0;
+  annual(s, -510);
+  s.tenure = "owner";
+  s.homeOverrides = { home: s.home, year: 2026, annualPropertyBill: 360 };
+  s.filingUnit.nmRebateCounty = true;
+  s.filingUnit.nmPitRc.pensionBasis = 10001;
+  assert.equal(result(s).credit("nm-county-low-income-property-rebate"), 0);
+  delete s.filingUnit.nmPitRc.pensionBasis;
+  s.filingUnit.nmPitRc.additionalHouseholdIncome = 22001;
+  assert.equal(result(s).credit("nm-low-income-comprehensive-rebate"), 0);
+});
+test("NM allocation bounds retain known centenarian totals", () => {
+  const both = household("US-NM", { wages: [85000, 5000], status: "married-filing-jointly", adultAge: 100 });
+  missing(
+    both,
+    u => {
+      u.adults[0].age = 99;
+    },
+    /nmCommunityIncome/,
+  );
+  for (const [i, [wage, age, other]] of [
+    [1000, 99, 0],
+    [5000, 66, 40000],
+  ].entries()) {
+    const s = household("US-NM", {
+      wages: [wage, 0],
+      status: "married-filing-jointly",
+      adultAge: age,
+      entries: { monthlyQualifyingRent: 1000 },
+    });
+    s.filingUnit.adults[0].age = 100;
+    s.filingUnit.nmPitRc = { additionalHouseholdIncome: other };
+    annual(s, nm.allocation[i]);
+    s.filingUnit.adults.reverse();
+    annual(s, nm.allocation[i]);
+  }
 });

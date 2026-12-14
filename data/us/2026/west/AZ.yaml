@@ -826,6 +826,7 @@ housingCredits:
         owner-relief-description: Arizona senior valuation freeze
         minimum-age: { status: available, value: 65, unit: years, evidence: *azClaim }
         required-rental-months: { status: available, value: 12, unit: months, evidence: *azClaim }
+        capital-loss-per-member: { status: available, value: 1500, unit: USD/year, evidence: *azClaim }
         alone-first-through: { status: available, value: 1750, unit: USD/year, evidence: *azClaim }
         alone-step: { status: available, value: 100, unit: USD/year, evidence: *azClaim }
         shared-first-through: { status: available, value: 2500, unit: USD/year, evidence: *azClaim }

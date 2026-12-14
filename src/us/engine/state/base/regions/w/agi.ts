@@ -31,7 +31,7 @@ import {
   section68,
   standard,
 } from "./common.ts";
-import { retirement } from "./retirement.ts";
+import { retirement, retirementBase } from "./retirement.ts";
 
 export const arizona: StateBaseFormula = context => {
   const { input, program } = context;
@@ -119,20 +119,22 @@ export const idaho: StateBaseFormula = context => {
     deduction = itemizedAfterTaxRemoval(federal, taxRemoved, 4);
   }
   const build = (care: number) =>
-    makeBase(
-      input,
-      {
-        ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome - healthSubtraction - care - retired.subtraction,
-        subtractions: income.subtractions + healthSubtraction + care + retired.subtraction,
-        deduction:
-          deduction +
-          (program.program === "id-resident-base-v2"
-            ? (federalLines(input).additionalLines.enhancedSeniorDeduction ?? 0)
-            : 0),
-        exemptions: number(program.params, "personal-exemption", "USD/year"),
-      },
-      { healthSubtraction, medicalDeduction: Math.round(medical), ...(care && { dependentCareSubtraction: care }) },
+    retirementBase(context, retired, subtraction =>
+      makeBase(
+        input,
+        {
+          ...income,
+          adjustedGrossIncome: income.adjustedGrossIncome - healthSubtraction - care - subtraction,
+          subtractions: income.subtractions + healthSubtraction + care + subtraction,
+          deduction:
+            deduction +
+            (program.program === "id-resident-base-v2"
+              ? (federalLines(input).additionalLines.enhancedSeniorDeduction ?? 0)
+              : 0),
+          exemptions: number(program.params, "personal-exemption", "USD/year"),
+        },
+        { healthSubtraction, medicalDeduction: Math.round(medical), ...(care && { dependentCareSubtraction: care }) },
+      ),
     );
   const rule = context.programs.find(r => r.program === "id-dependent-care-deduction-v1");
   return [rule ? applyCareRange(context, rule.params, idahoDeduction(context, rule.params), build) : build(0)];
@@ -295,22 +297,24 @@ export const newMexico: StateBaseFormula = context => {
       : 0;
   const lowMiddle = Math.round(perPerson * (input.filingUnit.adults.length + count));
   return [
-    makeBase(
-      input,
-      {
-        ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome + addback - retired.subtraction,
-        subtractions: income.subtractions + retired.subtraction,
-        additions: income.additions + addback,
-        deduction: input.elections.state === "standard" ? standardAmount : federal.deduction,
-        exemptions: dependent + lowMiddle + retired.exemption,
-      },
-      {
-        stateIncomeTaxAddback: addback,
-        dependentDeduction: dependent,
-        lowMiddleExemption: lowMiddle,
-        ...(retired.medical && { seniorMedicalExemption: retired.medical }),
-      },
+    retirementBase(context, retired, subtraction =>
+      makeBase(
+        input,
+        {
+          ...income,
+          adjustedGrossIncome: income.adjustedGrossIncome + addback - subtraction,
+          subtractions: income.subtractions + subtraction,
+          additions: income.additions + addback,
+          deduction: input.elections.state === "standard" ? standardAmount : federal.deduction,
+          exemptions: dependent + lowMiddle + retired.exemption,
+        },
+        {
+          stateIncomeTaxAddback: addback,
+          dependentDeduction: dependent,
+          lowMiddleExemption: lowMiddle,
+          ...(retired.medical && { seniorMedicalExemption: retired.medical }),
+        },
+      ),
     ),
   ];
 };

@@ -36,6 +36,9 @@ const workerSchema = z.strictObject({
   annualQualifyingPension: nonnegativeSchema.optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
   azPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
+  idFoodMonths: nonnegativeSchema.int().max(12).optional(),
+  // Form RRB-1099-R Box 7 less Box 8, distinct from the taxable pension.
+  idRailroadNet: nonnegativeSchema.optional(),
   idPension: z.enum(["ordinary", "public", "public-disabled", "military", "military-qualified", "railroad"]).optional(),
   nmPension: z.enum(["ordinary", "military", "railroad"]).optional(),
   // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
@@ -271,10 +274,16 @@ export const filingUnitSchema = z
     azTitleXvi: z.boolean().optional(),
     azPtcHouseholdIncome: nonnegativeSchema.int().optional(),
     azForm201: nonnegativeSchema.optional(),
+    azLotForm201: nonnegativeSchema.optional(),
+    nmLotRent: nonnegativeSchema.optional(),
+    // Qualifying PIT-ADJ expenses before the separately reported after-tax premiums.
+    nmMedical: nonnegativeSchema.optional(),
     nmPitRcRent: nonnegativeSchema.optional(),
     nmRebateCounty: z.boolean().optional(),
     nmPitRc: z
       .strictObject({
+        // PIT-RC line 5 receipts above the federally taxable pensions of both spouses.
+        pensionBasis: nonnegativeSchema.optional(),
         // Remaining whole-dollar line 12 income of all household members beyond wages, pensions and care benefits.
         // An explicit zero confirms those entries account for the entire household's modified gross income.
         additionalHouseholdIncome: nonnegativeSchema.int().optional(),
@@ -346,6 +355,7 @@ export const filingUnitSchema = z
           // Calendar age on the last day of the year, including adult dependents.
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
+          idFoodMonths: nonnegativeSchema.int().max(12).optional(),
           monthsInHome: nonnegativeSchema.int().max(12),
           // Highest eligible R-10614 rating for this child. Zero confirms no qualifying certificate.
           laCertifiedCareStars: z.int().min(0).max(5).optional(),

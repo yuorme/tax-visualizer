@@ -264,7 +264,7 @@ incomeTax:
     status: available
     programs:
       - id: id-food-credit
-        program: id-food-credit
+        program: id-food-credit-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -276,12 +276,13 @@ incomeTax:
         evidence: &a5
           sources:
             - p4-w-id-food
+            - p826-id-food
           vintage: "2026"
           basis: derived
           estimated: true
           derivation: "Use statutory standard 155 per qualifying resident household person, not optional actual-receipts
-            election up to 250 because receipt totals are absent. Assume legal resident, no SNAP receipt or
-            incarceration during year, not claimed on another return; otherwise months prorate. Conservative
+            election up to 250 because receipt totals are absent. Launch profiles assume full eligibility. Prorate each person's eligible months
+            on Form 40 line 43, excluding SNAP and incarceration. Conservative
             standard election per #425."
         params:
           refundable: true
@@ -301,6 +302,11 @@ incomeTax:
               basis: published
               estimated: false
           election: Standard per-person credit; actual qualifying food sales-tax receipts not entered.
+          per-month:
+            status: available
+            value: 12.92
+            unit: USD/month
+            evidence: *a5
           eligible-months-assumed:
             status: available
             value: 12

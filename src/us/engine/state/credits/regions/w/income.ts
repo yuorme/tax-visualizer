@@ -168,6 +168,31 @@ export const incomeCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => ({ amount: exemptionCount(input) * number(p, "per-person", "USD/year") }),
   },
+  "id-food-credit-v2": {
+    order: 110,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => {
+      const { adults, dependents } = input.filingUnit;
+      const personal = adults.some(outsideWorkingAgeCoverage) && !input.jurisdictionInputs.westLaunchClaims;
+      const full = number(p, "eligible-months-assumed", "months");
+      const personCredit = ({ idFoodMonths }: { idFoodMonths?: number }) => {
+        if (personal && idFoodMonths === undefined)
+          throw new CoverageError(
+            "idFoodMonths",
+            "Confirm Idaho food credit months without SNAP or incarceration (#794)",
+          );
+        return idFoodMonths === undefined || idFoodMonths === full
+          ? number(p, "per-person", "USD/year")
+          : roundProduct(idFoodMonths, number(p, "per-month", "USD/month"));
+      };
+      return {
+        amount: [...adults, ...dependents.filter(section24Dependent)].reduce(
+          (sum, person) => sum + personCredit(person),
+          0,
+        ),
+      };
+    },
+  },
   "mt-earned-income-credit": ordinaryMatch,
   "nm-working-families-credit": {
     order: 100,
@@ -202,6 +227,15 @@ export const incomeCredits: CreditRegistry = {
     calculate: ({ input }, { params: p }) => {
       const income = pitRcIncome(input);
       if (income > number(p, "modified-gross-income-limit", "USD/year")) return { amount: 0 };
+      if (
+        input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
+        input.filingUnit.nmPitRc?.pensionBasis === undefined &&
+        !input.jurisdictionInputs.westLaunchClaims
+      )
+        throw new CoverageError(
+          "nmPitRc.pensionBasis",
+          "Confirm pension receipts above taxable pensions for PIT-RC line 5 (#794)",
+        );
       const row = rows(p.rows, "rows").find(
         r => income >= number(r, "from", "USD/year") && income <= number(r, "through", "USD/year"),
       );

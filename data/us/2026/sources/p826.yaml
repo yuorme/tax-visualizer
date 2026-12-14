@@ -33,6 +33,13 @@ p826-id-ptr:
   vintage: "2026 law or prior form as described in p826.md"
   retrievedOn: "2026-12-14"
   publicationStatus: final
+p826-id-food:
+  label: Form 40 line 43 food tax credit worksheet
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025 form revised March 2026"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
 p826-id-pension:
   label: 63-3022A retirement benefits by recipient and joint limit
   publisher: Idaho Legislature

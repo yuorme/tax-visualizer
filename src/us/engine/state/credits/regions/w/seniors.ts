@@ -12,8 +12,8 @@ export const seniorCredits: CreditRegistry = {
     calculate: ({ input }, { params: p }) => {
       const unit = input.filingUnit;
       const senior = unit.adults.some(a => attainedAge(a) >= number(p, "minimum-age", "years"));
-      if (!senior && !unit.azTitleXvi && !(unit.azTitleXvi === undefined && unit.adults.some(a => a.legallyBlind)))
-        return { amount: 0 };
+      const launch = input.jurisdictionInputs.westLaunchClaims;
+      if (!senior && (unit.azTitleXvi === false || (launch && !unit.azTitleXvi))) return { amount: 0 };
       const owner = input.quantities.tenure === "owner";
       if (
         !owner &&
@@ -21,7 +21,7 @@ export const seniorCredits: CreditRegistry = {
           number(p, "required-rental-months", "months")
       )
         return { amount: 0 };
-      const paid = owner ? ownerBill(input) : unit.azForm201;
+      const paid = owner ? Math.round(ownerBill(input)) + Math.round(unit.azLotForm201 ?? 0) : unit.azForm201;
       if (paid === 0) return { amount: 0 };
 
       const awards = datumArray(p, "awards");
@@ -33,28 +33,42 @@ export const seniorCredits: CreditRegistry = {
             : (a.annualQualifyingPension ?? 0)),
         0,
       );
-      const income = unit.azPtcHouseholdIncome ?? Math.round(taxableWages(input) + pensions);
+      const members = unit.adults.length + unit.dependents.length;
+      const shared = members > 1 || unit.azSharedHome;
+      const missingIncome = unit.azPtcHouseholdIncome === undefined && !launch;
+      // Worksheet D allows a loss for each member. A disclosed extra household has no known roster.
+      const receipts = Math.round(taxableWages(input) + pensions);
+      const income =
+        unit.azPtcHouseholdIncome ??
+        (missingIncome
+          ? unit.azSharedHome
+            ? 0
+            : Math.max(0, receipts - members * number(p, "capital-loss-per-member", "USD/year"))
+          : receipts);
       const award = (column: "shared" | "alone") => {
         const first = number(p, `${column}-first-through`, "USD/year");
         const step = positive(p, `${column}-step`, "USD/year");
         const band = Math.max(0, Math.ceil((income - first) / step));
-        return band >= awards.length ? 0 : arrayNumber(p, "awards", band, "USD/year");
+        const limit = band >= awards.length ? 0 : arrayNumber(p, "awards", band, "USD/year");
+        return Math.min(Math.round(paid ?? limit), limit);
       };
-      const shared = unit.adults.length + unit.dependents.length > 1 || unit.azSharedHome;
       const credit = award(shared ? "shared" : "alone");
-      if (shared === undefined && !input.jurisdictionInputs.westLaunchClaims && award("shared") !== credit)
-        throw new CoverageError("azSharedHome", "Confirm whether anyone shared the home for Form 140PTC (#794)");
-      if (!credit) return { amount: 0 };
+      const maximum = shared === undefined && !launch ? award("shared") : credit;
+      if (!maximum) return { amount: 0 };
+      if (maximum <= materiality.annualTaxUsd && (missingIncome || (!senior && unit.azTitleXvi === undefined)))
+        return { amount: 0 };
       if (!senior && unit.azTitleXvi === undefined)
         throw new CoverageError("azTitleXvi", "Confirm Title XVI SSI eligibility for Form 140PTC (#794)");
-      if (unit.azPtcHouseholdIncome === undefined && !input.jurisdictionInputs.westLaunchClaims)
+      if (missingIncome)
         throw new CoverageError(
           "azPtcHouseholdIncome",
           "Enter Form 140PTC household income excluding Social Security and railroad benefits (#794)",
         );
+      if (maximum - credit > materiality.annualTaxUsd)
+        throw new CoverageError("azSharedHome", "Confirm whether anyone shared the home for Form 140PTC (#794)");
       if (paid === undefined)
         throw new CoverageError("azForm201", "Enter the tax allocation from Form 201 for full-year rent (#794)");
-      return { amount: Math.min(Math.round(paid), credit) };
+      return { amount: credit };
     },
   },
   "nm-senior-medical-credit-v1": {
@@ -75,15 +89,13 @@ export const seniorCredits: CreditRegistry = {
       const maximum = arrayNumber(p, "maximum-liability", band, "USD/year");
       const cap = number(p, "rebate-cap", "USD/year");
       const renter = input.quantities.tenure === "renter";
-      const bill = renter
-        ? roundProduct(
-            Math.round(
-              input.filingUnit.nmPitRcRent ??
-                amount(input.jurisdictionInputs.annualQualifyingRent, "annualQualifyingRent"),
-            ),
-            number(p, "rent-share", "fraction"),
-          )
-        : Math.round(ownerBill(input));
+      const rent = renter
+        ? (input.filingUnit.nmPitRcRent ??
+          amount(input.jurisdictionInputs.annualQualifyingRent, "annualQualifyingRent"))
+        : (input.filingUnit.nmLotRent ?? 0);
+      const bill =
+        (renter ? 0 : Math.round(ownerBill(input))) +
+        roundProduct(Math.round(rent), number(p, "rent-share", "fraction"));
       const rebate = Math.min(cap, Math.max(0, bill - maximum));
       if (
         renter &&
