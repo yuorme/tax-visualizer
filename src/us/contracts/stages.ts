@@ -62,6 +62,9 @@ export interface JurisdictionInputs {
   vtAnnualUnitNetRent?: number;
   dcIncomeTaxPaid?: number;
   dcDisabledOwner?: boolean;
+  dcPropertyTaxPaid?: number;
+  dcDisabilityClaimants?: readonly string[];
+  dcMaximumScheduleH?: true;
   dcLaunchLease?: ResolvedInput<"USD/month">;
   dcScheduleH?: NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"];
   inLakeResidentialCreditClaimed?: boolean;

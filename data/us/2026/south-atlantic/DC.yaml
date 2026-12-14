@@ -35,6 +35,20 @@ incomeTax:
           - married-filing-jointly
           - married-filing-separately
         params:
+          disability-exclusion:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: &disability
+              sources: [p669-dc-gross-income, p702-dc-schedule-i]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          disability-income-under:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *disability
           survivor-minimum-age:
             status: available
             value: 62

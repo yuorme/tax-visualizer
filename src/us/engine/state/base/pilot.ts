@@ -1,3 +1,4 @@
+import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
 import { outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../contracts/stages.ts";
 import type { StateFilingStatus } from "../../../contracts/values.ts";
@@ -7,7 +8,9 @@ import { splitCandidates } from "../../household/split-candidates.ts";
 import { decimalSum } from "../../wage-arithmetic.ts";
 import { newYorkPropertyCredit } from "../credits/ny.ts";
 import { itemizationCredit } from "../credits/shared.ts";
+import { dcIncomeBounds, disabilityGap, pensionGap } from "../dc/income.ts";
 import { dcBillReason, needsDcNetBill } from "../dc/property.ts";
+import { calculateStateSchedule } from "../schedules/index.ts";
 import {
   amount,
   byStatus,
@@ -225,26 +228,58 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
 }
 
 // D-40 lines 10 and 12 reduce District income only. Calculation J assigns the subtraction to its recipient.
-function districtRetirement(
-  { filingUnit, jurisdictionInputs }: BaseRuleContext["input"],
-  params: BaseRuleContext["program"]["params"],
-) {
+function districtRetirement(input: BaseRuleContext["input"], params: BaseRuleContext["program"]["params"]) {
+  const { filingUnit, jurisdictionInputs } = input;
   const survivor = filingUnit.adults.map(adult => {
     const pension = adult.annualQualifyingPension ?? 0;
-    const benefit = adult.dcGovernmentSurvivorBenefits;
-    if ((benefit ?? 0) > pension || (pension && benefit === undefined && !jurisdictionInputs.ordinaryPrivatePension))
-      throw new CoverageError(
-        "annualQualifyingPension",
-        "Enter each recipient’s DC or federal survivor benefits within taxable pension income, or zero for ordinary income (#702). https://github.com/yuorme/tax-visualizer/issues/696",
-      );
+    const benefit = adult.dcGovernmentSurvivorBenefits ?? (jurisdictionInputs.pensionFullyExempt ? pension : 0);
+    if (benefit > pension) throw new CoverageError(pensionGap.path, pensionGap.reason);
     return benefit && adult.age >= number(params, "survivor-minimum-age", "years") ? benefit : 0;
   });
   const benefits = Math.round(taxableBenefitTotal(filingUnit));
   const survivors = Math.round(decimalSum(...survivor));
-  return { survivor, benefits, survivors };
+  const recipients = jurisdictionInputs.dcDisabilityClaimants;
+  if (recipients?.some(id => !filingUnit.adults.some(a => a.id === id)))
+    throw new CoverageError(disabilityGap.path, disabilityGap.reason);
+  const disability = filingUnit.adults.map((a, i) => {
+    if (
+      !recipients?.includes(a.id) ||
+      federalLines(input).adjustedGrossIncome >= number(params, "disability-income-under", "USD/year")
+    )
+      return 0;
+    // The taxpayer confirms the broader household income test. Never subtract the same income twice.
+    const wages = input.workers.find(w => w.workerId === a.id)?.federalIncomeWages ?? 0;
+    return Math.min(
+      number(params, "disability-exclusion", "USD/year"),
+      decimalSum(wages, a.annualQualifyingPension ?? 0, -survivor[i]),
+    );
+  });
+  return { survivor, benefits, survivors, disability, disabilities: Math.round(decimalSum(...disability)) };
 }
 
-function district({ input, program, programs, options }: BaseRuleContext): readonly StateTaxBase[] {
+function district(ctx: BaseRuleContext): readonly StateTaxBase[] {
+  if (ctx.program.program !== "dc-resident-base-2026-v3") return districtBase(ctx);
+  const { input } = ctx;
+  const variants = dcIncomeBounds(input.filingUnit, input.jurisdictionInputs, ctx.program.params);
+  const bases = (jurisdictionInputs: typeof input.jurisdictionInputs) =>
+    districtBase({ ...ctx, input: { ...input, jurisdictionInputs } });
+  const common = bases(variants[0].inputs);
+  // Direct filed worksheets have a fixed allocation. Household elections compare the full returns instead.
+  const tax = (rows: readonly StateTaxBase[]) =>
+    rows.reduce((sum, base) => {
+      const result = calculateStateSchedule({ ...input, base });
+      if (result.status === "incomplete") throw new CoverageError(result.gaps[0].path, result.gaps[0].reason);
+      return sum + result.value.taxBeforeCredits;
+    }, 0);
+  for (const variant of variants.slice(1)) {
+    const gap = variant.gap;
+    if (gap && Math.abs(tax(common) - tax(bases(variant.inputs))) > materiality.annualTaxUsd)
+      throw new CoverageError(gap.path, gap.reason);
+  }
+  return common;
+}
+
+function districtBase({ input, program, programs, options }: BaseRuleContext): readonly StateTaxBase[] {
   const p = program.params;
   const expected = input.elections.federal === "standard" ? "standard" : "itemized";
   requireElection(input.elections.state, [expected]);
@@ -257,7 +292,7 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
   const federal = federalLines(input);
   const retirement = program.program === "dc-resident-base-2026-v3" ? districtRetirement(input, p) : undefined;
   if (retirement) {
-    const removed = retirement.benefits + retirement.survivors;
+    const removed = retirement.benefits + retirement.survivors + retirement.disabilities;
     income.adjustedGrossIncome -= removed;
     income.subtractions += removed;
   }
@@ -292,7 +327,10 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
     const medical = Math.round(finiteAmount(rawMedical, "federal.additionalLines.medicalDeduction"));
     const total =
       Math.round(
-        federal.deduction - federal.allowedSalt + amount(input.jurisdictionInputs.annualOwnerTax, "annualOwnerTax"),
+        federal.deduction -
+          federal.allowedSalt +
+          (input.jurisdictionInputs.dcPropertyTaxPaid ??
+            amount(input.jurisdictionInputs.annualOwnerTax, "annualOwnerTax")),
       ) + Math.round(enhancedSeniorDeduction ?? 0);
     const limited = limitedItemized(
       total,
@@ -313,6 +351,7 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
       ...(retirement && {
         socialSecuritySubtraction: retirement.benefits,
         governmentSurvivorSubtraction: retirement.survivors,
+        ...(retirement.disabilities && { disabilitySubtraction: retirement.disabilities }),
       }),
     },
   );
@@ -351,14 +390,17 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
   );
   const benefitShares = portions(retirement?.benefits ?? 0, benefits);
   const survivorShares = portions(retirement?.survivors ?? 0, retirement?.survivor ?? [0, 0]);
-  const spouseIncome = federalShares.map((share, i) => share - benefitShares[i] - survivorShares[i]);
+  const disabledShares = portions(retirement?.disabilities ?? 0, retirement?.disability ?? [0, 0]);
+  const spouseIncome = federalShares.map(
+    (share, i) => share - benefitShares[i] - survivorShares[i] - disabledShares[i],
+  );
   return input.filingUnit.adults.map((a, i) => ({
     ...combined,
     unitId: `state-unit:${a.id}`,
     adultIds: [a.id],
     filingStatus: "married-filing-separately",
     adjustedGrossIncome: spouseIncome[i],
-    subtractions: benefitShares[i] + survivorShares[i],
+    subtractions: benefitShares[i] + survivorShares[i] + disabledShares[i],
     deduction: allocation[i],
     federalTaxSubtraction: i === 0 ? combined.federalTaxSubtraction : 0,
     exemptions: i === 0 ? combined.exemptions : 0,
@@ -372,6 +414,7 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
         federalAdjustedGrossIncome: federalShares[i],
         socialSecuritySubtraction: benefitShares[i],
         governmentSurvivorSubtraction: survivorShares[i],
+        ...(retirement.disabilities && { disabilitySubtraction: disabledShares[i] }),
       }),
       separateOnOneReturn: 1,
       combinedAdjustedGrossIncome: combined.adjustedGrossIncome,

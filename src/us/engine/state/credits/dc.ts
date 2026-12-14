@@ -1,3 +1,4 @@
+import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
 import { attainedAge, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { Evidence } from "../../../contracts/values.ts";
 import { type Fields, program as federalProgram } from "../../federal/parameters.ts";
@@ -21,7 +22,7 @@ import {
 import type { CreditInput, CreditRegistry } from "./types.ts";
 
 // Pre-launch US coverage policy. This is a bound on uncertainty, independent of the statutory credit cap.
-const elcMateriality = 15;
+const elcMateriality = materiality.annualTaxUsd;
 type CarePayment = NonNullable<
   NonNullable<CreditInput["filingUnit"]["dependents"][number]["dcChildCare"]>["payments"]
 >[number];
@@ -182,7 +183,11 @@ function scheduleHSenior(input: CreditInput, params: Fields, claimants: ReturnTy
       "dcScheduleH.eligibleClaimantIds",
       "Update the filing adults eligible for the housing payment (#702)",
     );
-  const candidates = eligible ? claimants.filter(adult => eligible.includes(adult.id)) : claimants;
+  const candidates = input.jurisdictionInputs.dcLaunchLease
+    ? claimants.slice(0, 1)
+    : eligible
+      ? claimants.filter(adult => eligible.includes(adult.id))
+      : claimants;
   if (!candidates.length) return null;
   const minimum = number(params, "senior-minimum-age", "years");
   if (candidates.every(adult => adult.age >= minimum) || (eligible && candidates.some(adult => adult.age >= minimum)))
@@ -190,6 +195,10 @@ function scheduleHSenior(input: CreditInput, params: Fields, claimants: ReturnTy
   if (candidates.every(adult => attainedAge(adult) < minimum)) return false;
   if (candidates.some(adult => adult.age >= minimum))
     return new CoverageError("dcScheduleH.claimantId", "Identify the eligible owner of record or rent payer (#702)");
+  return januaryGap();
+}
+
+function januaryGap() {
   return new CoverageError(
     "dcScheduleH.claimantAge",
     "The Schedule H age-70 rule for a January 1 birthday needs OTR confirmation (#702). https://github.com/yuorme/tax-visualizer/issues/686",
@@ -508,16 +517,56 @@ export const districtCredits: CreditRegistry = {
         }
       }
       // The owner bill is net of bill relief. Schedule H is a separate income-tax refund.
+      const rent = renter
+        ? scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount)
+        : 0;
       const tax = renter
-        ? rentTax(scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount))
+        ? rentTax(rent)
         : Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
-      const ordinary = income > ordinaryCap ? 0 : award(tax, ordinaryRate);
-      const seniorAward = senior === false ? ordinary : award(tax, seniorRate);
-      if (senior instanceof CoverageError && ordinary !== seniorAward) throw senior;
-      if (seniorAward > 0 && !facts?.eligibleClaimantIds && claimants.length < input.filingUnit.adults.length)
-        throw new CoverageError(
-          "dcScheduleH.eligibleClaimantIds",
-          "Confirm the selected claimant owned the home of record or paid the qualifying rent (#702)",
+      const ordinary = (value: number) => (income > ordinaryCap ? 0 : award(value, ordinaryRate));
+      const uncertain = (common: number, other: number, error: CoverageError) => {
+        if (Math.abs(common - other) > materiality.annualTaxUsd) throw error;
+        return { amount: input.jurisdictionInputs.dcMaximumScheduleH ? Math.max(common, other) : common, evidence };
+      };
+      const payers = facts?.eligibleClaimantIds;
+      if (
+        rent &&
+        !input.jurisdictionInputs.dcLaunchLease &&
+        input.filingUnit.adults.length > 1 &&
+        payers?.length !== 1
+      ) {
+        const share = facts?.rentShare;
+        const first = decimalProduct(share?.monthly ?? 0, entireYear);
+        if (!share || !payers?.includes(share.id) || first > rent)
+          return uncertain(
+            0,
+            Math.max(ordinary(tax), award(tax, seniorRate)),
+            new CoverageError(
+              "dcScheduleH.rentShare",
+              "Identify the rent payer or enter each spouse’s share of the final rent (#794)",
+            ),
+          );
+        // §47-1806.06(b)(8) permits one claim. Compare awards after assigning each payer's own rent.
+        const minimum = number(params, "senior-minimum-age", "years");
+        const best = (january: boolean) =>
+          Math.max(
+            ...claimants.map(a => {
+              const own = rentTax(a.id === share.id ? first : decimalSum(rent, -first));
+              return (january ? attainedAge(a) : a.age) >= minimum ? award(own, seniorRate) : ordinary(own);
+            }),
+          );
+        return uncertain(best(false), best(true), januaryGap());
+      }
+      const seniorAward = senior === false ? ordinary(tax) : award(tax, seniorRate);
+      if (senior instanceof CoverageError) return uncertain(ordinary(tax), seniorAward, senior);
+      if (!payers && claimants.length < input.filingUnit.adults.length)
+        return uncertain(
+          0,
+          seniorAward,
+          new CoverageError(
+            "dcScheduleH.eligibleClaimantIds",
+            "Confirm the selected claimant owned the home of record or paid the qualifying rent (#702)",
+          ),
         );
       return { amount: seniorAward, evidence };
     },

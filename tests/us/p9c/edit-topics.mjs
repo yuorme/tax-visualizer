@@ -88,6 +88,8 @@ async function exercise(page) {
   await select("dcClaimant", "adult:owner");
   assert.equal(await total(), "$18,933");
   assert.deepEqual((await share()).homeOverrides.dcScheduleH, { claimantId: "owner" });
+  await select("dcClaimant", "");
+  assert.equal((await share()).homeOverrides.dcScheduleH, undefined);
   district.homeOverrides.dcScheduleH = { claimantId: "removed", eligibleClaimantIds: ["removed"] };
   await open(link(district));
   await topic("Home");
@@ -101,6 +103,12 @@ async function exercise(page) {
     "https://github.com/yuorme/tax-visualizer/issues/794",
   );
   await select("relief", "true");
+  await select("dcDisabledOwner", "true");
+  await select("dcDisabilityClaimants", "adult:owner");
+  assert.deepEqual((await share()).homeOverrides.dcDisabilityClaimants, ["owner"]);
+  await select("dcDisabledOwner", "");
+  await fill("dcPropertyTaxPaid", 0);
+  assert.equal((await share()).homeOverrides.dcPropertyTaxPaid, 0);
   await fill("dcIncomeTaxPaid", 4000);
   assert.equal((await share()).homeOverrides.dcIncomeTaxPaid, 4000);
   await select("tenure", "renter");
@@ -119,6 +127,26 @@ async function exercise(page) {
   await fill("annualQualifyingPension-1", 20000);
   await fill("dcSurvivor-1", 10000);
   assert.equal((await share()).filingUnit.adults[0].dcGovernmentSurvivorBenefits, 10000);
+  await fits();
+  const sharedRent = structuredClone(district);
+  sharedRent.tenure = "renter";
+  sharedRent.housingSubsidyStatus = "unsubsidized";
+  sharedRent.household.monthlyQualifyingRent = 1400;
+  sharedRent.filingUnit.filingStatus = "married-filing-jointly";
+  sharedRent.filingUnit.adults = [70, 69].map((age, i) => ({
+    ...district.filingUnit.adults[0],
+    id: `payer-${i}`,
+    age,
+    grossAnnualWages: 25000,
+  }));
+  delete sharedRent.homeOverrides;
+  await open(link(sharedRent));
+  await topic("Home");
+  await level("Advanced");
+  await select("dcEligible", "all");
+  await fill("dcRentShare", 200);
+  assert.equal(await total(), "$3,383");
+  assert.deepEqual((await share()).homeOverrides.dcScheduleH.rentShare, { id: "payer-0", monthly: 200 });
   await fits();
   await open(link({ ...owner, home: "US-NE", seniorResidence: "launch-2026", household: {} }));
   await topic("Home");

@@ -565,6 +565,9 @@ export const homeOverridesSchema = z
       .optional(),
     dcIncomeTaxPaid: nonnegativeSchema.optional(),
     dcDisabledOwner: z.boolean().optional(),
+    dcPropertyTaxPaid: nonnegativeSchema.optional(),
+    // Line 7a recipients who meet the household income and disability tests. An empty list confirms none.
+    dcDisabilityClaimants: z.array(z.string().min(1)).optional(),
     dcScheduleH: z
       .strictObject({
         claimantId: z.string().min(1).optional(),
@@ -572,6 +575,7 @@ export const homeOverridesSchema = z
         claimantAge: nonnegativeSchema.int().optional(),
         // Filing adults who were owners of record or rent-paying tenants for the entered qualifying payment.
         eligibleClaimantIds: z.array(z.string().min(1)).optional(),
+        rentShare: z.strictObject({ id: z.string().min(1), monthly: nonnegativeSchema }).optional(),
         priorDcOwnerMonths: nonnegativeSchema.int().max(12).optional(),
         finalDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
@@ -728,7 +732,13 @@ export const homeOverridesSchema = z
       ctx.addIssue({ code: "custom", message: "Choose an Indiana county or enter an effective county rate" });
     if (o.home !== "US-VT" && (o.vtHomestead !== undefined || o.vtAnnualUnitNetRent !== undefined))
       ctx.addIssue({ code: "custom", message: "Vermont housing credit inputs require a Vermont home" });
-    if ((o.dcIncomeTaxPaid !== undefined || o.dcDisabledOwner !== undefined) && o.home !== "US-DC")
+    if (
+      (o.dcIncomeTaxPaid !== undefined ||
+        o.dcDisabledOwner !== undefined ||
+        o.dcDisabilityClaimants ||
+        o.dcPropertyTaxPaid !== undefined) &&
+      o.home !== "US-DC"
+    )
       ctx.addIssue({ code: "custom", message: "DC tax payments and owner relief require a DC home" });
     if (o.dcScheduleH && o.home !== "US-DC")
       ctx.addIssue({ code: "custom", path: ["dcScheduleH"], message: "Requires a District of Columbia home" });
@@ -823,6 +833,7 @@ export const scenarioSchema = z
     const housing = s.homeOverrides?.dcScheduleH;
     if (housing) {
       const rentalFacts =
+        housing.rentShare !== undefined ||
         housing.finalDcRentalMonths !== undefined ||
         housing.priorDcRentalMonths !== undefined ||
         housing.priorDcOwnerMonths !== undefined ||

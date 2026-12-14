@@ -428,7 +428,13 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     ...(overrides?.ndPropertyRelief && { ndPropertyRelief: overrides.ndPropertyRelief }),
     ...(overrides?.dcIncomeTaxPaid !== undefined && { dcIncomeTaxPaid: overrides.dcIncomeTaxPaid }),
     ...(overrides?.dcDisabledOwner && { dcDisabledOwner: true }),
-    ...(overrides?.dcScheduleH && { dcScheduleH: overrides.dcScheduleH }),
+    ...(overrides?.dcDisabilityClaimants && { dcDisabilityClaimants: overrides.dcDisabilityClaimants }),
+    ...(overrides?.dcPropertyTaxPaid !== undefined &&
+      (quantities.tenure === "owner" || overrides.dcScheduleH?.priorDcOwnerMonths) && {
+        dcPropertyTaxPaid: overrides.dcPropertyTaxPaid,
+      }),
+    ...(overrides?.dcScheduleH &&
+      Object.values(overrides.dcScheduleH).some(v => v !== undefined) && { dcScheduleH: overrides.dcScheduleH }),
     ...(overrides?.marylandLocality && { marylandLocality: overrides.marylandLocality }),
     ...(overrides?.mnPaidLeaveWithheld !== undefined && { mnPaidLeaveWithheld: overrides.mnPaidLeaveWithheld }),
     ...(overrides?.mnPaidLeaveEmployerPickup !== undefined && {
@@ -501,7 +507,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       "Enter the Indiana property bill after senior or blindness relief (#696)",
     );
   // The final DC lease determines Schedule H. Tax paid on the former home still enters the ledger and Schedule A.
-  const housing = overrides?.dcScheduleH;
+  const housing = inputs.dcScheduleH;
   if (housing?.priorDcOwnerMonths)
     inputs.annualOwnerTax =
       overrides?.annualPropertyBill === undefined
@@ -509,7 +515,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
             status: "missing",
             unit: "USD/year",
             reason:
-              "Enter the actual DC tax paid on the former home (#702). https://github.com/yuorme/tax-visualizer/issues/794",
+              "Enter the DC bill after relief on the former home (#702). https://github.com/yuorme/tax-visualizer/issues/794",
             path: "annualPropertyBill",
           }
         : entered(overrides.annualPropertyBill, "USD/year");

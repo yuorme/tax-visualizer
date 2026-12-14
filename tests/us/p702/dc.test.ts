@@ -9,7 +9,7 @@ import { createStateCreditCalculator } from "../../../src/us/engine/state/credit
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
-import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete, household, near, year } from "../p414-south-central/production.ts";
 import golden from "./dc-golden.json" with { type: "json" };
@@ -173,7 +173,8 @@ test("DC owner bill", () => {
   o.annualPropertyBill = 5000;
   assert.equal(complete(s, data).tax("property"), 5000);
   gap(edit(s, { dcDisabledOwner: "true" }), golden.gross.gap);
-  assert.equal(complete(edit(s, { relief: "true" }), data).tax("property"), 5000);
+  edit(s, { relief: "true" });
+  assert.equal(complete(edit(s, { dcDisabilityClaimants: "none" }), data).tax("property"), 5000);
   const parcel = launch("single-senior-retired", "owner");
   const { quantities } = calculateHousehold(parcel, data);
   const inputs = resolveJurisdictionInputs({ scenario: parcel, quantities, data: data.jurisdictions[0] });
@@ -234,7 +235,7 @@ test("DC retirement income", () => {
   a.annualQualifyingPension = 20000;
   gap(s, golden.unclassified.gap);
   a.age = 61;
-  gap(s, golden.unclassified.gap);
+  assert.equal(complete(s, data).income.stateReturn.bases[0].adjustedGrossIncome, 80050);
   edit(s, { "dcSurvivor-1": "10000" }, "Retirement");
   for (const [age, expected] of [
     [61, golden.age61],
@@ -348,4 +349,266 @@ test("DC launch returns", () => {
     assert.equal(Number(row.bar.tax.netYearlyTax?.toFixed(2)), total, id);
     assert.equal(row.tax("property"), tenure === "owner" ? 2550 : 0);
   }
+});
+
+function resolved(s: UsScenario) {
+  const { quantities } = calculateHousehold(s, data);
+  return resolveJurisdictionInputs({ scenario: s, quantities, data: data.jurisdictions[0] });
+}
+
+test("DC actual property payments leave the bill and H intact", () => {
+  const s = owner();
+  s.household.annualMortgageInterest = 25000;
+  Object.assign(s.homeOverrides, { annualPropertyBill: 4000, dcIncomeTaxPaid: 0 });
+  const paid = complete(s, data);
+  near(paid.bar.tax.netYearlyTax, 16394.825, "paid");
+  const row = check(edit(s, { dcPropertyTaxPaid: "0" }), golden.unpaid);
+  assert.equal(row.tax("property"), 4000);
+  assert.equal(row.income.federal.taxableIncome, 49353);
+  const input = filed(s);
+  for (const pass of ["preliminary", "final"] as const) {
+    const base = calculateStateBase(
+      pass === "final"
+        ? input
+        : {
+            ...input,
+            pass,
+            federalTaxSubtraction: 0,
+            federal: { pass, linesBeforeIncomeTaxSalt: input.federal.lines },
+          },
+    );
+    assert.equal(base.status, "complete");
+    assert.equal(base.value[0].taxableIncome, 49353);
+  }
+  assert.equal(check(edit(s, { dcPropertyTaxPaid: "2000" }), golden.partial).income.federal.taxableIncome, 47353);
+  assert.equal(edit(s, { tenure: "renter" }).homeOverrides?.dcPropertyTaxPaid, undefined);
+});
+
+test("DC disability recipient confirmation and household cap", () => {
+  const s = owner();
+  const a = s.filingUnit.adults[0];
+  a.age = 40;
+  s.homeOverrides.annualPropertyBill = 5000;
+  const before = filed(s);
+  gap(edit(s, { dcDisabledOwner: "true" }), "dcDisabilityClaimants");
+  before.jurisdictionInputs.dcDisabledOwner = true;
+  assert.equal(calculateStateBase(before).status, "incomplete");
+  const confirmed = complete(edit(s, { dcDisabilityClaimants: "adult:adult-0" }), data);
+  near(confirmed.bar.tax.netYearlyTax, 23090.825, "disability wages");
+  assert.equal(confirmed.line("dc-resident-schedule"), golden.disabled.wages);
+  assert.equal(confirmed.income.stateReturn.bases[0].taxableIncome, 55050);
+  assert.equal(complete(edit(s, { dcDisabilityClaimants: "none" }), data).line("dc-resident-schedule"), 3930);
+  edit(s, { dcDisabilityClaimants: "" });
+  a.grossAnnualWages = 100000;
+  assert.equal(complete(s, data).income.stateReturn.bases[0].adjustedGrossIncome, 100000);
+  a.grossAnnualWages = 99999;
+  gap(s, "dcDisabilityClaimants");
+  a.grossAnnualWages = 15000;
+  assert.equal(complete(s, data).income.stateReturn.bases[0].taxableIncome, 0);
+  Object.assign(a, {
+    age: 63,
+    grossAnnualWages: 0,
+    annualQualifyingPension: 50000,
+    dcGovernmentSurvivorBenefits: 0,
+    socialSecurityBenefits: { gross: 10000, taxable: 8500, nontaxable: 1500 },
+  });
+  s.homeOverrides.annualPropertyBill = 4000;
+  gap(s, "dcDisabilityClaimants");
+  const row = check(edit(s, { dcDisabilityClaimants: "adult:adult-0" }), golden.disabled);
+  assert.equal(row.line("dc-resident-schedule"), 1302);
+  assert.equal(row.income.stateReturn.bases[0].taxableIncome, 25000);
+  const joint = owner(true);
+  edit(joint, { dcEligible: "all", dcDisabledOwner: "true" });
+  const input = filed(edit(joint, { dcDisabilityClaimants: "adult:adult-1" }));
+  const split = calculateStateBase(input, { filing: "separate-on-one-return" });
+  assert.equal(split.status, "complete");
+  assert.deepEqual(
+    split.value.map(b => b.adjustedGrossIncome),
+    [40025, 30025],
+  );
+  assert.equal(
+    complete(edit(joint, { dcDisabilityClaimants: "all" }), data).income.stateReturn.bases.reduce(
+      (n, b) => n + b.adjustedGrossIncome,
+      0,
+    ),
+    60050,
+  );
+});
+
+test("DC pension bounds include the gross bill, respect age and preserve explicit amounts", () => {
+  const s = owner();
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { annualQualifyingPension: 16000, grossAnnualWages: 0 });
+  s.homeOverrides.annualPropertyBill = 1000;
+  check(s, golden.lowPension);
+  assert.equal(calculateStateBase(filed(s)).status, "complete");
+  Object.assign(a, {
+    annualQualifyingPension: 20000,
+    socialSecurityBenefits: { gross: 24000, taxable: 3500, nontaxable: 20500 },
+  });
+  s.homeOverrides.annualPropertyBill = 2550;
+  check(s, golden.retired);
+  delete a.socialSecurityBenefits;
+  Object.assign(a, { annualQualifyingPension: 150, grossAnnualWages: 60000 });
+  check(s, golden.smallPension);
+  assert.equal(calculateStateBase(filed(s)).status, "complete");
+  Object.assign(s.homeOverrides, { annualPropertyBill: 7, propertyReliefAlreadyIncluded: false });
+  gap(s, "annualPropertyBill");
+  s.homeOverrides.annualPropertyBill = 6;
+  assert.equal(complete(s, data).tax("property"), 6);
+  a.annualQualifyingPension = 20000;
+  gap(s, "annualQualifyingPension");
+  a.age = 61;
+  const young = filed(s);
+  assert.equal(calculateStateBase(young).status, "complete");
+  a.age = 62;
+  assert.equal(calculateStateBase(young).status, "incomplete");
+});
+
+test("DC H inclusive award spread on household and filed claims", () => {
+  const s = owner();
+  Object.assign(s.filingUnit.adults[0], { age: 69, januaryFirstBirthday: true });
+  s.homeOverrides.annualPropertyBill = 2416;
+  check(s, golden.january);
+  const input = filed(s);
+  const schedule = calculateStateSchedule(input);
+  assert.equal(schedule.status, "complete");
+  const credits = createStateCreditCalculator({ federalData: year.federal });
+  const bill = input.jurisdictionInputs.annualOwnerTax;
+  assert.equal(bill.status, "available");
+  for (const [value, expected] of [
+    [2405, "complete"],
+    [2416, "complete"],
+    [2417, "incomplete"],
+  ] as const) {
+    const result = credits({
+      ...input,
+      schedule: schedule.value,
+      jurisdictionInputs: { ...input.jurisdictionInputs, annualOwnerTax: { ...bill, value } },
+    });
+    assert.equal(result.status, expected);
+  }
+  const joint = owner(true);
+  joint.homeOverrides.annualPropertyBill = 2405;
+  assert.equal(complete(joint, data).credit("dc-schedule-h"), 0);
+  s.homeOverrides.annualPropertyBill = 2416;
+  Object.assign(s.filingUnit.adults[0], { grossAnnualWages: 79900, annualQualifyingPension: 150 });
+  gap(s, "annualQualifyingPension");
+  s.filingUnit.adults[0].dcGovernmentSurvivorBenefits = 0;
+  assert.equal(complete(s, data).credit("dc-schedule-h"), 0);
+  s.homeOverrides.annualPropertyBill = 2417;
+  gap(s, "dcScheduleH.claimantAge");
+});
+
+test("DC shared rent prices each filer separately", () => {
+  const s = household("US-DC", {
+    status: "married-filing-jointly",
+    wages: [25000, 25000],
+    entries: { monthlyQualifyingRent: 1400 },
+  });
+  s.housingSubsidyStatus = "unsubsidized";
+  s.filingUnit.adults[0].age = 70;
+  s.filingUnit.adults[1].age = 69;
+  gap(edit(s, { dcEligible: "all" }), "dcScheduleH.rentShare");
+  check(edit(s, { dcRentShare: "200" }), golden.sharedRent);
+  assert.equal(complete(edit(s, { dcClaimant: "adult:adult-0" }), data).credit("dc-schedule-h"), 0);
+  check(edit(s, { dcClaimant: "adult:adult-1" }), golden.sharedRent);
+  edit(s, { dcClaimant: "", dcRentShare: "1200" });
+  assert.equal(complete(s, data).credit("dc-schedule-h"), 1380);
+  assert.equal(complete(edit(s, { dcRentShare: "", monthlyQualifyingRent: "0" }), data).credit("dc-schedule-h"), 0);
+});
+
+test("DC clears empty claims and restores the unedited launch lease", () => {
+  const s = launch("single-senior-retired", "renter");
+  edit(s, { dcClaimant: `adult:${s.filingUnit.adults[0].id}` });
+  assert.equal(resolved(s).dcLaunchLease, undefined);
+  const cleared = edit(s, { dcClaimant: "" });
+  assert.equal(cleared.homeOverrides?.dcScheduleH, undefined);
+  for (const scenario of [
+    cleared,
+    { ...cleared, homeOverrides: { home: cleared.home, year: cleared.year, dcScheduleH: {} } },
+  ]) {
+    assert.equal(Number(complete(scenario, data).bar.tax.netYearlyTax?.toFixed(2)), -698.2);
+  }
+  edit(s, { tenure: "owner" });
+  edit(s, { dcEligible: "all" });
+  assert.equal(edit(s, { tenure: "renter" }).homeOverrides?.dcScheduleH, undefined);
+  assert.ok(resolved(s).dcLaunchLease);
+});
+
+test("DC reverse survivor edits report the pension field", () => {
+  const s = owner();
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { annualQualifyingPension: 20000, dcGovernmentSurvivorBenefits: 10000 });
+  for (const n of ["5000", "0"])
+    assert.throws(() => edit(s, { "annualQualifyingPension-1": n }, "Retirement"), {
+      fieldId: "annualQualifyingPension-1",
+    });
+  edit(s, { "annualQualifyingPension-1": "5000", "dcSurvivor-1": "3000" }, "Retirement");
+  assert.equal(a.dcGovernmentSurvivorBenefits, 3000);
+});
+
+test("DC resolver rejects conflicting launch and former-home facts", () => {
+  const disabled = launch("single-senior-retired", "owner");
+  disabled.homeOverrides = { home: "US-DC", year: 2026, dcDisabledOwner: true };
+  assert.equal(resolved(disabled).annualOwnerTax.status, "missing");
+  const tenant = launch("single-senior-retired", "renter");
+  tenant.housingSubsidyStatus = "subsidized";
+  assert.equal(resolved(tenant).dcLaunchLease, undefined);
+  delete tenant.housingSubsidyStatus;
+  tenant.household.qualifyingRentMonths = 6;
+  assert.equal(resolved(tenant).dcLaunchLease, undefined);
+  const former = owner();
+  former.tenure = "renter";
+  former.household.monthlyQualifyingRent = 1200;
+  former.housingSubsidyStatus = "unsubsidized";
+  Object.assign(former.homeOverrides, {
+    annualPropertyBill: 675,
+    dcScheduleH: { finalDcRentalMonths: 6, priorDcOwnerMonths: 6 },
+  });
+  const input = filed(former);
+  former.homeOverrides.propertyReliefAlreadyIncluded = false;
+  assert.equal(resolved(former).annualOwnerTax.status, "missing");
+  input.elections = { federal: "itemized-sales-tax", state: "itemized" };
+  input.jurisdictionInputs.propertyReliefAlreadyIncluded = false;
+  const base = calculateStateBase(input);
+  assert.equal(base.status, "incomplete");
+  assert.equal(base.gaps[0].path, "annualPropertyBill");
+});
+
+test("DC J reconciles half dollars on the first spouse", () => {
+  const s = owner(true);
+  s.homeOverrides.dcScheduleH = { eligibleClaimantIds: ["adult-0", "adult-1"] };
+  for (const a of s.filingUnit.adults) a.grossAnnualWages = 40025.5;
+  const result = calculateStateBase(filed(s), { filing: "separate-on-one-return" });
+  assert.equal(result.status, "complete");
+  assert.deepEqual(
+    result.value.map(b => b.returnLines.federalAdjustedGrossIncome),
+    [40025, 40026],
+  );
+});
+
+test("DC F limits Part V before restoring medical expenses", () => {
+  const s = owner(true);
+  for (const a of s.filingUnit.adults) Object.assign(a, { age: 70, grossAnnualWages: 120000 });
+  Object.assign(s.homeOverrides, { annualPropertyBill: 0, dcIncomeTaxPaid: 40000 });
+  s.household.annualUnreimbursedMedical = 33000;
+  const row = complete(s, data);
+  near(row.bar.tax.netYearlyTax, 64145, "Part V before F");
+  assert.equal(row.income.stateReturn.bases[0].returnLines.itemizedBeforeLimitation, 16200);
+  assert.equal(
+    row.income.stateReturn.bases.reduce((sum, b) => sum + b.deduction, 0),
+    15000,
+  );
+});
+
+test("DC discloses claimant and pension assumptions and offers one disability No", () => {
+  const s = owner();
+  const fields = fieldsFor("Home", s, viewSchema.parse({}));
+  assert.match(fields.find(f => f.id === "dcClaimant")?.hint ?? "", /\$15/);
+  assert.deepEqual(fields.find(f => f.id === "dcDisabledOwner")?.choices, [["true", "Yes"]]);
+  assert.match(
+    fieldsFor("Retirement", s, viewSchema.parse({})).find(f => f.id === "annualQualifyingPension-1")?.hint ?? "",
+    /survivor/i,
+  );
 });

@@ -576,7 +576,10 @@ function* scorePair(
     workers,
     data,
     quantities,
-    jurisdictionInputs: { ...jurisdictionInputs, annualOwnerTax: inputs.deductibleRealPropertyTax },
+    jurisdictionInputs:
+      data.jurisdiction === "US-DC"
+        ? jurisdictionInputs
+        : { ...jurisdictionInputs, annualOwnerTax: inputs.deductibleRealPropertyTax },
   };
   const groups: { first: FirstPass; candidates: Iterable<StateBaseCandidate> }[] = [];
   const deferred: StateElection[] = [];

@@ -43,6 +43,11 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   const away = results.find(r => r.jurisdiction === destination);
   const local = jurisdictions.find(j => j.jurisdiction === scenario.home)?.localIncome;
   const credits = jurisdictions.find(j => j.jurisdiction === scenario.home)?.incomeTax.credits;
+  const base = jurisdictions.find(j => j.jurisdiction === scenario.home)?.incomeTax.base;
+  const disabilityLimit =
+    base?.status === "available"
+      ? base.programs.find(p => p.program === "dc-resident-base-2026-v3")?.params["disability-income-under"]
+      : undefined;
   const dcCareAge =
     credits?.status === "available"
       ? credits.programs.find(program => program.program === "dc-keeping-child-care-affordable-credit-v1")?.params[
@@ -110,6 +115,10 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     basicLocalRate,
     aboveBenchmark,
     federalLimits: federalTopicLimits(data.federal),
+    dcDisabilityLimit:
+      typeof disabilityLimit === "object" && "status" in disabilityLimit && disabilityLimit.status === "available"
+        ? disabilityLimit.value
+        : undefined,
     dcCareAgeLimit:
       typeof dcCareAge === "object" && "status" in dcCareAge && dcCareAge.status === "available"
         ? dcCareAge.value
