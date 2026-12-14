@@ -1,0 +1,88 @@
+Title: Property Tax Reduction
+URL: https://tax.idaho.gov/taxes/property/homeowners/reduction/
+Fetched: 2026-12-14
+SHA-256 of the original: 07026c9e4325e13a57f80b487f6bc3e40822606d929876851e26723fea16f750
+Publication date modified: 2026-09-23T10:27:20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+<div id='collapseOne' class='collapse' aria-labelledby='headingOne' data-parent=''#accordionScollSpy'>
+
+- Basics Guide
+- Exemption
+- Reduction
+- Deferral
+- Veteran Benefit
+- Forms
+- Guides
+
+- Basics Guide
+- Exemption
+- Reduction
+- Deferral
+- Veteran Benefit
+- Forms
+- Guides
+
+# Property Tax Reduction
+
+You might be eligible for the Property Tax Reduction program if you’re an Idaho resident and homeowner. The program could reduce your property taxes by $250 to $1,500 on your home and up to one acre of land.
+
+Note: This program won’t reduce solid waste, irrigation, or other fees that government entities charge.
+
+Read more about this program:
+
+- 2027 Property Tax Reduction Program
+- 2027 Property Tax Reduction Income Brackets
+
+County assessors and the Tax Commission manage this program. If the guide above and this page don’t answer your questions, contact your county assessor’s office or call us at (208) 334‑7736.
+
+## Who qualifies
+
+You might qualify for this program in 2027 if all of these apply:
+
+- Your total 2026 income, after deducting medical expenses, was $40,030 or less.
+- You were 65 or older, blind, widowed, disabled, a former POW or hostage, or a motherless or fatherless child under 18 years old.
+
+- You owned and lived in a home in Idaho that was your primary residence before April 15, 2027.
+
+- The property must have a current homeowner’s exemption.
+- The home can be a mobile home.
+
+You could qualify if you live in a care facility or nursing home in 2027 or lived in one in 2026. Contact your county assessor’s office for information
+
+## Applying
+
+You must apply and qualify for this program every year. You must apply between January 1 and April 15, 2027, for a reduction to 2027 property taxes.
+
+If your application’s approved, your benefit will appear on your December 2027 property tax bill.
+
+Before you apply: See the guide for the 2027 Property Tax Reduction Program for the information you’ll need to have ready.
+
+Apply here
+
+Contact your county assessor’s office or call us at (208) 334‑7736 if you need help.
+
+Alternately, you can fill out and mail a paper form to your county assessor. Contact your assessor’s office for the form or download it here:
+
+- 2026 Property Tax Reduction, Application
+- [image: pdf] Property Tax Reduction, Application Instructions
+
+## Other forms
+
+You’ll need the information on the Medical Expense Statement below to apply. You might also need the other forms.
+
+- PTR Medical Expense Statement
+- Trust Affidavit
+- Affidavit for Limited Partnership, LLC, or Corporation
+
+## Other tax relief options
+
+You might also qualify for these tax relief programs:
+
+- Disabled Veterans benefit. This program doesn’t have an income limit.
+- Property Tax Deferral. This program has an income limit.
+
+## Laws and rules
+
+Idaho Code section 63-7 — Property Tax Relief

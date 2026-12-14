@@ -24,6 +24,7 @@ export function incomeTaxCredits(
             return credits + amount(fields(p.personal)[status]);
           case "de-personal-credit-v1":
           case "id-food-credit":
+          case "id-food-credit-v2":
           case "per-person-nonrefundable-credit":
             return credits + amount(p["per-person"]) * base.adultIds.length;
           case "ga-eligible-itemizer-v1":

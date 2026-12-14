@@ -1,4 +1,4 @@
-import { outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
+import { attainedAge, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { StateContext, StateTaxBase } from "../../../contracts/stages.ts";
 import { arkansasLowIncomeTax } from "./arkansas.ts";
 import { minnesotaMinimumTax } from "./minnesota.ts";
@@ -284,6 +284,15 @@ export function minimumTax(p: Program, input: ScheduleInput, regular: number) {
 
 export function buildingFundTax(p: Program, input: ScheduleInput): number {
   const threshold = number(fields(p.params["wage-only-filing-threshold"])[input.filingUnit.filingStatus]);
+  if (p.program === "id-permanent-building-fund-v2") {
+    const age = number(p.params["filing-age"], "years");
+    const extra = number(fields(p.params["filing-age-addition"])[input.filingUnit.filingStatus]);
+    const count = input.filingUnit.adults.filter(a => attainedAge(a) >= age).length;
+    // IRC 6012 uses the age increment only, before state pension and benefit subtractions.
+    return returnLine(input.base.returnLines, "federalAdjustedGrossIncome") >= threshold + count * extra
+      ? number(p.params["annual-charge"])
+      : 0;
+  }
   const wages = input.workers.reduce((sum, worker) => sum + worker.federalIncomeWages, 0);
   return wages >= threshold ? number(p.params["annual-charge"]) : 0;
 }

@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: az-resident-base
-        program: az-resident-base
+        program: az-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -18,6 +18,9 @@ incomeTax:
           - married-filing-jointly
         evidence:
           sources:
+            - p4-w-az-return
+            - p4-w-az-subtractions-law
+            - p4-w-az-blind-law
             - p4-w-az-standard
             - p4-w-irs-2026-deductions
             - p4-w-az-itemized-law
@@ -28,6 +31,10 @@ incomeTax:
             enacted Chapter 140; use IRS published 2026 16100/24150/32200. Derived Arizona amounts pending the
             final 2026 resident booklet, not a 2025 freeze.
         params:
+          senior-age: { status: available, value: 65, unit: years, evidence: &azSenior { sources: [p4-w-az-return, p4-w-az-blind-law, p4-w-az-subtractions-law], vintage: "2026", basis: published, estimated: false } }
+          age-exemption: { status: available, value: 2100, unit: USD/year, evidence: *azSenior }
+          blind-exemption: { status: available, value: 1500, unit: USD/year, evidence: *azSenior }
+          public-pension-cap: { status: available, value: 2500, unit: USD/year, evidence: *azSenior }
           starting-base: Federal AGI; Section 125 health and traditional 401(k) excluded as federal wages. Roth
             contributions remain wages.
           standard-deduction:
@@ -115,7 +122,7 @@ incomeTax:
             value: 0
             unit: USD/year
             evidence: *a2
-          unsupported-subtractions: Assume no blindness, qualifying parent/grandparent support, adoption,
+          unsupported-subtractions: Assume no qualifying parent/grandparent support, adoption,
             vehicle loan, overtime/tips or other outside-scope subtraction.
           itemized-salt-rule: Allow ordinary state/local income tax OR general sales tax plus otherwise qualifying
             real/personal property tax, together limited to10000. Do not add back ordinary Arizona income tax.
@@ -205,11 +212,6 @@ incomeTax:
           inventory-category: narrow-population
           launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
             #425; do not compute this entry."
-          blind-person:
-            status: available
-            value: 1500
-            unit: USD/year
-            evidence: *r2
           aged-care-person:
             status: available
             value: 2300
@@ -225,11 +227,6 @@ incomeTax:
             value: 10000
             unit: USD/year
             evidence: *r2
-          senior-personal:
-            status: available
-            value: 2100
-            unit: USD/year
-            evidence: *r2
           minimum-care-payments-exclusive:
             status: available
             value: 800
@@ -240,10 +237,10 @@ incomeTax:
             value: 65
             unit: years
             evidence: *r2
-          rule: "ARS43-1023: blind exemption; qualifying aged care with>quarterinstitutioncost orhomecarepayments;
+          rule: "ARS43-1023: qualifying aged care with>quarterinstitutioncost orhomecarepayments;
             stillbirthcertificate exemption inbirthyear; whole-yearcoresident parent/ancestor requiring
-            daily-living assistance and>half support gets10000inlieuof2300. Seniorpersonal2100outside launch
-            age range. No duplicate exemption/credit for same person."
+            daily-living assistance and>half support gets10000inlieuof2300.
+            No duplicate exemption/credit for same person."
   schedule:
     status: available
     programs:
@@ -488,13 +485,13 @@ incomeTax:
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: "Common-case scope per orchestrator #425: No blindness, disability, qualifying-parent exemption,
+          derivation: "Common-case scope per orchestrator #425: No disability, qualifying-parent exemption,
             adoption or special contribution credit. Do not treat general charitable gifts
             as a specific Arizona credit election. No state EITC is provided by the ordinary resident-return
             credit inventory."
         params:
           model-enabled: false
-          assumptions: No blindness, disability, qualifying-parent exemption, adoption or special
+          assumptions: No disability, qualifying-parent exemption, adoption or special
             contribution credit. Do not treat general charitable gifts as a specific Arizona credit election.
             No state EITC is provided by the ordinary resident-return credit inventory.
           inventory-note: "Other narrow-population parameters are retained in separately flagged
@@ -776,7 +773,7 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: Final 2025 wage-return procedure carried to 2026 except enacted 2026 Chapter 140 changes; no
-            special disability/blindness/parent exemption or unentered special credit assumed.
+            special disability/parent exemption or unentered special credit assumed.
         params:
           amount:
             status: available
@@ -817,25 +814,45 @@ employeePayroll:
 housingCredits:
   status: available
   programs:
-    - id: az-no-ordinary-housing-credit
-      program: verified-zero
+    - id: az-property-refund
+      program: az-property-refund-v1
       stage: housing-credit
-      effective:
-        from: 2026-01-01
-        through: 2026-12-31
-      filingStatuses:
-        - single
-        - head-of-household
-        - married-filing-jointly
-      evidence: *a6
+      effective: { from: 2026-01-01, through: 2026-12-31 }
+      filingStatuses: [single, head-of-household, married-filing-jointly]
+      evidence: &azClaim { sources: [p826-az-claim, p826-az-ptc, p826-az-freeze], vintage: "2026", basis: published, estimated: false }
       params:
-        amount:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: *a6
-        reason: Property credit requires age 65 or qualifying SSI disability; under-65 ordinary workers assumed not
-          disabled. No renter credit for this common case.
+        refundable: true
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Arizona senior valuation freeze
+        minimum-age: { status: available, value: 65, unit: years, evidence: *azClaim }
+        required-rental-months: { status: available, value: 12, unit: months, evidence: *azClaim }
+        capital-loss-per-member: { status: available, value: 1500, unit: USD/year, evidence: *azClaim }
+        alone-first-through: { status: available, value: 1750, unit: USD/year, evidence: *azClaim }
+        alone-step: { status: available, value: 100, unit: USD/year, evidence: *azClaim }
+        shared-first-through: { status: available, value: 2500, unit: USD/year, evidence: *azClaim }
+        shared-step: { status: available, value: 150, unit: USD/year, evidence: *azClaim }
+        awards:
+          - { status: available, value: 502, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 479, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 457, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 435, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 412, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 390, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 368, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 345, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 323, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 301, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 279, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 256, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 234, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 212, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 189, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 167, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 145, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 123, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 100, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 78, unit: USD/year, evidence: *azClaim }
+          - { status: available, value: 56, unit: USD/year, evidence: *azClaim }
 localIncome:
   basicEffectivePercentOfGross:
     evidence: &a8
