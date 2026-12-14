@@ -44,6 +44,28 @@
     }
   },
   "jurisdictions": {
+    "US-AZ": {
+      "levies": [{ "taxableValue": 20000, "mills": 80 }],
+      "sources": ["p826-az-freeze", "p826-az-claim"],
+      "ordinaryPrivatePension": true,
+      "owner": "Approved valuation freeze on a long-held principal home. Both rolls have $20,000 taxable value at 80 mills. Pay $1,600, with no other residents or income.",
+      "renter": "Full-year private rent, no other residents, income or SSI. The launch earnings or pensions exceed the 140PTC limit."
+    },
+    "US-ID": {
+      "levies": [{ "taxableValue": 200000, "mills": 10 }],
+      "billCredit": 1500,
+      "sources": ["p826-id-eligibility", "p826-id-ptr"],
+      "ordinaryPrivatePension": true,
+      "owner": "Approved one-acre homestead, $200,000 taxable after other relief at 10 mills. With $15,000 prior qualifying income the $1,500 reduction leaves $500.",
+      "renter": "No owner reduction. Both tenures assume no Part B premium and claim the flat food credit for all months, with no SNAP or receipt election."
+    },
+    "US-NM": {
+      "levies": [{ "taxableValue": 80000, "mills": 20 }],
+      "sources": ["p826-nm-freeze", "p4-w-nm-rc"],
+      "ordinaryPrivatePension": true,
+      "owner": "Approved senior freeze, $30,000 prior modified income, $80,000 frozen taxable value at 20 mills. Bill $1,600 outside the four rebate counties. No other income.",
+      "renter": "Full-year private unsubsidized rent. No additional household income for PIT-RC."
+    },
     "US-IL": {
       "levies": [{ "taxableValue": 50000, "mills": 60 }],
       "sources": ["p813-il-homestead", "p4-mw-il-property"],

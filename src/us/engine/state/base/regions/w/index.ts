@@ -17,15 +17,18 @@ function ordinary(rule: StateBaseFormula): StateBaseFormula {
 
 export const rules: StateBaseRegistry = {
   "az-resident-base": ordinary(arizona),
+  "az-resident-base-v2": ordinary(arizona),
   "ca-resident-base-v2": california,
   "co-federal-taxable-base": ordinary(colorado),
   "co-federal-taxable-base-v2": ordinary(colorado),
   "hi-resident-base": ordinary(hawaii),
   "id-resident-base": ordinary(idaho),
+  "id-resident-base-v2": ordinary(idaho),
   "id-aftertax-health-deduction": "component",
   "mt-federal-taxable-base": ordinary(montana),
   "mt-federal-taxable-base-v2": ordinary(montana),
   "nm-resident-base": ordinary(newMexico),
+  "nm-resident-base-v2": ordinary(newMexico),
   "or-resident-base": ordinary(oregon),
   "ut-resident-agi-base": ordinary(utah),
   "ut-resident-agi-base-v2": ordinary(utah),

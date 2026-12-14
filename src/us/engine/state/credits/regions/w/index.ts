@@ -6,6 +6,7 @@ import { hawaiiCare } from "./hawaii-care.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
 import { newMexicoDayCare } from "./new-mexico-care.ts";
+import { seniorCredits } from "./seniors.ts";
 
 /** #463 owns West additions; CA pilot formulas are registered separately. */
 export const credits: CreditRegistry = {
@@ -14,6 +15,9 @@ export const credits: CreditRegistry = {
   "hi-schedule-x-care-v1": hawaiiCare,
   ...incomeCredits,
   ...housingCredits,
+  ...seniorCredits,
+  "nm-low-income-comprehensive-rebate-v2": incomeCredits["nm-low-income-comprehensive-rebate"],
+  "nm-county-low-income-property-rebate-v2": housingCredits["nm-county-low-income-property-rebate"],
   "co-disability-assistance-eligibility-v1": {
     order: 120,
     scope: "filing-unit",

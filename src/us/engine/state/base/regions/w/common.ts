@@ -48,7 +48,12 @@ export function standard(context: BaseRuleContext) {
     "us-federal-ordinary-income-v1",
     input.filingUnit.filingStatus,
   );
-  const additional = ["co-federal-taxable-base-v2", "mt-federal-taxable-base-v2"].includes(context.program.program)
+  const additional = [
+    "co-federal-taxable-base-v2",
+    "mt-federal-taxable-base-v2",
+    "id-resident-base-v2",
+    "nm-resident-base-v2",
+  ].includes(context.program.program)
     ? (seniorReturn(input.filingUnit, options.federalData, federalLines(input).adjustedGrossIncome)
         ?.additionalStandard ?? 0)
     : 0;
