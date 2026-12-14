@@ -203,6 +203,8 @@ export function createStateCreditCalculator(
             throw new CoverageError(program.id, "Credit appears more than once across income and housing programs");
           ids.add(program.id);
           if (unmodelled(program)) continue;
+          // Schedule SB line 16 bars every Form 1 and Schedule H credit on this election.
+          if (input.data.jurisdiction === "US-WI" && input.base.returnLines.wiRestrictedRetirement) continue;
           const care = input.filingUnit.dependentCare;
           if (
             program.params["requires-care-claim"] === true &&

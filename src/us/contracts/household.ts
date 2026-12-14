@@ -42,6 +42,11 @@ const workerSchema = z.strictObject({
   // Part of the taxable railroad pension reported on Form 1040 line 1h, outside covered employment.
   idRailroadDisabilityWages: nonnegativeSchema.optional(),
   idPension: z.enum(["ordinary", "public", "public-disabled", "military", "military-qualified", "railroad"]).optional(),
+  mnPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
+  wiPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
+  // Part of line 1z already reported, meeting Schedule M1R's disability tests.
+  mnDisabilityIncome: nonnegativeSchema.optional(),
+  wiBlindTransport: nonnegativeSchema.optional(),
   nmPension: z.enum(["ordinary", "military", "railroad"]).optional(),
   // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
   miCityQualifiedPension: z.literal(true).optional(),
@@ -261,6 +266,10 @@ export const filingUnitSchema = z
     // State-only elections and W-2 allocation accompany the shared current-year care claim.
     mnClaimsLicensedDayCareExpenses: z.boolean().optional(),
     iaClaimsEarlyChildhoodDevelopment: z.boolean().optional(),
+    mnRenterDisabled: z.boolean().optional(),
+    wiHomesteadDisabled: z.boolean().optional(),
+    wiRentIncludesHeat: z.boolean().optional(),
+    wiAdditionalHomesteadIncome: nonnegativeSchema.optional(),
     // Wisconsin-taxable excess benefits attributable to the first adult on a joint return.
     wiFirstSpouseCareWageAddition: nonnegativeSchema.int().optional(),
     // South Carolina taxable care benefits included in the first spouse's line 12 earned income.

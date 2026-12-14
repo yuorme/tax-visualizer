@@ -8,6 +8,7 @@ import { CoverageError, covered, number, type Program } from "../federal/paramet
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { moPensionBounds } from "../state/mo/retirement.ts";
 import type { ScoredElection } from "./elections.ts";
+import { priceMidwest } from "./midwest-seniors.ts";
 
 // The home editor accepts the final bill including relief. A gross bill or statewide
 // effective rate cannot establish a parcel's exemption or historical ceiling.
@@ -74,10 +75,14 @@ export function resolveSeniorProperty(
     bill.value === 0
   )
     return inputs;
+  if (data.jurisdiction === "US-MN" && inputs.mnHomesteadRefundReceived && bill.origin === "User-entered")
+    return inputs;
   const residence = assumedOwnerResidence(scenario, data.jurisdiction);
   // An entered value or DP-8 parcel identifies a different property from the example.
   if (
     residence &&
+    !inputs.mnHomesteadRefundReceived &&
+    !inputs.mnPriorYearPropertyTaxRefund &&
     (data.jurisdiction !== "US-CO" ||
       scenario.filingUnit.adults.some(
         a => a.age - (a.januaryFirstBirthday ? 1 : 2) >= number(program.params, "homestead-age", "years"),
@@ -122,6 +127,8 @@ export function resolveSeniorProperty(
       },
     };
   }
+  // Wisconsin school and homestead credits are separate return lines, not bill adjustments.
+  if (data.jurisdiction === "US-WI" && bill.origin === "User-entered") return inputs;
   // Nevada repealed the age-based rebate. NRS 361.085 still exempts a blind owner's property.
   if (data.jurisdiction === "US-NV" && !scenario.filingUnit.adults.some(a => a.legallyBlind)) return inputs;
   // Juneau uses actual age on December 31 of the preceding year for the assessment exemption.
@@ -135,7 +142,7 @@ export function resolveSeniorProperty(
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (data.jurisdiction === "US-TX") return inputs;
-    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
+    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM", "US-MN"].includes(data.jurisdiction))
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
@@ -158,6 +165,8 @@ export function priceSeniorElection(
   inputs: JurisdictionInputs,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
+  if (data.jurisdiction === "US-WI" || data.jurisdiction === "US-MN")
+    return priceMidwest(scenario, data, inputs, price);
   if (data.jurisdiction === "US-MO") {
     const bounds = moPensionBounds(scenario.filingUnit, inputs);
     if (!bounds) return price(inputs);

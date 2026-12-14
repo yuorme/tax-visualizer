@@ -1,4 +1,6 @@
+import { attainedAge } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
+import { benefitStatements, taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
@@ -69,7 +71,27 @@ function limitedInterestAndGifts(input: CreditInput, params: Fields, agi: number
   return roundProduct(interest, kept) + roundProduct(gifts, kept);
 }
 
+function separateHeat(input: CreditInput) {
+  return (
+    input.quantities.tenure === "renter" &&
+    (input.filingUnit.wiRentIncludesHeat === false || input.jurisdictionInputs.wiSeparateHeat)
+  );
+}
+
 export const wisconsinCredits: CreditRegistry = {
+  "wi-blind-worker-transport-v1": {
+    order: 19,
+    scope: "filing-unit",
+    calculate: ({ input }, { params }) => {
+      const cap = number(params, "expense-cap-per-worker", "USD/year");
+      const expenses = input.filingUnit.adults.reduce((sum, a) => {
+        if (!a.legallyBlind || !a.grossAnnualWages) return sum;
+        const paid = a.wiBlindTransport ?? (input.jurisdictionInputs.wiMaximumTransport ? cap : 0);
+        return sum + Math.min(cap, paid);
+      }, 0);
+      return { amount: roundProduct(Math.round(expenses), number(params, "rate", "fraction")) };
+    },
+  },
   "wi-itemized-deduction-credit": {
     order: 10,
     scope: "filing-unit",
@@ -95,6 +117,25 @@ export const wisconsinCredits: CreditRegistry = {
     calculate: ({ input }, { params }) => {
       const payment = housingPayment(input);
       if (!payment) return { amount: 0 };
+      // Column 2 of the school table uses the rent band midpoint, capped at the same maximum.
+      if (separateHeat(input)) {
+        const width = number(params, "rent-band", "USD/year");
+        const middle = (Math.floor(payment / width) + 0.5) * width;
+        const credit = roundProduct(
+          middle * number(params, "rent-property-fraction-heat-excluded", "fraction"),
+          number(params, "rate", "fraction"),
+        );
+        return {
+          amount: Math.min(
+            credit,
+            number(
+              params,
+              input.base.filingStatus === "married-filing-separately" ? "separate-maximum" : "maximum",
+              "USD/year",
+            ),
+          ),
+        };
+      }
       const key = input.quantities.tenure === "renter" ? "renter-table" : "owner-table";
       const credit = tableAmount(params, key, payment, number(params, "maximum", "USD/year"));
       return {
@@ -170,15 +211,28 @@ export const wisconsinCredits: CreditRegistry = {
     calculate: ({ input }, { params }) => {
       const adults = input.filingUnit.adults;
       if (
-        !adults.some(a => a.age >= number(params, "minimum-age", "years")) ||
-        (!adults.some(a => a.age >= number(params, "unearned-eligibility-age", "years")) && earnedIncome(input) <= 0)
+        input.jurisdictionInputs.wiNoHomestead ||
+        !adults.some(a => attainedAge(a) >= number(params, "minimum-age", "years")) ||
+        (!adults.some(a => attainedAge(a) >= number(params, "unearned-eligibility-age", "years")) &&
+          !input.filingUnit.wiHomesteadDisabled &&
+          !input.jurisdictionInputs.wiDisabledClaim &&
+          earnedIncome(input) <= 0)
       )
         return { amount: 0 };
       const residents = dependents(input).filter(d => childResidence(d, params)).length;
       const deferrals = input.workers.reduce((sum, w) => sum + w.traditional401kReduction, 0);
+      // H lines 7–9 add back amounts removed on SB (except the insurance deduction),
+      // and include the gross benefits not already present on Form 1040 line 6b.
+      const gross = benefitStatements(input.filingUnit).reduce((sum, b) => sum + b.gross, 0);
+      const restored =
+        input.base.subtractions -
+        (input.base.returnLines.wiPremium ?? input.base.subtractions) +
+        gross -
+        taxableBenefitTotal(input.filingUnit) +
+        (input.filingUnit.wiAdditionalHomesteadIncome ?? 0);
       const income = Math.max(
         0,
-        Math.round(input.base.adjustedGrossIncome + deferrals) -
+        Math.round(input.base.adjustedGrossIncome + deferrals + restored) -
           residents * number(params, "dependent-income-deduction", "USD/year"),
       );
       if (income >= number(params, "household-income-exclusive-maximum", "USD/year")) return { amount: 0 };
@@ -186,7 +240,10 @@ export const wisconsinCredits: CreditRegistry = {
       const tax =
         input.quantities.tenure === "owner"
           ? payment
-          : roundProduct(payment, number(params, "rent-property-fraction", "fraction"));
+          : roundProduct(
+              payment,
+              number(params, separateHeat(input) ? "rent-share-without-heat" : "rent-property-fraction", "fraction"),
+            );
       const excess = Math.max(
         0,
         Math.min(tax, number(params, "maximum-eligible-property-tax", "USD/year")) -

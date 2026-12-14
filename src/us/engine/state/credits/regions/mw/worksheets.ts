@@ -1,5 +1,7 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { pensionClass } from "../../../base/regions/mw/retirement.ts";
+import { roundShare } from "../../../federal-deduction/rounding.ts";
 import {
   invariantAcrossNdPensionClassifications,
   ndPensionClassification,
@@ -160,18 +162,40 @@ export function ndMarriageWorksheet(reading?: "worksheet" | "statute"): CreditCo
   };
 }
 
+function marriageIncome(input: CreditInput) {
+  const { adults } = input.filingUnit;
+  const taxable = adults.reduce((sum, a) => sum + (a.socialSecurityBenefits?.taxable ?? 0), 0);
+  const net = adults.map(a =>
+    a.socialSecurityBenefits
+      ? Math.max(0, a.socialSecurityBenefits.taxable + (a.socialSecurityBenefits.nontaxable ?? 0))
+      : 0,
+  );
+  const total = net.reduce((sum, n) => sum + n, 0);
+  if (
+    taxable &&
+    adults.every(a => a.socialSecurityBenefits?.gross) &&
+    adults.some(a => a.socialSecurityBenefits?.nontaxable === undefined)
+  )
+    throw new CoverageError("nontaxable", "M1MA needs both spouses' Box 5 benefits (#696)");
+  return Math.min(
+    ...adults.map((a, i) => {
+      const pension =
+        pensionClass(a, true, input.jurisdictionInputs) === "railroad" ? 0 : (a.annualQualifyingPension ?? 0);
+      const wages = input.workers.find(w => w.workerId === a.id)?.federalIncomeWages ?? 0;
+      return Math.round(wages) + Math.round(pension) + (total ? roundShare(taxable, net[i], total) : 0);
+    }),
+  );
+}
+
 export const worksheetCredits: CreditRegistry = {
   "mn-marriage-penalty-credit": {
     order: 10,
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
-      const lesser = lesserEarnings(input);
       const taxable = Math.round(input.base.taxableIncome);
-      if (
-        lesser < number(params, "minimum-lesser-earnings", "USD/year") ||
-        taxable < number(params, "minimum-joint-taxable-income", "USD/year")
-      )
-        return { amount: 0 };
+      if (taxable < number(params, "minimum-joint-taxable-income", "USD/year")) return { amount: 0 };
+      const lesser = input.base.returnLines.mnRetirement !== undefined ? marriageIncome(input) : lesserEarnings(input);
+      if (lesser < number(params, "minimum-lesser-earnings", "USD/year")) return { amount: 0 };
       const table = lesser < number(params, "direct-formula-lesser-earnings-from", "USD/year");
       const earningsWidth = positive(params, "lesser-earnings-table-width", "USD/year");
       const incomeWidth = positive(params, "joint-income-table-width", "USD/year");
