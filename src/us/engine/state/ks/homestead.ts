@@ -18,6 +18,8 @@ export const ksClaimSchema = z.strictObject({
   otherHouseholdIncome: money.optional(),
   // Gross line 12, after any personal-use allocation and before the ELG advance.
   eligibleGeneralPropertyTax: money.optional(),
+  // Any K-40H, K-40PT or K-40SVR refund that could have funded this bill, across all prior claimants.
+  priorYearRefundReceived: z.boolean().optional(),
   refundAdvance: money.optional(),
   disabilityVeteranOrSurvivorQualification: z.boolean().optional(),
   otherClaimFiled: z.enum(["K-40PT", "K-40SVR"]).optional(),
@@ -48,7 +50,17 @@ export const kansasHomestead: CreditComponentDefinition = {
       throw new CoverageError("ksPropertyClaim", `Price the filed ${claim.otherClaimFiled} instead of K-40H (#696)`);
 
     const { propertyReliefAlreadyIncluded, annualOwnerTax } = input.jurisdictionInputs;
-    const advance = claim?.refundAdvance ?? 0;
+    // K.S.A. 79-4521(b) limits ELG to the prior refund. The current filing unit cannot establish
+    // prior claimants, dependents or disability. A supplied advance always takes precedence.
+    const omitted = propertyReliefAlreadyIncluded && claim?.refundAdvance === undefined;
+    const noRefund = omitted && claim?.priorYearRefundReceived === false;
+    const unknownAdvance = omitted && !noRefund;
+    const advance = claim?.refundAdvance ?? (noRefund ? number(params, "advance-without-prior-refund", "USD/year") : 0);
+    const prior = params["advance-without-prior-refund"];
+    const assumption =
+      noRefund && typeof prior === "object" && "status" in prior && prior.status === "available"
+        ? prior.evidence.derivation
+        : undefined;
     const { adults } = input.filingUnit;
     const eligible =
       adults.some(a => a.age - 1 >= number(params, "minimum-age-at-prior-year-end", "years")) ||
@@ -67,35 +79,6 @@ export const kansasHomestead: CreditComponentDefinition = {
       (eligible || uncertainBlindness) &&
       amount(input.quantities.homeValue, "homeValue") <= number(params, "property-value-ceiling", "USD");
 
-    const unknownAdvance = Boolean(propertyReliefAlreadyIncluded) && claim?.refundAdvance === undefined;
-    // K.S.A. 79-4521 limits a 2026 advance to claimants who received a 2025 refund (K-40H, K-40PT or K-40SVR).
-    // Check prior-year claimant categories only; 2026 income or home value cannot rule out a 2025 qualification.
-    let mayHavePriorAdvance = false;
-    if (unknownAdvance) {
-      const priorMinAge = number(params, "prior-year-minimum-age-at-year-end", "years");
-      const priorMinChildAge = number(params, "prior-year-minimum-child-age", "years");
-      const priorChildAgeBelow = number(params, "prior-year-child-age-below", "years");
-      mayHavePriorAdvance =
-        adults.some(a => a.age >= priorMinAge) ||
-        Boolean(claim?.disabilityVeteranOrSurvivorQualification) ||
-        uncertainBlindness ||
-        input.filingUnit.dependents.some(d => d.age >= priorMinChildAge && d.age < priorChildAgeBelow);
-    }
-    const assumedZeroAdvance = unknownAdvance && !mayHavePriorAdvance;
-    const assumptionEvidence = assumedZeroAdvance
-      ? [
-          {
-            ...program.evidence,
-            basis: "derived" as const,
-            estimated: true,
-            derivation:
-              typeof params["advance-default-assumption"] === "string"
-                ? params["advance-default-assumption"]
-                : "Assumed $0 K-40H refund advance because current household facts do not satisfy prior-year claimant eligibility.",
-          },
-        ]
-      : undefined;
-
     const receipts = claim?.federalEitcReceived;
     const line4 = Math.round(
       decimalSum(Math.max(0, claim?.wagesOrKansasAgi ?? input.base.adjustedGrossIncome), receipts ?? 0),
@@ -109,12 +92,7 @@ export const kansasHomestead: CreditComponentDefinition = {
       Math.round(claim?.assistance ?? 0) +
       Math.round(claim?.otherHouseholdIncome ?? 0);
     const band = mayQualify ? upperRow(params, "refund-table", line10) : undefined;
-    if (!band && (!unknownAdvance || !mayHavePriorAdvance))
-      return {
-        amount: 0,
-        advanceAlreadyReceived: advance,
-        ...(assumptionEvidence && { evidence: assumptionEvidence }),
-      };
+    if (!band && !unknownAdvance) return { amount: 0, advanceAlreadyReceived: advance, assumption };
     const grossBill =
       claim?.eligibleGeneralPropertyTax ??
       decimalSum(amount(annualOwnerTax, "annualOwnerTax"), propertyReliefAlreadyIncluded ? advance : 0);
@@ -140,7 +118,7 @@ export const kansasHomestead: CreditComponentDefinition = {
         : band;
     const ordinaryAward = line15(params, ordinaryBand, grossBill);
     // An advance is applied to the first half only. The remaining annual bill bounds a missing advance.
-    const possibleAdvance = unknownAdvance && mayHavePriorAdvance ? amount(annualOwnerTax, "annualOwnerTax") : 0;
+    const possibleAdvance = unknownAdvance ? amount(annualOwnerTax, "annualOwnerTax") : 0;
     const largestGrossBill = claim?.eligibleGeneralPropertyTax ?? decimalSum(grossBill, possibleAdvance);
     const canLoseAward = !eligible || receipts === undefined;
     const leastWithoutAdvance = canLoseAward ? 0 : ordinaryAward;
@@ -169,7 +147,9 @@ export const kansasHomestead: CreditComponentDefinition = {
     return {
       amount: eligible ? ordinaryAward : 0,
       advanceAlreadyReceived: advance,
-      ...(assumptionEvidence && { evidence: assumptionEvidence }),
+      assumption: unknownAdvance
+        ? `The estimate assumes a $0 Kansas advance because the possible change in annual tax is at most $${materiality.annualTaxUsd}.`
+        : assumption,
     };
   },
 };

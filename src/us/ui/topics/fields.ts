@@ -313,6 +313,7 @@ export function fieldsFor(
       | "cityEffectivePercentOfGross"
       | "paCityIncomeTaxPercentOfGross"
       | "annualPropertyBill"
+      | "ksRefundAdvance"
       | "nePtcQualifiedPaid",
     label: string,
     resolved?: ResolvedInput,
@@ -321,7 +322,7 @@ export function fieldsFor(
     numeric(
       key,
       label,
-      key === "annualPropertyBill" || key === "nePtcQualifiedPaid" ? "money" : "percent",
+      key === "annualPropertyBill" || key === "ksRefundAdvance" || key === "nePtcQualifiedPaid" ? "money" : "percent",
       s.homeOverrides?.[key],
       resolved,
       n => {
@@ -330,7 +331,11 @@ export function fieldsFor(
           s.homeOverrides[key] = n;
         } else if (s.homeOverrides) {
           delete s.homeOverrides[key];
-          if (key === "annualPropertyBill") delete s.homeOverrides.propertyReliefAlreadyIncluded;
+          if (key === "annualPropertyBill") {
+            delete s.homeOverrides.propertyReliefAlreadyIncluded;
+            delete s.homeOverrides.ksPriorYearRefundReceived;
+            delete s.homeOverrides.ksRefundAdvance;
+          }
         }
         // Retyping a city rate can pass through zero. An explicit zero EIT remains valid.
         if (
@@ -504,6 +509,8 @@ export function fieldsFor(
           delete s.household.annualMortgageInterest;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.nePtcQualifiedPaid;
+          delete s.homeOverrides?.ksPriorYearRefundReceived;
+          delete s.homeOverrides?.ksRefundAdvance;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
           delete s.homeOverrides?.mnHomesteadRefundReceived;
         }
@@ -555,12 +562,37 @@ export function fieldsFor(
           v => {
             if (v === "") delete o.propertyReliefAlreadyIncluded;
             else o.propertyReliefAlreadyIncluded = v === "true";
+            if (v === "false") {
+              delete o.ksPriorYearRefundReceived;
+              delete o.ksRefundAdvance;
+            }
           },
           "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
             (parcel && ["US-TX", "US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(s.home)
               ? ` For a gross ${s.home === "US-TX" ? "Texas " : ""}bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
               : ""),
         );
+        if (s.home === "US-KS" && o.propertyReliefAlreadyIncluded !== false) {
+          const received = o.ksPriorYearRefundReceived;
+          choice(
+            "ksPriorYearRefundReceived",
+            "Kansas property tax refund for 2025",
+            received?.toString(),
+            received === undefined ? "Unknown" : received ? "Yes" : "No",
+            [
+              ["true", "Yes"],
+              ["false", "No"],
+            ],
+            v => setOptional(o, "ksPriorYearRefundReceived", v === "" ? undefined : v === "true"),
+            "Include any 2025 K-40H, K-40PT or K-40SVR refund that could have funded this bill, even if the household changed.",
+          );
+          scoped(
+            "ksRefundAdvance",
+            "Kansas refund advance (USD)",
+            undefined,
+            "Enter the amount credited to this bill from the advancement letter, including zero. This amount takes precedence over refund history.",
+          );
+        }
       }
     } else {
       const example = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home)?.renter;
@@ -955,6 +987,11 @@ export function applyTopicPending(
     )
       continue;
     if (field.id === "relief" && s.homeOverrides?.annualPropertyBill === undefined) continue;
+    if (
+      (field.id === "ksPriorYearRefundReceived" || field.id === "ksRefundAdvance") &&
+      (s.homeOverrides?.annualPropertyBill === undefined || s.homeOverrides.propertyReliefAlreadyIncluded === false)
+    )
+      continue;
     try {
       field.set?.(text);
     } catch (error) {

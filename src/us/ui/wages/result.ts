@@ -40,14 +40,15 @@ function disclosure(root: HTMLElement, title: string, key: string, initiallyOpen
   return details;
 }
 
-function termWithSource(label: string, input: ResolvedInput, sources: Record<string, string>) {
+function termWithSource(label: string, input: ResolvedInput, sources: Record<string, string>, assumption?: string) {
   const term = element("dt", label);
-  if ("evidence" in input) {
+  const source = "evidence" in input ? evidenceText(input.evidence, sources) : "";
+  if (source || assumption) {
     const tip = element("button", "i");
     tip.type = "button";
     tip.className = "info";
     tip.setAttribute("aria-label", `Source for ${label.toLowerCase()}`);
-    tip.dataset.tip = evidenceText(input.evidence, sources);
+    tip.dataset.tip = [assumption, source].filter(Boolean).join(" ");
     term.append(" ", tip);
   }
   return term;
@@ -99,7 +100,9 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       if (line.assumption) amount.append(` · ${line.assumption}`);
     }
     amount.dataset.line = id;
-    lines.append(termWithSource(label, input, sources), amount);
+    const income = id === "property" && tax.lines.find(item => item.id === "state-income");
+    const advance = income && "assumption" in income ? income.assumption : undefined;
+    lines.append(termWithSource(label, input, sources, advance), amount);
   }
   local.append(lines);
   root.append(local);

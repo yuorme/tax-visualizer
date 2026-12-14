@@ -317,7 +317,7 @@ export function createStateCreditCalculator(
         const key = id ? `${program.program}:${id}` : program.program;
         const programId = id ? `${program.id}:${id}` : program.id;
         if (bill) returnLines[`credit:${programId}:propertyBillFiscalYear`] = bill.fiscalYear;
-        const evidence = combineEvidence([...used, ...(result.evidence ?? [])]);
+        const evidence = combineEvidence([...used, ...(result.evidence ?? [])], result.assumption);
         if (entitlement !== undefined) {
           entitlements.set(key, entitlement);
           returnLines[`credit:${programId}:entitlement`] = entitlement;
@@ -342,6 +342,7 @@ export function createStateCreditCalculator(
           refundable,
           amount,
           evidence,
+          ...(result.assumption && { assumption: result.assumption }),
           ...(bill && { deferredPropertyBill: bill }),
         };
         if (refundable) {

@@ -195,6 +195,7 @@ export interface StateScheduleTax {
 export type StateScheduleCalculator = (input: StateContext & { base: StateTaxBase }) => Covered<StateScheduleTax>;
 
 export interface AppliedCredit {
+  assumption?: string;
   programId: string;
   refundable: boolean;
   amount: number;

@@ -167,6 +167,8 @@ editableInputs:
 profiles:
   - id: single
     label: Single, no children, middle income
+    # Fixture fact for the Kansas owner only. No 2025 K-40H, K-40PT or K-40SVR refund funded this bill.
+    ksPriorYearRefundReceived: false
     seniorResidence: launch-2026
     tenures: [owner, renter]
     netRefundPossible: false

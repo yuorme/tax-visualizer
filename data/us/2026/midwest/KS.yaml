@@ -562,25 +562,19 @@ housingCredits:
         child-age-below: {status: available, value: 18, unit: years, evidence: *k40h}
         full-year: {status: available, value: 12, unit: months, evidence: *k40h}
         social-security-share: {status: available, value: 0.5, unit: fraction, evidence: *k40h}
-        prior-year-minimum-age-at-year-end:
+        # K.S.A. 79-4521(b). With no refund on any prior-year claim the advance cannot exceed zero.
+        advance-without-prior-refund:
           status: available
-          value: 57
-          unit: years
-          evidence: &k40h-prior-advance
+          value: 0
+          unit: USD/year
+          evidence:
             sources: [p823-ks-79-4521, p823-ks-79-4502, p823-ks-79-4508a, p4-mw-r1-ks-refunds]
             vintage: "2025"
-            basis: published
-            estimated: false
-        prior-year-minimum-child-age: {status: available, value: 2, unit: years, evidence: *k40h-prior-advance}
-        prior-year-child-age-below: {status: available, value: 19, unit: years, evidence: *k40h-prior-advance}
-        advance-default-assumption: >-
-          When an entered net property bill omits ksHomestead.refundAdvance and current household facts cannot satisfy
-          prior-year K-40H, K-40PT or K-40SVR claimant eligibility under K.S.A. 79-4521 and 79-4502 (adult age 57+ at
-          year end, qualifying disability/blindness/veteran/survivor status, or dependent child aged 2–18 at year end),
-          assume $0 advance. Home value above $350,000 or 2026 income above $44,431 does not rule out a prior-year
-          advance because prior-year appraisal, base-year K-40SVR valuation (K.S.A. 79-4508a) and prior-year income
-          are unknown. Enter ksHomestead.refundAdvance if an advance was credited from an unrepresented prior-year
-          qualifying status.
+            basis: derived
+            estimated: true
+            derivation: >-
+              The estimate uses a $0 Kansas advance because you reported no 2025 refund
+              on K-40H, K-40PT or K-40SVR.
         refund-table:
           - fields:
               agi-through: {status: available, value: 6000, unit: USD/year, evidence: *k40h}

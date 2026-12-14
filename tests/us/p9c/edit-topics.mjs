@@ -71,6 +71,36 @@ async function exercise(page) {
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
   }
+  await open(link({ ...owner, home: "US-KS" }));
+  await topic("Home");
+  await level("Advanced");
+  const ksTip = page.locator("#us-estimate").getByRole("button", { name: "Source for owner property tax" });
+  const ksGap = page.locator("#us-estimate").getByText(/ksHomestead.refundAdvance/);
+  await fill("annualPropertyBill", 15);
+  await ksTip.focus();
+  assert.match(await page.locator("#tip").textContent(), /\$0 Kansas advance.*at most \$15/);
+  await fill("annualPropertyBill", 2800);
+  await ksGap.waitFor({ state: "attached" });
+  await select("ksPriorYearRefundReceived", "false");
+  await ksTip.focus();
+  assert.match(await page.locator("#tip").textContent(), /\$0 Kansas advance.*no 2025 refund/);
+  const zero = await total();
+  assert.equal((await share()).homeOverrides.ksPriorYearRefundReceived, false);
+  await select("ksPriorYearRefundReceived", "true");
+  await ksGap.waitFor({ state: "attached" });
+  await fill("ksRefundAdvance", 0);
+  assert.equal(await total(), zero);
+  assert.equal(await ksTip.count(), 0);
+  await fill("ksRefundAdvance", 800);
+  const dollars = text => Number(text.replace(/[$,]/g, ""));
+  assert.equal(dollars(await total()) - dollars(zero), 800);
+  assert.equal((await share()).homeOverrides.ksRefundAdvance, 800);
+  await fits();
+  await select("relief", "false");
+  assert.equal(draft().homeOverrides.ksPriorYearRefundReceived, undefined);
+  assert.equal(draft().homeOverrides.ksRefundAdvance, undefined);
+  assert.equal(await field("ksRefundAdvance").count(), 0);
+
   await open(link({ ...owner, home: "US-NE", seniorResidence: "launch-2026", household: {} }));
   await topic("Home");
   await level("Advanced");
