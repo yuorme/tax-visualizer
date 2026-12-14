@@ -312,6 +312,7 @@ export function fieldsFor(
       | "countyEffectivePercentOfGross"
       | "cityEffectivePercentOfGross"
       | "paCityIncomeTaxPercentOfGross"
+      | "dcIncomeTaxPaid"
       | "annualPropertyBill"
       | "nePtcQualifiedPaid",
     label: string,
@@ -321,7 +322,7 @@ export function fieldsFor(
     numeric(
       key,
       label,
-      key === "annualPropertyBill" || key === "nePtcQualifiedPaid" ? "money" : "percent",
+      key === "annualPropertyBill" || key === "dcIncomeTaxPaid" || key === "nePtcQualifiedPaid" ? "money" : "percent",
       s.homeOverrides?.[key],
       resolved,
       n => {
@@ -475,7 +476,18 @@ export function fieldsFor(
         ["renter", "Renter"],
       ],
       v => {
-        s.tenure = v === "renter" ? "renter" : "owner";
+        const next = v === "renter" ? "renter" : "owner";
+        if (s.home === "US-DC" && next !== s.tenure) {
+          const saved = s.homeOverrides?.dcScheduleH;
+          if (saved && s.homeOverrides) {
+            // The payment changes. A conflicting saved age still requires an explicit correction.
+            s.homeOverrides.dcScheduleH = { claimantId: saved.claimantId, claimantAge: saved.claimantAge };
+          }
+          delete s.homeOverrides?.dcDisabledOwner;
+          delete s.homeOverrides?.annualPropertyBill;
+          delete s.homeOverrides?.propertyReliefAlreadyIncluded;
+        }
+        s.tenure = next;
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
           delete s.homeOverrides?.annualPropertyBill;
@@ -496,6 +508,119 @@ export function fieldsFor(
       s.home === "US-MT"
         ? ` When the possible yearly totals are within $${materiality.annualTaxUsd}, assume zero refundable credit receipts on Schedule 2EC.`
         : "";
+    if (s.home === "US-DC") {
+      const claim = s.homeOverrides?.dcScheduleH;
+      const overrides = () => (s.homeOverrides ??= { home: s.home, year: s.year });
+      const facts = () => (overrides().dcScheduleH ??= {});
+      const adults = s.filingUnit.adults;
+      const people: [string, string][] = adults.map((adult, i) => [adult.id, `Earner ${i + 1}, age ${adult.age}`]);
+      const saved =
+        claim?.claimantAge !== undefined || (claim?.claimantId && !adults.some(a => a.id === claim.claimantId));
+      const choices: [string, string][] = people.map(([id, label]) => [`adult:${id}`, label]);
+      if (saved)
+        choices.unshift([
+          "saved",
+          `Saved claim${claim?.claimantAge !== undefined ? `, age ${claim.claimantAge}` : " (removed)"}`,
+        ]);
+      choice(
+        "dcClaimant",
+        "Schedule H claimant",
+        saved ? "saved" : claim?.claimantId ? `adult:${claim.claimantId}` : undefined,
+        "Eligible filer",
+        choices,
+        v => {
+          if (v === "saved") return;
+          const h = facts();
+          setOptional(h, "claimantId", v ? v.slice("adult:".length) : undefined);
+          delete h.claimantAge;
+        },
+        "Choose a current filer to replace a saved claim and use that person's December 31 age. Clearing the claim lets eligible filers take the larger award.",
+        true,
+      );
+      const ids = claim?.eligibleClaimantIds;
+      const eligibleChoices: [string, string][] = [
+        ["none", "No eligible filer"],
+        ...people.map(([id, label]): [string, string] => [`adult:${id}`, label]),
+      ];
+      if (adults.length > 1) eligibleChoices.push(["all", "Both filers"]);
+      const stale = ids?.some(id => !adults.some(a => a.id === id));
+      if (stale) eligibleChoices.unshift(["saved", "Update saved filers"]);
+      choice(
+        "dcEligible",
+        s.tenure === "owner" ? "Owners of record" : "Qualifying rent payers",
+        !ids ? undefined : stale ? "saved" : ids.length === 0 ? "none" : ids.length > 1 ? "all" : `adult:${ids[0]}`,
+        "Unconfirmed",
+        eligibleChoices,
+        v => {
+          if (v === "saved") return;
+          setOptional(
+            facts(),
+            "eligibleClaimantIds",
+            !v ? undefined : v === "none" ? [] : v === "all" ? adults.map(a => a.id) : [v.slice("adult:".length)],
+          );
+        },
+        "Identify everyone on this return who can claim the entered housing payment for the full year.",
+        true,
+      );
+      if (s.tenure === "renter") {
+        for (const [key, label] of [
+          ["finalDcRentalMonths", "Months on final DC lease"],
+          ["priorDcRentalMonths", "Earlier DC rental months"],
+          ["priorDcOwnerMonths", "Earlier DC owner months"],
+          ["annualRentalSupplement", "Annual Title III supplement (USD)"],
+        ] as const) {
+          numeric(
+            key,
+            label,
+            key === "annualRentalSupplement" ? "money" : "months",
+            claim?.[key],
+            undefined,
+            n => {
+              setOptional(facts(), key, n);
+              if (key === "priorDcOwnerMonths" && !n) {
+                delete overrides().annualPropertyBill;
+                delete overrides().propertyReliefAlreadyIncluded;
+                delete overrides().dcDisabledOwner;
+              }
+            },
+            key === "annualRentalSupplement"
+              ? "Enter the annual rent supplement, including zero if none."
+              : "Enter full DC months in each home, including zero for no earlier months. Use the final lease for monthly qualifying rent.",
+          );
+        }
+        choice(
+          "dcTaxableRental",
+          "Taxable private rental",
+          claim?.taxablePrivateRental?.toString(),
+          "Unknown",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(facts(), "taxablePrivateRental", v ? v === "true" : undefined),
+        );
+      }
+      if (s.tenure === "owner" || claim?.priorDcOwnerMonths) {
+        choice(
+          "dcDisabledOwner",
+          "Owner with a qualifying disability",
+          s.homeOverrides?.dcDisabledOwner?.toString(),
+          "No",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(overrides(), "dcDisabledOwner", v ? v === "true" : undefined),
+          "Include qualifying disability determinations and benefits. Enter the final property bill after relief.",
+        );
+      }
+      scoped(
+        "dcIncomeTaxPaid",
+        "DC income tax paid during the year (USD)",
+        undefined,
+        "Schedule A line 5a. Enter actual withholding and eligible payments, including zero. Otherwise the comparison estimates payment from preliminary DC income tax.",
+      );
+    }
     if (s.tenure === "owner") {
       shared("homeValue", "Home value (USD)");
       shared("annualMortgageInterest", "Annual deductible mortgage interest (USD)");
@@ -517,6 +642,17 @@ export function fieldsFor(
           "Enter Form PTC line 2a, or zero if none. Sum the rounded eligible payments received by the county treasurer during the calendar year. Exclude school-district tax, bond and voter-override levies, credits on the bill, and taxes at least five years delinquent when paid. For itemizers, the estimate assumes the credit reduces state income tax paid during the year on Schedule A line 5a. With unchanged withholding and a refund received after year-end, the current-year deduction stays higher.",
         );
       }
+    }
+    const formerOwner = s.home === "US-DC" && s.tenure === "renter" && s.homeOverrides?.dcScheduleH?.priorDcOwnerMonths;
+    if (formerOwner)
+      scoped(
+        "annualPropertyBill",
+        "Former DC home property tax (USD)",
+        inputs?.annualOwnerTax,
+        "Enter tax paid after relief on the former home. The final lease determines Schedule H.",
+      );
+    if (s.tenure === "owner" || formerOwner) {
+      const parcel = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home);
       if (s.homeOverrides?.annualPropertyBill !== undefined) {
         const o = s.homeOverrides;
         choice(
@@ -533,17 +669,22 @@ export function fieldsFor(
             else o.propertyReliefAlreadyIncluded = v === "true";
           },
           "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
+            (s.home === "US-DC" ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as paid.` : "") +
             (parcel && ["US-TX", "US-CO", "US-MT", "US-UT"].includes(s.home)
               ? ` For a gross ${s.home === "US-TX" ? "Texas " : ""}bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
               : ""),
         );
       }
-    } else {
+    }
+    if (s.tenure === "renter") {
       const example = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home)?.renter;
-      shared(
+      numeric(
         "monthlyQualifyingRent",
         "Monthly qualifying rent (USD)",
         "money",
+        s.household.monthlyQualifyingRent,
+        inputs?.dcLaunchLease ?? q?.monthlyQualifyingRent,
+        n => setOptional(s.household, "monthlyQualifyingRent", n),
         (example ? `2026 senior launch example (#794). ${example}` : "") + workingAgeHint + mtReceiptHint,
       );
       shared("qualifyingRentMonths", "Qualifying rental months", "months");
@@ -556,9 +697,12 @@ export function fieldsFor(
         "subsidy",
         "Housing subsidy",
         s.housingSubsidyStatus,
-        subsidies.find(([value]) => value === q?.housingSubsidyStatus)?.[1] ?? "",
+        inputs?.dcLaunchLease
+          ? "Unsubsidized"
+          : (subsidies.find(([value]) => value === q?.housingSubsidyStatus)?.[1] ?? ""),
         subsidies,
         v => {
+          if (v === "unsubsidized") delete s.homeOverrides?.dcScheduleH?.annualRentalSupplement;
           if (v === "subsidized" || v === "unsubsidized" || v === "unknown") s.housingSubsidyStatus = v;
           else delete s.housingSubsidyStatus;
         },
@@ -618,6 +762,7 @@ export function fieldsFor(
         set(raw) {
           if (raw === "") {
             delete adult.annualQualifyingPension;
+            delete adult.dcGovernmentSurvivorBenefits;
             delete adult.miCityQualifiedPension;
             delete adult.ohRetirementIncome;
             delete adult.ndPensionExclusions;
@@ -640,6 +785,25 @@ export function fieldsFor(
           adult.annualQualifyingPension = rounded;
         },
       });
+      if (
+        pension &&
+        (s.home === "US-DC" || view.destination === "US-DC" || adult.dcGovernmentSurvivorBenefits !== undefined)
+      ) {
+        numeric(
+          `dcSurvivor-${n}`,
+          `Earner ${n} DC or federal government survivor benefits (USD)`,
+          "money",
+          adult.dcGovernmentSurvivorBenefits,
+          undefined,
+          value => {
+            if (!adult.annualQualifyingPension) return;
+            if ((value ?? 0) > adult.annualQualifyingPension)
+              throw new Error("Survivor benefits cannot exceed this earner’s pension.");
+            setOptional(adult, "dcGovernmentSurvivorBenefits", value);
+          },
+          "Enter the portion of this pension paid to an annuitant’s survivor by DC or the federal government. Exclude Social Security. Enter zero for a fully taxable ordinary pension. Leave unclassified for other special pensions.",
+        );
+      }
       if (michigan && pension) {
         choice(
           `miCityQualifiedPension-${n}`,
@@ -733,6 +897,7 @@ export function applyTopicPending(
     // Switching tenure can hide an owner field while its invalid entry is still pending.
     if (
       s.tenure === "renter" &&
+      !s.homeOverrides?.dcScheduleH?.priorDcOwnerMonths &&
       ["annualPropertyBill", "relief", "annualMortgageInterest", "nePtcQualifiedPaid"].includes(field.id)
     )
       continue;

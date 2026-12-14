@@ -77,7 +77,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   }
   add("Taxable spending", quantities.annualTaxableSpending);
   if (scenario.tenure === "owner") add("Home value", quantities.homeValue);
-  else add("Qualifying rent", quantities.monthlyQualifyingRent);
+  else add("Qualifying rent", home?.inputs.dcLaunchLease ?? quantities.monthlyQualifyingRent);
   add("Driving distance", quantities.annualMiles);
   add("Fuel consumption", quantities.litresPer100Km);
   if (quantities.workers.status === "complete")

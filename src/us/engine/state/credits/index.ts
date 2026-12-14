@@ -46,7 +46,7 @@ export const stateCreditCoverage = {
 /** Credits whose statutory household/modified income counts Social Security or railroad benefits. */
 const benefitsSensitiveCredits = new Set([
   "dc-schedule-h-v1",
-  "dc-schedule-h-v2",
+  // DC Schedule H v2 uses filed federal AGI, including only taxable benefits.
   "mi-home-heating-credit",
   "mi-homestead-circuit-breaker",
   "mn-renter-income-copay-schedule",

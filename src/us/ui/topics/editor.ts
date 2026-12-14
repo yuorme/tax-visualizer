@@ -815,6 +815,15 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       if (lastHome === s.home) return;
       if (lastHome) {
         for (const id of [
+          "dcClaimant",
+          "dcEligible",
+          "dcDisabledOwner",
+          "dcIncomeTaxPaid",
+          "dcTaxableRental",
+          "finalDcRentalMonths",
+          "priorDcRentalMonths",
+          "priorDcOwnerMonths",
+          "annualRentalSupplement",
           "annualPropertyBill",
           "relief",
           "combinedSalesPercent",

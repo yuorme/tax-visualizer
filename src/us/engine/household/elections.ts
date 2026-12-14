@@ -366,6 +366,9 @@ function estimatedPayment(
   incomeTaxPaid: number,
 ): Covered<EstimatedPayment["value"]> {
   return covered(() => {
+    const actual = inputs.jurisdictionInputs.dcIncomeTaxPaid;
+    if (first.data.jurisdiction === "US-DC" && actual !== undefined)
+      return { value: actual, unit: "USD/year", estimated: false, method: "actual-dc-payment", evidence: [] };
     let value = incomeTaxPaid;
     let evidence = inputs.paymentEvidence;
     const required = deductibleStatePlans[first.data.jurisdiction];

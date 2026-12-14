@@ -3,6 +3,7 @@ import type { Evidence } from "../../../contracts/values.ts";
 import { type Fields, program as federalProgram } from "../../federal/parameters.ts";
 import { earnedIncomeCredit, eitcTableAmount } from "../../federal/tables.ts";
 import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
+import { dcBillReason, needsDcNetBill } from "../dc/property.ts";
 import {
   amount,
   byStatus,
@@ -122,6 +123,8 @@ function scheduleHRent(
   readAmount: typeof amount,
 ) {
   const facts = input.jurisdictionInputs.dcScheduleH;
+  if (input.jurisdictionInputs.dcLaunchLease)
+    return readAmount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent");
   const priorRent = facts?.priorDcRentalMonths;
   const priorOwned = facts?.priorDcOwnerMonths;
   if ((priorRent !== undefined || priorOwned !== undefined) && facts?.finalDcRentalMonths === undefined)
@@ -189,7 +192,7 @@ function scheduleHSenior(input: CreditInput, params: Fields, claimants: ReturnTy
     return new CoverageError("dcScheduleH.claimantId", "Identify the eligible owner of record or rent payer (#702)");
   return new CoverageError(
     "dcScheduleH.claimantAge",
-    "The Schedule H age-70 rule for a January 1 birthday needs OTR confirmation (#702)",
+    "The Schedule H age-70 rule for a January 1 birthday needs OTR confirmation (#702). https://github.com/yuorme/tax-visualizer/issues/686",
   );
 }
 
@@ -466,6 +469,8 @@ export const districtCredits: CreditRegistry = {
       const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
       const facts = input.jurisdictionInputs.dcScheduleH;
       const claimants = matchingClaimants(input);
+      if (input.quantities.tenure === "owner" && needsDcNetBill(input.filingUnit, input.jurisdictionInputs))
+        throw new CoverageError("annualPropertyBill", dcBillReason);
       const renter = input.quantities.tenure === "renter";
       if (renter && facts?.taxablePrivateRental === false) return { amount: 0 };
       const ordinaryCap = number(params, "non-senior-income-cap", "USD/year");

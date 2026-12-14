@@ -2,9 +2,12 @@ import { outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../contracts/stages.ts";
 import type { StateFilingStatus } from "../../../contracts/values.ts";
 import { program as federalProgram } from "../../federal/parameters.ts";
+import { taxableBenefitTotal } from "../../federal/seniors.ts";
 import { splitCandidates } from "../../household/split-candidates.ts";
+import { decimalSum } from "../../wage-arithmetic.ts";
 import { newYorkPropertyCredit } from "../credits/ny.ts";
 import { itemizationCredit } from "../credits/shared.ts";
+import { dcBillReason, needsDcNetBill } from "../dc/property.ts";
 import {
   amount,
   byStatus,
@@ -221,6 +224,26 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
   ];
 }
 
+// D-40 lines 10 and 12 reduce District income only. Calculation J assigns the subtraction to its recipient.
+function districtRetirement(
+  { filingUnit, jurisdictionInputs }: BaseRuleContext["input"],
+  params: BaseRuleContext["program"]["params"],
+) {
+  const survivor = filingUnit.adults.map(adult => {
+    const pension = adult.annualQualifyingPension ?? 0;
+    const benefit = adult.dcGovernmentSurvivorBenefits;
+    if ((benefit ?? 0) > pension || (pension && benefit === undefined && !jurisdictionInputs.ordinaryPrivatePension))
+      throw new CoverageError(
+        "annualQualifyingPension",
+        "Enter each recipient’s DC or federal survivor benefits within taxable pension income, or zero for ordinary income (#702). https://github.com/yuorme/tax-visualizer/issues/696",
+      );
+    return benefit && adult.age >= number(params, "survivor-minimum-age", "years") ? benefit : 0;
+  });
+  const benefits = Math.round(taxableBenefitTotal(filingUnit));
+  const survivors = Math.round(decimalSum(...survivor));
+  return { survivor, benefits, survivors };
+}
+
 function district({ input, program, programs, options }: BaseRuleContext): readonly StateTaxBase[] {
   const p = program.params;
   const expected = input.elections.federal === "standard" ? "standard" : "itemized";
@@ -232,11 +255,17 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
   }
   const income = conformWages(input, conforming);
   const federal = federalLines(input);
+  const retirement = program.program === "dc-resident-base-2026-v3" ? districtRetirement(input, p) : undefined;
+  if (retirement) {
+    const removed = retirement.benefits + retirement.survivors;
+    income.adjustedGrossIncome -= removed;
+    income.subtractions += removed;
+  }
   // DC retains its basic deduction and conforms to the two separate federal senior lines.
   const { additionalStandardDeduction, enhancedSeniorDeduction } = federal.additionalLines;
   if (input.filingUnit.adults.some(outsideWorkingAgeCoverage)) {
     if (
-      program.program !== "dc-resident-base-2026-v2" ||
+      (!retirement && program.program !== "dc-resident-base-2026-v2") ||
       !Number.isFinite(enhancedSeniorDeduction) ||
       (expected === "standard" && !Number.isFinite(additionalStandardDeduction))
     )
@@ -251,6 +280,12 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
         : byStatus(p, "standard-deduction", input.filingUnit.filingStatus);
     deduction += (additionalStandardDeduction ?? 0) + Math.round(enhancedSeniorDeduction ?? 0);
   } else {
+    if (
+      retirement &&
+      (input.quantities.tenure === "owner" || input.jurisdictionInputs.dcScheduleH?.priorDcOwnerMonths) &&
+      needsDcNetBill(input.filingUnit, input.jurisdictionInputs)
+    )
+      throw new CoverageError("annualPropertyBill", dcBillReason);
     const rawMedical = federal.additionalLines.medicalDeduction;
     if (!Number.isFinite(rawMedical))
       throw new CoverageError("federal.additionalLines.medicalDeduction", "Required federal medical deduction missing");
@@ -273,7 +308,13 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
   const combined = makeBase(
     input,
     { ...income, deduction, exemptions: number(p, "personal-exemption", "USD/year") },
-    returnLines,
+    {
+      ...returnLines,
+      ...(retirement && {
+        socialSecuritySubtraction: retirement.benefits,
+        governmentSurvivorSubtraction: retirement.survivors,
+      }),
+    },
   );
   if (!split) return [combined];
   const half = Math.floor(combined.deduction / input.filingUnit.adults.length);
@@ -289,18 +330,35 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
       "Supply nonnegative whole-dollar spouse shares totaling the combined deduction",
     );
   }
-  // Wage ownership is known exactly; do not apportion combined AGI in proportion to gross pay.
-  const spouseIncome = input.filingUnit.adults.map(a =>
-    Math.round(input.workers.find(w => w.workerId === a.id)?.federalIncomeWages ?? 0),
+  // J a–e belong to each spouse. Reconcile separate rounding to each filed line before allocating line f.
+  const portions = (total: number, amounts: number[]) => {
+    const second = Math.round(amounts[1]);
+    return [total - second, second];
+  };
+  const adults = input.filingUnit.adults;
+  const benefits = adults.map(a =>
+    decimalSum(a.socialSecurityBenefits?.taxable ?? 0, a.railroadEquivalentBenefits?.taxable ?? 0),
   );
-  // A rounded combined line can differ from the sum of separately rounded wage lines by one dollar.
-  spouseIncome[0] += combined.adjustedGrossIncome - spouseIncome.reduce((s, a) => s + a, 0);
+  const federalShares = portions(
+    Math.round(federal.adjustedGrossIncome),
+    adults.map((a, i) =>
+      decimalSum(
+        input.workers.find(w => w.workerId === a.id)?.federalIncomeWages ?? 0,
+        a.annualQualifyingPension ?? 0,
+        benefits[i],
+      ),
+    ),
+  );
+  const benefitShares = portions(retirement?.benefits ?? 0, benefits);
+  const survivorShares = portions(retirement?.survivors ?? 0, retirement?.survivor ?? [0, 0]);
+  const spouseIncome = federalShares.map((share, i) => share - benefitShares[i] - survivorShares[i]);
   return input.filingUnit.adults.map((a, i) => ({
     ...combined,
     unitId: `state-unit:${a.id}`,
     adultIds: [a.id],
     filingStatus: "married-filing-separately",
     adjustedGrossIncome: spouseIncome[i],
+    subtractions: benefitShares[i] + survivorShares[i],
     deduction: allocation[i],
     federalTaxSubtraction: i === 0 ? combined.federalTaxSubtraction : 0,
     exemptions: i === 0 ? combined.exemptions : 0,
@@ -310,6 +368,11 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
     ),
     returnLines: {
       ...combined.returnLines,
+      ...(retirement && {
+        federalAdjustedGrossIncome: federalShares[i],
+        socialSecuritySubtraction: benefitShares[i],
+        governmentSurvivorSubtraction: survivorShares[i],
+      }),
       separateOnOneReturn: 1,
       combinedAdjustedGrossIncome: combined.adjustedGrossIncome,
       combinedDeduction: combined.deduction,
@@ -352,6 +415,7 @@ export const pilotRules: StateBaseRegistry = {
   "ny-wage-base": newYork,
   "ny-itemized": "component",
   "dc-resident-base-2026-v1": { calculate: district, candidates: districtCandidates },
+  "dc-resident-base-2026-v3": { calculate: district, candidates: districtCandidates },
   "dc-resident-base-2026-v2": { calculate: district, candidates: districtCandidates },
   "dc-separate-on-combined-return-calculation-j-v1": "component",
 };

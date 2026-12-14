@@ -34,6 +34,8 @@ const workerSchema = z.strictObject({
   // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
   // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  // D-40 line 12, before the age test. Zero confirms the entire pension is ordinary taxable income.
+  dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
   // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
   miCityQualifiedPension: z.literal(true).optional(),
   // Omitted statements retain the wage scenario's assumption of no such income.
@@ -432,6 +434,14 @@ export const filingUnitSchema = z
     if (u.adults.length !== requiredAdults)
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
     const ids = [...u.adults, ...u.dependents].map(p => p.id);
+    for (const [i, adult] of u.adults.entries()) {
+      if ((adult.dcGovernmentSurvivorBenefits ?? 0) > (adult.annualQualifyingPension ?? 0))
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "dcGovernmentSurvivorBenefits"],
+          message: "Government survivor benefits cannot exceed the recipient’s taxable pension",
+        });
+    }
     if (u.dcScheduleN && !u.adults.some(a => a.id === u.dcScheduleN?.claimantId))
       ctx.addIssue({ code: "custom", path: ["dcScheduleN", "claimantId"], message: "Claimant must be a filing adult" });
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "person IDs must be unique" });
@@ -522,6 +532,8 @@ export const homeOverridesSchema = z
         qualifyingRentPaid: moneyInCents.optional(),
       })
       .optional(),
+    dcIncomeTaxPaid: nonnegativeSchema.optional(),
+    dcDisabledOwner: z.boolean().optional(),
     dcScheduleH: z
       .strictObject({
         claimantId: z.string().min(1).optional(),
@@ -685,6 +697,8 @@ export const homeOverridesSchema = z
       ctx.addIssue({ code: "custom", message: "Choose an Indiana county or enter an effective county rate" });
     if (o.home !== "US-VT" && (o.vtHomestead !== undefined || o.vtAnnualUnitNetRent !== undefined))
       ctx.addIssue({ code: "custom", message: "Vermont housing credit inputs require a Vermont home" });
+    if ((o.dcIncomeTaxPaid !== undefined || o.dcDisabledOwner !== undefined) && o.home !== "US-DC")
+      ctx.addIssue({ code: "custom", message: "DC tax payments and owner relief require a DC home" });
     if (o.dcScheduleH && o.home !== "US-DC")
       ctx.addIssue({ code: "custom", path: ["dcScheduleH"], message: "Requires a District of Columbia home" });
     if (
