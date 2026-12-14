@@ -6,6 +6,7 @@ import path from "node:path";
 import { type TestContext, test } from "node:test";
 import vm from "node:vm";
 import { parse } from "yaml";
+import { e2eFeatureShardNames } from "../scripts/e2e-shards.ts";
 import { discoverTests, planShards, shardNames } from "../scripts/test-shards.ts";
 import "./us-source-capture-guard.ts";
 
@@ -510,6 +511,7 @@ test("deploy scope uses the main push range for a docs merge", t => {
 });
 
 interface Step {
+  "continue-on-error"?: boolean | string;
   id?: string;
   uses?: string;
   run?: string;
@@ -523,6 +525,7 @@ interface Concurrency {
   queue?: string;
 }
 interface Job {
+  "continue-on-error"?: boolean | string;
   name?: string;
   needs?: string | string[];
   if?: Step["if"];
@@ -538,9 +541,12 @@ const ci = parse(fs.readFileSync(new URL("../.github/workflows/ci.yml", import.m
   concurrency: Concurrency;
   jobs: Record<string, Job>;
 };
-const shards = ["features", "desktop", "responsive"];
+const e2eFeatureJobs = [...e2eFeatureShardNames];
+const smokeFeatureJob = "e2e-features-2";
+const browserShards = ["desktop", "responsive"];
+const e2eBrowserJobs = browserShards.map(shard => `e2e-${shard}`);
 const nodeShardJobs = shardNames;
-const appJobs = ["node-static", ...nodeShardJobs, ...shards.map(shard => `e2e-${shard}`)];
+const appJobs = ["node-static", ...nodeShardJobs, ...e2eFeatureJobs, ...e2eBrowserJobs];
 const dependencies = ["scope", "docs", ...appJobs];
 const mainRef = "refs/heads/main";
 const prRef = "refs/pull/1/merge";
@@ -551,6 +557,7 @@ const scopeCommand = "node scripts/check-scope.mjs --event";
 const docsCommand = "node scripts/check-docs.mjs";
 const staticCommands = ["npm ci", "npm run lint", "npm run typecheck", "npm run build", "npm run e2e:inventory"];
 const nodeShardCommands = ["npm ci", 'npm run test:shard -- "$GITHUB_JOB" "$TEST_SCOPE"'];
+const countryLinksCommand = 'npm run e2e:country-links -- "$GITHUB_JOB"';
 const smokeCommand = 'npm run e2e -- --shard "$E2E_SHARD"';
 const installCommand = "npx playwright install --with-deps --only-shell chromium";
 
@@ -558,12 +565,21 @@ function active(
   condition: Step["if"],
   {
     scope,
+    jobId = "",
     ref = mainRef,
     check = "success",
     cacheHit = "",
     publish = "",
     publishArtifact = "true",
-  }: { scope: string; ref?: string; check?: string; cacheHit?: string; publish?: string; publishArtifact?: string },
+  }: {
+    jobId?: string;
+    scope: string;
+    ref?: string;
+    check?: string;
+    cacheHit?: string;
+    publish?: string;
+    publishArtifact?: string;
+  },
   env: Job["env"] = {},
 ) {
   if (typeof condition !== "string") return condition ?? true;
@@ -573,7 +589,8 @@ function active(
   return Boolean(
     vm.runInNewContext(expression, {
       env,
-      github: { ref, event_name: ref === mainRef ? "push" : "pull_request" },
+      startsWith: (value: string, prefix: string) => value.startsWith(prefix),
+      github: { job: jobId, ref, event_name: ref === mainRef ? "push" : "pull_request" },
       needs: {
         scope: { outputs: { scope, publish: publishArtifact } },
         check: { outputs: { scope, publish: publishArtifact }, result: check },
@@ -590,14 +607,19 @@ function active(
 function assertRequiredStepsRun(jobs: Record<string, Job>) {
   const requireStep = (jobId: string, commandOrId: string, scopes: string[], cacheMissOnly = false) => {
     const job = jobs[jobId];
+    assert.equal(job["continue-on-error"], undefined, jobId);
     const label = `${jobId}: ${commandOrId}`;
     const step = job.steps.find(step => step.run === commandOrId || step.id === commandOrId);
     assert.ok(step, `${jobId}: missing ${commandOrId}`);
+    assert.equal(step["continue-on-error"], undefined, label);
+    if (commandOrId === countryLinksCommand) {
+      assert.deepEqual(step, { if: "startsWith(github.job, 'e2e-features-')", run: countryLinksCommand }, label);
+    }
     for (const ref of [prRef, mainRef]) {
       for (const scope of allScopes) {
         for (const cacheHit of ["", "false", "true"]) {
           const expected = scopes.includes(scope) && (!cacheMissOnly || cacheHit !== "true");
-          const context = { ref, scope, cacheHit };
+          const context = { jobId, ref, scope, cacheHit };
           assert.equal(
             active(job.if, context) && active(step.if, context, job.env),
             expected,
@@ -613,14 +635,20 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
   for (const job of nodeShardJobs) {
     for (const command of nodeShardCommands) requireStep(job, command, appScopes);
   }
-  for (const shard of shards) {
-    const jobId = `e2e-${shard}`;
-    const scopes = shard === "features" ? appScopes : browserScopes;
+  for (const jobId of e2eFeatureJobs) {
     for (const command of ["npm ci", "npm run build", "playwright", "browser-cache"]) {
-      requireStep(jobId, command, scopes);
+      requireStep(jobId, command, appScopes);
     }
-    requireStep(jobId, installCommand, scopes, true);
-    requireStep(jobId, "npm run e2e:country-links", shard === "features" ? appScopes : []);
+    requireStep(jobId, installCommand, appScopes, true);
+    requireStep(jobId, countryLinksCommand, appScopes);
+    requireStep(jobId, smokeCommand, jobId === smokeFeatureJob ? browserScopes : []);
+  }
+  for (const jobId of e2eBrowserJobs) {
+    for (const command of ["npm ci", "npm run build", "playwright", "browser-cache"]) {
+      requireStep(jobId, command, browserScopes);
+    }
+    requireStep(jobId, installCommand, browserScopes, true);
+    requireStep(jobId, countryLinksCommand, []);
     requireStep(jobId, smokeCommand, browserScopes);
   }
 }
@@ -668,8 +696,17 @@ test("docs and application jobs are gated by scope, with static checks and paral
       jobId,
     );
   }
-  for (const shard of shards) {
+  for (const jobId of e2eFeatureJobs) {
+    const job = ci.jobs[jobId];
+    assert.equal(job.env?.E2E_COUNTRY_SHARD, undefined, jobId);
+    assert.equal(job.env?.E2E_SHARD, jobId === smokeFeatureJob ? "features" : undefined, jobId);
+    const commands = job.steps.flatMap(step => step.run ?? []);
+    assert.equal(commands.at(-2), countryLinksCommand, jobId);
+    assert.equal(commands.at(-1), smokeCommand, jobId);
+  }
+  for (const shard of browserShards) {
     const job = ci.jobs[`e2e-${shard}`];
+    assert.equal(job.env?.E2E_COUNTRY_SHARD, undefined, shard);
     assert.equal(job.env?.E2E_SHARD, shard);
     const commands = job.steps.flatMap(step => step.run ?? []);
     assert.equal(commands.at(-1), smokeCommand, shard);
@@ -960,6 +997,20 @@ for (const [description, condition] of [
   });
 }
 
+for (const [description, override] of [
+  ["continue-on-error", { "continue-on-error": true }],
+  ["masked exit", { run: `${countryLinksCommand} || true` }],
+  ["always", { if: "always()" }],
+  ["duplicate shard", { env: { E2E_COUNTRY_SHARD: "e2e-features-2" } }],
+] as const) {
+  test(`feature contract rejects ${description}`, () => {
+    const jobs = structuredClone(ci.jobs);
+    const job = jobs["e2e-features-3"];
+    job.steps = job.steps.map(step => (step.run === countryLinksCommand ? { ...step, ...override } : step));
+    assert.throws(() => assertRequiredStepsRun(jobs), /e2e-features-3/);
+  });
+}
+
 test("the required check reports and requires exactly the successful jobs for the scope", () => {
   const { check } = ci.jobs;
   assert.equal(check.name ?? "check", "check");
@@ -969,6 +1020,8 @@ test("the required check reports and requires exactly the successful jobs for th
   // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
   assert.equal(check.outputs?.scope, "${{ needs.scope.outputs.scope }}");
   const gate = check.steps[0];
+  assert.equal(check["continue-on-error"], undefined);
+  assert.equal(gate["continue-on-error"], undefined);
   assert.equal(gate.if, undefined);
   assert.ok(gate.run);
   assert.ok(gate.env);
@@ -999,8 +1052,8 @@ test("the required check reports and requires exactly the successful jobs for th
     if (scope === "docs") required.add("docs");
     else {
       for (const job of ["node-static", ...nodeShardJobs]) required.add(job);
-      if (scope === "us") required.add("e2e-features");
-      if (browserScopes.includes(scope)) for (const shard of shards) required.add(`e2e-${shard}`);
+      if (scope === "us") for (const job of e2eFeatureJobs) required.add(job);
+      if (browserScopes.includes(scope)) for (const job of [...e2eFeatureJobs, ...e2eBrowserJobs]) required.add(job);
     }
     const expected = Object.fromEntries(dependencies.map(job => [job, required.has(job) ? "success" : "skipped"]));
     assert.equal(verify(scope, expected).status, 0);

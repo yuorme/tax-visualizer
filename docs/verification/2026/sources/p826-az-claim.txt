@@ -1,0 +1,777 @@
+Title: 2025 Property Tax Refund - Arizona Form 140PTC Instructions
+URL: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140PTCi.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: 34b2853db45e25414834b3064578de0256183e168ad7742066fe910d03efeb7c
+Publication date modified: 2026-08-18
+PDF pages: all 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 8 ---
+
+2025 Property Tax Refund (Credit) Claim
+Arizona Form
+140PTC
+NOTICE: If you are age 70 or over and meet certain tests, you
+may be able to defer the payment of your property taxes on your
+home. You should contact your county assessor for details. If
+you defer your property taxes, you cannot claim the property
+tax credit for those taxes.
+For information or help, call one of the numbers listed:
+Phoenix (602) 255-3381
+From area codes 520 and 928, toll-free (800) 352-4090
+Tax forms, instructions, and other tax information
+If you need tax forms, instructions, and other tax information,
+go to the department’s website at www.azdor.gov.
+Income Tax Procedures and Rulings
+These instructions may refer to the department’s income tax
+procedures and rulings for more information. To view or print
+these, go to our website select the About tab on the home page
+and select Legal Research from the drop-down menu and then
+click on Procedures or Rulings from the drop-down menu.
+Using the Category box, select the tax type and then scroll down
+to find the Document ID or use the Search Keyword function to
+locate the document.
+Publications
+To view or print the department’s publications, go to our
+website select the About tab on the home page and select Legal
+Research from the drop-down menu and then click on
+Publications from the drop-down menu.
+Purpose of Form
+Use Arizona Form 140PTC to file an original claim for the
+property tax credit. If you are claiming the property tax credit,
+you may also use Form 140PTC to claim a credit for increased
+excise taxes.
+Who Can Use Form 140PTC?
+File Form 140PTC only if you meet the following:
+1. You were a resident of Arizona for the whole year (January
+1, 2025, to December 31, 2025).
+2. You (or your spouse, if filing joint) were either 65 or older
+by December 31, 2025, or if you (or your spouse, if filing
+joint) were under age 65, you were receiving Title 16
+Supplemental Security Income (SSI) payments during
+2025. (You must meet only one of these requirements.)
+Even though you must meet only one of these
+requirements, the date of birth is required for every
+Form 140PTC. Enter your date of birth (or your
+spouse’s date of birth, if qualified) in Box 79.
+NOTE: If a taxpayer’s 65th birthday was January 1, 2026
+(born 1/1/1961), that person would be considered to be age
+65 at the end of 2025 for federal income tax purposes and
+likewise for Arizona income tax purposes.
+3. Your total household income was less than $3,751 if you
+lived alone. If others lived with you, your total household
+income was less than $5,501.
+4. You paid property taxes or rent on your main home in
+Arizona during 2025. You may also have paid both
+property taxes and rent for the whole year of 2025. If you
+only paid rent during 2025, you must have rented for the
+whole year. You also meet this requirement if one of the
+following applies:
+• You were a resident of a nursing home in Arizona. The
+nursing home was subject to and paid property taxes.
+You used your social security or other personal funds
+to pay the nursing home.
+• You were a shareholder of a cooperative corporation
+in Arizona. The unit that you lived in was your main
+home during 2025.
+• You were a member of a condominium association in
+Arizona. Your unit was your main home during 2025.
+• You are not filing Form 140EZ. You cannot claim the
+property tax credit on Form 140EZ. You cannot
+complete and mail a separate Form 140PTC to claim
+that credit, if filing form 140EZ. To claim this credit,
+you must file using either Form 140 or Form 140A.
+If you meet all of 1 through 4, you may claim a refund of
+Arizona property taxes. Complete Form 140PTC to figure your
+credit.
+When Should I File Form 140PTC?
+Form 140PTC is due by April 15, 2026. File your claim as soon
+as you can after January 1, 2026 but no later than April 15,
+2026. We will disallow your credit if you do not file by April
+15, 2026 or by the extended due date.
+What if I Cannot File on Time?
+You may request an automatic 6-month extension if you know
+you will not be able to file on time. If you request an extension
+to file your 2025 calendar year tax return, your due date is
+October 15, 2026. You have until October 15, 2026 to timely
+file your 2025 Form 140PTC.
+To get a filing extension you can either:
+• Apply for a state extension (Arizona Form 204). To apply
+for a state extension, file Form 204 by April 15, 2026. See
+Form 204 for details. You do not have to include a copy of
+the extension with your return when you file, but make sure
+that you check box 82F on page 1 of the return. If you must
+make a payment, use Form 204, or visit
+www.AZTaxes.gov to make an electronic payment.
+• Use your federal extension (federal Form 4868). File your
+Arizona return by the same due date. You do not have to
+include a copy of your federal extension with your return,
+but make sure that you check box 82F on page 1 of the
+return.
+
+--- PDF page 2 of 8 ---
+
+Arizona Form 140PTC
+How do I Amend a Claim?
+Do not file Form 140X to only amend your claim for a property
+tax refund.
+If you need to make changes to your claim once you have filed,
+you should file a corrected Form 140PTC. Be sure to check box
+95 at the top of the amended claim form.
+Can I e-file Form 140PTC?
+An individual who is filing an individual income tax form
+(140 or 140A) and claims a property tax credit on that return is
+required to complete Form 140PTC and include it with their tax
+return. If the taxpayer e-files their tax return, Form 140PTC may
+also be e-filed along with the tax return.
+A taxpayer who is not filing an individual income tax return but
+qualifies to claim the property tax credit must complete
+Form 140PTC and mail the completed form to the department.
+The taxpayer cannot e-file the property tax credit form
+separately. For the mailing address, see Where to Mail
+Form 140PTC at the end of these instructions.
+What Must I Include When I File?
+When you file a 140PTC claim, you must include certain
+documents with your claim. Include all required documents
+after page 2 of Form 140PTC. If you do not include the required
+documents with your PTC claim, the department will disallow
+your claim. To find out what you must include, look at the
+following list. Find the heading(s) that applies to you.
+Title 16 Supplemental Security Income (SSI)
+Recipient
+NOTE: This is not the normal social security disability. This
+is for people with limited incomes who are either blind,
+disabled, or over age 65.
+If you (or your spouse, if filing joint) are under the age of 65
+and qualify to claim this credit because you (or your spouse, if
+filing joint) are receiving Title 16 (SSI) payments, you must
+include a statement from the Social Security Administration
+(SSA) with your claim. The SSI statement must show all of the
+following:
+1. your name and address,
+2. your Social Security Number (SSN),
+3. the payments you received or are due to receive are
+Title 16 SSI payments,
+4. the period for which you received or are due to receive
+Title 16 SSI payments, and
+5. the date the SSA issued the statement.
+If you (or your spouse, if filing joint) are age 65 or over, you do
+not need to include any documents from SSA when you file
+your claim. Be sure to enter your (or spouse’s, if filing joint
+and spouse qualifies) date of birth on page 1 under line 3, in box
+79.
+Homeowner
+When you file your PTC claim, you must include a copy of a
+statement showing your property taxes that you paid in 2025.
+Include this statement with your claim. This statement may be
+one of the following.
+• A copy of your property tax statement from your mortgage
+company.
+• A copy of your paid receipt from your county treasurer.
+• Your property tax bill with copies of both the fronts and
+backs of your canceled checks that were cashed in 2025.
+Renter
+When you file your PTC claim, you must include a completed
+Arizona Form 201, Renter's Certificate of Property Taxes Paid.
+Include this statement with your claim. You must get Form 201
+from your landlord. You must fill out
+lines 13 through 15 unless they already contain the correct
+information. Your landlord must complete and sign the
+Form 201. Form 201 provides your proof of property taxes
+paid from your rent.
+If you own a mobile home but rent the space, complete the Form
+140PTC as a renter. Include a completed Form 201 and a
+statement showing the property taxes you paid in 2025. See the
+"homeowner" instructions to find out what kind of property tax
+statement you should include.
+Nursing Home Resident
+When you file your PTC claim, you must include a completed
+Arizona Form 201. Include Form 201 with your claim. You
+must get Form 201 from your nursing home administrator. Your
+nursing home administrator must complete and sign the Form
+201. The nursing home will let you know how much of the
+amount paid to the nursing home is allocable to rent.
+Shareholder of a Cooperative Corporation
+When you file your PTC claim, you must include a statement
+that shows your share of the assessed property taxes. Include
+this statement with your claim. You must get this statement
+from the cooperative corporation. You must also include one
+of the following:
+• A copy of a statement from the mortgage company
+showing the corporation's total property tax.
+• A copy of the corporation's tax bill stamped "paid."
+Member of a Condominium Association
+When you file your PTC claim, you must include a statement
+that shows your share of the assessed property taxes. Include
+this statement with your claim.
+You must get this statement from the condominium association.
+You must also include one of the following:
+1. A copy of a statement from the mortgage company
+showing the association's total property tax.
+2. A copy of the association's tax bill stamped "paid."
+What if a Claimant Died?
+If a claimant died before filing a return for 2025, the taxpayer's
+spouse or personal representative may file and sign a Form
+140PTC for that person.
+2
+
+--- PDF page 3 of 8 ---
+
+Arizona Form 140PTC
+Enter the word "deceased" after the decedent's name in the
+address section of the form. Also enter the date of death after
+the decedent's name.
+How do I Claim a Refund for a Deceased
+Claimant?
+If you are claiming a refund, you must complete Arizona Form
+131, Claim for Refund on Behalf of Deceased Taxpayer.
+Include this form with the PTC claim.
+General Instructions
+Taxpayer Identification Number
+Make sure that you enter your SSN on your claim. Make sure
+that all SSNs are clear and correct. You may be subject to a
+penalty if you fail to include your SSN. It will take longer to
+process your return if SSNs are missing, incorrect, or unclear.
+If you are filing a joint claim, enter your SSNs in the same order
+as your names. If your name appears first on
+Form 140PTC, make sure your SSN is the first number listed.
+ID Numbers for Paid Preparers
+If you pay someone else to prepare your return, that person must
+also include an ID number where asked. A paid preparer may
+use any of the following:
+• his or her PTIN,
+• his or her SSN, or
+• the EIN for the business.
+A paid preparer who fails to include the proper numbers may
+be subject to a penalty.
+Line-by-Line Instructions
+Line 1
+Enter your first name, middle initial, and last name. Enter your
+SSN in the space provided. If filing a joint claim, enter your
+spouse’s name and SSN.
+Line 2
+Enter your current address. Include your house or building
+number and street or rural route. Include your apartment
+number if you live in an apartment. Include your mobile home
+lot number if you live in a mobile home.
+Make sure you include your daytime phone number.
+Line 3
+Enter the name of your city, town, or post office. Also include
+your state and ZIP code.
+Box 79
+You must enter your date of birth (or your spouse’s, if filing
+joint and your spouse qualifies for the credit) in the space
+provided (Box 79). If you do not provide your date of birth,
+your claim for the PTC may be denied.
+Line 4
+Check the box marked "Rent" if one of the following applies:
+• You were renting a home.
+• You were renting an apartment.
+• You were renting a mobile home lot.
+• You were a nursing home resident.
+Check the box marked "Own" if one of the following applies:
+• You owned your home on December 31, 2025.
+• You paid property tax during 2025.
+• You were a member of a condominium association.
+• You were a shareholder of a cooperative corporation.
+Line 5
+To qualify for the property tax credit, you must have lived in
+Arizona for the whole year.
+Check "Yes" if you were a resident of Arizona for the whole
+year (from January 1, 2025, to December 31, 2025).
+Line 6 -
+Check "Yes" if one of the following applies:
+• You paid property taxes on your main home in Arizona
+during 2025.
+• You paid rent on your main home in Arizona for all of
+2025.
+• You paid both rent and property taxes on your main home
+in Arizona for all of 2025.
+• You were a resident of a nursing home in Arizona. That
+nursing home was subject to and paid property taxes.
+You used your social security or other personal funds to
+pay the nursing home.
+• You were a shareholder of a cooperative corporation in
+Arizona. The unit that you lived in was your main home
+during 2025.
+• You were a member of a condominium association in
+Arizona. Your unit was your main home during 2025.
+Line 7
+Check "Yes" if this is the only PTC being claimed in your
+household.
+NOTE: Arizona law allows only one 140PTC claimant per
+household per year. If someone else in your household has
+already filed a 140PTC claim for 2025, do not file this claim.
+If you have already filed a claim for 2025, do not file another
+Form 140PTC for 2025, unless you are amending your original
+claim for 2025.
+To qualify for the tax credit, your answers to questions 5
+through 7 must be "Yes."
+Line 8
+Check "Yes" if you (or your spouse, if filing joint) were 65 or
+older on December 31, 2025. You must enter your (or your
+spouse’s, if filing joint) date of birth under line 3, in box 79. If
+you do not enter your (or spouse’s, if filing joint) date of
+birth, your credit may be disallowed or processing may be
+delayed.
+NOTE: If a taxpayer’s 65th birthday was January 1, 2026
+(born 1/1/1961), that person is considered to be age 65 at the
+end of 2025 for federal income tax purposes and likewise for
+Arizona income tax purposes.
+3
+
+--- PDF page 4 of 8 ---
+
+Arizona Form 140PTC
+Line 9
+Check "Yes" if you (or your spouse, if joint) received Title 16
+SSI payments in 2025.
+NOTE: This is not the normal social security disability. This
+is for people with limited incomes who are either blind,
+disabled, or over age 65.
+To qualify for the tax credit you must have answered "Yes" to
+either question 8 or 9.
+Page 2, Part 1, Schedule of Household Income
+Turn the form over and complete the "Schedule of
+Household Income" under Part 1.
+You must list all income that you, your spouse, and any other
+member of your household received or earned in 2025. Anyone who
+lives in the same dwelling unit as you is a member of your
+household. Enter the total for each line in column (4).
+You must figure the income for each household member.
+Household income is the total of each household member's
+income. Enter your income in column (1). If your spouse lived
+with you, enter your spouse's income in column (2). If you lived
+with another person, enter that person's income in column (3).
+If you lived with more than one other person, fill out a separate
+schedule for each person.
+In the proper column list all income, except as noted below. Do
+not include income from the following:
+• social security benefits,
+• railroad retirement benefits,
+• workers' compensation "Loss of Time" insurance
+payments,
+• Arizona unemployment insurance payments,
+• veteran's disability pensions,
+• welfare payments, surplus food, or other relief provided by
+a governmental agency,
+• gifts from non-governmental sources, and
+• Arizona Form 140PTC refunds received last year.
+To find out more about household income and adjusted gross
+income for this credit, see the department's ruling, ITR 12-1,
+Defining Household Income for the Purpose of the Property
+Tax Credit.
+Line A
+Enter the salaries, wages, tips, commissions, or bonuses etc.,
+received by each member of the household in 2025.
+Line B
+Enter all dividend and interest income. Enter all amounts
+received by each member of the household in 2025. You must
+include interest income that Arizona does not tax. Interest
+income that you must enter here includes the following:
+• interest income from federal obligations (U.S. government
+interest); and
+• interest income from Arizona municipalities.
+Line C
+Enter all of the business and farm income. Enter all business
+and farm income for each member of the household. If you had
+a business or farm loss, see the department’s ruling,
+ITR 12-1, Defining Household Income for the Purpose of the
+Property Tax Credit, for more information.
+Line D
+For each member of the household, combine gains and losses
+from the sale or exchange of property. If the result is a gain,
+enter the gain. If the result is a loss, enter the amount of the loss
+up to a maximum of ($1,500).
+When figuring household income, the maximum net loss of
+$1,500 is applicable to each household member who had capital
+gains and losses during the year when the net result for that
+person resulted in a loss.
+Line E
+Enter the income that each member of the household received
+from pensions and annuities in 2025. You should not include
+income from the following sources:
+• social security benefits,
+• railroad retirement benefits, and
+• veteran's disability pensions.
+You must include income from all other pensions and annuities.
+Pension income that you must enter here includes the following:
+• all retirement payments from the federal government,
+except those listed above,
+• all retirement payments from the State of Arizona,
+• all retirement payments from any local government
+(including police and school districts), and
+• any IRA distributions.
+Line F
+Enter all rent and royalty income received by each member of
+the household in 2025.
+Line G
+Enter all S corporation, partnership, estate, and trust income
+received by each member of the household in 2025.
+Line H
+Enter all alimony received by each member of the household in
+2025.
+Line I
+Enter any other income that each member of the household
+received in 2025. Include a schedule listing the source of the
+income for all amounts listed. If you enter an amount on line I
+and do not include a schedule detailing the amount(s) entered,
+your credit may be denied.
+Some examples of income you should enter here are:
+• strike benefits exempt from tax, and
+• unemployment insurance payments from states other than
+Arizona.
+4
+
+--- PDF page 5 of 8 ---
+
+Arizona Form 140PTC
+Line J
+Enter the total of column 4, lines A through I, on line J, column
+4, and on the front page, line 10.
+NOTE: If the total household income from all members of the
+household results in a negative amount due to claiming a (loss)
+on line D, you may still make a claim for this credit. Enter the
+negative amount on Line J, column 4, and on
+line 10. In this case, your total household income is considered
+to be zero ($0) for determining the amount of your tax credit on
+line 11a or 11b.
+Now return to the front of the form.
+Line 11a
+If you lived alone, enter an "X" in box 11a "Schedule 1.” Look
+at Schedule 1 under Part 1 on the back of the form.
+Under “Household Income”, find the amount you entered on
+line 10.
+Find the amount shown next to your “Household Income” in the
+“Tax Credit” column. Enter that amount on line 11.
+Line 11b
+If you lived with your spouse or one or more other persons,
+enter an "X" in box 11b "Schedule 2.” Look at Schedule 2 under
+Part 1 on the back of the form. Under “Household Income”, find
+the amount you entered on line 10.
+Find the amount shown next to your “Household Income” in the
+“Tax Credit” column. Enter that amount on line 11.
+Line 12 - Complete if You Own Your Home
+If you owned your home, enter the total amount of property
+taxes that you actually paid in 2025.
+Do not include any amount paid for penalties or interest/fees.
+If you pay your property taxes in two payments, use only those
+amounts actually paid in 2025. The following example will
+show you how to figure these amounts.
+Example:
+John owns his own home. Every year, John pays his property
+taxes in two payments. John makes the first payment in October.
+John makes the second payment in March.
+To figure how much property tax John paid in 2025, John
+must look at taxes paid for both 2024 and 2025.
+John's 2024 property taxes were $600
+John paid 1/2 of his 2024 property taxes on
+October 1, 2024 $300
+John paid the other 1/2 of his 2024 property
+taxes on March 1, 2025 $300
+John's 2025 property taxes were $700
+John paid 1/2 of the 2025 taxes on October 1, 2025 $350
+John paid the other 1/2 of his 2025 property
+taxes on March 1, 2025 $350
+During 2025, John paid property taxes for both 2024 and
+2025. John paid 2024 taxes of $300 on March 1, 2025.
+John also paid 2025 taxes of $350 on October 1, 2025.
+John would enter $650 on line 13. This is the amount John
+actually paid in 2025.
+Line 13 - Complete if You Rented During 2025
+If you rented during 2025, enter the amount from Arizona Form
+201, Part 3, line 15.
+Line 14
+Add lines 12 and 13.
+Line 15 - Property Tax Credit
+Enter the smaller of line 11 or line 14.
+Line 16
+Complete line 16 if someone else claimed you as a dependent
+on his or her tax return. Enter the name, address, and SSN of
+the person who claimed you as a dependent.
+NOTE: If you complete line 16, do not complete lines 1
+through 6 on Page 2, Part 2.
+Line 17
+If you are not claimed as a dependent on anyone else’s tax
+return, turn the form over and complete Part 2. If you are
+claimed as a dependent on someone else’s tax return, enter zero
+“0” here.
+Page 2, Part 2, Credit for Increased Excise
+Taxes
+Lines 1 through 6
+NOTE: The credit on Part 2, line 6, cannot exceed $100 per
+household. Do not claim this credit if someone else in your
+household has already claimed $100 of the credit.
+If someone else in your household has claimed less than $100,
+you may claim the credit, if eligible, as long as all credit claims
+filed from your household do not exceed $100.
+If you were sentenced for at least 60 days of 2025 to a county,
+state, or federal prison, you are not eligible to claim the credit
+for increased excise taxes for 2025. In this case, do not
+complete Part 2.
+If you are filing a joint return with your spouse, and your spouse
+was sentenced for at least 60 days during 2025 to a county, state,
+or federal prison, you may claim the Excise Tax Credit if you
+otherwise qualify to claim the credit, but you cannot claim the
+credit for your spouse. If your spouse has a valid SSN, but you
+do not, neither you nor your spouse can claim this credit.
+For complete information about how incarceration affects this
+credit, see the department’s publication, Pub. 709.
+If you are married and qualify to claim this credit, you may also
+claim a credit for your spouse. Your spouse must have either a
+SSN valid for employment or ITIN.
+Part 2, Line 1 - Dependents
+List your dependents. You may claim this credit for dependents
+that are residents of Arizona. You cannot claim this credit for
+a dependent that is not a resident of Arizona. List only those
+people that qualify as your dependent for federal income tax
+purposes. Do not list any dependent that is
+5
+
+--- PDF page 6 of 8 ---
+
+Arizona Form 140PTC
+not an Arizona resident. Enter the following on line(s) 1a
+through 1d:
+1. the dependent's name,
+2. the dependent's SSN or ITIN,
+3. the dependent's relationship to you, and
+4. the number of months the dependent lived in your home
+during 2025.
+For federal income tax purposes, a dependent is either a
+qualifying child or a qualifying relative. A qualifying child or
+relative must be a U.S. citizen or resident alien, or a resident of
+Canada or Mexico. There is an exception for certain adopted
+children.
+To claim a qualifying child as a dependent for federal
+purposes, you must meet the following five tests:
+1. Relationship test. The child must be your son, daughter,
+stepchild, foster child, brother, sister, half brother, half
+sister, stepbrother, stepsister, or a descendant of any of
+them.
+2. Age test. The child must be under age 19 at the end of the
+year and younger than you, or under age 24 at the end of
+2025 if a full-time student (and younger than you), or any
+age if permanently and totally disabled.
+3. Domicile test. The child must live with you for more than
+half of the year. Temporary absences for special
+circumstances, such as for school, vacation, medical care,
+military service, or detention in a juvenile facility count as
+time lived at home.
+4. Support test. The child must not have provided over half
+of his or her own support during the year.
+5. Joint Return Test. If the child is married, the child is not
+filing a joint federal return for the year, unless that joint
+return is filed only as a claim for refund.
+To claim a qualifying relative as a dependent for federal
+purposes, you must meet the following four tests:
+1. Relationship Test. The person must be either your relative
+or have lived in your home as a member of your household
+all year. The person cannot be a qualifying child.
+2. Joint Return Test. If the person is married, he or she
+cannot file a joint federal return unless the return is filed
+only as a claim for refund and no tax liability would exist
+for either spouse if they had filed separate returns.
+3. Income Test. The person’s gross income must be less than
+$4,150.
+4. Support Test. You must have provided over half of the
+person’s total support in 2025.
+To learn more about who may be a dependent, see federal
+publication 501.
+Complete Part 2, lines 2 through 6 as instructed on the form.
+Make sure you enter the amount on Part 2, line 6 on Form
+140PTC, page 1, line 17.
+Now return to the front of the form.
+Line 18
+Enter the number from page 2, Part 2, line 2 here.
+Line 19
+Add the amounts on line 15 and line 17. Enter the total. This
+is your total credit. If you file an Arizona Form 140 enter the
+amount from Form 140PTC, page 1, line 15 on Form 140, page
+2, line 57 and enter the amount from Form 140PTC,
+page 1, line 17 on Form 140, page 2, line 56.
+If you file an Arizona Form 140A enter the amount from Form
+140PTC, page 1, line 15 on Form 140A, page 1, line 27 and
+enter the amount from Form 140PTC, page 1, line 17 on
+Form 140A, page 1, line 26.
+Direct Deposit of Refund
+Complete the direct deposit line if you want us to directly
+deposit the amount shown on line 19 into your account at a bank
+or other financial institution (such as a mutual fund, brokerage
+firm or credit union) instead of sending you a check.
+NOTE: Check the box on line 19A if the direct deposit will
+ultimately be placed in a foreign account. If you check box 19A,
+do not enter your routing or account numbers.
+If this box is checked, we will not direct deposit your refund. We
+will mail you a check instead.
+Why Use Direct Deposit?
+• You get your refund fast!
+• Payment is more secure, there is no check to get lost.
+• It is more convenient. No trip to the bank to deposit your
+check.
+• It saves tax dollars. A refund by direct deposit costs less to
+process than a check.
+NOTE: We are not responsible for a lost refund if you enter
+the wrong account information. Check with your financial
+institution to get the correct routing and account numbers and
+to make sure your direct deposit will be accepted.
+Routing Number
+MAKE SURE YOU ENTER THE CORRECT ROUTING
+NUMBER.
+The routing number must be nine digits. The first 2 digits must
+be 01 through 12 or 21 through 32. Otherwise, the direct
+deposit will be rejected and a check sent instead. On the sample
+check below, the routing number is 250250025.
+Your check may state that it is payable through a financial
+institution different from the one at which you have your
+checking account. If so, do not use the routing number on that
+check. Instead, contact your financial institution for the correct
+routing number to enter here.
+6
+
+--- PDF page 7 of 8 ---
+
+Arizona Form 140PTC
+Account Number
+MAKE SURE YOU ENTER THE CORRECT ACCOUNT
+NUMBER.
+The account number can be up to 17 characters (both numbers
+and letters). DO NOT include hyphens, spaces or special
+symbols. Enter the number from left to right and leave any
+unused boxes blank.
+On the sample check above, the account number is 20202086.
+Be sure not to include the check number.
+Lines 20 through 22
+Skip lines 20, 21, and 22 if this is your original claim. Complete
+lines 20, 21, and 22 only if you are amending a 2025 Form
+140PTC claim.
+Instructions for Amending
+Use this form to correct your credit if Form 140PTC is the only
+form that you have filed. If you filed Arizona Form 140 or
+Form 140A with your 140PTC claim, do not use this form to
+correct your credit. Instead, use Arizona Form 140X.
+Use the following lines to correct an already filed 2025
+Form 140PTC.
+Line 20
+Use the following worksheet to figure the amount to enter on
+this line.
+1. Enter the total credit you received from your
+original 2025 Form 140PTC. $ .00
+2. If this is not your first amended claim, enter any
+additional credit received from previously filed
+amended 2025 Form 140PTC claims. $ .00
+3. Add lines 1 and 2. Enter the total. $ .00
+4. If this is not your first amended claim, enter any
+amount of credit you repaid with previously
+filed amended 2025 Form 140PTC claims. $ .00
+5. Subtract line 4 from line 3. Enter the result here
+and on Form 140PTC, line 20. $ .00
+This is the amount of additional credit you will receive as a
+refund if you owe no other taxes.
+Line 22
+If line 19 is less than line 20, subtract line 19 from line 20. Enter
+the difference. This is the amount of the credit that you must
+repay to the state.
+Make your check payable to Arizona Department of Revenue.
+Write your SSN and tax year on the check. Include your check
+with Form 140PTC.
+The department cannot accept checks or money orders in
+foreign currency. You must make payment in U.S. dollars.
+Electronic payment from your checking or savings
+account
+You can make an electronic payment from your checking or
+savings account to pay your balance due for 2025. There is no
+fee to use this method. To make an electronic payment, go to
+www.AZTaxes.gov and click on the “Make a Payment” link.
+Be sure to enter the correct routing number and account number
+for your checking or savings account. You will be charged a
+$50 NSF (non-sufficient funds) fee if you provide an incorrect
+routing number or an incorrect account number. Check with
+your financial institution to get the correct account and routing
+numbers.
+The “E-Check” option in the “Payment Method” drop-down
+box will debit the amount from the checking or savings account
+that you specify. If you make an electronic payment from your
+checking or savings account, you will receive a confirmation
+number. Please keep this confirmation number as proof of
+payment.
+NOTE: You may not make an electronic payment from your
+checking or savings account if the payment will ultimately be
+coming from a foreign account. In this case, you must pay by
+check or money order.
+Credit card payment
+You can pay with your Visa, MasterCard, Discover, or
+American Express credit card. Go to www.AZTaxes.gov and
+click on the “Make a Payment” link and choose the credit card
+option. This will take you to a third party vendor site (provider).
+The provider will charge you a convenience fee based on the
+amount of your tax payment. The provider will tell you what
+the fee is during the transaction; you will have the option to
+continue or cancel the transaction. If you complete the credit
+card transaction, you will receive a confirmation number.
+Please keep this confirmation number as proof of payment.
+Line 21
+If line 19 is larger than line 20, subtract line 20 from line 19.
+Enter the difference.
+7
+
+--- PDF page 8 of 8 ---
+
+Arizona Form 140PTC
+Instructions Before Filing
+DO NOT STAPLE YOUR RETURN. DO NOT STAPLE
+ANY DOCUMENTS, SCHEDULES OR PAYMENT TO
+YOUR RETURN.
+Check to make sure that your math is correct. Make sure you
+have included all required documents. Sign your claim in the
+space provided on page 2 of the form.
+Where to Mail Form 140PTC
+If you must file an Arizona income tax return (Form 140 or
+Form 140A), include the completed Form 140PTC with your
+return.
+If you do not have to file an Arizona income tax return,
+complete only the Form 140PTC and mail to
+Arizona Department of Revenue
+P O Box 52138
+Phoenix, AZ 85072-2138
+Make sure you put enough postage on the
+envelope
+The U.S. Post Office or United States mail service must
+postmark your return or extension request by midnight
+April 15, 2026.
+The term "United States mail" includes any private delivery
+service designated by the United States Secretary of the
+Treasury pursuant to Internal Revenue Code § 7502(f) and the
+term “postmark" includes any date recorded or marked by any
+such designated delivery service.
+An income tax return that is mailed to the department is timely
+filed if it is delivered on or before its due date. Additionally, if
+the envelope or wrapper containing the return sent through the
+United States mail bears a postmark of the United States mail
+and that tax return is delivered to the department after its due
+date that return will be considered timely filed if all of the
+following apply:
+1. The return was deposited in an official depository of the
+United States mail;
+2. The date of the postmark is no later than the due date;
+3. The return was properly addressed; and
+4. The return had proper postage.
+If the envelope or wrapper containing a return sent through the
+United States mail bears a private meter postmark made by
+other than the United States mail, the return is treated as timely
+filed if both of the following apply:
+1. The private meter postmark bears a date on or before the due
+date for filing; and
+2. The return is received no later than the time it would
+ordinarily have been received from the same point of origin
+by the same class of U.S. postage. If the return is received
+by the department within five business days of the private
+meter postmark date the department will consider this
+requirement satisfied.
+You may also use certain private delivery services designated
+by the IRS to meet the “timely mailing as timely filed” rule.
+For more information, see the department’s ruling, GTR 16-1,
+Timely Filing of Income or Withholding Tax Returns Through
+the United States Mail.
+8

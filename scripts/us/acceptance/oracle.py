@@ -139,6 +139,17 @@ def capture(rows):
     situation = {k: {} for k in ("people", "marital_units", "tax_units", "spm_units", "families", "households")}
     keys = [add_household(situation, row) for row in rows]
     sim = Simulation(situation=situation)
+    # Idaho's senior examples report no Part B premiums on 39R. PE imputes them even
+    # at zero entered premiums. Supplying one flag defaults all peers to false, so
+    # preserve PE's own enrollment for everyone outside these eight comparisons.
+    no_part_b = {f"{key}_{a['id']}" for key, row in zip(keys, rows, strict=True)
+                 if row["state"] == "ID" and row.get("seniorResidence")
+                 for a in row["filingUnit"]["adults"]}
+    if no_part_b:
+        enrolled = sim.calculate("medicare_part_b_enrolled", 2026)
+        for person, default in zip(sim.populations["person"].ids, enrolled, strict=True):
+            situation["people"][person]["medicare_part_b_enrolled"] = {2026: person not in no_part_b and bool(default)}
+        sim = Simulation(situation=situation)
     # Virginia permits either EITC election. When both give the same tax, the launch
     # household claims the refundable option. Price both PE elections before breaking its tie.
     va_keys = [key for key, row in zip(keys, rows, strict=True) if row["state"] == "VA"]

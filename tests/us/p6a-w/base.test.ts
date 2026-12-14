@@ -141,10 +141,13 @@ test("fixtures preserve the twelve-jurisdiction base inventory and pinned source
     [
       ...found,
       "az-dependent-care-subtraction-v1",
+      "az-resident-base-v2",
       "ca-resident-base-v2",
       "co-federal-taxable-base-v2",
       "id-dependent-care-deduction-v1",
+      "id-resident-base-v2",
       "mt-federal-taxable-base-v2",
+      "nm-resident-base-v2",
       "ut-resident-agi-base-v2",
     ].sort(),
     [...Object.keys(rules), "verified-zero"].sort(),
